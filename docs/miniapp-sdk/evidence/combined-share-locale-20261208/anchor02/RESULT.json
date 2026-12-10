@@ -1,0 +1,58 @@
+{
+  "atUTC": "2026-12-08T22:29:23.065064+00:00",
+  "status": "PASS",
+  "commands": [
+    {
+      "label": "generate",
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exit": 0,
+      "seconds": 21.399878238909878,
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 146,
+      "stderrBytes": 0
+    },
+    {
+      "label": "check",
+      "argv": [
+        "python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 16.274987097014673,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 73,
+      "stderrBytes": 0
+    },
+    {
+      "label": "original-failed-method",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_removed_native_intent_or_share_adapter_fails_source_admission"
+      ],
+      "exit": 0,
+      "seconds": 18.126077175023966,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "479608514360a103a850bc48c4f12ff9c64a56ac6136d1ba6286b7b0a0eb8a77",
+      "stdoutBytes": 0,
+      "stderrBytes": 335
+    }
+  ],
+  "testUnchanged": true,
+  "runtimeUnchanged": true,
+  "producerSHA256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+  "sourceDeltaSHA256": "fcb5c64e928df0668d9b578021512aff65210e31c885ecd9f0f0e0b4eb09f455",
+  "workingStatus": " M Scripts/Audit/audit_miniapp_reachability.py\n M docs/miniapp-sdk/extension-reachability.json\n M docs/miniapp-sdk/extension-reachability.md\n",
+  "scope": "Only original failed method rerun after unique source-anchor correction; original6 passes remain historical. No native runtime acceptance."
+}

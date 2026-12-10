@@ -1,0 +1,710 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/packaging02-build-compact-proof.zip",
+  "sourceSHA256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+  "sourceBytes": 275830,
+  "manifestSHA256": "f710a0ada075d0c98a916742124ed36304fea168061a6f810a238fd48bd2d05e",
+  "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/lower19-packaging02-e33f90f4/packaging02-build-compact-proof.zip",
+  "phaseCapBytes": 2097152,
+  "peerReserveBytes": 1342177280,
+  "startedAtUTC": "2026-12-08T09:20:05.923140+00:00",
+  "pid": 34468,
+  "pgid": 34468,
+  "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "controllerSHA256": "8c8fffd015183a3b5eb7b9105c6dcd387618e17158c9c7c12fdc9cf703e966c2",
+  "commands": [
+    {
+      "name": "status",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "status"
+      ],
+      "budgetSeconds": 45,
+      "startedAtUTC": "2026-12-08T09:20:07.466478+00:00",
+      "signals": [],
+      "pid": 34496,
+      "pgid": 34496,
+      "returncode": 0,
+      "finalGroupState": "ABSENT_ESRCH",
+      "elapsedSeconds": 34.741332416,
+      "finishedAtUTC": "2026-12-08T09:20:42.207729+00:00",
+      "logSHA256": "e084189658d2c112d39eb0a42c0707c9972d7a2f3f1d72361b9654983459a4b7",
+      "logBytes": 228,
+      "helperReceipt": {
+        "schema": 1,
+        "at": "2026-12-08T09:20:42.152767+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "status": "READY",
+        "remote": "dev_archive_crypt:",
+        "categories": [
+          "IPA/",
+          "archives/",
+          "backups/",
+          "builds/",
+          "evidence/"
+        ]
+      }
+    },
+    {
+      "name": "put",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "iTorahShortcutsKit/conv-3be487f3/lower19-packaging02-e33f90f4",
+        "--source",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/packaging02-build-compact-proof.zip"
+      ],
+      "budgetSeconds": 60,
+      "startedAtUTC": "2026-12-08T09:20:42.537353+00:00",
+      "signals": [],
+      "pid": 34895,
+      "pgid": 34895,
+      "returncode": 0,
+      "finalGroupState": "ABSENT_ESRCH",
+      "elapsedSeconds": 9.614206332999998,
+      "finishedAtUTC": "2026-12-08T09:20:52.151569+00:00",
+      "logSHA256": "ade4bb1e56ad98504ff6104618578989593d868f20349a1312a1fa40242334be",
+      "logBytes": 1042,
+      "helperReceipt": {
+        "schema": 1,
+        "at": "2026-12-08T09:20:52.003983+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "status": "VERIFIED_OFFLOAD_OK",
+        "source": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/packaging02-build-compact-proof.zip",
+        "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/lower19-packaging02-e33f90f4/packaging02-build-compact-proof.zip",
+        "bytes": 275830,
+        "sha256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+        "local_deleted": false
+      }
+    },
+    {
+      "name": "get",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "evidence/iTorahShortcutsKit/conv-3be487f3/lower19-packaging02-e33f90f4/packaging02-build-compact-proof.zip",
+        "--sha256",
+        "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+        "--dest",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/root-compact-proof-archive01/restored-packaging02-build-compact-proof.zip"
+      ],
+      "budgetSeconds": 60,
+      "startedAtUTC": "2026-12-08T09:20:52.476493+00:00",
+      "signals": [],
+      "pid": 35016,
+      "pgid": 35016,
+      "returncode": 0,
+      "finalGroupState": "ABSENT_ESRCH",
+      "elapsedSeconds": 4.114737042000002,
+      "finishedAtUTC": "2026-12-08T09:20:56.596030+00:00",
+      "logSHA256": "7418c97d48068ad3bd8a6c460ff095216dd613fbeb33e3f1dedcf0d89f67f47f",
+      "logBytes": 798,
+      "helperReceipt": {
+        "schema": 1,
+        "at": "2026-12-08T09:20:56.421562+00:00",
+        "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "status": "VERIFIED_RESTORE_OK",
+        "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/lower19-packaging02-e33f90f4/packaging02-build-compact-proof.zip",
+        "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/root-compact-proof-archive01/restored-packaging02-build-compact-proof.zip",
+        "bytes": 275830,
+        "sha256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568"
+      }
+    }
+  ],
+  "samples": [
+    {
+      "utc": "2026-12-08T09:20:06.030133+00:00",
+      "freeBytes": 7229333504,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 3576414208,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:07.272519+00:00",
+      "freeBytes": 7229087744,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 3675586560,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:07.409792+00:00",
+      "freeBytes": 7229087744,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 3715121152,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:09.633204+00:00",
+      "freeBytes": 7228768256,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4215898112,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:11.982417+00:00",
+      "freeBytes": 7228379136,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4348248064,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:14.330232+00:00",
+      "freeBytes": 7228350464,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4362027008,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:16.527351+00:00",
+      "freeBytes": 7228100608,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4361388032,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:18.765137+00:00",
+      "freeBytes": 7227539456,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4350132224,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:20.986123+00:00",
+      "freeBytes": 7227056128,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4355342336,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:23.228372+00:00",
+      "freeBytes": 7226728448,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4350541824,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:25.552850+00:00",
+      "freeBytes": 7225679872,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4387651584,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:27.874175+00:00",
+      "freeBytes": 7226179584,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4366204928,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:30.166222+00:00",
+      "freeBytes": 7225729024,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4359340032,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:32.455627+00:00",
+      "freeBytes": 7224848384,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4287414272,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:34.688667+00:00",
+      "freeBytes": 7224365056,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4257103872,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:37.028912+00:00",
+      "freeBytes": 7224389632,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4120772608,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:39.335341+00:00",
+      "freeBytes": 7477145600,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4094263296,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:41.598751+00:00",
+      "freeBytes": 7476506624,
+      "ownAllocatedBytes": 963862528,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4073586688,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:42.327768+00:00",
+      "freeBytes": 7476080640,
+      "ownAllocatedBytes": 963866624,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4097933312,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:42.473464+00:00",
+      "freeBytes": 7475924992,
+      "ownAllocatedBytes": 963866624,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4114432000,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:44.804163+00:00",
+      "freeBytes": 7475310592,
+      "ownAllocatedBytes": 963870720,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4091314176,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:47.237805+00:00",
+      "freeBytes": 7474638848,
+      "ownAllocatedBytes": 963870720,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4072718336,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:49.556672+00:00",
+      "freeBytes": 7474106368,
+      "ownAllocatedBytes": 963870720,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4480204800,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:51.843364+00:00",
+      "freeBytes": 7473893376,
+      "ownAllocatedBytes": 963870720,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4456579072,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:52.285249+00:00",
+      "freeBytes": 7473770496,
+      "ownAllocatedBytes": 963870720,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4470849536,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:52.420527+00:00",
+      "freeBytes": 7473766400,
+      "ownAllocatedBytes": 963870720,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4470554624,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:54.610691+00:00",
+      "freeBytes": 7473016832,
+      "ownAllocatedBytes": 963874816,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4392845312,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:56.688314+00:00",
+      "freeBytes": 7472603136,
+      "ownAllocatedBytes": 964153344,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4781899776,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    },
+    {
+      "utc": "2026-12-08T09:20:56.840980+00:00",
+      "freeBytes": 7472578560,
+      "ownAllocatedBytes": 964153344,
+      "pressure": 1,
+      "availablePagesEstimateBytes": 4785520640,
+      "swapouts": 23868480,
+      "pageSize": 16384
+    }
+  ],
+  "status": "ENCRYPTED_PUT_GET_AND_52_PAYLOADS_VERIFIED",
+  "productBinariesArchived": false,
+  "nativeTestsExecuted": 0,
+  "localDeleted": false,
+  "verifiedPayloads": [
+    {
+      "path": "PACKAGING02-BUILD-POSTFLIGHT.json",
+      "bytes": 10423,
+      "sha256": "9a48798a2cb8d0dbf1532b5871ea7c1b1ff0f9d748dead5056d29042ba5df67f",
+      "mode": 420
+    },
+    {
+      "path": "PACKAGING02-PRODUCT-REVIEW.json",
+      "bytes": 140593,
+      "sha256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855",
+      "mode": 420
+    },
+    {
+      "path": "PACKAGING02-RESOURCE-LINK-ASSESSMENT.json",
+      "bytes": 17961,
+      "sha256": "0c11b0bb4923f58029da9f73051a0aef8f7c05a91dbef9d140196770c62cc959",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_CONSUMER_BINDING.json",
+      "bytes": 32861,
+      "sha256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_INPUTS.json",
+      "bytes": 149325,
+      "sha256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_LOOKUP02_BINDING.json",
+      "bytes": 2320,
+      "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99",
+      "mode": 420
+    },
+    {
+      "path": "PREPARED_RUNTIME_PACKAGING02_BINDING.json",
+      "bytes": 1478,
+      "sha256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3",
+      "mode": 420
+    },
+    {
+      "path": "STAGE-RUNTIME-PACKAGING02-BUILD.json",
+      "bytes": 10177,
+      "sha256": "ba4a9f18022978c7cf4123d9272ad251631b3734d1204969eee05aeeba2d47fe",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/LOOKUP_EXPECTED.json",
+      "bytes": 18886,
+      "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/RUN_CONFIG.json",
+      "bytes": 5415,
+      "sha256": "ef2ca625c06878b0aa1afb1a339b56c9e2e6266d7488220eb33072ab8a4fbf80",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/owned_workers.py",
+      "bytes": 8541,
+      "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/phase_guard.py",
+      "bytes": 7287,
+      "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/prepare_native.py",
+      "bytes": 3089,
+      "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/resource_probe.py",
+      "bytes": 4643,
+      "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a",
+      "mode": 420
+    },
+    {
+      "path": "controller-runtime-packaging02-build/run_phase.py",
+      "bytes": 23917,
+      "sha256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Data/data.0~VYtmmd35ES1zHITefHga7QysJ-r2SLXJuHlNFinIvjurtOprqSE7hY71lXPoPwOdc_9bqQaYpszf_2PXomXuRA==",
+      "bytes": 347,
+      "sha256": "fad7932687058c7bacf7793b752e7112cf4d47e47a09ed1d43a22e98bc0d94a9",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Data/data.0~fgGEBBfETxfOwzowLmC-m6nDPFlHjD4-ld5-3hhiIRiR3pSVxK1QT_RRwgq6VTp5o-M2bfdk98xqBxEiVhqA0Q==",
+      "bytes": 1659,
+      "sha256": "a0b73e21dcb9564feaa78d7378841779a9d61b366ff5ffd50715907289382b34",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Data/data.0~u5Sfxyze7EI7O10qVb8CKBdbJvVEqiD6xc8tTSW5LgWwNWO7Trit8wsPPVapWjgSBetbJp66nZXO2k18nzSyQw==",
+      "bytes": 38450,
+      "sha256": "89807e59ba9f20369dbc74173b883f96883f16fd290540a795b48659ad04652e",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Data/refs.0~VYtmmd35ES1zHITefHga7QysJ-r2SLXJuHlNFinIvjurtOprqSE7hY71lXPoPwOdc_9bqQaYpszf_2PXomXuRA==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Data/refs.0~fgGEBBfETxfOwzowLmC-m6nDPFlHjD4-ld5-3hhiIRiR3pSVxK1QT_RRwgq6VTp5o-M2bfdk98xqBxEiVhqA0Q==",
+      "bytes": 133,
+      "sha256": "8eee44a4a38cdea152625ca3ff41351dde3ce859b3373a92ba13b908dd7cb827",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Data/refs.0~u5Sfxyze7EI7O10qVb8CKBdbJvVEqiD6xc8tTSW5LgWwNWO7Trit8wsPPVapWjgSBetbJp66nZXO2k18nzSyQw==",
+      "bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/Build.xcresult/Info.plist",
+      "bytes": 776,
+      "sha256": "cac4edc522105d116c462fcb23ccbe46803e2c2a263326760f4afaa5f14bbb0d",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/POSTFLIGHT-RESOURCE.json",
+      "bytes": 4025,
+      "sha256": "5cae90f0ca9024e19617f9f90cb4039d0499a1dfa6b1c85036added23a6a8632",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/PREFLIGHT.json",
+      "bytes": 8328,
+      "sha256": "36e19ace10c49fab60b3c732d4103b4206444ebe560231293700805c76d8dccd",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 4027,
+      "sha256": "62f4b412d2627cd02362ff4d1aa92ccce3a8053eb2f7996f23181e26826c9fb9",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/RESOURCE-ADMISSION-SECOND.json",
+      "bytes": 4027,
+      "sha256": "0d34cba27ba6193c0624be30fca037e375c0cf0861b041ecefe6994522d5ee09",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/RESULT.json",
+      "bytes": 802422,
+      "sha256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+      "mode": 420
+    },
+    {
+      "path": "execution-runtime-packaging02/native.log",
+      "bytes": 266748,
+      "sha256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/FIXTURE_COMPLETE_MANIFEST.json",
+      "bytes": 40040,
+      "sha256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/SOURCE_MANIFEST.json",
+      "bytes": 57261,
+      "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/OriginalResources.json",
+      "bytes": 3215,
+      "sha256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/copy_original_resources.py",
+      "bytes": 743,
+      "sha256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb",
+      "mode": 420
+    },
+    {
+      "path": "fixture-runtime-packaging02/host/project.yml",
+      "bytes": 10947,
+      "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt",
+      "bytes": 18518,
+      "sha256": "622edf521a917b5a78ddfa6af4c2065282311d23573c46fde5dc0aa634363b2b",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+      "bytes": 306263,
+      "sha256": "5f97c4a4fc3b1f6641261cd8b16e443d5ec4c33dadc0a2a1305a83538fab7ce7",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "bytes": 782,
+      "sha256": "caab22aa170dd3d418baf7296308718f1a0cc3e10802289efbbc21c57f8de919",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700,
+      "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Info.plist",
+      "bytes": 863,
+      "sha256": "b381f191fe09825946f86a5bd5022e4f52f0934ee40967d0dba4fe46b1d3a4d8",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist",
+      "bytes": 715,
+      "sha256": "bfc74083c8ffa38e76dac0285c26fea6d3cdafca7dd4610417f0b98621a85856",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/_CodeSignature/CodeResources",
+      "bytes": 1798,
+      "sha256": "d3e0d1f8481b009f19a42afd6aa2b266d1fac7526bf5d1247ce8fa3f73513669",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/_CodeSignature/CodeResources",
+      "bytes": 10647,
+      "sha256": "2d192d50a76f5953f44daabad53ed9bf8a461f9e87607142972dfbebfac6c3b4",
+      "mode": 420
+    },
+    {
+      "path": "xcode-runtime-packaging02/Build/Products/HanlinRichStateLab_iphonesimulator27.2-arm64.xctestrun",
+      "bytes": 4325,
+      "sha256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50",
+      "mode": 420
+    }
+  ],
+  "verifiedPayloadCount": 52,
+  "verifiedPayloadBytes": 2071996,
+  "finishedAtUTC": "2026-12-08T09:20:56.900629+00:00",
+  "allocatedBytesBeforeReceipt": 299008
+}

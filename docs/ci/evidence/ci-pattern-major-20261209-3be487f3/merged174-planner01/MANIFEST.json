@@ -1,0 +1,147 @@
+{
+  "schema": "COMPACT_MERGED_PLANNER_EXECUTION_PACKET_1",
+  "actualExecutedHead": "17449361a75d9baf9232efad31a4158041e12f04",
+  "actualBase": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "futureTrackedPrefix": "docs/ci/evidence/ci-pattern-major-20261209-3be487f3/merged174-planner01",
+  "payloadCount": 17,
+  "payloadBytes": 525551,
+  "files": [
+    {
+      "path": "Actual/CI-PLAN.json",
+      "bytes": 452855,
+      "sha256": "0d95a4b2ad58b5c0a95124419ede58988897c113aee84569e5e7f1025c5255e5",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Actual/POSTRUN-CUSTODY.json",
+      "bytes": 1011,
+      "sha256": "5f3304c2ae43298a2971313b51230fe56282c240f8fb14881e28cf13ec628fc8",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Actual/PROVIDER-TERMINAL.json",
+      "bytes": 3042,
+      "sha256": "5b000b2a7ef0bb9349e628720e819af2428f2dc0b261ddf762f6ec348b2d6135",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Actual/RESULT.json",
+      "bytes": 1717,
+      "sha256": "8dfc457c8d3606c4520ee0860d85a8e4e7d13b7cffa4ad84a20543a710d50fce",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Actual/STARTED.json",
+      "bytes": 1071,
+      "sha256": "2d9d77d700b902f1bd7c86a07dca8549d4ca6507e88ca5fd54cad3f35bbf40ff",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Actual/stderr.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Actual/stdout.original",
+      "bytes": 14426,
+      "sha256": "c0b7688e88fd267255c296a6e9d73d83847232b1c098c30c31651cf4d2e3faa4",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Binding/BINDING.json",
+      "bytes": 3325,
+      "sha256": "7647d68ecedc57a878e1a60152cffd0a83a2268a8dfcf4accf7f9e57a2813505",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Binding/FORECAST.json",
+      "bytes": 2292,
+      "sha256": "d4e1d7bfe6c7c6aac333204806baf25d446def022ba5d7c3ff0e5a2bbedb72ba",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Binding/INPUT-CLOSURE.json",
+      "bytes": 10680,
+      "sha256": "69fbe60a3111b27ef4c17536884cf91a0e61bd4003c37484f82648b679635a1f",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Binding/ORIGINAL-PLANNER-BOUND.py",
+      "bytes": 3832,
+      "sha256": "d0f73c9bee73655fac43bba1691ef6003edfb9bbab212f3cfd580d56c30de666",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Binding/REVERSE-OPERATIONS.json",
+      "bytes": 2273,
+      "sha256": "ac90bc8af1c54e8a46ae817e824290d6cc3b13c370c47726833ea31c74130e4e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Binding/SOURCE-CHECKS.json",
+      "bytes": 934,
+      "sha256": "e02fd4779c89e07077f2a0594c135ef0b1185ec4e1214304301faf90843b27f2",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "COPY-MAP.json",
+      "bytes": 14467,
+      "sha256": "61f34ff74b5f18a48335bbe0cfe126340685b94e1099a891c11a42977d5b270a",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Peer/READBACK.json",
+      "bytes": 888,
+      "sha256": "1a6ef5cb30a1d24817860d362c71b8c6ea97d223f04ce6f6e5ab599888a1766f",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Peer/REVIEW.json",
+      "bytes": 9571,
+      "sha256": "be8a2d5ad1d01b1e41799450ea3d4158a6a66821cd23344a6c7329a3e63914eb",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "README.md",
+      "bytes": 3167,
+      "sha256": "68ef7b3e86b6e2da08b44e8c19bb448e33b08f1f14e1cfc8a7152c16e2fbb477",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "futureProofOnlyCommitDoesNotConstituteNewExecution": true
+}

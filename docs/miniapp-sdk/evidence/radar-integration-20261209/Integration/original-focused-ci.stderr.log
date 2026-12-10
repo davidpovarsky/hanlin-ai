@@ -1,0 +1,9 @@
+test_unknown_widget_archive_still_fails_closed (test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed) ... ok
+test_unknown_path_fails_planner_without_full_fallback (test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback) ... ok
+test_ledger_fails_closed_on_unknown_suite (test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite) ... ok
+test_consumed_docs_not_treated_as_no_impact (test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.276s
+
+OK

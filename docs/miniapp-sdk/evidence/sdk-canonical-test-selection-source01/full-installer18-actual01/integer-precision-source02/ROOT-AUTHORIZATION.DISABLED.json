@@ -1,0 +1,38 @@
+{
+  "kind": "ROOT_CANONICAL_INSTALLER_TEST_AUTHORITY",
+  "approved": false,
+  "phase": null,
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3",
+  "driverSHA256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+  "inputVectorSHA256": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+  "stagedInputsSHA256": null,
+  "resourceNotice": null,
+  "controls": {
+    "childSeconds": 600,
+    "termSeconds": 10,
+    "killSeconds": 5,
+    "providerSeconds": 650,
+    "sampledGroupRSSCeilingBytes": 536870912,
+    "observedOwnAndPositiveKnownCacheGrowthCeilingBytes": 67108864,
+    "eachLogBytes": 16777216,
+    "ASLimitImposed": false,
+    "groupSampleIntervalSeconds": 0.25,
+    "allocationSampleIntervalSeconds": 2,
+    "preflightMinimumFreeBytesPerFilesystem": 3573547008,
+    "duringMinimumFreeBytesPerFilesystem": 3506438144,
+    "preflightMinimumMemAvailableBytes": 6979321856,
+    "duringMinimumMemAvailableBytes": 1073741824,
+    "phaseAggregateMemoryForecastBytes": 671088640,
+    "phaseAggregateMemoryCompositionMiB": {
+      "observedChildGroup": 512,
+      "controllerForecast": 64,
+      "tmpfsRetained": 64
+    },
+    "originalMntSourceWriteProhibitionBytes": 5368709120,
+    "containment": "Original sampled guards, not kernel aggregate RSS, filesystem quota, or exhaustive cache containment."
+  },
+  "rootArchivePhaseComplete": false,
+  "rootArchiveClosureSHA256": null,
+  "priorBaseline": null,
+  "actualRootReviewer": null
+}

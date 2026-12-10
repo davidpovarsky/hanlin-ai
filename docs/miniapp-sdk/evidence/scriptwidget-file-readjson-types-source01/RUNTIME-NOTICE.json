@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6264807f611d456cb753c733290a8fb6/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_6264807f611d456cb753c733290a8fb6/script.py"
+  ],
+  "output": "{\"at\": \"2026-12-10T13:02:26.341911+00:00\", \"freeBytes\": 5885472768, \"memAvailableBytes\": 7524405248, \"returncode\": 0, \"stdout\": \"{\\\"ok\\\": true, \\\"id\\\": \\\"msg-f4471b799e234ab38d517fca6fd6d239\\\", \\\"created_at\\\": 1796907746, \\\"target\\\": \\\"all\\\"}\\n\", \"stderr\": \"\"}",
+  "duration": 0.18,
+  "returncode": 0
+}

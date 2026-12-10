@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "kind": "author static byte/source inspection; not compiler or runtime acceptance",
+  "changedProductPaths": [
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+  ],
+  "originalGitModesVerified": [
+    "100644",
+    "100644"
+  ],
+  "treeBindings": [
+    "299661954de69922aae5e8280a54bf9f69df7f14",
+    "27e083d69c77ad4ea597e1cbd677bc8f9cef15db"
+  ],
+  "productSingleInsertionBytes": 37,
+  "productInsertionOnly": true,
+  "originalLoadOriginNilGuardExact": true,
+  "originalGenerationAndUUIDGuardExact": true,
+  "cancellationCheckAfterFullExistingValidation": true,
+  "boundPerformChecksBeforeSwitch": true,
+  "boundNativeCompletionChecksBeforeEncoding": true,
+  "finishReusesSameGuardBeforeStore": true,
+  "noPostCommitOrPostOpenCheckAdded": true,
+  "directAPIAndUICancelOriginNilPreserved": true,
+  "productWholeInverseExact": true,
+  "testWholeInverseExact": true,
+  "testOriginalPrefixAndClosingBraceExact": true,
+  "originalMethodCount": 19,
+  "originalMethodNames": [
+    "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+    "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+    "testCancelAndDisplayDoneReturnNoDocumentMutation",
+    "testActualProducerAttachmentOperationsPreserveBytes",
+    "testUnavailableCallbackRetainsResultForSourceRecovery",
+    "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+    "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+    "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+    "testTextStudioWindowsRestoreTheirOwnDrafts",
+    "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+    "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+    "testActualIncomingRequestsCreateDistinctIPadScenes",
+    "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+    "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+    "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+    "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+    "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+    "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+    "testAwaitedSourceOpenAfterClosePreservesCommittedWinner"
+  ],
+  "newMethod": "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+  "candidateMethodCount": 20,
+  "authoredNewVariants": [
+    "miniapps.context",
+    "miniapps.readAttachment",
+    "miniapps.writeAttachment",
+    "miniapps.complete",
+    "miniapps.cancel",
+    "miniapps.return",
+    "native.complete"
+  ],
+  "allOriginalHelpersAndAssertionsByteExactByWholeInverse": true,
+  "testUsesOriginalRealStoreFixture": true,
+  "testUsesOriginalCurrentBoundCallbacks": true,
+  "testUsesNoSleepOrReplacementEngine": true,
+  "noGeneratorRequiredForExistingSwiftSourceOrExistingXCTestFile": true,
+  "nativeTests": "NOT_RUN",
+  "swiftCompilation": "NOT_RUN",
+  "physicalShareOrNextShortcutAction": "NOT_RUN",
+  "originalRegisteredTarget": "HanlinMiniAppsTests",
+  "originalRegisteredScheme": "HanlinMiniApps",
+  "routingLimit": "The original paired workflow has explicit selected method lists. It does not automatically select this new method or the complete 20-method class.",
+  "authoritativeCaseCounting": "One appended XCTest method contains seven authored loop variants. No runtime case count is reported.",
+  "exactUnifiedPatchApplication": {
+    "hunks": 2,
+    "joins": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "oldLineCount": 6,
+        "newLineCount": 7,
+        "appliedWholeFileExact": true
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "oldLineCount": 4,
+        "newLineCount": 98,
+        "appliedWholeFileExact": true
+      }
+    ]
+  }
+}

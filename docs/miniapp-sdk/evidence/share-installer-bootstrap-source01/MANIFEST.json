@@ -1,0 +1,529 @@
+{
+  "schema": "INSTALLER_ROOT_PUBLICATION_PACKET_1",
+  "sourceHead": "fc3abfe2e70295a753463c5841559af0c791c2e6",
+  "payloadCount": 86,
+  "payloadBytes": 310555,
+  "files": [
+    {
+      "path": "Integration/PROVIDER-TERMINAL.json",
+      "bytes": 1347,
+      "sha256": "d6e37369a7786154aa66e395a3e58e0a26415b5e352a222edf1c5cfbb5eed192",
+      "mode": 420
+    },
+    {
+      "path": "Integration/ROOT-READBACK-CLOSURE.json",
+      "bytes": 877,
+      "sha256": "bdd6efa580a5952e018638afb6498af5003766b1f7eef86a40482bbaf40a434b",
+      "mode": 420
+    },
+    {
+      "path": "Integration/ROOT-SOURCE-REVIEW.json",
+      "bytes": 3239,
+      "sha256": "1618f962584fcf62b64c2b7945a52fa36b2a5f0a006f1d8cfd6e14a2f21cc9f1",
+      "mode": 420
+    },
+    {
+      "path": "Integration/SOURCE-INTEGRATION.json",
+      "bytes": 5910,
+      "sha256": "fbe84142547fb674c58a268717614981f8fbf4c96792c355b457c7f5aacaee11",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 3488,
+      "sha256": "815857be08fac016d66b41074d29b3f2f454c33f3b0b08a092182577836b9f2f",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/COPY-MAP.json",
+      "bytes": 10872,
+      "sha256": "ed0d9e3ff0402f3743c5b3691dae7ba7154d9edd87cafaab2260ed8010f58503",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/MANIFEST.json",
+      "bytes": 5502,
+      "sha256": "da7af8b4789df1d0240a178c0186be808a31badc822394ad3188a2b08de889a1",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/PRODUCT.patch",
+      "bytes": 1177,
+      "sha256": "3d70cac9f57f1d2d636fb33f136fcf70df42a49e3059a23f61edac7eb73d3fb9",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/README.md",
+      "bytes": 3924,
+      "sha256": "db6dd0d248e45d3c2194f969c847ea56fe405082d9f6b542ec2fcf7cf86cae15",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/SOURCE-INPUT-JOIN.json",
+      "bytes": 8317,
+      "sha256": "609d81f2419e2621ec9df125819c09e4f93abf93724e9b305b399fef44a943dd",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/CASE-LEDGER.json",
+      "bytes": 1970,
+      "sha256": "257186e62d07c3d372c0340e5c9ff8ea2dd2eb8d29e92c0260e8e9a9be426373",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/POSTRUN-CUSTODY.json",
+      "bytes": 1832,
+      "sha256": "80c304c8cde1a312f4e5c61c8baab43844258d5edaa7f865876282e8824e4a71",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/PROVIDER-TERMINAL.json",
+      "bytes": 840,
+      "sha256": "6967beac7a3b63a24363fd21b1cca7ee2a27b45a99752a59ecb53cbe7bfe6284",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/SUMMARY.json",
+      "bytes": 1129,
+      "sha256": "c6e96960fa19f7ed9d976f542a2c8a6de2b4c42169d3cb52ebc2d09c32134b9d",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/workflow-permissions.json",
+      "bytes": 1056,
+      "sha256": "95b8ab52eb406981e85f3b72ebe523ff4aab1620432b1e56120bffd30724608e",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/workflow-permissions.stderr",
+      "bytes": 252,
+      "sha256": "7dc28fc773df95ec000bebe9e93ad1fb83e5c45df60acbf4606e26113a40d35b",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/workflow-permissions.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/workflow-syntax.json",
+      "bytes": 1186,
+      "sha256": "cc4f6238c4da1b3fa5079ff825f2fbae7cadc11f3c1c9cb879dcb907c3eb0df6",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/workflow-syntax.stderr",
+      "bytes": 371,
+      "sha256": "6dd82a0ceaf1ae7f5eb5731199336a1831b74ee3eafbcb4c2175d0f978cfd2ee",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/actual/workflow-syntax.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/diagnostics/COMMIT02-DELTA.json",
+      "bytes": 900,
+      "sha256": "e8dbbef4f3a93c9b5f9334ecffc9c37d8dd51903eb42f9aa917d9f6770aa25b1",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/diagnostics/POSTRUN-PARSER-DIAGNOSTIC01.json",
+      "bytes": 910,
+      "sha256": "be447f3b2cce1ed358cceee2952e5accd49d7a50b47d7c03b22eac7c41905a20",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/diagnostics/PREWRITE-DIAGNOSTIC.json",
+      "bytes": 2414,
+      "sha256": "cd13aa42e60f620fe13ce6b322d0a45ef2f2aedab0714084bd18935692401e01",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/DIFF-CHECK.json",
+      "bytes": 1139,
+      "sha256": "8fa6c9b058760c584e4a4f454483fca9ba923c3a5565a70f808c2563f71dbea6",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/DIFF-CHECK.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/KNOWN-COMMIT-CLOSURE.json",
+      "bytes": 874,
+      "sha256": "3a8935d1c49b6465c7b8275601fcf4f0db59ad851f9a2eb0ba1eedd7ffe2359b",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/LOCAL-COMMIT.json",
+      "bytes": 28634,
+      "sha256": "74e01a384c255136741f94910e699eb4fcd8881cae71a956bc1d9c594154d0d6",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/PROVIDER-TERMINAL.json",
+      "bytes": 1103,
+      "sha256": "0d44aa040d4306cf6d8561c1eb2de65ea0cdfdb62426a2264190b3a0b524acb8",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/publication/READBACK.json",
+      "bytes": 4201,
+      "sha256": "0b79424e443de570016bb19491938d9beae2f81cb3e8396a7b48d1dc024c19df",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/run/INPUTS.json",
+      "bytes": 17067,
+      "sha256": "f979179d8892a30ee9224df184a2006cfe503000b7f60770e84cc85e345f3bd4",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/run/PLAN.json",
+      "bytes": 3137,
+      "sha256": "50906a5827e50f5aa265697baa6ef1e6b35587310517e707da667bc3c9711a18",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/run/PYYAML-QUALIFICATION.json",
+      "bytes": 4563,
+      "sha256": "7790c544887db8903c6df826760a6d772ed49978d6951355a5a93cc5a846b467",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/run/REVERSE-OPERATIONS.json",
+      "bytes": 4226,
+      "sha256": "8bc6083530d49157e53a0f1cf8a7ee1ec428ed09f20b3426231e7d47be644940",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/run/RUN.py",
+      "bytes": 8679,
+      "sha256": "9ca6bdca173d48b428e832668578030dce1178c5a085d5778279adf9ddfb5286",
+      "mode": 420
+    },
+    {
+      "path": "ci-registration01/run/SELECTION.json",
+      "bytes": 1590,
+      "sha256": "0d9ceb1bf759fd8fb144c7f71b6052e0b37656361fd2272986fefa11adace1f4",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/LAUNCH.json",
+      "bytes": 322,
+      "sha256": "d96b42d7d7234a4615847b62ec609f8e75df0acede4a99ba9c1b721d7fe4bbbd",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/POSTRUN.json",
+      "bytes": 746,
+      "sha256": "53fc254c63769f68b6a194bbec1ab87a5171ea5bfabbb93c34c5bd51c07e4d9c",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/PREFLIGHT.json",
+      "bytes": 10596,
+      "sha256": "34d30f692d7c4aa71e1558dcb7f36a3e48acba434d6d673e749b2207e20cd5d5",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/PROVIDER-TERMINAL.json",
+      "bytes": 7068,
+      "sha256": "f497c72b884bd545ff2c6570e5a595ba672db010aef24ab3c9047345d3202de2",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/RELEASE.json",
+      "bytes": 112,
+      "sha256": "38f74ee41ba26a4191dd24a5616b457fc571836bf19523380c176cc4d8e9fff7",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/RESULT.json",
+      "bytes": 5424,
+      "sha256": "68c7b4d38e06ed6b5475dbe05fba664522ee5248154c856a215e2aab4b01259a",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/stderr.log",
+      "bytes": 2448,
+      "sha256": "7fce92be09473de83e3da620e7da080c366eaaad4009aa5650a56e7ec90906e4",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Actual/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/CASE-LEDGER.json",
+      "bytes": 3668,
+      "sha256": "eca0449aa45b2527ced3ab4b8a7723602931ddf1422203f7e312a1e78cdbc1b7",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/COPY-MAP.json",
+      "bytes": 5825,
+      "sha256": "4f9a09b0af7ca222de418b17a2bcba10ac8743247590ac8743916ebd8419dd09",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Control/RUN.py",
+      "bytes": 8647,
+      "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Control/STAGED-INPUTS.json",
+      "bytes": 4312,
+      "sha256": "23c3f222c7a119268ad9b34381463b56abb3726ce8f3f3bb838172631a9a0df9",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/MANIFEST.json",
+      "bytes": 4125,
+      "sha256": "9cd1b9efa37865502f86b486169b4a657ed92700357298892760371459199450",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/PROVENANCE.json",
+      "bytes": 5792,
+      "sha256": "25bbe71b52233b050d70dcd32288c790cfadbe1bcd2f27502c8743b5f0f85421",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/README.md",
+      "bytes": 5095,
+      "sha256": "fdbfcbc61118a0444403fb86c84812768db1b9ff30ff3e20e1c0942f8ba912a8",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Root/ROOT-ACCEPTANCE.json",
+      "bytes": 5435,
+      "sha256": "4c5e34fe18c074f3ab24435fbd27b0049a9fd4465491428062aa2011cd088014",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Root/ROOT-AUTHORIZATION.json",
+      "bytes": 388,
+      "sha256": "c90551d40ea2339dd370c8fd6087756c263e394db7563ecaadd6ac8a66e05057",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Root/ROOT-CLOSURE.json",
+      "bytes": 6455,
+      "sha256": "82bc5ea82232a1e2fae0d38d6d7b11525cbab08054d49ef832d7682ee83e52d2",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Root/SOURCE-INTEGRATION.json",
+      "bytes": 2196,
+      "sha256": "1cfeb806c7adbb200955035ef519dddf97c84f4abdcea2c7c12525e43c7e0703",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Source/DONOR-AND-MERGE-JOIN.json",
+      "bytes": 26147,
+      "sha256": "3fe6756d7f0bc2fc61d2680b1f79aebca9ce9cf7230f99e12b878d6a92180e55",
+      "mode": 420
+    },
+    {
+      "path": "full14-merged-e959-01/Source/ENTRYPOINT-REPORT.json",
+      "bytes": 13488,
+      "sha256": "fa409aeb413392d1764439f45ca63b8232202154c322a2adaa3729a1a72854a7",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/CLOSURE-PROVIDER-RAW.json",
+      "bytes": 2487,
+      "sha256": "701ccf3480560423184bb538677f18ab970548025a368c0a96f631bca8fb0807",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/FAILED.json",
+      "bytes": 341,
+      "sha256": "c89db983a34f9f1761843f5eeb0f930565d93944165f991ea9ed51e277e68a90",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/PROVIDER-RAW.json",
+      "bytes": 1808,
+      "sha256": "748bb9456d6b2d13b6504e9f92e66a3beb074fca304e3de18198fe4d9c1b3b8f",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/PROVIDER-TERMINAL.json",
+      "bytes": 822,
+      "sha256": "201142844cb747702eb552e8199c5c04894e98023d4782c9c822559e025a7efa",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/RESULT.json",
+      "bytes": 1869,
+      "sha256": "696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/stderr.original",
+      "bytes": 1064,
+      "sha256": "d4e8ae80e3f48ac0a7e4939ccda78c517008849a64ac0ab7eb006ea5aefc19a8",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Baseline/stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/CLOSURE-PROVIDER-RAW.json",
+      "bytes": 2557,
+      "sha256": "423fb55757888fbef72d9009c983506539bbdc5d626f959131fafc73a6e3c07b",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/PROVIDER-RAW.json",
+      "bytes": 2105,
+      "sha256": "03672349dcbc2bf679a1bf3c70848112265e609809a00fc17e093c4725faa345",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/PROVIDER-TERMINAL.json",
+      "bytes": 825,
+      "sha256": "2256d17d1e7f5a8206a8c4184e717048ec69b1062de1ba580317f1d609e0093b",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/RESULT.json",
+      "bytes": 1062,
+      "sha256": "9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/SUMMARY.json",
+      "bytes": 751,
+      "sha256": "cb0943dd3cd0d30437318f99afcae1d8396ec12bc9f126b4125837e6f7851c05",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/stderr.original",
+      "bytes": 267,
+      "sha256": "d8d235a486e4bfa99b8c7ab1a161a14fe093c8bdde2cd801144b91c339bb055a",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Actual/Candidate/stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/COPY-MAP.json",
+      "bytes": 8872,
+      "sha256": "767abf9282b4b4257128d7db41352a98439064f830c6503b5f2049dcb42610c6",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/FULL-CUSTODY-REFERENCES.json",
+      "bytes": 2651,
+      "sha256": "754036ba61d7d4d0f23d9c2416beb977f51b5a3094cff5ae4411941f9996db2f",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/History/DIFF-CHECK-ORIGINAL-HELPER.json",
+      "bytes": 682,
+      "sha256": "75a2fcffaef3f3c6b30f42494cf9000de8bccffede95bf82df054a89c3a1dc2a",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/History/DIFF-CHECK.json",
+      "bytes": 130,
+      "sha256": "af4689a6a76cecc52006c12169dc7131e7603b50cfd68c548b7c27be6b413415",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/History/OBSERVER-ROOT-FINDING.json",
+      "bytes": 1439,
+      "sha256": "ace87c989cafa007f320fa5f7c01954607cddea6dcb3506fbf4fa1e3a8557276",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/MANIFEST.json",
+      "bytes": 5542,
+      "sha256": "d5e1dd0ed057fd2f844bf8fafc111be5af60742d9997c56eb8918da60c14da53",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/MERGE-INPUT-JOIN.json",
+      "bytes": 2003,
+      "sha256": "13d426cc4d6cbfa06b5c78f99333b0a5ea0c89b1b89979f488d7ba6f510d78ed",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/README.md",
+      "bytes": 2507,
+      "sha256": "533788571b4c40a0e7f16723da2f609882c30efec0e39ff1be7e099120615206",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Root/BASELINE-ACCEPTANCE.json",
+      "bytes": 1876,
+      "sha256": "e82722ee9f8bd9fcf03a7ed8309997ae68067f6148dfa5cf39627936da616c89",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Root/REGRESSION-ACCEPTANCE.json",
+      "bytes": 3162,
+      "sha256": "2aabe66657e89b4a121a0af6762f974c8179be49dc98be2049bdeec83b74d9c9",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Root/SOURCE-INTEGRATION.json",
+      "bytes": 2196,
+      "sha256": "1cfeb806c7adbb200955035ef519dddf97c84f4abdcea2c7c12525e43c7e0703",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/SOURCE-IDENTITIES.json",
+      "bytes": 1090,
+      "sha256": "c2ab37c924cbcf74af7cfff721beb9702d63f35a03ef82d728b1a740f5837046",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Source/PRODUCT.patch",
+      "bytes": 3430,
+      "sha256": "04cc48b6a23c2ca41a0d456d932d5f525a74360898ffbf180eb9c5706edeb557",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Source/SOURCE-CHECKS.json",
+      "bytes": 2979,
+      "sha256": "99424f631e96a0a8f5cb93028ec6d5adfba0cf0d603adaaee6010c7c0d00a9d6",
+      "mode": 420
+    },
+    {
+      "path": "selected-regression01/Source/SOURCE-MANIFEST.json",
+      "bytes": 5023,
+      "sha256": "109bb65674699b088a82027477df922eba1421b1a5d1fc96ee55c7eb9e9bb4e4",
+      "mode": 420
+    }
+  ],
+  "exactOriginalCopies": 70,
+  "originalInstallerMethodCount": 14,
+  "workflowValidatorMethods": 2,
+  "selectedMethodIncludedIn14": true,
+  "testReplays": 0
+}

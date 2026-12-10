@@ -1,0 +1,940 @@
+{
+  "atUTC": "2026-12-10T00:55:04.327881+00:00",
+  "commit": "47406eef24ddd939c6b2c276c5ab125080c6ca55",
+  "tree": "65bf230882337d0fa28d529806af4dfbb5410ba1",
+  "parents": [
+    "e959c3d227f2e078b1d9618e76f80221d9eac81f"
+  ],
+  "branch": "hanlin/installer-ci-registration-20261210-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+  "paths": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "mode": "100644",
+      "blob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "physicalMode": 436
+    }
+  ],
+  "onlyOneProductPath": true,
+  "cleanStatus": true,
+  "statusSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rawStagedDiffSHA256": "3d70cac9f57f1d2d636fb33f136fcf70df42a49e3059a23f61edac7eb73d3fb9",
+  "diffCheckStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "precommit": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/PRECOMMIT.json",
+    "bytes": 3547,
+    "sha256": "f5b0ac1e61f58b2ceba7548ec87696b53bbc02fc04a428135de241abb662008d"
+  },
+  "ownMetadataChanges": [
+    {
+      "before": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/index",
+        "bytes": 5054559,
+        "sha256": "d039c1375dac1f0fd72a389e8696f14fdfd742ec7644c706d27f2d808530b205",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4722562,
+        "mtimeNs": 1796863600628186180
+      },
+      "after": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/index",
+        "bytes": 5054559,
+        "sha256": "dfce54b16f116f836e59837a4385f72269ac526a986e2b64cf2ad967f64e8a91",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4722562,
+        "mtimeNs": 1796864101777136520
+      }
+    },
+    {
+      "before": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/logs/HEAD",
+        "bytes": 181,
+        "sha256": "b3b829d3aeb956df4ed486c365ecc76fe1742bc58cdd5ab155e7c2344a9e7885",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4722564,
+        "mtimeNs": 1796863598113925546
+      },
+      "after": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/logs/HEAD",
+        "bytes": 420,
+        "sha256": "719a7ef87a4fb7a05f6b7ec8f4eac3e65f747cc3b5163eb2d2c6ff4024313b33",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4722564,
+        "mtimeNs": 1796864101805139423
+      }
+    },
+    {
+      "before": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+        "bytes": 41,
+        "sha256": "dc74e06cdbcdb5ff134a8bd14d82395285fd6daf4e68b284cccb1601bf2e9d5e",
+        "mode": 432,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4543331,
+        "mtimeNs": 1796863597416009485
+      },
+      "after": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+        "bytes": 41,
+        "sha256": "2c862c86ab4f470d58b8ef545a565fdb63d8fcf2cbbdc96eae4951416e822372",
+        "mode": 432,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4545601,
+        "mtimeNs": 1796864101805139423
+      }
+    },
+    {
+      "before": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/logs/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+        "exists": false
+      },
+      "after": {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/logs/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+        "bytes": 239,
+        "sha256": "1c6fce854e2054d8198efcfc4822a96df0b8072dd07acdd000d00a87537bd5b2",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4234060,
+        "mtimeNs": 1796864101808181619
+      }
+    }
+  ],
+  "ownMetadataAfter": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3/.git",
+      "bytes": 112,
+      "sha256": "eebcb7e0bc971ff476b64bff4f703f941e6ef0f5313558e31f87b5155bf65bf5",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 2216727,
+      "mtimeNs": 1796863598100924198
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/HEAD",
+      "bytes": 67,
+      "sha256": "7d55d492d46f5e183f5badfe55ca623e325662273cc56e3cdc493eb38c802d5c",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722561,
+      "mtimeNs": 1796863598113925546
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/index",
+      "bytes": 5054559,
+      "sha256": "dfce54b16f116f836e59837a4385f72269ac526a986e2b64cf2ad967f64e8a91",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722562,
+      "mtimeNs": 1796864101777136520
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722559,
+      "mtimeNs": 1796863598543265457
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/info/sparse-checkout",
+      "bytes": 419,
+      "sha256": "bf44bde4f83c82fe2da30bed08d6a4dbb87b081ce388435a00d59837aef6db31",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722565,
+      "mtimeNs": 1796863598544094323
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/logs/HEAD",
+      "bytes": 420,
+      "sha256": "719a7ef87a4fb7a05f6b7ec8f4eac3e65f747cc3b5163eb2d2c6ff4024313b33",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722564,
+      "mtimeNs": 1796864101805139423
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+      "bytes": 41,
+      "sha256": "2c862c86ab4f470d58b8ef545a565fdb63d8fcf2cbbdc96eae4951416e822372",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4545601,
+      "mtimeNs": 1796864101805139423
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/logs/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+      "bytes": 239,
+      "sha256": "1c6fce854e2054d8198efcfc4822a96df0b8072dd07acdd000d00a87537bd5b2",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4234060,
+      "mtimeNs": 1796864101808181619
+    }
+  ],
+  "wciStatusSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+  "wciEntries": 44,
+  "donorAndCommonConfigurationPreserved": true,
+  "all11InputsSameAsValidated": true,
+  "allNonOwnedProtectedRowsExact": true,
+  "RootWNotFrozen": true,
+  "tests": {
+    "pass": 2,
+    "ledgerSHA256": "257186e62d07c3d372c0340e5c9ff8ea2dd2eb8d29e92c0260e8e9a9be426373",
+    "custodySHA256": "80c304c8cde1a312f4e5c61c8baab43844258d5edaa7f865876282e8824e4a71",
+    "pyyaml": "6.0.1 real safe_load",
+    "replayed": false
+  },
+  "commitProcess": {
+    "name": "COMMIT",
+    "argv": [
+      "/usr/bin/git",
+      "--no-optional-locks",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "index.threads=1",
+      "-c",
+      "core.packedGitWindowSize=8m",
+      "-c",
+      "core.packedGitLimit=16m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+      "commit",
+      "-m",
+      "ci: run original SDK installer tests in phase one"
+    ],
+    "startedUTC": "2026-12-10T00:55:01.663622+00:00",
+    "endedUTC": "2026-12-10T00:55:02.079787+00:00",
+    "elapsedSeconds": 0.41617563797626644,
+    "returncode": 0,
+    "pid": 4069797,
+    "pgid": 4069797,
+    "timedOut": false,
+    "signals": [],
+    "knownClosure": [
+      {
+        "atUTC": "2026-12-10T00:55:01.879199+00:00",
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      {
+        "atUTC": "2026-12-10T00:55:02.079518+00:00",
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    ],
+    "stdoutBytes": 642,
+    "stdoutSHA256": "889fcd38b7a88d40009117d605a6f53ffe459c3f839311f5da075c53b25bba67",
+    "stderrBytes": 0,
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "commands": [
+    {
+      "name": "HEAD-before",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "startedUTC": "2026-12-10T00:54:59.380768+00:00",
+      "endedUTC": "2026-12-10T00:54:59.586693+00:00",
+      "elapsedSeconds": 0.2060632189968601,
+      "returncode": 0,
+      "pid": 4069772,
+      "pgid": 4069772,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:54:59.386132+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:54:59.586400+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 41,
+      "stdoutSHA256": "dc74e06cdbcdb5ff134a8bd14d82395285fd6daf4e68b284cccb1601bf2e9d5e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "STATUS-before",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "startedUTC": "2026-12-10T00:54:59.587034+00:00",
+      "endedUTC": "2026-12-10T00:54:59.903028+00:00",
+      "elapsedSeconds": 0.31600673601496965,
+      "returncode": 0,
+      "pid": 4069773,
+      "pgid": 4069773,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:54:59.702499+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:54:59.902734+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 50,
+      "stdoutSHA256": "013fc95e03cc42caf0a799535eded6f0b8f532b6abe2808215ccdb362fa08286",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "BRANCH",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "symbolic-ref",
+        "--short",
+        "HEAD"
+      ],
+      "startedUTC": "2026-12-10T00:54:59.903429+00:00",
+      "endedUTC": "2026-12-10T00:55:00.108113+00:00",
+      "elapsedSeconds": 0.2046932749217376,
+      "returncode": 0,
+      "pid": 4069777,
+      "pgid": 4069777,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:54:59.907665+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:00.107872+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 51,
+      "stdoutSHA256": "d7c5680df85866e0a57dc6bc92244fc2331672c25e0c848c7dfe7aa9d3075a9b",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "AUTHOR-IDENT",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "var",
+        "GIT_AUTHOR_IDENT"
+      ],
+      "startedUTC": "2026-12-10T00:55:00.108514+00:00",
+      "endedUTC": "2026-12-10T00:55:00.325573+00:00",
+      "elapsedSeconds": 0.21707193704787642,
+      "returncode": 0,
+      "pid": 4069791,
+      "pgid": 4069791,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:00.125002+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:00.325283+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 99,
+      "stdoutSHA256": "1737cabd3ec343f13f533b1bb04f371ef08db5f602ec1a23d7a9a6ac46969d1b",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "ADD",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "add",
+        "--sparse",
+        "--",
+        ".github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "startedUTC": "2026-12-10T00:55:00.348835+00:00",
+      "endedUTC": "2026-12-10T00:55:00.714638+00:00",
+      "elapsedSeconds": 0.36581340397242457,
+      "returncode": 0,
+      "pid": 4069793,
+      "pgid": 4069793,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:00.514121+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:00.714361+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "STAGED-PATHS",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "startedUTC": "2026-12-10T00:55:00.714958+00:00",
+      "endedUTC": "2026-12-10T00:55:01.030794+00:00",
+      "elapsedSeconds": 0.31584715901408345,
+      "returncode": 0,
+      "pid": 4069794,
+      "pgid": 4069794,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:00.830267+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:01.030518+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 47,
+      "stdoutSHA256": "0b453883a27414436c7acc361da55e4782e655ab4ba05b5dd9b1a957f06f53e1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "STAGED-DIFF",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "diff",
+        "--cached",
+        "--no-ext-diff",
+        "--",
+        ".github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "startedUTC": "2026-12-10T00:55:01.031135+00:00",
+      "endedUTC": "2026-12-10T00:55:01.346946+00:00",
+      "elapsedSeconds": 0.31582144799176604,
+      "returncode": 0,
+      "pid": 4069795,
+      "pgid": 4069795,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:01.146410+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:01.346673+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 1177,
+      "stdoutSHA256": "3d70cac9f57f1d2d636fb33f136fcf70df42a49e3059a23f61edac7eb73d3fb9",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "DIFF-CHECK",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        ".github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "startedUTC": "2026-12-10T00:55:01.347494+00:00",
+      "endedUTC": "2026-12-10T00:55:01.663216+00:00",
+      "elapsedSeconds": 0.315780836972408,
+      "returncode": 0,
+      "pid": 4069796,
+      "pgid": 4069796,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:01.462719+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:01.662961+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "COMMIT",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "commit",
+        "-m",
+        "ci: run original SDK installer tests in phase one"
+      ],
+      "startedUTC": "2026-12-10T00:55:01.663622+00:00",
+      "endedUTC": "2026-12-10T00:55:02.079787+00:00",
+      "elapsedSeconds": 0.41617563797626644,
+      "returncode": 0,
+      "pid": 4069797,
+      "pgid": 4069797,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:01.879199+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:02.079518+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 642,
+      "stdoutSHA256": "889fcd38b7a88d40009117d605a6f53ffe459c3f839311f5da075c53b25bba67",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "COMMIT-IDENTITY",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "show",
+        "-s",
+        "--format=%H%n%T%n%P",
+        "HEAD"
+      ],
+      "startedUTC": "2026-12-10T00:55:02.080470+00:00",
+      "endedUTC": "2026-12-10T00:55:02.314070+00:00",
+      "elapsedSeconds": 0.23361360898707062,
+      "returncode": 0,
+      "pid": 4069799,
+      "pgid": 4069799,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:02.113513+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:02.313742+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 123,
+      "stdoutSHA256": "024e8026c5ad9d5e53e7ca45a1722f652c916276c1d27706a58c2fcae7b409c2",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "EXACT-PATHS",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "HEAD"
+      ],
+      "startedUTC": "2026-12-10T00:55:02.314459+00:00",
+      "endedUTC": "2026-12-10T00:55:02.630146+00:00",
+      "elapsedSeconds": 0.3156960920896381,
+      "returncode": 0,
+      "pid": 4069803,
+      "pgid": 4069803,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:02.429623+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:02.629865+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 47,
+      "stdoutSHA256": "0b453883a27414436c7acc361da55e4782e655ab4ba05b5dd9b1a957f06f53e1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "BLOB-JOIN",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "ls-tree",
+        "HEAD",
+        "--",
+        ".github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "startedUTC": "2026-12-10T00:55:02.630519+00:00",
+      "endedUTC": "2026-12-10T00:55:02.863644+00:00",
+      "elapsedSeconds": 0.23313531302846968,
+      "returncode": 0,
+      "pid": 4069804,
+      "pgid": 4069804,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:02.663141+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:02.863381+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 100,
+      "stdoutSHA256": "99ed662477dd3bcd2dbe98e56abaf7d90f89931b52e927c2cbb821d95e072852",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "BLOB-BYTES",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "show",
+        "HEAD:.github/workflows/build-ios26-unsigned-ipa.yml"
+      ],
+      "startedUTC": "2026-12-10T00:55:02.864030+00:00",
+      "endedUTC": "2026-12-10T00:55:03.129674+00:00",
+      "elapsedSeconds": 0.26565538393333554,
+      "returncode": 0,
+      "pid": 4069805,
+      "pgid": 4069805,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:02.929004+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:03.129328+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 229248,
+      "stdoutSHA256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "STATUS-after",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "startedUTC": "2026-12-10T00:55:03.131530+00:00",
+      "endedUTC": "2026-12-10T00:55:03.447215+00:00",
+      "elapsedSeconds": 0.31572395004332066,
+      "returncode": 0,
+      "pid": 4069806,
+      "pgid": 4069806,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:03.246756+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:03.446970+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "WCI-after",
+      "argv": [
+        "/usr/bin/git",
+        "--no-optional-locks",
+        "-c",
+        "core.preloadIndex=false",
+        "-c",
+        "index.threads=1",
+        "-c",
+        "core.packedGitWindowSize=8m",
+        "-c",
+        "core.packedGitLimit=16m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "startedUTC": "2026-12-10T00:55:03.488148+00:00",
+      "endedUTC": "2026-12-10T00:55:04.305749+00:00",
+      "elapsedSeconds": 0.817626285017468,
+      "returncode": 0,
+      "pid": 4069807,
+      "pgid": 4069807,
+      "timedOut": false,
+      "signals": [],
+      "knownClosure": [
+        {
+          "atUTC": "2026-12-10T00:55:04.105114+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        },
+        {
+          "atUTC": "2026-12-10T00:55:04.305360+00:00",
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      ],
+      "stdoutBytes": 6639,
+      "stdoutSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "allocatedBytes": 7086080,
+  "push": false,
+  "workflowDispatch": false,
+  "nativeExecution": false
+}

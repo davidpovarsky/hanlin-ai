@@ -1,0 +1,122 @@
+diff --git a/Scripts/ProductSplit/run_paired_acceptance.py b/Scripts/ProductSplit/run_paired_acceptance.py
+index cc704a7cee2302a15ef3b0b00824dddceec9fdf2..8b9164ecf344d817ec1745d92be766ce9754e460 100644
+--- a/Scripts/ProductSplit/run_paired_acceptance.py
++++ b/Scripts/ProductSplit/run_paired_acceptance.py
+@@ -181,6 +181,36 @@
+ )
+ 
+ 
++def select_original_runtime_tests(test_scope, run_extra26=False):
++    """Keep the original ordered scope; extend only the current non-extra26 routes."""
++    runtime_selectors = [
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents",
++        "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents",
++        "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation",
++        "HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent",
++        "HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
++        "HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes",
++        "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner",
++        "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions",
++        "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation",
++        "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal"]
++    if test_scope == "miniapp_complete":
++        runtime_selectors += [selector for selector in SDK04_MINIAPPS_SELECTORS if selector not in runtime_selectors]
++    runtime_expected = 17 if test_scope == "miniapp_authoring" else 25
++    if not run_extra26:
++        runtime_selectors.append(
++            "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry")
++        runtime_expected += 1
++    return runtime_selectors, runtime_expected
++
++
+ COMMAND_HEARTBEAT_SECONDS = 30
+ 
+ 
+@@ -1598,26 +1628,8 @@
+                 "external-modal-fixture-stage.log", timeout=180)
+             modal_fixture = json.loads(raw)
+             state["external_modal_fixture"] = modal_fixture
+-            runtime_selectors = [
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents",
+-                "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents",
+-                "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation",
+-                "HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent",
+-                "HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+-                "HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes",
+-                "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner",
+-                "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions",
+-                "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation",
+-                "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal"]
+-            if TEST_SCOPE == "miniapp_complete":
+-                runtime_selectors += [selector for selector in SDK04_MINIAPPS_SELECTORS if selector not in runtime_selectors]
++            runtime_selectors, runtime_expected = select_original_runtime_tests(
++                TEST_SCOPE, run_extra26=RUN_EXTRA26)
+             adapter_assets = start_native_adapter_assets(state)
+             state["original_runtime_selectors"] = runtime_selectors
+             runtime_result = EVIDENCE / "OriginalRuntimes.xcresult"
+@@ -1626,7 +1638,7 @@
+             argv += ["-only-testing:" + selector for selector in runtime_selectors]
+             code, _ = command(argv, "original-runtimes.log", timeout=2400 if TEST_SCOPE == "miniapp_complete" else 1200, allow_failure=True)
+             state["original_runtime_summary"] = verify_native_result(runtime_result, "original-runtimes",
+-                runtime_selectors, 17 if TEST_SCOPE == "miniapp_authoring" else 25, code)
++                runtime_selectors, runtime_expected, code)
+             observed_images = {(request["path"], request["status"])
+                 for request in state["native_adapter_assets"]["requests"]}
+             if not {("/pixel.png", 200), ("/missing.png", 404)}.issubset(observed_images):
+diff --git a/Scripts/ProductSplit/test_run_paired_acceptance.py b/Scripts/ProductSplit/test_run_paired_acceptance.py
+index 3e6992871041aea70874711e8c0a4c7eb076aa3d..834ef26a45f9de18c9a275c6114f9769937b0bae 100644
+--- a/Scripts/ProductSplit/test_run_paired_acceptance.py
++++ b/Scripts/ProductSplit/test_run_paired_acceptance.py
+@@ -334,6 +334,38 @@
+                 self.assertEqual(method, name + "()",
+                                  "Use the declared Swift Testing identity, not a bare name.")
+ 
++
++    def test_current_runtime_selection_preserves_order_and_frozen_extra26(self):
++        inventory_path = runner.ROOT / "docs/two-wave-integration/20261127/native-union-16b4af44.json"
++        raw = inventory_path.read_bytes()
++        self.assertEqual(hashlib.sha256(raw).hexdigest(),
++                         "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e")
++        original = json.loads(raw)["paired"]
++        old_runtime = original["miniapps"]["selectors"]
++        self.assertEqual(len(old_runtime), 25)
++        self.assertEqual(original["miniapps"]["expectedInvocations"], 25)
++        self.assertEqual(runner.TEST_PLANS["miniapp_complete"],
++                         (original["hanlin"]["selectors"], 29))
++        added = ("HanlinMiniAppsTests/CrossAppInvocationTests/"
++                 "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry")
++        self.assertNotIn(added, old_runtime)
++        test_source = (runner.ROOT / "HanlinMiniAppsTests/CrossAppInvocationTests.swift").read_text()
++        method = added.rsplit("/", 1)[1]
++        self.assertRegex(test_source, r"func\s+" + re.escape(method) + r"\(\)\s+async\s+throws")
++        for scope, extra26, previous_count, expected_count in (
++            ("miniapp_authoring", False, 17, 18),
++            ("miniapp_complete", False, 25, 26),
++            ("miniapp_complete", True, 25, 25),
++        ):
++            with self.subTest(scope=scope, extra26=extra26):
++                selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
++                unchanged = old_runtime[:previous_count]
++                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added])
++                self.assertEqual(expected, expected_count)
++                self.assertEqual(len(selectors), expected_count)
++                self.assertEqual(selectors.count(added), 0 if extra26 else 1)
++        self.assertEqual(runner.TEST_PLANS["miniapp_authoring"][1], 27)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

@@ -1,0 +1,120 @@
+{
+  "atUTC": "2026-12-09T01:30:02.090244+00:00",
+  "owner": "/root/miniapps_share",
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "branch": "hanlin/share-inbox-input-kind-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-inbox-input-kind-3be487f3",
+  "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-inbox-nonblocking-source01",
+  "initialStatus": "",
+  "sources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "bytes": 19904,
+      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "mode": "0o664"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "bytes": 17808,
+      "sha256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12",
+      "mode": "0o664"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "send",
+        "--agent",
+        "agent-9c293c1cf55e4140a146da3aff2a16c1",
+        "--to",
+        "all",
+        "--project",
+        "iTorahShortcutsKit",
+        "--kind",
+        "update",
+        "--subject",
+        "Scoped original Share Inbox input-kind source ownership; no Mac allocation",
+        "--body",
+        "Root authorized a new isolated source correction after read-only scope fa0e/38bc. Own branch hanlin/share-inbox-input-kind-20261209-3be487f3 from published 82b6bdcf, only Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift and original Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift. Add the existing O_NONBLOCK-before-fstat pattern at exactly three read opens; retain all current type/link/hash/ownership/cancellation/output checks. Small direct input-kind tests only, no unmodified blocking path or live extension hang scenario. Swift/Darwin NOT_RUN, both Mac future0. Source reported no overlapping writer, P current PresentationProfile scope separate. Root owns integration/native decisions; frozen Expo4b59/ingress/broker/control packets unchanged.",
+        "--ref",
+        "1220374076182161"
+      ],
+      "exit": 0,
+      "stdout": "{\"ok\": true, \"id\": \"msg-4c6cbb5449224d4c99907ff758137e4a\", \"created_at\": 1796779801, \"target\": \"all\"}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--git-dir",
+        "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "hanlin/share-inbox-input-kind-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-share-inbox-input-kind-3be487f3",
+        "82b6bdcf6409d5d0fe02392e15fc3fe54c810959"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'hanlin/share-inbox-input-kind-20261209-3be487f3')\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-inbox-input-kind-3be487f3",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-inbox-input-kind-3be487f3",
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-inbox-input-kind-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-inbox-input-kind-3be487f3",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "gcpFreeBytes": 21773041664,
+  "nativeExecution": false
+}

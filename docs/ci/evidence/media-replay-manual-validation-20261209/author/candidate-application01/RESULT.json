@@ -1,0 +1,48 @@
+{
+  "atUTC": "2026-12-09T19:43:57.417381+00:00",
+  "base": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "peer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-replay-manual-validation-source01/REVIEW.json",
+    "sha256": "b69ffefbf1101d059d78beae970950e2e7992bea56a3bcee1f4a32c4e8c08841"
+  },
+  "conditionalRootAuthorization": "Parent explicitly authorized frozen map/planner application after assertion-level baseline and no-blocking independent source peer.",
+  "baselineResultSHA256": "2424a462684f7c1623da76ee8a32aa8a245a997ab3be0b84cda921957c90f6b9",
+  "baselinePostrunCustodySHA256": "a3f927745318a9d082f862cbf6ebec2c8265a703a8e2e1dbe7b96243e8fbb5bf",
+  "changed": [
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "beforeSHA256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "afterSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "bytes": 192084,
+      "mode": 436,
+      "inodePreserved": true,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "beforeSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "afterSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "bytes": 86963,
+      "mode": 436,
+      "inodePreserved": true,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "sameFrozenTestSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+  "allSixInputsEqualFrozenCandidate": true,
+  "indexHEADRefSparseCommonConfigUnchanged": true,
+  "changedPathsExactly": [
+    "Scripts/CI/Tests/test_affected_validation.py",
+    "Scripts/CI/affected-validation-map.json",
+    "Scripts/CI/plan_affected_validation.py"
+  ],
+  "gitPatch": {
+    "bytes": 16410,
+    "sha256": "3527c025ad4eaae719cc6801d2070a4d23b68cbddccd35d6212ee789439a1816"
+  },
+  "diffCheckReturncode": 0,
+  "testInvocationsDuringApplication": 0,
+  "workflowOrNativeInvocations": 0
+}

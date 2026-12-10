@@ -1,0 +1,45 @@
+{
+  "phase": "baseline",
+  "atUTC": "2026-12-10T02:53:18.425146+00:00",
+  "providerJob": "job_cadc356e792a",
+  "providerSHA256": "070a0f8de8a35ae00a66b110fe722eaf712638106f54401848e628e73a796088",
+  "resultSHA256": "872a671ba2c06f371d712cec53adae7e2de7a8c3ef0fd1cf8565fe57370a7b64",
+  "commandExit": 1,
+  "timedOut": false,
+  "signals": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T02:53:17.351106+00:00",
+      "pid": 4149978,
+      "pgid": 4149978,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "allInputIdentitiesExact": true,
+      "identityCount": 29,
+      "identitiesSHA256": "1ae5e3933fddba57c9d3948e3c6bcbac6318addc6e6b9c9b8e7aaa7ca1474fba",
+      "dependencyLinksExact": 0
+    },
+    {
+      "atUTC": "2026-12-10T02:53:18.326694+00:00",
+      "pid": 4149978,
+      "pgid": 4149978,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "allInputIdentitiesExact": true,
+      "identityCount": 29,
+      "identitiesSHA256": "1ae5e3933fddba57c9d3948e3c6bcbac6318addc6e6b9c9b8e7aaa7ca1474fba",
+      "dependencyLinksExact": 0
+    }
+  ],
+  "sourceRows": 7,
+  "dependencyRows": 3,
+  "ownedMetadataRows": 6,
+  "retainedRows": 13,
+  "knownProcessClosureOnly": true,
+  "status": "",
+  "native": "NOT_RUN"
+}

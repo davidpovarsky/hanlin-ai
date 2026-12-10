@@ -1,0 +1,86 @@
+--- original400215/RUN.py
++++ media-manual-validation/RUN.py
+@@ -1,8 +1,8 @@
+ import pathlib,json,hashlib,subprocess,os,signal,time,datetime,shutil,sys,stat,resource
+ resource.setrlimit(resource.RLIMIT_AS,(256*1024*1024,256*1024*1024))
+ resource.setrlimit(resource.RLIMIT_FSIZE,(8*1024*1024,8*1024*1024))
+-W=pathlib.Path("/mnt/development/projects/worktrees/hanlin-miniapps-provider-products-3be487f3")
+-E=pathlib.Path("/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01")
++W=pathlib.Path("/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3")
++E=pathlib.Path("/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01")
+ assert len(sys.argv)==2 and sys.argv[1] in ("baseline01","candidate01")
+ phase=sys.argv[1];D=E/phase;D.mkdir(exist_ok=False)
+ (D/"RUN.py").write_bytes(pathlib.Path(__file__).read_bytes())
+@@ -14,34 +14,46 @@
+ os.environ["GIT_CONFIG_NOSYSTEM"]="1"
+ os.environ["GIT_CONFIG_GLOBAL"]="/dev/null"
+ os.environ["GIT_NO_REPLACE_OBJECTS"]="1"
+-os.environ["PYTHONPATH"]="Scripts/CI/IntegrationValidation"
++os.environ["PYTHONPATH"]="Scripts/CI/Tests"
+ def git(*args):
+  r=subprocess.run(["git","-C",str(W),"-c","core.packedGitWindowSize=8m","-c","core.packedGitLimit=16m","-c","core.preloadIndex=false","-c","index.threads=1",*args],capture_output=True,timeout=15);assert r.returncode==0,r.stderr.decode();return r.stdout
+-head=git("rev-parse","HEAD").decode().strip();assert head=="7c2454c971953e31fa08090cbcec19e534f13123"
+-owned="Scripts/CI/IntegrationValidation/miniapps_provider_sources.json"
+-expectedManifest={"baseline01":"fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4","candidate01":"eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57"}[phase]
+-expectedStatus=b"" if phase=="baseline01" else b" M "+owned.encode()+b"\0"
++head=git("rev-parse","HEAD").decode().strip();assert head=="f43a5753216da626774ee2b2d0b0b00b4d0852c0"
++owned=["Scripts/CI/affected-validation-map.json","Scripts/CI/plan_affected_validation.py","Scripts/CI/Tests/test_affected_validation.py"]
++expectedStatus=b" M "+owned[2].encode()+b"\0" if phase=="baseline01" else b"".join(b" M "+p.encode()+b"\0" for p in sorted(owned))
+ assert git("status","--porcelain=v1","-z")==expectedStatus
+-vectorBytes=(E/"TEST-INPUT-VECTOR-ACTUAL.json").read_bytes()
+-assert sha(vectorBytes)=="24fbfd5838b8567100f07a6b9e515a390fe20971ca4f08e77a0f23b26d6616c8"
++vectorBytes=(E/"driver-source01/INPUTS.json").read_bytes()
++assert sha(vectorBytes)=='b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925'
+ vector=json.loads(vectorBytes);inputs={};physical=[]
++assert vector["base"]==head and vector["worktree"]==str(W)
+ for row in vector["files"]:
+- p=W/row["path"];b=p.read_bytes();s=p.lstat()
+- wanted=expectedManifest if row["path"]==owned else row["sha256"]
+- assert sha(b)==wanted and stat.S_ISREG(s.st_mode) and stat.S_IMODE(s.st_mode)==row["physicalMode"] and s.st_nlink==row["physicalNlink"] and s.st_uid==row["physicalUID"]
++ p=W/row["path"];b=p.read_bytes();s=p.lstat();wanted=row["phase"][phase]
++ assert len(b)==wanted["bytes"] and sha(b)==wanted["sha256"] and stat.S_ISREG(s.st_mode) and stat.S_IMODE(s.st_mode)==row["physicalMode"] and s.st_nlink==row["physicalNlink"] and s.st_uid==row["physicalUID"]
+  inputs[row["path"]]=sha(b);physical.append({"path":row["path"],"bytes":len(b),"sha256":sha(b),"mode":stat.S_IMODE(s.st_mode),"uid":s.st_uid,"nlink":s.st_nlink})
+-assert len(inputs)==15
++assert len(inputs)==6
++for row in vector["tools"]:
++ p=pathlib.Path(row["requestedPath"]);s=p.resolve().lstat();b=p.read_bytes()
++ assert str(p.resolve())==row["resolvedPath"] and len(b)==row["bytes"] and sha(b)==row["sha256"] and stat.S_ISREG(s.st_mode) and stat.S_IMODE(s.st_mode)==row["mode"] and s.st_uid==row["uid"] and s.st_nlink==row["nlink"]
++assert pathlib.Path(shutil.which("git")).resolve()==pathlib.Path("/usr/bin/git")
+ python=pathlib.Path("/usr/bin/python3")
+ assert sha(python.read_bytes())=="6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+ gd=pathlib.Path(git("rev-parse","--absolute-git-dir").decode().strip());indexBefore=sha((gd/"index").read_bytes())
++protectedBefore={}
++for row in vector["protected"]:
++ p=pathlib.Path(row["path"]);b=p.read_bytes();s=p.lstat()
++ assert len(b)==row["bytes"] and sha(b)==row["sha256"] and stat.S_IMODE(s.st_mode)==row["mode"] and s.st_uid==row["uid"] and s.st_nlink==row["nlink"]
++ protectedBefore[str(p)]=sha(b)
++temporaryRoot=D/"tmp";temporaryRoot.mkdir(exist_ok=False)
++os.environ["TMPDIR"]=str(temporaryRoot)
+ def allocation():
+  return sum(p.lstat().st_blocks*512 for base in [E,W,gd] for p in [base,*base.rglob("*")])
+-allocatedBefore=allocation();assert allocatedBefore<256*1024*1024
++allocatedBefore=allocation();assert allocatedBefore<64*1024*1024
+ mem=int(next(l.split()[1] for l in pathlib.Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemAvailable:")))*1024
+ free=shutil.disk_usage(W).free
+ assert free>=5*1024**3 and mem>=1024**3,(free,mem)
+-commands=[("project-graph-selectors",["/usr/bin/python3","-B","-m","unittest","-v","test_project_graph.ProjectGraphTests.test_registered_graph","test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"])]
+-pre={"atUTC":now(),"head":head,"phase":phase,"manifestSHA256":expectedManifest,"inputHashes":inputs,"physicalInputs":physical,"inputVectorSHA256":sha(vectorBytes),"indexSHA256":indexBefore,"freeBytes":free,"memAvailableBytes":mem,"minimumFreeBytes":5*1024**3,"minimumMemAvailableBytes":1024**3,"resourceCommit":"msg-3ea19f78ee534e66a91ccdb5c3d2e097","commands":commands,"PYTHONPATH":os.environ["PYTHONPATH"],"python":{"path":str(python),"realPath":str(python.resolve()),"sha256":sha(python.read_bytes()),"driverVersion":sys.version},"childSeconds":60,"termDrainSeconds":5,"killWaitSeconds":2,"outerSeconds":180,"incrementalDiskCapBytes":256*1024*1024,"addressSpaceCapBytes":256*1024*1024,"perFileOutputCapBytes":8*1024*1024,"allocatedBeforeBytes":allocatedBefore,"noInstall":True,"noNative":True,"originalTestSourceUnchanged":True}
++selectors=["test_affected_validation."+name for name in vector["baselineMethods"]] if phase=="baseline01" else [vector["candidateModule"]]
++selectedMethods=9 if phase=="baseline01" else 125
++commands=[("affected-validation",["/usr/bin/python3","-B","-m","unittest","-v",*selectors])]
++pre={"atUTC":now(),"head":head,"phase":phase,"productHashes":{p:inputs[p] for p in owned},"inputHashes":inputs,"physicalInputs":physical,"inputVectorSHA256":sha(vectorBytes),"indexSHA256":indexBefore,"protectedBefore":protectedBefore,"freeBytes":free,"memAvailableBytes":mem,"minimumFreeBytes":5*1024**3,"minimumMemAvailableBytes":1024**3,"resourceCommit":"msg-2276775e76f14896ae3bb705266a4593","commands":commands,"selectedMethods":selectedMethods,"PYTHONPATH":os.environ["PYTHONPATH"],"TMPDIR":str(temporaryRoot),"python":{"path":str(python),"realPath":str(python.resolve()),"sha256":sha(python.read_bytes()),"driverVersion":sys.version},"childSeconds":60,"termDrainSeconds":5,"killWaitSeconds":2,"outerSeconds":180,"incrementalDiskCapBytes":64*1024*1024,"addressSpaceCapBytes":256*1024*1024,"perFileOutputCapBytes":8*1024*1024,"allocatedBeforeBytes":allocatedBefore,"noInstall":True,"noNative":True,"original116TestMethodBodiesPreserved":True,"frozenTestSHA256":vector["testSHA256"],"originalProcessControlSHA256":"e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"}
+ write("PRE.json",pre)
+ records=[]
+ for name,argv in commands:
+@@ -72,7 +84,9 @@
+ assert {p:sha((W/p).read_bytes()) for p in inputs}==inputs
+ assert git("status","--porcelain=v1","-z")==expectedStatus
+ assert sha((gd/"index").read_bytes())==indexBefore
+-afterAllocated=allocation();assert afterAllocated<256*1024*1024
+-summary={"atUTC":now(),"head":head,"phase":phase,"originalCommands":1,"selectedMethods":2,"records":records,"success":True,"all15InputsUnchangedDuringCommand":True,"indexUnchanged":True,"allocatedAfterBytes":afterAllocated,"maxChildRSSKiB":resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,"driverPeakRSSKiB":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"nativeAcceptance":"NOT_INFERRED"}
++assert {p:sha(pathlib.Path(p).read_bytes()) for p in protectedBefore}==protectedBefore
++assert not list(temporaryRoot.iterdir())
++afterAllocated=allocation();assert afterAllocated<64*1024*1024
++summary={"atUTC":now(),"head":head,"phase":phase,"originalCommands":1,"selectedMethods":selectedMethods,"records":records,"success":True,"all6InputsUnchangedDuringCommand":True,"indexAndProtectedMetadataUnchanged":True,"original116MethodBodiesPreserved":True,"temporaryRootEmpty":True,"allocatedAfterBytes":afterAllocated,"maxChildRSSKiB":resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,"driverPeakRSSKiB":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"nativeAcceptance":"NOT_INFERRED"}
+ h=write("SUMMARY.json",summary)
+ print(json.dumps({"summarySHA256":h,"phase":phase,"success":True}),flush=True)

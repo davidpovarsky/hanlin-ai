@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_770a7cc282184983a797424a86d3801e/script.py\"],\"output\":\"{\\\"command\\\": \\\"/opt/project-heartbeat/heartbeat.py\\\", \\\"exit\\\": 0, \\\"stdout\\\": \\\"{\\\\\\\"project\\\\\\\": \\\\\\\"iTorahShortcutsKit\\\\\\\", \\\\\\\"project_id\\\\\\\": \\\\\\\"ddde5fbae7154053fb3fc881ae8bbb6e\\\\\\\", \\\\\\\"run\\\\\\\": \\\\\\\"chat-c93670e47e7c45239f4e302f4c335d38\\\\\\\", \\\\\\\"state\\\\\\\": \\\\\\\"working\\\\\\\", \\\\\\\"stage\\\\\\\": \\\\\\\"source85 tip02 admitted; dispatching single guarded update\\\\\\\", \\\\\\\"evidence\\\\\\\": \\\\\\\"root d4c5fed2; stage c852/52b; source/update02 pending\\\\\\\", \\\\\\\"at\\\\\\\": 1796735869, \\\\\\\"conversation_id\\\\\\\": \\\\\\\"conv-3be487f363704f81bcec61339386b15f\\\\\\\", \\\\\\\"agent_id\\\\\\\": \\\\\\\"agent-14daa35ad629433db81cee0c1ee427f6\\\\\\\", \\\\\\\"agent_kind\\\\\\\": \\\\\\\"chatgpt\\\\\\\", \\\\\\\"conversation_title\\\\\\\": \\\\\\\"iTorahShortcutsKit continuous completion\\\\\\\", \\\\\\\"first_at\\\\\\\": 1796662174}\\\\n\\\", \\\"stderr\\\": \\\"\\\"}\\n{\\\"command\\\": \\\"/opt/project-heartbeat/agent_inbox.py\\\", \\\"exit\\\": 0, \\\"stdout\\\": \\\"{\\\\\\\"ok\\\\\\\": true, \\\\\\\"id\\\\\\\": \\\\\\\"msg-50cafc989dbb4fbd9b692c2512cc7657\\\\\\\", \\\\\\\"created_at\\\\\\\": 1796735869, \\\\\\\"target\\\\\\\": \\\\\\\"all\\\\\\\"}\\\\n\\\", \\\"stderr\\\": \\\"\\\"}\",\"duration\":0.23,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_770a7cc282184983a797424a86d3801e/script.py"
+    ],
+    "output": "{\"command\": \"/opt/project-heartbeat/heartbeat.py\", \"exit\": 0, \"stdout\": \"{\\\"project\\\": \\\"iTorahShortcutsKit\\\", \\\"project_id\\\": \\\"ddde5fbae7154053fb3fc881ae8bbb6e\\\", \\\"run\\\": \\\"chat-c93670e47e7c45239f4e302f4c335d38\\\", \\\"state\\\": \\\"working\\\", \\\"stage\\\": \\\"source85 tip02 admitted; dispatching single guarded update\\\", \\\"evidence\\\": \\\"root d4c5fed2; stage c852/52b; source/update02 pending\\\", \\\"at\\\": 1796735869, \\\"conversation_id\\\": \\\"conv-3be487f363704f81bcec61339386b15f\\\", \\\"agent_id\\\": \\\"agent-14daa35ad629433db81cee0c1ee427f6\\\", \\\"agent_kind\\\": \\\"chatgpt\\\", \\\"conversation_title\\\": \\\"iTorahShortcutsKit continuous completion\\\", \\\"first_at\\\": 1796662174}\\n\", \"stderr\": \"\"}\n{\"command\": \"/opt/project-heartbeat/agent_inbox.py\", \"exit\": 0, \"stdout\": \"{\\\"ok\\\": true, \\\"id\\\": \\\"msg-50cafc989dbb4fbd9b692c2512cc7657\\\", \\\"created_at\\\": 1796735869, \\\"target\\\": \\\"all\\\"}\\n\", \"stderr\": \"\"}",
+    "duration": 0.23,
+    "returncode": 0
+  },
+  "isError": false
+}

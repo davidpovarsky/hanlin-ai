@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "instructions": "For each path, apply the listed literal replacements in reverse order, replacing after with before exactly once. Both complete originals must match their fixed Git blob identities.",
+  "originals": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "gitBlob": "533ba89dc1a2f547d33f2c8a587684b831bbea88"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 4863,
+      "sha256": "4b20056ba96ba0ed9561d32c3b8e8e93bd89d5a6aa093eb5a1a4d8a1b9f0951e",
+      "gitBlob": "99f6d1ba4968066da514a7f62f9bd6d63dc96dbd"
+    }
+  ],
+  "candidate": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 761820,
+      "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+      "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 6727,
+      "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd",
+      "gitBlob": "c390d19c182bfd48368023694b51515d5eab3fd2"
+    }
+  ],
+  "replacements": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "kind": "tail insertion",
+      "before": "\n  },\n  \"version\": \"1.0\"\n}\n",
+      "after": ",\n    \"Saving shared items…\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Saving shared items…\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"שומר פריטים משותפים…\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"正在保存共享项目…\"\n          }\n        }\n      }\n    },\n    \"Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"נשמר עבור Hanlin עם שגיאות בפריטים. פתחו את האפליקציה כדי לבדוק את הקבוצה הזו; עדיין לא הופעלה פעולה.\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"已为 Hanlin 保存，但部分项目出现错误。请打开应用查看这批内容；尚未执行任何操作。\"\n          }\n        }\n      }\n    },\n    \"Saved for Hanlin. Open the app to review these items; no action has run yet.\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Saved for Hanlin. Open the app to review these items; no action has run yet.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"נשמר עבור Hanlin. פתחו את האפליקציה כדי לבדוק את הפריטים האלה; עדיין לא הופעלה פעולה.\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"已为 Hanlin 保存。请打开应用查看这些项目；尚未执行任何操作。\"\n          }\n        }\n      }\n    },\n    \"The shared items could not be saved. Cancel and try again.\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"The shared items could not be saved. Cancel and try again.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"לא ניתן היה לשמור את הפריטים המשותפים. בטלו ונסו שוב.\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"无法保存共享项目。请取消后重试。\"\n          }\n        }\n      }\n    }\n  },\n  \"version\": \"1.0\"\n}\n"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "kind": "en expected array",
+      "before": "            \"en\": [\"Thinking & tools\", \"MCP Servers\", \"Response stopped\"],",
+      "after": "            \"en\": [\n                \"Thinking & tools\",\n                \"MCP Servers\",\n                \"Response stopped\",\n                \"Saving shared items…\",\n                \"Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.\",\n                \"Saved for Hanlin. Open the app to review these items; no action has run yet.\",\n                \"The shared items could not be saved. Cancel and try again.\"\n            ],"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "kind": "he expected array",
+      "before": "            \"he\": [\"חשיבה וכלים\", \"שרתי MCP\", \"התגובה נעצרה\"],",
+      "after": "            \"he\": [\n                \"חשיבה וכלים\",\n                \"שרתי MCP\",\n                \"התגובה נעצרה\",\n                \"שומר פריטים משותפים…\",\n                \"נשמר עבור Hanlin עם שגיאות בפריטים. פתחו את האפליקציה כדי לבדוק את הקבוצה הזו; עדיין לא הופעלה פעולה.\",\n                \"נשמר עבור Hanlin. פתחו את האפליקציה כדי לבדוק את הפריטים האלה; עדיין לא הופעלה פעולה.\",\n                \"לא ניתן היה לשמור את הפריטים המשותפים. בטלו ונסו שוב.\"\n            ],"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "kind": "zh-Hans expected array",
+      "before": "            \"zh-Hans\": [\"思考与工具\", \"MCP 服务器\", \"回复已停止\"]",
+      "after": "            \"zh-Hans\": [\n                \"思考与工具\",\n                \"MCP 服务器\",\n                \"回复已停止\",\n                \"正在保存共享项目…\",\n                \"已为 Hanlin 保存，但部分项目出现错误。请打开应用查看这批内容；尚未执行任何操作。\",\n                \"已为 Hanlin 保存。请打开应用查看这些项目；尚未执行任何操作。\",\n                \"无法保存共享项目。请取消后重试。\"\n            ]"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "kind": "existing lookup entries",
+      "before": "                               (\"RuntimeLocalizable\", \"Response stopped\")].enumerated() {",
+      "after": "                               (\"RuntimeLocalizable\", \"Response stopped\"),\n                               (\"Localizable\", \"Saving shared items…\"),\n                               (\"Localizable\", \"Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.\"),\n                               (\"Localizable\", \"Saved for Hanlin. Open the app to review these items; no action has run yet.\"),\n                               (\"Localizable\", \"The shared items could not be saved. Cancel and try again.\")].enumerated() {"
+    }
+  ],
+  "verification": {
+    "replacementGroups": 5,
+    "wholeFilesRestored": 2,
+    "status": "VERIFIED_IN_METADATA_ONLY_SOURCE_CHECK"
+  }
+}

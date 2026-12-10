@@ -1,0 +1,25 @@
+{
+  "sourceSHA256": "439c52dbfe51e598a6baa0908c621d97494b11d2ca00f573d7123526ef217bfd",
+  "provider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bc8e67d53a844886843d619138039eae/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bc8e67d53a844886843d619138039eae/script.py\", line 42, in <module>\n    ownPaths=[W/'.git',gd/'HEAD',gd/'index',gd/'config.worktree',gd/'info/sparse-checkout',gd/'logs/HEAD',pathlib.Path('/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads')/branch,pathlib.Path('/mnt/development/projects/git-mirrors/hanlin-ai.git/logs/refs/heads')/branch];before=[info(p) for p in ownPaths]\n                                                                                                                                                                                                                                                                                                    ^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bc8e67d53a844886843d619138039eae/script.py\", line 9, in info\n    p=pathlib.Path(p);s=p.lstat();b=p.read_bytes();assert stat.S_ISREG(s.st_mode);return {'path':str(p),'bytes':len(b),'sha256':sha(b),'mode':stat.S_IMODE(s.st_mode),'uid':s.st_uid,'nlink':s.st_nlink,'device':s.st_dev,'inode':s.st_ino,'mtimeNs':s.st_mtime_ns}\n                        ^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 849, in lstat\n    return self.stat(follow_symlinks=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/git-mirrors/hanlin-ai.git/logs/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3'",
+    "duration": 1.34,
+    "returncode": 1,
+    "hub_request_id": "hreq_92bbb332862b41bd"
+  },
+  "mutationNotReached": [
+    "git add",
+    "git commit"
+  ],
+  "reason": "New own common branch reflog absent; previous metadata observer incorrectly required its existence.",
+  "testsNotReplayed": true
+}

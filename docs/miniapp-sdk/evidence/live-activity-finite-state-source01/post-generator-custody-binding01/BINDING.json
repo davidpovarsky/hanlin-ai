@@ -1,0 +1,90 @@
+{
+  "atUTC": "2026-12-10T05:22:17.568705+00:00",
+  "scope": "EXACT_OWN_INDEX_CUSTODY_SUCCESSOR_ONLY",
+  "rootAuthorization": "Root collaboration explicitly approved the precise one-row execution-input successor and only its later CLOSE filename binding, retaining all strict equality, original runtime controls and prior failure/incident. No index repair or attribution.",
+  "incident": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/Diagnostics/GENERATOR-OWN-INDEX-DRIFT.json",
+    "sha256": "8022ca48a2e718e101b1a13e0c787a4cf3706aeb7d8354e6919fce12563e9c9a"
+  },
+  "originalVector": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/EXECUTION-INPUTS.json",
+    "sha256": "281051b6da069f5e0cdef01ac782d1c5921fdf2ef4f4064578dcd0c305237eaf"
+  },
+  "successorVector": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/EXECUTION-INPUTS-POST-GENERATOR.json",
+    "bytes": 82260,
+    "sha256": "263deb89f280828fa491f449693e7866320beba64877b674d2a50cc01521a773"
+  },
+  "changedOwnMetadataRow": 2,
+  "before": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+    "bytes": 5087687,
+    "sha256": "e37f636503abc87e9e468c028d8f6382a7c9edbc90def3d463031c00bd0f15f3",
+    "mode": "0o664",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 5000513,
+    "device": 2049,
+    "mtimeNs": 1796878594053427224
+  },
+  "after": {
+    "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3/index",
+    "bytes": 5087687,
+    "sha256": "b07cdbb531b6755fdc968ac8c1901abb2a55b5ec447d7932c29a0b895dc8c0b3",
+    "mode": "0o664",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 5003966,
+    "device": 2049,
+    "mtimeNs": 1796879819882502624
+  },
+  "changedRowKeys": [
+    "sha256",
+    "inode",
+    "mtimeNs"
+  ],
+  "vectorWholeInverseExact": true,
+  "closures": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/post-generator-custody-binding01/CLOSE-generator-write.py",
+      "bytes": 5246,
+      "sha256": "c75110190b01d9521a8cc9e438103a7d0976a9224195a4caba379c191eca1b68",
+      "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/driver-source01/CLOSE-generator-write.py",
+      "originalSHA256": "f1d5f77296a8eecfdc4fd2898e8e0f1e349e7a0ee86e2f429785d72026cad980",
+      "onlyChange": "E/'EXECUTION-INPUTS.json' -> E/'EXECUTION-INPUTS-POST-GENERATOR.json'",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/post-generator-custody-binding01/CLOSE-candidate-check.py",
+      "bytes": 5246,
+      "sha256": "060118cdb642cb27172f1eb4031780f14b59919bd285732057479fc0582c5510",
+      "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/driver-source01/CLOSE-candidate-check.py",
+      "originalSHA256": "11218a98bc6f4f787f232377b8dbca61fa9dc189ef92ee3bd3aa8f528b737f93",
+      "onlyChange": "E/'EXECUTION-INPUTS.json' -> E/'EXECUTION-INPUTS-POST-GENERATOR.json'",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/post-generator-custody-binding01/CLOSE-candidate-ns.py",
+      "bytes": 5243,
+      "sha256": "3b4734363148fec93537dda74c4b6b80b3960af65bfedcd22f4d93dea66c1895",
+      "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/driver-source01/CLOSE-candidate-ns.py",
+      "originalSHA256": "d711a7cb618784b8887f8d1517ba7813c64cc01dd92a335c04967d49abbe0b32",
+      "onlyChange": "E/'EXECUTION-INPUTS.json' -> E/'EXECUTION-INPUTS-POST-GENERATOR.json'",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/post-generator-custody-binding01/CLOSE-candidate-expo.py",
+      "bytes": 5250,
+      "sha256": "1abc9fb297313564f9f02b05632c3498ec5e6d37ff0e23bf398b662457700048",
+      "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/driver-source01/CLOSE-candidate-expo.py",
+      "originalSHA256": "b60e1d45e26a84cede4300d523cae66273acdbdd426518761f7ed72e8bf1dc37",
+      "onlyChange": "E/'EXECUTION-INPUTS.json' -> E/'EXECUTION-INPUTS-POST-GENERATOR.json'",
+      "wholeInverseExact": true
+    }
+  ],
+  "allOtherVectorDataExact": true,
+  "runtimeDriverChanges": 0,
+  "productChanges": 0,
+  "indexMutationPerformed": false,
+  "native": "NOT_RUN"
+}

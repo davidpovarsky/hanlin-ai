@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-08T20:44:54.352833+00:00",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+    "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "pid": 3178571,
+  "pgid": 3178571,
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "historicalWrapperBound": "NOT_RETAINED",
+  "historicalRecordedElapsedSeconds": 77.74510047002696,
+  "originalWorkflowOuterMinutes": 60,
+  "controllerPID": 3178545,
+  "controllerPGID": 3178544
+}

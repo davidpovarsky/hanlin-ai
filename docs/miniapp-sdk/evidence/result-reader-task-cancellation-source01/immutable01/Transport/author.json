@@ -1,0 +1,31 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"sh\",\"-c\",\"if [ -n \\\"$1\\\" ]; then set -a; . \\\"$1\\\" || exit 126; set +a; rm -f -- \\\"$1\\\"; fi; if [ -n \\\"$2\\\" ]; then cd \\\"$2\\\" || { echo \\\"sentinelx: cannot enter $2\\\" >&2; exit 126; }; fi; shift 2; exec \\\"$@\\\"\",\"sh\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_79a9db92e35743d9958738ae9d9ce227/sentinelx_env.sh\",\"\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_79a9db92e35743d9958738ae9d9ce227/script.py\"],\"output\":\"{\\\"utc\\\": \\\"2026-12-09T15:29:45.539276+00:00\\\", \\\"base\\\": \\\"9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5\\\", \\\"path\\\": \\\"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\\\", \\\"originalSHA256\\\": \\\"cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d\\\", \\\"originalBytes\\\": 11525, \\\"candidateSHA256\\\": \\\"54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a\\\", \\\"candidateBytes\\\": 13732, \\\"insertionSHA256\\\": \\\"3a915a9f117812c8a02fea258d4660e243a11e31ea40cdffae1d14aa924c8ff9\\\", \\\"insertionBytes\\\": 2207, \\\"patchSHA256\\\": \\\"fb468a7077282963dffec633511fcd660db5fb1a93b5a5bf253be08ce1731ee5\\\", \\\"patchBytes\\\": 3019, \\\"wholeFileReverseExact\\\": true, \\\"oldMethods\\\": 7, \\\"newMethods\\\": 1, \\\"totalMethods\\\": 8, \\\"authoredExpandedCases\\\": 15, \\\"oldExpandedCases\\\": 14, \\\"testsExecuted\\\": 0, \\\"SwiftCompiler\\\": \\\"NOT_RUN\\\", \\\"native\\\": \\\"NOT_RUN\\\", \\\"productionPathsChanged\\\": [], \\\"changedPaths\\\": [\\\"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\\\"], \\\"productDiffCheckExit\\\": 0, \\\"newTestMeaning\\\": \\\"The only throwing operation in the cancelled child is the actual original reader. A returned IntentFile produces normal Task success and then Issue.record; only CancellationError is accepted. Parent task remains uncancelled for exact-ID retries.\\\"}\",\"duration\":0.46,\"returncode\":0,\"_notice\":\"You have 4 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_79a9db92e35743d9958738ae9d9ce227/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_79a9db92e35743d9958738ae9d9ce227/script.py"
+    ],
+    "output": "{\"utc\": \"2026-12-09T15:29:45.539276+00:00\", \"base\": \"9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5\", \"path\": \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\", \"originalSHA256\": \"cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d\", \"originalBytes\": 11525, \"candidateSHA256\": \"54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a\", \"candidateBytes\": 13732, \"insertionSHA256\": \"3a915a9f117812c8a02fea258d4660e243a11e31ea40cdffae1d14aa924c8ff9\", \"insertionBytes\": 2207, \"patchSHA256\": \"fb468a7077282963dffec633511fcd660db5fb1a93b5a5bf253be08ce1731ee5\", \"patchBytes\": 3019, \"wholeFileReverseExact\": true, \"oldMethods\": 7, \"newMethods\": 1, \"totalMethods\": 8, \"authoredExpandedCases\": 15, \"oldExpandedCases\": 14, \"testsExecuted\": 0, \"SwiftCompiler\": \"NOT_RUN\", \"native\": \"NOT_RUN\", \"productionPathsChanged\": [], \"changedPaths\": [\"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\"], \"productDiffCheckExit\": 0, \"newTestMeaning\": \"The only throwing operation in the cancelled child is the actual original reader. A returned IntentFile produces normal Task success and then Issue.record; only CancellationError is accepted. Parent task remains uncancelled for exact-ID retries.\"}",
+    "duration": 0.46,
+    "returncode": 0,
+    "_notice": "You have 4 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  },
+  "isError": false
+}

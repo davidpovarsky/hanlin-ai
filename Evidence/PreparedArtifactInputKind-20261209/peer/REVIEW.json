@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-09T02:18:16.478500+00:00",
+  "reviewer": "/root",
+  "reviewerAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "owner": "/root/miniapps_share",
+  "status": "INDEPENDENT_SOURCE_REVIEW_NO_BLOCKING_SCOPED_FINDING",
+  "manifestSHA256": "cdf6b2794e7f1549a1aed72542a064319ec00384c9fbbd7227464545cc7f1302",
+  "baseCommit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "reviewed": {
+    "wholePatch": true,
+    "fullChangedPrivateReader": true,
+    "fourOriginalCallerContexts": true,
+    "entireNewParameterizedMethod": true,
+    "originalTestHelpers": true,
+    "wholeProductionByteReverse71525": true,
+    "wholeOldTestBytePreservation25095": true,
+    "payloadsVerified": 13
+  },
+  "findings": [
+    {
+      "id": "LEAF_ONLY",
+      "result": "One final-leaf operand is changed from0 toO_NONBLOCK. Root and intermediate opens keepO_DIRECTORY; O_RDONLY/O_NOFOLLOW, fd closure, fstat/regular-file and bounded/unbounded read handling remain exact."
+    },
+    {
+      "id": "CALLERS_AND_ERRORS",
+      "result": "Bounded existing-file verification, verified load, admission marker and ledger keep their exact calls/limits/errors. A nonregular leaf still uses invalidArtifactReference; marker/ledger remap only artifactTooLarge exactly as before. The generic maximumBytes:nil writer retainsData(contentsOf:) and is outside the changed path."
+    },
+    {
+      "id": "PRESERVATION_CONTRACT",
+      "result": "The two authored directory cases use only the original private Fixture/public request maker and original URL helpers. They assert rejected directory/sentinel, other accounting witness, retained bytes, no new artifact/queue/receipt; restoring exact saved fixture bytes proves ordinary reuse and retained charge assertions. They are contract coverage, not a differential timing assertion."
+    },
+    {
+      "id": "ORIGINAL_BOUNDS",
+      "result": "One production replacement reverses exactly to71525 original bytes; deleting only the3222-byte new test span restores all25095 original test bytes.14 methods/27 authored cases preserved;15/29 current. No existing test assertion, helper, public API, schema, storage engine or dependency change."
+    }
+  ],
+  "tests": {
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "SwiftDarwin": "NOT_RUN",
+    "newMethods": 1,
+    "newAuthoredCases": 2,
+    "replayedTests": 0,
+    "liveSpecialFileExercise": false
+  },
+  "limitations": [
+    "Source-order correction only; no reproduced Darwin hang or production incident claimed.",
+    "O_NONBLOCK does not qualify a whole-operation deadline for all providers or ordinary files.",
+    "No native/Share/Shortcuts/physical/device acceptance; existing gates remain open."
+  ],
+  "blockingFindings": [],
+  "recommendation": "Publish only the exact reviewed two-file source cut and immutable proof; root may integrate after exact commit/tree review. Preserve native NOT_RUN."
+}

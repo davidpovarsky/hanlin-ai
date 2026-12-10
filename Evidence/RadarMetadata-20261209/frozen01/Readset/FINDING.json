@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": "e7d5be93f07e7e0942ea6f071313d190d8651f91",
+  "comparisonRootHead": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "finding": "RadarChart and Series are implemented in the pinned original schema/native catalog/renderer and existing gallery, but neither has an OpenUIComponentMetadata definition. Existing gallery detail requires that definition before offering its original Studio design-reference callback.",
+  "proposedProductPaths": [
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+  ],
+  "contract": {
+    "RadarChart": {
+      "requiredData": [
+        "labels:string[]"
+      ],
+      "children": {
+        "series": "original Series list"
+      },
+      "stateAndActions": "none; existing legend and data fallback remain renderer-local"
+    },
+    "Series": {
+      "requiredData": [
+        "category:string",
+        "values:number[]"
+      ],
+      "childOnly": true,
+      "numericBounds": "none introduced; original native plot eligibility/fallback remains authoritative"
+    }
+  },
+  "preservation": {
+    "priorDefinitions": 20,
+    "resourceTuples": 4,
+    "existingMethods": 9,
+    "existingAuthoredCases": 16,
+    "profilesAndCatalogsUnchanged": true,
+    "taskWorkspaceSourceUnchanged": true
+  },
+  "testsToAuthor": [
+    "Both original and torah metadata: exact required properties, child-only Series, no binding/action/legend state, stable mapping and original metadata validation",
+    "Original metadata/Codable roundtrip for empty, zero, signed and fractional series values without adding plot limits or claiming runtime validation"
+  ],
+  "nativeAndSwift": "NOT_RUN",
+  "sourceProductEditsAtFreeze": false,
+  "noMacActions": true,
+  "asarCommentsLimit": 50,
+  "completeStoryClaim": false
+}

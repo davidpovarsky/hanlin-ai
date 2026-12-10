@@ -1,0 +1,211 @@
+{
+  "sourceSHA256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+  "testSHA256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+  "predecessorSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "originalSHA256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+  "reverseGroups": [
+    1,
+    10,
+    2
+  ],
+  "wholeReverseChainExact": true,
+  "prefixBytes": 51582,
+  "prefixExact": true,
+  "originalPrefixBytes": 38723,
+  "originalPrefixExact": true,
+  "methods": {
+    "original": 27,
+    "source02": 35,
+    "source03": 37
+  },
+  "changedTopLevelFunctions": [
+    "copyNativePresentationSources"
+  ],
+  "unchangedTopLevelFunctions": [
+    {
+      "name": "child",
+      "bytes": 342,
+      "sha256": "f2257aaade02c47e1e1c59c3ea1e88f9f7cf1f7dbfc34354150ce3f56bd39683"
+    },
+    {
+      "name": "json",
+      "bytes": 82,
+      "sha256": "48fa13b975df29f49c30e16177b08babef892c2d6d30a00c0c76526e7f2ce350"
+    },
+    {
+      "name": "optionalJSON",
+      "bytes": 146,
+      "sha256": "5cae0fc41dc7c4569e26c5493320116f4c132d46104f5c92d670f7a2adc10527"
+    },
+    {
+      "name": "writeJSON",
+      "bytes": 168,
+      "sha256": "58cfd7df0d47967ab9842ff5973c6729d901ab30442c479cede59d1eb32d8734"
+    },
+    {
+      "name": "finding",
+      "bytes": 166,
+      "sha256": "7ac7ecd0bf1eb88c4fef89c1d6db363358fd14ae61861fccfceee14e813d4630"
+    },
+    {
+      "name": "normalizedDiagnostic",
+      "bytes": 834,
+      "sha256": "4fbf2043fa11ea2dbd1df2a4ee601ec4591c16954505c727877d633e67a4ef96"
+    },
+    {
+      "name": "deduplicate",
+      "bytes": 126,
+      "sha256": "5e2daa2d5f4111ca0fb947b7389b7e4d80ee1011c8bf7d6e6c366e180ece2ee6"
+    },
+    {
+      "name": "readMiniAppSDK",
+      "bytes": 3619,
+      "sha256": "9c21ab727691c63429286e17d5c77f51e7fb891acd419b45b9c62604452b00fb"
+    },
+    {
+      "name": "projectInput",
+      "bytes": 3597,
+      "sha256": "d332df4f7d0adabfa282fa9047492ffd20d5b4e6cace7353f29e51e732941249"
+    },
+    {
+      "name": "fileHashes",
+      "bytes": 566,
+      "sha256": "0e4b9d6c53013c5f5d5d6d506293f68ac555c648e453556fa4e7665506df6791"
+    },
+    {
+      "name": "packageConsistency",
+      "bytes": 1097,
+      "sha256": "be873b70509d8b2a4288529c7b8dbeb2986cdbc42fe5a0aaec798be96c35296c"
+    },
+    {
+      "name": "parseProject",
+      "bytes": 8234,
+      "sha256": "c5fd2c4ae0478f040e09211ed871a85e5f4c3762f9a8826ebc6f440b6d3ed2c5"
+    },
+    {
+      "name": "validateWidgetHostActions",
+      "bytes": 4565,
+      "sha256": "f43de4edaae83d51d5f1e98382548df602f87ad2366f773baf3ac826d5d06a3e"
+    },
+    {
+      "name": "validateNativePresentations",
+      "bytes": 9678,
+      "sha256": "d998f04561d3b3e66343edb5677d02e0b9c57ce5c2ebfdfb5beb7dc7a208bc74"
+    },
+    {
+      "name": "retainSources",
+      "bytes": 2488,
+      "sha256": "ecebb636fc901c32fe31aed5b1de113793145fbd1f06a88f05c5e93feafff71a"
+    },
+    {
+      "name": "copyResources",
+      "bytes": 1381,
+      "sha256": "5a84899a4c2e90bb1c5f63148b356325502f71cd71a80a335da6f161bee2742f"
+    },
+    {
+      "name": "relativeImportTransformer",
+      "bytes": 1849,
+      "sha256": "ecefa5edd44cf03c1e306932d8c79c97fe7537382aad98da095d922ceab62efd"
+    },
+    {
+      "name": "runtimePackageName",
+      "bytes": 282,
+      "sha256": "b3b0ccbc1d8f44141502a33fbdd13dabced6efbbdafb5220f0ef9b3de2b9f2d8"
+    },
+    {
+      "name": "runtimeImports",
+      "bytes": 831,
+      "sha256": "fd1687863c2a6bd96108a3f7603aa9b6d61100e81fdbe1a18fe13f014e21af28"
+    },
+    {
+      "name": "installedPackage",
+      "bytes": 682,
+      "sha256": "95ab06ba1196930b9086cd544a1ffe4e5a725cca154140a04ff86f3ba25b4aa2"
+    },
+    {
+      "name": "copyNativeScriptDependencies",
+      "bytes": 4022,
+      "sha256": "63a68c5f98613d6ded7646006a27111dbed3afc2d3171f25b943ef9312be513a"
+    },
+    {
+      "name": "buildNativeScript",
+      "bytes": 5561,
+      "sha256": "aa8c3c3a1bfdc6208c6bca35ef3ad302595a0a27022192bde6ad3fc8d85d32b0"
+    },
+    {
+      "name": "buildExpo",
+      "bytes": 5926,
+      "sha256": "6c8d1cbbbba27207647c9d4336a104937fe64d8d11a5532c04ce18c7bd6fa2e5"
+    },
+    {
+      "name": "validateOriginalScriptWidgetManifest",
+      "bytes": 1671,
+      "sha256": "7250cf8a2360fb63e4be51bc9764772cc9b8bd6c97296dc68af7bee0b55cae05"
+    },
+    {
+      "name": "buildScriptWidget",
+      "bytes": 1451,
+      "sha256": "c0d94dd3bea0acaa1e8743beb09316d1805e85729b84005f743f30b3348ff587"
+    },
+    {
+      "name": "runMiniAppOperation",
+      "bytes": 6009,
+      "sha256": "a5c0932e861d299617a49cb3041381da9fc138c96053bc7c8a715074f307d822"
+    },
+    {
+      "name": "inspectVisualMiniApp",
+      "bytes": 19470,
+      "sha256": "64aed0af7a2448b8282840f1c1a8e64627ab5ac28683a16974da4d70f13b15b5"
+    },
+    {
+      "name": "inspectMiniAppSource",
+      "bytes": 12901,
+      "sha256": "c9bccbdb0adb268738fab574ed90509312cb2e28e2f4198805dfd9ec15d42416"
+    }
+  ],
+  "insideExact": true,
+  "childExact": true,
+  "policySHA256": "57b142d4770a8f8916d3d651f1a727a0ae55254cc05a082db12e1c5d22f30ba2",
+  "drivers": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR03-ALIAS01.py",
+      "bytes": 3475,
+      "sha256": "e4d1054949862ea4a0804ac8c6cdde68c69ed762b4c4a2425f22d0945484413a",
+      "sixInversesExact": true,
+      "originalWholeDriverExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR03-REFERENCE02.py",
+      "bytes": 3579,
+      "sha256": "b729dbb5b7890a5152c0f7d4a892e990b09ce0c47ee11d24bd34e9d70d6998b4",
+      "sixInversesExact": true,
+      "originalWholeDriverExact": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR03-POSITIVE03.py",
+      "bytes": 3581,
+      "sha256": "cc4d3a9f33b2aa4b1ffdf6f72b92cf374523cef938c09d461ca53b20001e2ab0",
+      "sixInversesExact": true,
+      "originalWholeDriverExact": true
+    }
+  ],
+  "live": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+      "gitPhysicalSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "bytes": 53432,
+      "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+      "gitPhysicalSourceExact": true
+    }
+  ],
+  "fullCurrentGitDiffExact": true,
+  "fullProductPatchSHA256": "a9ae4457a7b8f52e3a6657af687955c1e95e04b102c991cb19394471ec62348b",
+  "candidateExecution": false,
+  "testExecution": false,
+  "MacCalls": 0
+}

@@ -1,0 +1,81 @@
+{
+  "status": "ONE_ORIGINAL_S2_ARTIFACT_INSTALL_VERIFY_INVENTORY_AUTHORIZED",
+  "owner": "/root/shortcuts_source",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "hostID": "host_4b47bdb65d00e49d",
+  "sourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "productTestEquivalentCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "sourceAcceptanceSHA256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+  "stageAcceptanceSHA256": "b4e0c24ccedc7f4e52d84cac33717970b2885fb7eace884a0c9528d77e5db762",
+  "activationSHA256": "37011066ba011fb692be846af26dd623cfda8496f0ea31f3797c96048c71d994",
+  "activatedConfigSHA256": "3cb9bc22c07b7a8a2d7d8085088a8132388753280a2de4a6f2c1c6b0b478911f",
+  "runnerSHA256": "1b4d5f84be3390dc30f777d05dfd0d3c452f8c35454d271493891b2d7fe0ee3f",
+  "workerSHA256": "6372493fa9a7af88dfa1c67dafd32a494001184bdf316eb92dde1d5773172af8",
+  "originalInstallerSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+  "catalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/run_artifacts.py",
+    "--phase",
+    "artifacts",
+    "--peer-reserve-bytes",
+    "6073352192",
+    "--root-admission-sha256",
+    "<this receipt actual SHA256>",
+    "--peer-ledger-reference",
+    "<fresh original inbox plus own commitment>"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "budgets": {
+    "nativeSeconds": 600,
+    "softSeconds": 597,
+    "originalBudgetPlusObservationSeconds": 10,
+    "originalFinallyDrainSeconds": 8,
+    "outerSentinelSeconds": 640,
+    "ownIncrementBytes": 1342177280,
+    "minimumPeerReserveBytes": 6073352192,
+    "OSMarginBytes": 4294967296,
+    "pairedAvailableRAMBytes": 4294967296,
+    "observedAvailableRAMBytes": 3221225472,
+    "normalPressure": 1,
+    "maximumNewSwapoutBytes": 0
+  },
+  "ledger": {
+    "rootReadUTC": "2026-12-08T13:49:00Z",
+    "latestOwnerReadUTC": "2026-12-08T13:48:52Z",
+    "floorBytes": 6073352192,
+    "description": "Root direct Pinkha09fa29 retires endedStudy2560MiB, leaves team544MiBdisk/1024MiBRAM; protected2085 unresolved2GiB retained separately. VReader archive8791 isclosed and nextBFTprospective only; LorvexMac1aec97/GSD2f00/CherriCore255067/Source27b51/stage708710 closed. Lorvexrelay/restoration08c4 isMac2, Cherri cc891 Mac2nativeclosed. Retain previous5.65625GiB as conservative headroom, not active peer claim; new commitments must be counted fresh."
+  },
+  "dispatchConditions": [
+    "Exactly one original three-command sequence: native_artifacts.py install --without-host-support, verify-source --without-host-support, inventory; no downloader/retry replacement.",
+    "Fresh original inbox before execution, publish own1.25GiB increment. Retain floor6073352192 and increase if fresh same-host remaining increments exceed it.",
+    "Verify activated3cb9/old7586backup/stage02fc+d8ec/source8b9/current85/23sourcehistory fences before original execution; nooverwrite/cache-resume.",
+    "Original whole-owned-root baseline after staging and activation; all actual cache,installed,temporary,backup,receipt/log bytes counted against1.25GiB increment.",
+    "All original paired/observed resources and600/597/10/8 lifecycle predicates remain; outer640 onlytoolenvelope.",
+    "Preserve raw original outputs,actual receipt15/cache15/slices36 and independent source/custody/ownedPIDPGIDclosure. On failure keep partials, no automatic retry or cleanup.",
+    "No resolver/compiler/build/sign/device/native tests/host-support/npm or release in this authority."
+  ],
+  "scope": {
+    "nativeAssets": 15,
+    "publishedArchiveBytes": 189196813,
+    "catalogSliceIdentities": 36,
+    "originalSourceInputs": 16,
+    "hostSupportGroupsExcluded": 5,
+    "requireOriginalReceipt": true
+  },
+  "authorization": {
+    "originalArtifactInstall": true,
+    "originalVerifySource": true,
+    "originalInventory": true,
+    "resolve": false,
+    "compile": false,
+    "sign": false,
+    "device": false,
+    "productTests": false,
+    "release": false
+  },
+  "writtenAtUTC": "2026-12-08T13:50:46.908506+00:00"
+}

@@ -1,0 +1,25 @@
+diff --git a/docs/miniapp-sdk/extension-reachability.json b/docs/miniapp-sdk/extension-reachability.json
+index 1417ad07471..32047a546db 100644
+--- a/docs/miniapp-sdk/extension-reachability.json
++++ b/docs/miniapp-sdk/extension-reachability.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "sourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
++  "sourceCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
+   "uncommittedSourcePaths": [],
+   "status": "IN_PROGRESS_SOURCE_AUDIT",
+diff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md
+index f9f8b880ec3..68e7711f76f 100644
+--- a/docs/miniapp-sdk/extension-reachability.md
++++ b/docs/miniapp-sdk/extension-reachability.md
+@@ -2,7 +2,7 @@
+ 
+ Status: **IN_PROGRESS — source audit only**.
+ 
+-Base commit: `be486ad2968add681ac046271069589c5d3cc447`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
++Base commit: `7c2454c971953e31fa08090cbcec19e534f13123`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
+ Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.
+ 
+ The share, translation, widget and notification ingress categories × two native app engines × five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.

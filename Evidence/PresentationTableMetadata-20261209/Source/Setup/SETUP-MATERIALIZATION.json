@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1dbab995156749d594e2d1aaa9304509/script.py\"],\"output\":\"{\\\"worktree\\\": \\\"/mnt/development/projects/worktrees/hanlin-table-metadata-3be487f3\\\", \\\"base\\\": \\\"d78ad756534baa07a46c6b84e6f4c8f0922b96a2\\\", \\\"branch\\\": \\\"hanlin/table-metadata-20261209-3be487f3\\\", \\\"preRead\\\": {\\\"status\\\": \\\" D Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\\\n D Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\\\n\\\", \\\"index\\\": \\\"100644 ba9b3ab069ad5fb97e292f993621f687e7a9a23d 0\\\\tPackages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\\\n100644 e3dd28e7cc62a717fd096729d3aa7cf187f5fdb6 0\\\\tPackages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\\\n\\\", \\\"exactTwoMissing\\\": true, \\\"owner\\\": \\\"new isolated table metadata worktree\\\"}, \\\"files\\\": [{\\\"path\\\": \\\"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\\", \\\"bytes\\\": 18912, \\\"sha256\\\": \\\"a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07\\\"}, {\\\"path\\\": \\\"Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\\", \\\"bytes\\\": 15237, \\\"sha256\\\": \\\"e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab\\\"}], \\\"clean\\\": true, \\\"sourceEdits\\\": 0}\",\"duration\":0.46,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1dbab995156749d594e2d1aaa9304509/script.py"
+    ],
+    "output": "{\"worktree\": \"/mnt/development/projects/worktrees/hanlin-table-metadata-3be487f3\", \"base\": \"d78ad756534baa07a46c6b84e6f4c8f0922b96a2\", \"branch\": \"hanlin/table-metadata-20261209-3be487f3\", \"preRead\": {\"status\": \" D Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\n D Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\n\", \"index\": \"100644 ba9b3ab069ad5fb97e292f993621f687e7a9a23d 0\\tPackages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\\n100644 e3dd28e7cc62a717fd096729d3aa7cf187f5fdb6 0\\tPackages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\\n\", \"exactTwoMissing\": true, \"owner\": \"new isolated table metadata worktree\"}, \"files\": [{\"path\": \"Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift\", \"bytes\": 18912, \"sha256\": \"a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07\"}, {\"path\": \"Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift\", \"bytes\": 15237, \"sha256\": \"e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab\"}], \"clean\": true, \"sourceEdits\": 0}",
+    "duration": 0.46,
+    "returncode": 0
+  },
+  "isError": false
+}

@@ -1,0 +1,1801 @@
+[
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "05861613eaa89a92f8e09d062a20b5ba1249afd9b6750597d0152412763d60d2",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 51,
+    "stdoutSHA256": "d509ae7890ac42b6247dc5439f3f47302581bc9a0205db441e0082db00536ecc",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/tests/test_miniapp_share_adapter.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4161,
+    "stdoutSHA256": "710b44213fd54b4424f7c7ee56f5de14fcd0b4a14b84ded664ed81ebcb94b6c1",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 3474,
+    "stdoutSHA256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-tree",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-tree",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-tree",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-tree",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 20612,
+    "stdoutSHA256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "ls-tree",
+      "-rz",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+      "--",
+      "Package.swift",
+      "Sources",
+      "HostIntegration",
+      "Examples/ActionsLab"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4489,
+    "stdoutSHA256": "f7e9c4f1ec83d82bf74791153a2f2d3b1a2f2334d1482f12eb3a7f427a6d6951",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Group.entitlements"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 296,
+    "stdoutSHA256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1161,
+    "stdoutSHA256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Sources/ActionsChecks.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 18514,
+    "stdoutSHA256": "74856720624eeb903370d0e06c1933ab35e512b8326d852cface65f634bec27c",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Sources/ActionsLabApp.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2051,
+    "stdoutSHA256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/SystemTests/ActionsSystemTests.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4028,
+    "stdoutSHA256": "9da9e922c1309d19c5d110ce4f94f212d2bb05fe041ea4fd21282c67b9d8cdc3",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/generate.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2381,
+    "stdoutSHA256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/project.yml"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 3646,
+    "stdoutSHA256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Compose.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1878,
+    "stdoutSHA256": "da93f2678261f15ea1028ae8b434a4da98029623eead0832cf30f9d908b1ad9a",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Devices.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4801,
+    "stdoutSHA256": "01d4eb0e894d0d27d7ebccfb0feaf8a338bf04d6e181fc2b1677ad1268a7e77c",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Diagnostics.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1101,
+    "stdoutSHA256": "75ab859fbac405174c77819a2d3f4b28051bad1920b95b5e5f7ccee349dcaca1",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Extensions/AIComposeActionViewController.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 7481,
+    "stdoutSHA256": "7cb90f6346cf2ad80c50232b62b4dbe584f41c5290ec2af8430553f6805ad5e7",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Extensions/AIComposeShareViewController.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2415,
+    "stdoutSHA256": "eeb937ab1facd91ebce299abb1b4fc1ad2a44b9daf3965f88474adf8179e709b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Extensions/ComposeAction-Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1921,
+    "stdoutSHA256": "317354b1552ee378b69541451eefb7dc33f00956a179482c27b3160564755ecb",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Extensions/ComposeShare-Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1916,
+    "stdoutSHA256": "c3a2021543eb95b9847301218286a59de21de3ad5ec06f7fb72a5f798d700717",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Extensions/SpotlightPreview-Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1444,
+    "stdoutSHA256": "9f6c765665a818cbb80dfaeb59637a43b7b22c73bcad3041e09cbc2ecc7e1243",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Extensions/SpotlightPreviewViewController.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2446,
+    "stdoutSHA256": "1f6c90042fa119039b24ec0a07061c6f3aa34b7b7b8ceb24a99a0a7698c5e781",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/HostBindings.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 28571,
+    "stdoutSHA256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Localization/he.lproj/Localizable.strings"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4086,
+    "stdoutSHA256": "54cf14936f7c221b47218c6597c063edf306db552d1c70dea89b7163b9bbcc0f",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/NativeData.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 5026,
+    "stdoutSHA256": "fc523611d9f3bea13248f7b667a557653bfd63da991c79b84fc7c621ac0a372b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Pickers.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 9534,
+    "stdoutSHA256": "9a0d16a718423b378c70c015eb900b5fe18c57e328e27c26331565e07468f71b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Snippets.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4693,
+    "stdoutSHA256": "20b0cfbb75c61bb538b0b87902acc6e021768f40fa0ee8d9b3c8e2a95fa756fd",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/Spotlight.swift.template"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1185,
+    "stdoutSHA256": "a680792ed1c96f57dd89a5395b21daa2de3a1532de0a44066dd09f8078cbd712",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/install.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1994,
+    "stdoutSHA256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Package.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 539,
+    "stdoutSHA256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/AIComposeInputController.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 12248,
+    "stdoutSHA256": "fa9361f16b73bb08f14d39fe747dbcf5c4bae52f5bce8ba3ba3db138a9ddcbb1",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/ActionDiagnostics.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2300,
+    "stdoutSHA256": "94ea559f1e7f444dfb8d68e93d6a431b9b647e576e6dec2561f6ac1fb575937b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/ActionStorage.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 8427,
+    "stdoutSHA256": "0029ec60b049ff42fdd6561025b9ea8db798004fc7219a3c4266c5aa15545f22",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 11682,
+    "stdoutSHA256": "f6cefb7dd203e7204ff93f41be13deb35a7be869da0ff2c1f6760cd67c552b41",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1929,
+    "stdoutSHA256": "0c6ff050071cb6b7c608aaf4bbcb22ae73809a11c01df18e4fe34b97249eec6c",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2910,
+    "stdoutSHA256": "aa2562ef16c14a2499098b5dcabb901dc761dc6c444ca00f70d4598fd30c1e76",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/MixedMenuParser.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 7687,
+    "stdoutSHA256": "0c0e9e546192f7498dcb124d5e7384029277c0e3c6c818cce1eabcc64877db1e",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 3030,
+    "stdoutSHA256": "ec58a643b753cdbbcad4e5bbda997cd0127df58ff13f56378a4730146980daf8",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/NativeData.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 7613,
+    "stdoutSHA256": "92d595ffecc279a0439baeef14672d5c79caacfc2755a1b0778ccdb3573e44dd",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/PickerEngine.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 8546,
+    "stdoutSHA256": "d7f70411acf717361eb789f6873da8656a3bf6f0715142bcee47f78e7384e7e0",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/Presentation.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4437,
+    "stdoutSHA256": "2fa51b5cee1e77af902d1c419c356dd398418a988ab42cd8fd05644435f171c4",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/SharedComposeStore.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 9493,
+    "stdoutSHA256": "8ce2a165e71fa69d37ad8d1cf4a729fd746ddaac0e385454c626c79e74b7e556",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/Spotlight.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4237,
+    "stdoutSHA256": "28dda9aa4cfd9e969f6fde2726d5da1ea1269276b826da9d7cee4f16e400c795",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsActions/UnifiedPickerParser.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 10689,
+    "stdoutSHA256": "631b3e4746d64d90f47522a41a09ccc02e6843871187d9fcd21cadb5923ed6a1",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsKit/Bridge.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 16657,
+    "stdoutSHA256": "10d8f80134f1e4c88108b6577bcbe9ada62e91de7c4c434ce3dcf705e21f1270",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsKit/DiagnosticsView.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 3733,
+    "stdoutSHA256": "3359713db2c906590d0477ca8a886b6db8c0534404a48143edcfd732e16bf607",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsKit/Models.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 14332,
+    "stdoutSHA256": "958d31e2b1ad5fa1b8d7254c23aebaf55856f984921a99b7276f59c490222dd0",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 8276,
+    "stdoutSHA256": "458e26532b27739d9a26a6f0b8f35d2322710eb38f37d792fdf976a786691575",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 9629,
+    "stdoutSHA256": "2d13185d1032969608f17865806f0e5a8879190f5b7912f96e4e6a1bae1e2982",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Sources/iTorahShortcutsKit/Storage.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 9580,
+    "stdoutSHA256": "9a5d4f31a67fc2ded7f7094c0ea751b4dad0b5bd2280d558272bebf07c5e4610",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "add",
+      "--sparse",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "diff",
+      "--cached",
+      "--name-only",
+      "--diff-filter=ACDMRTUXB",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 611,
+    "stdoutSHA256": "34c652cf004a6fb8dc5dff73a3e9e1f5362fa2ba0cfc516400e8ee2db5095e1c",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "diff",
+      "--cached",
+      "--binary",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 82026,
+    "stdoutSHA256": "297693e6d3e9bc60cafb99594a5e36af33f0c936edb129e9f17c81a4349f1b9f",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "diff",
+      "--cached",
+      "--check",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 0,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/update_project.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 57398,
+    "stdoutSHA256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/update_project.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "6a913aab9159c3c6391363219c15305ac6cbc22b05ad16a2fae1f7d038640f76",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/ProductSplit/miniapps_extensions.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 9346,
+    "stdoutSHA256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/ProductSplit/miniapps_extensions.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "b8f7d0520c545ceb439c70217d72d2e386bf4f8a623e5323143f67084f8e59ce",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/ProductSplit/extension_inventory.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4427,
+    "stdoutSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/ProductSplit/extension_inventory.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "9bf9a1e218e8819a70564ecf3fa694b500e8e084a616531d3c9339df40d8dd0c",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/CI/IntegrationValidation/project_graph.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 27514,
+    "stdoutSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/CI/IntegrationValidation/project_graph.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "e66c9c60c2cca1913be14415647e799bf7ccad193853031c26d4a4c1001a126d",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:AI_HLY.xcodeproj/project.pbxproj"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 341932,
+    "stdoutSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:AI_HLY.xcodeproj/project.pbxproj"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "41614b59d08172248be6b4669d0db54f8a08e524d5472b66a8e49298050d8ac1",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/install.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 27917,
+    "stdoutSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/install.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "3558c4521ec1f0bf00074801294ad8a2253e1bee3bb6ac61e4b7623f2590188b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/generate_manifest.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 30015,
+    "stdoutSHA256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/generate_manifest.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "884ee6bf1ea1eb08f12d4f940a7669c7ce6ac561bb259815d5ee224b6bcbd6d5",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/native_artifacts.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 55791,
+    "stdoutSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Scripts/SDK/native_artifacts.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "c9f14e01bd20aef929e0f4ca14b40983d1574c03042d1f8b1c2e41d318e1ade7",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 20612,
+    "stdoutSHA256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "091d85d235017901a47c8412933f82d45f4a1d234dfe74874abedc4d3780012e",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "show",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Packages/HanlinAppExtensionsSDK/Package.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 4990,
+    "stdoutSHA256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "rev-parse",
+      "005c2e44bf64054362c5fbcfa89a1d24dfaa101d:Packages/HanlinAppExtensionsSDK/Package.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 41,
+    "stdoutSHA256": "cc75092aceb788bbb218f1e79774fd9f4edb545176e8d9d58095477ad0e3e36c",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Package.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 539,
+    "stdoutSHA256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:HostIntegration/install.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1994,
+    "stdoutSHA256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/generate.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2381,
+    "stdoutSHA256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/project.yml"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 3646,
+    "stdoutSHA256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Sources/ActionsLabApp.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 2051,
+    "stdoutSHA256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 1161,
+    "stdoutSHA256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/shortcuts-host-installer-3be487f3",
+      "show",
+      "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8:Examples/ActionsLab/Group.entitlements"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 296,
+    "stdoutSHA256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-files",
+      "--stage",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 152,
+    "stdoutSHA256": "400541f1b677494df0b2b8447a8590f76d4bba967d1875576752ae12c76de9f1",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-files",
+      "--stage",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 184,
+    "stdoutSHA256": "1c0ce7ef0a22377bd8c066d607673e9ca75dd3e98ca4a094b6c790880ca65236",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-files",
+      "--stage",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 157,
+    "stdoutSHA256": "eb844e6e86d08abbac1bf64e9d65ffdb353dfae024fb09def0427678152e74e5",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-files",
+      "--stage",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 181,
+    "stdoutSHA256": "362dac85739af0e2acaa20f604f55a55de8055695dc47ea7d310fc19d5073774",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-files",
+      "--stage",
+      "--",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 139,
+    "stdoutSHA256": "2e316dfcc84a8ed0f3194950435d49f0ac27af7734733c22f8cadba0c2716740",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "ls-files",
+      "--stage",
+      "--",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 98,
+    "stdoutSHA256": "435ee0605815fc93208ecc475786e5e3ad2726959c292d5371a0cff2ae829ee0",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdoutBytes": 629,
+    "stdoutSHA256": "f7ab9f74d77fb53c6053416c6f608c3b795877baa45e136c9d950f5633b1e17d",
+    "stderr": ""
+  }
+]

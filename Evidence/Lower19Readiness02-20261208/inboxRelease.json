@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_16117fd437c04c3999c18bc6f7ee7182/script.py\"],\"output\":\"[{\\\"recipient\\\": \\\"agent:agent-0a4c9cd75a24461a93dfcc444ea6f39f\\\", \\\"result\\\": {\\\"ok\\\": true, \\\"id\\\": \\\"msg-d976d2e0a076469994f8f1ac1ded4829\\\", \\\"created_at\\\": 1796737577, \\\"target\\\": \\\"agent:agent-0a4c9cd75a24461a93dfcc444ea6f39f\\\"}}, {\\\"recipient\\\": \\\"agent:agent-9c19f2bbacf14d8287c58455fe2947e9\\\", \\\"result\\\": {\\\"ok\\\": true, \\\"id\\\": \\\"msg-c753d8938ce14e7d9547cfedc4323eae\\\", \\\"created_at\\\": 1796737577, \\\"target\\\": \\\"agent:agent-9c19f2bbacf14d8287c58455fe2947e9\\\"}}]\",\"duration\":0.21,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_16117fd437c04c3999c18bc6f7ee7182/script.py"
+    ],
+    "output": "[{\"recipient\": \"agent:agent-0a4c9cd75a24461a93dfcc444ea6f39f\", \"result\": {\"ok\": true, \"id\": \"msg-d976d2e0a076469994f8f1ac1ded4829\", \"created_at\": 1796737577, \"target\": \"agent:agent-0a4c9cd75a24461a93dfcc444ea6f39f\"}}, {\"recipient\": \"agent:agent-9c19f2bbacf14d8287c58455fe2947e9\", \"result\": {\"ok\": true, \"id\": \"msg-c753d8938ce14e7d9547cfedc4323eae\", \"created_at\": 1796737577, \"target\": \"agent:agent-9c19f2bbacf14d8287c58455fe2947e9\"}}]",
+    "duration": 0.21,
+    "returncode": 0
+  },
+  "isError": false
+}

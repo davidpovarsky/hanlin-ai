@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_ef0ade8de910\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796860497.1241734,\"started_at\":\"2026-12-09T23:54:57.201730+00:00\",\"finished_at\":\"2026-12-09T23:54:58.643817+00:00\",\"duration_s\":1.44,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"name\\\": \\\"installer-bootstrap\\\", \\\"returncode\\\": 0, \\\"elapsedSeconds\\\": 0.3659760969458148, \\\"resultSHA256\\\": \\\"9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da\\\", \\\"stdout\\\": \\\"\\\"}\\n{\\\"summarySHA256\\\": \\\"cb0943dd3cd0d30437318f99afcae1d8396ec12bc9f126b4125837e6f7851c05\\\", \\\"phase\\\": \\\"candidate01\\\", \\\"success\\\": true}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_ef0ade8de910",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796860497.1241734,
+      "started_at": "2026-12-09T23:54:57.201730+00:00",
+      "finished_at": "2026-12-09T23:54:58.643817+00:00",
+      "duration_s": 1.44,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"name\": \"installer-bootstrap\", \"returncode\": 0, \"elapsedSeconds\": 0.3659760969458148, \"resultSHA256\": \"9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da\", \"stdout\": \"\"}\n{\"summarySHA256\": \"cb0943dd3cd0d30437318f99afcae1d8396ec12bc9f126b4125837e6f7851c05\", \"phase\": \"candidate01\", \"success\": true}"
+    }
+  },
+  "isError": false
+}

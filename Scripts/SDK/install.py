@@ -27,6 +27,7 @@ BOOTSTRAP_PATTERNS = (
     "/Packages/*/Package.swift", "/AI_HLY.xcodeproj/project.pbxproj",
     "/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
     "/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+    "/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
     "/AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
     "/Vendor/NodeMobile/Package.swift",
     "/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
@@ -72,7 +73,17 @@ def read_lock(path: Path) -> dict:
         raise ValueError("SDK products must be exact public product names")
     if len(set(products)) != len(products):
         raise ValueError("SDK product selection contains duplicate names")
-    return {"revision": revision, "products": products}
+    test_targets = value.get("includeTestTargets", [])
+    if not isinstance(test_targets, list) or not all(
+            isinstance(name, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*", name)
+            for name in test_targets):
+        raise ValueError("SDK test targets must be an array of exact canonical target names")
+    if len(set(test_targets)) != len(test_targets):
+        raise ValueError("SDK test target selection contains duplicate names")
+    lock = {"revision": revision, "products": products}
+    if test_targets:
+        lock["includeTestTargets"] = test_targets
+    return lock
 
 
 def destination_path(host: Path, relative: str) -> Path:
@@ -405,16 +416,26 @@ def prepare_checkout(host: Path, lock: dict, relative: str, repository: str = RE
     return destination, receipt
 
 
-def generate_profile(root: Path, products: list[str]) -> dict:
+def generate_profile(root: Path, products: list[str], *, include_test_targets: list[str] | None = None) -> dict:
     generator = root / "Scripts/SDK/generate_manifest.py"
     if not generator.is_file():
         raise ValueError("Pinned source does not contain the shared SDK manifest generator")
     try:
-        run([sys.executable, str(generator), "--products", *products], cwd=root)
+        arguments = [sys.executable, str(generator), "--products", *products]
+        for name in include_test_targets or []:
+            arguments.extend(("--include-test-target", name))
+        run(arguments, cwd=root)
         description = json.loads(run(["swift", "package", "--package-path", str(root), "dump-package"]))
         declared = {item["name"] for item in description["products"]}
         if declared != set(products):
             raise ValueError(f"Generated product closure differs from the host lock: {sorted(declared)}")
+        if include_test_targets:
+            declared_tests = {item["name"] for item in description["targets"] if item["type"] == "test"}
+            if not set(include_test_targets) <= declared_tests:
+                raise ValueError("Generated profile omitted a requested canonical test target")
+            profile = json.loads((root / GENERATED[1]).read_text())
+            if profile.get("includeTestTargets") != include_test_targets:
+                raise ValueError("Generated test target provenance differs from the host lock")
         return description
     except Exception:
         # These two files were verified as installer-owned before generation.
@@ -426,12 +447,16 @@ def install(host: Path, lock_path: Path, destination: str, cache: Path,
             *, repository: str = REPOSITORY_URL, source_cache: Path | None = None) -> dict:
     host = host.resolve(strict=True)
     lock = read_lock(lock_path)
+    test_targets = lock.get("includeTestTargets", [])
+    profile_options = {"include_test_targets": test_targets} if test_targets else {}
     root, _ = prepare_checkout(host, lock, destination, repository, source_cache)
     receipt = {"schemaVersion": 1, "repository": repository, "revision": lock["revision"],
                "products": lock["products"], "state": "source-ready",
                "generatedSHA256": generated_hashes(root)}
+    if test_targets:
+        receipt["includeTestTargets"] = test_targets
     write_json(root / RECEIPT, receipt)
-    description = generate_profile(root, lock["products"])
+    description = generate_profile(root, lock["products"], **profile_options)
     # Generation already changed the two managed outputs. Persist their exact
     # ownership before path validation or sparse source fetching can fail, so an
     # interrupted installation remains retryable without admitting manual edits.
@@ -445,7 +470,7 @@ def install(host: Path, lock_path: Path, destination: str, cache: Path,
     if any(target["name"] == "AI_Hanlin" for target in description["targets"]):
         # The full application manifest inventories its original Swift/resource
         # files. Regenerate only after this selected source tree is materialized.
-        description = generate_profile(root, lock["products"])
+        description = generate_profile(root, lock["products"], **profile_options)
         regenerated_graph = selected_package_graph(root, description)
         if regenerated_graph != graph:
             raise ValueError("Selected package closure changed after source materialization")
@@ -488,7 +513,9 @@ def check(host: Path, lock_path: Path, relative: str) -> dict:
     receipt = json.loads((root / RECEIPT).read_text())
     verify_owned_changes(root, receipt)
     if (receipt["state"] != "installed" or receipt["revision"] != lock["revision"]
-            or receipt["products"] != lock["products"] or git(root, "rev-parse", "HEAD") != lock["revision"]
+            or receipt["products"] != lock["products"]
+            or receipt.get("includeTestTargets", []) != lock.get("includeTestTargets", [])
+            or git(root, "rev-parse", "HEAD") != lock["revision"]
             or generated_hashes(root) != receipt["generatedSHA256"]):
         raise ValueError("SDK installation does not match the host lock and generated profile")
     verify_package_closure(root, receipt)

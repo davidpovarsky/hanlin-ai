@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "kind": "Actual paired portable selector evidence",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "PORTABLE_TWO_METHOD_PASS_NATIVE_NOT_RUN",
+  "sourceBase": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "actualRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01",
+  "qualificationRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-qualification02",
+  "sourceReview": {
+    "git": "bf111e8d93d1792c1705cf512fb0f00541503f0d",
+    "bytes": 18391,
+    "sha256": "85384b87d6a7af799b77c7d10018ff96fd107f1f393f26c01d1b5197fea0bf19"
+  },
+  "baseline": {
+    "job": "job_d948b44fb875",
+    "exit": 1,
+    "elapsedSeconds": 0.3154305990319699,
+    "childMaxRSSKiB": 58244,
+    "classificationGit": "df48e76602a7f58672655ba76b723b3b388359aa"
+  },
+  "candidate": {
+    "job": "job_009c7e72260b",
+    "exit": 0,
+    "elapsedSeconds": 0.31577936303801835,
+    "childMaxRSSKiB": 58252,
+    "methods": 2,
+    "skips": 0
+  },
+  "files": [
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/RUN.template.py",
+      "gitBlob": "84034b8bcd972f20770cc707a914dbc552d3fc60",
+      "bytes": 8162,
+      "sha256": "377fc84a367b69560cf43de32bbf53c6024e5e2dff48daa1ee5b82a2ac1e0382"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/CLOSE.py",
+      "gitBlob": "d2de71557e7360fb376849041b50f55cc50dcbca",
+      "bytes": 4474,
+      "sha256": "0282e07838cdf648b26bc9e291edcb68f6b7d64b885db7f7e9221d67348162f3"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/INPUTS.json",
+      "gitBlob": "e6892a44cfd32f7916cf7be67fea146d29da1245",
+      "bytes": 6820,
+      "sha256": "1b2cf1dca7082283afe25ca7be3997b09f172e8b2dae5b0388d04ca968b3d4e3"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/PLAN.json",
+      "gitBlob": "68f94c6d181429d73c2627ffe8671569cef67ee9",
+      "bytes": 44011,
+      "sha256": "4fdab7e1ed58eac0adb80b082001c8a08ee9a2b57d470a7fbe7bc22d602c5251"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/DEPENDENCIES.json",
+      "gitBlob": "13515cbc5f715e346e5ba70a6e2c39953676e8ec",
+      "bytes": 149668,
+      "sha256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/RUN.actual.py",
+      "gitBlob": "2f1422d879a707db07fb0cfe6ddcdeff4e63e7d3",
+      "bytes": 8151,
+      "sha256": "d61336fd4676293c3f725b2540f233ceceb6e52a53bcee838f84a492a5eb509c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/STAGE.bound.py",
+      "gitBlob": "e4db7bb11108b140e61bd5394edb1075bbb59215",
+      "bytes": 13825,
+      "sha256": "190a57bc48eaad3492d4b2b5294168c6056b3270ea3180501b5077918f9ca129"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/STAGE.dispatch.py",
+      "gitBlob": "408dbffa2b1d7e986e018342048765a606f98fb6",
+      "bytes": 2180,
+      "sha256": "506f0abf9f13989d7f0c6a8d55330e9af36c54d8b5b2a9df0cfb3f81d476952a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/ROOT-STAGE-AUTHORITY.json",
+      "gitBlob": "48a520140abd77321cf70350c5720929c89a7db1",
+      "bytes": 3354,
+      "sha256": "452de611939d01bc0d7a2c20d59ea8a2f9ca7b237e6748bb6ac07a19c4bb771c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/STAGE-NOTICE.original.json",
+      "gitBlob": "55dd1b8d96e635b3ea3296d44292aae516a84e36",
+      "bytes": 169,
+      "sha256": "f9bee880770d0aef492ece753fa1414cd0abd00cdbe987f7c6b16169a4440c2f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/BASELINE.dispatch.py",
+      "gitBlob": "97c41e6d1147083b388be7cd2d0b1a17e7f4cf0c",
+      "bytes": 1419,
+      "sha256": "c42395fb5774576ed356228fe60e36065941ded86beb47bb09c2f53a9a6c38f8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/BASELINE-CLOSE.dispatch.py",
+      "gitBlob": "8002cc3cad99fe95140529d410111c264134421a",
+      "bytes": 1343,
+      "sha256": "2cd72570a3fff2ac749b3251a352821cd55c128bcd2dd11195abe73857548a60"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/ROOT-CANDIDATE-AUTHORITY.json",
+      "gitBlob": "d83dc5e52dc3ac29a86d6b91cb74c9383c191d77",
+      "bytes": 2835,
+      "sha256": "e7e22971e9843b94461d48cfd0b5011b2039bb95cf984be6c839e4fde461fac8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/AUTHORITY-candidate.json",
+      "gitBlob": "561acdcaf49e74d082394a2fa40ba853c8324822",
+      "bytes": 991,
+      "sha256": "62b0ab9c1f8968ae69ccb45cf0b00084ec7449e5e29682146bf982094be02ecb"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/CANDIDATE-NOTICE.original.json",
+      "gitBlob": "797dec06810d26696147100c6fa6ccbcf53dc7b0",
+      "bytes": 169,
+      "sha256": "2ed7bb25ab40e94f1b633f0e539875da874e9c47859976226e3c77d028d8c830"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/CANDIDATE.dispatch.py",
+      "gitBlob": "8c4d23e7401c76c1e2b45e67870a6966e5404d47",
+      "bytes": 1705,
+      "sha256": "539813008900b3ccb6f70f627430682d3c23571ab589184814f9471f86e3fc5a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/CANDIDATE-CLOSE.dispatch.py",
+      "gitBlob": "c6f6bc0e72cc604aa03ec4ed2c6746233c9e34db",
+      "bytes": 1346,
+      "sha256": "dc00a8a4d5f7279512ea92969f2d36ee621d6ddc82015082807812d753d4a27e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/BASELINE-CLASSIFICATION.json",
+      "gitBlob": "df48e76602a7f58672655ba76b723b3b388359aa",
+      "bytes": 2700,
+      "sha256": "cafb370c610c833b1d3aa9cad53a0c72861977ca96aba8db7fee0db077a1882d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/stage01/RESULT.json",
+      "gitBlob": "69f935e186003a274c432cc9544f9d4c98caeade",
+      "bytes": 1353,
+      "sha256": "9753425dc69aa765b08cc8d384f2ba5f160b2357b37f8e8ad0b2e427b956d026"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/stage01/PAIRED-CLOSURE.json",
+      "gitBlob": "86c4d9ebffd806e2656b66eaf2afe2991a5a2183",
+      "bytes": 1089,
+      "sha256": "b47500a66ea705c15faa650d678dc4b355a5f969c67074dba30af9aacd36fbfd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/stage01/STAGE-LAUNCH.json",
+      "gitBlob": "af53ad97be64ae11e01dddf0622574a4f48cb351",
+      "bytes": 585,
+      "sha256": "8da8753f6b0b6d9c46865c686a3a20afd3627816503d681944c973a631558bc7"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/stage01/BASELINE-SOURCE-FREEZE.json",
+      "gitBlob": "1ed14453124c00bc89bcdaabb537e5ce851f3267",
+      "bytes": 2848,
+      "sha256": "b0e71194ad6f620bc83e2b67f8d2dcfb1b9e0bf10093902a05de5f84d2915347"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/stage01/CANDIDATE-SOURCE-FREEZE.json",
+      "gitBlob": "db968477672284cb2c151b254f9dc4743a739f5b",
+      "bytes": 2849,
+      "sha256": "d0b12c20fd229c1461c868a3cdbbe34e6eaeeeb99af82a5806c4b5cebce05d7d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/stage01/AUTHORITY-baseline.json",
+      "gitBlob": "9dfc439dfb91fbd78035bac9edf353e42fa9309b",
+      "bytes": 802,
+      "sha256": "5f61b5c9c457e08fae2a885593ed7aa911bd381eb297a8a771e95d4b90451b05"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-baseline01/RESULT.json",
+      "gitBlob": "32462093c7a25bbbd22ae080b771c000d29044ea",
+      "bytes": 2139,
+      "sha256": "3b643314091ac2f6e41b736986829216b3e28d471d94c83847a8150dba91e7f4"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-baseline01/stdout.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-baseline01/stderr.log",
+      "gitBlob": "d3f0d6d46264687df87029464c36ae239d47bd75",
+      "bytes": 3954,
+      "sha256": "4ff5f2faa2661427e46b5f6bac705aec75a1fbe50f82e3f22451a84196c8f3ad"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-baseline01/PAIRED-CLOSURE.json",
+      "gitBlob": "f8e2bc63426d4d3a02fcec36f05fe5abc571c009",
+      "bytes": 1721,
+      "sha256": "a34d8006ee355d045478b0fab0e99c023b245d95d0e2ce209223a45b3465b51f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-baseline01/PROVIDER-TERMINAL.json",
+      "gitBlob": "4697a3933d2d6e4cbae1e6f353b732228278d7b4",
+      "bytes": 6983,
+      "sha256": "a94e8608cd4aeb542c96fb8275f00d6ce56d882de7a9aab40c2f496502b7a114"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-candidate01/RESULT.json",
+      "gitBlob": "cae014ea90047a6f859aed0401194764da5c3f04",
+      "bytes": 2142,
+      "sha256": "e33d51a3555461f92006b5e4bf3177570f2c1fe11c964d285abde7b080882a80"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-candidate01/stdout.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-candidate01/stderr.log",
+      "gitBlob": "5348b838bfebcb029938f44b676834bd94e6877e",
+      "bytes": 458,
+      "sha256": "413cab6be3d2e2723865cd00b8f1cc0c15e4369d8874a9fa9b94bd968842cc6d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-candidate01/PAIRED-CLOSURE.json",
+      "gitBlob": "062df487410b96fb93c5214a09caba9e5511577f",
+      "bytes": 1722,
+      "sha256": "53055ad392ebe0e159c979fb9b25dfb4b6fc68a7ce4a7101281df1f63d1c881d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/actual-candidate01/PROVIDER-TERMINAL.json",
+      "gitBlob": "87a2b422b1521a46f1612043de4ea0e7ada53c72",
+      "bytes": 3411,
+      "sha256": "90d47d03cb030f9624a96e74404282df413861682d6f4c8587976e3d3b82482a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/Controls/METADATA-CLOSURE.json",
+      "gitBlob": "70971c7f2d9f41071f89da8c1b071f5b9d24f0ea",
+      "bytes": 1583,
+      "sha256": "b969f25a5cc00abe81e9cea673ecb689ff7bcd8f52aecebaab81ac2111e981b6"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/RUNTIME-HANDBACK.original.json",
+      "gitBlob": "7f3999e15301ceb3664d253f9fb8039c33943bae",
+      "bytes": 330,
+      "sha256": "17c707a05faa9ae967254c102194b76434c8d530b73df9fe058385f63922ef00"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01/ACCEPTANCE.md",
+      "gitBlob": "d70f26109b713a00c2f549aec2913eaf24781e98",
+      "bytes": 4814,
+      "sha256": "9023d36696ff1bf1851cab6c2627289d97302a4c707bff6923ccbd30a5aa84c3"
+    }
+  ],
+  "indexExcludesItself": true
+}

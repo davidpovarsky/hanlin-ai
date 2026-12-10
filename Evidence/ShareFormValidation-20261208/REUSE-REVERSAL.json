@@ -1,0 +1,31 @@
+{
+  "scope": "Exact read-only reconstruction tokens for independent source reuse; no extra test execution",
+  "runtime": {
+    "path": "Scripts/OpenUI/native-runtime.mjs",
+    "finalSHA256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+    "replaceOnce": {
+      "from": "  // existing field errors and schedules their normal projection. It does not\n  // render to refresh fields, change values or invoke actions.",
+      "to": "  // existing field errors; it never renders, changes values or invokes actions."
+    },
+    "originalFocusedSHA256": "c8c9c36017c8dfc5db4b94e83fdbe4c6800e16e54c31c2cff6e33efa6d6e2c83"
+  },
+  "test": {
+    "path": "Scripts/OpenUI/native-input-order.test.mjs",
+    "finalSHA256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4",
+    "replaceOnce": [
+      {
+        "from": "Form(\"first\", Buttons([]),",
+        "to": "Form(\"first\", null,"
+      },
+      {
+        "from": "Form(\"second\", Buttons([]),",
+        "to": "Form(\"second\", null,"
+      },
+      {
+        "from": "    assert.equal(h.messages.filter(m => m.kind === 'error').length, 0, 'The program must be valid in the original catalog');\n",
+        "to": ""
+      }
+    ],
+    "originalFocusedSHA256": "d400015d7c0ba91065c2841d795f928c0aa22e87340af3560a24261a56894a57"
+  }
+}

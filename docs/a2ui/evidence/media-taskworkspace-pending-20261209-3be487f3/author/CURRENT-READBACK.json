@@ -1,0 +1,22 @@
+{
+  "schema": "MEDIA_PENDING_PRODUCER_ADDENDUM_READBACK_1",
+  "utc": "2026-12-09T18:57:28.487639+00:00",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/producer-addendum02/immutable02/MANIFEST.json",
+    "bytes": 8128,
+    "sha256": "3cbb7c0562603c84b285ffea4e87baa49e6b42074bf671e0a7352a305de323d5"
+  },
+  "payloads": 42,
+  "payloadBytes": 564660,
+  "originCopies": 39,
+  "allBytesAndModesExact": true,
+  "prior33Unchanged": true,
+  "candidate": {
+    "bytes": 9340,
+    "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+  },
+  "fullThreePathDiffSHA256": "dc411dfc70bd54cdb9b09fadc6b30277d655d29be5fa003e67796049d324f1dd",
+  "testStatus": "18 NOT_RUN",
+  "producerStatus": "NOT_RUN",
+  "noCommitOrPush": true
+}

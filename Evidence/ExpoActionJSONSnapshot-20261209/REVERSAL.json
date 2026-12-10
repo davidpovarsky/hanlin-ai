@@ -1,0 +1,25 @@
+{
+  "schema": "EXPO-JSON-SNAPSHOT-REVERSE01",
+  "baseCommit": "78e3b6f7ccc9e4616176543cd1a394e7ebb9c982",
+  "sourceSHA256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+  "testSHA256": "501b4f831da0d8ebd158aea06f199ee11ef431b42937794fe8e35f502bedced6",
+  "sourceReverseExact": true,
+  "operations": [
+    {
+      "kind": "replace-existing-private-walker",
+      "before": "function assertJSONValue(value: unknown, ancestors = new Set<object>()): asserts value is MiniAppJSONValue {\n  if (value === null || typeof value === 'string' || typeof value === 'boolean') return;\n  if (typeof value === 'number') {\n    if (!Number.isFinite(value)) throw new Error('Action result contains a non-finite number.');\n    return;\n  }\n  if (typeof value !== 'object') throw new Error('Action result contains a non-JSON value.');\n  if (ancestors.has(value)) throw new Error('Action result contains a cycle.');\n  ancestors.add(value);\n  try {\n    if (Array.isArray(value)) {\n      for (const item of value) assertJSONValue(item, ancestors);\n    } else {\n      const prototype = Object.getPrototypeOf(value);\n      if (prototype !== Object.prototype && prototype !== null) throw new Error('Action result must contain plain JSON objects.');\n      for (const item of Object.values(value)) assertJSONValue(item, ancestors);\n    }\n  } finally { ancestors.delete(value); }\n}\n\n",
+      "after": "function snapshotJSONValue(value: unknown, ancestors = new Set<object>()): MiniAppJSONValue {\n  if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;\n  if (typeof value === 'number') {\n    if (!Number.isFinite(value)) throw new Error('Action result contains a non-finite number.');\n    return value;\n  }\n  if (typeof value !== 'object') throw new Error('Action result contains a non-JSON value.');\n  if (ancestors.has(value)) throw new Error('Action result contains a cycle.');\n  ancestors.add(value);\n  try {\n    if (Array.isArray(value)) {\n      const snapshot: MiniAppJSONValue[] = [];\n      for (const item of value) snapshot.push(snapshotJSONValue(item, ancestors));\n      return snapshot;\n    } else {\n      const prototype = Object.getPrototypeOf(value);\n      if (prototype !== Object.prototype && prototype !== null) throw new Error('Action result must contain plain JSON objects.');\n      const snapshot: Record<string, MiniAppJSONValue> = Object.create(null);\n      for (const [key, item] of Object.entries(value)) snapshot[key] = snapshotJSONValue(item, ancestors);\n      return snapshot;\n    }\n  } finally { ancestors.delete(value); }\n}\n\n"
+    },
+    {
+      "kind": "serialize-only-returned-checked-snapshot",
+      "before": "      assertJSONValue(value);\n      const encoded = JSON.stringify(value);",
+      "after": "      // Serialize only the checked snapshot, never re-read source getters or toJSON.\n      const snapshot = snapshotJSONValue(value);\n      const encoded = JSON.stringify(snapshot);"
+    }
+  ],
+  "typedExportsUnchanged": true,
+  "wholeServiceReverseExact": true,
+  "deliveryACKCancelSuffixExact": true,
+  "sameBaselineTests": true,
+  "productDiffCheckExit": 0,
+  "nativeActions": false
+}

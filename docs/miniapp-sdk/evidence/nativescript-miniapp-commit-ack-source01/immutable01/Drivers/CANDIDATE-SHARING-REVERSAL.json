@@ -1,0 +1,29 @@
+{
+  "original": "Drivers/BASELINE.py",
+  "originalSHA256": "96bc607ac2ca6d8633905f0ce57c21461bf7c674cee12f5e3f9c980b9118193f",
+  "currentSHA256": "058599c3433b7adc1f7a78015a673b5c1d56a9c98a6f4a9035b57f8b21660bcc",
+  "operations": [
+    {
+      "old": "D=E/'actual-baseline01'",
+      "new": "D=E/'actual-candidate-sharing01'"
+    },
+    {
+      "old": "BASELINE-SOURCE-FREEZE.json",
+      "new": "GENERATED-SOURCE-FREEZE.json"
+    },
+    {
+      "old": "'baselineCommand'",
+      "new": "'sharingCommand'"
+    },
+    {
+      "old": "'authoredFreezeSHA256'",
+      "new": "'generatedFreezeSHA256'"
+    },
+    {
+      "old": "One unchanged original Node runner with new ACK selectors against the original5f83 generated facade. No generator/native execution in this baseline.",
+      "new": "One unchanged original Node runner owns the complete existing sharing test file on current generated inputs. Original2 methods plus new3 methods/12 nested ACK cases; no native execution."
+    }
+  ],
+  "wholeInverseExact": true,
+  "executionResourceClosureBodyUnchanged": true
+}

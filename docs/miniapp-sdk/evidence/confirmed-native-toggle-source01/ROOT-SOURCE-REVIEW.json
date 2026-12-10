@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "Root independent confirmed Toggle source review",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "reviewer": {
+    "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "sourceManifest": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+  "sourceReadback": "e2a7c2d3fc8bfa30e617dd03ca9867668768448e",
+  "solePeer": "2ec23c34e0bd550768864d6789f8fa0ddd5e20b8",
+  "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+  "original": {
+    "bytes": 8778,
+    "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+    "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+  },
+  "candidate": {
+    "bytes": 14920,
+    "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71",
+    "gitBlob": "cd283cb7cb7b81078cc69997f9a551963a2fb92d"
+  },
+  "verdict": "SOURCE_CLEAR_NATIVE_NOT_RUN",
+  "actualReview": {
+    "allEightPayloadsAndManifestReadbackAndPeerReadInFull": true,
+    "wholeOriginalInverseGroups": [
+      {
+        "label": "reuse the complete original confirmation fixture state-byte reader",
+        "count": 1,
+        "postSHA256": "51204a3c1e3a40b43ea17d880051d3fe77a9bace89fcc3e1c3398c3c5a6d0393"
+      },
+      {
+        "label": "keep legacy JavaScript exact when opt-in suffix is empty",
+        "count": 1,
+        "postSHA256": "b7c3e9bfb538570d6e5243fec9c206e14b410749ad617b7ab1255f72f0030146"
+      },
+      {
+        "label": "opt-in explicit Boolean result using the original native effect field",
+        "count": 1,
+        "postSHA256": "b4717d7e32a7452856aab989bf6ec57cb8a7cba173c602a67500daf93639bd4b"
+      },
+      {
+        "label": "confirmed request only for the new fixture use",
+        "count": 1,
+        "postSHA256": "cda3f64a4d2103d592361bb18d173d0a751539e5e674159fb35682b99af02b59"
+      },
+      {
+        "label": "opt-in private fixture flag; original callers keep false",
+        "count": 1,
+        "postSHA256": "d06886e1ba42fa0a97b305a34c73ec807458b99455ba7a9d8e76a8107ed3763d"
+      },
+      {
+        "label": "append one Boolean-parameterized confirmed Toggle method before the original helpers",
+        "count": 1,
+        "postSHA256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd"
+      }
+    ],
+    "wholeOriginalByteExact": true,
+    "originalMethodPrefixUnchanged": true,
+    "originalDefaultFixtureAndJavaScriptRetained": true,
+    "originalCommandAndRenderOracleUnchanged": true,
+    "productionPathsChanged": 0,
+    "compiledOrExecutedByReview": false
+  },
+  "findings": [
+    "The existing Expo program, original executor, store and command boundary are reused. confirmed defaults false; only the new Boolean-parameterized method opts into the original explicit presentation effect output.",
+    "Both desired false and true are asserted as exact values rather than toggled inversions. A second fresh nonce preserves the desired value while advancing state count/revision.",
+    "Replaying an acknowledged old nonce must retain the latest persisted state. A new store reads the same state and output; stale new-nonce and confirmation requests fail without changing bytes.",
+    "Confirm returns exactly {selected:Bool}, excluding internal changes/presses fields. Late callback/cancel cannot overwrite the completed winner.",
+    "A cancelled independent draft rejects action and confirmation with exact tombstone preservation. A sibling session in that same store can still complete without touching the cancelled state.",
+    "Original broad HanlinNativePresentationError assertions remain scoped to existing contract. Positive current and sibling controls prevent blanket failure from satisfying the test."
+  ],
+  "testAccounting": {
+    "oldMethods": 2,
+    "oldDeclaredCases": 8,
+    "newMethods": 1,
+    "newDeclaredCases": 2,
+    "totalMethods": 3,
+    "totalDeclaredCases": 10,
+    "status": "NOT_RUN"
+  },
+  "limitations": [
+    "Coverage addition; no new production bug reproduction or red/green execution is asserted.",
+    "Source-only review does not establish Swift compilation, UIKit, JavaScriptCore execution or concurrent cancellation scheduling.",
+    "Actual Apple SetValueIntent, interactive Snippet, Share Extension, next Shortcuts action, physical devices, accessibility and RTL remain separate acceptance gates.",
+    "No rich OpenUI snippet admission or public prepared-tree API is introduced."
+  ],
+  "integration": {
+    "rootOnly": true,
+    "productMode": "100644",
+    "preserveAllOtherEntries": true,
+    "pinsChanged": false
+  }
+}

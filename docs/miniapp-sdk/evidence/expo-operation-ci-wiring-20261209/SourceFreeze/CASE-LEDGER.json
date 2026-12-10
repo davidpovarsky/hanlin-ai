@@ -1,0 +1,59 @@
+{
+  "baseCommit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "candidateWorkflowSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+  "baseline": {
+    "kind": "SOURCE_WIRING_GAP",
+    "testRun": false,
+    "source": "READSET.json/testAndMapRead + referenceRead + preflight/compositeActionSearch",
+    "missingInvocation": true
+  },
+  "executed": [
+    {
+      "kind": "original unchanged method",
+      "selector": "Scripts.CI.Tests.test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact",
+      "status": "EXECUTED_PASS",
+      "count": 1,
+      "receipt": "validation/ORIGINAL-YAML-METHOD.json"
+    },
+    {
+      "kind": "controlled Bash semantics",
+      "cases": [
+        "command-success",
+        "command-failure",
+        "log-write-failure"
+      ],
+      "expectedExitCodes": [
+        0,
+        23,
+        1
+      ],
+      "status": "EXECUTED_PASS_CONTROLLED_FIXTURE",
+      "receipt": "validation/PIPELINE-RESULT.json"
+    },
+    {
+      "kind": "source semantics and syntax",
+      "status": "EXECUTED_PASS",
+      "scope": "Full YAML structural normalization, exact byte reverse, condition/pin/artifact comparison, bash -n"
+    }
+  ],
+  "notExecuted": [
+    {
+      "scope": "existing seven Node tests",
+      "status": "NOT_RERUN_UNCHANGED",
+      "testSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "inputRows": "validation/SOURCE-SEMANTICS.json/inputsUnchanged",
+      "note": "No historical pass relabeled as candidate execution"
+    },
+    {
+      "scope": "original cache22 regression policy and broad Python acceptance",
+      "status": "NOT_RUN",
+      "policyChanged": false
+    },
+    {
+      "scope": "GitHub Actions / native / Apple",
+      "status": "NOT_RUN"
+    }
+  ],
+  "caseCounting": "One original unittest method, three controlled shell fixture cases; no new permanent test methods and no combined Node/CI pass count.",
+  "closure": "Synchronous subprocess returns and normal owned fixture cleanup only; no independent PID/PGID observer."
+}

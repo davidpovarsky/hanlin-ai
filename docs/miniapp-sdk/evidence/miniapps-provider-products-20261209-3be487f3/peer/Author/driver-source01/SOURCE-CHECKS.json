@@ -1,0 +1,12 @@
+{
+  "sourceSHA256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+  "originalSHA256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+  "twoWholeSourceInverseGroups": true,
+  "originalProcessControlLoopBytes": 1650,
+  "originalProcessControlLoopSHA256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+  "originalProcessControlLoopExact": true,
+  "writeHelperASTExact": true,
+  "changes": "Only task preflight/command data and post-input summary surround the unchanged original process-control loop. Python/PYTHONPATH/selectors are the existing test route; no new test harness. Per-process serial Git mappings stay within256MiB; no repository configuration write.",
+  "baseline": "NOT_RUN",
+  "candidate": "NOT_RUN"
+}

@@ -1,0 +1,13 @@
+{
+  "atUTC": "2026-12-09T17:10:42.734791+00:00",
+  "kind": "REVIEWER_ONLY_METADATA_ORACLE_ASSUMPTION",
+  "initialSourceSHA256": "e5fbe5b9f8b2f949f10f386302e7a991ea91c77197404cd47baf94246f949d5e",
+  "initialReturnCode": 1,
+  "rawOutput": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_39b48d799c6e45aea78cfbcac44bc627/script.py\", line 49, in <module>\n    assert r[\"mode\"]==420\n           ^^^^^^^^^^^^^^\nAssertionError",
+  "manifestSHA256": "45febe945fb5482ba3df5998ea999567ecaf8e04f15179abd5c68f4dbc0422d3",
+  "actualRecordedPayloadModesDecimal": {
+    "436": 93
+  },
+  "conclusion": "The reviewer incorrectly assumed every copied evidence payload was physical0644. The original copier records actual target modes without requiring0644; Git100644 also represents non-executable0664. Correct the reviewer check to preserve and verify each recorded mode. No author/Root source or manifest mutation, chmod, test or producer rerun.",
+  "knownInitialProgress": "Parent/tree/path set, all98 Git blob hashes and Git100644 checks completed before the first fixed-mode assertion; final verification will be retained separately."
+}

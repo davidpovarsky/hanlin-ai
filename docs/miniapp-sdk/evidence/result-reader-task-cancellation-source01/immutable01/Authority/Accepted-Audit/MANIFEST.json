@@ -1,0 +1,105 @@
+{
+  "schema": "BOUNDED_SHARE_AUDIT_MANIFEST_1",
+  "files": [
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 11525,
+      "sha256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+      "mode": 420
+    },
+    {
+      "path": "Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "mode": 420
+    },
+    {
+      "path": "Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "bytes": 11575,
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "mode": 420
+    },
+    {
+      "path": "Readset/HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 34945,
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+      "bytes": 14720,
+      "sha256": "8b2443330a8016cac0ae2bd0525deb78867f09bc391c942433d24bf6a5bb03aa",
+      "mode": 420
+    },
+    {
+      "path": "Readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "mode": 420
+    },
+    {
+      "path": "Authority/TASK-CURRENT-BOUNDED.json",
+      "bytes": 18837,
+      "sha256": "d43b696293c715577d18d904a90c6da2ac2dbc68742a2689515338b12b89c844",
+      "mode": 420
+    },
+    {
+      "path": "Authority/TASK-PRIOR-FULL.json",
+      "bytes": 62952,
+      "sha256": "ceab741f674b8c648ee565b5ce4f162e1c87746b39841755f832084d840dec83",
+      "mode": 420
+    },
+    {
+      "path": "FIXED-GIT-COMPARISON.json",
+      "bytes": 7436,
+      "sha256": "cebc54cf30468226d1b6dc8edc9c2ce2c959a7e6693360487780ca25b69f11cb",
+      "mode": 420
+    },
+    {
+      "path": "CALLSITE-SEARCH.json",
+      "bytes": 3465,
+      "sha256": "155f8ed85867199fdef0e0f092837f37a0d2c0f85530292fb78ce763bfedc4f9",
+      "mode": 420
+    },
+    {
+      "path": "COVERAGE-BOUNDARY.json",
+      "bytes": 4843,
+      "sha256": "56521fbbdd3cc52f99044ca40ede050123764b719ec642acbf82e810271bad0f",
+      "mode": 420
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 11482,
+      "sha256": "79648114fb925919e0fcb94743f0821d7ca14733e370c2a9e7ff68e7cbde991b",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 1491,
+      "sha256": "55f4b9843269e76f14d32f6559019baf80149b08a38bbc3b7ba867db14861c1b",
+      "mode": 420
+    }
+  ],
+  "payloadCount": 16,
+  "payloadBytes": 244208,
+  "sourceBase": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "noExecution": true
+}

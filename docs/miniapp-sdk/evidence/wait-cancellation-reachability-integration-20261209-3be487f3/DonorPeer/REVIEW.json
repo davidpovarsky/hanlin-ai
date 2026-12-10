@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/shortcuts_source",
+  "agentId": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "verdict": "NO_BLOCKING_DONOR_CUSTODY_FINDING",
+  "scope": "Independent read-only Git/index/physical/origin join of the already reviewed Wait donor. No repeated code-semantics review or execution.",
+  "donor": {
+    "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+    "parent": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+    "tree": "f99834a17875c6b336efd03d0fcc92907e58939c",
+    "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+    "cleanBeforeAndAfter": true,
+    "indexLockAbsent": true
+  },
+  "authority": {
+    "authorLocalCommit": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/publication01/LOCAL-COMMIT.json",
+      "bytes": 74527,
+      "sha256": "666730bc08f3e2c4601d4381f58e630b698ab6c9488f6707f6f1f9e53c69a5e6"
+    },
+    "acceptedSourceManifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "sha256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5"
+    },
+    "priorSourcePeer": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/REVIEW.json",
+      "sha256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c"
+    },
+    "rootSourceReviewSHA256": "f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9"
+  },
+  "joins": {
+    "counts": {
+      "allPaths": 67,
+      "products": 2,
+      "copiedProof": 63,
+      "publicationMetadata": 2,
+      "acceptedManifestPayloads": 43
+    },
+    "all67ChangedGitPathsExact": true,
+    "all67GitIndexPhysicalBytesAndModesExact": true,
+    "all67RecordedPhysicalIdentityFieldsExact": true,
+    "all63OriginalProofBytesStillExact": true,
+    "all43AcceptedManifestPayloadsPresentInCommit": true,
+    "products": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+        "bytes": 8951,
+        "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+        "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+        "gitMode": "100644",
+        "physicalMode": "0o664",
+        "physicalUID": 0,
+        "physicalNlink": 1
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "bytes": 17672,
+        "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+        "gitBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+        "gitMode": "100644",
+        "physicalMode": "0o664",
+        "physicalUID": 0,
+        "physicalNlink": 1
+      }
+    ],
+    "wholeProductPatch": {
+      "bytes": 6682,
+      "sha256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+      "equalAcceptedPatch": true
+    },
+    "publicationMetadata": [
+      {
+        "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/COPY-MAP.json",
+        "bytes": 53120,
+        "sha256": "caa0f606f82efb23826ddd2c65417b63a94797c52c11f5c2a1a828d7f63a97ff"
+      },
+      {
+        "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/SCOPE.json",
+        "bytes": 1498,
+        "sha256": "a99eee54cdf90d7ebd576914fb87ff8a811ccabe311d37825d05e53d3c6322da"
+      }
+    ],
+    "peerCohort": "All 13 prior peer payloads plus its manifest/readback are present through the exact 63-origin map.",
+    "noExtraProductPaths": true
+  },
+  "preservedBoundaries": {
+    "tests": {
+      "methods": 10,
+      "cases": 19,
+      "status": "ALL_NOT_RUN"
+    },
+    "sourceSemantics": "Previous peer939ea235 remains the sole detailed source judgment. This receipt adds commit custody only.",
+    "physicalModes": "Git100644 throughout. The two product files remain physical0664, UID0/nlink1; copied evidence remains physical0644. No chmod or mode normalization was performed.",
+    "whitespace": {
+      "authorProductDiffCheckExit": 0,
+      "authorFullProofDiffCheckExit": 2,
+      "rawWarningsRetained": true,
+      "reviewerReplayedDiffCheck": false
+    },
+    "historicalResourceOverage": "Earlier e89 test-authoring metadata overage remains preserved in original evidence. No original forecast or observation is rewritten.",
+    "membership": "Prior837/14/44 disjointness is retained only as packet membership. It is not absence of reachability dependency; the combined audit peer1255 records the indirect all-Swift read."
+  },
+  "integration": {
+    "rootOwnsMergeAndPublication": true,
+    "rootWorktreeTouched": false,
+    "followup": "Any resulting combined commit and its fresh reachability write/check evidence remain a separate Root handoff. This donor receipt does not claim those future results.",
+    "combinedAuditPeer": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/REVIEW.json",
+      "sha256": "1255d96e3043a6f707c586c1a3621f928b5ed3ed2634abeb4f241a0539613d19"
+    }
+  },
+  "reviewerDiagnostic": {
+    "type": "Tool-response truncation only",
+    "originalCheckReturncode": 0,
+    "executionCompleted": true,
+    "detail": "The first read-only metadata check completed, but the connector truncated its large JSON display. The complete verification was then written directly to this owned peer directory; only compact metadata was returned. No producer/test/native operation was performed.",
+    "rawMetadata": "Diagnostics/TOOL-TRUNCATION-325.json"
+  },
+  "resource": {
+    "maximumAuthorizedDiskBytes": 16777216,
+    "maximumAuthorizedRAMBytes": 134217728,
+    "metadataCheckSelfMaxRSSBytes": 19959808,
+    "metadataCheckChildMaxRSSBytes": 70914048,
+    "ownEvidenceAllocation": "Recorded in READBACK/outer publication metadata"
+  },
+  "prohibitedActionsPerformed": {
+    "sourceEdits": 0,
+    "rootWorktreeWrites": 0,
+    "producerRuns": 0,
+    "testRuns": 0,
+    "compilerRuns": 0,
+    "macCalls": 0,
+    "resourceLedgerEdits": 0,
+    "commits": 0,
+    "pushes": 0
+  }
+}

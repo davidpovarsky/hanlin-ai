@@ -1,0 +1,20 @@
+--- source01/qualify_existing_generation.py
++++ source02/qualify_existing_generation.py
+@@ -323,6 +323,17 @@
+     plutil_json = run_readonly(["/usr/bin/plutil", "-convert", "json", "-o", "-", str(pbx_path)],
+                               CFG["plutilSeconds"])
+     project = json.loads(plutil_json)
++    project_object = project["objects"].get(project.get("rootObject"), {})
++    _require(project_object.get("isa") == "PBXProject", "Invalid original PBXProject root")
++    _require(project_object.get("projectDirPath") == "" and project_object.get("projectRoot") == "",
++             "Observed projectDirPath/projectRoot must remain empty for the bound project directory")
++    _require(project_path.parent.resolve(strict=True) == project_path.parent,
++             "Original project directory must not contain symbolic-link aliases")
++    record["projectDirectoryBinding"] = {
++        "projectObjectID": project["rootObject"], "projectDirPath": project_object["projectDirPath"],
++        "projectRoot": project_object["projectRoot"], "sourceRoot": str(project_path.parent),
++        "scope": "Exact observed empty project root fields bind SOURCE_ROOT to this project directory",
++    }
+     framework = Path(config["producedFramework"]["frameworkPath"])
+     framework_files = [row for row in products["products"] if Path(row["path"]).is_relative_to(framework)]
+     identity = validate_framework_reference(project, project_path.parent, framework, framework_files)

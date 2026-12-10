@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_7c4114b077d9",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796880225.964621,
+    "started_at": "2026-12-10T05:23:45.988056+00:00",
+    "finished_at": "2026-12-10T05:23:47.199122+00:00",
+    "duration_s": 1.21,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"result\": {\"command\": [\"/opt/nodejs/bin/node\", \"--test\", \"Scripts/NativeScript/Tests/live-activities.test.mjs\"], \"cwd\": \"/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3\", \"authoredFreezeSHA256\": \"389ade3b86329b40f63d0e5f7d7a337aba3728976e163d94977f16d07c430b67\", \"sourceSHA256\": \"c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44\", \"testSHA256\": \"3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a\", \"generatorSHA256\": \"de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08\", \"nodeSHA256\": \"67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c\", \"compilerSHA256\": \"3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675\", \"at\": \"2026-12-10T05:23:46.758995+00:00\", \"freeBytes\": 5872156672, \"memAvailableBytes\": 6014107648, \"deadlineSeconds\": 60, \"drainSeconds\": 5, \"pid\": 52088, \"pgid\": 52088, \"exit\": 0, \"elapsedSeconds\": 0.3162119669141248, \"timedOut\": false, \"signals\": [], \"closure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"postTestSHA256\": \"3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a\", \"stdoutSHA256\": \"43be2cfa8b4a64befff6070bb1f3bb3d14fc530d8323e97b738d2fa592368804\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"atEnd\": \"2026-12-10T05:23:47.075978+00:00\", \"claim\": \"One original complete NativeScript Live Activity test file: two original methods plus three new state methods and18 invalid-state subcases; actual original generated candidate facade. Native NOT_RUN.\"}, \"resultSHA256\": \"9a0c0ce4095c93749331e08316813cff71dc790db60bc40868ed5fbebffd103e\", \"stdout\": \"\\u2714 Live Activity operations stay bound to their owning native session and return its actual values (8.39145ms)\\n\\u2714 The typed facade propagates an actual native failure without a fabricated activity id (1.79468ms)\\n\\u25b6 Live Activity state rejects non-finite JSON before native dispatch\\n  \\u2714 start: NaN: direct (1.439516ms)\\n  \\u2714 start: NaN: nested (0.901117ms)\\n  \\u2714 start: positive infinity: direct (0.688801ms)\\n  \\u2714 start: positive infinity: nested (0.584911ms)\\n  \\u2714 start: negative infinity: direct (1.233559ms)\\n  \\u2714 start: negative infinity: nested (0.868931ms)\\n  \\u2714 update: NaN: direct (1.208498ms)\\n  \\u2714 update: NaN: nested (0.651686ms)\\n  \\u2714 update: positive infinity: direct (1.971039ms)\\n  \\u2714 update: positive infinity: nested (4.565374ms)\\n  \\u2714 update: negative infinity: direct (0.483305ms)\\n  \\u2714 update: negative infinity: nested (1.612197ms)\\n  \\u2714 end: NaN: direct (0.490635ms)\\n  \\u2714 end: NaN: nested (0.341918ms)\\n  \\u2714 end: positive infinity: direct (0.291136ms)\\n  \\u2714 end: positive infinity: nested (0.425813ms)\\n  \\u2714 end: negative infinity: direct (0.250996ms)\\n  \\u2714 end: negative infinity: nested (0.295945ms)\\n\\u2714 Live Activity state rejects non-finite JSON before native dispatch (24.545971ms)\\n\\u2714 Live Activity state preserves null and finite values with complete native receipts (1.49416ms)\\n\\u2714 Live Activity state preserves native failures without retrying (1.158629ms)\\n\\u2139 tests 23\\n\\u2139 suites 0\\n\\u2139 pass 23\\n\\u2139 fail 0\\n\\u2139 cancelled 0\\n\\u2139 skipped 0\\n\\u2139 todo 0\\n\\u2139 duration_ms 240.691248\\n\", \"stderr\": \"\", \"diffPaths\": \"AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\nPackages/HanlinExpoUI/src/host-services.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\\nScripts/Expo/Tests/host-services.test.mjs\\nScripts/NativeScript/Tests/live-activities.test.mjs\\nScripts/NativeScript/host-services.ts\\n\"}"
+  }
+}

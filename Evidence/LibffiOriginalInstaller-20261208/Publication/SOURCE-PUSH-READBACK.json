@@ -1,0 +1,78 @@
+{
+  "atUTC": "2026-12-08T11:47:06.989769+00:00",
+  "branch": "fix/native-artifact-libffi-20261208-3be487f3",
+  "head": "3b3b4358a4bc13dfca10b4cb228082f414bc5a40",
+  "remoteHead": "3b3b4358a4bc13dfca10b4cb228082f414bc5a40",
+  "normalNonForcePush": true,
+  "mirrorDisabledForCommand": true,
+  "sourceOnlyTwoFiles": true,
+  "steps": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "3b3b4358a4bc13dfca10b4cb228082f414bc5a40\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/fix/native-artifact-libffi-20261208-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "remote.origin.mirror=false",
+        "push",
+        "origin",
+        "3b3b4358a4bc13dfca10b4cb228082f414bc5a40:refs/heads/fix/native-artifact-libffi-20261208-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "remote: \nremote: Create a pull request for 'fix/native-artifact-libffi-20261208-3be487f3' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/hanlin-ai/pull/new/fix/native-artifact-libffi-20261208-3be487f3        \nremote: \nTo https://github.com/davidpovarsky/hanlin-ai.git\n * [new branch]              3b3b4358a4bc13dfca10b4cb228082f414bc5a40 -> fix/native-artifact-libffi-20261208-3be487f3\n"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/fix/native-artifact-libffi-20261208-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "3b3b4358a4bc13dfca10b4cb228082f414bc5a40\trefs/heads/fix/native-artifact-libffi-20261208-3be487f3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

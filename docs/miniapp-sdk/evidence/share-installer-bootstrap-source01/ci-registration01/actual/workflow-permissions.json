@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+  "startedUTC": "2026-12-10T00:50:01.031771+00:00",
+  "endedUTC": "2026-12-10T00:50:01.297630+00:00",
+  "elapsedSeconds": 0.2658653639955446,
+  "pid": 4065545,
+  "pgid": 4065545,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "7dc28fc773df95ec000bebe9e93ad1fb83e5c45df60acbf4606e26113a40d35b",
+  "stdout": "",
+  "stderr": "test_n_workflow_safety_and_permissions (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n"
+}

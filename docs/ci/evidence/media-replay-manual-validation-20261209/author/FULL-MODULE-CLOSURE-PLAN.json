@@ -1,0 +1,99 @@
+{
+  "atUTC": "2026-12-09T19:36:25.790661+00:00",
+  "base": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "status": "SOURCE_ONLY_PRE_EXECUTION_ROOT_REVIEW_PENDING",
+  "supersedesPlanOnly": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/TEST-PLAN.json",
+    "sha256": "6a297c1916d5f482c9dc4c115957ec1766531d6869cb32ef920d2d0feada3baf",
+    "preserved": true
+  },
+  "baseline": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+      "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection"
+    ],
+    "methods": 9,
+    "purpose": "Same frozen new regressions against original map/planner."
+  },
+  "candidate": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_affected_validation"
+    ],
+    "methods": 125,
+    "originalMethods": 116,
+    "newMethods": 9,
+    "classCounts": {
+      "AffectedValidationPlannerTests": 103,
+      "TestDependencyLedgerTests": 8,
+      "ComprehensiveValidationInfrastructureTests": 14
+    },
+    "purpose": "One full original module compatibility run; no separate candidate-nine replay."
+  },
+  "runtimeClosure": {
+    "files": [
+      "Scripts/CI/affected-validation-map.json",
+      "Scripts/CI/plan_affected_validation.py",
+      "Scripts/CI/Tests/test_affected_validation.py",
+      ".github/workflows/build-ios26-unsigned-ipa.yml"
+    ],
+    "additionalPreservationRows": [
+      "AGENTS.md",
+      "PROJECT_AGENT_GUIDANCE.md"
+    ],
+    "imports": "Python standard library plus exact original planner loaded through importlib. No third-party dependencies.",
+    "readOnlyGit": "Original HEAD rev-parse / same-head cat-file-e checks, in both module and original --evaluate-reuse CLI subprocess. Current fixed HEAD object is a retained 235-byte loose object.",
+    "temporaryFixtures": [
+      {
+        "test": "AffectedValidationPlannerTests.test_base_sha_resolution_error_diagnostic",
+        "behavior": "Original empty TemporaryDirectory; explicit invalid base leads to cat-file/fetch failures in a non-repository, before fallback/API routes. No repository init, remote or new fixture content."
+      },
+      {
+        "test": "ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback",
+        "behavior": "Original NamedTemporaryFile with 16-byte not-a-valid-json content, original JSONDecodeError assertion and unlink."
+      }
+    ],
+    "temporaryLocation": "Existing tempfile API uses own phase/tmp through TMPDIR; no test-body edit.",
+    "existingMocks": "Original unittest.mock branches are retained exactly; no new dependency mocks or test fixture substitution."
+  },
+  "budgets": {
+    "ownedDiskBytes": 67108864,
+    "addressSpacePerProcessBytes": 268435456,
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerSeconds": 180,
+    "perOutputFileBytes": 8388608,
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824
+  },
+  "limits": {
+    "durationAndPeakMemory": "Unmeasured until actual execution. Same original bounds remain decisive.",
+    "disk": "Pre/post owned allocation accounting plus original 8 MiB per-file limit; no claim of continuous aggregate quota.",
+    "closure": "Original loop observes known PID and PGID once after wait. A separate later paired metadata check will be kept distinct. No arbitrary-descendant/global-idle claim.",
+    "baseline": "Original nonzero path preserves raw result and FAILED.json and exits before success assertions. Post-run input/known-pair custody will be checked separately without test replay."
+  },
+  "allOriginalMethodBodiesPreserved": 121,
+  "originalTestMethods": 116,
+  "newTestMethods": 9,
+  "sameFrozenTestBytes": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+  "productBodiesChangedAfterFreeze": false,
+  "noTestsRun": true,
+  "workflowAndNativeExecution": "NOT_RUN"
+}

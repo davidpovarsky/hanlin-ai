@@ -1,0 +1,26 @@
+--- activation-source01/STAGE-CONFIG.json
++++ activation-source02/STAGE-CONFIG.json
+@@ -16,9 +16,9 @@
+   "minimumAvailableBytes": 2684354560,
+   "requiredMemoryPressure": 1,
+   "maximumNewSwapoutBytes": 0,
+-  "peerReserveBytes": 4429185024,
+-  "currentOwnerLedgerReference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/CURRENT-OWNER-LEDGER.json#sha256=8f8174b45fa469a71c37d840e5e770272e1f41a03b6fe902f86a025d66ec0763",
+-  "rootAdmissionReference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/ROOT-ADMISSION.json",
++  "peerReserveBytes": 7113539584,
++  "currentOwnerLedgerReference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/CURRENT-OWNER-LEDGER.json#sha256=98462ddafb49d8b8fdd08aff424554b937f8a36cefada297de701a84aeb6f6b5",
++  "rootAdmissionReference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/ROOT-ADMISSION.json",
+   "resourceProposalSHA256": "649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239",
+   "scope": "Absent-only source tar materialization. Same original30s body/required45s outer,16MiB total source/upload cap,OS4/RAM2.5/pressure1/zero-swap. All prepare/generate/build/test/sign flags stay false; no original113 copy or derived112 creation.",
+   "nativePolicy": "Original native controller remains4GiB admission RAM/3GiB observed/zero swap; source-stage2.5GiB is not a native policy change."
+--- activation-source01/MATERIALIZER59-PRODUCER.py
++++ activation-source02/MATERIALIZER59-PRODUCER.py
+@@ -5,7 +5,7 @@
+ ARCHIVE_SHA="408e45b2c83724b4c106262b5454d33b3091ec6dafe7ded7c9eee11ae2f809ae"
+ MANIFEST_SHA="3a1ab5d1af65a2b3ae7a90e9c074638b4f9caaefcd4184931e184e488083af77"
+ STAGE_CONFIG=UPLOAD.parent/"STAGE-CONFIG.json"
+-STAGE_CONFIG_SHA="f078d6ff02e8bf984aa98b88a99dcff0dd9c0709d18c23e74d488fd450ae2ed9"
++STAGE_CONFIG_SHA="3044ac94fe1f1d3e790dcb84460f7882713802154a770e48b568969df611c5f8"
+ CAP=16*1024**2;PEER=None;OS=4*1024**3
+ started=time.monotonic();created=False;parent_created=False;verified=0;peak=0
+ def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat()

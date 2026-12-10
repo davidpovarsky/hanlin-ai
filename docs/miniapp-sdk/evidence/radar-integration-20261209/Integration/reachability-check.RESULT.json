@@ -1,0 +1,22 @@
+{
+  "label": "reachability-check",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "--check"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+  "sourceCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "startedUTC": "2026-12-09T04:26:58.138105+00:00",
+  "finishedUTC": "2026-12-09T04:27:10.809036+00:00",
+  "exit": 0,
+  "elapsedSeconds": 12.670409891055897,
+  "timeoutSeconds": 60,
+  "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+  "stderr": "",
+  "closureScope": "Synchronous subprocess completion only; no independent kernel PID/PGID/global-host closure claim",
+  "SwiftAndNative": "NOT_RUN"
+}

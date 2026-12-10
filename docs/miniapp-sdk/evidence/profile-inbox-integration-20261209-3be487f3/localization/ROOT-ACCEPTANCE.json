@@ -1,0 +1,23 @@
+{
+  "atUTC": "2026-12-09T01:53:03.850847+00:00",
+  "owner": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "ACCEPTED_ORIGINAL_TWO_INSTALLATION_FIXTURES_AND_KNOWN_PROCESS_CLOSURE",
+  "resultSHA256": "83352f610f5f0b54af94af705c871538cef192756810f4c1b6aabd5d44513c14",
+  "independentClosureSHA256": "afa8636f51973564ab94ff9cfb5b303bc1e653617cedb8ca88be1a69c35cf777",
+  "peerReviewSHA256": "dffb80b4efbe49a0ac490a126aed9ef4be7d3e3af947dfb8e9d0843e502ee091",
+  "testCount": 2,
+  "testSeconds": 5.316,
+  "generatorCheckExit": 0,
+  "releasedFutureDiskBytes": 268435456,
+  "releasedFutureRAMBytes": 536870912,
+  "newOwnMac1FutureBytes": 0,
+  "newOwnMac2FutureBytes": 0,
+  "limits": [
+    "Original real-Git/Swift manifest installer fixtures only; all seven sources and 101-key projection verified",
+    "No product Swift/metadata/Share/Snippet/physical/RTL acceptance",
+    "Known controller/test PID+PGID and exact namespace only; no all-descendants or whole-host claim",
+    "No retained files or foreign leases changed; stored fixture data remains",
+    "Source transport truncation did not cause a repeated native invocation"
+  ]
+}

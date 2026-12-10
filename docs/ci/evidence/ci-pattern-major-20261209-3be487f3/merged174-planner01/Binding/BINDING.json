@@ -1,0 +1,91 @@
+{
+  "atUTC": "2026-12-09T22:09:20.915573+00:00",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "originalDriver": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/Original/RUN.py",
+    "bytes": 3833,
+    "sha256": "76aa3c9afb8d7d1b2a135169b29d769877bafba8708afcbd331cab4b2a5173cc",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954770
+  },
+  "priorDriver": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/Previous/ORIGINAL-PLANNER-BOUND.py",
+    "bytes": 3839,
+    "sha256": "d3546cbdd6a2cf4dc18dd9145888b88358bbe99c6637e82c94ca9ed547a66f61",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954772
+  },
+  "boundDriver": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/ORIGINAL-PLANNER-BOUND.py",
+    "bytes": 3832,
+    "sha256": "d0f73c9bee73655fac43bba1691ef6003edfb9bbab212f3cfd580d56c30de666",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954812
+  },
+  "base": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "head": "17449361a75d9baf9232efad31a4158041e12f04",
+  "tree": "eed481ab17a4cd290f81d05e7b196d21a91bc993",
+  "cwd": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "futureOutputNamespace": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01",
+  "futureNamespaceAbsentAtRead": true,
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--base-sha",
+    "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "--head-sha",
+    "17449361a75d9baf9232efad31a4158041e12f04",
+    "--event-name",
+    "workflow_dispatch",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01/CI-PLAN.json"
+  ],
+  "originalLimits": {
+    "seconds": 60,
+    "TERMDrain": 5,
+    "KILLWait": 2,
+    "childAddressSpaceBytes": 536870912,
+    "perFileBytes": 8388608,
+    "diskCapBytes": 33554432
+  },
+  "originalEnvironmentAssignments": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_OPTIONAL_LOCKS": "0"
+  },
+  "recordedPreviousProviderTimeoutSeconds": 120,
+  "outerTransport": "Root-owned original route; no new transport or execution grant supplied here.",
+  "rootIntegration": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/SOURCE-INTEGRATION.json",
+    "bytes": 54277,
+    "sha256": "d918e7f2c9efe832552ea29a1faf0d37a262a00117b8098cf1c613f102c4013d",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954790
+  },
+  "RootOwnsOutputDirectoryAndInvocation": true,
+  "sourcePreparationNotice": {
+    "ok": true,
+    "id": "msg-12420848b1c34ebb8f123b2791423c09",
+    "created_at": 1796853007,
+    "target": "all"
+  },
+  "futureRuntimeResourceCommit": null,
+  "executionGrant": false,
+  "actualPID": null,
+  "actualPGID": null,
+  "actualResultSHA256": null,
+  "actualPlanSHA256": null,
+  "workflowDispatchPerformed": false
+}

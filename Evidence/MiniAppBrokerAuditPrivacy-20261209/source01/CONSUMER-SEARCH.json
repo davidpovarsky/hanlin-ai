@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "git",
+    "--git-dir",
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git",
+    "grep",
+    "-n",
+    "-F",
+    "-e",
+    "HanlinMiniAppRequestAuditEvent",
+    "-e",
+    "auditEvents()",
+    "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+    "--",
+    "AI_HLY",
+    "AI_HLYTests",
+    "Packages",
+    "Scripts",
+    "HanlinMiniAppsApp",
+    "docs/miniapp-sdk",
+    ":(exclude)Packages/HanlinPlatform/Sources/HanlinNativeScriptSharedRuntime"
+  ],
+  "exit": 0,
+  "stdout": "3a57178d0739a852b12180ebcb6bd41bfa653d6b:AI_HLYTests/CanonicalMiniAppIntegrationTests.swift:92:        let events = await broker.auditEvents()\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:AI_HLYTests/HanlinAppSplitOriginTests.swift:250:        let events = await broker.auditEvents()\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift:49:public struct HanlinMiniAppRequestAuditEvent: Codable, Hashable, Sendable {\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift:123:    private var auditLog: [HanlinMiniAppRequestAuditEvent] = []\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift:229:    public func auditEvents() -> [HanlinMiniAppRequestAuditEvent] {\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift:234:        let event = HanlinMiniAppRequestAuditEvent(\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppRequestLifetimeTests.swift:67:        #expect(await broker.auditEvents().last?.outcome == \"cancelled\")\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift:68:        #expect(await broker.auditEvents().filter { $0.outcome == \"success\" }.count == 2)\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift:86:        #expect(await broker.auditEvents().allSatisfy { $0.outcome != \"success\" })\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift:101:        let events = await broker.auditEvents()\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift:120:        #expect(await broker.auditEvents().allSatisfy { $0.outcome != \"success\" })\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift:156:        let events = await broker.auditEvents()\n3a57178d0739a852b12180ebcb6bd41bfa653d6b:Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift:221:        #expect(await broker.auditEvents().filter { $0.outcome == \"success\" }.count == 2)\n",
+  "stderr": "",
+  "scope": "Exact scoped Git tree; no whole-repository absence claim."
+}

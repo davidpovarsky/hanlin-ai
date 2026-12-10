@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "kind": "Actual Git full-body readback; source-only",
+  "manifest": {
+    "bytes": 5505,
+    "sha256": "81945947642034aec7e51000f49dd1b71b9a1b01a0839d1efcaaf8b7f19ec368",
+    "gitBlob": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+    "actualCreated": true,
+    "fullReadbackExact": true
+  },
+  "payloadCount": 10,
+  "uniquePayloadBlobs": 10,
+  "payloadBytes": 104400,
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+      "fullContentEqual": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "fullContentEqual": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "gitBlob": "b69f114e231f7e7d9acd04a2626c5706763ccfac",
+      "bytes": 6850,
+      "sha256": "d1737f5170df9d9771beb067fd52a983528621cea2deca512ab15d81b6c8735f",
+      "fullContentEqual": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "gitBlob": "eb5830935a1f8c4b7d8dd335f9c9ec237406ce53",
+      "bytes": 7934,
+      "sha256": "40163c492333325f299cb0f5a94b427a42887189bdf153dc87711ee6609f7e5f",
+      "fullContentEqual": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "gitBlob": "ea18dcad6a9b144827408484e352bfda5f232647",
+      "bytes": 3967,
+      "sha256": "ec534387bdf797deb416115fa81f07d387c17ac5a54fe1a7e6758bf2785c19c0",
+      "fullContentEqual": true
+    },
+    {
+      "path": "SOURCE-READSET.json",
+      "gitBlob": "aab7e2bce1dba6e40693efe10afa7fcceaa1ae72",
+      "bytes": 6506,
+      "sha256": "f88d1878c8af48b9b8db959afbf767f09a5ad15cafeb54acb67985c0fa079082",
+      "fullContentEqual": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "gitBlob": "857ce34612e4148af4b4b3d707500fcb25a09132",
+      "bytes": 4622,
+      "sha256": "d41d73c69c2dd2ca370600b1d402643707b0b0c0b56cd21319d9e5f8b417e06b",
+      "fullContentEqual": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "gitBlob": "c8ee39b189f31fa8a9149c22b33038e356e9979a",
+      "bytes": 6601,
+      "sha256": "9bb838dd780811469dbf70eeb217d1c73644b911e564c7edbc0675f4ed4fa43c",
+      "fullContentEqual": true
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "gitBlob": "7b81aae8bd6644f4589ee541d5302ed2c6dbf839",
+      "bytes": 3321,
+      "sha256": "ac5a3bb9e94decf0b98d635c3f3908fc3f67d4adae124841d13a3b7b3d66c2e8",
+      "fullContentEqual": true
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "0b91e6edfd48d7a767ff99c2384ae0982ac5a7fe",
+      "bytes": 2294,
+      "sha256": "4f9f495a8a3d69d479f43cc5a2deda51a8253774c65fd97a7cf632617f19d613",
+      "fullContentEqual": true
+    }
+  ],
+  "productWholeInverse": true,
+  "testWholeInverse": true,
+  "exactUnifiedPatchApplication": true,
+  "originalMethodsPreserved": 19,
+  "candidateMethods": 20,
+  "newAuthoredVariants": 7,
+  "refsUpdated": 0,
+  "commitsCreated": 0,
+  "sourceCheckoutWrites": 0,
+  "gcpCalls": 0,
+  "macCalls": 0,
+  "compilerOrTestRuns": 0,
+  "executionResult": "NOT_RUN",
+  "independentPeer": null,
+  "physicalBuildAndRuntime": null,
+  "limitation": "Static source/metadata checks and Git transport readbacks are not Swift compilation, XCTest execution, real engine cancellation propagation, or Apple/Share/next-Shortcut acceptance."
+}

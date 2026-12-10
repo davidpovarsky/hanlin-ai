@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_FULL_GIT_READBACK_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "manifest": {
+    "bytes": 4964,
+    "sha256": "5d580acc52884c9abdbf163ec07c2cf6dd18cba80287164fc2af4fd5909abf22",
+    "gitBlob": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d"
+  },
+  "payloadCount": 8,
+  "payloadBytes": 50947,
+  "objectsIncludingManifest": 9,
+  "bytesIncludingManifest": 55911,
+  "rows": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "bytes": 14920,
+      "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71",
+      "gitBlob": "cd283cb7cb7b81078cc69997f9a551963a2fb92d",
+      "exact": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 8894,
+      "sha256": "b8eeb0df93b1f52c13d1d2bae99b7788045bfc3b12ea22e3035d9801d24a63da",
+      "gitBlob": "63806fe93140d5381c5d74216b9e8b2741fbd1ba",
+      "exact": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSE.json",
+      "bytes": 9666,
+      "sha256": "eaf9596a99d8917c986352aed4de3684478d4a2df25747305db1f61b2f3b70ff",
+      "gitBlob": "3efc729d9039bd7e75ab3b4b734902b213c1bf0e",
+      "exact": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 5935,
+      "sha256": "a482e21286040e8467d783ea6b9c028065232d24d25ae467e1c5090b617c4b9e",
+      "gitBlob": "c396fc0c003aa9bdd8906cd01acf7b44f714c824",
+      "exact": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "bytes": 4155,
+      "sha256": "52258a6b064e580fa0ec0f2db2c188fe7f255e5b513c636e64187455a33c12fb",
+      "gitBlob": "2fa99872e896cab7e720978d14452a404dc5715f",
+      "exact": true
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 4455,
+      "sha256": "079f98eff846a52514491ff37b69f6195cec951dbb7764f599b1ea8c6a77d538",
+      "gitBlob": "8260533ddff796264327a680f25735d7d44ef85b",
+      "exact": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1341,
+      "sha256": "ee79ae30c5f1360a1b62e89acf8c6ee31ea5f4178dc8e88fe4d5ccd952cdbd8c",
+      "gitBlob": "fdd1873187037ca61c3cd558500a09f74ec3f492",
+      "exact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 1581,
+      "sha256": "ca8f1f7bf382af03909cb2f3653fb8d4de2945963cc4c8b2b3cbbe89e2d8265e",
+      "gitBlob": "6e24998aecf7ba899641996136fd9f79db431031",
+      "exact": true
+    }
+  ],
+  "checks": {
+    "allFullUTF8BodiesMatch": true,
+    "GitBlobAndSHA256AndLengthsMatch": true,
+    "fetchedInverseJSONApplied": true,
+    "groups": 6,
+    "entireOriginalRestored": {
+      "bytes": 8778,
+      "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+      "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+    },
+    "fivePatchHunksAppliedStrictlyBeforePublication": true,
+    "exactRawPatchReadback": true,
+    "twoOriginalMethodsAndEightCasesPreserved": true,
+    "originalCommandAndRenderOraclePreserved": true,
+    "defaultJavaScript785BytesPreserved": true,
+    "sourceParseOrImportOrTest": false
+  },
+  "observedSourceScope": {
+    "productFiles": 1,
+    "productionFiles": 0,
+    "totalAuthoredMethods": 3,
+    "totalDeclaredCases": 10,
+    "compiler": "NOT_RUN",
+    "runtime": "NOT_RUN",
+    "systemSnippet": "NOT_RUN",
+    "GCPOrMacCalls": false,
+    "refOrCommitWrites": false
+  },
+  "limits": [
+    "Text/byte checks and full readback are source evidence only.",
+    "The historical native eight-case Toggle result is not a runtime result for this candidate.",
+    "Actual original-route discovery, full source/resources, owner/device capacity and dispatch remain separately Root-owned.",
+    "No prepared rich OpenUI contract, renderer or surface admission changes."
+  ],
+  "next": "Root independently reviews the one-file source and may assign a peer before any integration. Execution requires the original current route and a separate authentic grant."
+}

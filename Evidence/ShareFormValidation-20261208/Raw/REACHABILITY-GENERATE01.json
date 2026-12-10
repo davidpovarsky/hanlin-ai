@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/Audit/audit_miniapp_reachability.py"
+  ],
+  "pid": 3204398,
+  "exitCode": 0,
+  "timedOut": false,
+  "duration": 14.17330621695146,
+  "sdkSourcesChanged": [],
+  "sdkSourceInventorySHA256": "cbe4ab49fb489e73f16199f23ea1c3685e302fb5f6c2238cc756e03437a09b08",
+  "sdkSourceCount": 104,
+  "producerSHA256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+  "rawLogSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+  "scope": "Original reachability producer verifies every existing SDK source hash before generation; unchanged SDK inventory retained. No E2E acceptance."
+}

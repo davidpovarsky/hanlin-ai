@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_TS_HANDLER_ERROR_DISPLAY_BASELINE",
+  "scope": "Four selected finite synthetic error-display regressions via original oneRequest/serveMiniAppActions/ACK fixtures. No Swift/native/foreign invocation.",
+  "startUTC": "2026-12-09T02:55:45.220912+00:00",
+  "elapsedSeconds": 0.36613384005613625,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^(an\\ unformattable\\ handler\\ rejection\\ is\\ a\\ failed\\ reply\\ and\\ the\\ next\\ request\\ is\\ serviced|an\\ unreadable\\ Error\\ message\\ still\\ produces\\ a\\ failed\\ completion|a\\ non\\-string\\ Error\\ message\\ cannot\\ become\\ a\\ successful\\ reply|ordinary\\ Error\\ and\\ string\\ rejections\\ retain\\ their\\ exact\\ display\\ text)$",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-action-error-display-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 1,
+  "timeoutOccurred": false,
+  "outerTestSeconds": 15,
+  "selectedIDs": [
+    "an unformattable handler rejection is a failed reply and the next request is serviced",
+    "an unreadable Error message still produces a failed completion",
+    "a non-string Error message cannot become a successful reply",
+    "ordinary Error and string rejections retain their exact display text"
+  ],
+  "files": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "sha256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "reportedNodeCounts": {
+    "tests": 4,
+    "suites": 0,
+    "pass": 1,
+    "fail": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "stdoutSHA256": "5f5ceda6311fa956ebbf1f95832f3075996fb5effe5ec9e7c427b239f5d8ee1a",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN",
+  "externalService": false
+}

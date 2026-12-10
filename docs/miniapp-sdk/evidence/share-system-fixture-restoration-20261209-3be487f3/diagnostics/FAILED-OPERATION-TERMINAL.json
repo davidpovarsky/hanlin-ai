@@ -1,0 +1,22 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e19d6f7241f04b1593b2f2f7adb6b14c/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e19d6f7241f04b1593b2f2f7adb6b14c/script.py"
+  ],
+  "cwd": null,
+  "duration": 1.19,
+  "hub_request_id": "hreq_4ec27ae654014a6b",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e19d6f7241f04b1593b2f2f7adb6b14c/script.py\", line 58, in <module>\n    write_new(gd/\"info/sparse-checkout\",sparse)\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e19d6f7241f04b1593b2f2f7adb6b14c/script.py\", line 23, in write_new\n    fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o644)\n       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3/info/sparse-checkout'",
+  "returncode": 1,
+  "sudo": true
+}

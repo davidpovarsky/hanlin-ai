@@ -1,0 +1,36 @@
+test_expo_action_service_routes_to_its_existing_native_consumers (Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers) ... 
+  test_expo_action_service_routes_to_its_existing_native_consumers (Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers) (files=['Packages/HanlinExpoUI/src/miniapp-actions.ts']) ... ERROR
+  test_expo_action_service_routes_to_its_existing_native_consumers (Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers) (files=['Packages/HanlinExpoUI/src/miniapp-actions.ts', 'AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift', 'Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift']) ... ERROR
+
+======================================================================
+ERROR: test_expo_action_service_routes_to_its_existing_native_consumers (Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers) (files=['Packages/HanlinExpoUI/src/miniapp-actions.ts'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 28, in test_expo_action_service_routes_to_its_existing_native_consumers
+    plan = self.plan_files(files)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 251, in plan_files
+    return planner.plan_affected_validation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/CI/plan_affected_validation.py", line 974, in plan_affected_validation
+    raise RoutingError(
+plan_affected_validation.RoutingError: Targeted UI validation ('simulator_targeted_ui') was selected, but no specific UI test suite mapping was found for the affected components: ['swiftui_bridge_generator']. Define 'ui_suites' for the affected component in Scripts/CI/affected-validation-map.json or run with explicit full_validation.
+
+======================================================================
+ERROR: test_expo_action_service_routes_to_its_existing_native_consumers (Scripts.CI.Tests.test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers) (files=['Packages/HanlinExpoUI/src/miniapp-actions.ts', 'AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift', 'Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 28, in test_expo_action_service_routes_to_its_existing_native_consumers
+    plan = self.plan_files(files)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/CI/Tests/test_affected_validation.py", line 251, in plan_files
+    return planner.plan_affected_validation(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/CI/plan_affected_validation.py", line 974, in plan_affected_validation
+    raise RoutingError(
+plan_affected_validation.RoutingError: Targeted UI validation ('simulator_targeted_ui') was selected, but no specific UI test suite mapping was found for the affected components: ['app_core', 'app_ui', 'platform_contracts', 'swiftui_bridge_generator', 'unified_host_services']. Define 'ui_suites' for the affected component in Scripts/CI/affected-validation-map.json or run with explicit full_validation.
+
+----------------------------------------------------------------------
+Ran 1 test in 1.154s
+
+FAILED (errors=2)

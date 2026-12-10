@@ -314,7 +314,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
         }
     }
 
-    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
+    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool = false) async throws {
         guard isReadyForCommit else { throw OpenUICommitError.notReady }
         guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
         guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }
@@ -330,8 +330,9 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
                     self?.finishCommit(id, .failure(OpenUICommitError.timedOut))
                 }
                 commits[id] = .init(continuation: continuation, timeout: timeout)
-                invoke("return await window.hanlinOpenUI.commit(generation, editSequence)",
-                    arguments: ["generation": generation, "editSequence": sequence]) { [weak self] result in
+                invoke("return await window.hanlinOpenUI.commit(generation, editSequence, validatingFormRules)",
+                    arguments: ["generation": generation, "editSequence": sequence,
+                                "validatingFormRules": validatingFormRules]) { [weak self] result in
                         guard let self else { return }
                         do {
                             let value = try result.get() as? [String: Any]
@@ -340,6 +341,12 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
                             guard value?["editSequence"] as? Int == sequence,
                                   nativeInput.latestEditSequence == sequence,
                                   nativeInput.acknowledgedEditSequence >= sequence else { throw OpenUICommitError.changedDuringCommit }
+                            if validatingFormRules {
+                                guard let valid = value?["formsValid"] as? Bool else { throw OpenUICommitError.formValidationUnavailable }
+                                guard valid else { throw OpenUICommitError.formValidationFailed }
+                            }
+                            // A rule rejection belongs to this commit completion,
+                            // not invoke's transport error/readiness state.
                             finishCommit(id, .success(()))
                         } catch { finishCommit(id, .failure(error)) }
                     }

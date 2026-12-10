@@ -1,0 +1,81 @@
+{
+  "status": "EXACT_SIX_SOURCE_FILES_MERGED_UNCOMMITTED",
+  "utc": "2026-12-08T23:13:41.225395+00:00",
+  "base": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+  "mergeParent": "cfeb6c757e50a5b23e320b42e764a44b68465642",
+  "source": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 4452,
+      "sha256": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 11073,
+      "sha256": "863439582e4ff1a1f5c046a611d737524edf0d6f3ea0410a631fa59bfe71426c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "bytes": 8678,
+      "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+      "bytes": 17011,
+      "sha256": "ea8299c85cd6226a0fc135801b306ef778db0b0a86f7b9882fed52154976cfc0"
+    },
+    {
+      "path": "docs/miniapps/entrypoints-and-system-surfaces.md",
+      "bytes": 25026,
+      "sha256": "46c9518eae6c7bc60e26869fb0d5655d5631a5487b397893eb7eb7a38aefb908"
+    }
+  ],
+  "evidencePaths": [
+    "Evidence/ExpoActionCancellation-20261208/ARCH-01-HANDOFF.md",
+    "Evidence/ExpoActionCancellation-20261208/ASSEMBLY/STAGED-WHITESPACE-ALL01.json",
+    "Evidence/ExpoActionCancellation-20261208/FULL.patch",
+    "Evidence/ExpoActionCancellation-20261208/MANIFEST.json",
+    "Evidence/ExpoActionCancellation-20261208/OWNERSHIP.json",
+    "Evidence/ExpoActionCancellation-20261208/PUBLICATION-CUSTODY.json",
+    "Evidence/ExpoActionCancellation-20261208/SCOPE.json",
+    "Evidence/ExpoActionCancellation-20261208/SOURCE-ASSEMBLY-FAILURE01.json",
+    "Evidence/ExpoActionCancellation-20261208/SOURCE-CHECKS.json",
+    "Evidence/ExpoActionCancellation-20261208/SWIFT-TEST-SCOPE-CORRECTION.json",
+    "Evidence/ExpoActionCancellation-20261208/SWIFT-TEST-SCOPE-CORRECTION.patch",
+    "Evidence/ExpoActionCancellation-20261208/baseline01/RESULT.json",
+    "Evidence/ExpoActionCancellation-20261208/baseline01/miniapp-actions-original.ts",
+    "Evidence/ExpoActionCancellation-20261208/baseline01/miniapp-actions.test.mjs",
+    "Evidence/ExpoActionCancellation-20261208/baseline01/stderr.log",
+    "Evidence/ExpoActionCancellation-20261208/baseline01/stdout.log",
+    "Evidence/ExpoActionCancellation-20261208/focused01/RESULT.json",
+    "Evidence/ExpoActionCancellation-20261208/focused01/stderr.log",
+    "Evidence/ExpoActionCancellation-20261208/focused01/stdout.log",
+    "Evidence/ExpoActionCancellation-20261208/original/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "Evidence/ExpoActionCancellation-20261208/original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+    "Evidence/ExpoActionCancellation-20261208/original/docs/miniapps/entrypoints-and-system-surfaces.md",
+    "Evidence/ExpoActionCancellation-20261208/peer/correction04/REVIEW.json",
+    "Evidence/ExpoActionCancellation-20261208/peer/docs03/REVIEW.json",
+    "Evidence/ExpoActionCancellation-20261208/peer/operational01/REVIEW.json",
+    "Evidence/ExpoActionCancellation-20261208/source/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "Evidence/ExpoActionCancellation-20261208/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+    "Evidence/ExpoActionCancellation-20261208/source/docs/miniapps/entrypoints-and-system-surfaces.md"
+  ],
+  "sourceWhitespacePassed": true,
+  "retainedNodeEvidence": "10aec8251064493d8c98badf602efeb83e6366840646a2fef6bc7c64285644e7; executed TS/tests exact; no rerun",
+  "swiftMethods": 12,
+  "nativeStatus": "NOT_RUN",
+  "sourceReview": "Root full three operational deltas and two test/doc deltas; P5fe20+3791+4cde. Current source tests exact candidate. Strict identity, cancellation and transport boundaries retained.",
+  "indexTreeBeforeAfterMaterialization": "58c15d6d5474bc1a9a8159e041ab738cdefa6e55",
+  "materialization": "Original Git restore from MERGED INDEX to root-owned WC only, ignore-skip-worktree-bits. Sparse merge had omitted tracked physical files. No config/rules or old W change."
+}

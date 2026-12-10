@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+    "-B",
+    "Scripts/SDK/generate_app_intents_resources.py",
+    "--check"
+  ],
+  "exit": 0,
+  "stdout": "AppIntents host projection: 101 keys (18 original retained), en/he/zh-Hans; canonical translations retained\n",
+  "stderr": ""
+}

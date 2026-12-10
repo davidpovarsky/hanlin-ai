@@ -1,0 +1,23 @@
+{
+  "status": "PEER_DOCUMENTATION_FINDING_CORRECTED",
+  "atUTC": "2026-12-08T21:22:41.138104+00:00",
+  "path": "Docs/SDK/HanlinAppIntentsLocalization.md",
+  "oldSHA256": "6789352e18784fa984e4dd06ac473f9d58f6b3ce894225a5c981e701295c7049",
+  "newSHA256": "17dee7d6315951711b77f0d32e41d0d8f3ad02691157acf43ba7a5d831a7cf99",
+  "changes": [
+    [
+      "Twenty metadata resources use the namespaced HanlinAppIntents table in the executable.",
+      "The original adoption moved twenty metadata resources to the namespaced\nHanlinAppIntents table in the executable. The current projection contains 101 keys\nfor the shared intents, native Snippet metadata, controls and presentation errors."
+    ],
+    [
+      "The original runtime dialog and all other SDK text still use HanlinLocalization.bundle.",
+      "The original runtime dialog and other SDK text outside this host-table projection\ncontinue to use HanlinLocalization.bundle."
+    ],
+    [
+      "Scripts/SDK/generate_app_intents_resources.py derives the eighteen required keys for\nEnglish, Hebrew and Simplified Chinese from the one canonical",
+      "Scripts/SDK/generate_app_intents_resources.py derives the current required keys\n(101, including the original eighteen) for English, Hebrew and Simplified Chinese\nfrom the one canonical"
+    ]
+  ],
+  "originalFailureAndMetadataEvidenceLinksRetained": true,
+  "productFilesChangedByCorrection": 0
+}

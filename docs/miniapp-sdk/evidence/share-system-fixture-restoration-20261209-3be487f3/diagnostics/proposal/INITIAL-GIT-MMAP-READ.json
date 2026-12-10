@@ -1,0 +1,22 @@
+{
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d26807c179ed47caa803fe9a2ca6924e/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d26807c179ed47caa803fe9a2ca6924e/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.47,
+  "hub_request_id": "hreq_99d63e5306ba4328",
+  "interpreter": "python3",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d26807c179ed47caa803fe9a2ca6924e/script.py\", line 7, in <module>\n    assert r.returncode==0 and len(r.stdout)<65536,(p,r.returncode,r.stderr.decode())\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Examples/HanlinLauncherLab/README.md', 128, 'fatal: packfile /mnt/development/projects/git-mirrors/hanlin-ai.git/objects/pack/pack-46819ab2235df59a4a0b0bde5e57c4586f0cc575.pack cannot be mapped, check sys.vm.max_map_count and/or RLIMIT_DATA: Cannot allocate memory\\n')",
+  "returncode": 1,
+  "sudo": true
+}

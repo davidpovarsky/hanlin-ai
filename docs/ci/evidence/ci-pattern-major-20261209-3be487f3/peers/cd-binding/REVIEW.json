@@ -1,0 +1,99 @@
+{
+  "title": "Independent CD actual AB data binding review",
+  "atUTC": "2026-12-09T21:16:53.378635+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Exact CD selection-reference derivative plus authentic accepted AB predecessor; no execution or performance/native acceptance.",
+  "source": {
+    "driver": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-binding01/RUN-CD.RESOURCE-UNBOUND.py",
+    "driverSHA256": "630537d68321d375bf52aa4256de2c14a06f7c454a1b6897242adc6e31065d0e",
+    "selection": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-binding01/SELECTION-CD.json",
+    "selectionSHA256": "47c2f8263da97b3e08039102fec9f43bbe979f71562e176fec268009ead1b2a3",
+    "manifestSHA256": "3c3b6d8bdbf0e500211a08354bf60f771afc0c510b47662adf4de77e6090c16c",
+    "payloads": 13,
+    "payloadBytes": 187504
+  },
+  "independentChecks": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-validation-cd-binding01/INDEPENDENT-CHECKS.json",
+    "bytes": 9113,
+    "sha256": "a2bdd8a5163b1f3c900f327e76a48e60ab8ddf5a8d3da4e182a857b07e4a6219"
+  },
+  "priorPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-validation-driver01/REVIEW.json",
+    "sha256": "1e2a452319b9f84e69799386dcf4423f1d6864745e593bf40846a6f60e734d43"
+  },
+  "delta": "Exactly two driver literals (selection path and hash); exactly five leaves across three selection reference objects (three actual AB hashes and the two authentic separate ledger/custody paths). Whole inverses restore original CD0a910841 and selection8a522525. Three helper bytes/ASTs and original1639-byte e8fa loop are unchanged.",
+  "actualEvidence": {
+    "ABSummary": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/SUMMARY.json",
+      "bytes": 1217,
+      "sha256": "364f838549580db9928892d021ace8b4cd327fb13cacac7d180eee1873bfd78d",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    "ABLedger": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json",
+      "bytes": 49715,
+      "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    "ABCustody": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json",
+      "bytes": 18686,
+      "sha256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    "RootABAcceptance": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-ab-review01.json",
+      "bytes": 2801,
+      "sha256": "ca9643f1e174778c8f017307e274538325a7c88d00e478f38d9dee9524b3477c",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    "rootAcceptanceSupplementManifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-root-acceptance01/MANIFEST.json",
+      "sha256": "259ae166d5bb57827edb4ab788510b25d4500cd30bac58dd3c21b5670e4088e7",
+      "payloads": 3,
+      "bytes": 5701
+    }
+  },
+  "rawReconciliation": "Independently read both exact result/raw stdout/stderr cohorts. Both natural0/no timeout/signals; precisely30+30 explicit ok IDs match original AB arrays. Exact70 CD selectors equal the ledger remaining list, are disjoint from AB and complete the frozen130. No single130-method run or current standalone planner PASS is claimed.",
+  "closureBoundary": "The accepted prior custody has two observations of only the two authenticated AB child PID/PGID pairs. This peer verified saved joins; it performed no new process probe, signal, arbitrary-descendant or global-idle inference.",
+  "currentCustody": "All six inputs/six protected metadata/two original tools requalified unchanged at fixed b9a. Only original planner/test unstaged status is present; CD output namespace absent at read. Future driver fresh checks remain required.",
+  "unchangedBounds": {
+    "childSeconds": 60,
+    "TERM": 5,
+    "KILL": 2,
+    "outerSeconds": 180,
+    "ownedDiskBytes": 67108864,
+    "addressSpaceBytes": 268435456,
+    "perFileOutputBytes": 8388608,
+    "hostFreeBytes": 5368709120,
+    "hostAvailableRAMBytes": 1073741824
+  },
+  "nullAndHistoricalFields": "Frozen resourceCommit/rootAdmission remain null. Original selection status/scope/precondition strings remain historical provenance; BINDING9163 and acceptance addendum a77e describe the actual current source state without overwriting the13-payload cohort. AB acceptance is not a CD execution grant.",
+  "rootConditionalAdmission": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-cd-binding-review01.json",
+    "sha256": "4cb61f41162af1e582a687d5136b9196b247afc67d7727043db75456d4c03766",
+    "scope": "Root already conditionally authorizes one CD invocation only after this clear peer, an authentic fresh64MiB/256MiB notice, one existing resourceCommit leaf bound and all unchanged original fresh gates. This reviewer supplies only the source condition, does not mint a notice or invoke the runner.",
+    "CDGrantFromReviewer": false
+  },
+  "originalFailurePreserved": "The prior b9a standalone planner d3dae986 timeout and prior whole-module timeout remain failed historical results. Newfive contracts have not run before CD. No claim that large-path performance/deadline fit has been measured.",
+  "sourceReadBoundary": "Full generated driver, small patch, reverse map, reference bindings and Root acceptances read; all13 payload bytes/modes authenticated. The65KiB data binder was hashed but not re-executed, and this review does not claim an extra runtime qualification of that authoring helper.",
+  "execution": {
+    "tests": 0,
+    "driver": 0,
+    "planner": 0,
+    "Mac": 0,
+    "native": 0,
+    "authorWrites": 0,
+    "GitMutation": 0
+  },
+  "next": "Return to the separate Share four-phase setup-binding peer. Any later CD raw outcome requires its own ledger and paired custody; do not rerun AB."
+}

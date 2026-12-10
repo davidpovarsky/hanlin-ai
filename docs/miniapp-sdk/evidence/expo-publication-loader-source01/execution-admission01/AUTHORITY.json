@@ -1,0 +1,73 @@
+{
+  "atUTC": "2026-12-10T02:51:38.865926+00:00",
+  "rootGrant": "Root follow-up explicitly authorizes unchanged dedicated baseline, one minimal resolver correction if confirmed, original affected candidate suite and normal local commit.",
+  "notice": {
+    "ok": true,
+    "id": "msg-71fc0314b50b4d459fd11095d913590e",
+    "created_at": 1796871098,
+    "target": "all"
+  },
+  "sourceNoticeSuperseded": "msg-da8a16e5e0d741ff8bad60d241abe5c0",
+  "planSHA256": "8caa4147761c48a57255ea4ae6d95b4e83c257e266d834b1529a7535094ef47f",
+  "baselineDriverSHA256": "ec8ab7ad54c2e47d802c615e9de5d3708c5f6d45019280dff42db6e9f8ac7d65",
+  "candidateDriverSHA256": "dbc357c5a1b79e81b085fb7124c9a15584d5112e1168bdc3ff7dace15db1b853",
+  "closeSourceSHA256": "207722e49067a63f46dacf4a41b4c2e93dbd3093e044e385281c201b0180769a",
+  "inputVectorSHA256": "4e28c430c5305f36b8edfc55448b7f6ab09e10915407496178fd250c9442e7ae",
+  "rows": [
+    {
+      "owner": "Source",
+      "notice": "msg-a6f1e12171d546d8b23806f72a226395",
+      "diskMiB": 16,
+      "ramMiB": 128
+    },
+    {
+      "owner": "P",
+      "notice": "msg-f5d3827f37664db6914cf7ca8cbcf0c7",
+      "diskMiB": 16,
+      "ramMiB": 128
+    },
+    {
+      "owner": "Cloud",
+      "notice": "msg-898de35278984cc899995f568fd11473",
+      "diskMiB": 64,
+      "ramMiB": 256
+    },
+    {
+      "owner": "PinkhaRoot",
+      "notice": "msg-c46675c1c4e44425913614d94b3ca8f2",
+      "diskMiB": 64,
+      "ramMiB": 256
+    },
+    {
+      "owner": "Hanlin original census",
+      "notice": "msg-0298f5d8082c4a50a1666eac01f7e947",
+      "diskMiB": 1856,
+      "ramMiB": 1024,
+      "qualification": "Conservative retained declared cap; owner reports closure a61b but no primary subtraction is required for this short test."
+    },
+    {
+      "owner": "VReader",
+      "notice": "msg-c4515ef1bbeb4de8ae9dc17fa43e140d",
+      "diskMiB": 128,
+      "ramMiB": 256,
+      "qualification": "Conservative retention of earlier128/.25 during host-coverage ambiguity; no owner-wide release."
+    },
+    {
+      "owner": "historical Share5d7d",
+      "notice": "msg-898de35278984cc899995f568fd11473",
+      "diskMiB": 64,
+      "ramMiB": 256,
+      "qualification": "Cloud continues separate unresolved hold; not qualified as ours and not retired."
+    }
+  ],
+  "resourceObservation": {
+    "freeBytes": 9387667456,
+    "memAvailableBytes": 7639347200,
+    "diskFloor": 7952400384,
+    "ramFloor": 4563402752
+  },
+  "interpretation": "Current measured available/free plus explicit conservative forecast checks; not a global idle claim or retirement of any peer. All obsolete selected evidence remains unchanged.",
+  "identityCount": 29,
+  "noPrior30Replay": true,
+  "native": "NOT_RUN"
+}

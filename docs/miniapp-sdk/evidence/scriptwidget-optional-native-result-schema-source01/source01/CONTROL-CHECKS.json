@@ -1,0 +1,32 @@
+{
+  "originalRunSHA256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765",
+  "candidateRunSHA256": "91bdad3560ba90d5ec5311654be8c056d05a389968852d6c4f0d34e52c1f621f",
+  "runWholeInverseExact": true,
+  "runLiteralGroups": 3,
+  "originalCloseSHA256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857",
+  "candidateCloseSHA256": "e93773760466eabf90bf7dbb72e222129648637e1aea6eba16f9c88dee8fc03c",
+  "closeWholeInverseExact": true,
+  "closeLiteralGroups": 2,
+  "pythonASTParseOnly": true,
+  "originalProcessControl": {
+    "bytes": 572,
+    "sha256": "79f333a76842429b65437dc59e4af9ad40d24403fdaf4b4e9d745771d5b961da",
+    "byteExact": true,
+    "childSeconds": 60,
+    "termGraceSeconds": 5,
+    "killDrainSeconds": 2,
+    "outerSeconds": 180,
+    "fileBytes": 8388608,
+    "newNodeASLimit": false
+  },
+  "originalPairedLoop": {
+    "bytes": 1573,
+    "sha256": "cacfc9621dbde62e4295ebc67b0c91ea8fa6338342f18763707cc2f29d749a88",
+    "byteExact": true
+  },
+  "sourceRowsExpected": 134,
+  "dependencyRowsExpected": 112,
+  "combinedRowsExpected": 246,
+  "actualDispatch": false,
+  "actualClosure": false
+}

@@ -1,0 +1,84 @@
+{
+  "owner": "/root",
+  "atUTC": "2026-12-08T17:53:56.011872+00:00",
+  "observerPID": 28453,
+  "observerPGID": 28453,
+  "stageSHA256": "72e95f77645c60d15e131610df900c4713e3575a125b957af93c894d9b63327f",
+  "status": "SOURCE_ONLY_CUSTODY_AND_KNOWN_DISPATCH_CLOSURE_VERIFIED",
+  "payloads": [
+    {
+      "path": "RUN_CONFIG.json",
+      "bytes": 3706,
+      "sha256": "6a5cc8052cbe252e6270f7dfe8a9ef779dbb9fd79297562268ff18e39b42bac5",
+      "mode": 420
+    },
+    {
+      "path": "darwin_identity.py",
+      "bytes": 15745,
+      "sha256": "c7496493db746f95aece4a092945ef3c58fbac1611d585858b076c13b9e78a54",
+      "mode": 420
+    },
+    {
+      "path": "identity_child.py",
+      "bytes": 1532,
+      "sha256": "5c436e6eb1725339506089c0990dd5facf2ca3454b0300eb33d3432a96bf52a5",
+      "mode": 420
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 31151,
+      "sha256": "c1f5d8859dc0c32278e0064ced549d7c068c40028233117a3d58b3aa6f22518d",
+      "mode": 420
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 5459,
+      "sha256": "b6ea14f65893cbc43242378db9fdb762d08688e12f83e51e6b6bf38ef176209a",
+      "mode": 420
+    },
+    {
+      "path": "qualify_identity.py",
+      "bytes": 9414,
+      "sha256": "2aa840499e2bf5c5401282f2b6c2644a3a1bdf09c2f2e6a4cb60242bd59321e9",
+      "mode": 420
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 1486,
+      "sha256": "90ccddf3c5da5bd8a53c699e47f72c66bc4ed441c68b49becd89828754f97022",
+      "mode": 420
+    },
+    {
+      "path": "run_identity_qualifier.py",
+      "bytes": 12456,
+      "sha256": "2b7b29e484ce74a5bc525d547450724ea588d4ecae98fbf61f0c03eea332a8d3",
+      "mode": 420
+    }
+  ],
+  "historicalFilesExact": 20,
+  "allPhaseFlagsFalse": true,
+  "execution02Absent": true,
+  "knownProcessObservations": [
+    {
+      "atUTC": "2026-12-08T17:53:56.011680+00:00",
+      "states": {
+        "pid28304": "ABSENT_ESRCH",
+        "pgid28304": "ABSENT_ESRCH",
+        "pid27128": "ABSENT_ESRCH",
+        "pgid27128": "ABSENT_ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-08T17:53:56.011867+00:00",
+      "states": {
+        "pid28304": "ABSENT_ESRCH",
+        "pgid28304": "ABSENT_ESRCH",
+        "pid27128": "ABSENT_ESRCH",
+        "pgid27128": "ABSENT_ESRCH"
+      }
+    }
+  ],
+  "signalsSent": [],
+  "qualifierExecuted": false,
+  "sourceAcceptanceOnly": true
+}

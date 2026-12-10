@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_cf01bb96058e\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1796834913.588505,\"started_at\":\"2026-12-09T16:48:33.636476+00:00\",\"finished_at\":\"2026-12-09T16:48:37.291836+00:00\",\"duration_s\":3.66,\"error\":null,\"output_truncated\":false,\"timeout_s\":120,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_08fd391eb5ca44bdb7f105b126d0c312/script.py\\\", line 30, in <module>\\n    beforeWCI=wci()\\n              ^^^^^\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_08fd391eb5ca44bdb7f105b126d0c312/script.py\\\", line 28, in wci\\n    assert h==\\\"c45647429f16ad77da8a307c3bd3cd4af4678040\\\" and sha(s)==\\\"52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94\\\"\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_cf01bb96058e",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796834913.588505,
+      "started_at": "2026-12-09T16:48:33.636476+00:00",
+      "finished_at": "2026-12-09T16:48:37.291836+00:00",
+      "duration_s": 3.66,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 120,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_08fd391eb5ca44bdb7f105b126d0c312/script.py\", line 30, in <module>\n    beforeWCI=wci()\n              ^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_08fd391eb5ca44bdb7f105b126d0c312/script.py\", line 28, in wci\n    assert h==\"c45647429f16ad77da8a307c3bd3cd4af4678040\" and sha(s)==\"52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94\"\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+    }
+  },
+  "isError": false
+}

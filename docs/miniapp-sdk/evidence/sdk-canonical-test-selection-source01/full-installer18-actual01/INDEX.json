@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "kind": "canonical-sdk-test-selection-original-installer-actual-evidence",
+  "repository": "davidpovarsky/hanlin-ai",
+  "publicationPrefix": "docs/miniapp-sdk/evidence/sdk-canonical-test-selection-source01/full-installer18-actual01",
+  "publicationStatus": "UNREFERENCED_BLOBS_ROOT_INTEGRATION_PENDING",
+  "sourceCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "rootDeclaredExistingBranchCut": "8214c0eae5f3f82c0a78a915c2b45595b4202462",
+  "productFilesChangedByThisPacket": 0,
+  "phases": [
+    {
+      "phase": "baseline01",
+      "rawReturncode": 1,
+      "rootClassification": "EXPECTED_FEATURE_ABSENCE",
+      "methodCount": 4,
+      "failureAssertionsOrSubtests": 17,
+      "acceptedMethodNames": null,
+      "job": "job_fddd493c9aad",
+      "startedUTC": "2026-12-10T09:21:33.178071+00:00",
+      "finishedUTC": "2026-12-10T09:21:39.042192+00:00",
+      "childElapsedSeconds": 5.8641705450136214,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_install.SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+        "test_install.SDKInstallTests.test_test_target_selection_changes_require_reinstall",
+        "test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+        "test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests"
+      ],
+      "cwd": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source",
+      "childPID": 156329,
+      "childPGID": 156329,
+      "controllerRecord": {
+        "path": "baseline01/CONTROLLER-LAUNCH.json",
+        "bytes": 412,
+        "sha256": "21ac88a91ff8718d80a7c5b359991edd2d761479037e93bf600922fbb4906200",
+        "gitBlob": "46cd62976d0925ec4fb72b3997299fbbf51d439b"
+      },
+      "peakSampledAggregateRSSBytes": 85131264,
+      "peakSampledOwnAndPositiveKnownCacheGrowthBytes": 1458176,
+      "timedOut": false,
+      "signals": [],
+      "terminationReason": null,
+      "rootClosure": {
+        "path": "baseline01/ROOT-CLOSURE.json",
+        "bytes": 10049,
+        "sha256": "350b1f28ce3779ff1dc1bbc1025ca76629750e5030e6d55925cc8e8de3e86f9b",
+        "gitBlob": "6e5f618622e5fe5bec64347b8992cca17cc48594"
+      },
+      "result": {
+        "path": "baseline01/RESULT.json",
+        "bytes": 3640,
+        "sha256": "142a8b0c42f71891be5e3ff91ffa92b45e41cac5304ac8cb0b154c32da0b01b4",
+        "gitBlob": "f0dea5d80efd264497d63a5cd09fdf1883fc9bd0"
+      },
+      "provider": {
+        "path": "baseline01/PROVIDER-TERMINAL.json",
+        "bytes": 18787,
+        "sha256": "22fd046484843b4b4d2d22ba460c10643422b8b4796f1c4047936bb798886cb6",
+        "gitBlob": "b44a7e1c96444d49c3c9341e1db0f5519bc92f57"
+      },
+      "rawStderr": {
+        "path": "baseline01/stderr.log",
+        "bytes": 16828,
+        "sha256": "ce74db2b375234740e54b40dd3a34b699c2e5cb351a7caceb32645c6600e0d98",
+        "gitBlob": "a73c0f2e9c0efbd2c9111143ba80c0ac86f63bf5"
+      },
+      "allKnownPIDAndGroupsAbsentTwice": true,
+      "fixtureRootEmpty": true,
+      "tmpRootEmpty": false
+    },
+    {
+      "phase": "candidate01",
+      "rawReturncode": 0,
+      "rootClassification": "PASS_EXACT_ORIGINAL_FULL_INSTALLER_18",
+      "methodCount": 18,
+      "failureAssertionsOrSubtests": 0,
+      "acceptedMethodNames": [
+        "SDKInstallTests.test_actual_source_edit_is_preserved_and_blocks_update",
+        "SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+        "SDKInstallTests.test_interrupted_install_preserves_external_generated_and_source_edits",
+        "SDKInstallTests.test_interrupted_selected_source_update_is_retryable",
+        "SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+        "SDKInstallTests.test_manual_generated_manifest_edit_is_not_silently_overwritten",
+        "SDKInstallTests.test_mutable_ref_and_destination_escape_are_rejected",
+        "SDKInstallTests.test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+        "SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests",
+        "SDKInstallTests.test_product_update_replaces_only_expected_generated_files",
+        "SDKInstallTests.test_revision_update_reuses_the_canonical_checkout",
+        "SDKInstallTests.test_selected_native_product_requires_published_assets",
+        "SDKInstallTests.test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+        "SDKInstallTests.test_source_only_profile_uses_pinned_git_without_native_preparation",
+        "SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload",
+        "SDKInstallTests.test_sparse_bootstrap_loads_original_project_graph_dependencies",
+        "SDKInstallTests.test_sparse_bootstrap_never_materializes_unselected_application_payload",
+        "SDKInstallTests.test_test_target_selection_changes_require_reinstall"
+      ],
+      "job": "job_3ee89b778640",
+      "startedUTC": "2026-12-10T09:34:08.418531+00:00",
+      "finishedUTC": "2026-12-10T09:34:23.457836+00:00",
+      "childElapsedSeconds": 15.039321433054283,
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_install"
+      ],
+      "cwd": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/candidate01/source",
+      "childPID": 162923,
+      "childPGID": 162923,
+      "controllerRecord": {
+        "path": "candidate01/CONTROLLER-LAUNCH.json",
+        "bytes": 414,
+        "sha256": "b77e68b9243322997d09cf01763bec7279184000616f36026e0147eeb9a66e54",
+        "gitBlob": "71cebb59d6a8dcf01c9bfc25da52632ff7809b2c"
+      },
+      "peakSampledAggregateRSSBytes": 90394624,
+      "peakSampledOwnAndPositiveKnownCacheGrowthBytes": 2215936,
+      "timedOut": false,
+      "signals": [],
+      "terminationReason": null,
+      "rootClosure": {
+        "path": "candidate01/ROOT-CLOSURE.json",
+        "bytes": 19919,
+        "sha256": "d24636a9bab98cf1cb81ca42526ca70611fe000f1e4e52518f0872a95a55f7af",
+        "gitBlob": "1f994f6533b3d0e4e0227fdff2e0371fc8e160a9"
+      },
+      "result": {
+        "path": "candidate01/RESULT.json",
+        "bytes": 7000,
+        "sha256": "e09d12f034373a16514efaecae3c47436ed3254e8bb7727c8b6a0ec34dc64022",
+        "gitBlob": "d0668dce7ffac07be698bf7465a0b720baebeed8"
+      },
+      "provider": {
+        "path": "candidate01/PROVIDER-TERMINAL.json",
+        "bytes": 4383,
+        "sha256": "b726ed383b183b6927e3f2335bee0b0b4db8f2d4f57e8ccfd9ecbbe880b05850",
+        "gitBlob": "28f7c82adab6da7326ec3dc337aa45258d0e2569"
+      },
+      "rawStderr": {
+        "path": "candidate01/stderr.log",
+        "bytes": 3096,
+        "sha256": "d773cf2b9c70ec0b0ec71a188f5d74939de8895226ee35a0b605b602a69fd912",
+        "gitBlob": "28cf572ab55703556ac1f88ce79be4e24508a934"
+      },
+      "allKnownPIDAndGroupsAbsentTwice": true,
+      "fixtureRootEmpty": true,
+      "tmpRootEmpty": false
+    }
+  ],
+  "sourceControl": {
+    "originalManifest": {
+      "path": "original-source01/MANIFEST.json",
+      "bytes": 2553,
+      "sha256": "16a18812977eb3649e5323fd5ef13842d124cf5e662bc897c854332cb77b700d",
+      "gitBlob": "ebcc55c2b8b0835a78fac176d9354ba595d5669f"
+    },
+    "correctedManifest": {
+      "path": "integer-precision-source02/MANIFEST.json",
+      "bytes": 5273,
+      "sha256": "65446e75fd7d01e0960a2c22a4958514416552198f2b961fe695588419db48d5",
+      "gitBlob": "a9c522bcfc181a290142b2e4cc7a7b6cd92e2e24"
+    },
+    "correctedRun": {
+      "path": "integer-precision-source02/RUN.py",
+      "bytes": 15283,
+      "sha256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+      "gitBlob": "9c81527b694e5bbf1451001ea5da649fa4333500"
+    },
+    "correctedInputs": {
+      "path": "integer-precision-source02/INPUTS.json",
+      "bytes": 23561,
+      "sha256": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+      "gitBlob": "8576071d641a615a020803c65599c321fb2229e1"
+    },
+    "originalController": {
+      "path": "original-controller/RUN.py",
+      "bytes": 8647,
+      "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14",
+      "gitBlob": "52768bac5310581d220b813c65d1ac342fe4aa24"
+    },
+    "originalControllerInvokedForPacketAssembly": false,
+    "originalEightFunctionBodiesUnchanged": true,
+    "originalOperationalJSONPreservedAsRawText": true
+  },
+  "sourcePeer": {
+    "gitBlob": "ea0aeba00a848940a5057dda5cb058a889286057",
+    "bytes": 23583,
+    "sha256": "9a2fb3cb374c923fde98ddee13b2339fa4ea83e726dca145f88f9dabf7073779",
+    "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+    "scope": "Original full-installer source/inputs; actual admission and outcomes are separate."
+  },
+  "priorGraph": {
+    "commit": "8214c0eae5f3f82c0a78a915c2b45595b4202462",
+    "methods": 15,
+    "status": "PASS_PREVIOUSLY_ACCEPTED_SEPARATE_EVIDENCE",
+    "copiedOrRerun": false
+  },
+  "limits": {
+    "childSeconds": 600,
+    "termSeconds": 10,
+    "killSeconds": 5,
+    "providerSeconds": 650,
+    "processRSSSampleSeconds": 0.25,
+    "allocationSampleSeconds": 2,
+    "sampledAggregateRSSBytes": 536870912,
+    "ownAndPositiveKnownCacheGrowthBytes": 67108864,
+    "perOutputBytes": 16777216,
+    "declaredAggregateRAMBytes": 671088640,
+    "preflightEachFilesystemFreeBytes": 3573547008,
+    "preflightMemAvailableBytes": 6979321856,
+    "duringEachFilesystemFreeBytes": 3506438144,
+    "duringMemAvailableBytes": 1073741824,
+    "defaultHOME": "/root",
+    "swiftAddressSpaceLimit": false,
+    "globalCacheContainmentClaim": false
+  },
+  "preservedDiagnostics": [
+    {
+      "kind": "prewrite-staging-integer-precision",
+      "file": "integer-precision-source02/failure01/PROVIDER-TERMINAL.original.json",
+      "outcome": "FAILED_BEFORE_NAMESPACE_CREATION_OR_TEST",
+      "correction": "20 original exact nanosecond literals; dependent digests only."
+    },
+    {
+      "kind": "source-check-row-projection",
+      "file": "integer-precision-source02/Diagnostics/SOURCE-PREPARATION-ROW-PROJECTION.original.json",
+      "scope": "Metadata only; historical wrapper-versus-actual row projection."
+    },
+    {
+      "kind": "candidate-recorder-name-projection",
+      "file": "diagnostics/candidate-recorder-name-projection.provider.original.json",
+      "absenceObservation": "diagnostics/candidate-recorder-before-write-absence.provider.original.json",
+      "correction": "Qualify expected method names; no test replay."
+    },
+    {
+      "kind": "root-closure-regex-escaping",
+      "source": "diagnostics/root-candidate-closure-regex-source.py",
+      "provider": "diagnostics/root-candidate-closure-regex-provider.normalized.json",
+      "hubRequest": "hreq_9adbcdf35f8a44cc",
+      "scriptJob": "script_job_319c0c55de2147b39b29fa4231577272",
+      "returncode": 1,
+      "elapsedSeconds": 4.43,
+      "beforePhysicalProbesAndClosureWrite": true,
+      "wireByteClaim": false
+    },
+    {
+      "kind": "packet-hash-string-quoting",
+      "provider": "diagnostics/packet-hash-serialization.provider.normalized.json",
+      "returncode": 1,
+      "beforeHashOrWrite": true,
+      "productOrTestExecution": false,
+      "wireByteClaim": false
+    }
+  ],
+  "candidateNamespaceLabel": {
+    "rawField": "candidate01/STAGE.json: before.namespaceAbsent",
+    "rawValue": true,
+    "actualScope": "candidate01 subdirectory absent inside an already-existing shared execution root",
+    "sharedRootAbsentClaim": false,
+    "baselineTwentyPhysicalRowsPreserved": true,
+    "rawReceiptAmended": false
+  },
+  "release": {
+    "canonicalMessage": "msg-c58d37ae493e428589b9a1dd105b555c",
+    "atUTC": "2026-12-10T09:40:48Z",
+    "releasedFiniteDiskBytes": 67108864,
+    "releasedFiniteRAMBytes": 671088640,
+    "currentMetadataDiskBytes": 16777216,
+    "currentMetadataRAMBytes": 134217728,
+    "physicalCleanup": false,
+    "reclaimedByteClaim": false
+  },
+  "acceptanceBoundary": {
+    "portableInstaller": "18 unique original methods PASS",
+    "baseline": "4 new methods FAILED with 17 failure assertions/subtests, expected feature absence",
+    "nativeGetInvocationResult19": "NOT_RUN",
+    "appleBuild": "NOT_RUN",
+    "systemShareAndFollowingShortcut": "NOT_RUN",
+    "productionSevenProductGeneration": "NOT_RUN",
+    "preparedE959ProfileChanged": false,
+    "standaloneSDK1f1Changed": false
+  }
+}

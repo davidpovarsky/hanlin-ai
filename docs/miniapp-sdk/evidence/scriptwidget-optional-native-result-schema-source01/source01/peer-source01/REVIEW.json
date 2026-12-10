@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "kind": "SCRIPTWIDGET_OPTIONAL_SYNCHRONOUS_RESULT_FOCUSED_SOURCE_PEER",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING_RUNTIME_NOT_ADMITTED",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "baseTree": "a16f274595802bc7cc7a02dd228e376b9d6dd840",
+  "sourceRows": [
+    {
+      "role": "generator",
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "git": "e919666e3be5261b962c831489acf7df70b47c5b",
+      "bytes": 16532,
+      "sha256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a"
+    },
+    {
+      "role": "tests",
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "git": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "bytes": 22232,
+      "sha256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5"
+    },
+    {
+      "role": "shapes",
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "git": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+      "bytes": 4000,
+      "sha256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427"
+    },
+    {
+      "role": "api",
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "git": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+      "bytes": 21547,
+      "sha256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8"
+    },
+    {
+      "role": "manifest",
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "git": "435f915f298373364480f36b9f23f8ed6c052fcd",
+      "bytes": 74136,
+      "sha256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b"
+    },
+    {
+      "role": "weather",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift",
+      "git": "e9ec972d03c0b6422a7facbb6fd9144a41a9145c",
+      "bytes": 6136,
+      "sha256": "23bfcef1ede4b6464eb29d9095bc53696876ac0981bcbadd5b0ec75d4ad79749"
+    }
+  ],
+  "candidates": [
+    {
+      "role": "generator",
+      "git": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+      "bytes": 16651,
+      "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2"
+    },
+    {
+      "role": "tests",
+      "git": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+      "bytes": 24255,
+      "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf"
+    },
+    {
+      "role": "patch",
+      "git": "a5a4e2587ce207feba20051c72b6e7a9729a7fed",
+      "bytes": 3091,
+      "sha256": "f86cb42288a06a5e4acad4141b1226ce8ef85fa286445d4398d86b7df6a587c0"
+    }
+  ],
+  "checks": {
+    "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+    "exactTwoPaths": true,
+    "generatorWholeInverse": {
+      "removedUTF8Bytes": 119,
+      "restoredGit": "e919666e3be5261b962c831489acf7df70b47c5b",
+      "restoredSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "exact": true
+    },
+    "testsWholeInverse": {
+      "removedSuffixUTF8Bytes": 2023,
+      "retainedPrefixBytes": 22232,
+      "restoredGit": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "restoredSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "exact": true
+    },
+    "oldTopLevelTests": 15,
+    "newTopLevelTests": 16,
+    "oldNestedSubcases": 3,
+    "newNestedSubcases": 5,
+    "newOptionalVariants": [
+      "String?",
+      "String!",
+      "[String]?",
+      "[AnyHashable: Any]!"
+    ],
+    "positiveControl": "String is projected through the original fallback; the new test requires an empty diagnostics array from the existing strict TypeScript helper. This has not been run in this review.",
+    "precedencePreserved": true,
+    "primitiveAndArgumentProjectionUnchanged": true,
+    "oldAsyncRefusalUnchanged": true,
+    "currentInventory": {
+      "objects": 24,
+      "methods": 118,
+      "globals": 41,
+      "sourceRows": 43,
+      "primitiveFallbackCount": 14,
+      "optionalPrimitiveFallbackCount": 0,
+      "optionalAuthoritativeCount": 8,
+      "generatorIncludedInManifestSources": false
+    },
+    "outputWriteOrdering": "New error occurs inside native-method collection, before the existing output mkdir/write loop.",
+    "behaviorClaim": "Source-clear only; actual baseline/candidate/generator outputs are NOT_RUN.",
+    "execution": false,
+    "authoredPatchAppliedWithExactLineContextAndCounts": true,
+    "twoFullCandidatesMatchAuthoredPatch": true,
+    "weatherFixtureMarker": {
+      "fileGit": "e9ec972d03c0b6422a7facbb6fd9144a41a9145c",
+      "firstOccurrenceInInstalledJSExportProtocol": true,
+      "method": "$weather.newlyAddedNativeResult",
+      "noRefinementOrCatalogEntryInCurrentBase": true,
+      "fixtureOnlyNativeTextMutation": true,
+      "nativeCompilationOrNetworkNotInvoked": true
+    }
+  },
+  "findings": [],
+  "interpretation": {
+    "intendedChange": "Unrefined optional synchronous Swift return types fail generation before primitive() can discard the optional marker.",
+    "preserved": "Existing semantic and catalog result authority, Promise refusal, parameter optional handling, primitive mappings, native/public service inventory and all original test source.",
+    "meaningfulOracles": "Four supported-primitive optional forms distinguish original silent nonoptional fallback. The nonoptional String subcase exercises existing strict compiler declarations. No new native runner or semantic fallback is introduced.",
+    "sourceOutputPreservation": "All current eight optional return signatures have earlier explicit/catalog authority; all14 primitive fallback signatures are nonoptional. Generator/test files are not members of the 43-source native-api digest input rows. Thus current output compatibility is source-supported; actual --check remains unrun by reviewer.",
+    "limits": "This review does not execute the generator, Node tests, TypeScript compiler, Swift, native services or network requests. Temporary protocol drift is parser/authoring regression coverage, not native implementation proof."
+  },
+  "finalAuthorManifest": null,
+  "driverAndFixtureAdmission": "Separate. Existing test source and five fixture subcases are reviewed, but current finite driver, full physical fixture/tool closure, resource gates and actual run authority have not been supplied or admitted by this reviewer.",
+  "runtime": {
+    "baseline": "NOT_RUN_BY_REVIEWER",
+    "candidate": "NOT_RUN_BY_REVIEWER",
+    "generatorCheck": "NOT_RUN_BY_REVIEWER",
+    "native": "NOT_RUN"
+  },
+  "mutations": {
+    "sourceFiles": false,
+    "gitRefs": false,
+    "Mac": false,
+    "unreferencedReviewBlob": true,
+    "GCPProjectOrIndexWrites": false
+  },
+  "authorPacketBoundary": {
+    "reviewedExactCut": "Two immutable candidate product blobs plus their actual patch, independently joined to six fixed original/source-output objects and the actual base commit.",
+    "laterManifest": "Not supplied at this review; no author manifest/driver/input-vector or future actual outcome is claimed checked.",
+    "scopeDoesNotDependOnManifestLabels": "Clearance applies only to exact candidate1654aee4/960c90c9 and patcha5a4e258 identities listed here."
+  },
+  "recommendation": "Proceed to Root's existing bounded driver/input review for a genuine baseline/candidate selection. Retain the four optional rejection subcases, the real strict-compiler nonoptional control, original async drift oracle and current generated inventory check; no new harness or native execution is needed to test this source boundary.",
+  "testAccounting": {
+    "oldTopLevelMethods": 15,
+    "candidateTopLevelMethods": 16,
+    "oldReadJSONNestedSubcases": 3,
+    "newParentOptionalSubcases": 4,
+    "newParentPositiveSubcases": 1,
+    "allReviewerExecution": "NOT_RUN"
+  }
+}

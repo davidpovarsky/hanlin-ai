@@ -1,0 +1,160 @@
+{
+  "owner": "/root/shortcuts_source",
+  "sourceCommitReferenceOnly": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+  "observerSHA256": "5d2ca4bc64e826324649c56fd4eb5fe61152c41ca50c53a547b3f875d06e4259",
+  "helperSHA256": "bb7bf573867ac5640466a86c3e2597bfb3b013939e3132f204b9f399a02ebf34",
+  "ownIncrementCapBytes": 16777216,
+  "allocationBaselineBytes": 151552,
+  "phase": "owned-identity",
+  "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/hanlin-s3-darwin-identity-3be487f3/controller/qualify_identity.py",
+    "--run-uuid",
+    "7b90ae34-746f-4652-ba6f-d3437341f9d3"
+  ],
+  "taskLocalEnvironment": {
+    "minimalKnownDiagnosticEnvironment": true,
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "unrelatedEnvironmentRecorded": false
+  },
+  "startedClock": 1233093.030883,
+  "finishedAtUTC": "2026-12-08T17:01:24.473376+00:00",
+  "elapsedSeconds": 0.2795969999860972,
+  "guardianExit": 125,
+  "guardianResult": {
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+    "phase": "owned-identity",
+    "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+    "guardianPID": 88439,
+    "parentPID": 88430,
+    "uid": 501,
+    "euid": 501,
+    "deadlineClock": 1233123.030883,
+    "startClock": 1233093.030883,
+    "signals": [],
+    "closureObservations": [
+      {
+        "state": "PRESENT",
+        "clock": 1233093.059026,
+        "childReturnCode": null
+      },
+      {
+        "state": "ABSENT_ESRCH",
+        "clock": 1233093.25917,
+        "childReturnCode": 1
+      }
+    ],
+    "status": "CHILD_FINISHED_GROUP_ABSENT",
+    "targetPID": 88440,
+    "targetPGID": 88440,
+    "childReturnCode": 1,
+    "groupState": "ABSENT_ESRCH",
+    "terminationReason": null,
+    "finalGroupState": "ABSENT_ESRCH",
+    "finishedAtUTC": "2026-12-08T17:01:24.422323+00:00",
+    "elapsedSeconds": 0.2283960001077503
+  },
+  "ownGroupObserved": "ABSENT_ESRCH",
+  "events": [
+    {
+      "event": "WATCHDOG_ARMED",
+      "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+      "atUTC": "2026-12-08T17:01:24.220361+00:00",
+      "clock": 1233093.057449,
+      "deadlineClock": 1233123.030883,
+      "guardianPID": 88439
+    },
+    {
+      "event": "OWN_CHILD_STARTED",
+      "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+      "atUTC": "2026-12-08T17:01:24.222003+00:00",
+      "clock": 1233093.058972,
+      "pid": 88440,
+      "pgid": 88440
+    },
+    {
+      "event": "GUARDIAN_RESULT",
+      "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+      "atUTC": "2026-12-08T17:01:24.422339+00:00",
+      "clock": 1233093.259287,
+      "report": {
+        "owner": "/root/shortcuts_source",
+        "sourceCommit": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+        "phase": "owned-identity",
+        "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+        "guardianPID": 88439,
+        "parentPID": 88430,
+        "uid": 501,
+        "euid": 501,
+        "deadlineClock": 1233123.030883,
+        "startClock": 1233093.030883,
+        "signals": [],
+        "closureObservations": [
+          {
+            "state": "PRESENT",
+            "clock": 1233093.059026,
+            "childReturnCode": null
+          },
+          {
+            "state": "ABSENT_ESRCH",
+            "clock": 1233093.25917,
+            "childReturnCode": 1
+          }
+        ],
+        "status": "CHILD_FINISHED_GROUP_ABSENT",
+        "targetPID": 88440,
+        "targetPGID": 88440,
+        "childReturnCode": 1,
+        "groupState": "ABSENT_ESRCH",
+        "terminationReason": null,
+        "finalGroupState": "ABSENT_ESRCH",
+        "finishedAtUTC": "2026-12-08T17:01:24.422323+00:00",
+        "elapsedSeconds": 0.2283960001077503
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "utc": "2026-12-08T17:01:24.251894+00:00",
+      "ownAllocatedBytes": 172032,
+      "ownFiles": 24,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 64600825856,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1120.62M  free = 927.38M  (encrypted)",
+      "swapouts": 51074441,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   163763.\nPages active:                                 164462.\nPages inactive:                               347952.\nPages speculative:                              4549.\nPages throttled:                                   0.\nPages wired down:                             181961.\nPages purgeable:                                 623.\n\"Translation faults\":                    54144406385.\nPages copy-on-write:                      1719653467.\nPages zero filled:                       22677803838.\nPages reactivated:                        3160589680.\nPages purged:                              179697030.\nFile-backed pages:                            407432.\nAnonymous pages:                              109531.\nPages stored in compressor:                   533800.\nPages occupied by compressor:                 152361.\nDecompressions:                           2881265818.\nCompressions:                             4200925637.\nPageins:                                  2686740789.\nPageouts:                                   10854301.\nSwapins:                                    42407186.\nSwapouts:                                   51074441.\n",
+      "availablePageEstimateBytes": 8458469376
+    },
+    {
+      "utc": "2026-12-08T17:01:24.469007+00:00",
+      "ownAllocatedBytes": 184320,
+      "ownFiles": 27,
+      "concurrentDisappearedEntries": 0,
+      "freeBytes": 64600813568,
+      "pressure": 1,
+      "swap": "total = 2048.00M  used = 1120.62M  free = 927.38M  (encrypted)",
+      "swapouts": 51074441,
+      "pageSize": 16384,
+      "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   165269.\nPages active:                                 163019.\nPages inactive:                               347964.\nPages speculative:                              4528.\nPages throttled:                                   0.\nPages wired down:                             181907.\nPages purgeable:                                 623.\n\"Translation faults\":                    54144415039.\nPages copy-on-write:                      1719654719.\nPages zero filled:                       22677805949.\nPages reactivated:                        3160589680.\nPages purged:                              179697030.\nFile-backed pages:                            407292.\nAnonymous pages:                              108219.\nPages stored in compressor:                   533800.\nPages occupied by compressor:                 152361.\nDecompressions:                           2881265818.\nCompressions:                             4200925637.\nPageins:                                  2686741027.\nPageouts:                                   10854301.\nSwapins:                                    42407186.\nSwapouts:                                   51074441.\n",
+      "availablePageEstimateBytes": 8482996224
+    }
+  ],
+  "errors": [
+    "Source custody inspection: Owned-child identity custody failed"
+  ],
+  "controlSourcesUnchanged": false,
+  "nativeProductBuild": false,
+  "nativeTestsExecuted": 0,
+  "resolve": false,
+  "simulator": false,
+  "dump": null,
+  "guardianGroupObserved": "ABSENT_ESRCH",
+  "fullObserverAndGitInheritanceQualified": false,
+  "status": "PHASE_FAILED_OR_BLOCKED"
+}

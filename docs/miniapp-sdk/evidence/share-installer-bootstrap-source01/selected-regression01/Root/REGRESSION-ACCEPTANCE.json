@@ -1,0 +1,76 @@
+{
+  "atUTC": "2026-12-10T00:00:26.555080+00:00",
+  "kind": "ROOT_SELECTED_INSTALLER_BOOTSTRAP_REGRESSION_ACCEPTANCE",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "baseline": {
+    "tests": 1,
+    "passes": 0,
+    "failures": 1,
+    "outcome": "FAILED",
+    "reason": "Missing exact nested NativeScriptCoreSupport manifest",
+    "rawSHA256": "696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741",
+    "rootAcceptanceSHA256": "e82722ee9f8bd9fcf03a7ed8309997ae68067f6148dfa5cf39627936da616c89"
+  },
+  "candidate": {
+    "tests": 1,
+    "passes": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "outcome": "PASS",
+    "rawResult": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01/installer-bootstrap.json",
+      "bytes": 1062,
+      "sha256": "9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da"
+    },
+    "unittestSeconds": 0.144,
+    "childWallSeconds": 0.3659760969458148,
+    "pid": 4039603,
+    "observedPGID": 4039603,
+    "naturalExit": 0,
+    "summary": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01/SUMMARY.json",
+      "sha256": "cb0943dd3cd0d30437318f99afcae1d8396ec12bc9f126b4125837e6f7851c05"
+    }
+  },
+  "sameActualTestBytes": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+  "inputVector": "4f5c366688f18603e80d1634d6205aa9c2e734683647247b7c65249abbf14dbb",
+  "pairedCustody": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01-custody/CLOSURE.json",
+    "bytes": 247097,
+    "sha256": "170e6ea6a78be7f57cbb374401ab8db16b25e454b472605ed1f312ec6f6c067f",
+    "times": [
+      "2026-12-09T23:57:11.563499+00:00",
+      "2026-12-09T23:57:11.937210+00:00"
+    ]
+  },
+  "closureProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/candidate01/CLOSURE-PROVIDER-RAW.json",
+    "bytes": 2557,
+    "sha256": "423fb55757888fbef72d9009c983506539bbdc5d626f959131fafc73a6e3c07b"
+  },
+  "protectedRows": 209,
+  "distinctProtectedPaths": 207,
+  "sourceInputs": 8,
+  "tools": 2,
+  "original13MethodBodiesPreserved": true,
+  "fullFourteen": "NOT_RUN_REQUIRES_REAL_SWIFT_GENERATOR",
+  "generation": "NOT_RUN",
+  "nativeUI11": "NOT_RUN",
+  "nativeAcceptance": false,
+  "noControlledPerformanceClaim": true,
+  "testGuardScopeComplete": true,
+  "authorizationForAuthor": {
+    "localCommitOnly": true,
+    "parent": "17449361a75d9baf9232efad31a4158041e12f04",
+    "exactPaths": [
+      "Scripts/SDK/install.py",
+      "Scripts/SDK/tests/test_install.py"
+    ],
+    "sourceBytesUnchanged": true,
+    "gitEvidencePayloadAdditions": false,
+    "pushOrRootIntegration": false
+  },
+  "retainedAllocationBytes": 7000064,
+  "releaseMeaning": "Release only Root selected-test forecast0ef9 and exact pre-mutation author guard; retain all evidence. Author commit is a new bounded owned source phase; WCI and Root integration remain protected."
+}

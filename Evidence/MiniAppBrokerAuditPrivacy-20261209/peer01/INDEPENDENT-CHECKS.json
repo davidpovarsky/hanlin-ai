@@ -1,0 +1,157 @@
+{
+  "immutableManifestSHA256": "2b52c63db27e7bccdf06fbe59d0d0075edf3873e9822f24996d5c52fd1cfeddb",
+  "verifiedRows": [
+    {
+      "path": "README.md",
+      "bytes": 3925,
+      "sha256": "1fc88a1534c0c876b168132136e81794f6747b06f09818f86090186e065b3b79",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 4151,
+      "sha256": "d84a4043d9da844b5909f4d00eda8b5bfb16bf7947fc98e01be369417f159704",
+      "mode": "0644"
+    },
+    {
+      "path": "SCOPE-BASELINE.json",
+      "bytes": 2961,
+      "sha256": "034242780d4be40601daf2d505ed0b9dbfa8cf64ff5fbb2208a529640fbe35f2",
+      "mode": "0644"
+    },
+    {
+      "path": "CONSUMER-SEARCH.json",
+      "bytes": 3156,
+      "sha256": "c214d2bffca2bab473627fcdac72a77995636a65650659585b4b091c240cb3ad",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1611,
+      "sha256": "9db837f9b8ee1c3d093f8724f62d2fe6a0d7e6e8a7dff3012352d2353a625d46",
+      "mode": "0644"
+    },
+    {
+      "path": "TEST-STATUS.json",
+      "bytes": 3330,
+      "sha256": "c0dd501852a783f081ea00cd7f0781634fddecf43fce2fd4bbab9204eb6b8e0a",
+      "mode": "0644"
+    },
+    {
+      "path": "OWNERSHIP-INBOX.json",
+      "bytes": 1182,
+      "sha256": "6ed5f77ef487a81049a12923e4b85b9985367d5814217b8166b4f773de21b9f4",
+      "mode": "0644"
+    },
+    {
+      "path": "HEARTBEAT.json",
+      "bytes": 1380,
+      "sha256": "b1d70805a170a8c4de73f39846aa06c554804d6cf0c2e594e85d59837af0c1f0",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 1104,
+      "sha256": "c4d10f3c7aedaaccac2b98c1c530481761a249a5d8aee999e4f559063d905875",
+      "mode": "0644"
+    },
+    {
+      "path": "SETUP-HISTORY-INDEX.json",
+      "bytes": 792,
+      "sha256": "d7077698b12ed4eb6589fa710f099a617e4c68e94fdf509e6ed36c3f20fb9922",
+      "mode": "0644"
+    },
+    {
+      "path": "ADDED-ERROR-FIXTURE.swift.txt",
+      "bytes": 217,
+      "sha256": "592ec47914af04204550849dcff687c10f1643237abec6fdbc87df6302d0fe0d",
+      "mode": "0644"
+    },
+    {
+      "path": "ADDED-TEST-METHOD.swift.txt",
+      "bytes": 2107,
+      "sha256": "1737c836796b6bf09ccc54609ffa945a61ea1aa3d1636e9d702f3c7d482e4c3e",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9597,
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9602,
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 11907,
+      "sha256": "d0710fc0b121140c484c22f78dfdebce5e731b3af221fc96d9f09d32962d053f",
+      "mode": "0644"
+    }
+  ],
+  "originalGitRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9597,
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004",
+      "baseCommit": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+      "exactGitBlob": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4",
+      "baseCommit": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+      "exactGitBlob": true
+    }
+  ],
+  "brokerSingleLiteralReverseExact": true,
+  "wholeOriginalTestReverseExact": true,
+  "oldMethods": 8,
+  "oldExpandedCases": 13,
+  "newMethods": 1,
+  "newExpandedCases": 6,
+  "swiftTestsRun": false,
+  "consumers": [
+    {
+      "path": "AI_HLYTests/CanonicalMiniAppIntegrationTests.swift",
+      "fullFileSHA256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197",
+      "startLine": 65,
+      "endLine": 106,
+      "text": "            #\"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\"#\n          ])\n    func hostResponseSchemaFailurePrecedesBrokerHandler(json: String) async throws {\n        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n            Data(json.utf8), defaultDialect: .draft2020_12)\n        let request = HanlinMiniAppRequest(\n            caller: try HanlinAppID(validating: \"schema.host.caller\"),\n            target: try HanlinAppID(validating: \"schema.host.target\"),\n            action: try HanlinActionID(validating: \"ReadValue\"),\n            capability: try HanlinCapabilityID(validating: \"inter-app.share\"),\n            payload: .null)\n        let handlerProbe = CanonicalResponseHandlerProbe()\n        let broker = HanlinMiniAppRequestBroker(limits: .personalHost)\n        await broker.register(\n            target: request.target, action: request.action, capability: request.capability,\n            prepareResponseValidation: {\n                try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema)\n            },\n            handler: { _ in\n                await handlerProbe.recordCall()\n                return .string(\"a handler result cannot repair an unavailable contract\")\n            })\n        await #expect(throws: (any Error).self) {\n            try await broker.request(request)\n        }\n        let handlerCalls = await handlerProbe.callCount()\n        #expect(handlerCalls == 0)\n        let events = await broker.auditEvents()\n        #expect(events.count == 1)\n        #expect(events.first?.requestID == request.id)\n        #expect(events.allSatisfy { $0.outcome != \"success\" })\n    }\n\n    @MainActor\n    @Test(\"The original compiled parity intent remains valid without an action declaration\")\n    func directResponseSchemaKeepsUndeclaredCompiledIntent() throws {\n        let provider = try #require(CompiledMiniAppExposureRegistry.provider(\n            packageID: try HanlinPackageID(validating: \"hanlin.demo.swift-parity\")))\n        let bridge = try #require(provider.descriptor.entryPoints.first { $0.kind == .appIntentBridge })\n        #expect(provider.intentNames.contains(\"ReadSwiftParityState\"))\n        #expect(!provider.descriptor.actions.contains { $0.id.rawValue == \"ReadSwiftParityState\" })\n        let validateResponse = try HanlinScriptingPlatform.prepareDirectIntentResponseValidation("
+    },
+    {
+      "path": "AI_HLYTests/HanlinAppSplitOriginTests.swift",
+      "fullFileSHA256": "476b3a6cca2635a68dc2436f2aba261a5f32633a268d4e163edc0cb0c75277a0",
+      "startLine": 224,
+      "endLine": 265,
+      "text": "            await SwiftParityMiniAppSharing.register(on: broker, storage: storage)\n            for caller in [\"hanlin.host\", \"hanlin.demo.script-parity\"] {\n                let request = try sharingRequest(caller: caller)\n                let response = try await broker.request(request)\n                #expect(response.requestID == request.id)\n                #expect(response.value == .object([\"name\": .string(\"Original private value\"), \"counter\": .integer(42)]))\n            }\n        }\n    }\n\n    @Test func canonicalSharingStillRejectsUnrelatedCallerAndWrongCapability() async throws {\n        let (root, storage) = try sharingFixture(); defer { try? FileManager.default.removeItem(at: root) }\n        let broker = HanlinMiniAppRequestBroker(limits: .personalHost) { _ in true }\n        await SwiftParityMiniAppSharing.register(on: broker, storage: storage)\n        do { _ = try await broker.request(sharingRequest(caller: \"unrelated.application\")); Issue.record(\"Unrelated caller received private state\") }\n        catch { #expect(error as? HanlinMiniAppRequestError == .unauthorized) }\n        do { _ = try await broker.request(sharingRequest(caller: \"hanlin.host\", capability: \"storage\")); Issue.record(\"Wrong capability reached the route\") }\n        catch { #expect(error as? HanlinMiniAppRequestError == .capabilityMismatch) }\n    }\n\n    @Test func canonicalSharingDoesNotBypassTheHostAuthorizer() async throws {\n        let (root, storage) = try sharingFixture(); defer { try? FileManager.default.removeItem(at: root) }\n        let broker = HanlinMiniAppRequestBroker(limits: .personalHost) { _ in false }\n        await SwiftParityMiniAppSharing.register(on: broker, storage: storage)\n        do { _ = try await broker.request(sharingRequest(caller: \"hanlin.host\")); Issue.record(\"Denied Host reached private storage\") }\n        catch { #expect(error as? HanlinMiniAppRequestError == .unauthorized) }\n        let events = await broker.auditEvents()\n        #expect(events.count == 1 && events.first?.allowed == false && events.first?.outcome == \"unauthorized\")\n    }\n\n    @Test func canonicalSharingNeverRecastsCorruptPersistedStateAsAnEmptySuccess() async throws {\n        let (root, storage) = try sharingFixture(); defer { try? FileManager.default.removeItem(at: root) }\n        let broker = HanlinMiniAppRequestBroker(limits: .personalHost) { _ in true }\n        await SwiftParityMiniAppSharing.register(on: broker, storage: storage)\n        try await storage.write(Data(\"invalid persisted JSON\".utf8), area: .state, path: \"parity.json\")\n        do { _ = try await broker.request(sharingRequest(caller: \"hanlin.host\")); Issue.record(\"Corrupt data became a successful default result\") }\n        catch { #expect(error is DecodingError) }\n        #expect(try await storage.read(area: .state, path: \"parity.json\") == Data(\"invalid persisted JSON\".utf8))\n    }\n\n    @Test func actualSessionDispatchSavesBeforeOpenAndReceiptBeforeOneTimeAccept() async throws {\n        let harness = try SplitAppHarness(); defer { harness.stop() }"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppRequestLifetimeTests.swift",
+      "fullFileSHA256": "c45b65971304d9279edbe71212d58a79257fa1613481d07c28e2bbc4d14b6c1e",
+      "startLine": 39,
+      "endLine": 76,
+      "text": "            try await Task.sleep(for: .seconds(1)); return .null\n        }\n        await #expect(throws: HanlinMiniAppRequestError.timedOut) { _ = try await timed.request(request) }\n        let bounded = HanlinMiniAppRequestBroker(limits: .init(maximumPayloadBytes: 1, timeout: nil))\n        await #expect(throws: HanlinMiniAppRequestError.payloadTooLarge) { _ = try await bounded.request(request) }\n        let boundedResponse = HanlinMiniAppRequestBroker(limits: .init(maximumResponseBytes: 1, timeout: nil))\n        await boundedResponse.register(target: request.target, action: request.action, capability: request.capability) { _ in response }\n        await #expect(throws: HanlinMiniAppRequestError.responseTooLarge) { _ = try await boundedResponse.request(request) }\n    }\n\n    @Test func uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled() async throws {\n        let broker = HanlinMiniAppRequestBroker(limits: .personalHost), request = try fixture()\n        let state = State()\n        await broker.register(target: request.target, action: request.action, capability: request.capability) { _ in\n            await state.start()\n            do { try await Task.sleep(for: .seconds(60)) }\n            catch { await state.drain(); throw error }\n            Issue.record(\"Cancelled action slept to normal completion\"); return .null\n        }\n        let task = Task { try await broker.request(request) }\n        let deadline = ContinuousClock.now + .seconds(3)\n        while await !state.started {\n            try #require(ContinuousClock.now < deadline, \"Real action handler never started\")\n            try await Task.sleep(for: .milliseconds(1))\n        }\n        task.cancel()\n        await #expect(throws: HanlinMiniAppRequestError.cancelled) { _ = try await task.value }\n        #expect(await state.drained)\n        #expect(await broker.auditEvents().last?.outcome == \"cancelled\")\n    }\n\n    private actor State {\n        var started = false, drained = false\n        func start() { started = true }\n        func drain() { drained = true }\n    }\n\n    private func fixture(payload: HanlinValue = .string(\"owned\")) throws -> HanlinMiniAppRequest {"
+    }
+  ],
+  "README": {
+    "bytes": 3925,
+    "sha256": "1fc88a1534c0c876b168132136e81794f6747b06f09818f86090186e065b3b79",
+    "text": "# Original MiniApp broker audit privacy\n\nThis source successor changes only the original broker's generic-error audit outcome to `failure: action_failed`. It retains the existing `failure: ` classification prefix and rethrows the exact original error. No public API, audit event schema, audit store, limit, handler/authorization/validation order, cancellation behavior or typed built-in outcome changes.\n\n## Evidence and scope\n\nThe original source at base `3a57178d0739a852b12180ebcb6bd41bfa653d6b` stores `failure: \\(error)` in the public, in-memory audit event. This is a source finding. It is not a reproduced production leak, a network-transmission claim, or an executed Swift failure.\n\nThe scoped original consumer search and read found tests that inspect success, cancellation, unauthorized, allowed and request identity. It found no consumer that parses the generic error description. The conservative fixed outcome keeps the existing failure prefix. The immutable scope and baseline were captured before product edits.\n\nOnly these product files change:\n\n- `Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift`\n- `Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift`\n\nThe original broker is still the sole engine and audit store. The existing executor's separate fixed action failure is a reference only; no executor code is copied or changed.\n\n## Authored regression boundary\n\nOne new Swift Testing method has six combinations: preparation, handler and response validation, each with timed and untimed execution. Its immutable synthetic marker error exercises the original registration/request path. It requires the same error object to reach the caller, the original description to remain available there, exactly one audit event with the request's identifiers and payload byte count, a fixed audit outcome, and no synthetic marker in the serialized audit events. Guards also reject an erroneously reached handler or validator.\n\nAll eight original methods / thirteen expanded cases are byte-identical. The candidate contains nine methods / nineteen expanded cases. These are authored counts, not executed outcomes.\n\n## Validation status\n\n- Whole broker reverse: exact original bytes after reversing one outcome literal.\n- Whole test reverse: exact original bytes after removing only the new fixture and method.\n- `git diff --check`: exit 0.\n- Changed tracked product paths: exactly the two listed above.\n- Baseline Swift: **NOT_RUN**.\n- Candidate Swift, including all six new cases: **NOT_RUN**.\n- UIKit, WK, simulator, device, Swift compiler, native gate and CI: **NOT_RUN** for this cut.\n\nNo Swift compiler is available on the GCP source host and no native execution was authorized for this work. No replacement harness, compiler installation, Mac call, fixture rebuild, or old test replay was used. Static reversal establishes scope preservation, not Swift compilation or runtime behavior.\n\n## Ownership and preparation history\n\nThe new isolated worktree and branch are recorded in `WORKTREE-SETUP.json`. The original inbox ownership announcement is retained. Root owns integration and native acceptance.\n\nThe first sparse-worktree setup assertion found that `--no-checkout` had left the new index empty. Its exact error and state are retained outside this compact immutable cut. The new owned index was initialized from its unchanged HEAD with `git read-tree -mu HEAD`, honoring the three-path sparse selection; status was then clean and the two original file hashes matched. No product edits existed at that point. No other worktree was modified.\n\n## Integration handoff\n\nRoot should preserve the exact one-line source delta and the authored regression while using the original impact mapping and native gate for later execution. This evidence does not transfer earlier source, Node, Swift or native results onto the new broker source.\n"
+  },
+  "TEST-STATUS": {
+    "sha256": "c0dd501852a783f081ea00cd7f0781634fddecf43fce2fd4bbab9204eb6b8e0a",
+    "text": "{\n  \"schema\": \"AUTHORED-SWIFT-STATUS01\",\n  \"engine\": \"Original Swift Testing target HanlinMiniAppCoreTests\",\n  \"baseline\": \"NOT_RUN\",\n  \"candidate\": \"NOT_RUN\",\n  \"nativeOrCompilerExecution\": false,\n  \"reason\": \"No GCP Swift compiler; no native authority for this source cut; no alternate harness.\",\n  \"originalMethods\": 8,\n  \"originalExpandedCases\": 13,\n  \"originalTestBytesPreserved\": true,\n  \"newMethod\": \"HanlinMiniAppResponseValidationTests.genericFailuresKeepErrorIdentityWithoutAuditingDescriptions\",\n  \"cases\": [\n    {\n      \"timed\": false,\n      \"stage\": \"preparation\",\n      \"status\": \"NOT_RUN\",\n      \"assertions\": [\n        \"Same marker Error object thrown\",\n        \"No success response\",\n        \"Exactly one audit event\",\n        \"Original request/caller/target/action/allowed/payloadBytes retained\",\n        \"Fixed failure classification\",\n        \"Marker absent from serialized audit events\",\n        \"No premature handler or validator\"\n      ]\n    },\n    {\n      \"timed\": false,\n      \"stage\": \"handler\",\n      \"status\": \"NOT_RUN\",\n      \"assertions\": [\n        \"Same marker Error object thrown\",\n        \"No success response\",\n        \"Exactly one audit event\",\n        \"Original request/caller/target/action/allowed/payloadBytes retained\",\n        \"Fixed failure classification\",\n        \"Marker absent from serialized audit events\",\n        \"No premature handler or validator\"\n      ]\n    },\n    {\n      \"timed\": false,\n      \"stage\": \"validation\",\n      \"status\": \"NOT_RUN\",\n      \"assertions\": [\n        \"Same marker Error object thrown\",\n        \"No success response\",\n        \"Exactly one audit event\",\n        \"Original request/caller/target/action/allowed/payloadBytes retained\",\n        \"Fixed failure classification\",\n        \"Marker absent from serialized audit events\",\n        \"No premature handler or validator\"\n      ]\n    },\n    {\n      \"timed\": true,\n      \"stage\": \"preparation\",\n      \"status\": \"NOT_RUN\",\n      \"assertions\": [\n        \"Same marker Error object thrown\",\n        \"No success response\",\n        \"Exactly one audit event\",\n        \"Original request/caller/target/action/allowed/payloadBytes retained\",\n        \"Fixed failure classification\",\n        \"Marker absent from serialized audit events\",\n        \"No premature handler or validator\"\n      ]\n    },\n    {\n      \"timed\": true,\n      \"stage\": \"handler\",\n      \"status\": \"NOT_RUN\",\n      \"assertions\": [\n        \"Same marker Error object thrown\",\n        \"No success response\",\n        \"Exactly one audit event\",\n        \"Original request/caller/target/action/allowed/payloadBytes retained\",\n        \"Fixed failure classification\",\n        \"Marker absent from serialized audit events\",\n        \"No premature handler or validator\"\n      ]\n    },\n    {\n      \"timed\": true,\n      \"stage\": \"validation\",\n      \"status\": \"NOT_RUN\",\n      \"assertions\": [\n        \"Same marker Error object thrown\",\n        \"No success response\",\n        \"Exactly one audit event\",\n        \"Original request/caller/target/action/allowed/payloadBytes retained\",\n        \"Fixed failure classification\",\n        \"Marker absent from serialized audit events\",\n        \"No premature handler or validator\"\n      ]\n    }\n  ],\n  \"newMethods\": 1,\n  \"newExpandedCases\": 6,\n  \"totalMethods\": 9,\n  \"totalExpandedCases\": 19,\n  \"previousAcceptanceReused\": false\n}\n"
+  },
+  "reviewerCorrection": "Original manifest records mode as octal string0644. Prior reader integer-vs-string comparison stopped before Git reads; exact representation and actual mode now compared explicitly. No source change."
+}

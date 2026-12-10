@@ -1,0 +1,120 @@
+{
+  "schema": "INDEPENDENT_MAC2_LOCALIZATION_FIXTURE_REVIEW_01",
+  "reviewer": "/root/presentation_sdk",
+  "executionOwner": "/root",
+  "status": "ORIGINAL_TWO_INSTALLATION_FIXTURES_PASS_WITH_KNOWN_SCOPE_CLOSED",
+  "rootAuthoritySHA256": "67910ad8812cc89f7de3026ec7b1af4c9170443dbe699852cbb001e4ea8bd249",
+  "jobID": "job_ea27d7b4e861",
+  "namespace": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3",
+  "independentReceipt": {
+    "path": "INDEPENDENT-CLOSURE.json",
+    "bytes": 9148,
+    "sha256": "afa8636f51973564ab94ff9cfb5b303bc1e653617cedb8ca88be1a69c35cf777",
+    "framing": "Exact Sentinel output text, no appended newline; no JS numeric reserialization"
+  },
+  "reader": {
+    "pid": 74548,
+    "pgid": 74548,
+    "toolExit": 0,
+    "toolSeconds": 1.34,
+    "sourceSHA256": "55cc8950c8e26adda626b5d6164c20198db4d32470d7aa7dc0d9b699a9fba90f"
+  },
+  "actualScope": {
+    "knownPIDs": [
+      71472,
+      71487
+    ],
+    "knownPGIDs": [
+      71472,
+      71487
+    ],
+    "firstObservation": "2026-12-09T01:48:47.362672+00:00",
+    "secondObservation": "2026-12-09T01:48:48.512114+00:00",
+    "allFourIdentitiesESRCHTwice": true,
+    "exactNamespaceRowsEmptyTwice": true,
+    "signalsSent": [],
+    "cleanupPerformed": false,
+    "testRerun": false,
+    "newResourceSample": false
+  },
+  "custody": {
+    "sourceFiles": 7,
+    "sourceLogicalBytes": 936756,
+    "sourceRecordsAlsoIncludeManifest": true,
+    "sourceManifestSHA256": "7946e0e691289da4eafe187045bed1cbee8431b5a45003de8fb38ee2d7958f39",
+    "packetSHA256": "a4d956b6004bf2d9a78e6e8625bf1d560df92646baf3b06112c2d3a1aaa2e314",
+    "packetBytes": 117983,
+    "sourceBytesModesUIDLinkCountsExact": true,
+    "sourceInodeMtimeExactSinceStage": true,
+    "actualArtifacts": {
+      "STAGE.json": {
+        "bytes": 5975,
+        "sha256": "63e5bde99608d594ce3e2c3219dcf64f389084adfbaaeb5feea14adc4f86c7a9"
+      },
+      "execution01/GENERATOR-CHECK.json": {
+        "bytes": 317,
+        "sha256": "55d20328c456cd6f618a2a4a5a25b4fba8f9c6f4b20ef9bc930bc99fa355ce50"
+      },
+      "execution01/RESULT.json": {
+        "bytes": 11912,
+        "sha256": "83352f610f5f0b54af94af705c871538cef192756810f4c1b6aabd5d44513c14"
+      },
+      "execution01/START.json": {
+        "bytes": 7183,
+        "sha256": "dddbc5d616ebe147ca5fdff65100aa47cd2e8853f743f9cacac9b84feaa04565"
+      },
+      "execution01/unittest.raw.log": {
+        "bytes": 423,
+        "sha256": "1cd348f1864e028e88c011e87b03725070e6742abad4c38237df40af71e482fa"
+      }
+    },
+    "actualArtifactsReadAndRehashedOnMac": true,
+    "fixturesEmpty": true
+  },
+  "result": {
+    "testCount": 2,
+    "testSeconds": 5.316,
+    "controllerElapsedSeconds": 5.67509,
+    "resultSHA256": "83352f610f5f0b54af94af705c871538cef192756810f4c1b6aabd5d44513c14",
+    "rawSHA256": "1cd348f1864e028e88c011e87b03725070e6742abad4c38237df40af71e482fa",
+    "generatorCheckSHA256": "55d20328c456cd6f618a2a4a5a25b4fba8f9c6f4b20ef9bc930bc99fa355ce50",
+    "generatorExit": 0,
+    "caseLines": [
+      "test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests) ... ok",
+      "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests) ... ok"
+    ],
+    "summaryLines": [
+      "Ran 2 tests in 5.316s",
+      "OK"
+    ],
+    "projectionKeys": 101,
+    "toolchain": "Actual root receipt: Apple Swift6.4/Xcode27.2 and Python3.9.6; reader did not rerun toolchain commands."
+  },
+  "mechanism": {
+    "originalExecutorSHA256": "c08b1838d8daf5b007110d5bccf37c904acce9e5da8c227b2e855357d7bf53b5",
+    "originalHelpers": [
+      "utc",
+      "call",
+      "source_records"
+    ],
+    "threeHelperASTsExact": true,
+    "psTimeoutSeconds": 3,
+    "interQuerySeconds": 1,
+    "transportSeconds": 20,
+    "priorMac1OutcomeSHA256": "39074bd36a3fd60f7f8c21f459044ce3579cbce873fbd3f01b4a1e1bdef3a0e2",
+    "priorOutcomeIsNotReaderSource": true
+  },
+  "limitations": [
+    "The original two real-Git/Swift manifest installer fixtures and generator --check passed. This does not qualify whole Hanlin Swift products, native AppIntent extraction, Share/Snippet UI, physical devices or RTL behavior.",
+    "Process observations cover only recorded PIDs/PGIDs and exact namespace matches; no all-descendant, whole-host or unobserved XPC claim.",
+    "The receipt's post-resource sample is the historical root result sample at01:43:42, not a new capacity sample. This reviewer performed no resource probe or allocation.",
+    "Reader completion is established by the tool's terminal exit0; the receipt records reader74548 for any root-owned independent follow-up. No self-observed post-exit claim is made.",
+    "Root owns acceptance and release of its original .25GiB disk/.5GiB RAM forecast; this review does not release another owner's allocation."
+  ],
+  "preservation": [
+    "Current c08/d77 source and all old Mac1/GCP failures remain unchanged.",
+    "Original current source7/packet/manifest and all five actual receipts remained exact.",
+    "No Mac writes, signals, cleanup or test replay were performed by this reader; Sentinel temporary script transport is separate."
+  ],
+  "localCustodyNote": "An initial local-only save precondition expected a trailing newline in returned tool text. It stopped before file creation; the actual returned no-newline text was then saved byte-exact, without any second Mac call."
+}

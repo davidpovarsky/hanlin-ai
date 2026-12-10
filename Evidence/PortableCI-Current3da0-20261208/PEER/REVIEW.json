@@ -1,0 +1,92 @@
+{
+  "reviewer": "/root/presentation_sdk",
+  "atUTC": "2026-12-08T19:39:33.334765+00:00",
+  "status": "NO_BLOCKING_FINDING_FOR_COMPLETED_CURRENT_PORTABLE_CI_ACCEPTANCE",
+  "sourceCommit": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+  "acceptanceSHA256": "0335fb68a9ae88a32ebdd7bbe0f391b7bbf0780c84bb1489511a08d32b5edc2d",
+  "independentChecksSHA256": "6cc25d725766dbc252ce8d3f3f7ba37ca53d5b314454e8e79608738a625d284e",
+  "independentReadRecipeSHA256": "5f8d62e6d5201d37b798f4324d8ac00f6cf8b2b9491b6e7ea561455e928cb1e4",
+  "all14PayloadHashesBytesModesVerified": true,
+  "payloadBytes": 951484,
+  "contentsSHA256": "262cb35e8daaa85e1b0751729dd3598cd77a2fb86dddd101f294bf2341ebf63b",
+  "preservedRawCustody": {
+    "path": "RAW-SOURCE-PACKET.json.gz",
+    "sha256": "63ea05c43971e93ce5f69b0edbbb601b1b47e90afef42d7ee4ac179e6844fdc2",
+    "filesIncludingContents": 15,
+    "payloadBytesIncludingContents": 953958
+  },
+  "rawAggregate": {
+    "reported": 834,
+    "uniqueIds": 834,
+    "passed": 832,
+    "skipped": 2,
+    "failures": 0,
+    "errors": 0,
+    "duplicateMissingUnexpected": 0,
+    "historicalOutcomeSubstitution": 0
+  },
+  "skips": [
+    {
+      "id": "test_expo_xcframework_preparation.TestExpoXCFrameworkPreparation.test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links",
+      "status": "SKIPPED",
+      "headerLine": 300,
+      "skipReasonRaw": "'Artifacts directory is not staged'"
+    },
+    {
+      "id": "hanlin_python_packaging_acceptance.PythonPackagingTests.test_real_flit_backend_download_build_install_and_import",
+      "status": "SKIPPED",
+      "headerLine": 614,
+      "skipReasonRaw": "'explicit real PyPI/backend integration'"
+    }
+  ],
+  "closure": {
+    "twoSamples": true,
+    "exactPIDs": [
+      3139386,
+      3139387,
+      3139412
+    ],
+    "exactPGIDs": [
+      3139386,
+      3139412
+    ],
+    "observerNotNewlyProbedByReviewer": true,
+    "signals": []
+  },
+  "timing": {
+    "unittestSeconds": 75.015,
+    "controllerSeconds": 76.76031625794712,
+    "transportReportedSeconds": 77.22,
+    "currentOperationalCeilingSeconds": 180,
+    "cleanupSeconds": 5,
+    "requestedToolEnvelopeSeconds": 220,
+    "returnedTransportTimeoutSeconds": 235,
+    "historicalWrapperBound": "NOT_RETAINED",
+    "historicalElapsedOnly": 77.74510047002696,
+    "originalPhase1WorkflowMinutes": 60,
+    "deadlineExercised": false
+  },
+  "reviewMethod": "Read full recorded controller/parser and actual primary summaries; independently parsed all raw case boundaries and exactly one terminal per case, matched every ledger outcome/header and source hash, read exact closure records. Did not invoke author parser, runner, helper or tests.",
+  "timingInterpretation": "The180s command ceiling is newly and separately authorized for this current run. Historical77.745s is elapsed only; old GCP wrapper bound remains unknown. Requested220s and returned235s are distinct, and this completed77.22s transport did not exercise either timeout or cleanup signals. Original portable workflow Phase1 job60min is distinct from the other unsigned build job120min.",
+  "findings": [],
+  "limits": [
+    "Current portable command acceptance at3da0 only; no native/Mac/resolver/real PyPI integration acceptance.",
+    "Two original skips remain skips, including unstaged Expo artifact verification and explicit real PyPI/Flit integration.",
+    "Raw closure covers exact recorded controller/test identities and groups, not an unbounded descendant inventory or observer self-closure.",
+    "180s is the separately authorized current operational ceiling;220 requested versus235 returned is preserved without claiming the transport enforced220. The successful run did not exercise timeout cleanup.",
+    "Historical815/107 failed outputs remain failures; prior ledger contributes identities/source metadata only."
+  ],
+  "testReplay": 0,
+  "MacCalls": 0,
+  "GitHubWrites": 0,
+  "readDiagnostics": "An initial oversized read response could not be decoded; no mutation or execution occurred. Exact source raw custody was then saved on GCP and independent analysis ran against the original GCP bytes with bounded output.",
+  "evidenceSource": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-current-candidate01",
+  "sourceState": {
+    "currentGitHEAD": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+    "isolatedWorktreeClean": true,
+    "preflightFilesExact": 72,
+    "caseSourceFilesExact": 69,
+    "oldFailureFilesExact": 5,
+    "rootWorktreeTouched": false
+  }
+}

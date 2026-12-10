@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "kind": "COMPACT_INDEPENDENT_SOURCE_REVIEW_MANIFEST",
+  "atUTC": "2026-12-10T02:25:28.251743+00:00",
+  "reviewSHA256": "7807c8348104ef783c9b319e4a311c927a9366af808410b2730f84c1a5249926",
+  "authorManifestSHA256": "5a5b9d96e4a3bfb7bb6a64fba68106ddfb29cf3d6c61f55016152be09a102837",
+  "payloadCount": 24,
+  "payloadBytes": 159467,
+  "files": [
+    {
+      "path": "ACTUAL-OUTCOME-JOIN.json",
+      "bytes": 6980,
+      "sha256": "db4f38c97d01ebf13907f0bf5fe1eba5a3bcec6fdaae1d255f0c51877f3aec95",
+      "mode": "0o644"
+    },
+    {
+      "path": "AUTHOR-CUT-JOIN.json",
+      "bytes": 8075,
+      "sha256": "3514b5cf70e087ff56c7dc281dbff4ca4d7790f9400d169c271bfe1bd6843c3e",
+      "mode": "0o644"
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 22372,
+      "sha256": "7807c8348104ef783c9b319e4a311c927a9366af808410b2730f84c1a5249926",
+      "mode": "0o644"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 2838,
+      "sha256": "6944cd6297f7f905ed6ef9b3eec5b080efa004a5c9191d4e22d3823e59f8b43e",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate-read01/host-services.test.mjs",
+      "bytes": 15217,
+      "sha256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "mode": "0o644"
+    },
+    {
+      "path": "candidate-read01/host-services.ts",
+      "bytes": 11054,
+      "sha256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics01/OUTCOME-LINK-COUNT01/CORRECTED-SOURCE.py",
+      "bytes": 5738,
+      "sha256": "242077d691cce920793cff4821ff16d6d14cf9aeb825c31a3b2cffd01faad1fb",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics01/OUTCOME-LINK-COUNT01/DIAGNOSTIC.json",
+      "bytes": 1115,
+      "sha256": "b7c19b46087ee246b34ee3e02593db7db0f771671aadcb8d16bb8d7f43b9568c",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics01/OUTCOME-LINK-COUNT01/FAILED-SOURCE.py",
+      "bytes": 5698,
+      "sha256": "6ebac2531ee0451ea2b957838331233a25ef326a18b9c5ab6b0363d504c4b425",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics01/RG-UNAVAILABLE.json",
+      "bytes": 880,
+      "sha256": "401d64f511b14c107992172ce3c897cc72df22fd1d43838b05c04d116419e7aa",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/ADDITIONAL-ORIGINS.json",
+      "bytes": 3397,
+      "sha256": "c70abc2aeb617aed29a7eff42df031e5ae2e9e91a4541137ac94ffbddb6493de",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/GENERATOR-ORIGINS.json",
+      "bytes": 1356,
+      "sha256": "96191139e354f359a8d113d42a238fdb17220b13195d044993d27147460c08cd",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/ORIGINS.json",
+      "bytes": 4934,
+      "sha256": "f65da3f677a14676efc6ef086a247c7b866a06ea503cf627fe109d16b184c4ee",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10788,
+      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Packages/HanlinExpoUI/src/index.ts",
+      "bytes": 222,
+      "sha256": "0617eac5c3a1273f69cdc3770371f5e1918780a5af74858196dd7cb0ebe8f2cf",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "bytes": 3397,
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 10796,
+      "sha256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Scripts/Expo/sync-original-ui-exports.mjs",
+      "bytes": 3511,
+      "sha256": "0991e011951d7469e29111ae742c1b9479978a6aa5a039c6992762c559504455",
+      "mode": "0o644"
+    },
+    {
+      "path": "readset01/Scripts/NativeScript/build-host-services.mjs",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "mode": "0o644"
+    }
+  ],
+  "reviewerActions": {
+    "productEdits": 0,
+    "testInvocations": 0,
+    "importsOfCandidate": 0,
+    "generatorInvocations": 0,
+    "compilerInvocations": 0,
+    "MacCalls": 0,
+    "checkouts": 0,
+    "commits": 0,
+    "pushes": 0
+  },
+  "scope": "Source/read-only primary evidence review. Source receipts are references; no duplicate full author cohort. Coordination and future release are outside this immutable manifest."
+}

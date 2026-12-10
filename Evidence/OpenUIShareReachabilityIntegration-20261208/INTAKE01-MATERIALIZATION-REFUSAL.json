@@ -1,0 +1,8 @@
+{
+  "status": "STOPPED_BEFORE_SOURCE_WRITE",
+  "cause": "The exact baseline generated document was excluded by the owned sparse checkout.",
+  "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+  "baselineGitFlag": "S docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+  "repair": "Added original docs/miniapp-sdk to existing sparse view; baseline clean/index unchanged then rechecked all8paths before intake.",
+  "sourceChangesDuringFailedAttempt": 0
+}

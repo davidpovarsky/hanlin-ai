@@ -1,0 +1,395 @@
+{
+  "transportReturncode": 0,
+  "transportIsError": false,
+  "checks": [
+    {
+      "verifiedFiles": [
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+          "bytes": 21782,
+          "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40",
+          "mode": "0o664"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+          "bytes": 40848,
+          "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+          "mode": "0o664"
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+          "bytes": 756714,
+          "sha256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65",
+          "mode": "0o664"
+        },
+        {
+          "path": "Scripts/SDK/generate_app_intents_resources.py",
+          "bytes": 6638,
+          "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+          "mode": "0o664"
+        },
+        {
+          "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+          "bytes": 60414,
+          "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+          "mode": "0o664"
+        },
+        {
+          "path": "Docs/SDK/HanlinAppIntentsLocalization.md",
+          "bytes": 4671,
+          "sha256": "6789352e18784fa984e4dd06ac473f9d58f6b3ce894225a5c981e701295c7049",
+          "mode": "0o664"
+        }
+      ]
+    },
+    {
+      "reverse": "view",
+      "exact": true,
+      "groups": 16
+    },
+    {
+      "reverse": "core",
+      "exact": true,
+      "groups": 5
+    },
+    {
+      "canonicalOldExact": 1445,
+      "canonicalNew": 17,
+      "projectionOldExact": 82,
+      "projectionNew": 19,
+      "projectionTotal": 101,
+      "allProjectionRecordsEqualCanonical": true,
+      "metadataUnchanged": true
+    },
+    {
+      "key": "Show MiniApp Snippet",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Show MiniApp Snippet"
+        },
+        "he": {
+          "state": "translated",
+          "value": "הצגת תצוגת מיני־אפליקציה"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "显示迷你应用片段"
+        }
+      }
+    },
+    {
+      "key": "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Runs a native presentation supplied by an installed MiniApp and shows its interactive result in Shortcuts."
+        },
+        "he": {
+          "state": "translated",
+          "value": "מפעילה תצוגה מקורית של מיני־אפליקציה מותקנת ומציגה את התוצאה האינטראקטיבית שלה בקיצורי דרך."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "运行已安装迷你应用提供的原生展示，并在快捷指令中显示其交互结果。"
+        }
+      }
+    },
+    {
+      "key": "MiniApp snippet",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "MiniApp snippet"
+        },
+        "he": {
+          "state": "translated",
+          "value": "תצוגת מיני־אפליקציה"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "迷你应用片段"
+        }
+      }
+    },
+    {
+      "key": "MiniApp Native Result",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "MiniApp Native Result"
+        },
+        "he": {
+          "state": "translated",
+          "value": "תוצאה מקורית של מיני־אפליקציה"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "迷你应用原生结果"
+        }
+      }
+    },
+    {
+      "key": "Update MiniApp Snippet",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Update MiniApp Snippet"
+        },
+        "he": {
+          "state": "translated",
+          "value": "עדכון תצוגת מיני־אפליקציה"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "更新迷你应用片段"
+        }
+      }
+    },
+    {
+      "key": "Set MiniApp Snippet Value",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Set MiniApp Snippet Value"
+        },
+        "he": {
+          "state": "translated",
+          "value": "הגדרת ערך בתצוגת מיני־אפליקציה"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "设置迷你应用片段值"
+        }
+      }
+    },
+    {
+      "key": "Native presentation",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Native presentation"
+        },
+        "he": {
+          "state": "translated",
+          "value": "תצוגה מקורית"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "原生展示"
+        }
+      }
+    },
+    {
+      "key": "Native action",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Native action"
+        },
+        "he": {
+          "state": "translated",
+          "value": "פעולה מקורית"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "原生操作"
+        }
+      }
+    },
+    {
+      "key": "The native presentation returned an invalid view.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "The native presentation returned an invalid view."
+        },
+        "he": {
+          "state": "translated",
+          "value": "התצוגה המקורית החזירה ממשק לא תקין."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "原生展示返回了无效视图。"
+        }
+      }
+    },
+    {
+      "key": "This presentation requires an active native renderer.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "This presentation requires an active native renderer."
+        },
+        "he": {
+          "state": "translated",
+          "value": "לתצוגה זו נדרש מנוע תצוגה מקורי פעיל."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "此展示需要正在运行的原生渲染器。"
+        }
+      }
+    },
+    {
+      "key": "Parameters JSON",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Parameters JSON"
+        },
+        "he": {
+          "state": "translated",
+          "value": "פרמטרים ב־JSON"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "JSON 参数"
+        }
+      }
+    },
+    {
+      "key": "MiniApp",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "MiniApp"
+        },
+        "he": {
+          "state": "translated",
+          "value": "מיני־אפליקציה"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "迷你应用"
+        }
+      }
+    },
+    {
+      "key": "The native presentation input could not be read.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "The native presentation input could not be read."
+        },
+        "he": {
+          "state": "translated",
+          "value": "לא ניתן לקרוא את הקלט לתצוגה המקורית."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "无法读取原生展示的输入。"
+        }
+      }
+    },
+    {
+      "key": "This native presentation is unavailable in the current installed package.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "This native presentation is unavailable in the current installed package."
+        },
+        "he": {
+          "state": "translated",
+          "value": "התצוגה המקורית אינה זמינה בחבילה המותקנת הנוכחית."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "此原生展示在当前安装的包中不可用。"
+        }
+      }
+    },
+    {
+      "key": "The native presentation does not declare this action.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "The native presentation does not declare this action."
+        },
+        "he": {
+          "state": "translated",
+          "value": "הפעולה לא הוגדרה בתצוגה המקורית."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "原生展示未声明此操作。"
+        }
+      }
+    },
+    {
+      "key": "The native presentation changed. Open it again to use the current version.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "The native presentation changed. Open it again to use the current version."
+        },
+        "he": {
+          "state": "translated",
+          "value": "התצוגה המקורית השתנתה. יש לפתוח אותה מחדש כדי להשתמש בגרסה הנוכחית."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "原生展示已更改。请重新打开以使用当前版本。"
+        }
+      }
+    },
+    {
+      "key": "The native presentation returned invalid state.",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "The native presentation returned invalid state."
+        },
+        "he": {
+          "state": "translated",
+          "value": "התצוגה המקורית החזירה מצב לא תקין."
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "原生展示返回了无效状态。"
+        }
+      }
+    },
+    {
+      "key": "Try again",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Try again"
+        },
+        "he": {
+          "state": "translated",
+          "value": "נסה שוב"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "重试"
+        }
+      }
+    },
+    {
+      "key": "Value",
+      "values": {
+        "en": {
+          "state": "translated",
+          "value": "Value"
+        },
+        "he": {
+          "state": "translated",
+          "value": "ערך"
+        },
+        "zh-Hans": {
+          "state": "translated",
+          "value": "值"
+        }
+      }
+    },
+    {
+      "generatorBlockReverseExact": true,
+      "addedKeyLiterals": 19
+    },
+    {
+      "documentation": "# Shared AppIntents localization\n\nThe original AppIntent and AppEntity implementations remain in HanlinScriptingWidgets and AI_Hanlin.\nTwenty metadata resources use the namespaced HanlinAppIntents table in the executable.\nThey use LocalizedStringResource(key, table: \"HanlinAppIntents\"), whose default bundle\nis main. This is the initializer form used by Apple's AppEntity documentation.\nThe original runtime dialog and all other SDK text still use HanlinLocalization.bundle.\n\nThe explicit bundle: .main candidate was rejected by Xcode 27.2's metadata extractor\nin run 45224582718 even though both original package source files were recompiled.\nFoundation exposes both Bundle and BundleDescription initializer overloads; only the\nBundleDescription overload supplies the default bundle. Omitting the explicit argument\nselects that documented default-capable form. Actual run 45230545076 subsequently\nexported Metadata.appintents for the shared HanlinScriptingWidgets target, original\nHanlinScriptingWidgetsHost extension and shared AI_Hanlin target. Retained original\nconstant metadata confirms the BundleDescription overload and HanlinAppIntents table.\nThe final application build then failed in separate NativeScript libssh2 discovery;\nruntime locale acceptance remains NOT_RUN.\n\nScripts/SDK/generate_app_intents_resources.py derives the eighteen required keys for\nEnglish, Hebrew and Simplified Chinese from the one canonical\nHanlinLocalization/Resources/Localizable.xcstrings catalog. Missing original intent labels\nwere completed in that catalog; all 1,118 previously existing entries are unchanged.\nThe generated Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings\nis a build projection, not a second editable translation source.\n\nA host adopting HanlinWidgetUI or the full HanlinApplication must reference this one\ngenerated catalog in Copy Bundle Resources for its application and every extension\nthat includes HanlinWidgetIntentsPackage. Use the HanlinAppIntents table name;\ndo not rename it to the host's Localizable table. This avoids collisions with host\nlabels. The SDK implementation and its intent identities remain shared.\nHanlin's canonical project generator installs both references. Updating the SDK must\nregenerate/check the table and retain those references.\n\nCommands: python3 Scripts/SDK/generate_app_intents_resources.py, then\npython3 Scripts/SDK/update_project.py. Both commands accept --check.\n\nThe original AppIntentsPackage registration in the application and widget entry\npoints is retained. The native application test\nHanlinApplicationSystemIntegrationTests.widgetIntentMetadataLoadsTheOriginalHostTranslations\nchecks deferred title localization and the actual app/extension bundles in all three\nlanguages. It is not claimed as passed before Apple execution.\n\nOriginal failure: [45177292887](https://github.com/davidpovarsky/hanlin-ai/actions/runs/45177292887).\nLatest completed native attempt: [45230545076](https://github.com/davidpovarsky/hanlin-ai/actions/runs/45230545076).\nThree original AppIntents target exports PASS; complete app/test build FAIL at subsequent\nNativeScript libssh2 discovery. All 32 selected scopes (310 authored methods / 342 expected\ninvocations) remain NOT_RUN. [Authenticated original evidence](../../docs/agent-sdk/evidence/appintents-export-libssh2-45230545076/README.md).\n\nPrimary API references:\n- [AppEntity localized type representation](https://developer.apple.com/documentation/appintents/defining-app-entities-for-your-custom-data-types)\n- [Default BundleDescription initializer](https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-69k32)\n- [Explicit Bundle initializer](https://developer.apple.com/documentation/foundation/localizedstringresource/init(_:table:locale:bundle:comment:)-8o153)\n\n## Native MiniApp snippets\n\nThe original native Snippet entity, Show/Run actions, interaction intents and\nparameter labels use this same host table. Native presentation errors and the\nexisting renderer/retry labels are projected from the canonical catalog as well.\nThe existing Try again, Text and Value translations are reused unchanged.\nNo intent identifiers, parameter properties, action signatures or result contracts\nchange. The generated table remains a projection; edit translations only in\nHanlinLocalization/Resources/Localizable.xcstrings.\n\nPortable generator and real-Git installer checks validate the projection and\nmodular resource selection. They do not establish metadata extraction, actual\nbundle localization or RTL layout; those require the existing Apple acceptance\npath and remain separate from source validation.\n"
+    }
+  ]
+}

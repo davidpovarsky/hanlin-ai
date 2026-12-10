@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_db14b368dfb5\",\"type\":\"job_result\",\"source\":\"script_run@host_a7a5c99a2800101b\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_a7a5c99a2800101b\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796737460.1557615,\"started_at\":\"2026-12-08T13:44:20.213947+00:00\",\"finished_at\":\"2026-12-08T13:44:24.380355+00:00\",\"duration_s\":4.17,\"error\":null,\"output_truncated\":false,\"timeout_s\":60,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"event\\\": \\\"OWN_CHILD_STARTED\\\", \\\"runUUID\\\": \\\"6315731f-8b89-4922-a05a-96f2b001f898\\\", \\\"atUTC\\\": \\\"2026-12-08T13:44:20.326042+00:00\\\", \\\"clock\\\": 424248.233884, \\\"pid\\\": 12004, \\\"pgid\\\": 12004, \\\"stage\\\": \\\"recovery-pre-shutdown-identity\\\"}\\n{\\\"event\\\": \\\"OWN_CHILD_STARTED\\\", \\\"runUUID\\\": \\\"6315731f-8b89-4922-a05a-96f2b001f898\\\", \\\"atUTC\\\": \\\"2026-12-08T13:44:20.830833+00:00\\\", \\\"clock\\\": 424248.738562, \\\"pid\\\": 12013, \\\"pgid\\\": 12013, \\\"stage\\\": \\\"recovery-shutdown\\\"}\\n{\\\"event\\\": \\\"OWN_CHILD_STARTED\\\", \\\"runUUID\\\": \\\"6315731f-8b89-4922-a05a-96f2b001f898\\\", \\\"atUTC\\\": \\\"2026-12-08T13:44:24.175987+00:00\\\", \\\"clock\\\": 424252.083624, \\\"pid\\\": 12038, \\\"pgid\\\": 12038, \\\"stage\\\": \\\"recovery-final-device-state\\\"}\\n{\\\"status\\\": \\\"OWNED_DEVICE_SHUTDOWN_RECOVERY_PASSED\\\", \\\"resultPath\\\": \\\"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02-cleanup01/RESULT.json\\\", \\\"sha256\\\": \\\"be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9\\\", \\\"deviceID\\\": \\\"F240BF28-7B1A-45F1-9388-4D3065E2E15B\\\", \\\"state\\\": \\\"Shutdown\\\", \\\"controllerPID\\\": 12003, \\\"groups\\\": [{\\\"stage\\\": \\\"recovery-pre-shutdown-identity\\\", \\\"pid\\\": 12004, \\\"pgid\\\": 12004, \\\"state\\\": \\\"ABSENT_ESRCH\\\", \\\"exit\\\": 0, \\\"signals\\\": []}, {\\\"stage\\\": \\\"recovery-shutdown\\\", \\\"pid\\\": 12013, \\\"pgid\\\": 12013, \\\"state\\\": \\\"ABSENT_ESRCH\\\", \\\"exit\\\": 0, \\\"signals\\\": []}, {\\\"stage\\\": \\\"recovery-final-device-state\\\", \\\"pid\\\": 12038, \\\"pgid\\\": 12038, \\\"state\\\": \\\"ABSENT_ESRCH\\\", \\\"exit\\\": 0, \\\"signals\\\": []}], \\\"errors\\\": []}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_db14b368dfb5",
+      "type": "job_result",
+      "source": "script_run@host_a7a5c99a2800101b",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_a7a5c99a2800101b",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796737460.1557615,
+      "started_at": "2026-12-08T13:44:20.213947+00:00",
+      "finished_at": "2026-12-08T13:44:24.380355+00:00",
+      "duration_s": 4.17,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 60,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"event\": \"OWN_CHILD_STARTED\", \"runUUID\": \"6315731f-8b89-4922-a05a-96f2b001f898\", \"atUTC\": \"2026-12-08T13:44:20.326042+00:00\", \"clock\": 424248.233884, \"pid\": 12004, \"pgid\": 12004, \"stage\": \"recovery-pre-shutdown-identity\"}\n{\"event\": \"OWN_CHILD_STARTED\", \"runUUID\": \"6315731f-8b89-4922-a05a-96f2b001f898\", \"atUTC\": \"2026-12-08T13:44:20.830833+00:00\", \"clock\": 424248.738562, \"pid\": 12013, \"pgid\": 12013, \"stage\": \"recovery-shutdown\"}\n{\"event\": \"OWN_CHILD_STARTED\", \"runUUID\": \"6315731f-8b89-4922-a05a-96f2b001f898\", \"atUTC\": \"2026-12-08T13:44:24.175987+00:00\", \"clock\": 424252.083624, \"pid\": 12038, \"pgid\": 12038, \"stage\": \"recovery-final-device-state\"}\n{\"status\": \"OWNED_DEVICE_SHUTDOWN_RECOVERY_PASSED\", \"resultPath\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02-cleanup01/RESULT.json\", \"sha256\": \"be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9\", \"deviceID\": \"F240BF28-7B1A-45F1-9388-4D3065E2E15B\", \"state\": \"Shutdown\", \"controllerPID\": 12003, \"groups\": [{\"stage\": \"recovery-pre-shutdown-identity\", \"pid\": 12004, \"pgid\": 12004, \"state\": \"ABSENT_ESRCH\", \"exit\": 0, \"signals\": []}, {\"stage\": \"recovery-shutdown\", \"pid\": 12013, \"pgid\": 12013, \"state\": \"ABSENT_ESRCH\", \"exit\": 0, \"signals\": []}, {\"stage\": \"recovery-final-device-state\", \"pid\": 12038, \"pgid\": 12038, \"state\": \"ABSENT_ESRCH\", \"exit\": 0, \"signals\": []}], \"errors\": []}"
+    }
+  },
+  "isError": false
+}

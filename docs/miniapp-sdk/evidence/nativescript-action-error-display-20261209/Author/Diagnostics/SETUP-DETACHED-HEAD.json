@@ -1,0 +1,31 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"sh\",\"-c\",\"if [ -n \\\"$1\\\" ]; then set -a; . \\\"$1\\\" || exit 126; set +a; rm -f -- \\\"$1\\\"; fi; if [ -n \\\"$2\\\" ]; then cd \\\"$2\\\" || { echo \\\"sentinelx: cannot enter $2\\\" >&2; exit 126; }; fi; shift 2; exec \\\"$@\\\"\",\"sh\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd46a181ca354aa18ca17cbac2f97ec9/sentinelx_env.sh\",\"\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd46a181ca354aa18ca17cbac2f97ec9/script.py\"],\"output\":\"fatal: ref HEAD is not a symbolic ref\\nTraceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd46a181ca354aa18ca17cbac2f97ec9/script.py\\\", line 33, in <module>\\n    assert subprocess.check_output(['git','-C',str(W),'symbolic-ref','--short','HEAD'],env=env).decode().strip()==branch\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/subprocess.py\\\", line 466, in check_output\\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/usr/lib/python3.12/subprocess.py\\\", line 571, in run\\n    raise CalledProcessError(retcode, process.args,\\nsubprocess.CalledProcessError: Command '['git', '-C', '/mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3', 'symbolic-ref', '--short', 'HEAD']' returned non-zero exit status 128.\",\"duration\":2.42,\"returncode\":1,\"hub_request_id\":\"hreq_e154b7d70811414b\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd46a181ca354aa18ca17cbac2f97ec9/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd46a181ca354aa18ca17cbac2f97ec9/script.py"
+    ],
+    "output": "fatal: ref HEAD is not a symbolic ref\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd46a181ca354aa18ca17cbac2f97ec9/script.py\", line 33, in <module>\n    assert subprocess.check_output(['git','-C',str(W),'symbolic-ref','--short','HEAD'],env=env).decode().strip()==branch\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 466, in check_output\n    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-C', '/mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3', 'symbolic-ref', '--short', 'HEAD']' returned non-zero exit status 128.",
+    "duration": 2.42,
+    "returncode": 1,
+    "hub_request_id": "hreq_e154b7d70811414b"
+  },
+  "isError": false
+}

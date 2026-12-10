@@ -1,0 +1,71 @@
+{
+  "atUTC": "2026-12-09T02:46:34.884850+00:00",
+  "status": "PASS",
+  "sourceCommits": [
+    "1491e63ff1857c2e2fcb7db59208f72a35234390",
+    "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+    "3b9e907ff60463ca4878d1db71e04170cb17735d"
+  ],
+  "headStill": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "stagedPaths": 82,
+  "productPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+  ],
+  "evidencePaths": 77,
+  "audits": [
+    {
+      "command": [
+        "/usr/local/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "exit": 0,
+      "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/usr/local/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "exit": 0,
+      "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "exit": 0,
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "exit": 0,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "generatedDeltaSHA256": "411babd461f12e59dcc5f21d505921fe7df65ddf4cd7322819e80e5ef0cf2d94",
+  "productDiffCheckExit": 0,
+  "fullRawDiffCheckExit": 2,
+  "foreignPreserved": true,
+  "nativeTestsExecuted": 0
+}

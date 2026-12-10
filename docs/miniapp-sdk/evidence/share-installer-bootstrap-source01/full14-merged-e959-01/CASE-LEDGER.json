@@ -1,0 +1,96 @@
+{
+  "actualLogOrder": [
+    {
+      "method": "test_actual_source_edit_is_preserved_and_blocks_update",
+      "result": "PASS"
+    },
+    {
+      "method": "test_interrupted_install_preserves_external_generated_and_source_edits",
+      "result": "PASS"
+    },
+    {
+      "method": "test_interrupted_selected_source_update_is_retryable",
+      "result": "PASS"
+    },
+    {
+      "method": "test_manual_generated_manifest_edit_is_not_silently_overwritten",
+      "result": "PASS"
+    },
+    {
+      "method": "test_mutable_ref_and_destination_escape_are_rejected",
+      "result": "PASS"
+    },
+    {
+      "method": "test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+      "result": "PASS"
+    },
+    {
+      "method": "test_product_update_replaces_only_expected_generated_files",
+      "result": "PASS"
+    },
+    {
+      "method": "test_revision_update_reuses_the_canonical_checkout",
+      "result": "PASS"
+    },
+    {
+      "method": "test_selected_native_product_requires_published_assets",
+      "result": "PASS"
+    },
+    {
+      "method": "test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+      "result": "PASS"
+    },
+    {
+      "method": "test_source_only_profile_uses_pinned_git_without_native_preparation",
+      "result": "PASS"
+    },
+    {
+      "method": "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload",
+      "result": "PASS"
+    },
+    {
+      "method": "test_sparse_bootstrap_loads_original_project_graph_dependencies",
+      "result": "PASS"
+    },
+    {
+      "method": "test_sparse_bootstrap_never_materializes_unselected_application_payload",
+      "result": "PASS"
+    }
+  ],
+  "additionalUniqueMethodCountFromSelectedRun": 0,
+  "allNamesMatchOriginalTestASTAndSourceReview": true,
+  "counts": {
+    "ERROR": 0,
+    "FAIL": 0,
+    "PASS": 14,
+    "SKIP": 0
+  },
+  "declarationOrder": [
+    "test_source_only_profile_uses_pinned_git_without_native_preparation",
+    "test_product_update_replaces_only_expected_generated_files",
+    "test_revision_update_reuses_the_canonical_checkout",
+    "test_actual_source_edit_is_preserved_and_blocks_update",
+    "test_manual_generated_manifest_edit_is_not_silently_overwritten",
+    "test_interrupted_selected_source_update_is_retryable",
+    "test_interrupted_install_preserves_external_generated_and_source_edits",
+    "test_selected_native_product_requires_published_assets",
+    "test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+    "test_sparse_bootstrap_loads_original_project_graph_dependencies",
+    "test_sparse_bootstrap_never_materializes_unselected_application_payload",
+    "test_mutable_ref_and_destination_escape_are_rejected",
+    "test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+    "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload"
+  ],
+  "donor": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+  "executionPerformedForThisReconciliation": false,
+  "kind": "READ_ONLY_RECONCILIATION_OF_SAVED_FULL14_LOG_AND_SOURCE",
+  "providerJobID": "job_522f3cb513bd",
+  "rootAcceptanceSHA256": "4c5e34fe18c074f3ab24435fbd27b0049a9fd4465491428062aa2011cd088014",
+  "schemaVersion": 1,
+  "selectedRegressionIncludedIn14": true,
+  "selectedRegressionMethod": "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload",
+  "sourceCommit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "sourceTestSHA256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+  "stderrSHA256": "7fce92be09473de83e3da620e7da080c366eaaad4009aa5650a56e7ec90906e4",
+  "uniqueOriginalMethods": 14
+}

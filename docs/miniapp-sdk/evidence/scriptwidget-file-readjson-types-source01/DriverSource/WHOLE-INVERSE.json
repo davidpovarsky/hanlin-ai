@@ -1,0 +1,727 @@
+{
+  "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/OriginalControl/NS-BASELINE.py",
+  "originalSHA256": "d6a6a53a0587819eb1939891844c5821d2f1099c34c3036202b4085023cbb4db",
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/DriverSource/RUN.py",
+    "bytes": 4854,
+    "sha256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765"
+  },
+  "replacementGroups": [
+    {
+      "tag": "replace",
+      "oldStart": 69,
+      "oldEnd": 150,
+      "newStart": 69,
+      "newEnd": 70,
+      "old": "\nW=pathlib.Path('/mnt/development/projects/worktrees/hanlin-live-activity-finite-",
+      "new": ","
+    },
+    {
+      "tag": "insert",
+      "oldStart": 154,
+      "oldEnd": 154,
+      "newStart": 74,
+      "newEnd": 80,
+      "old": "",
+      "new": ",sys,r"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 155,
+      "oldEnd": 158,
+      "newStart": 81,
+      "newEnd": 86,
+      "old": "-3b",
+      "new": "sourc"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 159,
+      "oldEnd": 166,
+      "newStart": 87,
+      "newEnd": 87,
+      "old": "487f3')",
+      "new": ""
+    },
+    {
+      "tag": "replace",
+      "oldStart": 259,
+      "oldEnd": 260,
+      "newStart": 180,
+      "newEnd": 183,
+      "old": "l",
+      "new": "scr"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 261,
+      "oldEnd": 262,
+      "newStart": 184,
+      "newEnd": 190,
+      "old": "v",
+      "new": "ptwidg"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 263,
+      "oldEnd": 266,
+      "newStart": 191,
+      "newEnd": 191,
+      "old": "-ac",
+      "new": ""
+    },
+    {
+      "tag": "delete",
+      "oldStart": 267,
+      "oldEnd": 272,
+      "newStart": 192,
+      "newEnd": 192,
+      "old": "ivity",
+      "new": ""
+    },
+    {
+      "tag": "replace",
+      "oldStart": 275,
+      "oldEnd": 278,
+      "newStart": 195,
+      "newEnd": 196,
+      "old": "nit",
+      "new": "l"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 280,
+      "oldEnd": 280,
+      "newStart": 198,
+      "newEnd": 203,
+      "old": "",
+      "new": "readj"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 281,
+      "oldEnd": 281,
+      "newStart": 204,
+      "newEnd": 207,
+      "old": "",
+      "new": "on-"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 282,
+      "oldEnd": 284,
+      "newStart": 208,
+      "newEnd": 210,
+      "old": "at",
+      "new": "yp"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 285,
+      "oldEnd": 285,
+      "newStart": 211,
+      "newEnd": 212,
+      "old": "",
+      "new": "s"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 297,
+      "oldEnd": 298,
+      "newStart": 224,
+      "newEnd": 225,
+      "old": "D",
+      "new": "W"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 302,
+      "oldEnd": 302,
+      "newStart": 229,
+      "newEnd": 243,
+      "old": "",
+      "new": "Repository'\nph"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 303,
+      "oldEnd": 304,
+      "newStart": 244,
+      "newEnd": 264,
+      "old": "c",
+      "new": "se=sys.argv[1]\nasser"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 305,
+      "oldEnd": 306,
+      "newStart": 265,
+      "newEnd": 268,
+      "old": "u",
+      "new": " ph"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 307,
+      "oldEnd": 309,
+      "newStart": 269,
+      "newEnd": 277,
+      "old": "l-",
+      "new": "se in ('"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 317,
+      "oldEnd": 318,
+      "newStart": 285,
+      "newEnd": 290,
+      "old": "-",
+      "new": "','ge"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 319,
+      "oldEnd": 322,
+      "newStart": 291,
+      "newEnd": 297,
+      "old": "s01",
+      "new": "erator"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 323,
+      "oldEnd": 328,
+      "newStart": 298,
+      "newEnd": 303,
+      "old": ";D.mk",
+      "new": ",'can"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 330,
+      "oldEnd": 332,
+      "newStart": 305,
+      "newEnd": 308,
+      "old": "r(",
+      "new": "dat"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 333,
+      "oldEnd": 342,
+      "newStart": 309,
+      "newEnd": 314,
+      "old": "xist_ok=F",
+      "new": "'),ph"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 343,
+      "oldEnd": 344,
+      "newStart": 315,
+      "newEnd": 315,
+      "old": "l",
+      "new": ""
+    },
+    {
+      "tag": "delete",
+      "oldStart": 346,
+      "oldEnd": 412,
+      "newStart": 317,
+      "newEnd": 317,
+      "old": ")\n(D/'DRIVER.py').write_bytes(pathlib.Path(__file__).read_bytes())",
+      "new": ""
+    },
+    {
+      "tag": "delete",
+      "oldStart": 433,
+      "oldEnd": 436,
+      "newStart": 338,
+      "newEnd": 338,
+      "old": "NS-",
+      "new": ""
+    },
+    {
+      "tag": "delete",
+      "oldStart": 440,
+      "oldEnd": 442,
+      "newStart": 342,
+      "newEnd": 342,
+      "old": "02",
+      "new": ""
+    },
+    {
+      "tag": "insert",
+      "oldStart": 455,
+      "oldEnd": 455,
+      "newStart": 355,
+      "newEnd": 357,
+      "old": "",
+      "new": "by"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 457,
+      "oldEnd": 459,
+      "newStart": 359,
+      "newEnd": 360,
+      "old": "xt",
+      "new": "s"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 462,
+      "oldEnd": 462,
+      "newStart": 363,
+      "newEnd": 380,
+      "old": "",
+      "new": "['phases'][phase]"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 484,
+      "oldEnd": 484,
+      "newStart": 402,
+      "newEnd": 407,
+      "old": "",
+      "new": "plan["
+    },
+    {
+      "tag": "replace",
+      "oldStart": 485,
+      "oldEnd": 487,
+      "newStart": 408,
+      "newEnd": 463,
+      "old": "BA",
+      "new": "freeze']).read_bytes())\ndeps=json.loads((E/'DEPENDENCIE"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 488,
+      "oldEnd": 507,
+      "newStart": 464,
+      "newEnd": 464,
+      "old": "ELINE-SOURCE-FREEZE",
+      "new": ""
+    },
+    {
+      "tag": "insert",
+      "oldStart": 520,
+      "oldEnd": 520,
+      "newStart": 477,
+      "newEnd": 479,
+      "old": "",
+      "new": "by"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 522,
+      "oldEnd": 523,
+      "newStart": 481,
+      "newEnd": 488,
+      "old": "x",
+      "new": "s())\nau"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 524,
+      "oldEnd": 524,
+      "newStart": 489,
+      "newEnd": 550,
+      "old": "",
+      "new": "hority=json.loads((E/('AUTHORITY-'+phase+'.json')).read_bytes"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 584,
+      "oldEnd": 584,
+      "newStart": 610,
+      "newEnd": 984,
+      "old": "",
+      "new": "assert authority['execute'] is True and authority['phase']==phase\nassert authority['driverSHA256']==sha(pathlib.Path(__file__))\nassert authority['planSHA256']==sha(E/'PLAN.json')\nassert authority['freezeSHA256']==sha(E/plan['freeze'])\nassert authority['dependencySHA256']==sha(E/'DEPENDENCIES.json')\nassert authority['runtimeNotice']=='msg-f4471b799e234ab38d517fca6fd6d239'\n"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 610,
+      "oldEnd": 616,
+      "newStart": 1010,
+      "newEnd": 1011,
+      "old": "assert",
+      "new": "\n"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 617,
+      "oldEnd": 621,
+      "newStart": 1012,
+      "newEnd": 1014,
+      "old": "sha(",
+      "new": "p="
+    },
+    {
+      "tag": "insert",
+      "oldStart": 634,
+      "oldEnd": 634,
+      "newStart": 1027,
+      "newEnd": 1038,
+      "old": "",
+      "new": ";s=p.lstat("
+    },
+    {
+      "tag": "replace",
+      "oldStart": 635,
+      "oldEnd": 637,
+      "newStart": 1039,
+      "newEnd": 1044,
+      "old": "==",
+      "new": ";asse"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 638,
+      "oldEnd": 638,
+      "newStart": 1045,
+      "newEnd": 1073,
+      "old": "",
+      "new": "t stat.S_ISREG(s.st_mode)\n n"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 640,
+      "oldEnd": 641,
+      "newStart": 1075,
+      "newEnd": 1077,
+      "old": "[",
+      "new": "={"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 642,
+      "oldEnd": 643,
+      "newStart": 1078,
+      "newEnd": 1081,
+      "old": "s",
+      "new": "pat"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 644,
+      "oldEnd": 648,
+      "newStart": 1082,
+      "newEnd": 1082,
+      "old": "a256",
+      "new": ""
+    },
+    {
+      "tag": "replace",
+      "oldStart": 649,
+      "oldEnd": 651,
+      "newStart": 1083,
+      "newEnd": 1084,
+      "old": "],",
+      "new": ":"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 662,
+      "oldEnd": 662,
+      "newStart": 1095,
+      "newEnd": 1613,
+      "old": "",
+      "new": ",'bytes':s.st_size,'sha256':sha(p),'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'nlink':s.st_nlink,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\n assert now==row,(row['path'],now,row)\nfor row in deps['rows']:\n p=pathlib.Path(row['path']);s=p.lstat();assert stat.S_ISREG(s.st_mode)\n now={'path':str(p),'bytes':s.st_size,'sha256':sha(p),'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'nlink':s.st_nlink,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\n assert now==row,(str(p),now,row)"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1075,
+      "oldEnd": 1075,
+      "newStart": 2026,
+      "newEnd": 2529,
+      "old": "",
+      "new": "allocated=sum(p.stat().st_blocks*512 for p in E.rglob('*') if p.is_file())\nassert allocated<=plan['resourcePlan']['forecastDiskBytes']\nassert not os.environ.get('NODE_OPTIONS') and not os.environ.get('NODE_PATH')\nassert not any((E/'Tmp').iterdir()),'Owned TMPDIR is not empty before phase'\nos.environ['HANLIN_AUTHORING_TYPESCRIPT']=plan['compilerPath']\nos.environ['TMPDIR']=str(E/'Tmp')\nD=E/('actual-'+phase+'01');D.mkdir(exist_ok=False)\n(D/'DRIVER.py').write_bytes(pathlib.Path(__file__).read_bytes())\n"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1080,
+      "oldEnd": 1080,
+      "newStart": 2534,
+      "newEnd": 2548,
+      "old": "",
+      "new": "'phase':phase,"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1156,
+      "oldEnd": 1156,
+      "newStart": 2624,
+      "newEnd": 2629,
+      "old": "",
+      "new": "plan["
+    },
+    {
+      "tag": "replace",
+      "oldStart": 1157,
+      "oldEnd": 1184,
+      "newStart": 2630,
+      "newEnd": 2636,
+      "old": "BASELINE-SOURCE-FREEZE.json",
+      "new": "freeze"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1185,
+      "oldEnd": 1185,
+      "newStart": 2637,
+      "newEnd": 2638,
+      "old": "",
+      "new": "]"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 1202,
+      "oldEnd": 1203,
+      "newStart": 2655,
+      "newEnd": 2664,
+      "old": "f",
+      "new": "sha(W/'Sc"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1204,
+      "oldEnd": 1204,
+      "newStart": 2665,
+      "newEnd": 2689,
+      "old": "",
+      "new": "ipts/MiniApps/scriptwidg"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1205,
+      "oldEnd": 1205,
+      "newStart": 2690,
+      "newEnd": 2693,
+      "old": "",
+      "new": "t/s"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 1206,
+      "oldEnd": 1215,
+      "newStart": 2694,
+      "newEnd": 2694,
+      "old": "ze['autho",
+      "new": ""
+    },
+    {
+      "tag": "replace",
+      "oldStart": 1216,
+      "oldEnd": 1222,
+      "newStart": 2695,
+      "newEnd": 2697,
+      "old": "edSour",
+      "new": "vi"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 1224,
+      "oldEnd": 1230,
+      "newStart": 2699,
+      "newEnd": 2710,
+      "old": "SHA256",
+      "new": "-shapes.mjs"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 1231,
+      "oldEnd": 1232,
+      "newStart": 2711,
+      "newEnd": 2712,
+      "old": "]",
+      "new": ")"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1402,
+      "oldEnd": 1402,
+      "newStart": 2882,
+      "newEnd": 2936,
+      "old": "",
+      "new": "uthoritySHA256':sha(E/('AUTHORITY-'+phase+'.json')),'a"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1504,
+      "oldEnd": 1504,
+      "newStart": 3038,
+      "newEnd": 3071,
+      "old": "",
+      "new": "allocatedBytesBefore':allocated,'"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1540,
+      "oldEnd": 1540,
+      "newStart": 3107,
+      "newEnd": 3255,
+      "old": "",
+      "new": ",'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),'tmpdir':str(E/'Tmp'),'sourceRows':len(freeze['rows']),'dependencyRows':len(deps['rows'])"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 1601,
+      "oldEnd": 1601,
+      "newStart": 3316,
+      "newEnd": 3384,
+      "old": "",
+      "new": ")\nresource.setrlimit(resource.RLIMIT_FSIZE,(8*1024*1024,8*1024*1024)"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2581,
+      "oldEnd": 2584,
+      "newStart": 4364,
+      "newEnd": 4365,
+      "old": "Nat",
+      "new": "M"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2585,
+      "oldEnd": 2590,
+      "newStart": 4366,
+      "newEnd": 4367,
+      "old": "veScr",
+      "new": "n"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 2591,
+      "oldEnd": 2591,
+      "newStart": 4368,
+      "newEnd": 4369,
+      "old": "",
+      "new": "A"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2592,
+      "oldEnd": 2593,
+      "newStart": 4370,
+      "newEnd": 4372,
+      "old": "t",
+      "new": "ps"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2600,
+      "oldEnd": 2601,
+      "newStart": 4379,
+      "newEnd": 4382,
+      "old": "l",
+      "new": "scr"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2602,
+      "oldEnd": 2603,
+      "newStart": 4383,
+      "newEnd": 4389,
+      "old": "v",
+      "new": "ptwidg"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 2604,
+      "oldEnd": 2604,
+      "newStart": 4390,
+      "newEnd": 4391,
+      "old": "",
+      "new": "t"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2605,
+      "oldEnd": 2609,
+      "newStart": 4392,
+      "newEnd": 4395,
+      "old": "acti",
+      "new": "ser"
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2611,
+      "oldEnd": 2613,
+      "newStart": 4397,
+      "newEnd": 4398,
+      "old": "ti",
+      "new": "c"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 2764,
+      "oldEnd": 2764,
+      "newStart": 4549,
+      "newEnd": 4621,
+      "old": "",
+      "new": "hildMaxRSSKiB':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'c"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 2770,
+      "oldEnd": 2770,
+      "newStart": 4627,
+      "newEnd": 4632,
+      "old": "",
+      "new": "plan["
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2771,
+      "oldEnd": 2782,
+      "newStart": 4633,
+      "newEnd": 4634,
+      "old": "One origina",
+      "new": "c"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 2783,
+      "oldEnd": 2855,
+      "newStart": 4635,
+      "newEnd": 4635,
+      "old": " Node Live Activity test file with only the three new state selectors ag",
+      "new": ""
+    },
+    {
+      "tag": "replace",
+      "oldStart": 2857,
+      "oldEnd": 2943,
+      "newStart": 4637,
+      "newEnd": 4638,
+      "old": "nst the exact original generated facade; expected defect reproduction. Native NOT_RUN.",
+      "new": "m"
+    },
+    {
+      "tag": "insert",
+      "oldStart": 2944,
+      "oldEnd": 2944,
+      "newStart": 4639,
+      "newEnd": 4640,
+      "old": "",
+      "new": "]"
+    },
+    {
+      "tag": "delete",
+      "oldStart": 3154,
+      "oldEnd": 3393,
+      "newStart": 4850,
+      "newEnd": 4850,
+      "old": ",'diffPaths':subprocess.check_output(['/usr/bin/git','--no-optional-locks','-c','core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m','-c','core.preloadIndex=false','-c','index.threads=1','-C',str(W),'diff','--name-only'],text=True)",
+      "new": ""
+    }
+  ],
+  "fullInverse": true,
+  "originalControlBytes": 572,
+  "originalControlSHA256": "79f333a76842429b65437dc59e4af9ad40d24403fdaf4b4e9d745771d5b961da",
+  "originalControlExact": true,
+  "semanticAdaptation": "Only owned command/data, source/dependency custody, output, authority and environment/resource metadata bindings; original Popen/wait/TERM/KILL block exact. No test helper replaced."
+}

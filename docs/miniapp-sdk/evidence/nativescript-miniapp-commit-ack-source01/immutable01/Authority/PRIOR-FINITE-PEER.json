@@ -1,0 +1,162 @@
+{
+  "schema": "INDEPENDENT_NATIVESCRIPT_FINITE_RESULT_REVIEW_1",
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "author": "/root/miniapps_share",
+  "conclusion": "NO_BLOCKING_SCOPED_SOURCE_OR_RECORDED_EVIDENCE_FINDING",
+  "scope": "Independent read-only source, original contract, recorded portable outcomes, compiler custody distinction and exact local-commit join. No runtime or native acceptance.",
+  "authorRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/immutable01",
+  "authorManifest": {
+    "sha256": "5057fc70da1ac08b94c32cac579da606ae636a405192f9e2232368a27bbdce63",
+    "bytes": 26878,
+    "payloads": 120,
+    "payloadBytes": 2251461
+  },
+  "productPatch": {
+    "sha256": "b4b7f0c9d6e2dff90cd7a3c7166c29c1772bc7c7bb6e113691853341378cebf3",
+    "bytes": 19861
+  },
+  "originalBase": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "reviewedCommit": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "reviewedTree": "80091063cf4e95e614a4b9eb71fbccb31608552a",
+  "commitJoin": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-nativescript-finite-action-result-source01/COMMIT-INPUT-JOIN.json",
+    "sha256": "299ac83d8e125a77c438780733764d77e3040a0a2d770d42b1e73cb9feba82ba",
+    "bytes": 81017,
+    "parents": [
+      "c45647429f16ad77da8a307c3bd3cd4af4678040"
+    ],
+    "paths": 136,
+    "productPaths": 11,
+    "evidencePaths": 125,
+    "allGitAndPhysicalBytesExact": true,
+    "allGitModes": "100644",
+    "cleanAtObservation": true,
+    "publicPushByReviewer": false
+  },
+  "changedSource": [
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "originalSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+      "candidateSHA256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+      "bytes": 15278
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "originalSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+      "candidateSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+      "bytes": 9611
+    }
+  ],
+  "sourceReasoning": [
+    "The only authored behavior change is the replacer argument of the existing JSON.stringify result encoding. It throws the ordinary Error for a primitive number with Number.isFinite false, including a root value or a visited nested array/object value; every other visited value is returned unchanged.",
+    "The existing Promise handler chain, captured boundBridge, caller/parameters, action/capability registration and successful reply remain byte-exact. A stringifier exception reaches the existing rejection handler, whose guarded formatting and reply(null, message) remain exact; the reply remains outside that formatting catch.",
+    "The unchanged native adapter invokes the registered handler through the same HanlinMiniAppActionCompletion. A non-null errorString resolves failure before response decoding; a JSON success is decoded through the original HanlinJSONValue/HanlinValue path. Cancellation still competes through the original one-result Mutex state; no native cancellation behavior was executed by this review.",
+    "The original HanlinValue and HanlinJSONValue finiteNumber constructors reject non-finite values. Once the old JSON.stringify encoded a non-finite primitive as successful null, that native boundary could not reconstruct the lost number. The new rejection occurs before this lossy conversion.",
+    "Original Apple workspace validation already uses Number.isFinite, supporting the existing finite JSON contract without reusing its broader plain-object/toJSON policy. This correction deliberately retains the original stringifier semantics outside primitive non-finite numbers.",
+    "No validator engine, new export, dependency, runtime, provider selection, retry path or native completion mechanism is introduced."
+  ],
+  "mechanicalPreservation": {
+    "all120PayloadHashesSizesModesExact": true,
+    "fullMembershipExact": true,
+    "original31FilesEqualFixedGit": true,
+    "nativeContractReadset3FilesEqualFixedGit": true,
+    "all31BaselineAuthoredGeneratedVectorsJoined": true,
+    "all31LiveBytesEqualFrozen": true,
+    "independentSingleAuthoredReplacementExact": true,
+    "wholeFileReverseOperations": 12,
+    "wholeFilesRestored": 11,
+    "unchangedOriginalActionTestPrefixBytes": 7234,
+    "unchangedOriginalActionMethods": 6,
+    "unchangedOriginalFileMethods": 5,
+    "generatedChanges": 9,
+    "eightGeneratedChangesOnlyBanner": true,
+    "originalGeneratorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+    "oldBanner": "9858d6c4602c56c2fc821e9be9f4e7b6ce43b2403d160e969074a8c6e931277e",
+    "newBanner": "43904fb8366251577765abc2097e58c0ee515aa725e2d165470d618073b81638",
+    "bannerComputation": "Independently recomputed by concatenating the four unchanged original generator inputs in its exact order, substituting only host-services.ts.",
+    "generatedIndex": "Only index.mjs contains the compiled finite-number check in addition to its source-hash banner. Declaration and other generated bodies remain exact."
+  },
+  "testMeaning": {
+    "sameBaselineCandidateTestSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+    "baseline": "One actual filtered original Node invocation: 1 PASS and 7 FAIL = six invalid child failures plus their aggregate parent. All six fail at the expected first null-result assertion, displaying the old successful lossy JSON. The finite/null method passes.",
+    "candidate": "One original generator --check: 19 PASS = 13 top-level and six nested, zero failures/skips. This includes six original action methods, two added action methods and five unchanged file methods.",
+    "invalidCases": [
+      "root NaN",
+      "root positive Infinity",
+      "root negative Infinity",
+      "nested object NaN",
+      "nested array positive Infinity",
+      "nested object-array negative Infinity"
+    ],
+    "candidateAssertions": "For each invalid case: null result, exact error string, one reply, then an ordinary response through the same provider with caller/parameters/capability preserved and exactly two handler calls. Seven finite/null/nested fixtures are assertions within one method, not seven extra test cases.",
+    "checkContract": "Full unchanged producer read: strict TypeScript source diagnostics, original positive/negative/package fixtures, exact emitted drift, then both original Node files. Original --write did not run the action/file methods.",
+    "rawRuns": [
+      {
+        "phase": "actual-baseline01",
+        "resultSHA256": "7f18b49cce79778e113c90f74b868d958da63a8f06a79f5773945139414eae57",
+        "exit": 1,
+        "elapsedSeconds": 0.2658783090300858,
+        "pid": 3670562,
+        "pgid": 3670562,
+        "testSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+        "stdoutSHA256": "a434fca542d100a31206b76423b12e92f825935c706d06ea9e8784d28890240c"
+      },
+      {
+        "phase": "actual-generator-write01",
+        "resultSHA256": "48bd2b8fcec2e5b78d6c4bde46f70301f3899e84fc22935d43241758396e4986",
+        "exit": 0,
+        "elapsedSeconds": 11.79463948099874,
+        "pid": 3671165,
+        "pgid": 3671165,
+        "testSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+        "stdoutSHA256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3"
+      },
+      {
+        "phase": "actual-candidate-check01",
+        "resultSHA256": "3549df23ed7cf38a72b0618921afae84b2a80244680f88fcc2c69255b22d704b",
+        "exit": 0,
+        "elapsedSeconds": 15.595188072999008,
+        "pid": 3671430,
+        "pgid": 3671430,
+        "testSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+        "stdoutSHA256": "b1111cd09870c2620055dfbb2e9e050ed8046942a247711867f77ad9eb1201af"
+      }
+    ],
+    "baselineRawSHA256": "a434fca542d100a31206b76423b12e92f825935c706d06ea9e8784d28890240c",
+    "candidateRawSHA256": "b1111cd09870c2620055dfbb2e9e050ed8046942a247711867f77ad9eb1201af",
+    "closureSHA256": "f00af604a89d49e4cb2a8095eef2b43d2191dc85121dd6c0f6b3dd3b1e6c760d",
+    "closureScope": "Recorded baseline/write/check PID and PGID identities only; each natural terminal and original/fresh recorded ESRCH join is consistent. No reviewer process probe, escaped-descendant or host-wide closure claim.",
+    "bounds": "Original 60-second child, 5-second TERM drain and 2-second KILL wait are unchanged; all recorded runs ended naturally with no signals."
+  },
+  "compilerCustody": {
+    "originalPriorPeerSHA256": "b5920d80321dcb62f10a692136b72a212903a2a5d3cdb466e67e81aee6a75e8e",
+    "currentReadbackSHA256": "61a1142bd31fada137795cf4f0429a49e1c3a4d31cd985c724005a79a06b4c69",
+    "postReadbackSHA256": "46418d7c43daa689bdb8c32cc61175b53b520692187bc5cf05864a860dde0f17",
+    "historicalMetadataFailureSHA256": "96c4276a0db6c31be10f086a92d92d626214a8fc1a2bf2f636dbac9eefe121ff",
+    "all130OriginalFileBytesHashesPreserved": true,
+    "changedHistoricalMetadataRows": 22,
+    "preciseDisclosure": "The changed metadata set includes lib/typescript.js itself: current mode0664/nlink23 versus historical0644/nlink1, same SHA2563ae902c9. The other current identities are separately recorded; the metadata-changing actor remains UNKNOWN.",
+    "originalContract": "The unchanged portable drivers pin exact Node and compiler bytes and all31 source inputs. They do not require historical compiler mode0644/nlink1. Current pre/post readbacks preserve all130 bytes and record current identity equality; historical physical custody is not reasserted.",
+    "note": "README's phrase 'ancillary files' is too narrow. This receipt explicitly includes the compiler entrypoint. Root and author acknowledged that precision correction without amending frozen evidence.",
+    "reviewerInstallExtractionChmodRelink": false
+  },
+  "impact": {
+    "canonicalInventory": "Independently joined all104 declared original source rows to fixed c456 Git blobs and candidate frozen bytes: four affected,100 unchanged. The original inventory's historical sourceCommit1f05 plus uncommitted-hash vector is preserved.",
+    "all136CommitPathsIntersectA2UI837": [],
+    "all136CommitPathsIntersectAuthored14": [],
+    "limits": "Membership-only conclusion. No full-tree equivalence, packet refresh, resolver, audit-generator execution, CI or native acceptance.",
+    "integration": "Root chooses the new combined base/head for original inventory/reachability/planner commands. Retained historical1f05→c456 argv is provenance only."
+  },
+  "limitations": [
+    "Portable facade/TypeScript evidence only. Actual NativeScript VM, Swift, Darwin, simulator, physical device and full CI remain NOT_RUN.",
+    "Primitive values visited by the original JSON stringifier only; no new guarantee for boxed numbers, custom toJSON, omitted undefined properties or unrelated JSON coercions.",
+    "Raw full-evidence whitespace warnings remain retained; product-only whitespace check passed. Raw source patches and logs were not rewritten.",
+    "The review did not execute candidate/helper/producer/tests, import a runtime, install tools, call a Mac, change source/worktrees, commit or push."
+  ],
+  "reviewerDiagnostics": [
+    "An initial combined read exceeded response limits and its returned JSON could not be parsed; bounded exact-file reads recovered the required source/raw evidence. No candidate operation occurred.",
+    "An initial commit-origin join mapped four publication copies to E/publication rather than their actual E/custody01 sources. It stopped before peer writes. The corrected origin mapping was independently read from author custody metadata; all136 exact blobs then matched. Neither diagnostic changes source or test results."
+  ],
+  "createdUTC": "2026-12-09T13:57:06.421827+00:00"
+}

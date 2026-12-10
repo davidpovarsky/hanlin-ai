@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceBase": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "addedSelector": "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+  "scopeTable": [
+    {
+      "scope": "miniapp_authoring",
+      "runExtra26": false,
+      "oldRuntimeCount": 17,
+      "newRuntimeCount": 18,
+      "aiPlanCount": 27,
+      "combinedPlanCount": 45,
+      "orderedSelectorDefinition": "legacyBaseOrderedSelectors + addedSelector",
+      "orderedSelectorsSHA256": "18f03b4d12449cf25fe5b888b198747327aeb3835bf746d0678ba8283439fa18"
+    },
+    {
+      "scope": "miniapp_complete",
+      "runExtra26": false,
+      "oldRuntimeCount": 25,
+      "newRuntimeCount": 26,
+      "aiPlanCount": 29,
+      "combinedPlanCount": 55,
+      "orderedSelectorDefinition": "legacyCompleteOrderedSelectors + addedSelector",
+      "orderedSelectorsSHA256": "e6bd3143ee47ce2f0124a27d1c15e3e8e9b4f8d92aff5658d1e196e317818c92"
+    },
+    {
+      "scope": "miniapp_complete_with_extra26",
+      "normalizedScope": "miniapp_complete",
+      "runExtra26": true,
+      "oldRuntimeCount": 25,
+      "newRuntimeCount": 25,
+      "aiPlanCount": 29,
+      "originalPairedTotal": 54,
+      "unchangedContinuationCount": 26,
+      "combinedPlanCount": 80,
+      "newCallerCaseStatus": "NOT_SELECTED / NOT_RUN",
+      "orderedSelectorDefinition": "legacyCompleteOrderedSelectors (exact original)",
+      "orderedSelectorsSHA256": "e8e45764a5b44d98a2bc2b6ff7aa87a051b4b0f212745a1d12a52211330513f2"
+    },
+    {
+      "scope": "miniapp_sdk04",
+      "oldRuntimeCount": 9,
+      "newRuntimeCount": 9,
+      "aiPlanCount": 2,
+      "combinedPlanCount": 11,
+      "status": "unchanged separate phase"
+    }
+  ],
+  "sourceChanges": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "summary": "Move the exact old ordered calculation into one pure helper used by the same phase; append one selector only when RUN_EXTRA26 is false; supply corresponding existing result-count argument."
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "summary": "Separate old AI count normalization27→29, then one original-class method checking frozen ordered lists, source declaration and three supported scope variants."
+    }
+  ],
+  "nativeContract": {
+    "workflow": ".github/workflows/validate-app-split.yml",
+    "workflowGitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+    "inputsUnchanged": {
+      "paired_product_acceptance": true,
+      "paired_test_scope": [
+        "miniapp_authoring",
+        "miniapp_complete"
+      ]
+    },
+    "scheme": "HanlinMiniApps",
+    "platformAndRunner": "original xcode-27 label and original selected destination remain unchanged; no physical/hosted independence claim",
+    "command": "existing xcodebuild test-without-building plus original only-testing selectors and result verifier",
+    "executionGranted": false,
+    "requiredComposition": "Prior callback two-file packet and this companion must be composed and compiled in the original target before the new selector has executable meaning.",
+    "frozenOriginal54Extra26": "Exact old selector arrays, counts, inventory and continuation preserved; new method is deliberately NOT_SELECTED and NOT_RUN there.",
+    "systemAndPhysicalAcceptance": "This XCTest method validates bound-caller behavior in the original app test target; it does not prove external Shortcuts Share, a following Shortcut action, a system cancellation flow or physical-device acceptance."
+  },
+  "preserved": [
+    "all existing ordered runtime selectors",
+    "all AI TEST_PLANS entries and scope normalization",
+    "SDK04 separate9+2 scope",
+    "all21 original non-main functions",
+    "original native commands/verifier/timeouts/resource limits/fixtures",
+    "paired_extra26 source and frozen inventory",
+    "8 original command-evidence test method bodies",
+    "all old signature assertions except separately attributable stale expected27→29"
+  ],
+  "testAccounting": {
+    "originalModuleMethods": 9,
+    "candidateModuleMethods": 10,
+    "plannedSelectedClassMethods": 2,
+    "newScopeSubcases": 3,
+    "originalSignatureSubcases": 6,
+    "newNativeXCTestMethods": 1,
+    "newNativeMethodInternalVariants": 7,
+    "noneExecuted": true
+  },
+  "truthfulStatus": "A source mismatch identifies the stale27 assertion; no actual old portable failure or native pass is claimed."
+}

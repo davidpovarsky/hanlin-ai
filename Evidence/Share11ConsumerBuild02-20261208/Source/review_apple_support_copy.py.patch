@@ -1,0 +1,31 @@
+--- original-lower/review_apple_support_copy.py
++++ share-build02/review_apple_support_copy.py
+@@ -1,15 +1,15 @@
+ from pathlib import Path
+ import json,hashlib,subprocess,shlex,fnmatch,datetime
+-root=Path("/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01")
+-D=root/"packaging03-product-review";p=D/"PRODUCT-SIGNATURE-SUPPORT-REVIEW.json"
++root=Path("/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02")
++D=root/"build02-product-review";p=D/"PRODUCT-SIGNATURE-SUPPORT-REVIEW.json"
+ def sha(p):
+  h=hashlib.sha256()
+  with p.open("rb") as f:
+   for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+  return h.hexdigest()
+-assert sha(p)=="82bf686ddbf57490bb42ad2ef2f1300f74a4d00a817e0d631b69f6b982f89bc7"
++assert sha(p)=="221edb2346120e3d15c3760c4b9b0e8a16e63b7a032be05a5054a6e71b4304ba"
+ r=json.loads(p.read_text());products=Path(r["productRoot"])
+-app=products/"Debug-iphonesimulator/HanlinRichStateHost.app"
++app=products/"Debug-iphonesimulator/HanlinRequestFileHost.app"
+ copies=[]
+ for row in r["actualCopyAndCodeSignLogRecords"]:
+  text=row["text"].strip()
+@@ -52,7 +52,7 @@
+  "allCopiedFilesByteExact":all(x["sourceSHA256"]==x["destinationSHA256"] and x["sourceBytes"]==x["destinationBytes"] for x in comparisons),"sourceOmittedFiles":omitted,"allOmittedFilesExplainedByActualExclusions":all(x["matchingActualCopyExclusions"] for x in omitted),
+  "outputStrictSignatureReturnCode":item["signature"]["returncode"],"outputSignatureMissingPaths":missing,"missingPathsAreOmittedHeadersOrModules":all(x in {y["relative"] for y in omitted} and Path(x).parts[0] in {"Headers","PrivateHeaders","Modules"} for x in missing),
+  "completeSourceStrictSignature":signature})
+-report={"schema":1,"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"owner":"/root/presentation_sdk","sourceCommit":r["sourceCommit"],"originalProductReviewSHA256":sha(p),"nativeLogSHA256":r["nativeLogSHA256"],
++report={"schema":1,"utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),"owner":"/root/miniapps_share","sourceCommit":r["sourceCommit"],"originalProductReviewSHA256":sha(p),"nativeLogSHA256":r["nativeLogSHA256"],
+  "scope":"Read-only provenance of actual Xcode support copies. Output framework strict failures are retained; byte-exact code and explicit header/module exclusions do not assert runtime success.",
+  "supports":outrows,"supportCount":len(outrows),"manualCopiesOrSignatures":0,"runtimeTests":0}
+ dest=D/"APPLE-SUPPORT-COPY-PROVENANCE.json"

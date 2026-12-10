@@ -1,0 +1,25 @@
+{
+  "key": "shareNextExpoWidgetValueTestsRead",
+  "record": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a44b86db03ab4512b89079fc2c471518/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a44b86db03ab4512b89079fc2c471518/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a44b86db03ab4512b89079fc2c471518/script.py\", line 12, in <module>\n    f=w/p;s=f.lstat();assert stat.S_ISREG(s.st_mode) and s.st_size<1000000\n            ^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 849, in lstat\n    return self.stat(follow_symlinks=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift'",
+    "duration": 0.26,
+    "returncode": 1,
+    "hub_request_id": "hreq_8adb3716a4834fa7"
+  }
+}

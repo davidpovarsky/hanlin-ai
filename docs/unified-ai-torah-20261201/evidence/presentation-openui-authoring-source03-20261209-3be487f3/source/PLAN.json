@@ -1,0 +1,90 @@
+{
+  "agentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "baseCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "branch": "hanlin/openui-authoring-contract-20261209-3be487f3",
+  "execution": {
+    "childTimeoutSeconds": 120,
+    "compilerAPI": "Existing HANLIN_AUTHORING_TYPESCRIPT override in original fixture; no compiler substitute or installation",
+    "forecast": {
+      "diskBytes": 268435456,
+      "host": "GCP",
+      "kind": "declared portable forecast, not a measured or enforced peak",
+      "macBytes": 0,
+      "ramBytes": 1073741824
+    },
+    "node": "/opt/nodejs/bin/node",
+    "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+    "nodeVersion": "24.22.0",
+    "originalEntrypoint": "node --test [--test-name-pattern] <original miniapp-authoring.test.mjs>",
+    "ownTimeoutDrainSeconds": [
+      5,
+      5
+    ],
+    "publication": "OWNERSHIP-ANNOUNCEMENT.json",
+    "sentinelTimeoutSeconds": 140,
+    "typescript": "5.9.3",
+    "typescriptSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+  },
+  "files": {
+    "patchSHA256": "a95e6e8a1276a31d1e0eb90c4a47e155a23ee080d1d2a7c91b6fc785c7709d4d",
+    "productSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+    "reverseSHA256": "7ad37ba4e4de7707d7f1aa22358124da100ee611ea845c649de469656b596ccb",
+    "testSHA256": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb"
+  },
+  "futureAcceptance": {
+    "commit": null,
+    "peer": null,
+    "push": null,
+    "rootSourceAcceptance": null
+  },
+  "owner": "/root/presentation_sdk",
+  "ownership": {
+    "observedState": "No conflicting reply in the bounded original project inbox snapshot; Share explicitly reports no writer overlap. This is not a claim that every project owner was polled.",
+    "publishedOwnership": "msg-68bb6a5f29c5451ab94550600b26d55d",
+    "targetedNotice": "msg-d8fbad10134746bfb0670d72ef3b1cb5",
+    "w4Lead": "agent-9c19f2bbacf14d8287c58455fe2947e9"
+  },
+  "rootAuthorization": "Parent explicitly authorized this two-file isolated source fix after the source-backed public OpenUI/native validator mismatch; original renderer/runtime/Share and native gates remain unchanged.",
+  "schemaVersion": 1,
+  "scope": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+  ],
+  "sourceContract": {
+    "declaration": "Use the existing public OpenUIPresentationDefinition and native HanlinOpenUIPresentationMetadata, appIntent-only within an Expo/NativeScript package.",
+    "discriminator": "Omitted and widget keep the original widget route; explicit openUI selects only the declaration/text branch; null/unknown discriminators are rejected consistently with the native declaration enum.",
+    "limits": "Expo is validated with the original fixture without Metro build; NativeScript build and retained-source revalidation are exercised by the positive case. No current installed SDK6.0.3 or Apple acceptance is claimed.",
+    "nativeOnly": "Profile/catalog installation, exact version availability, render target/capabilities, native canonical JSON/program budgets and full OpenUI parsing/rendering remain with original native import/Share components. Portable authoring success does not prove them.",
+    "preserved": "All existing functions outside validateNativePresentations remain byte-exact; no new parser/compiler/renderer/catalog, exports, dependencies, state or action route.",
+    "profile": "Preserve exact nonempty UTF-8 profileID/resultStateKey, <=256 bytes and no control/format characters; positive JavaScript-safe integer profileVersion. No trimming or Unicode normalization of either identity.",
+    "source": "Reuse child()/inside() and realpath containment; package-relative canonical path, existing regular file, nonempty UTF-8 envelope. Existing sourceFiles/copyNativePresentationSources retains original bytes."
+  },
+  "status": "SOURCE_IMPLEMENTED_PORTABLE_CANDIDATE_PENDING_TERMINAL",
+  "tests": {
+    "baseline": "baseline01/RESULT.json",
+    "baselineActual": {
+      "fail": 1,
+      "pass": 0,
+      "resultSHA256": "e29c348c7badd296351a53bf17245d1750a91ec8704a888f7c49d9bdef2d86c3"
+    },
+    "candidate": "candidate01/RESULT.json",
+    "candidateJob": "job_06251b1a5969",
+    "candidateSelectors": 7,
+    "nativeStatus": "NOT_RUN",
+    "newMethods": 4,
+    "oldMethodsPreserved": 27,
+    "oldSelectedMethods": 3,
+    "oldTestPrefixBytes": 38723
+  },
+  "untouched": [
+    "shared WCI",
+    "Mac source snapshots",
+    "A2UI/S3/SDK native packets",
+    "renderer",
+    "runtime",
+    "Share",
+    "public declarations",
+    "original SDK/stage generators"
+  ],
+  "worktree": "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3"
+}

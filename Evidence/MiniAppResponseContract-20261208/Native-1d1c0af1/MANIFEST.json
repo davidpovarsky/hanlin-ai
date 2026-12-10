@@ -1,0 +1,212 @@
+{
+  "atUTC": "2026-12-08T04:42:23.883303+00:00",
+  "sourceCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "owner": "/root/shortcuts_source",
+  "scope": "Raw closed native25 compilation failure and separate root30 native declaration PASS. No private environment/cache, no native retry or product acceptance extrapolation.",
+  "files": [
+    {
+      "path": "native25/DISPATCH.json",
+      "bytes": 898,
+      "sha256": "1cdb13d6bd20a37e725094cb371d9478dc0e13765eaab1ee3ce5febdb1b8cdf8",
+      "mode": 420
+    },
+    {
+      "path": "native25/STAGING-PREFLIGHT.json",
+      "bytes": 3999,
+      "sha256": "7d09f08aad7d1d977c0c9efbd638ec9875f9e535b835322475b4b1a92678db95",
+      "mode": 420
+    },
+    {
+      "path": "native25/STAGING-RESULT.json",
+      "bytes": 49809,
+      "sha256": "e8adb11fa74c4f3282d6f5cb8cb1418f95b43ba54a9afc8aa318227270e5a8ff",
+      "mode": 420
+    },
+    {
+      "path": "native25/SOURCE-MANIFEST.json",
+      "bytes": 60485,
+      "sha256": "cf3993024bd666f5628257f29fec57c8dc3adc9ca5764546bc89db98d8964608",
+      "mode": 436
+    },
+    {
+      "path": "native25/TRANSFER-MANIFEST.json",
+      "bytes": 45037,
+      "sha256": "c32c1ee9daa392322c5e64c1ac5c7fca5752cf78d377beb54c6efb1743383a22",
+      "mode": 420
+    },
+    {
+      "path": "native25/controller/run_native.py",
+      "bytes": 11484,
+      "sha256": "a52db2ac546830ff08c4eb7055edceb019945299699bc12d58324e393c9be3bb",
+      "mode": 436
+    },
+    {
+      "path": "native25/controller/phase_guard.py",
+      "bytes": 5441,
+      "sha256": "ab4f7044dc9eb91518e3878fddabcf50da71b740418ece1e6a0cd3559c626345",
+      "mode": 420
+    },
+    {
+      "path": "native25/controller/resource_probe.py",
+      "bytes": 1490,
+      "sha256": "1175a9a72ccdabef5c845b42afec1394d4179145a4340043830b89b0ec080ccc",
+      "mode": 420
+    },
+    {
+      "path": "native25/controller/RUN_CONFIG.json",
+      "bytes": 730,
+      "sha256": "0c2381693797db8a37a71a42fa2c8bcebdc8d3f1239557c33889945fc326ef9d",
+      "mode": 436
+    },
+    {
+      "path": "native25/START-OBSERVATION.json",
+      "bytes": 8771,
+      "sha256": "df01d19e7b6a57fb8e1629e1eec8677b835b6e56c1d37c6357e2877b2bb8e28f",
+      "mode": 420
+    },
+    {
+      "path": "native25/NATIVE01-TERMINAL-INSPECTION.json",
+      "bytes": 9052,
+      "sha256": "14d52572d85c3347ea471cf20d31e7be5b6db7fecba4bf6dedd053bfefbec1a4",
+      "mode": 420
+    },
+    {
+      "path": "native25/execution-test01/PREFLIGHT-FIRST.json",
+      "bytes": 1634,
+      "sha256": "da256fade52754532eef4bd98d5857cbacb35614f14c98c4a84ed61fc710d881",
+      "mode": 420
+    },
+    {
+      "path": "native25/execution-test01/PREFLIGHT-SECOND.json",
+      "bytes": 1634,
+      "sha256": "b9b8ab479d7849ef1f0294d2d5661b170a01ad36f30a2d2f8cd189cd1578ac8e",
+      "mode": 420
+    },
+    {
+      "path": "native25/execution-test01/PREFLIGHT.json",
+      "bytes": 3471,
+      "sha256": "a0be7660de487c0a5b5390479b9a6ba6fd050e2f91c536b7c54ea0bde7ea2539",
+      "mode": 420
+    },
+    {
+      "path": "native25/execution-test01/RESULT.json",
+      "bytes": 109125,
+      "sha256": "16b3e7c9ffb29d9fb5b26090a884d180b5a31f880762b93dbad806cf97fa6390",
+      "mode": 420
+    },
+    {
+      "path": "native25/execution-test01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5",
+      "mode": 420
+    },
+    {
+      "path": "native25/execution-test01/native.log",
+      "bytes": 228870,
+      "sha256": "9df668c27ccd34f118ae0362d2e9970b89f826ce004cc51adcd0f731db25541b",
+      "mode": 420
+    },
+    {
+      "path": "root30/DISPATCH.json",
+      "bytes": 1155,
+      "sha256": "6ca2afcd363aa6890e6f406f41aab314f1dc7934b1c7d210fddb53170c524ac7",
+      "mode": 420
+    },
+    {
+      "path": "root30/STAGING-PREFLIGHT.json",
+      "bytes": 3999,
+      "sha256": "7d09f08aad7d1d977c0c9efbd638ec9875f9e535b835322475b4b1a92678db95",
+      "mode": 420
+    },
+    {
+      "path": "root30/STAGING-RESULT.json",
+      "bytes": 8313,
+      "sha256": "856a5db208672bdd3c3da07ade0c44f03ea4acad36c097111548abb11cad61f9",
+      "mode": 420
+    },
+    {
+      "path": "root30/SOURCE-MANIFEST.json",
+      "bytes": 7568,
+      "sha256": "31ee0cf82b8fb250403c89cdd85a301f0a6971913c53c98734736a9851104a3c",
+      "mode": 436
+    },
+    {
+      "path": "root30/TRANSFER-MANIFEST.json",
+      "bytes": 7075,
+      "sha256": "b45880dd4f7dfe36576289717cb5e3a14d419175a44a68613fb32595130e8849",
+      "mode": 420
+    },
+    {
+      "path": "root30/controller/run_native.py",
+      "bytes": 11207,
+      "sha256": "99e7cab351b008333bfa7452ac404adb2eed87756758352124cc3feba3a7963c",
+      "mode": 436
+    },
+    {
+      "path": "root30/controller/phase_guard.py",
+      "bytes": 5456,
+      "sha256": "030f94d650f979dc9ebab550692516ae5f29f3cc47e7c46ac478d99c057b558e",
+      "mode": 420
+    },
+    {
+      "path": "root30/controller/resource_probe.py",
+      "bytes": 1493,
+      "sha256": "3c4fc438ab445860f6d32ab373e19e4e6681e45cd775cd306e9d1a4a858df996",
+      "mode": 420
+    },
+    {
+      "path": "root30/controller/RUN_CONFIG.json",
+      "bytes": 730,
+      "sha256": "adb79b81eb2b63ef97e3dde244396b6c041857510d7e46de08ad98cbc20659da",
+      "mode": 436
+    },
+    {
+      "path": "root30/NATIVE-ROOT01-TERMINAL.json",
+      "bytes": 4133,
+      "sha256": "f94e785f5acdb21d60211b948c0b0b64055978938dcbbd4a6fe4f3bc516ecc4e",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "74e3066d3f31629cf9b563289c29ccfe4e5e3e82148ddda0afcff3764eb51d28",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "ffc273df61dbb96bb3f60d9b48fc1a8cdf64c3dfa8f362fbe69cbd5dc7bb2849",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/PREFLIGHT.json",
+      "bytes": 3466,
+      "sha256": "b1dead8971f55b4186797e15a3c786cc0066ece4ab7b7ef3ef7ef62f1ecae355",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/RESULT.json",
+      "bytes": 15508,
+      "sha256": "675ac0a99b50e04e5030b1c4114bb441d6473137685194d211fe0b5a683bccc5",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/dump-package.json",
+      "bytes": 195081,
+      "sha256": "c926f7d3a919cd47988054ad34afa5aebfddea0cc9ba05d323aeafbab065418c",
+      "mode": 420
+    },
+    {
+      "path": "root30/execution-root01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "9d12312d545e56159c9198701f95a0081900f814d28e224d0fe12ec1640460da",
+      "mode": 420
+    }
+  ]
+}

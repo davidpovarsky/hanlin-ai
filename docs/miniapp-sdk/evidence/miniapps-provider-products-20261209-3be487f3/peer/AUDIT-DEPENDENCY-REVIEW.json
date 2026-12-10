@@ -1,0 +1,231 @@
+{
+  "scope": "Fixed 7c2454 original producers and this one JSON delta only. No producer/import/validator execution.",
+  "candidatePath": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+  "inventory104Membership": false,
+  "reachabilitySourceRefsMembership": false,
+  "inventoryEvidence": {
+    "vectorSHA256": "840a2336acdce2ef13771a1f91f2b3f3e7753279c16b5647a3901f29dbac4941",
+    "producerSHA256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+    "route": "The source()/json() functions record their explicit source bytes in the inventory. Relative TS export traversal is confined to .ts/.tsx/index.ts routes; the reviewed runtime/Expo/manifest helpers use the supplied source functions and fixed maps. The CI provider JSON is outside these paths.",
+    "sourceLines": [
+      {
+        "line": 8,
+        "text": "import {auditPreparedRuntimeContract} from './miniapp-runtime-contract.mjs';"
+      },
+      {
+        "line": 9,
+        "text": "import {auditExpoOperationRoutes} from './miniapp-expo-operations.mjs';"
+      },
+      {
+        "line": 10,
+        "text": "import {auditManifestContracts, manifestReferenceMarkdown} from './miniapp-manifest-contracts.mjs';"
+      },
+      {
+        "line": 16,
+        "text": "const compilerPackage = JSON.parse(await readFile(path.resolve(path.dirname(compilerFile), '../package.json'), 'utf8'));"
+      },
+      {
+        "line": 28,
+        "text": "async function source(file) {"
+      },
+      {
+        "line": 31,
+        "text": "    const bytes = await readFile(file);"
+      },
+      {
+        "line": 36,
+        "text": "async function json(file) { return JSON.parse((await source(file)).text); }"
+      },
+      {
+        "line": 45,
+        "text": "async function inspectTS(file) {"
+      },
+      {
+        "line": 67,
+        "text": "        await inspectTS(found);"
+      },
+      {
+        "line": 89,
+        "text": "await inspectTS('Packages/HanlinExpoUI/src/index.ts');"
+      },
+      {
+        "line": 90,
+        "text": "await inspectTS('Packages/HanlinExpoUI/src/modifiers.ts');"
+      },
+      {
+        "line": 91,
+        "text": "await inspectTS('Packages/HanlinExpoNativeAPIJS/src/index.ts');"
+      },
+      {
+        "line": 93,
+        "text": "await inspectTS('Scripts/NativeScript/host-services.ts');"
+      },
+      {
+        "line": 187,
+        "text": "    sha256: createHash('sha256').update(await readFile(compilerFile)).digest('hex'),"
+      },
+      {
+        "line": 192,
+        "text": "  snapshotIdentity: 'sourceCommit is the base commit; exact source hashes also cover any listed uncommitted source paths at audit time.',"
+      },
+      {
+        "line": 241,
+        "text": "  const prior = JSON.parse(await readFile(destination, 'utf8'));"
+      },
+      {
+        "line": 242,
+        "text": "  delete prior.sourceCommit;"
+      },
+      {
+        "line": 243,
+        "text": "  delete prior.uncommittedSourcePaths;"
+      },
+      {
+        "line": 245,
+        "text": "  if (await readFile(manifestReference, 'utf8') !== manifestMarkdown) throw new Error('Manifest field reference drift. Regenerate with --write after source review.');"
+      },
+      {
+        "line": 248,
+        "text": "  const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], {cwd: root, encoding: 'utf8'}).trim();"
+      },
+      {
+        "line": 251,
+        "text": "  const uncommittedSourcePaths = inventory.sources.map(s => s.path).filter(p => changed.includes(p));"
+      },
+      {
+        "line": 253,
+        "text": "  await writeFile(destination, JSON.stringify({sourceCommit, uncommittedSourcePaths, ...inventory}, null, 2) + '\\n');"
+      }
+    ],
+    "helpers": [
+      {
+        "path": "Scripts/Audit/miniapp-runtime-contract.mjs",
+        "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2"
+      },
+      {
+        "path": "Scripts/Audit/miniapp-expo-operations.mjs",
+        "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec"
+      },
+      {
+        "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+        "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
+      }
+    ]
+  },
+  "reachabilityEvidence": {
+    "vectorSHA256": "68966047f906501b4c1591ee4026c2c0408a3332544fd4866307531b6c65d066",
+    "producerSHA256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+    "parseCalls": [
+      {
+        "line": 297,
+        "call": "parse_project(sources.read_text(\"AI_HLY.xcodeproj/project.pbxproj\"))"
+      }
+    ],
+    "validateGraphCalls": [],
+    "parserHasNoIOOrProviderConsumption": true,
+    "projectGraphSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+    "projectGraphImportBoundary": [
+      {
+        "line": 2,
+        "text": "import re"
+      },
+      {
+        "line": 3,
+        "text": "import json"
+      },
+      {
+        "line": 4,
+        "text": "import hashlib"
+      },
+      {
+        "line": 5,
+        "text": "from pathlib import Path"
+      },
+      {
+        "line": 6,
+        "text": "import sys"
+      },
+      {
+        "line": 8,
+        "text": "sys.path.insert(0, str(Path(__file__).resolve().parents[2] / \"ProductSplit\"))"
+      },
+      {
+        "line": 9,
+        "text": "from extension_inventory import EXTENSIONS, MINIAPPS_EXTENSIONS, NEW_EXTENSION_KEYS, SIGNING_TARGETS"
+      },
+      {
+        "line": 12,
+        "text": "def parse_project(text):"
+      },
+      {
+        "line": 242,
+        "text": "def validate_graph(project, provider_manifest=None):"
+      },
+      {
+        "line": 296,
+        "text": "    assert products == (set(provider_manifest[\"products\"]) if provider_manifest else {"
+      }
+    ],
+    "extensionInventorySHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+    "extensionInventoryImportTopLevelFileReads": [],
+    "sourceLines": [
+      {
+        "line": 14,
+        "text": "from Scripts.CI.IntegrationValidation.project_graph import parse_project"
+      },
+      {
+        "line": 26,
+        "text": "            [\"git\", \"ls-files\", \"-z\"], cwd=root).decode(\"utf-8\").split(\"\\0\")) - {\"\"}"
+      },
+      {
+        "line": 278,
+        "text": "    tracked = sorted(p for p in sources.tracked if p.endswith(\".swift\"))"
+      },
+      {
+        "line": 297,
+        "text": "    project = parse_project(sources.read_text(\"AI_HLY.xcodeproj/project.pbxproj\"))"
+      },
+      {
+        "line": 464,
+        "text": "    return {\"schemaVersion\": 1, \"sourceCommit\": subprocess.check_output([\"git\", \"rev-parse\", \"HEAD\"], cwd=ROOT, text=True).strip(),"
+      },
+      {
+        "line": 466,
+        "text": "        \"uncommittedSourcePaths\": sorted({r[\"file\"] for r in refs.values()} & changed_paths),"
+      },
+      {
+        "line": 493,
+        "text": "        f\"Base commit: `{value['sourceCommit']}`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\","
+      },
+      {
+        "line": 579,
+        "text": "        recorded_commit = prior[\"sourceCommit\"]"
+      },
+      {
+        "line": 580,
+        "text": "        prior.pop(\"sourceCommit\", None)"
+      },
+      {
+        "line": 581,
+        "text": "        prior.pop(\"uncommittedSourcePaths\", None)"
+      },
+      {
+        "line": 582,
+        "text": "        value.pop(\"sourceCommit\", None)"
+      },
+      {
+        "line": 583,
+        "text": "        value.pop(\"uncommittedSourcePaths\", None)"
+      },
+      {
+        "line": 586,
+        "text": "        value[\"sourceCommit\"] = recorded_commit"
+      }
+    ]
+  },
+  "directConsumers": "Existing graph-validation tests and integration validator routes do consume this JSON. The shared module import does not make reachability invoke those routes.",
+  "provenanceCaveat": "Both audits enumerate tracked/status paths and record Git HEAD. This metadata change can appear in generic Git status, but it does not enter their filtered source-drift lists. A later commit has a different HEAD; old receipts retain their actual sourceCommit and are not relabeled as a run on the new commit.",
+  "conclusion": "No content-dependent inventory or reachability change is required by this sole provider JSON correction. Root can retain the original source-specific audit evidence without replay; this does not qualify a changed producer or additional source delta.",
+  "originalProducerExecutions": 0,
+  "macCalls": 0
+}

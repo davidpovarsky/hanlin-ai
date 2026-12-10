@@ -1,0 +1,30 @@
+{
+  "schema": "ROOT_ORIGINAL_REACHABILITY_SUBSET_BINDING_1",
+  "originalSHA256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+  "sourceCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "sourceIntegrationSHA256": "41364b77a47a5c27dd7cc196b6a699df66a0512e37587c3d6f7060a0574c29f2",
+  "forecast": "msg-89235bf0bf294d67a14a493cb61ff33d",
+  "scope": "Only original commands[1] reachability-write and commands[3] reachability-check, in original order. Original inventory writer/check not executed;104source and both inventory documents preserved.",
+  "wholeInverseExact": true,
+  "functionBodiesUnchanged": true,
+  "originalResourceGatesRetained": {
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2
+  },
+  "modifications": [
+    "Output namespace",
+    "Exact completed source HEAD",
+    "Current resource forecast identity",
+    "Select original command indices1and3",
+    "Change summary originalCommands to2",
+    "Tighten output changes to reachability2only",
+    "Assert two inventory output hashes remainunchanged and record reuse"
+  ],
+  "nativeAcceptance": false,
+  "execution": false,
+  "utc": "2026-12-09T17:14:23.005673+00:00",
+  "boundSHA256": "9ab94c9d0d4b0df28454b22458260dacab106b07eb1d57cd8361854e307c6d39"
+}

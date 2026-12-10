@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-08T04:56:59.102979+00:00",
+  "owner": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "pid": 35745,
+  "pgid": 35745,
+  "uid": 501,
+  "euid": 501,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/controller/run_native.py",
+    "--phase",
+    "test",
+    "--peer-reserve-bytes",
+    "15032385536"
+  ],
+  "reference": "Root accepted PLAN4aa/config44e/bindingcca006 and staging modes correction2244; ONE native25 successor only",
+  "controllerSHA256": "91263a5c172ad13b421df76e889bc7414dabc63385b900b96a2dd181255f9334",
+  "stagingReceiptSHA256": "939d157fe768f6d9d03fad56dd04b1cc1c7e95a7f692e709b046628e283b238b",
+  "expectedFunctions": 17,
+  "expectedExpandedCases": 25,
+  "rootDumpRerun": false,
+  "simulator": false
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "MEDIA_TASKWORKSPACE_PENDING_PRODUCER_ADDENDUM_PLAN_1",
+  "owner": "/root/presentation_sdk",
+  "baseCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3",
+  "priorImmutableManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/immutable01/MANIFEST.json",
+    "sha256": "5ea8dc5df64284d8e3f2a71fbb8e44245891111a0d9aa7988ff19834b0366278"
+  },
+  "scope": [
+    "docs/a2ui/MediaReplayUI/App.swift",
+    "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+    "docs/a2ui/prepare_media_replay_ui.py"
+  ],
+  "additionalAuthoredPath": "docs/a2ui/prepare_media_replay_ui.py",
+  "originalSHA256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+  "appendOnly": [
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "rule": "Append only those exact two strings after the four existing WORKSPACE_CASES; preserve all 12 MEDIA_CASES, the original four WORKSPACE_CASES, ordering and every function/control/test body. App/test remain exact prior candidate bytes.",
+  "reason": "The original plan() exact-membership guard admits 16 names and would reject the frozen 18-name test source before preparation. This is source reasoning, not an observed producer failure.",
+  "sparseInclusion": "Append only /docs/a2ui/prepare_media_replay_ui.py to this worktree's original non-cone inclusion file and clear skip-worktree only for that indexed path; all indexed blobs/modes, HEAD and common config preserved.",
+  "budget": {
+    "maxAdditionalDiskBytes": 67108864,
+    "maxAddressSpaceBytes": 268435456,
+    "minHostFreeBytes": 5368709120,
+    "minHostAvailableRAMBytes": 1073741824
+  },
+  "validation": "Source/data comparisons only: one-block whole-file inverse, exact AST literal lists against authored method identities, every producer function AST unchanged, current whole three-file Git diff. No import or invocation.",
+  "outcomes": {
+    "nativeMethodsAuthored": 18,
+    "nativeTests": "NOT_RUN",
+    "producer": "NOT_RUN",
+    "compiler": "NOT_RUN",
+    "planner": "NOT_RUN"
+  },
+  "grants": {
+    "sourceEdit": true,
+    "commit": false,
+    "push": false,
+    "Mac": false,
+    "tests": false,
+    "producer": false,
+    "workflow": false
+  },
+  "rootAuthority": "Root message: confirmed hold; authorizes smallest third product edit appending only the two exact authored names, separate evidence/addendum/whole inverse, all original33 frozen bytes retained. No commit until Source and Root review."
+}

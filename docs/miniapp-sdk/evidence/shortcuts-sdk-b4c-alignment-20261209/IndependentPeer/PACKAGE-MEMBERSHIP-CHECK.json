@@ -1,0 +1,50 @@
+{
+  "schema": "INDEPENDENT_SDK_PACKAGE_MEMBERSHIP01",
+  "status": "PASS",
+  "utc": "2026-12-09T06:52:59.167518+00:00",
+  "sourceMatrixSHA256": "0ab1dae27fd844fcc57b42b9ddc75cfa8bdd182614123eb4e7711fca622cbadb",
+  "trees": [
+    {
+      "revision": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed",
+      "pathCount": 21,
+      "allExactToMatrix": true,
+      "stdoutBytes": 2197,
+      "stdoutSHA256": "767a173e0e4b97cc0b464bc8419ac93d1b998d1a2aad5debc46708155c880b8f",
+      "stderrBytes": 0,
+      "returncode": 0
+    },
+    {
+      "revision": "b4c9891f9f941096a31b653615ef2a66c69a4a8d",
+      "pathCount": 21,
+      "allExactToMatrix": true,
+      "stdoutBytes": 2197,
+      "stdoutSHA256": "7398be0473053f72fd14cea59a25061c784d2cf199003da0d0e9b62bf048db82",
+      "stderrBytes": 0,
+      "returncode": 0
+    }
+  ],
+  "paths": [
+    "Package.swift",
+    "Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+    "Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+    "Sources/iTorahShortcutsActions/ActionStorage.swift",
+    "Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+    "Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+    "Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+    "Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+    "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+    "Sources/iTorahShortcutsActions/NativeData.swift",
+    "Sources/iTorahShortcutsActions/PickerEngine.swift",
+    "Sources/iTorahShortcutsActions/Presentation.swift",
+    "Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+    "Sources/iTorahShortcutsActions/Spotlight.swift",
+    "Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+    "Sources/iTorahShortcutsKit/Bridge.swift",
+    "Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+    "Sources/iTorahShortcutsKit/Models.swift",
+    "Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+    "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+    "Sources/iTorahShortcutsKit/Storage.swift"
+  ],
+  "scope": "Read-only fixed Git tree membership. No package/compiler/test execution."
+}

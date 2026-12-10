@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "portableCICommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "mapSHA256": "523da8fe8d72159c7190aa970526a0ac145104f384405361e92b8645819f6ff0",
+  "scope": "Evidence-only child; complete exact original receipts with current outcome boundaries",
+  "files": [
+    {
+      "path": "Integration/A2UI-INPUT-MEMBERSHIP.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/A2UI-INPUT-MEMBERSHIP.json",
+      "bytes": 1773,
+      "sha256": "40c135c1e1073fcdfef5d86a386723fc4255333d2fb3f9a0f03692e7c8236df6"
+    },
+    {
+      "path": "Integration/AUDITS.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/AUDITS.json",
+      "bytes": 2290,
+      "sha256": "dcda4852d2fb7652b43fd0e0ce7245ca3ca0fd9b4da870255f43ed8f34115ed8"
+    },
+    {
+      "path": "Integration/CI-MAP-DELTA.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/CI-MAP-DELTA.json",
+      "bytes": 6364,
+      "sha256": "90f28d84b69715770be92f1e56d2e18fb844d3bdc2d6575b6864ad23f624c6ad"
+    },
+    {
+      "path": "Integration/CI-MAP-GUARDS.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/CI-MAP-GUARDS.json",
+      "bytes": 36194,
+      "sha256": "ce6a983cf6234e3fa4f70390358661e89c17e88c2e7e3e3a5db5d3e4229bb6be"
+    },
+    {
+      "path": "Integration/CI-PLAN.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/CI-PLAN.json",
+      "bytes": 114553,
+      "sha256": "eee31f4dd9c8cc32b58bd7c6d32579e923a17d4a0f2b6344eb1094e5ec761f49"
+    },
+    {
+      "path": "Integration/CI-RESULT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/CI-RESULT.json",
+      "bytes": 863,
+      "sha256": "b3b0d85f2621e9aa476d53f0fb0602ca87a13add401746f39a687a1a959e125c"
+    },
+    {
+      "path": "Integration/COMMIT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/COMMIT.json",
+      "bytes": 8552,
+      "sha256": "cfda4ba084c6f619bfb4fed93b60df27338c29dd992a6df3ceccaea5ba3a60c0"
+    },
+    {
+      "path": "Integration/DIFF-CHECK.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/DIFF-CHECK.json",
+      "bytes": 879,
+      "sha256": "2459700a11f646cfd009acb88d06726f8d83de9b3276c95cfd22ef539ae26a99"
+    },
+    {
+      "path": "Integration/FOREIGN-BEFORE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/FOREIGN-BEFORE.json",
+      "bytes": 681,
+      "sha256": "e6dd20dec8e1c7d61d13bbf7962e41a3e18829f357a654a3a8b265ec2ffbeb0b"
+    },
+    {
+      "path": "Integration/GENERATED-SEMANTICS.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/GENERATED-SEMANTICS.json",
+      "bytes": 773,
+      "sha256": "1e68cb7024a45ab2a7fa3b686e1b9d265bc7c318f70e2d91b4a167a4ab81cabd"
+    },
+    {
+      "path": "Integration/GENERATED.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/GENERATED.patch",
+      "bytes": 3330,
+      "sha256": "0b7cca6771cdb80dd482e6d6158a854c531cc952f2761cfee4b0bd6e627e5534"
+    },
+    {
+      "path": "Integration/GITHUB-BEFORE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/GITHUB-BEFORE.json",
+      "bytes": 35639,
+      "sha256": "60f0248bf6fdfc866d9b4b303dd0a7967e4e3055d2abef2f1757d8a16dee92d9"
+    },
+    {
+      "path": "Integration/MERGE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/MERGE.json",
+      "bytes": 277,
+      "sha256": "2e11294443c14ccacc0af1bb9956d561597bf3524a8e833214c2f0dad849c21e"
+    },
+    {
+      "path": "Integration/PRODUCT.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/PRODUCT.patch",
+      "bytes": 12719,
+      "sha256": "2b9555dbe13ad8257a4766fe5ecee7fe8321d66878c22b1b9d3507eb265cde8e"
+    },
+    {
+      "path": "Integration/PROOF-SETUP01-FAILURE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/PROOF-SETUP01-FAILURE.json",
+      "bytes": 1139,
+      "sha256": "62cbf7838ee6fc6150b914c514639acc3ae1d33cecc1da68b6578b0e980eb28b"
+    },
+    {
+      "path": "Integration/ROOT-CI-REVIEW.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/ROOT-CI-REVIEW.json",
+      "bytes": 1755,
+      "sha256": "2716b133fd902f7d7e4ad23ea2fb2c7bd6c4619b85cb384fb283d924b8df6106"
+    },
+    {
+      "path": "Integration/ROOT-GUARD-SETUP-FAILURE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/ROOT-GUARD-SETUP-FAILURE.json",
+      "bytes": 7107,
+      "sha256": "ba5df014a7cb8cb06b105e05e87fa258bb2f953a246cbab6036dffd2dafd468f"
+    },
+    {
+      "path": "Integration/ROOT-SOURCE-REVIEW.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/ROOT-SOURCE-REVIEW.json",
+      "bytes": 9202,
+      "sha256": "f283cdb9120fc4e34d3b9b252b88a2cf80a769a0bc71b5f471ae024f529c191f"
+    },
+    {
+      "path": "Integration/audit1.stderr",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Integration/audit1.stdout",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit1.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221"
+    },
+    {
+      "path": "Integration/audit2.stderr",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Integration/audit2.stdout",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit2.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b"
+    },
+    {
+      "path": "Integration/audit3.stderr",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Integration/audit3.stdout",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit3.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "path": "Integration/audit4.stderr",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Integration/audit4.stdout",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/audit4.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "path": "Integration/ci-plan.stderr",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/ci-plan.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Integration/ci-plan.stdout",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-table-integration01/ci-plan.stdout",
+      "bytes": 12129,
+      "sha256": "62e9640a97c8b4d64e6a04b8cf21786f0e250ea2a6f1965cdae1d30658aa524a"
+    },
+    {
+      "path": "PortableCI/ACCEPTANCE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/ACCEPTANCE.json",
+      "bytes": 1638,
+      "sha256": "150e43290eaeb7f2079aa4415fc68c51dbd3983ed1dede3790a99964f51f588a"
+    },
+    {
+      "path": "PortableCI/CURRENT-ADMISSION.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/CURRENT-ADMISSION.json",
+      "bytes": 1800,
+      "sha256": "b649343b6913479a7432643f42d8fd3235ea47cc6aedf0e285594b031364e019"
+    },
+    {
+      "path": "PortableCI/CURRENT-CASE-DEFINITIONS.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/CURRENT-CASE-DEFINITIONS.json",
+      "bytes": 480866,
+      "sha256": "e535de43f2ed07b2889babcc003da984aa0c4dddac7ff817d631637ab4f359d3"
+    },
+    {
+      "path": "PortableCI/CURRENT-CASE-DEFINITIONS02.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/CURRENT-CASE-DEFINITIONS02.json",
+      "bytes": 480866,
+      "sha256": "cff4ba32daa0f1a297c64d06eab30b2ce98e7c2b2c56f3747cb886a527e93f48"
+    },
+    {
+      "path": "PortableCI/DEFINITION-HASH-DELTA.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/DEFINITION-HASH-DELTA.patch",
+      "bytes": 3973,
+      "sha256": "dea81ea65702922ed9a2ed275d52782dc0e7cd68337ad7ded54c68b269470f19"
+    },
+    {
+      "path": "PortableCI/DISPATCH.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/DISPATCH.json",
+      "bytes": 647,
+      "sha256": "0d341d6223dc9821b512d299da8ad48b1064906281d8299db1ad7d592d92e330"
+    },
+    {
+      "path": "PortableCI/FINAL-PHYSICAL-CLOSURE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/FINAL-PHYSICAL-CLOSURE.json",
+      "bytes": 3908,
+      "sha256": "dd4b15ad4abc2be02415c2f64809f26ead6da2f1df07525ab29e58d3578499ec"
+    },
+    {
+      "path": "PortableCI/FRESH-INBOX.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/FRESH-INBOX.json",
+      "bytes": 24089,
+      "sha256": "e4be6a58934bd272f539b6704774c452dd065761f79d6d80243eba00213d0ba6"
+    },
+    {
+      "path": "PortableCI/HANDOFF.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/HANDOFF.json",
+      "bytes": 3084,
+      "sha256": "a2721a6872d60c4a8a30d64ef8629b3e21f4494511961bc5fa07a6e15080cbcb"
+    },
+    {
+      "path": "PortableCI/INBOX-COMMITMENT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/INBOX-COMMITMENT.json",
+      "bytes": 1300,
+      "sha256": "17b041a56d778bc4ebc9404d8bf585825825139687e49827220d6803fd13a949"
+    },
+    {
+      "path": "PortableCI/INBOX-RELEASE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/INBOX-RELEASE.json",
+      "bytes": 1261,
+      "sha256": "fd33d00f0b499520cb3831e75354512b893c6a580ac33ace68274e3bdc3bed76"
+    },
+    {
+      "path": "PortableCI/INDEPENDENT-CLOSURE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/INDEPENDENT-CLOSURE.json",
+      "bytes": 4523,
+      "sha256": "65f941e6e8fb727f7637b58735b6767ac17ac4857f2daf6e38657a343a889a78"
+    },
+    {
+      "path": "PortableCI/PARSER-BINDING-DELTA.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER-BINDING-DELTA.patch",
+      "bytes": 2358,
+      "sha256": "011b3c8518a5ef83bcf8c2724bf51f1baa77dedd76c61f957f5523cbb26f62b3"
+    },
+    {
+      "path": "PortableCI/PARSER-RESULT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER-RESULT.json",
+      "bytes": 661,
+      "sha256": "3c185d3c31d38fdb834a4474e03877d65604008304932be1c34c6b7c732dff25"
+    },
+    {
+      "path": "PortableCI/PARSER01-METADATA-DIAGNOSTIC.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER01-METADATA-DIAGNOSTIC.json",
+      "bytes": 2073,
+      "sha256": "8e0086c0d40a26bd567e6b1e19349dd87bc7078fff28d3f74396be13ff54dc35"
+    },
+    {
+      "path": "PortableCI/PARSER02-CORRECTION-ACCEPTANCE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER02-CORRECTION-ACCEPTANCE.json",
+      "bytes": 624,
+      "sha256": "6c28be2e2e000fc8d16c822d20b020b01907ab9897bd60b6264caba2b3635d55"
+    },
+    {
+      "path": "PortableCI/PARSER02-CORRECTION-SOURCE.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER02-CORRECTION-SOURCE.json",
+      "bytes": 2249,
+      "sha256": "92f97d819e31ca5e1881cecbe0f922025b23b2c4ee5bcbfd59e1d7ea4680b0ab"
+    },
+    {
+      "path": "PortableCI/PARSER02-PATH-DELTA.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER02-PATH-DELTA.patch",
+      "bytes": 1701,
+      "sha256": "fdce4914abc2db079ecf9c9f7908674ec02610a1f0629eaabe45fdea4ba9c468"
+    },
+    {
+      "path": "PortableCI/PARSER02-RESULT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PARSER02-RESULT.json",
+      "bytes": 715,
+      "sha256": "c741b3185e7cb00ccda397ac6d0ad4f05167ce30b4b8096279b065b5b8e2022e"
+    },
+    {
+      "path": "PortableCI/PLAN.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PLAN.json",
+      "bytes": 3427,
+      "sha256": "5aa57ac312c4c9a5fae835fb92c5eea65a52406767287438946b6ec626620076"
+    },
+    {
+      "path": "PortableCI/PREFLIGHT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/PREFLIGHT.json",
+      "bytes": 17294,
+      "sha256": "8ecf0b20c9b5d13a54240b56a15d732b833e83655799bd686f59cd917e688347"
+    },
+    {
+      "path": "PortableCI/README.md",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/README.md",
+      "bytes": 3381,
+      "sha256": "75904a9d9aeb19b1abb0eba69940d0f59564f4f598f5f3543da9fe32fa48f0e5"
+    },
+    {
+      "path": "PortableCI/RESULT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/RESULT.json",
+      "bytes": 3552,
+      "sha256": "01b2f3f665b6b054aec749249cd25c350cf7112af5f9a1fdfdf37889964b1944"
+    },
+    {
+      "path": "PortableCI/ROOT-SOURCE-COMMIT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/ROOT-SOURCE-COMMIT.json",
+      "bytes": 8552,
+      "sha256": "cfda4ba084c6f619bfb4fed93b60df27338c29dd992a6df3ceccaea5ba3a60c0"
+    },
+    {
+      "path": "PortableCI/RUN-ONCE.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/RUN-ONCE.py",
+      "bytes": 8904,
+      "sha256": "77d4c0adef8f35be349bcf9e9fac4bab7c7b6fa7a7dd10963dfd27de1454edf1"
+    },
+    {
+      "path": "PortableCI/RUNNER-DELTA.patch",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/RUNNER-DELTA.patch",
+      "bytes": 688,
+      "sha256": "c2bcdeb240cdb90ae3c5022eb3eabe003ca6d7b8c08d0a6e2fe89b821379a4be"
+    },
+    {
+      "path": "PortableCI/SOURCE-BINDING-REVIEW.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/SOURCE-BINDING-REVIEW.json",
+      "bytes": 2505,
+      "sha256": "c8cd40c5175fef81552266b89cad05f63b8ea23050a4bcbfcf8e37a9dcc86553"
+    },
+    {
+      "path": "PortableCI/TRANSPORT-DISPATCH.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/TRANSPORT-DISPATCH.json",
+      "bytes": 790,
+      "sha256": "c4069d3c531bd29801bb5be356eccf9e5ad924a82070901972731c1595ecaa1e"
+    },
+    {
+      "path": "PortableCI/TRANSPORT-RESULT.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/TRANSPORT-RESULT.json",
+      "bytes": 1241,
+      "sha256": "4d4d41e79a6544ccfe1546c9d52eb2f34234220df75bb4d028788368016dbc91"
+    },
+    {
+      "path": "PortableCI/UNIQUE-CASE-LEDGER.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/UNIQUE-CASE-LEDGER.json",
+      "bytes": 732679,
+      "sha256": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43"
+    },
+    {
+      "path": "PortableCI/UNIQUE-CASE-LEDGER02.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/UNIQUE-CASE-LEDGER02.json",
+      "bytes": 732672,
+      "sha256": "236b1de9c13bea36e3258710a9a13c7fb0a3f7219c4d84aa23a28b657ccc8dbc"
+    },
+    {
+      "path": "PortableCI/ci-router-cache-inputs.log",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/ci-router-cache-inputs.log",
+      "bytes": 171568,
+      "sha256": "4e24c8f551058308f18aa1183900f8af8d21df66b5caa6b986a33b09fee7d8fa"
+    },
+    {
+      "path": "PortableCI/reconcile_broad_cases.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/reconcile_broad_cases.py",
+      "bytes": 4671,
+      "sha256": "2bbcea6fc8fc9f7a40ecc404b9eaabf5f057bf99f3596afb4aea75c5a7b23950"
+    },
+    {
+      "path": "PortableCI/reconcile_broad_cases02.py",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/reconcile_broad_cases02.py",
+      "bytes": 4681,
+      "sha256": "dee101bb2221fb42a15ebeb654f4efd8f9c1224686a3388691ae4a459c9f7dc7"
+    },
+    {
+      "path": "PortableCI/CONTENTS.json",
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/CONTENTS.json",
+      "bytes": 6252,
+      "sha256": "e5b4a1af39a54f69c2a7c11cf2155a0707449b133cf6dde21b15db9af56a9032"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6145,
+      "sha256": "88018c5364831ff3fc8f6e674d9d6ecb4873c9fc0e496068594a7fa600791216",
+      "source": "root-authored proof publication"
+    },
+    {
+      "path": "PROOF-ONLY-PLAN.json",
+      "bytes": 23718,
+      "sha256": "b31c8d2aaed44127c6454f5a8bb90899e90793dd5c7a89656166959d9dc3e943",
+      "source": "root-authored proof publication"
+    }
+  ],
+  "payloadCount": 65,
+  "payloadBytes": 3007652,
+  "priorRemoteHead": "3717cb0f5717e52983e36635a51e740339785aa1",
+  "nativeAcceptance": false
+}

@@ -138,3 +138,55 @@ test('unconnected or dead helper validation cannot qualify the Shortcuts operati
   assert.throws(() => auditExpoOperationRoutes({...input,
     shortcutSession: {...input.shortcutSession, text}}), /Shortcuts progress callback linkage changed/);
 });
+
+test('external operation audit follows the actual generation-bound load callback', async () => {
+  const input = await fixture(), actual = auditExpoOperationRoutes(input);
+  const spaced = input.externalSession.text.replace(
+    'makeLoadCallbacks(for: generation)', 'makeLoadCallbacks(for:\n                generation)');
+  assert.notEqual(spaced, input.externalSession.text);
+  assert.deepEqual(auditExpoOperationRoutes({...input,
+    externalSession: {...input.externalSession, text: spaced}}).operations, actual.operations);
+  for (const [before, after] of [
+    ['guard let generation = beginLoad() else { return }', 'let generation = UUID()'],
+    ['makeLoadCallbacks(for: generation)', 'makeLoadCallbacks(for: UUID())'],
+    ['platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = nil'],
+    ['func makeLoadCallbacks(for generation: UUID)', 'func unusedLoadCallbacks(for generation: UUID)'],
+    ['let origin: LoadOrigin = (generation, requestID)', 'let origin: LoadOrigin = (UUID(), requestID)'],
+    ['let origin: LoadOrigin = (generation, requestID)', 'let origin: LoadOrigin = (generation, UUID())'],
+    ['self.perform(operation, payload: payload, origin: origin)', 'self.perform(operation, payload: payload)'],
+    ['self.perform(operation, payload: payload, origin: origin)', 'self.perform(operation, payload: payload, origin: nil)'],
+    ['private func perform(_ operation: String, payload: String, origin: LoadOrigin?)',
+      'private func unusedPerform(_ operation: String, payload: String, origin: LoadOrigin?)'],
+    ['try requireCurrentLoad(origin)\n        guard let request',
+      'guard let request'],
+    ['private func requireCurrentLoad(_ origin: LoadOrigin?)', 'private func unusedLoadValidation(_ origin: LoadOrigin?)'],
+    ['loadGeneration == origin.generation', 'true'],
+    ['requestID == origin.requestID', 'true'],
+    ['request?.id == origin.requestID', 'true'],
+  ]) {
+    const text = input.externalSession.text.replace(before, after);
+    assert.notEqual(text, input.externalSession.text, before);
+    assert.throws(() => auditExpoOperationRoutes({...input,
+      externalSession: {...input.externalSession, text}}), /callback linkage changed/, before);
+  }
+});
+
+test('unused generation validation cannot qualify an unconnected external callback', async () => {
+  const input = await fixture();
+  for (const [before, after] of [
+    ['func load() async {', 'func unusedLoad() async {'],
+    ['platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = nil'],
+    ['try requireCurrentLoad(origin)\n        guard let request', 'guard let request'],
+    ['loadGeneration == origin.generation', 'true'],
+  ]) {
+    const text = input.externalSession.text.replace(before, after)
+      + '\nprivate func unusedCallbackValidation() {\n'
+      + '  let callbacks = makeLoadCallbacks(for: generation)\n'
+      + '  platform.externalMiniAppOperation = callbacks.operation\n'
+      + '  try requireCurrentLoad(origin)\n'
+      + '  guard loadGeneration == origin.generation else { throw CancellationError() }\n'
+      + '}\n';
+    assert.throws(() => auditExpoOperationRoutes({...input,
+      externalSession: {...input.externalSession, text}}), /callback linkage changed/, before);
+  }
+});

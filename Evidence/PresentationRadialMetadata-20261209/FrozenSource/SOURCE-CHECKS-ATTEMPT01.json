@@ -1,0 +1,34 @@
+{
+  "kind": "static-source-count-checker-correction",
+  "candidateWasAlreadyWritten": true,
+  "productEditReplayed": false,
+  "previousPattern": "^    func (\\w+)\\(",
+  "correctedPattern": "^    (?:@Test )?func (\\w+)\\(",
+  "reason": "The original file also declares test methods on @Test func lines. The failed author-side checker omitted these methods; no Swift/test execution occurred.",
+  "raw": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5413878ebeeb45f9a4263c425c9f2784/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5413878ebeeb45f9a4263c425c9f2784/script.py\\\", line 42, in <module>\\n    assert len(oldMethods)==11 and newMethods==oldMethods+[\\\"radialMetadataPreservesOriginalArraysAndLocalStateBoundaries\\\"]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\",\"duration\":1.31,\"returncode\":1,\"_notice\":\"You have 9 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.\",\"hub_request_id\":\"hreq_af08ec8333e441fa\"}"
+      }
+    ],
+    "structuredContent": {
+      "ok": false,
+      "interpreter": "python3",
+      "sudo": true,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5413878ebeeb45f9a4263c425c9f2784/script.py"
+      ],
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5413878ebeeb45f9a4263c425c9f2784/script.py\", line 42, in <module>\n    assert len(oldMethods)==11 and newMethods==oldMethods+[\"radialMetadataPreservesOriginalArraysAndLocalStateBoundaries\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "duration": 1.31,
+      "returncode": 1,
+      "_notice": "You have 9 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+      "hub_request_id": "hreq_af08ec8333e441fa"
+    },
+    "isError": false
+  }
+}

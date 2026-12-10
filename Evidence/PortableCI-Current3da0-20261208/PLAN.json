@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-ci-router-source-contracts-3be487f3",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "oneRunAuthorized": true,
+  "authorizer": "/root",
+  "authorization": "Root message approving one current broad invocation, independently labelled180s/5s/220s; no retries; no source/assertion/workflow changes",
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "historicalGCPWrapperBound": "NOT_RETAINED",
+  "historicalRecordedElapsedSeconds": 77.74510047002696,
+  "originalWorkflow": {
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "job": "validate-hanlin-platform-phase1",
+    "outerMinutes": 60,
+    "step": "Test Xcode cache input normalization",
+    "stepHasSeparateTimeout": false
+  },
+  "incrementalTemporaryOutputForecastBytes": 1073741824,
+  "forecastIsNotMeasuredPeak": true,
+  "environmentPolicy": {
+    "inherit": true,
+    "overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "PYTHONPATH": "Require unset",
+    "recordOnlySafeAllowlist": true,
+    "python": "3.12.3",
+    "node": "24.22.0"
+  },
+  "fixtureInspection": {
+    "fullSourceEntriesAtBase": 24175,
+    "baseSourceManifestSHA256": "79a4f3be03432a40f379ca134983e5f6551015b96796f3912ecafb790bb2e481",
+    "testModules": 69,
+    "expectedCurrentDefinitions": 834,
+    "sourceAuthorities": "Prior exact full checkout manifest plus clean currentGit3da0 and exact five accepted source blobs",
+    "dependencies": [
+      "Original repository source/test inventories and active package locks",
+      "Original DemoMiniApps archive/source fixtures",
+      "Original Runtime/Tests/test_python_packaging.py imported by CI compatibility entry",
+      "Original docs/chat-motion/record_ui_run.py used with fake process/timer boundaries",
+      "Current Node24.22.0 for original JavaScript test subprocess",
+      "Original Git/bash commands for local temporary fixture and source checks"
+    ],
+    "limits": "Portable Python command only; original workflow's native setup/build is not claimed. No SimulatorAcceptance93 replay."
+  },
+  "priorResultsPreserved": {
+    "broad": "815 FAILED",
+    "focused": "107 FAILED",
+    "finalFocused": "108 current unique PASS;724 priorPASS/2priorSKIP retained only historically"
+  },
+  "runner": "8108dc27464d01e5e250609e0195150bdd6fea0a8d1239b5b8cf31513ec16054",
+  "noMacOrNativeWork": true,
+  "noRootWorktreeEdits": true
+}

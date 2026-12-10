@@ -1,0 +1,165 @@
+{
+  "schema": "INDEPENDENT_MEDIA_PENDING_THREE_PATH_REVIEW_1",
+  "reviewer": {
+    "lane": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6"
+  },
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "effectiveScope": "The current three-path source cut resolves the prior producer case-vector prerequisite. The two-file lifecycle findings remain unchanged. This is source acceptance only; the original producer, native fixture and CI workflow were not executed.",
+  "baseCommit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "currentAuthorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/producer-addendum02/immutable02/MANIFEST.json",
+    "bytes": 8128,
+    "sha256": "3cbb7c0562603c84b285ffea4e87baa49e6b42074bf671e0a7352a305de323d5",
+    "payloads": 42,
+    "payloadBytes": 564660,
+    "originCopies": 39
+  },
+  "currentAuthorReadback": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/producer-addendum02/IMMUTABLE02-READBACK.json",
+    "bytes": 847,
+    "sha256": "48337168d2437e945b8148a57548fb04ffe0d0910c2f856732b7b8bc004b4e4e"
+  },
+  "fullPatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/producer-addendum02/immutable02/PRODUCT.patch",
+    "bytes": 9144,
+    "sha256": "dc411dfc70bd54cdb9b09fadc6b30277d655d29be5fa003e67796049d324f1dd"
+  },
+  "priorLifecycle": {
+    "authorManifestSHA256": "5ea8dc5df64284d8e3f2a71fbb8e44245891111a0d9aa7988ff19834b0366278",
+    "authorPayloads": 33,
+    "authorPayloadBytes": 669834,
+    "reviewPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-taskworkspace-pending-source01/REVIEW.json",
+    "reviewSHA256": "1011c5ec8a57692e34680d5797752d43e79256301f31886c09df047051c82709"
+  },
+  "priorHold": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-taskworkspace-pending-producer-addendum01/ADDENDUM.json",
+    "sha256": "ab30e042921a63b52f261955814df4d51c31337d26c593bc4cc68b00d33d3f37",
+    "status": "RESOLVED_IN_CURRENT_SOURCE_ONLY",
+    "preservation": "Prior author cohort, lifecycle receipt, hold and diagnostics stay unchanged. This receipt supersedes the integration hold for the exact three-path successor only."
+  },
+  "products": [
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 23181,
+      "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+      "changeFromPriorCut": "NONE"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 34241,
+      "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+      "changeFromPriorCut": "NONE"
+    },
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9340,
+      "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40",
+      "originalBytes": 9200,
+      "originalSHA256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "change": "One140-byte insertion of two exact method-name literals in existing WORKSPACE_CASES."
+    }
+  ],
+  "independentChecks": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-media-taskworkspace-pending-source02/CHECKS.json",
+    "bytes": 45179,
+    "sha256": "a6682a1df4188741c9f00378aee753c4455935a188ce5efa2de60b9fc25d0da7",
+    "summary": [
+      "All42 current payload bytes/modes and exact membership verified; all39 origin copies match.",
+      "All33 prior payload bytes/modes and the original manifest are unchanged.",
+      "Six whole-file literal reverse groups independently restore all three fixed-0ea originals: fourApp, oneTests, oneProducer.",
+      "The two Swift candidates are byte-identical to the accepted lifecycle cut. The original28,530 test bytes and16 method bodies remain preserved by the exact single insertion inverse.",
+      "All five original producer functions match both complete source text and AST. Restoring only WORKSPACE_CASES in the current module AST makes the entire module AST equal to the original.",
+      "All three live source bodies/modes match the current freeze; original Git/index tuples remain at0ea. The only dirty paths are the three expected unstaged product files, and cached diff is empty.",
+      "The live whole patch equals all9,144 frozen bytes. Current index/sparse/common-config identities remain stable through the review."
+    ]
+  },
+  "consumerContract": {
+    "producerPredicate": "The original plan() regex and exact ordered case-list equality plus uniqueness assertion are unchanged.",
+    "originalVector": {
+      "media": 12,
+      "workspace": 4,
+      "total": 16
+    },
+    "currentVector": {
+      "media": 12,
+      "workspace": 6,
+      "total": 18,
+      "unique": true
+    },
+    "appendedNames": [
+      "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+      "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+    ],
+    "finding": "The original12 media names and four workspace names remain in their original order. The two added literals match the two authored test declarations in their source order. The original exact-membership predicate therefore agrees with this current data vector; the predicate was neither weakened nor replaced.",
+    "unchangedFunctions": [
+      "package_inputs",
+      "plan",
+      "spec",
+      "verify_media_pins",
+      "main"
+    ],
+    "unchangedBoundaries": "Canonical package input discovery, exact package pins, fixture frame checks, project spec, macOS/new-output guard and output writes are unchanged. This establishes the narrow source correction, not successful evaluation of every runtime prerequisite.",
+    "runner": {
+      "path": "docs/a2ui/run_media_replay_ui.sh",
+      "commit": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+      "bytes": 9701,
+      "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd",
+      "readScope": "Full source read; retained physical copy independently equals fixed Git blob."
+    },
+    "runnerFinding": "The original runner reads all_cases from proof-inputs.json['cases'], selects either that list or a validated explicit subset, constructs -only-testing selectors from selected-cases.txt, and validates actual result count/names/node identifiers against the selected list. It has no separate fixed16-case list. No runner edit is needed for these two method names.",
+    "method": "AST parsing, literal-data comparison and the exact existing regex only; no import, plan() call, producer execution or runner invocation."
+  },
+  "lifecycleSummary": [
+    "Pending cancellation uses the original UUID-matched reject path and clears pending before failure resume.",
+    "Only entering Hide or Disable, and outer fixture disappearance, settle current pending fixture work. The result owner, mode, snapshot and canonical SDK/Kit remain untouched.",
+    "ACK commits and clears pending before success resume. The new helper is a no-op afterward, preserving successful acknowledged completion.",
+    "The two authored mounted methods assert cancellation without commit/return/outbound event, valid work after remount/re-enable, and preserved success after a later Hide/Disable."
+  ],
+  "sourceState": {
+    "physicalProductMode": "0664",
+    "gitMode": "100644",
+    "evidenceMetadataMode": "0644",
+    "sparseChange": "Author appended only /docs/a2ui/prepare_media_replay_ui.py and cleared skip-worktree for that indexed path. Three original index blobs/modes remain exact0ea; this permitted inclusion changes the historical two-path index hash, so it is not represented as unchanged across the author edit.",
+    "currentIndexSHA256": "e8c43237140bbb59f5e44e984363ceb6b34b4b9f90398876cd0bb91fa5c98903",
+    "currentSparseSHA256": "c2d4f0e90e8c1231b1ff2026d522e2c9a13d2054ce4f400d22c1b1de21a7b459",
+    "commonConfigSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+    "commitOrPush": "NOT_PERFORMED_BY_REVIEWER; author state observed uncommitted"
+  },
+  "diagnostics": [
+    "Author's initial threaded-lstat Git verification failure occurred after the source write. Its corrected read-only per-command preload setting did not repeat the product edit or change shared config.",
+    "Author's first freeze compared access time as part of copy stability and stopped. The incomplete first freeze and raw failure remain retained; immutable02 uses stable identity fields excluding atime.",
+    "Reviewer two connector Internal errors returned no usable remote result. The later retained runner read and fixed-Git join succeeded. These are not producer or test outcomes.",
+    "Prior reviewer metadata schema/comparison diagnostics and author setup/inbox diagnostics stay in their original frozen cohorts."
+  ],
+  "limits": [
+    "All18 native UI methods remain NOT_RUN. Original producer, compiler, CI planner/workflow and Mac operations are NOT_RUN for this review.",
+    "Outer fixture departure remains source-only; the two added methods do not separately qualify scene disposal.",
+    "No independently captured stale ACK is delivered by the tests; the ACK control reads current pending state.",
+    "Compact viewport behavior and actual mounted UI/alert timing remain unqualified.",
+    "No package resolution, full current1551-input snapshot, native readiness, memory release or broader Task cancellation guarantee is inferred.",
+    "Root owns integration and any later execution admission."
+  ],
+  "execution": {
+    "tests": 0,
+    "compiler": 0,
+    "producer": 0,
+    "runner": 0,
+    "Mac": 0
+  },
+  "mutations": {
+    "authorSource": 0,
+    "authorIndex": 0,
+    "authorConfig": 0,
+    "refs": 0,
+    "RootWorktree": 0,
+    "commit": 0,
+    "push": 0
+  },
+  "resourceBoundary": {
+    "ownEvidenceDiskBytes": 16777216,
+    "addressSpaceBytes": 134217728,
+    "largeAuthorCohortsRecopied": 0
+  },
+  "atUTC": "2026-12-09T19:03:21.174200+00:00"
+}

@@ -1,0 +1,204 @@
+test_explicit_test_target_selection_materializes_only_original_test_closure (test_install.SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure) ... FAIL
+test_test_target_selection_changes_require_reinstall (test_install.SDKInstallTests.test_test_target_selection_changes_require_reinstall) ... FAIL
+test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) ... 
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=None) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection='CanonicalTests') ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=True) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[True]) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[7]) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[[]]) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['']) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['../CanonicalTests']) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['1CanonicalTests']) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['Canonical-Tests']) ... FAIL
+  test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['CanonicalTests', 'CanonicalTests']) ... FAIL
+test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) ... 
+  test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='unsupported') ... FAIL
+  test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='omit') ... FAIL
+  test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='wrong-kind') ... FAIL
+  test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='omit-provenance') ... FAIL
+
+======================================================================
+FAIL: test_explicit_test_target_selection_materializes_only_original_test_closure (test_install.SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 440, in test_explicit_test_target_selection_materializes_only_original_test_closure
+    self.assertTrue((sdk / "Tests/CanonicalTests/Selected.swift").is_file())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_test_target_selection_changes_require_reinstall (test_install.SDKInstallTests.test_test_target_selection_changes_require_reinstall)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 484, in test_test_target_selection_changes_require_reinstall
+    with self.assertRaisesRegex(ValueError, "does not match the host lock"):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=None)
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection='CanonicalTests')
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=True)
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[True])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[7])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[[]])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=[''])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['../CanonicalTests'])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['1CanonicalTests'])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['Canonical-Tests'])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_invalid_test_target_lock_values_reject_before_checkout (test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout) (selection=['CanonicalTests', 'CanonicalTests'])
+----------------------------------------------------------------------
+ValueError: not enough values to unpack (expected 2, got 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 510, in test_invalid_test_target_lock_values_reject_before_checkout
+    with self.assertRaisesRegex(ValueError, "SDK test target"):
+AssertionError: "SDK test target" does not match "not enough values to unpack (expected 2, got 0)"
+
+======================================================================
+FAIL: test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='unsupported')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 534, in test_pinned_generator_cannot_silently_omit_requested_tests
+    with self.assertRaisesRegex(error, message):
+AssertionError: RuntimeError not raised
+
+======================================================================
+FAIL: test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='omit')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 534, in test_pinned_generator_cannot_silently_omit_requested_tests
+    with self.assertRaisesRegex(error, message):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='wrong-kind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 534, in test_pinned_generator_cannot_silently_omit_requested_tests
+    with self.assertRaisesRegex(error, message):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_pinned_generator_cannot_silently_omit_requested_tests (test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests) (behavior='omit-provenance')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source/Scripts/SDK/tests/test_install.py", line 534, in test_pinned_generator_cannot_silently_omit_requested_tests
+    with self.assertRaisesRegex(error, message):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 5.443s
+
+FAILED (failures=17)

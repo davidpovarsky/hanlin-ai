@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "changedFiles": [
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "source": {
+    "oldBytes": 4771,
+    "newBytes": 4893,
+    "oldSHA256": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+    "newSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
+  },
+  "privateLocalCaptureOnly": true,
+  "exportedAPIAndTypesByteExact": true,
+  "snapshotJSONValueByteExact": true,
+  "handlerObjectNotFrozenOrRewritten": true,
+  "nativeBoundariesUnchanged": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6",
+      "contract": "exact UUID and per-delivery token, pending ownership, cancellation ACK, legacy unknown rejection, at most one runtime slot"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "contract": "UUID parsing, malformed token rejection, exact channel ACK and legacy throwing complete"
+    }
+  ],
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "productDiffcheckExit": 0,
+  "nativeBudgetOrToolchainChange": false
+}

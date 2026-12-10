@@ -1,0 +1,20 @@
+{
+  "status": "SOURCE_SELECTION_BOUNDARIES_INDEPENDENTLY_RECONCILED",
+  "authorSelection": {
+    "bytes": 1324,
+    "sha256": "bc17fae6d063bcb7e73ab4ae5aa03a9d7c96399fc35591f5a5d692cd14f62315",
+    "start": "        guard let command = try store.command(for: id) else {",
+    "stopExclusive": "private enum HanlinInvocationResultError: LocalizedError {"
+  },
+  "reviewerSelection": {
+    "bytes": 1314,
+    "sha256": "e672ef328c19fd1f5b0a5f0504f488483f9bd2e06f85156ecb364c60ff4fd6bb"
+  },
+  "difference": {
+    "bytes": 10,
+    "text": "\n    }\n}\n\n"
+  },
+  "wholeBytesEqual": true,
+  "productChanges": 0,
+  "testExecutions": 0
+}

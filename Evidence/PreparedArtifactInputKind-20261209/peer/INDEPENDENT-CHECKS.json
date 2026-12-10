@@ -1,0 +1,87 @@
+{
+  "manifestRows": [
+    {
+      "path": "ADDED-TESTS.swift",
+      "bytes": 3222,
+      "sha256": "859533a521ec660fb3c029cbe7e80c59df800a88beaa890c96bb48e801c5a5df",
+      "mode": "0644"
+    },
+    {
+      "path": "CURRENT-READSET.json",
+      "bytes": 3115,
+      "sha256": "bf471f4ee5bdac738d8e66e99d5153ed58ef943aa30a0ec37f2ca5f1665e24e2",
+      "mode": "0644"
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "bytes": 1238,
+      "sha256": "2d7b984615bf233b19c31059acc68789083e58b66782132cec4c9058f77427ff",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 5195,
+      "sha256": "8ce835b23f093065a4c1724de1bb2aeccd28aad9147ecd7c3b1fbebaa559dd7a",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4149,
+      "sha256": "faa14967291ac4d6e1025371661e08d6160fbb4b62a19cea984cddcbf6f3290d",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 893,
+      "sha256": "54ef198e5b07478fd8f5af59b92b30c5d85581b54895822f478e02cbd48e0fdb",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1218,
+      "sha256": "009d93f7a4b62c5d222bc5842ccecc90696843463ed90c18d39a053ea372a529",
+      "mode": "0644"
+    },
+    {
+      "path": "TEST-STATUS.json",
+      "bytes": 5356,
+      "sha256": "eea2f83678c681906e659e34325e90f291e1fd46f3147289a9b040ac37e767ad",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 2732,
+      "sha256": "e9b97d2386acb8af4e3f074042770548e6681ee1ad20a019a8348bc3ea7d706e",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71525,
+      "sha256": "3022664559ba7ac7bc8309117d634121619ff0fb7376cdc86e00244409dc7b31",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 25095,
+      "sha256": "a9def36726e9033db03c3b12d8f072d8461ddd300902882fb6a07f40d2fc94f8",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinPreparedRequestStorageBudgetTests.swift",
+      "bytes": 28317,
+      "sha256": "2aed590d62aec586c88f8e5e26f0b014c5d6369a183b9d1d2ea35b466fb08297",
+      "mode": "0644"
+    }
+  ],
+  "productionReverseExact": true,
+  "oldTestsExact": true,
+  "originalTestBytes": 25095,
+  "addedTestBytes": 3222,
+  "originalProductionBytes": 71525
+}

@@ -1,0 +1,50 @@
+{
+  "phase": "candidate",
+  "atUTC": "2026-12-10T13:10:19.815460+00:00",
+  "providerJob": "job_e4279459dedd",
+  "providerSHA256": "56ce5bd0ca20920ab8cc22dffc2955fe2a4d85b9af80727097f7b9f78244b595",
+  "resultSHA256": "e8b9f3dfe261a8599997b2cfbfb7cfd6fb53cb8a5ca66aa6c32d17802a6e4bf8",
+  "commandExit": 0,
+  "timedOut": false,
+  "signals": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T13:10:18.955022+00:00",
+      "pid": 250179,
+      "pgid": 250179,
+      "controllerPID": 250173,
+      "controllerPGID": 250172,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH",
+        "controllerPID": "ESRCH",
+        "controllerPGID": "ESRCH"
+      },
+      "allIdentitiesExact": true,
+      "identityCount": 171,
+      "identitiesSHA256": "d1049555847d93a9e143dcf18f8dae9e4818fb30bac2c24696c9471422f975b2"
+    },
+    {
+      "atUTC": "2026-12-10T13:10:19.809101+00:00",
+      "pid": 250179,
+      "pgid": 250179,
+      "controllerPID": 250173,
+      "controllerPGID": 250172,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH",
+        "controllerPID": "ESRCH",
+        "controllerPGID": "ESRCH"
+      },
+      "allIdentitiesExact": true,
+      "identityCount": 171,
+      "identitiesSHA256": "d1049555847d93a9e143dcf18f8dae9e4818fb30bac2c24696c9471422f975b2"
+    }
+  ],
+  "sourceRows": 59,
+  "dependencyRows": 112,
+  "knownProcessClosureOnly": true,
+  "ownedTemporaryRows": [],
+  "allocatedBytes": 2805760,
+  "native": "NOT_RUN"
+}

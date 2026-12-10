@@ -1,0 +1,20 @@
+{
+  "kind": "Reviewer formatting assertion; no test replay",
+  "providerResult": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4c7150f2742145188599aab7329f5372/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4c7150f2742145188599aab7329f5372/script.py\", line 11, in <module>\n    expected=command['argv'][-1];method=expected.rsplit('.',1)[1];assert method+' (' in text and ') ... ok' in text\n                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.23,
+    "returncode": 1,
+    "hub_request_id": "hreq_d6a91a6b0c3448b2"
+  },
+  "candidateUnchanged": true
+}

@@ -1,0 +1,110 @@
+{
+  "utc": "2026-12-08T07:05:32.428401+00:00",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "status": "PACKAGING_FAILED_RESOURCE_DESTINATION_ASSERTION",
+  "resultSHA256": "ca16729bd4a737c21ed9e03f0c305245e1acff0ad78e7e4306fb14dadba9b5e6",
+  "postflightSHA256": "4dd1ec31ecf8bb745937fbb302668a11bd18e7e0241d635777a567a8376d9563",
+  "nativeLogSHA256": "121923af2ebc74c68ebf946d72043614311605f61d62197563b0bbe939a50b0f",
+  "originalHelperSHA256": "3b1d0242299f068e5b3f5eceadce8cab0734c093c5054294154cc0de22fa55a5",
+  "traceback": [
+    {
+      "line": 1213,
+      "text": "Traceback (most recent call last):"
+    },
+    {
+      "line": 1214,
+      "text": "  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/fixture-lookup02/host/copy_original_resources.py\", line 5, in <module>"
+    },
+    {
+      "line": 1215,
+      "text": "    assert allowed in target.parents"
+    },
+    {
+      "line": 1216,
+      "text": "AssertionError"
+    },
+    {
+      "line": 1217,
+      "text": "Command PhaseScriptExecution failed with a nonzero exit code"
+    }
+  ],
+  "productRoot": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging01/Build/Products",
+  "productFiles": [
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392,
+      "sha256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+      "mode": 493
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "bytes": 782,
+      "sha256": "caab22aa170dd3d418baf7296308718f1a0cc3e10802289efbbc21c57f8de919",
+      "mode": 420
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost",
+      "bytes": 39688,
+      "sha256": "06471107e16795e514f702cc6195272a6306ef6b54013623b2f71b49d30c2dbb",
+      "mode": 493
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib",
+      "bytes": 134200,
+      "sha256": "5ee50791fb3c7d82bb87e2dd735ce02a4ed8378c5e6de68d0b175b4ba3d6d8ce",
+      "mode": 493
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/Info.plist",
+      "bytes": 863,
+      "sha256": "b381f191fe09825946f86a5bd5022e4f52f0934ee40967d0dba4fe46b1d3a4d8",
+      "mode": 420
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/PkgInfo",
+      "bytes": 8,
+      "sha256": "82502191c9484b04d685374f9879a0066069c49b8acae7a04b01d38d07e8eca0",
+      "mode": 420
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.app/__preview.dylib",
+      "bytes": 16456,
+      "sha256": "b9a3b0284bcabbe85290221758b330b8176a7711e2d3eee80ccbb226f87792ef",
+      "mode": 493
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 1736,
+      "sha256": "c201c689ec90f642bd4e6c0c76ee249c8809ae7c1ca092f3d459ec270821d4af",
+      "mode": 420
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "mode": 420
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 692,
+      "sha256": "0b3ea85560822c05c08088ad595e12bee2f2ecf0c9a3545cdb09fb1b83899dc3",
+      "mode": 420
+    },
+    {
+      "path": "Debug-iphonesimulator/HanlinRichStateHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 120996,
+      "sha256": "cf601639221b30f7f957c38cf9b83c3e5d23d811be9a1b80a2d0f3725535bb94",
+      "mode": 420
+    }
+  ],
+  "productFilesCount": 11,
+  "codesignCommandLines": [],
+  "codeSignTaskLines": [],
+  "newXCTestRunPaths": [],
+  "libXCTestBundleInjectPaths": [],
+  "signaturesVerified": false,
+  "testSupportClosureVerified": false,
+  "runtimeCasesExecuted": 0,
+  "nativeLibraryCopiesByAgent": 0,
+  "noRetry": true
+}

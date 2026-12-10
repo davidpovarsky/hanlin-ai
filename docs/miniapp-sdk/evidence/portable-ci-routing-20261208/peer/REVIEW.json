@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "reviewer": "/root/presentation_sdk",
+  "reviewedAtUTC": "2026-12-08T20:44:07.753148+00:00",
+  "status": "SINGLE_MAP_SOURCE_ACCEPTABLE_FOCUSED01_FAILURE_PRESERVED",
+  "sourceScope": "Only17 literal no-impact entries added to Scripts/CI/affected-validation-map.json; no W edit, test replay, commit or Mac action by this peer.",
+  "workspace": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "baseSHA": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+  "headSHA": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "mapBeforeSHA256": "ab4ab60a21475f7401a39122781ccdb54bdf94b72d840d7c49a0f9e02499140f",
+  "mapAfterSHA256": "e54d6b0c6f53474354ec663cbbcd1da0ac59cc3ac878a7445a1bbe82d86b9150",
+  "plannerSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+  "patchSHA256": "be288361e79b81df23e4558dd9d44e4a74771207625ec69525a613e6e4d7fe24",
+  "sourceEvidenceDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-evidence-routing01",
+  "focusedEvidenceDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-evidence-routing-focused01",
+  "findings": [
+    {
+      "id": "MAP-DELTA",
+      "classification": "NO_BLOCKING_SOURCE_FINDING",
+      "detail": "The17 added strings equal the complete actual BEFORE unmapped list. No wildcard was added. Removing exactly those17 lines restores ab4 byte-for-byte. All640 prior patterns, their order and all other mapping values remain unchanged;657 resulting patterns. Current W read equals e54d."
+    },
+    {
+      "id": "ACTUAL-PLANNER",
+      "classification": "OBSERVED_CORRECTION",
+      "detail": "Original before run exited1 with17 unmapped paths. Same3da-to289b/event/planner comparison after the map change exited0; all19 evidence changes were no-impact,0 affected components/groups, no simulator/device/IPA/full-validation fallback. The two Markdown files were already routed by prior rules."
+    },
+    {
+      "id": "UNKNOWN-SIBLING",
+      "classification": "ORIGINAL_PURE_PLANNER_BOUNDARY_CONFIRMED",
+      "detail": "One new pure original planner call with known RESULT.json plus UNREVIEWED-SIBLING.json raised UnmappedPathsError containing only the unknown sibling. No plan or full fallback was produced. This was not a unit-test suite replay or native call."
+    },
+    {
+      "id": "MAP-SELF-ROUTE",
+      "classification": "BOUNDARY_PRESERVED",
+      "detail": "The map file itself still matches ci_router and is not no-impact. The19-file/0-group result applies to the fixed evidence-only3da-to289b comparison; it must not be represented as the validation route of a later commit that also changes the map."
+    },
+    {
+      "id": "FOCUSED01",
+      "classification": "ACTUAL_VALIDATION_FAILURE_RETAINED",
+      "detail": "Actual RESULT7bdc and raw261b contain115 unique cases:113 ok,2 errors, return1, no timeout/signals and reported final group ABSENT_ESRCH. Both errors are FileNotFoundError reading the same original workflow path, not failing map assertions. The focused gate is not labeled PASS by this receipt."
+    },
+    {
+      "id": "MISSING-DEPENDENCY",
+      "classification": "CONCRETE_SOURCE_MATERIALIZATION_GAP",
+      "detail": "Independent20:38:56 read found workflow absent with Git S flag/core.sparseCheckout true. HEAD289b and base3da both contain mode100644 blob453e4c5fd3e18342ec1f1061c4f6244111fe2038,228084 B/SHA765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56. This explains the exact missing read path without changing assertions."
+    },
+    {
+      "id": "RESTORED-INPUT",
+      "classification": "READ_ONLY_DEPENDENCY_READINESS",
+      "detail": "After root materialization, independent20:41:58 read found exact original bytes, regular/non-symlink0644, Git H. Both complete failed methods read only this workflow and all five original literal assertions are present. Their setUpClass reads existing e54d map; TestDependencyLedger.__init__ performs no additional file read. This establishes input readiness for a separate two-case rerun, not its result."
+    },
+    {
+      "id": "RUNNER",
+      "classification": "ORIGINAL_BOUNDARY_RETAINED",
+      "detail": "Independent nine-group reversal of f7f819 restores original8108 byte-exact. Only W/evidence namespace/head, existing dirty-status expectation, single test-file selector, proof locator and scope text differ. Original resource helpers/cleanup and180 operational/5 cleanup/220 requested outer limits remain. Historical unrecorded bounds are not replaced by this operational limit."
+    },
+    {
+      "id": "FOREIGN-DELETIONS",
+      "classification": "PRESERVED",
+      "detail": "The original and post-run status retain the same four unrelated deleted evidence files plus the one map modification. No deletion was repaired, staged or changed by this peer; the original workflow blob is independently classified rather than folded into those four paths."
+    }
+  ],
+  "caseEvidence": {
+    "resultSHA256": "7bdc2d841ad8faa53fb982613b5362514b5a10846dd8340fe6a8ec67ab9dfde4",
+    "rawSHA256": "261baefa811445ac174e88d68a45dbcb9aaad1bf026fae2702836454be044376",
+    "parsedLedgerSHA256": "897b76a22db6cce71d4621231c8189d49fa6fc6e39ebc44d5364226d4510492e",
+    "unique": 115,
+    "passed": 113,
+    "errors": 2,
+    "rerunAfterRootMaterialization": "NOT_ASSESSED_IN_THIS_RECEIPT"
+  },
+  "workflowOriginalIdentity": {
+    "returncode": 0,
+    "bytes": 228084,
+    "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+    "gitBlobSHA1": "453e4c5fd3e18342ec1f1061c4f6244111fe2038"
+  },
+  "independentSourceAndBoundaryEvidence": {
+    "INDEPENDENT-MAP-AND-WORKFLOW-READ.json": "de18368bad1bff4a796d4541d41ebf77fd6dd0fb2d11a105334443159df2ba35",
+    "ORIGINAL-PLANNER-BOUNDARY.json": "d179e7c60b26d0a492d3dc5cd86c6f196562d51d8ea982cd44571d44a803237a",
+    "TWO-TEST-DEPENDENCIES.json": "a819cb4d9584b26de58ad1ad16241acdc81b234224425a0debac85c23909b89e",
+    "READ-TRANSPORT-LIMITS.json": "bbde39dddf953b38ebbe25b2fd07502b43fdbabddef7278b7bd56689060f453e"
+  },
+  "integrationReadiness": {
+    "singleMapSource": "ACCEPTABLE_WITH_NO_BLOCKING_SOURCE_FINDING",
+    "focused01": "FAILED_PRESERVED",
+    "remainingAcceptance": "Root must assess the separately authorized two original cases on the exact restored workflow and preserve their actual result; no implicit rerun or inherited PASS. This receipt is not a Git commit authorization.",
+    "assertionEditsRequired": false,
+    "fullValidationFallbackRequired": false
+  },
+  "limits": [
+    "Original matcher semantics remain unchanged; this review proves the specific unknown-sibling boundary, not a redesign of all inherited glob matching.",
+    "The raw115-case failure is retained even if a later targeted rerun succeeds. No new broad834-case run occurred.",
+    "Current original workflow H flag is an observed metadata transition; no assertion is made that sparse/index state remained S. No manual flag edit occurred in this peer.",
+    "No current native/runtime/product acceptance follows from a CI route or text-read dependency check."
+  ],
+  "unitTestsReplayed": 0,
+  "purePlannerCalls": 1,
+  "nativeCalls": 0,
+  "WEdits": 0,
+  "commits": 0
+}

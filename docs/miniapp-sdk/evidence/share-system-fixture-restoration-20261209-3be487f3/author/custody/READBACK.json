@@ -1,0 +1,761 @@
+{
+  "atUTC": "2026-12-09T18:36:20.721936+00:00",
+  "directory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01",
+  "exactNames": true,
+  "files": [
+    {
+      "bytes": 195,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/DIRECT-PEER-OWNERSHIP.json",
+      "sha256": "a6bf82bd148cf53696d9dbb1ce6e98f957b7ee9880b059fd8737f5d31600e8b9",
+      "verified": true
+    },
+    {
+      "bytes": 1376,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/FAILED-OPERATION-TERMINAL.json",
+      "sha256": "5061ae3fb85d3511493ca7382bed98eb94d81274f650c51b6180906543920271",
+      "verified": true
+    },
+    {
+      "bytes": 4317,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/SOURCE-OPERATION-TERMINAL.json",
+      "sha256": "dc665359844f27b9ec6f973a5616948d86e9979ec2d7e23fdff470147d1ff1ec",
+      "verified": true
+    },
+    {
+      "bytes": 2892,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/SPARSE-QUALIFICATION.json",
+      "sha256": "ea49bab6ab1f2b69a6a81dbf98134959552b1fb06033e5ac645ec38df7ff9a57",
+      "verified": true
+    },
+    {
+      "bytes": 1615,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/preparation01/OWNERSHIP-CLAIM.json",
+      "sha256": "064634ee60421e533f89de7ccc8bc97e2ecb9575f60fa67dca7142cda13206cd",
+      "verified": true
+    },
+    {
+      "bytes": 1016,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/preparation01/OWNERSHIP.json",
+      "sha256": "f5cfa51755685cc57862e4db11c069b0d1872c283bb02fd5ada7cb53de6a7049",
+      "verified": true
+    },
+    {
+      "bytes": 1566,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/preparation01/PLAN.json",
+      "sha256": "f33a3400ff7be15d690c9c4a656f46e53c4c5dc15fe9faa8f4139bda1f45e287",
+      "verified": true
+    },
+    {
+      "bytes": 7024,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/preparation01/PREFLIGHT.json",
+      "sha256": "b6e61fd754862fb1003c3c5266223747cf14193015ec189b3088fa0447f046a1",
+      "verified": true
+    },
+    {
+      "bytes": 10684,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/source-operation01/RESULT.json",
+      "sha256": "cbe4b8e8a3aa2bfabb41b95eaafc0ec9338123cad25c09750f2f34895571ba5f",
+      "verified": true
+    },
+    {
+      "bytes": 41947,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/source-operation02/GIT-CALLS.json",
+      "sha256": "8dae37f0ebc886f11d1b96d231045d2cca1cd23ad1544e2fa347fba22adcfe6a",
+      "verified": true
+    },
+    {
+      "bytes": 182,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/source-operation02/INHERITED-SPARSE-CHECKOUT.txt",
+      "sha256": "0b1e8ed9b915079c62ccd7fca7eea262ee72417f472750c8e186b41860329622",
+      "verified": true
+    },
+    {
+      "bytes": 4961,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/source-operation02/PACKAGE-BEFORE.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "verified": true
+    },
+    {
+      "bytes": 26247,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/source-operation02/PRODUCT.patch",
+      "sha256": "01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3",
+      "verified": true
+    },
+    {
+      "bytes": 3733,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Actual/source-operation02/RESULT.json",
+      "sha256": "be85dd03f6924c4221a3d5d48a6e64fbb7083c5984599e7ca7966139ef4bc560",
+      "verified": true
+    },
+    {
+      "bytes": 361,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "BOUNDED-FREEZE.json",
+      "sha256": "10ceac9428e2fdd63355d5f4088ae96bd7ee249e07e278657a0bc0efed29856a",
+      "verified": true
+    },
+    {
+      "bytes": 4312,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "CURRENT-BASE-AND-TEST-TARGET.json",
+      "sha256": "b7a33d9784122d7a1125f81948c066f96b4cba6991b57b0880186c7f95973190",
+      "verified": true
+    },
+    {
+      "bytes": 15445,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "LIVE-GIT-STATE.json",
+      "sha256": "c47587c056223692600687fa7f61662463e33dc996862db563f259c42bed1d7b",
+      "verified": true
+    },
+    {
+      "bytes": 30279,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "ORIGIN-COPIES.json",
+      "sha256": "c092c62abb80ec6aff09212b820e430fa6848d4b41d8cdf37724594623434bb8",
+      "verified": true
+    },
+    {
+      "bytes": 4961,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Original/Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "verified": true
+    },
+    {
+      "bytes": 26247,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "PRODUCT.patch",
+      "sha256": "01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3",
+      "verified": true
+    },
+    {
+      "bytes": 1248,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/APP-AUGMENTATION-REVERSAL.json",
+      "sha256": "cb2c7b8277854b6dafa103b5da7db9425cc73bbfffe94b663b7e6142c82744cb",
+      "verified": true
+    },
+    {
+      "bytes": 8771,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/ARCHIVE-LINEAGE.json",
+      "sha256": "f6e247a52401c64eff67c87a419d3d9ac72bcabf0009dc406bf475bdaece5044",
+      "verified": true
+    },
+    {
+      "bytes": 2680,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/ASSERTION-LEDGER.json",
+      "sha256": "e289dfefa12bc7d82cd06396b9a6fe22b45f381aaf4ef174613b3fd266b43c1a",
+      "verified": true
+    },
+    {
+      "bytes": 430,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/BOUNDED-ASSEMBLY.json",
+      "sha256": "00335e000814681d27606a6189a3778728cf55921ac7c488262b9ed30135a250",
+      "verified": true
+    },
+    {
+      "bytes": 694,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/COORDINATION.json",
+      "sha256": "96e1869e12211af49263dcaf028a405ace2b134404c791891a5b5e6ab4cf5835",
+      "verified": true
+    },
+    {
+      "bytes": 7353,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/CURRENT-GIT-READS.json",
+      "sha256": "8263252b70f40207d436bc245529ff47537504efeab3e973b8ca8a89e08c293b",
+      "verified": true
+    },
+    {
+      "bytes": 412,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/BOUNDED-GIT-READ-CORRECTION.json",
+      "sha256": "e08c3a83ef3cd3b0e5aab2e0094a1455865f35b9849fc0e9ae5a486e5ada165a",
+      "verified": true
+    },
+    {
+      "bytes": 361,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/DISPLAY-PROJECTION-ERROR.json",
+      "sha256": "3c6436dadeb6329e3bac6585b28e17e7d53f27d6a6742bbd8b208529e1c58dab",
+      "verified": true
+    },
+    {
+      "bytes": 1302,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/INITIAL-GIT-MMAP-READ.json",
+      "sha256": "2cc933d23ead08e07d52684e41fc0055656ba6cfefd5d58201aa725f0fdb3cc6",
+      "verified": true
+    },
+    {
+      "bytes": 595,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/PROPOSAL-JSON-BINDING-CORRECTION.json",
+      "sha256": "e843769b058c19724b62501951fbaf5407af6e73f213a31b83b6f0f7107a1789",
+      "verified": true
+    },
+    {
+      "bytes": 89452,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/PROPOSAL-JSON-BINDING-REFUSAL.json",
+      "sha256": "eb8bdaadfe008dbf8a3cc9aa0635117e09007176edecdcfd6e0d05647afa2985",
+      "verified": true
+    },
+    {
+      "bytes": 2349,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/SINGLE-THREAD-SYMBOL-READ.json",
+      "sha256": "d77b03b3745483323b059ef60467ff0df515713faad1723123ac7023d25fcebb",
+      "verified": true
+    },
+    {
+      "bytes": 1212,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Diagnostics/SYMBOL-SEARCH-MMAP-REFUSAL.json",
+      "sha256": "6bc8cc18a6daf5dc33fb676359cbac283d2cf889375ef552e88862ac5ce7799f",
+      "verified": true
+    },
+    {
+      "bytes": 8399,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/hanlin/Examples/HanlinLauncherLab/README.md",
+      "sha256": "91cc6ed175514ac11736613620b3c3cc1dd4f77bdccd262ca4c6d6d23c04c8cf",
+      "verified": true
+    },
+    {
+      "bytes": 2254,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/hanlin/Examples/HanlinLauncherLab/project.yml",
+      "sha256": "de816577e33c20d0ae8f2b3b64a0276b32859a1ba9b75f7c0808d5ba9d3c8cbf",
+      "verified": true
+    },
+    {
+      "bytes": 9850,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/hanlin/Fixtures/HostActionSurfaces/README.md",
+      "sha256": "32a0dbb938e3bb8ea40b18f791c3536640c3d7b8d4e34510e916241165eacb23",
+      "verified": true
+    },
+    {
+      "bytes": 4961,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/hanlin/Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "verified": true
+    },
+    {
+      "bytes": 11187,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/hanlin/Packages/HanlinPlatform/Package.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "verified": true
+    },
+    {
+      "bytes": 2051,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/sdk/Examples/ActionsLab/Sources/ActionsLabApp.swift",
+      "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+      "verified": true
+    },
+    {
+      "bytes": 2381,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/sdk/Examples/ActionsLab/generate.py",
+      "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704",
+      "verified": true
+    },
+    {
+      "bytes": 3646,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/sdk/Examples/ActionsLab/project.yml",
+      "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+      "verified": true
+    },
+    {
+      "bytes": 539,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/FixedGit/sdk/Package.swift",
+      "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e",
+      "verified": true
+    },
+    {
+      "bytes": 1704,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/GUIDANCE-READSET.json",
+      "sha256": "b684d65588dc4bd3ea413ebd22a563561c1473e53c82212a67f9d9ef5b29cd77",
+      "verified": true
+    },
+    {
+      "bytes": 2384,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/HistoricalAugmentation/ActionsLabApp.swift",
+      "sha256": "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557",
+      "verified": true
+    },
+    {
+      "bytes": 13574,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/HistoricalAugmentation/HanlinNativeShareValidation-Package.swift",
+      "sha256": "3b0344df4d47c5af89a2d14dda5850f116162066111ee4ceb5b07835c44e3aec",
+      "verified": true
+    },
+    {
+      "bytes": 7403,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/HistoricalAugmentation/HanlinSystemShareViewController.swift",
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b",
+      "verified": true
+    },
+    {
+      "bytes": 4654,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/IMPORTS-AND-CONSUMER.json",
+      "sha256": "6408e1f5994c7df444b265d9c11a425c98ecbca28e8c9eb53cf51a84d4b49d97",
+      "verified": true
+    },
+    {
+      "bytes": 2260,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/INPUT-VECTOR-IMPACT.json",
+      "sha256": "e3acbd40824c629c68bd2b460699bd049ad292b725affb3ab4f6ec14f75fe3fc",
+      "verified": true
+    },
+    {
+      "bytes": 11210,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/MANIFEST.json",
+      "sha256": "a6ac0a4140ba48940b9a109f7e19b86fb8d6b635fd62c98a04556b344543c8ea",
+      "verified": true
+    },
+    {
+      "bytes": 629,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/MILESTONE-INBOX.json",
+      "sha256": "7ff48b5d4a145d05a6b7b15360ae189e8d4d8fd4721fa0977a262a53eff3af52",
+      "verified": true
+    },
+    {
+      "bytes": 538,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/ORACLE-ONLY.patch",
+      "sha256": "fe9f3a7986b4d4ddd8d5711c9eba91cbbc7fb931608c6ae393f7f475069c6e37",
+      "verified": true
+    },
+    {
+      "bytes": 14221,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/ORIGIN-COPIES.json",
+      "sha256": "782e739e8c6708a8758a45097826f9a3f6621396264ca6c038a30148d9cb517c",
+      "verified": true
+    },
+    {
+      "bytes": 3460,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/HistoricalActual/HOST-COMPLETIONS.json",
+      "sha256": "deb11ffecc9dc1c58fdc38def70fb46963789571ab5626cce63b3bb4756a48d5",
+      "verified": true
+    },
+    {
+      "bytes": 6330,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/MANIFEST.json",
+      "sha256": "a067a7cb0ee3188d100ce4521172e6fc28a337194f4edb3abd36c1ac229c6d60",
+      "verified": true
+    },
+    {
+      "bytes": 7641,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/ORIGINAL-PRODUCER-BOUNDARY.json",
+      "sha256": "c361be8b042240ee439eacf704315695751ac3652f6e7ac4e2b56b97cb03cc92",
+      "verified": true
+    },
+    {
+      "bytes": 20538,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/OriginalFixture/HanlinSystemShareLab.swift",
+      "sha256": "8768ff469b0652ebe7ae416e45e026647d74eec1330e76aad3ec59d4682855ed",
+      "verified": true
+    },
+    {
+      "bytes": 2048,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/OriginalFixture/build-runner.py",
+      "sha256": "1ee60b6ed6c510d01f635c6f3dcdcc8d0f859018744f7af6a13488db6868147b",
+      "verified": true
+    },
+    {
+      "bytes": 23927,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/OriginalFixture/project.yml",
+      "sha256": "c6b6c47d2624bfc53de83719f59a277b75abbafb868b5fbcda872a9716bb4fb5",
+      "verified": true
+    },
+    {
+      "bytes": 1035,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/OriginalSDK/Examples/ActionsLab/generate.py",
+      "sha256": "e23abaa0c72e7ef0457e84d2cec53ec22c63af35361fff9f156839453928e1f6",
+      "verified": true
+    },
+    {
+      "bytes": 3646,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/OriginalSDK/Examples/ActionsLab/project.yml",
+      "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe",
+      "verified": true
+    },
+    {
+      "bytes": 538,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/PROPOSED.patch",
+      "sha256": "fe9f3a7986b4d4ddd8d5711c9eba91cbbc7fb931608c6ae393f7f475069c6e37",
+      "verified": true
+    },
+    {
+      "bytes": 5536,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/REPORT.json",
+      "sha256": "e754b3cb18f6066c39ab4bb36002cc55e0c6654f34dfe0124af335180e413960",
+      "verified": true
+    },
+    {
+      "bytes": 20009,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/Readset/Evidence/ShortcutsExecutionTargets-20261207/cold-window01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633",
+      "verified": true
+    },
+    {
+      "bytes": 10334,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/Readset/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+      "verified": true
+    },
+    {
+      "bytes": 1461,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "verified": true
+    },
+    {
+      "bytes": 3619,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "verified": true
+    },
+    {
+      "bytes": 10342,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/OriginalAudit/SOURCE-READSET.json",
+      "sha256": "3689784e3f87e34bf01eee6d8d5cccc57e6b1c3b0c8748190ad7402a98c87534",
+      "verified": true
+    },
+    {
+      "bytes": 25950,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/PROPOSED.patch",
+      "sha256": "fa1cafa3a3a4cb26f0a66fd2bd130e647e7cdec3fba2ca76c06e586cd0f69069",
+      "verified": true
+    },
+    {
+      "bytes": 4990,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Proposed/Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "verified": true
+    },
+    {
+      "bytes": 20612,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Proposed/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "verified": true
+    },
+    {
+      "bytes": 3474,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/Proposed/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f",
+      "verified": true
+    },
+    {
+      "bytes": 954,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/README.md",
+      "sha256": "5d704027b82c9dc1488ad07367085dae8239983184f5505bea3983d8eba1dcd7",
+      "verified": true
+    },
+    {
+      "bytes": 5230,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/REPORT.json",
+      "sha256": "dc66fe0813855f82e1a0fa439166f61f9590fab686dcb7e8e8e6abab8114b73c",
+      "verified": true
+    },
+    {
+      "bytes": 2056,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/REVERSE-OPERATIONS.json",
+      "sha256": "3c5b31f5c0c7fee2619657d1abf815f66ab02bfa3914e61ed88b6aa5c84c06f0",
+      "verified": true
+    },
+    {
+      "bytes": 107406,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Proposal/TASK-AUTHORITY.json",
+      "sha256": "ae280461ab485a19bdc0dbb58b3e4589d3ba20a827897f73122ffda3c3fc269e",
+      "verified": true
+    },
+    {
+      "bytes": 1154,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "README.md",
+      "sha256": "0b93563631697c2fd6c2a8b0012649de2930480fb95a1eb478663a9cb4ef3e64",
+      "verified": true
+    },
+    {
+      "bytes": 4498,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "REPORT.json",
+      "sha256": "cdf6d446e7023065d9da716689d2a3952f017ba3b35d940866fe51e482254445",
+      "verified": true
+    },
+    {
+      "bytes": 2658,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "SOURCE-VECTOR-IMPACT.json",
+      "sha256": "b746dc57afb8248fa1350e710e7755fbe3a3e9918737938b734e0e85cc857da9",
+      "verified": true
+    },
+    {
+      "bytes": 4990,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Source/Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "verified": true
+    },
+    {
+      "bytes": 20612,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "verified": true
+    },
+    {
+      "bytes": 3474,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "Source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f",
+      "verified": true
+    },
+    {
+      "bytes": 1234,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "WHITESPACE-AND-MODE-NOTE.json",
+      "sha256": "651ae6648b2321b44c43484355c6c4d13929b51517c890158bcf34b137d6d118",
+      "verified": true
+    },
+    {
+      "bytes": 686,
+      "mode": "0644",
+      "observedNlink": 1,
+      "path": "WHOLE-REVERSALS.json",
+      "sha256": "0fb9ac62a7ae7cbb84c7d383d32c3c11ab07932458d936fd62f1bdf32a94bca3",
+      "verified": true
+    }
+  ],
+  "gitCalls": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "M  Packages/HanlinAppExtensionsSDK/Package.swift\u0000A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\u0000A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\u0000"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "diff",
+        "--cached",
+        "--no-ext-diff",
+        "--binary",
+        "--full-index",
+        "--",
+        "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "diff --git a/Packages/HanlinAppExtensionsSDK/Package.swift b/Packages/HanlinAppExtensionsSDK/Package.swift\nindex 03e529d957542fc2952e69765d73a092a43a52dc..5d6981e20ffb710ef2610d767dc599dd75552a07 100644\n--- a/Packages/HanlinAppExtensionsSDK/Package.swift\n+++ b/Packages/HanlinAppExtensionsSDK/Package.swift\n@@ -30,7 +30,7 @@ let package = Package(\n             .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n             .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n             .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n-        ]),\n+        ], exclude: [\"SystemFixtures\"]),\n         .target(name: \"HanlinCameraCaptureUI\"),\n         .target(name: \"HanlinShareExtensionUI\", dependencies: [\n             .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\ndiff --git a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..2c122ac586a42703b5a9ef134e4d1b62a809263b\n--- /dev/null\n+++ b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift\n@@ -0,0 +1,372 @@\n+import AppIntents\n+import CryptoKit\n+import Foundation\n+import HanlinExtensionContracts\n+import HanlinPlatformContracts\n+import HanlinScriptContracts\n+import HanlinScriptExtensions\n+import HanlinTranslationUI\n+import SwiftUI\n+import UIKit\n+import UniformTypeIdentifiers\n+\n+/// Nonshipping system qualification UI. The actual store, envelope, queue,\n+/// native renderer, Share controller and result intent are original SDK code.\n+struct HanlinSystemShareLabView: UIViewControllerRepresentable {\n+    func makeUIViewController(context: Context) -> HanlinSystemShareLabController {\n+        HanlinSystemShareLabController()\n+    }\n+    func updateUIViewController(_ controller: HanlinSystemShareLabController, context: Context) {}\n+}\n+\n+struct HanlinActionsLabIntents: AppIntentsPackage {\n+    static var includedPackages: [any AppIntentsPackage.Type] {\n+        [HanlinScriptExtensionIntentsPackage.self, HanlinNativePresentationIntentsPackage.self]\n+    }\n+}\n+\n+@MainActor\n+final class HanlinSystemShareLabController: UIViewController {\n+    private let status = UILabel()\n+    private let receiptStatus = UILabel()\n+    private var receiptObservationTask: Task<Void, Never>?\n+    private var receiptObservation: [String: Any]?\n+    private var store: HanlinScriptExtensionStore?\n+    private var identity: HanlinScriptExtensionIdentity?\n+    private var publishedProgram: Data?\n+    private var evidence: [[String: Any]] = []\n+    private let inputText = \"שלום from system Share\"\n+    private var isSharing = false\n+\n+    override func viewDidLoad() {\n+        super.viewDidLoad()\n+        view.backgroundColor = .systemBackground\n+        let title = UILabel()\n+        title.text = \"MiniApps System Share Lab\"\n+        title.font = .preferredFont(forTextStyle: .title2)\n+        status.numberOfLines = 0\n+        status.accessibilityIdentifier = \"qa.share.status\"\n+        receiptStatus.accessibilityIdentifier = \"qa.share.receiptObservation\"\n+        receiptStatus.numberOfLines = 0\n+        let share = UIButton(type: .system)\n+        share.setTitle(\"Share a MiniApp request\", for: .normal)\n+        share.accessibilityIdentifier = \"qa.share.open\"\n+        share.addTarget(self, action: #selector(openMiniApp), for: .touchUpInside)\n+        let ordinary = UIButton(type: .system)\n+        ordinary.setTitle(\"Share ordinary JSON\", for: .normal)\n+        ordinary.accessibilityIdentifier = \"qa.share.ordinary\"\n+        ordinary.addTarget(self, action: #selector(openOrdinary), for: .touchUpInside)\n+        let stack = UIStackView(arrangedSubviews: [title, status, receiptStatus, share, ordinary])\n+        \n+        for (title, identifier, action) in [\n+            (\"Probe durable success winner\", \"qa.share.probe.success\", #selector(probeSuccess)),\n+            (\"Probe cancellation winner\", \"qa.share.probe.cancel\", #selector(probeCancel)),\n+            (\"Probe original persistence failure\", \"qa.share.probe.failure\", #selector(probeFailure))\n+        ] {\n+            let button = UIButton(type: .system)\n+            button.setTitle(title, for: .normal)\n+            button.accessibilityIdentifier = identifier\n+            button.addTarget(self, action: action, for: .touchUpInside)\n+            stack.addArrangedSubview(button)\n+        }\n+\n+        stack.axis = .vertical\n+        stack.spacing = 20\n+        stack.translatesAutoresizingMaskIntoConstraints = false\n+        view.addSubview(stack)\n+        NSLayoutConstraint.activate([\n+            stack.leadingAnchor.constraint(equalTo: view.layoutMarginsGuide.leadingAnchor),\n+            stack.trailingAnchor.constraint(equalTo: view.layoutMarginsGuide.trailingAnchor),\n+            stack.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 28)\n+        ])\n+        do {\n+            let documents = try FileManager.default.url(for: .documentDirectory,\n+                in: .userDomainMask, appropriateFor: nil, create: true)\n+            let previous = documents.appending(path: \"system-share-results.json\")\n+            if let data = try? Data(contentsOf: previous),\n+               let values = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] {\n+                evidence = values\n+            }\n+            try seedOriginalPublication(); status.text = \"Ready\"\n+        }\n+        catch { status.text = \"PREPARATION ERROR \\(error)\" }\n+    }\n+\n+    private func seedOriginalPublication() throws {\n+        let configuration = try HanlinExtensionHostConfiguration.load()\n+        let current = try HanlinScriptExtensionStore(hostConfiguration: configuration)\n+        let identity = HanlinScriptExtensionIdentity(\n+            installedPackageID: try .init(validating: \"installed.system.share.qa\"),\n+            packageID: try .init(validating: \"package.system.share.qa\"),\n+            generation: 1, entrypointID: \"intents.systemShare\")\n+        let javaScript = \"\"\"\n+        (props, environment) => React.createElement(VStack, {},\n+          React.createElement(Text, {}, \"System Share counter\"),\n+          React.createElement(Text, {}, environment.presentation.inputText),\n+          React.createElement(Button, {target: \"choose\", onPress: () => {\n+            const count = (props.count || 0) + 1;\n+            return {...props, count,\n+              __hanlinPresentationEffect: {output: {\n+                count, inputText: environment.presentation.inputText,\n+                seed: environment.presentation.parameters.seed,\n+                invocationID: environment.presentation.sessionID\n+              }}};\n+          }}, React.createElement(Text, {}, \"Choose value\")),\n+          React.createElement(Text, {}, \"Count \" + String(props.count || 0))\n+        )\n+        \"\"\"\n+        let sourceHash = SHA256.hash(data: Data(javaScript.utf8))\n+            .map { String(format: \"%02x\", $0) }.joined()\n+        let program = HanlinWidgetProgram(engine: .expo,\n+            sourceSHA256: sourceHash, compilerSHA256: sourceHash,\n+            javaScript: javaScript,\n+            actions: [.init(id: \"choose\", kind: .expoCallback)],\n+            families: [\"systemLarge\"])\n+        let bytes = try JSONEncoder().encode(program)\n+        publishedProgram = bytes\n+        let artifact = try current.storeArtifact(data: bytes,\n+            installedPackageID: identity.installedPackageID, generation: identity.generation)\n+        try current.save(.init(schemaVersion: 2, generatedAt: .now,\n+            intentEntities: [.init(identity: identity, id: \"action.systemShare\",\n+                displayName: \"System Share Counter\", appID: try .init(validating: \"app.system.share.qa\"),\n+                nativePresentation: .init(engine: .expo, programRef: artifact.ref,\n+                                          programSHA256: artifact.sha256))]))\n+        self.store = current\n+        self.identity = identity\n+    }\n+\n+\n+    private func seedProbePublication(id: UUID, store: HanlinScriptExtensionStore) throws -> HanlinScriptExtensionIdentity {\n+        guard let bytes = publishedProgram else { throw CocoaError(.fileReadUnknown) }\n+        let identity = HanlinScriptExtensionIdentity(\n+            installedPackageID: try .init(validating: \"installed.system.probe.\\(id.uuidString.lowercased())\"),\n+            packageID: try .init(validating: \"package.system.share.qa\"),\n+            generation: 1, entrypointID: \"intents.systemShare\")\n+        let artifact = try store.storeArtifact(data: bytes,\n+            installedPackageID: identity.installedPackageID, generation: 1)\n+        try store.save(.init(schemaVersion: 2, generatedAt: .now,\n+            intentEntities: [.init(identity: identity, id: \"action.systemShare\",\n+                displayName: \"System Terminal Winner Probe\",\n+                appID: try .init(validating: \"app.system.share.qa\"),\n+                nativePresentation: .init(engine: .expo, programRef: artifact.ref,\n+                                          programSHA256: artifact.sha256))]))\n+        return identity\n+    }\n+\n+    @objc private func probeSuccess() { presentShare(ordinary: false, probe: \"successWins\") }\n+    @objc private func probeCancel() { presentShare(ordinary: false, probe: \"cancelWins\") }\n+    @objc private func probeFailure() { presentShare(ordinary: false, probe: \"persistFailure\") }\n+\n+    @objc private func openMiniApp() { presentShare(ordinary: false) }\n+    @objc private func openOrdinary() { presentShare(ordinary: true) }\n+\n+    private func presentShare(ordinary: Bool, probe: String? = nil) {\n+        guard !isSharing, let store, let identity else { return }\n+        do {\n+            let id = UUID()\n+            let directory = FileManager.default.temporaryDirectory\n+                .appending(path: \"system-share-\\(id.uuidString)\", directoryHint: .isDirectory)\n+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)\n+            let data: Data\n+            let name: String\n+            if ordinary {\n+                data = Data(#\"{\"note\":\"ordinary JSON preserved\",\"count\":73}\"#.utf8)\n+                name = \"ordinary-\\(id.uuidString).json\"\n+            } else {\n+                var invocationIdentity = identity\n+                if probe != nil { invocationIdentity = try seedProbePublication(id: id, store: store) }\n+                let parameters: HanlinValue = probe.map { .object([\"seed\": .integer(41), \"qaProbe\": .string($0)]) } ?? .object([\"seed\": .integer(41)])\n+                let request = try HanlinSharedMiniAppRequest.prepare(\n+                    identity: invocationIdentity, actionID: \"action.systemShare\", inputText: inputText,\n+                    parameters: parameters, store: store,\n+                    invocationID: id, expiresAt: .now.addingTimeInterval(600))\n+                data = try request.encoded()\n+                name = HanlinSharedMiniAppRequest.filename\n+                guard try store.receipt(for: id) == nil else {\n+                    throw NSError(domain: \"SystemShareFixture\", code: 1,\n+                        userInfo: [NSLocalizedDescriptionKey: \"Preparing a request created a receipt.\"])\n+                }\n+            }\n+            let url = directory.appending(path: name)\n+            try data.write(to: url, options: .atomic)\n+            let activity = UIActivityViewController(activityItems: [url], applicationActivities: nil)\n+            activity.popoverPresentationController?.sourceView = view\n+            activity.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: 120, width: 1, height: 1)\n+            activity.completionWithItemsHandler = { [weak self] activityType, completed, items, error in\n+                Task { @MainActor in\n+                    await self?.finished(id: id, ordinary: ordinary, probe: probe,\n+                        activityType: activityType?.rawValue, completed: completed,\n+                        items: items ?? [], error: error, input: data, fileURL: url)\n+                }\n+            }\n+            isSharing = true\n+            if !ordinary { observeOriginalReceipt(id: id, store: store) }\n+            status.text = \"Sharing \\(ordinary ? \"ordinary JSON\" : id.uuidString)\"\n+            present(activity, animated: true)\n+        } catch { status.text = \"SHARE ERROR \\(error)\" }\n+    }\n+\n+\n+    private func observeOriginalReceipt(id: UUID, store: HanlinScriptExtensionStore) {\n+        receiptObservationTask?.cancel()\n+        receiptObservation = nil\n+        receiptStatus.text = \"No terminal receipt observed\"\n+        receiptObservationTask = Task { [weak self] in\n+            while !Task.isCancelled {\n+                guard let self else { return }\n+                do {\n+                    if let receipt = try store.receipt(for: id),\n+                       ![.queued, .running].contains(receipt.status) {\n+                        let path = store.root.appending(path: \"ResumeQueue/Receipts/\\(id.uuidString.lowercased()).json\")\n+                        let bytes = try Data(contentsOf: path)\n+                        let observation: [String: Any] = [\n+                            \"invocationID\": id.uuidString,\n+                            \"receiptID\": receipt.invocationID.uuidString,\n+                            \"receiptStatus\": receipt.status.rawValue,\n+                            \"observedAt\": Date.now.timeIntervalSince1970,\n+                            \"beforeActivityCompletion\": self.isSharing,\n+                            \"originalRecordSHA256\": SHA256.hash(data: bytes)\n+                                .map { String(format: \"%02x\", $0) }.joined(),\n+                            \"originalRecordUTF8\": String(decoding: bytes, as: UTF8.self)\n+                        ]\n+                        self.receiptObservation = observation\n+                        self.receiptStatus.text =\n+                            \"RECEIPT \\(receipt.status.rawValue) beforeActivityCompletion=\\(self.isSharing) id=\\(id.uuidString)\"\n+                        let documents = try FileManager.default.url(for: .documentDirectory,\n+                            in: .userDomainMask, appropriateFor: nil, create: true)\n+                        let file = documents.appending(path: \"receipt-observation-\\(id.uuidString).json\")\n+                        try JSONSerialization.data(withJSONObject: observation, options: [.sortedKeys, .prettyPrinted])\n+                            .write(to: file, options: .atomic)\n+                        return\n+                    }\n+                } catch {\n+                    self.receiptStatus.text = \"RECEIPT OBSERVATION ERROR \\(error)\"\n+                    return\n+                }\n+                do { try await Task.sleep(for: .milliseconds(100)) }\n+                catch { return }\n+            }\n+        }\n+    }\n+\n+    private func finished(id: UUID, ordinary: Bool, probe: String?, activityType: String?,\n+                          completed: Bool, items: [Any], error: Error?,\n+                          input: Data, fileURL: URL) async {\n+        isSharing = false\n+        var record: [String: Any] = [\n+            \"invocationID\": id.uuidString, \"ordinary\": ordinary, \"completed\": completed,\n+            \"returnedItemCount\": items.count, \"inputFile\": fileURL.lastPathComponent,\n+            \"inputSHA256\": SHA256.hash(data: input).map { String(format: \"%02x\", $0) }.joined(),\n+            \"observedAt\": Date.now.timeIntervalSince1970\n+        ]\n+        record[\"activityType\"] = activityType\n+        record[\"probe\"] = probe\n+        record[\"error\"] = error.map { String(describing: $0) }\n+        var returns: [[String: Any]] = []\n+        for item in items {\n+            if let extensionItem = item as? NSExtensionItem {\n+                for provider in extensionItem.attachments ?? [] {\n+                    var entry: [String: Any] = [\"types\": provider.registeredTypeIdentifiers]\n+                    entry[\"suggestedName\"] = provider.suggestedName\n+                    if let type = provider.registeredTypeIdentifiers.first {\n+                        do {\n+                            let bytes: Data = try await withCheckedThrowingContinuation { continuation in\n+                                _ = provider.loadDataRepresentation(forTypeIdentifier: type) { data, error in\n+                                    if let error { continuation.resume(throwing: error) }\n+                                    else if let data { continuation.resume(returning: data) }\n+                                    else { continuation.resume(throwing: CocoaError(.fileReadUnknown)) }\n+                                }\n+                            }\n+                            entry[\"bytes\"] = bytes.count\n+                            entry[\"utf8\"] = String(data: bytes, encoding: .utf8)\n+                        } catch { entry[\"error\"] = String(describing: error) }\n+                    }\n+                    returns.append(entry)\n+                }\n+            } else {\n+                returns.append([\"type\": String(reflecting: type(of: item)),\n+                                \"description\": String(describing: item)])\n+            }\n+        }\n+        record[\"returnedItems\"] = returns\n+        record[\"receiptObservationBeforeCallback\"] = receiptObservation\n+        receiptObservationTask?.cancel()\n+        receiptObservationTask = nil\n+        do {\n+            guard let store else { throw CocoaError(.fileReadUnknown) }\n+            let receipt = try store.receipt(for: id)\n+            record[\"receiptStatus\"] = receipt.map { String(describing: $0.status) }\n+            record[\"receiptID\"] = receipt?.invocationID.uuidString\n+            if ordinary {\n+                guard receipt == nil else { throw NSError(domain: \"SystemShareFixture\", code: 5) }\n+                status.text = completed ? \"ORDINARY COMPLETE; no invocation\" : \"ORDINARY CANCELLED\"\n+            } else if probe == \"persistFailure\" {\n+                guard !completed, receipt?.status == .failed else {\n+                    throw NSError(domain: \"SystemShareFixture\", code: 20,\n+                        userInfo: [NSLocalizedDescriptionKey: \"Persistence failure became completion or cancellation.\"])\n+                }\n+                var unexpectedlySucceeded = false\n+                do {\n+                    _ = try await HanlinGetInvocationResultIntent(invocationID: id).perform()\n+                    unexpectedlySucceeded = true\n+                } catch {\n+                    record[\"failedGetError\"] = String(describing: error)\n+                }\n+                guard !unexpectedlySucceeded else { throw NSError(domain: \"SystemShareFixture\", code: 21) }\n+                status.text = \"PERSISTENCE FAILURE receipt=failed\"\n+            } else if completed {\n+                // This is an in-process call of the actual background intent.\n+                // It is deliberately not labeled Apple Shortcuts execution.\n+                let result = try await HanlinGetInvocationResultIntent(invocationID: id).perform()\n+                guard let file = result.value else { throw NSError(domain: \"SystemShareFixture\", code: 6) }\n+                let bytes = file.data\n+                record[\"getIntentDispatch\"] = \"in-process actual perform; not Shortcuts\"\n+                record[\"getFilename\"] = file.filename\n+                record[\"getUTF8\"] = String(data: bytes, encoding: .utf8)\n+                guard let output = try JSONSerialization.jsonObject(with: bytes) as? [String: Any],\n+                      let count = output[\"count\"] as? Int,\n+                      let outputText = output[\"inputText\"] as? String,\n+                      let outputSeed = output[\"seed\"] as? Int,\n+                      let outputID = output[\"invocationID\"] as? String,\n+                      outputText == inputText, outputSeed == 41,\n+                      outputID == id.uuidString, receipt?.status == .succeeded else {\n+                    throw NSError(domain: \"SystemShareFixture\", code: 2,\n+                        userInfo: [NSLocalizedDescriptionKey: \"Exact confirmed output did not roundtrip.\"])\n+                }\n+                let next = count * 10\n+                record[\"nextStepValue\"] = next\n+                status.text = \"COMPLETE count=\\(count) next=\\(next) receipt=succeeded returned=\\(items.count)\"\n+            } else {\n+                var cancelledReadReturned = false\n+                do {\n+                    _ = try await HanlinGetInvocationResultIntent(invocationID: id).perform()\n+                    cancelledReadReturned = true\n+                } catch {\n+                    guard error is CancellationError else { throw error }\n+                    record[\"cancelledGetError\"] = String(describing: error)\n+                }\n+                guard !cancelledReadReturned else {\n+                    throw NSError(domain: \"SystemShareFixture\", code: 3,\n+                        userInfo: [NSLocalizedDescriptionKey: \"Cancelled invocation returned a successful result.\"])\n+                }\n+                guard receipt?.status == .cancelled else {\n+                    throw NSError(domain: \"SystemShareFixture\", code: 4,\n+                        userInfo: [NSLocalizedDescriptionKey: \"Cancellation completion preceded its receipt.\"])\n+                }\n+                status.text = \"CANCELLED receipt=cancelled\"\n+            }\n+        } catch {\n+            record[\"verificationError\"] = String(describing: error)\n+            status.text = \"RESULT ERROR \\(error)\"\n+        }\n+        record[\"statusLabel\"] = status.text\n+        evidence.append(record)\n+        do {\n+            let url = try FileManager.default.url(for: .documentDirectory, in: .userDomainMask,\n+                appropriateFor: nil, create: true).appending(path: \"system-share-results.json\")\n+            try JSONSerialization.data(withJSONObject: evidence, options: [.sortedKeys, .prettyPrinted])\n+                .write(to: url, options: .atomic)\n+        } catch { status.text = \"EVIDENCE ERROR \\(error)\" }\n+        print(\"SYSTEM_SHARE_RESULT \" + (status.text ?? \"missing\"))\n+    }\n+}\ndiff --git a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\nnew file mode 100644\nindex 0000000000000000000000000000000000000000..7d73f8f545fd19cd80c174edfbc411b8ad2d6dac\n--- /dev/null\n+++ b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\n@@ -0,0 +1,29 @@\n+# Optional system Share fixture\n+\n+`HanlinSystemShareLab.swift` is optional source for the existing **HanlinShareSystemLab** integration fixture. It belongs to Hanlin's Share test area. The existing SwiftPM test target excludes `SystemFixtures`, because this file declares an iOS app-host view, controller and AppIntents package; it is not a normal library unit-test source.\n+\n+## Source and precise correction\n+\n+The restored file is the original 20,538-byte fixture from Hanlin Git `79033c4ff9715d5f3a87acd93fe598d46668a525`, archive `Evidence/ShareTerminalSystem-20261207/proof-compact.tar.gz` (SHA256 `d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549`), member `system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/Sources/HanlinSystemShareLab.swift` (SHA256 `8768ff469b0652ebe7ae416e45e026647d74eec1330e76aad3ec59d4682855ed`).\n+\n+Its sole behavior correction is a guard in the existing cancellation verification catch:\n+\n+```swift\n+guard error is CancellationError else { throw error }\n+```\n+\n+A different error reaches the existing outer verification-error handler and `RESULT ERROR` label. The exact invocation ID, cancelled receipt requirement, rejection of a successful cancelled read, successful result validation, ordinary sharing, persistence-failure branch and original status recording remain unchanged.\n+\n+## Existing consumer and dependencies\n+\n+The historical integration uses the original SDK `ActionsLab` application, its `--share-system-lab` launch switch, the `HanlinMiniAppsQA` extension and the eleven `HanlinShareSystemTests` methods in the `HanlinShareSystemLab` scheme. The normal `ActionsSecondHost` excludes the optional Hanlin host file. Both apps and the existing extension use the original fixture App Group.\n+\n+This host imports Apple frameworks plus the existing `HanlinExtensionContracts`, `HanlinPlatformContracts`, `HanlinScriptContracts`, `HanlinScriptExtensions` and `HanlinTranslationUI` modules. It calls the original request, queue/store, Share extension and background Get intent. No runtime, store or renderer is introduced.\n+\n+The archived app switch, extension override and generated project are provenance for that existing fixture. The original operation that authored the Hanlin-only host/project augmentation has not been recovered. The SDK's `Examples/ActionsLab/generate.py` installs its original templates and invokes XcodeGen; it does not author this augmentation. Its ordinary project and package remain independent of Hanlin. Restoring this source does not activate or modify that SDK fixture.\n+\n+## Acceptance boundary\n+\n+A current optional host binding must explicitly select this file and retain the existing app, extension, entitlements, UI-test sources and scheme. The archived reduced package contains historical cache/module paths and is not a current dependency or toolchain qualification. Rebinding and execution require their own reviewed current input closure; no automatic materializer or execution command is asserted here.\n+\n+The historical host-completion receipt `deb11ffecc9dc1c58fdc38def70fb46963789571ab5626cce63b3bb4756a48d5` recorded `CancellationError()` and remains valid only for that historical run. The restored correction has not been compiled or executed. The existing success fixture calls Get in process; its `next=20` arithmetic does not prove that a following Apple Shortcuts action consumed the result. Actual Shortcuts continuation and physical-device acceptance remain open.\n"
+    }
+  ],
+  "head": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "knownLooseObjectRows": [
+    {
+      "GitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "allocatedBytes": 4096,
+      "bytes": 786,
+      "ownershipOrCreationTimeClaim": false,
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/objects/5d/6981e20ffb710ef2610d767dc599dd75552a07"
+    },
+    {
+      "GitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "allocatedBytes": 8192,
+      "bytes": 6151,
+      "ownershipOrCreationTimeClaim": false,
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/objects/2c/122ac586a42703b5a9ef134e4d1b62a809263b"
+    },
+    {
+      "GitBlob": "7d73f8f545fd19cd80c174edfbc411b8ad2d6dac",
+      "allocatedBytes": 4096,
+      "bytes": 1780,
+      "ownershipOrCreationTimeClaim": false,
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/objects/7d/73f8f545fd19cd80c174edfbc411b8ad2d6dac"
+    }
+  ],
+  "liveThreeFilesAndIndexPatchExact": true,
+  "manifestBytes": 17364,
+  "manifestSHA256": "14ab3ede2d0b8e4256c69fd8bbb9157925b0f7cdcb64d01570303586b66a4171",
+  "nativeOrTestExecution": false,
+  "ownSourceMetaEvidencePlusKnownLooseObjectAllocationBytes": 6438912,
+  "payloadBytes": 740506,
+  "payloadCount": 83
+}

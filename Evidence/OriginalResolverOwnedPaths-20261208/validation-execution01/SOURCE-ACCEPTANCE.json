@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE_CONFIGURATION_7_TESTS_PASS_ONLY",
+  "candidateSHA256": "160d1b468b170196b663466a34316fa8578730339b6f839bc5cb2480b9946568",
+  "originalSHA256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+  "testMethods": [
+    "test_exact_original_remainder_preflight_timeout_and_assertions",
+    "test_explicit_zero_keeps_original_command_and_environment",
+    "test_invalid_flags_raise_before_execution_nodes",
+    "test_only_opt_in_replaces_two_task_local_environment_values",
+    "test_opt_in_adds_exact_public_pairs_with_space_preserved",
+    "test_relative_temp_is_rejected_only_when_opted_in",
+    "test_unset_opt_in_keeps_original_command_and_environment"
+  ],
+  "testMethodsPassed": 7,
+  "rootReviewedPlanSHA256": "c27bcdc54dfa5fa4f707f44456e476d8fb7b6a5d2a6375485d145d266a24c188",
+  "scriptGCPPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/resolver-owned-cache-optin-source02/Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+  "fullPatchSHA256": "d5d2085692c2a6251ebef3ff96338a98b1d3f692b476bed937a0c905ea7cefe6",
+  "independentReverseRestoredOriginal": true,
+  "peerSHA256": "87ae58ff52a69b7829afa3629fa8033b65b01ed5a3213fddee57938ef79b11d7",
+  "defaultArgvAndEnvironmentPreserved": true,
+  "original900TimeoutAndYamsAssertionsPreserved": true,
+  "MacResolverExecuted": false,
+  "installedSwiftPMHooksProven": false,
+  "source85OrS2Changed": false,
+  "remainingGate": "Existing managed observer/guardian needs concrete ownership for resolver Git helpers outside the original group; no new resolver or process manager."
+}

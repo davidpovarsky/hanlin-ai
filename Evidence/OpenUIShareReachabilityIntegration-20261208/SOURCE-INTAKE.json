@@ -1,0 +1,45 @@
+{
+  "atUTC": "2026-12-08T05:21:03.555458+00:00",
+  "base": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+  "sourceCommit": "5f03fa404908d4408411e4ec2083225566a95f76",
+  "proofCommit": "22259d4256f6ef13af1b36ed79c2a3694fc187fa",
+  "sourcePaths": [
+    {
+      "path": "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+      "sha256": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e"
+    },
+    {
+      "path": "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+      "sha256": "6d5b3371de60a52a4f8f988dc71b93e1923589aa7ed08fbb245f43c8b0b11234"
+    },
+    {
+      "path": "Scripts/Audit/audit_miniapp_reachability.py",
+      "sha256": "4c8e8381b8fe52ab34268cf62bec5d02548a6a2355d17fb3b98551dfede886a4"
+    },
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5"
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "sha256": "94c3ff708be563f09062aad134c35fdc516b1b064c00d660263781264805e966"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "sha256": "23f2aa767008b9100e30f7013ee96c1871df942382304279da5efabbc436b258"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "sha256": "7088122fe42c0a3c436c96b505b1f4fbfde31d663e54dc38d846a126402e3292"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "sha256": "6ca26993b45043edb25701f64cd8b3df29efe76a44b56f648dc7e8cf8bb9e9a0"
+    }
+  ],
+  "proofFiles": 28,
+  "proofManifestSHA256": "560ff87e0ce851fc95ed2c2aeb14338af41bf76b5d537a9d0cc55c374b4e8ad7",
+  "peerSHA256": "07ee79d8facbb22ab4361035b48c9c04d2afd3d7c3d17e374acf83261c9cf893",
+  "status": "EXACT_INTAKE_PENDING_ORIGINAL_GENERATION_ON_COMBINED_SOURCE",
+  "nativeExecutions": 0
+}

@@ -17,13 +17,13 @@ HISTORICAL_LOCK = "docs/evidence/before-locks/docs/old/after-locks/Packages/Fixt
 
 
 class ActiveLockClassificationTests(unittest.TestCase):
-    def test_actual_tracked_graph_has_exactly_nine_active_locks(self):
+    def test_actual_tracked_graph_selects_all_current_top_level_locks(self):
         raw = subprocess.check_output([
             "git", "-c", "safe.directory=" + str(REPOSITORY), "-C", str(REPOSITORY),
             "ls-files", "-z"])
         inventory = dict.fromkeys(raw.decode().rstrip("\0").split("\0"), "tracked")
         selected = {name for name in inventory if subject.is_active_package_lock(name, inventory)}
-        packages = ("HanlinAgentSDK", "HanlinParityMiniApp", "HanlinPlatform",
+        packages = ("HanlinAgentSDK", "HanlinCoreAI", "HanlinParityMiniApp", "HanlinPlatform",
                     "HanlinSefariaMiniApp", "HanlinSkillFormat", "HanlinSwiftUIBridgeGenerator",
                     "HanlinTextStudioMiniApp", "HanlinWikipediaMiniApp")
         self.assertEqual(selected, {WORKSPACE_LOCK} | {
@@ -100,6 +100,47 @@ class FullSourceSnapshotTests(unittest.TestCase):
         copies = {str(path.relative_to(self.evidence / "before-locks"))
                   for path in (self.evidence / "before-locks").rglob("Package.resolved")}
         self.assertEqual(copies, expected)
+
+    def test_optional_coreai_lock_is_captured_once_without_reclassifying_historical_evidence(self):
+        # The standalone CoreAI profile added its own manifest and resolved graph
+        # in ba0cd1fb; historical copies remain immutable source evidence.
+        active = "Packages/HanlinCoreAI/Package.resolved"
+        historical = "docs/evidence/coreai/before-locks/" + active
+        added = {
+            "Packages/HanlinCoreAI/Package.swift": "// optional original profile\n",
+            active: '{"pins":["coreai"]}\n',
+            historical: '{"pins":["historical-coreai-proof"]}\n',
+        }
+        self.contents.update(added)
+        for name, content in added.items():
+            path = self.repository / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content)
+        before = self.snapshot("before-coreai")
+        expected = {"Package.resolved", WORKSPACE_LOCK, PACKAGE_LOCK, active}
+        self.assertEqual(set(before["files"]), set(self.contents) | {"Package.resolved"})
+        self.assertEqual(set(before["locks"]), expected)
+        copies = {str(path.relative_to(self.evidence / "before-coreai-locks"))
+                  for path in (self.evidence / "before-coreai-locks").rglob("Package.resolved")}
+        self.assertEqual(copies, expected)
+        self.assertEqual(before["files"][historical],
+                         hashlib.sha256(added[historical].encode()).hexdigest())
+
+        (self.repository / historical).write_text('{"pins":["changed-historical-proof"]}\n')
+        changed_history = self.snapshot("changed-coreai-history")
+        for phase in ("prepare", "test"):
+            with self.subTest(phase=phase):
+                self.assertEqual(subject.compare_sources(before, changed_history, phase),
+                                 ([historical], [], True))
+        (self.repository / historical).write_text(added[historical])
+        (self.repository / active).write_text('{"pins":["new-coreai-revision"]}\n')
+        changed_active = self.snapshot("changed-coreai-lock")
+        self.assertNotEqual(subject.preparation_inputs(before["files"]),
+                            subject.preparation_inputs(changed_active["files"]))
+        self.assertEqual(subject.compare_sources(before, changed_active, "prepare"),
+                         ([active], [active], False))
+        self.assertEqual(subject.compare_sources(before, changed_active, "test"),
+                         ([active], [active], True))
 
     def test_historical_proof_mutation_fails_both_phases_even_though_it_is_not_a_graph_input(self):
         before = self.snapshot("before")

@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_52c29eb84370\",\"type\":\"job_result\",\"source\":\"script_run@host_a7a5c99a2800101b\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_a7a5c99a2800101b\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796722229.3994823,\"started_at\":\"2026-12-08T09:30:29.460774+00:00\",\"finished_at\":\"2026-12-08T09:30:32.597420+00:00\",\"duration_s\":3.14,\"error\":null,\"output_truncated\":false,\"timeout_s\":45,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"receiptPath\\\": \\\"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE02.json\\\", \\\"sha256\\\": \\\"29cc294c11351c2858ad42c19594d99f627b5c9f769dd6be95db6fd6da9895f0\\\", \\\"status\\\": \\\"CONSUMER_SOURCES_STAGED_VERIFIED_GENERATION_ONLY\\\", \\\"writtenFiles\\\": 185, \\\"newSourceAllocatedBytes\\\": 2338816, \\\"elapsedSeconds\\\": 3.0407129580000003, \\\"nativeBuildStarted\\\": false, \\\"generatorStarted\\\": false, \\\"traceback\\\": null}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_52c29eb84370",
+      "type": "job_result",
+      "source": "script_run@host_a7a5c99a2800101b",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_a7a5c99a2800101b",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796722229.3994823,
+      "started_at": "2026-12-08T09:30:29.460774+00:00",
+      "finished_at": "2026-12-08T09:30:32.597420+00:00",
+      "duration_s": 3.14,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 45,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"receiptPath\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/CONSUMER-FRAMEWORK02-STAGE02.json\", \"sha256\": \"29cc294c11351c2858ad42c19594d99f627b5c9f769dd6be95db6fd6da9895f0\", \"status\": \"CONSUMER_SOURCES_STAGED_VERIFIED_GENERATION_ONLY\", \"writtenFiles\": 185, \"newSourceAllocatedBytes\": 2338816, \"elapsedSeconds\": 3.0407129580000003, \"nativeBuildStarted\": false, \"generatorStarted\": false, \"traceback\": null}"
+    }
+  },
+  "isError": false
+}

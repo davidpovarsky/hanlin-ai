@@ -1,0 +1,80 @@
+{
+  "kind": "ROOT_CI_PATTERN_MAJOR_SOURCE_ACCEPTANCE",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "status": "ACCEPTED_SOURCE_FOR_BOUNDED_CANDIDATE_VALIDATION",
+  "sourceManifest": "82db30ef0cbab6fa95fe7e9aa31c2ac9aad88dd717cd234f0bdf204a6b39eee8",
+  "independentPeer": "ee17790f8121ef71f2c363487ae75c287fd960558bb6f47a30bcd072eb0e8c8c",
+  "wholePeerRead": true,
+  "fullProductPatchRead": true,
+  "independentChecks": {
+    "atUTC": "2026-12-09T20:45:38.368796+00:00",
+    "candidateBase": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+    "manifestSHA256": "82db30ef0cbab6fa95fe7e9aa31c2ac9aad88dd717cd234f0bdf204a6b39eee8",
+    "all44PayloadsExact": true,
+    "candidateRows": [
+      {
+        "path": "Scripts/CI/plan_affected_validation.py",
+        "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+        "bytes": 87769,
+        "inverseEqualsOriginalGit": true
+      },
+      {
+        "path": "Scripts/CI/Tests/test_affected_validation.py",
+        "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+        "bytes": 113337,
+        "inverseEqualsOriginalGit": true
+      }
+    ],
+    "fiveWholeFileReversalsExact": true,
+    "testASTCount": 130,
+    "selectedDisjointCount": 130,
+    "cohorts": [
+      30,
+      30,
+      48,
+      22
+    ],
+    "two180sInvocations": true,
+    "testsExecuted": 0,
+    "plannerExecuted": 0,
+    "sourcePeerFinalPending": true,
+    "shareOriginal10GitDependenciesExactAtRoot": [
+      "Scripts/SDK/update_project.py",
+      "Scripts/ProductSplit/miniapps_extensions.py",
+      "Scripts/ProductSplit/extension_inventory.py",
+      "Scripts/CI/IntegrationValidation/project_graph.py",
+      "AI_HLY.xcodeproj/project.pbxproj",
+      "Scripts/SDK/install.py",
+      "Scripts/SDK/generate_manifest.py",
+      "Scripts/SDK/native_artifacts.py",
+      "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "Packages/HanlinAppExtensionsSDK/Package.swift"
+    ]
+  },
+  "assessment": [
+    "Original matcher and first-match membership retained for declared string lists; reconstruction keeps duplicate paths and component/reason order.",
+    "Whole five inverse groups preserve original125 test methods/five helpers, unchanged map/manual/reuse logic and unrelated source.",
+    "Five new tests exercise public plan contracts without replacing matcher behavior.",
+    "No claim of arbitrary malformed-object first-error schedule, measured cache misses, speedup or deadline fit."
+  ],
+  "validationScope": {
+    "methodCount": 130,
+    "cohorts": [
+      30,
+      30,
+      48,
+      22
+    ],
+    "invocations": 2,
+    "outerSecondsEach": 180,
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "baselineRerun": false,
+    "actualTests": "NOT_RUN",
+    "executionAdmission": "Separate original driver/source/environment/resource review required"
+  },
+  "originalFailedPlanner": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+  "nativeAdmission": false,
+  "atUTC": "2026-12-09T20:53:19.653819+00:00"
+}

@@ -1,0 +1,111 @@
+{
+  "schema": "BROKER-AUDIT-PRIVACY-IMMUTABLE01",
+  "owner": "/root/miniapps_share",
+  "baseCommit": "3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-miniapp-broker-audit-privacy-3be487f3",
+  "branch": "hanlin/miniapp-broker-audit-privacy-20261209-3be487f3",
+  "productFiles": 2,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3925,
+      "sha256": "1fc88a1534c0c876b168132136e81794f6747b06f09818f86090186e065b3b79",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 4151,
+      "sha256": "d84a4043d9da844b5909f4d00eda8b5bfb16bf7947fc98e01be369417f159704",
+      "mode": "0644"
+    },
+    {
+      "path": "SCOPE-BASELINE.json",
+      "bytes": 2961,
+      "sha256": "034242780d4be40601daf2d505ed0b9dbfa8cf64ff5fbb2208a529640fbe35f2",
+      "mode": "0644"
+    },
+    {
+      "path": "CONSUMER-SEARCH.json",
+      "bytes": 3156,
+      "sha256": "c214d2bffca2bab473627fcdac72a77995636a65650659585b4b091c240cb3ad",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1611,
+      "sha256": "9db837f9b8ee1c3d093f8724f62d2fe6a0d7e6e8a7dff3012352d2353a625d46",
+      "mode": "0644"
+    },
+    {
+      "path": "TEST-STATUS.json",
+      "bytes": 3330,
+      "sha256": "c0dd501852a783f081ea00cd7f0781634fddecf43fce2fd4bbab9204eb6b8e0a",
+      "mode": "0644"
+    },
+    {
+      "path": "OWNERSHIP-INBOX.json",
+      "bytes": 1182,
+      "sha256": "6ed5f77ef487a81049a12923e4b85b9985367d5814217b8166b4f773de21b9f4",
+      "mode": "0644"
+    },
+    {
+      "path": "HEARTBEAT.json",
+      "bytes": 1380,
+      "sha256": "b1d70805a170a8c4de73f39846aa06c554804d6cf0c2e594e85d59837af0c1f0",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 1104,
+      "sha256": "c4d10f3c7aedaaccac2b98c1c530481761a249a5d8aee999e4f559063d905875",
+      "mode": "0644"
+    },
+    {
+      "path": "SETUP-HISTORY-INDEX.json",
+      "bytes": 792,
+      "sha256": "d7077698b12ed4eb6589fa710f099a617e4c68e94fdf509e6ed36c3f20fb9922",
+      "mode": "0644"
+    },
+    {
+      "path": "ADDED-ERROR-FIXTURE.swift.txt",
+      "bytes": 217,
+      "sha256": "592ec47914af04204550849dcff687c10f1643237abec6fdbc87df6302d0fe0d",
+      "mode": "0644"
+    },
+    {
+      "path": "ADDED-TEST-METHOD.swift.txt",
+      "bytes": 2107,
+      "sha256": "1737c836796b6bf09ccc54609ffa945a61ea1aa3d1636e9d702f3c7d482e4c3e",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9597,
+      "sha256": "8accb3b52b709278286efd50c1b21de363d0968ec76cefb289cbc210eae7d004",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9602,
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 11907,
+      "sha256": "d0710fc0b121140c484c22f78dfdebce5e731b3af221fc96d9f09d32962d053f",
+      "mode": "0644"
+    }
+  ],
+  "payloadCount": 16,
+  "payloadBytes": 66605,
+  "tests": "NOT_RUN",
+  "native": false,
+  "createdUTC": "2026-12-09T00:31:56.424675+00:00"
+}

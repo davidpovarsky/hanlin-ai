@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original broad portable Python CI command on complete current candidate",
+  "sourceCommit": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-ci-router-source-contracts-3be487f3",
+  "startedUTC": "2026-12-08T19:23:59.566907+00:00",
+  "finishedUTC": "2026-12-08T19:25:16.327196+00:00",
+  "elapsedSeconds": 76.76031625794712,
+  "returncode": 0,
+  "timedOut": false,
+  "pid": 3139412,
+  "pgid": 3139412,
+  "finalGroupState": "ABSENT_ESRCH",
+  "signals": [],
+  "errors": [],
+  "sourceStatusAfter": "",
+  "sourceFilesUnchanged": true,
+  "historicalProofsUnchanged": true,
+  "summary": [
+    [
+      "834",
+      "75.015"
+    ]
+  ],
+  "terminalSummary": [
+    "OK (skipped=2)"
+  ],
+  "log": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-current-candidate01/ci-router-cache-inputs.log",
+    "bytes": 171374,
+    "sha256": "ec7fb51038b02d6b522a22a644b392855cd3c2e543e8a42d42d535c14ca4d860"
+  },
+  "resourcesAfter": {
+    "utc": "2026-12-08T19:25:16.064317+00:00",
+    "disk": {
+      "total": 258906374144,
+      "used": 225206595584,
+      "free": 33683001344
+    },
+    "memAvailableBytes": 9850941440,
+    "rawMeminfo": "MemTotal:       16369232 kB\nMemFree:         7269896 kB\nMemAvailable:    9620060 kB\nBuffers:          227268 kB\nCached:          5083912 kB\nSwapCached:            0 kB\nActive:          3677736 kB\nInactive:        3792084 kB\nActive(anon):    3456588 kB\nInactive(anon):  2405300 kB\nActive(file):     221148 kB\nInactive(file):  1386784 kB\nUnevictable:       14760 kB\nMlocked:               4 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             14144 kB\nWriteback:            32 kB\nAnonPages:       2173452 kB\nMapped:           160696 kB\nShmem:           3688452 kB\nKReclaimable:    1079964 kB\nSlab:            1418328 kB\nSReclaimable:    1079964 kB\nSUnreclaim:       338364 kB\nKernelStack:       10848 kB\nPageTables:        39076 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8184616 kB\nCommitted_AS:   11367616 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       20672 kB\nVmallocChunk:          0 kB\nPercpu:             3856 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     36864 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           16748 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      154372 kB\nDirectMap2M:    11376640 kB\nDirectMap1G:     7340032 kB\n"
+  },
+  "childrenMaximumRSSKiB": 71224,
+  "bounds": {
+    "currentOperationalSeconds": 180,
+    "cleanupSeconds": 5,
+    "outerSeconds": 220,
+    "originalWorkflowOuterMinutes": 60,
+    "historicalGCPWrapperBound": "NOT_RETAINED"
+  },
+  "environmentOverrides": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "PYTHONPATH": null,
+  "nativeOrMacWork": false,
+  "retry": false,
+  "status": "PASSED_CURRENT_PORTABLE_COMMAND"
+}

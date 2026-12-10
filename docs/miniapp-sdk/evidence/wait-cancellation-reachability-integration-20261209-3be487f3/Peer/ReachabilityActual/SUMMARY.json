@@ -1,0 +1,47 @@
+{
+  "atUTC": "2026-12-09T17:17:19.211549+00:00",
+  "head": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "beforeOutputs": {
+    "docs/miniapp-sdk/source-inventory.json": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+    "docs/miniapp-sdk/extension-reachability.json": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00",
+    "docs/miniapp-sdk/extension-reachability.md": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c"
+  },
+  "afterOutputs": {
+    "docs/miniapp-sdk/source-inventory.json": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+    "docs/miniapp-sdk/extension-reachability.json": "dacc8ed24a68e05d7f8fb606df197d1760d1c7c12837d773f71e374438f58e26",
+    "docs/miniapp-sdk/extension-reachability.md": "b2be4b12c46112229658d77d31a08d4a49b061f41e4a27ad7d359dfca57d5696"
+  },
+  "changedOutputs": [
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md"
+  ],
+  "originalCommands": 2,
+  "records": [
+    {
+      "name": "reachability-write",
+      "resultSHA256": "0df4a8fec7da138e966223e12e780c0495de29160a17e9c9169fd48d4a785a78",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "reachability-check",
+      "resultSHA256": "88c8976f1d67bcf32271f8e4224b32fd888ecd280415c58fbff5c8af20a61585",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all104ProductInputsUnchangedDuringCommands": true,
+  "sourceInventoryReusedUnchanged": true,
+  "testsReplayed": false,
+  "nativeAcceptance": "NOT_INFERRED",
+  "OpenUIIncluded": true
+}

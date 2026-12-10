@@ -1,0 +1,37 @@
+{
+  "status": "ORIGINAL_FOUR_RECEIPTS_TRANSFER_VERIFIED",
+  "atUTC": "2026-12-08T06:19:07.137676+00:00",
+  "sourceHost": "host_a7a5c99a2800101b",
+  "source": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/owned-cache-recovery-20261208",
+  "sourcePacketSHA256": "05ed29ab11ea86784cb3e2cc246fecf107dc2c62ea8fd47eeb8ad9e46d2e7ea9",
+  "sourcePacketBytes": 1408851,
+  "files": [
+    {
+      "path": "PLAN.json",
+      "bytes": 7838,
+      "mode": "0o644",
+      "sha256": "3727fe2f22934da0d5fe08f13b4659b2a139aa4b948baf52ae325ff8d0dcbc0e"
+    },
+    {
+      "path": "PREDELETE.json",
+      "bytes": 933,
+      "mode": "0o644",
+      "sha256": "e75e425a15986a5dee2ab17d377fd1ec5e30f79b43725b300ae9d1ffa34cec3e"
+    },
+    {
+      "path": "PROTECTED-BEFORE.json",
+      "bytes": 6046152,
+      "mode": "0o644",
+      "sha256": "82dee4bc2506947127caf5716551aed165c4c44b0e7612232460e402e844a1a7"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 2821,
+      "mode": "0o644",
+      "sha256": "aa078ba39c9ece929df69c899d7988f5947b1028904b3f67a462690b7658bb2c"
+    }
+  ],
+  "transport": "36 bounded reads through authorized Mac2 Sentinel; original Sentinel upload_file to GCP; whole packet and every extracted file byte/mode verified. No host-key trust or permission changes.",
+  "priorFailures": "Strict SSH host-key validation refused twice, direct cross-account transfer unavailable, single-use download POST returned403. Initial upload MCP -32603 reconciled destination absent before second upload; second original upload succeeded. Sources preserved.",
+  "nativeAcceptance": false
+}

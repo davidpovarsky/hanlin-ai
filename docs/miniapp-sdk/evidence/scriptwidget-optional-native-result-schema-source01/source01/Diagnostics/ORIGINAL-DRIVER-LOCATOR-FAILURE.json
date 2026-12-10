@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_00300bd00df647c3bd08398461b27caf/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_00300bd00df647c3bd08398461b27caf/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_00300bd00df647c3bd08398461b27caf/script.py\", line 16, in <module>\n    out={\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"oldE\":str(E),\"dependencies\":{\"path\":str(E/\"DEPENDENCIES.json\"),\"sha256\":digest(E/\"DEPENDENCIES.json\"),\"bytes\":len(depsraw.encode()),\"count\":len(deps[\"rows\"]),\"mismatches\":m,\"samplePaths\":[x[\"path\"] for x in deps[\"rows\"][:3]]+[x[\"path\"] for x in deps[\"rows\"][-3:]]},\"dependencyRaw\":depsraw,\"oldSourcePaths\":[x[\"path\"] for x in freeze[\"rows\"]],\"originalDriver\":{\"path\":str(E/\"RUN.py\"),\"sha256\":digest(E/\"RUN.py\"),\"bytes\":(E/\"RUN.py\").stat().st_size},\"resources\":{\"freeBytes\":shutil.disk_usage(str(E)).free,\"memAvailableBytes\":int(next(l for l in pathlib.Path(\"/proc/meminfo\").read_text().splitlines() if l.startswith(\"MemAvailable:\")).split()[1])*1024},\"proposedNamespaceAbsent\":not pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01\").exists()}\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_00300bd00df647c3bd08398461b27caf/script.py\", line 5, in digest\n    with p.open(\"rb\") as f:\n         ^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/RUN.py'",
+  "duration": 1.63,
+  "returncode": 1,
+  "hub_request_id": "hreq_456ffa28dbc74ed9"
+}

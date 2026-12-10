@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "phase": "generated",
+  "sourceManifestGit": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+  "originalFreezeSHA256": "e63e75daea15923e0cbd2825c1f05b7540f53534f6379a2ca691744a8ee09401",
+  "generatorResultSHA256": "8b0c2f303c2dfd49a33b8f7fd2a9a9e1eda7e09f8b8309ee12fbfcae7da8e7f5",
+  "generatorProviderSHA256": "e1b38e9d91db25563aa20272e9f6856a8c004e7f365a3aadb64d19b41c638618",
+  "rows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 763468,
+      "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2398480,
+      "device": 2049,
+      "mtimeNs": 1796920246195086435
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "bytes": 62062,
+      "sha256": "f425cca6584db9dead42bc27d84d888aaedd2cc74310c7fb77d740f461121675",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2398510,
+      "device": 2049,
+      "mtimeNs": 1796920436082074376
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "bytes": 6907,
+      "sha256": "91eb511efe9ac6769f65f2aee44c9b8058c11da06115a106c3bc12029178cc46",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2398513,
+      "device": 2049,
+      "mtimeNs": 1796920246197569297
+    }
+  ],
+  "atUTC": "2026-12-10T16:35:36.402039+00:00",
+  "status": "ACTUAL_PRODUCER_OUTPUT_DATA_JOIN"
+}

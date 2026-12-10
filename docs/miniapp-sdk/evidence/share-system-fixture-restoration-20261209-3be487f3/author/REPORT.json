@@ -1,0 +1,101 @@
+{
+  "acceptedProposal": {
+    "all54PayloadsCopiedExact": true,
+    "manifestSHA256": "a6ac0a4140ba48940b9a109f7e19b86fb8d6b635fd62c98a04556b344543c8ea",
+    "patchSHA256": "fa1cafa3a3a4cb26f0a66fd2bd130e647e7cdec3fba2ca76c06e586cd0f69069"
+  },
+  "actualPatch": {
+    "bytes": 26247,
+    "sha256": "01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3"
+  },
+  "atUTC": "2026-12-09T18:34:30.323307+00:00",
+  "authoringHistory": "Original new-worktree sparse-pattern O_EXCL refusal is preserved. The second operation changed only newly owned sparse metadata, initialized the missing index with original read-tree -mu HEAD, and applied exact approved bytes.",
+  "base": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "branch": "fix/share-system-fixture-oracle-20261209-3be487f3",
+  "change": "Restore the existing optional real-system Share fixture with only a74-byte typed CancellationError guard; exclude its directory from the existing ordinary SwiftPM test target and retain exact approved provenance documentation.",
+  "kind": "FROZEN_ACTUAL_THREE_PATH_SOURCE",
+  "knownLimits": [
+    "The original augmentation operation remains unrecovered although PREPARATION attributes the historical fixture to our lane.",
+    "The restored optional file is not automatically mounted in a current ActionsLab app; a current reviewed host binding is separate.",
+    "One original837 Package.swift row is invalidated by this source change; zero authored14/current44 intersections.",
+    "The inherited original host whitespace yields raw source diff-check2 and is preserved byte-exact.",
+    "Live Package physical0664 is distinct from Git100644 and evidence0644."
+  ],
+  "operationalSourceFilesHeldFrozen": true,
+  "owner": "/root/miniapps_share",
+  "ownership": {
+    "PConflict": false,
+    "SourceConflict": false,
+    "originalInboxClaim": "msg-5d7d159359b94f19aa07a273745ad6b8",
+    "soleSourcePeer": "/root/shortcuts_source"
+  },
+  "preservation": {
+    "currentConsumersSameAsReviewedReadset": true,
+    "existingTestTargetFilesUntouched": 4,
+    "historicalActualCancellationErrorReceiptRetained": true,
+    "ordinarySharingUnchanged": true,
+    "original11UIMethodsUnchanged": true,
+    "originalHostWholeInverse": true,
+    "packageWholeInverse": true,
+    "successOracleAndReceiptIDsUnchanged": true,
+    "wholeProposalReconstructedFromActualSource": true
+  },
+  "qualification": {
+    "MacActions": 0,
+    "actualFollowingShortcutAction": "NOT_RUN; next20 remains host arithmetic",
+    "compiler": "NOT_RUN",
+    "currentSystemShareUI11": "NOT_RUN",
+    "priorWait19": "NOT_RUN preserved",
+    "projectGenerator": "NOT_RUN",
+    "unitOrUITests": "NOT_RUN"
+  },
+  "schemaVersion": 1,
+  "source": [
+    {
+      "GitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "GitMode": "100644",
+      "bytes": 4990,
+      "evidenceMode": "0644",
+      "matchesApprovedProposal": true,
+      "matchesIndex": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "physicalMode": "0664",
+      "physicalNlink": 1,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+    },
+    {
+      "GitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "GitMode": "100644",
+      "bytes": 20612,
+      "evidenceMode": "0644",
+      "matchesApprovedProposal": true,
+      "matchesIndex": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "physicalMode": "0644",
+      "physicalNlink": 1,
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+    },
+    {
+      "GitBlob": "7d73f8f545fd19cd80c174edfbc411b8ad2d6dac",
+      "GitMode": "100644",
+      "bytes": 3474,
+      "evidenceMode": "0644",
+      "matchesApprovedProposal": true,
+      "matchesIndex": true,
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "physicalMode": "0644",
+      "physicalNlink": 1,
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f"
+    }
+  ],
+  "sourceBoundaries": {
+    "historicalPacketsModified": false,
+    "newDependency": false,
+    "newRuntimeStoreOrMaterializer": false,
+    "newTarget": false,
+    "oldHostAppQAUIArtifactsModified": false,
+    "sdkSourceOrCurrent44Changed": false
+  },
+  "status": "STAGED_FOR_ROOT_AND_SOURCE_REVIEW; no commit or push",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3"
+}

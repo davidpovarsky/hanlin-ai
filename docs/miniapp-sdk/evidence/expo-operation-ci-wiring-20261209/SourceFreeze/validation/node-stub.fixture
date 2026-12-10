@@ -1,0 +1,5 @@
+#!/usr/bin/bash
+printf '%s\0' "$@" > "$FIXTURE_ARGV_PATH"
+printf 'controlled stdout\n'
+printf 'controlled stderr\n' >&2
+exit "$FIXTURE_EXIT"

@@ -1,0 +1,1117 @@
+{
+  "at": "2026-12-08T09:07:21.186922+00:00",
+  "scope": "READ_ONLY original known custody/source-cache metadata and installed toolchain versions",
+  "directories": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof",
+      "exists": true,
+      "symlink": false,
+      "directEntries": [
+        {
+          "name": "PREFLIGHT.json",
+          "type": "file",
+          "bytes": 8244,
+          "symlink": false
+        },
+        {
+          "name": "RESULT.json",
+          "type": "file",
+          "bytes": 153184,
+          "symlink": false
+        },
+        {
+          "name": "apfs-volume.json",
+          "type": "file",
+          "bytes": 5390,
+          "symlink": false
+        },
+        {
+          "name": "derived-checkpoint.jsonl",
+          "type": "file",
+          "bytes": 31991449,
+          "symlink": false
+        },
+        {
+          "name": "derived-donor-before.jsonl",
+          "type": "file",
+          "bytes": 31991493,
+          "symlink": false
+        },
+        {
+          "name": "donor-attempt-ORIGINAL-UNIT-HOST.json",
+          "type": "file",
+          "bytes": 4030,
+          "symlink": false
+        },
+        {
+          "name": "donor-attempt-after-sources.json",
+          "type": "file",
+          "bytes": 4111326,
+          "symlink": false
+        },
+        {
+          "name": "donor-attempt-before-sources.json",
+          "type": "file",
+          "bytes": 4111326,
+          "symlink": false
+        },
+        {
+          "name": "donor-attempt-current-generated.xctestrun",
+          "type": "file",
+          "bytes": 10516,
+          "symlink": false
+        },
+        {
+          "name": "donor-attempt-managed-plan.json",
+          "type": "file",
+          "bytes": 533,
+          "symlink": false
+        },
+        {
+          "name": "donor-attempt-receipt.json",
+          "type": "file",
+          "bytes": 20269,
+          "symlink": false
+        },
+        {
+          "name": "lsof-derived-after.json",
+          "type": "file",
+          "bytes": 299,
+          "symlink": false
+        },
+        {
+          "name": "lsof-derived-before.json",
+          "type": "file",
+          "bytes": 299,
+          "symlink": false
+        },
+        {
+          "name": "lsof-positive-after.json",
+          "type": "file",
+          "bytes": 514,
+          "symlink": false
+        },
+        {
+          "name": "lsof-positive-before.json",
+          "type": "file",
+          "bytes": 514,
+          "symlink": false
+        },
+        {
+          "name": "lsof-positive-final.json",
+          "type": "file",
+          "bytes": 514,
+          "symlink": false
+        },
+        {
+          "name": "native-copy-derived.json",
+          "type": "file",
+          "bytes": 435,
+          "symlink": false
+        },
+        {
+          "name": "native-scoped-writers-after.json",
+          "type": "file",
+          "bytes": 794,
+          "symlink": false
+        },
+        {
+          "name": "native-scoped-writers-before.json",
+          "type": "file",
+          "bytes": 794,
+          "symlink": false
+        },
+        {
+          "name": "open-handle-positive-control",
+          "type": "file",
+          "bytes": 44,
+          "symlink": false
+        },
+        {
+          "name": "original-unit-acceptance-plan.json",
+          "type": "file",
+          "bytes": 20634,
+          "symlink": false
+        },
+        {
+          "name": "source-identity.json",
+          "type": "file",
+          "bytes": 399,
+          "symlink": false
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+      "exists": true,
+      "symlink": false,
+      "directEntries": [
+        {
+          "name": ".storage-keep",
+          "type": "file",
+          "bytes": 1185,
+          "symlink": false
+        },
+        {
+          "name": ".storage-pin",
+          "type": "file",
+          "bytes": 2186,
+          "symlink": false
+        },
+        {
+          "name": "artifacts",
+          "type": "directory",
+          "bytes": 160,
+          "symlink": false
+        },
+        {
+          "name": "checkouts",
+          "type": "directory",
+          "bytes": 1472,
+          "symlink": false
+        },
+        {
+          "name": "prebuilts",
+          "type": "directory",
+          "bytes": 96,
+          "symlink": false
+        },
+        {
+          "name": "repositories",
+          "type": "directory",
+          "bytes": 1472,
+          "symlink": false
+        },
+        {
+          "name": "workspace-state.json",
+          "type": "file",
+          "bytes": 45046,
+          "symlink": false
+        }
+      ]
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts",
+      "exists": true,
+      "symlink": false,
+      "directEntries": [
+        {
+          "name": "BitByteData",
+          "type": "directory",
+          "bytes": 544,
+          "symlink": false
+        },
+        {
+          "name": "CoreXLSX",
+          "type": "directory",
+          "bytes": 1024,
+          "symlink": false
+        },
+        {
+          "name": "LLM.swift",
+          "type": "directory",
+          "bytes": 512,
+          "symlink": false
+        },
+        {
+          "name": "LRUCache",
+          "type": "directory",
+          "bytes": 480,
+          "symlink": false
+        },
+        {
+          "name": "LaTeXSwiftUI",
+          "type": "directory",
+          "bytes": 416,
+          "symlink": false
+        },
+        {
+          "name": "MarkdownUI",
+          "type": "directory",
+          "bytes": 512,
+          "symlink": false
+        },
+        {
+          "name": "MathJaxSwift",
+          "type": "directory",
+          "bytes": 384,
+          "symlink": false
+        },
+        {
+          "name": "NetworkImage",
+          "type": "directory",
+          "bytes": 512,
+          "symlink": false
+        },
+        {
+          "name": "RichTextKit",
+          "type": "directory",
+          "bytes": 608,
+          "symlink": false
+        },
+        {
+          "name": "SWCompression",
+          "type": "directory",
+          "bytes": 512,
+          "symlink": false
+        },
+        {
+          "name": "SwiftDraw",
+          "type": "directory",
+          "bytes": 608,
+          "symlink": false
+        },
+        {
+          "name": "SwiftSoup",
+          "type": "directory",
+          "bytes": 672,
+          "symlink": false
+        },
+        {
+          "name": "SwiftUI-Shimmer",
+          "type": "directory",
+          "bytes": 384,
+          "symlink": false
+        },
+        {
+          "name": "SwiftyJSON",
+          "type": "directory",
+          "bytes": 608,
+          "symlink": false
+        },
+        {
+          "name": "TorahInspectorKit",
+          "type": "directory",
+          "bytes": 608,
+          "symlink": false
+        },
+        {
+          "name": "XMLCoder",
+          "type": "directory",
+          "bytes": 928,
+          "symlink": false
+        },
+        {
+          "name": "Yams",
+          "type": "directory",
+          "bytes": 1024,
+          "symlink": false
+        },
+        {
+          "name": "ZIPFoundation",
+          "type": "directory",
+          "bytes": 576,
+          "symlink": false
+        },
+        {
+          "name": "a2ui",
+          "type": "directory",
+          "bytes": 1504,
+          "symlink": false
+        },
+        {
+          "name": "equatable",
+          "type": "directory",
+          "bytes": 736,
+          "symlink": false
+        },
+        {
+          "name": "eventsource",
+          "type": "directory",
+          "bytes": 352,
+          "symlink": false
+        },
+        {
+          "name": "hanlin-streaming-markdown",
+          "type": "directory",
+          "bytes": 800,
+          "symlink": false
+        },
+        {
+          "name": "highlightswift",
+          "type": "directory",
+          "bytes": 320,
+          "symlink": false
+        },
+        {
+          "name": "ios-spm",
+          "type": "directory",
+          "bytes": 224,
+          "symlink": false
+        },
+        {
+          "name": "iosMath",
+          "type": "directory",
+          "bytes": 800,
+          "symlink": false
+        },
+        {
+          "name": "opentelemetry-swift-core",
+          "type": "directory",
+          "bytes": 736,
+          "symlink": false
+        },
+        {
+          "name": "swift",
+          "type": "directory",
+          "bytes": 576,
+          "symlink": false
+        },
+        {
+          "name": "swift-ai-sdk",
+          "type": "directory",
+          "bytes": 1088,
+          "symlink": false
+        },
+        {
+          "name": "swift-argument-parser",
+          "type": "directory",
+          "bytes": 864,
+          "symlink": false
+        },
+        {
+          "name": "swift-atomics",
+          "type": "directory",
+          "bytes": 576,
+          "symlink": false
+        },
+        {
+          "name": "swift-cmark",
+          "type": "directory",
+          "bytes": 1056,
+          "symlink": false
+        },
+        {
+          "name": "swift-collections",
+          "type": "directory",
+          "bytes": 768,
+          "symlink": false
+        },
+        {
+          "name": "swift-html-entities",
+          "type": "directory",
+          "bytes": 544,
+          "symlink": false
+        },
+        {
+          "name": "swift-json-schema",
+          "type": "directory",
+          "bytes": 640,
+          "symlink": false
+        },
+        {
+          "name": "swift-log",
+          "type": "directory",
+          "bytes": 736,
+          "symlink": false
+        },
+        {
+          "name": "swift-markdown",
+          "type": "directory",
+          "bytes": 640,
+          "symlink": false
+        },
+        {
+          "name": "swift-nio",
+          "type": "directory",
+          "bytes": 960,
+          "symlink": false
+        },
+        {
+          "name": "swift-sdk",
+          "type": "directory",
+          "bytes": 576,
+          "symlink": false
+        },
+        {
+          "name": "swift-syntax",
+          "type": "directory",
+          "bytes": 1120,
+          "symlink": false
+        },
+        {
+          "name": "swift-system",
+          "type": "directory",
+          "bytes": 576,
+          "symlink": false
+        },
+        {
+          "name": "swift-tree-sitter",
+          "type": "directory",
+          "bytes": 640,
+          "symlink": false
+        },
+        {
+          "name": "tree-sitter",
+          "type": "directory",
+          "bytes": 928,
+          "symlink": false
+        },
+        {
+          "name": "tree-sitter-bash",
+          "type": "directory",
+          "bytes": 992,
+          "symlink": false
+        },
+        {
+          "name": "uim-swift",
+          "type": "directory",
+          "bytes": 320,
+          "symlink": false
+        }
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts"
+      ],
+      "pid": 30225,
+      "pgid": 30225,
+      "signals": [],
+      "exit": 0,
+      "seconds": 1.887373792,
+      "stdout": "1174040\t/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts\n",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-skA",
+        "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts"
+      ],
+      "pid": 30231,
+      "pgid": 30231,
+      "signals": [],
+      "exit": 0,
+      "seconds": 0.5103931659999998,
+      "stdout": "1022499\t/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts\n",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "pid": 30233,
+      "pgid": 30233,
+      "signals": [],
+      "exit": 0,
+      "seconds": 0.26654370799999993,
+      "stdout": "Xcode 27.2\nBuild version 27B52\n",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+        "--version"
+      ],
+      "pid": 30234,
+      "pgid": 30234,
+      "signals": [],
+      "exit": 0,
+      "seconds": 0.15611304099999979,
+      "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 ",
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "proofFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/PREFLIGHT.json",
+      "bytes": 8244,
+      "sha256": "3bdda1e7112ee1830ddc99913f36d2b057f7de0fc8db30ca776003bc041e96d6",
+      "jsonKeys": [
+        "actual_App_unit_invocations",
+        "actual_original_BFT",
+        "available_before_bytes",
+        "bft_descriptor_qualified",
+        "cache_last_attempt_source",
+        "copied_original_evidence",
+        "destination",
+        "donor_handles_before",
+        "donors",
+        "inventory_before",
+        "native_copy",
+        "native_scoped_writers_before",
+        "original_workspace_lock",
+        "pin_check_before",
+        "prior_source_custody",
+        "recorded_command_groups_before",
+        "release_qualified",
+        "source_context",
+        "source_mirror_recloned",
+        "started",
+        "status"
+      ],
+      "scalars": {
+        "actual_App_unit_invocations": 0,
+        "available_before_bytes": 13928636416,
+        "bft_descriptor_qualified": true,
+        "cache_last_attempt_source": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "destination": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889",
+        "native_copy": "Darwin copyfile COPYFILE_ALL|RECURSIVE|CLONE|EXCL|NOFOLLOW; data-copy fallback rejected by callback and zero copied-byte counter required",
+        "release_qualified": false,
+        "source_context": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "source_mirror_recloned": false,
+        "started": "2026-12-06T03:53:43.864469+00:00",
+        "status": "IN_PROGRESS"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/RESULT.json",
+      "bytes": 153184,
+      "sha256": "452503f511454876a27283d45d775ec6f08c43aa2647a7ce9669632c819a4e8b",
+      "jsonKeys": [
+        "actual_App_unit_invocations",
+        "actual_original_BFT",
+        "available_after_bytes",
+        "available_before_bytes",
+        "bft_descriptor_qualified",
+        "cache_last_attempt_source",
+        "copied_original_evidence",
+        "copies",
+        "critical_hashes",
+        "destination",
+        "donor_deleted",
+        "donor_handles_after",
+        "donor_handles_before",
+        "donors",
+        "elapsed_seconds",
+        "finished",
+        "inventory_before",
+        "native_build_started",
+        "native_copy",
+        "native_scoped_writers_after",
+        "native_scoped_writers_before",
+        "original_workspace_lock",
+        "original_workspace_lock_released",
+        "pin_check_after",
+        "pin_check_before",
+        "pins_modified",
+        "prior_source_custody",
+        "qualification",
+        "recorded_command_groups_after",
+        "recorded_command_groups_before",
+        "release_qualified",
+        "root_dependency_lock",
+        "source_context",
+        "source_mirror_recloned",
+        "started",
+        "status",
+        "verification"
+      ],
+      "scalars": {
+        "actual_App_unit_invocations": 0,
+        "available_after_bytes": 13848354816,
+        "available_before_bytes": 13928636416,
+        "bft_descriptor_qualified": true,
+        "cache_last_attempt_source": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "destination": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889",
+        "donor_deleted": false,
+        "elapsed_seconds": 34.89085424999939,
+        "finished": "2026-12-06T03:54:18.755239+00:00",
+        "native_build_started": false,
+        "native_copy": "Darwin copyfile COPYFILE_ALL|RECURSIVE|CLONE|EXCL|NOFOLLOW; data-copy fallback rejected by callback and zero copied-byte counter required",
+        "original_workspace_lock_released": true,
+        "pins_modified": false,
+        "qualification": "Cache checkpoint only: actual original Debug BFT verdict remains BUILT_FOR_TESTING. Native App test invocations remain0. Release qualification remains false. BFT/descriptor qualification alone reflects the original status. Product identities and original failed/passed build receipts are preserved without relabeling. Detached/shared services are not inferred from recorded group closure.",
+        "release_qualified": false,
+        "source_context": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "source_mirror_recloned": false,
+        "started": "2026-12-06T03:53:43.864469+00:00",
+        "status": "CLOSED_CACHE_CUSTODY_VERIFIED"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/apfs-volume.json",
+      "bytes": 5390,
+      "sha256": "b5f993e6610c526141dc0c986fd5aa92506aff20531dad8aa315f03a8c532869",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 0,
+        "finished": "2026-12-06T03:53:44.118555+00:00",
+        "started": "2026-12-06T03:53:43.932992+00:00",
+        "stderr": "",
+        "stdout": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>AESHardware</key>\n\t<true/>\n\t<key>APFSContainerFree</key>\n\t<integer>13926653952</integer>\n\t<key>APFSContainerReference</key>\n\t<string>disk2</string>\n\t<key>APFSContainerSize</key>\n\t<integer>494384795648</integer>\n\t<key>APFSPhysicalStores</key>\n\t<array>\n\t\t<dict>\n\t\t\t<key>APFSPhysicalStore</key>\n\t\t\t<string>disk0s2</string>\n\t\t</dict>\n\t</array>\n\t<key>APFSSnapshot</key>\n\t<false/>\n\t<key>APFSVolumeGroupID</key>\n\t<string>4844FBEC-86E0-4959-97E9-5B936AE20601</string>\n\t<key>Bootable</key>\n\t<true/>\n\t<key>BooterDeviceIdentifier</key>\n\t<string>disk2s2</string>\n\t<key>BusProtocol</key>\n\t<string>Apple Fabric</string>\n\t<key>CanBeMadeBootable</key>\n\t<false/>\n\t<key>CanBeMadeBootableRequiresDestroy</key>\n\t<false/>\n\t<key>CapacityInUse</key>\n\t<integer>431225380864</integer>\n\t<key>Content</key>\n\t<string>41504653-0000-11AA-AA11-00306543ECAC</string>\n\t<key>DeviceBlockSize</key>\n\t<integer>4096</integer>\n\t<key>DeviceIdentifier</key>\n\t<string>disk2s5</string>\n\t<key>DeviceNode</key>\n\t<string>/dev/disk2s5</string>\n\t<key>DeviceTreePath</key>\n\t<string>IODeviceTree:/arm-io/ans@47400000/iop-ans-nub/AppleANS3CGv2Controller</string>\n\t<key>DiskUUID</key>\n\t<string>4844FBEC-86E0-4959-97E9-5B936AE20601</string>\n\t<key>Ejectable</key>\n\t<false/>\n\t<key>EjectableMediaAutomaticUnderSoftwareControl</key>\n\t<false/>\n\t<key>EjectableOnly</key>\n\t<false/>\n\t<key>Encryption</key>\n\t<true/>\n\t<key>EncryptionThisVolumeProper</key>\n\t<true/>\n\t<key>FileVault</key>\n\t<false/>\n\t<key>FilesystemName</key>\n\t<string>APFS</string>\n\t<key>FilesystemType</key>\n\t<string>apfs</string>\n\t<key>FilesystemUserVisibleName</key>\n\t<string>APFS</string>\n\t<key>FreeSpace</key>\n\t<integer>0</integer>\n\t<key>GlobalPermissionsEnabled</key>\n\t<true/>\n\t<key>IOKitSize</key>\n\t<integer>494384795648</integer>\n\t<key>IORegistryEntryName</key>\n\t<string>Data</string>\n\t<key>Internal</key>\n\t<true/>\n\t<key>Locked</key>\n\t<false/>\n\t<key>MediaName</key>\n\t<string></string>\n\t<key>MediaType</key>\n\t<string>Generic</string>\n\t<key>MountPoint</key>\n\t<string>/System/Volumes/Data</string>\n\t<key>OSInternalMedia</key>\n\t<false/>\n\t<key>ParentWholeDisk</key>\n\t<string>disk2</string>\n\t<key>PartitionMapPartition</key>\n\t<false/>\n\t<key>RAIDMaster</key>\n\t<false/>\n\t<key>RAIDSlice</key>\n\t<false/>\n\t<key>RecoveryDeviceIdentifier</key>\n\t<string>disk2s3</string>\n\t<key>Removable</key>\n\t<false/>\n\t<key>RemovableMedia</key>\n\t<false/>\n\t<key>RemovableMediaOrExternalDevice</key>\n\t<false/>\n\t<key>SMARTDeviceSpecificKeysMayVaryNotGuaranteed</key>\n\t<dict>\n\t\t<key>AVAILABLE_SPARE</key>\n\t\t<integer>100</integer>\n\t\t<key>AVAILABLE_SPARE_THRESHOLD</key>\n\t\t<integer>99</integer>\n\t\t<key>CONTROLLER_BUSY_TIME_0</key>\n\t\t<integer>0</integer>\n\t\t<key>CONTROLLER_BUSY_TIME_1</key>\n\t\t<integer>0</integer>\n\t\t<key>DATA_UNITS_READ_0</key>\n\t\t<integer>120278141</integer>\n\t\t<key>DATA_UNITS_READ_1</key>\n\t\t<integer>0</integer>\n\t\t<key>DATA_UNITS_WRITTEN_0</key>\n\t\t<integer>156268090</integer>\n\t\t<key>DATA_UNITS_WRITTEN_1</key>\n\t\t<integer>0</integer>\n\t\t<key>HOST_READ_COMMANDS_0</key>\n\t\t<integer>1912486119</integer>\n\t\t<key>HOST_READ_COMMANDS_1</key>\n\t\t<integer>0</integer>\n\t\t<key>HOST_WRITE_COMMANDS_0</key>\n\t\t<integer>3750941480</integer>\n\t\t<key>HOST_WRITE_COMMANDS_1</key>\n\t\t<integer>0</integer>\n\t\t<key>MEDIA_ERRORS_0</key>\n\t\t<integer>0</integer>\n\t\t<key>MEDIA_ERRORS_1</key>\n\t\t<integer>0</integer>\n\t\t<key>NUM_ERROR_INFO_LOG_ENTRIES_0</key>\n\t\t<integer>0</integer>\n\t\t<key>NUM_ERROR_INFO_LOG_ENTRIES_1</key>\n\t\t<integer>0</integer>\n\t\t<key>PERCENTAGE_USED</key>\n\t\t<integer>5</integer>\n\t\t<key>POWER_CYCLES_0</key>\n\t\t<integer>435</integer>\n\t\t<key>POWER_CYCLES_1</key>\n\t\t<integer>0</integer>\n\t\t<key>POWER_ON_HOURS_0</key>\n\t\t<integer>811</integer>\n\t\t<key>POWER_ON_HOURS_1</key>\n\t\t<integer>0</integer>\n\t\t<key>TEMPERATURE</key>\n\t\t<integer>319</integer>\n\t\t<key>UNSAFE_SHUTDOWNS_0</key>\n\t\t<integer>245</integer>\n\t\t<key>UNSAFE_SHUTDOWNS_1</key>\n\t\t<integer>0</integer>\n\t</dict>\n\t<key>SMARTStatus</key>\n\t<string>Verified</string>\n\t<key>Sealed</key>\n\t<string>No</string>\n\t<key>Size</key>\n\t<integer>494384795648</integer>\n\t<key>SolidState</key>\n\t<true/>\n\t<key>SupportsGlobalPermissionsDisable</key>\n\t<true/>\n\t<key>SystemImage</key>\n\t<false/>\n\t<key>TotalSize</key>\n\t<integer>494384795648</integer>\n\t<key>VolumeAllocationBlockSize</key>\n\t<integer>4096</integer>\n\t<key>VolumeName</key>\n\t<string>Data</string>\n\t<key>VolumeSize</key>\n\t<integer>0</integer>\n\t<key>VolumeUUID</key>\n\t<string>4844FBEC-86E0-4959-97E9-5B936AE20601</string>\n\t<key>WholeDisk</key>\n\t<false/>\n\t<key>Writable</key>\n\t<true/>\n\t<key>WritableMedia</key>\n\t<true/>\n\t<key>WritableVolume</key>\n\t<true/>\n</dict>\n</plist>\n"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/derived-checkpoint.jsonl",
+      "bytes": 31991449
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/derived-donor-before.jsonl",
+      "bytes": 31991493
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-ORIGINAL-UNIT-HOST.json",
+      "bytes": 4030,
+      "sha256": "7266be839bf776399c6cf116427347cdd20410c4099728ac18365b1cbb0b111c",
+      "jsonKeys": [
+        "appBundleIdentifier",
+        "configuration",
+        "isUITestBundle",
+        "module",
+        "originalApplicationPackage",
+        "originalSDKResourceBundles",
+        "productSHA256",
+        "target",
+        "testBundle",
+        "testBundleIdentifier",
+        "testHost",
+        "unitHostEnvironment"
+      ],
+      "scalars": {
+        "appBundleIdentifier": "com.itorah.chavrusachat",
+        "configuration": "Debug",
+        "isUITestBundle": false,
+        "module": "AI_HLYTests",
+        "target": "AI_HLYTests",
+        "testBundle": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/PlugIns/AI_HLYTests.xctest",
+        "testBundleIdentifier": "com.itorah.chavrusachat.tests",
+        "testHost": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app",
+        "unitHostEnvironment": "1"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-after-sources.json",
+      "bytes": 4111326
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-before-sources.json",
+      "bytes": 4111326
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-current-generated.xctestrun",
+      "bytes": 10516,
+      "sha256": "df0a5eec8eda3908b94e57e3f5ed3d78e6c45e7c8c8b3042db373445b53904e9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-managed-plan.json",
+      "bytes": 533,
+      "sha256": "28224aa19560a7c94c0369f07ebea1192f45e57241bf5d5c05be2f4ea20c463e",
+      "jsonKeys": [
+        "derived",
+        "job_key",
+        "package_key",
+        "packages",
+        "profile",
+        "project",
+        "sources",
+        "workspace",
+        "workspace_lock_key"
+      ],
+      "scalars": {
+        "derived": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d",
+        "job_key": "90b41f2454038356325f696d",
+        "package_key": "9bb1f462248d2a0ee27a34da",
+        "packages": "/Users/m1/caches/managed/packages/9bb1f462248d2a0ee27a34da",
+        "profile": "ios27-debug-p0-native-7d404929",
+        "project": "hanlin-ai",
+        "sources": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d",
+        "workspace": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "workspace_lock_key": "17b2758f1fa033b0e95cc583.workspace.lock"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-receipt.json",
+      "bytes": 20269,
+      "sha256": "5dca15809b44273de687701b0712790982ea26aeb459ce2df6b9bd54b32dc549",
+      "jsonKeys": [
+        "changedLockPaths",
+        "changedSourcePaths",
+        "commands",
+        "expectedInvocationCount",
+        "expectedMethodCount",
+        "finished_epoch",
+        "free_after",
+        "generatedXctestrun",
+        "group",
+        "managedPlan",
+        "originalA2UIPreparation",
+        "originalA2UIPreparationScriptSHA256",
+        "phase",
+        "preservedPriorDescriptors",
+        "selectors",
+        "source",
+        "sourceSnapshotSHA256",
+        "started_epoch",
+        "status",
+        "testSourceSHA256",
+        "toolchain",
+        "unitHostIdentity"
+      ],
+      "scalars": {
+        "expectedInvocationCount": 32,
+        "expectedMethodCount": 16,
+        "finished_epoch": 1796528888.141377,
+        "free_after": 11942166528,
+        "group": "all-selected-build-only",
+        "originalA2UIPreparationScriptSHA256": "dbd8d4f9ec21c113ba2dbb23c05959d10d0ded75ce7bfa302221a711d2bae8b1",
+        "phase": "build",
+        "source": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "sourceSnapshotSHA256": "d5aaf9692f2d28eeea42e0dfee7ee433a06e44ee0e4bd892b40cb0fd7a4fb270",
+        "started_epoch": 1796528719.528894,
+        "status": "BUILT_FOR_TESTING",
+        "toolchain": "Xcode 27.2\nBuild version 27B52"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/lsof-derived-after.json",
+      "bytes": 299,
+      "sha256": "e3e92d8d4947386623d0750486856401e527480be8f08a5f986929ed2fd65d2b",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 1,
+        "finished": "2026-12-06T03:54:18.511359+00:00",
+        "started": "2026-12-06T03:54:15.844512+00:00",
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/lsof-derived-before.json",
+      "bytes": 299,
+      "sha256": "2f55ed513420e28edeef8e6e268d82fef5e9b374b77804095201f633fd629d7e",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 1,
+        "finished": "2026-12-06T03:53:47.925606+00:00",
+        "started": "2026-12-06T03:53:44.384916+00:00",
+        "stderr": "",
+        "stdout": ""
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/lsof-positive-after.json",
+      "bytes": 514,
+      "sha256": "174a01d41822974a721ff830226ba6f998e359365ca1d77480d0427ba7cfabcf",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 0,
+        "finished": "2026-12-06T03:53:48.153835+00:00",
+        "started": "2026-12-06T03:53:47.926263+00:00",
+        "stderr": "",
+        "stdout": "p4949\nu501\nf4\nau\nn/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/open-handle-positive-control\n"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/lsof-positive-before.json",
+      "bytes": 514,
+      "sha256": "2df991193dd4b7bb47452781ef688dd59798704658c237957696a1a7e14dbc51",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 0,
+        "finished": "2026-12-06T03:53:44.384527+00:00",
+        "started": "2026-12-06T03:53:44.119278+00:00",
+        "stderr": "",
+        "stdout": "p4949\nu501\nf4\nau\nn/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/open-handle-positive-control\n"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/lsof-positive-final.json",
+      "bytes": 514,
+      "sha256": "4e6b3288f8b82d462ed713e4996e0e79b5319e4ee71769434c8fcdd0a526c43b",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 0,
+        "finished": "2026-12-06T03:54:18.753509+00:00",
+        "started": "2026-12-06T03:54:18.511800+00:00",
+        "stderr": "",
+        "stdout": "p4949\nu501\nf4\nau\nn/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/open-handle-positive-control\n"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/native-copy-derived.json",
+      "bytes": 435,
+      "sha256": "0289fabb4da8d471cb3ed511da3988ca64a8a98f17013d87689083f862ac40a3",
+      "jsonKeys": [
+        "copy_state_read",
+        "data_bytes_copied",
+        "destination",
+        "errno",
+        "events",
+        "finished",
+        "return_code",
+        "started"
+      ],
+      "scalars": {
+        "copy_state_read": 0,
+        "data_bytes_copied": 0,
+        "destination": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived",
+        "errno": 0,
+        "finished": "2026-12-06T03:54:05.402495+00:00",
+        "return_code": 0,
+        "started": "2026-12-06T03:53:52.231077+00:00"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/native-scoped-writers-after.json",
+      "bytes": 794,
+      "sha256": "256c467b721f642ca94fa5fd7dbb372de31ab154d47465e077927a9e53f4a73a",
+      "jsonKeys": [
+        "argv_retained",
+        "candidate_count",
+        "confirmed_exit_or_zombie_count",
+        "environment_decoded_or_retained",
+        "finished",
+        "matching_live_writers",
+        "metadata_rows",
+        "reader_path",
+        "reader_sha256",
+        "scope",
+        "started",
+        "status"
+      ],
+      "scalars": {
+        "argv_retained": false,
+        "candidate_count": 2,
+        "confirmed_exit_or_zombie_count": 0,
+        "environment_decoded_or_retained": false,
+        "finished": "2026-12-06T03:54:05.440484+00:00",
+        "metadata_rows": 1653,
+        "reader_path": "/Users/m1/builds/hanlin-integration-release-7d404929/tools/launch-original-ui-3c31d686-attempt03.py",
+        "reader_sha256": "f7f7ed150d70e447531d1fe8fd65ec23d558bdb76004f9bbc53d372f20dfcc95",
+        "started": "2026-12-06T03:54:05.409534+00:00",
+        "status": "NO_MATCHING_LIVE_OWNED_BUILD_WRITER"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/native-scoped-writers-before.json",
+      "bytes": 794,
+      "sha256": "eb6669986ea19a056ca347035320f7f76b6a505fe8af103d5d84cdf99411aa35",
+      "jsonKeys": [
+        "argv_retained",
+        "candidate_count",
+        "confirmed_exit_or_zombie_count",
+        "environment_decoded_or_retained",
+        "finished",
+        "matching_live_writers",
+        "metadata_rows",
+        "reader_path",
+        "reader_sha256",
+        "scope",
+        "started",
+        "status"
+      ],
+      "scalars": {
+        "argv_retained": false,
+        "candidate_count": 2,
+        "confirmed_exit_or_zombie_count": 0,
+        "environment_decoded_or_retained": false,
+        "finished": "2026-12-06T03:53:52.228726+00:00",
+        "metadata_rows": 1651,
+        "reader_path": "/Users/m1/builds/hanlin-integration-release-7d404929/tools/launch-original-ui-3c31d686-attempt03.py",
+        "reader_sha256": "f7f7ed150d70e447531d1fe8fd65ec23d558bdb76004f9bbc53d372f20dfcc95",
+        "started": "2026-12-06T03:53:52.199152+00:00",
+        "status": "NO_MATCHING_LIVE_OWNED_BUILD_WRITER"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/open-handle-positive-control",
+      "bytes": 44,
+      "sha256": "6609dade9177efecc6ff55cccbebc08861c451e56ce3d4221ad4b2ba2577bc1e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/original-unit-acceptance-plan.json",
+      "bytes": 20634,
+      "sha256": "c8674adc6e066a771c1994a6537230a72f3275ad67cc6d3ecee3c645bfd988a9",
+      "jsonKeys": [
+        "driver_sha256",
+        "test_source_sha256",
+        "groups",
+        "configuration",
+        "total_methods",
+        "total_invocations",
+        "execution_context",
+        "generated_descriptor_qualification",
+        "original_methods",
+        "original_invocations",
+        "supplemental_methods",
+        "supplemental_invocations",
+        "driver_lifecycle_qualification",
+        "driver_lifecycle_qualification_sha256",
+        "execution_sha256",
+        "profile_routing_receipt",
+        "profile_routing_receipt_sha256",
+        "runtime_incremental_need_gib",
+        "runtime_budget_reason",
+        "cache_recovery_receipt",
+        "cache_recovery_receipt_sha256",
+        "source",
+        "tree",
+        "status",
+        "prior_plan",
+        "prior_plan_sha256",
+        "previous_source",
+        "only_changed_paths",
+        "updated_epoch",
+        "original_build_manager_need_gib",
+        "original_build_manager_margin_gib",
+        "cold_build_required",
+        "aggregate_concurrent_floor_gib",
+        "root_UI_growth_gib",
+        "runtime_concurrent_floor_gib",
+        "runtime_authorized_after_BFT_pass_and_fresh_capacity",
+        "runtime_hold",
+        "allowed_dirty_source_sha256",
+        "prepared_native_inputs_reused_without_rebuilding",
+        "prepared_input_boundary",
+        "original_host_zip_sha256",
+        "native_catalog_sha256",
+        "closed_previous_debug_custody",
+        "closed_previous_debug_custody_sha256",
+        "warm_estimate_basis",
+        "release_compiled_product_reuse_prohibited_reason",
+        "commands",
+        "free_bytes",
+        "native_writer_check",
+        "native_writer_check_sha256",
+        "driver_path",
+        "decimal_supplement_methods",
+        "decimal_supplement_invocations",
+        "original22_contract_unchanged",
+        "decimal_driver_independent_review_sha256",
+        "driver_executable_functions_ast_unchanged",
+        "original_b194_preserved_at",
+        "original_b194_sha256",
+        "runtime_order",
+        "closed_device_retirements",
+        "planned_runtime_groups",
+        "planned_runtime_methods",
+        "planned_runtime_invocations",
+        "full_build_inventory_methods",
+        "full_build_inventory_invocations",
+        "scoped_reuse_from_625",
+        "source_stage_only_admission"
+      ],
+      "scalars": {
+        "driver_sha256": "0a87415330038911c71e38e47a2ace1456de30fd6cc2d02382489d1779c001a4",
+        "configuration": "Original Debug full AI_Hanlin unit host, HANLIN_TESTING and original9 importer settings including ENABLE_TESTABILITY=YES; separate from original production Release UI.",
+        "total_methods": 16,
+        "total_invocations": 32,
+        "generated_descriptor_qualification": "Fresh original AI_HLYTests Debug unit descriptor; original AI_Hanlin App/TestHost and unit bundle IDs; non-UI type; HANLIN_UNIT_TEST_HOST1; original verify_bundle_resources.module_bundle locates/validates all equivalent AI_Hanlin SwiftPM resource-bundle copies, whose Host ZIP must equal current source; built App/unit binary hashes rechecked before every group.",
+        "original_methods": 8,
+        "original_invocations": 18,
+        "supplemental_methods": 2,
+        "supplemental_invocations": 4,
+        "driver_lifecycle_qualification": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/OWNED-LIFECYCLE-QUALIFICATION-3c31d686/receipt.json",
+        "driver_lifecycle_qualification_sha256": "9da61c46215adf213dfd307a3329209a6e103b630a85318a301a8a5e4e581ae6",
+        "execution_sha256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146",
+        "profile_routing_receipt": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/ROUTING-RELEASE-UI-VS-DEBUG-UNIT-3c31d686.json",
+        "profile_routing_receipt_sha256": "134a16e5d6f185c9ce77126f8402929a39ada63ba2444aa6a36f9304b17a4477",
+        "runtime_incremental_need_gib": 4,
+        "runtime_budget_reason": "Original parent simulator App data measured2.167GB in addition to1.683GB original Debug App; sequential fresh groups with capacity remeasurement and owned-device evidence preservation.",
+        "cache_recovery_receipt": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/SECOND-CACHE-LOSS-SOURCE-MIRROR-RESTORE-3c31d686.json",
+        "cache_recovery_receipt_sha256": "d3a79f1c1fe248ce47f997f42c1fe8a6dc045f5241fb020c36dfcf1e90145496",
+        "source": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "tree": "823287f94046ff153d53360c8db09e9758e4e0e0",
+        "status": "STAGED_ONLY_NATIVE_HOLD_FOR_OWNER_HANDBACK_AND_IMPACT_MANIFEST",
+        "prior_plan": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/UNIT-ACCEPTANCE-PLAN-62582149.json",
+        "prior_plan_sha256": "407f09aaeefffd9c9a6f4c36336c34582308bab7c09f2b9002b3250adc7b00b7",
+        "previous_source": "625821495e5f8180714e30aad8f48d9b353d02cc",
+        "updated_epoch": 1796528506.0889988,
+        "original_build_manager_need_gib": 2,
+        "original_build_manager_margin_gib": 4,
+        "cold_build_required": false,
+        "aggregate_concurrent_floor_gib": 6,
+        "root_UI_growth_gib": 0,
+        "runtime_concurrent_floor_gib": 8,
+        "runtime_authorized_after_BFT_pass_and_fresh_capacity": false,
+        "runtime_hold": "No native launch until root final device-preservation/retirement and resource handback. Then original fresh BFT and descriptor/product qualification precede only impacted Skills12. Other20 may be reused only under separately accepted source-impact evidence; old625 proof is never relabeled.",
+        "prepared_native_inputs_reused_without_rebuilding": true,
+        "prepared_input_boundary": "Only ChatViewBottom parent render-value observation and SkillStore sourceDigest URL resource-cache invalidation differ from625. All test/assertion/fixture sources, native/Host preparation sources, dependency graph and original driver remain byte-identical. Original metadata.require_reuse and stage_a2ui_schemas remain active.",
+        "original_host_zip_sha256": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+        "native_catalog_sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+        "closed_previous_debug_custody": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-62582149/proof/RESULT.json",
+        "closed_previous_debug_custody_sha256": "f41cfab9e8ea4219f9eaef13332696eb965344d52118f96d21353bc527ffec3f",
+        "release_compiled_product_reuse_prohibited_reason": "Original Release UI scheme has only AI_HLYUITests and unit-host0; its production importer explicitly removes testability and forbids HANLIN_TESTING. Required18+4 are AI_HLYTests under original Debug/unit-host1 with the original9 importer flags, ENABLE_TESTABILITY and HANLIN_TESTING. Release compiled products are not equivalent; only source/native-artifact inputs may be reused.",
+        "free_bytes": 14220722176,
+        "native_writer_check": null,
+        "native_writer_check_sha256": null,
+        "driver_path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+        "decimal_supplement_methods": 6,
+        "decimal_supplement_invocations": 10,
+        "original22_contract_unchanged": true,
+        "decimal_driver_independent_review_sha256": "7c836b2db5be35f10dc237c7da76cdd9de8109368b53da46bf1e2403c1740f9f",
+        "driver_executable_functions_ast_unchanged": true,
+        "original_b194_preserved_at": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable.py",
+        "original_b194_sha256": "b194e63d8804166382065f8a6d66547bb7af11df1f28570de06c08381a8cf4a5",
+        "planned_runtime_methods": 3,
+        "planned_runtime_invocations": 12,
+        "full_build_inventory_methods": 16,
+        "full_build_inventory_invocations": 32
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/source-identity.json",
+      "bytes": 399,
+      "sha256": "3ebd3ef9de6b96bcfbb40199b31bb88adf626a27975401911b195bbb2e78fef9",
+      "jsonKeys": [
+        "argv",
+        "exit_code",
+        "finished",
+        "started",
+        "stderr",
+        "stdout"
+      ],
+      "scalars": {
+        "exit_code": 0,
+        "finished": "2026-12-06T03:53:43.932626+00:00",
+        "started": "2026-12-06T03:53:43.877707+00:00",
+        "stderr": "",
+        "stdout": "e414788966becca0d0f5565b7ac23aac7a473cf0\n823287f94046ff153d53360c8db09e9758e4e0e0\n"
+      }
+    }
+  ],
+  "elapsed": 2.839633708
+}

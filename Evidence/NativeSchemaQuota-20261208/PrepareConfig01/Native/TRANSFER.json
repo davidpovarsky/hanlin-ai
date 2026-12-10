@@ -1,0 +1,43 @@
+{
+  "owner": "/root/miniapps_share",
+  "sourceRoot": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "scope": "Raw one config activation and independent source custody/closure only; no original preparation or native execution",
+  "files": [
+    {
+      "path": "SOURCE-PREPARE-ACTIVATION01.json",
+      "bytes": 15290,
+      "sha256": "fa30eead1537ad7a640fad55d758cae8b2a247f99c99892c30767d5e7b6acab1",
+      "mode": 420
+    },
+    {
+      "path": "prepare-activation01/ORIGINAL-RUN_CONFIG.json",
+      "bytes": 5163,
+      "sha256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+      "mode": 420
+    },
+    {
+      "path": "prepare-activation01/ACTIVATED-RUN_CONFIG.json",
+      "bytes": 5453,
+      "sha256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 5453,
+      "sha256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+      "mode": 420
+    },
+    {
+      "path": "prepare-activation-readback01/INDEPENDENT-CLOSURE-AND-READBACK.json",
+      "bytes": 52626,
+      "sha256": "b05acb82ffa11c3678f1a5b8ef3980e575287cdd6566399361ecfb6240d506b4",
+      "mode": 420
+    },
+    {
+      "path": "prepare-activation-readback01/OBSERVER-CLOSURE.json",
+      "bytes": 580,
+      "sha256": "970b74c1f5cc97bf544bcecd43f5572a562a7b665e6e5b471fa42a8ab244d0b6",
+      "mode": 420
+    }
+  ]
+}

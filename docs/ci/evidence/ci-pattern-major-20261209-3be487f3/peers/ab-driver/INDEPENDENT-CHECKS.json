@@ -1,0 +1,481 @@
+{
+  "atUTC": "2026-12-09T20:59:15.003336+00:00",
+  "status": "SOURCE_STATIC_AND_READONLY_CUSTODY_CHECKS_PASSED_NO_EXECUTION",
+  "authorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/MANIFEST.json",
+    "sha256": "02d49888a153450305f6c7c93ff632d2d55090790c8393587b1fcd798a4a55f7",
+    "payloads": 16,
+    "payloadBytes": 159192
+  },
+  "packetRows": [
+    {
+      "path": "BINDING.json",
+      "bytes": 1718,
+      "sha256": "54156c5d1cc74e449db093019cbfd41401668a97e9d1d4db39730209d8e75e05",
+      "mode": 420
+    },
+    {
+      "path": "CANDIDATE-TEST-SELECTION.json",
+      "bytes": 23237,
+      "sha256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+      "mode": 420
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 22046,
+      "sha256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+      "mode": 420
+    },
+    {
+      "path": "ORIGIN-COPIES.json",
+      "bytes": 994,
+      "sha256": "3d5bc73fc048f8c8aa28a46ed9e7afffa96d437546203ce8f37b9c93575d8702",
+      "mode": 420
+    },
+    {
+      "path": "Original/INPUTS.json",
+      "bytes": 30759,
+      "sha256": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "mode": 420
+    },
+    {
+      "path": "Original/RUN.py",
+      "bytes": 8791,
+      "sha256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+      "mode": 420
+    },
+    {
+      "path": "Original/SELECTION.json",
+      "bytes": 10475,
+      "sha256": "aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 940,
+      "sha256": "48439233d2709c8334345b03ffccce92e1072d2c9dd19ca07b21701104e2bdf1",
+      "mode": 420
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 5637,
+      "sha256": "ba170059ae11b318f121138f334c7c8e6e1616830887e02fc00e11a00792ed65",
+      "mode": 420
+    },
+    {
+      "path": "RUN-AB.UNBOUND.py",
+      "bytes": 8759,
+      "sha256": "ea3d8c50f37c8206c5efcde707cec65e1aba80ff64c1abaacfb76ab23f3ae45a",
+      "mode": 420
+    },
+    {
+      "path": "RUN-AB.patch",
+      "bytes": 7766,
+      "sha256": "b6d78695e8f5e0519f2a0e7360de8c0ccf667c2f6bc062e9355e8669b5fff6eb",
+      "mode": 420
+    },
+    {
+      "path": "RUN-CD.UNBOUND.py",
+      "bytes": 8745,
+      "sha256": "0a910841dec3428f8c68c5d7305526d6597efdd9cd74923af9673f8595055559",
+      "mode": 420
+    },
+    {
+      "path": "RUN-CD.patch",
+      "bytes": 7752,
+      "sha256": "5e94d50bdfd63ddb413cee561e75da2e29713edd7aec5eaa91432526f0672a0f",
+      "mode": 420
+    },
+    {
+      "path": "SELECTION-AB.UNBOUND.json",
+      "bytes": 9732,
+      "sha256": "cec4f7c12f478a6da730954684d32f206b9f936648043e0af11f3c867c3924c3",
+      "mode": 420
+    },
+    {
+      "path": "SELECTION-CD.UNBOUND.json",
+      "bytes": 10319,
+      "sha256": "8a522525d7640f3086e8a5d180a05586b65d699a5a988ebb7da2e170d83f071d",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1522,
+      "sha256": "bcac5007a2adc95b8f8be613657961e27aa37cd4b9407f446c7b3516de055782",
+      "mode": 420
+    }
+  ],
+  "originalDriverSHA256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+  "derivatives": {
+    "AB": {
+      "source": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-AB.UNBOUND.py",
+        "bytes": 8759,
+        "sha256": "ea3d8c50f37c8206c5efcde707cec65e1aba80ff64c1abaacfb76ab23f3ae45a",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1692846,
+        "mtimeNS": 1796849490206835842
+      },
+      "reverseGroups": 16,
+      "reverseOccurrences": 17,
+      "wholeOriginalExact": true,
+      "threeHelperASTsAndBytesExact": true,
+      "fullProcessLoopBytes": 1650,
+      "fullProcessLoopSHA256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+      "namedControlBytes": 1639,
+      "namedControlSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+      "noInvocation": true
+    },
+    "CD": {
+      "source": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-CD.UNBOUND.py",
+        "bytes": 8745,
+        "sha256": "0a910841dec3428f8c68c5d7305526d6597efdd9cd74923af9673f8595055559",
+        "mode": 420,
+        "uid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 1692848,
+        "mtimeNS": 1796849490211888842
+      },
+      "reverseGroups": 16,
+      "reverseOccurrences": 17,
+      "wholeOriginalExact": true,
+      "threeHelperASTsAndBytesExact": true,
+      "fullProcessLoopBytes": 1650,
+      "fullProcessLoopSHA256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+      "namedControlBytes": 1639,
+      "namedControlSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+      "noInvocation": true
+    }
+  },
+  "currentInputVectorSHA256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+  "baseCommit": {
+    "sha1": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+    "bytes": 388,
+    "decodedSHA256": "ff854f658a85be9eb75785e3553b9482a066fa912a2816fd79200d24ab0e0d25",
+    "localObjectReadOnly": true
+  },
+  "liveHEAD": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "liveStatusZSHA256": "6b2f5bd03fedb5951228227d0633dee404f1a5a52eb3143394fc540fc604276c",
+  "liveStatusTokens": [
+    " M Scripts/CI/Tests/test_affected_validation.py",
+    " M Scripts/CI/plan_affected_validation.py"
+  ],
+  "stagedPaths": 0,
+  "physicalFiles": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6309155,
+      "mtimeNS": 1796849323353166910,
+      "fixedBaseGitBlob": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+      "originalBytes": 228739,
+      "originalSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6309156,
+      "mtimeNS": 1796849323353166910,
+      "fixedBaseGitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "originalBytes": 14136,
+      "originalSHA256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6309157,
+      "mtimeNS": 1796849323354167014,
+      "fixedBaseGitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "originalBytes": 21181,
+      "originalSHA256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308030,
+      "mtimeNS": 1796848701768934196,
+      "fixedBaseGitBlob": "0dd2967237cfb0faeeea7ad2b3e716cefc0c52a0",
+      "originalBytes": 106256,
+      "originalSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6309158,
+      "mtimeNS": 1796849323355167117,
+      "fixedBaseGitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "originalBytes": 192084,
+      "originalSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/plan_affected_validation.py",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308066,
+      "mtimeNS": 1796848701766730254,
+      "fixedBaseGitBlob": "1ac1ab40175d8e192947c52e9d3a9929160c0e29",
+      "originalBytes": 86963,
+      "originalSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37"
+    }
+  ],
+  "protectedBefore": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/index",
+      "bytes": 5013188,
+      "sha256": "f42887c61ae126af45085448c9b1b51b7958f40643e6f39d47a028395e74e9e4",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722502,
+      "mtimeNS": 1796849323392170953
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/HEAD",
+      "bytes": 55,
+      "sha256": "05e0bcae90315794349f6f87770ac077fdde312709581c86edc3c1f38ea1fb29",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722496,
+      "mtimeNS": 1796848509204768361
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/info/sparse-checkout",
+      "bytes": 213,
+      "sha256": "f6e0be81d8c0a413ce97ec5d3bdfa04c2306dc1ed5dbbacbb8604c24b4836d08",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722501,
+      "mtimeNS": 1796849323416173441
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722491,
+      "mtimeNS": 1796849323309918726
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 1314440,
+      "mtimeNS": 1796782796972975669
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/ci-pattern-major-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "336c98521a6a8a8e98373327dce00962dade871b4ef748df65aa69b1908b35ae",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4513737,
+      "mtimeNS": 1796848508384683347
+    }
+  ],
+  "protectedAfterExactlyEqual": true,
+  "toolsSameAsOriginalVector": true,
+  "tools": [
+    {
+      "requestedPath": "/usr/bin/python3",
+      "path": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4291,
+      "mtimeNS": 1795630396000000000
+    },
+    {
+      "requestedPath": "/usr/bin/git",
+      "path": "/usr/bin/git",
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 64661,
+      "mtimeNS": 1796047321000000000
+    }
+  ],
+  "selectionSHA256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+  "selections": {
+    "AB": {
+      "phase": "candidate-ab01",
+      "selectedMethods": 60,
+      "cohorts": [
+        {
+          "name": "affected-validation-planner-a30",
+          "cohort": "A30",
+          "count": 30,
+          "argvSHA256": "650670a7a95eaf72493294bd202e100097e672def7b3c08f45e9bc4f7c035dd0",
+          "outcome": "NOT_RUN"
+        },
+        {
+          "name": "affected-validation-planner-b30",
+          "cohort": "B30",
+          "count": 30,
+          "argvSHA256": "53dcc684f26e9a0c4d9f193f17b713106683e1667c5f876a7f36155f3b86207f",
+          "outcome": "NOT_RUN"
+        }
+      ],
+      "resourceCommit": null,
+      "rootAdmission": null,
+      "previous": {
+        "previousResult": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+          "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+          "scope": "Actual current-head planner timeout; not a test-case ledger"
+        },
+        "previousLedger": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/CANDIDATE-TEST-SELECTION.json",
+          "sha256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+          "scope": "Frozen source-derived method selection; no executed test claim"
+        },
+        "previousCustody": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/POSTRUN-CUSTODY.json",
+          "sha256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54",
+          "scope": "Actual timeout known PID/PGID and input closure"
+        }
+      }
+    },
+    "CD": {
+      "phase": "candidate-cd01",
+      "selectedMethods": 70,
+      "cohorts": [
+        {
+          "name": "affected-validation-planner-c48",
+          "cohort": "C48",
+          "count": 48,
+          "argvSHA256": "ba0a641896819f3b1f8fdde8969f61e47dea1da4cfe3c9f40c3eeef62d8a98ab",
+          "outcome": "NOT_RUN"
+        },
+        {
+          "name": "affected-validation-infrastructure22",
+          "cohort": "D22",
+          "count": 22,
+          "argvSHA256": "a97efc458ad6da1a27be04b20ec82820e9fa215f4a4bd4ee510d617fded0d6d8",
+          "outcome": "NOT_RUN"
+        }
+      ],
+      "resourceCommit": null,
+      "rootAdmission": null,
+      "previous": {
+        "previousResult": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/SUMMARY.json",
+          "sha256": null,
+          "scope": "Future authentic accepted AB summary; no actual supplied"
+        },
+        "previousLedger": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/CASE-LEDGER.json",
+          "sha256": null,
+          "scope": "Future actual60 outcomes; no actual supplied"
+        },
+        "previousCustody": {
+          "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/POSTRUN-CUSTODY.json",
+          "sha256": null,
+          "scope": "Future separately authenticated known pair/source custody; no actual supplied"
+        }
+      }
+    }
+  },
+  "union130DisjointExact": true,
+  "sourcePeerSHA256": "ee17790f8121ef71f2c363487ae75c287fd960558bb6f47a30bcd072eb0e8c8c",
+  "sparsePreparation": {
+    "beforeSHA256": "0ebd04883c66e1df6d92e4d13e01326cf2736f8830a2cc74a154784285b4a49e",
+    "resultSHA256": "c91a730cfa717ddb9dd1b44420503dc23a03ebfeaa0868c74703a948af890ea4",
+    "stepsSHA256": "2f915ef0f8cc9c3f8f600e8b7ec68db178c86d1f74ea16296425c722eb0b89c9",
+    "recordedGitSteps": 22,
+    "onlyMutatingStep": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "core.preloadIndex=false",
+      "-c",
+      "core.packedGitWindowSize=1m",
+      "-c",
+      "core.packedGitLimit=8m",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "--stdin"
+    ],
+    "existingTwoPatternsPreserved": true,
+    "fourOriginalFilesAdded": [
+      "Scripts/CI/affected-validation-map.json",
+      ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "AGENTS.md",
+      "PROJECT_AGENT_GUIDANCE.md"
+    ],
+    "fourAddedLogicalBytes": 456140,
+    "onlyIndexSparseMetadataChanged": [
+      "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/index",
+      "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/info/sparse-checkout"
+    ],
+    "HEADRefCommonConfigWorktreeConfigPreserved": true,
+    "sourceCurrentTwoFilesExact": true
+  },
+  "bothFutureOutputDirsAbsent": true,
+  "reviewerInvocations": {
+    "candidate": 0,
+    "tests": 0,
+    "planner": 0,
+    "compiler": 0,
+    "native": 0,
+    "Mac": 0,
+    "authorWrites": 0,
+    "GitMutations": 0
+  }
+}

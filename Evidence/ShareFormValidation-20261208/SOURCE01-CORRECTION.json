@@ -1,0 +1,10 @@
+{
+  "finding": "The new Swift test used an error-value #expect overload although OpenUICommitError does not declare Equatable. No native compilation was attempted.",
+  "resolution": "Exact enum-pattern catch follows existing tests; other error types propagate from the throwing test, so unrelated failures cannot pass.",
+  "beforeSHA256": "5008d03a32be4285dbdb620493cd27ad98ff7ae93b15a4d06a29cdecfa37b59d",
+  "afterSHA256": "35ec914b48e2f49091d19967f8f118f675cb41846c03efa82da2c85144276a45",
+  "reverseExact": true,
+  "unchangedSourceFiles": 18,
+  "jsTestsReplayed": false,
+  "nativeTests": "NOT_RUN"
+}

@@ -1,0 +1,26 @@
+{
+  "providerResult": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c8b0f7dc1daf4df6b1ccf1503e4c34e5/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c8b0f7dc1daf4df6b1ccf1503e4c34e5/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c8b0f7dc1daf4df6b1ccf1503e4c34e5/script.py\", line 68, in <module>\n    assert kind==\"blob\" and mode==\"100644\",(rp,entry)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ('Readset/Hanlin/Scripts/SDK/install.py', '100755 blob 019f556042a1bc44a934657a7def750649e7022d\\tScripts/SDK/install.py')",
+    "duration": 1.48,
+    "returncode": 1,
+    "hub_request_id": "hreq_d998ba7e3e074e8d"
+  },
+  "classification": "Publication metadata checker assumed every original Git readset blob used mode100644; original installer is100755. No W product/index mutation or test invocation occurred.",
+  "correction": "Authenticate each original tree entry as a regular Git blob (100644 or100755) and preserve its actual Git mode separately from frozen0644 evidence-copy mode."
+}

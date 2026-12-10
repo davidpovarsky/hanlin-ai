@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9d61fef8d9f144a3adb0c82530160f60/script.py"
+  ],
+  "output": "{\"receipt\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/LOCAL-COMMIT.json\", \"bytes\": 28634, \"sha256\": \"74e01a384c255136741f94910e699eb4fcd8881cae71a956bc1d9c594154d0d6\"}, \"commit\": \"47406eef24ddd939c6b2c276c5ab125080c6ca55\", \"tree\": \"65bf230882337d0fa28d529806af4dfbb5410ba1\", \"parent\": \"e959c3d227f2e078b1d9618e76f80221d9eac81f\", \"path\": \".github/workflows/build-ios26-unsigned-ipa.yml\", \"blob\": \"0db884a7fcf4e5da8687bc52e48947276dc30b8d\", \"workflowSHA256\": \"1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a\", \"rawStagedDiffSHA256\": \"3d70cac9f57f1d2d636fb33f136fcf70df42a49e3059a23f61edac7eb73d3fb9\", \"allocatedBytes\": 7086080, \"clean\": true}",
+  "duration": 5.17,
+  "returncode": 0
+}

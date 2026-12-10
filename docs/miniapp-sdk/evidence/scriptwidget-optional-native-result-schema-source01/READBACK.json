@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "manifest": {
+    "bytes": 20062,
+    "sha256": "f079e65bc9a7caf1da7559155b3895ef55282ec857976343aba7f9acff95a5c1",
+    "gitBlob": "0fc377288d0c509dabfcd465b8f0dcdc50bc7451"
+  },
+  "copyMap": {
+    "bytes": 36011,
+    "sha256": "a04ecc06eda5321c986c4a701b81465c44ee84b32b8c79b045b0ddcabf3eb7b7",
+    "gitBlob": "31fc772984add85e46c32931ef53e6eabce595ec"
+  },
+  "payloadCount": 60,
+  "payloadBytes": 463503,
+  "uniquePayloadBlobs": 59,
+  "productCount": 2,
+  "productBytes": 40906,
+  "all60PayloadsFullContentReadbackExact": true,
+  "bothProductsFullContentReadbackExact": true,
+  "all54ExistingFileOrStageStringCopiesAndTwoOriginalProviderResponseBodiesExact": true,
+  "sourcePacketPayloadCoverage": "All23 original source rows=21 proof copies+2 canonical products",
+  "rawJSONIntegerPolicy": "Raw original JSON strings were fetched, hashed and uploaded unchanged; no parse/reserialization of physical vectors.",
+  "originalSourceControlAndRuntimeClaimsSeparate": true,
+  "baselineRawFailurePreserved": true,
+  "metadataFailuresPreserved": true,
+  "authorSourceFilesChanged": 2,
+  "authorCreatedCommit": false,
+  "authorChangedRef": false,
+  "actualTestsReplayed": false,
+  "scope": {
+    "baselineReportedOutcomes": 7,
+    "baselinePass": 2,
+    "baselineFail": 5,
+    "candidateReportedOutcomes": 7,
+    "candidatePass": 7,
+    "candidateFail": 0,
+    "selectedTopLevel": 2,
+    "selectedChildren": 5,
+    "fullModule": "NOT_RUN",
+    "native": "NOT_RUN"
+  },
+  "resourceHandoff": {
+    "baseline": "msg-d9975a0acd444d3c90e06ef426ed9a73",
+    "candidate": "msg-473bdffe93394e14a17640c51dc96e68",
+    "currentAuthorDiskBytes": 16777216,
+    "currentAuthorRAMBytes": 134217728
+  },
+  "verificationBasis": "Saved original raw files/provider strings, Root-relayed fourteen exact raw Git blobs, actual Git create results and complete fetch/content joins. No additional live GCP input rescan or test was needed for Git publication.",
+  "publicationFileCountIncludingThisReadbackManifestAndProducts": 64
+}

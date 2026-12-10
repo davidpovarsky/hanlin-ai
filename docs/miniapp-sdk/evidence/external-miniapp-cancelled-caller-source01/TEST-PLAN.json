@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "status": "INERT_SOURCE_PLAN_NOT_RUNTIME_AUTHORITY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "original": {
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "HanlinMiniApps",
+    "schemeGitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+    "target": "HanlinMiniAppsTests",
+    "class": "CrossAppInvocationTests",
+    "file": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+    "originalTestGitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+    "oldMethodNames": [
+      "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+      "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+      "testCancelAndDisplayDoneReturnNoDocumentMutation",
+      "testActualProducerAttachmentOperationsPreserveBytes",
+      "testUnavailableCallbackRetainsResultForSourceRecovery",
+      "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+      "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+      "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+      "testTextStudioWindowsRestoreTheirOwnDrafts",
+      "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+      "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+      "testActualIncomingRequestsCreateDistinctIPadScenes",
+      "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+      "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+      "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+      "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+      "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+      "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+      "testAwaitedSourceOpenAfterClosePreservesCommittedWinner"
+    ],
+    "candidateMethodNames": [
+      "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+      "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+      "testCancelAndDisplayDoneReturnNoDocumentMutation",
+      "testActualProducerAttachmentOperationsPreserveBytes",
+      "testUnavailableCallbackRetainsResultForSourceRecovery",
+      "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+      "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+      "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+      "testTextStudioWindowsRestoreTheirOwnDrafts",
+      "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+      "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+      "testActualIncomingRequestsCreateDistinctIPadScenes",
+      "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+      "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+      "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+      "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+      "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+      "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+      "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+      "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry"
+    ]
+  },
+  "requiredFocusedComparison": {
+    "baseline": {
+      "productGitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "testGitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "execution": "NOT_RUN",
+      "expected": "Genuine failing result at cancelled-caller rejection/mutation assertions. Do not relabel failure as PASS or assume an actual assertion count."
+    },
+    "candidate": {
+      "productGitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "testGitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "execution": "NOT_RUN",
+      "expected": "One selected XCTest method completes its seven authored variants and all no-mutation/same-generation retry assertions."
+    },
+    "selectedMethod": "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+    "selectorFragment": "-only-testing:HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+    "sameTestBytesForBothPhases": true,
+    "actualCommand": null,
+    "actualRuntimeClosure": null,
+    "toolchain": null,
+    "simulator": null,
+    "resourceAdmission": null
+  },
+  "affectedRegressionGate": {
+    "selectorFragment": "-only-testing:HanlinMiniAppsTests/CrossAppInvocationTests",
+    "originalMethods": 19,
+    "candidateMethods": 20,
+    "status": "NOT_RUN",
+    "existingOldResultsReused": [],
+    "limits": "The class imports UIKit and the app module; testActualIncomingRequestsCreateDistinctIPadScenes has a real app-hosted iPad scene obligation. Do not transplant this class into a stripped module or call a Linux typecheck runtime acceptance.",
+    "preserve": [
+      "original generation retirement and exact UUID checks",
+      "original exact retry/conflicting result tests",
+      "direct/UI cancellation",
+      "committed source-open reentrancy/awaited close winner tests"
+    ]
+  },
+  "routeSource": {
+    "guide": {
+      "path": "docs/product-split/CURRENT_BUILD_AND_RUN.md",
+      "gitBlob": "35be0a11a94014bd70ddf5098261b32fb312b23d"
+    },
+    "workflow": {
+      "path": ".github/workflows/validate-app-split.yml",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "readScope": "original input/job entrypoint sections; not a dispatch authorization"
+    },
+    "producer": {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "entrypoint": "original xcodebuild test-without-building with -scheme HanlinMiniApps and explicit -only-testing selectors, original result verifier",
+      "readScope": "selected method list and execution/verifier boundary"
+    },
+    "selectionLimitation": "Current paired selections enumerate specific original methods and do not automatically include this new method or all 20. Root must bind the required selector through an existing approved native route and qualify the actual current app/test products, original dependencies, toolchain and bounded controls before execution. No workflow/driver edit is included here.",
+    "noGeneratedProjectionRequired": "Both edits are existing Swift files already in the original app/test source paths. No catalog or localization generator is involved."
+  },
+  "executionAuthorized": false,
+  "noAutomaticReplay": true,
+  "noMacCalls": true,
+  "noNewHarness": true
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_e62c92994cb5",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796737995.7325807,
+    "started_at": "2026-12-08T13:53:15.789108+00:00",
+    "finished_at": "2026-12-08T13:53:39.749449+00:00",
+    "duration_s": 23.96,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 640,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"DISPATCHING_ONE_ORIGINAL_ARTIFACT_SEQUENCE\", \"pid\": 7960, \"pgid\": 7960, \"uid\": 501, \"at\": \"2026-12-08T13:53:16.028638+00:00\", \"argv\": [\"/opt/homebrew/bin/python3.12\", \"/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/run_artifacts.py\", \"--phase\", \"artifacts\", \"--peer-reserve-bytes\", \"7549747200\", \"--root-admission-sha256\", \"1099f7e2c11aaafb9d3914386dbd5c771bdf765fd111034cbb3fd75b8e4f38fd\", \"--peer-ledger-reference\", \"root1099 minimum6073352192; freshGSD msg-8a765e893b5646edb2467408f8b9768f max4GiB + Pinkha544MiB + protected2085unknown2GiB +512MiBheadroom =7549747200; VReader8791/LorvexMac1closed; Mac2excluded; owncommit msg-53efdd4ed75c49139b21c2773b1e7ccd\"], \"historicalSourceFencesVerified\": 23, \"rootActivationSHA256\": \"37011066ba011fb692be846af26dd623cfda8496f0ea31f3797c96048c71d994\"}\n{\"phase\": \"artifacts\", \"status\": \"ARTIFACT_INSTALL_COMPLETED_REQUIRES_SCOPE_REVIEW\", \"resultPath\": \"/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-artifacts01/RESULT.json\", \"resultSHA256\": \"190dae5147d641d159e62a4809d7a50bf046b2d5708f4b3feb1c243ac9bb6208\", \"guardianResult\": {\"owner\": \"/root/shortcuts_source\", \"sourceCommit\": \"85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005\", \"phase\": \"artifacts\", \"runUUID\": \"6c5b5dff-342d-4d91-b3ac-90033294d829\", \"guardianPID\": 7971, \"parentPID\": 7960, \"uid\": 501, \"euid\": 501, \"deadlineClock\": 1222407.728508, \"startClock\": 1221807.728508, \"signals\": [], \"closureObservations\": [{\"state\": \"PRESENT\", \"clock\": 1221807.762069, \"childReturnCode\": null}, {\"state\": \"ABSENT_ESRCH\", \"clock\": 1221827.892012, \"childReturnCode\": 0}], \"status\": \"CHILD_FINISHED_GROUP_ABSENT\", \"targetPID\": 7972, \"targetPGID\": 7972, \"childReturnCode\": 0, \"groupState\": \"ABSENT_ESRCH\", \"terminationReason\": null, \"finalGroupState\": \"ABSENT_ESRCH\", \"finishedAtUTC\": \"2026-12-08T13:53:39.055192+00:00\", \"elapsedSeconds\": 20.16364199994132}, \"errors\": []}"
+  }
+}

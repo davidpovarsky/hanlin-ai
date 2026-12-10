@@ -1,0 +1,140 @@
+{
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "rows": [
+    {
+      "destination": "readset/Git/Scripts/CI/affected-validation-map.json",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "copyMode": 420,
+      "originKind": "fixed-Git-blob"
+    },
+    {
+      "destination": "readset/Git/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "gitBlob": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+      "copyMode": 420,
+      "originKind": "fixed-Git-blob"
+    },
+    {
+      "destination": "readset/Git/AGENTS.md",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "copyMode": 420,
+      "originKind": "fixed-Git-blob"
+    },
+    {
+      "destination": "readset/Git/PROJECT_AGENT_GUIDANCE.md",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "copyMode": 420,
+      "originKind": "fixed-Git-blob"
+    },
+    {
+      "destination": "readset/stdlib/pathlib.py",
+      "origin": "/usr/lib/python3.12/pathlib.py",
+      "bytes": 51153,
+      "sha256": "b43e134bf7479759838b4ecec3d78e0e67fdfde2d671c5c2d7886a47da93885d",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "readset/stdlib/fnmatch.py",
+      "origin": "/usr/lib/python3.12/fnmatch.py",
+      "bytes": 5999,
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "readset/stdlib/functools.py",
+      "origin": "/usr/lib/python3.12/functools.py",
+      "bytes": 38126,
+      "sha256": "cca971c456e1bec8b751aecdf41466f34dbf72321ee0840627280ba2ccf9d033",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "readset/actual-timeout01/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+      "bytes": 1611,
+      "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "readset/actual-timeout01/POSTRUN-CUSTODY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/POSTRUN-CUSTODY.json",
+      "bytes": 827,
+      "sha256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "readset/original-portable-driver/RUN.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/driver-source01/RUN.py",
+      "bytes": 8051,
+      "sha256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "readset/original-portable-driver/FULL-MODULE-CLOSURE-PLAN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/FULL-MODULE-CLOSURE-PLAN.json",
+      "bytes": 5119,
+      "sha256": "c36f61a95310fbe1135ecc2cabb92d9a435b05616b6dfda455dcfec885973e71",
+      "originMode": 420,
+      "copyMode": 420,
+      "originKind": "physical-file"
+    },
+    {
+      "destination": "Original/Scripts/CI/plan_affected_validation.py",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "gitBlob": "1ac1ab40175d8e192947c52e9d3a9929160c0e29",
+      "copyMode": 436,
+      "originKind": "fixed-Git-blob"
+    },
+    {
+      "destination": "candidate-source01/Scripts/CI/plan_affected_validation.py",
+      "origin": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/plan_affected_validation.py",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "originMode": 436,
+      "copyMode": 436,
+      "originKind": "owned-candidate"
+    },
+    {
+      "destination": "Original/Scripts/CI/Tests/test_affected_validation.py",
+      "origin": "b9a1eab8e564c3c705f78f294854eb87a86df153:Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "gitBlob": "0dd2967237cfb0faeeea7ad2b3e716cefc0c52a0",
+      "copyMode": 436,
+      "originKind": "fixed-Git-blob"
+    },
+    {
+      "destination": "candidate-source01/Scripts/CI/Tests/test_affected_validation.py",
+      "origin": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "originMode": 436,
+      "copyMode": 436,
+      "originKind": "owned-candidate"
+    }
+  ]
+}

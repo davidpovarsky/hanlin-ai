@@ -1,0 +1,6 @@
+{
+  "kind": "NON_SUDO_FILE_READER_PERMISSION",
+  "error": "permission_denied",
+  "request": "hreq_74c8145fd5b24390",
+  "note": "Existing files were created through the authorized sudo script route. No permission change; subsequent bounded reads use that same authorized route. Initial multi-read display parsing failed before storing response bodies; no producer was executed."
+}

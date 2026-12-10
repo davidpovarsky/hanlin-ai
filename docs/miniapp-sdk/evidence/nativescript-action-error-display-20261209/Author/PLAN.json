@@ -1,0 +1,64 @@
+{
+  "schema": "NATIVESCRIPT-ACTION-ERROR-PLAN-1",
+  "status": "SOURCE_AND_PORTABLE_PAIR_ONLY",
+  "base": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3",
+  "authoredPaths": [
+    "Scripts/NativeScript/host-services.ts",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "generator": "Scripts/NativeScript/build-host-services.mjs",
+  "generatorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+  "compilerPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "compilerVersion": "5.9.3",
+  "qualificationSHA256": "9bc71a34e41e83de16e979524237ead30fc30ee07aa80e80ad948efb091d3492",
+  "nodePath": "/opt/nodejs/bin/node",
+  "nodeVersion": "v24.22.0",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "originalActionTests": 4,
+  "appendedTests": 2,
+  "sameBaselineCandidateTestSHA256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+  "originalActionPrefixSHA256": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538",
+  "unchangedFileTestMethods": 5,
+  "baselineCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=non-string handler error messages|unprintable handler rejections",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "writeCommand": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--write"
+  ],
+  "checkCommand": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--check"
+  ],
+  "checkScope": "Unchanged original generator strict source and positive/negative/package fixtures, exact generated drift, then original action and file Node test files. No separate repeated full action run.",
+  "processDeadlineSeconds": 60,
+  "timeoutDrainSeconds": 5,
+  "note": "These are outer GCP invocation bounds; no original test assertion, helper or internal timeout is modified.",
+  "sourceLimits": [
+    "Guard only original rejection display conversion; reply remains outside conversion catch.",
+    "Keep successful JSON serialization, provider/caller/action/capability, handler chain and callback transport identical.",
+    "Native completion first-winner/cancellation implementation remains unchanged; native and Darwin tests NOT_RUN.",
+    "Generated index.mjs functional delta is producer output; original shared source-hash banner necessarily changes nine generated files.",
+    "No generator edits, handwritten generated assets, dependency install, Mac action, commit or push."
+  ],
+  "plannedGeneratedChangedFiles": 9,
+  "resourcePlan": {
+    "incrementalOwnedGCPDiskBytes": 67108864,
+    "minimumFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "nativeBytes": 0
+  },
+  "results": null,
+  "at": "2026-12-09T07:16:32.952151+00:00"
+}

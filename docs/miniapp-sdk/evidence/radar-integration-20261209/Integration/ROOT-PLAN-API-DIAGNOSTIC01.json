@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "kind": "ROOT_PLANNER_API_SETUP_FAILURE",
+  "job": "job_45693c6c8582",
+  "started": "2026-12-09T04:20:34.801582+00:00",
+  "finished": "2026-12-09T04:20:48.318789+00:00",
+  "exit": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fa25500867f04a1eb068788e89d40360/script.py\", line 13, in <module>\n    pp=plan(proof);assert pp['affected_components']=={} and pp['selected_groups']=={} and sorted(pp['no_impact_files'])==proof and len(proof)==45\n                          ~~^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: 'ValidationPlan' object is not subscriptable",
+  "sourceCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "error": "Root treated original ValidationPlan return object as a dictionary before using its original serializer.",
+  "testsExecuted": false,
+  "reachabilityExecuted": false,
+  "sourceModified": false
+}

@@ -1,0 +1,66 @@
+{
+  "originalEntries": 101,
+  "generatedEntries": 103,
+  "oldEntriesSemanticExact": true,
+  "allEntriesEqualCanonical": true,
+  "nonStringsMetadataExact": true,
+  "additions": [
+    {
+      "key": "Request MiniApp Cancellation",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Request MiniApp Cancellation"
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "בקשת ביטול להפעלת מיני־אפליקציה"
+            }
+          },
+          "zh-Hans": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "请求取消迷你应用调用"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.",
+      "entry": {
+        "localizations": {
+          "en": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish."
+            }
+          },
+          "he": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "מבקשת לבטל הפעלה של מיני־אפליקציה לפי המזהה המדויק, בלי לפתוח את האפליקציה. מחזירה את המצב המתועד; פעולה שכבר רצה עדיין עשויה להסתיים."
+            }
+          },
+          "zh-Hans": {
+            "stringUnit": {
+              "state": "translated",
+              "value": "无需打开应用即可请求取消指定的迷你应用调用。返回已记录的状态；正在运行的操作仍可能完成。"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "source": {
+    "bytes": 62062,
+    "sha256": "f425cca6584db9dead42bc27d84d888aaedd2cc74310c7fb77d740f461121675",
+    "gitBlob": "fcd504a51da9d37c8b2734052bd58c5269963fe3"
+  },
+  "route": "actual unchanged original generator then --check, once each",
+  "notNative": true
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "owner": "/root/miniapps_share",
+  "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "base": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-external-miniapp-generation-3be487f3",
+  "branch": "fix/external-miniapp-callback-generation-20261209-3be487f3",
+  "originalTasks": [
+    "1220373923201005",
+    "1220374076182161",
+    "1220917834401761",
+    "1221233946586333"
+  ],
+  "ownershipAnnouncement": "msg-3f0129415dc04a2eafbf25062f4369a6",
+  "productPaths": [
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+  ],
+  "publicAPIDelta": null,
+  "internalAdditions": [
+    "Private LoadOrigin tuple and requireCurrentLoad",
+    "Production-used beginLoad/endLoad/discardCancelledLoad/makeLoadCallbacks",
+    "Private origin-carrying perform/complete/completeJSON/finish plumbing",
+    "Private rethrows return-admission body; direct return API remains nonthrowing"
+  ],
+  "dependencyChanges": [],
+  "stateAuthority": "Existing loadGeneration/requestID only; no new stored production state",
+  "originalResultAuthority": "Unchanged MiniAppBridgeStore transaction and encoded-byte idempotence/conflict",
+  "sourceReviewStatus": "AWAITING_FROZEN_IMPLEMENTATION_PEER",
+  "commitOrPush": false,
+  "nativeAllocation": 0
+}

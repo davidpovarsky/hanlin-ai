@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "status": "EXPECTED_BASELINE_FAILURE_CLASSIFIED",
+  "owner": "/root",
+  "phase": "baseline",
+  "selectedClass": "PairedSwiftTestingSelectorTests",
+  "sourceManifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+  "childExit": 1,
+  "expectedFailureDetected": true,
+  "resultSHA256": "3b643314091ac2f6e41b736986829216b3e28d471d94c83847a8150dba91e7f4",
+  "pairedClosureSHA256": "a34d8006ee355d045478b0fab0e99c023b245d95d0e2ce209223a45b3465b51f",
+  "providerSHA256": "a94e8608cd4aeb542c96fb8275f00d6ce56d882de7a9aab40c2f496502b7a114",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "4ff5f2faa2661427e46b5f6bac705aec75a1fbe50f82e3f22451a84196c8f3ad",
+  "testSHA256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+  "baselineRunnerSHA256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+  "observedOutcome": {
+    "methodsRun": 2,
+    "passingMethods": [
+      "test_method_filters_match_the_original_swift_testing_signatures"
+    ],
+    "erroringMethods": [
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "reportedSubtestErrors": 3,
+    "errorType": "AttributeError",
+    "missingAttribute": "select_original_runtime_tests",
+    "scopes": [
+      {
+        "scope": "miniapp_authoring",
+        "extra26": false
+      },
+      {
+        "scope": "miniapp_complete",
+        "extra26": false
+      },
+      {
+        "scope": "miniapp_complete",
+        "extra26": true
+      }
+    ],
+    "unittestReportedSeconds": 0.026,
+    "childElapsedSeconds": 0.3154305990319699,
+    "childPeakRSSKiB": 58244,
+    "unrelatedProcessEvidenceMethodsRun": 0,
+    "nativeTestsRun": 0
+  },
+  "classificationReason": "Root read the actual complete3954-byte stderr and empty stdout. The original signature method passes; all three selection subtests fail at the same new-helper call with the exact missing-attribute error. No fixture/tool/import/permission/timeout or signal failure appears. This discriminates the new pure selector seam in the old runner; it is not a reproduced native/Apple callback failure. Original paired CLOSE validated actual provider/result/raw logs, all8+336+1 physical identities and all four known PID/PGID scopes ESRCH twice. The child remains FAILED exit1; provider wrapper0 is not test PASS.",
+  "candidateExecutionAuthorized": false,
+  "nativeAcceptance": false,
+  "contract": "Root alone writes the actual EXPECTED_BASELINE_FAILURE_CLASSIFIED receipt after reading genuine raw output and exact paired custody. Its classification does not substitute for separate AUTHORITY-candidate.",
+  "atUTC": "2026-12-10 18:44:56 UTC"
+}

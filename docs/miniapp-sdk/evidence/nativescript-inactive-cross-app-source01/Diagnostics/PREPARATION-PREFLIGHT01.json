@@ -1,0 +1,9 @@
+{
+  "status": "READ_ONLY_PREFLIGHT_FAILED_BEFORE_WORKTREE_OR_RECEIPT_WRITES",
+  "observed": "Git status returned128 with Out of memory/realloc failed under unchanged128MiB AS.",
+  "workingDirectoryCaveat": "The failed command selected a linked admin gitdir without an explicit working-tree/cwd. No causal diagnosis or repair is inferred.",
+  "continuation": "Use direct exact protected Git metadata rows and own sparse worktree status; do not repeat foreign whole-status scan.",
+  "worktreeCreated": false,
+  "sourceChanged": false,
+  "testsRun": false
+}

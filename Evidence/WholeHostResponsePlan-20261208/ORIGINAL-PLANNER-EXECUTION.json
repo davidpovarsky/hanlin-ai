@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "4fb8ed8b1d458446ac62cf5e5360bf1ced95271c",
+  "argv": [
+    "python3",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+    "--event-name",
+    "workflow_dispatch",
+    "--base-sha",
+    "4a3496a4cb13d71d432b0f426545886dfb028859",
+    "--head-sha",
+    "4fb8ed8b1d458446ac62cf5e5360bf1ced95271c",
+    "--target-group",
+    "exact_test_selector",
+    "--exact-test-selector",
+    "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaAbsenceKeepsLegacyValues,AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaPreservesNativeIntegers,AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaRejectsMismatchedOutput,AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaFailurePrecedesBrokerHandler,AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsUndeclaredCompiledIntent,AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsHandlerlessDeclaration,AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsExactRegistrationName,AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaRejectsInvalidBinding,AI_HLYTests/CanonicalMiniAppIntegrationTests/compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/source-plan01/original-selector-plan.json"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "start": "2026-12-08T08:54:02.424160+00:00",
+  "end": "2026-12-08T08:54:03.152159+00:00",
+  "exit": 1,
+  "scope": "Original Python source-routing planner only. No native/toolchain/simulator operation.",
+  "files": [
+    {
+      "path": "original-selector-plan.stderr",
+      "bytes": 1569,
+      "sha256": "12b06bc065093ac4c28a6e17e073ecf0ab50123418795fb19a50c73f7c73a001"
+    },
+    {
+      "path": "original-selector-plan.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

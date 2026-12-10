@@ -1,0 +1,77 @@
+{
+  "base": "985c6e15a7d370ca88bc6f1822d080862cefdd0e",
+  "branch": "fix/expo-publication-loader-20261210-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-publication-loader-3be487f3",
+  "productPaths": [
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs"
+  ],
+  "finding": "Actual unchanged dedicated test failed with ERR_MODULE_NOT_FOUND for apple-services before its assertion body.",
+  "fix": "One87-byte existing resolve hook branch forwards ./apple-services to the real ./apple-services.ts via next(). No stub, facade/package change or new harness.",
+  "source": {
+    "oldBytes": 3397,
+    "oldSHA256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+    "newBytes": 3484,
+    "newSHA256": "ca50823307d0a3a37de3e77cc67e9e607b364a3e5009ed2d6fd18353891b0cf5",
+    "allOldBytesPreserved": true,
+    "productionFacadeUnchangedSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d"
+  },
+  "outcomes": {
+    "baseline": {
+      "nodeExit": 1,
+      "elapsedSeconds": 0.5199007029877976,
+      "pid": 4149978,
+      "pgid": 4149978,
+      "timedOut": false,
+      "signals": [],
+      "resultSHA256": "872a671ba2c06f371d712cec53adae7e2de7a8c3ef0fd1cf8565fe57370a7b64",
+      "providerSHA256": "070a0f8de8a35ae00a66b110fe722eaf712638106f54401848e628e73a796088",
+      "closureSHA256": "05d6b04434d5aa05f7a873e9292fadf3d4667ac2fab1383faa01589ae7fb0932",
+      "stdoutSHA256": "1fd6fc62588ef909c963af872a2660fce7f6ed7de5c2e1ae7a9824d7ada63327",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skip": 0
+      },
+      "meaning": "File-level module-load failure before assertions"
+    },
+    "candidate": {
+      "nodeExit": 0,
+      "elapsedSeconds": 0.3158597541041672,
+      "pid": 4152258,
+      "pgid": 4152258,
+      "timedOut": false,
+      "signals": [],
+      "resultSHA256": "d37fdfa3dc3efa7fb72c7b415384a85ecbef22e806ad26db4e7ec635712a7593",
+      "providerSHA256": "76cea3a9dc511990e5cc0f79d73205bea74b9f28ebae5fafbb179c2116f955ff",
+      "closureSHA256": "b73889a6bd0dd22f18f70072d471522e2cfe14711c76b18952c70b219cb2a218",
+      "stdoutSHA256": "757971f2ff964db4620c9283ad67687d090870f71820e3edee02d18036e1888d",
+      "counts": {
+        "tests": 1,
+        "pass": 1,
+        "fail": 0,
+        "skip": 0
+      },
+      "meaning": "One original named test, all publication and legacy assertions passed"
+    }
+  },
+  "preservation": "Both separate paired known-PID/PGID observations preserve all29 source/tool/own/retained identities. Root/WCI/prior donor/common config unchanged.",
+  "runtime": "Retained Node24.22.0 built-in TypeScript loading; original expo/base64 test hooks unchanged. No npm/compiler installation.",
+  "limits": "Original60/TERM5/KILL2,outer180,8MiB/output,256MiB disk/1GiB RAM forecast. Fresh original5GiB/1GiB gates plus explicit conservative peers.",
+  "diagnostics": [
+    "Baseline remains failed.",
+    "Original MODULE_TYPELESS_PACKAGE_JSON warning retained; package metadata unchanged.",
+    "Initial read-only config no-match1 wrapper assertion retained; initial broad inbox output truncated and not used for absence.",
+    "First packet-construction JavaScript had a template-literal parse error before any tool call or write; corrected serialization only."
+  ],
+  "modeBoundary": "Git100644, working test0664, proof copies0644; no shared chmod.",
+  "sourcePeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-publication-loader-source01/SOURCE-AND-OUTCOME-CHECKS.json",
+    "sha256": "34bf7d8aae79c539cc20b2477fd21e574868b1c123e29d46524204f9c077d592",
+    "finalManifestJoin": "PENDING separately"
+  },
+  "native": "NOT_RUN",
+  "generator": "NOT_RUN",
+  "prior30Replay": false,
+  "publicPush": false
+}

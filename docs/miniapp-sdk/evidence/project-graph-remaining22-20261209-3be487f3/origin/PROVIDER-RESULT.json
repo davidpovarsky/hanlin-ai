@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_e6c9b8553907\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796842120.5735009,\"started_at\":\"2026-12-09T18:48:40.675145+00:00\",\"finished_at\":\"2026-12-09T18:48:44.244652+00:00\",\"duration_s\":3.57,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"name\\\": \\\"project-graph-remaining22\\\", \\\"returncode\\\": 0, \\\"elapsedSeconds\\\": 2.7382335730362684, \\\"resultSHA256\\\": \\\"a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91\\\", \\\"stdout\\\": \\\"\\\"}\\n{\\\"summarySHA256\\\": \\\"3cb0d931ca60794a53682a068ee93b9d31cfeb82a185b42ab93cfa4ec27be39a\\\", \\\"atUTC\\\": \\\"2026-12-09T18:48:44.214541+00:00\\\", \\\"sourceCommit\\\": \\\"0ea778e8f98f528e87e0bb901826d1c5b2a3a496\\\", \\\"success\\\": true, \\\"selectedMethods\\\": 22, \\\"originalCommands\\\": 1, \\\"priorTwoReplayed\\\": false, \\\"records\\\": [{\\\"name\\\": \\\"project-graph-remaining22\\\", \\\"resultSHA256\\\": \\\"a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91\\\", \\\"returncode\\\": 0, \\\"knownClosure\\\": {\\\"pid\\\": \\\"ESRCH\\\", \\\"pgid\\\": \\\"ESRCH\\\"}}], \\\"all797InputsUnchangedDuringCommand\\\": true, \\\"snapshotManifestSHA256\\\": \\\"9e0de489cb9de1b556dcb51f6ca0eb1e4d0df7657a324bd85c18d24b5e4cab02\\\", \\\"allocatedAfterBytes\\\": 12349440, \\\"maxChildRSSKiB\\\": 36484, \\\"driverPeakRSSKiB\\\": 26720, \\\"nativeAcceptance\\\": \\\"NOT_RUN\\\"}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_e6c9b8553907",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796842120.5735009,
+      "started_at": "2026-12-09T18:48:40.675145+00:00",
+      "finished_at": "2026-12-09T18:48:44.244652+00:00",
+      "duration_s": 3.57,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"name\": \"project-graph-remaining22\", \"returncode\": 0, \"elapsedSeconds\": 2.7382335730362684, \"resultSHA256\": \"a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91\", \"stdout\": \"\"}\n{\"summarySHA256\": \"3cb0d931ca60794a53682a068ee93b9d31cfeb82a185b42ab93cfa4ec27be39a\", \"atUTC\": \"2026-12-09T18:48:44.214541+00:00\", \"sourceCommit\": \"0ea778e8f98f528e87e0bb901826d1c5b2a3a496\", \"success\": true, \"selectedMethods\": 22, \"originalCommands\": 1, \"priorTwoReplayed\": false, \"records\": [{\"name\": \"project-graph-remaining22\", \"resultSHA256\": \"a9bbd2da5369c21345a05b3ee922b688cae4a0647a7cee1a6341c93b6353ca91\", \"returncode\": 0, \"knownClosure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}}], \"all797InputsUnchangedDuringCommand\": true, \"snapshotManifestSHA256\": \"9e0de489cb9de1b556dcb51f6ca0eb1e4d0df7657a324bd85c18d24b5e4cab02\", \"allocatedAfterBytes\": 12349440, \"maxChildRSSKiB\": 36484, \"driverPeakRSSKiB\": 26720, \"nativeAcceptance\": \"NOT_RUN\"}"
+    }
+  },
+  "isError": false
+}

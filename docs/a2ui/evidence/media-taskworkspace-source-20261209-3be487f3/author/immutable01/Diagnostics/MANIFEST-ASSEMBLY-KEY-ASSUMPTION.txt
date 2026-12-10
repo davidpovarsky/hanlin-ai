@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9f230d41b265464aa6c37b1bcfc344f4/script.py", line 19, in <module>
+    assert reverse.count(op['after'])==1;reverse=reverse.replace(op['after'],op['before'])
+                         ~~^^^^^^^^^
+KeyError: 'after'

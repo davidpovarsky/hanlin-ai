@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-09T00:39:36.610148+00:00",
+  "plannerSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+  "scope": "Direct unchanged original API, proposed proof files; not native tests or new Git CLI run",
+  "retainedFirstFailedGuardSHA256": "2f4c7b05846f3f414dc5dc176af0b15f3495012ef2616c2f83c1b034657452a6",
+  "correction": "Original docs/** permits this documentation directory; preserve original policy and remove redundant uncommitted exact documentation mappings. No repository test or planner modified.",
+  "committedMapSHA256": "0d25b2dbae23925d0bde7c8de85fdb1916f8356a5c20e9327f0f45d717bc48a6",
+  "mappingCount": 839,
+  "mapEqualsProductCommitExactly": true,
+  "mapOnlyGroups": [
+    "ci_router"
+  ],
+  "proofOnlyGroups": [],
+  "proofOnlyNoImpactCount": 27,
+  "inheritedDocumentationRule": [
+    "docs/**"
+  ],
+  "unknownSourceEvidencePathsRejected": [
+    "Evidence/SharePackageIngress-20261208/unreviewed-sibling.raw",
+    "Evidence/ShareIngressIntegration-Unmapped/unreviewed-sibling.raw"
+  ],
+  "nativeGroupsExecuted": false
+}

@@ -1,0 +1,5 @@
+{
+  "ok": false,
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_09c29e748946442682e1f79cff87dde1/script.py\", line 66, in <module>\n    b=(W/r[\"file\"]).read_bytes();assert sha(b)==r[\"sha256\"];refchecks.append({\"key\":k,\"file\":r[\"file\"],\"line\":r.get(\"line\"),\"sha256\":r[\"sha256\"]})\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift'"
+}

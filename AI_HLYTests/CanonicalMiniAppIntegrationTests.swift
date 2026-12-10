@@ -14,6 +14,180 @@ import Testing
 @Suite("Canonical Mini App production integration", .serialized)
 struct CanonicalMiniAppIntegrationTests {
     @MainActor
+    @Test("An absent host response schema preserves legacy native values without JSON conversion")
+    func hostResponseSchemaAbsenceKeepsLegacyValues() throws {
+        let validateResponse = try HanlinMiniAppHost.prepareResponseValidation(outputSchema: nil)
+        #expect(validateResponse == nil)
+        // Neither inline Data nor non-finite numbers are plain canonical JSON.
+        // Legacy actions must not acquire a conversion merely by taking this path.
+        let nativeData = HanlinValue.data(Data([0, 1, 255]))
+        try validateResponse?(nativeData)
+        try validateResponse?(.number(.infinity))
+        #expect(nativeData == .data(Data([0, 1, 255])))
+    }
+
+    @MainActor
+    @Test("The real host response plan retains exact native Int64 assertions",
+          arguments: [Int64.min, Int64.max, 9_007_199_254_740_993])
+    func hostResponseSchemaPreservesNativeIntegers(value: Int64) throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data("{\"const\":\(value)}".utf8), defaultDialect: .draft2020_12)
+        let validateResponse = try #require(
+            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
+        try validateResponse(.integer(value))
+        let adjacent = value == Int64.max ? value - 1 : value + 1
+        #expect(throws: (any Error).self) {
+            try validateResponse(.integer(adjacent))
+        }
+    }
+
+    @MainActor
+    @Test("The real host plan rejects typed and additional-property output mismatches")
+    func hostResponseSchemaRejectsMismatchedOutput() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"object","properties":{"text":{"type":"string"}},"required":["text"],"additionalProperties":false}"#.utf8),
+            defaultDialect: .draft2020_12)
+        let validateResponse = try #require(
+            HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))
+        try validateResponse(.object(["text": .string("שלום🙂")]))
+        #expect(throws: (any Error).self) {
+            try validateResponse(.object(["text": .integer(1)]))
+        }
+        #expect(throws: (any Error).self) {
+            try validateResponse(.object(["text": .string("valid"), "private": .string("not declared")]))
+        }
+    }
+
+    @MainActor
+    @Test("The original broker cannot start a handler when the real host schema plan is unavailable",
+          arguments: [
+            #"{"$ref":"https://unavailable.example/schema"}"#,
+            #"{"$schema":"https://unavailable.example/dialect","$vocabulary":{"https://unavailable.example/vocab":true}}"#
+          ])
+    func hostResponseSchemaFailurePrecedesBrokerHandler(json: String) async throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(json.utf8), defaultDialect: .draft2020_12)
+        let request = HanlinMiniAppRequest(
+            caller: try HanlinAppID(validating: "schema.host.caller"),
+            target: try HanlinAppID(validating: "schema.host.target"),
+            action: try HanlinActionID(validating: "ReadValue"),
+            capability: try HanlinCapabilityID(validating: "inter-app.share"),
+            payload: .null)
+        let handlerProbe = CanonicalResponseHandlerProbe()
+        let broker = HanlinMiniAppRequestBroker(limits: .personalHost)
+        await broker.register(
+            target: request.target, action: request.action, capability: request.capability,
+            prepareResponseValidation: {
+                try HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema)
+            },
+            handler: { _ in
+                await handlerProbe.recordCall()
+                return .string("a handler result cannot repair an unavailable contract")
+            })
+        await #expect(throws: (any Error).self) {
+            try await broker.request(request)
+        }
+        let handlerCalls = await handlerProbe.callCount()
+        #expect(handlerCalls == 0)
+        let events = await broker.auditEvents()
+        #expect(events.count == 1)
+        #expect(events.first?.requestID == request.id)
+        #expect(events.allSatisfy { $0.outcome != "success" })
+    }
+
+    @MainActor
+    @Test("The original compiled parity intent remains valid without an action declaration")
+    func directResponseSchemaKeepsUndeclaredCompiledIntent() throws {
+        let provider = try #require(CompiledMiniAppExposureRegistry.provider(
+            packageID: try HanlinPackageID(validating: "hanlin.demo.swift-parity")))
+        let bridge = try #require(provider.descriptor.entryPoints.first { $0.kind == .appIntentBridge })
+        #expect(provider.intentNames.contains("ReadSwiftParityState"))
+        #expect(!provider.descriptor.actions.contains { $0.id.rawValue == "ReadSwiftParityState" })
+        let validateResponse = try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+            actionName: "ReadSwiftParityState", handler: bridge.handler,
+            declaredActions: provider.descriptor.actions)
+        #expect(validateResponse == nil)
+    }
+
+    @MainActor
+    @Test("A legacy action without a declared handler still enforces its output schema")
+    func directResponseSchemaKeepsHandlerlessDeclaration() throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"string"}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try directResponseAction(handler: nil, outputSchema: schema)
+        let validateResponse = try #require(
+            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+                actionName: "ReadValue", handler: "legacy.js", exportedSymbol: "ReadValue",
+                declaredActions: [action]))
+        try validateResponse(.string("legacy result"))
+        #expect(throws: (any Error).self) {
+            try validateResponse(.integer(1))
+        }
+
+        let noSchemaAction = try directResponseAction(handler: nil, outputSchema: nil)
+        let noSchemaValidation = try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+            actionName: "ReadValue", handler: "legacy.js", exportedSymbol: "ReadValue",
+            declaredActions: [noSchemaAction])
+        #expect(noSchemaValidation == nil)
+    }
+
+    @MainActor
+    @Test("Direct registrations never borrow a suffix or case-normalized action schema",
+          arguments: ["package::ReadValue", "readvalue"])
+    func directResponseSchemaKeepsExactRegistrationName(actionName: String) throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"const":"exact action"}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try directResponseAction(outputSchema: schema)
+        let exact = try #require(
+            HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+                actionName: "ReadValue", handler: "intent.js", exportedSymbol: "ReadValue",
+                declaredActions: [action]))
+        try exact(.string("exact action"))
+        #expect(throws: (any Error).self) { try exact(.null) }
+
+        let unrelated = try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+            actionName: actionName, handler: "intent.js", exportedSymbol: "ReadValue",
+            declaredActions: [action])
+        #expect(unrelated == nil)
+    }
+
+    @MainActor
+    @Test("The direct helper retains the original exact action authority checks",
+          arguments: ["handler", "duplicate", "symbol"])
+    func directResponseSchemaRejectsInvalidBinding(mismatch: String) throws {
+        let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(
+            Data(#"{"type":"string"}"#.utf8), defaultDialect: .draft2020_12)
+        let action = try directResponseAction(outputSchema: schema)
+        let handler = mismatch == "handler" ? "other.js" : "intent.js"
+        let exportedSymbol = mismatch == "symbol" ? "OtherValue" : "ReadValue"
+        let actions = mismatch == "duplicate" ? [action, action] : [action]
+
+        #expect(throws: HanlinNativePresentationError.invalidAction) {
+            _ = try HanlinNativePresentationSchemaBinding.outputSchema(
+                actionID: "ReadValue", exportedSymbol: exportedSymbol,
+                requiredHandler: handler, declaredActions: actions)
+        }
+        do {
+            _ = try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(
+                actionName: "ReadValue", handler: handler, exportedSymbol: exportedSymbol,
+                declaredActions: actions)
+            Issue.record("An invalid declared-action binding returned a response validator")
+        } catch let error as HanlinInvocationDispatchError {
+            #expect(error.status == .failed)
+            #expect(error.failure == .invalidTarget)
+        }
+    }
+
+    private func directResponseAction(
+        handler: String? = "intent.js", outputSchema: HanlinJSONSchemaDocument?
+    ) throws -> HanlinActionDescriptor {
+        .init(id: try HanlinActionID(validating: "ReadValue"),
+              title: try LocalizedValue(["en": "Read value"]),
+              inputSchema: try .init(dialect: .draft2020_12, root: .object([:])),
+              outputSchema: outputSchema, handler: handler, risk: .read)
+    }
+
+    @MainActor
     @Test("Existing compiled intent returns its real value through durable host delivery")
     func compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity() async throws {
         let provider = try #require(CompiledMiniAppExposureRegistry.all.first)
@@ -457,5 +631,17 @@ struct CanonicalMiniAppIntegrationTests {
 
         HanlinNativeServicesBridge.clearActiveContainer()
         #expect(HanlinNativeServicesBridge.activeAppID == nil)
+    }
+}
+
+private actor CanonicalResponseHandlerProbe {
+    private var calls = 0
+
+    func recordCall() {
+        calls += 1
+    }
+
+    func callCount() -> Int {
+        calls
     }
 }

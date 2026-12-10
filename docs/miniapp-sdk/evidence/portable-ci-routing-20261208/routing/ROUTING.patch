@@ -1,0 +1,26 @@
+--- a/Scripts/CI/affected-validation-map.json
++++ b/Scripts/CI/affected-validation-map.json
+@@ -2,6 +2,23 @@
+   "version": 1,
+   "description": "Declarative component and validation mapping for affected-test CI routing",
+   "no_impact_patterns": [
++    "Evidence/PortableCI-Current3da0-20261208/ACCEPTANCE.json",
++    "Evidence/PortableCI-Current3da0-20261208/CONTENTS.json",
++    "Evidence/PortableCI-Current3da0-20261208/DISPATCH.json",
++    "Evidence/PortableCI-Current3da0-20261208/INBOX-COMMITMENT.json",
++    "Evidence/PortableCI-Current3da0-20261208/INBOX-RELEASE.json",
++    "Evidence/PortableCI-Current3da0-20261208/INDEPENDENT-CLOSURE.json",
++    "Evidence/PortableCI-Current3da0-20261208/PEER/INDEPENDENT-CHECKS.json",
++    "Evidence/PortableCI-Current3da0-20261208/PEER/REVIEW.json",
++    "Evidence/PortableCI-Current3da0-20261208/PLAN.json",
++    "Evidence/PortableCI-Current3da0-20261208/PREFLIGHT.json",
++    "Evidence/PortableCI-Current3da0-20261208/PUBLICATION.json",
++    "Evidence/PortableCI-Current3da0-20261208/RESULT.json",
++    "Evidence/PortableCI-Current3da0-20261208/RUN-ONCE.py",
++    "Evidence/PortableCI-Current3da0-20261208/TRANSPORT-RESULT.json",
++    "Evidence/PortableCI-Current3da0-20261208/UNIQUE-CASE-LEDGER.json",
++    "Evidence/PortableCI-Current3da0-20261208/ci-router-cache-inputs.log",
++    "Evidence/PortableCI-Current3da0-20261208/reconcile_broad_cases.py",
+     "Evidence/NativePhaseAdmission-20261208/LOWER03-GENERATION-SOURCE-REVIEW.json",
+     "Evidence/Lower19CompactProofRetention-20261208/README.md",
+     "Evidence/Lower19CompactProofRetention-20261208/get.log",

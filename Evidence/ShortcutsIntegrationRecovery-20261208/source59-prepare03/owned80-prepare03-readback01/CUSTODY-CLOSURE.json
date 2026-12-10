@@ -1,0 +1,56 @@
+{
+  "owner": "/root",
+  "atUTC": "2026-12-08T17:37:19.191667+00:00",
+  "observerPID": 18390,
+  "observerPGID": 18390,
+  "resultSHA256": "eb3c93da6a51b6844401987f11b47df885b4359f48b4f7aff6d00a13029450d4",
+  "runUUID": "3490b08e-e1c8-4bdc-9321-43b4ead5118f",
+  "status": "FAILED_ORIGINAL_PREPARATION_MISSING_LEGACY_FRAMEWORK_SEARCH_PATH",
+  "causeObserved": "prepare_native.py line122 p.exists failed for exact legacy PackageFrameworks path",
+  "missingPath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+  "missingPathExists": false,
+  "missingPathSymlink": false,
+  "partialFiles": 335,
+  "partialBytes": 330420116,
+  "partialInventorySHA256": "755861441e794471b4a2c59d1db7e7ed3f069bc3e1427bd49baf1ca2e9545207",
+  "preparedInputsAbsent": true,
+  "all283SourcePayloadsExactExceptExplicitConfigActivation": true,
+  "activeConfigSHA256": "f4f2b94711dbaf30792082e1d58ee4ad9fafaf15a965afcecce91996cbd78c08",
+  "knownProcessObservations": [
+    {
+      "atUTC": "2026-12-08T17:37:18.829427+00:00",
+      "pids": {
+        "15856": "ABSENT_ESRCH",
+        "15940": "ABSENT_ESRCH",
+        "15964": "ABSENT_ESRCH",
+        "15965": "ABSENT_ESRCH"
+      },
+      "pgids": {
+        "15856": "ABSENT_ESRCH",
+        "15940": "ABSENT_ESRCH",
+        "15964": "ABSENT_ESRCH",
+        "15965": "ABSENT_ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-08T17:37:18.829691+00:00",
+      "pids": {
+        "15856": "ABSENT_ESRCH",
+        "15940": "ABSENT_ESRCH",
+        "15964": "ABSENT_ESRCH",
+        "15965": "ABSENT_ESRCH"
+      },
+      "pgids": {
+        "15856": "ABSENT_ESRCH",
+        "15940": "ABSENT_ESRCH",
+        "15964": "ABSENT_ESRCH",
+        "15965": "ABSENT_ESRCH"
+      }
+    }
+  ],
+  "signalsSent": [],
+  "partialDataRetained": true,
+  "sourceOldHistoryRetained": true,
+  "phaseRerun": false,
+  "nativeCompilerOrTests": false
+}

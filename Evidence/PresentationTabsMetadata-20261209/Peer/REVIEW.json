@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/shortcuts_source",
+  "owner": "/root/presentation_sdk",
+  "completedAtUTC": "2026-12-09T02:39:53.841414+00:00",
+  "status": "INDEPENDENT_SOURCE_REVIEW_NO_BLOCKING_SCOPED_FINDING",
+  "baseCommit": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "sourceDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-tabs-metadata-source01/immutable01",
+  "sourceManifestSHA256": "6087e46e7135f6389c7616f093b6b8b7e07e66ae054f8009e02df7d56874fa45",
+  "exactInputs": {
+    "patch": "c9a6784684072035d40aa1a7451e1c298408f96e24419506cfdef7147c231080",
+    "metadata": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+    "tests": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+    "PLAN": "7ba80476e23804a9bb7cf5c8f29e32b6da3fbbe093b40221672f70bff618f519"
+  },
+  "findings": [
+    {
+      "id": "ORIGINAL_SCHEMA",
+      "result": "The pinned original react-ui0.18.9 source declares Tabs.items as an array of TabItem references. TabItem has required value and trigger strings plus an array of ContentChildUnion children. The two new descriptions preserve that separation: no resolved data fields for Tabs, value/trigger for TabItem, separate items/content list child slots. Existing original schemas retain child type, requiredness and topology authority; descriptive metadata does not implement a replacement validator."
+    },
+    {
+      "id": "SELECTION_BOUNDARY",
+      "result": "The original renderer keeps activeTab/userHasInteracted/content-size state internally. The new descriptors use the original helper defaults for empty bindings/actions and no accessibility valueProperty. TabItem.value remains item identity, with its trigger as accessibility label; examples remain documentation only. No new public selection field, variable write, action, catalog registration or renderer change is introduced."
+    },
+    {
+      "id": "PARENT_AND_CONSUMERS",
+      "result": "TabItem alone joins the sorted child-only set. The original gallery uses this set to explain the parent context, and its existing callback checks the current exact selected definition. The original Studio callback carries requiresParent from this set and serializes the matching catalog/resource metadata. This source path does not promote TabItem to a standalone rendered card or execute authoring automatically. Current original, torah and native lists contain both names."
+    },
+    {
+      "id": "EXACT_PRESERVATION",
+      "result": "Independently reversing the four literal operations restores both complete original files and original Git identities. All16 prior descriptor bodies and their order, four whole reviewed resource tuples, tuple matching, loader/cache and helper implementation remain exact. The entire live two-path Git diff equals the frozen patch. No other tracked path differs in the isolated worktree."
+    },
+    {
+      "id": "ORIGINAL_TEST_CONTRACT",
+      "result": "All six prior methods/seven authored cases remain, with the existing exact child-only expectation extended by TabItem. One new method has original/torah arguments, for seven methods/nine authored cases. Its assertions require the exact18-name set, semantic IDs, exact resolved schemas and child slots, label source, no bindings/actions/accessible selection value, exact catalog mapping and parent-only status. These are authored Swift checks; neither they nor the existing suite were executed in this review."
+    },
+    {
+      "id": "A2UI_MEMBERSHIP",
+      "result": "Both changed SDK implementation/test paths are outside the exact frozen837 source manifest db1a7ef0 and the14 authored paths818268e6 bound by4aa3bd0d. These two edits change no manifest, project, resource or file membership. No packet refresh is required by these exact changes; no generator/output comparison was performed and no full-source equivalence is claimed."
+    }
+  ],
+  "independentEvidence": {
+    "checksSHA256": "206b36df6ef4c74e49a0a252ce711708abb1b8e13838b811d8e8b8b2073bc87c",
+    "gitBindingSHA256": "142f309cb4f374d35171b0c6acbfa1e8f598fae3b50767ff87bed3d427d30242",
+    "payloadsVerified": 20,
+    "payloadBytes": 107562,
+    "reverseOperations": 4,
+    "originalDefinitionsPreserved": 16,
+    "resourceTuplesPreserved": 4,
+    "methodsBeforeAfter": [
+      6,
+      7
+    ],
+    "authoredCasesBeforeAfter": [
+      7,
+      9
+    ],
+    "frozenA2UIMembership": {
+      "sourceManifestPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+      "sourceManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+      "sourceCount": 837,
+      "authoredManifestPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/MANIFEST.json",
+      "authoredManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+      "authoredFilesPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+      "authoredFilesSHA256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "authoredCount": 14,
+      "paths": [
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+          "inFrozen837": false,
+          "inAuthored14": false
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+          "inFrozen837": false,
+          "inAuthored14": false
+        }
+      ],
+      "scope": "Membership-only check for these exact two existing package source/test paths; no packet refresh or whole-source-equivalence claim."
+    }
+  },
+  "blockingFindings": [],
+  "execution": {
+    "candidateCodeExecuted": false,
+    "producerCheckerReplayed": false,
+    "swiftInvoked": false,
+    "testRuns": 0,
+    "macCalls": 0,
+    "candidateEdits": 0,
+    "packetRefreshes": 0,
+    "allocations": 0
+  },
+  "limits": [
+    "Source compatibility and preserved contract review only; Swift compilation and all native/UI acceptance remain NOT_RUN.",
+    "Original0.18.9 source provenance is retained package/lock/source evidence, not a new upstream fetch or installed renderer qualification.",
+    "The membership conclusion concerns these two paths only. A later current-source native gate must include their actual integrated bytes; the frozen generator packet cannot qualify their runtime behavior."
+  ]
+}

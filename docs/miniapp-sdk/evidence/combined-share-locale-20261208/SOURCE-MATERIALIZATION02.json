@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-08T22:10:59.192883+00:00",
+  "reason": "Prior check was an exact-help substring mismatch: Git2.43 spells the supported flag --[no-]ignore-skip-worktree-bits. That attempt never ran restore. This uses the same original documented flag on the new clean owned worktree only; no sparse/global config mutation.",
+  "restore": {
+    "argv": [
+      "restore",
+      "--source=HEAD",
+      "--worktree",
+      "--ignore-skip-worktree-bits",
+      "--",
+      "."
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

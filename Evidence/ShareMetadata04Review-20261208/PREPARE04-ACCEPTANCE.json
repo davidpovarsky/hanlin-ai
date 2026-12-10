@@ -1,0 +1,95 @@
+{
+  "status": "PREPARE04_ACCEPTED_FOR_BOUNDED_GENERATION01_ONLY",
+  "reviewer": "/root",
+  "resultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+  "preparedSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+  "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+  "rootIndependentResultAndClosureUTC": "2026-12-08T06:17:40.188690+00:00",
+  "rootIndependentCurrentCopies": {
+    "status": "ROOT353_CURRENT_COPIES_REHASHED",
+    "atUTC": "2026-12-08T06:19:03.212352+00:00",
+    "resultSHA256": "f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714",
+    "preparedSHA256": "09eee21552b9a2dbf0cef0887fd9ea0de657ea2ed4854206cff1fa99290d96cb",
+    "preparedScalars": {
+      "sourceManifestSHA256": "943548709c0bb1d02232b786d2c49541ccfd3efb887be61b54e79bf4a55c2727",
+      "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+      "utc": "2026-12-08T06:14:33.013243+00:00",
+      "status": "EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER",
+      "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+      "fixtureManifestSHA256": "9e32d76c1f9b21d1871eb908da3bbe902de671adb6328dc2e00f1dfc73cdd6b8",
+      "freshOriginalSwiftFiles": 87,
+      "sourceOriginalSwiftFilesPresent": 147,
+      "moduleCount": 110,
+      "originalCacheMutations": 0,
+      "nativeTestsExecuted": 0
+    },
+    "preparedCollections": {
+      "preparationResumeFrom": 3,
+      "copyActions": 353,
+      "reusedWholeTargets": 5,
+      "reusedInputFiles": 32,
+      "moduleFileHashes": 341,
+      "retainedArchive": 3,
+      "retainedObjects": 113,
+      "originalResourceFiles": 18,
+      "activeLookupPaths": 57
+    },
+    "inventoryKeys": [
+      "owner",
+      "sourceCommit",
+      "atUTC",
+      "kind",
+      "prepareScriptSHA256",
+      "configSHA256",
+      "priorPreparedMetadataSHA256",
+      "expectedDestinationFiles",
+      "moduleFiles",
+      "originalTargetFiles",
+      "existingDestinationFiles",
+      "existingExpectedBytes",
+      "newCopyBytesRequired",
+      "records",
+      "elapsedSeconds",
+      "nativePrepareStarted",
+      "nativeBuildAuthorized",
+      "limit"
+    ],
+    "inventorySample": {
+      "kind": "originalRetainedModule",
+      "source": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UICore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "destination": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/RetainedModules/A2UICore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "sourceMode": 420,
+      "destinationExists": true,
+      "state": "EXISTING_BYTE_MODE_IDENTICAL"
+    },
+    "nativeTestsExecuted": 0
+  },
+  "strictClosure": {
+    "pidAndPGID": [
+      52799,
+      52902,
+      52926,
+      52927
+    ],
+    "allState": "ABSENT_ESRCH",
+    "childExit": 0,
+    "guardianExit": 0,
+    "signals": [],
+    "errors": [],
+    "privateSpecRemoved": true
+  },
+  "qualifiedScope": "Original147Swift/87fresh/32reused whole-target inputs.353current copies independently root rehashed; byte and mode checks for353+80 original lookups preserved by actual original preparation/controller. No new input copies or compiler execution.",
+  "permittedNext": "Fresh inbox and paired resource/byte/mode/ownership checks; original generate01 once with exact --prepare-result-sha256 f307424877c7735dffa7ef9c6a8cc9e8236096c43177abcc152ce4611425d714. Original XcodeGen30s,16MiB measured growth and postflight,absolute4GiB,OS4,peer>=7,RAM2.5,exact three outputs. No compile/test/device/signing.",
+  "preservedFailures": [
+    "prestage01 ps timeout843ca9f9",
+    "original probe f4d8815c success; prior cause unproven"
+  ],
+  "nativeTestsExecuted": 0,
+  "atUTC": "2026-12-08T06:20:23.974561+00:00",
+  "originalNinePayloadsVerified": true,
+  "transferSHA256": "f38aabdc024bdc045e738afcd21d398e3ddf5189a0fd1e396c81b367567c6438"
+}

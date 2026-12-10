@@ -1,0 +1,66 @@
+{
+  "kind": "STATIC_ORIGINAL_INSTALLER_DERIVATIVE_CHECK",
+  "runtime": "NOT_RUN",
+  "source": {
+    "bytes": 15283,
+    "sha256": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+    "gitBlob": "8449e5410f62d072305613846b0d0839a6b49512"
+  },
+  "original": {
+    "bytes": 8647,
+    "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14"
+  },
+  "operations": 20,
+  "wholeInverseExact": true,
+  "unchangedOriginalFunctions": [
+    {
+      "name": "utc",
+      "bytes": 73,
+      "sha256": "9f680e20ae07796a69479c21d1e311a0aa5004f745a875be2756f9c7dbbed535"
+    },
+    {
+      "name": "digest",
+      "bytes": 139,
+      "sha256": "baad3148bcbd96fd374c492c793b5dd4cb2e9649fe0df51edf434a4aa6e2c9f6"
+    },
+    {
+      "name": "save",
+      "bytes": 188,
+      "sha256": "02213d69632aa537e4187e45f05568ca3c65a1d0ac408b0068130c657d30d36e"
+    },
+    {
+      "name": "snap",
+      "bytes": 225,
+      "sha256": "ec22d69568c2b22feacec67a128b9fe37a517b00c3e10bd59c3ed79122bde543"
+    },
+    {
+      "name": "allocated",
+      "bytes": 464,
+      "sha256": "4682a4ee0996f4f3f25028ea5b85e313e7dd337582e7ad50f2b3e8b5d7bb108b"
+    },
+    {
+      "name": "memavail",
+      "bytes": 147,
+      "sha256": "9fc9d7411efb03a562cbc5ff1bf47a93d542a7614b623d046f7466dc02590c5d"
+    },
+    {
+      "name": "group_sample",
+      "bytes": 485,
+      "sha256": "29a60aefa342673dc2a6a6132fd51337abfa5403f36c6671e0646616cb84e18c"
+    },
+    {
+      "name": "priority",
+      "bytes": 26,
+      "sha256": "d329825da9847dea990c8db46e3eca6e000a6cb8f28c9d87597e81389a5de476"
+    }
+  ],
+  "unchangedFunctionCount": 8,
+  "sourceParsedOnly": true,
+  "originalSamplerAndTimeouts": "Same functions/loop600,TERM10,KILL5,sample0.25/allocation2; only explicit resource/namespace/source phase bindings differ.",
+  "ASLimitImposed": false,
+  "futureExecutionRequired": true,
+  "vector": {
+    "bytes": 23561,
+    "sha256": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063"
+  }
+}

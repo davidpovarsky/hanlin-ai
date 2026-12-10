@@ -1,0 +1,24 @@
+{
+  "tasks": [
+    "1220373923201005",
+    "1220374076182161",
+    "1220917834401761",
+    "1221233946586333"
+  ],
+  "coreRequirement": "INT-02: original canonical router/runtime, errors forwarded, no silent success, session-bound identity and cancellation.",
+  "sourceContract": {
+    "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "originalSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+    "comment": "The returned promise remains pending while serving, and rejects on transport errors. It serves one handler at a time and awaits its completion ACK before reading again."
+  },
+  "existingHandlerFailureTest": "a token-aware handler failure remains a failed reply and the next request is serviced",
+  "consumer": {
+    "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+    "boundary": "actions.complete recognizes a string error as ChannelError.executionFailed; token validation/ACK are unchanged."
+  },
+  "formatterReuse": "No suitable canonical formatter in the bounded original Expo package/import path search. Change remains directly in the existing catch, with no helper export or dependency.",
+  "integrationOwner": "/root",
+  "sourceOwner": "/root/miniapps_share",
+  "peer": "/root/presentation_sdk"
+}

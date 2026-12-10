@@ -1,0 +1,31 @@
+{
+  "originalSHA256": "470ea19d82f36c6f7500fc0ddd74ec8d0a09b87c22d8344e305b1bfae2d557e0",
+  "currentSHA256": "c5bca3a726c5d5096a45b51f04824953bcb2ce8d44c7ea303a7918493a9135f1",
+  "operations": [
+    {
+      "old": "/mnt/development/projects/worktrees/hanlin-nativescript-action-error-display-3be487f3",
+      "new": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3"
+    },
+    {
+      "old": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-source01",
+      "new": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01"
+    },
+    {
+      "old": "actual-generator-write01",
+      "new": "actual-baseline01"
+    },
+    {
+      "old": "AUTHORED-SOURCE-FREEZE.json",
+      "new": "BASELINE-SOURCE-FREEZE.json"
+    },
+    {
+      "old": "plan['writeCommand']",
+      "new": "plan['baselineCommand']"
+    },
+    {
+      "old": "One unchanged original producer --write invocation; no Node action/file test methods or native execution in this command.",
+      "new": "One unchanged original Node runner with new finite-result selectors against the original generated facade. No generator/native execution in this baseline."
+    }
+  ],
+  "wholeInverseExact": true
+}

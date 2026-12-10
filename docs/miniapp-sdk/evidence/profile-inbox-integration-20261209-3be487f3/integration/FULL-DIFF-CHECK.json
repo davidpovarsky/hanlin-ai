@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exit": 2,
+  "stdout": "Evidence/PresentationProfileSelection-20261209/candidate01/EDIT-SOURCE.py:195: new blank line at EOF.\nEvidence/PresentationProfileSelection-20261209/candidate01/PRODUCT.patch:22: trailing whitespace.\n+ \nEvidence/ShareInboxInputKind-20261209/ADDED-TESTS.swift:81: new blank line at EOF.\nEvidence/ShareInboxInputKind-20261209/PRODUCT.patch:25: trailing whitespace.\n+ \nEvidence/ShareInboxInputKind-20261209/PRODUCT.patch:39: trailing whitespace.\n+ \n",
+  "stderr": ""
+}

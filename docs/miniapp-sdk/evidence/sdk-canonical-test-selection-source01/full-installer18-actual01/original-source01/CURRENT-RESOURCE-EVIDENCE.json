@@ -1,0 +1,249 @@
+{
+  "kind": "READ_ONLY_CURRENT_INSTALLER_RESOURCE_EVIDENCE",
+  "readUTC": "2026-12-10T07:58:47.591574+00:00",
+  "current": {
+    "tools": [
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+        "bytes": 34886000,
+        "mode": 493,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030099,
+        "mtimeNs": 1795115321000000000,
+        "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e"
+      },
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+        "bytes": 255954416,
+        "mode": 493,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030105,
+        "mtimeNs": 1795110455000000000,
+        "sha256": "8ba8f079660ba299975aa521478743d2b02d3a63759f9d8f3b2be78e891deda8"
+      },
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+        "bytes": 213172936,
+        "mode": 493,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030102,
+        "mtimeNs": 1795105098000000000,
+        "sha256": "82380af09cbf87a15dcd72c7adef469ba37d455dd3f2939840b4f6ccf114c8bc"
+      },
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang-21",
+        "bytes": 168705696,
+        "mode": 493,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030050,
+        "mtimeNs": 1795103529000000000,
+        "sha256": "94e9998dcdb45d7caeb6afdabddc273e8720e97ffeffbdf3c9b01d386ac7089a"
+      },
+      {
+        "path": "/usr/bin/python3.12",
+        "bytes": 8025024,
+        "mode": 493,
+        "uid": 0,
+        "gid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 4291,
+        "mtimeNs": 1795630396000000000,
+        "requestedPath": "/usr/bin/python3",
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      },
+      {
+        "path": "/usr/bin/git",
+        "bytes": 4066232,
+        "mode": 493,
+        "uid": 0,
+        "gid": 0,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 64661,
+        "mtimeNs": 1796047321000000000,
+        "requestedPath": "/usr/bin/git",
+        "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+      }
+    ],
+    "links": [
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "bytes": 12,
+        "mode": 511,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030090,
+        "mtimeNs": 1796139261481694000,
+        "isSymlink": true,
+        "linkTarget": "swift-driver",
+        "resolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver"
+      },
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "bytes": 12,
+        "mode": 511,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030114,
+        "mtimeNs": 1796139268341191000,
+        "isSymlink": true,
+        "linkTarget": "swift-driver",
+        "resolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver"
+      },
+      {
+        "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang",
+        "bytes": 8,
+        "mode": 511,
+        "uid": 999,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 6030048,
+        "mtimeNs": 1796139251472092200,
+        "isSymlink": true,
+        "linkTarget": "clang-21",
+        "resolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang-21"
+      }
+    ],
+    "caches": [
+      {
+        "requested": "~/.cache/org.swift.swiftpm",
+        "path": "/root/.cache/org.swift.swiftpm",
+        "allocation": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0
+        },
+        "filesystem": {
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        }
+      },
+      {
+        "requested": "~/.cache/clang",
+        "path": "/root/.cache/clang",
+        "allocation": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0
+        },
+        "filesystem": {
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        }
+      },
+      {
+        "requested": "~/.swiftpm",
+        "path": "/root/.swiftpm",
+        "allocation": {
+          "exists": true,
+          "bytes": 28672,
+          "files": 3
+        },
+        "filesystem": {
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        },
+        "rootIdentity": {
+          "path": "/root/.swiftpm",
+          "bytes": 4096,
+          "mode": 493,
+          "uid": 0,
+          "gid": 0,
+          "nlink": 4,
+          "device": 2049,
+          "inode": 342583,
+          "mtimeNs": 1796140310006609000
+        }
+      }
+    ],
+    "filesystemDevices": {
+      "/dev/shm": {
+        "device": 26,
+        "total": 8381046784,
+        "used": 3776286720,
+        "free": 4604760064
+      },
+      "/root": {
+        "device": 2049,
+        "total": 258906374144,
+        "used": 255053819904,
+        "free": 3835777024
+      },
+      "/mnt/development/projects": {
+        "device": 2049,
+        "total": 258906374144,
+        "used": 255053819904,
+        "free": 3835777024
+      }
+    },
+    "memAvailableBytes": 7636955136
+  },
+  "retainedOriginalReceipts": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/RESULT.json",
+      "bytes": 5424,
+      "sha256": "68c7b4d38e06ed6b5475dbe05fba664522ee5248154c856a215e2aab4b01259a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/POSTRUN.json",
+      "bytes": 746,
+      "sha256": "53fc254c63769f68b6a194bbec1ab87a5171ea5bfabbb93c34c5bd51c07e4d9c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/ROOT-ACCEPTANCE.json",
+      "bytes": 5435,
+      "sha256": "4c5e34fe18c074f3ab24435fbd27b0049a9fd4465491428062aa2011cd088014"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/ROOT-CLOSURE.json",
+      "bytes": 6455,
+      "sha256": "82bc5ea82232a1e2fae0d38d6d7b11525cbab08054d49ef832d7682ee83e52d2"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/PROVIDER-TERMINAL.json",
+      "bytes": 7068,
+      "sha256": "f497c72b884bd545ff2c6570e5a595ba672db010aef24ab3c9047345d3202de2"
+    }
+  ],
+  "currentSourceStatic": {
+    "atUTC": "2026-12-10T08:01:05.813037+00:00",
+    "sourceFiles": 9,
+    "baselineSourceBytes": 205310,
+    "candidateSourceBytes": 208361,
+    "old14MethodsExact": true,
+    "old19DefinitionsExact": true,
+    "fixtureAddedBytes": 273,
+    "namespaceAbsent": true
+  },
+  "boundaries": [
+    "No original tool/test/installer command invoked during these reads.",
+    "Cache absence does not establish who removed it.",
+    "Read-only values are historical observations by the time of future launch; Root must freshly admit each phase.",
+    "No project files/index/ref/cache mutations."
+  ],
+  "graphActualPreserved": {
+    "candidateResultSHA256": "c0fae0d423761324cdd50a0457ef8a1c8b3a09d74ac2b6064f3abd9c1e14385f",
+    "rootClosureSHA256": "d41aa76a58606f38bd5c0372043c3b06e361fe1a5547299ad439f21289d1f573"
+  }
+}

@@ -1,0 +1,56 @@
+--- preserved/CURRENT-CASE-DEFINITIONS.json
++++ current/CURRENT-CASE-DEFINITIONS02.json
+@@ -2230,7 +2230,7 @@
+     {
+       "id": "test_diagnostic_stage_comparison.StageComparisonTests.test_actual_correlation_identifies_the_first_changed_layer_without_leaking_text",
+       "sourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+-      "sourceSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
++      "sourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+       "methodASTSHA256": "3639e7842af3073d04d95dc7df28834a1795d633f7d9042d5c742e09e29f6a74",
+       "disposition": "RETAINED_PRIOR_PASS",
+       "priorSourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+@@ -2239,7 +2239,7 @@
+     {
+       "id": "test_diagnostic_stage_comparison.StageComparisonTests.test_empty_pair_matches_without_inventing_an_answer",
+       "sourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+-      "sourceSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
++      "sourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+       "methodASTSHA256": "6c0564337c1bade200e3a5411dc8d271c022591f9e796d070e7660700d02593e",
+       "disposition": "RETAINED_PRIOR_PASS",
+       "priorSourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+@@ -2248,7 +2248,7 @@
+     {
+       "id": "test_diagnostic_stage_comparison.StageComparisonTests.test_manifest_path_traversal_is_rejected",
+       "sourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+-      "sourceSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
++      "sourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+       "methodASTSHA256": "a550cdc26b8ae68e66c60e9278fde17e4f352bce3fc476940270c335495d445a",
+       "disposition": "RETAINED_PRIOR_PASS",
+       "priorSourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+@@ -2257,7 +2257,7 @@
+     {
+       "id": "test_diagnostic_stage_comparison.StageComparisonTests.test_prefix_loss_is_not_a_match",
+       "sourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+-      "sourceSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
++      "sourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+       "methodASTSHA256": "bf559a3c5c1442a120e46e108053e1b6f5864403da5279a620d95496b65515ba",
+       "disposition": "RETAINED_PRIOR_PASS",
+       "priorSourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+@@ -2266,7 +2266,7 @@
+     {
+       "id": "test_diagnostic_stage_comparison.StageComparisonTests.test_truncation_is_not_misreported_as_provider_corruption",
+       "sourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+-      "sourceSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
++      "sourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+       "methodASTSHA256": "a2c8a9169e34ad3e21cf8d391fc119c2e09d6f5de367aec8a6ecaea0d1e58003",
+       "disposition": "RETAINED_PRIOR_PASS",
+       "priorSourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+@@ -2275,7 +2275,7 @@
+     {
+       "id": "test_diagnostic_stage_comparison.StageComparisonTests.test_unicode_first_divergence_uses_both_scalar_and_byte_offsets",
+       "sourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+-      "sourceSHA256": "ee306ea9b576b431f742080dae9c958549bf3a56344d7f20184b29d7ab4326cb",
++      "sourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",
+       "methodASTSHA256": "198c1a40f87665fe3b86c141d0f40036ad79da2abe6f326f61673ba29a83417e",
+       "disposition": "RETAINED_PRIOR_PASS",
+       "priorSourceSHA256": "470b729bfce532f2b1cb4bad640012019f832e942356f910a27fc40b923f6b9e",

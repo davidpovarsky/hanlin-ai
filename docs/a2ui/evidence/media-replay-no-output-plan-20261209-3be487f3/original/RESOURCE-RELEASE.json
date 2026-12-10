@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-09T19:29:17.996893+00:00",
+  "argv": [
+    "python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "RELEASE P original no-output MediaReplay plan after actual PASS and known closure",
+    "--body",
+    "RELEASE ONLY msg-cef14f9b189d42c6a3f61b39d6cbea89: GCP whole64MiB/256MiB plan envelope. At exact local0b4 the unchanged original no-output CLI ran ONCE, natural0: RESULT6ee23bde/raw55513e27; actual1554 source rows/48,705,123B and exact12media+6workspace18 names, spec1537. Recorded PID/PGID3895901 absent twice in driver and separate reader9fd30990, signals0; all1553 materialized inputs and31 committed physical paths/HEAD/index/sparse/common config unchanged, donor clean. Whole observed63,217,664B under64MiB; all files remain retained, no deletion or free-space credit. This is portable plan preparation only: all18 native UI methods remain NOT_RUN; no --output, compiler, resolve, Mac, build or workflow dispatch. No rerun authorized or performed. A later bounded source-only CI peer uses a separate <=16MiB/128MiB review envelope.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/KNOWN-CLOSURE-READBACK.json"
+  ],
+  "returncode": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-d7387c57da73495ebd827347ab9777d2\", \"created_at\": 1796844557, \"target\": \"all\"}\n",
+  "stderr": ""
+}

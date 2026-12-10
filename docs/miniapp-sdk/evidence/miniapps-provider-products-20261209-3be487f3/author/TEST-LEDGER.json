@@ -1,0 +1,60 @@
+{
+  "schema": "ORIGINAL_PROJECT_GRAPH_TWO_SELECTOR_RESULTS_1",
+  "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "testSourceSHA256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+  "candidateManifestSHA256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+  "methods": [
+    "test_project_graph.ProjectGraphTests.test_registered_graph",
+    "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+  ],
+  "runs": [
+    {
+      "phase": "baseline01",
+      "resultPath": "baseline01/project-graph-selectors.json",
+      "resultSHA256": "0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944",
+      "stderrPath": "baseline01/project-graph-selectors.stderr",
+      "stderrSHA256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+      "returncode": 1,
+      "selectedMethods": 2,
+      "executedPass": 0,
+      "executedFail": 2,
+      "unittestSeconds": 0.087,
+      "commandWallSeconds": 0.4165581810520962,
+      "pid": 3827572,
+      "pgid": 3827572,
+      "signals": [],
+      "timedOut": false,
+      "custodyPath": "baseline01/POSTRUN-CUSTODY.json",
+      "custodySHA256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc",
+      "knownPIDAndGroupAbsentTwice": true,
+      "all15InputsUnchangedDuringRun": true
+    },
+    {
+      "phase": "candidate01",
+      "resultPath": "candidate01/project-graph-selectors.json",
+      "resultSHA256": "d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d",
+      "stderrPath": "candidate01/project-graph-selectors.stderr",
+      "stderrSHA256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+      "returncode": 0,
+      "selectedMethods": 2,
+      "executedPass": 2,
+      "executedFail": 0,
+      "unittestSeconds": 0.123,
+      "commandWallSeconds": 0.41844703897368163,
+      "pid": 3828557,
+      "pgid": 3828557,
+      "signals": [],
+      "timedOut": false,
+      "custodyPath": "candidate01/POSTRUN-CUSTODY.json",
+      "custodySHA256": "15e66f06afeabb9975dc049c6be0b9d3ff74918d7483c691d8bc43d6adf92d61",
+      "knownPIDAndGroupAbsentTwice": true,
+      "all15InputsUnchangedDuringRun": true
+    }
+  ],
+  "interpretation": "Baseline product equality failure prevented both the positive acceptance and the intended negative-link check. The three-entry metadata correction makes both unchanged original methods pass; the negative method still requires the original missing-link assertion.",
+  "other22Methods": "NOT_RUN",
+  "noSkippedSelectedMethods": true,
+  "noReuseOfPriorPasses": true,
+  "nativeAcceptance": "NOT_RUN",
+  "originalCommandCalls": 2
+}

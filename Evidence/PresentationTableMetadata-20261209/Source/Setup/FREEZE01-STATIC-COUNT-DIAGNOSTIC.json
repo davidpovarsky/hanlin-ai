@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ebee999233cb4695bb85c33c356fca8c/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ebee999233cb4695bb85c33c356fca8c/script.py\\\", line 35, in <module>\\n    assert len(oldMethods)==7 and len(newMethods)==9 and newMethods[:7]==oldMethods\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\",\"duration\":0.4,\"returncode\":1,\"hub_request_id\":\"hreq_dfdbf8e382a24a52\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ebee999233cb4695bb85c33c356fca8c/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ebee999233cb4695bb85c33c356fca8c/script.py\", line 35, in <module>\n    assert len(oldMethods)==7 and len(newMethods)==9 and newMethods[:7]==oldMethods\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.4,
+    "returncode": 1,
+    "hub_request_id": "hreq_dfdbf8e382a24a52"
+  },
+  "isError": false
+}

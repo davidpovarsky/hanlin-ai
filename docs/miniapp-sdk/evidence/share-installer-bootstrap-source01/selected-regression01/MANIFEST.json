@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "scope": "Compact original selected baseline/candidate regression evidence",
+  "sourceMerge": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "intendedGitPrefix": "docs/miniapp-sdk/evidence/share-installer-bootstrap-source01/selected-regression01",
+  "payloads": 28,
+  "payloadBytes": 53998,
+  "files": [
+    {
+      "path": "Actual/Baseline/CLOSURE-PROVIDER-RAW.json",
+      "bytes": 2487,
+      "sha256": "701ccf3480560423184bb538677f18ab970548025a368c0a96f631bca8fb0807",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Baseline/FAILED.json",
+      "bytes": 341,
+      "sha256": "c89db983a34f9f1761843f5eeb0f930565d93944165f991ea9ed51e277e68a90",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Baseline/PROVIDER-RAW.json",
+      "bytes": 1808,
+      "sha256": "748bb9456d6b2d13b6504e9f92e66a3beb074fca304e3de18198fe4d9c1b3b8f",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Baseline/PROVIDER-TERMINAL.json",
+      "bytes": 822,
+      "sha256": "201142844cb747702eb552e8199c5c04894e98023d4782c9c822559e025a7efa",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Baseline/RESULT.json",
+      "bytes": 1869,
+      "sha256": "696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Baseline/stderr.original",
+      "bytes": 1064,
+      "sha256": "d4e8ae80e3f48ac0a7e4939ccda78c517008849a64ac0ab7eb006ea5aefc19a8",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Baseline/stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/CLOSURE-PROVIDER-RAW.json",
+      "bytes": 2557,
+      "sha256": "423fb55757888fbef72d9009c983506539bbdc5d626f959131fafc73a6e3c07b",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/PROVIDER-RAW.json",
+      "bytes": 2105,
+      "sha256": "03672349dcbc2bf679a1bf3c70848112265e609809a00fc17e093c4725faa345",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/PROVIDER-TERMINAL.json",
+      "bytes": 825,
+      "sha256": "2256d17d1e7f5a8206a8c4184e717048ec69b1062de1ba580317f1d609e0093b",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/RESULT.json",
+      "bytes": 1062,
+      "sha256": "9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/SUMMARY.json",
+      "bytes": 751,
+      "sha256": "cb0943dd3cd0d30437318f99afcae1d8396ec12bc9f126b4125837e6f7851c05",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/stderr.original",
+      "bytes": 267,
+      "sha256": "d8d235a486e4bfa99b8c7ab1a161a14fe093c8bdde2cd801144b91c339bb055a",
+      "mode": 420
+    },
+    {
+      "path": "Actual/Candidate/stdout.original",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "COPY-MAP.json",
+      "bytes": 8872,
+      "sha256": "767abf9282b4b4257128d7db41352a98439064f830c6503b5f2049dcb42610c6",
+      "mode": 420
+    },
+    {
+      "path": "FULL-CUSTODY-REFERENCES.json",
+      "bytes": 2651,
+      "sha256": "754036ba61d7d4d0f23d9c2416beb977f51b5a3094cff5ae4411941f9996db2f",
+      "mode": 420
+    },
+    {
+      "path": "History/DIFF-CHECK-ORIGINAL-HELPER.json",
+      "bytes": 682,
+      "sha256": "75a2fcffaef3f3c6b30f42494cf9000de8bccffede95bf82df054a89c3a1dc2a",
+      "mode": 420
+    },
+    {
+      "path": "History/DIFF-CHECK.json",
+      "bytes": 130,
+      "sha256": "af4689a6a76cecc52006c12169dc7131e7603b50cfd68c548b7c27be6b413415",
+      "mode": 420
+    },
+    {
+      "path": "History/OBSERVER-ROOT-FINDING.json",
+      "bytes": 1439,
+      "sha256": "ace87c989cafa007f320fa5f7c01954607cddea6dcb3506fbf4fa1e3a8557276",
+      "mode": 420
+    },
+    {
+      "path": "MERGE-INPUT-JOIN.json",
+      "bytes": 2003,
+      "sha256": "13d426cc4d6cbfa06b5c78f99333b0a5ea0c89b1b89979f488d7ba6f510d78ed",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 2507,
+      "sha256": "533788571b4c40a0e7f16723da2f609882c30efec0e39ff1be7e099120615206",
+      "mode": 420
+    },
+    {
+      "path": "Root/BASELINE-ACCEPTANCE.json",
+      "bytes": 1876,
+      "sha256": "e82722ee9f8bd9fcf03a7ed8309997ae68067f6148dfa5cf39627936da616c89",
+      "mode": 420
+    },
+    {
+      "path": "Root/REGRESSION-ACCEPTANCE.json",
+      "bytes": 3162,
+      "sha256": "2aabe66657e89b4a121a0af6762f974c8179be49dc98be2049bdeec83b74d9c9",
+      "mode": 420
+    },
+    {
+      "path": "Root/SOURCE-INTEGRATION.json",
+      "bytes": 2196,
+      "sha256": "1cfeb806c7adbb200955035ef519dddf97c84f4abdcea2c7c12525e43c7e0703",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-IDENTITIES.json",
+      "bytes": 1090,
+      "sha256": "c2ab37c924cbcf74af7cfff721beb9702d63f35a03ef82d728b1a740f5837046",
+      "mode": 420
+    },
+    {
+      "path": "Source/PRODUCT.patch",
+      "bytes": 3430,
+      "sha256": "04cc48b6a23c2ca41a0d456d932d5f525a74360898ffbf180eb9c5706edeb557",
+      "mode": 420
+    },
+    {
+      "path": "Source/SOURCE-CHECKS.json",
+      "bytes": 2979,
+      "sha256": "99424f631e96a0a8f5cb93028ec6d5adfba0cf0d603adaaee6010c7c0d00a9d6",
+      "mode": 420
+    },
+    {
+      "path": "Source/SOURCE-MANIFEST.json",
+      "bytes": 5023,
+      "sha256": "109bb65674699b088a82027477df922eba1421b1a5d1fc96ee55c7eb9e9bb4e4",
+      "mode": 420
+    }
+  ],
+  "full14": "NOT_RUN",
+  "generator": "NOT_RUN",
+  "native": "NOT_RUN",
+  "publication": false
+}

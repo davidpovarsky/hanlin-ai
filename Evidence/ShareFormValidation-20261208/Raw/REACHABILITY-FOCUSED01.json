@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_openui_is_a_share_only_variant_of_the_existing_four_routes",
+    "Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries",
+    "Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_share_form_validation_is_an_original_opt_in_before_confirmation"
+  ],
+  "pid": 3204830,
+  "exitCode": 0,
+  "timedOut": false,
+  "duration": 22.719532686052844,
+  "rawLogSHA256": "35ecaf3f5c0596352106e4b0e3b8e7f86301b8bfa3593ff37675d48137147375",
+  "producerSHA256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+  "testSHA256": "1f6936668f4ffefa09de3123d3983071b5dbb05d93f6e67484fa229d2cf63e0a",
+  "scope": "Focused original source/capability checks only; no native execution"
+}

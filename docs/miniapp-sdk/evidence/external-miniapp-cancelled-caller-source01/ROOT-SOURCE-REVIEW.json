@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_COMBINED_CALLBACK_SELECTOR_SOURCE_REVIEW",
+  "atUTC": "2026-12-10T18:20:00Z",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "reviewer": {
+    "task": "/root",
+    "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING_ORIGINAL_PORTABLE_RUNTIME_AND_NATIVE_ACCEPTANCE_PENDING",
+  "reviewedPayloads": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "git": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+      "verified": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "git": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "verified": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "git": "b69f114e231f7e7d9acd04a2626c5706763ccfac",
+      "bytes": 6850,
+      "sha256": "d1737f5170df9d9771beb067fd52a983528621cea2deca512ab15d81b6c8735f",
+      "verified": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "git": "eb5830935a1f8c4b7d8dd335f9c9ec237406ce53",
+      "bytes": 7934,
+      "sha256": "40163c492333325f299cb0f5a94b427a42887189bdf153dc87711ee6609f7e5f",
+      "verified": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "git": "ea18dcad6a9b144827408484e352bfda5f232647",
+      "bytes": 3967,
+      "sha256": "ec534387bdf797deb416115fa81f07d387c17ac5a54fe1a7e6758bf2785c19c0",
+      "verified": true
+    },
+    {
+      "path": "SOURCE-READSET.json",
+      "git": "aab7e2bce1dba6e40693efe10afa7fcceaa1ae72",
+      "bytes": 6506,
+      "sha256": "f88d1878c8af48b9b8db959afbf767f09a5ad15cafeb54acb67985c0fa079082",
+      "verified": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "git": "857ce34612e4148af4b4b3d707500fcb25a09132",
+      "bytes": 4622,
+      "sha256": "d41d73c69c2dd2ca370600b1d402643707b0b0c0b56cd21319d9e5f8b417e06b",
+      "verified": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "git": "c8ee39b189f31fa8a9149c22b33038e356e9979a",
+      "bytes": 6601,
+      "sha256": "9bb838dd780811469dbf70eeb217d1c73644b911e564c7edbc0675f4ed4fa43c",
+      "verified": true
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "git": "7b81aae8bd6644f4589ee541d5302ed2c6dbf839",
+      "bytes": 3321,
+      "sha256": "ac5a3bb9e94decf0b98d635c3f3908fc3f67d4adae124841d13a3b7b3d66c2e8",
+      "verified": true
+    },
+    {
+      "path": "README.md",
+      "git": "0b91e6edfd48d7a767ff99c2384ae0982ac5a7fe",
+      "bytes": 2294,
+      "sha256": "4f9f495a8a3d69d479f43cc5a2deda51a8253774c65fd97a7cf632617f19d613",
+      "verified": true
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "git": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+      "verified": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "git": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+      "verified": true
+    },
+    {
+      "path": "Intermediate/test_run_paired_acceptance.py",
+      "git": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+      "bytes": 19171,
+      "sha256": "865853144cb589d093b53eb9477e41838dac9b934d2db8774a5939b0674166af",
+      "verified": true
+    },
+    {
+      "path": "PREEXISTING-ASSERTION.patch",
+      "git": "a42eb478c74f87943302df85c86e62337cf1e78e",
+      "bytes": 797,
+      "sha256": "371c31c966f6bff9a765f13173e941825ec2ca0fdbc9d200e9d958de90a6b0ce",
+      "verified": true
+    },
+    {
+      "path": "SELECTION-AND-REGRESSION.patch",
+      "git": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49",
+      "bytes": 9424,
+      "sha256": "8e092bb1a35c538cf959d5403c3ad2796c794919023028b0053e9d31a54a0126",
+      "verified": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "git": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9",
+      "bytes": 9894,
+      "sha256": "94407456d0911649633152030981a1176cbc465f5e3632e15384603b34dd8bed",
+      "verified": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "git": "d47a2d2168aa0c72609b71fa2de3c8869a970117",
+      "bytes": 15132,
+      "sha256": "d4668dd2e6704ab04a9b0cfee7f3e7c37d3ae1fa0c617886f6f252ce6039b9f5",
+      "verified": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "git": "6c9c5ec24f7476e19da9abc7ebd5910f7d9bc6d3",
+      "bytes": 10073,
+      "sha256": "2874513a1bb4f4d69faaabdff2928ab722e03459aa85aa2f6293988c14462d6f",
+      "verified": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "git": "b45e1f74413ff393a6b0c28b24a1fb1b59186083",
+      "bytes": 8940,
+      "sha256": "cec1d05c12a592ab7ead912ab6e26d54e345d55f09cc3ea3b921fce8eef40d47",
+      "verified": true
+    },
+    {
+      "path": "READSET.json",
+      "git": "94236655bd6442a32b1a104afa8eee12bd4804a6",
+      "bytes": 6569,
+      "sha256": "e53847ad2c13fe469d327f6f732537223118ad7ed52fc5fc2e00a3db1487d2ff",
+      "verified": true
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "git": "1d5d0340d052b0e62522e378122c1897d5615a50",
+      "bytes": 2925,
+      "sha256": "9db3db917831fb4c77e6754f0798c9709722bdf9a84ac1b55a1249606f8f9c22",
+      "verified": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "git": "64111c3507703e221c25db3608dbacc5a441414c",
+      "bytes": 4476,
+      "sha256": "b52e8f2c101b4e96bc4d042f364366d3d4f8d94f1d4e2d2feec786ec2e6ff718",
+      "verified": true
+    },
+    {
+      "path": "README.md",
+      "git": "4936005b019d0eb8aeaf98e909652902e2054015",
+      "bytes": 2800,
+      "sha256": "f7d468633cb360d9200d7872281174bf09046192a9871b5e45bd9ead113a0a41",
+      "verified": true
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "git": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "verified": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "git": "adb80d2a3430d8498c1cd86aca989d382940e466",
+      "bytes": 19171,
+      "sha256": "3791b4178c5cc49b64c38ead6f913284f29fc990c7223953aa74f2075f3771f1",
+      "verified": true
+    }
+  ],
+  "callback": {
+    "manifest": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+    "readback": "bbbf994d6b1fcb4503e1b61bea28dd584c5aaf11",
+    "peer": "ece33ecbfccc36007758c6713f97698be2e289ee",
+    "rootWholeInverses": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "originalGit": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+        "candidateGit": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+        "insertedBytes": 37,
+        "candidateByteOffset": 3537,
+        "completeInverseExact": true
+      },
+      {
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "originalGit": "52c29e2833361cd3601df4e3fcf17900f494641f",
+        "candidateGit": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+        "insertedBytes": 5621,
+        "candidateByteOffset": 34943,
+        "completeInverseExact": true
+      }
+    ],
+    "originalTestMethods": 19,
+    "currentTestMethods": 20,
+    "authoredNewVariants": 7,
+    "sourceReasoning": [
+      "The only product insertion is37 bytes: Task.checkCancellation after the complete existing generation/requestID guard in requireCurrentLoad. The nil-origin early return and stale-identity precedence remain exact.",
+      "Bound context/read/write/complete/cancel/return paths and the native completion closure use this existing admission boundary before their work. Direct/UI paths, terminal winner, exact retry comparison and source-open acknowledgment remain original.",
+      "No check is added after durable completion or await openSource. This cooperative check does not establish atomic prevention after admission or cancellation propagation in every engine.",
+      "The appended MainActor fixture cancels its MainActor child before the parent's first await, asserts its cancellation flag, uses the original per-UUID real store, verifies no receipt/attachment/return mutation and positively retries the same callbacks/generation/request in the uncancelled parent.",
+      "All19 existing methods/helpers remain exact. The UIKit/HanlinMiniApps/iPad-native class remains NOT_RUN; portable text inspection is not callback runtime acceptance."
+    ]
+  },
+  "selector": {
+    "manifest": "ea90a11fbc38d423b37fcc749fab019214419df8",
+    "readback": "4b5b6cdb8a6738e017a7486148ac03d779ebe6cc",
+    "peer": "7b1311897545915eb2cade949659f1c4ecff6463",
+    "rootWholeInverses": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "originalGit": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+        "candidateGit": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "groups": 3,
+        "completeInverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "originalGit": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+        "candidateGit": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+        "groups": 1,
+        "completeInverseExact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "originalGit": "adb80d2a3430d8498c1cd86aca989d382940e466",
+        "candidateGit": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+        "groups": 1,
+        "completeInverseExact": true
+      }
+    ],
+    "sourceReasoning": [
+      "The existing ordered runtime test lists move into one pure select_original_runtime_tests helper called at the existing selection phase. Existing non-main functions, process commands, native result verification and deadlines remain exact.",
+      "Only ordinary authoring/complete scopes append testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry. The frozen extra26 list and totals remain unchanged.",
+      "Ordinary authoring selects18 runtime+27 AI=45; ordinary complete26+29=55. Frozen extra26 retains25+29+26=80. These are reviewed authored selection counts, not executed native tests.",
+      "The pre-existing complete-scope expectation27 is separately corrected to the original actual29 in intermediate3e699. That attribution and inverse remain independent of the selection regression.",
+      "Both portable arms use the same complete candidate test834ef and seven unchanged fixture inputs; the runner alone differs. The original unittest.main selects two methods, with six signature and three selection subcases. Eight unrelated process-evidence methods remain unselected."
+    ]
+  },
+  "controls": {
+    "manifest": "32526f4f5111f0ab592ad320c23b917afeb14700",
+    "readback": "b58b3d01bbeed9855fcc90d11580a5e251c99b39",
+    "peer": "b534bc549bb201dcd06e7527d9ff94dd91addd13",
+    "rows": [
+      {
+        "path": "RUN.py",
+        "mode": "100644",
+        "role": "inert-original-source-derivative",
+        "gitBlob": "84034b8bcd972f20770cc707a914dbc552d3fc60",
+        "bytes": 8162,
+        "sha256": "377fc84a367b69560cf43de32bbf53c6024e5e2dff48daa1ee5b82a2ac1e0382",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "CLOSE.py",
+        "mode": "100644",
+        "role": "inert-original-source-derivative",
+        "gitBlob": "d2de71557e7360fb376849041b50f55cc50dcbca",
+        "bytes": 4474,
+        "sha256": "0282e07838cdf648b26bc9e291edcb68f6b7d64b885db7f7e9221d67348162f3",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "INPUTS.json",
+        "gitBlob": "e6892a44cfd32f7916cf7be67fea146d29da1245",
+        "bytes": 6820,
+        "sha256": "1b2cf1dca7082283afe25ca7be3997b09f172e8b2dae5b0388d04ca968b3d4e3",
+        "mode": "100644",
+        "role": "inert-content-data",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "PLAN.json",
+        "gitBlob": "c5e196c9b47d2387f60267234ffa8284d5b5b54e",
+        "bytes": 11433,
+        "sha256": "04408b602cec0283654f8dd28b1d21b0ee3a70b36dd4a1d6aa6e19671f836bbd",
+        "mode": "100644",
+        "role": "inert-content-data",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "WHOLE-INVERSES.json",
+        "gitBlob": "32cf2bfafd031513ba9c74659de595fe128ced2e",
+        "bytes": 13284,
+        "sha256": "f1bac8139acb43bf86a36c1784a65fb6a2d74cc1239fdcc77c5f754d2c348518",
+        "mode": "100644",
+        "role": "whole-source-inverses",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "ROOT-AUTHORITIES.PENDING.json",
+        "gitBlob": "cfd50a04d58bcbc4c42943d6d8b364f7346ce7e6",
+        "bytes": 2224,
+        "sha256": "6a79fd2e580d529b2c9f968d0f9f79721f4b1ed68b1fc9d5775856a5e4a94ca3",
+        "mode": "100644",
+        "role": "pending-data-no-authority",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "ROOT-BASELINE-CLASSIFICATION.PENDING.json",
+        "gitBlob": "a67b5d042e9b8ec1beb7c48c3516daf7973b2365",
+        "bytes": 959,
+        "sha256": "8cd49517aaf1014c95f236001cda469d53097c0043eb3107fefb8582ac7fb772",
+        "mode": "100644",
+        "role": "pending-data-no-authority",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "SOURCE-CHECKS.json",
+        "gitBlob": "35b8cbaa785613446be4db4c286f809813165b6f",
+        "bytes": 7271,
+        "sha256": "ac13585730cb29c2b01ca3ababcaf1f2e1067669560cb353b45989b54c26339c",
+        "mode": "100644",
+        "role": "source-evidence",
+        "rootCompleteReadbackExact": true
+      },
+      {
+        "path": "CONTRACT.json",
+        "gitBlob": "37ef255ca5e60664f5a6056515d3b79e2f57be75",
+        "bytes": 7993,
+        "sha256": "4b4f92a39700542f45f01753bcfbfb4f3fa3a742cd35912ab67a137f36cb98a5",
+        "mode": "100644",
+        "role": "source-evidence",
+        "rootCompleteReadbackExact": true
+      }
+    ],
+    "rootWholeInverses": [
+      {
+        "path": "RUN.py",
+        "groups": 15,
+        "spans": 22,
+        "originalGit": "86af895f658da7a259eed2d0d5130c6aeee4c1b0",
+        "completeOriginalExact": true
+      },
+      {
+        "path": "CLOSE.py",
+        "groups": 3,
+        "spans": 3,
+        "originalGit": "6e96c41e4371682877e5f7df3633b82e252562a2",
+        "completeOriginalExact": true
+      }
+    ],
+    "sourceReasoning": [
+      "RUN and CLOSE restore complete direct originals86af and6e96 using18 inverse groups/25 literal spans. The original process wait/TERM/KILL and paired observation/custody mechanisms remain.",
+      "RUN performs one original selected-class invocation per phase with60s child,5s TERM drain,2s KILL wait,180s provider. It uses the owned empty Tmp and PYTHONDONTWRITEBYTECODE=1; the staged child argv intentionally uses the original four-item command without a redundant -B.",
+      "Per-process AS256MiB and per-file FSIZE8MiB are explicit in RUN. The64MiB aggregate disk forecast is checked before and at closure; it is not a continuous disk limiter. The256MiB RAM forecast is not a hard aggregate RSS limit.",
+      "Candidate requires genuine baseline child exit1 without timeout/signals, exact command/input/result/log/provider identities, two four-key ESRCH observations and separate Root classification and authority. Natural wrapper exit0 does not relabel baseline child failure.",
+      "CLOSE validates actual provider terminal/raw log/result equality and observes known child/controller PID+PGID twice, .25s apart, while checking all physical inputs/tools. No arbitrary-descendant or remote closure claim is made.",
+      "The independent stage templatec8cd retains original helpers and two bounded20s blob fetches before writes. Its final peer, seven literal bindings, current notice, live resources and execution authority remain separate pending steps."
+    ]
+  },
+  "sourceBundle": {
+    "git": "3bee4e329e7927517072cc5724156fc3a24c353e",
+    "bytes": 592397,
+    "sha256": "8beea25547d52d2e6c7087375f827d4960d293b96610b1c99f82fd0731679527",
+    "rootFullGitReadbackExact": true,
+    "uniqueBodies": 9,
+    "uniqueBodyBytes": 566345,
+    "physicalPathsPerArm": 8,
+    "physicalCopies": 16,
+    "physicalSourceBytes": 885946
+  },
+  "actualDependencyQualification": {
+    "git": "13515cbc5f715e346e5ba70a6e2c39953676e8ec",
+    "bytes": 149668,
+    "sha256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+    "rootFullGitReadbackExact": true,
+    "rawHostChunksExact": true,
+    "regularRows": 336,
+    "toolLinks": 1,
+    "metadataScopesESRCHTwiceAt": [
+      "2026-12-10T18:10:21.646274+00:00",
+      "2026-12-10T18:10:22.216164+00:00"
+    ],
+    "closurePath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-qualification02/METADATA-CLOSURE.json",
+    "closureSHA256": "b969f25a5cc00abe81e9cea673ecb689ff7bcd8f52aecebaab81ac2111e981b6",
+    "metadataObserverOwnClosureNotClaimed": true,
+    "sourceAndTestImported": false
+  },
+  "actions": {
+    "sourceReads": true,
+    "inMemoryByteAndTextChecks": true,
+    "rootRuntimeAuthority": false,
+    "testsExecuted": false,
+    "nativeExecuted": false,
+    "sourceRefsChanged": false
+  },
+  "remaining": [
+    "Bind immutable PLAN/control bundle to actual dependency/Python data without granting authority.",
+    "Join stage peer, current canonical notice, fresh resource/peer fit and exact stage authority.",
+    "Run original baseline once, read actual logs, preserve physical closure and classify real errors before a separate candidate grant.",
+    "Run candidate once and assess actual outcomes and closure.",
+    "Join four product preimages and current owner refs before integration; native/UI/Share/Snippet acceptance stays open."
+  ],
+  "diagnostics": {
+    "wholeTaskCheckLiteralWasNotGloballyUnique": "Root initially attempted a global-uniqueness diagnostic; the exact byte-offset inverse3537 and complete old-file identity are verified instead. No product/test runtime failure resulted.",
+    "historicalResourceOverageAndUnknownPID": "Retained, not waived or cleared by this source review."
+  }
+}

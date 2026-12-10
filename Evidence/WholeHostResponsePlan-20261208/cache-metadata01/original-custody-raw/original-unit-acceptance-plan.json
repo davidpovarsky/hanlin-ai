@@ -1,0 +1,465 @@
+{
+  "driver_sha256": "0a87415330038911c71e38e47a2ace1456de30fd6cc2d02382489d1779c001a4",
+  "test_source_sha256": {
+    "AI_HLYTests/HanlinApplePhotosHostTests.swift": "f8719bc6579486c31b92b6779edbac6f99da66154bebb11d1b60e02f89896c7a",
+    "AI_HLYTests/HanlinNativeCatalogPublicationTests.swift": "02c86675d2fd6751230351549d4d4030c38add9da12f7cbdcc6453b94e3967ab",
+    "AI_HLYTests/HanlinConversationProjectionTests.swift": "5689f0ed337357edaabe99cb7fa1ea0c9d7d9792614a39c5dd6ff56e8f5d2da6",
+    "AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests.swift": "89406b1a3f931aec7558315a2cc69b8a5c85878d297c8e4d8212aaf03ae570f5",
+    "AI_HLYTests/SkillStoreAndImportTests.swift": "1823a7c7feb5308c69cd45aadf822b00ef9a4acd5a3997bb15220eee0573eb31",
+    "AI_HLYTests/SkillResourceDraftTests.swift": "5b00953ea2cac2faa86858e00c2e4d81e79695a651af752f0f9426f21b8c98b6",
+    "AI_HLYTests/FoundationJSONShadowAdapterTests.swift": "0143e376dab5abb27f7dd1ac29adcbd62f18a5a7e8ebfcf8794bc87dfe954110"
+  },
+  "groups": {
+    "schemas": {
+      "selectors": [
+        "AI_HLYTests/HanlinApplePhotosHostTests/everyAppleToolPublishesItsExactSchemaToTheProvider()",
+        "AI_HLYTests/HanlinNativeCatalogPublicationTests/assembledCatalogReachesProviderTransport(company:)"
+      ],
+      "method_count": 2,
+      "invocation_count": 3,
+      "argument_sets": {
+        "HanlinApplePhotosHostTests/everyAppleToolPublishesItsExactSchemaToTheProvider()": null,
+        "HanlinNativeCatalogPublicationTests/assembledCatalogReachesProviderTransport(company:)": [
+          [
+            "OPENROUTER"
+          ],
+          [
+            "CUSTOM_TEST"
+          ]
+        ]
+      }
+    },
+    "schema-authorship": {
+      "selectors": [
+        "AI_HLYTests/HanlinApplePhotosHostTests/authoredNativeSchemaNumbersPassTheUnchangedProviderProjection(_:)",
+        "AI_HLYTests/HanlinApplePhotosHostTests/schemaAuthorshipDoesNotConcealUnrepresentableIntegers(_:)"
+      ],
+      "method_count": 2,
+      "invocation_count": 4,
+      "argument_sets": {
+        "HanlinApplePhotosHostTests/authoredNativeSchemaNumbersPassTheUnchangedProviderProjection(_:)": [
+          [
+            "0.1"
+          ],
+          [
+            "9.223372036854776e+18"
+          ]
+        ],
+        "HanlinApplePhotosHostTests/schemaAuthorshipDoesNotConcealUnrepresentableIntegers(_:)": [
+          [
+            "9007199254740993"
+          ],
+          [
+            "18446744073709551615"
+          ]
+        ]
+      }
+    },
+    "stream": {
+      "selectors": [
+        "AI_HLYTests/HanlinConversationProjectionTests/originalRichPayloadsAndFailureTextPersistInTheSameRows()",
+        "AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests/canvasAndCompletionUseTheSameOriginalSaveTransaction()",
+        "AI_HLYTests/HanlinLegacyStreamProjectionAuthorityTests/firstDenialSurvivesContextRepairReadmissionAndTurnRevocation()"
+      ],
+      "method_count": 3,
+      "invocation_count": 3,
+      "argument_sets": {
+        "HanlinConversationProjectionTests/originalRichPayloadsAndFailureTextPersistInTheSameRows()": null,
+        "HanlinLegacyStreamProjectionAuthorityTests/canvasAndCompletionUseTheSameOriginalSaveTransaction()": null,
+        "HanlinLegacyStreamProjectionAuthorityTests/firstDenialSurvivesContextRepairReadmissionAndTurnRevocation()": null
+      }
+    },
+    "skills": {
+      "selectors": [
+        "AI_HLYTests/SkillStoreAndImportTests/resourceFileReplacementPreservesOriginalAndHandlesIdentity(_:)",
+        "AI_HLYTests/SkillStoreAndImportTests/failedSkillSourceMutationRestoresOriginalBytes(_:)",
+        "AI_HLYTests/SkillResourceDraftTests/originalStoreReopenEditPreservesResourceAndMetadata()"
+      ],
+      "method_count": 3,
+      "invocation_count": 12,
+      "argument_sets": {
+        "SkillStoreAndImportTests/resourceFileReplacementPreservesOriginalAndHandlesIdentity(_:)": [
+          [
+            "missing"
+          ],
+          [
+            "same"
+          ],
+          [
+            "replacement"
+          ]
+        ],
+        "SkillStoreAndImportTests/failedSkillSourceMutationRestoresOriginalBytes(_:)": [
+          [
+            "edit"
+          ],
+          [
+            "override"
+          ],
+          [
+            "reset"
+          ],
+          [
+            "delete"
+          ],
+          [
+            "install"
+          ],
+          [
+            "resource-text"
+          ],
+          [
+            "resource-file"
+          ],
+          [
+            "resource-delete"
+          ]
+        ],
+        "SkillResourceDraftTests/originalStoreReopenEditPreservesResourceAndMetadata()": null
+      }
+    },
+    "decimal-shadow": {
+      "selectors": [
+        "AI_HLYTests/FoundationJSONShadowAdapterTests/primitiveDomains()",
+        "AI_HLYTests/FoundationJSONShadowAdapterTests/negativeZero()",
+        "AI_HLYTests/FoundationJSONShadowAdapterTests/nestedCollectionsAndUnicodeKeys()",
+        "AI_HLYTests/FoundationJSONShadowAdapterTests/rejectsUnsupportedValues()",
+        "AI_HLYTests/FoundationJSONShadowAdapterTests/decimalSchemaNumbersPreserveTheirActualCanonicalAndProviderJSON(_:)",
+        "AI_HLYTests/FoundationJSONShadowAdapterTests/decimalShadowProjectionRejectsAnInexactBinary64Value(_:)"
+      ],
+      "method_count": 6,
+      "invocation_count": 10,
+      "argument_sets": {
+        "FoundationJSONShadowAdapterTests/primitiveDomains()": null,
+        "FoundationJSONShadowAdapterTests/negativeZero()": null,
+        "FoundationJSONShadowAdapterTests/nestedCollectionsAndUnicodeKeys()": null,
+        "FoundationJSONShadowAdapterTests/rejectsUnsupportedValues()": null,
+        "FoundationJSONShadowAdapterTests/decimalSchemaNumbersPreserveTheirActualCanonicalAndProviderJSON(_:)": [
+          [
+            "0.1"
+          ],
+          [
+            "0.85"
+          ],
+          [
+            "9223372036854776000"
+          ]
+        ],
+        "FoundationJSONShadowAdapterTests/decimalShadowProjectionRejectsAnInexactBinary64Value(_:)": [
+          [
+            "9007199254740993"
+          ],
+          [
+            "18446744073709551615"
+          ],
+          [
+            "1.234567890123456789"
+          ]
+        ]
+      }
+    }
+  },
+  "configuration": "Original Debug full AI_Hanlin unit host, HANLIN_TESTING and original9 importer settings including ENABLE_TESTABILITY=YES; separate from original production Release UI.",
+  "total_methods": 16,
+  "total_invocations": 32,
+  "execution_context": {
+    "sentinel_sudo": true,
+    "bootstrap": "Existing launchctl asuser501, then sudo-H-u m1; all build/test operations run as m1 in the actual user bootstrap",
+    "evidence": "Parent observed original simctlget_app_container on same fresh device return expectedENOENT in1.207s only under this existing user bootstrap; no global preference or timeout changes."
+  },
+  "generated_descriptor_qualification": "Fresh original AI_HLYTests Debug unit descriptor; original AI_Hanlin App/TestHost and unit bundle IDs; non-UI type; HANLIN_UNIT_TEST_HOST1; original verify_bundle_resources.module_bundle locates/validates all equivalent AI_Hanlin SwiftPM resource-bundle copies, whose Host ZIP must equal current source; built App/unit binary hashes rechecked before every group.",
+  "original_methods": 8,
+  "original_invocations": 18,
+  "supplemental_methods": 2,
+  "supplemental_invocations": 4,
+  "driver_lifecycle_qualification": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/OWNED-LIFECYCLE-QUALIFICATION-3c31d686/receipt.json",
+  "driver_lifecycle_qualification_sha256": "9da61c46215adf213dfd307a3329209a6e103b630a85318a301a8a5e4e581ae6",
+  "execution_sha256": "5f3f616d9a468a97f3b1dcc74f124b4d33abe8ade23ab705b82ac6eebee7d146",
+  "profile_routing_receipt": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/ROUTING-RELEASE-UI-VS-DEBUG-UNIT-3c31d686.json",
+  "profile_routing_receipt_sha256": "134a16e5d6f185c9ce77126f8402929a39ada63ba2444aa6a36f9304b17a4477",
+  "runtime_incremental_need_gib": 4,
+  "runtime_budget_reason": "Original parent simulator App data measured2.167GB in addition to1.683GB original Debug App; sequential fresh groups with capacity remeasurement and owned-device evidence preservation.",
+  "cache_recovery_receipt": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/SECOND-CACHE-LOSS-SOURCE-MIRROR-RESTORE-3c31d686.json",
+  "cache_recovery_receipt_sha256": "d3a79f1c1fe248ce47f997f42c1fe8a6dc045f5241fb020c36dfcf1e90145496",
+  "source": "e414788966becca0d0f5565b7ac23aac7a473cf0",
+  "tree": "823287f94046ff153d53360c8db09e9758e4e0e0",
+  "status": "STAGED_ONLY_NATIVE_HOLD_FOR_OWNER_HANDBACK_AND_IMPACT_MANIFEST",
+  "prior_plan": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/UNIT-ACCEPTANCE-PLAN-62582149.json",
+  "prior_plan_sha256": "407f09aaeefffd9c9a6f4c36336c34582308bab7c09f2b9002b3250adc7b00b7",
+  "previous_source": "625821495e5f8180714e30aad8f48d9b353d02cc",
+  "only_changed_paths": [
+    "AI_HLY/Downstream/AgentSkills/SkillStore.swift",
+    "AI_HLY/Views/Components/ChatViewBottom.swift"
+  ],
+  "updated_epoch": 1796528506.0889988,
+  "original_build_manager_need_gib": 2,
+  "original_build_manager_margin_gib": 4,
+  "cold_build_required": false,
+  "aggregate_concurrent_floor_gib": 6,
+  "root_UI_growth_gib": 0,
+  "runtime_concurrent_floor_gib": 8,
+  "runtime_authorized_after_BFT_pass_and_fresh_capacity": false,
+  "runtime_hold": "No native launch until root final device-preservation/retirement and resource handback. Then original fresh BFT and descriptor/product qualification precede only impacted Skills12. Other20 may be reused only under separately accepted source-impact evidence; old625 proof is never relabeled.",
+  "allowed_dirty_source_sha256": {},
+  "prepared_native_inputs_reused_without_rebuilding": true,
+  "prepared_input_boundary": "Only ChatViewBottom parent render-value observation and SkillStore sourceDigest URL resource-cache invalidation differ from625. All test/assertion/fixture sources, native/Host preparation sources, dependency graph and original driver remain byte-identical. Original metadata.require_reuse and stage_a2ui_schemas remain active.",
+  "original_host_zip_sha256": "324f990b8c122de4d60f8d0a70b882a71381839658e815e002e88fcd67ba0868",
+  "native_catalog_sha256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+  "closed_previous_debug_custody": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-62582149/proof/RESULT.json",
+  "closed_previous_debug_custody_sha256": "f41cfab9e8ea4219f9eaef13332696eb965344d52118f96d21353bc527ffec3f",
+  "warm_estimate_basis": {
+    "verified_original625_debug_framework": {
+      "path": "/Users/m1/caches/managed/derived/90b41f2454038356325f696d/Build/Products/Debug-iphonesimulator/AI_Hanlin.app/Frameworks/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct.framework/HanlinApplication_3ED3A7D0B493F0DF_PackageProduct",
+      "bytes": 302823184,
+      "sha256": "93eecb577427024ad012838cc53c6f2bce9dd84eeb0e19eca5cc91080e3028a9"
+    },
+    "current_descriptor_sha256": "df0a5eec8eda3908b94e57e3f5ed3d78e6c45e7c8c8b3042db373445b53904e9",
+    "reason": "Only two original App source files change; packages, test target sources, compiler flags and dependencies unchanged. Existing original full Debug products and managed cache remain; incremental need2+margin4 retained."
+  },
+  "release_compiled_product_reuse_prohibited_reason": "Original Release UI scheme has only AI_HLYUITests and unit-host0; its production importer explicitly removes testability and forbids HANLIN_TESTING. Required18+4 are AI_HLYTests under original Debug/unit-host1 with the original9 importer flags, ENABLE_TESTABILITY and HANLIN_TESTING. Release compiled products are not equivalent; only source/native-artifact inputs may be reused.",
+  "commands": {
+    "build": [
+      "/bin/launchctl",
+      "asuser",
+      "501",
+      "/usr/bin/sudo",
+      "-H",
+      "-u",
+      "m1",
+      "/usr/bin/env",
+      "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer",
+      "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+      "--repo",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "--source",
+      "e414788966becca0d0f5565b7ac23aac7a473cf0",
+      "--evidence",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889",
+      "--managed-profile",
+      "ios27-debug-p0-native-7d404929",
+      "--metadata-facts",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/NATIVE-METADATA-TOOLING.json",
+      "--developer-dir",
+      "/Applications/Xcode_27.2.app/Contents/Developer",
+      "--margin-gib",
+      "4",
+      "--phase",
+      "build",
+      "--need-gib",
+      "2"
+    ],
+    "tests": {
+      "schemas": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/env",
+        "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer",
+        "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+        "--repo",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "--source",
+        "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "--evidence",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889",
+        "--managed-profile",
+        "ios27-debug-p0-native-7d404929",
+        "--metadata-facts",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/NATIVE-METADATA-TOOLING.json",
+        "--developer-dir",
+        "/Applications/Xcode_27.2.app/Contents/Developer",
+        "--margin-gib",
+        "2",
+        "--phase",
+        "test",
+        "--group",
+        "schemas",
+        "--need-gib",
+        "4"
+      ],
+      "stream": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/env",
+        "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer",
+        "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+        "--repo",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "--source",
+        "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "--evidence",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889",
+        "--managed-profile",
+        "ios27-debug-p0-native-7d404929",
+        "--metadata-facts",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/NATIVE-METADATA-TOOLING.json",
+        "--developer-dir",
+        "/Applications/Xcode_27.2.app/Contents/Developer",
+        "--margin-gib",
+        "2",
+        "--phase",
+        "test",
+        "--group",
+        "stream",
+        "--need-gib",
+        "4"
+      ],
+      "skills": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/env",
+        "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer",
+        "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+        "--repo",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "--source",
+        "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "--evidence",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889",
+        "--managed-profile",
+        "ios27-debug-p0-native-7d404929",
+        "--metadata-facts",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/NATIVE-METADATA-TOOLING.json",
+        "--developer-dir",
+        "/Applications/Xcode_27.2.app/Contents/Developer",
+        "--margin-gib",
+        "2",
+        "--phase",
+        "test",
+        "--group",
+        "skills",
+        "--need-gib",
+        "4"
+      ],
+      "schema-authorship": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/env",
+        "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer",
+        "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+        "--repo",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "--source",
+        "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "--evidence",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889",
+        "--managed-profile",
+        "ios27-debug-p0-native-7d404929",
+        "--metadata-facts",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/NATIVE-METADATA-TOOLING.json",
+        "--developer-dir",
+        "/Applications/Xcode_27.2.app/Contents/Developer",
+        "--margin-gib",
+        "2",
+        "--phase",
+        "test",
+        "--group",
+        "schema-authorship",
+        "--need-gib",
+        "4"
+      ],
+      "decimal-shadow": [
+        "/bin/launchctl",
+        "asuser",
+        "501",
+        "/usr/bin/sudo",
+        "-H",
+        "-u",
+        "m1",
+        "/usr/bin/env",
+        "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer",
+        "PATH=/opt/homebrew/opt/python@3.12/libexec/bin:/opt/homebrew/bin:/opt/homebrew/opt/node@22/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+        "--repo",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+        "--source",
+        "e414788966becca0d0f5565b7ac23aac7a473cf0",
+        "--evidence",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/acceptance-e4147889",
+        "--managed-profile",
+        "ios27-debug-p0-native-7d404929",
+        "--metadata-facts",
+        "/Users/m1/builds/hanlin-integration-unit-host-7d404929/evidence/NATIVE-METADATA-TOOLING.json",
+        "--developer-dir",
+        "/Applications/Xcode_27.2.app/Contents/Developer",
+        "--margin-gib",
+        "2",
+        "--phase",
+        "test",
+        "--group",
+        "decimal-shadow",
+        "--need-gib",
+        "4"
+      ]
+    }
+  },
+  "free_bytes": 14220722176,
+  "native_writer_check": null,
+  "native_writer_check_sha256": null,
+  "driver_path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable_decimal.py",
+  "decimal_supplement_methods": 6,
+  "decimal_supplement_invocations": 10,
+  "original22_contract_unchanged": true,
+  "decimal_driver_independent_review_sha256": "7c836b2db5be35f10dc237c7da76cdd9de8109368b53da46bf1e2403c1740f9f",
+  "driver_executable_functions_ast_unchanged": true,
+  "original_b194_preserved_at": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/run_p0_native_portable.py",
+  "original_b194_sha256": "b194e63d8804166382065f8a6d66547bb7af11df1f28570de06c08381a8cf4a5",
+  "runtime_order": [
+    "skills"
+  ],
+  "closed_device_retirements": [],
+  "planned_runtime_groups": [
+    "skills"
+  ],
+  "planned_runtime_methods": 3,
+  "planned_runtime_invocations": 12,
+  "full_build_inventory_methods": 16,
+  "full_build_inventory_invocations": 32,
+  "scoped_reuse_from_625": {
+    "groups": [
+      "schemas",
+      "schema-authorship",
+      "decimal-shadow",
+      "stream"
+    ],
+    "invocations": 20,
+    "status": "PENDING_INDEPENDENT_IMPACT_MANIFEST",
+    "source": "625821495e5f8180714e30aad8f48d9b353d02cc"
+  },
+  "source_stage_only_admission": {
+    "original_workspace_lock": "/Users/m1/.local/state/mac-storage/locks/17b2758f1fa033b0e95cc583.workspace.lock",
+    "held_exclusively": true,
+    "lease_state": "finished",
+    "native_execution": false
+  }
+}

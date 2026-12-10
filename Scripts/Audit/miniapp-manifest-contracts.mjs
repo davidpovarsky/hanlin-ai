@@ -107,7 +107,7 @@ const extraNotes = {
   engine: ['HanlinWidgetEngine', 'widgetEngine alias; all supplied declarations must agree exactly.'],
   kind: ['string', 'widget suppresses foreground discovery and requires entry; other values do not enable a new surface.'],
   entrypoints: ['object[]', 'Explicit modern exposures in addition to discovered foreground/widget entries.'],
-  nativePresentations: ['record<string, HanlinNativePresentationMetadata>', 'Renderer declarations keyed by analyzed entrypoint ID, with source separate from foreground bundles.'],
+  nativePresentations: ['record<string, HanlinNativePresentationDeclaration>', 'Declarations keyed by analyzed entrypoint ID, with source separate from foreground bundles. The nested widget metadata rows describe the legacy/default widget subtype. Explicit OpenUI Share metadata and its restricted local route are source-mapped in extension-reachability.json and SYSTEM_SURFACE_ACTIONS.md.'],
   hanlinWidget: ['HanlinWidgetPackageMetadata', 'Required metadata for non-legacy widget compilation; decoded fields below.'],
   supportedExposures: ['string[]', 'Metadata: catalog exposure descriptors, not fabricated executable entries; takes precedence over exposures.'],
   exposures: ['string[]', 'Metadata: supportedExposures alias; no connected-executor proof.'],
@@ -227,6 +227,8 @@ export async function auditManifestContracts({source}) {
     capability: ['HanlinCapabilityID', false, 'Metadata: defaults/falls back to inter-app.share, without a new grant gate.'],
     handler: ['string', false, 'Metadata: preferred handler; installed source path matched directly or with source/ prefix.'],
     entrypoint: ['string', false, 'Metadata: handler alias.'],
+    inputSchema: ['JSON Schema object | boolean', false, 'Decoded by the original canonical HanlinJSONSchemaDocument reader with draft 2020-12 as the default dialect; omitted input uses the legacy empty object schema. Malformed declared schemas fail registration rather than becoming permissive.'],
+    outputSchema: ['JSON Schema object | boolean', false, 'Decoded by the same original canonical reader; omitted output preserves the legacy absent contract. A declared schema is retained on the registered action for its original consumer to enforce; registration alone proves no runtime validation.'],
   });
   addDictionary(rows, r.registration, 'skillObj', 'skills[].', {
     id: ['HanlinSkillID', true, 'Metadata: valid ID required; invalid items omitted.'],

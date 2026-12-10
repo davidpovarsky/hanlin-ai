@@ -1,0 +1,5 @@
+{
+  "kind": "LOCAL_ORCHESTRATION_REFERENCE_ERROR",
+  "message": "ReferenceError: H is not defined while constructing the initial Promise.allSettled array. No awaited remote result was returned; the first submitted request was read-only. No source, test, producer, or native inference.",
+  "sourceTask": "Read-only provider projection intake"
+}

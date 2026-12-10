@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--check"
+  ],
+  "returncode": 0,
+  "stdout": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+  "stderr": "",
+  "seconds": 0.7192902100505307
+}

@@ -1,0 +1,8 @@
+{
+  "argvScope": "original agent_inbox send",
+  "subject": "SOURCE OWNERSHIP MediaReplay exact manual CI reporting; GCP64MiB/256MiB",
+  "body": "Root-authorized SOURCE OWNERSHIP /root/shortcuts_source: new isolated f43a5753216da626774ee2b2d0b0b00b4d0852c0 branch fix/media-replay-manual-validation-20261209-3be487f3. Only Scripts/CI/affected-validation-map.json, Scripts/CI/plan_affected_validation.py, Scripts/CI/Tests/test_affected_validation.py. Report exact four dedicated MediaReplay inputs as manual_validation_requirements for existing a2ui-media-replay-ui / a2ui_media_replay_ui, NOT_RUN. Original workflow, automatic execution groups/outputs, packages/locks/native controls untouched. Whole new worktree/git metadata/evidence capped64MiB; process AS256MiB; fresh host5GiB/1GiB gates passed. No test run until original bounded command and frozen source/test inputs are prepared for Root review. No Mac, workflow dispatch, commit or push.",
+  "returncode": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-2276775e76f14896ae3bb705266a4593\", \"created_at\": 1796844127, \"target\": \"all\"}\n",
+  "stderr": ""
+}

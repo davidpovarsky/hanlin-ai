@@ -1,0 +1,37 @@
+test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) ... 
+  test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) (scope='miniapp_authoring', extra26=False) ... ERROR
+  test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) (scope='miniapp_complete', extra26=False) ... ERROR
+  test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) (scope='miniapp_complete', extra26=True) ... ERROR
+test_method_filters_match_the_original_swift_testing_signatures (__main__.PairedSwiftTestingSelectorTests.test_method_filters_match_the_original_swift_testing_signatures) ... ok
+
+======================================================================
+ERROR: test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) (scope='miniapp_authoring', extra26=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-baseline/Scripts/ProductSplit/test_run_paired_acceptance.py", line 361, in test_current_runtime_selection_preserves_order_and_frozen_extra26
+    selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'paired_command_runner' has no attribute 'select_original_runtime_tests'
+
+======================================================================
+ERROR: test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) (scope='miniapp_complete', extra26=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-baseline/Scripts/ProductSplit/test_run_paired_acceptance.py", line 361, in test_current_runtime_selection_preserves_order_and_frozen_extra26
+    selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'paired_command_runner' has no attribute 'select_original_runtime_tests'
+
+======================================================================
+ERROR: test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) (scope='miniapp_complete', extra26=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-baseline/Scripts/ProductSplit/test_run_paired_acceptance.py", line 361, in test_current_runtime_selection_preserves_order_and_frozen_extra26
+    selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'paired_command_runner' has no attribute 'select_original_runtime_tests'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.026s
+
+FAILED (errors=3)

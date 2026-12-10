@@ -1,0 +1,41 @@
+{
+  "atUTC": "2026-12-09T23:54:41.191312+00:00",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "kind": "ROOT_BASELINE_REGRESSION_REPRODUCED_FAILED_RESULT_RETAINED",
+  "actualSelectedTests": 1,
+  "actualFailures": 1,
+  "actualPasses": 0,
+  "actualErrors": 0,
+  "actualSkipped": 0,
+  "baselineOutcome": "FAILED",
+  "reason": "Exact newly asserted nested NativeScriptCoreSupport Package.swift is absent from original installer bootstrap.",
+  "rawResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01/installer-bootstrap.json",
+    "sha256": "696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741"
+  },
+  "pairedCustody": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01-custody/CLOSURE.json",
+    "bytes": 247061,
+    "sha256": "c69fa4f3e727dd9699b3fa98dd7863723e825133e4ee65138845be38f8ff6a71",
+    "times": [
+      "2026-12-09T23:52:50.186082+00:00",
+      "2026-12-09T23:52:50.545846+00:00"
+    ]
+  },
+  "closureProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/baseline01/CLOSURE-PROVIDER-RAW.json",
+    "bytes": 2487,
+    "sha256": "701ccf3480560423184bb538677f18ab970548025a368c0a96f631bca8fb0807"
+  },
+  "currentDriverPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-installer-bootstrap-driver-source01/REVIEW.json",
+    "sha256": "edc3ab7bfd06d16fc3ba964ff727edde7584c18397041cb4b66d54f6977e68e5"
+  },
+  "protectedRows": 209,
+  "distinctProtectedPaths": 207,
+  "eightSourcesExact": true,
+  "twoToolsExact": true,
+  "nextCandidateSeparatelyAdmissible": true,
+  "fullFourteen": "NOT_RUN",
+  "nativeAcceptance": false
+}

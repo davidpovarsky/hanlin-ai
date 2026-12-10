@@ -1,0 +1,758 @@
+{
+  "atUTC": "2026-12-08T05:23:47.188985+00:00",
+  "cause": "Original authority producer stopped on an excluded tracked ExpoUI TypeScript input; no source contract was relaxed.",
+  "inputSources": 199,
+  "materializedExactBaselineFiles": 136,
+  "addedSparseDirectories": [
+    "AI_HLY/Downstream/RuntimeCore/Node/Host",
+    "ChavrusaChatNotificationService",
+    "ChavrusaChatShare",
+    "ChavrusaChatTranslationProvider",
+    "Docs/SDK",
+    "Fixtures/ExpoNativeAPIProbe",
+    "Fixtures/ExpoSwiftUIProbe",
+    "Generated/SwiftUIBridge",
+    "HanlinMiniAppsApp",
+    "HanlinMiniAppsExtensions/CameraCapture",
+    "HanlinMiniAppsExtensions/Keyboard",
+    "HanlinMiniAppsExtensions/Notification",
+    "HanlinMiniAppsExtensions/NotificationContent",
+    "HanlinMiniAppsExtensions/Share",
+    "HanlinMiniAppsExtensions/Translation",
+    "HanlinMiniAppsExtensions/Widgets",
+    "HanlinScriptingWidgets",
+    "Packages/HanlinAgentSDK/Sources/HanlinHostContracts",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinKeyboardUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI",
+    "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI",
+    "Packages/HanlinExpoNativeAPIJS",
+    "Packages/HanlinExpoNativeAPIJS/src",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime",
+    "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated",
+    "Packages/HanlinExpoUI",
+    "Packages/HanlinExpoUI/src",
+    "Packages/HanlinExpoUI/src/generated",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime",
+    "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services",
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts",
+    "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources",
+    "Packages/HanlinPlatform/Sources/HanlinScriptCompiler",
+    "Packages/HanlinPlatform/Sources/HanlinScriptContracts",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets",
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements",
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore",
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common",
+    "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API",
+    "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler",
+    "Packages/HanlinSwiftUIBridgeGenerator/Sources/HanlinSwiftUIBridgeCore",
+    "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets",
+    "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original",
+    "Tools/SwiftUIBridge",
+    "docs/widget-engines"
+  ],
+  "indexTreePreserved": "cc08166fd5d6682a727d73c6588576b663a524ea",
+  "trackedChangeScopePreserved": [
+    "Scripts/Audit/Tests/manifest-contracts.test.mjs",
+    "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "Scripts/Audit/miniapp-manifest-contracts.mjs",
+    "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md",
+    "docs/miniapp-sdk/source-inventory.json"
+  ],
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "bytes": 15917,
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "bytes": 96704,
+      "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a"
+    },
+    {
+      "path": "ChavrusaChatNotificationService/Info.plist",
+      "bytes": 1372,
+      "sha256": "1be4f0c17e74fd20645a76009f6ec7ad13bc59798580a50899c10789f82fbbc0"
+    },
+    {
+      "path": "ChavrusaChatShare/Info.plist",
+      "bytes": 1786,
+      "sha256": "e090a93332408cf1aa4306f1a65097942d6228ebff250c36b020d21a3fe5747f"
+    },
+    {
+      "path": "ChavrusaChatShare/ShareViewController.swift",
+      "bytes": 275,
+      "sha256": "9956f62bf9dec5a1627766c196dfd878121339e211527519ec060a528b741a69"
+    },
+    {
+      "path": "ChavrusaChatTranslationProvider/Info.plist",
+      "bytes": 776,
+      "sha256": "520c8edee2abd1fae13665df14e5111f1a6a5057675e1841fd0cafdd55621991"
+    },
+    {
+      "path": "Docs/SDK/MiniAppOpenUIShare.md",
+      "bytes": 10118,
+      "sha256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362"
+    },
+    {
+      "path": "Fixtures/ExpoNativeAPIProbe/tsconfig.json",
+      "bytes": 1663,
+      "sha256": "2ef0da47a48f9f41136b957deeadb8337f3e663502e430a38dadbb16ab933ed0"
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/tsconfig.json",
+      "bytes": 1144,
+      "sha256": "1b682272df710c0d8b97b3fcde9c795204e28e287e6e7ba9b1850112e92854f4"
+    },
+    {
+      "path": "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+      "bytes": 3269,
+      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18"
+    },
+    {
+      "path": "Generated/SwiftUIBridge/bridge-manifest.ts",
+      "bytes": 39972,
+      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 13500,
+      "sha256": "0c111114d4648528f315783a24df48c2752dc67f17947695379af3c50a6a597a"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.swift",
+      "bytes": 557,
+      "sha256": "6c8bdb75e50a1958d717752610d697393aa7229f93fd73e8a26143f6f94f616e"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/CameraCapture/Info.plist",
+      "bytes": 601,
+      "sha256": "1e8731f5c12b9d2bfc0dadfb6c8995be68db317c789b7cfcc7755d36875f45af"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Keyboard/HanlinMiniAppsKeyboard.swift",
+      "bytes": 225,
+      "sha256": "785a18d619de3f670797241ff1f6dc0eefcc758febf55e5756b65734bdd20d0f"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Keyboard/Info.plist",
+      "bytes": 1081,
+      "sha256": "6238b81f0e6593356d1461b8c9842b3cec6759b4fe559e664f73db811d3da01c"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Notification/Info.plist",
+      "bytes": 1442,
+      "sha256": "9f1fc3aa8ef55f957f6b14151c982c7ee3b006783d08c1de77d4a05a634ee6e4"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Notification/NotificationService.swift",
+      "bytes": 235,
+      "sha256": "82f906b9759f275e52db99a9354642546f0b4f9f89437c4c9031e92460e627a9"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/NotificationContent/HanlinMiniAppsNotificationContent.swift",
+      "bytes": 253,
+      "sha256": "bf1dd8c97116fdbeda96d873c785a6b31bfc66be4de6828960e845882dbfecf5"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/NotificationContent/Info.plist",
+      "bytes": 1237,
+      "sha256": "2f2277bb73d958bec242022227077ace6fa6b6ea2fd77c56a73d18e6b0222fbb"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Share/Info.plist",
+      "bytes": 1859,
+      "sha256": "bcea278049fc7f38563831d9cb402001149003d3a345a472bc4288c47f4e8e19"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Share/ShareViewController.swift",
+      "bytes": 214,
+      "sha256": "3c6b6672289fce014ebfb8bec3290b4f0b418e97e0cc9d045940871708725abc"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Translation/Info.plist",
+      "bytes": 849,
+      "sha256": "bf5c1390e86f7e1fcfb4fa7f0dc893a86a0fd55a722d8dede51c034b8bc56177"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Widgets/HanlinMiniAppsWidgets.swift",
+      "bytes": 1009,
+      "sha256": "c80a582310d5836e096daba4ee360081bda7f36c2e16ff7cb06bcf1fb74465a5"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions/Widgets/Info.plist",
+      "bytes": 3546,
+      "sha256": "b9b2e338be2912730274870fafb4d356951b1c164f78699c7a5c6d5d564df25a"
+    },
+    {
+      "path": "HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "bytes": 905,
+      "sha256": "2965d0d41cade9b424fbaa205c9fb1b582280e0a1a35dca39041b08dfb9e11e2"
+    },
+    {
+      "path": "HanlinScriptingWidgets/Info.plist",
+      "bytes": 3472,
+      "sha256": "85feaac45ed8765c0d1ffa222340dad2ba8a1fd9e7c9b5f1d3d3b51cab4093c2"
+    },
+    {
+      "path": "Packages/HanlinAgentSDK/Sources/HanlinHostContracts/HanlinAgentTrigger.swift",
+      "bytes": 21197,
+      "sha256": "6e81c88b902cffe86b7685754abfb9d7e59e357a135e10c0d902e8ace36397ba"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureIntent.swift",
+      "bytes": 1838,
+      "sha256": "42ac215d241c6b93ebe970b94f5e838d75a23039d230cc71e0cc6d5ad2437807"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureView.swift",
+      "bytes": 11696,
+      "sha256": "2608463d056209a00e9968ef840bf020762f4c8e26a884a80d6c5a8cf1e4830e"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraService.swift",
+      "bytes": 6079,
+      "sha256": "e02e5dce12f16369a0a02aea81ce9e9c0e8e386b85c637505a0bc6def2bc1fed"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinKeyboardUI/HanlinKeyboardInputViewController.swift",
+      "bytes": 10831,
+      "sha256": "06f183c4ae06064e310c8eec1947526651ff1f672b533448ff4e7db00aea9b7c"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "bytes": 11046,
+      "sha256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+      "bytes": 2668,
+      "sha256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "bytes": 8946,
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "bytes": 10334,
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationContentUI/HanlinNotificationContentViewController.swift",
+      "bytes": 9092,
+      "sha256": "f723ad3e020a1f9ee8e824d2eedc1d9487d801bc4e350ceadb879ce4cba13538"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinNotificationExtension/HanlinNotificationService.swift",
+      "bytes": 4789,
+      "sha256": "9749f0fe2ce0823ae9faeea39d718283154b110df720bec02f8baa886e6c212d"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "bytes": 10153,
+      "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+      "bytes": 1644,
+      "sha256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "bytes": 20645,
+      "sha256": "eb78ea497da95040809b7a26350db56ad2bb1b62360ee5a1f0769ed9a63bea79"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+      "bytes": 3758,
+      "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderMiniAppView.swift",
+      "bytes": 2678,
+      "sha256": "c3d92d554b76ac7bebe52295dd7072c669f9580e0f77b55e8aeb163cd25de361"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/TranslationProviderNativePresentationView.swift",
+      "bytes": 3174,
+      "sha256": "14896029d136da1deaae9a959a2163cc372a5d0b5ef52b2efcae91c54fbdf6e5"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "bytes": 248,
+      "sha256": "3094b19bbeef676478a22be01efe6ad4679039fb5832bb10d0e7630305b5d138"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "bytes": 3009,
+      "sha256": "e714fc23dd1507ba915a674b3beddfd59ecfbf73128d0db655be9ce8dfd1ef48"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPIJS/package.json",
+      "bytes": 430,
+      "sha256": "7a46122e4b3ca8e9fb1caa54bb7bdd0a6e4c56226b6c3bdded20e6134bb5909e"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPIJS/src/index.ts",
+      "bytes": 1783,
+      "sha256": "000de857839c76e86a426123d4bce30f0b56854f7655d4021342b2d932b98390"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/HanlinExpoWidgetsIntegration.swift",
+      "bytes": 14371,
+      "sha256": "31eb63c6009caea2bf403a1b85ea3c059e86f65494d6150c9a8bb6e6597ac31d"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/Widgets/WidgetLiveActivity.swift",
+      "bytes": 4051,
+      "sha256": "143662ae2dfb28feb18c0433130917b82861da8161decce231c811f173d8b45f"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Original/WidgetsModule.swift",
+      "bytes": 7233,
+      "sha256": "8ab0a5dc30ab82e8f4f5f28cebe203586febaf22dd28ab9486476be78509cf17"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedModifiers.swift",
+      "bytes": 56853,
+      "sha256": "4ea7dbd64875d5ebad1e5731b72449b5a25ff4bd52cec5b2bc966bd93b322ae6"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+      "bytes": 3269,
+      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoBridgeMetadata.swift",
+      "bytes": 1401,
+      "sha256": "45d95e05bd6def0ab99a87515829f1abeaea5404e312fee8b89d12b4282eabee"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+      "bytes": 490,
+      "sha256": "5c28d3e33ecd38d42ddf13e44ddaab9d277d8dfd9b2742bf6d14293675437a8c"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
+      "bytes": 14831,
+      "sha256": "8de104715db099ce1087971032575e3a29d42f0feb940b5a70765ab72d44e9b5"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+      "bytes": 39972,
+      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/modifiers.ts",
+      "bytes": 14525,
+      "sha256": "fee40e3a17dd3466ad2a97301e877501832f044968360684af8e473fe6055483"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/views.tsx",
+      "bytes": 2798,
+      "sha256": "7c3bf97da0a680dc80d1a1d19f915b67778e17f42021355c5d99ea4f99c85c74"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/index.ts",
+      "bytes": 222,
+      "sha256": "0617eac5c3a1273f69cdc3770371f5e1918780a5af74858196dd7cb0ebe8f2cf"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/manual-components.tsx",
+      "bytes": 11834,
+      "sha256": "b95b387fce797a3c0ffe8c258e1fe0b411e76956e6cd50ae9235267f5b638da6"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 2996,
+      "sha256": "d5d38fc209d8d8dedb2832ffd037e53d4eabd8b8c92320bd79e791fdfef2c607"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/modifiers.ts",
+      "bytes": 472,
+      "sha256": "56b1efa29241c519d325682828e944becae6b516887908777661b3a574821782"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "bytes": 3491,
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/widget-types.ts",
+      "bytes": 1439,
+      "sha256": "d319693684e39548153e7c09deebda20101c2b6c924d574a3204b5edc9bcc2b6"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeScriptCoreSupport.mm",
+      "bytes": 20414,
+      "sha256": "84ccdc1560eb3798f4d0af5475b53992ed5e56456c4eb3151d9ea43ba12b9199"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+      "bytes": 35889,
+      "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
+      "bytes": 8837,
+      "sha256": "c2e8a138628dfd568a30dcaf0b2fd899347b6065354c86350db7d3f36f4c0b19"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift",
+      "bytes": 236,
+      "sha256": "caee618f90412968d0390d1cee3c9938417de019fa64a372f70a3ac2682e8d78"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift",
+      "bytes": 12281,
+      "sha256": "669bf8cd0d83fd17e8c9b6a07fdb4723d8c506ba1f6c5c8466d7796c24681c76"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptWindowSession.swift",
+      "bytes": 8707,
+      "sha256": "de1329ae3359e51f0c101083f76733712076a7689a059ea60241f51516c91f8e"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "bytes": 8118,
+      "sha256": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "bytes": 10124,
+      "sha256": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "bytes": 147,
+      "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "bytes": 5839,
+      "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "bytes": 15251,
+      "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "bytes": 1806,
+      "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "bytes": 15847,
+      "sha256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+      "bytes": 825,
+      "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "bytes": 60765,
+      "sha256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "bytes": 17756,
+      "sha256": "b811c01bb354a8c8bf9e1dbe1a354bf2dd08cd822f82438661286cc5872b08e6"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "bytes": 2471,
+      "sha256": "99949d3e4d9b1ade6309b773e2978a3bd1a47d1c76441fd65a30ecabb8f3b844"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+      "bytes": 4572,
+      "sha256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "bytes": 16364,
+      "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "bytes": 5834,
+      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsViewRenderer.swift",
+      "bytes": 1664,
+      "sha256": "fb03a5fe6484c8d2edce4c062a118c975300b191a4d8e9344e4a5db37cc2a123"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift",
+      "bytes": 3434,
+      "sha256": "ce2b136f95d1eccfd27fc876e10307133602d673fd42d860816559510b5a5960"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExtensionNodeView.swift",
+      "bytes": 11863,
+      "sha256": "6786d5c976ec088a374cd3f62dcd49f67cbefcda881889d860a6e9a49848ab2c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGenericWidgetActionIntent.swift",
+      "bytes": 6726,
+      "sha256": "c3185b8015f5e1e2d464334b4c512b93b3d9989111626a2035f0ee2f742ad5df"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "bytes": 4806,
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinLiveActivityHostActionIntent.swift",
+      "bytes": 1924,
+      "sha256": "48ef8e2ec6f03f7556415321b569b08c84c8a4f9da1cebbebc1d5612000dbc2b"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "bytes": 40618,
+      "sha256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationEvent.swift",
+      "bytes": 6159,
+      "sha256": "867613ea9cf2785e6eff3caad96c620a8c50d16fd22d266eeda899b7ab784f69"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationInvocation.swift",
+      "bytes": 4618,
+      "sha256": "210a1266c9b276cd0865bf9238faec73c8caaf464329a22b2c470f71f6f76706"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNotificationPresentation.swift",
+      "bytes": 4395,
+      "sha256": "13e1bc6edb1892c5935e4cb66743b3f31a24c7ed30f49d10cecf07e79c5ac35c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "bytes": 22385,
+      "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+      "bytes": 6256,
+      "sha256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "bytes": 2993,
+      "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetControls.swift",
+      "bytes": 5984,
+      "sha256": "19b69515575e91d74c9215e0b0c68b8c67276f0dd00b183b0a7575dfbf68aa90"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptWidgetLiveActivity.swift",
+      "bytes": 18821,
+      "sha256": "da02231a6919954cfd98af515cd9589b49954c5c0d84014878df747160f4d6cc"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift",
+      "bytes": 6477,
+      "sha256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequest.swift",
+      "bytes": 8857,
+      "sha256": "35e9dcd11372970ca54ef2a67c7440596ac834cdb1b3ff6e0e7b10453a56e753"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+      "bytes": 1760,
+      "sha256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+      "bytes": 11028,
+      "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "bytes": 15077,
+      "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostActionIntent.swift",
+      "bytes": 1771,
+      "sha256": "0c211cf56adf9ad479b3407d99a1c4a88f233a6a9bf64d8f84c3d48d399d65df"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "bytes": 4099,
+      "sha256": "10232dbffaca843c9ea2c4c013aa888c9b1d58044c1e167e7daf906b77486c8c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "bytes": 19904,
+      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareItemLoader.swift",
+      "bytes": 10095,
+      "sha256": "559397402995fd72c3d5eb862c3150328d738add7b6d6c96c919a63a0c2123e4"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "bytes": 18734,
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
+      "bytes": 3638,
+      "sha256": "f79c2efa49d41f215a38293d9dbd068283af9d49066878f5a67c6da03b383063"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "bytes": 24769,
+      "sha256": "f1b202b4caef78877cad69700ff698350066066c12f7fcc5bf557810aa1234f9"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "bytes": 102335,
+      "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+      "bytes": 17233,
+      "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "bytes": 33123,
+      "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84"
+    },
+    {
+      "path": "Packages/HanlinSwiftUIBridgeGenerator/Sources/HanlinSwiftUIBridgeCore/OutputGenerator.swift",
+      "bytes": 51603,
+      "sha256": "9468d0da401cbe55a4f041918c107ecc2b676159ee0f6d309d26de7d19750cd8"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinOriginalExpoWidget.swift",
+      "bytes": 7818,
+      "sha256": "e103056e846e54c6cde439b5eba5b193b8261ac25b081cbf93ddcc2d0ff7b3b7"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "bytes": 4301,
+      "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingWidgets.swift",
+      "bytes": 22742,
+      "sha256": "8473cbefd386ff4c1eb719256bd12656174269c643a622f25aa8be3c19dd0e71"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetControlWidget.swift",
+      "bytes": 1872,
+      "sha256": "0cf17fed98938322880810c3c36080c73bd628791335ecaf3564928c312930dc"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/ScriptWidgetControls/Original/ScriptWidgetSelectTimerIntent.swift",
+      "bytes": 9739,
+      "sha256": "f632bd5007e5036432815eb72641027934284ff52bf457817336076eca63cb8d"
+    },
+    {
+      "path": "Tools/SwiftUIBridge/configuration.json",
+      "bytes": 12350,
+      "sha256": "a8711bcfc51ae85ee58cf8ebd5a5724c6a142994dcbe3d558e8644d9c48fda8a"
+    },
+    {
+      "path": "Tools/SwiftUIBridge/expo-reviewed-capabilities.json",
+      "bytes": 692,
+      "sha256": "0812fbfcc16110af5d9c9f6d47b63b16aa20813648ad4bdac0467993b9f8f8b5"
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "bytes": 259141,
+      "sha256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244"
+    }
+  ]
+}

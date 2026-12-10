@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-09T16:45:03.756663+00:00",
+  "manifestSHA256": "23548a867272fc79a5d28264220575b0355f927771f7524ffc4a523c533341f5",
+  "verifiedPayloads": 51,
+  "verifiedFilesIncludingManifest": 52,
+  "membershipExact": true,
+  "allBytesAndModesExact": true,
+  "copiedOrigins": 37,
+  "sourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
+  "noReplay": true,
+  "observedAllocationBeforeReadbackBytes": 2732032,
+  "readbackReserveBytes": 65536,
+  "selfMaxRSSBytes": 24059904,
+  "childMaxRSSBytes": 38596608,
+  "rows": [
+    {
+      "path": "CHECKS.json",
+      "bytes": 94463,
+      "sha256": "d315c63d44d11f748e6a67fcb06e86ecffb94df381c2f19ffffa5aa5f77321f6",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/CHECK-318-RESULT.json",
+      "bytes": 993,
+      "sha256": "1be1726386d8f7cc6799f26eff242bcafd4f621760d1501c4d6f13cddafaee0c",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/CHECK-318.py",
+      "bytes": 5872,
+      "sha256": "f9f7c4f9dc3aa0c19ec5778e5c47e50adc81dd437e532f7697b7a6fe881a0318",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/CHECKER-CORRECTION.json",
+      "bytes": 780,
+      "sha256": "f9beb272ab26d7281d06c74de223248ca06d04de91677f18200315d2ac0c3cf8",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/PREPARATION-321.json",
+      "bytes": 361,
+      "sha256": "4e69fe6baa9b6ba3a47b3a5395f6e3b8246dd5e7056d278e91fecd12a95bce22",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/READ-313.json",
+      "bytes": 226,
+      "sha256": "0f7d3e01e5e75366ac6f4ba21713d55a0312455513ba5bbd813050c804c57326",
+      "mode": 420
+    },
+    {
+      "path": "FINAL-CHECKS.json",
+      "bytes": 2972,
+      "sha256": "1999d074eac9ce573e77702f42addb508b9e60ac46720e7e816b94d043833fed",
+      "mode": 420
+    },
+    {
+      "path": "FINAL-METADATA-CHECK.py",
+      "bytes": 5193,
+      "sha256": "70d8de27321b4bb6f7961656cdb6d3625f26839600034cacf727baeed8902ae8",
+      "mode": 420
+    },
+    {
+      "path": "METADATA-CHECK.py",
+      "bytes": 6053,
+      "sha256": "fb19d47cccf5e3e96fe2c2a4f2277064a53cd82a97b73b518881c67202e884bd",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINS.json",
+      "bytes": 13776,
+      "sha256": "c2c7f5bab29183a771d220e79c9f2d0505c9861f8409cd5d8279970816be42b7",
+      "mode": 420
+    },
+    {
+      "path": "OUTPUT-SEMANTIC-DIFF.json",
+      "bytes": 49110,
+      "sha256": "2a086070519256b6b71321e1f53db22c5aeb2327765aefc82ebe375907516cfc",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/PRE.json",
+      "bytes": 17088,
+      "sha256": "466ab2509f2365daaaf75ac7bed7d3aaf076449d2f5e25dc6c34462a2a71609e",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/PROVIDER-JOB.json",
+      "bytes": 2084,
+      "sha256": "8de7ac77a8dac8c86425c22ae58efe5b24a21734ccb02fd426cbb525a21b74ef",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/ROOT-PHYSICAL-CLOSURE.json",
+      "bytes": 2750,
+      "sha256": "396811625c4ae808810cede3f81b1fda7beddf92607fa6c105b5999895d4a3ef",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/SUMMARY.json",
+      "bytes": 2488,
+      "sha256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/reachability-check.json",
+      "bytes": 769,
+      "sha256": "255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/reachability-write.json",
+      "bytes": 826,
+      "sha256": "79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/source-inventory-check.json",
+      "bytes": 943,
+      "sha256": "97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/source-inventory-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/source-inventory-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/source-inventory-write.json",
+      "bytes": 947,
+      "sha256": "11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/source-inventory-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "Original/Audit/source-inventory-write.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "mode": 420
+    },
+    {
+      "path": "Original/Controller/AUDIT-CONTROLLER-BINDING.json",
+      "bytes": 983,
+      "sha256": "8c016075b438a57f306bd8e4d8586b9666fac003f13326e53f538e1aa8a4175f",
+      "mode": 420
+    },
+    {
+      "path": "Original/Controller/AUDIT-PREFLIGHT-FAILED.json",
+      "bytes": 881,
+      "sha256": "d113eb2d4fee57865d4d9e38bb24575f25db667089ccadb02360b4e631662cea",
+      "mode": 420
+    },
+    {
+      "path": "Original/Controller/AUDITS02-FORECAST.json",
+      "bytes": 1395,
+      "sha256": "25ec0f9911a1f9dc499c139f8c0cd576f5459a67012bada1bdee094348fbce0b",
+      "mode": 420
+    },
+    {
+      "path": "Original/Controller/DONOR-RUN.py",
+      "bytes": 5714,
+      "sha256": "a99fc4205aef7e6b91736e21cf48d92f917cb463ba59c91b4c337f4a41b4ef4c",
+      "mode": 420
+    },
+    {
+      "path": "Original/Controller/ORIGINAL-AUDIT-BOUND.py",
+      "bytes": 5710,
+      "sha256": "fa87226ca7fb149af773ba647d25c02c707fbbace8f5b687ab0f532e02a544fd",
+      "mode": 420
+    },
+    {
+      "path": "Original/Controller/ORIGINAL-AUDIT-BOUND02.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 420
+    },
+    {
+      "path": "Original/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146859,
+      "sha256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+      "mode": 420
+    },
+    {
+      "path": "Original/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "0212df78711a57d6f03afb3a4188f1952246095e1e44450441ca711948ec07f3",
+      "mode": 420
+    },
+    {
+      "path": "Original/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "3ee74a98aa44cfbffda1e989d97b45bd8e5ed2c299d02d3dabe226bce46a4d41",
+      "mode": 420
+    },
+    {
+      "path": "Original/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593724,
+      "sha256": "c82fbec8d87aeb162734a4347030b6eb7014d30c3053634efdbec5558b5e78ad",
+      "mode": 420
+    },
+    {
+      "path": "Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146867,
+      "sha256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+      "mode": 420
+    },
+    {
+      "path": "Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00",
+      "mode": 420
+    },
+    {
+      "path": "Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c",
+      "mode": 420
+    },
+    {
+      "path": "Outputs/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593732,
+      "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 1159,
+      "sha256": "c6e209e2d19a49e518fc9acb061decfb2064b42837ec5f83a571bacb4b34ded7",
+      "mode": 420
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 18208,
+      "sha256": "1255d96e3043a6f707c586c1a3621f928b5ed3ed2634abeb4f241a0539613d19",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/Audit/miniapp-runtime-contract.mjs",
+      "bytes": 15553,
+      "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420
+    },
+    {
+      "path": "WAIT-DEPENDENCY.json",
+      "bytes": 3396,
+      "sha256": "276a349b3ae0834ebc249324232b005f0ab0a64b669ab166af267a9b84edbfe4",
+      "mode": 420
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 10012,
+      "sha256": "23548a867272fc79a5d28264220575b0355f927771f7524ffc4a523c533341f5",
+      "mode": 420
+    }
+  ]
+}

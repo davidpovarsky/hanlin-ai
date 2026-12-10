@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "status": "SOURCE_CANDIDATE_NOT_RUN",
+  "issue": "A caller Task already marked cancelled can use a still-current bound callback. The original guard validates load generation and exact request UUID, but does not inspect Task cancellation before attachment, receipt or source-return work.",
+  "productChange": {
+    "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "originalGitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+    "candidateGitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+    "insertedBytes": 37,
+    "source": "try Task.checkCancellation()",
+    "placement": "After the original non-nil origin guard and complete original loadGeneration/requestID/request?.id validation; before any bound callback operation is dispatched."
+  },
+  "contract": [
+    "A stale generation or wrong invocation identity follows the complete unchanged original rejection path first.",
+    "A bound caller whose Task is already cancelled throws CancellationError before the operation switch, native completion encoding, and the original store commit path.",
+    "The rejection does not call session.cancel(), change loadGeneration, invent a cancelled terminal receipt, or cancel the session owner.",
+    "A noncancelled caller can retry through the same still-current callback tuple and exact invocation UUID.",
+    "Direct operation/native APIs and explicit UI cancellation use nil origin and retain their original behavior.",
+    "The original bound miniapps.cancel operation still persists cancellation and acknowledges the original durable store result when called by a noncancelled current caller.",
+    "No check is added after the durable store commit or after awaiting openSource. Existing committed completion/source-open winner behavior and actual return acknowledgment remain unchanged.",
+    "This is a cooperative admission check, not an atomic guarantee against cancellation that arrives after the last check, and not new engine-level cancellation propagation."
+  ],
+  "preservedSource": [
+    "MiniAppBridgeStore and its exact-ID/byte-equality/acknowledgment rules",
+    "all original request/result and attachment formats",
+    "App Group group.com.itorah.shared",
+    "same runtime/provider callback registration",
+    "all original 19 CrossAppInvocationTests methods and helpers",
+    "pending six cancellation intent/resource/guide paths",
+    "fixed e959/SDK1f1 Apple preparation inputs and P's DataChart files"
+  ],
+  "authoredRegression": {
+    "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+    "name": "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+    "variantCount": 7,
+    "variants": [
+      "miniapps.context",
+      "miniapps.readAttachment",
+      "miniapps.writeAttachment",
+      "miniapps.complete",
+      "miniapps.cancel",
+      "miniapps.return",
+      "native.complete"
+    ],
+    "oldMethodCount": 19,
+    "candidateMethodCount": 20,
+    "origin": "Original XCTest class and existing real-store fixture; no substitute engine or new harness.",
+    "determinism": "The parent test and explicit child closures are MainActor isolated. Each child is cancelled synchronously before the first await of its value; the child asserts its actual cancellation flag. No timing sleep is used.",
+    "rejectionOracle": "Only CancellationError is accepted. A normal return reaches XCTFail; any other error escapes the test. Attachments, seed bytes, pending exact request, absent receipt/session result, session flags and source-open count are checked before positive retry.",
+    "positiveOracle": "The same callback tuple reads exact request/attachment bytes, writes a real attachment and completes or cancels the same invocation. Native completion and return preserve actual source-open acknowledgment.",
+    "nativeCompletionLabel": "native.complete is only a local test-variant label. It calls callbacks.complete directly and is never dispatched as a runtime operation."
+  },
+  "execution": {
+    "swiftCompiler": "NOT_RUN",
+    "xctest": "NOT_RUN",
+    "original19": "NOT_RUN in this candidate; no accepted source-bound execution is inferred",
+    "newMethod": "NOT_RUN",
+    "physicalIPad": "NOT_RUN",
+    "systemShareToGetToFollowingShortcut": "NOT_RUN"
+  },
+  "excludedMutations": [
+    "GCP or local filesystem",
+    "Mac/SSH",
+    "controller/queue/runtime implementation",
+    "Git refs/commits/branches",
+    "generated artifacts",
+    "original native controls or prepared inputs"
+  ]
+}

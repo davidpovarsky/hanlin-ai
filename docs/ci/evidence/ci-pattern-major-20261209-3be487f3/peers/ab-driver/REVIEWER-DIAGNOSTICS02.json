@@ -1,0 +1,26 @@
+{
+  "kind": "REVIEWER_ONLY_METADATA_ORCHESTRATION_DIAGNOSTICS",
+  "failedCheck": {
+    "returncode": 1,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_023228ca86244b0ea43fafaac2cb3755/script.py\", line 51, in <module>\n    expected=arrays[i*2+j];assert c['methods']==expected and c['argv']==['/usr/bin/python3','-B','-m','unittest','-v']+expected;allnames+=expected\n                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "hub_request_id": "hreq_d847cd9bdc5d493d"
+  },
+  "failedCheckSourceSHA256": "219bcf6a94011779bf6e995e5a37a5e6d884bfaf3e2bb2d9f1c37b7ab1b397e9",
+  "correction": "Selection commands use methods as an integer count. Correct reviewer oracle to methods == len(expected) while preserving exact argv == prefix + expected. No candidate, test, driver or author-file action.",
+  "transportDisplay": {
+    "completedReturncode": 0,
+    "truncation": {
+      "response_truncated": true,
+      "original_bytes": 1401736,
+      "delivered_bytes": 125267,
+      "continuation_available": false,
+      "execution_status": "completed"
+    },
+    "parseError": "Bad control character in string literal in JSON at position 66557",
+    "boundedFollowupSucceeded": true
+  },
+  "chatDisplay": {
+    "error": "TypeError: load(...)?.driver?.slice is not a function",
+    "scope": "After both selection metadata displays; no remote call or file action"
+  }
+}

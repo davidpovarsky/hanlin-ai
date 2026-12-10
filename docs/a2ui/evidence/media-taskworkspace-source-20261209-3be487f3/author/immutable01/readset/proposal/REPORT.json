@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_THREE_PATH_PROPOSAL_AWAITING_ROOT_SOURCE_SCOPE",
+  "owner": "/root/presentation_sdk",
+  "fixedSource": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "readBaseline": "b4354d2c83b76fed97a19efa87c17ba8f085686b",
+  "join": [
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "baseBlob": "df11eb67ed202a2e4a8206b9810c8275e8bbc19c",
+      "currentBlob": "df11eb67ed202a2e4a8206b9810c8275e8bbc19c",
+      "exact": true
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "baseBlob": "56d2c4fad59b5b3a6ad20a1d9c90846f36e1a914",
+      "currentBlob": "56d2c4fad59b5b3a6ad20a1d9c90846f36e1a914",
+      "exact": true
+    },
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "baseBlob": "aacb4a8688b0420909b57f81f7f32ddca93fc2b2",
+      "currentBlob": "aacb4a8688b0420909b57f81f7f32ddca93fc2b2",
+      "exact": true
+    },
+    {
+      "path": "docs/a2ui/run_media_replay_ui.sh",
+      "baseBlob": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+      "currentBlob": "f2199933a76f7d2dfbd942515fe7e9e4ffa14d87",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "baseBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "currentBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "baseBlob": "8d5176203537940ab16c15b520334cc01316d4d5",
+      "currentBlob": "8d5176203537940ab16c15b520334cc01316d4d5",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "baseBlob": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+      "currentBlob": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "baseBlob": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+      "currentBlob": "4ea8933ef66056e4d6cd6878d0e148b853df0416",
+      "exact": true
+    }
+  ],
+  "recommendation": "Resume the original mounted TaskWorkspace consumer plan by first repairing the existing MediaReplayUI producer's SDK dependency binding, then adding an explicitly selected TaskWorkspace fixture through the existing store/projected view. Reuse the original host and renderer.",
+  "concreteSourceFinding": {
+    "producerPath": "docs/a2ui/prepare_media_replay_ui.py",
+    "producerSHA256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+    "originalPlan": "plan() enumerates 10 old AI_HLY/Downstream/ChatPresentation/A2UI immediate Swift files and 9 old Media Swift files, plus original app/test/three-frame media fixture.",
+    "originalDependencyDeclaration": "spec().packages declares only upstream A2UI and SwiftSoup. Its app target dependencies contain four upstream A2UI products and SwiftSoup; no HanlinA2UI or HanlinTaskVisualizationUI product.",
+    "concreteCopiedInput": {
+      "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultOwner.swift",
+      "sha256": "e7d70d5efa07ba7811638e3b32df2f68b26ce9c596d8a5ce4d9f8a0ca631d2b7",
+      "bytes": 548,
+      "body": "Existing HANLIN_A2UI_POC import HanlinA2UI plus six typealiases; no original implementation body."
+    },
+    "conclusion": "The existing source-declared project lacks the shared module required by at least this copied compatibility input. This is a source dependency-binding finding; no compiler failure or current generated project was produced in this review.",
+    "taskWorkspaceGap": "The current App registers catalogs implicitly as .standard and has no TaskWorkspace branch. Its original projected view is the correct reuse point; TaskWorkspace is not installed merely because the adapter sources exist."
+  },
+  "existingCompletedWork": {
+    "originalThreeProductSourcesExact": true,
+    "originalAdapterProduct": "d7f239d81244a6fc7137066d48f479dbd9f166fd",
+    "originalTest": "592f2d32724d085b2a24e377f923e9a389f45d8d",
+    "originalTestCurrentIdentity": {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 27260,
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "sameAs592": true
+    },
+    "originalAcceptance": "14 methods / 27 expanded cases passed on their exact original macOS contract inputs, recorded in the existing handoff/acceptance. No rerun or requalification was performed here.",
+    "originalAcceptanceDoesNotCover": [
+      "mounted Hanlin consumer",
+      "current c26 graph-geometry successor",
+      "iPhone/iPad layout and AX/RTL/dark mode",
+      "production GSD/Lorvex persistence",
+      "Share or Snippet"
+    ],
+    "packageCurrentKit": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "acceptanceKit": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "pinFinding": "GitHub compare proves c26 is eight commits ahead of 6492, not a missing binding API revision. Only TaskGraphOverlayGeometry.swift and TaskGraphView.swift are changed production files; Workspace binding source is retained. New graph behavior is not qualified by the old adapter pass."
+  },
+  "proposedPaths": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "role": "Reuse existing plan/spec/source mapping; declare the authentic original shared SDK products/current exact pins and authenticate a complete source/resource closure before preparing the same host."
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "role": "Keep existing media modes; add only an explicit TaskWorkspace fixture using registerModelPart(catalogs:) and HanlinA2UIProjectedResultView with the original host resolver/typed snapshot/async handler boundary."
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "role": "Keep all 12 existing media methods. Add only mounted original-contract cases, with native outcomes explicitly NOT_RUN until Root admission."
+    }
+  ],
+  "ownership": {
+    "authority": "TaskWorkspace handoff1221269337137494 currently authorizes read-only mounted-consumer planning and explicitly awaits allocation; Root's current message requests this frozen three-path proposal before source authorization.",
+    "originalUIOwners": "PRO01/FINAL01 retain original UI/schema ownership; PRO03/main-release and current Root retain package/graph/pins/release.",
+    "thisLane": "No current product writer; proposed isolated ownership only after Root assigns it.",
+    "sourceLane": "Source explicitly confirms no active writer in any of these three paths.",
+    "shareLane": "Current declared Share ownership is HanlinGetInvocationResultTests.swift only; distinct from this scope.",
+    "outsideScope": [
+      "Package.swift and generated graph",
+      "TaskVisualizationKit implementation",
+      "HanlinTaskVisualizationUI existing three production files",
+      "canonical catalog IDs/default profiles",
+      "Studio runtime",
+      "GSD/Lorvex stores",
+      "Share/Snippet exposure",
+      "workflow/runner policy"
+    ]
+  },
+  "requiredAcceptance": [
+    "GCP source review must establish actual shared module/product mapping and exact pins/resources using the original producer before any native attempt.",
+    "The same explicitly installed configuration must drive capability serialization, input validation and mounted native rendering.",
+    "Original mode picker/data-model changes must use the same @path without creating domain actions; existing optional display state and graph exclusion remain original.",
+    "Mounted disable/unmount/remount, sealed/closed/history and owner/workspace replacement must retain original lease behavior.",
+    "Original async handler must remain pending until its actual fixture acknowledgment and preserve an already committed outcome after late retirement; fixture acknowledgment is not production database acceptance.",
+    "Unknown workspace/invalid presentation remains unavailable; no automatic default catalog or Share/Snippet support.",
+    "Exact producer/current source, actual selected native methods, environment, known closure and UI screenshots/AX must be separately reviewed. Historical 27 cases are not relabeled."
+  ],
+  "resourceAndExecution": {
+    "GCPHeavyOrTests": 0,
+    "MacCalls": 0,
+    "nativeAllocation": 0,
+    "sourceChanges": 0,
+    "producerInvocation": 0,
+    "workflowDispatch": 0,
+    "rootReportedGCPGate": "4.69 GB free below original 5 GiB; no new heavy/test work performed",
+    "onlyEvidenceWrites": true
+  },
+  "outcome": "A concrete original producer integration gap and three-path reuse scope are ready for Root review. No implementation or current native acceptance is claimed.",
+  "originalProducerReuse": {
+    "path": "docs/a2ui/prepare_exact_pin_proof.py",
+    "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606",
+    "source": "Original SDK_SOURCES / DESIGN_SOURCES / LOCALIZATION_SOURCES and prepare() preserve actual shared modules and relative resource destinations.",
+    "limit": "This is an unchanged source reference for existing mapping mechanics, not qualification of that entire proof Package for the current iOS UI closure. Current product dependencies must remain coherent with the canonical package and Root-owned graph."
+  },
+  "sourcePathIdentities": [
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 10033,
+      "sha256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9",
+      "gitBlob": "df11eb67ed202a2e4a8206b9810c8275e8bbc19c"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 18557,
+      "sha256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f",
+      "gitBlob": "56d2c4fad59b5b3a6ad20a1d9c90846f36e1a914"
+    },
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 5408,
+      "sha256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+      "gitBlob": "aacb4a8688b0420909b57f81f7f32ddca93fc2b2"
+    }
+  ]
+}

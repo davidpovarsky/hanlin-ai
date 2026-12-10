@@ -1,0 +1,37 @@
+{
+  "docs/miniapp-sdk/source-inventory.json": [
+    {
+      "path": "$.sourceCommit",
+      "old": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "new": "ca1db73d3f93da56edf1f110700d39958755c902"
+    },
+    {
+      "path": "$.sources[40].sha256",
+      "old": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+      "new": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
+    },
+    {
+      "path": "$.uncommittedSourcePaths",
+      "oldCount": 0,
+      "newCount": 1
+    }
+  ],
+  "docs/miniapp-sdk/extension-reachability.json": [
+    {
+      "path": "$.sdkSources[40].sha256",
+      "old": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a",
+      "new": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
+    },
+    {
+      "path": "$.sourceCommit",
+      "old": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+      "new": "ca1db73d3f93da56edf1f110700d39958755c902"
+    },
+    {
+      "path": "$.uncommittedSourcePaths",
+      "oldCount": 1,
+      "newCount": 0
+    }
+  ],
+  "markdownDiff": "diff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md\nindex b3b46fa9b64..855eba88faf 100644\n--- a/docs/miniapp-sdk/extension-reachability.md\n+++ b/docs/miniapp-sdk/extension-reachability.md\n@@ -2,7 +2,7 @@\n \n Status: **IN_PROGRESS \u2014 source audit only**.\n \n-Base commit: `82b6bdcf6409d5d0fe02392e15fc3fe54c810959`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n+Base commit: `ca1db73d3f93da56edf1f110700d39958755c902`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.\n \n The share, translation, widget and notification ingress categories \u00d7 two native app engines \u00d7 five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.\n"
+}

@@ -1,0 +1,454 @@
+{
+  "atUTC": "2026-12-08T10:04:52.061268+00:00",
+  "owner": "/root",
+  "resultSHA256": "c044844e34aa97e787a2fdea920904ff95911e690c39d8bbd1b061caf2312610",
+  "resultBytes": 1010171,
+  "runUUID": "4edda2fc-a0fd-45ba-97df-22f256c58d71",
+  "phase": "build",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "originalReportedStatus": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+  "nativeSeconds": 21.389720000035595,
+  "controllerSeconds": 22.048135999997612,
+  "guardianExit": 0,
+  "childExit": 0,
+  "knownPIDs": 25,
+  "knownPGIDs": 24,
+  "identities": [
+    {
+      "kind": "pid",
+      "id": 58416,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58439,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58442,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58576,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58631,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58635,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58655,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58700,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58708,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58721,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58727,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58746,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58757,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58762,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58781,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58797,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58802,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58803,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58851,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58865,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58866,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58882,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58883,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "id": 58902,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58416,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58439,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58442,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58576,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58631,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58635,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58655,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58700,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58708,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58721,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58727,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58746,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58757,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58762,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58781,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58797,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58802,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58803,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58851,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58865,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58866,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58882,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 58902,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "observedOriginalWorkers": [
+    {
+      "pid": 58576,
+      "pgid": 58576,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:49 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58631,
+      "pgid": 58631,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:50 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58635,
+      "pgid": 58635,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:50 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58655,
+      "pgid": 58655,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:51 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58700,
+      "pgid": 58700,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:52 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58708,
+      "pgid": 58708,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:53 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58712,
+      "pgid": 58712,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:53 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58721,
+      "pgid": 58721,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:53 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58727,
+      "pgid": 58727,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:54 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58746,
+      "pgid": 58746,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:54 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58757,
+      "pgid": 58757,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:55 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58762,
+      "pgid": 58762,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:55 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58781,
+      "pgid": 58781,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58797,
+      "pgid": 58797,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58802,
+      "pgid": 58802,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58803,
+      "pgid": 58803,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:54:56 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58851,
+      "pgid": 58851,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:55:00 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58865,
+      "pgid": 58865,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:55:01 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58866,
+      "pgid": 58866,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:55:01 2026",
+      "accountingName": "swift-frontend"
+    },
+    {
+      "pid": 58882,
+      "pgid": 58882,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:55:02 2026",
+      "accountingName": "clang"
+    },
+    {
+      "pid": 58883,
+      "pgid": 58882,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:55:02 2026",
+      "accountingName": "ld"
+    },
+    {
+      "pid": 58902,
+      "pgid": 58902,
+      "uid": 501,
+      "startIdentity": "Tue Dec 8 10:55:03 2026",
+      "accountingName": "codesign"
+    }
+  ],
+  "sourceAndCacheScope": "Original build receipt reports unchanged source/cache/products; this independent read checks exact receipt, all declared owned identities and generated files.",
+  "originalFlags": {
+    "buildPostflightPassed": true,
+    "postflightResourcePassed": true,
+    "unsignedBuild06ProductsUnchanged": true,
+    "cachedInputsUnchanged": true,
+    "originalSourceUnchanged": true,
+    "privateSpecRemoved": true
+  },
+  "generatedFiles": [
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37378,
+      "mode": 420,
+      "sha256": "b65a00ef8aadad381b1ef91af06bcc60acbef1836cfccfe4704ba25da89d97b8"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "mode": 420,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "mode": 420,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "ownerClosureSHA256": "39a794dd18a5c1adfefc526118a09c2b6b781b1aeef614456fbb6b56f0cb786f",
+  "postflightPath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/execution-runtime-packaging03/POSTFLIGHT-RESOURCE.json",
+  "postflightSHA256": "3894e0cf9e007bac59bbadde17c20630d35dc3972768100005922be22b35de9c",
+  "runtimeTests": 0,
+  "productSignaturesSupportReview": "SEPARATE_82bf_AND_55b_PENDING_ROOT_INTAKE",
+  "priorReadDiagnostic": "First root receipt attempt stopped before writing because POSTFLIGHT.json was an incorrect guessed locator. Correct original POSTFLIGHT-RESOURCE.json is explicitly bound here."
+}

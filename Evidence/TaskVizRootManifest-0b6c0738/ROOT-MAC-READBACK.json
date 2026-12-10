@@ -1,0 +1,110 @@
+{
+  "atUTC": "2026-12-08T05:35:41.146835+00:00",
+  "all29SourceBytesModesVerified": true,
+  "closure": [
+    {
+      "pid": 44070,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 44089,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 44090,
+      "pidState": "ABSENT_ESRCH",
+      "pgidState": "ABSENT_ESRCH"
+    }
+  ],
+  "resultSHA256": "46cb8786c2d0d9bcbe5120de6cbfacb5ba47f2178f6df5130cc0659fcc1821e6",
+  "rawSHA256": "31da6658fd3f0c19dc761ab365baab9d43acc0ec9f8871b4eacc1444a16f16c2",
+  "result": {
+    "owner": "/root/shortcuts_source",
+    "sourceCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+    "sourceManifestSHA256": "8880d3fb36fc608760d0f3f8e30e150e4a019276e38ebecf81597b05827ab428",
+    "nativeSourceRoot": "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source",
+    "nativePackagePath": "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source",
+    "phase": "root",
+    "runUUID": "899e73e5-e232-43a3-bc06-f478dff39784",
+    "argv": [
+      "/usr/bin/time",
+      "-l",
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source",
+      "--scratch-path",
+      "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/scratch/HanlinSDK",
+      "--cache-path",
+      "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/cache",
+      "--config-path",
+      "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/config",
+      "--security-path",
+      "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/security",
+      "dump-package"
+    ],
+    "taskLocalEnvironment": {
+      "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+      "SWIFTC_MAXIMUM_DETERMINISM": "1",
+      "NSUnbufferedIO": "YES"
+    },
+    "startedClock": 1191175.132404,
+    "finishedAtUTC": "2026-12-08T05:22:47.945455+00:00",
+    "elapsedSeconds": 1.650247999932617,
+    "guardianExit": 0,
+    "guardianResult": {
+      "owner": "/root/shortcuts_source",
+      "sourceCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+      "phase": "root",
+      "runUUID": "899e73e5-e232-43a3-bc06-f478dff39784",
+      "guardianPID": 44089,
+      "parentPID": 44070,
+      "uid": 501,
+      "euid": 501,
+      "deadlineClock": 1191205.132404,
+      "startClock": 1191175.132404,
+      "signals": [],
+      "closureObservations": [
+        {
+          "state": "PRESENT",
+          "clock": 1191175.163527,
+          "childReturnCode": null
+        },
+        {
+          "state": "ABSENT_ESRCH",
+          "clock": 1191176.734808,
+          "childReturnCode": 0
+        }
+      ],
+      "status": "CHILD_FINISHED_GROUP_ABSENT",
+      "targetPID": 44090,
+      "targetPGID": 44090,
+      "childReturnCode": 0,
+      "groupState": "ABSENT_ESRCH",
+      "terminationReason": null,
+      "finalGroupState": "ABSENT_ESRCH",
+      "finishedAtUTC": "2026-12-08T05:22:47.897969+00:00",
+      "elapsedSeconds": 1.60252399998717
+    },
+    "ownGroupObserved": "ABSENT_ESRCH",
+    "errors": [],
+    "originalSourceUnchanged": true,
+    "nativeProductBuild": false,
+    "nativeTestsExecuted": 0,
+    "resolve": false,
+    "simulator": false,
+    "dump": {
+      "sha256": "31da6658fd3f0c19dc761ab365baab9d43acc0ec9f8871b4eacc1444a16f16c2",
+      "bytes": 195081,
+      "name": "HanlinSDK",
+      "targets": 133,
+      "products": 60,
+      "dependencies": 28
+    },
+    "guardianGroupObserved": "ABSENT_ESRCH",
+    "status": "NATIVE_MANIFEST_DUMP_COMPLETED_REQUIRES_SCOPE_REVIEW"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/generation01/APPLY-ORIGINAL-PIN.py"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+  "scriptSHA256": "81f014f6c9971b12117c24662a751020b22c65b5b7400e238967d351d198be14",
+  "returncode": 0,
+  "durationSeconds": 0.4108341500395909,
+  "timeoutSeconds": 20,
+  "invocations": 1,
+  "files": [
+    {
+      "path": "stdout.log",
+      "bytes": 1712,
+      "sha256": "12b22c257bd8259d69b8e9e8a80ddbdb641027856bd67e328fc53913c4a42744",
+      "mode": 420
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  ],
+  "worktreeStatus": " M AI_HLY.xcodeproj/project.pbxproj\n M Scripts/SDK/miniapps_shortcuts.json\n",
+  "protectedFrozenInputsUnchanged": true,
+  "testsRun": 0,
+  "MacActions": 0
+}

@@ -1,0 +1,650 @@
+    1     0     1 launchd         
+   96     0    96 logd            
+   99     0    99 UserEventAgent  
+  101     0   101 fseventsd       
+  105     0   105 systemstats     
+  109     0   109 configd         
+  111     0   111 powerd          
+  112     0   112 IOMFB_bics_daemo
+  116     0   116 remoted         
+  120   306   120 corespeechd_syst
+  122     0   122 watchdogd       
+  125     0   125 mds             
+  127     0   127 kernelmanagerd  
+  128     0   128 diskarbitrationd
+  133     0   133 syslogd         
+  135     0   135 thermalmonitord 
+  136     0   136 contextstored   
+  137     0   137 xprotectd       
+  138     0   138 opendirectoryd  
+  139     0   139 apsd            
+  140     0   140 launchservicesd 
+  141   266   141 timed           
+  143     0   143 securityd       
+  145   205   145 locationd       
+  148     0   148 autofsd         
+  149     0   149 dasd            
+  150     0   150 kdc             
+  153   241   153 distnoted       
+  156     0   156 logind          
+  157     0   157 revisiond       
+  158     0   158 KernelEventAgent
+  162     0   162 bluetoothd      
+  163     0   163 notifyd         
+  165     0   165 corebrightnessd 
+  166     0   166 com.apple.cmio.r
+  168    88   168 WindowServer    
+  171   501   171 loginwindow     
+  172     0   172 cfprefsd        
+  183     0   183 runningboardd   
+  184   263   184 analyticsd      
+  189     0   189 coreservicesd   
+  201    65   201 mDNSResponder   
+  207     0   207 clocksyncd      
+  219     0   219 apfsd           
+  224     0   224 lsd             
+  230     0   230 airportd        
+  231    24   231 symptomsd       
+  236     0   236 cryptexd        
+  249     0   249 mDNSResponderHel
+  250     0   250 socketfilterfw  
+  260     0   260 osanalyticshelpe
+  262     0   262 authd           
+  265     0   265 syspolicyd      
+  269     0   269 distnoted       
+  270     0   270 eligibilityd    
+  273   205   273 distnoted       
+  275    88   275 distnoted       
+  284    89   284 distnoted       
+  295   200   295 softwareupdated 
+  301    55   301 appleeventsd    
+  305   270   305 com.apple.Driver
+  306   270   306 com.apple.Driver
+  307   270   307 com.apple.AppleU
+  308     0   308 suhelperd       
+  309   200   309 distnoted       
+  313     0   313 backgroundtaskma
+  317   262   317 distnoted       
+  318    55   318 distnoted       
+  320    -2   320 distnoted       
+  328   262   328 com.apple.cmio.v
+  329     0   329 sharedfilelistd 
+  340   278   340 distnoted       
+  341     0   341 coreauthd       
+  343     0   105 systemstats     
+  344   202   344 coreaudiod      
+  354    92   354 distnoted       
+  356   202   356 distnoted       
+  362   259   362 ctkd            
+  363     0   363 daemondo        
+  368   262   368 cameracaptured  
+  369   262   369 UVCAssistant    
+  378     0   378 diagnosticd     
+  384     0   384 diskimagescontro
+  386   501   386 APFSUserAgent   
+  389     0   389 log             
+  395   501   395 SimLaunchHost.ar
+  396     0   396 SimLaunchHost.ar
+  405   294   405 audiomxd        
+  414   294   414 distnoted       
+  416     0   415 Python          
+  428   222   428 netbiosd        
+  434     0   434 com.apple.Ambien
+  436   270   436 IOUserBluetoothS
+  490     0   490 SubmitDiagInfo  
+  522   260   522 distnoted       
+  570   501   570 distnoted       
+  586   501   586 cfprefsd        
+  594   501   594 lsd             
+ 2097   501  2097 mdbulkimport    
+ 2372   242  2372 distnoted       
+ 2612     0  2612 CVMServer       
+ 2702     0  2702 taskgated       
+ 3263     0  3263 filecoordination
+ 3319   501  3319 useractivityd   
+ 3717   501  3717 postgres        
+ 3718   501  3718 postgres        
+ 3719   501  3719 postgres        
+ 3721   501  3721 postgres        
+ 3722   501  3722 postgres        
+ 3724   501  3724 postgres        
+ 3853   205  3853 trustd          
+ 4338   501  4338 WallpaperLegacyE
+ 4339   501  4339 WallpaperImageEx
+ 4469   501  4469 coreauthd       
+ 4756   265  4756 fairplayd       
+ 4758   265  4758 distnoted       
+ 5139   501  5139 node            
+ 5157   501  5157 postgres        
+ 6094   501  6094 itunescloudd    
+ 6164   501  6164 feedbackd       
+ 6891     0  6891 audioanalyticsd 
+ 7367   501  7367 replayd         
+ 7447   501  7447 Notebook        
+ 8014   260  8014 nfcd            
+ 8040   260  8040 NFStorageServer 
+10627   501 10627 Notebook        
+11015   501 11015 pkd             
+11346   501 11346 assessmentagent 
+11505   501 11505 commerce        
+11640     0 11640 AirPlayXPCHelper
+11833   501 11833 Keychain Circle 
+12034   501 12034 gamecontrollerag
+12215     0 12215 managedappdistri
+12216   274 12216 installcoordinat
+12497   501 12497 ContextStoreAgen
+12501   501 12501 spotlightknowled
+12503     0 12503 mediaremoted    
+12758     0 12758 WirelessRadioMan
+13064   501 13064 ThemeWidgetContr
+13184   501 13184 CommCenter      
+13189   501 13189 callservicesd   
+13190   501 13190 syncdefaultsd   
+13197   501 13197 com.apple.FaceTi
+13199   501 13199 sirittsd        
+13200   501 13200 translationd    
+13201   501 13201 FeatureAccessAge
+13204   501 13204 dmd             
+13205   501 13205 ScreenTimeSettin
+13206   501 13206 localspeechrecog
+13209   501 13209 FamilyControlsAg
+13211   501 13211 DeviceConfigurat
+13213     0 13213 deviceconfigurat
+13306     0 13306 nehelper        
+13317     0 13317 usermanagerd    
+13318   501 13318 neagent         
+13650   501 13650 dataaccessd     
+13835   501 13835 secinitd        
+13836   501 13836 contactsd       
+13951   501 13951 XPCTimeStampingS
+14587     0 14587 XProtectBridgeSe
+14769   501 14769 node            
+14941   301 14941 distnoted       
+15188     0 15188 ReportCrash     
+15329   501 15329 com.apple.Safari
+15332   501 15332 mlhostd         
+15347   296 15347 aneuserd        
+15400     0 15400 backupd-helper  
+15401     0 15401 seputil         
+15402     0 15402 online-auth-agen
+15834   501 15834 photoanalysisd  
+16430   301 16430 PrivateMLClientI
+16862   501 16862 SoftwareUpdateNo
+16944   501 16944 nsattributedstri
+16954   501 16954 AudioComponentRe
+16959     0 16959 ecosystemanalyti
+16960     0 16960 ecosystemd      
+16961   501 16961 GamePolicyAgent 
+16968   501 16968 extensionkitserv
+16969   501 16969 NotebookThumbnai
+16970   501 16970 MTLCompilerServi
+17025   501 17025 com.apple.hiserv
+18188   501 18188 com.apple.Safari
+18537     0 18537 securityd_system
+18664   501 18658 bash            
+18665   501 18658 upload-symbols  
+18857   205 18857 com.apple.geod  
+19883   501 19883 followupd       
+20646     0 20646 automationmode-w
+21101     0 21101 peakpowermanager
+21182   501 21182 FollowUpUI      
+21553   301 21553 modelmanagerd   
+21566     0 21566 com.apple.fpsd.a
+22352     0 22352 ospredictiond   
+23013   301 23013 TGOnDeviceInfere
+23051   301 23051 GenerativeExperi
+23340   501 23340 diskimages-helpe
+23448     0 23448 storagekitd     
+23478   501 23478 AppSSOAgent     
+23479     0 23479 AppSSODaemon    
+23480     0 23480 com.apple.hiserv
+23492     0 23492 kernelmanager_he
+23508   213 23508 usbmuxd         
+23548   501 23548 remotepairingd  
+23550   213 23550 RemotePairingDat
+23555     0 23555 package_script_s
+23567     0 23567 CoreDeviceServic
+23568     0 23568 secinitd        
+23569   501 23569 com.apple.CoreSi
+23570     0 23570 containermanager
+23571     0 23571 simdiskimaged   
+23573     0 23573 remotepairingd  
+23574     0 23574 deviceinterfaced
+23575     0 23575 CoreDeviceDDIUpd
+23576     0 23576 com.apple.CoreSi
+23577   501 23577 SimulatorTrampol
+23579     0 23579 diskimagescontro
+23580     0 23580 SimulatorTrampol
+23656   501 23656 CoreDeviceServic
+23658     0 23658 fskitd          
+23659   501 23659 fskit_agent     
+23660   501 23660 extensionkitserv
+23661   501 23661 DeviceFS        
+23662   501 23662 AMPDeviceDiscove
+23663   501 23663 DeviceFS        
+23665   501 23665 DeviceHub       
+23696   501 23696 SetStoreUpdateSe
+23840   501 23840 seserviced      
+24366     0 24366 xpcroleaccountd 
+24508   501 24508 fileproviderd   
+25338   271 25338 diskimagesiod   
+25383   501 25383 bash            
+25388   501 25383 bash            
+25393   501 25383 Runner.Listener 
+26141   501 26141 ChatGPTHelper   
+26836   501 26836 CoreServicesUIAg
+27355   501 27355 mediaanalysisd  
+27358   501 27358 SetStoreUpdateSe
+28153   501 28153 keyboardservices
+28244   501 28244 Python          
+28748     0 28748 PerfPowerTelemet
+28805     0 28805 tailscaled      
+28947   501 28947 proactiveeventtr
+29005   501 29005 ModelCatalogAgen
+29041   200 29041 softwareupdated 
+29042     0 29042 com.apple.Mobile
+29043   200 29043 SUCoreHelperServ
+29048   501 29048 installerauthage
+29049   200 29049 NRDUpdated      
+29050     0 29050 com.apple.NRD.Up
+29056   200 29056 nsattributedstri
+29062   200 29062 com.apple.access
+29064   200 29064 cfprefsd        
+30855   501 30855 SecurityAgent   
+30857   501 30857 iconservicesagen
+30858   501 30858 SetStoreUpdateSe
+30860   501 30860 proactived      
+30863   501 30863 donotdisturbd   
+30865   501 30865 findmylocateagen
+31061   501 31061 amsengagementd  
+31063   501 31063 amsondevicestora
+31064   501 31064 ctkd            
+31441   501 31441 SSMenuAgent     
+31901   501 31901 ssh-agent       
+32339   501 32339 SimStreamProcess
+32341   501 32341 SimAudioProcesso
+32904     0 32904 searchpartyd    
+33004     0 33004 mmaintenanced   
+33447   212 33447 distnoted       
+34187   501 34187 UserEventAgent  
+34199   501 34199 universalaccessd
+34205   501 34205 pboard          
+34208   501 34208 usernotification
+34210   501 34210 tccd            
+34213   501 34213 linkd           
+34214   501 34214 nsurlsessiond   
+34215   501 34215 rapportd        
+34217   501 34217 usernoted       
+34220   501 34220 MenuBarAgent    
+34221   501 34221 accountsd       
+34224   501 34224 WindowManager   
+34225   501 34225 Dock            
+34226   501 34226 ControlCenter   
+34227   501 34227 SystemUIServer  
+34228   501 34228 fontd           
+34229   501 34229 Finder          
+34233   501 34233 AccessibilityUIS
+34236   501 34236 fontworker      
+34237   501 34237 WallpaperAgent  
+34239   501 34239 sharedfilelistd 
+34244   501 34244 ViewBridgeAuxili
+34245     0 34245 automountd      
+34260   501 34260 identityservices
+34269   501 34269 ContinuityCaptur
+34274   501 34274 chronod         
+34278   501 34278 com.apple.dock.e
+34282   501 34282 WallpaperAerials
+34285   501 34285 sharingd        
+34287   501 34287 WiFiAgent       
+34289   501 34289 Siri AI         
+34292   501 34292 NotificationCent
+34304   501 34304 corespeechd     
+34307   501 34307 imklaunchagent  
+34309   501 34309 icdd            
+34313   501 34313 systemsettingsag
+34316   501 34316 AirPlayUIAgent  
+34317   501 34317 imagent         
+34318   501 34318 diagnostics_agen
+34319   501 34319 TextInputMenuAge
+34322   501 34322 ctkahp          
+34330   501 34330 CursorUIViewServ
+34341   501 34341 agentstored     
+34353   501 34353 WorldClockWidget
+34362   501 34362 PeopleWidget_mac
+34363   501 34363 WindowManagerCon
+34364   501 34364 DockControls    
+34365   501 34365 BatteriesAvocado
+34371   501 34371 CalendarWidgetEx
+34375   501 34375 SelectPerson_iOS
+34377   501 34377 CMFSyncAgent    
+34380   501 34380 WeatherWidget   
+34385   501 34385 CalculatorWidget
+34387   501 34387 FindMyWidgetPeop
+34412   501 34412 ARDAgent        
+34414     0 34414 parentalcontrols
+34422   501 34422 HomeEnergyWidget
+34423   501 34423 PodcastsWidget  
+34429   501 34429 RecordWidgetExte
+34454   268 34454 nearbyd         
+34463   501 34463 RemindersWidgetE
+34469   501 34469 PrintCenterWidge
+34472   501 34472 akd             
+34485   501 34485 ScreenTimeWidget
+34487   501 34487 JournalWidgetsSe
+34491   501 34491 JournalWidgets  
+34493   501 34493 VoiceMemosSettin
+34496   501 34496 FindMyWidgetItem
+34499   501 34499 SoundIntentsExte
+34500   501 34500 HomeWidget      
+34502   501 34502 DisplayControls 
+34506   501 34506 ScreenshotContro
+34509   501 34509 AccessibilitySet
+34516   501 34516 IntentsExtension
+34520   501 34520 HomeWidgetIntent
+34522   501 34522 MobileTimerInten
+34524   501 34524 mediaremoteagent
+34525   501 34525 avconferenced   
+34527   501 34527 WeatherIntents  
+34536   501 34536 RemindersIntents
+34539   501 34539 ScreenTimeWidget
+34540   501 34540 com.apple.Notes.
+34703   247 34703 distnoted       
+34771   277 34771 distnoted       
+34813     0 34813 applekeystored  
+34952   501 34952 passd           
+34967   274 34967 distnoted       
+35090   501 35090 CalendarIntentsE
+35092   501 35092 MessagesActionEx
+35133   501 35133 SiriSetupSetting
+35185   501 35185 SoftwareUpdateSe
+35188   501 35188 FamilyIntents   
+35191   501 35191 MouseIntentsExte
+35219   501 35219 ControlCenterSet
+35227   501 35227 DateTimeIntentsE
+35229   501 35229 DesktopSettingsI
+35238   501 35238 BiometricsAndPas
+35570   501 35570 MTLAssetUpgrader
+35571   501 35571 swcd            
+35572   501 35572 MENotificationAg
+35573   501 35573 siriknowledged  
+35574   501 35574 SiriSuggestionsB
+35579   501 35579 SetStoreUpdateSe
+35581     0 35581 assetsubscriptio
+35582   501 35582 speechmaintenanc
+35583   501 35583 hybridsearchd   
+35619   501 35613 bash            
+35620   501 35613 upload-symbols  
+35648   501 35648 SetStoreUpdateSe
+35703     0 35703 mobileactivation
+37015   501 37015 homeenergyd     
+37142   501 37142 assistant_cdmd  
+37478   501 37478 AssetCacheLocato
+38615     0 38615 system_installd 
+38950   501 38950 UserNotification
+39650   501 39650 transparencyd   
+39842   501 39842 PasswordBreachAg
+40640   441 40640 oahd            
+41094     0 41094 PerfPowerService
+41371   501 41365 bash            
+41372   501 41365 upload-symbols  
+42325   501 42325 Python          
+42388     0 42388 sshd-session    
+42389     0 42388 sshd            
+42390    75 42388 sshd-auth       
+42522   501 42522 talagentd       
+42545   501 42545 ScopedBookmarkAg
+42832   501 42832 Python          
+42834   501 42832 xcodebuild      
+42847   501 42847 SWBBuildService 
+42856   501 42856 ibtoold         
+42873   501 42873 ibtoold         
+42876   501 42876 ibtoold         
+43244     0 43244 sudo            
+43245     0 43244 sudo            
+43248   501 43244 Python          
+43608   501 43608 ShortcutLiveActi
+43609     0 43609 sshd-session    
+43610     0 43609 sshd            
+43611    75 43609 sshd-auth       
+44059   501 44059 swift-frontend  
+44067   501 44067 swift-frontend  
+44068   501 44068 swift-frontend  
+44069   501 44069 swift-frontend  
+44070   501 44070 Python          
+44071     0 44070 ps              
+44710   271 44710 diskimagesiod   
+45876   501 45876 com.apple.geod  
+46995   501 46995 amsaccountsd    
+47416     0 47416 coreduetd       
+47506     0 47506 iconservicesagen
+47643   501 47643 appstoreagent   
+47659   265 47659 adid            
+47682   501 47682 tipsd           
+47683   501 47683 gamed           
+48174     0 48174 triald_system   
+48546   501 48546 parsecd         
+48548   301 48548 PCCAgentClientEx
+48580     0 48580 keybagd         
+49292   501 49292 ShortcutsViewSer
+49311   501 49311 com.apple.appkit
+49328   501 49328 suggestd        
+50521   501 50521 corespotlightd  
+50552   501 50552 BooksSpotlightEx
+50554   501 50554 ContactsCoreSpot
+50555   501 50555 com.apple.podcas
+50562   501 50562 RemindersSpotlig
+50579   501 50579 com.apple.Notes.
+50583   501 50583 SettingsImportEx
+51162   501 51162 SafariBookmarksS
+51222   501 51222 SetStoreUpdateSe
+51437   501 51437 duetexpertd     
+52418   501 52418 mediaanalysisd-a
+52772     0 52772 ANECompilerServi
+52985   501 52985 assistantd      
+53214   501 53214 siriactionsd    
+53233   501 53233 photolibraryd   
+53273   501 53273 BiomeAgent      
+53312     0 53312 mobileassetd    
+53317   501 53317 trustd          
+53330     0 53330 tccd            
+53360   501 53360 CoreLocationAgen
+53361   501 53361 ScreenTimeAgent 
+53364   501 53364 findmydevice-use
+53367   501 53367 textunderstandin
+53370   501 53370 BackgroundTaskMa
+53411   282 53411 trustd          
+53436   501 53436 ReportCrash     
+53443   501 53443 cloudd          
+53463   501 53463 familycircled   
+53469   501 53469 homed           
+53473     0 53473 containermanager
+53474   501 53474 ManagedSettingsA
+53476     0 53476 backupd         
+53478   501 53478 containermanager
+53492   307 53492 diagnosticservic
+53506     0 53506 GSSCred         
+53509   289 53509 biomed          
+53510   501 53510 networkservicepr
+53511   501 53511 searchpartyusera
+53514     0 53514 cloudtelemetryd 
+53517     0 53517 gamepolicyd     
+53529   501 53529 heard           
+53530   501 53530 audioaccessoryd 
+53533   501 53533 secd            
+53545     0 53545 sandboxd        
+53553     0 53553 coresymbolicatio
+53555     0 53555 sysmond         
+53560     0 53560 com.apple.CodeSi
+53561     0 53561 smd             
+53562   501 53562 UIKitSystem     
+54507   501 54507 webprivacyd     
+54599     0 54599 rtcreportingd   
+55086   501 55086 knowledge-agent 
+55092   501 55092 calaccessd      
+55437   501 55437 bird            
+56884   501 56884 routined        
+56955   501 56955 UsageTrackingAge
+56957   501 56957 recentsd        
+57149     0 57149 microstackshot  
+60020   501 60020 swtransparencyd 
+60352   501 60352 mobiletimerd    
+60358     0 60358 aslmanager      
+60369   501 60369 MTLCompilerServi
+61701   501 61701 testmanagerd    
+62977   501 62977 PhotosReliveWidg
+63093   501 63093 Shortcuts Events
+64140   501 64140 analyticsagent  
+64761   501 64761 remindd         
+66711   501 66711 EscrowSecurityAl
+66755   501 66755 CallHistorySyncH
+66756   501 66756 com.apple.sbd   
+66769   501 66769 facetimemessages
+66790   501 66790 appleaccountd   
+66792   501 66792 cdpd            
+66796     0 66796 sysdiagnosed    
+66837   501 66837 CategoriesServic
+67944     0 67913 pureline-wg-prox
+67950     0 67950 nesessionmanager
+68021   501 68021 axassetsd       
+68022   501 68022 pbs             
+68023   501 68023 MTLCompilerServi
+68225     0 68225 XprotectService 
+68235     0 68235 logd_helper     
+68405   501 68405 media-indexer   
+68406   501 68406 AMPLibraryAgent 
+68408   501 68408 PodcastContentSe
+68409   501 68409 com.apple.BKAgen
+68410   501 68410 AMPArtworkAgent 
+68896     0 68896 amfid           
+69820   501 69820 helpd           
+70633   501 70633 universalAccessA
+70946     0 70946 griddatad       
+70947     0 70947 symptomsd-diag  
+70948   278 70948 uarpassetmanager
+70949   501 70949 adprivacyd      
+70950     0 70950 dprivacyd       
+70954   501 70954 managedcorespotl
+70955   278 70955 UARPAssetManager
+70956   278 70956 UARPAssetManager
+70957     0 70957 cloudd          
+70958   501 70958 deleted         
+70959   501 70959 dprivacyd       
+70962   242 70962 nsurlsessiond   
+70998   501 70998 cloudphotod     
+71050   501 71050 IMAutomaticHisto
+71052   501 71052 IMDPersistenceAg
+71191     0 71191 ANEStorageMainta
+71192   296 71192 ANEStorageMainta
+71231   501 71231 ciphermld       
+71234   501 71234 knowledgeconstru
+71586   247 71586 gamecontrollerd 
+71943   501 71943 mapssyncd       
+72117   501 72117 avatarsd        
+72118   501 72118 contactsdonation
+72181   501 72181 promotedcontentd
+72183   265 72183 fairplaydeviceid
+72749   501 72749 ContextService  
+72750     0 72750 ContextService  
+72869   501 72869 localizationswit
+73116   501 73116 ThemeWidgetContr
+73117   501 73117 ThemeWidgetContr
+73357     0 73357 XProtect        
+73358     0 73358 XProtectPluginSe
+73393     0 73393 hdiejectd       
+73430   501 73430 Sill            
+73628   501 73628 DiskUnmountWatch
+73629   501 73629 XProtect        
+73630   501 73630 XProtectPluginSe
+73714   501 73714 mobilerepaird   
+73715     0 73715 corerepaird     
+73760   501 73760 intelligenceplat
+73803   501 73803 liveactivitiesd 
+73804   501 73804 replicatord     
+73805   501 73805 StatusKitAgent  
+73810   501 73810 SetStoreUpdateSe
+74156     0 74156 PowerUIAgent    
+74630   265 74630 lskdd           
+74634     0 74634 XProtectUpdateSe
+74673   265 74673 fpassetmanagerd 
+74904   278 74904 accessoryupdater
+74907     0 74907 tzd             
+74952   278 74952 EAUpdaterService
+74983     0 74983 accessoryd      
+76295     0 76295 modelcatalogd   
+77090   501 77090 intelligenceflow
+77101   501 77101 intelligencecont
+77135     0 77135 aned            
+77138   501 77138 siriappintentsd 
+77162   501 77162 jetpackassetd   
+77434     0 77434 swiftuitraced   
+77503   501 77503 generativeexperi
+77645   278 77645 UARPUpdaterServi
+77647   278 77647 UARPUpdaterServi
+78090   501 78090 LogArchiveCollec
+78633   501 78633 IntelligencePlat
+78743   501 78743 filevaultd      
+78744   501 78744 geoanalyticsd   
+78745     0 78745 deleted_helper  
+78746   501 78746 geodMachServiceB
+78747   501 78747 triald          
+78748   235 78748 AssetCache      
+78749   501 78749 com.apple.quickl
+78750     0 78750 installd        
+78751     0 78751 AssetCacheTether
+78753   501 78753 TrialArchivingSe
+78758   501 78758 AuthenticationSe
+78761   235 78761 AssetCacheLocato
+78762     0 78762 com.apple.Mobile
+78768   242 78768 com.apple.Stream
+79009   501 79009 privatecloudcomp
+80400   501 80400 Notes           
+80402   501 80402 Shortcuts       
+80404   501 80404 Xcode           
+80408   501 80408 SetStoreUpdateSe
+80803   277 80803 remotemanagement
+80807   277 80807 SecuritySubscrib
+80809   277 80809 InteractiveLegac
+80821   277 80821 ScreenSharingSub
+80829   277 80829 LegacyProfilesSu
+80830   277 80830 PasscodeSettings
+80838   277 80838 DiskManagementSu
+80847   277 80847 ManagedPreferenc
+80863   277 80863 SoftwareUpdateSu
+80874   277 80874 MigrationSubscri
+80886     0 80886 systemmigrationd
+80890   277 80890 DeviceConfigurat
+80903   277 80903 ManagedAppsSubsc
+80905   277 80905 NetworkExtension
+80911   277 80911 ManagementTestSu
+80968   277 80968 ManagedConfigura
+80991   277 80991 AssetCacheSubscr
+81002     0 81002 AssetCacheManage
+81010   277 81010 ExtensibleSSOSub
+82240   501 82240 siriinferenced  
+82253   501 82253 WeatherAppIntent
+82256   501 82256 GenerativePlaygr
+82844     0 82844 spindump        
+83653     0 83653 CrashReporterSup
+83918   501 83918 peopled         
+83925   501 83925 WidgetRenderer_A
+84779   296 84779 distnoted       
+86590   501 86590 imageplaygroundd
+86591   501 86591 stickersd       
+87204   501 87204 node            
+88070   282 88070 ValidUpdater    
+88309     0 88309 dbtelemetryd    
+90131   501 90131 ndoagent        
+91062     0 91062 dirhelper       
+91066   501 91066 com.apple.access
+91067     0 91067 AudioComponentRe
+91069   240 91069 iconservicesd   
+94539    33 94539 appstored       
+94540   501 94540 managedappdistri
+94541   501 94541 Managed Backgrou
+95689   501 95689 mbuseragent     
+96498   501 96498 AppleSpell      
+96738   501 96738 mdwrite         
+96768   501 96768 DeviceHub       
+97461     0 97461 TrialArchivingSe
+99012   501 99012 ThemeWidgetContr
+99850     0 99850 countryd        

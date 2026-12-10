@@ -1,0 +1,439 @@
+{
+  "scope": "SOURCE_CONTROL_MATERIALIZATION_ONLY",
+  "sourceCommit": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+  "owner": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "rootAdmissionSHA256": "479f1a0974fb62005671ef6e90aba9d7e6efa74c630ba37e8fdc5324f662db54",
+  "peerLedgerReference": "msg-d38dac1714a6433b85bd746e7f43050a",
+  "startedAtUTC": "2026-12-08T17:53:04.304967+00:00",
+  "pid": 28304,
+  "pgid": 28304,
+  "uid": 501,
+  "root": "/Users/m1/builds/hanlin-s3-darwin-identity-3be487f3/controller-identity02",
+  "upload": "/Users/m1/sentinelx/uploads/shortcuts-s3-owned-identity-3be487f3/stage02/CONTROL-PACKET.tar.gz",
+  "archiveSHA256": "0596d70b4c452d2f8ec6decd3795bd716ed594659d8fa80a9f279e5464342aa2",
+  "stageCapBytes": 16777216,
+  "peerReserveBytes": 10569646080,
+  "osMarginBytes": 4294967296,
+  "historicalIntakeSHA256": "48316964d5328a14a93a4a54213fa30d604af86253e39c358b32fe06adba4e9c",
+  "historicalQualifierAcceptance": false,
+  "gitInvocations": 0,
+  "install": false,
+  "resolve": false,
+  "compileExecuted": false,
+  "testsExecuted": 0,
+  "deviceAction": false,
+  "first": {
+    "utc": "2026-12-08T17:53:04.307995+00:00",
+    "freeBytes": 56360386560,
+    "pressure": 1,
+    "availableBytes": 7160659968,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    16625.\nPages active:                                 243876.\nPages inactive:                               420427.\nPages speculative:                              1061.\nPages throttled:                                   0.\nPages wired down:                             181727.\nPages purgeable:                                 479.\n\"Translation faults\":                    54209379200.\nPages copy-on-write:                      1726037579.\nPages zero filled:                       22697635128.\nPages reactivated:                        3160892055.\nPages purged:                              179703312.\nFile-backed pages:                            551517.\nAnonymous pages:                              113847.\nPages stored in compressor:                   532154.\nPages occupied by compressor:                 151332.\nDecompressions:                           2881479751.\nCompressions:                             4201188079.\nPageins:                                  2690751796.\nPageouts:                                   10854468.\nSwapins:                                    42407278.\nSwapouts:                                   51074441.\n"
+  },
+  "second": {
+    "utc": "2026-12-08T17:53:05.471345+00:00",
+    "freeBytes": 56360386560,
+    "pressure": 1,
+    "availableBytes": 7160102912,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    16591.\nPages active:                                 243907.\nPages inactive:                               420427.\nPages speculative:                              1061.\nPages throttled:                                   0.\nPages wired down:                             181730.\nPages purgeable:                                 479.\n\"Translation faults\":                    54209380752.\nPages copy-on-write:                      1726037844.\nPages zero filled:                       22697635405.\nPages reactivated:                        3160892055.\nPages purged:                              179703312.\nFile-backed pages:                            551517.\nAnonymous pages:                              113878.\nPages stored in compressor:                   532152.\nPages occupied by compressor:                 151332.\nDecompressions:                           2881479753.\nCompressions:                             4201188079.\nPageins:                                  2690751798.\nPageouts:                                   10854468.\nSwapins:                                    42407278.\nSwapouts:                                   51074441.\n"
+  },
+  "historicalFilesBefore": [
+    {
+      "path": "execution-owned-identity01/HOST-PROVENANCE.json",
+      "bytes": 560,
+      "sha256": "9b7c777271b8f9dfc710a22853775edd93abb33e0fcf0cdcca138985108a69cc",
+      "mode": 420,
+      "inode": 131189181,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/IDENTITY-CUSTODY.json",
+      "bytes": 2824,
+      "sha256": "ca4ca85ddee240976b442cd71a0f3bde078dfb8edfa1b24a0371ec9226b1860b",
+      "mode": 420,
+      "inode": 131189187,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "2a9d5a013ea0eeab91b8b69484a738f4bbb0e3237df146360e3dc89e26116ddf",
+      "mode": 420,
+      "inode": 131189178,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "47b8c03eadb2dfebf94e3003e5abb679b458d916d7a62aff7b8e63a5ae4527e6",
+      "mode": 420,
+      "inode": 131189179,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT.json",
+      "bytes": 3737,
+      "sha256": "68f95381d95a89670cd8bb12ff03b889935ad0483326d0baf075be0a4f7d489a",
+      "mode": 420,
+      "inode": 131189180,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/RESULT.json",
+      "bytes": 7594,
+      "sha256": "e80c7a5cae9afdbc092d78eadb8213ea8cbe6abb06817437175e960d770b0848",
+      "mode": 420,
+      "inode": 131189188,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "inode": 131189186,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/source.stderr.log",
+      "bytes": 777,
+      "sha256": "bd6d2ac469b5c7b33556d8db3791461ae0c567a57b61c235622ea25db98da227",
+      "mode": 420,
+      "inode": 131189184,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/source.stdout.log",
+      "bytes": 293,
+      "sha256": "52f1102b8259abea3e1784efd9e4bd0f60760bbe99b64b493aff18532aaefe71",
+      "mode": 420,
+      "inode": 131189183,
+      "device": 16777232
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE01.json",
+      "bytes": 3104,
+      "sha256": "ce39236d5c3c72ef4e28b066a81a5fcfbd67d848ad11f51ee928035d95d3226f",
+      "mode": 420,
+      "inode": 131193306,
+      "device": 16777232
+    },
+    {
+      "path": "controller/activation-identity01/ACTIVATION.json",
+      "bytes": 852,
+      "sha256": "9b879fcdf763f6441b84e034eda8cf0957965f316e5ec88d3d57b203aa0e41ac",
+      "mode": 420,
+      "inode": 131189147,
+      "device": 16777232
+    },
+    {
+      "path": "controller/activation-identity01/RUN_CONFIG.inert12c3.json",
+      "bytes": 3706,
+      "sha256": "12c312f3a9ac7b05bec1d7d32734c0ec8ccd35c700ea1f9389c1fdf888bad7d1",
+      "mode": 420,
+      "inode": 131189145,
+      "device": 16777232
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 3705,
+      "sha256": "04e4d98fdd6fc9fba55d30d11a8387bee9b91d24c33338ff3d5868f3d6031333",
+      "mode": 420,
+      "inode": 131189146,
+      "device": 16777232
+    },
+    {
+      "path": "controller/darwin_identity.py",
+      "bytes": 12322,
+      "sha256": "bb7bf573867ac5640466a86c3e2597bfb3b013939e3132f204b9f399a02ebf34",
+      "mode": 420,
+      "inode": 131178690,
+      "device": 16777232
+    },
+    {
+      "path": "controller/identity_child.py",
+      "bytes": 1532,
+      "sha256": "5c436e6eb1725339506089c0990dd5facf2ca3454b0300eb33d3432a96bf52a5",
+      "mode": 420,
+      "inode": 131178691,
+      "device": 16777232
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 27829,
+      "sha256": "5d2ca4bc64e826324649c56fd4eb5fe61152c41ca50c53a547b3f875d06e4259",
+      "mode": 420,
+      "inode": 131178692,
+      "device": 16777232
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 5459,
+      "sha256": "b6ea14f65893cbc43242378db9fdb762d08688e12f83e51e6b6bf38ef176209a",
+      "mode": 420,
+      "inode": 131178693,
+      "device": 16777232
+    },
+    {
+      "path": "controller/qualify_identity.py",
+      "bytes": 9259,
+      "sha256": "303f3fa5e7c056a5e6f86a516dc6f25ce7b8e52feaca546aab7e6ae0d22952a3",
+      "mode": 420,
+      "inode": 131178694,
+      "device": 16777232
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 1486,
+      "sha256": "90ccddf3c5da5bd8a53c699e47f72c66bc4ed441c68b49becd89828754f97022",
+      "mode": 420,
+      "inode": 131178695,
+      "device": 16777232
+    },
+    {
+      "path": "controller/run_identity_qualifier.py",
+      "bytes": 12445,
+      "sha256": "5346ba3683c2f4b876b7c4a341bd6d71a16934b42f49aa92d76f9aed58df817e",
+      "mode": 420,
+      "inode": 131178696,
+      "device": 16777232
+    }
+  ],
+  "historicalProofsUnchanged": true,
+  "postflight": {
+    "utc": "2026-12-08T17:53:05.512721+00:00",
+    "freeBytes": 56360275968,
+    "pressure": 1,
+    "availableBytes": 7159627776,
+    "swapouts": 51074441,
+    "pageSize": 16384,
+    "rawVMStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    16531.\nPages active:                                 243936.\nPages inactive:                               420458.\nPages speculative:                              1061.\nPages throttled:                                   0.\nPages wired down:                             181730.\nPages purgeable:                                 479.\n\"Translation faults\":                    54209381900.\nPages copy-on-write:                      1726038093.\nPages zero filled:                       22697635559.\nPages reactivated:                        3160892055.\nPages purged:                              179703312.\nFile-backed pages:                            551548.\nAnonymous pages:                              113907.\nPages stored in compressor:                   532149.\nPages occupied by compressor:                 151332.\nDecompressions:                           2881479756.\nCompressions:                             4201188079.\nPageins:                                  2690751800.\nPageouts:                                   10854468.\nSwapins:                                    42407278.\nSwapouts:                                   51074441.\n"
+  },
+  "status": "IDENTITY_CONTROL_STAGED_QUALIFIER_NOT_STARTED",
+  "payloadRowsExact": [
+    {
+      "path": "controller-identity02/RUN_CONFIG.json",
+      "bytes": 3706,
+      "sha256": "6a5cc8052cbe252e6270f7dfe8a9ef779dbb9fd79297562268ff18e39b42bac5",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/darwin_identity.py",
+      "bytes": 15745,
+      "sha256": "c7496493db746f95aece4a092945ef3c58fbac1611d585858b076c13b9e78a54",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/identity_child.py",
+      "bytes": 1532,
+      "sha256": "5c436e6eb1725339506089c0990dd5facf2ca3454b0300eb33d3432a96bf52a5",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/owned_workers.py",
+      "bytes": 31151,
+      "sha256": "c1f5d8859dc0c32278e0064ced549d7c068c40028233117a3d58b3aa6f22518d",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/phase_guard.py",
+      "bytes": 5459,
+      "sha256": "b6ea14f65893cbc43242378db9fdb762d08688e12f83e51e6b6bf38ef176209a",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/qualify_identity.py",
+      "bytes": 9414,
+      "sha256": "2aa840499e2bf5c5401282f2b6c2644a3a1bdf09c2f2e6a4cb60242bd59321e9",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/resource_probe.py",
+      "bytes": 1486,
+      "sha256": "90ccddf3c5da5bd8a53c699e47f72c66bc4ed441c68b49becd89828754f97022",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/run_identity_qualifier.py",
+      "bytes": 12456,
+      "sha256": "2b7b29e484ce74a5bc525d547450724ea588d4ecae98fbf61f0c03eea332a8d3",
+      "mode": 420
+    }
+  ],
+  "finishedAtUTC": "2026-12-08T17:53:05.517842+00:00",
+  "elapsedSeconds": 1.21292820898816,
+  "targetCreated": true,
+  "archiveMovedIntoOwnedRoot": true,
+  "verifiedWrittenFiles": 9,
+  "observedPeakAllocatedBytes": 126976,
+  "allocatedBytesBeforeReceipt": 126976,
+  "controllerConfigSHA256": "6a5cc8052cbe252e6270f7dfe8a9ef779dbb9fd79297562268ff18e39b42bac5",
+  "noGitSourceDirectory": true,
+  "historicalFilesFinal": [
+    {
+      "path": "execution-owned-identity01/HOST-PROVENANCE.json",
+      "bytes": 560,
+      "sha256": "9b7c777271b8f9dfc710a22853775edd93abb33e0fcf0cdcca138985108a69cc",
+      "mode": 420,
+      "inode": 131189181,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/IDENTITY-CUSTODY.json",
+      "bytes": 2824,
+      "sha256": "ca4ca85ddee240976b442cd71a0f3bde078dfb8edfa1b24a0371ec9226b1860b",
+      "mode": 420,
+      "inode": 131189187,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "2a9d5a013ea0eeab91b8b69484a738f4bbb0e3237df146360e3dc89e26116ddf",
+      "mode": 420,
+      "inode": 131189178,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "47b8c03eadb2dfebf94e3003e5abb679b458d916d7a62aff7b8e63a5ae4527e6",
+      "mode": 420,
+      "inode": 131189179,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/PREFLIGHT.json",
+      "bytes": 3737,
+      "sha256": "68f95381d95a89670cd8bb12ff03b889935ad0483326d0baf075be0a4f7d489a",
+      "mode": 420,
+      "inode": 131189180,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/RESULT.json",
+      "bytes": 7594,
+      "sha256": "e80c7a5cae9afdbc092d78eadb8213ea8cbe6abb06817437175e960d770b0848",
+      "mode": 420,
+      "inode": 131189188,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "inode": 131189186,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/source.stderr.log",
+      "bytes": 777,
+      "sha256": "bd6d2ac469b5c7b33556d8db3791461ae0c567a57b61c235622ea25db98da227",
+      "mode": 420,
+      "inode": 131189184,
+      "device": 16777232
+    },
+    {
+      "path": "execution-owned-identity01/source.stdout.log",
+      "bytes": 293,
+      "sha256": "52f1102b8259abea3e1784efd9e4bd0f60760bbe99b64b493aff18532aaefe71",
+      "mode": 420,
+      "inode": 131189183,
+      "device": 16777232
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE01.json",
+      "bytes": 3104,
+      "sha256": "ce39236d5c3c72ef4e28b066a81a5fcfbd67d848ad11f51ee928035d95d3226f",
+      "mode": 420,
+      "inode": 131193306,
+      "device": 16777232
+    },
+    {
+      "path": "controller/activation-identity01/ACTIVATION.json",
+      "bytes": 852,
+      "sha256": "9b879fcdf763f6441b84e034eda8cf0957965f316e5ec88d3d57b203aa0e41ac",
+      "mode": 420,
+      "inode": 131189147,
+      "device": 16777232
+    },
+    {
+      "path": "controller/activation-identity01/RUN_CONFIG.inert12c3.json",
+      "bytes": 3706,
+      "sha256": "12c312f3a9ac7b05bec1d7d32734c0ec8ccd35c700ea1f9389c1fdf888bad7d1",
+      "mode": 420,
+      "inode": 131189145,
+      "device": 16777232
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 3705,
+      "sha256": "04e4d98fdd6fc9fba55d30d11a8387bee9b91d24c33338ff3d5868f3d6031333",
+      "mode": 420,
+      "inode": 131189146,
+      "device": 16777232
+    },
+    {
+      "path": "controller/darwin_identity.py",
+      "bytes": 12322,
+      "sha256": "bb7bf573867ac5640466a86c3e2597bfb3b013939e3132f204b9f399a02ebf34",
+      "mode": 420,
+      "inode": 131178690,
+      "device": 16777232
+    },
+    {
+      "path": "controller/identity_child.py",
+      "bytes": 1532,
+      "sha256": "5c436e6eb1725339506089c0990dd5facf2ca3454b0300eb33d3432a96bf52a5",
+      "mode": 420,
+      "inode": 131178691,
+      "device": 16777232
+    },
+    {
+      "path": "controller/owned_workers.py",
+      "bytes": 27829,
+      "sha256": "5d2ca4bc64e826324649c56fd4eb5fe61152c41ca50c53a547b3f875d06e4259",
+      "mode": 420,
+      "inode": 131178692,
+      "device": 16777232
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 5459,
+      "sha256": "b6ea14f65893cbc43242378db9fdb762d08688e12f83e51e6b6bf38ef176209a",
+      "mode": 420,
+      "inode": 131178693,
+      "device": 16777232
+    },
+    {
+      "path": "controller/qualify_identity.py",
+      "bytes": 9259,
+      "sha256": "303f3fa5e7c056a5e6f86a516dc6f25ce7b8e52feaca546aab7e6ae0d22952a3",
+      "mode": 420,
+      "inode": 131178694,
+      "device": 16777232
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "bytes": 1486,
+      "sha256": "90ccddf3c5da5bd8a53c699e47f72c66bc4ed441c68b49becd89828754f97022",
+      "mode": 420,
+      "inode": 131178695,
+      "device": 16777232
+    },
+    {
+      "path": "controller/run_identity_qualifier.py",
+      "bytes": 12445,
+      "sha256": "5346ba3683c2f4b876b7c4a341bd6d71a16934b42f49aa92d76f9aed58df817e",
+      "mode": 420,
+      "inode": 131178696,
+      "device": 16777232
+    }
+  ]
+}

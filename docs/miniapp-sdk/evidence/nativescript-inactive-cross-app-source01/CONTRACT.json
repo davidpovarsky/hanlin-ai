@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_ONLY_NO_NATIVE_OR_TEST_ACCEPTANCE",
+  "originalGap": {
+    "file": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+    "branch": "sendRequest targetID hanlin.cross-app with nonnil externalMiniAppOperation",
+    "admission": "invalidateRuntimeRequests sets the original runtimeRequestsInvalidated flag; lock admission returns false.",
+    "before": "False admission was discarded and sendRequest returned without calling completion, leaving the original bound TS share Promise unresolved.",
+    "after": "False admission invokes completion(nil, existing inactive-session error) once outside the lock and returns."
+  },
+  "scope": {
+    "productionDeltaBytes": 119,
+    "newErrorText": false,
+    "newNativeScriptWidgetsAPI": false,
+    "newEngine": false,
+    "newStore": false,
+    "newGenerator": false,
+    "unsupportedAPIReadScope": [
+      "Scripts/NativeScript",
+      "generated NativeScript shared runtime @hanlin paths",
+      "the original NativeScriptHostServicesAdapter"
+    ],
+    "unsupportedAPIConclusion": "No existing typed/native widgets.publishPrepared route was found in this bounded fixed-source scope; it was not added."
+  },
+  "preserved": {
+    "entireAdmittedCrossAppTaskBytes": 858,
+    "entireAdmittedCrossAppTaskSHA256": "d69238544545728f3160828328bb0e939184d5686be9928da4cd1c15cc857ded",
+    "taskBodyByteExact": true,
+    "invalidateRuntimeRequests": "Unchanged",
+    "cancelRuntimeRequest": "Unchanged",
+    "lateCancelledOrInvalidatedCallbacks": "Original drop behavior unchanged",
+    "externalSessionGenerationAndStore": "Unchanged",
+    "TSFacadeACKReturnLegacyOperations": "Unchanged",
+    "allOtherProductionBytes": "Recovered by one whole-branch inverse",
+    "publicCapabilitiesAndSessionBinding": "Unchanged"
+  },
+  "testContract": {
+    "file": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+    "method": "invalidatedNativeCrossAppSessionCompletesNewRequestsOnceWithoutDispatching",
+    "preInvalidatedOperations": [
+      "miniapps.context",
+      "miniapps.complete",
+      "miniapps.cancel",
+      "miniapps.return"
+    ],
+    "oracle": [
+      "Completion count equals one immediately after each rejected call.",
+      "Receipt is nil and error is the existing session-inactive string.",
+      "External-operation probe is never called for the retired provider.",
+      "Independent fresh provider for the same app has a different session, dispatches once, preserves the full opaque JSON receipt and completes once.",
+      "Retired per-operation and total completion counts are checked again after the active MainActor request completes."
+    ],
+    "baselineMeaning": "Same new method against original production reports missing completions through assertions; it does not await the retired callback, so the intended baseline does not require a missing-callback timeout.",
+    "fixtureLimits": "The supplied external-operation probe uses the original injection point. It is not an actual native MiniApp store/ACK or VM acceptance. No sleep, polling, separate runtime, unsafe annotation or helper is introduced.",
+    "inFlightLimit": "The new method proves new-work admission after prior invalidation; it does not claim a new executed in-flight cancellation or late-generation test."
+  },
+  "testStatus": "31 methods NOT_RUN; one new method has five authored scenarios",
+  "compileStatus": "NOT_RUN"
+}

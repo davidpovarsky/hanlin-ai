@@ -1,0 +1,82 @@
+{
+  "owner": "/root/miniapps_share",
+  "utc": "2026-12-08T13:30:25.048457+00:00",
+  "scope": "Actual one source materialization only; all original native phase authorizations remain false",
+  "files": [
+    {
+      "path": "Native/CUSTODY203.json",
+      "bytes": 51979,
+      "sha256": "a3eaac266a5d5de877cec5723f93b6c50ee9778a230e24ee7eccf26bfdeeb0b2",
+      "mode": 420
+    },
+    {
+      "path": "Native/INDEPENDENT-CLOSURE.json",
+      "bytes": 1441,
+      "sha256": "adb286ef38759cb4c85e762d21ef462d930683be2149e1bba8a6af0ac8596a9a",
+      "mode": 420
+    },
+    {
+      "path": "Native/MATERIALIZATION.json",
+      "bytes": 3358,
+      "sha256": "3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a",
+      "mode": 420
+    },
+    {
+      "path": "Native/OBSERVER-CLOSURE.json",
+      "bytes": 624,
+      "sha256": "c576082bf22b21074774202762aecfa1e44e0c22c5320f0ca538bc58b0ad7477",
+      "mode": 420
+    },
+    {
+      "path": "Native/TRANSFER.json",
+      "bytes": 1483,
+      "sha256": "6eedda8da74309d271779a748ba470a54ed72134583e49cbc919cc70e0b92d97",
+      "mode": 420
+    },
+    {
+      "path": "Transport/DISPATCH-RAW.json",
+      "bytes": 1714,
+      "sha256": "906a7468f754678f435e4b039ac48a376072e04c8bed8c14ee9438a70c167f70",
+      "mode": 420
+    },
+    {
+      "path": "Transport/PREUPLOAD-RESOURCE-RAW.json",
+      "bytes": 3763,
+      "sha256": "b1940abe704b40b0cbc655d84c6fcd98e13b2ad605d5b37f5113a304c67b8577",
+      "mode": 420
+    },
+    {
+      "path": "Transport/TERMINAL-RAW.json",
+      "bytes": 4215,
+      "sha256": "55c8a465386fc6187ce20b6ce4c8445d5b6cb02be370207c3f71ccb1ce4087e3",
+      "mode": 420
+    },
+    {
+      "path": "Transport/UPLOAD-ARCHIVE-RAW.json",
+      "bytes": 992,
+      "sha256": "bb94d93611e25c56a36e57f95d97af49c25e09af7287c52ff3073d90b9649508",
+      "mode": 420
+    },
+    {
+      "path": "Transport/UPLOAD-CONFIG-RAW.json",
+      "bytes": 690,
+      "sha256": "c627d10dfe0bbfcc4e6a4ce96dd1ccb45a8d9a0b22aa00290f06af743e48f2e3",
+      "mode": 420
+    },
+    {
+      "path": "Transport/UPLOAD-MATERIALIZER-RAW.json",
+      "bytes": 710,
+      "sha256": "3a21952a12c2d2b70e7ffa35b0d5dcc488992b440ae4973f648369f6c7b1afe0",
+      "mode": 420
+    },
+    {
+      "path": "proof.tar.gz",
+      "bytes": 15051,
+      "sha256": "a6d5bf31dfb6bffc7d6b1d7273273275db4a73c6575fa79f49260b2a1f66bc35",
+      "mode": 420
+    }
+  ],
+  "actual203NativeSourceRowsTransferred": true,
+  "nativeCompilation": false,
+  "testsExecuted": 0
+}

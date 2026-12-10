@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "--check"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "startedUTC": "2026-12-09T14:51:18.279974+00:00",
+  "endedUTC": "2026-12-09T14:51:37.087705+00:00",
+  "elapsedSeconds": 18.80774196702987,
+  "pid": 3728092,
+  "pgid": 3728092,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+  "stderr": ""
+}

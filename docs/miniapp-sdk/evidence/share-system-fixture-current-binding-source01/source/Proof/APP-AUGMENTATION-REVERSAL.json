@@ -1,0 +1,32 @@
+{
+  "currentBytes": 2051,
+  "currentSDKCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "currentSHA256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b",
+  "historicalBytes": 2384,
+  "historicalSHA256": "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557",
+  "proposedAppEdit": false,
+  "reversedBytesEqualCurrentSDK": true,
+  "threeInsertions": [
+    {
+      "augmentedEnd": 335,
+      "augmentedStart": 158,
+      "insertedUTF8": "@ViewBuilder private var systemShareFixtureView: some View {\n#if canImport(HanlinScriptExtensions)\n        HanlinSystemShareLabView()\n#else\n        EmptyView()\n#endif\n    }\n    ",
+      "operation": "removeInsertedBytes",
+      "originalBaseOffset": 158
+    },
+    {
+      "augmentedEnd": 518,
+      "augmentedStart": 376,
+      "insertedUTF8": " {\n            if ProcessInfo.processInfo.arguments.contains(\"--share-system-lab\") {\n                systemShareFixtureView\n            } else",
+      "operation": "removeInsertedBytes",
+      "originalBaseOffset": 199
+    },
+    {
+      "augmentedEnd": 2374,
+      "augmentedStart": 2360,
+      "insertedUTF8": "    }\n        ",
+      "operation": "removeInsertedBytes",
+      "originalBaseOffset": 2041
+    }
+  ]
+}

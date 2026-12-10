@@ -1,0 +1,87 @@
+# Affected-Tests CI Validation Plan
+
+| Property | Value |
+| --- | --- |
+| **Event** | `workflow_dispatch` |
+| **Base SHA** | `47e71e4036` (`47e71e4036e9f50c10fe2d1b3365d8d671b91e54`) |
+| **Base SHA Resolution Method** | `explicit compare_base_sha input` |
+| **Head SHA** | `307ffbf7a5` (`307ffbf7a5693aac70ccb242da1fe0f881ad3e33`) |
+| **Changed Files** | `72` |
+| **Required Build Type** | `Debug Simulator App (Test-Only)` |
+| **Simulator Required** | `true` |
+| **Device Build Required** | `false` |
+| **IPA Packaging Required** | `false` |
+| **Full Validation Override** | `false` |
+| **Estimated Duration** | `~36 min` |
+| **Estimated Savings** | `~144 min saved vs full run (~180 min)` |
+| **Simulator UI Filter** | `AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests,AI_HLYUITests/HanlinExpoProductionE2ETests` |
+| **Simulator Unit Filter** | `AI_HLYTests/AgentRuntimeConversationAcceptanceTests,AI_HLYTests/AgentSkillsExposureTests,AI_HLYTests/AppleLocalProvidersTests,AI_HLYTests/CanonicalAdapterTests,AI_HLYTests/CanonicalShadowCoordinatorTests,AI_HLYTests/CanonicalToolAuthorityTests,AI_HLYTests/ChatCanonicalPresentationSurvivalTests,AI_HLYTests/ChatComposerSessionBridgeTests,AI_HLYTests/ClassicChatRestorationTests,AI_HLYTests/CompactChatRouteTests,AI_HLYTests/CompactRecentConversationsTests,AI_HLYTests/ComposerActionsParityTests,AI_HLYTests/EmbeddedResultResolverTests,AI_HLYTests/ExpoPreparedEntrypointTests,AI_HLYTests/FoundationJSONShadowAdapterTests,AI_HLYTests/HanlinComposerDrawerRouteTests,AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests,AI_HLYTests/LegacyToolMigrationTests,AI_HLYTests/MasterScenarioSemanticAcceptanceTests,AI_HLYTests/ModelPopoverZoomOrderTests,AI_HLYTests/OrganizerDockStateTests,AI_HLYTests/OriginalSourceNonRegressionTests,AI_HLYTests/PendingFirstTurnTests,AI_HLYTests/ProductionProviderConformanceTests,AI_HLYTests/ProductionSystemSkillsTests,AI_HLYTests/RuntimeToolContractTests,AI_HLYTests/ScriptingCanonicalAuthorityTests,AI_HLYTests/SkillStoreAndImportTests,AI_HLYTests/VoiceRecordingLifecycleTests` |
+| **Simulator Configuration** | `Debug` |
+| **Simulator Build Args** | `-only-testing:AI_HLYTests/AgentRuntimeConversationAcceptanceTests -only-testing:AI_HLYTests/AgentSkillsExposureTests -only-testing:AI_HLYTests/AppleLocalProvidersTests -only-testing:AI_HLYTests/CanonicalAdapterTests -only-testing:AI_HLYTests/CanonicalShadowCoordinatorTests -only-testing:AI_HLYTests/CanonicalToolAuthorityTests -only-testing:AI_HLYTests/ChatCanonicalPresentationSurvivalTests -only-testing:AI_HLYTests/ChatComposerSessionBridgeTests -only-testing:AI_HLYTests/ClassicChatRestorationTests -only-testing:AI_HLYTests/CompactChatRouteTests -only-testing:AI_HLYTests/CompactRecentConversationsTests -only-testing:AI_HLYTests/ComposerActionsParityTests -only-testing:AI_HLYTests/EmbeddedResultResolverTests -only-testing:AI_HLYTests/ExpoPreparedEntrypointTests -only-testing:AI_HLYTests/FoundationJSONShadowAdapterTests -only-testing:AI_HLYTests/HanlinComposerDrawerRouteTests -only-testing:AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests -only-testing:AI_HLYTests/LegacyToolMigrationTests -only-testing:AI_HLYTests/MasterScenarioSemanticAcceptanceTests -only-testing:AI_HLYTests/ModelPopoverZoomOrderTests -only-testing:AI_HLYTests/OrganizerDockStateTests -only-testing:AI_HLYTests/OriginalSourceNonRegressionTests -only-testing:AI_HLYTests/PendingFirstTurnTests -only-testing:AI_HLYTests/ProductionProviderConformanceTests -only-testing:AI_HLYTests/ProductionSystemSkillsTests -only-testing:AI_HLYTests/RuntimeToolContractTests -only-testing:AI_HLYTests/ScriptingCanonicalAuthorityTests -only-testing:AI_HLYTests/SkillStoreAndImportTests -only-testing:AI_HLYTests/VoiceRecordingLifecycleTests -only-testing:AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests -only-testing:AI_HLYUITests/HanlinExpoProductionE2ETests` |
+| **ScriptUI Fixture Staging** | `true` |
+
+### Changed Files
+- `AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift`
+- `Evidence/ExpoActionCancellation-20261208/ARCH-01-HANDOFF.md` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/ASSEMBLY/STAGED-WHITESPACE-ALL01.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/FULL.patch` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/MANIFEST.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/OWNERSHIP.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/PUBLICATION-CUSTODY.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/SCOPE.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/SOURCE-ASSEMBLY-FAILURE01.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/SOURCE-CHECKS.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/SWIFT-TEST-SCOPE-CORRECTION.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/SWIFT-TEST-SCOPE-CORRECTION.patch` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/baseline01/RESULT.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/baseline01/miniapp-actions-original.ts` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/baseline01/miniapp-actions.test.mjs` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/baseline01/stderr.log` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/baseline01/stdout.log` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/focused01/RESULT.json` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/focused01/stderr.log` (no runtime impact)
+- `Evidence/ExpoActionCancellation-20261208/focused01/stdout.log` (no runtime impact)
+- *...and 52 more files*
+
+### Affected Logical Components
+- **`app_core`**: consumes platform_contracts
+- **`app_ui`**: consumes app_core
+- **`ci_router`**: directly modified: Scripts/CI/Tests/test_affected_validation.py; directly modified: Scripts/CI/affected-validation-map.json
+- **`expo_prepared_entry_tests`**: consumes expo_runtime
+- **`expo_runtime`**: consumes swiftui_bridge_generator
+- **`platform_contracts`**: directly modified: Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift; directly modified: Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift
+- **`swiftui_bridge_generator`**: directly modified: Packages/HanlinExpoUI/src/miniapp-actions.ts; directly modified: Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs
+- **`unified_host_services`**: directly modified: AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift
+
+### Selected Validation Groups & Tests
+- **`app_unit_tests`**
+  - *Reason*: component 'app_core' was affected (consumes platform_contracts)
+  - *Reason*: component 'app_ui' was affected (consumes app_core)
+  - *Reason*: component 'expo_prepared_entry_tests' was affected (consumes expo_runtime)
+- **`ci_router`**
+  - *Reason*: component 'ci_router' was affected (directly modified: Scripts/CI/Tests/test_affected_validation.py)
+- **`platform_contracts`**
+  - *Reason*: component 'platform_contracts' was affected (directly modified: Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift)
+- **`runtimecore_host`**
+  - *Reason*: prerequisite for 'unified_host_services'
+- **`simulator_smoke_launch`**
+  - *Reason*: component 'app_ui' was affected (consumes app_core)
+- **`simulator_targeted_ui`**
+  - *Reason*: component 'expo_runtime' was affected (consumes swiftui_bridge_generator)
+  - *Reason*: component 'swiftui_bridge_generator' was affected (directly modified: Packages/HanlinExpoUI/src/miniapp-actions.ts)
+- **`unified_host_services`**
+  - *Reason*: component 'unified_host_services' was affected (directly modified: AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift)
+
+### Skipped Expensive Validations
+- **Device Release IPA build & packaging**: `SKIPPED` -- not affected by changed files
+- **Phase 1 NativeScript runtime package**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting baseline verification**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting compiler acceptance**: `SKIPPED` -- not affected by changed files
+- **RuntimeCore bundle pipeline**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator MCP runtime acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Scripting acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Shell runtime acceptance**: `SKIPPED` -- not affected by changed files
+
+### Tests Not Required (Zero Impact from Changes)
+*96 test suites skipped because no direct or transitive dependencies changed.*
+

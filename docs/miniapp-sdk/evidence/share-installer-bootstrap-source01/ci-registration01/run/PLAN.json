@@ -1,0 +1,76 @@
+{
+  "atUTC": "2026-12-10T00:49:25.301500+00:00",
+  "rootAuthorization": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/ROOT-AUTHORIZATION.json",
+    "bytes": 822,
+    "sha256": "57bef3a6a9b3d26073e8239a3a469c0f6133e3b07e6b869cad58140ff7236aa5"
+  },
+  "inputs": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/INPUTS.json",
+    "bytes": 17067,
+    "sha256": "f979179d8892a30ee9224df184a2006cfe503000b7f60770e84cc85e345f3bd4"
+  },
+  "selection": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/SELECTION.json",
+    "bytes": 1590,
+    "sha256": "0d9ceb1bf759fd8fb144c7f71b6052e0b37656361fd2272986fefa11adace1f4"
+  },
+  "run": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/RUN.py",
+    "bytes": 8679,
+    "sha256": "9ca6bdca173d48b428e832668578030dce1178c5a085d5778279adf9ddfb5286"
+  },
+  "inverse": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/REVERSE-OPERATIONS.json",
+    "bytes": 4226,
+    "sha256": "8bc6083530d49157e53a0f1cf8a7ee1ec428ed09f20b3426231e7d47be644940"
+  },
+  "pyyaml": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/PYYAML-QUALIFICATION.json",
+    "bytes": 4563,
+    "sha256": "7790c544887db8903c6df826760a6d772ed49978d6951355a5a93cc5a846b467"
+  },
+  "pyyamlBranch": "original yaml.safe_load",
+  "commands": [
+    {
+      "name": "workflow-syntax",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact"
+      ]
+    },
+    {
+      "name": "workflow-permissions",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+      ]
+    }
+  ],
+  "sourcePaths": [
+    ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "AGENTS.md",
+    "PROJECT_AGENT_GUIDANCE.md",
+    "Scripts/CI/Tests/test_affected_validation.py",
+    "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+    "Scripts/CI/affected-validation-map.json",
+    "Scripts/CI/generate_performance_report.py",
+    "Scripts/CI/plan_affected_validation.py",
+    "Scripts/CI/stage_modular_headers.py",
+    "Scripts/CI/stage_simulator_fixtures.py",
+    "Scripts/CI/xcode_cache_inputs.py"
+  ],
+  "protectedCount": 45,
+  "resourceNotice": "msg-4ee081330f69432ebc108ceabe31f3ec",
+  "full14NotReplayed": true,
+  "RootWNotFrozen": true,
+  "postrun": "Separate two observations of actual known PIDs/PGIDs plus all inputs, own index/refs/sparse, WCI44, donor6315 and common configuration."
+}

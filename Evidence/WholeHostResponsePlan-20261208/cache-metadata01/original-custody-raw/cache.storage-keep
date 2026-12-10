@@ -1,0 +1,22 @@
+{
+  "authority": "Current continuation parent /root explicitly authorized this additional original-recognized keep marker.",
+  "created_by_agent": "/root/hanlin_release",
+  "created_utc": "2026-12-06T08:40:24.633736+00:00",
+  "job_key": "e3550f5715301b02eaed04de",
+  "kind": "workflow-continuation-retention",
+  "lineage": {
+    "original_pin_replaced": false,
+    "original_pin_sha256": "43cb4292b225858636ced9c37b30d84acd09748110bf7f983e23d8f65cdd219f",
+    "preserved_original_owner_conversation": "conv-7d4049291abd4b159748121fdf16349c"
+  },
+  "owner_agent": "/root",
+  "owner_conversation": "conv-8c41bf36fbf9486abf72060e38d617e3",
+  "profile": "hanlin-integrated-ios27",
+  "purpose": "Retain original current continuation UI, qualification and signing cache; additional owner-authorized marker beside untouched original pin.",
+  "release_condition": "Explicit continuation owner workflow retirement only.",
+  "retention_only_not_a_running_lease": true,
+  "schema": 1,
+  "scope": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+  "source_sha": "6fae4791e630c3dd2f0bfa3cbff94d9358ae3d90",
+  "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source"
+}

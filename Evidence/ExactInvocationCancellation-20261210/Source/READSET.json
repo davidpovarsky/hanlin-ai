@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 1,
+  "scope": "Source-only exact-invocation cancellation AppIntent",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "baseTree": "a16f274595802bc7cc7a02dd228e376b9d6dd840",
+  "currentRootCommit": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "currentRootRelationship": "Root-reported successor changes only the disjoint ScriptWidget generator/tests/proof; this audit remains pinned to ea02.",
+  "files": [
+    {
+      "key": "mainIntent",
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "gitBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "getIntent",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "resultParser",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "queue",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "executor",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "delivery",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 4806,
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+      "gitBlob": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "snippet",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "bridge",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 2993,
+      "sha256": "3d7607cc245162f60963e9c718e3638744c8bfb01602b5a997069d28d688ada4",
+      "gitBlob": "c792a3c74802c8b6c7c0e15ecd87744f3f03f32c",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "queueTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 25447,
+      "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e",
+      "gitBlob": "477b432835a9dba0c0b9aa4220604845d61efba2",
+      "originalGitBodyRead": true,
+      "modified": true
+    },
+    {
+      "key": "outcomeTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+      "gitBlob": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "getTests",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 17735,
+      "sha256": "7ac6224546a1df516500c273f5d2e867eef7af139f1dcd46b56c5e084d8afed8",
+      "gitBlob": "1a356c89162be71dc7d9c258c87b5b7cd4c6f8c0",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "appIntentTests",
+      "path": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 11575,
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "catalog",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 761820,
+      "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+      "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+      "originalGitBodyRead": true,
+      "modified": true
+    },
+    {
+      "key": "resourcesGenerator",
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 6638,
+      "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+      "gitBlob": "57f90f271e5f5e0fb5973bba33b7b66592696a2c",
+      "originalGitBodyRead": true,
+      "modified": true
+    },
+    {
+      "key": "resourceTests",
+      "path": "Scripts/SDK/tests/test_app_intents_install.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 6824,
+      "sha256": "f1c9903bd3cb3786102c884c4651ee6d5a14840e6c41b04b4874feeb3b8b2ffc",
+      "gitBlob": "640476d0e8d5946ce1ea2ec3f10a0bd65855a08b",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "hostTable",
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 60414,
+      "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+      "gitBlob": "8d32a9fb4d8d90aab54fa38b7958cf8dad93aee0",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "mainApp",
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "gitBlob": "737f6b0050e24a87e35c104d39a314d722c57fc4",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "widgetPackage",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinWidgetIntentsPackage.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 388,
+      "sha256": "ea2ba57ce79d12ab516782df569229a774309c8f5a6bafd95afbc3622d118169",
+      "gitBlob": "eb9ad5d1624bb00435772598aac5d745c4b7d1cf",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "widgetAppIntents",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 4301,
+      "sha256": "01cc756189febdb6287eeb73c7c4349b8e211da95e49c4e23b42f6271a024cba",
+      "gitBlob": "15efd4f895c0aa21caf2b57d0f4a1e043c83dadb",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "widgetExports",
+      "path": "Packages/HanlinWidgetSDK/Sources/HanlinWidgetUI/Exports.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 135,
+      "sha256": "91f078504101bc03d386dbb8a0d5499296e83c47281b086f712c2a72f4c28ad1",
+      "gitBlob": "0d52e08fdc4cdaccbc3f2a0d5e73d28b4cb67202",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "updateProject",
+      "path": "Scripts/SDK/update_project.py",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "platformPackage",
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "hostBindings",
+      "path": "HanlinMiniAppsApp/ShortcutsSDK/HostBindings.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 28571,
+      "sha256": "c7e97a487dbdfa57d93b01497dfdf13b9714e700bdbd9076f1e145e8a1678dc7",
+      "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+      "originalGitBodyRead": true,
+      "modified": false
+    },
+    {
+      "key": "shortcutsData",
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "repository": "davidpovarsky/hanlin-ai",
+      "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "gitBlob": "53e187e7888054abca7dad9721c4d9c51f4e9584",
+      "originalGitBodyRead": true,
+      "modified": false
+    }
+  ],
+  "partialObservation": {
+    "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+    "commit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+    "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+    "readLines": [
+      1,
+      125
+    ],
+    "excerptIdentity": {
+      "bytes": 4207,
+      "sha256": "68613dd810f49066bd03689124e1f16b479665cdfa46f6d0d15224c5f7fed970"
+    },
+    "fullFileByteHashClaimed": false,
+    "purpose": "Original default store selects the declared App Group and namespace; no alternate host or fallback proposed."
+  }
+}

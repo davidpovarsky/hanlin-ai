@@ -1,0 +1,25 @@
+{
+  "commit": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "ancestry": [
+    {
+      "ancestor": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+      "exit": 0
+    },
+    {
+      "ancestor": "4b59f29b9731d3aad148cd3a89faad3342556cb1",
+      "exit": 0
+    }
+  ],
+  "productSources": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "bytes": 19904,
+      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "bytes": 17808,
+      "sha256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12"
+    }
+  ]
+}

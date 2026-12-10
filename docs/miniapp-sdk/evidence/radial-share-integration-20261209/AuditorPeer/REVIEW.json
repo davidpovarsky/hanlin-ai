@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/presentation_sdk",
+  "actualAgentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "decision": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-radial-share-integration01/auditor-linkage-repair01",
+  "scope": "Independent read-only review of the original Expo operation auditor's callbackInstalled recognizer and two appended tests. No test/auditor/helper execution, Swift/native action, candidate edit, WCI/index write or integration action.",
+  "integration": {
+    "schema": 1,
+    "owner": "/root",
+    "integrationBase": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+    "mergeHeads": [
+      "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+      "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+    ],
+    "productPaths": [
+      "Scripts/Audit/miniapp-expo-operations.mjs",
+      "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+    ],
+    "actualFirstAuditFailure": "Original Node source audit rejected old inline linkage expectation after approved production callback factory; ../audit-01.RESULT.json and raw retained",
+    "scope": "Replace only callbackInstalled source recognizer in existing auditor with scoped actual load/factory/privateperform/originvalidation reads. Same explicit operation enumeration, delegate, constructor, LiveActivity, Shortcuts ownership and result schema remain. Not a Swift parser or runtime execution proof. Old inline-only source grammar is intentionally replaced to match the reviewed current source.",
+    "preservation": "One exact original callbackInstalled line reverses all auditor changes; original five node-test bodies/prefix byte-exact, two appended tests. Same frozen tests in baseline/candidate.",
+    "candidateAuditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+    "testsSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+    "productionSessionSHA256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+    "gates": "Source-only portable contract7 methods; no Swift/native or original app assertion changes; publication held for independent peer."
+  },
+  "independentCustody": {
+    "manifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-radial-share-integration01/auditor-linkage-repair01/MANIFEST.json",
+      "sha256": "c958f26e920dbd382fda945edc4d284d8c6df12ef6a0393995640b410c84b8c4",
+      "count": 16,
+      "payloadBytes": 82856
+    },
+    "all16PayloadRowsHashesBytesModesExact": true,
+    "git": {
+      "gitHead": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+      "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+      "paths": [
+        "Scripts/Audit/miniapp-expo-operations.mjs",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "fullBaseGitDiffByteExactToFrozenPatch": true,
+      "patchSHA256": "c6bd759876a77bd676bcab9a9e3634223f59ab72220a34ad962729876da4ffa5",
+      "patchBytes": 7222,
+      "selectedStatus": " M Scripts/Audit/Tests/expo-operation-contract.test.mjs\n M Scripts/Audit/miniapp-expo-operations.mjs\n",
+      "initialAuditEmbeddedStdoutStderrHashesExact": true,
+      "noWorktreeOrIndexWrites": true
+    },
+    "sourceFiles": [
+      {
+        "path": "Scripts/Audit/miniapp-expo-operations.mjs",
+        "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+        "baseSHA256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+        "baseGitBlob": "e80e4f80d5f5e89bc91ad693a47bc309a200a91a",
+        "currentSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+        "bytes": 12339,
+        "physicalMode": "0664"
+      },
+      {
+        "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+        "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+        "baseSHA256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550",
+        "baseGitBlob": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+        "currentSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+        "bytes": 14180,
+        "physicalMode": "0664"
+      }
+    ],
+    "productionSession": {
+      "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "equalApproved7c7cGitBlob": true,
+      "ranges": [
+        {
+          "needle": "private typealias LoadOrigin",
+          "from": 57,
+          "to": 57
+        },
+        {
+          "needle": "func load() async",
+          "from": 101,
+          "to": 153
+        },
+        {
+          "needle": "func makeLoadCallbacks(for generation",
+          "from": 78,
+          "to": 93
+        },
+        {
+          "needle": "private func perform(_ operation",
+          "from": 159,
+          "to": 198
+        },
+        {
+          "needle": "private func requireCurrentLoad",
+          "from": 95,
+          "to": 99
+        }
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "A1",
+      "severity": "resolved-original-contract-drift",
+      "title": "The former inline closure grammar does not represent the accepted factory-backed source",
+      "evidence": [
+        "ORIGINAL-auditor.mjs:callbackInstalled",
+        "../audit-01.RESULT.json",
+        "production session lines78-99 and101-153"
+      ],
+      "judgment": "The original audit retained a direct inline platform.externalMiniAppOperation closure expression while the accepted 28e760 session obtains callbacks from makeLoadCallbacks(for: generation). The actual original audit exited1 at the existing external callback-linkage guard. The replacement follows the actual installed factory path instead of bypassing that guard or changing the operation list."
+    },
+    {
+      "id": "A2",
+      "severity": "accepted-source-boundary",
+      "title": "The new recognizer requires the connected production chain",
+      "evidence": [
+        "CANDIDATE-auditor.mjs:15-31",
+        "production session lines57,78-99,101-153,159-198"
+      ],
+      "judgment": "The four bounded named declaration reads are actual load, makeLoadCallbacks, private origin-taking perform, and requireCurrentLoad. The load must obtain generation from beginLoad and immediately install callbacks.operation from makeLoadCallbacks(for: generation). The factory must capture the typed (generation, requestID) tuple and its weak-self operation closure must await private perform with that origin. Private perform must begin by calling requireCurrentLoad before request dispatch. The validator must preserve the nil/direct-entry branch and check current generation, current requestID and request.id against the captured origin. Current source is byte-exact to approved Share commit7c7c."
+    },
+    {
+      "id": "A3",
+      "severity": "accepted-source-boundary",
+      "title": "Unconnected helper text cannot satisfy the selected original declarations",
+      "evidence": [
+        "FROZEN-tests.mjs:149-171",
+        "FROZEN-tests.mjs:174-191"
+      ],
+      "judgment": "Fourteen direct source mutations require rejection when generation acquisition, factory argument/name, installation, either captured identity, origin pass-through, private perform/validator name, validation call or one identity comparison is removed/replaced. Four additional mutations append an unused helper carrying matching fragments; the expected rejection still targets the actual named declaration. A separate positive permits whitespace in the actual factory call. This verifies the intended finite recognizer grammar, not arbitrary Swift parsing or compiler/runtime semantics."
+    },
+    {
+      "id": "A4",
+      "severity": "preservation",
+      "title": "All other original audit and test contracts remain",
+      "evidence": [
+        "INDEPENDENT-CHECKS.json:reversals",
+        "PRODUCT.patch",
+        "ORIGINAL-tests.mjs"
+      ],
+      "judgment": "One exact recognizer-block reversal restores the entire 3f2b auditor. Its 1,162-byte prefix and9,122-byte suffix are unchanged, retaining literal operation enumeration, typed-facade/native checks, delegation, exact adapter constructor arguments/ownership, Live Activity linkage, all Shortcuts owned-progress/lease/cancellation/foreground checks and the output routes schema. All 10,882 original test bytes, including five complete methods and every assertion, are an exact prefix; only the two new methods are appended."
+    },
+    {
+      "id": "A5",
+      "severity": "retained-actual-evidence",
+      "title": "The same frozen tests were used on baseline and candidate",
+      "evidence": [
+        "BASELINE.json",
+        "baseline.stdout",
+        "CANDIDATE.json",
+        "candidate.stdout",
+        "TEST-FREEZE.json"
+      ],
+      "judgment": "Both records pin ccce6847 tests and the same one-file Node argv/45-second bound. Baseline 3f2b reports 7 methods:1 PASS / 6 FAIL, Node duration 182.517248ms and observed subprocess wall 0.31997203500941396s. Candidate decaa reports 7 PASS / 0 FAIL, Node duration 203.215371ms and observed subprocess wall 0.2762033959152177s. Stderr is empty for both. Raw hashes and embedded streams independently agree. The new dead-helper-only method's baseline PASS is expected because the old recognizer rejects earlier; it is not an independent baseline proof of the new linkage. Candidate's positive/current-source method and all preserved tests are needed to establish the successful finite grammar."
+    },
+    {
+      "id": "A6",
+      "severity": "qualification-limit",
+      "title": "Source audit and synchronous test completion remain distinct from native qualification",
+      "evidence": [
+        "PLAN.json:gates",
+        "BASELINE.json:closure",
+        "CANDIDATE.json:closure"
+      ],
+      "judgment": "This is an exact original-source recognizer correction, not a general Swift parser, an authorization mechanism or proof of mounted callbacks. The run receipts establish synchronous subprocess completion only; no independent PID/PGID or all-descendant observation is present. Swift, platform execution and native acceptance remain NOT_RUN. The already-reviewed generation-fence implementation and its nineteen unexecuted Swift methods retain their separate scope."
+    }
+  ],
+  "exactReversals": {
+    "auditorOneBlockByteExact": true,
+    "testsWholeOriginalPrefixExact": true,
+    "oldAuditorSHA256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+    "newAuditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+    "oldTestSHA256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550",
+    "newTestSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+    "oldTestNames": [
+      "actual Expo grouped cases and explicitly connected external cases cover the typed facade",
+      "a delegated prefix cannot hide a missing operation or a disconnected callback",
+      "the connected assistant factory is explicit without relaxing other constructor arguments",
+      "Shortcuts progress requires its actual validated callback and owned claimed dispatch",
+      "unconnected or dead helper validation cannot qualify the Shortcuts operation"
+    ],
+    "newTestNames": [
+      "external operation audit follows the actual generation-bound load callback",
+      "unused generation validation cannot qualify an unconnected external callback"
+    ],
+    "unchangedAuditorPrefixBytes": 1162,
+    "unchangedAuditorSuffixBytes": 9122
+  },
+  "retainedActualRuns": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.31997203500941396,
+      "auditorSHA256": "3f2b99ee458114297b399eaed61a8e7e8aeb691b0afc3fd06b8a1acc7003f618",
+      "testSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "stdoutSHA256": "b5544e92d04e7492fbe93d8354fd6d775db5032f3c24ca35d376c308c0e7772e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeoutSeconds": 45,
+      "native": "NOT_RUN",
+      "closure": "Synchronous subprocess completion only",
+      "nodeSummary": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 1,
+        "fail": 6,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 182.517248
+      }
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/Audit/Tests/expo-operation-contract.test.mjs"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.2762033959152177,
+      "auditorSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "testSHA256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "stdoutSHA256": "3dfb4a588309f9a4b296267fbdf5b6883170f6f63bbbc2b0222c4433d9443148",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timeoutSeconds": 45,
+      "native": "NOT_RUN",
+      "closure": "Synchronous subprocess completion only",
+      "nodeSummary": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 203.215371
+      }
+    }
+  ],
+  "initialAuditFailure": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-radial-share-integration01/audit-01.RESULT.json",
+    "bytes": 1641,
+    "sha256": "79595ae9b80a3c8755ecf329573958ef2bbe39408a60f349622be06bfca0222f",
+    "argv": [
+      "/usr/local/bin/node",
+      "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "--typescript-module",
+      "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "--write"
+    ],
+    "exit": 1,
+    "elapsedSeconds": 1.5115497760707512,
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "f655ac9173cdd6efcc04cce16aec6211edd0c83b17127d1d04ef040f6be19058",
+    "closure": "Synchronous subprocess completion only",
+    "native": "NOT_RUN"
+  },
+  "originalCoverage": {
+    "oldMethods": 5,
+    "oldTestPrefixBytes": 10882,
+    "newMethods": 2,
+    "totalMethods": 7,
+    "newDirectMutations": 14,
+    "newDeadHelperMutations": 4,
+    "newWhitespacePositive": 1,
+    "noOldAssertionRemoved": true,
+    "allOperationsAndResultSchemaUnchanged": true
+  },
+  "laterRootAuditReport": {
+    "independentlyReviewedHere": false,
+    "scope": "Root separately reports four original inventory/reachability commands exited0 and a wrapper assertion then failed because it expected only the session sourceDelta, omitting this audited input file3f2b→decaa. Preserve that failed wrapper and root's exact two-delta reconciliation separately; no rerun or acceptance of unobserved outputs is implied by this peer."
+  },
+  "actions": {
+    "nodeCalls": 0,
+    "swiftCalls": 0,
+    "candidateImports": 0,
+    "testsReplayed": 0,
+    "macActions": 0,
+    "worktreeWrites": 0
+  }
+}

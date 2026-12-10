@@ -1,0 +1,30 @@
+{
+  "scope": "static source and Git comparison only; not a Swift parse/typecheck or behavioral run",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "changedPaths": [
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "sourceSHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+  "oldSourceSHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+  "wholeFileInverseExact": true,
+  "preservedOriginalBytes": 11525,
+  "oldMethodCount": 7,
+  "newMethodCount": 1,
+  "currentMethodCount": 8,
+  "oldExpandedCases": 14,
+  "currentExpandedCases": 15,
+  "originalHelperBytesPreserved": true,
+  "onlyThrowingChildCall": "HanlinInvocationResultFile.read(selectedID, from: store)",
+  "cancellationOrder": "withUnsafeCurrentTask self-cancel, assert Task.isCancelled, then original synchronous reader",
+  "completionOracle": "Task<Void, Error>.value succeeds only if the reader returned; Issue.record records that forbidden result; only CancellationError is caught. Unrelated errors propagate from the throwing test.",
+  "stateOracles": "Full canonical receipts for both IDs and exact recordBytes dictionary compared after cancellation and after uncancelled reads.",
+  "ordinaryRetry": "Parent Task.isCancelled must be false; selected and independent other ID read their own distinct values.",
+  "noSchedulingHookOrSleep": true,
+  "productionFileEdits": 0,
+  "compilerRuns": 0,
+  "testRuns": 0,
+  "macActions": 0,
+  "committed": false,
+  "productDiffCheck": 0,
+  "liveStatus": " M Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\n"
+}

@@ -1,0 +1,272 @@
+{
+  "schema": "MEDIA_PENDING_PRODUCER_PREEDIT_SOURCE_CHECKS_1",
+  "sourceOnly": true,
+  "producerImported": false,
+  "producerExecuted": false,
+  "original": {
+    "bytes": 9200,
+    "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31"
+  },
+  "candidate": {
+    "bytes": 9340,
+    "sha256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40"
+  },
+  "unchangedFunctions": [
+    "main",
+    "package_inputs",
+    "plan",
+    "spec",
+    "verify_media_pins"
+  ],
+  "oldMediaNames": [
+    "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+    "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+    "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+    "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+    "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+    "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+    "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+    "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+    "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+    "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+    "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+    "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl"
+  ],
+  "oldWorkspaceNames": [
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions"
+  ],
+  "currentWorkspaceNames": [
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "testMethodNames": [
+    "testHistoryYouTubeAllowsOnlyExplicitLocalMedia",
+    "testHistoryVideoAllowsExplicitLoadAndApprovedSource",
+    "testHistoryAudioAllowsExplicitLoadAndApprovedSource",
+    "testSealingALiveOwnerDoesNotGrantHistoryMediaPermission",
+    "testParentDisabledBlocksAndUnloadsEveryMediaBuilder",
+    "testBoundURLReplacementUnloadsEveryRequestedPlayer",
+    "testBackgroundDisappearanceAndDisposalUnloadEveryPlayer",
+    "testHistoryGalleryLoadsThreeRealSourcesAndNativeQuickLook",
+    "testHistoryLinkPreviewFetchesRealMetadataWithoutGrantingFormAuthority",
+    "testGalleryAndLinkSourceReplacementRequireAnotherRequest",
+    "testGalleryAndLinkParentDisableAndBackgroundRevokeLocalLoading",
+    "testPrivateGalleryAndCredentialedLinkSourcesHaveNoLoadControl",
+    "testTaskWorkspaceUsesInstalledCatalogAndOriginalModeBinding",
+    "testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure",
+    "testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority",
+    "testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions",
+    "testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner",
+    "testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction"
+  ],
+  "wholeFileInverse": true,
+  "original16NamesAndOrderRetained": true,
+  "allNative": "NOT_RUN",
+  "priorImmutableRows": [
+    {
+      "path": "Diagnostics/OWNERSHIP-CORRECTED-TOOL.json",
+      "bytes": 1220,
+      "sha256": "85d190fce7279f1578862106c08b850553968d1cc96c7b4579eb068c9c35c7c9",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/OWNERSHIP-PARSE-FAILURE-TOOL.json",
+      "bytes": 1913,
+      "sha256": "c93670d81c32d0fdf4a03dcac88055820a5b5a687394a9a4aff5c4436fb42bbc",
+      "mode": 420
+    },
+    {
+      "path": "Diagnostics/WORKTREE-CLOSURE-ID-JOIN.json",
+      "bytes": 1954,
+      "sha256": "105d8c12017995851eae583572c8b111c41ec6a062dc65d2fcc1e9f01acb7355",
+      "mode": 420
+    },
+    {
+      "path": "FIXTURE-POLICY.json",
+      "bytes": 649,
+      "sha256": "55d5308b0e2ba8e923e0297e5fd1821141ab039f14de9d9127167ca723ee4bf7",
+      "mode": 420
+    },
+    {
+      "path": "FORECAST.json",
+      "bytes": 293,
+      "sha256": "afab4373ecce45c5064640acb416508c93c7f39b76b2148b66f5015698aebec4",
+      "mode": 420
+    },
+    {
+      "path": "OWNERSHIP-NOTICE.json",
+      "bytes": 1670,
+      "sha256": "8085c8c0bd18b39a5a940ada9f70c0db06fe78bb4d6f13db68a552652aa37b63",
+      "mode": 420
+    },
+    {
+      "path": "OWNERSHIP-NOTICE02.json",
+      "bytes": 1731,
+      "sha256": "499dcd4b7509d25fab03c96e9acba7e93542e91da6d0164f59edc33b095dfde8",
+      "mode": 420
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 2353,
+      "sha256": "dd80a5d660ad1d21a2916376fe31b3184bc6f6fd21e2b7ba55efb3369b5a4176",
+      "mode": 420
+    },
+    {
+      "path": "POST-EDIT-CUSTODY.json",
+      "bytes": 2097,
+      "sha256": "419363212b7ac86aa3b2099849e2bb221664aedc324faac81fc93a0d51ebee08",
+      "mode": 420
+    },
+    {
+      "path": "PREFLIGHT-TOOL.json",
+      "bytes": 259290,
+      "sha256": "24fd8b6ef3e9a0ad3aae212f9d0e556048732e3563afbab4463dd9a3df6ba757",
+      "mode": 420
+    },
+    {
+      "path": "PREFLIGHT.json",
+      "bytes": 61530,
+      "sha256": "5ba66e483a35d3557b06b9d1cb03066fc864f18e8f99671cdac4bf4c4cb35af2",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 8524,
+      "sha256": "8828f50f68eaf241f912014e8610a61bd407d10874b54deb7587bcc9b5f8a298",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 2504,
+      "sha256": "25c26178a2d9b5198553c7dbb1e9d1fa676cbb41f6e8dd51376ecdf05ff6bcaf",
+      "mode": 420
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 8935,
+      "sha256": "8fcdba588e85911994381bf039e62e0e11a75e17c836e05e5670d9dd63a9303a",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 4681,
+      "sha256": "4369ef26be21556ec239af3d317616aff4d09a39858b19f84148fd70f0f1bf1b",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-COPY-MAP.json",
+      "bytes": 13700,
+      "sha256": "5bd802d3c33689056ff36235192a052cdf9d53840da04697d940a37efa2808d2",
+      "mode": 420
+    },
+    {
+      "path": "TEST-LEDGER.json",
+      "bytes": 4532,
+      "sha256": "d2b1ee36a07892dcdcb0770009d43e9142b4b50f205c82c8c289019dde412a65",
+      "mode": 420
+    },
+    {
+      "path": "WORKTREE-SETUP.json",
+      "bytes": 6211,
+      "sha256": "eb7633c3a540f8c9b4348cd81e02eaf48dda222d0952a38a0873de0551091a8e",
+      "mode": 420
+    },
+    {
+      "path": "audit/MANIFEST.json",
+      "bytes": 7729,
+      "sha256": "37ea06a0a68f9e3e232977e0ef6730386f4474a4bef4fd81f977d62b31ffbb37",
+      "mode": 420
+    },
+    {
+      "path": "audit/READBACK.json",
+      "bytes": 594,
+      "sha256": "9e2aefd7ff396a75e8835a2000a19506a5acec14fae6eec626cae5431b7d143a",
+      "mode": 420
+    },
+    {
+      "path": "audit/REPORT.json",
+      "bytes": 15891,
+      "sha256": "e6b02e19bb45fbccbfebb654357911cbf37240daaab74f5ad4aec3a96ac11543",
+      "mode": 420
+    },
+    {
+      "path": "authoring/EDIT-AND-CHECK-TOOL.json",
+      "bytes": 5498,
+      "sha256": "cfb3eda450b6287499dbe01b4117dc62618b83bf56b943d59bc8d8a01be505db",
+      "mode": 420
+    },
+    {
+      "path": "authoring/EDIT-AND-CHECK.py",
+      "bytes": 79697,
+      "sha256": "2b4eb2ca549a38915ecd2209e9009bf1d18ed7b0eaab8e513968657cc912c5c6",
+      "mode": 420
+    },
+    {
+      "path": "authoring/WORKTREE-SETUP-TOOL.json",
+      "bytes": 3418,
+      "sha256": "fa1fe7c554ef7ed9c37705abec2b7a135f89333070a1e52db239fd618b43ac08",
+      "mode": 420
+    },
+    {
+      "path": "candidate-source01/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 23181,
+      "sha256": "26e41fb4e01dd6019d22130bce57f84ed19cbcdba2bdac881f988366663249da",
+      "mode": 436
+    },
+    {
+      "path": "candidate-source01/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 34241,
+      "sha256": "401d54c10931c1b785398b9cec27027b9f6b1cc788bdfe79e75b04c45dbfd927",
+      "mode": 436
+    },
+    {
+      "path": "original/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "mode": 436
+    },
+    {
+      "path": "original/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "mode": 436
+    },
+    {
+      "path": "readset/current/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+      "bytes": 14380,
+      "sha256": "6ad4c82fe8b4038ebe84ad56c9b445cb116020192b4e54949efbd16e0c90eadc",
+      "mode": 420
+    },
+    {
+      "path": "readset/current/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "bytes": 7787,
+      "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+      "mode": 420
+    },
+    {
+      "path": "readset/current/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "bytes": 2271,
+      "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01",
+      "mode": 420
+    },
+    {
+      "path": "readset/current/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 27260,
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "mode": 420
+    },
+    {
+      "path": "readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+      "bytes": 12975,
+      "sha256": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab",
+      "mode": 420
+    }
+  ]
+}

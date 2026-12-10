@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-08T06:58:13.443399+00:00",
+  "reviewer": "/root",
+  "status": "PUBLISHED_SOURCE_PACKET_INTAKE_PASS_RUNTIME_NOT_RUN",
+  "commit": "740af86799eef2d1ab527163363f7cfbf1c9d4e9",
+  "parent": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "manifestSHA256": "1fb5e7a5cf4cc9be2f38982da0dbdfe396c25dddc2a0a37b200505197f9a5d0f",
+  "manifestBytes": 216828,
+  "payloadsVerified": 821,
+  "payloadBytes": 8873579,
+  "exactGitChanges": 822,
+  "unchangedBaselineEntries": 23496,
+  "allPriorTreeEntriesPreserved": true,
+  "productChanges": 0,
+  "gitExecutableModesVerified": true,
+  "unixModeScope": "Manifest Unix permission strings reduced only to Git executable-bit representation; raw native runtime modes not inferred",
+  "candidate": "candidate04",
+  "planSHA256": "1686e4ccab8c8c8a6656b90b54fa7fcdb2701c328e2f7edde81abee5eb8d84b1",
+  "expectedRuntimeCases": 59,
+  "actualRuntimeCases": "NOT_RUN",
+  "nativeActions": 0,
+  "limitations": [
+    "Source packet and Git provenance only; not Mac copy or build",
+    "Preserve original113 archive;112 derivative not yet generated",
+    "Actual link-map rejection of old Core consumers, single module identity, resources and runtime remain open",
+    "175 original native25 Git sources unchanged; generated Package separately classified by owner review, no rerun"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "atUTC": "2026-12-08T08:37:38.624044+00:00",
+  "command": [
+    "python3",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "--check"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "durationSeconds": 10.416900074924342,
+  "returncode": 0,
+  "timedOut": false,
+  "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "sourceOnly": true,
+  "nativeExecutions": 0
+}

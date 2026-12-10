@@ -1,0 +1,536 @@
+{
+  "drivers": {
+    "NS-BASELINE.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'PLAN.json'",
+          "after": "E/'NS-PLAN02.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "Scripts/NativeScript/host-service-actions.test.mjs",
+          "after": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+          "occurrences": 1
+        },
+        {
+          "before": "D=E/'actual-baseline01'",
+          "after": "D=E/'actual-baseline-ns01'",
+          "occurrences": 1
+        },
+        {
+          "before": "One unchanged original Node runner with new finite-result selectors against the original generated facade. No generator/native execution in this baseline.",
+          "after": "One original Node Live Activity test file with only the three new state selectors against the exact original generated facade; expected defect reproduction. Native NOT_RUN.",
+          "occurrences": 1
+        },
+        {
+          "before": "['git','-C',str(W),'diff','--name-only']",
+          "after": "['/usr/bin/git','--no-optional-locks','-c','core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m','-c','core.preloadIndex=false','-c','index.threads=1','-C',str(W),'diff','--name-only']",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "EXPO-BASELINE.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'PLAN.json'",
+          "after": "E/'EXPO-PLAN.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "D=E/'actual-candidate01'",
+          "after": "D=E/'actual-baseline-expo01'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'CANDIDATE-SOURCE-FREEZE.json'",
+          "after": "E/'BASELINE-EXPO-SOURCE-FREEZE.json'",
+          "occurrences": 2
+        },
+        {
+          "before": "candidateCommand",
+          "after": "baselineCommand",
+          "occurrences": 2
+        },
+        {
+          "before": "One original Expo host-services test file: preserved nine methods and12 ACK subcases plus three Prepared widget props methods and6 finite subcases, against the operation-specific finite guard. No generator/native execution.",
+          "after": "One original Expo host-services loader/test file with only the three new Live Activity state methods against original production source. Native NOT_RUN.",
+          "occurrences": 1
+        },
+        {
+          "before": "['git','-C',str(W),'diff','--name-only']",
+          "after": "['/usr/bin/git','--no-optional-locks','-c','core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m','-c','core.preloadIndex=false','-c','index.threads=1','-C',str(W),'diff','--name-only']",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "NS-GENERATE.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'PLAN.json'",
+          "after": "E/'NS-PLAN02.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "Scripts/NativeScript/host-service-actions.test.mjs",
+          "after": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+          "occurrences": 1
+        },
+        {
+          "before": "['git','-C',str(W),'diff','--name-only']",
+          "after": "['/usr/bin/git','--no-optional-locks','-c','core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m','-c','core.preloadIndex=false','-c','index.threads=1','-C',str(W),'diff','--name-only']",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "NS-CHECK.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'PLAN.json'",
+          "after": "E/'NS-PLAN02.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "Scripts/NativeScript/host-service-actions.test.mjs",
+          "after": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "NS-CANDIDATE.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'PLAN.json'",
+          "after": "E/'NS-PLAN02.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "Scripts/NativeScript/host-service-actions.test.mjs",
+          "after": "Scripts/NativeScript/Tests/live-activities.test.mjs",
+          "occurrences": 1
+        },
+        {
+          "before": "D=E/'actual-baseline01'",
+          "after": "D=E/'actual-candidate-ns01'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'BASELINE-SOURCE-FREEZE.json'",
+          "after": "E/'GENERATED-SOURCE-FREEZE.json'",
+          "occurrences": 2
+        },
+        {
+          "before": "baselineCommand",
+          "after": "candidateCommand",
+          "occurrences": 2
+        },
+        {
+          "before": "One unchanged original Node runner with new finite-result selectors against the original generated facade. No generator/native execution in this baseline.",
+          "after": "One original complete NativeScript Live Activity test file: two original methods plus three new state methods and18 invalid-state subcases; actual original generated candidate facade. Native NOT_RUN.",
+          "occurrences": 1
+        },
+        {
+          "before": "['git','-C',str(W),'diff','--name-only']",
+          "after": "['/usr/bin/git','--no-optional-locks','-c','core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m','-c','core.preloadIndex=false','-c','index.threads=1','-C',str(W),'diff','--name-only']",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "EXPO-CANDIDATE.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'PLAN.json'",
+          "after": "E/'EXPO-PLAN.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "D=E/'actual-candidate01'",
+          "after": "D=E/'actual-candidate-expo01'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'CANDIDATE-SOURCE-FREEZE.json'",
+          "after": "E/'EXPO-CANDIDATE-SOURCE-FREEZE.json'",
+          "occurrences": 2
+        },
+        {
+          "before": "One original Expo host-services test file: preserved nine methods and12 ACK subcases plus three Prepared widget props methods and6 finite subcases, against the operation-specific finite guard. No generator/native execution.",
+          "after": "One original complete Expo host-services test file: original30 outcomes plus three Live Activity state methods and18 invalid-state subcases, expected51. Original ACK/widget/legacy/provider tests retained. Native NOT_RUN.",
+          "occurrences": 1
+        },
+        {
+          "before": "['git','-C',str(W),'diff','--name-only']",
+          "after": "['/usr/bin/git','--no-optional-locks','-c','core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m','-c','core.preloadIndex=false','-c','index.threads=1','-C',str(W),'diff','--name-only']",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    }
+  },
+  "closures": {
+    "CLOSE-baseline-ns.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "phase=sys.argv[1];assert phase in ('baseline','candidate')",
+          "after": "phase=\"baseline-ns\"",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'SETUP-AND-BASELINE-INPUTS.json'",
+          "after": "E/'EXECUTION-INPUTS.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/(phase.upper()+'-SOURCE-FREEZE.json')",
+          "after": "E/\"BASELINE-SOURCE-FREEZE.json\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'all37IdentitiesExact':True",
+          "after": "'all196IdentitiesExact':True",
+          "occurrences": 1
+        },
+        {
+          "before": "expected=' M Scripts/Expo/Tests/host-services.test.mjs\\n' if phase=='baseline' else ' M Packages/HanlinExpoUI/src/host-services.ts\\n M Scripts/Expo/Tests/host-services.test.mjs\\n'",
+          "after": "expected=\" M Scripts/Expo/Tests/host-services.test.mjs\\n M Scripts/NativeScript/Tests/live-activities.test.mjs\\n\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'sourceRows':8,'dependencyRows':13,'ownedMetadataRows':5,'retainedRows':11",
+          "after": "'sourceRows':40,'dependencyRows':144,'ownedMetadataRows':6,'retainedRows':6",
+          "occurrences": 1
+        },
+        {
+          "before": "'core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m'",
+          "after": "'core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m'",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "CLOSE-baseline-expo.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "phase=sys.argv[1];assert phase in ('baseline','candidate')",
+          "after": "phase=\"baseline-expo\"",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'SETUP-AND-BASELINE-INPUTS.json'",
+          "after": "E/'EXECUTION-INPUTS.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/(phase.upper()+'-SOURCE-FREEZE.json')",
+          "after": "E/\"BASELINE-EXPO-SOURCE-FREEZE.json\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'all37IdentitiesExact':True",
+          "after": "'all196IdentitiesExact':True",
+          "occurrences": 1
+        },
+        {
+          "before": "expected=' M Scripts/Expo/Tests/host-services.test.mjs\\n' if phase=='baseline' else ' M Packages/HanlinExpoUI/src/host-services.ts\\n M Scripts/Expo/Tests/host-services.test.mjs\\n'",
+          "after": "expected=\" M Scripts/Expo/Tests/host-services.test.mjs\\n M Scripts/NativeScript/Tests/live-activities.test.mjs\\n\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'sourceRows':8,'dependencyRows':13,'ownedMetadataRows':5,'retainedRows':11",
+          "after": "'sourceRows':40,'dependencyRows':144,'ownedMetadataRows':6,'retainedRows':6",
+          "occurrences": 1
+        },
+        {
+          "before": "'core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m'",
+          "after": "'core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m'",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "CLOSE-generator-write.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "phase=sys.argv[1];assert phase in ('baseline','candidate')",
+          "after": "phase=\"generator-write\"",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'SETUP-AND-BASELINE-INPUTS.json'",
+          "after": "E/'EXECUTION-INPUTS.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/(phase.upper()+'-SOURCE-FREEZE.json')",
+          "after": "E/\"GENERATED-SOURCE-FREEZE.json\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'all37IdentitiesExact':True",
+          "after": "'all196IdentitiesExact':True",
+          "occurrences": 1
+        },
+        {
+          "before": "expected=' M Scripts/Expo/Tests/host-services.test.mjs\\n' if phase=='baseline' else ' M Packages/HanlinExpoUI/src/host-services.ts\\n M Scripts/Expo/Tests/host-services.test.mjs\\n'",
+          "after": "expected=\" M AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\n M Packages/HanlinExpoUI/src/host-services.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\\n M Scripts/Expo/Tests/host-services.test.mjs\\n M Scripts/NativeScript/Tests/live-activities.test.mjs\\n M Scripts/NativeScript/host-services.ts\\n\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'sourceRows':8,'dependencyRows':13,'ownedMetadataRows':5,'retainedRows':11",
+          "after": "'sourceRows':40,'dependencyRows':144,'ownedMetadataRows':6,'retainedRows':6",
+          "occurrences": 1
+        },
+        {
+          "before": "'core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m'",
+          "after": "'core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m'",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "CLOSE-candidate-check.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "phase=sys.argv[1];assert phase in ('baseline','candidate')",
+          "after": "phase=\"candidate-check\"",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'SETUP-AND-BASELINE-INPUTS.json'",
+          "after": "E/'EXECUTION-INPUTS.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/(phase.upper()+'-SOURCE-FREEZE.json')",
+          "after": "E/\"GENERATED-SOURCE-FREEZE.json\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'all37IdentitiesExact':True",
+          "after": "'all196IdentitiesExact':True",
+          "occurrences": 1
+        },
+        {
+          "before": "expected=' M Scripts/Expo/Tests/host-services.test.mjs\\n' if phase=='baseline' else ' M Packages/HanlinExpoUI/src/host-services.ts\\n M Scripts/Expo/Tests/host-services.test.mjs\\n'",
+          "after": "expected=\" M AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\n M Packages/HanlinExpoUI/src/host-services.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\\n M Scripts/Expo/Tests/host-services.test.mjs\\n M Scripts/NativeScript/Tests/live-activities.test.mjs\\n M Scripts/NativeScript/host-services.ts\\n\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'sourceRows':8,'dependencyRows':13,'ownedMetadataRows':5,'retainedRows':11",
+          "after": "'sourceRows':40,'dependencyRows':144,'ownedMetadataRows':6,'retainedRows':6",
+          "occurrences": 1
+        },
+        {
+          "before": "'core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m'",
+          "after": "'core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m'",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "CLOSE-candidate-ns.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "phase=sys.argv[1];assert phase in ('baseline','candidate')",
+          "after": "phase=\"candidate-ns\"",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'SETUP-AND-BASELINE-INPUTS.json'",
+          "after": "E/'EXECUTION-INPUTS.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/(phase.upper()+'-SOURCE-FREEZE.json')",
+          "after": "E/\"GENERATED-SOURCE-FREEZE.json\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'all37IdentitiesExact':True",
+          "after": "'all196IdentitiesExact':True",
+          "occurrences": 1
+        },
+        {
+          "before": "expected=' M Scripts/Expo/Tests/host-services.test.mjs\\n' if phase=='baseline' else ' M Packages/HanlinExpoUI/src/host-services.ts\\n M Scripts/Expo/Tests/host-services.test.mjs\\n'",
+          "after": "expected=\" M AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\n M Packages/HanlinExpoUI/src/host-services.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\\n M Scripts/Expo/Tests/host-services.test.mjs\\n M Scripts/NativeScript/Tests/live-activities.test.mjs\\n M Scripts/NativeScript/host-services.ts\\n\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'sourceRows':8,'dependencyRows':13,'ownedMetadataRows':5,'retainedRows':11",
+          "after": "'sourceRows':40,'dependencyRows':144,'ownedMetadataRows':6,'retainedRows':6",
+          "occurrences": 1
+        },
+        {
+          "before": "'core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m'",
+          "after": "'core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m'",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    },
+    "CLOSE-candidate-expo.py": {
+      "operations": [
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+          "occurrences": 1
+        },
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+          "occurrences": 1
+        },
+        {
+          "before": "phase=sys.argv[1];assert phase in ('baseline','candidate')",
+          "after": "phase=\"candidate-expo\"",
+          "occurrences": 1
+        },
+        {
+          "before": "E/'SETUP-AND-BASELINE-INPUTS.json'",
+          "after": "E/'EXECUTION-INPUTS.json'",
+          "occurrences": 1
+        },
+        {
+          "before": "E/(phase.upper()+'-SOURCE-FREEZE.json')",
+          "after": "E/\"EXPO-CANDIDATE-SOURCE-FREEZE.json\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'all37IdentitiesExact':True",
+          "after": "'all196IdentitiesExact':True",
+          "occurrences": 1
+        },
+        {
+          "before": "expected=' M Scripts/Expo/Tests/host-services.test.mjs\\n' if phase=='baseline' else ' M Packages/HanlinExpoUI/src/host-services.ts\\n M Scripts/Expo/Tests/host-services.test.mjs\\n'",
+          "after": "expected=\" M AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\n M Packages/HanlinExpoUI/src/host-services.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\\n M Scripts/Expo/Tests/host-services.test.mjs\\n M Scripts/NativeScript/Tests/live-activities.test.mjs\\n M Scripts/NativeScript/host-services.ts\\n\"",
+          "occurrences": 1
+        },
+        {
+          "before": "'sourceRows':8,'dependencyRows':13,'ownedMetadataRows':5,'retainedRows':11",
+          "after": "'sourceRows':40,'dependencyRows':144,'ownedMetadataRows':6,'retainedRows':6",
+          "occurrences": 1
+        },
+        {
+          "before": "'core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m'",
+          "after": "'core.packedGitWindowSize=8m','-c','core.packedGitLimit=16m'",
+          "occurrences": 1
+        }
+      ],
+      "wholeInverseExact": true
+    }
+  }
+}

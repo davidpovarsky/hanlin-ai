@@ -1,0 +1,120 @@
+{
+  "candidateAffected": false,
+  "testsExecuted": false,
+  "notes": [
+    {
+      "event": "One read-only upstream sourcemap projection assumed sourcesContent was populated and raised IndexError; no output or source writes occurred.",
+      "raw": {
+        "ok": false,
+        "interpreter": "python3",
+        "sudo": true,
+        "cwd": null,
+        "cleanup": true,
+        "command": [
+          "sudo",
+          "python3",
+          "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_8fd38b0963ab457eadec8789f8845711/script.py"
+        ],
+        "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_8fd38b0963ab457eadec8789f8845711/script.py\", line 13, in <module>\n    r['sources']=[{'index':i,'path':s,'content':d.get('sourcesContent',[])[i]} for i,s in enumerate(d['sources']) if ('tabs' in s.lower() or 'tabitem' in s.lower()) and ('openui' in s.lower() or 'genui' in s.lower())]\n                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range",
+        "duration": 0.3,
+        "returncode": 1,
+        "hub_request_id": "hreq_6fa97c4927854ce1"
+      }
+    },
+    {
+      "event": "Corrected read establishes sourceCount479 and sourcesContentCount0; actual package source files were then read directly.",
+      "evidence": {
+        "commit": "ca1db73d3f93da56edf1f110700d39958755c902",
+        "docPaths": [],
+        "rows": [
+          {
+            "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/package.json",
+            "bytes": 7842,
+            "sha256": "2c243c08ccdfeccab5fa89d2cafcf809e892ff3eaa2b509cac9d08084209fa18",
+            "package": {
+              "name": "@openuidev/react-ui",
+              "version": "0.18.9"
+            }
+          },
+          {
+            "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/dist/index.mjs.map",
+            "bytes": 480638,
+            "sha256": "1adbaaecfc4aa08ac9cee43f59cf992ddf6f51e979833b6dfef0588dde94d7ca",
+            "sourceContentCount": 0,
+            "sourceCount": 479,
+            "tabsPaths": [
+              {
+                "index": 339,
+                "path": "../src/components/Tabs/Tabs.tsx"
+              },
+              {
+                "index": 463,
+                "path": "../src/genui-lib/Tabs/schema.ts"
+              },
+              {
+                "index": 464,
+                "path": "../src/genui-lib/Tabs/index.tsx"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "event": "An exact openuiLibrary.ts read found no file; the original index import resolves to existing openuiLibrary.tsx, which was read and hash-bound.",
+      "evidence": {
+        "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/openuiLibrary.tsx",
+        "bytes": 13569,
+        "sha256": "cfb9b3dc0488b955224ce71b1429a13db293fefb35db736049e887935893ae91",
+        "ranges": [
+          {
+            "start": 83,
+            "end": 88,
+            "text": "83: import { Stack } from \"./Stack\";\n84: import { Steps, StepsItem } from \"./Steps\";\n85: import { TabItem, Tabs } from \"./Tabs\";\n86: \n87: // Data Display\n88: import { Icon } from \"./Icon\";"
+          },
+          {
+            "start": 101,
+            "end": 106,
+            "text": "101:     components: [\n102:       \"Stack\",\n103:       \"Tabs\",\n104:       \"TabItem\",\n105:       \"Accordion\",\n106:       \"AccordionItem\","
+          },
+          {
+            "start": 102,
+            "end": 107,
+            "text": "102:       \"Stack\",\n103:       \"Tabs\",\n104:       \"TabItem\",\n105:       \"Accordion\",\n106:       \"AccordionItem\",\n107:       \"Steps\","
+          },
+          {
+            "start": 117,
+            "end": 122,
+            "text": "117:       '- Show/hide sections: $editId != \"\" ? Card([editForm]) : null',\n118:       '- Modal: Modal(\"Title\", $showModal, [content]) — $showModal is boolean, X/Escape auto-closes. Put Form with its own buttons inside children.',\n119:       \"- Use Tabs for alternative views (chart types, data sections) — no $variable needed\",\n120:       \"- Shared filter across Tabs: same $days binding in Query args works across all TabItems\",\n121:     ],\n122:   },"
+          },
+          {
+            "start": 118,
+            "end": 123,
+            "text": "118:       '- Modal: Modal(\"Title\", $showModal, [content]) — $showModal is boolean, X/Escape auto-closes. Put Form with its own buttons inside children.',\n119:       \"- Use Tabs for alternative views (chart types, data sections) — no $variable needed\",\n120:       \"- Shared filter across Tabs: same $days binding in Query args works across all TabItems\",\n121:     ],\n122:   },\n123:   {"
+          },
+          {
+            "start": 172,
+            "end": 177,
+            "text": "172:       \"- Use Cards to wrap charts with CardHeader for titled sections\",\n173:       \"- Chart + Table from same source: use @Sort or @Filter result for both LineChart and Table Col data\",\n174:       '- Multiple chart views: use Tabs — Tabs([TabItem(\"line\", \"Line\", [LineChart(...)]), TabItem(\"bar\", \"Bar\", [BarChart(...)])])',\n175:     ],\n176:   },\n177:   {"
+          },
+          {
+            "start": 279,
+            "end": 284,
+            "text": "279: // ── Library ──\n280: \n281: export const openuiLibrary = createLibrary({\n282:   root: \"Stack\",\n283:   componentGroups: openuiComponentGroups,\n284:   components: ["
+          },
+          {
+            "start": 342,
+            "end": 347,
+            "text": "342:     // Layout\n343:     Stack,\n344:     Tabs,\n345:     TabItem,\n346:     Accordion,\n347:     AccordionItem,"
+          },
+          {
+            "start": 343,
+            "end": 348,
+            "text": "343:     Stack,\n344:     Tabs,\n345:     TabItem,\n346:     Accordion,\n347:     AccordionItem,\n348:     Steps,"
+          }
+        ]
+      }
+    }
+  ]
+}
+

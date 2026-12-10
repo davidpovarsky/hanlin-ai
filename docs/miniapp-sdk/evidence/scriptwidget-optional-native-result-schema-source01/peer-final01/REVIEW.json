@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_SAVED_OUTCOME_AND_PUBLICATION_MAP_ADDENDUM",
+  "reviewer": "/root/shortcuts_source",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_OR_SAVED_OUTCOME_FINDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "scope": "Independent read of the already executed focused baseline/candidate and its exact two-file integration candidate; no execution or author source edit.",
+  "priorSourcePeer": {
+    "gitBlob": "3d1f42742be8cc300e7573d03ace0f38ce8667bd",
+    "bytes": 7811,
+    "sha256": "6da5fd5eee39a97f83c852efc876efd71b8a0266ff749ba339426564bf596844",
+    "preservedUnchanged": true,
+    "originalSourceOnlyLimitRetained": true
+  },
+  "authorSource": {
+    "manifest": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/MANIFEST.json",
+      "gitBlob": "f2f84e51c5c6d1d59e8b230bb408cb44b11203ec",
+      "bytes": 5836,
+      "sha256": "98e79ddb9a70aa6d4110484b9480f161c7031fd15e59c0c379866271e534a491"
+    },
+    "readback": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/READBACK.json",
+      "gitBlob": "f7e922b19f6761c6a15f9988fd849caafa23eca3",
+      "bytes": 993,
+      "sha256": "89952c15cc8d70b6ed25734b926e19369d3063295709d5aedd8f75e0044f90c5"
+    },
+    "payloadCount": 23,
+    "payloadBytes": 245959,
+    "allPhysicalPayloadHashGitModeJoins": true
+  },
+  "products": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+      "bytes": 16651,
+      "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+      "bytes": 24255,
+      "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+      "gitMode": "100644"
+    }
+  ],
+  "sourceContinuity": {
+    "generatorInsertionBytes": 119,
+    "oldTestPrefixBytes": 22232,
+    "newTestSuffixBytes": 2023,
+    "originalTopLevelMethods": 15,
+    "candidateTopLevelMethods": 16,
+    "oldReadJSONChildren": 3,
+    "sourcePhaseDeltaPaths": [
+      "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+    ],
+    "sameCandidateTestInBothPhases": true,
+    "other133SourceIdentitiesUnchanged": true,
+    "earlierSourceInverseAndSemanticVerdictReused": true
+  },
+  "controls": {
+    "run": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/RUN.py",
+      "gitBlob": "6cfb4268179b351f577933bc7d3fbff73f350f23",
+      "bytes": 4863,
+      "sha256": "91bdad3560ba90d5ec5311654be8c056d05a389968852d6c4f0d34e52c1f621f"
+    },
+    "close": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/CLOSE.py",
+      "gitBlob": "fb7feb84c08da8ab9d127f0758aac21fd6631cc5",
+      "bytes": 3538,
+      "sha256": "e93773760466eabf90bf7dbb72e222129648637e1aea6eba16f9c88dee8fc03c"
+    },
+    "originalRun": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Original/RUN.py",
+      "gitBlob": "1661381a523755efc993560579ea69f4c39ac49f",
+      "bytes": 4854,
+      "sha256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765"
+    },
+    "originalClose": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Original/CLOSE.py",
+      "gitBlob": "45fc5cbdcd2dc369179f927855f3fe33ad7a04b2",
+      "bytes": 3540,
+      "sha256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857"
+    },
+    "wholeInverseGroups": {
+      "run": 3,
+      "close": 2
+    },
+    "bothWholePhysicalOriginalsMatched": true,
+    "processSpan": {
+      "bytes": 572,
+      "sha256": "79f333a76842429b65437dc59e4af9ad40d24403fdaf4b4e9d745771d5b961da",
+      "exact": true
+    },
+    "pairedSpan": {
+      "bytes": 1573,
+      "sha256": "cacfc9621dbde62e4295ebc67b0c91ea8fa6338342f18763707cc2f29d749a88",
+      "exact": true
+    },
+    "actualDriverChange": "Each actual driver replaces only the original pending resource-notice literal once; complete inverse to the inert original derivative was verified.",
+    "limits": {
+      "childSeconds": 60,
+      "termGraceSeconds": 5,
+      "killDrainSeconds": 2,
+      "providerOuterSeconds": 180,
+      "perOutputBytes": 8388608,
+      "forecastDiskBytes": 268435456,
+      "forecastRAMBytes": 1073741824,
+      "minimumFreeBytes": 5368709120,
+      "minimumMemAvailableBytes": 1073741824,
+      "newNodeASLimit": false
+    }
+  },
+  "inputs": {
+    "sourceRows": 134,
+    "dependencyRows": 112,
+    "combinedRows": 246,
+    "baselineFreeze": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/BASELINE-SOURCE-FREEZE.json",
+      "gitBlob": "0a140ba4e8b85287af83d964d812cd22c3ea4d68",
+      "bytes": 51642,
+      "sha256": "003e5e7d339d4bbc98e9cfa0704eb4edac65683989ae3b878b3caccf25c93b1d"
+    },
+    "candidateFreeze": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/CANDIDATE-SOURCE-FREEZE.json",
+      "gitBlob": "363b51d8ab1470df59037fd663b8b54712f47f85",
+      "bytes": 51742,
+      "sha256": "f6bc2290f791baca56c41160490f2c338bdf51230cb36a4fcdebd0ad78f56db8"
+    },
+    "dependencies": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/DEPENDENCIES.json",
+      "gitBlob": "ade89e26e5ac353263a78c98df215663066cc90d",
+      "bytes": 45154,
+      "sha256": "d6c63886066ebe5ead77e2fe7f985c88e54b05e0aa3df63d12728adb0edd228e"
+    },
+    "fixedGitInputs": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/FIXTURE-GIT-INPUTS.json",
+      "gitBlob": "90a967cd845dcf7a4120a13f595a0e3000d1fe08",
+      "bytes": 106695,
+      "sha256": "56f59b82837ce5ca4a488beed54d4c9da70cdd65b27c89309afe4083ed434f11"
+    },
+    "all134CurrentCandidateGitIdentitiesExact": true,
+    "all246CurrentPhysicalIdentitiesExact": true,
+    "independentPhysicalObservationUTC": "2026-12-10T15:00:37.080967+00:00",
+    "physicalFieldPolicy": "Regular-file type, mode, bytes, SHA256, uid, nlink, inode, device and exact mtime nanoseconds were compared as Python integers; no JavaScript numeric reserialization was used.",
+    "sourceNamespaceExactly134Files": true,
+    "ownedTmpEmpty": true,
+    "changedPhysicalRowFields": [
+      "bytes",
+      "sha256",
+      "mtimeNs"
+    ],
+    "preservedGeneratorPhysicalFields": [
+      "path",
+      "mode",
+      "uid",
+      "nlink",
+      "inode",
+      "device"
+    ]
+  },
+  "outcomes": {
+    "command": [
+      "/opt/nodejs/bin/node",
+      "--test",
+      "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|unrefined optional synchronous native results require an explicit result schema)$",
+      "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+    ],
+    "baseline": {
+      "job": "job_cedc5c7f78b6",
+      "providerExit": 0,
+      "nodeExit": 1,
+      "counts": {
+        "tests": 7,
+        "pass": 2,
+        "fail": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "elapsedSeconds": 2.6362751009874046,
+      "childMaxRSSKiB": 220128,
+      "fullProviderRawResultClosureJoins": true,
+      "exact246VectorSHA256": "f4884650a1bc8a731bbddb57435d0da3bc4d19dbb10366251439359b8b3b8e03",
+      "knownIdentities": {
+        "pid": 287022,
+        "pgid": 287022,
+        "controllerPID": 287020,
+        "controllerPGID": 287019
+      },
+      "recordedESRCHTwice": true,
+      "notice": "msg-9f3c41bcd09f4c33aeb36ab639e05987",
+      "actualDriverSHA256": "557205e1e75613a06d8624b9c0de20c17556d72f886414a2ccb5a8d30df9b033",
+      "freeAtDispatch": 20584108032,
+      "availableRAMAtDispatch": 7009189888
+    },
+    "candidate": {
+      "job": "job_d49879253a88",
+      "providerExit": 0,
+      "nodeExit": 0,
+      "counts": {
+        "tests": 7,
+        "pass": 7,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "elapsedSeconds": 2.3296412139898166,
+      "childMaxRSSKiB": 217268,
+      "fullProviderRawResultClosureJoins": true,
+      "exact246VectorSHA256": "57ed11f88ac50785160cf1c90b16b84a56448d2c89decedd2f06cd554d57c811",
+      "knownIdentities": {
+        "pid": 291990,
+        "pgid": 291990,
+        "controllerPID": 291988,
+        "controllerPGID": 291987
+      },
+      "recordedESRCHTwice": true,
+      "notice": "msg-ab3d4d38909547bb8df2d257b3a845f0",
+      "actualDriverSHA256": "1ad276da6f61cfbacc9ab68ae4012c588abb5caa15c2d198c176b273d1a945fe",
+      "freeAtDispatch": 21033521152,
+      "availableRAMAtDispatch": 7329718272
+    },
+    "accounting": "Seven reported outcomes comprise two top-level tests and five children. Four optional-signature rejection assertions plus their parent fail on the unchanged generator; the inventory and nonoptional String control pass. All seven reported candidate outcomes pass. This is not seven independent native contracts.",
+    "sameToolsAndTestSelection": true,
+    "baselineGenuineMissingRejectionAssertions": 4,
+    "baselineFailedParent": 1,
+    "noTimeoutOrSignals": true,
+    "rootBaseline": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-BASELINE-CLASSIFICATION.json",
+      "gitBlob": "3de92f2e80d90087dc72c8f44e28f1cb2a48550c",
+      "bytes": 1571,
+      "sha256": "149d1af5c40a54e3354c8fbd3c44b56ad3f9ae423ff889cc174343c1604b9bb0"
+    },
+    "rootCandidate": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/root-review01/ROOT-CANDIDATE-REVIEW.json",
+      "gitBlob": "538d2f8e0f36d79f5e6c4e3d92023d0599251b41",
+      "bytes": 2181,
+      "sha256": "43f8ad6f681b980f2c72cae19d2d08d00e9df2f7ea82447bc731bf61a6dc6c80"
+    },
+    "raw": {
+      "baseline": {
+        "DRIVER.py": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/DRIVER.py",
+          "gitBlob": "7c079997c0888838bf3568ac590540d7b074823b",
+          "bytes": 4852,
+          "sha256": "557205e1e75613a06d8624b9c0de20c17556d72f886414a2ccb5a8d30df9b033"
+        },
+        "RESULT.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/RESULT.json",
+          "gitBlob": "e304e52ac94b0f1aa2a5ce591c0fec24fdb4f284",
+          "bytes": 2299,
+          "sha256": "e477576c1c27c1f8ddaa763cf5993c72c3b599a949a061eaeb07690e943009d3"
+        },
+        "stdout.log": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/stdout.log",
+          "gitBlob": "cb991f2e8ebb046cc4d2be2c480889af8be7f056",
+          "bytes": 5299,
+          "sha256": "2c7feeb1b01c50f1dd03eb6d6c1b25ef64ad80cf9f006c464d67d19c9d1247c2"
+        },
+        "stderr.log": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/stderr.log",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "PROVIDER-TERMINAL.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/PROVIDER-TERMINAL.json",
+          "gitBlob": "4e294fccfc2ea02d33ca4704275adee2f53de674",
+          "bytes": 8515,
+          "sha256": "1a77929ca5ec6f3935c7c0b91498f3d9db2cacf4f29c40b65b63916f9d7cde9a"
+        },
+        "PAIRED-CLOSURE.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/PAIRED-CLOSURE.json",
+          "gitBlob": "7179cda064a4b04ad6ddd988e2a25444fb05abae",
+          "bytes": 1467,
+          "sha256": "4cdb839862797e02853e04bd90410e3de3bd7b39d6b84d83cff43d6853cdbe59"
+        },
+        "CLOSE-PROVIDER.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/CLOSE-PROVIDER.json",
+          "gitBlob": "ceda9f0aac7c7cd4570bebea040c7cb3b3e38612",
+          "bytes": 2219,
+          "sha256": "e907136635adcf61f050e86f6751038c7a7e73f2bc87a6679c7f388bcd84393d"
+        },
+        "DISPATCH.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-baseline01/DISPATCH.json",
+          "gitBlob": "d38f355f9aee9c736d8824a1aa7702415710197f",
+          "bytes": 751,
+          "sha256": "83f0ffa67467083f8ce062016a8db4e6e96fc1ada267e6f0d71c55650ce8d079"
+        }
+      },
+      "candidate": {
+        "DRIVER.py": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/DRIVER.py",
+          "gitBlob": "de0382c6ca54e7c5a5ee0dcf50a93f500ad4e7a9",
+          "bytes": 4852,
+          "sha256": "1ad276da6f61cfbacc9ab68ae4012c588abb5caa15c2d198c176b273d1a945fe"
+        },
+        "RESULT.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/RESULT.json",
+          "gitBlob": "d49936e0d17a7410248d1e7a2ebe4bdc99f181ab",
+          "bytes": 2260,
+          "sha256": "0f7977f38f6c64172506d131644f44cad49421afa3f3e1019590ab19be0d9a3a"
+        },
+        "stdout.log": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/stdout.log",
+          "gitBlob": "2dbb56f4dffbcb83740378e62130bd863c2081d9",
+          "bytes": 761,
+          "sha256": "a3046997a2e82245789d81e14443d4a606432a896dc31b10665a1accf02f5342"
+        },
+        "stderr.log": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/stderr.log",
+          "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "PROVIDER-TERMINAL.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/PROVIDER-TERMINAL.json",
+          "gitBlob": "92318deb565192c89e2f4f50a5f5bb5bbcc989b8",
+          "bytes": 3763,
+          "sha256": "3adfd51b095ea568983ecbd69c196b9888878e55356570024dc0e94d1f8b30b5"
+        },
+        "PAIRED-CLOSURE.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/PAIRED-CLOSURE.json",
+          "gitBlob": "5d577b748b361fe610363ceedb17fe40c3ee685d",
+          "bytes": 1468,
+          "sha256": "4368a53f6029e04852507fd3bcecc58d90bab9b2319ed5682e6c8de70f06d1c6"
+        },
+        "CLOSE-PROVIDER.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/CLOSE-PROVIDER.json",
+          "gitBlob": "4a2faee53dac9e1542af26abc215e1ca4ff217a7",
+          "bytes": 2222,
+          "sha256": "fac01ba24edd7d6f30e8266f7bb9cbcea39b41734cf57ee51ff71b7f3b8ae169"
+        },
+        "DISPATCH.json": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/actual-candidate01/DISPATCH.json",
+          "gitBlob": "1720f19c7e9338f07650348c6530c8ed27aca5d6",
+          "bytes": 751,
+          "sha256": "451d979c562fdcc060c22679ec21c80038c97a5f8300f3a2292410098399740b"
+        }
+      }
+    }
+  },
+  "generatedOutputs": {
+    "unchanged": true,
+    "rows": [
+      {
+        "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+        "gitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+        "bytes": 74136,
+        "sha256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b"
+      },
+      {
+        "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+        "gitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+        "bytes": 21547,
+        "sha256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8"
+      }
+    ],
+    "inventory": {
+      "objects": 24,
+      "methods": 118,
+      "globals": 41
+    },
+    "interpretation": "The guard protects future unrefined optional synchronous additions. No currently catalogued optional result is retyped by this change."
+  },
+  "custody": {
+    "bothFullProviderEmbeddingsExact": true,
+    "bothProviderExitCodes": 0,
+    "baselineNodeExit": 1,
+    "candidateNodeExit": 0,
+    "bothCloseProvidersNaturalZero": true,
+    "bothOrdered246IdentityDigestsRecomputedFromOriginalRawVectors": true,
+    "originalPairedKnownChildAndControllerPIDPGIDESRCHTwice": true,
+    "scope": "Only the original recorded known-process scope. No host-wide idle or arbitrary-descendant closure inference.",
+    "noReviewerProcessQueryOrSignal": true,
+    "baselineFailurePreserved": true
+  },
+  "resources": {
+    "baselineNotice": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/BASELINE-NOTICE.original.json",
+      "gitBlob": "df4480382699cfbc5a1d1badbd2606c60350729a",
+      "bytes": 1533,
+      "sha256": "91073b2aef33cf893da3d27a5f09bcb1e9e557cc5f13c3793b404f6870501b7a"
+    },
+    "candidateNotice": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/CANDIDATE-NOTICE.original.json",
+      "gitBlob": "84b66ec0859794f3aa3b197e30a633e9342a37bf",
+      "bytes": 1497,
+      "sha256": "2a7248dfc41e9ba4844dee9391866ff630c43045582ab3fa64a411c4ae7669fc"
+    },
+    "baselineRelease": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/BASELINE-RELEASE-PROVIDER.json",
+      "gitBlob": "71bc8b99411985e016b2bf0b5363559b9b5871fc",
+      "bytes": 2296,
+      "sha256": "537909f490e14fca51c7d4a302f3602a53338fb6594358b6433229d2aef01f4d"
+    },
+    "candidateRelease": {
+      "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Coordination/CANDIDATE-RELEASE-PROVIDER.json",
+      "gitBlob": "38428c1fe486518ce82756f5eb35f420991b4e02",
+      "bytes": 2178,
+      "sha256": "ae3bf7e131405f2b49b9e764d3be588078dc06b6c34bdb4ec5d8385b04b56079"
+    },
+    "model": "Each 256MiB/1GiB runtime envelope replaced the author's one inclusive16MiB/128MiB metadata scope and was released after paired custody. No retained bytes are claimed reclaimed.",
+    "reviewScope": "Existing Source inclusive16MiB/128MiB metadata only; no additional runtime reservation."
+  },
+  "publication": {
+    "copyMap": {
+      "gitBlob": "31fc772984add85e46c32931ef53e6eabce595ec",
+      "bytes": 36011,
+      "sha256": "a04ecc06eda5321c986c4a701b81465c44ee84b32b8c79b045b0ddcabf3eb7b7"
+    },
+    "originalProofCopyCount": 56,
+    "originalProofCopyBytes": 411482,
+    "productCount": 2,
+    "productBytes": 40906,
+    "all58MappedGitBodiesFullyFetchedAndMatched": true,
+    "all23SourcePayloadsCoveredBy21ProofCopiesAndTwoProducts": true,
+    "noLargeFixturePayloadCopy": true,
+    "noRefOrCommitMutationByReviewer": true,
+    "finalMetadata": {
+      "status": "PASS",
+      "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+      "payloadCount": 60,
+      "payloadBytes": 463503,
+      "uniquePayloadBlobs": 59,
+      "exactOriginalProofRows": 56,
+      "originPolicy": "54 existing file/stage-string bodies plus two exact original release-provider response bodies; no claim that the two provider responses were prior GCP files.",
+      "newMetadataPayloads": [
+        "COPY-MAP.json",
+        "Diagnostics/FINAL-PUBLICATION-TRANSPORT.json",
+        "README.md",
+        "REPORT.json"
+      ],
+      "productCount": 2,
+      "productBytes": 40906,
+      "proofFileCount": 62,
+      "totalPublicationPaths": 64,
+      "totalPublicationBytes": 526541,
+      "allFullBodiesFetchedAndHashJoined": true,
+      "allPathsUnique100644": true,
+      "manifest": {
+        "gitBlob": "0fc377288d0c509dabfcd465b8f0dcdc50bc7451",
+        "bytes": 20062,
+        "sha256": "f079e65bc9a7caf1da7559155b3895ef55282ec857976343aba7f9acff95a5c1"
+      },
+      "readback": {
+        "gitBlob": "27aab87db916786f370cd9c3b49bdc2feea3c15a",
+        "bytes": 2070,
+        "sha256": "c9073a87db82c946167af05d4e60d6544f5e82f31006b9ef845ae9ebf08b567f"
+      }
+    },
+    "finalMetadataDocuments": {
+      "MANIFEST.json": {
+        "gitBlob": "0fc377288d0c509dabfcd465b8f0dcdc50bc7451",
+        "bytes": 20062,
+        "sha256": "f079e65bc9a7caf1da7559155b3895ef55282ec857976343aba7f9acff95a5c1"
+      },
+      "READBACK.json": {
+        "gitBlob": "27aab87db916786f370cd9c3b49bdc2feea3c15a",
+        "bytes": 2070,
+        "sha256": "c9073a87db82c946167af05d4e60d6544f5e82f31006b9ef845ae9ebf08b567f"
+      },
+      "REPORT.json": {
+        "gitBlob": "65079d9793d92b86a09b447fdb514710295d58f0",
+        "bytes": 7931,
+        "sha256": "f3d3bdf8a5a782483bfc491e9f6695fa08384814f036cf23e478a3833c7d2153"
+      },
+      "README.md": {
+        "gitBlob": "59dce81f72c8286322a9f1126b9dd4ffcf04c112",
+        "bytes": 4364,
+        "sha256": "4dab072d3b8a50155f3cfdff8a49bccac201a9b8a3d9462c1ea0d1751669dfa9"
+      },
+      "Diagnostics/FINAL-PUBLICATION-TRANSPORT.json": {
+        "gitBlob": "bcd3ccd1928381bbc6fbfe9275cae6a3214a56b6",
+        "bytes": 3715,
+        "sha256": "1c21d200c2b02eb647982089dc610e85944d5761ec4cc507c0ff217233c74881"
+      }
+    },
+    "finalMetadataFullRead": true,
+    "fullMembershipAndEveryActualGitBodyVerified": true,
+    "authorFinalProofCount": 62,
+    "authorFinalTotalPathCount": 64,
+    "reviewIsSeparateFromAuthor64Paths": true
+  },
+  "diagnostics": {
+    "author": [
+      {
+        "kind": "Original driver locator and in-memory packet helper diagnostics",
+        "preserved": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Diagnostics/ORIGINAL-DRIVER-LOCATOR-FAILURE.json",
+          "gitBlob": "b3dcd36ea2aa587304cbdfc12be4c00b03fd194b",
+          "bytes": 2907,
+          "sha256": "099652c98585c260fd32a00c0027a31829f445f33e04ee3a3887fa46796faa5b"
+        },
+        "additional": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/source01/Diagnostics/IN-MEMORY-PACKET-HELPER-FAILURE.json",
+          "gitBlob": "344da0db2f02d3362fd012fdac6c06470bd17888",
+          "bytes": 309,
+          "sha256": "538de11e01b57347bf3321f76368c9ee0c991aa63405b52c0aa42505fc0bf1c8"
+        }
+      },
+      {
+        "kind": "Baseline metadata recorder SyntaxError before execution",
+        "failedSource": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-SYNTAX-FAILURE.py",
+          "gitBlob": "da54c71a7c10ca3fad5f7f0b468fcd456b3d5fe5",
+          "bytes": 13775,
+          "sha256": "3d3d6831d2dea8c8065c279d4ed6508064f6564ab636b8808c8a7ae4935c6726"
+        },
+        "rawFailure": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-SYNTAX-FAILURE.json",
+          "gitBlob": "3c8b6efeab2a62f5fa6c5a942fea41ccce90619e",
+          "bytes": 2447,
+          "sha256": "7e86c4cc43fa5d08046eb119e7753b536eb3b209b5c9e10904d294adc41caa49"
+        },
+        "beforeWriteAbsence": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-ABSENCE.json",
+          "gitBlob": "f1a13324fe77729c161dd5082046605d4aafa3ea",
+          "bytes": 1049,
+          "sha256": "329a8bf54a9102fe21da33000be199233cec9868090b94726f0341d5a1852e74"
+        },
+        "correction": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/BASELINE-PROVIDER-CAPTURE-CORRECTION.json",
+          "gitBlob": "f4d8eef04a400ce8b991a9f252eace22e6a0761a",
+          "bytes": 507,
+          "sha256": "a72fbfc781b2627b24d7cf602b4337fa6b27787bb57b3dec76f027c2f115b1ee"
+        },
+        "effect": "Only the provider-record serialization was corrected. Original baseline RESULT/source/driver were preserved and the baseline was not rerun."
+      },
+      {
+        "kind": "Post-runtime publication transport diagnostics",
+        "record": {
+          "path": "docs/miniapp-sdk/evidence/scriptwidget-optional-native-result-schema-source01/Diagnostics/FINAL-PUBLICATION-TRANSPORT.json",
+          "gitBlob": "bcd3ccd1928381bbc6fbfe9275cae6a3214a56b6",
+          "bytes": 3715,
+          "sha256": "1c21d200c2b02eb647982089dc610e85944d5761ec4cc507c0ff217233c74881"
+        },
+        "effect": "Intermittent read-only transport failures and the earlier computed source-manifest 404 remain explicit. The original byte strings were ultimately created/fetched as actual Git blobs. No JSON reconstruction, product execution, file repair or test replay is inferred."
+      }
+    ],
+    "reviewer": [
+      {
+        "kind": "Sentinel metadata transport Internal errors",
+        "effect": "No result was supplied for the failed read-only calls. They did not invoke product code or request project writes. Successful narrowed metadata checks and exact read-file/Git reads subsequently supplied all required evidence; no service restart or cause attribution."
+      },
+      {
+        "kind": "Reviewer control-span slice boundary",
+        "providerScript": "script_job_06ad80692c404d9d9cffbf10e1a2071f",
+        "effect": "Whole inverses had passed, but the slice omitted original start-timer and observations-list prefixes. Corrected boundaries reproduce the exact572-byte process and1573-byte paired spans, with no author source change.",
+        "correctedProviderScript": "script_job_7f3ec27725b546f5aaab362b9ceaff4b"
+      },
+      {
+        "kind": "Reviewer metadata-result access error",
+        "effect": "A follow-up display assumed structuredContent after an Internal error; raw error was already retained. Corrected by checking the response and using the read-file API; no evidence or source write."
+      }
+    ]
+  },
+  "limits": [
+    "No baseline/candidate or compiler/generator/test replay by the reviewer.",
+    "Only one original inventory test and the new parent/five children were selected; the other14 old top-level methods and old readJSON cohort are source-preserved, not newly executed.",
+    "The old full15-method module was not rerun; the complete16-method candidate module has no full-suite result.",
+    "No Swift, Mac, Shortcuts, Share, Snippet, physical-device, native UI or release acceptance.",
+    "Historical source-only NOT_RUN/false-authority fields remain untouched; actual outcome records are separate.",
+    "Root alone selects the final integration parent, creates commits and moves refs; this is a source/saved-evidence verdict."
+  ],
+  "conclusion": {
+    "scopedFindings": [],
+    "sourceAndFocusedOutcomeAccepted": true,
+    "readyForRootIntegrationReview": true,
+    "claim": "The two original product paths and their complete frozen focused evidence are coherent and preserve the original generator inventories, old tests and generated outputs. This does not authorize a new execution or establish full-module/native acceptance.",
+    "currentKnownPhysicalObservationUTC": "2026-12-10T15:00:37.080967+00:00",
+    "noFreshPhysicalClaimAfterThatSample": true
+  }
+}

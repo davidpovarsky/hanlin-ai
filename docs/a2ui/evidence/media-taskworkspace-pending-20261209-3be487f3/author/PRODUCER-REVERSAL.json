@@ -1,0 +1,13 @@
+{
+  "path": "docs/a2ui/prepare_media_replay_ui.py",
+  "originalSHA256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+  "candidateSHA256": "06f10b57992d58d196cf89386dcab6b871e29bb61abfc16ceb6d0a4dc95c7a40",
+  "operations": [
+    {
+      "old": "    'testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions',\n)",
+      "new": "    'testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions',\n    'testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner',\n    'testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction',\n)",
+      "occurrences": 1
+    }
+  ],
+  "wholeFileReverseSHA256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31"
+}

@@ -1,0 +1,58 @@
+{
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T14:38:01.088778+00:00",
+  "status": "SOURCE_ONLY_NO_BLOCKING_FINDING_IN_OPTIN_DELTA",
+  "scope": "Original resolver cache-path opt-in only; no guardian, timeout ownership or full resolver execution review.",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/b920b214c89e/shortcuts_resolver_cache_optin_source02/original-resolver52eeb.sh",
+      "bytes": 4843,
+      "sha256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561"
+    },
+    {
+      "path": "/workspace/scratch/b920b214c89e/shortcuts_resolver_cache_optin_source02/Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+      "bytes": 5683,
+      "sha256": "160d1b468b170196b663466a34316fa8578730339b6f839bc5cb2480b9946568"
+    },
+    {
+      "path": "/workspace/scratch/b920b214c89e/shortcuts_resolver_cache_optin_source02/ORIGINAL-TO02.patch",
+      "bytes": 1612,
+      "sha256": "d5d2085692c2a6251ebef3ff96338a98b1d3f692b476bed937a0c905ea7cefe6"
+    },
+    {
+      "path": "/workspace/scratch/b920b214c89e/shortcuts_resolver_cache_optin_source02/PLAN.json",
+      "bytes": 3856,
+      "sha256": "c27bcdc54dfa5fa4f707f44456e476d8fb7b6a5d2a6375485d145d266a24c188"
+    },
+    {
+      "path": "/workspace/scratch/b920b214c89e/shortcuts_resolver_cache_optin_source02/primary-cache/xcodebuild-help.stderr",
+      "bytes": 24922,
+      "sha256": "064a5601e8bcf52832de994a2e0e7764208f6bb5ecb03b4139724d8a505366da"
+    }
+  ],
+  "independentChecks": {
+    "singleAddedBlockRemovalRestoresOriginalBytes": true,
+    "originalInlineASTOutsideBlockUnchanged": true,
+    "originalShellPreflightAndSourcePinAndTimeoutAndCleanupBytesPreserved": true,
+    "addedPublicFlagSpellingsMatchExistingInstalledHelp": true,
+    "noTestOrChildExecutionForThisReview": true
+  },
+  "reasoning": [
+    "Unset/0 reads the opt-in and adds no command arguments or environment assignments; original RUNNER_TEMP requirement remains.",
+    "Opt-in1 appends exactly two public flag/value pairs using Python strings, preserving paths with spaces. Both task-local environment assignments are inside the same branch; HOME is unchanged.",
+    "Invalid non0/1 values and a relative RUNNER_TEMP fail before the original resolver subprocess. Existing/task-owned RUNNER_TEMP confinement remains an upstream controller obligation, not a new guarantee supplied by this small script block.",
+    "Module-cache and temporary-directory hooks are identified as separate source-documented inputs. Actual installed Xcode routing and complete filesystem isolation are not claimed.",
+    "The original 900-second resolver, source/hash checks, app lock reconciliation, Yams pin validation and output/cleanup code reverse exactly; no competing engine or source slicing was introduced."
+  ],
+  "openNonDeltaAcceptance": [
+    "Future current-source integration and original source custody before any resolver execution.",
+    "Actual installed resolver/cache/manifest output identities and complete owned Git/fetch helper closure.",
+    "Original focused source tests are owned by Source and were not replayed by this peer."
+  ],
+  "runtimeActions": {
+    "macCalls": 0,
+    "resolverCalls": 0,
+    "nativeTests": 0,
+    "sourceTestReplay": 0
+  }
+}

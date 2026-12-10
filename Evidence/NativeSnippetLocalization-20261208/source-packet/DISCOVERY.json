@@ -1,0 +1,50 @@
+{
+  "MacCalls": 0,
+  "SwiftCalls": 0,
+  "actual": {
+    "caseIDs": [
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+    ],
+    "count": 2,
+    "executed": false
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-c",
+    "import json,unittest\ns=unittest.defaultTestLoader.loadTestsFromName('Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests')\nprint(json.dumps({'count':s.countTestCases(),'caseIDs':[x.id() for x in s],'executed':False}))\n"
+  ],
+  "atUTC": "2026-12-08T21:38:02.547849+00:00",
+  "cwd": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-snippet-localization-portable-source01/source",
+  "elapsedSeconds": 0.2140248480718583,
+  "environmentDelta": {
+    "set": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "unset": [
+      "PYTHONPATH"
+    ]
+  },
+  "expectedCaseIDs": [
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin",
+    "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected"
+  ],
+  "fixtureSetUpsExecuted": 0,
+  "returncode": 0,
+  "sourceBytesModesUnchanged": true,
+  "status": "IMPORT_ONLY_TWO_ORIGINAL_SELECTORS_MATCH",
+  "stderr": {
+    "bytes": 0,
+    "mode": "0644",
+    "path": "DISCOVERY.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 358,
+    "mode": "0644",
+    "path": "DISCOVERY.stdout.log",
+    "sha256": "f7f18480feac3e38f5035bf5fece2f3500db2204fefce653e0bbcf21f83067c4"
+  },
+  "testMethodsExecuted": 0
+}

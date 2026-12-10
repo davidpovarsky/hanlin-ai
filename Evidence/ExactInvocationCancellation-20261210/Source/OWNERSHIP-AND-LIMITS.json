@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "authority": "Root-assigned thin original-store source proposal. Runtime, producer, compiler, Mac, commit/ref/publication actions remain separate.",
+  "taskSnapshots": [
+    {
+      "gid": "1220918048749109",
+      "name": "[SCRIPTABLE-1.8-01][P0] Long Running ופעולות Shortcuts ברקע",
+      "completed": false,
+      "assignee": null,
+      "modified_at": "2026-11-28T20:13:45.010Z",
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220918048749109"
+    },
+    {
+      "gid": "1220917834527539",
+      "name": "[SCRIPTABLE-1.8-05][P1] Shortcuts — Dictionary/List, קלט ופלט עשירים ופעולות נוחות",
+      "completed": false,
+      "assignee": null,
+      "modified_at": "2026-11-28T19:25:28.975Z",
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1220917834527539"
+    }
+  ],
+  "canonicalNotice": {
+    "messageID": "msg-eee168420e9444c89eced0773f54136f",
+    "subject": "SOURCE ONLY: exact-ID MiniApp cancellation AppIntent candidate at ea02",
+    "body": "Root assigned /root/miniapps_share (agent-9c293c1cf55e4140a146da3aff2a16c1) the approved exact-invocation cancellation entrypoint audit under Asana1220918048749109 and1220917834527539. Fixed Hanlin ea02c10eac5ea3dbf374be573404c968febe2771 remains the source cut; Root's later ac1f only changes unrelated ScriptWidget generator/tests/proof. Read-only canonical inbox at15:28:18 and Source/P direct replies identify no overlapping writer. Proposed focused authoring scope: new Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift; existing Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift; Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings; Scripts/SDK/generate_app_intents_resources.py. The existing Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings projection is reserved only for the original generator when separately executed, not hand editing. Reuse the original exact-ID parser and store.requestCancellation; return its recorded status without foreground fallback, selecting latest, new queue or fabricated running completion. Existing app/legacy intents, executor/store and terminal receipts remain unchanged. This is source candidate preparation only within my SOLE existing inclusive GCP16MiB/128MiB metadata allowance; no new runtime/producer, Mac, refs, branch, commit or shared worktree writes. Please relay an actual conflicting exact-path writer; source/native/test outcomes remain NOT_RUN.",
+    "providerResult": {
+      "ok": true,
+      "interpreter": "python3",
+      "sudo": true,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "sh",
+        "-c",
+        "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+        "sh",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_94da9a17ef9748db98ce3130a3f68341/sentinelx_env.sh",
+        "",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_94da9a17ef9748db98ce3130a3f68341/script.py"
+      ],
+      "output": "{\"ok\": true, \"id\": \"msg-eee168420e9444c89eced0773f54136f\", \"created_at\": 1796916897, \"target\": \"all\"}",
+      "duration": 0.17,
+      "returncode": 0
+    }
+  },
+  "ownership": {
+    "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "parent": "/root",
+    "peer": "/root/shortcuts_source",
+    "canonicalInboxReadAt": "2026-12-10T15:28:18.030571Z",
+    "exactPathConflictObserved": false,
+    "sourceAndPresentationPeersReportedNoWriter": true
+  },
+  "allocation": {
+    "kind": "Existing sole inclusive GCP metadata scope",
+    "diskMiB": 16,
+    "ramMiB": 128,
+    "newAllocation": false,
+    "physicalProductFilesWritten": false,
+    "actualCandidateStorage": "Unreferenced GitHub blobs only",
+    "macAccess": false
+  },
+  "limitations": [
+    "No generator, install, Swift compiler, native tests or OS workflow executed.",
+    "No Git branch/ref/commit advanced.",
+    "Candidate four authored paths are frozen; original generated host projection is pending its own producer.",
+    "Historical Queue19/LongRunning/Shortcuts evidence remains historical and is not credited to this candidate."
+  ],
+  "diagnostics": [
+    {
+      "kind": "metadata inspection only",
+      "error": "SyntaxError: Unexpected token ')'",
+      "toolCallsBegan": false,
+      "productOrTestExecution": false,
+      "correction": "Separated the Promise map from the reporting loop; no source change."
+    },
+    {
+      "kind": "Unpublished in-memory formatting draft",
+      "detail": "The initial new test insertion used different blank-line placement. Only the final four bodies and final patch were published; original test bytes and semantics were unaffected.",
+      "published": false
+    }
+  ]
+}

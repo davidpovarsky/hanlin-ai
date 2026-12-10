@@ -1,0 +1,9 @@
+file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23
+  if (!delegates || !callbackInstalled || !callbackPassed) throw new Error('Expo external-operation callback linkage changed; delegated source cases are not sufficient.');
+                                                                 ^
+
+Error: Expo external-operation callback linkage changed; delegated source cases are not sufficient.
+    at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)
+    at file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:162:27
+
+Node.js v24.22.0

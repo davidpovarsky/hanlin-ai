@@ -1,0 +1,124 @@
+{
+  "original": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/remaining-source02/RUN.py",
+  "originalSHA256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+  "currentSHA256": "9ca6bdca173d48b428e832668578030dce1178c5a085d5778279adf9ddfb5286",
+  "groups": [
+    {
+      "old": "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3",
+      "new": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+      "count": 1
+    },
+    {
+      "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01",
+      "new": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01",
+      "count": 1
+    },
+    {
+      "old": "(\"remaining02\",)",
+      "new": "(\"candidate01\",)",
+      "count": 1
+    },
+    {
+      "old": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+      "new": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+      "count": 1
+    },
+    {
+      "old": "owned=[\"Scripts/CI/affected-validation-map.json\",\"Scripts/CI/plan_affected_validation.py\",\"Scripts/CI/Tests/test_affected_validation.py\"]",
+      "new": "owned=[\".github/workflows/build-ios26-unsigned-ipa.yml\"]",
+      "count": 1
+    },
+    {
+      "old": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "new": "f979179d8892a30ee9224df184a2006cfe503000b7f60770e84cc85e345f3bd4",
+      "count": 1
+    },
+    {
+      "old": "assert len(inputs)==6",
+      "new": "assert len(inputs)==11",
+      "count": 1
+    },
+    {
+      "old": "remaining-source02/SELECTION.json",
+      "new": "driver-source01/SELECTION.json",
+      "count": 1
+    },
+    {
+      "old": "aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88",
+      "new": "0d9ceb1bf759fd8fb144c7f71b6052e0b37656361fd2272986fefa11adace1f4",
+      "count": 1
+    },
+    {
+      "old": "[\"previousResult\",\"previousLedger\",\"previousCustody\"]",
+      "new": "[\"approvedProposal\",\"sourceCandidate\",\"rootAuthorization\"]",
+      "count": 1
+    },
+    {
+      "old": "[43,22]",
+      "new": "[1,1]",
+      "count": 2
+    },
+    {
+      "old": "selectedMethods=65",
+      "new": "selectedMethods=2",
+      "count": 1
+    },
+    {
+      "old": "msg-2276775e76f14896ae3bb705266a4593",
+      "new": "msg-4ee081330f69432ebc108ceabe31f3ec",
+      "count": 1
+    },
+    {
+      "old": "\"priorWholeModuleResultSHA256\":selection[\"previousResult\"][\"sha256\"]",
+      "new": "\"approvedProposalSHA256\":selection[\"approvedProposal\"][\"sha256\"]",
+      "count": 1
+    },
+    {
+      "old": "\"original116TestMethodBodiesPreserved\"",
+      "new": "\"existingTestMethodBodiesPreserved\"",
+      "count": 1
+    },
+    {
+      "old": "\"frozenTestSHA256\":vector[\"testSHA256\"]",
+      "new": "\"frozenTestSHA256s\":vector[\"testSHA256s\"]",
+      "count": 1
+    },
+    {
+      "old": "\"priorWholeModuleRemainsTimedOut\":True",
+      "new": "\"full14NotReplayed\":True",
+      "count": 1
+    },
+    {
+      "old": "Remainder43+22 only; completed60 is separate actual evidence, not a single125PASS",
+      "new": "Two original workflow source validators only; no workflow dispatch or full14 replay",
+      "count": 1
+    },
+    {
+      "old": "\"all6InputsUnchangedDuringCommand\"",
+      "new": "\"all11InputsUnchangedDuringCommand\"",
+      "count": 1
+    },
+    {
+      "old": "\"original116MethodBodiesPreserved\"",
+      "new": "\"existingMethodBodiesPreserved\"",
+      "count": 1
+    }
+  ],
+  "wholeInverseExact": true,
+  "originalProcessLoopSHA256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+  "processLoopBytes": 1650,
+  "helpersExact": {
+    "write": "e523176a7c4954773aa3888c8436d6553d3ad6a9de91ee848f5fff6fef0a1d32",
+    "git": "ac74e22030a22b28ff44e5fc20a16e0cff3ae723676c6f989300fcf07f91a57a",
+    "allocation": "6d66b0d042b9063371a3e2578c037ef219e3f86036a291120d101bdf9d9537f3"
+  },
+  "limitsUnchanged": {
+    "childSeconds": 60,
+    "TERM": 5,
+    "KILL": 2,
+    "outer": 180,
+    "ASBytes": 268435456,
+    "fileBytes": 8388608,
+    "scopeBytes": 67108864
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "scope": "Reviewer orchestration only, not product/test evidence",
+  "initialMetadataTool": [
+    {
+      "type": "text",
+      "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+    }
+  ],
+  "absentRead": {
+    "exists": false,
+    "files": []
+  },
+  "heartbeatInvalidState": "{\"returncode\": 2, \"stdout\": \"\", \"stderr\": \"usage: heartbeat.py [-h] --project PROJECT [--run RUN]\\n                    [--state {working,waiting,blocked,done,stopped}]\\n                    [--stage STAGE] [--evidence EVIDENCE] [--alias ALIAS]\\n                    [--repo REPO] [--asana ASANA]\\n                    [--conversation-id CONVERSATION_ID]\\n                    [--conversation-title CONVERSATION_TITLE]\\n                    [--agent-id AGENT_ID]\\n                    [--agent-kind {chatgpt,codex,agy,other}] [--register-only]\\nheartbeat.py: error: argument --state: invalid choice: 'running' (choose from 'working', 'waiting', 'blocked', 'done', 'stopped')\\n\"}",
+  "displayTruncations": [
+    "projectGraph22Consumers460 console display; full structured output retained",
+    "resumed cached source/result print exceeded display budget; no original data loss"
+  ],
+  "correctedMetadataTerminal": {
+    "ok": true,
+    "returncode": 0,
+    "output": "{\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-project-graph-remaining22-source01/CHECKS.json\", \"bytes\": 12053, \"sha256\": \"a14dd47f1bc99dce474f323f775f63b4eb03e15a21ae83b8c15f6f6cb613d092\", \"allAssertionsPassed\": true, \"snapshotCount\": 797, \"snapshotBytes\": 9442155, \"sourceCommit\": \"0ea778e8f98f528e87e0bb901826d1c5b2a3a496\", \"selectedMethods\": 22, \"currentShareIntersection\": [], \"reviewerUsage\": {\"maxRSSKiB\": 47072, \"maxGitChildRSSKiB\": 65296, \"addressSpaceCapBytes\": 134217728, \"ownDiskCapBytes\": 16777216}}"
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "status": "INDEPENDENT_CLOSURE_AND_RETAINED_FENCES_VERIFIED",
+  "observerPID": 55952,
+  "observerPGID": 55952,
+  "observerUID": 501,
+  "atUTC": "2026-12-08T13:20:18.256275+00:00",
+  "owner": "/root/shortcuts_source",
+  "runUUID": "1c4abed0-9ce1-43e1-9bf4-d162fd93d782",
+  "result": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/RESULT.json",
+    "bytes": 14928,
+    "sha256": "525c2975421505b67ed7ecb295c18345c23227ea52de989b280df7d3829164dc",
+    "mode": 420
+  },
+  "custody": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/SOURCE-CUSTODY.json",
+    "bytes": 7633162,
+    "sha256": "02756b817ac9d8101c1df28079ca79fbcc2b27284011bfe64fe2706fd0c155b3",
+    "mode": 420
+  },
+  "compact": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/SOURCE-CUSTODY-COMPACT.json",
+    "bytes": 17549,
+    "sha256": "d9155e063ac0c40884562d5382fa2bf76fb06946230a25dfbf19ba0236d54cd7",
+    "mode": 420
+  },
+  "checks": {
+    "allKnownPIDsAndGroupsAbsent": true,
+    "all23RetainedFencesUnchanged": true,
+    "headExact85": true,
+    "noArtifactCache": true,
+    "originalResultUnchanged": true,
+    "originalCustodyUnchanged": true
+  },
+  "observations": [
+    {
+      "kind": "PID",
+      "id": 55606,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55616,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55617,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55619,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55620,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55621,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55622,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55623,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55639,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55647,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55648,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55649,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55650,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55651,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55652,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55653,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 55673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55606,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55616,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 55617,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "retainedFences": [
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/SOURCE-MANIFEST.json",
+      "bytes": 5630627,
+      "sha256": "37796f13a9d3d0ec9895987aa366fcb5a994b7c1df931e3369271df97ed576c2",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "37796f13a9d3d0ec9895987aa366fcb5a994b7c1df931e3369271df97ed576c2",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source01/RESULT.json",
+      "bytes": 24860,
+      "sha256": "da05748ae6da462653bbb3c03b91970a80b3fd859d8d7f7e53119bea27865995",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "da05748ae6da462653bbb3c03b91970a80b3fd859d8d7f7e53119bea27865995",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source01/SOURCE-CUSTODY.json",
+      "bytes": 3792126,
+      "sha256": "d4397ccec593a758282d70a23e2c766c74ef83b75a9c0457b4d557c19fcbe499",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "d4397ccec593a758282d70a23e2c766c74ef83b75a9c0457b4d557c19fcbe499",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/RUN_CONFIG.json",
+      "bytes": 3115,
+      "sha256": "c6089b91881b450db07b62bd810760c4f349fc288fb137889dec99008ccc5fb4",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "c6089b91881b450db07b62bd810760c4f349fc288fb137889dec99008ccc5fb4",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/run_source.py",
+      "bytes": 12477,
+      "sha256": "d0f8b1e14efc94639da39e82ed2af361f98d8d7a64d020293f7f77c5dc2da1c5",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "d0f8b1e14efc94639da39e82ed2af361f98d8d7a64d020293f7f77c5dc2da1c5",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/phase_guard.py",
+      "bytes": 5457,
+      "sha256": "dd893a3c6bc83721fd261bc259c9fb3d6ca6c543978f66dabd16fd3825b1608f",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "dd893a3c6bc83721fd261bc259c9fb3d6ca6c543978f66dabd16fd3825b1608f",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/resource_probe.py",
+      "bytes": 1491,
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/materialize_source.py",
+      "bytes": 11155,
+      "sha256": "67f691089ca6191bb91d6f4179a26ea556d8119a18283bcbc30b45ba2578f7ad",
+      "mode": 420,
+      "kind": "acceptedS1Proof",
+      "expectedSHA256": "67f691089ca6191bb91d6f4179a26ea556d8119a18283bcbc30b45ba2578f7ad",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/RESULT.json",
+      "bytes": 16900,
+      "sha256": "f23d15153fc9c3be9bb06f194f6638199bf6cdc67368de74a517609c9a3e4806",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "f23d15153fc9c3be9bb06f194f6638199bf6cdc67368de74a517609c9a3e4806",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/INDEPENDENT-CLOSURE-DIAGNOSIS.json",
+      "bytes": 13688,
+      "sha256": "f9ef3a21c18566513de9defcd2b179ea0007ece197a8eed0c8733b2db81d34f1",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "f9ef3a21c18566513de9defcd2b179ea0007ece197a8eed0c8733b2db81d34f1",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/FAILURE-SUMMARY.json",
+      "bytes": 7340,
+      "sha256": "f9612119f754845d9494985d6d550f68a90c4307d0476b33ee45c4480f465d58",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "f9612119f754845d9494985d6d550f68a90c4307d0476b33ee45c4480f465d58",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/PREFLIGHT-FIRST.json",
+      "bytes": 1639,
+      "sha256": "41484c98add621635061ccfce88027f69b78547cfa52b7f195b10f31a03722d6",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "41484c98add621635061ccfce88027f69b78547cfa52b7f195b10f31a03722d6",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/PREFLIGHT-SECOND.json",
+      "bytes": 1639,
+      "sha256": "623eb017116f7e513198e2fe1b3147b8fad54d6be57887155cc03dab8f8f666d",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "623eb017116f7e513198e2fe1b3147b8fad54d6be57887155cc03dab8f8f666d",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/PREFLIGHT.json",
+      "bytes": 3906,
+      "sha256": "059d44c54c96c2d8389237ac315b59e6d713412841432d3d7c15b4d9fcb5f741",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "059d44c54c96c2d8389237ac315b59e6d713412841432d3d7c15b4d9fcb5f741",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/GIT-TOOLCHAIN.json",
+      "bytes": 236,
+      "sha256": "c7ade43a5fec5d99cea8256e15935ca8e1dc889e50251e1716b50670db5ccca3",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "c7ade43a5fec5d99cea8256e15935ca8e1dc889e50251e1716b50670db5ccca3",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/RAW-CONTENTS.json",
+      "bytes": 3793,
+      "sha256": "71282dad86a310c75d036e2ca3bc073967a43504842e550f2565e5aab41971f7",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "71282dad86a310c75d036e2ca3bc073967a43504842e550f2565e5aab41971f7",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/05-fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/05-fetch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/source.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/SOURCE-PROGRESS.json",
+      "bytes": 3843873,
+      "sha256": "99eec580bb5e1676f4acca962787c54d3961fadeb378fcfda53d6345bbc3ab1f",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "99eec580bb5e1676f4acca962787c54d3961fadeb378fcfda53d6345bbc3ab1f",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/SOURCE-UPDATE01-RAW-PROOF.tar.gz",
+      "bytes": 975199,
+      "sha256": "c7db115294c4cdc98de2dd4c1d33e7cefa3c326d4e5e15faa10dd2273dc4e56b",
+      "mode": 420,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "c7db115294c4cdc98de2dd4c1d33e7cefa3c326d4e5e15faa10dd2273dc4e56b",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/.git/objects/pack/tmp_pack_C7si7x",
+      "bytes": 214085631,
+      "sha256": "e8763fe9a525d64d9c896fb6b7e94ba6bd61ec4a2f57085b7c45bca8084944e0",
+      "mode": 292,
+      "kind": "retainedAttempt01Proof",
+      "expectedSHA256": "e8763fe9a525d64d9c896fb6b7e94ba6bd61ec4a2f57085b7c45bca8084944e0",
+      "regular": true,
+      "notSymlink": true,
+      "uid": 501,
+      "nlink": 1,
+      "match": true
+    }
+  ],
+  "gitInvocations": 0,
+  "signalsSent": [],
+  "sourceMutation": false,
+  "nativeActions": 0
+}

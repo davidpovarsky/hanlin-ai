@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PLAN_FROZEN_NATIVE_NOT_ADMITTED",
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "sourceTree": "78c72830f06c2d25afd2ff1c31a4e3633b66f28c",
+  "productSourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "reviewedParent": "4fb8ed8b1d458446ac62cf5e5360bf1ced95271c",
+  "productAndTestsUnchangedFrom4a": true,
+  "criticalSourceManifest": "CRITICAL-SOURCE-MANIFEST02.json",
+  "originalProject": "AI_HLY.xcodeproj",
+  "originalScheme": "AI_HLY",
+  "configuration": "Debug",
+  "originalAppTarget": "HanlinApp",
+  "product": "AI_Hanlin.app",
+  "bundleID": "com.itorah.chavrusachat",
+  "testTarget": "AI_HLYTests",
+  "testBundleID": "com.itorah.chavrusachat.tests",
+  "selectedMethods": [
+    {
+      "method": "hostResponseSchemaAbsenceKeepsLegacyValues",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaAbsenceKeepsLegacyValues()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaAbsenceKeepsLegacyValues()"
+    },
+    {
+      "method": "hostResponseSchemaPreservesNativeIntegers",
+      "expectedExpandedCases": 3,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaPreservesNativeIntegers(value:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaPreservesNativeIntegers(value:)"
+    },
+    {
+      "method": "hostResponseSchemaRejectsMismatchedOutput",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaRejectsMismatchedOutput()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaRejectsMismatchedOutput()"
+    },
+    {
+      "method": "hostResponseSchemaFailurePrecedesBrokerHandler",
+      "expectedExpandedCases": 2,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaFailurePrecedesBrokerHandler(json:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "hostResponseSchemaFailurePrecedesBrokerHandler(json:)"
+    },
+    {
+      "method": "directResponseSchemaKeepsUndeclaredCompiledIntent",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsUndeclaredCompiledIntent()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaKeepsUndeclaredCompiledIntent()"
+    },
+    {
+      "method": "directResponseSchemaKeepsHandlerlessDeclaration",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsHandlerlessDeclaration()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaKeepsHandlerlessDeclaration()"
+    },
+    {
+      "method": "directResponseSchemaKeepsExactRegistrationName",
+      "expectedExpandedCases": 2,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsExactRegistrationName(actionName:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaKeepsExactRegistrationName(actionName:)"
+    },
+    {
+      "method": "directResponseSchemaRejectsInvalidBinding",
+      "expectedExpandedCases": 3,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaRejectsInvalidBinding(mismatch:)",
+      "status": "NOT_RUN",
+      "originalDeclaration": "directResponseSchemaRejectsInvalidBinding(mismatch:)"
+    },
+    {
+      "method": "compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity",
+      "expectedExpandedCases": 1,
+      "selector": "AI_HLYTests/CanonicalMiniAppIntegrationTests/compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity()",
+      "status": "NOT_RUN",
+      "originalDeclaration": "compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity()"
+    }
+  ],
+  "expectedAuthoredMethods": 9,
+  "expectedExpandedCases": 15,
+  "runtimeStatus": "NOT_RUN",
+  "selectorAuthority": "Exact original Swift declarations, including original Swift Testing parameter-label signatures. Actual native discovery/result records remain required before attributing execution.",
+  "baseSelectionReason": "4a is the first complete frozen product commit containing the actual helpers and new14cases. The subsequent4fb8 delta contains generated docs/evidence only. The narrow80f successor changes only15 exact evidence classifications. This base diagnoses routing of subsequent changes; it does not grant test reuse. A current BFT always compiles the complete original graph at its frozen HEAD and seals its actual current products.",
+  "originalPlanner": {
+    "path": "Scripts/CI/plan_affected_validation.py",
+    "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+    "baseline": "Original4a→4fb8 explicit9-method request failed with15 unmapped evidence paths",
+    "baselineReceipt": "ORIGINAL-PLANNER-EXECUTION.json",
+    "successorReceipt": "planner-successor02/EXECUTION.json",
+    "successorRawPlanSHA256": "a5aa6c765924644fe2217be47099296c9cd0d56dbe1be0b4c64824805af2d0ea",
+    "scope": "Actual source-routing PASS only; NOT a native result"
+  },
+  "closure": {
+    "rootLocalTargets": 82,
+    "appModuleSwift": 761,
+    "wholeUnitSwift": 278,
+    "nativeExtensionTargets": [
+      "HanlinScriptingWidgets",
+      "ChavrusaChatShare",
+      "ChavrusaChatTranslationProvider",
+      "ChavrusaChatNotificationService"
+    ],
+    "binaryTargets": 19,
+    "localBinaryPaths": 10,
+    "remoteBinaryArchiveRequirements": 9,
+    "rootRemotePackages": 25,
+    "extraPBXSDKRequirement": 1,
+    "rootLocalPackageDependencies": 3,
+    "workspaceHistoricalPins": 44,
+    "externalTransitiveTargetCount": null,
+    "details": "SOURCE-CLOSURE.json"
+  },
+  "phases": [
+    {
+      "id": "ownership-and-cache-provenance",
+      "kind": "Read-only proposed admission preparation",
+      "authorized": false,
+      "required": [
+        "Original owner reply or equivalent existing closed-custody/source/toolchain receipts",
+        "Known source/cache paths only; no scan/copy/mutation unless separately admitted",
+        "Actual allocated size, free disk, RAM/pressure/swap and actual current owner forecasts",
+        "No numerical process-count admission gate; counts diagnostic only"
+      ],
+      "currentStatus": "Original inbox request msg-fe382d59a632417e99a66515ee25cdde sent08:40:29 UTC; no reply in08:50:23 snapshot",
+      "nativeCommands": 0
+    },
+    {
+      "id": "original-project-resolution",
+      "kind": "Original Xcode project dependency resolution only",
+      "authorized": false,
+      "script": "Scripts/CI/IntegrationValidation/resolve_skill_format_app.sh",
+      "scriptSHA256": "52eeb197b29c8ea6af5fd83b8fcb33b1a60cc1c94738be72c0a79a2b5a452561",
+      "originalCommand": [
+        "xcodebuild",
+        "-resolvePackageDependencies",
+        "-project",
+        "AI_HLY.xcodeproj",
+        "-scheme",
+        "AI_HLY",
+        "-clonedSourcePackagesDirPath",
+        "<owned-source-packages>"
+      ],
+      "originalCommandTimeoutSeconds": 900,
+      "required": [
+        "Task-owned checkout with actual canonical local binary/package inputs; no empty placeholder frameworks",
+        "Reuse exact original resolution producer, adapting only reviewed task paths/local invocation plumbing if needed",
+        "Original source and lock before/after preserved; assert exact iTorah5361 and TaskVizc26 pins",
+        "Review all added/changed/transitive pins, including existing ZIP range; no manual lock edits",
+        "Existing reviewed independent guardian/owned worker closure outside producer's original subprocess bound"
+      ],
+      "scopeLimit": "No SDK/product compile, no tests, no simulator. Resolver may fetch substantial source/artifact data;900s is an original bound, not an estimate of a cheap30s operation."
+    },
+    {
+      "id": "freeze-accepted-resolution",
+      "authorized": false,
+      "required": [
+        "Root review of actual resolved lock + checkout HEAD/tree and all unchanged source receipts",
+        "Commit actual accepted lock through original workflow/ownership",
+        "Bind next product build to that complete resolved source cut; do not keep calling the older source commit exact if lock changes"
+      ]
+    },
+    {
+      "id": "original-build-preparation",
+      "authorized": false,
+      "scriptFamily": ".github/workflows/build-ios26-unsigned-ipa.yml full-app-simulator-smoke",
+      "required": [
+        "Original RuntimeDependencies.lock.json validation and canonical RuntimeCore/Expo/NativeScript artifacts",
+        "Original stage_modular_headers.py and stage_a2ui_schemas.py",
+        "Original NativeScript/Expo metadata prerequisites and RuntimeHostResources.zip",
+        "Original diagnostics provenance tied to actual source/run",
+        "Task-local copies of qualified immutable cache inputs; no writes into another owner's cache or build tree"
+      ],
+      "scopeLimit": "Required original input generation may need separate bounded phases after actual cache/source assessment"
+    },
+    {
+      "id": "whole-original-BFT",
+      "authorized": false,
+      "commandSource": "WORKFLOW-ENTRYPOINTS.json workflowNativeBuild",
+      "actions": [
+        "current_unit_xctestrun.py prepare",
+        "original xcodebuild build-for-testing with same9 -only-testing selectors",
+        "current_unit_xctestrun.py seal"
+      ],
+      "sourceRules": [
+        "Whole original761 app source module and278 unit source files; original extensions, generated graph/resources and Swift6/C++ settings",
+        "Current source checkout + original products under original Build/Products, no copied old app/module substitution",
+        "Keep BFT's hosted unit app intact; pruned SimulatorRuntimeApp is for separate UI use and is not this test host"
+      ],
+      "acceptance": [
+        "Actual native exit0 + current source fences + build product/descriptor seal + independent owned closure",
+        "Inspect real current Xcode test-host mapping, support libraries, app/test/nested code signatures; missing declared support cannot be waved through",
+        "Actual commands/toolchain/SDK/architectures/minOS and reused-object provenance; do not claim all targets compiled anew if Xcode reused qualified inputs"
+      ],
+      "timeoutSeconds": null,
+      "incrementalDiskCapBytes": null,
+      "reasonBudgetNotSet": "No current authenticated whole-host cache cost/closure handed off; foreign46.97GB refusal is not a measured estimate for this source. Original CI job240min and older paired BFT1800s are provenance only, not this lane's admission."
+    },
+    {
+      "id": "original-hosted-unit-runtime",
+      "authorized": false,
+      "actions": [
+        "Use genuine current original owned_simulator_receipts ownership/boot records, separate reviewed device scope",
+        "current_unit_xctestrun.py admit",
+        "Original xcodebuild test-without-building on sealed generated xctestrun",
+        "Original xcresulttool + verify_selected_tests.py"
+      ],
+      "commandSource": "WORKFLOW-ENTRYPOINTS.json workflowUnitRun",
+      "originalPerTestTimeAllowanceSeconds": 300,
+      "parallelTestingEnabled": false,
+      "required": [
+        "Only original9methods; collect actual5 unparameterized +10 parameter executions if all15 execute",
+        "All expected parameter values separately visible in actual xcresult/test logs, not source multiplication",
+        "No skipped/missing methods or cases; failure preserved, no automatic rerun",
+        "Own app/helper/control process closure and exact owned device cleanup preserving data",
+        "No default-app/user data reset; create or use only explicitly owned device through original workflow"
+      ],
+      "limits": [
+        "This is app-hosted API/provider integration, not actual Shortcuts UI/AppIntent scheduling/Share/Snippet end-to-end acceptance",
+        "Physical devices, notification cold20PASS/8FAIL and independent Share/Lower/Native59 gates remain unchanged"
+      ]
+    }
+  ],
+  "cacheRequirements": [
+    {
+      "kind": "SwiftPM source/repository cache",
+      "instances": 1,
+      "content": "26 distinct direct remote requirements at project/root level plus actual resolver-derived transitives; historical workspace has44pins",
+      "reuse": "Existing source objects may be inspected read-only and copied into a task-owned namespace only after commit/tree/mode provenance and owner custody review. Resolver never writes into foreign source cache.",
+      "bytes": null
+    },
+    {
+      "kind": "Original binary/runtime artifact tree",
+      "instances": 1,
+      "content": "19 root binary targets:10 local XCFramework paths and9 checksum-addressed remote artifacts; original RuntimeDependencies/NativeScript/Expo/Python contracts",
+      "reuse": "Only exact original digest, complete architecture/platform/minOS and header/resource closure. Preserve original caches. No old application module substituted.",
+      "bytes": null
+    },
+    {
+      "kind": "Original npm installation roots",
+      "instances": 2,
+      "content": "Scripts/NativeScript and original Expo/runtime tooling from their lockfiles; actual required node_modules/toolchain version",
+      "reuse": "Source/lock/Node version and exact original generator provenance; new generation only inside owned source scope.",
+      "bytes": null
+    },
+    {
+      "kind": "Original generated Host resources",
+      "instances": 1,
+      "content": "RuntimeHostResources.zip and original provenance/metadata generated from current original lock/source",
+      "reuse": "Source-bound original producer receipt and zip hash; regenerate only changed inputs under original script.",
+      "bytes": null
+    },
+    {
+      "kind": "Xcode DerivedData",
+      "instances": 1,
+      "content": "Build database, object/module/product and generated-header inputs for whole original project",
+      "reuse": "Read-only source inventory first. Task-local incremental reuse only with owner closed-custody/toolchain/settings/source proof; original xcode_cache_inputs.py restores mtimes solely after exact hash/size matching.",
+      "bytes": null
+    },
+    {
+      "kind": "Task-owned SDK/compiler cache",
+      "instances": 1,
+      "content": "Compiler module/precompiled-header data as required by Xcode",
+      "reuse": "Optional cost reduction, not proof of product correctness; own writes only and measured physical growth.",
+      "bytes": null
+    }
+  ],
+  "knownCachePointers": {
+    "qualification": "Historical pointers only; no current4a/80f source or ABI acceptance",
+    "paths": [
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+      "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator",
+      "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+      "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts"
+    ],
+    "ownerHandoff": "msg-fe382d59a632417e99a66515ee25cdde"
+  },
+  "resourceAdmission": {
+    "phaseSpecific": true,
+    "physicalAllocatedDisk": true,
+    "logicalSizeSeparate": true,
+    "actualPeerForecastRequired": true,
+    "historical14GiBIsNotCurrentAllocation": true,
+    "processCountsDiagnosticOnly": true,
+    "currentOwnMacAllocationBytes": 0,
+    "OSHeadroomBytes": 4294967296,
+    "proposedOwnIncrementalBytes": null,
+    "proposedMaxRSSBytes": null,
+    "freshPressureMemorySwapChecksRequired": true,
+    "noNewResourcePurchase": true
+  },
+  "reuseOfPriorAcceptance": {
+    "native25": "Actual earlier whole Core+Schema leaf25 remains valid only for its exact tested inputs, not new AI_Hanlin helpers or whole consumer. Do not replay to claim host acceptance.",
+    "originalUI1900": "Different original/private host and UI surface; not AI_Hanlin app-hosted tests.",
+    "Lower19": "Different private renderer/test closure; not a substitute for whole AI_Hanlin.",
+    "noPriorPASSAttributedToNew15": true
+  },
+  "nextDecision": "Root review of source plan and exact mapping commit; obtain original owner cache/lock custody, then separately admit a concrete bounded original resolver/cache-readback phase. Nothing in this plan dispatches a native action."
+}

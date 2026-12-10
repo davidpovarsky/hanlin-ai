@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=non-finite action results|finite numeric action results",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+  "authoredFreezeSHA256": "30f6553ddc5c4044891c45391b5ba6060e002053905c38325311ecaded816a76",
+  "sourceSHA256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+  "testSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+  "generatorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "at": "2026-12-09T13:35:49.544183+00:00",
+  "freeBytes": 10650058752,
+  "memAvailableBytes": 8410304512,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5
+}

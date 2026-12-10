@@ -1,0 +1,244 @@
+[
+  {
+    "authoringProducerRecovered": false,
+    "boundary": "The selected original archives contain build/test/resource-copy Python files; no augmentation writer is recovered by this bounded trace.",
+    "bytes": 1053341,
+    "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+    "gitBlob": "10a15900fd904a373a5e17137171238d484cdb85",
+    "memberCount": 132,
+    "path": "Evidence/ShareTerminalSystem-20261207/proof-compact.tar.gz",
+    "pythonMembers": [
+      {
+        "bytes": 2048,
+        "path": "system-share-current-95dfb600-attempt01/build-runner.py"
+      },
+      {
+        "bytes": 3198,
+        "path": "system-share-current-95dfb600-attempt01/execution01/runner.py"
+      },
+      {
+        "bytes": 751,
+        "path": "system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      },
+      {
+        "bytes": 1806,
+        "path": "system-share-terminal-winner-baseline01/build-runner.py"
+      },
+      {
+        "bytes": 2239,
+        "path": "system-share-terminal-winner-baseline01/build-runner02.py"
+      },
+      {
+        "bytes": 3198,
+        "path": "system-share-terminal-winner-baseline01/execution01/runner.py"
+      },
+      {
+        "bytes": 751,
+        "path": "system-share-terminal-winner-baseline01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      },
+      {
+        "bytes": 1829,
+        "path": "system-share-terminal-winner-fixed01/build-runner.py"
+      },
+      {
+        "bytes": 2262,
+        "path": "system-share-terminal-winner-fixed01/build-runner02.py"
+      },
+      {
+        "bytes": 1841,
+        "path": "system-share-terminal-winner-fixed01/build-runner03.py"
+      },
+      {
+        "bytes": 3226,
+        "path": "system-share-terminal-winner-fixed01/execution01/runner.py"
+      },
+      {
+        "bytes": 2997,
+        "path": "system-share-terminal-winner-fixed01/execution02/runner.py"
+      },
+      {
+        "bytes": 748,
+        "path": "system-share-terminal-winner-fixed01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      }
+    ],
+    "pythonMembersActual": [
+      {
+        "bytes": 2048,
+        "path": "system-share-current-95dfb600-attempt01/build-runner.py"
+      },
+      {
+        "bytes": 3198,
+        "path": "system-share-current-95dfb600-attempt01/execution01/runner.py"
+      },
+      {
+        "bytes": 751,
+        "path": "system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      },
+      {
+        "bytes": 1806,
+        "path": "system-share-terminal-winner-baseline01/build-runner.py"
+      },
+      {
+        "bytes": 2239,
+        "path": "system-share-terminal-winner-baseline01/build-runner02.py"
+      },
+      {
+        "bytes": 3198,
+        "path": "system-share-terminal-winner-baseline01/execution01/runner.py"
+      },
+      {
+        "bytes": 751,
+        "path": "system-share-terminal-winner-baseline01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      },
+      {
+        "bytes": 1829,
+        "path": "system-share-terminal-winner-fixed01/build-runner.py"
+      },
+      {
+        "bytes": 2262,
+        "path": "system-share-terminal-winner-fixed01/build-runner02.py"
+      },
+      {
+        "bytes": 1841,
+        "path": "system-share-terminal-winner-fixed01/build-runner03.py"
+      },
+      {
+        "bytes": 3226,
+        "path": "system-share-terminal-winner-fixed01/execution01/runner.py"
+      },
+      {
+        "bytes": 2997,
+        "path": "system-share-terminal-winner-fixed01/execution02/runner.py"
+      },
+      {
+        "bytes": 748,
+        "path": "system-share-terminal-winner-fixed01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      }
+    ],
+    "selected": [
+      {
+        "archive": "Evidence/ShareTerminalSystem-20261207/proof-compact.tar.gz",
+        "archiveGitBlob": "10a15900fd904a373a5e17137171238d484cdb85",
+        "archiveSHA256": "d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549",
+        "bytes": 13574,
+        "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+        "copy": "HistoricalAugmentation/HanlinNativeShareValidation-Package.swift",
+        "copyMode": "0644",
+        "kind": "fixedGitAuthenticatedArchiveMember",
+        "member": "system-share-current-95dfb600-attempt01/hanlin-source/Package.swift",
+        "memberMode": "0644",
+        "repo": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "sha256": "3b0344df4d47c5af89a2d14dda5850f116162066111ee4ceb5b07835c44e3aec"
+      },
+      {
+        "archive": "Evidence/ShareTerminalSystem-20261207/proof-compact.tar.gz",
+        "archiveGitBlob": "10a15900fd904a373a5e17137171238d484cdb85",
+        "archiveSHA256": "d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549",
+        "bytes": 7403,
+        "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+        "copy": "HistoricalAugmentation/HanlinSystemShareViewController.swift",
+        "copyMode": "0644",
+        "kind": "fixedGitAuthenticatedArchiveMember",
+        "member": "system-share-current-95dfb600-attempt01/itorah-source/Examples/ActionsLab/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+        "memberMode": "0644",
+        "repo": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+      }
+    ],
+    "sha256": "d75cdb7518e1b193e606d9d79241e7d912ce102d5a10797666b545df59389549"
+  },
+  {
+    "authoringProducerRecovered": false,
+    "boundary": "The selected original archives contain build/test/resource-copy Python files; no augmentation writer is recovered by this bounded trace.",
+    "bytes": 388479,
+    "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+    "gitBlob": "cefee474212684f3432322516f46805b0061cf86",
+    "memberCount": 78,
+    "path": "Evidence/ShareSystemUI-20261207/proof-compact.tar.gz",
+    "pythonMembers": [
+      {
+        "bytes": 2242,
+        "path": "system-share-attempt01/execution01/runner.py"
+      },
+      {
+        "bytes": 2507,
+        "path": "system-share-attempt01/execution02/runner.py"
+      },
+      {
+        "bytes": 2375,
+        "path": "system-share-attempt01/execution03/runner.py"
+      },
+      {
+        "bytes": 1801,
+        "path": "system-share-hanlin-only-attempt01/build-runner.py"
+      },
+      {
+        "bytes": 1813,
+        "path": "system-share-hanlin-only-attempt01/build-runner02.py"
+      },
+      {
+        "bytes": 2395,
+        "path": "system-share-hanlin-only-attempt01/execution01/runner.py"
+      },
+      {
+        "bytes": 2931,
+        "path": "system-share-hanlin-only-attempt01/execution02/runner.py"
+      },
+      {
+        "bytes": 746,
+        "path": "system-share-hanlin-only-attempt01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      }
+    ],
+    "pythonMembersActual": [
+      {
+        "bytes": 2242,
+        "path": "system-share-attempt01/execution01/runner.py"
+      },
+      {
+        "bytes": 2507,
+        "path": "system-share-attempt01/execution02/runner.py"
+      },
+      {
+        "bytes": 2375,
+        "path": "system-share-attempt01/execution03/runner.py"
+      },
+      {
+        "bytes": 1801,
+        "path": "system-share-hanlin-only-attempt01/build-runner.py"
+      },
+      {
+        "bytes": 1813,
+        "path": "system-share-hanlin-only-attempt01/build-runner02.py"
+      },
+      {
+        "bytes": 2395,
+        "path": "system-share-hanlin-only-attempt01/execution01/runner.py"
+      },
+      {
+        "bytes": 2931,
+        "path": "system-share-hanlin-only-attempt01/execution02/runner.py"
+      },
+      {
+        "bytes": 746,
+        "path": "system-share-hanlin-only-attempt01/itorah-source/Examples/ActionsLab/copy_original_resources.py"
+      }
+    ],
+    "selected": [
+      {
+        "archive": "Evidence/ShareSystemUI-20261207/proof-compact.tar.gz",
+        "archiveGitBlob": "cefee474212684f3432322516f46805b0061cf86",
+        "archiveSHA256": "921a8faffa635c3f8fb90d758b14e5a34e563561a27d4421713476eed01c545f",
+        "bytes": 2384,
+        "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+        "copy": "HistoricalAugmentation/ActionsLabApp.swift",
+        "copyMode": "0644",
+        "kind": "fixedGitAuthenticatedArchiveMember",
+        "member": "system-share-attempt01/execution01/FixtureSources/Sources/ActionsLabApp.swift",
+        "memberMode": "0644",
+        "repo": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "sha256": "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557"
+      }
+    ],
+    "sha256": "921a8faffa635c3f8fb90d758b14e5a34e563561a27d4421713476eed01c545f"
+  }
+]

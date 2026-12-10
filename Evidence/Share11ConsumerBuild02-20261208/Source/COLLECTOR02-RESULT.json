@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_27fe9af3e81f4a6989cdbf0487360968/script.py"
+  ],
+  "output": "{\"packetPath\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/build02-transfer02/native-text-proof.json.gz\", \"packetBytes\": 408776, \"packetSHA256\": \"45e453fd7a81489fd086729e8edeb32ef251043f405a4920fcd3b0715cf6b74d\", \"manifestPath\": \"/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/build02-transfer02/MANIFEST.json\", \"manifestSHA256\": \"ff4cd5f2d5b664213a7c0e0eb49599608d0632d78ff0ede1abc279d061d55d93\", \"files\": 33, \"fileBytes\": 2419773, \"sourceCompileAuditSHA256\": \"1cbf2320ef2e1e31bb135634aab3539025ef8223256ca5f70cdf3944a9155714\", \"actualCompiled\": [\"host/Sources/HanlinRequestFileHost.swift\", \"host/Sources/NativeLinkIdentity.swift\", \"tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestFileTests.swift\", \"tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppRequestTests.swift\"], \"linkCommandCount\": 4, \"runtimeTests\": 0}",
+  "duration": 0.23,
+  "returncode": 0,
+  "_notice": "You have 19 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+}

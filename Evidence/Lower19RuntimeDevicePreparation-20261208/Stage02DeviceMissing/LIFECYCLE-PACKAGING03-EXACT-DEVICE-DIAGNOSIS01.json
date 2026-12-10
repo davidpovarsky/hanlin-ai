@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T10:56:28.912085+00:00",
+  "status": "EXACT_DEVICE_QUERY_AFTER_MISSING_DIRECTORY_DIAGNOSTIC",
+  "failedObservationSHA256": "9a82623fef2c4f0933ba69af04100338b1719bab319cfdd15009fdd9ce0d8e1b",
+  "closedObservation": {
+    "observationPID": 51292,
+    "observationPIDState": "ABSENT_ESRCH",
+    "observationPGIDState": "ABSENT_ESRCH",
+    "probePID": 51294,
+    "probePIDState": "ABSENT_ESRCH"
+  },
+  "simctl": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "simctl",
+      "list",
+      "-j",
+      "devices",
+      "1BD85C21-37D8-42FB-85A8-369C6D01FE63"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"devices\" : {\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-2\" : [\n\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.watchOS-27-0\" : [\n\n    ],\n    \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\" : [\n\n    ]\n  }\n}\n",
+    "stderr": ""
+  },
+  "exactMatches": [],
+  "paths": [
+    {
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices",
+      "exists": true,
+      "isDir": true,
+      "isSymlink": false,
+      "mode": 16877,
+      "uid": 501,
+      "device": 16777231,
+      "inode": 830526
+    },
+    {
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "exists": false,
+      "isDir": false,
+      "isSymlink": false,
+      "lstatError": {
+        "errno": 2,
+        "type": "FileNotFoundError",
+        "message": "[Errno 2] No such file or directory: '/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63'"
+      }
+    }
+  ],
+  "originalObservation": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/PACKAGING03-OWNED-DEVICE-READONLY.json",
+    "sha256": "c2b4b6290c869ab4a837a01a18164dd508bdf162e98ac0158a92de1ebb8477c3",
+    "utc": "2026-12-08T10:08:16.338766+00:00",
+    "device": {
+      "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+      "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+      "dataPathSize": 2427420672,
+      "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+      "lastUsedAt": "2026-12-07T15:48:24Z",
+      "isAvailable": true,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+      "state": "Shutdown",
+      "name": "Hanlin-Shortcuts-3be487f3-native"
+    },
+    "allocatedBytes": 2685812736
+  },
+  "resourceProbeRetries": 0,
+  "bootInstallTestActions": 0,
+  "otherDevicesTouched": 0,
+  "attribution": "No cause inferred from absent path or registry observation"
+}

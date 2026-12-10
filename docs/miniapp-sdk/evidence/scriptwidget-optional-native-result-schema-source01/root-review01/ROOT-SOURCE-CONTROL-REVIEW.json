@@ -1,0 +1,30 @@
+{
+  "owner": "/root",
+  "atUTC": "2026-12-10T14:40:43.274555+00:00",
+  "status": "SOURCE_AND_ORIGINAL_CONTROL_CLEAR_FOR_ONE_BASELINE_AFTER_CANONICAL_ADMISSION",
+  "sourceManifestSHA256": "98e79ddb9a70aa6d4110484b9480f161c7031fd15e59c0c379866271e534a491",
+  "payloads": 23,
+  "sourceWholeInverses": 2,
+  "originalControlWholeInverses": 2,
+  "sourceInputCount": 134,
+  "originalDependenciesFreshlyExact": 112,
+  "sameBaselineCandidateTestSHA256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+  "frozenDriverSHA256": "91bdad3560ba90d5ec5311654be8c056d05a389968852d6c4f0d34e52c1f621f",
+  "closureSHA256": "e93773760466eabf90bf7dbb72e222129648637e1aea6eba16f9c88dee8fc03c",
+  "peerGit": "3d1f42742be8cc300e7573d03ace0f38ce8667bd",
+  "currentFreeBytes": 6211891200,
+  "currentMemAvailableBytes": 7010824192,
+  "runtimeEnvelope": {
+    "diskBytes": 268435456,
+    "RAMForecastBytes": 1073741824,
+    "childSeconds": 60,
+    "termGraceSeconds": 5,
+    "killDrainSeconds": 2,
+    "outerSeconds": 180
+  },
+  "baselineExecutionsAuthorizedAfterBinding": 1,
+  "candidateExecutionsAuthorized": 0,
+  "actualTestExecutions": 0,
+  "native": "NOT_RUN",
+  "mustBind": "Fresh canonical runtime notice; absent-only134file staging; original112dependencies and both currentgeneratedoutputs; complete source freeze; actual authority+RUN one notice literal; original plan limits unchanged; original provider/raw logs and independent CLOSE afterwards"
+}

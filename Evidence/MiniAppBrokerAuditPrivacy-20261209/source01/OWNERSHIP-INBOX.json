@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "handoff",
+    "--subject",
+    "Owned source: original MiniApp broker audit privacy (two files)",
+    "--body",
+    "Root approved two-file source-only correction in isolated branch from 3a57178d: HanlinMiniAppRequestBroker.swift generic audit outcome becomes fixed failure: action_failed, same Error rethrown; original ResponseValidationTests add synthetic marker/identity checks. No ordering/API/budget change. I own only those two source paths in a new owned worktree, not root WC or consumed native fixtures. Swift baseline/candidate NOT_RUN; Mac1/Mac2 future allocation 0. Please report any actual overlapping product writer.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/SCOPE-BASELINE.json"
+  ],
+  "exit": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-8480e62e10da4b6d889296534bcce72a\", \"created_at\": 1796776148, \"target\": \"all\"}\n",
+  "stderr": ""
+}

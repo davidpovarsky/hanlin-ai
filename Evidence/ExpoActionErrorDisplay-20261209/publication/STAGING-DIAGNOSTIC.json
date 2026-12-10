@@ -1,0 +1,65 @@
+{
+  "previousPublicationTool": "shareErrorStaged280 / job_e03d5fb1b5f84c22b4e9e5a9b6df98ab",
+  "failure": "Exact git add exited1; source and evidence copies completed before that call. No commit or test replay.",
+  "currentReadback": [
+    {
+      "argv": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exitCode": 0,
+      "stdout": "A  Evidence/ExpoActionErrorDisplay-20261209/ADDED-TESTS.mjs.txt\nA  Evidence/ExpoActionErrorDisplay-20261209/MANIFEST.json\nA  Evidence/ExpoActionErrorDisplay-20261209/OWNERSHIP.json\nA  Evidence/ExpoActionErrorDisplay-20261209/PRODUCT.patch\nA  Evidence/ExpoActionErrorDisplay-20261209/README.md\nA  Evidence/ExpoActionErrorDisplay-20261209/READSET-REFERENCE.json\nA  Evidence/ExpoActionErrorDisplay-20261209/REQUIREMENTS.json\nA  Evidence/ExpoActionErrorDisplay-20261209/REVERSAL.json\nA  Evidence/ExpoActionErrorDisplay-20261209/SCOPE.json\nA  Evidence/ExpoActionErrorDisplay-20261209/SOURCE-BOUNDARIES.json\nA  Evidence/ExpoActionErrorDisplay-20261209/TEST-LEDGER.json\nA  Evidence/ExpoActionErrorDisplay-20261209/WORKTREE-SETUP.json\nA  Evidence/ExpoActionErrorDisplay-20261209/baseline01/RESULT.json\nA  Evidence/ExpoActionErrorDisplay-20261209/focused01/RESULT.json\nA  Evidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/src/miniapp-actions.ts\nA  Evidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\nA  Evidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/src/miniapp-actions.ts\nA  Evidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\nA  Evidence/ExpoActionErrorDisplay-20261209/test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\nM  Packages/HanlinExpoUI/src/miniapp-actions.ts\nM  Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "exitCode": 0,
+      "stdout": "Evidence/ExpoActionErrorDisplay-20261209/ADDED-TESTS.mjs.txt\nEvidence/ExpoActionErrorDisplay-20261209/MANIFEST.json\nEvidence/ExpoActionErrorDisplay-20261209/OWNERSHIP.json\nEvidence/ExpoActionErrorDisplay-20261209/PRODUCT.patch\nEvidence/ExpoActionErrorDisplay-20261209/README.md\nEvidence/ExpoActionErrorDisplay-20261209/READSET-REFERENCE.json\nEvidence/ExpoActionErrorDisplay-20261209/REQUIREMENTS.json\nEvidence/ExpoActionErrorDisplay-20261209/REVERSAL.json\nEvidence/ExpoActionErrorDisplay-20261209/SCOPE.json\nEvidence/ExpoActionErrorDisplay-20261209/SOURCE-BOUNDARIES.json\nEvidence/ExpoActionErrorDisplay-20261209/TEST-LEDGER.json\nEvidence/ExpoActionErrorDisplay-20261209/WORKTREE-SETUP.json\nEvidence/ExpoActionErrorDisplay-20261209/baseline01/RESULT.json\nEvidence/ExpoActionErrorDisplay-20261209/focused01/RESULT.json\nEvidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/src/miniapp-actions.ts\nEvidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\nEvidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/src/miniapp-actions.ts\nEvidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\nEvidence/ExpoActionErrorDisplay-20261209/test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs\nPackages/HanlinExpoUI/src/miniapp-actions.ts\nPackages/HanlinExpoUI/tests/miniapp-actions.test.mjs\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "check-ignore",
+        "-v",
+        "--no-index",
+        "--",
+        "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "Evidence/ExpoActionErrorDisplay-20261209/ADDED-TESTS.mjs.txt",
+        "Evidence/ExpoActionErrorDisplay-20261209/OWNERSHIP.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/PRODUCT.patch",
+        "Evidence/ExpoActionErrorDisplay-20261209/README.md",
+        "Evidence/ExpoActionErrorDisplay-20261209/READSET-REFERENCE.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/REQUIREMENTS.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/REVERSAL.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/SCOPE.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/SOURCE-BOUNDARIES.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/TEST-LEDGER.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/WORKTREE-SETUP.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/RESULT.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stderr.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/baseline01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/RESULT.json",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stderr.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/focused01/stdout.log",
+        "Evidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "Evidence/ExpoActionErrorDisplay-20261209/original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "Evidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "Evidence/ExpoActionErrorDisplay-20261209/source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "Evidence/ExpoActionErrorDisplay-20261209/test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "Evidence/ExpoActionErrorDisplay-20261209/MANIFEST.json"
+      ],
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "manifestSHA256": "1313037db14e3a3ffe106b484eb3212fd6f7f4af8fe249e1a43245a6eff6c323",
+  "candidateSourceSHA256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+  "candidateTestSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822"
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_STAGE_KNOWN_SCOPE_PAIRED_CLOSURE",
+  "stagePID": 466073,
+  "stagePGID": 466072,
+  "stageResultSHA256": "9753425dc69aa765b08cc8d384f2ba5f160b2357b37f8e8ad0b2e427b956d026",
+  "providerSHA256": "7d964c9ff7891eb20d59d5a10028f2b086e5d7d3cc62f677263bdf73069ad45c",
+  "launchSHA256": "8da8753f6b0b6d9c46865c686a3a20afd3627816503d681944c973a631558bc7",
+  "observations": [
+    {
+      "atUTC": "2026-12-10T18:34:52.428963+00:00",
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "sourceRowsExact": 16,
+      "dependencyRowsExact": 336,
+      "toolLinksExact": 1
+    },
+    {
+      "atUTC": "2026-12-10T18:34:53.247670+00:00",
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "sourceRowsExact": 16,
+      "dependencyRowsExact": 336,
+      "toolLinksExact": 1
+    }
+  ],
+  "sourceRows": 16,
+  "dependencyRows": 336,
+  "toolLinks": 1,
+  "allocatedBytes": 2023424,
+  "knownScopeOnly": true,
+  "observerOwnClosureNotClaimed": true,
+  "baselineAuthorityOnly": true,
+  "testsExecuted": false
+}

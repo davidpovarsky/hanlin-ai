@@ -1,0 +1,19 @@
+{
+  "format": "Original structured Sentinel one-off result, serialized without inventing a separate provider job record.",
+  "result": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2bf677f0a5b04921bcee2b4a144dac6f/script.py"
+    ],
+    "output": "{\"name\": \"affected-validation\", \"returncode\": 1, \"elapsedSeconds\": 4.3313699919963256, \"resultSHA256\": \"2424a462684f7c1623da76ee8a32aa8a245a997ab3be0b84cda921957c90f6b9\", \"stdout\": \"\"}",
+    "duration": 4.75,
+    "returncode": 1,
+    "hub_request_id": "hreq_fe0ecfa3da5e44da"
+  }
+}

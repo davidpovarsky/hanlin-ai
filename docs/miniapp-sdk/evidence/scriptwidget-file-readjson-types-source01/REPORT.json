@@ -1,0 +1,197 @@
+{
+  "base": "dc0afd47c4641608f21442a960f4e349e5f3cfd0",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "FOCUSED_CANDIDATE_PASS_SOURCE_READY_FOR_REVIEW",
+  "productPaths": [
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+    "Scripts/MiniApps/scriptwidget/native-api.json",
+    "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+    "Scripts/MiniApps/scriptwidget/service-shapes.mjs"
+  ],
+  "productRows": [
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "oldBytes": 20394,
+      "oldSHA256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1",
+      "newBytes": 22232,
+      "newSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "newGitBlob": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "mode": "100644",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "oldBytes": 74124,
+      "oldSHA256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd",
+      "newBytes": 74136,
+      "newSHA256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b",
+      "newGitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+      "mode": "100644",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "oldBytes": 21535,
+      "oldSHA256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358",
+      "newBytes": 21547,
+      "newSHA256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8",
+      "newGitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+      "mode": "100644",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "oldBytes": 3988,
+      "oldSHA256": "eed9da2be6229161f5781c29ee47c2535383b36bfa1c09556a67008ea073a57d",
+      "newBytes": 4000,
+      "newSHA256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427",
+      "newGitBlob": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+      "mode": "100644",
+      "wholeInverseExact": true
+    }
+  ],
+  "finding": "Original readJSON returns an optional dictionary. Parsed non-dictionary JSON can produce native nil. Apple documents nil to undefined and NSNull to null; the declaration therefore becomes ScriptWidgetJSONObject | undefined. Native source is unchanged.",
+  "scope": "One existing semantic refinement, two outputs from the unchanged original generator, one appended regression using the original strict TypeScript helper.",
+  "preservation": {
+    "oldTestPrefixBytes": 20394,
+    "newTestAppendBytes": 1838,
+    "all14OriginalMethodsAndHelpersByteExact": true,
+    "nativeUnchanged": true,
+    "generatorUnchangedSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+    "stageSdkUnchanged": true,
+    "globals": 41,
+    "nativeObjects": 24,
+    "nativeMethods": 118,
+    "generatedHeadersAndOriginalCatalogUnchanged": true
+  },
+  "separateMetadataRefresh": {
+    "file": "Scripts/MiniApps/scriptwidget/native-api.json",
+    "source": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+    "oldRecordedSHA256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee",
+    "actualFixedSourceSHA256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+    "sourceGitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+    "baselineFailurePreserved": true
+  },
+  "validation": [
+    {
+      "phase": "baseline",
+      "providerJob": "job_0d50f8f3d3d6",
+      "providerExit": 0,
+      "nodeExit": 1,
+      "elapsedSeconds": 2.4789793060626835,
+      "childMaxRSSKiB": 235696,
+      "counts": {
+        "tests": 5,
+        "pass": 1,
+        "fail": 4,
+        "skipped": 0
+      },
+      "resultSHA256": "906e65afbaab85902529bb915cc4e12cd6c05ea58c51ea484ef3235899b9cfdc",
+      "stdoutSHA256": "f0f24e942ebc5533b0a74d77b827fb02ab30b46201341520ad00fc1b70585a3a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerSHA256": "bfae6b62eae4940300cb42cdad07d1876f5b86c2fb434e626203059b5780f276",
+      "pairedClosureSHA256": "67ed09827e7998dadf4cb2dcd3c131d7ea192f7fd89a2466dc487b9e6b1a227d",
+      "knownChildPID": 248597,
+      "knownControllerPID": 248595,
+      "knownGroups": [
+        248597,
+        248594
+      ],
+      "pairedIdentityCount": 171,
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "generator",
+      "providerJob": "job_96d494fbedd9",
+      "providerExit": 0,
+      "nodeExit": 0,
+      "elapsedSeconds": 0.21613340999465436,
+      "childMaxRSSKiB": 143144,
+      "counts": null,
+      "resultSHA256": "1538dca121e23de494f3539955f1a805a80a49700f60c9a7307e6e00d6f16356",
+      "stdoutSHA256": "7a01cc7124f377283274759c863830e0dc891f2b8dabdd6e8841de787ce696c3",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerSHA256": "5bd5f2ae8a733370005a9380a49ec0e7b1fdbeac1ab7b99e60fbf054ff96218b",
+      "pairedClosureSHA256": "28e9671ce2db465b3a70ee59edfa78ce2c95e689e012aa0fcfa818dcb4e707a6",
+      "knownChildPID": 249732,
+      "knownControllerPID": 249728,
+      "knownGroups": [
+        249732,
+        249727
+      ],
+      "pairedIdentityCount": 171,
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "candidate",
+      "providerJob": "job_e4279459dedd",
+      "providerExit": 0,
+      "nodeExit": 0,
+      "elapsedSeconds": 3.186772543936968,
+      "childMaxRSSKiB": 273808,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "resultSHA256": "e8b9f3dfe261a8599997b2cfbfb7cfd6fb53cb8a5ca66aa6c32d17802a6e4bf8",
+      "stdoutSHA256": "afe29cd18d61de091620ed660a5e22fd12ab71633eac1c5f86b9348db21b5979",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerSHA256": "56ce5bd0ca20920ab8cc22dffc2955fe2a4d85b9af80727097f7b9f78244b595",
+      "pairedClosureSHA256": "e6556ae906b261f977a267d3f406807030191bfa64135cde882e1b8d824223c2",
+      "knownChildPID": 250179,
+      "knownControllerPID": 250173,
+      "knownGroups": [
+        250179,
+        250172
+      ],
+      "pairedIdentityCount": 171,
+      "native": "NOT_RUN"
+    }
+  ],
+  "physicalCustody": {
+    "sources": 59,
+    "dependencies": 112,
+    "pairedExact": 171,
+    "compilerVersion": "6.0.3",
+    "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+    "compilerMetadata": "Original installed typescript.js0664 and exact current inode/link/mtime retained, no reinstall/normalization.",
+    "ownedTemporaryEmpty": true,
+    "integerCustody": "Physical mtimeNs serialized/checked in Python. Raw vector JSON never passed through JavaScript numeric reserialization."
+  },
+  "limits": {
+    "hostFreeBytes": 5368709120,
+    "hostMemAvailableBytes": 1073741824,
+    "runtimeDiskBytes": 268435456,
+    "runtimeRAMBytes": 1073741824,
+    "childSeconds": 60,
+    "termSeconds": 5,
+    "killSeconds": 2,
+    "outerSeconds": 180,
+    "outputFileBytes": 8388608,
+    "newNodeASLimit": false,
+    "currentMetadataDiskBytes": 16777216,
+    "currentMetadataRAMBytes": 134217728,
+    "runtimeRelease": "msg-ba7cfdc3025c4f4caceeac8cf7501739"
+  },
+  "notRun": [
+    "Full15-method module",
+    "Mac/native JavaScriptCore",
+    "Swift",
+    "SDK staging/installers"
+  ],
+  "noRefsOrGitWorktreeMetadataChanged": true,
+  "appleSources": [
+    "https://developer.apple.com/documentation/javascriptcore/jsvalue.md",
+    "https://developer.apple.com/documentation/javascriptcore/jsexport.md"
+  ],
+  "diagnostics": [
+    "Baseline failure and stale digest retained",
+    "Metadata-inspection transport truncation",
+    "Provider-read missing link_id before successful read; no relaunch",
+    "Evidence-template syntax failure before tool invocation; source/runtime unchanged"
+  ],
+  "providerReceiptForm": "Connector-normalized structuredContent envelope; original job output/logs joined. No wire-byte equivalence claim.",
+  "publication": "No refs/commits changed; four source modes100644 verified against fixed Git. Root owns integration."
+}

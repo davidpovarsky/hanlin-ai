@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-08T09:49:45.089971+00:00",
+  "owner": "/root/presentation_sdk",
+  "failedStageSHA256": "c82141a1070f7f77511ccf8ef0672f675fe391aeabb4e2822af78d91e8442a40",
+  "knownProcessStates": [
+    {
+      "kind": "pid",
+      "id": 50091,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "id": 50091,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "targetedPsExit": 1,
+  "targetedPsStdout": "",
+  "targetedPsStderr": "",
+  "controllerAbsent": true,
+  "executionAbsent": true,
+  "outputAbsent": true,
+  "manifestSHA256": "15e25d4f4b1aff33ba1ba6df3072cc9b723e43b2b4caca5e7753cc0637677741",
+  "manifestRowKeys": [
+    "bytes",
+    "path",
+    "sha256"
+  ],
+  "originalStageSHA256": "4ae88a0615133691b1a2f2f69eed4db87fe78d8602c62cf56904b7738bd71f7b",
+  "originalStageRowKeys": [
+    "bytes",
+    "mode",
+    "path",
+    "producerBytes",
+    "producerMode",
+    "producerSHA256",
+    "sha256"
+  ],
+  "complete175PathByteHashModeSourceMapping": true,
+  "modes": [
+    420
+  ],
+  "nativeTests": 0,
+  "sourceMutationFiles": 0
+}

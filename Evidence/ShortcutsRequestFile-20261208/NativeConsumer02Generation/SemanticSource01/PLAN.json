@@ -1,0 +1,68 @@
+{
+  "recordedAtUTC": "2026-12-08T09:47:11.915739+00:00",
+  "owner": "/root/miniapps_share",
+  "status": "SOURCE_ONLY_NO_MAC_QUALIFICATION_ADMITTED",
+  "helperSHA256": "1b4c1e2f5dba70882b381fd28dad55db96cfea2f6f3177541c56dd9dbefe5d3c",
+  "helperExactPrefixBytes": 5951,
+  "qualifierSHA256": "7243ee044ffe3c97203505e4f4558d516d23d20228232584ef47216531daefcc",
+  "configSHA256": "4a49834eabc9432fe1535066a066a9a34641eab07089383637c027892d789907",
+  "pureGuardTests": "Six synthetic GCP methods passed; not Hanlin runtime tests or actual plutil qualification",
+  "actualInputResultSHA256": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+  "actualRunUUID": "7055cb85-5b4b-497f-96e0-41ae33d10469",
+  "generatedFiles": [
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.pbxproj",
+      "bytes": 38834,
+      "sha256": "782aaa6da14c572edb99390c043285f6a10fde349cb8a3ae3ea1bc66bff40f32"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRequestFileLab.xcodeproj/xcshareddata/xcschemes/HanlinRequestFileLab.xcscheme",
+      "bytes": 4973,
+      "sha256": "dc271ed729458c9654929703b88f4f2fe9eb07421e21c8c24ac283dae88df2c0"
+    }
+  ],
+  "originalStatusMustRemain": "PHASE_FAILED_OR_BLOCKED",
+  "originalErrorMustRemain": [
+    "Project generation postflight: AssertionError: "
+  ],
+  "newResultScope": "Independent semantic reference and existing generated graph qualification; no generator replay or original result rewrite",
+  "originalControllerMutation": false,
+  "qualificationActions": [
+    "verify exact original failed result/guardian identities/closure flags and exact3generatedfiles",
+    "verify unchanged185stagedsource bytes/modes and14produced inputs includinga13b before/after",
+    "originalcadd/4004 pairedfreshresource samples under same4s percall",
+    "originalApple plutil -convert json -o - originalPBX under4s",
+    "semantic sourceTree/group ancestry->exactproducerpath plusregular/nonsymlink/hash/mode/file-set checks",
+    "retain original singleimage guards and check exactapp/testlink+CodeSignOnCopy+hostNO roles",
+    "final sameoriginal resource thresholds; create onlyone separate absent receipt"
+  ],
+  "phaseLimits": {
+    "minimumPeerBytes": 1342177280,
+    "minimumAvailableBytes": 2684354560,
+    "maximumOwnRSSBytes": 2147483648,
+    "absoluteParentCapBytes": 4294967296,
+    "osMarginBytes": 4294967296,
+    "maximumIncrementBytes": 16777216,
+    "swapGrowthBytes": 67108864,
+    "probeSeconds": 4,
+    "plutilSeconds": 4,
+    "sourceAlarmSeconds": 30,
+    "outerToolSeconds": 45
+  },
+  "qualificationReceiptMaxBytes": 262144,
+  "rootAdmissionSHA256ArgumentRequired": true,
+  "futureBuildActivation": false,
+  "futureBuildFull353And80GuardsStillRequired": true,
+  "sourceComments": "No fake nativeJSON: only plutil parses the real project at future qualification. Synthetic unit dictionaries are explicitly isolated negative/positive guard fixtures.",
+  "limitations": [
+    "Source30s alarm excludes finalreceipt accounting afteralarmcancel; outer45 required, no newtimeoutqualificationclaim",
+    "The old generator succeeded but controllerfailed; neitheroriginalstatusnorpostflightflagwillbeflipped",
+    "Separatemetadataqualificationdoesnotclaimtestlinking,signatures,single-runtime-imageor11runtimePASS"
+  ],
+  "MacActions": 0
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_ecb8731a6320",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796879807.8873396,
+    "started_at": "2026-12-10T05:16:47.910941+00:00",
+    "finished_at": "2026-12-10T05:16:59.919490+00:00",
+    "duration_s": 12.01,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"result\": {\"command\": [\"/opt/nodejs/bin/node\", \"Scripts/NativeScript/build-host-services.mjs\", \"--typescript-module\", \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js\", \"--write\"], \"cwd\": \"/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3\", \"authoredFreezeSHA256\": \"be666ea6647140755ded87dbc99ffa8c0326029c122900be93bf9ad9584366f1\", \"sourceSHA256\": \"c4c9290215382ccc08a70796735663482cdda34b3f7c8c6b8f73084bd55ebd44\", \"testSHA256\": \"3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a\", \"generatorSHA256\": \"de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08\", \"nodeSHA256\": \"67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c\", \"compilerSHA256\": \"3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675\", \"at\": \"2026-12-10T05:16:48.597675+00:00\", \"freeBytes\": 6333108224, \"memAvailableBytes\": 7039160320, \"deadlineSeconds\": 60, \"drainSeconds\": 5, \"pid\": 47568, \"pgid\": 47568, \"exit\": 0, \"elapsedSeconds\": 11.095703696948476, \"timedOut\": false, \"signals\": [], \"closure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"postTestSHA256\": \"3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a\", \"stdoutSHA256\": \"7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"atEnd\": \"2026-12-10T05:16:59.694193+00:00\", \"claim\": \"One unchanged original producer --write invocation; no Node action/file test methods or native execution in this command.\"}, \"resultSHA256\": \"2d386e8d4c12065dc37f79732ef7f1f8a6983f251e94371df42bf1efa5be7020\", \"stdout\": \"PASS: TypeScript5.9.3 strict native facade, declarations and JS generated; native execution is a separate gate.\\n\", \"stderr\": \"\", \"diffPaths\": \"AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\\nPackages/HanlinExpoUI/src/host-services.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\\nPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\\nScripts/Expo/Tests/host-services.test.mjs\\nScripts/NativeScript/Tests/live-activities.test.mjs\\nScripts/NativeScript/host-services.ts\\n\"}"
+  }
+}

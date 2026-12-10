@@ -1,0 +1,139 @@
+▶ non-finite action results fail once and the same provider services the next request
+  ✖ root NaN (5.056509ms)
+  ✖ root positive Infinity (0.798856ms)
+  ✖ root negative Infinity (0.578815ms)
+  ✖ nested object NaN (0.772693ms)
+  ✖ nested array positive Infinity (0.800255ms)
+  ✖ nested object-array negative Infinity (0.655711ms)
+✖ non-finite action results fail once and the same provider services the next request (12.184867ms)
+✔ finite numeric action results and explicit null retain their JSON value (2.930681ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 1
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.202172
+
+✖ failing tests:
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:157:13
+✖ root NaN (5.056509ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'null' !== null
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:166:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:157:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'null',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:157:13
+✖ root positive Infinity (0.798856ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'null' !== null
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:166:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:157:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'null',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:157:13
+✖ root negative Infinity (0.578815ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'null' !== null
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:166:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:157:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'null',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:157:13
+✖ nested object NaN (0.772693ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"stats":{"value":null}}'
+  - null
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:166:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:157:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"stats":{"value":null}}',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:157:13
+✖ nested array positive Infinity (0.800255ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '[1,null,null]'
+  - null
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:166:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:157:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '[1,null,null]',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/host-service-actions.test.mjs:157:13
+✖ nested object-array negative Infinity (0.655711ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"items":[{"value":null}]}'
+  - null
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:166:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3/Scripts/NativeScript/host-service-actions.test.mjs:157:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"items":[{"value":null}]}',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

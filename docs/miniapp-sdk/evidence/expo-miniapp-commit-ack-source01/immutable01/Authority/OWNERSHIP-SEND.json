@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "NativeScript ACK57d53 local handoff; isolated Expo ACK source ownership",
+    "--body",
+    "Root accepted and exact local NativeScript ACK commit57d53ea69dc5ba43ea943c6e9b7006c504e76dbe is clean (11product +131proof paths), no push. Next Root-authorized separate Expo scope owns only Packages/HanlinExpoUI/src/host-services.ts and Scripts/Expo/Tests/host-services.test.mjs in NEW isolated branch from57d53. Original complete/cancel receipt validation and original six-method test loader; baseline first, same existing predicates, all other operations/errors/return semantics preserved. P and Source confirm no overlap. Qualifying retained TS6/base64 dependency route before any test; no new dependencies, WCI/PR/native/Mac action. No forecast or native admission claimed by this ownership notice.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01"
+  ],
+  "exit": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-06c932952e124d6ebed5ba71da67d372\", \"created_at\": 1796826822, \"target\": \"all\"}\n",
+  "stderr": ""
+}

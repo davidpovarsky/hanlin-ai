@@ -1,0 +1,28 @@
+{
+  "sources": [
+    {
+      "url": "https://developer.apple.com/documentation/javascriptcore/jsvalue.md",
+      "retrievalRef": "turn501497667view0",
+      "tableRows": [
+        {
+          "native": "nil",
+          "javascript": "undefined"
+        },
+        {
+          "native": "NSNull",
+          "javascript": "null"
+        }
+      ]
+    },
+    {
+      "url": "https://developer.apple.com/documentation/javascriptcore/jsexport.md",
+      "retrievalRef": "turn501497667view1",
+      "excerpt": "Wrapped Objective-C properties, parameters, and return values convert according to the copying convention",
+      "interpretation": "JSExport method return conversion follows the JSValue copying conventions."
+    }
+  ],
+  "nativePath": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFile.swift",
+  "inference": "The original optional dictionary result can be absent for parsed non-dictionary JSON; the public JS declaration must therefore allow undefined. This is source/primary-document inference, not a new observed native runtime result.",
+  "correction": "A preliminary null alternative was corrected to undefined before any source write, generator or test execution. NSNull/null remains distinct.",
+  "nativeExecution": "NOT_RUN"
+}

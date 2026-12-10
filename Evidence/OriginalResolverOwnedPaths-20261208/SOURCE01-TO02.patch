@@ -1,0 +1,12 @@
+--- cache-optin01/resolve_skill_format_app.sh
++++ cache-optin02/resolve_skill_format_app.sh
+@@ -39,6 +39,9 @@
+         raise ValueError('Owned resolver paths require absolute RUNNER_TEMP')
+     command.extend(['-packageCachePath',str(owned_temp/'skill-format-app-package-cache'),
+                     '-derivedDataPath',str(owned_temp/'skill-format-app-derived-data')])
++    # SwiftPM selects its manifest compiler module cache separately from package caches.
++    os.environ['SWIFTPM_MODULECACHE_OVERRIDE']=str(owned_temp/'skill-format-app-module-cache')
++    os.environ['TMPDIR']=str(owned_temp)
+ (out/'command.json').write_text(json.dumps(command))
+ status={'classification':'NOT_RUN','builds':0,'tests':0,
+         'scope':'App dependency resolver only; canonical native prerequisite compilation is separate'}

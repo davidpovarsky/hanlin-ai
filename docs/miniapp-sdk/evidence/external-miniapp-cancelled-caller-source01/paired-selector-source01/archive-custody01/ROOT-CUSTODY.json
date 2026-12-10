@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "status": "ARCHIVED_AND_FRESH_RESTORE_VERIFIED_WITH_KNOWN_SCOPE_CLOSURE",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "repository": "davidpovarsky/hanlin-ai",
+  "commit": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+  "sourcePrefix": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/actual-paired01",
+  "canonicalGitBundle": {
+    "gitBlob": "36224c5fd1d8554abb1c88a935f66cb7aa01ad45",
+    "bytes": 343725,
+    "sha256": "6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9",
+    "files": 38,
+    "payloadBytes": 305637,
+    "uniqueGitBlobs": 37
+  },
+  "archive": {
+    "helperPath": "/Users/m1/.local/bin/archive-object.py",
+    "helperSHA256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+    "hostID": "host_4b47bdb65d00e49d",
+    "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/c67-selector-pair-20261210-r1/paired-selector-closed-c67.json",
+    "source": "/Users/m1/sentinelx/uploads/itorah-shortcuts-kit/conv-3be487f3/c67-selector-archive-01/paired-selector-closed-c67.json",
+    "freshRestore": "/Users/m1/builds/itorah-shortcuts-archive-c67-3be487f3-r1/restored/paired-selector-closed-c67.json",
+    "job": "job_3467de5501df",
+    "providerExit": 0,
+    "providerDurationSeconds": 13.88,
+    "putExit": 0,
+    "getExit": 0,
+    "sourceUnchanged": true,
+    "restoredByteEquality": true,
+    "all38ContentsAndOriginalIndexVerified": true,
+    "localDeleted": false
+  },
+  "originalReceipts": [
+    {
+      "path": "START.json",
+      "bytes": 1269,
+      "sha256": "6c428af90bfdf39d903e1ef78f863e525132f5d5654f10b2b9c5e21db8cf8ff6",
+      "gitBlob": "95d86b442f29fd8ba87c332a52f12e0c956a4242"
+    },
+    {
+      "path": "PUT.json",
+      "bytes": 1818,
+      "sha256": "fadd203aa3b2f531d5f76e0bd1d3ba7f9403c29f34c8517431e79dd311055749",
+      "gitBlob": "eff4730186678e1a461dac3b7942cdd4ab52ff0e"
+    },
+    {
+      "path": "GET.json",
+      "bytes": 1585,
+      "sha256": "b33ab072b674ef6064e04023817dc7c596fd7ad982c0e82b70c47d8ce051fc06",
+      "gitBlob": "d1e3c427d77c087d3bfa32b4709b87d0ddde10eb"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 6841,
+      "sha256": "0584434b720158cf0beb4dee4c8ee92a8d90ce5d5b02f2c51b7eb502ab97773b",
+      "gitBlob": "174ab673a17787c498c3010ab40cfd4298acfd24"
+    }
+  ],
+  "independentClosure": {
+    "schemaVersion": 1,
+    "kind": "INDEPENDENT_ARCHIVE_KNOWN_SCOPE_CLOSURE",
+    "runtimeNotice": "msg-4ebb0f65479140c1a3fa9b2a5982d032",
+    "providerJob": "job_3467de5501df",
+    "observerPID": 5855,
+    "observerPGID": 5855,
+    "observations": [
+      {
+        "atUTC": "2026-12-10T19:54:50.492307+00:00",
+        "scopes": {
+          "4606": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          },
+          "4607": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          },
+          "4726": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          }
+        }
+      },
+      {
+        "atUTC": "2026-12-10T19:54:51.105036+00:00",
+        "scopes": {
+          "4606": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          },
+          "4607": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          },
+          "4726": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          }
+        }
+      }
+    ],
+    "sourceAndRestoredBytes": 343725,
+    "sourceAndRestoredSHA256": "6b72b77bd76634bfe387081bbb8beb73e63ab8b68ac06d48ded72bde2c47b1b9",
+    "sourceUnchangedFromProducer": true,
+    "receiptsReadCompletely": [
+      {
+        "path": "START.json",
+        "bytes": 1269,
+        "sha256": "6c428af90bfdf39d903e1ef78f863e525132f5d5654f10b2b9c5e21db8cf8ff6"
+      },
+      {
+        "path": "PUT.json",
+        "bytes": 1818,
+        "sha256": "fadd203aa3b2f531d5f76e0bd1d3ba7f9403c29f34c8517431e79dd311055749"
+      },
+      {
+        "path": "GET.json",
+        "bytes": 1585,
+        "sha256": "b33ab072b674ef6064e04023817dc7c596fd7ad982c0e82b70c47d8ce051fc06"
+      },
+      {
+        "path": "RESULT.json",
+        "bytes": 6841,
+        "sha256": "0584434b720158cf0beb4dee4c8ee92a8d90ce5d5b02f2c51b7eb502ab97773b"
+      }
+    ],
+    "nativeExecution": false,
+    "localDeletion": false
+  },
+  "closureProvider": {
+    "returncode": 0,
+    "duration": 0.68
+  },
+  "knownNotice": "msg-4ebb0f65479140c1a3fa9b2a5982d032",
+  "retainedWarning": "The original rclone emits its pre-existing shared Google Drive OAuth client retirement notice; PUT and GET both completed successfully. No credentials were changed or exposed.",
+  "acceptanceBoundary": "Canonical Git content retention only. Historical raw JSON and portable test results preserved; no new test/compiler/native acceptance or filesystem mtime/xattr/ACL fidelity is claimed. Existing SDK/native/physical gates remain unchanged."
+}

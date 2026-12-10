@@ -1,0 +1,235 @@
+{
+  "status": "EXACT_DURABLE_READBACK",
+  "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01",
+  "manifestSHA256": "e75fe7b8d917fd130d73cc5522ca8560338ddf65bca9fcbb5cf85a873aefd5d8",
+  "payloadCount": 37,
+  "payloadBytes": 873801,
+  "files": [
+    {
+      "path": "AUTHOR-EDITS.json",
+      "bytes": 1285,
+      "sha256": "0f8c55d085388cb3140394e699e533c0038eb108f866f20342b1e6e0cdda310e",
+      "mode": "0644"
+    },
+    {
+      "path": "CASE-LEDGER.json",
+      "bytes": 2104,
+      "sha256": "c0c56dfc7975c6bcd7a8970c1679edd15a96f9fd4432ab71fcac6eef3397e588",
+      "mode": "0644"
+    },
+    {
+      "path": "INDEX-PRESERVATION.json",
+      "bytes": 394,
+      "sha256": "637b82da9fb0b58753fa384ff68d2a7e523adfc819d51dec2bc18fbc5600c391",
+      "mode": "0644"
+    },
+    {
+      "path": "Original/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228084,
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "mode": "0644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 2913,
+      "sha256": "5aa84e826e1547cfe5722a05e348b42cdf7c3e8bef8684b3a23fc7c57488605e",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 1361,
+      "sha256": "c7024612299834d074ee87fa7857aa719d6217bca5f06153f79fa97d15744920",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3517,
+      "sha256": "2b6c06fde1145fb322dba4fb3592bb99c1471efa3b242de6643299c1c3974b35",
+      "mode": "0644"
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 363403,
+      "sha256": "9d4d9a35eebeed27a5c07a98e71c7cc4ccadae932fbc80564c80b866abf927c0",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 1206,
+      "sha256": "ea188163eccc0fd63be81c7844f886c278e61030c5b2e947ceaa9c7d76b50bf4",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATE-WORKFLOW.py",
+      "bytes": 10907,
+      "sha256": "bd1d606b8c94afd0774460692e881f2c817f6ed787833f056afc3793d04c7864",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATION-EXEC.json",
+      "bytes": 2911,
+      "sha256": "e1ba7218d948e50387a41486a0732d70baebbccac9b6c8a7956cd717e96b84d5",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATION-EXEC.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATION-EXEC.stdout",
+      "bytes": 1752,
+      "sha256": "92f59de0040a44382f1605fb7f153caad5d0f234631ecd25bd8299cd62f828a0",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATOR-AUTHORING-DIAGNOSTIC.json",
+      "bytes": 410,
+      "sha256": "ecc5da532f43ba6285514a336224a948b32d2d55b79accc788cff974f3e33fde",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-PREPARATION.json",
+      "bytes": 6394,
+      "sha256": "a21e3c7c4d15a74ea0051bf51c078f8ff8dd80745658323c7e0d6ffe18dbdf95",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/ORIGINAL-YAML-METHOD.json",
+      "bytes": 1577,
+      "sha256": "5841bff2762c3f629ac4114e4f1249076c1f48c5901cd3ad81fb0ba54d88395c",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/PIPELINE-RESULT.json",
+      "bytes": 6160,
+      "sha256": "c873deb8c37ca49d2ebe8bdeec491ecaa3d925b66cef4cabc5c3062f8431984a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/RESULT.json",
+      "bytes": 1607,
+      "sha256": "73eb6b9028bd72f02ad634b679d6c5ab4084501ad8d2eee429b0e9294181fcfc",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/SOURCE-SEMANTICS.json",
+      "bytes": 8001,
+      "sha256": "6fcbea3abbf8f55d443887d3d6d35ab5a729d8378c44600bc536fb0c68c7b48e",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/bash-syntax.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/bash-syntax.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/node-stub.fixture",
+      "bytes": 141,
+      "sha256": "644229d513afe0b2b32763ce6105e948d72aed23324a9399ea5f207b28ee9733",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/original-yaml-method.stderr",
+      "bytes": 388,
+      "sha256": "2f06bf8ab2039ed3cf32e19a9e9a7e00cc9ca722eb8bc403d831d95bb57e332d",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/original-yaml-method.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/argv.raw",
+      "bytes": 60,
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/expo-operation-contract-tests.log",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/stdout.raw",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/argv.raw",
+      "bytes": 60,
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/expo-operation-contract-tests.log",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/stdout.raw",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/log-write-failure/argv.raw",
+      "bytes": 60,
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/log-write-failure/stderr.raw",
+      "bytes": 55,
+      "sha256": "61574cab2d45b9f79966ce20be51b662a7aa0036e39f1b8fab98efa168d64be8",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/log-write-failure/stdout.raw",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/workflow-run-block.sh",
+      "bytes": 132,
+      "sha256": "5683f7106e37330577b49d903f47bf67082449216be28ab11b834e85a6057ead",
+      "mode": "0644"
+    }
+  ],
+  "githubActions": "NOT_RUN",
+  "nodeSeven": "NOT_RERUN",
+  "nativeActions": 0,
+  "commit": null
+}

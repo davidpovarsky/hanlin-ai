@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "title": "Remaining implemented chart families and the RadialChart metadata gap",
+  "author": {
+    "collaboration": "/root/presentation_sdk",
+    "agentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "run": "chat-1682cab8f30c4c4c8a903aa30b05086b"
+  },
+  "status": "READ_ONLY_FINDING_AND_SOURCE_SCOPE_PROPOSAL",
+  "observedRootSnapshot": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+  "observedRootWorktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+  "establishedAuthoringBase": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+  "authoringWorktree": "/mnt/development/projects/worktrees/hanlin-radar-metadata-3be487f3",
+  "radarPublication": {
+    "receipt": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radar-metadata-source01/local-publication01/LOCAL-COMMIT.json",
+    "receiptBytes": 30151,
+    "receiptSHA256": "dbac4fc43f5f28c2066401b2bcaaa2fa837515f07300b68a408ff3c94f4f60e4",
+    "commit": "1ce285f3b9e18c9387588aba888b5ca21c0882d2",
+    "parents": [
+      "e7d5be93f07e7e0942ea6f071313d190d8651f91"
+    ],
+    "tree": "271b1901c88501e621b4e010708952ed156d6863",
+    "pathCount": 47,
+    "clean": true,
+    "productPaths": [
+      "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+    ],
+    "peerSHA256": "1c52eac1a49b0f58535a129a4c719c196b171f5f58b56315c8683584653cb35d",
+    "push": false,
+    "commitAttemptSHA256": "dce65316315b84d4801ce82bb4b86e86558b6589addaf5e9af77dd1a6c028385"
+  },
+  "authority": {
+    "file": "AUTHORITY.json",
+    "taskIDs": [
+      "1220636669052920",
+      "1221071215513385",
+      "1221078484607767"
+    ],
+    "freshNotesEqualPrior": true,
+    "connectorCommentLimit": 50,
+    "allLatestCommentsRead": false,
+    "selectedCommentIDs": [
+      "1221154717263094",
+      "1221154744329763",
+      "1221156422130766",
+      "1221241775999589"
+    ],
+    "limitations": "Presentation response stops at first50 comments; no pagination/stories operation was available. Fresh notes and returned selected comments are evidence, not an exhaustive later-comment claim."
+  },
+  "pinnedSource": {
+    "package": "@openuidev/react-ui",
+    "version": "0.18.9",
+    "packageReceipt": {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/package.json",
+      "bytes": 7842,
+      "sha256": "2c243c08ccdfeccab5fa89d2cafcf809e892ff3eaa2b509cac9d08084209fa18",
+      "version": "0.18.9"
+    },
+    "rootComponentCount": 9,
+    "childOrVirtualCount": 4,
+    "schemaFileCount": 15,
+    "catalogSHA256": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c"
+  },
+  "finding": "RadialChart is implemented in the existing React and native source and has an existing selected-root gallery fixture. Its metadata definition is absent at1ce285, which leaves the original gallery's metadata-dependent design-reference action unavailable for this component.",
+  "derivation": [
+    "The 0.18.9 RadialChart schema contains exactly required labels:string[] and values:number[].",
+    "NativeOpenUINode selects NativeOpenUIPolarChart(.radial); that renderer retains local legend/disclosure state and complete-data fallback.",
+    "HanlinComponentPreviewCatalog explicitly selects the radial root and supplies the current example; no new gallery/source asset is needed.",
+    "The original gallery enables the design-reference route only when metadata.definition(named:) exists; Studio checks that exact catalog/definition and carries resource provenance.",
+    "Eight original consumer/catalog Git blobs are identical between immutable root724df and accepted authoring base1ce285.",
+    "This is source evidence of implemented routes, not an observed native execution or cross-renderer parity result."
+  ],
+  "families": [
+    {
+      "components": [
+        "RadarChart",
+        "Series"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/RadarChart.ts",
+          "relativePath": "src/genui-lib/Charts/RadarChart.ts",
+          "bytes": 971,
+          "sha256": "cf95fa23f5a8a8ae50ffbec9f34dc5ddbd021e19eb1e88b6e505549ea4a641dc"
+        },
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/Series.ts",
+          "relativePath": "src/genui-lib/Charts/Series.ts",
+          "bytes": 329,
+          "sha256": "73909a2c27dd19a4952da2b97a6033e095113f7e58bbd18218bbb24ca6178ee0"
+        }
+      ],
+      "required": {
+        "RadarChart": {
+          "labels": "string[]",
+          "series": "Series[] child list"
+        },
+        "Series": {
+          "category": "string",
+          "values": "number[]"
+        }
+      },
+      "optional": {},
+      "native": "NativeOpenUINode -> NativeOpenUIPolarChart(.radar)",
+      "gallery": "Explicit Radar root and existing Series child context",
+      "metadata": "Already covered by accepted local commit 1ce285; not a remaining gap",
+      "nextScope": false
+    },
+    {
+      "components": [
+        "RadialChart"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/RadialChart.ts",
+          "relativePath": "src/genui-lib/Charts/RadialChart.ts",
+          "bytes": 1407,
+          "sha256": "d1e8330957f09123a4cf90db6a2e2f5d09b3a7e71381242e7bc903c84e750de6"
+        }
+      ],
+      "required": {
+        "labels": "string[]",
+        "values": "number[]"
+      },
+      "optional": {},
+      "native": "NativeOpenUINode -> NativeOpenUIPolarChart(.radial)",
+      "gallery": "Explicit Radial root: RadialChart(labels, [25, 50, 0])",
+      "metadata": "Absent from all22 definitions at proposed authoring base1ce285; original gallery/Studio route requires definition",
+      "nextScope": true,
+      "boundary": "No child slot, variant, height, binding or action in canonical schema. Legacy Slice fallback and lower-level React props do not enlarge it."
+    },
+    {
+      "components": [
+        "BarChart"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/BarChartCondensed.ts",
+          "relativePath": "src/genui-lib/Charts/BarChartCondensed.ts",
+          "bytes": 1344,
+          "sha256": "e58b76fa408e987edc58a403e1f1d38193e2a9c263cb0aaafac9edf6e2733288"
+        }
+      ],
+      "required": {
+        "labels": "string[]",
+        "series": "Series[] child list"
+      },
+      "optional": {
+        "variant": "grouped|stacked",
+        "xLabel": "string",
+        "yLabel": "string",
+        "height": "number"
+      },
+      "native": "HanlinDataChartProjection -> HanlinDataChart",
+      "gallery": "Explicit Bar root",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "OpenUINode forwards height, not variant/xLabel/yLabel. Basic chart implementation exists; complete option parity not established."
+    },
+    {
+      "components": [
+        "LineChart",
+        "AreaChart"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/LineChartCondensed.ts",
+          "relativePath": "src/genui-lib/Charts/LineChartCondensed.ts",
+          "bytes": 1352,
+          "sha256": "52027d74d62cff2055593e91ab2c5f3e6682b236b30dd856764f7fc314264303"
+        },
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/AreaChartCondensed.ts",
+          "relativePath": "src/genui-lib/Charts/AreaChartCondensed.ts",
+          "bytes": 1362,
+          "sha256": "732b058ea40e925a2c8e39cff0f0e2d842bfa32854c16cd45f1988da58628df3"
+        }
+      ],
+      "required": {
+        "labels": "string[]",
+        "series": "Series[] child list"
+      },
+      "optional": {
+        "variant": "linear|natural|step",
+        "xLabel": "string",
+        "yLabel": "string",
+        "height": "number"
+      },
+      "native": "HanlinDataChartProjection -> HanlinDataChart",
+      "gallery": "Line explicit; no Area entry in existing chart fixture",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "Native route does not forward interpolation variant or axis labels."
+    },
+    {
+      "components": [
+        "HorizontalBarChart"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/HorizontalBarChart.ts",
+          "relativePath": "src/genui-lib/Charts/HorizontalBarChart.ts",
+          "bytes": 1269,
+          "sha256": "0d7415b71c69bfd0b2a610da4109e932353ea883c3eb081d65660fc8cdaae430"
+        }
+      ],
+      "required": {
+        "labels": "string[]",
+        "series": "Series[] child list"
+      },
+      "optional": {
+        "variant": "grouped|stacked",
+        "xLabel": "string",
+        "yLabel": "string"
+      },
+      "native": "HanlinDataChartProjection -> HanlinDataChart",
+      "gallery": "No existing explicit fixture in read chart set",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "Original schema has no height; native route does not forward variant or axis labels."
+    },
+    {
+      "components": [
+        "PieChart"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/PieChart.ts",
+          "relativePath": "src/genui-lib/Charts/PieChart.ts",
+          "bytes": 2045,
+          "sha256": "3d372f554f0f58de6b02dc4359b9904820177541d8bda58a8f8ccef7144a5996"
+        }
+      ],
+      "required": {
+        "labels": "string[]",
+        "values": "number[]"
+      },
+      "optional": {
+        "variant": "pie|donut",
+        "appearance": "circular|semiCircular"
+      },
+      "native": "HanlinDataChartProjection -> HanlinDataChart; donut forwarded",
+      "gallery": "No existing explicit fixture in read chart set",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "appearance is not forwarded by the native node; legacy Slice fallback is not the canonical typed-array schema."
+    },
+    {
+      "components": [
+        "ScatterChart",
+        "ScatterSeries",
+        "Point"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/ScatterChart.ts",
+          "relativePath": "src/genui-lib/Charts/ScatterChart.ts",
+          "bytes": 1585,
+          "sha256": "235e7d5291fe44b955523c9bd7369dcce8df934e6cf09a6580566249270ca649"
+        },
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/ScatterSeries.ts",
+          "relativePath": "src/genui-lib/Charts/ScatterSeries.ts",
+          "bytes": 391,
+          "sha256": "83e3b09a95bb32bcaf277a9478d53291840139c002790e3e89b672a1fb2d24f6"
+        },
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/Point.ts",
+          "relativePath": "src/genui-lib/Charts/Point.ts",
+          "bytes": 352,
+          "sha256": "b528944b60286309071304153abfa3e8b5dcc7094e4ea07b78c478704f1ef551"
+        }
+      ],
+      "required": {
+        "ScatterChart": {
+          "datasets": "ScatterSeries[] child list"
+        },
+        "ScatterSeries": {
+          "name": "string",
+          "points": "Point[] child list"
+        },
+        "Point": {
+          "x": "number",
+          "y": "number"
+        }
+      },
+      "optional": {
+        "ScatterChart": {
+          "xLabel": "string",
+          "yLabel": "string"
+        },
+        "Point": {
+          "z": "number"
+        }
+      },
+      "native": "HanlinDataChartProjection -> HanlinDataChart",
+      "gallery": "No existing explicit fixture in read chart set",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "Native projection uses x/y, not z; axis labels are not forwarded. Child topology and option support require separate bounded review."
+    },
+    {
+      "components": [
+        "SingleStackedBarChart"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/SingleStackedBarChart.ts",
+          "relativePath": "src/genui-lib/Charts/SingleStackedBarChart.ts",
+          "bytes": 1446,
+          "sha256": "7114de41446845ee97981b3801aa2d8449973ae1981a0b8fc0cf6c3a736d7b03"
+        }
+      ],
+      "required": {
+        "labels": "string[]",
+        "values": "number[]"
+      },
+      "optional": {},
+      "native": "Not in native inventory or NativeOpenUINode chart switch",
+      "gallery": "No existing explicit fixture",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "Registered original/torah React component exists; cannot claim native support."
+    },
+    {
+      "components": [
+        "Slice"
+      ],
+      "schema": [
+        {
+          "path": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI/node_modules/@openuidev/react-ui/src/genui-lib/Charts/Slice.ts",
+          "relativePath": "src/genui-lib/Charts/Slice.ts",
+          "bytes": 338,
+          "sha256": "84257a82ac57769735b945773735cc8e2eefb6405caf19533efc9096dc02cce7"
+        }
+      ],
+      "required": {
+        "category": "string",
+        "value": "number"
+      },
+      "optional": {},
+      "native": "Not a native root; original virtual component returns null",
+      "gallery": "No existing explicit fixture",
+      "metadata": "Absent",
+      "nextScope": false,
+      "boundary": "Legacy data helper, not required by canonical RadialChart arrays."
+    }
+  ],
+  "proposedScope": {
+    "authorizedForImplementation": false,
+    "paths": [
+      "/mnt/development/projects/worktrees/hanlin-radar-metadata-3be487f3/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "/mnt/development/projects/worktrees/hanlin-radar-metadata-3be487f3/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift"
+    ],
+    "operations": [
+      "Reuse existing definition helper for one RadialChart descriptor with required typed labels/values arrays.",
+      "Preserve existing22 definitions and order, four resource tuples, child-only list, all bindings/actions/state/profile/catalog/engine behavior.",
+      "Change only exact aggregate membership expectation and append one original-target two-catalog contract method if authorized."
+    ],
+    "semanticID": "To be chosen/checked within the original definition mechanism after scope authorization; no ID registered in this audit.",
+    "tests": {
+      "target": "HanlinChatUITests/OpenUIComponentMetadataTests",
+      "baselineMethods": 11,
+      "baselineAuthoredCases": 22,
+      "proposedNewMethods": 1,
+      "proposedNewAuthoredCases": 2,
+      "proposedAssertions": [
+        "original/torah exact required string and number arrays without invented numeric/cardinality limits",
+        "empty child slots, bindings and actions; no accessibility valueProperty/model selection",
+        "not child-only; existing provenance/catalog/availability semantics remain",
+        "validateMetadata and Codable through original mechanisms if useful"
+      ],
+      "executed": false,
+      "swiftStatus": "NOT_RUN"
+    },
+    "untouched": [
+      "all renderer and gallery source",
+      "MiniAppsDeveloperStudio",
+      "catalog-manifest and bridge assets",
+      "all four reviewed resource tuples",
+      "TaskWorkspace and its separate mounted gate",
+      "A2UI837 input/control packet03",
+      "Mac allocations and all execution grants"
+    ]
+  },
+  "caveats": [
+    "React's original Radial wrapper has a legacy Slice fallback and zero-fills missing numeric values when building data from nonempty arrays; native malformed-data behavior retains the complete table instead. This audit claims no malformed-input parity and changes neither behavior.",
+    "Native plot eligibility (finite, nonnegative, matching arrays) remains separate from descriptive metadata. Do not silently constrain, trim, rewrite or synthesize source data in a metadata extension.",
+    "Cartesian, Pie and Scatter base implementations exist, but optional schema properties have concrete native forwarding limits listed in the family table.",
+    "Heatmap/Funnel/CalendarHeatmap/Mini* entries in the lower-level React Charts barrel are not in the current original genui Charts index; this audit does not add them to a model catalog.",
+    "No current Swift, mounted UI, physical device, Snippet/TSX or release qualification is inferred."
+  ],
+  "activity": {
+    "productEdits": 0,
+    "testsRun": 0,
+    "helperExecutions": 0,
+    "generatorRuns": 0,
+    "macCalls": 0,
+    "nativeAllocationBytes": 0,
+    "packetChanges": 0,
+    "newRenderer": false,
+    "newCatalog": false
+  },
+  "reviewDiagnostics": [
+    "An initial combined consumer response exceeded transport/model display limits; complete smaller reads replaced it before conclusions. Retained SOURCE-READS contains the completed reads and marks excerpts explicitly.",
+    "An initial locator grep included an unrelated generated JSON fixture line; it was not treated as test evidence. Only exact Swift test source ranges and names are included below."
+  ]
+}

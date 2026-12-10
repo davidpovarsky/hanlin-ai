@@ -1,0 +1,41 @@
+{
+  "atUTC": "2026-12-09T02:41:56.353746+00:00",
+  "status": "SOURCE_INTEGRATION_REVIEW_CLEAR",
+  "headBefore": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "cuts": [
+    {
+      "cut": "tabs",
+      "manifestSHA256": "6087e46e7135f6389c7616f093b6b8b7e07e66ae054f8009e02df7d56874fa45",
+      "payloads": 20,
+      "payloadBytes": 107562,
+      "peerSHA256": "cec258af1db71473085e6682bddbaf8f989187f70356e11d192dd4f76b06c33d",
+      "patchSHA256": "c9a6784684072035d40aa1a7451e1c298408f96e24419506cfdef7147c231080"
+    },
+    {
+      "cut": "artifact",
+      "manifestSHA256": "cdf6b2794e7f1549a1aed72542a064319ec00384c9fbbd7227464545cc7f1302",
+      "payloads": 13,
+      "payloadBytes": 223589,
+      "peerSHA256": "dbafc62f67ed86853f9e320e8113309f9da88bab322d6c889f2c299c881a3b5f",
+      "patchSHA256": "8ce835b23f093065a4c1724de1bb2aeccd28aad9147ecd7c3b1fbebaa559dd7a"
+    },
+    {
+      "cut": "ingress",
+      "manifestSHA256": "569ab6527ceac07cb11213186306e04b07af545dbfb6c33f3a75aa31d6561edb",
+      "payloads": 11,
+      "payloadBytes": 45406,
+      "peerSHA256": "056808fc9f33f19b8d8125ea896867165dbf32ebe7352dd1b4811d2060e5124d",
+      "patchSHA256": "25dc566c2078637b2f264d69a9ef1c90259cb798985a1bed0644b503861ab031"
+    }
+  ],
+  "rootReview": "Complete product patches read; full ingress source read; original schema/metadata consumers and exact preservation assessed through read peer cec258 and frozen upstream. Artifact full reader/four callers/test scope was previously read under dbaf. No blocking scoped finding. Existing engines/APIs/file contracts remain canonical.",
+  "jointPatchCheck": {
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "native": "NOT_RUN",
+  "testsReplayed": false,
+  "noResourceAllocation": true,
+  "foreignModeChangesPreserved": true
+}

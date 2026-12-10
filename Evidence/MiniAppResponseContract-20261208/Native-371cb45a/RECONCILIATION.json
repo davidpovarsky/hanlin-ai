@@ -1,0 +1,358 @@
+{
+  "status": "PASS_17_AUTHORED_FUNCTIONS_25_ACTUAL_EXECUTIONS",
+  "utc": "2026-12-08T05:00:18.845940+00:00",
+  "sourceCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "resultSHA256": "eb9bb299f78dd99dbf2361014dc34ac6daf15dc0fb7b3667984d2acccb9f8beb",
+  "xml": {
+    "path": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/execution-test01/tests-swift-testing.xml",
+    "sha256": "0b2d9bf4c44b763dc952883754e78f388c36fb3dd984981da7aa8faa23daf61f",
+    "bytes": 3128,
+    "authoredFunctions": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "XML records authored test functions, not expanded argument executions"
+  },
+  "rawLog": {
+    "path": "/Users/m1/builds/hanlin-broker-schema-371cb45a-3be487f3/execution-test01/native.log",
+    "sha256": "0d08a876219aca98e7daabf8b12ab8c05e71ccd17b80f8648a97c4a32b497169",
+    "bytes": 267406,
+    "parameterStarts": 15,
+    "matchingParameterPasses": 15,
+    "nonparameterPasses": 10,
+    "expandedExecutions": 25,
+    "derivation": "15 unique actual parameter start/pass identities matched in raw log +10 nonparameter XML methods each with exactly one raw pass record =25. This is not source-argument multiplication."
+  },
+  "cohorts": {
+    "responseValidation": {
+      "functions": 8,
+      "expanded": 13
+    },
+    "originalBroker": {
+      "functions": 1,
+      "expanded": 1
+    },
+    "originalLifetime": {
+      "functions": 3,
+      "expanded": 3
+    },
+    "originalSchemaValidation": {
+      "functions": 5,
+      "expanded": 8
+    }
+  },
+  "parameterRecords": [
+    {
+      "method": "invalidResultsFailTheOriginalAssertions(json:)",
+      "identity": "Test case passing 1 argument json → \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:)",
+      "start": {
+        "line": 1831,
+        "raw": "◇ Test case passing 1 argument json → \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started."
+      },
+      "pass": {
+        "line": 1842,
+        "raw": "✔ Test case passing 1 argument json → \"{\"text\":\"valid\",\"extra\":true}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.580 seconds.",
+        "elapsedSeconds": 0.58
+      }
+    },
+    {
+      "method": "originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)",
+      "identity": "Test case passing 1 argument json → \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)",
+      "start": {
+        "line": 1832,
+        "raw": "◇ Test case passing 1 argument json → \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started."
+      },
+      "pass": {
+        "line": 1836,
+        "raw": "✔ Test case passing 1 argument json → \"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.095 seconds.",
+        "elapsedSeconds": 0.095
+      }
+    },
+    {
+      "method": "invalidResultsFailTheOriginalAssertions(json:)",
+      "identity": "Test case passing 1 argument json → \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:)",
+      "start": {
+        "line": 1833,
+        "raw": "◇ Test case passing 1 argument json → \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started."
+      },
+      "pass": {
+        "line": 1843,
+        "raw": "✔ Test case passing 1 argument json → \"{}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.581 seconds.",
+        "elapsedSeconds": 0.581
+      }
+    },
+    {
+      "method": "originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)",
+      "identity": "Test case passing 1 argument json → \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)",
+      "start": {
+        "line": 1834,
+        "raw": "◇ Test case passing 1 argument json → \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) started."
+      },
+      "pass": {
+        "line": 1837,
+        "raw": "✔ Test case passing 1 argument json → \"{\"$ref\":\"https://unavailable.example/schema\"}\" (Swift.String) to originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:) passed after 0.164 seconds.",
+        "elapsedSeconds": 0.164
+      }
+    },
+    {
+      "method": "invalidResultsFailTheOriginalAssertions(json:)",
+      "identity": "Test case passing 1 argument json → \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:)",
+      "start": {
+        "line": 1835,
+        "raw": "◇ Test case passing 1 argument json → \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) started."
+      },
+      "pass": {
+        "line": 1841,
+        "raw": "✔ Test case passing 1 argument json → \"{\"text\":1}\" (Swift.String) to invalidResultsFailTheOriginalAssertions(json:) passed after 0.579 seconds.",
+        "elapsedSeconds": 0.579
+      }
+    },
+    {
+      "method": "cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)",
+      "identity": "Test case passing 1 argument duringPreparation → true (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)",
+      "start": {
+        "line": 1869,
+        "raw": "◇ Test case passing 1 argument duringPreparation → true (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started."
+      },
+      "pass": {
+        "line": 1881,
+        "raw": "✔ Test case passing 1 argument duringPreparation → true (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)",
+      "identity": "Test case passing 1 argument duringPreparation → false (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)",
+      "start": {
+        "line": 1870,
+        "raw": "◇ Test case passing 1 argument duringPreparation → false (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) started."
+      },
+      "pass": {
+        "line": 1886,
+        "raw": "✔ Test case passing 1 argument duringPreparation → false (Swift.Bool) to cancellationAtEitherValidationStageCannotSucceed(duringPreparation:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "responseSizeGuardPrecedesValidation(timed:)",
+      "identity": "Test case passing 1 argument timed → false (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:)",
+      "start": {
+        "line": 1871,
+        "raw": "◇ Test case passing 1 argument timed → false (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) started."
+      },
+      "pass": {
+        "line": 1894,
+        "raw": "✔ Test case passing 1 argument timed → false (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) passed after 0.002 seconds.",
+        "elapsedSeconds": 0.002
+      }
+    },
+    {
+      "method": "responseSizeGuardPrecedesValidation(timed:)",
+      "identity": "Test case passing 1 argument timed → true (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:)",
+      "start": {
+        "line": 1872,
+        "raw": "◇ Test case passing 1 argument timed → true (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) started."
+      },
+      "pass": {
+        "line": 1891,
+        "raw": "✔ Test case passing 1 argument timed → true (Swift.Bool) to responseSizeGuardPrecedesValidation(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "invalidPlanCannotStartTheHandler(timed:)",
+      "identity": "Test case passing 1 argument timed → false (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:)",
+      "start": {
+        "line": 1873,
+        "raw": "◇ Test case passing 1 argument timed → false (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) started."
+      },
+      "pass": {
+        "line": 1882,
+        "raw": "✔ Test case passing 1 argument timed → false (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "invalidPlanCannotStartTheHandler(timed:)",
+      "identity": "Test case passing 1 argument timed → true (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:)",
+      "start": {
+        "line": 1874,
+        "raw": "◇ Test case passing 1 argument timed → true (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) started."
+      },
+      "pass": {
+        "line": 1883,
+        "raw": "✔ Test case passing 1 argument timed → true (Swift.Bool) to invalidPlanCannotStartTheHandler(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "rejectedResponseCannotReturnOrRecordSuccess(timed:)",
+      "identity": "Test case passing 1 argument timed → false (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:)",
+      "start": {
+        "line": 1875,
+        "raw": "◇ Test case passing 1 argument timed → false (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) started."
+      },
+      "pass": {
+        "line": 1885,
+        "raw": "✔ Test case passing 1 argument timed → false (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "legacyAndValidatedResponsesKeepExactIdentity(timed:)",
+      "identity": "Test case passing 1 argument timed → false (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:)",
+      "start": {
+        "line": 1876,
+        "raw": "◇ Test case passing 1 argument timed → false (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) started."
+      },
+      "pass": {
+        "line": 1879,
+        "raw": "✔ Test case passing 1 argument timed → false (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "rejectedResponseCannotReturnOrRecordSuccess(timed:)",
+      "identity": "Test case passing 1 argument timed → true (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:)",
+      "start": {
+        "line": 1877,
+        "raw": "◇ Test case passing 1 argument timed → true (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) started."
+      },
+      "pass": {
+        "line": 1895,
+        "raw": "✔ Test case passing 1 argument timed → true (Swift.Bool) to rejectedResponseCannotReturnOrRecordSuccess(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    },
+    {
+      "method": "legacyAndValidatedResponsesKeepExactIdentity(timed:)",
+      "identity": "Test case passing 1 argument timed → true (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:)",
+      "start": {
+        "line": 1878,
+        "raw": "◇ Test case passing 1 argument timed → true (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) started."
+      },
+      "pass": {
+        "line": 1889,
+        "raw": "✔ Test case passing 1 argument timed → true (Swift.Bool) to legacyAndValidatedResponsesKeepExactIdentity(timed:) passed after 0.001 seconds.",
+        "elapsedSeconds": 0.001
+      }
+    }
+  ],
+  "nonparameterRecords": [
+    {
+      "class": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+      "name": "originalByteLimitsRemainOnBothDocuments()",
+      "xmlSeconds": 0.574228,
+      "pass": {
+        "line": 1839,
+        "raw": "✔ Test originalByteLimitsRemainOnBothDocuments() passed after 0.574 seconds."
+      }
+    },
+    {
+      "class": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+      "name": "exactNumbersAndOriginalAssertionsRemainExact()",
+      "xmlSeconds": 0.884867667,
+      "pass": {
+        "line": 1845,
+        "raw": "✔ Test exactNumbersAndOriginalAssertionsRemainExact() passed after 0.884 seconds."
+      }
+    },
+    {
+      "class": "HanlinSchemaValidationTests.HanlinSchemaValidationTests",
+      "name": "cancellationCannotProduceAValidationVerdict()",
+      "xmlSeconds": 0.574639167,
+      "pass": {
+        "line": 1840,
+        "raw": "✔ Test cancellationCannotProduceAValidationVerdict() passed after 0.574 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests",
+      "name": "actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline()",
+      "xmlSeconds": 16.635855624999998,
+      "pass": {
+        "line": 1902,
+        "raw": "✔ Test actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline() passed after 16.635 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests",
+      "name": "explicitlyRequestedDeadlinesAndSizeBudgetsAreStillEnforced()",
+      "xmlSeconds": 0.117405292,
+      "pass": {
+        "line": 1901,
+        "raw": "✔ Test explicitlyRequestedDeadlinesAndSizeBudgetsAreStillEnforced() passed after 0.117 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests",
+      "name": "uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled()",
+      "xmlSeconds": 0.002115333,
+      "pass": {
+        "line": 1898,
+        "raw": "✔ Test uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled() passed after 0.002 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppCoreTests",
+      "name": "broker()",
+      "xmlSeconds": 0.002124625,
+      "pass": {
+        "line": 1890,
+        "raw": "✔ Test \"Inter-app requests enforce routes, capability, authorization, size, and timeout\" (aka 'broker()') passed after 0.002 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+      "name": "routeReplacementCannotChangeAnInflightResultContract()",
+      "xmlSeconds": 0.002003833,
+      "pass": {
+        "line": 1888,
+        "raw": "✔ Test routeReplacementCannotChangeAnInflightResultContract() passed after 0.002 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+      "name": "authorizationPrecedesPlanPreparation()",
+      "xmlSeconds": 0.002048083,
+      "pass": {
+        "line": 1884,
+        "raw": "✔ Test authorizationPrecedesPlanPreparation() passed after 0.002 seconds."
+      }
+    },
+    {
+      "class": "HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests",
+      "name": "cancelledInvocationDoesNotPoisonThePublishedRoute()",
+      "xmlSeconds": 0.000913917,
+      "pass": {
+        "line": 1880,
+        "raw": "✔ Test cancelledInvocationDoesNotPoisonThePublishedRoute() passed after 0.001 seconds."
+      }
+    }
+  ],
+  "originalLifetime16s": {
+    "xmlSeconds": 16.635855624999998,
+    "nativePass": {
+      "line": 1902,
+      "raw": "✔ Test actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline() passed after 16.635 seconds."
+    },
+    "sourceSHA256": "c45b65971304d9279edbe71212d58a79257fa1613481d07c28e2bbc4d14b6c1e",
+    "sourceLines": [
+      {
+        "line": 14,
+        "text": "            try await Task.sleep(for: .seconds(16))"
+      },
+      {
+        "line": 20,
+        "text": "        #expect(ContinuousClock.now - start >= .seconds(16))"
+      }
+    ]
+  },
+  "originalAssertionsUnchanged": true,
+  "scopeLimits": [
+    "macOS Swift6 original modules/tests only",
+    "No iOS/full Hanlin host/Shortcuts/Share/Snippet UI acceptance",
+    "Prior1d actor partial-application compilation failure retained; no runtime cases there",
+    "No second execution or suite replay"
+  ]
+}

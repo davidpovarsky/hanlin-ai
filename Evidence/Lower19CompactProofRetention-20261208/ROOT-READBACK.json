@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "conversationId": "conv-3be487f363704f81bcec61339386b15f",
+  "jobId": "job_2374901426a0",
+  "observedAtUTC": "2026-12-08T09:22:05.799449+00:00",
+  "actualReceiptSHA256": "0991597e3db3d2cdcbfc43b195e41b953dc19dee9049305f791b74b00e9c1eee",
+  "sourceAndRestoredSHA256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+  "closedIdentities": [
+    {
+      "kind": "pid",
+      "value": 34468,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "value": 34496,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "value": 34895,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pid",
+      "value": 35016,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "value": 34496,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "value": 34895,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "pgid",
+      "value": 35016,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "verifiedPayloads": 52,
+  "verifiedPayloadBytes": 2071996,
+  "verification": "Independent live Mac readback of source/restored ZIP and every payload bytes/SHA256/mode; no extraction or product binary preservation claimed",
+  "remote": "dev_archive_crypt:evidence/iTorahShortcutsKit/conv-3be487f3/lower19-packaging02-e33f90f4/packaging02-build-compact-proof.zip",
+  "limits": [
+    "Retains compact evidence only. Full 90,187,057-byte Products custody remains with presentation_sdk.",
+    "ZIP payload modes are validated; no assertion of source-tree ACL/xattr/nanosecond or signed-product restoration.",
+    "Original build PASS and runtime19 NOT_RUN remain distinct.",
+    "Shared Google Drive client retirement notice retained in raw logs; authorized account configuration unchanged."
+  ],
+  "nativeTestsExecuted": 0,
+  "localDeleted": false
+}

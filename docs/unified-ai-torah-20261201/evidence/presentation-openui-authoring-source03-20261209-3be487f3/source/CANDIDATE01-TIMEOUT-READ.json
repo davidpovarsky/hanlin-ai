@@ -1,0 +1,109 @@
+{
+  "originalResultSHA256": "28e1c7a51433a18f9521dceb963e5dfc9221ba1843284da0451417e7819a613f",
+  "observedAt": "2026-12-09T13:59:25.361189+00:00",
+  "signalsSent": 0,
+  "cleanupPerformed": false,
+  "knownScope": [
+    {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "retainedFixtures": [
+    {
+      "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/candidate01/tmp/hanlin-authoring-vVhCIt",
+      "files": [
+        {
+          "path": "project/script.json",
+          "mode": 420,
+          "nlink": 1,
+          "kind": "regular",
+          "bytes": 443,
+          "sha256": "44ffceb7c387a3eb19793fdff4a694fad7c5244d25928ca6518fb3d8d97069c5",
+          "value": {
+            "name": "Authoring test",
+            "version": "1.0.0",
+            "hanlinRuntime": "hanlin-nativescript",
+            "entrypoints": [
+              {
+                "id": "form",
+                "kind": "appIntent",
+                "sourcePath": "nativescript/app/bundle.mjs",
+                "exportedSymbol": "form.submit"
+              }
+            ],
+            "actions": [
+              {
+                "id": "form.submit",
+                "handler": "nativescript/app/bundle.mjs"
+              }
+            ],
+            "nativePresentations": {
+              "form": {
+                "contentType": "openUI",
+                "sourcePath": "native/form.openui",
+                "profileID": "hanlin.standard",
+                "profileVersion": 1,
+                "resultStateKey": "$result"
+              }
+            }
+          }
+        },
+        {
+          "path": "project/hanlin.authoring.json",
+          "mode": 420,
+          "nlink": 1,
+          "kind": "regular",
+          "bytes": 88,
+          "sha256": "ec8eb7461a48c9d5c5e1cd22cdd14942d8c2c2c2ac0b76868efbe2307fa3c686",
+          "value": {
+            "schemaVersion": 1,
+            "engine": "nativescript",
+            "entry": "index.ts",
+            "resources": [
+              "data.json"
+            ]
+          }
+        },
+        {
+          "path": "project/native/form.openui",
+          "mode": 511,
+          "nlink": 1,
+          "kind": "symlink",
+          "bytes": 169,
+          "linkTarget": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/candidate01/tmp/hanlin-authoring-vVhCIt/outside.openui"
+        },
+        {
+          "path": "sdk/miniapp-sdk.json",
+          "mode": 420,
+          "nlink": 1,
+          "kind": "regular",
+          "bytes": 261,
+          "sha256": "d6476228dbe17ad63a8c18b574412a18365051e76944f4b62a6bc2e307fcfa5d",
+          "value": {
+            "schemaVersion": 1,
+            "engines": {
+              "nativescript": {
+                "toolingRoot": "original",
+                "typescriptPath": "original/node_modules/typescript/lib/typescript.js",
+                "packageVersions": {
+                  "typescript": "5.9.3",
+                  "@nativescript/core": "9.1.0",
+                  "@nativescript/ios": "9.1.0"
+                },
+                "docs": [
+                  "guide.md"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Five explicit completed PASS methods are retained. No source assertion failure appears in stdout; aggregate elapsed limit interrupted a later method. Retained fixture records show its current authored input only, not the exact suspended JavaScript instruction."
+}

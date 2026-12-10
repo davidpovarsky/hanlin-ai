@@ -1,0 +1,1332 @@
+{
+  "schemaVersion": 1,
+  "status": "INERT_SOURCE_PROPOSAL_NOT_ADMITTED",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01",
+  "sourceRoots": {
+    "baseline": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-baseline",
+    "candidate": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-candidate"
+  },
+  "sharedTmp": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Tmp",
+  "sourceManifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+  "sourcePeerGit": "7b1311897545915eb2cade949659f1c4ecff6463",
+  "inputVectorSHA256": "1b2cf1dca7082283afe25ca7be3997b09f172e8b2dae5b0388d04ca968b3d4e3",
+  "dependencySHA256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+  "actualAuthority": null,
+  "actualStaging": null,
+  "actualToolQualification": {
+    "gitBlob": "13515cbc5f715e346e5ba70a6e2c39953676e8ec",
+    "bytes": 149668,
+    "sha256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+    "regularRows": 336,
+    "toolLinks": 1,
+    "atUTC": "2026-12-10T18:01:49.553432+00:00",
+    "rootFullRawReadbackExact": true,
+    "knownMetadataClosureSHA256": "b969f25a5cc00abe81e9cea673ecb689ff7bcd8f52aecebaab81ac2111e981b6"
+  },
+  "commandsPerPhase": 1,
+  "outerProviderSeconds": 180,
+  "childSeconds": 60,
+  "termDrainSeconds": 5,
+  "killWaitSeconds": 2,
+  "phases": {
+    "baseline": {
+      "pythonPath": "/usr/bin/python3",
+      "pythonRealPath": "/usr/bin/python3.12",
+      "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "runnerPath": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "runnerSHA256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "testPath": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "testSHA256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+      "fixedInventoryPath": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "fixedInventorySHA256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+      "baselineRunnerSHA256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "sourcePaths": [
+        "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+        "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "Scripts/ProductSplit/run_paired_acceptance.py",
+        "Scripts/ProductSplit/simulator_entitlements.py",
+        "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "docs/two-wave-integration/20261127/native-union-16b4af44.json"
+      ],
+      "expectedSourceRows": 8,
+      "expectedDependencyRows": 336,
+      "expectedToolLinks": 1,
+      "resourcePlan": {
+        "minimumFreeBytes": 5368709120,
+        "minimumMemAvailableBytes": 1073741824,
+        "forecastDiskBytes": 67108864,
+        "forecastRAMBytes": 268435456,
+        "addressSpaceCapBytes": 268435456,
+        "perFileOutputCapBytes": 8388608,
+        "phaseOnly": true,
+        "proposalOnly": true,
+        "activeReservation": false,
+        "sourceAllowanceIsNotExpanded": true,
+        "originalLimitsSource": "f0e4319014c1d8603da343ff81fa744576b497b4 / PLAN2375391669cc6d4118f3498689fdff2d36adb3eb"
+      },
+      "claim": "Two selected original unittest selector methods only; portable source-selection evidence, no native acceptance.",
+      "freeze": "BASELINE-SOURCE-FREEZE.json",
+      "expectedResult": "Actual child exit1 for the missing original selection helper; Root must classify raw errors and exact counts.",
+      "outputMutates": false,
+      "baselineCommand": [
+        "/usr/bin/python3",
+        "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "PairedSwiftTestingSelectorTests",
+        "-v"
+      ],
+      "selectedMethods": [
+        "test_method_filters_match_the_original_swift_testing_signatures",
+        "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+      ],
+      "originalSignatureSubcases": 6,
+      "newScopeSubcases": 3,
+      "actualAuthority": null,
+      "actualResult": null
+    },
+    "candidate": {
+      "pythonPath": "/usr/bin/python3",
+      "pythonRealPath": "/usr/bin/python3.12",
+      "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "runnerPath": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "runnerSHA256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+      "testPath": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "testSHA256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+      "fixedInventoryPath": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "fixedInventorySHA256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+      "baselineRunnerSHA256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "sourcePaths": [
+        "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+        "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+        "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "Scripts/ProductSplit/run_paired_acceptance.py",
+        "Scripts/ProductSplit/simulator_entitlements.py",
+        "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "docs/two-wave-integration/20261127/native-union-16b4af44.json"
+      ],
+      "expectedSourceRows": 8,
+      "expectedDependencyRows": 336,
+      "expectedToolLinks": 1,
+      "resourcePlan": {
+        "minimumFreeBytes": 5368709120,
+        "minimumMemAvailableBytes": 1073741824,
+        "forecastDiskBytes": 67108864,
+        "forecastRAMBytes": 268435456,
+        "addressSpaceCapBytes": 268435456,
+        "perFileOutputCapBytes": 8388608,
+        "phaseOnly": true,
+        "proposalOnly": true,
+        "activeReservation": false,
+        "sourceAllowanceIsNotExpanded": true,
+        "originalLimitsSource": "f0e4319014c1d8603da343ff81fa744576b497b4 / PLAN2375391669cc6d4118f3498689fdff2d36adb3eb"
+      },
+      "claim": "Two selected original unittest selector methods only; portable source-selection evidence, no native acceptance.",
+      "freeze": "CANDIDATE-SOURCE-FREEZE.json",
+      "expectedResult": "Actual child exit0 for both selected original methods; Root must independently assess raw outcome.",
+      "outputMutates": false,
+      "baselineCommand": [
+        "/usr/bin/python3",
+        "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "PairedSwiftTestingSelectorTests",
+        "-v"
+      ],
+      "selectedMethods": [
+        "test_method_filters_match_the_original_swift_testing_signatures",
+        "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+      ],
+      "originalSignatureSubcases": 6,
+      "newScopeSubcases": 3,
+      "actualAuthority": null,
+      "actualResult": null
+    }
+  },
+  "controllerTemplates": {
+    "RUN": {
+      "gitBlob": "84034b8bcd972f20770cc707a914dbc552d3fc60",
+      "bytes": 8162,
+      "sha256": "377fc84a367b69560cf43de32bbf53c6024e5e2dff48daa1ee5b82a2ac1e0382"
+    },
+    "CLOSE": {
+      "gitBlob": "d2de71557e7360fb376849041b50f55cc50dcbca",
+      "bytes": 4474,
+      "sha256": "0282e07838cdf648b26bc9e291edcb68f6b7d64b885db7f7e9221d67348162f3"
+    },
+    "directParents": {
+      "RUN": {
+        "gitBlob": "86af895f658da7a259eed2d0d5130c6aeee4c1b0",
+        "bytes": 6118,
+        "sha256": "467fab4519a842b4781f42c68284f90a0916e30a7d93d26f842354f729d0f134"
+      },
+      "CLOSE": {
+        "gitBlob": "6e96c41e4371682877e5f7df3633b82e252562a2",
+        "bytes": 4149,
+        "sha256": "f36c85c07f194958d062579f4bd571f9eb74aa3db961093c8b8f912d043152e0"
+      }
+    }
+  },
+  "sequence": [
+    "Root completes and accepts the exact interpreter/stdlib/tool vector; no partial stdout or historical127 rows are promoted.",
+    "Root binds the existing bounded source prefetch/staging path to both absent Repository-<phase> roots and one owned Tmp; records each complete eight-row physical freeze.",
+    "Root publishes authentic current notice and AUTHORITY-baseline; performs the one original selected-class baseline command.",
+    "Retain raw child exit1 and original provider/result/logs; run the independent original paired CLOSE for baseline.",
+    "Root classifies the genuine baseline failure from raw output and binds its exact result/provider/paired hashes. Classification itself does not grant execution.",
+    "Root separately issues AUTHORITY-candidate bound to that classification, current driver/PLAN/dependency/freeze and notice; performs one candidate command.",
+    "Run the independent paired CLOSE for candidate, then Root assesses actual candidate results. No further test invocation is authorized by this packet."
+  ],
+  "stageBinding": {
+    "owner": "/root",
+    "status": "PENDING_ORIGINAL_BOUNDED_BINDING",
+    "originalStageGit": "57769cc282339f94634aa26c6322838821a402b5",
+    "qualifierGit": "30bb76d285a7b71fe5eca63f0d680343a46e711a",
+    "historicalQualifierDoesNotQualifyNewImports": true,
+    "sourceFetchesInRunOrClose": 0,
+    "note": "The unchanged old three-input stager is not runnable for this vector. Root owns its existing bounded prefetch/stage adaptation; eight input fetches plus a bundle at20s each are not assumed to fit180s."
+  },
+  "dependencyContract": {
+    "rows": 336,
+    "toolLinks": 1,
+    "loadedModuleOrigins": [
+      {
+        "name": "__main__",
+        "origin": "None"
+      },
+      {
+        "name": "_abc",
+        "origin": "built-in"
+      },
+      {
+        "name": "_ast",
+        "origin": "built-in"
+      },
+      {
+        "name": "_asyncio",
+        "origin": "/usr/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_asyncio.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_bisect",
+        "origin": "built-in"
+      },
+      {
+        "name": "_blake2",
+        "origin": "built-in"
+      },
+      {
+        "name": "_bz2",
+        "origin": "/usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_bz2.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_codecs",
+        "origin": "built-in"
+      },
+      {
+        "name": "_collections",
+        "origin": "built-in"
+      },
+      {
+        "name": "_collections_abc",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/_collections_abc.py"
+      },
+      {
+        "name": "_compression",
+        "origin": "/usr/lib/python3.12/_compression.py",
+        "path": "/usr/lib/python3.12/_compression.py"
+      },
+      {
+        "name": "_contextvars",
+        "origin": "/usr/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_contextvars.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_datetime",
+        "origin": "built-in"
+      },
+      {
+        "name": "_distutils_hack",
+        "origin": "/usr/lib/python3/dist-packages/_distutils_hack/__init__.py",
+        "path": "/usr/lib/python3/dist-packages/_distutils_hack/__init__.py"
+      },
+      {
+        "name": "_frozen_importlib",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/importlib/_bootstrap.py"
+      },
+      {
+        "name": "_frozen_importlib_external",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/importlib/_bootstrap_external.py"
+      },
+      {
+        "name": "_functools",
+        "origin": "built-in"
+      },
+      {
+        "name": "_hashlib",
+        "origin": "/usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_hashlib.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_heapq",
+        "origin": "built-in"
+      },
+      {
+        "name": "_imp",
+        "origin": "built-in"
+      },
+      {
+        "name": "_io",
+        "origin": "built-in"
+      },
+      {
+        "name": "_json",
+        "origin": "/usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_json.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_locale",
+        "origin": "built-in"
+      },
+      {
+        "name": "_lzma",
+        "origin": "/usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_lzma.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_opcode",
+        "origin": "built-in"
+      },
+      {
+        "name": "_operator",
+        "origin": "built-in"
+      },
+      {
+        "name": "_posixsubprocess",
+        "origin": "built-in"
+      },
+      {
+        "name": "_random",
+        "origin": "built-in"
+      },
+      {
+        "name": "_sha2",
+        "origin": "built-in"
+      },
+      {
+        "name": "_signal",
+        "origin": "built-in"
+      },
+      {
+        "name": "_sitebuiltins",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/_sitebuiltins.py"
+      },
+      {
+        "name": "_socket",
+        "origin": "built-in"
+      },
+      {
+        "name": "_sre",
+        "origin": "built-in"
+      },
+      {
+        "name": "_ssl",
+        "origin": "/usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/_ssl.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "_stat",
+        "origin": "built-in"
+      },
+      {
+        "name": "_string",
+        "origin": "built-in"
+      },
+      {
+        "name": "_struct",
+        "origin": "built-in"
+      },
+      {
+        "name": "_thread",
+        "origin": "built-in"
+      },
+      {
+        "name": "_tokenize",
+        "origin": "built-in"
+      },
+      {
+        "name": "_typing",
+        "origin": "built-in"
+      },
+      {
+        "name": "_warnings",
+        "origin": "built-in"
+      },
+      {
+        "name": "_weakref",
+        "origin": "built-in"
+      },
+      {
+        "name": "_weakrefset",
+        "origin": "/usr/lib/python3.12/_weakrefset.py",
+        "path": "/usr/lib/python3.12/_weakrefset.py"
+      },
+      {
+        "name": "abc",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/abc.py"
+      },
+      {
+        "name": "apport_python_hook",
+        "origin": "/usr/lib/python3/dist-packages/apport_python_hook.py",
+        "path": "/usr/lib/python3/dist-packages/apport_python_hook.py"
+      },
+      {
+        "name": "argparse",
+        "origin": "/usr/lib/python3.12/argparse.py",
+        "path": "/usr/lib/python3.12/argparse.py"
+      },
+      {
+        "name": "array",
+        "origin": "built-in"
+      },
+      {
+        "name": "ast",
+        "origin": "/usr/lib/python3.12/ast.py",
+        "path": "/usr/lib/python3.12/ast.py"
+      },
+      {
+        "name": "asyncio",
+        "origin": "/usr/lib/python3.12/asyncio/__init__.py",
+        "path": "/usr/lib/python3.12/asyncio/__init__.py"
+      },
+      {
+        "name": "asyncio.base_events",
+        "origin": "/usr/lib/python3.12/asyncio/base_events.py",
+        "path": "/usr/lib/python3.12/asyncio/base_events.py"
+      },
+      {
+        "name": "asyncio.base_futures",
+        "origin": "/usr/lib/python3.12/asyncio/base_futures.py",
+        "path": "/usr/lib/python3.12/asyncio/base_futures.py"
+      },
+      {
+        "name": "asyncio.base_subprocess",
+        "origin": "/usr/lib/python3.12/asyncio/base_subprocess.py",
+        "path": "/usr/lib/python3.12/asyncio/base_subprocess.py"
+      },
+      {
+        "name": "asyncio.base_tasks",
+        "origin": "/usr/lib/python3.12/asyncio/base_tasks.py",
+        "path": "/usr/lib/python3.12/asyncio/base_tasks.py"
+      },
+      {
+        "name": "asyncio.constants",
+        "origin": "/usr/lib/python3.12/asyncio/constants.py",
+        "path": "/usr/lib/python3.12/asyncio/constants.py"
+      },
+      {
+        "name": "asyncio.coroutines",
+        "origin": "/usr/lib/python3.12/asyncio/coroutines.py",
+        "path": "/usr/lib/python3.12/asyncio/coroutines.py"
+      },
+      {
+        "name": "asyncio.events",
+        "origin": "/usr/lib/python3.12/asyncio/events.py",
+        "path": "/usr/lib/python3.12/asyncio/events.py"
+      },
+      {
+        "name": "asyncio.exceptions",
+        "origin": "/usr/lib/python3.12/asyncio/exceptions.py",
+        "path": "/usr/lib/python3.12/asyncio/exceptions.py"
+      },
+      {
+        "name": "asyncio.format_helpers",
+        "origin": "/usr/lib/python3.12/asyncio/format_helpers.py",
+        "path": "/usr/lib/python3.12/asyncio/format_helpers.py"
+      },
+      {
+        "name": "asyncio.futures",
+        "origin": "/usr/lib/python3.12/asyncio/futures.py",
+        "path": "/usr/lib/python3.12/asyncio/futures.py"
+      },
+      {
+        "name": "asyncio.locks",
+        "origin": "/usr/lib/python3.12/asyncio/locks.py",
+        "path": "/usr/lib/python3.12/asyncio/locks.py"
+      },
+      {
+        "name": "asyncio.log",
+        "origin": "/usr/lib/python3.12/asyncio/log.py",
+        "path": "/usr/lib/python3.12/asyncio/log.py"
+      },
+      {
+        "name": "asyncio.mixins",
+        "origin": "/usr/lib/python3.12/asyncio/mixins.py",
+        "path": "/usr/lib/python3.12/asyncio/mixins.py"
+      },
+      {
+        "name": "asyncio.protocols",
+        "origin": "/usr/lib/python3.12/asyncio/protocols.py",
+        "path": "/usr/lib/python3.12/asyncio/protocols.py"
+      },
+      {
+        "name": "asyncio.queues",
+        "origin": "/usr/lib/python3.12/asyncio/queues.py",
+        "path": "/usr/lib/python3.12/asyncio/queues.py"
+      },
+      {
+        "name": "asyncio.runners",
+        "origin": "/usr/lib/python3.12/asyncio/runners.py",
+        "path": "/usr/lib/python3.12/asyncio/runners.py"
+      },
+      {
+        "name": "asyncio.selector_events",
+        "origin": "/usr/lib/python3.12/asyncio/selector_events.py",
+        "path": "/usr/lib/python3.12/asyncio/selector_events.py"
+      },
+      {
+        "name": "asyncio.sslproto",
+        "origin": "/usr/lib/python3.12/asyncio/sslproto.py",
+        "path": "/usr/lib/python3.12/asyncio/sslproto.py"
+      },
+      {
+        "name": "asyncio.staggered",
+        "origin": "/usr/lib/python3.12/asyncio/staggered.py",
+        "path": "/usr/lib/python3.12/asyncio/staggered.py"
+      },
+      {
+        "name": "asyncio.streams",
+        "origin": "/usr/lib/python3.12/asyncio/streams.py",
+        "path": "/usr/lib/python3.12/asyncio/streams.py"
+      },
+      {
+        "name": "asyncio.subprocess",
+        "origin": "/usr/lib/python3.12/asyncio/subprocess.py",
+        "path": "/usr/lib/python3.12/asyncio/subprocess.py"
+      },
+      {
+        "name": "asyncio.taskgroups",
+        "origin": "/usr/lib/python3.12/asyncio/taskgroups.py",
+        "path": "/usr/lib/python3.12/asyncio/taskgroups.py"
+      },
+      {
+        "name": "asyncio.tasks",
+        "origin": "/usr/lib/python3.12/asyncio/tasks.py",
+        "path": "/usr/lib/python3.12/asyncio/tasks.py"
+      },
+      {
+        "name": "asyncio.threads",
+        "origin": "/usr/lib/python3.12/asyncio/threads.py",
+        "path": "/usr/lib/python3.12/asyncio/threads.py"
+      },
+      {
+        "name": "asyncio.timeouts",
+        "origin": "/usr/lib/python3.12/asyncio/timeouts.py",
+        "path": "/usr/lib/python3.12/asyncio/timeouts.py"
+      },
+      {
+        "name": "asyncio.transports",
+        "origin": "/usr/lib/python3.12/asyncio/transports.py",
+        "path": "/usr/lib/python3.12/asyncio/transports.py"
+      },
+      {
+        "name": "asyncio.trsock",
+        "origin": "/usr/lib/python3.12/asyncio/trsock.py",
+        "path": "/usr/lib/python3.12/asyncio/trsock.py"
+      },
+      {
+        "name": "asyncio.unix_events",
+        "origin": "/usr/lib/python3.12/asyncio/unix_events.py",
+        "path": "/usr/lib/python3.12/asyncio/unix_events.py"
+      },
+      {
+        "name": "atexit",
+        "origin": "built-in"
+      },
+      {
+        "name": "base64",
+        "origin": "/usr/lib/python3.12/base64.py",
+        "path": "/usr/lib/python3.12/base64.py"
+      },
+      {
+        "name": "binascii",
+        "origin": "built-in"
+      },
+      {
+        "name": "bisect",
+        "origin": "/usr/lib/python3.12/bisect.py",
+        "path": "/usr/lib/python3.12/bisect.py"
+      },
+      {
+        "name": "builtins",
+        "origin": "built-in"
+      },
+      {
+        "name": "bz2",
+        "origin": "/usr/lib/python3.12/bz2.py",
+        "path": "/usr/lib/python3.12/bz2.py"
+      },
+      {
+        "name": "calendar",
+        "origin": "/usr/lib/python3.12/calendar.py",
+        "path": "/usr/lib/python3.12/calendar.py"
+      },
+      {
+        "name": "codecs",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/codecs.py"
+      },
+      {
+        "name": "collections",
+        "origin": "/usr/lib/python3.12/collections/__init__.py",
+        "path": "/usr/lib/python3.12/collections/__init__.py"
+      },
+      {
+        "name": "collections.abc",
+        "origin": "/usr/lib/python3.12/collections/abc.py",
+        "path": "/usr/lib/python3.12/collections/abc.py"
+      },
+      {
+        "name": "concurrent",
+        "origin": "/usr/lib/python3.12/concurrent/__init__.py",
+        "path": "/usr/lib/python3.12/concurrent/__init__.py"
+      },
+      {
+        "name": "concurrent.futures",
+        "origin": "/usr/lib/python3.12/concurrent/futures/__init__.py",
+        "path": "/usr/lib/python3.12/concurrent/futures/__init__.py"
+      },
+      {
+        "name": "concurrent.futures._base",
+        "origin": "/usr/lib/python3.12/concurrent/futures/_base.py",
+        "path": "/usr/lib/python3.12/concurrent/futures/_base.py"
+      },
+      {
+        "name": "contextlib",
+        "origin": "/usr/lib/python3.12/contextlib.py",
+        "path": "/usr/lib/python3.12/contextlib.py"
+      },
+      {
+        "name": "contextvars",
+        "origin": "/usr/lib/python3.12/contextvars.py",
+        "path": "/usr/lib/python3.12/contextvars.py"
+      },
+      {
+        "name": "copy",
+        "origin": "/usr/lib/python3.12/copy.py",
+        "path": "/usr/lib/python3.12/copy.py"
+      },
+      {
+        "name": "copyreg",
+        "origin": "/usr/lib/python3.12/copyreg.py",
+        "path": "/usr/lib/python3.12/copyreg.py"
+      },
+      {
+        "name": "dataclasses",
+        "origin": "/usr/lib/python3.12/dataclasses.py",
+        "path": "/usr/lib/python3.12/dataclasses.py"
+      },
+      {
+        "name": "datetime",
+        "origin": "/usr/lib/python3.12/datetime.py",
+        "path": "/usr/lib/python3.12/datetime.py"
+      },
+      {
+        "name": "difflib",
+        "origin": "/usr/lib/python3.12/difflib.py",
+        "path": "/usr/lib/python3.12/difflib.py"
+      },
+      {
+        "name": "dis",
+        "origin": "/usr/lib/python3.12/dis.py",
+        "path": "/usr/lib/python3.12/dis.py"
+      },
+      {
+        "name": "email",
+        "origin": "/usr/lib/python3.12/email/__init__.py",
+        "path": "/usr/lib/python3.12/email/__init__.py"
+      },
+      {
+        "name": "email._encoded_words",
+        "origin": "/usr/lib/python3.12/email/_encoded_words.py",
+        "path": "/usr/lib/python3.12/email/_encoded_words.py"
+      },
+      {
+        "name": "email._parseaddr",
+        "origin": "/usr/lib/python3.12/email/_parseaddr.py",
+        "path": "/usr/lib/python3.12/email/_parseaddr.py"
+      },
+      {
+        "name": "email._policybase",
+        "origin": "/usr/lib/python3.12/email/_policybase.py",
+        "path": "/usr/lib/python3.12/email/_policybase.py"
+      },
+      {
+        "name": "email.base64mime",
+        "origin": "/usr/lib/python3.12/email/base64mime.py",
+        "path": "/usr/lib/python3.12/email/base64mime.py"
+      },
+      {
+        "name": "email.charset",
+        "origin": "/usr/lib/python3.12/email/charset.py",
+        "path": "/usr/lib/python3.12/email/charset.py"
+      },
+      {
+        "name": "email.encoders",
+        "origin": "/usr/lib/python3.12/email/encoders.py",
+        "path": "/usr/lib/python3.12/email/encoders.py"
+      },
+      {
+        "name": "email.errors",
+        "origin": "/usr/lib/python3.12/email/errors.py",
+        "path": "/usr/lib/python3.12/email/errors.py"
+      },
+      {
+        "name": "email.feedparser",
+        "origin": "/usr/lib/python3.12/email/feedparser.py",
+        "path": "/usr/lib/python3.12/email/feedparser.py"
+      },
+      {
+        "name": "email.header",
+        "origin": "/usr/lib/python3.12/email/header.py",
+        "path": "/usr/lib/python3.12/email/header.py"
+      },
+      {
+        "name": "email.iterators",
+        "origin": "/usr/lib/python3.12/email/iterators.py",
+        "path": "/usr/lib/python3.12/email/iterators.py"
+      },
+      {
+        "name": "email.message",
+        "origin": "/usr/lib/python3.12/email/message.py",
+        "path": "/usr/lib/python3.12/email/message.py"
+      },
+      {
+        "name": "email.parser",
+        "origin": "/usr/lib/python3.12/email/parser.py",
+        "path": "/usr/lib/python3.12/email/parser.py"
+      },
+      {
+        "name": "email.quoprimime",
+        "origin": "/usr/lib/python3.12/email/quoprimime.py",
+        "path": "/usr/lib/python3.12/email/quoprimime.py"
+      },
+      {
+        "name": "email.utils",
+        "origin": "/usr/lib/python3.12/email/utils.py",
+        "path": "/usr/lib/python3.12/email/utils.py"
+      },
+      {
+        "name": "encodings",
+        "origin": "/usr/lib/python3.12/encodings/__init__.py",
+        "path": "/usr/lib/python3.12/encodings/__init__.py"
+      },
+      {
+        "name": "encodings.aliases",
+        "origin": "/usr/lib/python3.12/encodings/aliases.py",
+        "path": "/usr/lib/python3.12/encodings/aliases.py"
+      },
+      {
+        "name": "encodings.utf_8",
+        "origin": "/usr/lib/python3.12/encodings/utf_8.py",
+        "path": "/usr/lib/python3.12/encodings/utf_8.py"
+      },
+      {
+        "name": "enum",
+        "origin": "/usr/lib/python3.12/enum.py",
+        "path": "/usr/lib/python3.12/enum.py"
+      },
+      {
+        "name": "errno",
+        "origin": "built-in"
+      },
+      {
+        "name": "fcntl",
+        "origin": "built-in"
+      },
+      {
+        "name": "fnmatch",
+        "origin": "/usr/lib/python3.12/fnmatch.py",
+        "path": "/usr/lib/python3.12/fnmatch.py"
+      },
+      {
+        "name": "functools",
+        "origin": "/usr/lib/python3.12/functools.py",
+        "path": "/usr/lib/python3.12/functools.py"
+      },
+      {
+        "name": "genericpath",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/genericpath.py"
+      },
+      {
+        "name": "gettext",
+        "origin": "/usr/lib/python3.12/gettext.py",
+        "path": "/usr/lib/python3.12/gettext.py"
+      },
+      {
+        "name": "hashlib",
+        "origin": "/usr/lib/python3.12/hashlib.py",
+        "path": "/usr/lib/python3.12/hashlib.py"
+      },
+      {
+        "name": "heapq",
+        "origin": "/usr/lib/python3.12/heapq.py",
+        "path": "/usr/lib/python3.12/heapq.py"
+      },
+      {
+        "name": "html",
+        "origin": "/usr/lib/python3.12/html/__init__.py",
+        "path": "/usr/lib/python3.12/html/__init__.py"
+      },
+      {
+        "name": "html.entities",
+        "origin": "/usr/lib/python3.12/html/entities.py",
+        "path": "/usr/lib/python3.12/html/entities.py"
+      },
+      {
+        "name": "http",
+        "origin": "/usr/lib/python3.12/http/__init__.py",
+        "path": "/usr/lib/python3.12/http/__init__.py"
+      },
+      {
+        "name": "http.client",
+        "origin": "/usr/lib/python3.12/http/client.py",
+        "path": "/usr/lib/python3.12/http/client.py"
+      },
+      {
+        "name": "http.server",
+        "origin": "/usr/lib/python3.12/http/server.py",
+        "path": "/usr/lib/python3.12/http/server.py"
+      },
+      {
+        "name": "importlib",
+        "origin": "/usr/lib/python3.12/importlib/__init__.py",
+        "path": "/usr/lib/python3.12/importlib/__init__.py"
+      },
+      {
+        "name": "importlib._abc",
+        "origin": "/usr/lib/python3.12/importlib/_abc.py",
+        "path": "/usr/lib/python3.12/importlib/_abc.py"
+      },
+      {
+        "name": "importlib._bootstrap",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/importlib/_bootstrap.py"
+      },
+      {
+        "name": "importlib._bootstrap_external",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/importlib/_bootstrap_external.py"
+      },
+      {
+        "name": "importlib.machinery",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/importlib/machinery.py"
+      },
+      {
+        "name": "importlib.util",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/importlib/util.py"
+      },
+      {
+        "name": "inspect",
+        "origin": "/usr/lib/python3.12/inspect.py",
+        "path": "/usr/lib/python3.12/inspect.py"
+      },
+      {
+        "name": "io",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/io.py"
+      },
+      {
+        "name": "ipaddress",
+        "origin": "/usr/lib/python3.12/ipaddress.py",
+        "path": "/usr/lib/python3.12/ipaddress.py"
+      },
+      {
+        "name": "itertools",
+        "origin": "built-in"
+      },
+      {
+        "name": "json",
+        "origin": "/usr/lib/python3.12/json/__init__.py",
+        "path": "/usr/lib/python3.12/json/__init__.py"
+      },
+      {
+        "name": "json.decoder",
+        "origin": "/usr/lib/python3.12/json/decoder.py",
+        "path": "/usr/lib/python3.12/json/decoder.py"
+      },
+      {
+        "name": "json.encoder",
+        "origin": "/usr/lib/python3.12/json/encoder.py",
+        "path": "/usr/lib/python3.12/json/encoder.py"
+      },
+      {
+        "name": "json.scanner",
+        "origin": "/usr/lib/python3.12/json/scanner.py",
+        "path": "/usr/lib/python3.12/json/scanner.py"
+      },
+      {
+        "name": "keyword",
+        "origin": "/usr/lib/python3.12/keyword.py",
+        "path": "/usr/lib/python3.12/keyword.py"
+      },
+      {
+        "name": "linecache",
+        "origin": "/usr/lib/python3.12/linecache.py",
+        "path": "/usr/lib/python3.12/linecache.py"
+      },
+      {
+        "name": "locale",
+        "origin": "/usr/lib/python3.12/locale.py",
+        "path": "/usr/lib/python3.12/locale.py"
+      },
+      {
+        "name": "logging",
+        "origin": "/usr/lib/python3.12/logging/__init__.py",
+        "path": "/usr/lib/python3.12/logging/__init__.py"
+      },
+      {
+        "name": "lzma",
+        "origin": "/usr/lib/python3.12/lzma.py",
+        "path": "/usr/lib/python3.12/lzma.py"
+      },
+      {
+        "name": "marshal",
+        "origin": "built-in"
+      },
+      {
+        "name": "math",
+        "origin": "built-in"
+      },
+      {
+        "name": "mimetypes",
+        "origin": "/usr/lib/python3.12/mimetypes.py",
+        "path": "/usr/lib/python3.12/mimetypes.py"
+      },
+      {
+        "name": "ntpath",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/ntpath.py"
+      },
+      {
+        "name": "opcode",
+        "origin": "/usr/lib/python3.12/opcode.py",
+        "path": "/usr/lib/python3.12/opcode.py"
+      },
+      {
+        "name": "operator",
+        "origin": "/usr/lib/python3.12/operator.py",
+        "path": "/usr/lib/python3.12/operator.py"
+      },
+      {
+        "name": "os",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/os.py"
+      },
+      {
+        "name": "os.path",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/posixpath.py"
+      },
+      {
+        "name": "pathlib",
+        "origin": "/usr/lib/python3.12/pathlib.py",
+        "path": "/usr/lib/python3.12/pathlib.py"
+      },
+      {
+        "name": "pkgutil",
+        "origin": "/usr/lib/python3.12/pkgutil.py",
+        "path": "/usr/lib/python3.12/pkgutil.py"
+      },
+      {
+        "name": "platform",
+        "origin": "/usr/lib/python3.12/platform.py",
+        "path": "/usr/lib/python3.12/platform.py"
+      },
+      {
+        "name": "plistlib",
+        "origin": "/usr/lib/python3.12/plistlib.py",
+        "path": "/usr/lib/python3.12/plistlib.py"
+      },
+      {
+        "name": "posix",
+        "origin": "built-in"
+      },
+      {
+        "name": "posixpath",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/posixpath.py"
+      },
+      {
+        "name": "pprint",
+        "origin": "/usr/lib/python3.12/pprint.py",
+        "path": "/usr/lib/python3.12/pprint.py"
+      },
+      {
+        "name": "pyexpat",
+        "origin": "built-in"
+      },
+      {
+        "name": "pyexpat.errors",
+        "origin": "None"
+      },
+      {
+        "name": "pyexpat.model",
+        "origin": "None"
+      },
+      {
+        "name": "quopri",
+        "origin": "/usr/lib/python3.12/quopri.py",
+        "path": "/usr/lib/python3.12/quopri.py"
+      },
+      {
+        "name": "random",
+        "origin": "/usr/lib/python3.12/random.py",
+        "path": "/usr/lib/python3.12/random.py"
+      },
+      {
+        "name": "re",
+        "origin": "/usr/lib/python3.12/re/__init__.py",
+        "path": "/usr/lib/python3.12/re/__init__.py"
+      },
+      {
+        "name": "re._casefix",
+        "origin": "/usr/lib/python3.12/re/_casefix.py",
+        "path": "/usr/lib/python3.12/re/_casefix.py"
+      },
+      {
+        "name": "re._compiler",
+        "origin": "/usr/lib/python3.12/re/_compiler.py",
+        "path": "/usr/lib/python3.12/re/_compiler.py"
+      },
+      {
+        "name": "re._constants",
+        "origin": "/usr/lib/python3.12/re/_constants.py",
+        "path": "/usr/lib/python3.12/re/_constants.py"
+      },
+      {
+        "name": "re._parser",
+        "origin": "/usr/lib/python3.12/re/_parser.py",
+        "path": "/usr/lib/python3.12/re/_parser.py"
+      },
+      {
+        "name": "reprlib",
+        "origin": "/usr/lib/python3.12/reprlib.py",
+        "path": "/usr/lib/python3.12/reprlib.py"
+      },
+      {
+        "name": "resource",
+        "origin": "/usr/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so",
+        "path": "/usr/lib/python3.12/lib-dynload/resource.cpython-312-x86_64-linux-gnu.so"
+      },
+      {
+        "name": "select",
+        "origin": "built-in"
+      },
+      {
+        "name": "selectors",
+        "origin": "/usr/lib/python3.12/selectors.py",
+        "path": "/usr/lib/python3.12/selectors.py"
+      },
+      {
+        "name": "shutil",
+        "origin": "/usr/lib/python3.12/shutil.py",
+        "path": "/usr/lib/python3.12/shutil.py"
+      },
+      {
+        "name": "signal",
+        "origin": "/usr/lib/python3.12/signal.py",
+        "path": "/usr/lib/python3.12/signal.py"
+      },
+      {
+        "name": "site",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/site.py"
+      },
+      {
+        "name": "sitecustomize",
+        "origin": "/usr/lib/python3.12/sitecustomize.py",
+        "path": "/etc/python3.12/sitecustomize.py"
+      },
+      {
+        "name": "socket",
+        "origin": "/usr/lib/python3.12/socket.py",
+        "path": "/usr/lib/python3.12/socket.py"
+      },
+      {
+        "name": "socketserver",
+        "origin": "/usr/lib/python3.12/socketserver.py",
+        "path": "/usr/lib/python3.12/socketserver.py"
+      },
+      {
+        "name": "ssl",
+        "origin": "/usr/lib/python3.12/ssl.py",
+        "path": "/usr/lib/python3.12/ssl.py"
+      },
+      {
+        "name": "stat",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/stat.py"
+      },
+      {
+        "name": "string",
+        "origin": "/usr/lib/python3.12/string.py",
+        "path": "/usr/lib/python3.12/string.py"
+      },
+      {
+        "name": "struct",
+        "origin": "/usr/lib/python3.12/struct.py",
+        "path": "/usr/lib/python3.12/struct.py"
+      },
+      {
+        "name": "subprocess",
+        "origin": "/usr/lib/python3.12/subprocess.py",
+        "path": "/usr/lib/python3.12/subprocess.py"
+      },
+      {
+        "name": "sys",
+        "origin": "built-in"
+      },
+      {
+        "name": "tempfile",
+        "origin": "/usr/lib/python3.12/tempfile.py",
+        "path": "/usr/lib/python3.12/tempfile.py"
+      },
+      {
+        "name": "textwrap",
+        "origin": "/usr/lib/python3.12/textwrap.py",
+        "path": "/usr/lib/python3.12/textwrap.py"
+      },
+      {
+        "name": "threading",
+        "origin": "/usr/lib/python3.12/threading.py",
+        "path": "/usr/lib/python3.12/threading.py"
+      },
+      {
+        "name": "time",
+        "origin": "built-in"
+      },
+      {
+        "name": "token",
+        "origin": "/usr/lib/python3.12/token.py",
+        "path": "/usr/lib/python3.12/token.py"
+      },
+      {
+        "name": "tokenize",
+        "origin": "/usr/lib/python3.12/tokenize.py",
+        "path": "/usr/lib/python3.12/tokenize.py"
+      },
+      {
+        "name": "traceback",
+        "origin": "/usr/lib/python3.12/traceback.py",
+        "path": "/usr/lib/python3.12/traceback.py"
+      },
+      {
+        "name": "types",
+        "origin": "/usr/lib/python3.12/types.py",
+        "path": "/usr/lib/python3.12/types.py"
+      },
+      {
+        "name": "typing",
+        "origin": "/usr/lib/python3.12/typing.py",
+        "path": "/usr/lib/python3.12/typing.py"
+      },
+      {
+        "name": "typing.io",
+        "origin": "None"
+      },
+      {
+        "name": "typing.re",
+        "origin": "None"
+      },
+      {
+        "name": "unittest",
+        "origin": "/usr/lib/python3.12/unittest/__init__.py",
+        "path": "/usr/lib/python3.12/unittest/__init__.py"
+      },
+      {
+        "name": "unittest.case",
+        "origin": "/usr/lib/python3.12/unittest/case.py",
+        "path": "/usr/lib/python3.12/unittest/case.py"
+      },
+      {
+        "name": "unittest.loader",
+        "origin": "/usr/lib/python3.12/unittest/loader.py",
+        "path": "/usr/lib/python3.12/unittest/loader.py"
+      },
+      {
+        "name": "unittest.main",
+        "origin": "/usr/lib/python3.12/unittest/main.py",
+        "path": "/usr/lib/python3.12/unittest/main.py"
+      },
+      {
+        "name": "unittest.mock",
+        "origin": "/usr/lib/python3.12/unittest/mock.py",
+        "path": "/usr/lib/python3.12/unittest/mock.py"
+      },
+      {
+        "name": "unittest.result",
+        "origin": "/usr/lib/python3.12/unittest/result.py",
+        "path": "/usr/lib/python3.12/unittest/result.py"
+      },
+      {
+        "name": "unittest.runner",
+        "origin": "/usr/lib/python3.12/unittest/runner.py",
+        "path": "/usr/lib/python3.12/unittest/runner.py"
+      },
+      {
+        "name": "unittest.signals",
+        "origin": "/usr/lib/python3.12/unittest/signals.py",
+        "path": "/usr/lib/python3.12/unittest/signals.py"
+      },
+      {
+        "name": "unittest.suite",
+        "origin": "/usr/lib/python3.12/unittest/suite.py",
+        "path": "/usr/lib/python3.12/unittest/suite.py"
+      },
+      {
+        "name": "unittest.util",
+        "origin": "/usr/lib/python3.12/unittest/util.py",
+        "path": "/usr/lib/python3.12/unittest/util.py"
+      },
+      {
+        "name": "urllib",
+        "origin": "/usr/lib/python3.12/urllib/__init__.py",
+        "path": "/usr/lib/python3.12/urllib/__init__.py"
+      },
+      {
+        "name": "urllib.parse",
+        "origin": "/usr/lib/python3.12/urllib/parse.py",
+        "path": "/usr/lib/python3.12/urllib/parse.py"
+      },
+      {
+        "name": "uuid",
+        "origin": "/usr/lib/python3.12/uuid.py",
+        "path": "/usr/lib/python3.12/uuid.py"
+      },
+      {
+        "name": "warnings",
+        "origin": "/usr/lib/python3.12/warnings.py",
+        "path": "/usr/lib/python3.12/warnings.py"
+      },
+      {
+        "name": "weakref",
+        "origin": "/usr/lib/python3.12/weakref.py",
+        "path": "/usr/lib/python3.12/weakref.py"
+      },
+      {
+        "name": "xml",
+        "origin": "/usr/lib/python3.12/xml/__init__.py",
+        "path": "/usr/lib/python3.12/xml/__init__.py"
+      },
+      {
+        "name": "xml.parsers",
+        "origin": "/usr/lib/python3.12/xml/parsers/__init__.py",
+        "path": "/usr/lib/python3.12/xml/parsers/__init__.py"
+      },
+      {
+        "name": "xml.parsers.expat",
+        "origin": "/usr/lib/python3.12/xml/parsers/expat.py",
+        "path": "/usr/lib/python3.12/xml/parsers/expat.py"
+      },
+      {
+        "name": "xml.parsers.expat.errors",
+        "origin": "None"
+      },
+      {
+        "name": "xml.parsers.expat.model",
+        "origin": "None"
+      },
+      {
+        "name": "zipfile",
+        "origin": "/usr/lib/python3.12/zipfile/__init__.py",
+        "path": "/usr/lib/python3.12/zipfile/__init__.py"
+      },
+      {
+        "name": "zipfile._path",
+        "origin": "/usr/lib/python3.12/zipfile/_path/__init__.py",
+        "path": "/usr/lib/python3.12/zipfile/_path/__init__.py"
+      },
+      {
+        "name": "zipfile._path.glob",
+        "origin": "/usr/lib/python3.12/zipfile/_path/glob.py",
+        "path": "/usr/lib/python3.12/zipfile/_path/glob.py"
+      },
+      {
+        "name": "zipimport",
+        "origin": "frozen",
+        "path": "/usr/lib/python3.12/zipimport.py"
+      },
+      {
+        "name": "zlib",
+        "origin": "built-in"
+      }
+    ],
+    "rawQualificationSHA256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+    "requiredStandardLibrary": [
+      "pathlib",
+      "hashlib",
+      "importlib.util",
+      "json",
+      "os",
+      "re",
+      "signal",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "unittest",
+      "unittest.mock",
+      "datetime",
+      "html",
+      "plistlib",
+      "stat",
+      "shutil",
+      "threading",
+      "uuid",
+      "zipfile",
+      "http.client",
+      "http.server",
+      "urllib.parse",
+      "struct"
+    ],
+    "controllerAdditionalStandardLibrary": [
+      "resource"
+    ],
+    "stdlibQualificationIncludesExistingTestImportClosure": true,
+    "producerOrTestsMustNotBeImportedForQualification": true,
+    "unacceptedRootQualifier": {
+      "reference": "14a3dd30",
+      "reportedAtUTC": "2026-12-10T17:52:08Z",
+      "diagnosticReference": "5c042770",
+      "fullVectorAccepted": false,
+      "reason": "Provider truncated40,319B; Root is retaining complete raw output through the existing exclusive writer."
+    }
+  },
+  "interpretation": {
+    "baselineCommand": "The direct86af field name remains unchanged; each phase contains its actual original selected-test argv. Python slot is null until qualified.",
+    "runtimeNotice": "The original pending notice literal must be replaced once with the authenticated current notice and exact inverse. Merely creating this source packet grants nothing.",
+    "failure": "The RUN wrapper can naturally exit0 while its RESULT records child exit1. CLOSE preserves commandExit1; Root classification never relabels it as PASS.",
+    "futureAcceptance": "The selected class has two methods and nine source subcases. The eight existing process-evidence methods and all native cases stay uninvoked.",
+    "resources": "Original64MiB/256MiB runtime proposal is a future sequential phase, not an addition to the present16MiB/128MiB source allowance. Fresh original host gates and current authority are still required."
+  },
+  "stopOnUnexpectedFailure": true,
+  "baselineExecutionAuthorized": false,
+  "candidateExecutionAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "sourceBundle": {
+    "uniqueBodies": 9,
+    "uniqueBodyBytes": 566345,
+    "actualBlob": "3bee4e329e7927517072cc5724156fc3a24c353e",
+    "actualSHA256": "8beea25547d52d2e6c7087375f827d4960d293b96610b1c99f82fd0731679527",
+    "actualRootSourceBundleAuthority": null,
+    "proposedOwner": "/root"
+  }
+}

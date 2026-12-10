@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-08T23:29:32.231425+00:00",
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+    "--base-sha",
+    "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+    "--head-sha",
+    "307ffbf7a5693aac70ccb242da1fe0f881ad3e33",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-expo-cancellation-integration01/impact02/PLAN.json"
+  ],
+  "exit": 0,
+  "seconds": 10.154606684925966,
+  "mapSHA256": "9b4515bbd1056c187e4d3be7a6365834d2d7d11752ec71c6b7e5086b930ec36d",
+  "stdoutSHA256": "d03ae0ce5a07deb0e52728bfc8e0281837a9dbd382343cfc359850c3336d5485",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "scope": "Original CLI on exact committed range after original consumer-edge correction; native tests are not executed by this plan."
+}

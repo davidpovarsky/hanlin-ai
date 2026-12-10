@@ -1,0 +1,25 @@
+{
+  "key": "shareWidgetCurrentBaseQualification",
+  "record": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b6cccf58676d4a858de9db1bad5e4921/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b6cccf58676d4a858de9db1bad5e4921/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b6cccf58676d4a858de9db1bad5e4921/script.py\", line 7, in <module>\n    c=git('rev-parse','--verify','9826^{commit}').decode().strip();print(json.dumps({'base':c,'rootHead':git('rev-parse','HEAD').decode().strip(),'rootStatus':git('status','--porcelain=v1','--untracked-files=normal').decode()}))\n                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b6cccf58676d4a858de9db1bad5e4921/script.py\", line 6, in git\n    r=subprocess.run(['/usr/bin/git','-c','core.packedGitWindowSize=16m','-c','core.packedGitLimit=32m','-C',str(w),*a],capture_output=True,timeout=15,env=env);assert r.returncode==0,r.stderr;return r.stdout\n                                                                                                                                                                       ^^^^^^^^^^^^^^^\nAssertionError: b'fatal: unable to create threaded lstat: Resource temporarily unavailable\\n'",
+    "duration": 0.37,
+    "returncode": 1,
+    "hub_request_id": "hreq_740a0b8ed8664093"
+  }
+}

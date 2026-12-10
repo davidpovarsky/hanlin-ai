@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/miniapps_share",
+  "reviewedAtUTC": "2026-12-08T22:33:12.035311+00:00",
+  "status": "SOURCE_AND_EXISTING_RAW_REVIEW_NO_BLOCKING_FINDING",
+  "baseCommit": "cf3db9a7710f07b4b20b9919a20e58a122982514",
+  "reviewedInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/anchor02/RESULT.json",
+      "bytes": 2141,
+      "sha256": "c7c2cd91eb9ab704a74bfffa6a2295c1ff35d6069dd3d1a3dea897ef0b8cf73a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/anchor02/SOURCE-DELTA.json",
+      "bytes": 2456,
+      "sha256": "fcb5c64e928df0668d9b578021512aff65210e31c885ecd9f0f0e0b4eb09f455"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/anchor02/original-failed-method.stderr",
+      "bytes": 335,
+      "sha256": "479608514360a103a850bc48c4f12ff9c64a56ac6136d1ba6286b7b0a0eb8a77"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/audit01/native-reachability-original7.stderr",
+      "bytes": 2878,
+      "sha256": "4fb9083607b8caae3641e259c8ca8caa173b293dd27e6e98cc89eacc38288ba4"
+    }
+  ],
+  "cause": "The original anchor validateFormRules(formName) occurred twice: method declaration and original action call. The unchanged negative test replaces only its first occurrence, leaving the call occurrence to satisfy the source admission search.",
+  "delta": {
+    "file": "Scripts/Audit/audit_miniapp_reachability.py",
+    "beforeSHA256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+    "afterSHA256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+    "oldAnchor": "validateFormRules(formName)",
+    "newAnchor": "validateFormRules(formName) {",
+    "exactOneReplacementReverse": true,
+    "oldOccurrenceCount": 2,
+    "newOccurrenceCount": 1,
+    "testSHA256": "1f6936668f4ffefa09de3123d3983071b5dbb05d93f6e67484fa229d2cf63e0a",
+    "runtimeSHA256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+    "testAndRuntimeUnchanged": true
+  },
+  "actualEvidenceRead": {
+    "originalRun": "7 methods: 6 PASS, 1 FAIL; failed nativeOpenUIFormRules subcase retained in original raw log.",
+    "afterFix": "Original generate/check exit0. Only original failed method rerun, exit0; raw says Ran 1 test and OK.",
+    "subcasesInUnchangedMethod": 13,
+    "coverageBoundary": "Six earlier method passes remain historical; no claim of a new complete seven-method run.",
+    "noAssertionRemovedOrRelaxed": true
+  },
+  "formCoverageUnaffected": "The prior 50 retained JS cases + 1 corrected fixture + 1 fresh bundle case remain separately evidenced; this audit producer fix does not claim a new JS run.",
+  "actionsPerformed": [
+    "Read original and corrected source, exact one-line diff, original failure raw, corrected raw result/logs; verified hashes and byte-exact reversal.",
+    "Wrote only this independent review in a new owned evidence directory."
+  ],
+  "notPerformed": [
+    "No test/generator/reachability replay",
+    "No WC/source edits",
+    "No Mac/probe/build/device/native action"
+  ],
+  "acceptanceBoundary": "Swift/WKWebView/Share/physical/runtime acceptance remains NOT_RUN for the new Form change. This review establishes only the scoped source correction and the already-recorded GCP check outcome."
+}

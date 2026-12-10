@@ -1,0 +1,80 @@
+{
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-validation-driver01",
+  "scope": "Independent read-only AB runner/input qualification; CD future data remains unbound",
+  "payloads": 12,
+  "payloadBytes": 115307,
+  "files": [
+    {
+      "path": "HEARTBEAT-START.json",
+      "bytes": 808,
+      "sha256": "575b8b8881241f22e57a1a016881aa6629e197a103714ac7446f3bbdbd7ba564",
+      "mode": 420
+    },
+    {
+      "path": "INBOX-START.json",
+      "bytes": 39415,
+      "sha256": "5d0ce092ae49ec1cc7dfb0984873e698fafccdb45bbe9076662d878accebcf48",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-CHECKS.json",
+      "bytes": 17369,
+      "sha256": "02b2dd6df3504ffaba0a1c6384b47e7917c883caeed62022b1db97aa45726d1d",
+      "mode": 420
+    },
+    {
+      "path": "OWNERSHIP-NOTICE.json",
+      "bytes": 102,
+      "sha256": "3cd6ed5db878e01c9563eb2e90fff55ae8b4644abc69f89a619234ed3c1c8f70",
+      "mode": 420
+    },
+    {
+      "path": "Original/RUN.py",
+      "bytes": 8791,
+      "sha256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+      "mode": 420
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 9719,
+      "sha256": "303d1ca9f0a5a1592350673d4046d6b0e81df91b9944faaf53b04234ef17ac4e",
+      "mode": 420
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 11737,
+      "sha256": "1e2a452319b9f84e69799386dcf4423f1d6864745e593bf40846a6f60e734d43",
+      "mode": 420
+    },
+    {
+      "path": "REVIEWER-DIAGNOSTICS02.json",
+      "bytes": 1521,
+      "sha256": "f16442db6a0923cd7aa2b50ad0bb2277fae1009d7c1d4e4812af0749c2c59cc1",
+      "mode": 420
+    },
+    {
+      "path": "REVIEWER-ORCHESTRATION-DIAGNOSTIC01.json",
+      "bytes": 781,
+      "sha256": "701778f1de8e8a2ddc9006b8789117d2c12ec74acba6b7a794f6cfad822fa1e6",
+      "mode": 420
+    },
+    {
+      "path": "Reference/DRIVER-MANIFEST.json",
+      "bytes": 3008,
+      "sha256": "02d49888a153450305f6c7c93ff632d2d55090790c8393587b1fcd798a4a55f7",
+      "mode": 420
+    },
+    {
+      "path": "checks/INDEPENDENT-STATIC-CHECK.py",
+      "bytes": 11028,
+      "sha256": "e347f5758b1bad769a880be99f310af95af98f7d2fa82e0a154fd13d747de7bc",
+      "mode": 420
+    },
+    {
+      "path": "diagnostics/FAILED-STATIC-CHECK.py",
+      "bytes": 11028,
+      "sha256": "219bcf6a94011779bf6e995e5a37a5e6d884bfaf3e2bb2d9f1c37b7ab1b397e9",
+      "mode": 420
+    }
+  ]
+}

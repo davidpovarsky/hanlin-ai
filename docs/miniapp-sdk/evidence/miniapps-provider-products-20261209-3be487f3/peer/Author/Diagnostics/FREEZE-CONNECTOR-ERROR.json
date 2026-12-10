@@ -1,0 +1,56 @@
+{
+  "error": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "afterError": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5c52d9b0be0b4cabbbf50392d5ef6892/script.py"
+    ],
+    "output": "{\"rows\": [{\"path\": \"SOURCE-CHECKS.json\", \"exists\": false}, {\"path\": \"TEST-LEDGER.json\", \"exists\": false}, {\"path\": \"FINAL-CUSTODY.json\", \"exists\": false}, {\"path\": \"README.md\", \"exists\": false}, {\"path\": \"immutable01/SOURCE-COPY-MAP.json\", \"exists\": false}, {\"path\": \"immutable01/MANIFEST.json\", \"exists\": false}], \"immutableDirectoryExists\": false, \"immutableFiles\": 0}",
+    "duration": 0.32,
+    "returncode": 0
+  },
+  "firstWriteMarkers": {
+    "firstFreezeWriteMarkers": [
+      {
+        "path": "dispatch/baseline01.py",
+        "exists": false
+      },
+      {
+        "path": "dispatch/candidate01.py",
+        "exists": false
+      },
+      {
+        "path": "Diagnostics/WORKTREE-SETUP-source01.py",
+        "exists": false
+      },
+      {
+        "path": "Diagnostics/WORKTREE-SETUP-source02.py",
+        "exists": false
+      },
+      {
+        "path": "SOURCE-CHECKS.json",
+        "exists": false
+      },
+      {
+        "path": "immutable01",
+        "exists": false
+      }
+    ],
+    "allAbsent": true
+  },
+  "interpretation": "Connector returned Internal error without a script receipt. Two bounded readbacks found final and first-write markers absent. No test, product edit, or worktree setup is repeated; only the absent-only source/data freeze is continued."
+}

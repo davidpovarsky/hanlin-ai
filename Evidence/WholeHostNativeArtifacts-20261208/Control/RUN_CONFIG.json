@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "sourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "sourceTree": "6b172faf59f1cf922cc68ddf1d0aab44dfdc97e8",
+  "productTestEquivalentCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "executionHostID": "host_4b47bdb65d00e49d",
+  "executionLinkID": "link_6b05f2866b80819186b74f8c85154eac",
+  "executionHostName": "Mac1",
+  "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "root": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3",
+  "sourceStageAuthorized": false,
+  "installAuthorized": true,
+  "resolveAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "runtimeAuthorized": false,
+  "sourceManifestSHA256": "b371c0a0108111bce2717451c8c495ee750762c8416039f7a647c80230259bc9",
+  "sourceManifestBytes": 5673859,
+  "sourceFiles": 23846,
+  "sourceLogicalBlobBytes": 741727678,
+  "minimumPeerReserveBytes": 0,
+  "minimumOSMarginBytes": 4294967296,
+  "currentPeerLedgerReference": null,
+  "peerForecasts": [],
+  "unadmittedForecastsNotReserved": [
+    "Lower runtime"
+  ],
+  "nativeBudgetSeconds": 600,
+  "softDeadlineSeconds": 597,
+  "outerFinallyDrainSeconds": 8,
+  "pairedAdmissionAvailableRAMBytes": 4294967296,
+  "observedAvailableRAMBytes": 3221225472,
+  "maximumNewSwapoutBytes": 0,
+  "normalPressureValue": 1,
+  "controllerFiles": [
+    {
+      "path": "install_artifacts.py",
+      "bytes": 16780,
+      "sha256": "6372493fa9a7af88dfa1c67dafd32a494001184bdf316eb92dde1d5773172af8",
+      "mode": 420
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 5460,
+      "sha256": "3d132b47e30307b5388facf884518b97e5d589be0bb60727f066c00ac289784c",
+      "mode": 420
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 1491,
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "mode": 420
+    },
+    {
+      "path": "run_artifacts.py",
+      "bytes": 14473,
+      "sha256": "1b4d5f84be3390dc30f777d05dfd0d3c452f8c35454d271493891b2d7fe0ee3f",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-UPDATE02-ACCEPTANCE.json",
+      "bytes": 6011,
+      "sha256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+      "mode": 420
+    }
+  ],
+  "sourceOnly": true,
+  "executionYet": false,
+  "oldSourceCommit": "47b3db96c19146f05ff87190777635c3e410a7c2",
+  "oldSourceManifestSHA256": "37796f13a9d3d0ec9895987aa366fcb5a994b7c1df931e3369271df97ed576c2",
+  "ownIncrementalAllocationCapBytes": 1342177280,
+  "peerPolicy": "Fresh actual admitted same-host remaining increments supplied by root at staging/dispatch; no historical permanent forecast.",
+  "acceptedS1Proof": [
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "37796f13a9d3d0ec9895987aa366fcb5a994b7c1df931e3369271df97ed576c2"
+    },
+    {
+      "path": "execution-source01/RESULT.json",
+      "sha256": "da05748ae6da462653bbb3c03b91970a80b3fd859d8d7f7e53119bea27865995"
+    },
+    {
+      "path": "execution-source01/SOURCE-CUSTODY.json",
+      "sha256": "d4397ccec593a758282d70a23e2c766c74ef83b75a9c0457b4d557c19fcbe499"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "sha256": "c6089b91881b450db07b62bd810760c4f349fc288fb137889dec99008ccc5fb4"
+    },
+    {
+      "path": "controller/run_source.py",
+      "sha256": "d0f8b1e14efc94639da39e82ed2af361f98d8d7a64d020293f7f77c5dc2da1c5"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "sha256": "dd893a3c6bc83721fd261bc259c9fb3d6ca6c543978f66dabd16fd3825b1608f"
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd"
+    },
+    {
+      "path": "controller/materialize_source.py",
+      "sha256": "67f691089ca6191bb91d6f4179a26ea556d8119a18283bcbc30b45ba2578f7ad"
+    }
+  ],
+  "installerSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+  "catalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+  "acceptedSourceUpdate": {
+    "resultSHA256": "525c2975421505b67ed7ecb295c18345c23227ea52de989b280df7d3829164dc",
+    "custodySHA256": "02756b817ac9d8101c1df28079ca79fbcc2b27284011bfe64fe2706fd0c155b3",
+    "rootReviewSHA256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+    "runUUID": "1c4abed0-9ce1-43e1-9bf4-d162fd93d782",
+    "closureSHA256": "713cc4394de262b47f0d826d287a1b1f0e8c8998f1f149fb6e5948aa5441fae7"
+  },
+  "scope": "Original15 native artifacts only; no host support, resolver, compilation or device"
+}

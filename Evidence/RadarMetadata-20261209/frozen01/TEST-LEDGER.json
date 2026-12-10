@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "originalTarget": "HanlinChatUITests",
+  "suite": "OpenUIComponentMetadataTests",
+  "oldMethods": 9,
+  "oldAuthoredCases": 16,
+  "newMethods": 2,
+  "newAuthoredCases": 6,
+  "totalMethods": 11,
+  "totalAuthoredCases": 22,
+  "status": "NOT_RUN",
+  "newCases": [
+    {
+      "method": "radarMetadataPreservesOriginalSeriesAndLocalLegendBoundaries",
+      "arguments": [
+        "original",
+        "torah"
+      ],
+      "count": 2,
+      "contract": "Original catalog mappings, exact required scalar schemas and child-only Series; no legend/state/bindings/actions exposed; original validateMetadata."
+    },
+    {
+      "method": "seriesMetadataRoundTripsOriginalNumericData",
+      "arguments": [
+        "empty array",
+        "single zero",
+        "negative/zero/fractional values",
+        "large and small finite values"
+      ],
+      "count": 4,
+      "contract": "Original metadata/Codable retain documented numeric data and unconstrained number-array schema; no instance/wire validation or native plot assertion."
+    }
+  ],
+  "retainedCases": "All previous nine method identities and their assertions are byte-exact after reversing only two necessary aggregate membership additions. Historical source/native receipts remain scoped to their original source.",
+  "performedHere": [
+    "Bounded full original-source reads",
+    "Literal reversal and source inventory checks",
+    "git diff --check"
+  ],
+  "notPerformed": [
+    "Swift compiler/parse/typecheck",
+    "Any unit/integration/native/UI test",
+    "Resource helper",
+    "Mac/probe/device/build/generator",
+    "Test replay"
+  ]
+}

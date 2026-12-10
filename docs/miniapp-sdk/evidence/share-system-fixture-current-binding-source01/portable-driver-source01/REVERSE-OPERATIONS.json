@@ -1,0 +1,107 @@
+{
+  "originalPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/driver-source01/RUN.py",
+  "oldBytes": 8051,
+  "oldSHA256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+  "newBytes": 8965,
+  "newSHA256": "90093dfa5c215eb49429ce4d1081fc94d586c80b2350ce497bdeb5a8ad0fab10",
+  "operations": [
+    {
+      "label": "owned worktree",
+      "old": "/mnt/development/projects/worktrees/hanlin-media-replay-manual-validation-3be487f3",
+      "new": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+      "count": 1
+    },
+    {
+      "label": "owned evidence/output namespace",
+      "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01",
+      "new": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01",
+      "count": 1
+    },
+    {
+      "label": "single candidate phase",
+      "old": "sys.argv[1] in (\"baseline01\",\"candidate01\")",
+      "new": "sys.argv[1]==\"candidate01\"",
+      "count": 1
+    },
+    {
+      "label": "test import directory",
+      "old": "os.environ[\"PYTHONPATH\"]=\"Scripts/CI/Tests\"",
+      "new": "os.environ[\"PYTHONPATH\"]=\"Scripts/SDK/tests\"",
+      "count": 1
+    },
+    {
+      "label": "fixed source base",
+      "old": "head==\"f43a5753216da626774ee2b2d0b0b00b4d0852c0\"",
+      "new": "head==\"005c2e44bf64054362c5fbcfa89a1d24dfaa101d\"",
+      "count": 1
+    },
+    {
+      "label": "owned six source paths",
+      "old": "owned=[\"Scripts/CI/affected-validation-map.json\",\"Scripts/CI/plan_affected_validation.py\",\"Scripts/CI/Tests/test_affected_validation.py\"]",
+      "new": "owned=['Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py', 'Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift', 'Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist', 'Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift', 'Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md', 'Scripts/SDK/tests/test_miniapp_share_adapter.py']",
+      "count": 1
+    },
+    {
+      "label": "exact staged status",
+      "old": "expectedStatus=b\" M \"+owned[2].encode()+b\"\\0\" if phase==\"baseline01\" else b\"\".join(b\" M \"+p.encode()+b\"\\0\" for p in sorted(owned))",
+      "new": "expectedStatus=b'A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift\\x00A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist\\x00A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift\\x00M  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md\\x00A  Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py\\x00M  Scripts/SDK/tests/test_miniapp_share_adapter.py\\x00'",
+      "count": 1
+    },
+    {
+      "label": "input vector locator",
+      "old": "E/\"driver-source01/INPUTS.json\"",
+      "new": "E/\"portable-driver-source01/INPUTS.json\"",
+      "count": 1
+    },
+    {
+      "label": "input vector hash",
+      "old": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "new": "38b914e54626ca00bcdad579587dc18c12fdfbb800a17f77b405ad71f968b4f5",
+      "count": 1
+    },
+    {
+      "label": "actual input count",
+      "old": "assert len(inputs)==6",
+      "new": "assert len(inputs)==16",
+      "count": 1
+    },
+    {
+      "label": "original nine-method discovery argv",
+      "old": "selectors=[\"test_affected_validation.\"+name for name in vector[\"baselineMethods\"]] if phase==\"baseline01\" else [vector[\"candidateModule\"]]\nselectedMethods=9 if phase==\"baseline01\" else 125\ncommands=[(\"affected-validation\",[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\",*selectors])]",
+      "new": "selectedMethods=9\ncommands=[(\"miniapp-share-adapter\",['/usr/bin/python3', '-B', '-m', 'unittest', 'discover', '-s', 'Scripts/SDK/tests', '-p', 'test_miniapp_share_adapter.py', '-v'])]",
+      "count": 1
+    },
+    {
+      "label": "future original resource notice",
+      "old": "\"resourceCommit\":\"msg-2276775e76f14896ae3bb705266a4593\"",
+      "new": "\"resourceCommit\":vector[\"resourceCommit\"]",
+      "count": 1
+    },
+    {
+      "label": "original five-body metadata",
+      "old": "\"original116TestMethodBodiesPreserved\":True",
+      "new": "\"original5TestMethodBodiesPreserved\":True",
+      "count": 1
+    },
+    {
+      "label": "input preservation count label",
+      "old": "\"all6InputsUnchangedDuringCommand\":True",
+      "new": "\"all16InputsUnchangedDuringCommand\":True",
+      "count": 1
+    },
+    {
+      "label": "original five-body summary label",
+      "old": "\"original116MethodBodiesPreserved\":True",
+      "new": "\"original5MethodBodiesPreserved\":True",
+      "count": 1
+    }
+  ],
+  "wholeInverseExact": true,
+  "unchangedHelpers": [
+    "allocation",
+    "git",
+    "write"
+  ],
+  "loopBytes": 1639,
+  "loopSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"
+}

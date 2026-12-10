@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^Live Activity state",
+    "Tests/host-services.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/Expo",
+  "authoredFreezeSHA256": "5b173d583baaca1c7108963074d45a2cc1006819bc4966ceffc079c5c229309d",
+  "sourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+  "testSHA256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+  "originalHarnessSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "at": "2026-12-10T05:10:09.788523+00:00",
+  "freeBytes": 6758850560,
+  "memAvailableBytes": 3972472832,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5,
+  "pid": 43835,
+  "pgid": 43835,
+  "exit": 1,
+  "elapsedSeconds": 4.332192975911312,
+  "timedOut": false,
+  "signals": [],
+  "closure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "postTestSHA256": "96dc6fdc6e128498d00352034106f6930d6eb09545b00c80d5ac3125e6dca945",
+  "stdoutSHA256": "c22c740a6e9776f21000f4cb3748c56bf69dcddc9cd063db89a1108f202406ae",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "atEnd": "2026-12-10T05:10:14.122798+00:00",
+  "claim": "One original Expo host-services loader/test file with only the three new Live Activity state methods against original production source. Native NOT_RUN."
+}

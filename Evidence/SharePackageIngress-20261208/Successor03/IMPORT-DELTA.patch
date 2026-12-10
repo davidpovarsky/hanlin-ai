@@ -1,0 +1,10 @@
+--- immutable02/HanlinMiniAppsApp/HanlinMiniAppsApp.swift
++++ immutable03/HanlinMiniAppsApp/HanlinMiniAppsApp.swift
+@@ -8,6 +8,7 @@
+ import SwiftUI
+ import HanlinProductSplit
+ import HanlinMiniAppsBridge
++import HanlinLocalization
+ 
+ /// Independent composition of the existing Host in this process. No AI data
+ /// model or assistant credential adapter is configured in the MiniApps target.

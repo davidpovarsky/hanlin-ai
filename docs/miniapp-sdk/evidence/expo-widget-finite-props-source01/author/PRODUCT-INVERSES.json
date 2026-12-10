@@ -1,0 +1,20 @@
+{
+  "source": {
+    "path": "Packages/HanlinExpoUI/src/host-services.ts",
+    "before": "  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload));\n",
+    "after": "  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload,\n    operation === 'widgets.publishPrepared' ? (_key, value: unknown) => {\n      if (typeof value === 'number' && !Number.isFinite(value)) {\n        throw new Error('Prepared widget props contain a non-finite number.');\n      }\n      return value;\n    } : undefined));\n",
+    "originalSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+    "candidateSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+    "wholeReverseExact": true
+  },
+  "test": {
+    "path": "Scripts/Expo/Tests/host-services.test.mjs",
+    "originalBytes": 10796,
+    "originalSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+    "additionBytes": 4421,
+    "additionSHA256": "b6056ade024ee6788fc339b07af556d5c941f09281c62b4d800154a13a18c6a2",
+    "candidateSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+    "wholeReverseExact": true
+  },
+  "unaffected": "Entire source outside the one replacement is exact, including legacy widgets.publish and MiniApps ACK/return/cancel bodies; original test prefix and helpers exact."
+}

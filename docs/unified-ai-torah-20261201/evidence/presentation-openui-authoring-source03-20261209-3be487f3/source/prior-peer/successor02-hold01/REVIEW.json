@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent source/evidence review of OpenUI authoring successor02; portable output identity remains blocking",
+  "status": "PATH_IDENTITY_BLOCKER_SOURCE_FROZEN_NOT_CLEARED",
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/presentation_sdk",
+  "sourceCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "authorCohort": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable02",
+    "manifestSHA256": "c62ea39ce0f15d007923e5178b33ea6d5bd8ff4644edcf9296aa6d109fa47cfc",
+    "payloads": 105,
+    "payloadBytes": 1699089,
+    "allExact": true
+  },
+  "sourceSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+  "testSHA256": "3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937",
+  "resolvedPriorFinding": {
+    "id": "OPENUI-COPY-COLLISION",
+    "sourceScope": "Exact lexical ownership conflicts now refused. The original actual source destination and future metadata paths are passed by the sole caller; the final NS resource pass shares the same optional guard.",
+    "checks": [
+      "Actual ancestors and leaf use lstat. Only ENOENT counts as absent; other errors are propagated.",
+      "Directories, links, non-directory ancestors and differing existing bytes reject before the copy. Identical regular output is skipped without rewrite.",
+      "The original widget/default caller paths remain unguarded as before when OpenUI is absent. Original engine builders and declaration validator are byte-exact versus871.",
+      "The private retainSources return shape has exactly one adapted caller; same hashes and source destination. No duplicate output-name registry."
+    ]
+  },
+  "remainingFinding": {
+    "id": "OPENUI-PORTABLE-PROTECTED-PATH-IDENTITY",
+    "raisedBy": "/root; independently confirmed by Source",
+    "classification": "Blocking source-level Apple portability inference; not an executed vulnerability reproduction",
+    "summary": "The protected overlap predicate still compares lexical case-sensitive path spellings, which does not establish physical path identity on a case-insensitive Apple filesystem.",
+    "chain": [
+      "Original inside() at23–26 passes raw operands to path.relative and checks '..' or absolute form; it performs no Unicode normalization or case conversion.",
+      "Successor02 uses inside(owned,target) || inside(target,owned) for the retained source directory and two future metadata files.",
+      "An alternate-case future metadata spelling is not lexically equal and can be absent during lstat. Existing-file checks cannot establish safety for a file written later.",
+      "An alternate-case retained-directory spelling can denote the already retained directory on a case-insensitive filesystem while a newly named descendant leaf is still absent. Existing ancestor directory acceptance does not enforce its protected role."
+    ],
+    "examplesAsSourceReasoningOnly": [
+      "HANLIN.AUTHORING.JSON versus hanlin.authoring.json",
+      "HANLIN.VALIDATION.JSON versus hanlin.validation.json",
+      "SOURCE/child.openui versus retained source directory"
+    ],
+    "existingPolicy": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinArchivePolicy.swift",
+      "sha256": "57b142d4770a8f8916d3d651f1a727a0ae55254cc05a082db12e1c5d22f30ba2",
+      "rules": "precomposedStringWithCanonicalMapping, then lowercased(en_US_POSIX), to reject Unicode/case collisions in package paths",
+      "locations": "174–197 and359–382 of retained original readset"
+    },
+    "existingLocalPrecedent": "The same original authoring module compares ambiguous widget.json filenames using toLowerCase. Bounded original Node package-validation/installer/compatibility reads found no exported shared portable-path-key helper; this is not a repository-wide absence claim.",
+    "narrowCorrectionBoundary": "Apply a canonical, locale-stable comparison key only to protected-path overlap, reusing the original package policy. Keep global inside()/child(), actual source filenames, raw profile/result keys, source content, output registry and existing stat/byte guards unchanged. The protected output names are ASCII; do not claim universal filesystem folding.",
+    "unicodeDistinction": "A comparison key for collision prevention is distinct from rejecting every decomposed source path. The earlier proposed strict NFC byte-equality rejection remains withdrawn.",
+    "runtimeProof": "No case-insensitive filesystem, Mac, exploit, old-collision path or candidate test was executed by this reviewer."
+  },
+  "preservation": {
+    "sourceInverses": 10,
+    "sourceTo871Exact": true,
+    "priorTwoInversesToAebffExact": true,
+    "priorTestPrefixBytes": 47058,
+    "priorTestPrefixExact": true,
+    "originalTestPrefixBytes": 38723,
+    "originalTestPrefixExact": true,
+    "methods": {
+      "original": 27,
+      "predecessor": 31,
+      "successor": 35
+    },
+    "allPriorMethodIdentitiesPreserved": true,
+    "fullLiveTwoFileDiffMatches": "3e9ea943d81bebaabee4ef640b25f1d43cb865d4d854c4069ba1cf9cd2028c96",
+    "unchangedFunctions": [
+      "validateNativePresentations",
+      "buildNativeScript",
+      "buildExpo",
+      "buildScriptWidget",
+      "projectInput",
+      "parseProject",
+      "fileHashes"
+    ]
+  },
+  "testEvidence": {
+    "sourceBoundTo": "93d638/3f3af9 only",
+    "actualRuns": [
+      {
+        "directory": "successor02-affected01",
+        "resultSHA256": "d904ec50bbd136638d57d1c84c0fae0d048d0151e13f0171f4e79c829832e308",
+        "passMethods": 2,
+        "scope": "Original ScriptWidget retention and prior OpenUI positive build/revalidation"
+      },
+      {
+        "directory": "successor02-generated02",
+        "resultSHA256": "304b14d75e142cdc0e47bfd8ee298a68e87ed1c05320ae17047c225257b0bd67",
+        "passMethods": 1,
+        "authoredScenarios": 4
+      },
+      {
+        "directory": "successor02-preserved03",
+        "resultSHA256": "1e584cad94134885ee036f6966e8f9c69abbf06d020d972e6423c1553942cdd5",
+        "passMethods": 1,
+        "authoredScenarios": 4
+      },
+      {
+        "directory": "successor02-resources04",
+        "resultSHA256": "a92463a52d0fdace7c3e9a663b2eeb4592972fd0ddf1abb1918157c4fec9059b",
+        "passMethods": 2,
+        "authoredScenarios": 4
+      }
+    ],
+    "reportedPassMethods": 6,
+    "full35MethodSuite": "NOT_RUN",
+    "newDefensiveMethods": 4,
+    "authoredDefensiveScenarios": 12,
+    "scenariosNotTestCount": true,
+    "allFourNaturalZero": true,
+    "timeoutSeconds": 120,
+    "originalTermDrainSeconds": 5,
+    "originalKillDrainSeconds": 5,
+    "noSignals": true,
+    "knownClosure": "Author records all four own PID/PGID pairs absent twice; new fixture directories empty. No arbitrary-descendant or physical-reclaim claim.",
+    "priorTimeout": "candidate01 remains failed/timed out; original failed fixture retained. Prior PASS cannot be relabeled for any later source.",
+    "toolchain": "Original fixture explicit TypeScript5.9.3 override and Node24.22; actual current compiler source hash3ae9, observed0664/nlink23. No installed TypeScript6.0.3/Node24.5 environment acceptance.",
+    "native": "NOT_RUN",
+    "expoMetroBuild": "NOT_RUN",
+    "actualApplePortability": "NOT_RUN"
+  },
+  "reviewerDiagnostics": [
+    "Initial successor ancillary read used the wrong unprovided folder and raised FileNotFoundError before any write. Corrected one-level intake found metadata under candidate-source02. Original failure retained.",
+    "Static checks use Python data/byte/AST inspection and Git read-only object/diff operations. No candidate functions or execution drivers were invoked."
+  ],
+  "next": "Keep immutable02 and all six PASS unchanged. Review a separately frozen narrow source03 and only directly affected candidate defensive evidence after Root assigns it.",
+  "execution": {
+    "macCalls": 0,
+    "candidateExecutions": 0,
+    "tests": 0,
+    "worktreeEdits": 0
+  }
+}

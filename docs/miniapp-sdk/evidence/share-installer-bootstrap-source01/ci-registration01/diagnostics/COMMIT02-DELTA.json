@@ -1,0 +1,19 @@
+{
+  "source01": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication01/COMMIT.py",
+    "sha256": "439c52dbfe51e598a6baa0908c621d97494b11d2ca00f573d7123526ef217bfd"
+  },
+  "source02": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/COMMIT02.py",
+    "sha256": "4cee4f5f7bcd7b1bb9fc10acf7fd76b3b478378837c5b3d46f8aac810d3a07d6",
+    "bytes": 9000
+  },
+  "onlyChanges": [
+    "new evidence namespace",
+    "explicit absent-only observation of exact optional own branch reflog",
+    "before/after metadata calls for that optional leaf",
+    "allow normal absence or creation of that same own reflog while requiring other three expected changes"
+  ],
+  "original30_5_2_processControlExact": true,
+  "noGitMutationInPreparation": true
+}

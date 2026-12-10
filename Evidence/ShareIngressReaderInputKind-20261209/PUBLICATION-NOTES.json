@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/miniapps_share",
+  "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "branch": "hanlin/share-ingress-reader-input-kind-20261209-3be487f3",
+  "sourceManifestSHA256": "569ab6527ceac07cb11213186306e04b07af545dbfb6c33f3a75aa31d6561edb",
+  "status": "SOURCE_PEER_COMPLETE_LOCAL_COMMIT_AUTHORIZED",
+  "historicalManifestStatus": "The immutable source manifest retains SOURCE_FROZEN_PEER_PENDING as its original freeze state; the subsequent exact peer receipt is included under peer/.",
+  "rootAuthority": "Root authorized a scoped isolated local commit after peer PASS; root retains WCI, PR47 and integration references. No push or native execution in this handoff.",
+  "peerReviewSHA256": "056808fc9f33f19b8d8125ea896867165dbf32ebe7352dd1b4811d2060e5124d",
+  "peerFiles": {
+    "A2UI-COMPARISON.json": "764e79de7fa951c8d7364b955e1c604444d7a56b8bcb0f5078059028f5ce82c7",
+    "MANIFEST.json": "df1b0c96147bab8f01483e74be6871dbabb9e515fc55977d989d48dbddede863",
+    "REVIEW-METHOD.json": "94c71473e5dd2d42203ea2c056aeb197b5c876168403cafbf5d97f5a4d5ece49",
+    "REVIEW.json": "056808fc9f33f19b8d8125ea896867165dbf32ebe7352dd1b4811d2060e5124d",
+    "SOURCE-VERIFICATION.json": "851207e5a9f7d3929d4cdd74718785ed9e364c6a33d2fe28849afbeef8ceba97",
+    "TRANSFER.json": "4ec3693d7b80017f1c0ce7ad9d45d717380f7b4a7d7e0b2e25467cf4777c6594"
+  },
+  "productFiles": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+  ],
+  "originalUnchangedTestMethods": 13,
+  "testsChanged": false,
+  "Swift": "NOT_RUN",
+  "Darwin": "NOT_RUN",
+  "native": "NOT_RUN",
+  "testReplay": false,
+  "A2UIIntersection": {
+    "sourceReceiptSHA256": "6211b445e098f110fe8b182b4bd0c68402a5c2ab31408eab4a266b737f5e6aa6",
+    "packet837": [],
+    "authored14": [],
+    "packetModified": false
+  },
+  "rawReviewerDiagnostics": "The sparse-worktree test-path assumption and interrupted absent publication are retained in peer/REVIEW-METHOD.json. Neither changed candidate or test bytes.",
+  "atUTC": "2026-12-09T02:42:33.941691+00:00"
+}

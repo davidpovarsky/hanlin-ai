@@ -1,0 +1,180 @@
+{
+  "schema": "INDEPENDENT_HANLIN_SHORTCUTS_SDK_B4C_ALIGNMENT_PEER01",
+  "decision": "NO_BLOCKING_FINDING_IN_REVIEWED_SOURCE_AND_RETAINED_PORTABLE_EVIDENCE_SCOPE",
+  "reviewer": {
+    "lane": "/root/shortcuts_source",
+    "agentId": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "authorLane": "/root/miniapps_share",
+    "independence": "The reviewer did not author this two-file Hanlin pin alignment or its invocation/evidence. The reviewer previously authored the underlying standalone SDK Compose readiness source; that known authorship is disclosed and no new independent Swift acceptance is inferred."
+  },
+  "source": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01",
+    "manifest": {
+      "path": "MANIFEST.json",
+      "bytes": 13465,
+      "sha256": "081bb2611c633025e722348a35b27e142d0ae17279b59c67970fa5383a0c62fa",
+      "payloads": 59,
+      "payloadBytes": 1668450
+    },
+    "handoff": {
+      "path": "HANDOFF.json",
+      "sha256": "95c0abca5bd650e8c13e23f7542a838b73f2701335e1963b04ce6127366f0a65"
+    },
+    "patch": {
+      "path": "PRODUCT.patch",
+      "bytes": 1101,
+      "sha256": "b1a22c6cd8ab096a3d03a67baefff0cd3fd2ff5be3e72f432178d13425d9c0f6"
+    },
+    "base": "b4f82c2e981882056aa0c1df8a41323673d33480",
+    "parent": "41f0a8c45c9256f29550197670ad12e991b9827d",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+    "branch": "fix/hanlin-shortcuts-sdk-b4c-alignment-20261209-3be487f3"
+  },
+  "requestedScope": [
+    "Exact two literal reversals and one PBX graph object",
+    "Existing original generator route and unchanged eight-test evidence",
+    "Six selected host bindings; ten materialized locks and 1,803 tracked lock rows",
+    "Immutable A2UI 837-input / 14-authored-path boundary",
+    "Exact physical mode diagnostic and unchanged product/source ownership"
+  ],
+  "findings": [],
+  "independentChecks": [
+    {
+      "id": "complete-frozen-intake",
+      "result": "PASS",
+      "detail": "Read/hash/mode/UID/nlink verification of all 59 manifest payloads and exact root membership plus manifest. No absent or additional files. Payload total 1,668,450 B. Full relevant source/delta/test/producer/raw receipts were read; large inventories were compared as data."
+    },
+    {
+      "id": "two-literal-reversal",
+      "result": "PASS",
+      "detail": "Each full candidate file contains exactly one new b4c revision. Replacing only that 40-hex literal with old5361 reconstructs the complete original file byte-for-byte. JSON changes only revision; six opt-in selections, namespaces, app group and generated directory are exact."
+    },
+    {
+      "id": "single-pbx-object",
+      "result": "PASS",
+      "detail": "The only PBX object whose bytes differ is AC1E55973218BB779E3F09F3, XCRemoteSwiftPackageReference for the canonical standalone repository. Its revision requirement alone changes; the complete text outside the object is identical. This is independently established by whole-file/remainder comparisons without executing the parser or generator."
+    },
+    {
+      "id": "original-producer",
+      "result": "PASS_RETAINED_EXECUTION",
+      "detail": "Full APPLY-ORIGINAL-PIN.py and original wire_miniapps_shortcuts body were read. The wrapper uses the original function after a canonical JSON edit, validates exactly one graph object and reverse equality before writing PBX, and rechecks all other selected inputs. Retained execution records one real-output invocation, return0, 0.410834 s under20 s. Reviewer did not invoke it; full update()/Swift dump-package was not used."
+    },
+    {
+      "id": "git-and-live-source",
+      "result": "PASS",
+      "detail": "All 25 Original copies equal exact b4f82 Git blobs/modes. Current owned worktree remains that base with only the two expected unstaged changes; index clean and untracked absent. Live complete diff equals frozen patch. The other23 selected physical inputs are byte-exact. Independent read-only Git commands used GIT_OPTIONAL_LOCKS=0."
+    },
+    {
+      "id": "bindings-and-locks",
+      "result": "PASS",
+      "detail": "Each of six installed Swift bindings equals both old5361 and newb4c exact Git template bytes. Ten materialized active app/package locks retain their recorded bytes, physical modes and nlink. All1,803 tracked Package.resolved-ending paths have equal base-tree and current index blob/mode entries; this larger count includes historical evidence and does not claim all are active physical resolver inputs."
+    },
+    {
+      "id": "original-portable-tests",
+      "result": "PASS_RETAINED_EXECUTION",
+      "detail": "Complete original test52b0 is unchanged and its eight AST method identities match all eight unique raw outcomes and the case ledger. The exact candidate input25 rows/pre-run command agree with live reviewed inputs. Recorded command /usr/bin/python3 -B Scripts/SDK/tests/test_shortcuts_sdk_host.py -v ran once, return0, 8PASS/0FAIL/0ERROR/0SKIP, unittest0.296 s and outer0.536423 s under60 s. No baseline or test replay by reviewer."
+    },
+    {
+      "id": "sdk-package-inputs",
+      "result": "PASS_SOURCE_COMPARISON",
+      "detail": "Fixed old/new Git trees contain exactly the same21 Package.swift/Sources paths. Twenty are byte-identical; AIComposeInputController.swift adds the existing readiness predicate getter and consumes it in commit. Package products/targets/iOS27/Swift-v5/resource/sqlite declarations stay exact. Compose/snippets remain excluded from generated Hanlin host files, but the Compose source still belongs to the linked Actions target, so the compiled package is not claimed identical."
+    },
+    {
+      "id": "immutable-native-input-vector",
+      "result": "PASS_SCOPED_MEMBERSHIP",
+      "detail": "Exactly one of the two changed paths intersects frozen A2UI04 vector837: project.pbxproj. It matches the old5361 PBX in that vector and now differs by the reviewed revision. Neither changed path intersects authored14. Pin manifest is outside both; app lock remains exact. Six recorded frozen A2UI/source/packet/control/Q06 manifest proofs were independently rehashed without modification."
+    },
+    {
+      "id": "mode-accounting",
+      "result": "PASS_WITH_ORIGINAL_DIAGNOSTIC_PRESERVED",
+      "detail": "The initial author failure wrongly equated Git100644 with physical0644. All25 current source files are actual regular single-link0664/UID0; evidence copies are0644. Exact d449 diagnostic and bed2 correction remain in the frozen manifest. No chmod or product rewrite was used to hide the mismatch."
+    }
+  ],
+  "originalEvidence": {
+    "generationWrapper": {
+      "path": "generation01/APPLY-ORIGINAL-PIN.py",
+      "sha256": "81f014f6c9971b12117c24662a751020b22c65b5b7400e238967d351d198be14"
+    },
+    "generationReceipt": {
+      "path": "generation01/RECEIPT.json",
+      "sha256": "1620875d4da5cbe53647d348745d79b9ef897f0eda771122dde755648e8250eb"
+    },
+    "generationExecution": {
+      "path": "generation01/EXECUTION.json",
+      "sha256": "5d9665bf1f2c56343453ebcb50272444b0012df540914df03018fce66e8a016d"
+    },
+    "test": {
+      "path": "Original/Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+      "bytes": 6795,
+      "sha256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db"
+    },
+    "testPreRun": {
+      "path": "test01/PRE-RUN.json",
+      "sha256": "b11acfb223ad88b234d4a2d0cf06edb723c5c0eef5cf6fb9f746f5ee0b6474c0"
+    },
+    "testResult": {
+      "path": "test01/RESULT.json",
+      "sha256": "d6a299676fab314ca10449da23ddd9a7086f4555ff3ed5b0446605068f571d9a"
+    },
+    "testRaw": {
+      "path": "test01/stderr.log",
+      "sha256": "544b69e0d065a666e997cde25d1606d3473a18d0552d1f2ada169d067cbb3ae0"
+    },
+    "caseLedger": {
+      "path": "CASE-LEDGER.json",
+      "sha256": "057da2eda36b1748acc52b336e1a07fb8310f5e69b665548d38fc934d478c339"
+    },
+    "preservation": {
+      "path": "PRESERVATION.json",
+      "sha256": "a028db36e5ab4139e23243e1bc8b640795c30c8107b2bac84f5d75cde7d1dd10"
+    },
+    "vector": {
+      "path": "IMMUTABLE-VECTOR-IMPACT.json",
+      "sha256": "5b6b6ac37f3b74adeb16560d8b54125511514d0411c6f9bb9975ecb0b04db1ee"
+    },
+    "initialModeDiagnostic": {
+      "path": "preparation01/INITIAL-MODE-CHECK-DIAGNOSTIC.json",
+      "sha256": "d4494cd0a002753f7bc7f8ebcbbf535714725c4f5a9768959171237fbee4673c"
+    },
+    "correctedPreparation": {
+      "path": "preparation01/RESULT.json",
+      "sha256": "bed2d9ce808f1202af580671cff38e828d68d918b172622b67a31ff3ab2c3a62"
+    }
+  },
+  "independentEvidence": {
+    "checks": {
+      "path": "INDEPENDENT-SOURCE-CHECKS.json",
+      "bytes": 22645,
+      "sha256": "02be5c99e223b23fea80efbf8aaf7549ef4fb0460b5bf1a8851146667d1a4a37"
+    },
+    "membership": {
+      "path": "PACKAGE-MEMBERSHIP-CHECK.json",
+      "bytes": 2150,
+      "sha256": "11868c6ebf5c6e389d0c6c1cf23e68abe2ed8eb47a8260b54eaac469b1da2f83"
+    },
+    "checker": "INDEPENDENT-SOURCE-CHECK.py",
+    "procedure": "Only AST/data/hash checks and read-only Git commands were executed. No import or invocation of original production/test functions."
+  },
+  "acceptanceLimits": [
+    "Source acceptance only. Reviewer did not run Swift, Apple App Intents, Xcode, the original resolver, generator, installer, tests or any Mac command.",
+    "The eight retained PASS results establish the unchanged portable host-graph contracts. They do not establish Swift compile, resolved checkout, metadata, UI, ABI or Apple runtime acceptance.",
+    "The ten active lock snapshots contain no SDK pin. Canonical JSON and PBX hold the intended source revision; no hand-edited lock or actual resolved b4c checkout is asserted.",
+    "The recorded synchronous portable process return is not an independent PID/PGID or all-descendant closure observation.",
+    "Frozen A2UI04 retains the old PBX input. Root must separately decide any source/control binding before generating against this new tuple; no frozen packet was changed and no stale acceptance is promoted.",
+    "Original d3 S3/native proofs and Q05/Q06 qualification retain their exact prior scopes. No old native acceptance qualifies the new Hanlin/SDK pair.",
+    "Commit, public refs, root WCI and any native admission remain root-owned."
+  ],
+  "reviewerBookkeeping": [
+    "An initial structure display emitted a very large lock-key line and the display was clipped. This was an output-selection issue only. A bounded follow-up and the independent whole JSON/1803-row comparisons completed; no source or assertion changed.",
+    "Local executor remains offline; all current source reads and own peer persistence used the already-authorized GCP evidence path. No local execution retry."
+  ],
+  "executionCounts": {
+    "originalTestsReplayed": 0,
+    "originalGeneratorReplayed": 0,
+    "SwiftNative": 0,
+    "MacCalls": 0,
+    "productWrites": 0,
+    "branchOrRefMutations": 0
+  },
+  "utc": "2026-12-09T06:54:32.354067+00:00"
+}

@@ -1,0 +1,53 @@
+[
+  {
+    "path": "docs/miniapp-sdk/source-inventory.json",
+    "sha256": "8569089ff228aaf595caa632f4f278e950aafe6daa56913087a33c5e46f2839b",
+    "matchingInputs": []
+  },
+  {
+    "path": "docs/miniapp-sdk/extension-reachability.json",
+    "sha256": "8198f5cdd2ac66b2338a50c1b73503658df8820db56bc06749796c345f9bd7f0",
+    "matchingInputs": [
+      {
+        "location": "/sourceRefs/shareWrite/file",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+        "container": {
+          "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+          "line": 134,
+          "anchor": "store.commit(batchID, items: items)",
+          "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56"
+        }
+      },
+      {
+        "location": "/sourceRefs/shareRead/file",
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+        "container": {
+          "file": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+          "line": 227,
+          "anchor": "func pendingBatches()",
+          "sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7"
+        }
+      },
+      {
+        "location": "/sourceRefs/shareReview/file",
+        "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+        "container": {
+          "file": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+          "line": 9,
+          "anchor": "struct ChavrusaShareInboxView",
+          "sha256": "ce4058f1a6fcf36b70997fbe1534d64ffea96b1f2c76e844af228d0facf7fd49"
+        }
+      },
+      {
+        "location": "/sourceRefs/miniAppsBootstrap/file",
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "container": {
+          "file": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+          "line": 14,
+          "anchor": "@main",
+          "sha256": "0c111114d4648528f315783a24df48c2752dc67f17947695379af3c50a6a597a"
+        }
+      }
+    ]
+  }
+]

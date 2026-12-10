@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "reviewer": "/root/miniapps_share",
+  "createdAtUTC": "2026-12-08T11:46:03.348355+00:00",
+  "status": "READ_ONLY_SOURCE_REVIEW_NO_BLOCKING_FINDING",
+  "baseSourceCommit": "65901ab12e170d140b6317a71a238f6a464bf895",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3",
+  "sourceFiles": {
+    "Scripts/SDK/native_artifacts.py": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+    "Scripts/SDK/tests/test_native_artifacts.py": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43"
+  },
+  "fullDiffSHA256": "0db19f846bbfc2497d7857bb0b961f90c6448c2c759b014aa2347d1352380d92",
+  "reviewedScope": [
+    "Full candidate helper and narrow Libffi-only branch; original pinned_files, catalog/download/extraction/native-slice identity and install/rollback/receipt bodies",
+    "All eight new protocol test methods and original selected-install compatibility method; original public contracts and actual published-archive receipt"
+  ],
+  "independentSourceChecks": {
+    "removingOnlyNewHelperAndFourBranchLinesRestoresOriginalInstallerByteExact": true,
+    "originalInstallerSHA256": "fad044e7a60c72a40c59795a83b4394dc163715122282054c8713c29265d9e3b",
+    "removingOnlyNewTestClassRestoresWholeOriginalTestFileByteExact": true,
+    "originalTestSHA256": "822fca3b8a6d3aaa8c57b7d8f361f4568a58a8b01fc3fcaea35dd5f50dd10a15",
+    "originalRenameRollbackAndReceiptBytesUnchanged": true
+  },
+  "findings": [],
+  "reasoning": [
+    "Only an existing unmanaged Libffi destination reaches the new adoption branch. Other framework targets retain the original unmanaged-input refusal.",
+    "The immutable ZIP checksum and native slice identities are verified before destination adoption. Current Git blobs and modes, complete file/directory inventory, absence of symlinks, and preservation of corresponding staged bytes/modes are checked before the existing rename path.",
+    "The helper rejects dirty and staged-dirty source, missing files, untracked files or empty directories, mode changes despite core.filemode=false, and symlinked leaf/directory/root. A prepared archive may add binaries but cannot change already-tracked bytes or modes.",
+    "Positive coverage asserts exactly two added slice paths and unchanged prior bytes/modes, original verify-source acceptance, narrow receipt and idempotent managed reuse. Rejection checks preserve complete before/after snapshots, omit ownership receipt and remove temporary extraction tree.",
+    "Binary rejection additionally forbids Path.rename, making early validation causal. The rollback test injects only the staged source-to-destination rename failure and verifies one attempted replacement plus exact original-tree restoration. Other-unmanaged and original selection cases preserve compatibility."
+  ],
+  "existingExecutionEvidenceRead": {
+    "tests": {
+      "resultSHA256": "fee1a2b861fd1b2dfd08dc0db2b2040f277fb37c5c60e874346a2d164776023a",
+      "rawResultsSHA256": "568979cbbfc18554c241d4fae974aec9f71f5e35748986ca4c54b73694fce482",
+      "stderrSHA256": "b7d23d1181db484b45c6a40bff80722759173c79cee492d1fd61209a24a54f26",
+      "methods": 9,
+      "newMethods": 8,
+      "originalCompatibilityMethods": 1,
+      "subtestEvents": 17,
+      "directMethods": 4,
+      "leafChecks": 21,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "scope": "Existing GCP Git/ZIP protocol execution read; reviewer did not rerun"
+    },
+    "publishedArchive": {
+      "reportSHA256": "10c987d144f7ba4b07efdb7d69d10a5e7fce258c41990b25b998c4c4882756d8",
+      "resultSHA256": "55300de26325e280c18a039e3339226ccf651a291720dd2635090ef28fffe2a4",
+      "archiveSHA256": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+      "archiveBytes": 52120,
+      "preservedSourceRows": 23,
+      "preservationFields": [
+        "path",
+        "bytes",
+        "sha256",
+        "mode"
+      ],
+      "originalInputs": 16,
+      "librariesEqualOriginalCatalog": true,
+      "nativeSlices": 2,
+      "selectedRecords": [
+        "Libffi"
+      ],
+      "otherMissingTargets": 14,
+      "originalCLICommandsExit0": true,
+      "scope": "Existing real published archive installation in disposable GCP Git fixture; not Mac S2"
+    }
+  },
+  "reviewCheckCorrection": "An initial read-only assertion compared entire before/after rows and failed because only before rows include a source provenance annotation. Inspected the exact schema, then independently compared all 23 path/bytes/SHA256/mode tuples; all equal. No source, assertion under test, or execution evidence changed.",
+  "limits": [
+    "No Mac installation, compiler, simulator, or runtime was executed by this reviewer.",
+    "Tiny binary fixtures qualify the installer protocol only; the separate published archive receipt binds real slices, still not native runtime.",
+    "Original single-writer rename/rollback/receipt behavior is preserved. This patch does not create cross-process locking or a new atomic crash transaction; no concurrent external writer/crash recovery guarantee is claimed."
+  ],
+  "reviewerActions": {
+    "sourceMutation": false,
+    "testsExecuted": false,
+    "macCommands": 0,
+    "nativeActions": 0,
+    "deviceActions": 0
+  }
+}

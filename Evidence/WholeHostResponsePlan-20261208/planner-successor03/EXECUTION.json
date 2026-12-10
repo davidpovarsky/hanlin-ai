@@ -1,0 +1,45 @@
+{
+  "start": "2026-12-08T09:28:01.045315+00:00",
+  "end": "2026-12-08T09:28:02.014202+00:00",
+  "duration": 0.968911372940056,
+  "argv": [
+    "python3",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+    "--event-name",
+    "workflow_dispatch",
+    "--base-sha",
+    "4a3496a4cb13d71d432b0f426545886dfb028859",
+    "--head-sha",
+    "e7a147f7a364be293460d26c4361859ef3f90a5e",
+    "--target-group",
+    "exact_test_selector",
+    "--exact-test-selector",
+    "AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaAbsenceKeepsLegacyValues(),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaPreservesNativeIntegers(value:),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaRejectsMismatchedOutput(),AI_HLYTests/CanonicalMiniAppIntegrationTests/hostResponseSchemaFailurePrecedesBrokerHandler(json:),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsUndeclaredCompiledIntent(),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsHandlerlessDeclaration(),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaKeepsExactRegistrationName(actionName:),AI_HLYTests/CanonicalMiniAppIntegrationTests/directResponseSchemaRejectsInvalidBinding(mismatch:),AI_HLYTests/CanonicalMiniAppIntegrationTests/compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity()",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/source-plan01/planner-successor03/original-selector-plan.json"
+  ],
+  "returncode": 0,
+  "sourceCommit": "e7a147f7a364be293460d26c4361859ef3f90a5e",
+  "nativeTestsExecuted": 0,
+  "expectedMethods": 9,
+  "expectedCases": 15,
+  "files": [
+    {
+      "path": "original-selector-plan.json",
+      "bytes": 30445,
+      "sha256": "d3ce8c77c9a7993e46f19ac8c16dd49a146c7a661f8f173d3e69e2aebfc891e9"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "stdout.log",
+      "bytes": 17592,
+      "sha256": "cc4092e3bdf600f2f8e5ae24b0582cfef35e3f55a9934208d72872984583e0f1"
+    }
+  ]
+}

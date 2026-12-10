@@ -1,0 +1,686 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANONICAL_OPTIONAL_TEST_SELECTION_ORIGINAL_INSTALLER",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887",
+  "candidateCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3",
+  "files": [
+    {
+      "path": "Scripts/SDK/tests/test_install.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "8bf8aba982d72a1d93322643bd03f876697aacc8",
+      "baseline01": {
+        "bytes": 32571,
+        "sha256": "82173a06f1cc6f1ccce54cd30e5558602c97b431d797449eafa2ca46ccbb6f90"
+      },
+      "candidate01": {
+        "bytes": 32571,
+        "sha256": "82173a06f1cc6f1ccce54cd30e5558602c97b431d797449eafa2ca46ccbb6f90"
+      }
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "gitMode": "100755",
+      "physicalMode": 493,
+      "candidateGitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+      "baseline01": {
+        "bytes": 28012,
+        "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+      },
+      "candidate01": {
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+      }
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "gitMode": "100755",
+      "physicalMode": 493,
+      "candidateGitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+      "baseline01": {
+        "bytes": 55791,
+        "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+      },
+      "candidate01": {
+        "bytes": 55791,
+        "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+      }
+    },
+    {
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "adb6626effc0bf6f3c7f6c1648eaba34a8824808",
+      "baseline01": {
+        "bytes": 24324,
+        "sha256": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee"
+      },
+      "candidate01": {
+        "bytes": 24324,
+        "sha256": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee"
+      }
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+      "baseline01": {
+        "bytes": 30015,
+        "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303"
+      },
+      "candidate01": {
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+      }
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "baseline01": {
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+      },
+      "candidate01": {
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "baseline01": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+      },
+      "candidate01": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+      }
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+      "baseline01": {
+        "bytes": 1217,
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7"
+      },
+      "candidate01": {
+        "bytes": 1217,
+        "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7"
+      }
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "candidateGitBlob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+      "baseline01": {
+        "bytes": 1439,
+        "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936"
+      },
+      "candidate01": {
+        "bytes": 1439,
+        "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936"
+      }
+    }
+  ],
+  "argv": {
+    "baseline01": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_install.SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+      "test_install.SDKInstallTests.test_test_target_selection_changes_require_reinstall",
+      "test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+      "test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests"
+    ],
+    "candidate01": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_install"
+    ]
+  },
+  "selectedMethods": {
+    "baseline01": 4,
+    "candidate01": 18
+  },
+  "expectedCandidateMethodNames": [
+    "SDKInstallTests.test_source_only_profile_uses_pinned_git_without_native_preparation",
+    "SDKInstallTests.test_product_update_replaces_only_expected_generated_files",
+    "SDKInstallTests.test_revision_update_reuses_the_canonical_checkout",
+    "SDKInstallTests.test_actual_source_edit_is_preserved_and_blocks_update",
+    "SDKInstallTests.test_manual_generated_manifest_edit_is_not_silently_overwritten",
+    "SDKInstallTests.test_interrupted_selected_source_update_is_retryable",
+    "SDKInstallTests.test_interrupted_install_preserves_external_generated_and_source_edits",
+    "SDKInstallTests.test_selected_native_product_requires_published_assets",
+    "SDKInstallTests.test_shared_source_cache_borrows_existing_objects_and_preserves_canonical_origin",
+    "SDKInstallTests.test_sparse_bootstrap_loads_original_project_graph_dependencies",
+    "SDKInstallTests.test_sparse_bootstrap_never_materializes_unselected_application_payload",
+    "SDKInstallTests.test_mutable_ref_and_destination_escape_are_rejected",
+    "SDKInstallTests.test_nested_source_closure_materializes_pinned_files_and_calls_original_native_target_interface",
+    "SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload",
+    "SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+    "SDKInstallTests.test_test_target_selection_changes_require_reinstall",
+    "SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+    "SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests"
+  ],
+  "baselineExpected": "New feature absence only; Root classifies exact actual raw failure before candidate, no automatic continuation.",
+  "tools": [
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+      "bytes": 34886000,
+      "mode": 493,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030099,
+      "mtimeNs": 1795115321000000000,
+      "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e"
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-package",
+      "bytes": 255954416,
+      "mode": 493,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030105,
+      "mtimeNs": 1795110455000000000,
+      "sha256": "8ba8f079660ba299975aa521478743d2b02d3a63759f9d8f3b2be78e891deda8"
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-frontend",
+      "bytes": 213172936,
+      "mode": 493,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030102,
+      "mtimeNs": 1795105098000000000,
+      "sha256": "82380af09cbf87a15dcd72c7adef469ba37d455dd3f2939840b4f6ccf114c8bc"
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang-21",
+      "bytes": 168705696,
+      "mode": 493,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030050,
+      "mtimeNs": 1795103529000000000,
+      "sha256": "94e9998dcdb45d7caeb6afdabddc273e8720e97ffeffbdf3c9b01d386ac7089a"
+    },
+    {
+      "path": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "mode": 493,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4291,
+      "mtimeNs": 1795630396000000000,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+    },
+    {
+      "path": "/usr/bin/git",
+      "bytes": 4066232,
+      "mode": 493,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 64661,
+      "mtimeNs": 1796047321000000000,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a"
+    }
+  ],
+  "toolLinks": [
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+      "bytes": 12,
+      "mode": 511,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030090,
+      "mtimeNs": 1796139261481694000,
+      "isSymlink": true,
+      "linkTarget": "swift-driver",
+      "resolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver"
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "bytes": 12,
+      "mode": 511,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030114,
+      "mtimeNs": 1796139268341191000,
+      "isSymlink": true,
+      "linkTarget": "swift-driver",
+      "resolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver"
+    },
+    {
+      "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang",
+      "bytes": 8,
+      "mode": 511,
+      "uid": 999,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6030048,
+      "mtimeNs": 1796139251472092200,
+      "isSymlink": true,
+      "linkTarget": "clang-21",
+      "resolvedPath": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/clang-21"
+    }
+  ],
+  "toolQualificationUTC": "2026-12-10T07:58:47.591574+00:00",
+  "protected": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 1314440,
+      "mtimeNs": 1796782796972975600
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/index",
+      "bytes": 5088809,
+      "sha256": "dbbe8a50648417f7e61069ba6918690c6245ea6db260fe54ccae2be5e36df3c0",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5518951,
+      "mtimeNs": 1796877756550608400
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/HEAD",
+      "bytes": 67,
+      "sha256": "07b9ebc45b71bfb9e737cfd1bd0d36b89c47e6a061a027552651b49c9c6882fb",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5621160,
+      "mtimeNs": 1796824514562172700
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/info/sparse-checkout",
+      "bytes": 136589,
+      "sha256": "ae1858bf118d01517f5d5449cfe21dbf6a4aebfd28e6dcb733c41f56bc04896d",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5505087,
+      "mtimeNs": 1796864364115330800
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/logs/HEAD",
+      "bytes": 5603,
+      "sha256": "96a28ed24135136cd53bc8c6a5b4fb681b1199854d0bdc91dfbd627f4ed7962e",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5621172,
+      "mtimeNs": 1796877757039659000
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+      "bytes": 4687249,
+      "sha256": "91f277a4c5c76bf776feb0fe1b0f51df38a2ff15058f8685210129422afbf026",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5032655,
+      "mtimeNs": 1796874640085537000
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+      "bytes": 63,
+      "sha256": "7830ac9beedcfbba1b3b3224a9eaff4f46477ac32f51290c6f7b2505d869daa8",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5094790,
+      "mtimeNs": 1796775292886187000
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/info/sparse-checkout",
+      "bytes": 425,
+      "sha256": "60f1af004c10dba39877542bc39d60b8363518c2b5a32a7de271e648180099ff",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5094788,
+      "mtimeNs": 1796775292877115400
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/logs/HEAD",
+      "bytes": 6529,
+      "sha256": "3ac38e4479b9e5a609d048fab7502672911cbabf0bb5ea3b272445bb81e49a09",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 5094792,
+      "mtimeNs": 1796803556397632300
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/index",
+      "bytes": 5051526,
+      "sha256": "b105cb61bd9e1e154ed8fc02144ca0518785c9b3ddfb3b6ebf0d6c45014a0753",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722542,
+      "mtimeNs": 1796861475805922000
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/HEAD",
+      "bytes": 80,
+      "sha256": "6b761af3a02141eef0feb0a9ed9457fe4ec02b40873e9421ae3ee25cd4071a5b",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722527,
+      "mtimeNs": 1796858300493763000
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/info/sparse-checkout",
+      "bytes": 197,
+      "sha256": "ef4528c9d82fc62b7ac3806b059cbf2b42d4873df1de48c63548f03cc8bf5156",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722519,
+      "mtimeNs": 1796858300666652700
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/logs/HEAD",
+      "bytes": 396,
+      "sha256": "c075126614451b0a7deef1ec2c2ea6857f965940535fbddd94ccc61e55bd6e1d",
+      "mode": 436,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4722531,
+      "mtimeNs": 1796861475830924500
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+      "bytes": 41,
+      "sha256": "c1e7a78a014aad76eae063df68406b0187acbe5e0414d2a73cf9c702b449aebc",
+      "mode": 432,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4575525,
+      "mtimeNs": 1796803556396672800
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "c1e7a78a014aad76eae063df68406b0187acbe5e0414d2a73cf9c702b449aebc",
+      "mode": 432,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4575670,
+      "mtimeNs": 1796803471177784000
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/installer-bootstrap-nativescript-manifest-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "b38ed9fe05010997db11e1266e8ebfe2f2b9af915e6c37072fddcc25dcfd01e3",
+      "mode": 432,
+      "uid": 0,
+      "gid": 1003,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 4543345,
+      "mtimeNs": 1796861475830924500
+    }
+  ],
+  "protectedQualificationUTC": "2026-12-10T08:01:05.813037+00:00",
+  "cacheRoots": [
+    "/root/.cache/org.swift.swiftpm",
+    "/root/.cache/clang",
+    "/root/.swiftpm"
+  ],
+  "HOME": "/root",
+  "currentCacheObservation": {
+    "atUTC": "2026-12-10T07:58:47.591574+00:00",
+    "rows": [
+      {
+        "requested": "~/.cache/org.swift.swiftpm",
+        "path": "/root/.cache/org.swift.swiftpm",
+        "allocation": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0
+        },
+        "filesystem": {
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        }
+      },
+      {
+        "requested": "~/.cache/clang",
+        "path": "/root/.cache/clang",
+        "allocation": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0
+        },
+        "filesystem": {
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        }
+      },
+      {
+        "requested": "~/.swiftpm",
+        "path": "/root/.swiftpm",
+        "allocation": {
+          "exists": true,
+          "bytes": 28672,
+          "files": 3
+        },
+        "filesystem": {
+          "total": 258906374144,
+          "used": 255053819904,
+          "free": 3835777024
+        },
+        "rootIdentity": {
+          "path": "/root/.swiftpm",
+          "bytes": 4096,
+          "mode": 493,
+          "uid": 0,
+          "gid": 0,
+          "nlink": 4,
+          "device": 2049,
+          "inode": 342583,
+          "mtimeNs": 1796140310006609000
+        }
+      }
+    ],
+    "coldSwiftPMAndClang": true,
+    "cause": "UNKNOWN",
+    "qualification": "Read-only current observation, not an ownership claim or guaranteed future state."
+  },
+  "original": {
+    "driverPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/RUN.py",
+    "driverSHA256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14",
+    "fixtureGeneratorSHA256": "b28a3c6db2af4a7214c85ab86a1c8edc2a7459993f80fbf792338afb9f62c81e",
+    "fixtureGeneratorBytes": 853,
+    "historical14ResultSHA256": "68c7b4d38e06ed6b5475dbe05fba664522ee5248154c856a215e2aab4b01259a",
+    "historical14RootAcceptanceSHA256": "4c5e34fe18c074f3ab24435fbd27b0049a9fd4465491428062aa2011cd088014",
+    "historical14PeakGroupRSSBytes": 90038272,
+    "historical14PeakKnownScopeBytes": 1286144,
+    "historicalMeasurementScope": "Warm old14 only; cold current18 is a finite trial, not a success/footprint promise."
+  },
+  "newFixture": {
+    "files": [
+      {
+        "path": "Tests/CanonicalTests/Selected.swift",
+        "bytes": 131,
+        "sha256": "c3368306292ac6217f3566ad02484c792c1d86c3a78c47a10ad199ffcf31f836"
+      },
+      {
+        "path": "Tests/Fixtures/Support/Support.swift",
+        "bytes": 36,
+        "sha256": "10c5860fe8addb9da4340aaaebcedb0fc1df0c2490ef74c0734d8052dc5275ef"
+      },
+      {
+        "path": "Tests/Fixtures/Support/Resources/value.json",
+        "bytes": 13,
+        "sha256": "f7af7ae44bb8fbae8ea089ba5101c1ddd8816fbdcc29abd2235c18669ae0b5a8"
+      },
+      {
+        "path": "Tests/Fixtures/Support/PROVENANCE.txt",
+        "bytes": 49,
+        "sha256": "dc35a7a750fcbbc1376f36fd920749af5d525c8b37374e4d17cd9385738046ae"
+      },
+      {
+        "path": "Tests/UnselectedTests/Other.swift",
+        "bytes": 44,
+        "sha256": "d1e73fa885c77cdcbf8cb6b2b0e16aeabcf63b20d2b0ec844281e6d1378d1748"
+      }
+    ],
+    "totalBytes": 273,
+    "old14MethodsByteExact": true,
+    "old19DefinitionsByteExact": true,
+    "additionalProductsExported": false
+  },
+  "controls": {
+    "childSeconds": 600,
+    "termSeconds": 10,
+    "killSeconds": 5,
+    "providerSeconds": 650,
+    "sampledGroupRSSCeilingBytes": 536870912,
+    "observedOwnAndPositiveKnownCacheGrowthCeilingBytes": 67108864,
+    "eachLogBytes": 16777216,
+    "ASLimitImposed": false,
+    "groupSampleIntervalSeconds": 0.25,
+    "allocationSampleIntervalSeconds": 2,
+    "preflightMinimumFreeBytesPerFilesystem": 3573547008,
+    "duringMinimumFreeBytesPerFilesystem": 3506438144,
+    "preflightMinimumMemAvailableBytes": 6979321856,
+    "duringMinimumMemAvailableBytes": 1073741824,
+    "phaseAggregateMemoryForecastBytes": 671088640,
+    "phaseAggregateMemoryCompositionMiB": {
+      "observedChildGroup": 512,
+      "controllerForecast": 64,
+      "tmpfsRetained": 64
+    },
+    "originalMntSourceWriteProhibitionBytes": 5368709120,
+    "containment": "Original sampled guards, not kernel aggregate RSS, filesystem quota, or exhaustive cache containment."
+  },
+  "storageComparison": {
+    "knownFilesystems": [
+      {
+        "path": "/dev/shm",
+        "device": 26,
+        "role": "owned source, fixtures, logs, receipts"
+      },
+      {
+        "path": "/root",
+        "device": 2049,
+        "role": "three unchanged known cache paths; same current device as /mnt"
+      }
+    ],
+    "tmpfsAndRootEachMiB": {
+      "ownGraph": 64,
+      "unattributedGrowthRetained": 2416,
+      "situationMargin": 512,
+      "Source": 16,
+      "P": 16,
+      "Cloud": 64,
+      "HanlinSwipterm": 64,
+      "TemplateR30": 64,
+      "unresolvedOldShare5d7d": 64,
+      "ourRoot": 128,
+      "total": 3408
+    },
+    "memoryMiB": {
+      "unattributedGrowthRetained": 2560,
+      "OS": 2048,
+      "ourRoot": 256,
+      "Source": 128,
+      "P": 128,
+      "Cloud": 128,
+      "HanlinSwipterm": 256,
+      "TemplateR30": 256,
+      "unresolvedOldShare5d7d": 256,
+      "total": 6656,
+      "thisPhaseReplacesStanding128": 640
+    },
+    "duringFreeDerivation": "3408MiB minus own64MiB =3344MiB retained other growth+margin on EACH current filesystem. Both are checked, even where unknown-destination forecasts are conservatively counted twice across filesystems.",
+    "rootArchiveNonOverlap": "Root must affirm its separate archive phase closed in actual authority before staging/execution. No forecast release is inferred.",
+    "existingAllocations": "Already reflected in current free/available measurements; historical cache presence is not assumed. Each phase's fresh known-cache baseline is observed by the original sampler."
+  },
+  "futureActual": {
+    "sourcePhysicalIdentities": null,
+    "stagedInputsSHA256": null,
+    "rootAuthority": null,
+    "resourceNotice": null,
+    "rootArchiveClosureSHA256": null,
+    "baselineResult": null,
+    "baselineRootClosure": null,
+    "candidateResult": null
+  },
+  "nativeAcceptance": "NOT_RUN",
+  "installerRuntime": "NOT_RUN"
+}

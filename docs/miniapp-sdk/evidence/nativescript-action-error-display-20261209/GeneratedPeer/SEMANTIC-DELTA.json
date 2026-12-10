@@ -1,0 +1,292 @@
+[
+  {
+    "kind": "gitState",
+    "head": {
+      "rc": 0,
+      "stdout": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227\n",
+      "stderr": ""
+    },
+    "unstaged": {
+      "rc": 0,
+      "stdout": "M\tAI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~gWoJh-5ldUkjWYpUBpdCNof0uMcqg4IaooFilIjegxgjytpgKvPxQf0PCCvPW7wKeIly8lryKi-Vvs1ylDEqXA==\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~lIQrhu_z_8HrNbQoKkEDu8rzRdtOR260Rpjwo_rVghA0X862Z5FRNPNQYZPQJcm-1bG2kYwqOeiQBxkpfe8_Nw==\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/data.0~vp_jo7LheE5py1XElum53Ns9lJv_V5luhH4bsgJ84TLI7UnA5QnzrF9lDw76FV2-rQsL9sDR-fvIDQeZwdSbow==\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~gWoJh-5ldUkjWYpUBpdCNof0uMcqg4IaooFilIjegxgjytpgKvPxQf0PCCvPW7wKeIly8lryKi-Vvs1ylDEqXA==\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~lIQrhu_z_8HrNbQoKkEDu8rzRdtOR260Rpjwo_rVghA0X862Z5FRNPNQYZPQJcm-1bG2kYwqOeiQBxkpfe8_Nw==\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Data/refs.0~vp_jo7LheE5py1XElum53Ns9lJv_V5luhH4bsgJ84TLI7UnA5QnzrF9lDw76FV2-rQsL9sDR-fvIDQeZwdSbow==\nD\tEvidence/Lower19RuntimePackaging03Build-20261208/Native/execution-runtime-packaging03/Build.xcresult/Info.plist\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\nM\tPackages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\nM\tScripts/NativeScript/host-service-actions.test.mjs\nM\tScripts/NativeScript/host-services.ts\nD\tdocs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist\nD\tdocs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist\nD\tdocs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist\nD\tdocs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist\nM\tdocs/miniapp-sdk/extension-reachability.json\nM\tdocs/miniapp-sdk/extension-reachability.md\nM\tdocs/miniapp-sdk/source-inventory.json\nM\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source-run03/Scripts/SDK/native_artifacts.py\nM\tdocs/unified-ai-torah-20261201/evidence/pro03-consumer-profiles-20261202/original-descriptions/helper-source/Scripts/SDK/native_artifacts.py\n",
+      "stderr": ""
+    },
+    "staged": {
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  {
+    "kind": "output",
+    "path": "docs/miniapp-sdk/source-inventory.json",
+    "beforeBytes": 593859,
+    "beforeSHA256": "f4c90eea1eeb971a35c470c022d508856bf9515be628f4815881dbd59d84cf1f",
+    "afterBytes": 594118,
+    "afterSHA256": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+    "mode": "0o664",
+    "schema": {
+      "sourceCommit": {
+        "type": "str",
+        "count": null
+      },
+      "uncommittedSourcePaths": {
+        "type": "list",
+        "count": 4
+      },
+      "schemaVersion": {
+        "type": "int",
+        "count": null
+      },
+      "auditParser": {
+        "type": "dict",
+        "count": 5
+      },
+      "scope": {
+        "type": "str",
+        "count": null
+      },
+      "status": {
+        "type": "str",
+        "count": null
+      },
+      "evidenceBoundary": {
+        "type": "str",
+        "count": null
+      },
+      "snapshotIdentity": {
+        "type": "str",
+        "count": null
+      },
+      "extensionReachability": {
+        "type": "str",
+        "count": null
+      },
+      "preparedRuntimeContract": {
+        "type": "dict",
+        "count": 11
+      },
+      "nativeScript": {
+        "type": "dict",
+        "count": 6
+      },
+      "expo": {
+        "type": "dict",
+        "count": 8
+      },
+      "manifests": {
+        "type": "list",
+        "count": 8
+      },
+      "manifestCoverage": {
+        "type": "dict",
+        "count": 6
+      },
+      "systemServices": {
+        "type": "dict",
+        "count": 3
+      },
+      "gaps": {
+        "type": "list",
+        "count": 8
+      },
+      "sources": {
+        "type": "list",
+        "count": 104
+      }
+    },
+    "delta": [
+      {
+        "path": "$.sourceCommit",
+        "before": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+        "after": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227"
+      },
+      {
+        "path": "$.sources[52].sha256",
+        "before": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+        "after": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f"
+      },
+      {
+        "path": "$.sources[53].sha256",
+        "before": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+        "after": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52"
+      },
+      {
+        "path": "$.sources[97].sha256",
+        "before": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538",
+        "after": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157"
+      },
+      {
+        "path": "$.sources[98].sha256",
+        "before": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+        "after": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26"
+      },
+      {
+        "path": "$.uncommittedSourcePaths",
+        "beforeLength": 2,
+        "afterLength": 4
+      }
+    ]
+  },
+  {
+    "kind": "output",
+    "path": "docs/miniapp-sdk/extension-reachability.json",
+    "beforeBytes": 244753,
+    "beforeSHA256": "277e323212276772a840be12b09ca9b0deafe9f2bb475bd3dab4e77358268bac",
+    "afterBytes": 244800,
+    "afterSHA256": "1a0b1ef6cd4637ab02553139cde0c02f50164b32b2d697f8e99091d0374f4793",
+    "mode": "0o664",
+    "schema": {
+      "schemaVersion": {
+        "type": "int",
+        "count": null
+      },
+      "sourceCommit": {
+        "type": "str",
+        "count": null
+      },
+      "snapshotIdentity": {
+        "type": "str",
+        "count": null
+      },
+      "uncommittedSourcePaths": {
+        "type": "list",
+        "count": 1
+      },
+      "status": {
+        "type": "str",
+        "count": null
+      },
+      "sdkAuthority": {
+        "type": "str",
+        "count": null
+      },
+      "sdkSources": {
+        "type": "list",
+        "count": 104
+      },
+      "history": {
+        "type": "dict",
+        "count": 3
+      },
+      "targetsDeclaredInProject": {
+        "type": "list",
+        "count": 18
+      },
+      "entitlements": {
+        "type": "dict",
+        "count": 13
+      },
+      "optionalSurfaceSymbolScan": {
+        "type": "dict",
+        "count": 9
+      },
+      "optionalSurfaceSymbolScanBoundary": {
+        "type": "str",
+        "count": null
+      },
+      "sourceRefs": {
+        "type": "dict",
+        "count": 182
+      },
+      "paths": {
+        "type": "dict",
+        "count": 10
+      },
+      "matrix": {
+        "type": "list",
+        "count": 100
+      },
+      "originalLibrarySurfaces": {
+        "type": "dict",
+        "count": 4
+      },
+      "localPresentationSurfaces": {
+        "type": "dict",
+        "count": 2
+      },
+      "hostShareObservers": {
+        "type": "dict",
+        "count": 1
+      },
+      "matrixScope": {
+        "type": "str",
+        "count": null
+      },
+      "sourceReadPolicy": {
+        "type": "str",
+        "count": null
+      },
+      "systemServices": {
+        "type": "dict",
+        "count": 4
+      },
+      "acceptance": {
+        "type": "dict",
+        "count": 5
+      }
+    },
+    "delta": [
+      {
+        "path": "$.sdkSources[52].sha256",
+        "before": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+        "after": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f"
+      },
+      {
+        "path": "$.sdkSources[53].sha256",
+        "before": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+        "after": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52"
+      },
+      {
+        "path": "$.sdkSources[97].sha256",
+        "before": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538",
+        "after": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157"
+      },
+      {
+        "path": "$.sdkSources[98].sha256",
+        "before": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+        "after": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26"
+      },
+      {
+        "path": "$.sourceCommit",
+        "before": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+        "after": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227"
+      },
+      {
+        "path": "$.sourceRefs.nativeFacade.sha256",
+        "before": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+        "after": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26"
+      },
+      {
+        "path": "$.sourceRefs.projectTargets.sha256",
+        "before": "d1ee5f751bd85aeb074d11c066bd767d56a5bbfbef57f1944042d458927199ce",
+        "after": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350"
+      },
+      {
+        "path": "$.uncommittedSourcePaths",
+        "beforeLength": 0,
+        "afterLength": 1
+      }
+    ]
+  },
+  {
+    "kind": "output",
+    "path": "docs/miniapp-sdk/extension-reachability.md",
+    "beforeBytes": 57099,
+    "beforeSHA256": "985ed74b2a459cc9091384192b5f80f755c203ae03652dca892b2368fea4e02a",
+    "afterBytes": 57099,
+    "afterSHA256": "b7090e45ce79cf99fe9d0bbeac6e6f4165403c5359ba0a1958c80ece15478f1f",
+    "mode": "0o664",
+    "diff": "--- 1f05e66d2d8a3cc2d4e8499eac516070a8dd3227:docs/miniapp-sdk/extension-reachability.md\n+++ working:docs/miniapp-sdk/extension-reachability.md\n@@ -2,7 +2,7 @@\n \n Status: **IN_PROGRESS — source audit only**.\n \n-Base commit: `202e9c2564e0398e97dbdc21a86bfde7d4babda1`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n+Base commit: `1f05e66d2d8a3cc2d4e8499eac516070a8dd3227`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.\n \n The share, translation, widget and notification ingress categories × two native app engines × five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.\n"
+  },
+  {
+    "kind": "output",
+    "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+    "beforeBytes": 146859,
+    "beforeSHA256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+    "afterBytes": 146859,
+    "afterSHA256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+    "mode": "0o664",
+    "diff": ""
+  }
+]

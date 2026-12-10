@@ -1,0 +1,174 @@
+# Xcode
+#
+# gitignore contributors: remember to update Global/Xcode.gitignore, Objective-C.gitignore & Swift.gitignore
+
+## User settings
+xcuserdata/
+
+## compatibility with Xcode 8 and earlier (ignoring not required starting Xcode 9)
+*.xcscmblueprint
+*.xccheckout
+
+## compatibility with Xcode 3 and earlier (ignoring not required starting Xcode 4)
+build/
+DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+## Obj-C/Swift specific
+*.hmap
+
+## App packaging
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+## Playgrounds
+timeline.xctimeline
+playground.xcworkspace
+
+# Swift Package Manager
+#
+# Add this line if you want to avoid checking in source code from Swift Package Manager dependencies.
+# Packages/
+# Package.pins
+# Package.resolved
+# *.xcodeproj
+#
+# Xcode automatically generates this directory with a .xcworkspacedata file and xcuserdata
+# hence it is not needed unless you have added a package configuration file to your project
+# .swiftpm
+
+.build/
+
+# CocoaPods
+#
+# We recommend against adding the Pods directory to your .gitignore. However
+# you should judge for yourself, the pros and cons are mentioned at:
+# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
+#
+# Pods/
+#
+# Add this line if you want to avoid checking in source code from the Xcode workspace
+# *.xcworkspace
+
+# Carthage
+#
+# Add this line if you want to avoid checking in source code from Carthage dependencies.
+# Carthage/Checkouts
+
+Carthage/Build/
+# Accio dependency management
+/Dependencies/
+.accio/
+
+# fastlane
+#
+# It is recommended to not store the screenshots in the git repo.
+# Instead, use fastlane to re-generate the screenshots whenever they are needed.
+# For more information about the recommended setup visit:
+# https://docs.fastlane.tools/best-practices/source-control/#source-control
+
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# Code Injection
+#
+# After new code Injection tools there's a generated folder /iOSInjectionProject
+# https://github.com/johnno1962/injectionforxcode
+
+iOSInjectionProject/
+
+# Folder
+.folder
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# IDE files
+.vscode/
+.idea/
+
+# API Keys and sensitive information
+*.plist.bak
+*secrets*
+*config.json
+# Authorized immutable Scripting compatibility inputs are hash-verified data.
+!Reference/ScriptingCompatibility/Original/Compiler/tsconfig.json
+!Reference/ScriptingCompatibility/Original/Examples/**/tsconfig.json
+!Scripts/NativeScript/tsconfig.json
+Config.xcconfig
+Vendor/NodeMobile/NodeMobile.xcframework/
+Vendor/NodeMobile/NODE_LICENSE.generated.txt
+Vendor/Python/
+AI_HLY/Downstream/RuntimeCore/Node/Host/node_modules/
+Scripts/ScriptingCompiler/node_modules/
+Scripts/NativeScript/node_modules/
+Scripts/NativeScript/.ns-vite-build/
+Scripts/NativeScript/Prepared/core-fixture/
+Scripts/NativeScript/Prepared/swiftui-fixture/
+Packages/HanlinNativeScriptRuntime/Artifacts/
+Packages/HanlinExpoRuntime/Artifacts/
+Scripts/Expo/node_modules/
+Scripts/Expo/.build-probe/
+Scripts/Expo/.inspect-expo-ui/
+AI_HLY/RuntimeHostResources.zip
+
+# Logs
+*.log
+
+# Binary files
+*.a
+*.so
+*.dylib
+
+# Application bundles
+*.app
+
+# Archives
+*.zip
+!AI_HLYTests/Fixtures/ScriptingFixtures.bundle/PhysicalIPad/smart-eating-normalized.zip
+*.tar
+*.gz
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Local development
+local.properties
+scratch/
+.scratch/
+Scripts/ExpoNativeAPI/.scratch/
+
+# CI diagnostic scratch files (never committed)
+Packages/HanlinExpoRuntime/Packages/
+smoke_logs/
+build_errors.txt
+compile_errors.txt
+end_of_build.txt
+markers.txt
+simulator_build_step.txt
+timestamps.txt
+xcodebuild_tail.txt
+sim_job.log

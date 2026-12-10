@@ -1,0 +1,9 @@
+{
+  "kind": "metadata verification environment failure",
+  "initialFailure": "git diff --check exited128: unable to create threaded lstat, Resource temporarily unavailable",
+  "sourceMutationState": "The third source write and full product diff had already completed. No source write was repeated.",
+  "continuation": "Only read-only Git verification was repeated with per-command core.preloadIndex=false under the same256MiB cap; no config file changed.",
+  "candidateFailure": false,
+  "producerTestsCompilerMacExecuted": false,
+  "currentDiffCheckExit": 0
+}

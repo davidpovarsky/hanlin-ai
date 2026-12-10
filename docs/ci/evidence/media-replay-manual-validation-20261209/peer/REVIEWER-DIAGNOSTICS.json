@@ -1,0 +1,25 @@
+{
+  "scope": "REVIEWER_ONLY_DIAGNOSTICS",
+  "candidateChanged": false,
+  "candidateImportedOrInvoked": false,
+  "items": [
+    {
+      "kind": "read-only session interruption",
+      "detail": "The initial locator read encountered a local tool/session replacement. Only a read was repeated; prior durable artifacts were retained."
+    },
+    {
+      "kind": "missing optional search utility",
+      "detail": "rg was unavailable on GCP. The read-only search failed before reviewer evidence writes and used bounded Python regex/fixed-Git grep thereafter.",
+      "rawFile": "Diagnostics/RG-UNAVAILABLE-RAW.json"
+    },
+    {
+      "kind": "orchestration parse errors",
+      "count": 2,
+      "detail": "Reviewer JavaScript source for a static checker contained a literal GitHub Actions dollar-brace delimiter inside a JavaScript template string. Both failed to parse before any tool dispatch; the corrected checker constructs that delimiter from codepoint36. No author or candidate bytes changed and no candidate was invoked."
+    },
+    {
+      "kind": "display truncation",
+      "detail": "One complete performance-consumer read was retained in the tool store but its display was truncated. The saved 22940-byte source was then read in two bounded slices without rerunning any candidate."
+    }
+  ]
+}

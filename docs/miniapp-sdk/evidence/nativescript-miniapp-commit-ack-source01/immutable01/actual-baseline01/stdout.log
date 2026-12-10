@@ -1,0 +1,302 @@
+▶ MiniApps commit acknowledgments reject invalid JSON receipts without returning
+  ✖ complete: false acknowledgment (6.857929ms)
+  ✖ complete: missing acknowledgment (1.242108ms)
+  ✖ complete: JSON null (1.234385ms)
+  ✖ complete: string acknowledgment (1.460807ms)
+  ✖ complete: array receipt (1.458744ms)
+  ✖ complete: scalar receipt (0.917689ms)
+  ✖ cancel: false acknowledgment (1.45299ms)
+  ✖ cancel: missing acknowledgment (1.428425ms)
+  ✖ cancel: JSON null (2.097802ms)
+  ✖ cancel: string acknowledgment (4.131804ms)
+  ✖ cancel: array receipt (2.050009ms)
+  ✖ cancel: scalar receipt (1.145681ms)
+✖ MiniApps commit acknowledgments reject invalid JSON receipts without returning (37.375655ms)
+✔ MiniApps waits for its captured session acknowledgment before returning (6.315148ms)
+✔ MiniApps native commit errors preserve failure and never request return (4.645917ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 2
+ℹ fail 13
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 358.72838
+
+✖ failing tests:
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ complete: false acknowledgment (6.857929ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ complete: missing acknowledgment (1.242108ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ complete: JSON null (1.234385ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ complete: string acknowledgment (1.460807ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ complete: array receipt (1.458744ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ complete: scalar receipt (0.917689ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.complete',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.complete', 'miniapps.return' ],
+    expected: [ 'miniapps.complete' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ cancel: false acknowledgment (1.45299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ cancel: missing acknowledgment (1.428425ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ cancel: JSON null (2.097802ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ cancel: string acknowledgment (4.131804ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ cancel: array receipt (2.050009ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:15
+✖ cancel: scalar receipt (1.145681ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'miniapps.cancel',
+  +   'miniapps.return'
+    ]
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:70:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3/Scripts/NativeScript/Tests/miniapps-sharing.test.mjs:55:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'miniapps.cancel', 'miniapps.return' ],
+    expected: [ 'miniapps.cancel' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

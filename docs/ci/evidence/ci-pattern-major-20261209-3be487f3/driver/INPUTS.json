@@ -1,0 +1,322 @@
+{
+  "atUTC": "2026-12-09T20:48:44.102924+00:00",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+  "files": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "role": "runtime",
+      "gitMode": "100644",
+      "baseGitBlob": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+      "originalBytes": 228739,
+      "originalSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "physicalMode": 436,
+      "physicalUID": 0,
+      "physicalNlink": 1,
+      "phase": {
+        "candidate01": {
+          "bytes": 228739,
+          "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+        }
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "role": "guidance-preservation",
+      "gitMode": "100644",
+      "baseGitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "originalBytes": 14136,
+      "originalSHA256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "physicalMode": 436,
+      "physicalUID": 0,
+      "physicalNlink": 1,
+      "phase": {
+        "candidate01": {
+          "bytes": 14136,
+          "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+        }
+      }
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "role": "guidance-preservation",
+      "gitMode": "100644",
+      "baseGitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "originalBytes": 21181,
+      "originalSHA256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "physicalMode": 436,
+      "physicalUID": 0,
+      "physicalNlink": 1,
+      "phase": {
+        "candidate01": {
+          "bytes": 21181,
+          "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "role": "runtime",
+      "gitMode": "100644",
+      "baseGitBlob": "0dd2967237cfb0faeeea7ad2b3e716cefc0c52a0",
+      "originalBytes": 106256,
+      "originalSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "physicalMode": 436,
+      "physicalUID": 0,
+      "physicalNlink": 1,
+      "phase": {
+        "candidate01": {
+          "bytes": 113337,
+          "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "role": "runtime",
+      "gitMode": "100644",
+      "baseGitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "originalBytes": 192084,
+      "originalSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "physicalMode": 436,
+      "physicalUID": 0,
+      "physicalNlink": 1,
+      "phase": {
+        "candidate01": {
+          "bytes": 192084,
+          "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "role": "runtime",
+      "gitMode": "100644",
+      "baseGitBlob": "1ac1ab40175d8e192947c52e9d3a9929160c0e29",
+      "originalBytes": 86963,
+      "originalSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "physicalMode": 436,
+      "physicalUID": 0,
+      "physicalNlink": 1,
+      "phase": {
+        "candidate01": {
+          "bytes": 87769,
+          "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+        }
+      }
+    }
+  ],
+  "runtimeFiles": 4,
+  "guidanceRows": 2,
+  "protected": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/index",
+      "bytes": 5013188,
+      "sha256": "f42887c61ae126af45085448c9b1b51b7958f40643e6f39d47a028395e74e9e4",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/HEAD",
+      "bytes": 55,
+      "sha256": "05e0bcae90315794349f6f87770ac077fdde312709581c86edc3c1f38ea1fb29",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/info/sparse-checkout",
+      "bytes": 213,
+      "sha256": "f6e0be81d8c0a413ce97ec5d3bdfa04c2306dc1ed5dbbacbb8604c24b4836d08",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/ci-pattern-major-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "336c98521a6a8a8e98373327dce00962dade871b4ef748df65aa69b1908b35ae",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "tools": [
+    {
+      "requestedPath": "/usr/bin/python3",
+      "resolvedPath": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "requestedPath": "/usr/bin/git",
+      "resolvedPath": "/usr/bin/git",
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "candidateAllMethods": [
+    "test_affected_validation.AffectedValidationPlannerTests.test_agent_runtime_conversation_acceptance_tests_change_routes_to_targeted_unit",
+    "test_affected_validation.AffectedValidationPlannerTests.test_agent_runtime_conversation_ui_tests_change_routes_to_targeted_ui",
+    "test_affected_validation.AffectedValidationPlannerTests.test_appearance_fixtures_have_exact_owner_without_unreviewed_siblings",
+    "test_affected_validation.AffectedValidationPlannerTests.test_autonomous_runtime_suite_has_an_explicit_narrow_route",
+    "test_affected_validation.AffectedValidationPlannerTests.test_base_sha_resolution_error_diagnostic",
+    "test_affected_validation.AffectedValidationPlannerTests.test_canonical_adapter_unit_test_file_routes_narrow_suite_without_host",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_a_simulator_e2e_only_suppresses_device_build",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_b_nativescript_only_selects_nativescript_ui_filter",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_c_runtime_install_only_selects_runtime_ui_filter",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_d_both_affected_selects_union_ui_filter",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_e_runtime_test_only_never_selects_device_or_ipa",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_f_unmapped_targeted_ui_suite_raises_routing_error",
+    "test_affected_validation.AffectedValidationPlannerTests.test_case_f_unmapped_ui_file_fails_planner_without_fallback",
+    "test_affected_validation.AffectedValidationPlannerTests.test_combined_parent_and_child_ui_suites_prune_duplicates",
+    "test_affected_validation.AffectedValidationPlannerTests.test_component_fixture_has_exact_original_owner_without_unreviewed_siblings",
+    "test_affected_validation.AffectedValidationPlannerTests.test_composer_ui_file_routes_and_exact_consumers_remain_bounded",
+    "test_affected_validation.AffectedValidationPlannerTests.test_default_invocation_has_full_validation_false",
+    "test_affected_validation.AffectedValidationPlannerTests.test_device_packaging_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_docs_only_change_skips_all_expensive_validations",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_allow_compatible_execution_modes",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_deduplicate_and_keep_method_boundaries",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_mix_unit_and_ui_without_broadening",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_reject_invalid_members",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_selectors_reject_modes_that_skip_requested_cases",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_rejects_contradictory_full_validation",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_rejects_malformed_input",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_ui_method",
+    "test_affected_validation.AffectedValidationPlannerTests.test_exact_test_selector_routes_only_selected_unit_method",
+    "test_affected_validation.AffectedValidationPlannerTests.test_explicit_component_targeted_validation_avoids_full_acceptance",
+    "test_affected_validation.AffectedValidationPlannerTests.test_explicit_full_validation_selects_all_groups",
+    "test_affected_validation.AffectedValidationPlannerTests.test_explicit_runtime_tooling_full_acceptance_override",
+    "test_affected_validation.AffectedValidationPlannerTests.test_explicit_targeted_rerun_with_prerequisites",
+    "test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers",
+    "test_affected_validation.AffectedValidationPlannerTests.test_expo_constructor_boundary_routes_exact_unit_tests_without_full_acceptance",
+    "test_affected_validation.AffectedValidationPlannerTests.test_full_validation_enables_scriptui_fixture_staging",
+    "test_affected_validation.AffectedValidationPlannerTests.test_glob_pattern_with_wildcard_prefix_and_double_star",
+    "test_affected_validation.AffectedValidationPlannerTests.test_host_archive_prerequisite_supports_focused_sdk_selection",
+    "test_affected_validation.AffectedValidationPlannerTests.test_live_activity_lifecycle_fixtures_use_exact_split_ownership",
+    "test_affected_validation.AffectedValidationPlannerTests.test_long_running_fixture_sources_use_the_original_split_owner",
+    "test_affected_validation.AffectedValidationPlannerTests.test_manual_mode_fast_validation_only",
+    "test_affected_validation.AffectedValidationPlannerTests.test_manual_mode_runtime_bundle_only",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_dedicated_paths_require_the_existing_manual_job",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_combines_only_changed_dedicated_files",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_report_preserves_automatic_execution_outputs",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_preserves_mixed_app_routing",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_requirement_survives_exact_app_selection",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+    "test_affected_validation.AffectedValidationPlannerTests.test_media_replay_manual_rule_preserves_unmapped_path_failure",
+    "test_affected_validation.AffectedValidationPlannerTests.test_method_parentheses_do_not_admit_arguments_or_shell_syntax",
+    "test_affected_validation.AffectedValidationPlannerTests.test_model_host_context_has_a_focused_real_unit_route",
+    "test_affected_validation.AffectedValidationPlannerTests.test_narrow_non_node_suite_does_not_require_runtimecore_host",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_api_bridge_changes_require_expo_runtime_validation",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_api_template_config_uses_the_existing_expo_route",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_api_ui_suite_stages_its_existing_fixtures_without_full_fallback",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_list_fixture_inputs_use_the_original_split_owner",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_node_patch_inputs_route_to_the_bundle_pipeline",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_python_catalog_paths_keep_focused_consumers_without_rebuilding_frameworks",
+    "test_affected_validation.AffectedValidationPlannerTests.test_native_reuse_and_foundation_sdk_scripts_have_explicit_affected_routes",
+    "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_appearance_authoring_has_exact_owner",
+    "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_fixture_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_generic_wire_paths_accept_exact_native_selection_without_engine_rebuild",
+    "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_native_provider_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_nativescript_runtime_change_receives_native_release_validation",
+    "test_affected_validation.AffectedValidationPlannerTests.test_new_runtime_cases_route_to_their_exact_suite_without_full_or_native_rebuild",
+    "test_affected_validation.AffectedValidationPlannerTests.test_original_source_amendment_routes_to_the_native_preservation_guard",
+    "test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_keeps_the_exact_legacy_request",
+    "test_affected_validation.AffectedValidationPlannerTests.test_original_source_fixture_helper_selects_its_existing_consumers",
+    "test_affected_validation.AffectedValidationPlannerTests.test_original_widget_archives_select_their_existing_consumers",
+    "test_affected_validation.AffectedValidationPlannerTests.test_original_widget_native_primitives_route_actual_consumers_and_packaging",
+    "test_affected_validation.AffectedValidationPlannerTests.test_parent_suite_ai_hlytests_requires_runtimecore_host",
+    "test_affected_validation.AffectedValidationPlannerTests.test_prepared_runtime_version_constructor_cases_have_a_focused_unit_route",
+    "test_affected_validation.AffectedValidationPlannerTests.test_private_runtime_candidate_source_supports_focused_sdk_selection",
+    "test_affected_validation.AffectedValidationPlannerTests.test_python_package_manager_isolated_fast_path",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_component_manual_and_no_impact_precedence",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_empty_input_and_empty_pattern_lists",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides",
+    "test_affected_validation.AffectedValidationPlannerTests.test_routing_preserves_per_path_pattern_short_circuit_and_errors",
+    "test_affected_validation.AffectedValidationPlannerTests.test_run_runtime_tooling_acceptance_script_change_routes_to_full_acceptance",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_does_not_build_app_consumers",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_bundle_only_rejects_conflicting_operator_requests",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_center_view_change_routes_to_targeted_runtime_center_ui",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_install_ui_test_file_direct_change_runs_class_level",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_performance_test_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_full_acceptance_deduplication_and_scoped_build",
+    "test_affected_validation.AffectedValidationPlannerTests.test_runtime_tooling_target_builds_every_collected_suite_once",
+    "test_affected_validation.AffectedValidationPlannerTests.test_scripting_compiler_only_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_scripting_platform_routes_narrowed_unit_and_ui_suites",
+    "test_affected_validation.AffectedValidationPlannerTests.test_scriptui_fixture_archive_change_selects_fixture_staging",
+    "test_affected_validation.AffectedValidationPlannerTests.test_scriptui_test_file_change_selects_fixture_staging",
+    "test_affected_validation.AffectedValidationPlannerTests.test_shared_dependency_expands_to_consumers",
+    "test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_empty_parentheses_are_preserved_in_method_selectors",
+    "test_affected_validation.AffectedValidationPlannerTests.test_swift_testing_parameter_labels_are_preserved_without_argument_values",
+    "test_affected_validation.AffectedValidationPlannerTests.test_system_surface_sources_use_the_original_split_owner",
+    "test_affected_validation.AffectedValidationPlannerTests.test_test_only_change_targets_owning_suite",
+    "test_affected_validation.AffectedValidationPlannerTests.test_ui_flow_source_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_ui_performance_test_change",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unmapped_unit_suite_raises_routing_error",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unowned_source_fixture_helper_siblings_still_fail_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unowned_widget_native_sibling_still_fails_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unrelated_ui_change_skips_scriptui_fixture_staging",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_long_running_fixture_siblings_still_fail_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_native_list_fixture_siblings_still_fail_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unreviewed_system_surface_source_still_fails_closed",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_a_docs_only_change",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_b_focused_swift_change",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_c_ui_change_without_device_build",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_d_shared_dependency_expansion",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_e_toolchain_mismatch_invalidation",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_f_corrupt_cache_safe_fallback",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_g_clean_evidence_reuse",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_h_dependency_change_invalidates",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_j_deterministic_failure_handling",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_k_exact_test_selector_isolates",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_l_fake_pass_rejection",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_m_simulator_configuration_selection",
+    "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions",
+    "test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact",
+    "test_affected_validation.TestDependencyLedgerTests.test_evaluate_reuse_cli_roundtrip",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_docs_only_commit",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_accepts_identical_origin_and_target_sha",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_shared_dependency",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_invalidates_on_changed_test_specific_dependency",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_rejects_non_passing_status"
+  ],
+  "testSHA256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+  "baseCommitObject": {
+    "sha1": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+    "bytes": 388,
+    "decodedSHA256": "ff854f658a85be9eb75785e3553b9482a066fa912a2816fd79200d24ab0e0d25",
+    "localObjectReadOnly": true
+  },
+  "sourceManifestSHA256": "82db30ef0cbab6fa95fe7e9aa31c2ac9aad88dd717cd234f0bdf204a6b39eee8",
+  "sourceSelectionSHA256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363"
+}

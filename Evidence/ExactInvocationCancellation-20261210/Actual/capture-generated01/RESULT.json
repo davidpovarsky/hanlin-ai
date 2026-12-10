@@ -1,0 +1,36 @@
+{
+  "status": "CAPTURED_ACTUAL_OUTPUT_ONLY",
+  "newOutputSHA256": "f425cca6584db9dead42bc27d84d888aaedd2cc74310c7fb77d740f461121675",
+  "originalOutputSHA256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+  "sourceRows": 3,
+  "unchangedInputs": 2,
+  "oldEntriesPreserved": 101,
+  "generatedEntries": 103,
+  "freezeSHA256": "8933e9b759a357adfad7c611a87dce61c828ead452af6efc4e21e929408b85a9",
+  "generatorResultSHA256": "8b0c2f303c2dfd49a33b8f7fd2a9a9e1eda7e09f8b8309ee12fbfcae7da8e7f5",
+  "generatorProviderSHA256": "e1b38e9d91db25563aa20272e9f6856a8c004e7f365a3aadb64d19b41c638618",
+  "checkAuthoritySHA256": "88d2c8d9bf5b4fe6b11a35df137ca5bfb0f9355a8e221abf78699ea598bd9925",
+  "generatorExit": 0,
+  "generatorTimedOut": false,
+  "generatorSignals": [],
+  "pairedGeneratorClosureStillRequiredBeforeCheck": true,
+  "pre": {
+    "atUTC": "2026-12-10T16:35:35.513965+00:00",
+    "freeBytes": 19607875584,
+    "memAvailableBytes": 6457335808,
+    "allocatedBytes": 1150976
+  },
+  "prewrite": {
+    "atUTC": "2026-12-10T16:35:36.401755+00:00",
+    "freeBytes": 19606536192,
+    "memAvailableBytes": 6422548480,
+    "allocatedBytes": 1150976
+  },
+  "post": {
+    "atUTC": "2026-12-10T16:35:36.406425+00:00",
+    "freeBytes": 19606507520,
+    "memAvailableBytes": 6422548480,
+    "allocatedBytes": 1175552
+  },
+  "native": "NOT_RUN"
+}

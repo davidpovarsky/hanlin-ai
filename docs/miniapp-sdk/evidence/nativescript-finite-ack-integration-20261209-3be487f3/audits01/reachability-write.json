@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "python3",
+    "Scripts/Audit/audit_miniapp_reachability.py"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "startedUTC": "2026-12-09T14:43:52.416813+00:00",
+  "endedUTC": "2026-12-09T14:43:52.835561+00:00",
+  "elapsedSeconds": 0.4187507319729775,
+  "pid": 3722602,
+  "pgid": 3722602,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 1,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "ea1193f6a90a78cd5fd99054932487af3c4dbd959124fb847628c73dca973ffd",
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/Scripts/Audit/audit_miniapp_reachability.py\", line 14, in <module>\n    from Scripts.CI.IntegrationValidation.project_graph import parse_project\n  File \"/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/Scripts/CI/IntegrationValidation/project_graph.py\", line 9, in <module>\n    from extension_inventory import EXTENSIONS, MINIAPPS_EXTENSIONS, NEW_EXTENSION_KEYS, SIGNING_TARGETS\nModuleNotFoundError: No module named 'extension_inventory'\n"
+}

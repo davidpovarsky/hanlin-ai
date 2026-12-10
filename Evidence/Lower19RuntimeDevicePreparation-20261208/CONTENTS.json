@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3663,
+      "mode": 436,
+      "sha256": "a095addf46386a6972136d718d34c74efc90d1ae40769bd3a65a35a1fb1c0400"
+    },
+    {
+      "path": "ROOT-REVIEW.json",
+      "bytes": 1746,
+      "mode": 436,
+      "sha256": "a3057715f8349a19ba81fe2563bf04e9d2de789c55cc7a2b7ce4aa3fad8a523f"
+    },
+    {
+      "path": "Stage01Refusal/LIFECYCLE-STAGE01-INDEPENDENT-CLOSURE.json",
+      "bytes": 5516,
+      "mode": 420,
+      "sha256": "2585d512bb4fc2d6fa064a554d39c4e8a8703a243be3ee1564a8ad80ee5a804b"
+    },
+    {
+      "path": "Stage01Refusal/MANIFEST.json",
+      "bytes": 1701,
+      "mode": 420,
+      "sha256": "4cbd0fa76ebbe169e18579fed0d357a7e0881a2a714c3dabbb8f3141e72c400c"
+    },
+    {
+      "path": "Stage01Refusal/SENTINEL-JOB.json",
+      "bytes": 1343,
+      "mode": 420,
+      "sha256": "388d955ae42539a68b847fc90385dab1059a3fcd19b178527bb9c310ec8871f6"
+    },
+    {
+      "path": "Stage01Refusal/SOURCE-PEER-REVIEW.json",
+      "bytes": 2130,
+      "mode": 420,
+      "sha256": "5739b5701947480ee61941863804e7d1d4b44fbd9173736a254d159790a0bdd1"
+    },
+    {
+      "path": "Stage01Refusal/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER01.json",
+      "bytes": 5079,
+      "mode": 420,
+      "sha256": "0781ce4f9db777bd0dee1e8bbc3a498285d9e2e43e15c32d063fe5a3a4109714"
+    },
+    {
+      "path": "Stage01Refusal/SUMMARY.json",
+      "bytes": 2013,
+      "mode": 420,
+      "sha256": "6b3cf909952e0b5b37a348e4752f7a01490df21b9a2877ca31a3cb3136cef852"
+    },
+    {
+      "path": "Stage01Refusal/sentinel-job-output.log",
+      "bytes": 744,
+      "mode": 420,
+      "sha256": "6c05510820f4cefa48100570fdbe53fd8853c5aecfba5f4ef298909c496c8779"
+    },
+    {
+      "path": "Stage01Refusal/stage01-ACTIVATION.json",
+      "bytes": 722,
+      "mode": 420,
+      "sha256": "5da6ea07b147731bd78af35b88c32f9887389d28b9ebc50fa36c5e3900734068"
+    },
+    {
+      "path": "Stage01Refusal/stage01-STAGE.py",
+      "bytes": 9053,
+      "mode": 420,
+      "sha256": "698be7d3913f41dec0cbfeab1351592bbf55de8d0070772c62a61f18f07755b5"
+    },
+    {
+      "path": "Stage01Refusal/stage01-controller-packet-ACTIVATED.json.gz",
+      "bytes": 47714,
+      "mode": 420,
+      "sha256": "df321215a392895f30f254e26b517c4de2fe47fa0ca1d4f8c6b3d9da63adf760"
+    },
+    {
+      "path": "Stage02DeviceMissing/DEVICE-HANDOFF-LOWER19.json",
+      "bytes": 1301,
+      "mode": 420,
+      "sha256": "7b78d0ad918b0d20a9ec2c78e20603d421530c5f388fe4b933ce63c235657e74"
+    },
+    {
+      "path": "Stage02DeviceMissing/GCP-INTAKE.json",
+      "bytes": 527,
+      "mode": 420,
+      "sha256": "450b608c4b4f88a53e1716e6ba189737e34510767d23f773af461fef9c2fac2f"
+    },
+    {
+      "path": "Stage02DeviceMissing/LIFECYCLE-MISSING-DEVICE-CUSTODY01.json",
+      "bytes": 1806,
+      "mode": 420,
+      "sha256": "d47aa775a975859569820e9f644f88622bf6009f2e8afb9f1ba499f7c962c1e1"
+    },
+    {
+      "path": "Stage02DeviceMissing/LIFECYCLE-PACKAGING03-EXACT-DEVICE-DIAGNOSIS01.json",
+      "bytes": 2722,
+      "mode": 420,
+      "sha256": "1891355fc8c521a87ed9d31f680181b4e4d330e8d7a4ed8531b7a6445a77893c"
+    },
+    {
+      "path": "Stage02DeviceMissing/LIFECYCLE-PACKAGING03-PREACTIVATION-READONLY01.json",
+      "bytes": 1732,
+      "mode": 420,
+      "sha256": "9a82623fef2c4f0933ba69af04100338b1719bab319cfdd15009fdd9ce0d8e1b"
+    },
+    {
+      "path": "Stage02DeviceMissing/LIFECYCLE-STAGE02-INDEPENDENT-CLOSURE.json",
+      "bytes": 2495,
+      "mode": 420,
+      "sha256": "86da98f0431efa26b0eff2e390f61c986230c40285bdf9919dc5f34bbf3680f5"
+    },
+    {
+      "path": "Stage02DeviceMissing/MANIFEST.json",
+      "bytes": 2679,
+      "mode": 420,
+      "sha256": "1eef69a4797d99916d948569e8aecf48733ca3586da48160335db8303499b685"
+    },
+    {
+      "path": "Stage02DeviceMissing/OWNED-DEVICE-SHUTDOWN.json",
+      "bytes": 870,
+      "mode": 420,
+      "sha256": "4629dc152280d75738fe523915af0be844621b0c938ca88e8070dafbdeb9688a"
+    },
+    {
+      "path": "Stage02DeviceMissing/PACKAGING03-OWNED-DEVICE-READONLY.json",
+      "bytes": 5205,
+      "mode": 420,
+      "sha256": "c2b4b6290c869ab4a837a01a18164dd508bdf162e98ac0158a92de1ebb8477c3"
+    },
+    {
+      "path": "Stage02DeviceMissing/READONLY-OBSERVATION-TOOL-OUTPUT.json",
+      "bytes": 1302,
+      "mode": 420,
+      "sha256": "69d461f3ea6b032b4b125db7211945dfd6a18e9035429ef29fe74ddf4cda0877"
+    },
+    {
+      "path": "Stage02DeviceMissing/SENTINEL-STAGE02-JOB.json",
+      "bytes": 910,
+      "mode": 420,
+      "sha256": "c301a1826c83c8c80d9caed0c63da28360a010116d76cf865ce62c1cfb30d265"
+    },
+    {
+      "path": "Stage02DeviceMissing/STAGE-LIFECYCLE-PACKAGING03-CONTROLLER02.json",
+      "bytes": 14931,
+      "mode": 420,
+      "sha256": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2"
+    },
+    {
+      "path": "Stage02DeviceMissing/SUMMARY.json",
+      "bytes": 1163,
+      "mode": 420,
+      "sha256": "8d12838b4582730b52a4dac4595c09db766af3d17ff68461d26b4e26c4e9c70c"
+    },
+    {
+      "path": "Stage02DeviceMissing/stage02-ACTIVATION.json",
+      "bytes": 672,
+      "mode": 420,
+      "sha256": "2d3211ae108612704ef44f652059cd77cc16fb37483323f0c3d8faf03dfd1da3"
+    },
+    {
+      "path": "Stage02DeviceMissing/stage02-STAGE.py",
+      "bytes": 9053,
+      "mode": 420,
+      "sha256": "6d594aa28892a86031e6fc7500e42897e427b77cea187df204813246bd8b8c9c"
+    },
+    {
+      "path": "Stage02DeviceMissing/stage02-job-output.log",
+      "bytes": 321,
+      "mode": 420,
+      "sha256": "09adea61326b419909fdbc631e27995fc85919c80940331e14acc5e23283ea7c"
+    }
+  ],
+  "scope": "All payloads except CONTENTS.json itself"
+}

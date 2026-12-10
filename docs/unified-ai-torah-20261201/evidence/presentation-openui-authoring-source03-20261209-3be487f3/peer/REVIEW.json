@@ -1,0 +1,201 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_FINDING_WITHIN_REVIEWED_SOURCE_AND_PORTABLE_EVIDENCE_SCOPE",
+  "reviewer": {
+    "task": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "run": "chat-c93670e47e7c45239f4e302f4c335d38",
+    "independentSourceReviewer": true,
+    "productWriter": false
+  },
+  "scope": "Independent review of the existing OpenUI authoring declaration route and its two narrow source successors; no renderer, native execution, or public integration approval.",
+  "baseCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "current": {
+    "sourceSHA256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+    "testSHA256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+    "productPatchSHA256": "a9ae4457a7b8f52e3a6657af687955c1e95e04b102c991cb19394471ec62348b",
+    "sourceBytes": 102252,
+    "testBytes": 53432,
+    "authorDirectory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "predecessorDisposition": "Predecessor871475 is rejected for new OpenUI reachability of unconditional late copies over generated or preserved package output.",
+      "source02Disposition": "The actual retained-source directory and the two actual later metadata writer paths are supplied by the sole original caller. Existing generated targets and ancestors are checked with lstat; nonregular or differing bytes are refused, identical regular bytes are retained without rewrite. The same optional guard is passed into the original final NativeScript resource copier. No second output-name registry is introduced.",
+      "scope": "Existing widget defaults and builder source remain unchanged. This is source-level prevention and candidate-only defensive evidence; no old collision was executed."
+    },
+    {
+      "id": "F2",
+      "source02Disposition": "Source02 lexical inside() comparisons did not recognize protected-name case aliases. Source02 remains frozen with its own six selected PASS and the hold reviewd27bb; no current-source pass attribution is made.",
+      "source03Disposition": "A single replacement uses NFC plus locale-independent lowercase only on operands of the protected-path overlap comparison. This follows the retained native archive collision policy for the actual ASCII protected names. All actual filesystem paths, profile/result keys, inside()/child(), lstat/copy/resource behavior and other function bodies remain unchanged.",
+      "limits": "No strict raw NFC-path rejection was added. No universal filesystem case-folding equivalence, native APFS/HFS test or concurrent-writer guarantee is claimed."
+    }
+  ],
+  "preservation": {
+    "wholeSourceInverseChain": [
+      1,
+      10,
+      2
+    ],
+    "wholeSourceRestoresOriginal": true,
+    "originalTestPrefixBytes": 38723,
+    "originalMethodNamesPreserved": 27,
+    "source02TestPrefixBytes": 51582,
+    "source02MethodNamesPreserved": 35,
+    "currentMethods": 37,
+    "source03NewMethods": 2,
+    "source03NewAuthoredScenarios": 6,
+    "unchangedTopLevelBodiesFromSource02": 28,
+    "globalInsideAndChildExact": true,
+    "liveTwoFileGitDiffMatchesFrozenPatch": true,
+    "threeDriverWholeReversalsToOriginal": true
+  },
+  "acceptanceLimits": [
+    "Only the five current source03 selected methods are current portable PASS; the full37-method file was not run.",
+    "The source02 six selected PASS and source01 continuation outcomes remain tied to their original source/test bytes.",
+    "The original candidate01 120s timeout/cancellation remains a failed run; its retained fixture is not removed or relabeled.",
+    "The original TypeScript5.9.3 fixture override is used; this does not qualify the declared installed6.0.3 toolchain.",
+    "Expo Metro build, native Swift, actual Apple filesystem behavior, renderer/profile resolution and Share end-to-end execution remain NOT_RUN.",
+    "The reviewer ran static data/hash/Git-source comparisons only, with no candidate, test, helper, generator, controller or Mac execution.",
+    "Known PID/PGID absence and empty own fixture directories are author-recorded scope evidence; no arbitrary descendant or global process closure is asserted.",
+    "No author worktree mutation, commit, push, shared WCI change or Mac allocation by the reviewer."
+  ],
+  "finalAuthorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/MANIFEST.json",
+    "sha256": "5359cfc870312af294ae2e903831ba66d08f68797c0abd8e08444bbd38ec5dce",
+    "payloads": 139,
+    "payloadBytes": 2263302,
+    "independentAllBytesModesMembershipVerified": true
+  },
+  "preservedPriorCohorts": [
+    {
+      "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable01",
+      "manifestSHA256": "6ada80c3b8e2d5c45ebcb1f302be13603e6aebb762e8f409c43d037434616c48",
+      "payloads": 64,
+      "payloadBytes": 1110299,
+      "allExact": true
+    },
+    {
+      "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable02",
+      "manifestSHA256": "c62ea39ce0f15d007923e5178b33ea6d5bd8ff4644edcf9296aa6d109fa47cfc",
+      "payloads": 105,
+      "payloadBytes": 1699089,
+      "allExact": true
+    }
+  ],
+  "currentInputPreservation": {
+    "head": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "indexEmpty": true,
+    "trackedScopeRows": 304,
+    "originalRowsByteModeExact": 302,
+    "changedPaths": [
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs",
+      "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs"
+    ],
+    "physicalModes": {
+      "0o664": 304
+    },
+    "fullKnownGitMembershipVerified": true,
+    "currentCustody": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/SUCCESSOR03-POST-PORTABLE-CUSTODY.json",
+      "sha256": "df3ef7afad55213186d9d646f10427f71dc95c2aa34ed4ee8735a6be6395647d"
+    },
+    "scopeLimit": "This is the declared304 Host and Scripts/MiniApps input scope, not full-repository equivalence."
+  },
+  "currentRawEvidence": [
+    {
+      "directory": "successor03-alias01",
+      "resultSHA256": "97b025b80c811bd95023e37bcaff93b4adafa0f6d1c0f12d39e6d9d22adb38ff",
+      "stdoutSHA256": "32384797ca6db2e7483ede4ad0bf70018ac2a6c443cc9fae67989a8512171028",
+      "methods": 1,
+      "sameSourceTestBytes": true,
+      "naturalZero": true,
+      "knownPairAbsentTwiceRecorded": true,
+      "stderrEmpty": true,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/successor03-alias01"
+    },
+    {
+      "directory": "successor03-reference02",
+      "resultSHA256": "7cb09e6dd0a014851c7b09a3bc6a4c1be55177374508de43225a413a5296e0f3",
+      "stdoutSHA256": "d60d211f28d9149f6aeedecd9eafd6c4024ba16f67521d372ac655696e85d393",
+      "methods": 2,
+      "sameSourceTestBytes": true,
+      "naturalZero": true,
+      "knownPairAbsentTwiceRecorded": true,
+      "stderrEmpty": true,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/successor03-reference02"
+    },
+    {
+      "directory": "successor03-positive03",
+      "resultSHA256": "fbfa7b9a4dae9ff7e8f41db845b5110b038f4cd3c58843e612c181a6a4cccd97",
+      "stdoutSHA256": "b19968ba03c5b23979ebbd651902e31fa02d00d3a8b66c3b0f4628d3928156e3",
+      "methods": 2,
+      "sameSourceTestBytes": true,
+      "naturalZero": true,
+      "knownPairAbsentTwiceRecorded": true,
+      "stderrEmpty": true,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/successor03-positive03"
+    }
+  ],
+  "originalContractReview": {
+    "retainedReadset": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/SOURCE-READSET.json",
+    "originalReadsetBodiesVerified": 16,
+    "assessment": "The OpenUI branch follows the existing public native presentation discriminator, appIntent and containing engine requirements, raw profile/version/result key contract, contained regular UTF-8 source handling and original native resolution responsibility. Unknown explicit discriminators remain rejected; omitted/widget routes retain legacy validation. No new native renderer/parser/registry or public declaration was added.",
+    "policyPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable03/readset/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinArchivePolicy.swift",
+    "policySHA256": "57b142d4770a8f8916d3d651f1a727a0ae55254cc05a082db12e1c5d22f30ba2",
+    "comparisonScope": "NFC and locale-independent lowercase are applied only for collision comparison of the actual ASCII protected destination names. The raw source-path NFC-rejection proposal was withdrawn and is not implemented."
+  },
+  "priorPeerReceipts": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-openui-authoring-source01/interim01/FINDING.json",
+      "sha256": "0e2f456839c930523d3af5882bfefffa6ee1eb601a16003be75809d8346968ca",
+      "status": "F1 blocker"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-openui-authoring-source01/predecessor-final01/REVIEW.json",
+      "sha256": "438648ba790d72d787f3e046e565aaaabf64b0a4ae5f3190546f68616c64ae53",
+      "status": "source01 rejected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-openui-authoring-source01/successor02-hold01/REVIEW.json",
+      "sha256": "d27bb2e4cac2423063d42d960f378662f11b133d4b00a5b961e2c77d665c4241",
+      "status": "source02 F2 hold"
+    }
+  ],
+  "tooling": {
+    "compilerVersion": "5.9.3",
+    "nodeVersion": "24.22.0",
+    "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "compilerRecordedMode": 436,
+    "compilerRecordedLinks": 23,
+    "compilerEntryPointMetadataClaim": "Current author custody records0664/nlink23, not historical0644/nlink1. Borrowed compiler bytes are unchanged; reviewer did not modify or invoke it.",
+    "declaredInstalledToolchainQualification": "NOT_RUN"
+  },
+  "tests": {
+    "currentSelectedMethodsPass": 5,
+    "currentInvocations": 3,
+    "currentAuthoredFileMethods": 37,
+    "fullFileRun": false,
+    "source03NewMethods": 2,
+    "source03NewScenarios": 6,
+    "source02SelectedPassRemainSource02": 6,
+    "source01TimedOutInvocationRemainsFailed": true,
+    "aliasOrCollisionBaselineExecuted": false,
+    "originalBounds": {
+      "childSeconds": 120,
+      "termDrainSeconds": 5,
+      "killDrainSeconds": 5
+    },
+    "reviewerTestExecutions": 0
+  },
+  "integrationDisposition": "Ready for Root's scoped source review/integration decision. This peer does not authorize native execution, publication, generated-document regeneration or unrelated source changes.",
+  "reviewChecks": {
+    "staticCandidateInvocations": 0,
+    "sourceHashesAndReversals": true,
+    "allCurrentRawLogsRead": true,
+    "currentSnapshotMatchesWholeTwoFileGitDiff": true,
+    "MacCalls": 0,
+    "worktreeMutations": 0
+  }
+}

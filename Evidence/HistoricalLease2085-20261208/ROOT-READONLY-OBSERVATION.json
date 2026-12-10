@@ -1,0 +1,110 @@
+{
+  "atUTC": "2026-12-08T07:09:24.801568+00:00",
+  "leaseSHA256": "a2dca441e93a301dc03b2151da58c1fc33997f6f6df47eddbbe10aa9adebb7e0",
+  "lease": {
+    "workspace": "/Users/m1/builds/itorah-actions-bdec0fe-20261202",
+    "workspace_lock_key": "7e6caecdca14dd1d8585c15c.workspace.lock",
+    "project": "iTorahShortcutsKit",
+    "profile": "actions-ios27-debug",
+    "job_key": "2085ac0ed0527a02e0eb4736",
+    "package_key": "c31b2d709e58258585f2418c",
+    "derived": "/Users/m1/caches/managed/derived/2085ac0ed0527a02e0eb4736",
+    "sources": "/Users/m1/caches/managed/sources/2085ac0ed0527a02e0eb4736",
+    "packages": "/Users/m1/caches/managed/packages/c31b2d709e58258585f2418c",
+    "state": "running",
+    "pid": 81265,
+    "started": "2026-12-02T03:15:32.224606+00:00",
+    "estimate_incremental_bytes": 2147483648,
+    "before_bytes": 35990577152,
+    "ephemeral": false,
+    "child_pid": 81267
+  },
+  "canonicalManagerSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "scope": "Read-only present producer-scope reconciliation; no lease update/deletion/cache cleanup or success inference",
+  "historicalResult": "UNKNOWN",
+  "locks": [
+    {
+      "path": "/Users/m1/.local/state/mac-storage/maintenance.lock",
+      "state": "SHARED_READ_LOCK_ACQUIRED"
+    },
+    {
+      "path": "/Users/m1/.local/state/mac-storage/locks/7e6caecdca14dd1d8585c15c.workspace.lock",
+      "state": "SHARED_READ_LOCK_ACQUIRED"
+    }
+  ],
+  "originalSnapshotCommands": {
+    "psReturncode": 0,
+    "lsofReturncode": 0,
+    "processRows": 644,
+    "openFileRows": 23204,
+    "scopeMatchingArguments": [],
+    "scopeMatchingOpenFiles": [],
+    "lsofStderr": ""
+  },
+  "identityObservations": [
+    {
+      "atUTC": "2026-12-08T07:09:25.179845+00:00",
+      "identities": [
+        {
+          "pid": 81265,
+          "pidState": "ABSENT_ESRCH",
+          "sameNumericPGIDObservation": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 81267,
+          "pidState": "ABSENT_ESRCH",
+          "sameNumericPGIDObservation": "ABSENT_ESRCH"
+        }
+      ]
+    },
+    {
+      "atUTC": "2026-12-08T07:09:26.216235+00:00",
+      "identities": [
+        {
+          "pid": 81265,
+          "pidState": "ABSENT_ESRCH",
+          "sameNumericPGIDObservation": "ABSENT_ESRCH"
+        },
+        {
+          "pid": 81267,
+          "pidState": "ABSENT_ESRCH",
+          "sameNumericPGIDObservation": "ABSENT_ESRCH"
+        }
+      ]
+    }
+  ],
+  "leasePreserved": true,
+  "pinnedWorkspace": true,
+  "scopes": [
+    {
+      "path": "/Users/m1/builds/itorah-actions-bdec0fe-20261202",
+      "exists": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/2085ac0ed0527a02e0eb4736",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/2085ac0ed0527a02e0eb4736",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/caches/managed/packages/c31b2d709e58258585f2418c",
+      "exists": true
+    }
+  ],
+  "status": "NO_CURRENT_PRODUCER_SCOPE_OBSERVED",
+  "canonicalActiveLeaseRule": "state running AND (pid alive OR child_pid alive); with both absent this record is excluded by original leases() without editing the historical file",
+  "recordedDescendantCoverage": "Historical PGID/start/descendant inventory absent; current full process arguments/open-file scopes and actual workspace read-lock complement both absent leaders. This does not reconstruct an old exit result.",
+  "locksReleased": true,
+  "finishedAtUTC": "2026-12-08T07:09:26.218002+00:00",
+  "rootInterpretation": {
+    "remainingIncrementalBytes": 0,
+    "scope": "This observed Dec2 producer only; not a release of another live or newly admitted scope",
+    "basis": "Original canonical leases() already excludes a running-labelled record when both recorded PIDs are absent. Original workspace lock acquired, all scoped arguments/open files absent, source pin retained.",
+    "historicalExitCode": "UNKNOWN",
+    "leaseMutation": false,
+    "physicalBytesDeleted": 0,
+    "futureDispatchRequiresFreshAdmission": true
+  }
+}

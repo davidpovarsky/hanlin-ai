@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-09T03:44:38.113883+00:00",
+  "status": "MEMBERSHIP_ONLY_NO_PACKET_REFRESH_REQUIRED_BY_THESE_FOUR_PATHS",
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "sourceManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+  "authoredManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+  "authoredFilesSHA256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+  "frozenCount": 837,
+  "authoredCount": 14,
+  "rows": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "candidateSHA256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "inFrozen837": false,
+      "inAuthored14": false
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "candidateSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+      "inFrozen837": false,
+      "inAuthored14": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "candidateSHA256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "inFrozen837": false,
+      "inAuthored14": false
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "candidateSHA256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "inFrozen837": false,
+      "inAuthored14": false
+    }
+  ],
+  "limitations": "No package, target, resource or file membership change in this four-path product/test wave. Original A2UI004c+039c packet remains its own frozen vector. No generation, native qualification or whole-current-tree equality is inferred."
+}

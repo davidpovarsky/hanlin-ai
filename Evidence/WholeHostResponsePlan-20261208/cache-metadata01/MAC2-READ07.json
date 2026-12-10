@@ -1,0 +1,146 @@
+{
+  "at": "2026-12-08T09:28:34.270700+00:00",
+  "scope": "READ_ONLY previously recorded release donor paths, no host/source/cache mutation",
+  "root": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+  "paths": [
+    {
+      "path": "Scripts/NativeScript/node_modules",
+      "lexists": false,
+      "exists": false,
+      "symlink": false
+    },
+    {
+      "path": "build/SourcePackages",
+      "lexists": false,
+      "exists": false,
+      "symlink": false
+    },
+    {
+      "path": "Scripts/NativeScript/node_modules/.package-lock.json",
+      "lexists": false,
+      "exists": false,
+      "symlink": false
+    },
+    {
+      "path": "build/nativescript-metadata-tool/provenance.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 933,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "b763edf9f1081f2c29c5982981c7a8ed22acd2345e437aca85d11ada4784949c"
+    },
+    {
+      "path": "AI_HLY/RuntimeHostResources.zip",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 82005421,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 7967,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 8965,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 336325,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56"
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 111524,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173"
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 1274,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 8098,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 1645,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 18096,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "bytes": 9142,
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd"
+    }
+  ],
+  "inputs": []
+}

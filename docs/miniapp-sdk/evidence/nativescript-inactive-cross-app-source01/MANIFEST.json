@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "baseCommit": "9826e2040421b638be306217111fd7c9381225ed",
+  "productPaths": [
+    "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+    "AI_HLYTests/HanlinUnifiedHostServicesTests.swift"
+  ],
+  "copiedEvidenceCount": 14,
+  "generatedMetadataIncludingManifest": 3,
+  "totalPublishedPaths": 19,
+  "payloadCountExcludingThisManifest": 18,
+  "payloadBytesExcludingThisManifest": 126576,
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "bytes": 27919,
+      "sha256": "d0bcc2251f5ad020a5f295a1df5290588526a49c3013e6eb87077ba4721f71a6",
+      "gitMode": "100644",
+      "gitBlob": "29d8f4f9003a69f1762f655f17281a00c478c524"
+    },
+    {
+      "path": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+      "bytes": 34817,
+      "sha256": "08b6675936b3fe5b3ffd5b7bfff8bdc184852888d508bb1630e9409d91707999",
+      "gitMode": "100644",
+      "gitBlob": "fb3499862edf38b4174c9dcad49a0d07a9896258"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/AUTHOR-FULL-MANIFEST.json",
+      "bytes": 8736,
+      "sha256": "19e01d64f16b51f3e755195f63563a2f4bb771dea070ef858c76d39887e37bdf",
+      "gitMode": "100644",
+      "gitBlob": "c3a313afafdceec16cd44d6753d71a50124af3db"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Author/ACTUAL-GIT.patch",
+      "bytes": 4841,
+      "sha256": "68065364aa6243a04b0e2ec231b4f6e2840fe65709abaf7df4ca70d5c1c9364e",
+      "gitMode": "100644",
+      "gitBlob": "e421a29b690adcc6f04f8c716ec0b2b39f53b845"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Author/PRODUCT-REVERSALS.json",
+      "bytes": 6202,
+      "sha256": "9ac369881f3aab565bc97dc812302b71a06b51d5bfdb18a1d4bf6c312db3a161",
+      "gitMode": "100644",
+      "gitBlob": "5640557975dd21b1b76bfdbd10a8df932e7f9d15"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Author/READBACK.json",
+      "bytes": 6462,
+      "sha256": "48c6742f7a9c09b1d2b5f4413bbbbbb5c0ef84f9a28a450e6baa84cd0cf5832a",
+      "gitMode": "100644",
+      "gitBlob": "e1259b6b9fa60f5ef550a9775ce32f0e67fe80a8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Author/SOURCE-CHECKS.json",
+      "bytes": 4185,
+      "sha256": "1eaf27579c80a9ffa3eb3a9ff822872869075a2c0dd10051021cd67719106e7a",
+      "gitMode": "100644",
+      "gitBlob": "bf610f94b4d9ff98808e5824728129b43d59a217"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/CONTRACT.json",
+      "bytes": 3409,
+      "sha256": "26e9d9c2ae03284497aef30975c7de58dcfc0c4547aebb0d7fbd88241f6d3c71",
+      "gitMode": "100644",
+      "gitBlob": "805ae30635d7df0da63fbd1df35e3752e41e8b9a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/COPY-MAP.json",
+      "bytes": 8976,
+      "sha256": "97e6c29876aad73a2d0e44bb7361e5d4f106673e697dff123f80049442369b42",
+      "gitMode": "100644",
+      "gitBlob": "d242c0e175312f3e4f6d8bba8fd99358d8547e09"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Diagnostics/CREATE-PHASE01-INDEX-EXPECTATION.json",
+      "bytes": 2105,
+      "sha256": "55c427298cb7a5019cce14e0766168a4167fe4804ac711c762777e2cbf12b9ef",
+      "gitMode": "100644",
+      "gitBlob": "c7f9a6660382850f88da2a873ac9ecb0d54fa2a0"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Diagnostics/PREPARATION-PREFLIGHT01.json",
+      "bytes": 555,
+      "sha256": "ce4292a28f7e326dcfc49cb788404590137bc31c2b28212453d290aff7843ea4",
+      "gitMode": "100644",
+      "gitBlob": "f3dd66b0e7e122a4303de1bcd377103d0bc1604b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Diagnostics/TRUNCATED-READ-RESPONSE01.json",
+      "bytes": 506,
+      "sha256": "b4da5c99600a13f75f861fa36177d3c03bd6b0ea89f5b55766178af360b8a097",
+      "gitMode": "100644",
+      "gitBlob": "b71ce950b7cab3c39768d9d91613148872f110c9"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/ORIGINAL-NATIVE-ROUTE.json",
+      "bytes": 3916,
+      "sha256": "e7ab254577990d0e4b1a2ddad1f1da884a4e78db51835758930dd31f466f63f4",
+      "gitMode": "100644",
+      "gitBlob": "ddc63a91d9b79c6f105ba5132a6a372b7220c3d8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/OWNERSHIP-AND-AUTHORITY.json",
+      "bytes": 1141,
+      "sha256": "d077f43d10d57a6da6fe508666f0732ffff9d10ad8c48985a0a58e9b0a6c3428",
+      "gitMode": "100644",
+      "gitBlob": "a56e0623d7f38b0f86f8984ce9c9c7c9a8f2e20f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Peer/READBACK.json",
+      "bytes": 722,
+      "sha256": "9143400b040750a2933465dc4953bda95a7d29a0fa0271307d4ee12f14aab49e",
+      "gitMode": "100644",
+      "gitBlob": "276f47a0db550d730730b08a33213376f93b49f2"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/Peer/REVIEW.json",
+      "bytes": 6863,
+      "sha256": "8f1283986584145f6ea863a4939902c95fcdc612198b90c9cc3c5eb44c1c396d",
+      "gitMode": "100644",
+      "gitBlob": "cd8afbc33d1a9ffa48667ea78588f7957dfc0a6c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/README.md",
+      "bytes": 1939,
+      "sha256": "775e3e9434ad689fdd6bd0b0b78de77b217d12bbe89d7b1367d5fe84de42a65c",
+      "gitMode": "100644",
+      "gitBlob": "7be1f08b544f0304c5dfa581d48df71b7332becf"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/nativescript-inactive-cross-app-source01/TEST-PLAN.json",
+      "bytes": 3282,
+      "sha256": "e5de4133f04b2722a284541ed16f320b168ed09f950172f7fa5a8aa6a621bbb9",
+      "gitMode": "100644",
+      "gitBlob": "f5473fe8992c6369f290d2d0a5096489b57b104f"
+    }
+  ],
+  "authorFullManifestSHA256": "19e01d64f16b51f3e755195f63563a2f4bb771dea070ef858c76d39887e37bdf",
+  "independentReviewSHA256": "8f1283986584145f6ea863a4939902c95fcdc612198b90c9cc3c5eb44c1c396d",
+  "originalMethods": 30,
+  "currentNativeMethods": 31,
+  "newAuthoredScenarios": 5,
+  "nativeStatus": "NOT_RUN",
+  "SwiftCompile": "NOT_RUN"
+}

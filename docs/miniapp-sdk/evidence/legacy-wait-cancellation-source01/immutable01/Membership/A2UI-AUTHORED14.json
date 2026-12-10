@@ -1,0 +1,117 @@
+{
+  "base": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+      "baseSHA256": "ecb53dc4c64d62b1c12435f6adfba5059738cee2074d2272d46d33fda22073bc",
+      "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+      "bytes": 225,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UICompleteBatchValidator.swift",
+      "baseSHA256": "c1c45e5487768c9ecd72cb534125951afef1de5fc6494300144613463e8cff9d",
+      "sha256": "5582046f01070bde9e2d848cbfdd2193d2049e2c4d8bfb10508ed5ecba9d56f2",
+      "bytes": 221,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIPresentationConsumer.swift",
+      "baseSHA256": "9a657852b0c346c390daf63621241d5aca249a32ba90951bc2ecf637280bd9fc",
+      "sha256": "d36a7887ce71a842362e858e9d268791ee3dbfc70f3d17276c9de16079502ade",
+      "bytes": 224,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "AI_HLYTests/HanlinA2UICompleteBatchValidatorTests.swift",
+      "baseSHA256": "f69985d7cf62c137053f595f7e9c7e54e388d0dcf4122fd12ea055cf4a2cfc85",
+      "sha256": "67eed6093e4bd829334088d937f5622afd527fc4c508c76c21c6ae17af042032",
+      "bytes": 12619,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "baseSHA256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "sha256": "c7f34fd46a50c72725803c7c07bcd79a6abc5f1812dc9619549e2fa3a9cf9b95",
+      "bytes": 7446,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIAgentPresentationAdapter.swift",
+      "baseSHA256": null,
+      "sha256": "9e703d9f8d48800b6571083ac8f90babae93c91a9232f849a7b817f54cfddbf4",
+      "bytes": 18388,
+      "gitMode": "100644",
+      "worktreeMode": 420
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UICompleteBatchValidator.swift",
+      "baseSHA256": null,
+      "sha256": "4a4c65071a906ebfcc0e1c0f9a459c0ad32076901924125a4d36cd2aab1d965e",
+      "bytes": 5075,
+      "gitMode": "100644",
+      "worktreeMode": 420
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UIAgentPresentation/HanlinA2UIPresentationConsumer.swift",
+      "baseSHA256": null,
+      "sha256": "8ce2e0dfb9282601159126b1857108386b0e159edc826e4ba2be65a3c4078662",
+      "bytes": 4889,
+      "gitMode": "100644",
+      "worktreeMode": 420
+    },
+    {
+      "path": "Scripts/SDK/application_products.json",
+      "baseSHA256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd",
+      "sha256": "3cdfca93d48b594f7d521f5a27143a0aa9f897770589576ddcfd4a3006a71e05",
+      "bytes": 4940,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "baseSHA256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "sha256": "340232b550b78e240a55ea68923ade0f62ac25463289061b4dd4b52fb65a2038",
+      "bytes": 32947,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "baseSHA256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "sha256": "26354bc53972cb4cc0da896120fcdfa09c7408bd0bc14102197315669ee75ec2",
+      "bytes": 27754,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "Scripts/SDK/tests/test_host_link_ownership.py",
+      "baseSHA256": "23b8c2ed886fc5cf77a467acfb2da47556c08b4e728ebcd1bd95aae3dd274711",
+      "sha256": "ec30bb5c67937809b5a4c971201ae5dfdf98f0ce6e7e98272fd93536591764cf",
+      "bytes": 19350,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "docs/a2ui/PUBLIC_PRESENTATION_CONSUMER.md",
+      "baseSHA256": "97244f5a2f6075f048f64ad77df6ffa362bda2b99ba080a098892183af0d54a0",
+      "sha256": "b5b2d2022d334b74d151b1ec48749f6a8f45fef791e87601e64de180fc53ae03",
+      "bytes": 15602,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "baseSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "sha256": "dc4ae06abaceed376fe2a02caf21c216afb709ea7e528ad9a082a16baaaeac3c",
+      "bytes": 4461,
+      "gitMode": "100644",
+      "worktreeMode": 436
+    }
+  ]
+}

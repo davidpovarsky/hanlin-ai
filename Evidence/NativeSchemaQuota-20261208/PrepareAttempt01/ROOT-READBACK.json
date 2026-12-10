@@ -1,0 +1,72 @@
+{
+  "owner": "/root",
+  "status": "REFUSED_PREPARE_BEFORE_CHILD_ACCEPTED_AS_FAILURE",
+  "utc": "2026-12-08T14:13:07.997837+00:00",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "nativeHost": "host_a7a5c99a2800101b",
+  "actualJob": "job_6f53ca3563ab",
+  "actualFirstAdmission": {
+    "sha256": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+    "availablePagesEstimateBytes": 3132456960,
+    "requiredBytes": 4294967296,
+    "shortfallBytes": 1162510336
+  },
+  "failure": "Original run_phase.py first measured available-page assertion refused before second admission, guardian or prepare child.",
+  "rootActualReadback": {
+    "utc": "2026-12-08T14:13:07.997837+00:00",
+    "files": [
+      {
+        "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/execution-prepare01/ADMISSION-FIRST.json",
+        "sha256": "6cfb1327690026fa89227870a9639bc5350d4ad61699638887948ac4965f28dc",
+        "bytes": 2501,
+        "mode": "0o644"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/prepare01-readback01/POST-REFUSAL-CLOSURE.json",
+        "sha256": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f",
+        "bytes": 3661,
+        "mode": "0o644"
+      },
+      {
+        "path": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01/prepare01-readback01/OBSERVER-CLOSURE.json",
+        "sha256": "693381c0e8e1309825cd7680c0ae59a5c1ff86b84c8355962f131ea2614703b4",
+        "bytes": 531,
+        "mode": "0o644"
+      }
+    ],
+    "processes": [
+      {
+        "pid": 28150,
+        "pidState": "ABSENT_ESRCH",
+        "groupState": "ABSENT_ESRCH"
+      },
+      {
+        "pid": 29011,
+        "pidState": "ABSENT_ESRCH",
+        "groupState": "ABSENT_ESRCH"
+      }
+    ],
+    "phaseFiles": [
+      "ADMISSION-FIRST.json"
+    ],
+    "absentPreparedAndFuturePaths": [
+      "PREPARED_INPUTS.json",
+      "RetainedModules",
+      "RetainedOriginalDependencies-112.a",
+      "xcode-derived",
+      "execution-generate01",
+      "execution-build01",
+      "fixture/host/HanlinSchemaQuotaLab.xcodeproj"
+    ],
+    "signals": 0,
+    "productCommands": 0
+  },
+  "productTestsExecuted": 0,
+  "prepareAccepted": false,
+  "automaticRetry": false,
+  "limits": [
+    "No RESULT.json was created by the refused preparation; no synthetic phase result is substituted.",
+    "Source59 59 cases remain NOT_RUN.",
+    "Historical config-CAS memory samples do not override the later actual preparation refusal."
+  ]
+}

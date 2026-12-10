@@ -1,0 +1,52 @@
+{
+  "status": "ONE_SOURCE_MATERIALIZATION_ONLY_AUTHORIZED",
+  "utc": "2026-12-08T13:12:14.768664+00:00",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "owner": "/root/miniapps_share",
+  "host": "host_a7a5c99a2800101b",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "rootSourceReviewSHA256": "22972614d7ed34be81e9bdc81a0af075e62625d8cf362fb0c571bd73a04df9e3",
+  "peerSHA256": "ae4f1137dec3d32585acff629cae6642c9de6c3cd24619b92e56d8cfc32b6d58",
+  "activatedConfigSHA256": "f078d6ff02e8bf984aa98b88a99dcff0dd9c0709d18c23e74d488fd450ae2ed9",
+  "activatedStagerSHA256": "b83c00a77a56b0024f214a4083976c3ce7f13582007c8ccabf964e3fb5df2a2b",
+  "packetSHA256": "408e45b2c83724b4c106262b5454d33b3091ec6dafe7ded7c9eee11ae2f809ae",
+  "packetBytes": 427115,
+  "payloadFiles": 202,
+  "tarMembers": 203,
+  "uploadPath": "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-producer-stage01/source-payload-408e45b2.tar.gz",
+  "rootActivationChecks": [
+    "Exactly4configfields change; stageAuthorized/peerReserve/currentOwnerLedger/rootAdmissionReference.",
+    "Replacing exactlyone activatedSTAGE_CONFIG_SHA literal reconstructs originaled737 byte-for-byte; all8functionASTs identical.",
+    "Frozenpacket408e unchanged; all phasecontrols stillfalse/null."
+  ],
+  "budget": {
+    "stageBytes": 16777216,
+    "bodySeconds": 30,
+    "outerSeconds": 45,
+    "minimumAvailableBytes": 2684354560,
+    "requiredPressure": 1,
+    "maximumNewSwapoutBytes": 0,
+    "osMarginBytes": 4294967296,
+    "peerReserveBytes": 4429185024
+  },
+  "ledgerSHA256": "8f8174b45fa469a71c37d840e5e770272e1f41a03b6fe902f86a025d66ec0763",
+  "dispatchConditions": [
+    "Fresh original inbox beforedispatch and originalpairedguards; added samehost commitments exceeding current4.125GiB require updated concrete binding beforedispatch.",
+    "Presentation readiness02 controlstage must be closed or not concurrently committed; root sequences its future devicephase after this source materialization. Do not mislabel its futuregrowth0 if active.",
+    "Exact absentupload, overwritefalse; originalabsentparent/root guards and45souter; no remove/retry.",
+    "Return actualrawMATERIALIZATION, all202payload custody and independentPID/PGIDclosure. Rootreadback before originalsourceprepare."
+  ],
+  "authorization": {
+    "upload": true,
+    "sourceStage": true,
+    "prepare": false,
+    "generate": false,
+    "build": false,
+    "sign": false,
+    "test": false,
+    "device": false,
+    "runtime": false,
+    "release": false
+  }
+}

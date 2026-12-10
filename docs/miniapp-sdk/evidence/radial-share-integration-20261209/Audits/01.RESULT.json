@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/local/bin/node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--write"
+  ],
+  "sourceBase": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+  "mergeHeads": [
+    "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+    "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+  ],
+  "auditorRepairSHA256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+  "startedAtUTC": "2026-12-09T05:10:49.116840+00:00",
+  "elapsedSeconds": 1.2090031569823623,
+  "exit": 0,
+  "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+  "stderr": "",
+  "timeoutSeconds": 60,
+  "scope": "Original source audit/generator only, synchronous subprocess completion; no native or E2E claim"
+}

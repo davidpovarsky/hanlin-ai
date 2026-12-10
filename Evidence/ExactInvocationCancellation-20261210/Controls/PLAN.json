@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01",
+  "sourceRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01/Repository",
+  "sourceManifestGit": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+  "inputVectorSHA256": "dd6a84f19c983c6352503f421658c6fa36b8df6a7956a6ed7a84e944baeb0d50",
+  "dependencySHA256": "28211b28ed14aecdd7ed35b9b6dab37989562d793f41ce51a361ec2d6d335714",
+  "actualAuthority": null,
+  "generatedSourceFreeze": null,
+  "commandsPerPhase": 1,
+  "outerProviderSeconds": 180,
+  "phases": {
+    "generator": {
+      "pythonPath": "/usr/bin/python3",
+      "pythonRealPath": "/usr/bin/python3.12",
+      "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "producerPath": "Scripts/SDK/generate_app_intents_resources.py",
+      "producerSHA256": "91eb511efe9ac6769f65f2aee44c9b8058c11da06115a106c3bc12029178cc46",
+      "catalogPath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "catalogSHA256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+      "outputPath": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "expectedSourceRows": 3,
+      "expectedDependencyRows": 127,
+      "expectedToolLinks": 1,
+      "resourcePlan": {
+        "minimumFreeBytes": 5368709120,
+        "minimumMemAvailableBytes": 1073741824,
+        "forecastDiskBytes": 16777216,
+        "forecastRAMBytes": 134217728,
+        "phaseOnly": true,
+        "exclusiveOfOtherAgentScopes": false,
+        "proposalOnly": true,
+        "originalNoASLimitInDirectAncestor": true
+      },
+      "claim": "Original AppIntents host resource projection/check only; no Swift/native/Shortcuts acceptance.",
+      "freeze": "INITIAL-SOURCE-FREEZE.json",
+      "expectedResult": "The original producer writes its one declared host table.",
+      "outputMutates": true,
+      "baselineCommand": [
+        "/usr/bin/python3",
+        "Scripts/SDK/generate_app_intents_resources.py"
+      ]
+    },
+    "check": {
+      "pythonPath": "/usr/bin/python3",
+      "pythonRealPath": "/usr/bin/python3.12",
+      "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "producerPath": "Scripts/SDK/generate_app_intents_resources.py",
+      "producerSHA256": "91eb511efe9ac6769f65f2aee44c9b8058c11da06115a106c3bc12029178cc46",
+      "catalogPath": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "catalogSHA256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+      "outputPath": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "expectedSourceRows": 3,
+      "expectedDependencyRows": 127,
+      "expectedToolLinks": 1,
+      "resourcePlan": {
+        "minimumFreeBytes": 5368709120,
+        "minimumMemAvailableBytes": 1073741824,
+        "forecastDiskBytes": 16777216,
+        "forecastRAMBytes": 134217728,
+        "phaseOnly": true,
+        "exclusiveOfOtherAgentScopes": false,
+        "proposalOnly": true,
+        "originalNoASLimitInDirectAncestor": true
+      },
+      "claim": "Original AppIntents host resource projection/check only; no Swift/native/Shortcuts acceptance.",
+      "freeze": "GENERATED-SOURCE-FREEZE.json",
+      "expectedResult": "The original check exits0 and leaves all three source files unchanged.",
+      "outputMutates": false,
+      "baselineCommand": [
+        "/usr/bin/python3",
+        "Scripts/SDK/generate_app_intents_resources.py",
+        "--check"
+      ]
+    }
+  },
+  "sequence": [
+    "stage once",
+    "generator once",
+    "capture actual output without importing product",
+    "original independent paired CLOSE(generator)",
+    "check once",
+    "original independent paired CLOSE(check)"
+  ],
+  "stopOnAnyUnexpectedFailure": true,
+  "sourceStatus": "INERT_NOT_STAGED_NOT_RUN",
+  "sourcePacketReadback": "86a5c4c79a950308a73ba9e5a1c86a053bbf37a9",
+  "originalArgvField": "baselineCommand is the unchanged original controller field name; it contains the actual generator/check argv for its phase."
+}

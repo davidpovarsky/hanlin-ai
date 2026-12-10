@@ -1,0 +1,16 @@
+✔ generated API inventory agrees with actual installed native exports and original catalog provenance (876.725802ms)
+▶ unrefined optional synchronous native results require an explicit result schema
+  ✔ String? cannot become a non-optional result (34.455685ms)
+  ✔ String! cannot become a non-optional result (26.392102ms)
+  ✔ [String]? cannot become a non-optional result (25.63923ms)
+  ✔ [AnyHashable: Any]! cannot become a non-optional result (36.421214ms)
+  ✔ non-optional primitives retain the original fallback (509.354127ms)
+✔ unrefined optional synchronous native results require an explicit result schema (814.906314ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2229.649326

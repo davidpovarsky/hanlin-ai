@@ -1,0 +1,30 @@
+{
+  "kind": "EXPO_CANCELLED_DELIVERY_SOURCE_CANDIDATE",
+  "base": "8321f585f424253395850b1633942818de2412ba",
+  "branch": "hanlin/expo-action-cancellation-20261208-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-action-cancellation-3be487f3",
+  "peerScope": [
+    "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift",
+    "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+    "docs/miniapps/entrypoints-and-system-surfaces.md"
+  ],
+  "actual": {
+    "baseline": "Original TS service expected-positive regression FAILED on unknownInvocation transport fixture; Swift not executed",
+    "focused": "Original test file: 10 top-level methods; raw Node26 PASS outcomes includes16 nested subtests (23 leaf tests); no rerun of Form52",
+    "swift": "12 authored methods (4 original +8 new), NOT_RUN",
+    "nativeAdapter": "SOURCE_ONLY; no Expo/native/Darwin execution"
+  },
+  "remaining": [
+    "Independent source peer",
+    "Original native Swift/channel and Expo adapter acceptance"
+  ],
+  "implementationBound": "One runtime delivery slot in original actor; generic next/complete preserved; per-delivery token binds scheduled cancellation and ACK; close clears slot",
+  "noNewEngineQueueSessionOrCatalog": true,
+  "predecessorManifestSHA256": "d7bc87a0113344606d8fa9a7db493dfa56d9dd308345fd67d2cf52fa699c688b",
+  "deltaFromImmutable01": "Original entrypoint doc only; all five operational/test files and raw test receipts unchanged",
+  "metadataAssemblyFailurePreserved": "SOURCE-ASSEMBLY-FAILURE01.json; partial immutable02 unchanged, no tests rerun",
+  "deltaFromImmutable03": "Four binding-name corrections in one unexecuted Swift test; original assertions and all operational source/JS test/Node receipts unchanged"
+}

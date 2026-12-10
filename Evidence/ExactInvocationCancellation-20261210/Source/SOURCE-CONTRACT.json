@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_CANDIDATE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "scope": {
+    "authoredPaths": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+        "bytes": 2003,
+        "sha256": "741f081f06f7ac255cc8edfdbddb99c2319aef1892a80153f91a672470b91fb7",
+        "gitBlob": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b",
+        "mode": "100644"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+        "bytes": 31227,
+        "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90",
+        "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+        "mode": "100644"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "bytes": 763468,
+        "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+        "gitBlob": "56d0735a5dfbb78de140a9e729b88f7a633663cd",
+        "mode": "100644"
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "bytes": 6907,
+        "sha256": "91eb511efe9ac6769f65f2aee44c9b8058c11da06115a106c3bc12029178cc46",
+        "gitBlob": "cdc8f115f23a9711b3162443e1aa542dbdf4f937",
+        "mode": "100644"
+      }
+    ],
+    "generatedPathPending": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+    "refsUpdated": false,
+    "sourceWorktreeCreated": false
+  },
+  "finding": "Existing LongRunningIntent cancellation callbacks cancel their own currently executing invocation. No separately parameterized exact-invocation cancellation AppIntent was found in the inspected original main app/package intents. The canonical store already implements the required transition.",
+  "originalBehavior": [
+    {
+      "recordedBefore": "queued",
+      "afterRequest": "cancelled",
+      "meaning": "Original store sets cancellationRequested and records queued cancellation; executor admission is unchanged."
+    },
+    {
+      "recordedBefore": "running",
+      "afterRequest": "running",
+      "meaning": "Original store sets cancellationRequested while preserving the running lease. Only the original executor/owner can publish its actual terminal outcome."
+    },
+    {
+      "recordedBefore": "terminal (all original terminal statuses)",
+      "afterRequest": "same terminal status",
+      "meaning": "The original store returns the existing receipt without rewriting it."
+    },
+    {
+      "recordedBefore": "missing exact UUID",
+      "afterRequest": "existing localized missing error",
+      "meaning": "Only original missingCommand is translated; no latest-record search."
+    },
+    {
+      "recordedBefore": "invalid UUID input",
+      "afterRequest": "existing localized invalidInvocation error",
+      "meaning": "Canonical parser executes before the default host store opens."
+    },
+    {
+      "recordedBefore": "already cancelled caller task",
+      "afterRequest": "CancellationError",
+      "meaning": "Task.checkCancellation precedes the sole mutation request."
+    }
+  ],
+  "boundaries": {
+    "policy": "Exact copied Get intent compiler/availability/allowedExecutionTargets block and supportedModes background declaration.",
+    "parser": "HanlinInvocationResultFile.invocationID(from:)",
+    "store": "HanlinScriptExtensionStore.requestCancellation(_:)",
+    "output": "ReturnsValue<String> containing the returned original receipt.status.rawValue; snapshot, not a completion guarantee.",
+    "unchanged": [
+      "main app/legacy intents",
+      "Wait intent",
+      "Get intent/parser/error definitions",
+      "queue/locking/receipt records",
+      "executor polling and handler drain",
+      "namespace/App Group selection",
+      "terminal receipt values",
+      "package target and product declarations"
+    ],
+    "noNewQueueRuntimeOrRenderer": true
+  },
+  "tests": {
+    "status": "NOT_RUN",
+    "originalMethodCount": 19,
+    "originalMethods": [
+      "busyAdmissionCanQueueAgainOnlyBeforeActionExecutionAndWithoutConsumingAnAttempt",
+      "unstartedReleaseRetainsCancellationExpiryAndFencesOldLeases",
+      "damagedItemsDoNotBlockHealthyDeliveryOrEraseTheirOriginalBytes",
+      "unreadableRecordsCannotBlockAdmissionAndRetainTheirOriginalBytes",
+      "atomicOwnedAdmissionHasOneLeaseAndPreservesExactRetriesAndConflicts",
+      "lostOwnedAdmissionIsDeferredAndCannotReplayAfterAProcessRestart",
+      "ownedExecutorKeepsForegroundDrainsOutAndReturnsTheOriginalReceiptOnRetry",
+      "ownedAdmissionFailureIsTerminalWhileLegacyQueuedAdmissionRemainsRetryable",
+      "ownedCancellationDrainsTheActualHandlerBeforeKeepingItsTerminalReceipt",
+      "legacyEnvelopeAndBinaryValuesRoundTripThroughTheSameQueue",
+      "duplicateDeliveryNeverOverwritesACompletedReceiptOrPayload",
+      "concurrentClaimsAcrossStoreInstancesHaveOnlyOneOwner",
+      "interruptedNonIdempotentWorkIsDeferredWithoutReplay",
+      "registeredIdempotentRecoveryFencesOutTheOriginalOwner",
+      "expiredQueuedAndCancelledQueuedCommandsNeverStart",
+      "runningCancellationIsARequestUntilTheActualExecutorReturns",
+      "malformedAndPoisonedRecordsFailWithoutReadingOutsideTheStore",
+      "twoPackagesReceiveTheirOwnDurableResultsAndFailures",
+      "actualAsyncHandlerIsCancelledBeforeItsTerminalReceipt"
+    ],
+    "originalWholeBytesRetained": true,
+    "newMethodCount": 5,
+    "newSourceDerivedCases": 8,
+    "candidateMethods": 24,
+    "candidateSourceDerivedCases": 27,
+    "methods": [
+      {
+        "method": "cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore",
+        "arguments": [
+          "",
+          "latest",
+          "../ResumeQueue"
+        ],
+        "cases": 3,
+        "oracle": "Actual perform() rejects the original invalidInvocation error before default store construction."
+      },
+      {
+        "method": "cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother",
+        "cases": 1,
+        "oracle": "Exact missing-ID error; unrelated queued invocation raw bytes remain unchanged."
+      },
+      {
+        "method": "cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID",
+        "arguments": [
+          false,
+          true
+        ],
+        "cases": 2,
+        "oracle": "Queued returns cancelled; claimed/running returns running. Exact-ID and separate-store records, lease/attempt/value/failure data and background declaration are checked."
+      },
+      {
+        "method": "cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest",
+        "cases": 1,
+        "oracle": "Original owner completion after a cancellation request stays succeeded, with identical receipt and raw terminal bytes. This is a store API fixture, not an executed handler/OS race."
+      },
+      {
+        "method": "cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask",
+        "cases": 1,
+        "oracle": "Deterministic self-cancelled child throws CancellationError without changing the queued receipt or raw bytes; parent stays uncancelled."
+      }
+    ],
+    "nativeCompilation": false,
+    "osDiscovery": false,
+    "systemCancellation": false,
+    "shortcutChaining": false
+  },
+  "localization": {
+    "originalCatalogEntries": 1469,
+    "candidateCatalogEntries": 1471,
+    "originalBytesRestoredByInverse": true,
+    "newKeys": [
+      "Request MiniApp Cancellation",
+      "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish."
+    ],
+    "languages": [
+      "en",
+      "he",
+      "zh-Hans"
+    ],
+    "originalSelectorKeys": 101,
+    "candidateSelectorKeys": 103,
+    "oldSelectorOrderRetained": true,
+    "originalGeneratorRenderAndMainUnchanged": true,
+    "projectionStatus": "NOT_GENERATED"
+  },
+  "discovery": {
+    "sourceOnly": true,
+    "chain": [
+      {
+        "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+        "gitBlob": "737f6b0050e24a87e35c104d39a314d722c57fc4",
+        "symbol": "HanlinMiniAppsIntents.includedPackages",
+        "next": "HanlinWidgetIntentsPackage"
+      },
+      {
+        "path": "Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinWidgetIntentsPackage.swift",
+        "gitBlob": "eb9ad5d1624bb00435772598aac5d745c4b7d1cf",
+        "symbol": "HanlinWidgetIntentsPackage.includedPackages",
+        "next": "HanlinScriptExtensionIntentsPackage"
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift",
+        "gitBlob": "c792a3c74802c8b6c7c0e15ecd87744f3f03f32c",
+        "symbol": "HanlinScriptExtensionIntentsPackage",
+        "next": "Public AppIntent in the existing HanlinScriptExtensions target"
+      }
+    ],
+    "hostResourceInstaller": {
+      "path": "Scripts/SDK/update_project.py",
+      "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+      "behavior": "Imports original render/OUTPUT, rejects stale projection and installs HanlinAppIntents table in existing HanlinApp/HanlinMiniApps/HanlinScriptingWidgets resource consumers."
+    },
+    "actualAppIntentsMetadataProduced": false
+  },
+  "staticChecks": {
+    "oldQueueTests": 19,
+    "newMethods": 5,
+    "newAuthoredCases": 8,
+    "candidateQueueMethods": 24,
+    "allOldQueueBytesRetainedByWholeInverse": true,
+    "oldCatalogEntries": 1469,
+    "newCatalogEntries": 1471,
+    "oldCatalogEntriesSemanticallyExact": true,
+    "generatorRenderAndMainUnchanged": true,
+    "hostProjectionGenerated": false,
+    "generatorExecuted": false,
+    "nativeTestsRun": false,
+    "policyExactToGet": true,
+    "uuidParserCallExact": true,
+    "requestStoreCallCount": 1,
+    "oldSelectorKeys": 101,
+    "newSelectorKeys": 103,
+    "oldOrderExact": true,
+    "oldHost101EntryJoinExact": true,
+    "newHostProjectionGenerated": false,
+    "discovery": [
+      "HanlinMiniAppsIntents",
+      "HanlinWidgetIntentsPackage",
+      "HanlinScriptExtensionIntentsPackage"
+    ],
+    "packageOrProductChanges": 0,
+    "storeOrExecutorChanges": 0,
+    "runtimeOrNativeClaim": false,
+    "originals": [
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+        "bytes": 25447,
+        "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e",
+        "gitBlob": "477b432835a9dba0c0b9aa4220604845d61efba2"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "bytes": 761820,
+        "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+        "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "bytes": 6638,
+        "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+        "gitBlob": "57f90f271e5f5e0fb5973bba33b7b66592696a2c"
+      }
+    ],
+    "patchForwardApplication": {
+      "kind": "in-memory metadata forward application only; no project files touched",
+      "reports": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+          "hunks": 1,
+          "exactFullCandidate": true
+        },
+        {
+          "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+          "hunks": 2,
+          "exactFullCandidate": true
+        },
+        {
+          "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+          "hunks": 1,
+          "exactFullCandidate": true
+        },
+        {
+          "path": "Scripts/SDK/generate_app_intents_resources.py",
+          "hunks": 1,
+          "exactFullCandidate": true
+        }
+      ],
+      "passed": true
+    },
+    "swiftCompilerOrTestsInvoked": false
+  }
+}

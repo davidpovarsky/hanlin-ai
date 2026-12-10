@@ -1,0 +1,47 @@
+{
+  "comparison": [
+    {
+      "identity": "a2ui",
+      "expectedRevision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "actualRevision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "status": "EXACT_HEAD",
+      "scope": "HEAD only; no dirty/index or whole-tree content qualification for reuse"
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "expectedRevision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "actualRevision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "status": "EXACT_HEAD",
+      "scope": "HEAD only; no dirty/index or whole-tree content qualification for reuse"
+    },
+    {
+      "identity": "swift-json-schema",
+      "expectedRevision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "actualRevision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "status": "EXACT_HEAD",
+      "scope": "HEAD only; no dirty/index or whole-tree content qualification for reuse"
+    },
+    {
+      "identity": "swiftyjson",
+      "expectedRevision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "actualRevision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "status": "EXACT_HEAD",
+      "scope": "HEAD only; no dirty/index or whole-tree content qualification for reuse"
+    },
+    {
+      "identity": "torahinspectorkit",
+      "expectedRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "actualRevision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "status": "EXACT_HEAD",
+      "scope": "HEAD only; no dirty/index or whole-tree content qualification for reuse"
+    }
+  ],
+  "exactHeadCount": 5,
+  "missingCount": 0,
+  "differentCount": 0,
+  "expectedPinsCount": 5,
+  "checkoutCount": 44,
+  "sourceCacheWorkspaceStateSHA256": "5e71fec3145527695617eab7974d643e1602309231564343c71c472fbc83c290",
+  "nativeSDKCalls": 0,
+  "scope": "Original cache HEAD identities relative to current historical44pin workspace lock; exact HEAD does not prove pristine source bytes/custody/ABI"
+}

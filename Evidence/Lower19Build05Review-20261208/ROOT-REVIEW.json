@@ -1,0 +1,32 @@
+{
+  "atUTC": "2026-12-08T05:37:01.580749+00:00",
+  "reviewer": "/root",
+  "status": "SOURCE_REVIEW_ACCEPTED_FOR_ONE_CONDITIONAL_BUILD",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "runnerSHA256": "1b2c5904871bc2adeaa4a727dcffb588782d3c849457f1bcd975fb07f45512b4",
+  "configSHA256": "6f50ba2eb1f72dda6a494fa67ff5a12e8d0225d3370cafa637edc781516373c6",
+  "reversedRunnerExact": true,
+  "reversedConfigExact": true,
+  "fiveOtherControlsExact": [
+    "owned_workers.py",
+    "phase_guard.py",
+    "prepare_native.py",
+    "resource_probe.py",
+    "LOOKUP_EXPECTED.json"
+  ],
+  "ownerForecastGiB": {
+    "Today": 2,
+    "VReaderDiagnostic": 1,
+    "CherriSigning": 3,
+    "contingency": 1
+  },
+  "conditions": [
+    "Refresh original inbox and two actual resource/ownership probes before child; do not start if a new owner allocation changes this forecast.",
+    "Stage only seven reviewed controller files to previously absent controller-build-observer05; preserve old scopes.",
+    "Exactly one original build phase, peerReserve7516192768, existing180second/jobs2/own2GiB/RAM2.5GiB/OS4/pressure/swap/worker identity gates unchanged.",
+    "No test, boot, simulator lifecycle, runtime, transfer, resolve or distribution admitted by this review.",
+    "On predicate refusal preserve all evidence and stop this attempt; no automatic retry or smaller safety gate."
+  ],
+  "nativeStartedByReviewer": false,
+  "receiptPlacement": "Owner proposal directory is not writable by this account; its permissions and files remain unchanged. Root receipt saved in root-owned integration evidence."
+}

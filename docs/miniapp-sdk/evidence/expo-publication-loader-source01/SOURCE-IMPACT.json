@@ -1,0 +1,43 @@
+{
+  "productPaths": [
+    "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs"
+  ],
+  "inventory104Intersection": [],
+  "inventoryMembershipAuthority": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/SOURCE-IMPACT.json",
+    "sha256": "0a2498f16a22da983a0a622089f7cbe6fe479a5798f242f03d4f90601b63607c"
+  },
+  "cohorts": [
+    {
+      "label": "originalA2UI837",
+      "primary": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+      "sha256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+      "rows": 837,
+      "intersection": []
+    },
+    {
+      "label": "successorA2UI837",
+      "primary": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source05/SOURCE-MANIFEST.json",
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "rows": 837,
+      "intersection": []
+    },
+    {
+      "label": "authoredA2UI14",
+      "primary": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "rows": 14,
+      "intersection": []
+    },
+    {
+      "label": "standaloneSDK44",
+      "primary": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-1f1-phase-a-controls-stage-source01/immutable02/controller/EXPECTED-CURRENT44.json",
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "rows": 44,
+      "intersection": []
+    }
+  ],
+  "claim": "Path membership only. Prior Expo production change in985c remains historical; this test-only delta changes no inventoried source. No whole-vector/native acceptance.",
+  "generatedArtifactsChanged": 0,
+  "generator": "NOT_RUN"
+}

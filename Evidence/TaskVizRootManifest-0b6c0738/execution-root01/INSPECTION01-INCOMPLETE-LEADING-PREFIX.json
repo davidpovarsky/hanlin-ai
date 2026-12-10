@@ -1,0 +1,91 @@
+{
+  "atUTC": "2026-12-08T05:25:25.554930+00:00",
+  "status": "INSPECTION_ASSERTION_FAILED_INCOMPLETE_PREFIX_NORMALIZATION",
+  "nativeReruns": 0,
+  "cause": "First read-only inspector normalized only leading paths, leaving15 actual original -I/-F path prefixes. This was not a native/product failure.",
+  "observedTraceback": "AssertionError at inspector line19 before writing terminal receipt",
+  "rawSHA256": "31da6658fd3f0c19dc761ab365baab9d43acc0ec9f8871b4eacc1444a16f16c2",
+  "oldRawSHA256": "c926f7d3a919cd47988054ad34afa5aebfddea0cc9ba05d323aeafbab065418c",
+  "differences": [
+    {
+      "path": "$.dependencies[18].sourceControl[0].requirement.revision[0]",
+      "old": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+      "new": "c26ea9b07345e0950d2849830bb6e8883016d626"
+    },
+    {
+      "path": "$.targets[26].settings[0].kind.unsafeFlags._0[0]",
+      "old": "-F/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "new": "-F/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[11]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[13]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[15]",
+      "old": "-F/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "new": "-F/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[23]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[31]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[39]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react"
+    },
+    {
+      "path": "$.targets[28].settings[1].kind.unsafeFlags._0[47]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[11]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[13]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[15]",
+      "old": "-F/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "new": "-F/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[23]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[31]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[39]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react"
+    },
+    {
+      "path": "$.targets[30].settings[2].kind.unsafeFlags._0[47]",
+      "old": "-I/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+      "new": "-I/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+    }
+  ]
+}

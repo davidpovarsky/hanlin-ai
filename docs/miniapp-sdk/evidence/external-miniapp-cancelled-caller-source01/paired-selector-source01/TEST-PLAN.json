@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_ADMITTED",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "repository": "davidpovarsky/hanlin-ai",
+  "callbackManifest": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+  "command": {
+    "argv": [
+      "<qualified-existing-python3>",
+      "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "PairedSwiftTestingSelectorTests",
+      "-v"
+    ],
+    "cwd": null,
+    "entrypoint": "unchanged original unittest.main() in the existing test file",
+    "selectedClass": "PairedSwiftTestingSelectorTests",
+    "selectedMethods": [
+      "test_method_filters_match_the_original_swift_testing_signatures",
+      "test_current_runtime_selection_preserves_order_and_frozen_extra26"
+    ],
+    "runnerCommandMainInvoked": false,
+    "unselectedExistingProcessEvidenceMethods": 8
+  },
+  "stages": [
+    {
+      "name": "baseline",
+      "runnerGitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "testGitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "expected": "New selection regression must fail against the original runner. The new pure selection helper is absent there; preserve the genuine error and all raw output, and classify actual counts before any candidate run.",
+      "actual": "NOT_RUN"
+    },
+    {
+      "name": "candidate",
+      "runnerGitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "testGitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "expected": "Both selected original unittest methods pass: six existing Swift Testing signature subcases and three new selection-scope subcases. Subcases are not extra unittest methods.",
+      "actual": "NOT_RUN"
+    }
+  ],
+  "sameTestAndAllOtherInputsForBoth": true,
+  "exactFixture": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "baseline": {
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+        "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+      },
+      "candidate": {
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+        "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460"
+      },
+      "role": "original selection source imported by the existing test module"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "baseline": {
+        "bytes": 21142,
+        "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+        "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae"
+      },
+      "candidate": {
+        "bytes": 21142,
+        "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+        "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae"
+      },
+      "role": "same candidate original test module for both selected phases; normalization has separate attributable parent"
+    },
+    {
+      "path": "Scripts/ProductSplit/simulator_entitlements.py",
+      "baseline": {
+        "bytes": 3658,
+        "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+        "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0"
+      },
+      "candidate": {
+        "bytes": 3658,
+        "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+        "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0"
+      },
+      "role": "sole non-stdlib import; definition-only module"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "baseline": {
+        "bytes": 156923,
+        "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0",
+        "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+      },
+      "candidate": {
+        "bytes": 156923,
+        "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0",
+        "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "baseline": {
+        "bytes": 23420,
+        "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7",
+        "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+      },
+      "candidate": {
+        "bytes": 23420,
+        "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7",
+        "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "baseline": {
+        "bytes": 13330,
+        "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+        "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+      },
+      "candidate": {
+        "bytes": 13330,
+        "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+        "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "baseline": {
+        "bytes": 60562,
+        "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+        "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e"
+      },
+      "candidate": {
+        "bytes": 60562,
+        "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+        "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e"
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "baseline": {
+        "bytes": 40566,
+        "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+        "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+      },
+      "candidate": {
+        "bytes": 40566,
+        "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+        "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+      },
+      "role": "already frozen callback regression source read as text; not compiled by Python"
+    }
+  ],
+  "fixtureFiles": 8,
+  "baselineLogicalBytes": 442759,
+  "candidateLogicalBytes": 443187,
+  "dependencies": {
+    "python": "existing interpreter/stdlib; actual path, version and physical identity not qualified here",
+    "thirdPartyPythonPackages": [],
+    "importedSibling": "Scripts/ProductSplit/simulator_entitlements.py",
+    "standardLibrary": [
+      "pathlib",
+      "hashlib",
+      "importlib.util",
+      "json",
+      "os",
+      "re",
+      "signal",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time",
+      "unittest",
+      "unittest.mock",
+      "datetime",
+      "html",
+      "plistlib",
+      "stat",
+      "shutil",
+      "threading",
+      "uuid",
+      "zipfile",
+      "http.client",
+      "http.server",
+      "urllib.parse",
+      "struct"
+    ],
+    "scope": "Only the selected two-method selector class. No command-evidence class, native main, Swift compiler, xcodebuild, simulator, fixture producer or network workload."
+  },
+  "finiteControl": {
+    "reuseFamily": "Root's retained bounded original Python controller, with its existing 60-second child / TERM5 / KILL2 / outer180 and 8MiB output policy if subsequently bound and admitted by Root",
+    "derivativeCreated": false,
+    "toolInputs": null,
+    "hostResourceAdmission": null,
+    "rootAuthority": null,
+    "currentRuntimeNotice": null,
+    "phaseAutomaticContinuation": false
+  },
+  "futureStagingRequirements": [
+    "Exclusive absent owned root and exact eight source paths from these immutable Git bodies.",
+    "Owned TMPDIR and disabled bytecode writes, with actual interpreter/stdlib closure qualified by Root.",
+    "Fresh actual aggregate resource gates and authenticated notice; no reservation is created by this plan.",
+    "Retain baseline errors; separate genuine known-process/input closure and Root classification before candidate."
+  ],
+  "separateCorrection": {
+    "originalExpectedAssertion": 27,
+    "currentProductionExpected": 29,
+    "exactIntermediateTest": {
+      "bytes": 19171,
+      "sha256": "865853144cb589d093b53eb9477e41838dac9b934d2db8774a5939b0674166af",
+      "gitBlob": "3e6992871041aea70874711e8c0a4c7eb076aa3d"
+    },
+    "patch": "a42eb478c74f87943302df85c86e62337cf1e78e",
+    "reason": "The original assertion reads miniapp_complete, which combines authoring27 with two SDK04 AI cases. It is not asserting the MiniApps runtime25 count.",
+    "observedState": "SOURCE_MISMATCH; no original runtime failure is claimed"
+  },
+  "native": {
+    "status": "NOT_RUN",
+    "newMethodStatus": "NOT_RUN",
+    "noDispatchOrNativeAuthority": true,
+    "workflowInputsUnchanged": true,
+    "original54Extra26NotExtended": true
+  },
+  "noGCPOrMacCalls": true,
+  "noRefsOrCommits": true
+}

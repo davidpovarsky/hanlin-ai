@@ -1,0 +1,16 @@
+--- original/RUN-ONCE.py
++++ current/RUN-ONCE.py
+@@ -11,10 +11,10 @@
+ import subprocess
+ import time
+ 
+-W = Path('/mnt/development/projects/worktrees/hanlin-ci-router-source-contracts-3be487f3')
++W = Path('/mnt/development/projects/worktrees/hanlin-ci-router-integrated-3be487f3')
+ H = Path('/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3')
+-E = H / 'ci-router-broad-current-candidate01'
+-COMMIT = '3da0e66a167f84ffd72caf602e617022a3a50b7d'
++E = H / 'ci-router-broad-integrated-candidate01'
++COMMIT = 'ed143dd0d90e608058d33e5049e533640048fef4'
+ ARGV = ['python3', '-m', 'unittest', 'discover', '-s', 'Scripts/CI/Tests', '-p', 'test_*.py', '-v']
+ 
+ def utc():

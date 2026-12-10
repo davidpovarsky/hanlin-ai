@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/Audit/audit_miniapp_reachability.py", line 597, in <module>
+    main()
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/Audit/audit_miniapp_reachability.py", line 575, in main
+    value = build()
+            ^^^^^^^
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/Audit/audit_miniapp_reachability.py", line 79, in build
+    raise ValueError(f"SDK authority is stale: {entry['path']}; run its source audit first.")
+ValueError: SDK authority is stale: AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift; run its source audit first.

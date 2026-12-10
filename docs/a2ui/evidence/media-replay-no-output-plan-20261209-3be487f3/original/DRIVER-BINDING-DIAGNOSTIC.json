@@ -1,0 +1,10 @@
+{
+  "schema": "MEDIA_DRIVER_PROVENANCE_LITERAL_CORRECTION_1",
+  "priorBindingSHA256": "ec74df0d8af1a891fcfeda6e059e288dca6536c746bc6877a35a5b4fce372140",
+  "wrongLiteral": "d204160bc63d309284e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+  "correctLiteral": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+  "source": "Exact existing original driver bytes",
+  "operationalDriverChanged": false,
+  "producerInvoked": false,
+  "inverse": "Replace only originalDriver.sha256 with retained wrongLiteral to recover prior binding object"
+}

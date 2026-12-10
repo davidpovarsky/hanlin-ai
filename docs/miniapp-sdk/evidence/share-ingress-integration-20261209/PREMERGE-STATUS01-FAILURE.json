@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d583e11645574cfcb7b7679f5628b95e/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d583e11645574cfcb7b7679f5628b95e/script.py\", line 8, in <module>\n    out={'peer':json.loads(b),'currentHead':git('rev-parse','HEAD').strip(),'status':git('status','--porcelain=v1'),'pathsChangedSince039c':git('diff','--name-only','039c6292befba4dfcc2abd75f43dbca4bae4ce30','HEAD','--',*paths).splitlines()}\n                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d583e11645574cfcb7b7679f5628b95e/script.py\", line 7, in git\n    q=subprocess.run(['git','-C',w,*a],capture_output=True,text=True,timeout=8);assert q.returncode==0;return q.stdout\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['git', '-C', '/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3', 'status', '--porcelain=v1']' timed out after 8 seconds",
+  "duration": 8.99,
+  "returncode": 1,
+  "hub_request_id": "hreq_99f4b047c64c4e4c"
+}

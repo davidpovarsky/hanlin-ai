@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-ci-router-integrated-3be487f3",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "oneRunAuthorized": true,
+  "authorizer": "/root",
+  "authorization": "Root explicit one-run authority after accepted2778 audit and exact ed143/map523d binding; no premerge replay or retries.",
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "historicalGCPWrapperBound": "NOT_RETAINED",
+  "historicalRecordedElapsedSeconds": 77.74510047002696,
+  "originalWorkflow": {
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "job": "validate-hanlin-platform-phase1",
+    "outerMinutes": 60,
+    "step": "Test Xcode cache input normalization",
+    "stepHasSeparateTimeout": false
+  },
+  "incrementalTemporaryOutputForecastBytes": 1073741824,
+  "forecastIsNotMeasuredPeak": true,
+  "environmentPolicy": {
+    "inherit": true,
+    "overrides": {
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "PYTHONPATH": "Require unset",
+    "recordOnlySafeAllowlist": true,
+    "python": "3.12.3",
+    "node": "24.22.0"
+  },
+  "fixtureInspection": {
+    "fullSourceEntries": 24908,
+    "currentSourceTree": "8669130f4bd80168c244dcb2463ec78971116200",
+    "checkoutReceipt": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/ci-router-integrated-preparation-source01/CHECKOUT-READBACK.json",
+    "checkoutSHA256": "221ae8dbf067879d7efea2f57d452be057465d565d669586386dce4c469a0bb7",
+    "skipWorktreeCount": 0,
+    "expectedCurrentDefinitions": 835,
+    "definitionsSHA256": "e535de43f2ed07b2889babcc003da984aa0c4dddac7ff817d631637ab4f359d3",
+    "old834ASTsExact": true,
+    "oneReviewedAddedMethod": "test_affected_validation.AffectedValidationPlannerTests.test_expo_action_service_routes_to_its_existing_native_consumers",
+    "dependencies": [
+      "Original repository source/test inventories and active package locks",
+      "Original DemoMiniApps archive/source fixtures",
+      "Original Runtime/Tests/test_python_packaging.py imported by CI compatibility entry",
+      "Original docs/chat-motion/record_ui_run.py used with fake process/timer boundaries",
+      "Current Node24.22.0 for original JavaScript test subprocess",
+      "Original Git/bash commands for local temporary fixture and source checks"
+    ],
+    "limits": "Portable Python command only; original workflow's native setup/build is not claimed. No SimulatorAcceptance93 replay."
+  },
+  "priorResultsPreserved": {
+    "broad": "815 FAILED",
+    "focused": "107 FAILED",
+    "finalFocused": "108 current unique PASS;724 priorPASS/2priorSKIP retained only historically",
+    "previousCurrentBroad": "834 actual:832 PASS +2 SKIPPED on3da0; not used as current outcomes"
+  },
+  "runner": "77d4c0adef8f35be349bcf9e9fac4bab7c7b6fa7a7dd10963dfd27de1454edf1",
+  "noMacOrNativeWork": true,
+  "noRootWorktreeEdits": true,
+  "mapSHA256": "523da8fe8d72159c7190aa970526a0ac145104f384405361e92b8645819f6ff0",
+  "rootSourceReceiptSHA256": "cfda4ba084c6f619bfb4fed93b60df27338c29dd992a6df3ceccaea5ba3a60c0",
+  "sourceMaterialization": {
+    "forecastBytes": 1073741824,
+    "actualAllocatedBytes": 852570112,
+    "retainedAndAlreadyInDf": true,
+    "testTemporaryForecastSeparate": true
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "kind": "INDEPENDENT_SOURCE_BYTES_AND_MEMBERSHIP_ONLY",
+  "reviewer": "/root/shortcuts_source",
+  "sourceManifestSHA256": "6087e46e7135f6389c7616f093b6b8b7e07e66ae054f8009e02df7d56874fa45",
+  "payloadCount": 20,
+  "payloadBytes": 107562,
+  "reverseOperations": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "removedBytes": 2553,
+      "restoredBytes": 74
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "removedBytes": 79,
+      "restoredBytes": 68
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "removedBytes": 777,
+      "restoredBytes": 48
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "removedBytes": 93,
+      "restoredBytes": 82
+    }
+  ],
+  "restoredOriginals": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 18172,
+      "sha256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 12747,
+      "sha256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a"
+    }
+  ],
+  "originalDefinitions": [
+    [
+      "Input",
+      "hanlin.component.text-input"
+    ],
+    [
+      "TextArea",
+      "hanlin.component.text-area"
+    ],
+    [
+      "Select",
+      "hanlin.component.select"
+    ],
+    [
+      "SelectItem",
+      "hanlin.component.select-item"
+    ],
+    [
+      "Slider",
+      "hanlin.component.slider"
+    ],
+    [
+      "Button",
+      "hanlin.component.button"
+    ],
+    [
+      "Buttons",
+      "hanlin.component.buttons"
+    ],
+    [
+      "Form",
+      "hanlin.component.form"
+    ],
+    [
+      "FormControl",
+      "hanlin.component.form-control"
+    ],
+    [
+      "Label",
+      "hanlin.component.label"
+    ],
+    [
+      "CheckBoxGroup",
+      "hanlin.component.checkbox-group"
+    ],
+    [
+      "CheckBoxItem",
+      "hanlin.component.checkbox-item"
+    ],
+    [
+      "SwitchGroup",
+      "hanlin.component.switch-group"
+    ],
+    [
+      "SwitchItem",
+      "hanlin.component.switch-item"
+    ],
+    [
+      "RadioGroup",
+      "hanlin.component.radio-group"
+    ],
+    [
+      "RadioItem",
+      "hanlin.component.radio-item"
+    ]
+  ],
+  "newDefinitions": [
+    [
+      "Tabs",
+      "hanlin.component.tabs"
+    ],
+    [
+      "TabItem",
+      "hanlin.component.tab-item"
+    ]
+  ],
+  "original16CompleteBodiesAndOrderUnchanged": true,
+  "fourCompleteResourceTuplesUnchanged": true,
+  "resourceTupleBlockSHA256": "03a8700e04d66bcf8493ea58207ebebc2cd838e0a3271c200835444a724c819f",
+  "oldTestNames": [
+    "exactBundledProvenanceAndExistingMappings",
+    "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+    "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+    "changedBundledInterpreterCannotReuseReviewedDescriptions",
+    "mixedReviewedResourceTuplesRemainUnavailable",
+    "fieldAndActionMetadataPreservesOriginalProtocolBoundaries"
+  ],
+  "newTestName": "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+  "methodsBeforeAfter": [
+    6,
+    7
+  ],
+  "authoredCasesBeforeAfter": [
+    7,
+    9
+  ],
+  "catalogMembership": {
+    "original": {
+      "Tabs": true,
+      "TabItem": true
+    },
+    "torah": {
+      "Tabs": true,
+      "TabItem": true
+    }
+  },
+  "nativeAllowlistContainsBoth": true,
+  "catalogManifestSHA256": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+  "frozenA2UIMembership": {
+    "sourceManifestPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+    "sourceManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+    "sourceCount": 837,
+    "authoredManifestPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/MANIFEST.json",
+    "authoredManifestSHA256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+    "authoredFilesPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+    "authoredFilesSHA256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+    "authoredCount": 14,
+    "paths": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "inFrozen837": false,
+        "inAuthored14": false
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+        "inFrozen837": false,
+        "inAuthored14": false
+      }
+    ],
+    "scope": "Membership-only check for these exact two existing package source/test paths; no packet refresh or whole-source-equivalence claim."
+  },
+  "candidateExecutions": 0,
+  "originalSourceCheckerReplayed": false,
+  "swiftTestRuns": 0,
+  "macCalls": 0
+}

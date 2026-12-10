@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-08T09:29:52.807777+00:00",
+  "owner": "/root/presentation_sdk",
+  "rootAdmissionSHA256": "17c02f5ab990237d25879b88412d0b18809e50ed503bb8d62e3350764dd74a64",
+  "stageReceiptSHA256": "4ae88a0615133691b1a2f2f69eed4db87fe78d8602c62cf56904b7738bd71f7b",
+  "stageClosureSHA256": "bf09991fdb5940e666329c07d2b1bed46aaa7949c979e3c617a18520f1d885df",
+  "runnerSHA256": "535a22ccfd9b03c359e8186e070bbfd3f2238447a1fb5a963a5f78e1972e9f0c",
+  "configSHA256": "278cca5ab6b1f2f16f348de88dacf23bf15064cbe725077622814b3974822c83",
+  "peerReserveBytes": 2147483648,
+  "canonicalInboxReadAtUTC": "2026-12-08T09:28:50.130317+00:00",
+  "originalNativeDeadlineSeconds": 30,
+  "outerSentinelSeconds": 90,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-runtime-packaging03/run_phase.py",
+    "--phase",
+    "generate",
+    "--peer-reserve-bytes",
+    "2147483648"
+  ],
+  "pid": 39387,
+  "pgid": 39387,
+  "buildSigningTestDeviceAuthorized": false
+}

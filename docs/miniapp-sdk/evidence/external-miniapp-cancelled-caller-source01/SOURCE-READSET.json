@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "readScope": "full file",
+      "reason": "original bound guard, direct/UI operations, commit and source-open semantics"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 34945,
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+      "readScope": "full file",
+      "reason": "all original 19 XCTest methods/helpers; exact appended regression location"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d",
+      "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+      "readScope": "full file",
+      "reason": "real fixture, exact-ID pending/result, attachment storage and idempotent terminal ownership"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "bytes": 10013,
+      "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67",
+      "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+      "readScope": "full file",
+      "reason": "original native completeSharedRequest wiring and unchanged engine delegation"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/HanlinMiniApps.xcscheme",
+      "bytes": 3843,
+      "sha256": "45badd3c80274ccba347b3a511b3a1f889b6a0e9e2adfa53198870cc79eaaad7",
+      "gitBlob": "e4941679bbebe2411aed0e716b2d71f923a28d7b",
+      "readScope": "full file",
+      "reason": "existing Debug HanlinMiniAppsTests registration, not skipped or parallelized"
+    },
+    {
+      "path": "docs/product-split/CURRENT_BUILD_AND_RUN.md",
+      "bytes": 5646,
+      "sha256": "891c8b33fe5b94f57a38aa6627fb9323957809034cac57b327ab9f088871f038",
+      "gitBlob": "35be0a11a94014bd70ddf5098261b32fb312b23d",
+      "readScope": "full file",
+      "reason": "original two-product native route and evidence boundary"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "readScope": "focused input/job and paired native-entrypoint sections; full bytes retained and hashed",
+      "reason": "original xcode-27 route, paired job and original run_paired_acceptance.py"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "readScope": "focused existing selector and test-without-building/result-verifier sections; full bytes retained and hashed",
+      "reason": "existing explicit method selections do not yet include candidate; no automatic runtime coverage"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 7006,
+      "sha256": "3774dedcff6a98841b3c2a98332faddcfde06d72b918e7561bcddc5940efee6b",
+      "gitBlob": "437a4bd7d2d3f355e6870df3846e94b6e62050ba",
+      "readScope": "full file",
+      "reason": "original source ownership and native reporting guidance"
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "readScope": "full file across bounded reads",
+      "reason": "current owner authorization and impact-aware validation"
+    },
+    {
+      "path": "docs/ai-team/TEAM.md",
+      "bytes": 7567,
+      "sha256": "1e07b8abc9fc718390a04e7e6faf2516e122b620575782fef04a9f73f8957882",
+      "gitBlob": "914bd46ac31e882f3f3fbb9ea96f5880a95571f6",
+      "readScope": "full file",
+      "reason": "actual subagent identity and source ownership"
+    },
+    {
+      "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+      "bytes": 4837,
+      "sha256": "25fa724e2a9a5ea6706ad24ec23bfcfc7c9f58ac1e4d14adee8cb017c86cf6bd",
+      "gitBlob": "d87b147fb675d2a02a455da8b2c8ffade45f3a48",
+      "readScope": "full file",
+      "reason": "current scope takes precedence over historical assignments"
+    },
+    {
+      "path": "docs/ai-team/ASANA_POLICY.md",
+      "bytes": 7325,
+      "sha256": "a7f4e21f6264a05885d959eea9615d379ee6298aca2e80e94d6ca7dcfb21816c",
+      "gitBlob": "645269db0d0c7dc90cb5e35efc637e41c2089aca",
+      "readScope": "full file",
+      "reason": "canonical source claim and honest NOT_RUN handoff"
+    },
+    {
+      "path": ".agents/roles/noam.md",
+      "bytes": 844,
+      "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef",
+      "gitBlob": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+      "readScope": "full file",
+      "reason": "scoped engineering role"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "readScope": "full file in retained initial source read",
+      "reason": "current standing owner authorization, original architecture, exact evidence boundaries"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "bytes": 68606,
+      "sha256": "0b7cf7f9bfa025c931289b15c20e755259528666688f5686b3626e45e9904119",
+      "gitBlob": "5cc830fddee2ca2e001e8ee29084a45e93922492",
+      "readScope": "focused MiniApps/Share integration notes; full bytes retained and hashed",
+      "reason": "living-board Share/ingress constraints; no implementation ownership conflict observed"
+    }
+  ],
+  "noPhysicalCheckoutOrInstalledModuleQualification": true,
+  "boundaries": [
+    "This is a source-review readset, not the complete native build dependency closure.",
+    "No App Group, runtime cache, installer, package lock, generator output or Apple prepared input was changed.",
+    "Existing Git objects provide original bytes; originals are not copied into a competing source tree."
+  ]
+}

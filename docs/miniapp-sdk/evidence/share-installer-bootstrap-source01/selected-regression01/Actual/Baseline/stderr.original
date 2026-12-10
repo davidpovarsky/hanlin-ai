@@ -1,0 +1,14 @@
+test_sparse_bootstrap_keeps_nativescript_manifest_without_payload (test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload) ... FAIL
+
+======================================================================
+FAIL: test_sparse_bootstrap_keeps_nativescript_manifest_without_payload (test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline-source01/Scripts/SDK/tests/test_install.py", line 376, in test_sparse_bootstrap_keeps_nativescript_manifest_without_payload
+    self.assertTrue((sdk / relative).is_file(), relative)
+AssertionError: False is not true : Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift
+
+----------------------------------------------------------------------
+Ran 1 test in 0.140s
+
+FAILED (failures=1)

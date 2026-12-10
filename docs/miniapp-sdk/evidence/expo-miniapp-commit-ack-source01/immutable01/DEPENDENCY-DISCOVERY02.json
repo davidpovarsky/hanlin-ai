@@ -1,0 +1,68 @@
+{
+  "aliasModuleText": "module.exports = require(\"@typescript/old\");\n",
+  "provenance": [
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/audit-typescript-alias-provenance.json",
+      "sha256": "1c83306e2a32b816fccd359b46c424c037078e43b9c3c567dc917e278aae4864",
+      "bytes": 907,
+      "value": {
+        "atUTC": "2026-12-07T15:38:20.782438+00:00",
+        "lockSource": "Scripts/Expo/package-lock.json@e19155df9f18c94fdbeab7767b7e86ca33856478",
+        "lockSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "tarSHA256": "bbc2f1a5b64771b59ab89c7a8c74d724a5bbe59b06af453e2a3aa9486e188ba7",
+        "integrityVerified": "sha512-mbCddXd+jm7hfx7w2YU64/Av4/NqqeG3GoRZgxPcgoTxYjhrcfJRw9ULch71SS4G+Q3bOXFhRvPqjguN0Hyp5w==",
+        "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+        "reportedVersion": "6.0.3",
+        "dependency": "Existing exact original typescript-6.0.3, symlinked in own private namespace; no global install or package changes"
+      }
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-provenance.json",
+      "sha256": "9bf5c37596f238163b7f2095147a88cc4b5f25a1de970435833cf2ee5892fd6b",
+      "bytes": 607,
+      "value": {
+        "source_base": "7de4b7fd086e8278bfb1cd3de73205c2c20f019e",
+        "source_lock": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "version": "6.0.3",
+        "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+        "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+        "compiler": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+        "compiler_sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+        "archive_bytes": 4515854
+      }
+    }
+  ],
+  "aliasDependencyPaths": [
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/node_modules",
+      "lexists": true,
+      "mode": 1517,
+      "isSymlink": false,
+      "resolved": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/node_modules"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/node_modules/@typescript",
+      "lexists": true,
+      "mode": 1517,
+      "isSymlink": false,
+      "resolved": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/node_modules/@typescript"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/node_modules/@typescript/old",
+      "lexists": true,
+      "mode": 511,
+      "isSymlink": true,
+      "resolved": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3",
+      "linkText": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3"
+    }
+  ],
+  "base64Cache": {
+    "candidatePath": "/root/.npm/_cacache/content-v2/sha512/00/aa/5a6251e7f2de1255b3870b2f9be7e28a82f478bebb03f2f6efadb890269b3b7ca0d3923903af2ea38b4ad42630b49336cd78f2f0cf1abc8b2a68e35a9e58",
+    "exists": false,
+    "expectedIntegrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA==",
+    "inferredPathIsNotQualification": true
+  }
+}

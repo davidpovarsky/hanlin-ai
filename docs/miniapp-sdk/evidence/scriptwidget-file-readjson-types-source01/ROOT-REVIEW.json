@@ -1,0 +1,91 @@
+{
+  "status": "ROOT_SOURCE_AND_FOCUSED_RUNTIME_CLEAR",
+  "owner": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "atUTC": "2026-12-10T13:33:30.994155+00:00",
+  "base": "dc0afd47c4641608f21442a960f4e349e5f3cfd0",
+  "manifestSHA256": "bdf07dbc4e26a45c31bd91f2c1827e4c06b3d43bc523f14b11f454e24bc18f92",
+  "packetPayloads": 74,
+  "packetBytes": 638099,
+  "rootAllPayloadsPreviouslyReadAndHashVerified": true,
+  "canonicalPreimageJoinSHA256": "06e2ea9c03c34569f6abdbc7c6cc42a0de348a207b488d1ecf716e51838a2505",
+  "productChanges": [
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "oldGit": "24fa8050268c804d7f0c023a76c5a5120b6839a8",
+      "newGit": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "wholeInverseExact": true,
+      "groups": 1
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "oldGit": "de0e0b12132c20e0a78833f7fe61a970b06fa1bf",
+      "newGit": "435f915f298373364480f36b9f23f8ed6c052fcd",
+      "wholeInverseExact": true,
+      "groups": 2
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "oldGit": "9f63e3bf73e8f787d2f541e290fdeb05e41a86db",
+      "newGit": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+      "wholeInverseExact": true,
+      "groups": 1
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "oldGit": "3b5a426176d7c9d579c7fcb69a8ce5fb58e0c3d5",
+      "newGit": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+      "wholeInverseExact": true,
+      "groups": 1
+    }
+  ],
+  "testPreservation": {
+    "originalMethods": 14,
+    "candidateMethods": 15,
+    "oldPrefixBytes": 20394,
+    "newAppendBytes": 1838,
+    "originalHelperAndBodyBytesExact": true
+  },
+  "semanticReview": "Existing Swift readJSON optional dictionary cast may return nil; Apple JavaScriptCore nil conversion maps to undefined. One existing semantic refinement and exactly two outputs of the unchanged original generator. Native behavior and other catalog entries unchanged.",
+  "separateDigestRepair": "Existing stale HanlinNativePresentation manifest digest97d6 becomes fixed source928a; independently joined canonical blob2698b167; baseline inventory failure retained.",
+  "runtime": [
+    {
+      "phase": "baseline",
+      "resultSHA256": "906e65afbaab85902529bb915cc4e12cd6c05ea58c51ea484ef3235899b9cfdc",
+      "stdoutSHA256": "f0f24e942ebc5533b0a74d77b827fb02ab30b46201341520ad00fc1b70585a3a",
+      "pairedClosureSHA256": "67ed09827e7998dadf4cb2dcd3c131d7ea192f7fd89a2466dc487b9e6b1a227d",
+      "commandExit": 1,
+      "originalKnownPIDClosure": true,
+      "elapsedSeconds": 2.4789793060626835
+    },
+    {
+      "phase": "generator",
+      "resultSHA256": "1538dca121e23de494f3539955f1a805a80a49700f60c9a7307e6e00d6f16356",
+      "stdoutSHA256": "7a01cc7124f377283274759c863830e0dc891f2b8dabdd6e8841de787ce696c3",
+      "pairedClosureSHA256": "28e9671ce2db465b3a70ee59edfa78ce2c95e689e012aa0fcfa818dcb4e707a6",
+      "commandExit": 0,
+      "originalKnownPIDClosure": true,
+      "elapsedSeconds": 0.21613340999465436
+    },
+    {
+      "phase": "candidate",
+      "resultSHA256": "e8b9f3dfe261a8599997b2cfbfb7cfd6fb53cb8a5ca66aa6c32d17802a6e4bf8",
+      "stdoutSHA256": "afe29cd18d61de091620ed660a5e22fd12ab71633eac1c5f86b9348db21b5979",
+      "pairedClosureSHA256": "e6556ae906b261f977a267d3f406807030191bfa64135cde882e1b8d824223c2",
+      "commandExit": 0,
+      "originalKnownPIDClosure": true,
+      "elapsedSeconds": 3.186772543936968
+    }
+  ],
+  "countMeaning": "5 reported Node outcomes = existing inventory + new aggregate parent +3 strict subcases; not full15-method module.",
+  "preservedGeneratorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+  "notRun": [
+    "Full15-method module",
+    "Native JavaScriptCore",
+    "Swift",
+    "Apple/Share/Snippet/device",
+    "SDK install/stage"
+  ],
+  "testsReplayedByRoot": 0,
+  "integration": "Four existing paths only above dc0; separate evidence subtree, compare-and-swap refs. CI selection4bc and consumer1f1 remain unchanged."
+}

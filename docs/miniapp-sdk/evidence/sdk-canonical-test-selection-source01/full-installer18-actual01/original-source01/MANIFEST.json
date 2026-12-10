@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "UNREFERENCED_ORIGINAL_INSTALLER_TRIAL_SOURCE_PACKET",
+  "atUTC": "2026-12-10T08:12:57.973050+00:00",
+  "repository": "davidpovarsky/hanlin-ai",
+  "candidateCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "files": [
+    {
+      "name": "RUN.py",
+      "bytes": 15283,
+      "sha256": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+      "gitBlob": "8449e5410f62d072305613846b0d0839a6b49512",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "INPUTS.json",
+      "bytes": 23561,
+      "sha256": "e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063",
+      "gitBlob": "a1271de928d069d3b0b12cb2f5dfc1910f65ece4",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "PLAN.json",
+      "bytes": 12623,
+      "sha256": "62c20117c10d5bbe52ba8fb6f16c5dfaab86515dbd6ed10f6d96dc6f0754e5a3",
+      "gitBlob": "18c1ea95e695cc6fd2ab4a01d007181023707f79",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "ROOT-AUTHORIZATION.DISABLED.json",
+      "bytes": 1502,
+      "sha256": "74558362f4187152f1859ad6f2971ba356913e45452763ce01d10f6529d8d3ba",
+      "gitBlob": "67bca0cb922a2f4f5b19846e353d4909cd6f422a",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "SOURCE-CHECKS.json",
+      "bytes": 1993,
+      "sha256": "0e38c9e4a0169b189b29a28c7ae663cf63576b928db4cba0dcf3eedb21571beb",
+      "gitBlob": "79963e4a96b8e0d1be2e45a245fd988467e83439",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "WHOLE-SOURCE-INVERSE.json",
+      "bytes": 14986,
+      "sha256": "f6c6cebb3c7a68425a12d389f7e52afe84b8713cef9a19a6f59df6c27ec5e74d",
+      "gitBlob": "c60fcd2c61a7599421c54479b00b406b10237027",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "CURRENT-RESOURCE-EVIDENCE.json",
+      "bytes": 7831,
+      "sha256": "c45706c669ebca43f5c8fc6d289a2ad81aeadc07edfc439a959118497def1ea6",
+      "gitBlob": "b0fc0d1f87c587bd4463324119d9a6f4d364c2b7",
+      "remoteRawReadbackExact": true
+    },
+    {
+      "name": "SOURCE.patch",
+      "bytes": 16591,
+      "sha256": "7202e16fb2c32a0257db74412644106c32478d1f40f375957af1d0962ee978ca",
+      "gitBlob": "f0d1a44ac970d9429f91c7adf5b0bfb73307ec96",
+      "remoteRawReadbackExact": true
+    }
+  ],
+  "payloadCount": 8,
+  "payloadBytes": 94370,
+  "sourceOnly": true,
+  "staged": false,
+  "runtime": "NOT_RUN",
+  "refsOrCommitsChanged": false,
+  "gcpProjectWrites": false,
+  "originalControllerSHA256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14"
+}

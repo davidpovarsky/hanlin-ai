@@ -1,0 +1,27 @@
+{
+  "finding": "The original NativeScript registerRequestHandler rejection callback evaluates error instanceof Error ? error.message : String(error) before invoking reply. If the display conversion throws, the void promise chain rejects without calling the original native completion. If an Error has a non-string message, the callback also fails its declared string|null error contract. The native completion consumer has no formatter around this JavaScript expression.",
+  "sourceInferenceOnly": true,
+  "nativeObserved": false,
+  "smallestFix": "Guard only the existing rejection-display conversion, preserving ordinary Error/string formatting and supplying a fixed actual-string failure if formatting throws or returns a non-string. Call the original reply exactly once outside the conversion guard. No new helper export, transport, handler registry or completion type.",
+  "authoredPaths": [
+    "Scripts/NativeScript/host-services.ts",
+    "Scripts/NativeScript/host-service-actions.test.mjs"
+  ],
+  "generator": "Scripts/NativeScript/build-host-services.mjs --write / --check with the original retained TypeScript5.9.3 via --typescript-module",
+  "generatedScope": "The original producer banners all eight emitted JS/declaration files and workspace-types.mjs with one combined source hash. Only index.mjs has a functional emitted-body change; eight other files must be header-only if source/api preservation succeeds. package.json remains exact.",
+  "preserve": [
+    "current provider/caller/action/capability binding",
+    "original JSON parse/serialization and successful reply",
+    "original native per-invocation completion and cancellation winner",
+    "transport/native reply failures outside the formatting guard",
+    "all four original action-test bodies and original file-test source",
+    "public declaration bodies",
+    "frozen SDK alignment/A2UI04/S3 packets"
+  ],
+  "proposedCases": [
+    "non-string Error.message produces one failed string reply, then a valid request still works on the same provider",
+    "rejection display conversion failure reaches one failed reply, without replay or alternate transport",
+    "ordinary Error and string rejection formatting remains exact and provider isolation retained"
+  ],
+  "runtimeLimits": "Portable source/facade tests only. No NativeScript VM, Swift, Mac, OS readiness, deadline or cancellation race claim."
+}

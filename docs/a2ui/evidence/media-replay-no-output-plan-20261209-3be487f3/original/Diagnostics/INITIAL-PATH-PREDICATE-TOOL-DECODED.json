@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_27dc8faa3d694f47a91b95d32c804ad5/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_27dc8faa3d694f47a91b95d32c804ad5/script.py\\\", line 42, in <module>\\n    assert not any(c in r[\\\"path\\\"] for c in (\\\"\\\\n\\\",\\\"\\\\r\\\",\\\"\\\\0\\\",\\\"*\\\",\\\"?\\\",\\\"[\\\",\\\"]\\\",\\\"\\\\\\\\\\\",\\\"!\\\")),r[\\\"path\\\"]\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 1.svg\",\"duration\":1.11,\"returncode\":1,\"hub_request_id\":\"hreq_78dd6ab1b06f4c92\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_27dc8faa3d694f47a91b95d32c804ad5/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_27dc8faa3d694f47a91b95d32c804ad5/script.py\", line 42, in <module>\n    assert not any(c in r[\"path\"] for c in (\"\\n\",\"\\r\",\"\\0\",\"*\",\"?\",\"[\",\"]\",\"\\\\\",\"!\")),r[\"path\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/HanlinAssets.xcassets/iflow.imageset/O1CN01nulwex1q7Eq1TVqUh_!!6000000005448-55-tps-32-32 1.svg",
+    "duration": 1.11,
+    "returncode": 1,
+    "hub_request_id": "hreq_78dd6ab1b06f4c92"
+  },
+  "isError": false
+}

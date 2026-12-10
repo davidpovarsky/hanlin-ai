@@ -1,0 +1,60 @@
+{
+  "sourceBase": "dc0afd47c4641608f21442a960f4e349e5f3cfd0",
+  "generatorResultSHA256": "1538dca121e23de494f3539955f1a805a80a49700f60c9a7307e6e00d6f16356",
+  "changedOutputPaths": [
+    "Scripts/MiniApps/scriptwidget/native-api.json",
+    "Scripts/MiniApps/scriptwidget/original-api.d.ts"
+  ],
+  "generatedDeclarationWholeInverse": true,
+  "generatedManifestWholeInverse": true,
+  "nativeInventory": {
+    "globals": 41,
+    "objects": 24,
+    "methods": 118,
+    "sourceRows": 43
+  },
+  "semanticChanges": [
+    {
+      "path": "$file.readJSON.returnType",
+      "old": "ScriptWidgetJSONObject",
+      "new": "ScriptWidgetJSONObject | undefined"
+    }
+  ],
+  "sourceMetadataRefresh": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "oldRecordedSHA256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee",
+      "fixedSourceSHA256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
+    }
+  ],
+  "generatedBannersUnchanged": true,
+  "originalCatalogUnchanged": true,
+  "other57InputsPhysicalExact": true,
+  "repositoryFileMembershipExact": true,
+  "generatedOutputs": [
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "bytes": 74136,
+      "sha256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3967420,
+      "device": 2049,
+      "mtimeNs": 1796908033259314452
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "bytes": 21547,
+      "sha256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3967486,
+      "device": 2049,
+      "mtimeNs": 1796908033258314349
+    }
+  ],
+  "native": "NOT_RUN"
+}

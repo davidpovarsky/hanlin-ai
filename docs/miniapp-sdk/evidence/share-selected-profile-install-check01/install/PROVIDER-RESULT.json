@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_1812c7230159",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796868083.7949843,
+    "started_at": "2026-12-10T02:01:23.953803+00:00",
+    "finished_at": "2026-12-10T02:01:51.047642+00:00",
+    "duration_s": 27.09,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 650,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"returncode\": 0, \"elapsedSeconds\": 18.467843970982358, \"reason\": null, \"signals\": [], \"maxObservedAggregateRSSBytes\": 157302784, \"peakKnownScopeBytes\": 15671296, \"result\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/RESULT.json\", \"stderr\": \"\"}"
+  }
+}

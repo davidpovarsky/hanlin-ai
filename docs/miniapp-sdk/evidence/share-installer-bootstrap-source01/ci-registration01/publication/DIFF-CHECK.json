@@ -1,0 +1,46 @@
+{
+  "name": "DIFF-CHECK",
+  "argv": [
+    "/usr/bin/git",
+    "--no-optional-locks",
+    "-c",
+    "core.preloadIndex=false",
+    "-c",
+    "index.threads=1",
+    "-c",
+    "core.packedGitWindowSize=8m",
+    "-c",
+    "core.packedGitLimit=16m",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+    "diff",
+    "--cached",
+    "--check",
+    "--",
+    ".github/workflows/build-ios26-unsigned-ipa.yml"
+  ],
+  "startedUTC": "2026-12-10T00:55:01.347494+00:00",
+  "endedUTC": "2026-12-10T00:55:01.663216+00:00",
+  "elapsedSeconds": 0.315780836972408,
+  "returncode": 0,
+  "pid": 4069796,
+  "pgid": 4069796,
+  "timedOut": false,
+  "signals": [],
+  "knownClosure": [
+    {
+      "atUTC": "2026-12-10T00:55:01.462719+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-10T00:55:01.662961+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "stdoutBytes": 0,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

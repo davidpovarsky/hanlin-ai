@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "atUTC": "2026-12-09T02:51:19.168855+00:00",
+  "commit": "aedc53d8d4039b77a19c000824d41c51b3c5785a",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+    "--base-sha",
+    "7b71827eaf285d8550cf5459d013105256fe314c",
+    "--head-sha",
+    "aedc53d8d4039b77a19c000824d41c51b3c5785a",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-tabs-artifact-ingress-integration01/CI-PLAN.json"
+  ],
+  "exit": 0,
+  "seconds": 76.58816468296573,
+  "changedFiles": 431,
+  "selectedTests": 44,
+  "selectedGroups": {
+    "app_unit_tests": [
+      "component 'hanlin_application_sdk' was affected (directly modified: AI_HLY/Downstream/SDK/HanlinApplicationScene.swift)",
+      "component 'app_core' was affected (directly modified: AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift)",
+      "component 'share_inbox_host_tests' was affected (directly modified: AI_HLYTests/ShareInboxHostIntegrationTests.swift)",
+      "component 'canonical_product_split' was affected (directly modified: HanlinMiniAppsApp/HanlinMiniAppsApp.swift)",
+      "component 'canonical_extension_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift)",
+      "component 'canonical_presentation_sdk' was affected (directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings)",
+      "component 'hanlin_localization_sdk' was affected (directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings)",
+      "component 'app_ui' was affected (consumes app_core)",
+      "component 'expo_prepared_entry_tests' was affected (consumes expo_runtime)"
+    ],
+    "device_build": [
+      "component 'canonical_extension_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift)",
+      "component 'project_packaging' was affected (consumes canonical_extension_sdk)"
+    ],
+    "simulator_targeted_ui": [
+      "component 'swiftui_bridge_generator' was affected (directly modified: Packages/HanlinExpoUI/src/miniapp-actions.ts)",
+      "component 'canonical_presentation_sdk' was affected (directly modified: Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings)",
+      "component 'expo_runtime' was affected (consumes swiftui_bridge_generator)"
+    ],
+    "platform_contracts": [
+      "component 'platform_contracts' was affected (directly modified: Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift)"
+    ],
+    "ci_router": [
+      "component 'ci_router' was affected (directly modified: Scripts/CI/affected-validation-map.json)"
+    ],
+    "simulator_smoke_launch": [
+      "component 'app_ui' was affected (consumes app_core)"
+    ],
+    "ipa_packaging": [
+      "component 'project_packaging' was affected (consumes canonical_extension_sdk)"
+    ],
+    "nativescript_dependencies": [
+      "prerequisite for 'device_build'"
+    ]
+  },
+  "simulatorRequired": true,
+  "deviceBuildRequired": true,
+  "ipaPackagingRequired": true,
+  "nativeExecuted": false,
+  "stdoutSHA256": "ab5de05f86d4589ac0cee7f20c7af7d3fa88f7effa72ca01d38a01a76238e15d",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "planSHA256": "e605c72af73b54c1b042f422f3f32b041f18e86168d2664ba3355dea58523ce7"
+}

@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "kind": "READ_ONLY_SOURCE_DEPENDENCY_QUALIFICATION",
+  "sourceSHA256": "ebe34274233b0d3abdcaddce01a601c7032fd42a8d3b5cb121c12383546f693a",
+  "dispatchSourceSHA256": "24857666a8744a6e3e9fc726fc3b08ac48418b7f1f2030eb67f17b8d97ddae85",
+  "dependencyRaw": {
+    "path": "DEPENDENCIES.json",
+    "bytes": 56900,
+    "sha256": "28211b28ed14aecdd7ed35b9b6dab37989562d793f41ce51a361ec2d6d335714",
+    "gitBlob": "f62a52576105a9775ecc8a81a55d86f4f0847418",
+    "meaning": "Exact original stdout text; nanosecond integer literals preserved without parse/reserialization."
+  },
+  "providerProjection": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5db948167f2e4464abb9e4115b0c9a64/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5db948167f2e4464abb9e4115b0c9a64/script.py"
+    ],
+    "duration": 1.15,
+    "returncode": 0,
+    "rawStdoutStoredSeparately": true
+  },
+  "summary": {
+    "rows": 127,
+    "toolLinks": 1,
+    "pythonPath": "/usr/bin/python3",
+    "pythonResolved": "/usr/bin/python3.12",
+    "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01",
+    "rootAbsent": true,
+    "freeBytes": 24608415744,
+    "memAvailableBytes": 6547062784,
+    "atUTC": "2026-12-10T16:03:57.913688+00:00"
+  },
+  "scope": "Python interpreter, observed loaded standard-library source/cache files and mapped shared objects, plus gh/sudo executable bodies and original Python symlink. Not a claim to inventory every OS or gh authentication dependency.",
+  "toolsMetadataOnly": true,
+  "productImportedOrExecuted": false,
+  "projectFilesWritten": false,
+  "environmentObservation": {
+    "source": "separate AST metadata call",
+    "PYTHONPATH": null,
+    "PYTHONHOME": null,
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "runtimeAdmission": false,
+  "absenceObservationIsHistorical": true
+}

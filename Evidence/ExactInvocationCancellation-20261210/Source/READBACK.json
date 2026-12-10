@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "packet": "share-exact-invocation-cancellation-source01",
+  "repository": "davidpovarsky/hanlin-ai",
+  "manifest": {
+    "path": "MANIFEST.json",
+    "bytes": 4046,
+    "sha256": "9b2606e8b6ca0e1b8551081b88cbd1fac50277f512a2d844a2d2d360f69dc28f",
+    "gitBlob": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+    "actualCreated": true,
+    "fullByteReadbackExact": true
+  },
+  "payloadVerification": {
+    "rows": 10,
+    "uniqueBlobs": 10,
+    "totalBytes": 858794,
+    "allActualCreated": true,
+    "allFullRawUTF8ReadbacksExact": true,
+    "computedUnpublishedIdentitiesClaimedAsRemote": false
+  },
+  "sourcePreservation": {
+    "modifiedOriginalsRestoredExactly": 3,
+    "newFileRemovalRestoresAbsence": true,
+    "patchHunks": 5,
+    "originalQueueMethods": 19,
+    "oldCanonicalEntries": 1469,
+    "oldHostEntries": 101,
+    "oldSelectorOrderExact": true
+  },
+  "pending": {
+    "originalProducer": true,
+    "generatedHostProjection": true,
+    "SwiftCompilation": true,
+    "nativeTests": true,
+    "systemDiscovery": true,
+    "systemCancellation": true
+  },
+  "executionOrGitRefMutation": false
+}

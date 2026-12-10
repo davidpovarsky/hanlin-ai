@@ -1,0 +1,119 @@
+{
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "rootAdmissionSHA256": "9c5010153a6be751e69132cbb83ac7ddcd507c6d42fb924aa9afc9be699ba31e",
+  "controllerNamespace": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02",
+  "phaseNamespace": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02",
+  "deviceName": "Hanlin-Lower19-7e906-3be487f3-20261208-01",
+  "deviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+  "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+  "deviceGrowthCapBytes": 4294967296,
+  "metadataIncrementCapBytes": 16777216,
+  "minimumPeerReserveBytes": 5905580032,
+  "workflowSeconds": 180,
+  "cleanupReserveSeconds": 52,
+  "outerSentinelSeconds": 220,
+  "originalRuntimeLifecycleNotActivated": true,
+  "originalControllerSHA256": "d497913bcd5ff2f4b6476b741f9f1a6f31e3e11b7be27e7caa0194b254244db6",
+  "originalGuardianSHA256": "3bed62e1995072175c4aa4c80a2d38f4accfdf2299d274417d5adaf97f6414bd",
+  "historicalEvidence": [
+    {
+      "path": "LIFECYCLE-PACKAGING03-EXACT-DEVICE-DIAGNOSIS01.json",
+      "sha256": "1891355fc8c521a87ed9d31f680181b4e4d330e8d7a4ed8531b7a6445a77893c"
+    },
+    {
+      "path": "PACKAGING03-OWNED-DEVICE-READONLY.json",
+      "sha256": "c2b4b6290c869ab4a837a01a18164dd508bdf162e98ac0158a92de1ebb8477c3"
+    },
+    {
+      "path": "LIFECYCLE-MISSING-DEVICE-CUSTODY01.json",
+      "sha256": "d47aa775a975859569820e9f644f88622bf6009f2e8afb9f1ba499f7c962c1e1"
+    },
+    {
+      "path": "STAGE-LIFECYCLE-PACKAGING03-CONTROLLER02.json",
+      "sha256": "baa0e81e5b0d750e13075d2495d4cda5cfe653c9ed3c09615d2865624b21c7a2"
+    },
+    {
+      "path": "LIFECYCLE-STAGE02-INDEPENDENT-CLOSURE.json",
+      "sha256": "86da98f0431efa26b0eff2e390f61c986230c40285bdf9919dc5f34bbf3680f5"
+    },
+    {
+      "path": "DEDICATED-DEVICE-PREPARATION-READONLY01.json",
+      "sha256": "8fa73b82e3f249f447692ec3c3c5c765ca913edecd08cf835e71b433323d0944"
+    },
+    {
+      "path": "dedicated-device-bootstrap01/CREATED-DEVICE.json",
+      "sha256": "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804"
+    },
+    {
+      "path": "dedicated-device-bootstrap01/RESULT.json",
+      "sha256": "94dfa73d9bed0cbf02432414e858949ed8e0433601c07aa82d36acb76f604242"
+    },
+    {
+      "path": "dedicated-device-cleanup01/RESULT.json",
+      "sha256": "092d5c10e28722a91176355fdb76538b4ec68d50dc81d02b539881c602334bd1"
+    },
+    {
+      "path": "DEDICATED-DEVICE-CLEANUP01-INDEPENDENT-CLOSURE.json",
+      "sha256": "d0486d4b6f8812e093d44d63793cd3c9fc144f610eac069acf98b2587c0b236e"
+    },
+    {
+      "path": "dedicated-device-readiness01/RESULT.json",
+      "sha256": "e455b831d50c9d6b2f04c85ef40129c25292b3d4c21350a60e16f48fdfcf0fef"
+    },
+    {
+      "path": "EXISTING-DEVICE-READINESS01-INDEPENDENT-CLOSURE.json",
+      "sha256": "f2ceca81507c299511560b0b051c01b9cd44370e47f0f66db8f3f462f63eaa9e"
+    }
+  ],
+  "controllerFiles": [
+    {
+      "path": "run_phase.py",
+      "bytes": 20716,
+      "mode": 420,
+      "sha256": "2e37b0b9128a4b1ee37e53ac997f855b2591d1e2bcd6bb367c3293123fc3b118"
+    },
+    {
+      "path": "phase_guard.py",
+      "bytes": 17070,
+      "mode": 420,
+      "sha256": "53d30a5f5f9d205140383023cabcd5ff97225020f93251a90820ce9ef3fc0966"
+    },
+    {
+      "path": "resource_probe.py",
+      "bytes": 4269,
+      "mode": 420,
+      "sha256": "5e2c0d410c285ce18b481a9bbc5ec8d85421cd746d655ea192e6dc87c10d4cd7"
+    },
+    {
+      "path": "owned_workers.py",
+      "bytes": 7948,
+      "mode": 420,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    }
+  ],
+  "ledgerProposal": {
+    "GSD": "4GiB admitted msg5bbc6d3c48154c9b9a5b63173b7fca90",
+    "Cherri": "3GiB released msgd98d4",
+    "Share": "1.5GiB released actual5985/dffe",
+    "VReader": "0 last report",
+    "conservativeAdditionalBytes": 1610612736,
+    "freshOriginalInboxRequired": true,
+    "status": "HISTORICAL_PROPOSAL_NOT_CURRENT_ADMISSION",
+    "scope": "Retained creator-era reports only; these are not current owner commitments. Fresh original inbox and the root admission bind the actual dispatch ledger; the unchanged 5.5 GiB minimum remains enforced."
+  },
+  "deviceReadinessAuthorized": true,
+  "existingDeviceID": "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+  "existingOwnershipPath": "dedicated-device-bootstrap01/CREATED-DEVICE.json",
+  "existingOwnershipSHA256": "531536f1fe9e71a95dee162455becdbea23a3f905e7d92b2f3ae8db2c83e9804",
+  "purpose": "Source-only existing owned F240 readiness02 with unchanged probe5e2 and original four-second bound; diagnostic wrapper and lossless timeout capture only. Readiness01 e455 remains FAILED; runtime stays locked.",
+  "probeDiagnostics": {
+    "source": "Unchanged wrapper literal from observe_once.py2daf97b5; original runpy executes unchanged probe5e2",
+    "wrapperSourceSHA256": "9fb474f3e330b3aeeeb36955602672d116681f3a929d5cf68142fe96187f8b1c",
+    "faulthandlerAfterSeconds": 3,
+    "originalOuterProbeSeconds": 4,
+    "preserveTimeoutBytesBase64": true,
+    "partialOutputIsAdmissionSample": false,
+    "retries": 0
+  }
+}

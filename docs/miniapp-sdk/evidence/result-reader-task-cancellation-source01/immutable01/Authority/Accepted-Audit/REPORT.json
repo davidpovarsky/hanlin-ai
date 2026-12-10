@@ -1,0 +1,183 @@
+{
+  "schema": "SHARE_INVOCATION_RESULT_BOUNDED_NEXT_AUDIT_1",
+  "utc": "2026-12-09T15:21:50.864143+00:00",
+  "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "task": {
+    "gid": "1220374076182161",
+    "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+    "modifiedAt": "2026-12-09T14:28:28.642Z",
+    "completed": false,
+    "assignee": null,
+    "parent": {
+      "gid": "1220374212463856",
+      "name": "[P0][MINIAPP-EXT-RUNTIME-E2E] חיבור כלל הרחבות iOS ל-NativeScript/Expo ול-Node/TS/Python/JSC/Shell — אינטגרציה מלאה"
+    },
+    "latestComment": "1221335965394938",
+    "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-invocation-result-next-audit01/Authority/TASK-CURRENT-BOUNDED.json"
+  },
+  "fixedSourceBase": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "fixedEqualCommits": [
+    "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+    "684d3faf461fc0136a6eb7bc7ab6c5e1f7c61b0a"
+  ],
+  "sourceRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "bytes": 1461,
+      "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "bytes": 3619,
+      "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "sha256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+      "bytes": 11525,
+      "gitBlob": "cdeb5db3e41fa74d2875abd9713669eded94cc5e",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "bytes": 15888,
+      "gitBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "bytes": 11575,
+      "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "bytes": 34945,
+      "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppShareSessionTests.swift",
+      "sha256": "8b2443330a8016cac0ae2bd0525deb78867f09bc391c942433d24bf6a5bb03aa",
+      "bytes": 14720,
+      "gitBlob": "a43d68223c9d61efc60e1690dacc818885d83f54",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "full exact-result/Shortcut source and tests; generation/cancellation consumer boundaries; ShareSession test method inventory only"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "bytes": 21702,
+      "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "bytes": 18267,
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "gitCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+      "gitMode": "100644",
+      "readScope": "bounded relevant production/test read, whole fixed Git bytes retained"
+    }
+  ],
+  "conclusion": "No new production implementation defect established in this bounded exact-invocation result/cancellation/stale-callback route. The remaining source gap identified is test coverage of cancellation of the result-reading Swift Task, not missing cancellation code.",
+  "existingMechanisms": [
+    {
+      "contract": "Read the exact invocation, without replay or latest fallback",
+      "source": [
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift"
+      ],
+      "evidence": "UUID parser and original store lookup; receipt invocationID equality; atomic queue record path/id/schema/lease checks. Original tests exercise two independent UUIDs, cold reopen, parallel reads and wrong namespace/missing result."
+    },
+    {
+      "contract": "Terminal result and real invocation cancellation",
+      "source": [
+        "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+        "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift"
+      ],
+      "evidence": "Only succeeded becomes a value. Queued/running stay pending, cancelled throws CancellationError, remaining non-success statuses never return a value. cancellationRequested alone does not replace a real succeeded outcome; record bytes remain unchanged in the original tests."
+    },
+    {
+      "contract": "Input ACK and stale callback isolation",
+      "source": [
+        "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+        "HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift"
+      ],
+      "evidence": "Previously integrated requestID/loadGeneration origin checks and first terminal winner are present. The current 19 session methods include escaped callbacks after retirement/cancel/reload, direct retry and synchronous/awaited source-open reentrancy. Progress uses invocation+lease identity and a closed gate. These already-implemented fixes should not be duplicated."
+    }
+  ],
+  "oneActionableCoverageGap": {
+    "kind": "TEST_ONLY_NOT_A_DEMONSTRATED_RUNTIME_DEFECT",
+    "title": "Cancellation of a read-only result lookup Task is not directly covered",
+    "productionAPI": "HanlinInvocationResultFile.read(_:from:)",
+    "productionSHA256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+    "alreadyImplemented": "Task.checkCancellation() before the original store lookup and after IntentFile conversion (lines 39 and 61 in the frozen file).",
+    "originalTestPath": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "originalTestSHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+    "missingOracle": "No existing direct-reader case starts the read in a deterministically cancelled Swift Task. Existing cancellation cases operate on the stored invocation receipt, which is a different contract.",
+    "smallestProposedScope": "If Root prioritizes it, append one method only in the original HanlinGetInvocationResultTests.swift, using original store/command/recordBytes helpers and Swift Task cancellation. Do not change production reader, queue, result codec or session.",
+    "meaningfulAssertions": [
+      "Establish two original succeeded invocations with different UUIDs and values.",
+      "Deterministically cancel the task that will invoke the synchronous original reader before that read; require CancellationError and no returned IntentFile. Avoid cancel-immediately races and timing sleeps.",
+      "Confirm both complete receipts and exact original command-record bytes remain unchanged.",
+      "An uncancelled read still returns only the selected invocation result, and the other UUID remains independently readable."
+    ],
+    "owner": "Existing HanlinPlatform / HanlinScriptExtensions INT-04 lane; task assignee is null. No active writer in this path is known from current P/Source coordination. No edit ownership is claimed by this audit.",
+    "acceptance": "Requires a separately authorized original Swift/AppIntents test execution on an eligible Apple host. No GCP-verifiable behavior failure or test pass is asserted.",
+    "limits": "This proposed test covers pre-cancelled reads only; it must not be reported as a timing/race proof for cancellation during conversion."
+  },
+  "remainingAcceptanceOnly": [
+    "Physical Share/Action invocation completion and subsequent Shortcut exact-ID result consumption remain open in the canonical task.",
+    "The current generation-fence 19 methods are authored native cases; the latest task records them as NOT_RUN.",
+    "Expo ACK 21 portable outcomes and NativeScript portable outcomes do not qualify Apple UI/device or these Swift tests."
+  ],
+  "ownerCoordination": {
+    "root": "owns integration, public PR47 and native admission",
+    "presentation_sdk": "confirmed no Share/Action writer; Node authoring source933171 handed to Root; current inventory map read-only",
+    "shortcuts_source": "Expo peer complete; current resource handoff review, no Share result source writer"
+  },
+  "actionsTaken": [
+    "Read fixed Git objects and original tests/call sites",
+    "Read canonical task and its latest five comments; parent locator retained without rereading large parent",
+    "Proved all nine rows equal across c456,57d53,684d",
+    "Wrote this bounded source-only evidence"
+  ],
+  "actionsNotTaken": [
+    "No source/test edits",
+    "No test/compiler/generator execution",
+    "No dependency work",
+    "No Mac/native allocation or operation",
+    "No WCI/public-ref mutation"
+  ],
+  "recommendedNext": "Root can select the single original test gap or prioritize the existing physical acceptance. No new production guard/engine/store/queue is justified by this audit."
+}

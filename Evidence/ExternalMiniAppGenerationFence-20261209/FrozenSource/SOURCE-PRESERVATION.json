@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "SOURCE_IDENTITY_AND_LITERAL_PRESERVATION_ONLY",
+  "all13ReverseOperationsRestoreOriginalSession": true,
+  "originalSessionSHA256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+  "candidateSessionSHA256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+  "appendedTestBlockReversesWholeFile": true,
+  "originalTestSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+  "candidateTestSHA256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+  "originalTestPrefixBytes": 17660,
+  "unchangedOriginalFunctions": [
+    {
+      "signature": "private func mailbox() throws -> MiniAppBridgeStore {",
+      "bytes": 158,
+      "sha256": "c92c4a89879b5bbca3eaa2009bc2559151986f2c6f1153b89d2b49835671ff6c"
+    },
+    {
+      "signature": "func restoreRequest() throws -> MiniAppInvocation {",
+      "bytes": 324,
+      "sha256": "2d9159c9e0909ea72620f1b6b21549b146e72f5a64e83ce1b8a5583641703236"
+    },
+    {
+      "signature": "private static func openSourceApplication(_ url: URL) async -> Bool {",
+      "bytes": 242,
+      "sha256": "9faa1223c29726a53b4b8b1c7a5dfe81f58830c9186d13c5b4d66dc9cb8b5841"
+    },
+    {
+      "signature": "func done() async {",
+      "bytes": 314,
+      "sha256": "e0cd9a6f5e5ad4820d51290fecc461ae7d67143e6215f5aa550610c50acd0edc"
+    },
+    {
+      "signature": "func close() {",
+      "bytes": 425,
+      "sha256": "8d0c301918513db0e298e0e351e7a33358855aae7703b471780c331ff94b9cda"
+    },
+    {
+      "signature": "private func releaseEngine() {",
+      "bytes": 418,
+      "sha256": "c04ac311c420e36982a268eaa62d8b71d35b7dcd55c13e5bedf80197eb764665"
+    },
+    {
+      "signature": "func cancel() async {",
+      "bytes": 399,
+      "sha256": "25305b57e45d14583afa9c5091e1742b322c1660325da48ee9ea3272063df1f1"
+    },
+    {
+      "signature": "func complete(_ value: HanlinValue) async throws {",
+      "bytes": 131,
+      "sha256": "98f40542afff61f28276470a69a38fd077f2f9e3fef76129f495a7dc5d97a908"
+    },
+    {
+      "signature": "static func inputValue(_ request: MiniAppInvocation) -> HanlinValue {",
+      "bytes": 672,
+      "sha256": "e7d1f25183741b0ce24551109c5078a3f0c814b576a58b56f1d2e38752159adb"
+    },
+    {
+      "signature": "private func failure(_ message: String) -> NSError {",
+      "bytes": 187,
+      "sha256": "44a8463e3f66bcbc2503d3c9405852b92aae31239cb4d2cabe4d52a48f2c98d2"
+    },
+    {
+      "signature": "static func localized(_ english: String, _ hebrew: String) -> String {",
+      "bytes": 165,
+      "sha256": "5d2aa04b329357fd1d9dd8cb69c1852873a26e8c8bc18dec33da389ac5910402"
+    }
+  ],
+  "originalTransactionAndPostcommitReturnBodySHA256": "c989e35321ad4700de3f342dfc4f07dc6be2169de6f1223d0a1b7b8867895e6a",
+  "originalReturnBodySHA256": "cd2dd907279a9c6350df849e7676197538b1f65fa7204a63a3df3a88fa13c28c",
+  "restOfFileAfterSessionByteExact": true,
+  "originalCancellationChecksUnchanged": 2,
+  "publicDeclarationsUnchanged": true,
+  "onlyTwoProductPathsChanged": [
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+  ],
+  "newTestsUseProductionCallbacksInsteadOfDirectPerformOrComplete": true,
+  "productionHelperEdges": [
+    "load -> beginLoad",
+    "load defer -> endLoad",
+    "load same-generation CancellationError catch -> discardCancelledLoad",
+    "load -> makeLoadCallbacks -> platform.externalMiniAppOperation + provider.completeSharedRequest"
+  ],
+  "swiftCompilerInvoked": false,
+  "testRuns": 0
+}

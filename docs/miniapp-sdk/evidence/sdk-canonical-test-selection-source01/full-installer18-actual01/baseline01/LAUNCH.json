@@ -1,0 +1,17 @@
+{
+  "atUTC": "2026-12-10T09:21:33.178071+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_install.SDKInstallTests.test_explicit_test_target_selection_materializes_only_original_test_closure",
+    "test_install.SDKInstallTests.test_test_target_selection_changes_require_reinstall",
+    "test_install.SDKInstallTests.test_invalid_test_target_lock_values_reject_before_checkout",
+    "test_install.SDKInstallTests.test_pinned_generator_cannot_silently_omit_requested_tests"
+  ],
+  "cwd": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/source",
+  "pid": 156329,
+  "observedPGID": 156329
+}

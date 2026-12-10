@@ -1,0 +1,67 @@
+{
+  "status": "EIGHT_RAW_LOGS_MATCH_ROOT_RECEIPTS",
+  "logs": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-write.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "mode": "0o644",
+      "text": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "text": ""
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": "0o644",
+      "text": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "text": ""
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "mode": "0o644",
+      "text": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "text": ""
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": "0o644",
+      "text": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "text": ""
+    }
+  ],
+  "priorPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-nativescript-action-error-display-source01/REVIEW.json",
+    "bytes": 15537,
+    "sha256": "280f81ada7ed408a828cb9fda1c74e320e3c9abaad25c0bd3be45d1ef588920b"
+  },
+  "closureScope": "Only retained root-known PID/PGID observations were read; no process observation or generator/test invocation by reviewer."
+}

@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_83b3d9c47acb",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796776477.88339,
+    "started_at": "2026-12-09T00:34:37.924420+00:00",
+    "finished_at": "2026-12-09T00:34:40.076163+00:00",
+    "duration_s": 2.15,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_ddda90bba9944f0b944be390f9b7f129/script.py\", line 31, in <module>\n    else:raise AssertionError('unknown proof sibling admitted: '+p)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: unknown proof sibling admitted: docs/miniapp-sdk/evidence/share-ingress-integration-20261209/unreviewed-sibling.raw"
+  }
+}

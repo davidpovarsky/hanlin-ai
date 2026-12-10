@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "ORIGINAL_TWO_INSTALLATION_FIXTURES_PASS",
+  "atUTC": "2026-12-08T21:47:47.440117+00:00",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "authoritySHA256": "5d29a6550517f3d801dbbc924b2a5ece617c5511968397b6d908c998ea46141d",
+  "ledgerCommit": "msg-39ca78790df04cdba4259e51135e10e7",
+  "jobID": "job_162ddfeb0822",
+  "sourceBaseCommit": "f0ad12454cc654a9954d829002de10fb8d76ff90",
+  "sourcePacketSHA256": "b00552deccea0fe142b0a72bbe34538f36cef61d36cff54050606a5b528b7843",
+  "sourceManifestSHA256": "0a0983fd2d6231f1faf115229a9712411cf8a89bdb9754c3a2c7a8a0bf328d18",
+  "sourcePeerSHA256": "dc1de4d0b86aafddfec6b536043d26a4a6496d674708731432f75549b34c520b",
+  "resultSHA256": "77366d1e6f6bbd2f07170ca04705840da50d36b19a261265d3f507502c41bb28",
+  "rawSHA256": "64d2c26d996383c8dfe666f3ec0501b754a61d347d36a8a7c72c9d6655b63587",
+  "independentSHA256": "39074bd36a3fd60f7f8c21f459044ce3579cbce873fbd3f01b4a1e1bdef3a0e2",
+  "testCount": 2,
+  "actualCaseLines": [
+    "test_selected_widget_and_application_table_is_installed_and_updates_from_pin (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_selected_widget_and_application_table_is_installed_and_updates_from_pin) ... ok",
+    "test_unselected_table_is_absent_and_stale_selected_projection_is_rejected (Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests.test_unselected_table_is_absent_and_stale_selected_projection_is_rejected) ... ok"
+  ],
+  "actualSummaryLines": [
+    "Ran 2 tests in 4.960s",
+    "OK"
+  ],
+  "runtimeSeconds": 5.146097207907587,
+  "signalsSent": [],
+  "inputFilesUnchanged": 7,
+  "knownPIDsAndGroupsAbsentTwice": [
+    67183,
+    67979,
+    67993
+  ],
+  "allocatedKiB": 1764,
+  "sourceGenerationScope": "101 host projection keys, original generator --check and two unchanged original real-Git/Swift manifest installation fixtures",
+  "limits": [
+    "No whole Hanlin Swift product compilation or AppIntent metadata extraction.",
+    "No native Snippet/Share UI, physical device, Hebrew/English/RTL runtime acceptance.",
+    "Known selected processes and exact namespace only; no whole-host or unobserved XPC closure claim.",
+    "Original GCP preexec ec05 failure preserved; separate generator and import-only results remain distinct."
+  ]
+}

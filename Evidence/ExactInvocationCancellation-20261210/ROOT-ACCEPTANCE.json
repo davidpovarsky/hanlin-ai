@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_INTEGRATED_SOURCE_AND_ACTUAL_RESOURCE_ACCEPTANCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceManifest": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+  "sourceReadback": "86a5c4c79a950308a73ba9e5a1c86a053bbf37a9",
+  "independentSourceReview": "2b5eb3846a26fcda94c88b9d66a86f5e4da998e1",
+  "priorRootSourceReview": "3f604369d57b3ba1b373a7f43de92693787210bc",
+  "guideRootReview": "549db818b28166a739836ddd754910b2fd091990",
+  "operativeControlManifest": "95ce324109a1e72923c62aea27dcbb37cb60238c",
+  "operativeControlReadback": "46cc4e33aabf80554fd908b99f5b5504f7e9854c",
+  "products": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 2003,
+      "sha256": "741f081f06f7ac255cc8edfdbddb99c2319aef1892a80153f91a672470b91fb7",
+      "gitBlob": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b",
+      "originalGitBlob": null
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 31227,
+      "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90",
+      "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942",
+      "originalGitBlob": "477b432835a9dba0c0b9aa4220604845d61efba2"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 763468,
+      "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+      "gitBlob": "56d0735a5dfbb78de140a9e729b88f7a633663cd",
+      "originalGitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 6907,
+      "sha256": "91eb511efe9ac6769f65f2aee44c9b8058c11da06115a106c3bc12029178cc46",
+      "gitBlob": "cdc8f115f23a9711b3162443e1aa542dbdf4f937",
+      "originalGitBlob": "57f90f271e5f5e0fb5973bba33b7b66592696a2c"
+    },
+    {
+      "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+      "kind": "actual generated source",
+      "mode": "100644",
+      "bytes": 62062,
+      "sha256": "f425cca6584db9dead42bc27d84d888aaedd2cc74310c7fb77d740f461121675",
+      "gitBlob": "fcd504a51da9d37c8b2734052bd58c5269963fe3",
+      "originalGitBlob": "8d32a9fb4d8d90aab54fa38b7958cf8dad93aee0"
+    },
+    {
+      "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+      "originalGit": "48b01762bcf386b5660844be7ee99b6302f1769c",
+      "gitBlob": "159555df30106f74150272381ca4cb0913ae8475",
+      "bytes": 32640,
+      "sha256": "0cd4478c12d4665de4d7eeb045dde84e0f1c3d1df01e0b349931412b7722f62d",
+      "insertedBytes": 1982,
+      "wholeInverseExact": true,
+      "kind": "original SDK guide",
+      "mode": "100644",
+      "originalGitBlob": "48b01762bcf386b5660844be7ee99b6302f1769c"
+    }
+  ],
+  "behavior": {
+    "intent": "Request MiniApp Cancellation uses the existing exact UUID parser and host-scoped queue requestCancellation once; background policy matches existing Get Invocation Result.",
+    "queued": "Queued invocation records become cancelled through the original queue.",
+    "running": "Running work receives a cancellation request; its receipt remains running until the actual original executor decides an outcome. Cancellation is not a guarantee of stopped work.",
+    "terminal": "Existing successful, failed and cancelled terminal records are retained.",
+    "surfaces": "Prepared Share inputs have no queue receipt until original import; UI Share Cancel remains the existing UI path. A Snippet session UUID is not implicitly a queued invocation UUID.",
+    "cancelledCaller": "Helper checks current task cancellation before queue mutation; default store construction precedes that helper check.",
+    "engines": "No new queue, renderer, selector catalog, background host or namespace."
+  },
+  "actual": {
+    "generator": {
+      "job": "job_ab7ab2f565b7",
+      "exit": 0,
+      "elapsedSeconds": 0.32251416496001184,
+      "childMaxRSSKiB": 57828,
+      "resultSHA256": "8b0c2f303c2dfd49a33b8f7fd2a9a9e1eda7e09f8b8309ee12fbfcae7da8e7f5",
+      "pairedClosureSHA256": "41edae623f75a0a2c31186deb8a695a0629250c3f44fe187f7f2af053017cf50"
+    },
+    "check": {
+      "job": "job_e681a0ba6bdb",
+      "exit": 0,
+      "elapsedSeconds": 0.16820277099031955,
+      "childMaxRSSKiB": 57916,
+      "resultSHA256": "30b66737c1bc830b3ccfdd2f0aa1454654ae10a4df6a1934bf03faec792b249d",
+      "pairedClosureSHA256": "7dd395d19048ac2c91cc34130efdfae1fffde9c0be908ea67be881ce148e057a"
+    },
+    "eachCommandInvokedOnce": true,
+    "allKnownChildAndControllerPIDsAndGroupsAbsentTwice": true,
+    "regularSourceAndDependencyIdentities": 130,
+    "pythonLinkIdentities": 1,
+    "ownedTemporaryRows": 0,
+    "allocatedBytesAtCheckClosure": 1208320,
+    "authoredInputsUnchanged": 2,
+    "oldGeneratedEntriesUnchanged": 101,
+    "generatedEntries": 103,
+    "newKeys": 2,
+    "languages": [
+      "en",
+      "he",
+      "zh-Hans"
+    ],
+    "allGeneratedEntriesEqualCurrentCanonical": true
+  },
+  "preservation": {
+    "originalQueueAndExecutorUnchanged": true,
+    "old19TestMethodsAndHelpersExact": true,
+    "canonicalOriginal1469EntriesExact": true,
+    "sourceManifestHistoricalStatusesUnmodified": true,
+    "originalControlsAndProcessLimitsPreserved": true,
+    "allSixCurrentBasePreimagesRejoined": true,
+    "allOtherProductPathsIntendedUnchanged": true
+  },
+  "acceptance": {
+    "source": "CLEAR",
+    "resourceGenerator": "PASS",
+    "resourceCheck": "PASS",
+    "swiftCompilation": "NOT_RUN",
+    "candidateQueueMethods": 24,
+    "candidateSourceDerivedCases": 27,
+    "newMethods": 5,
+    "newSourceDerivedCases": 8,
+    "nativeQueueTests": "NOT_RUN",
+    "AppIntentsDiscovery": "NOT_RUN",
+    "systemShortcutsCancellation": "NOT_RUN",
+    "physicalDevice": "NOT_RUN",
+    "sdkArchive": "NOT_REBUILT",
+    "release": "NOT_AUTHORIZED_BY_THIS_SOURCE_ACCEPTANCE"
+  },
+  "next": "Commit only these six product paths and original source/control/actual evidence to the owned integration branches after exact tree verification. Keep the PR draft and preserve all native gates."
+}

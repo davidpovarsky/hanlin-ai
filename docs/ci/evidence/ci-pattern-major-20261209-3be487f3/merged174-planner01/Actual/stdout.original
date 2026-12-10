@@ -1,0 +1,131 @@
+# Affected-Tests CI Validation Plan
+
+| Property | Value |
+| --- | --- |
+| **Event** | `workflow_dispatch` |
+| **Base SHA** | `1f05e66d2d` (`1f05e66d2d8a3cc2d4e8499eac516070a8dd3227`) |
+| **Base SHA Resolution Method** | `explicit compare_base_sha input` |
+| **Head SHA** | `17449361a7` (`17449361a75d9baf9232efad31a4158041e12f04`) |
+| **Changed Files** | `1731` |
+| **Required Build Type** | `Release Device IPA` |
+| **Simulator Required** | `true` |
+| **Device Build Required** | `true` |
+| **IPA Packaging Required** | `true` |
+| **Full Validation Override** | `false` |
+| **Estimated Duration** | `~71 min` |
+| **Estimated Savings** | `~109 min saved vs full run (~180 min)` |
+| **Simulator UI Filter** | `AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests,AI_HLYUITests/HanlinExpoProductionE2ETests,AI_HLYUITests/HanlinNativeScriptProductionE2ETests` |
+| **Simulator Unit Filter** | `AI_HLYTests/AgentRuntimeConversationAcceptanceTests,AI_HLYTests/AgentSkillsExposureTests,AI_HLYTests/AppleLocalProvidersTests,AI_HLYTests/CanonicalAdapterTests,AI_HLYTests/CanonicalShadowCoordinatorTests,AI_HLYTests/CanonicalToolAuthorityTests,AI_HLYTests/ChatCanonicalPresentationSurvivalTests,AI_HLYTests/ChatComposerSessionBridgeTests,AI_HLYTests/ClassicChatRestorationTests,AI_HLYTests/CompactChatRouteTests,AI_HLYTests/CompactRecentConversationsTests,AI_HLYTests/ComposerActionsParityTests,AI_HLYTests/EmbeddedResultResolverTests,AI_HLYTests/ExpoPreparedEntrypointTests,AI_HLYTests/FoundationJSONShadowAdapterTests,AI_HLYTests/HanlinApplicationEmbeddingTests,AI_HLYTests/HanlinApplicationSystemIntegrationTests,AI_HLYTests/HanlinComposerDrawerRouteTests,AI_HLYTests/HanlinConversationProjectionTests,AI_HLYTests/HanlinMCPEmbeddingTests,AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests,AI_HLYTests/LegacyToolMigrationTests,AI_HLYTests/MasterScenarioSemanticAcceptanceTests,AI_HLYTests/ModelPopoverZoomOrderTests,AI_HLYTests/OrganizerDockStateTests,AI_HLYTests/OriginalSourceNonRegressionTests,AI_HLYTests/PendingFirstTurnTests,AI_HLYTests/ProductionProviderConformanceTests,AI_HLYTests/ProductionSystemSkillsTests,AI_HLYTests/RuntimeToolContractTests,AI_HLYTests/ScriptingCanonicalAuthorityTests,AI_HLYTests/SkillStoreAndImportTests,AI_HLYTests/VoiceRecordingLifecycleTests` |
+| **Simulator Configuration** | `Release` |
+| **Simulator Build Args** | `-only-testing:AI_HLYTests/AgentRuntimeConversationAcceptanceTests -only-testing:AI_HLYTests/AgentSkillsExposureTests -only-testing:AI_HLYTests/AppleLocalProvidersTests -only-testing:AI_HLYTests/CanonicalAdapterTests -only-testing:AI_HLYTests/CanonicalShadowCoordinatorTests -only-testing:AI_HLYTests/CanonicalToolAuthorityTests -only-testing:AI_HLYTests/ChatCanonicalPresentationSurvivalTests -only-testing:AI_HLYTests/ChatComposerSessionBridgeTests -only-testing:AI_HLYTests/ClassicChatRestorationTests -only-testing:AI_HLYTests/CompactChatRouteTests -only-testing:AI_HLYTests/CompactRecentConversationsTests -only-testing:AI_HLYTests/ComposerActionsParityTests -only-testing:AI_HLYTests/EmbeddedResultResolverTests -only-testing:AI_HLYTests/ExpoPreparedEntrypointTests -only-testing:AI_HLYTests/FoundationJSONShadowAdapterTests -only-testing:AI_HLYTests/HanlinApplicationEmbeddingTests -only-testing:AI_HLYTests/HanlinApplicationSystemIntegrationTests -only-testing:AI_HLYTests/HanlinComposerDrawerRouteTests -only-testing:AI_HLYTests/HanlinConversationProjectionTests -only-testing:AI_HLYTests/HanlinMCPEmbeddingTests -only-testing:AI_HLYTests/HanlinScriptingAssistantProviderAdapterTests -only-testing:AI_HLYTests/LegacyToolMigrationTests -only-testing:AI_HLYTests/MasterScenarioSemanticAcceptanceTests -only-testing:AI_HLYTests/ModelPopoverZoomOrderTests -only-testing:AI_HLYTests/OrganizerDockStateTests -only-testing:AI_HLYTests/OriginalSourceNonRegressionTests -only-testing:AI_HLYTests/PendingFirstTurnTests -only-testing:AI_HLYTests/ProductionProviderConformanceTests -only-testing:AI_HLYTests/ProductionSystemSkillsTests -only-testing:AI_HLYTests/RuntimeToolContractTests -only-testing:AI_HLYTests/ScriptingCanonicalAuthorityTests -only-testing:AI_HLYTests/SkillStoreAndImportTests -only-testing:AI_HLYTests/VoiceRecordingLifecycleTests -only-testing:AI_HLYUITests/HanlinExpoNativeAPIIntegrationUITests -only-testing:AI_HLYUITests/HanlinExpoProductionE2ETests -only-testing:AI_HLYUITests/HanlinNativeScriptProductionE2ETests` |
+| **ScriptUI Fixture Staging** | `true` |
+
+### Changed Files
+- `AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs`
+- `AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs`
+- `AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs`
+- `Packages/HanlinAppExtensionsSDK/Package.swift`
+- `Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift`
+- `Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist`
+- `Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift`
+- `Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift`
+- `Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md`
+- `Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py`
+- `Packages/HanlinExpoUI/src/host-services.ts`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts`
+- `Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs`
+- `Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift`
+- *...and 1711 more files*
+
+### Affected Logical Components
+- **`app_core`**: consumes hanlin_application_sdk; consumes platform_contracts
+- **`app_ui`**: consumes app_core
+- **`canonical_extension_sdk`**: directly modified: Packages/HanlinAppExtensionsSDK/Package.swift; directly modified: Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift
+- **`ci_router`**: directly modified: Scripts/CI/IntegrationValidation/miniapps_provider_sources.json; directly modified: Scripts/CI/Tests/test_affected_validation.py
+- **`expo_prepared_entry_tests`**: consumes expo_runtime
+- **`expo_runtime`**: directly modified: Scripts/Expo/Tests/host-services.test.mjs; consumes swiftui_bridge_generator
+- **`hanlin_application_sdk`**: directly modified: Packages/HanlinAppExtensionsSDK/Package.swift; directly modified: docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/readset/original-git/Packages/HanlinAgentSDK/Package.swift
+- **`ios_system`**: consumes runtimecore_host
+- **`nativescript_dependencies`**: directly modified: Scripts/NativeScript/host-service-actions.test.mjs; directly modified: Scripts/NativeScript/host-services.ts
+- **`nativescript_fixtures`**: consumes nativescript_dependencies
+- **`nativescript_runtime`**: directly modified: Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts; directly modified: Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs
+- **`node_runtime`**: directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs; directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+- **`package_dependencies`**: directly modified: docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/readset/original-git/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved; directly modified: docs/miniapp-sdk/evidence/expo-miniapp-commit-ack-source01/immutable01/Original/Scripts/Expo/package-lock.json
+- **`platform_contracts`**: directly modified: Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift; directly modified: Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift
+- **`project_packaging`**: consumes canonical_extension_sdk; consumes runtimecore_bundle
+- **`python_runtime`**: consumes runtimecore_host
+- **`runtimecore_bundle`**: consumes package_dependencies
+- **`runtimecore_host`**: directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs; directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+- **`swiftui_bridge_generator`**: directly modified: Packages/HanlinExpoUI/src/host-services.ts
+
+### Selected Validation Groups & Tests
+- **`app_unit_tests`**
+  - *Reason*: component 'app_core' was affected (consumes hanlin_application_sdk)
+  - *Reason*: component 'app_ui' was affected (consumes app_core)
+  - *Reason*: component 'canonical_extension_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Package.swift)
+  - *Reason*: component 'expo_prepared_entry_tests' was affected (consumes expo_runtime)
+  - *Reason*: component 'hanlin_application_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Package.swift)
+  - *Reason*: component 'package_dependencies' was affected (directly modified: docs/a2ui/evidence/media-taskworkspace-source-20261209-3be487f3/author/immutable01/readset/original-git/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved)
+- **`ci_router`**
+  - *Reason*: component 'ci_router' was affected (directly modified: Scripts/CI/IntegrationValidation/miniapps_provider_sources.json)
+- **`device_build`**
+  - *Reason*: component 'canonical_extension_sdk' was affected (directly modified: Packages/HanlinAppExtensionsSDK/Package.swift)
+  - *Reason*: component 'project_packaging' was affected (consumes canonical_extension_sdk)
+- **`ios_system`**
+  - *Reason*: component 'ios_system' was affected (consumes runtimecore_host)
+- **`ipa_packaging`**
+  - *Reason*: component 'project_packaging' was affected (consumes canonical_extension_sdk)
+- **`nativescript_dependencies`**
+  - *Reason*: component 'nativescript_dependencies' was affected (directly modified: Scripts/NativeScript/host-service-actions.test.mjs)
+  - *Reason*: component 'nativescript_fixtures' was affected (consumes nativescript_dependencies)
+- **`nativescript_runtime`**
+  - *Reason*: component 'nativescript_runtime' was affected (directly modified: Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts)
+- **`node_runtime`**
+  - *Reason*: component 'node_runtime' was affected (directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs)
+- **`platform_contracts`**
+  - *Reason*: component 'platform_contracts' was affected (directly modified: Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift)
+- **`python_runtime`**
+  - *Reason*: component 'python_runtime' was affected (consumes runtimecore_host)
+- **`runtimecore_bundle`**
+  - *Reason*: component 'runtimecore_bundle' was affected (consumes package_dependencies)
+- **`runtimecore_host`**
+  - *Reason*: component 'runtimecore_host' was affected (directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs)
+- **`simulator_mcp_acceptance`**
+  - *Reason*: component 'node_runtime' was affected (directly modified: AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs)
+- **`simulator_shell_acceptance`**
+  - *Reason*: component 'ios_system' was affected (consumes runtimecore_host)
+  - *Reason*: component 'python_runtime' was affected (consumes runtimecore_host)
+- **`simulator_smoke_launch`**
+  - *Reason*: component 'app_ui' was affected (consumes app_core)
+- **`simulator_targeted_ui`**
+  - *Reason*: component 'expo_runtime' was affected (directly modified: Scripts/Expo/Tests/host-services.test.mjs)
+  - *Reason*: component 'nativescript_fixtures' was affected (consumes nativescript_dependencies)
+  - *Reason*: component 'nativescript_runtime' was affected (directly modified: Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts)
+  - *Reason*: component 'swiftui_bridge_generator' was affected (directly modified: Packages/HanlinExpoUI/src/host-services.ts)
+
+### Required Manual Validation
+
+The existing workflow_dispatch gate applies. Automatic-job estimates exclude these pending manual obligations.
+
+- **`a2ui-media-replay-ui`**: `NOT_RUN`
+  - `target_validation_group=a2ui_media_replay_ui`
+  - Changed dedicated input: `docs/a2ui/MediaReplayUI/App.swift`
+  - Changed dedicated input: `docs/a2ui/MediaReplayUI/MediaReplayUITests.swift`
+  - Changed dedicated input: `docs/a2ui/prepare_media_replay_ui.py`
+
+*Dedicated-file scope only; shared dependencies retain their existing routing.*
+
+### Skipped Expensive Validations
+- **Phase 1 Scripting baseline verification**: `SKIPPED` -- not affected by changed files
+- **Phase 1 Scripting compiler acceptance**: `SKIPPED` -- not affected by changed files
+- **iPad Simulator Scripting acceptance**: `SKIPPED` -- not affected by changed files
+
+### Tests Not Required (Zero Impact from Changes)
+*91 test suites skipped because no direct or transitive dependencies changed.*
+

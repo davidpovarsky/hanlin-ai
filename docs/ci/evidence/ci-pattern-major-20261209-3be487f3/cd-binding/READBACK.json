@@ -1,0 +1,51 @@
+{
+  "atUTC": "2026-12-09T21:12:55.384042+00:00",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-binding01/MANIFEST.json",
+    "bytes": 2807,
+    "sha256": "3c3b6d8bdbf0e500211a08354bf60f771afc0c510b47662adf4de77e6090c16c"
+  },
+  "allPayloadsExact": true,
+  "wholeDriverInverse": true,
+  "wholeSelectionInverse": true,
+  "authenticABReferences": [
+    {
+      "role": "previousResult",
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/candidate-ab01/SUMMARY.json",
+      "bytes": 1217,
+      "sha256": "364f838549580db9928892d021ace8b4cd327fb13cacac7d180eee1873bfd78d",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "role": "previousLedger",
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/CASE-LEDGER.json",
+      "bytes": 49715,
+      "sha256": "ab385418f8b1671ebb6a1b3565a620c06ec6e67a1dd678fc93d6fec49a70c231",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "role": "previousCustody",
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/ab-custody01/POSTRUN-CUSTODY.json",
+      "bytes": 18686,
+      "sha256": "63425e7cf191ecbcdbc27f60635786c6f07d30971905f32932bf4516f6de3e8e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "originalHelperAndProcessControlsExact": true,
+  "sixInputAndSixMetadataHashesRetained": true,
+  "resourceCommit": null,
+  "rootAdmission": null,
+  "actualCDInvocations": 0,
+  "allocatedByRoot": {
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01": 2002944,
+    "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3": 696320,
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-ci-pattern-major-3be487f3": 5054464
+  },
+  "allocatedTotalBytes": 7753728
+}

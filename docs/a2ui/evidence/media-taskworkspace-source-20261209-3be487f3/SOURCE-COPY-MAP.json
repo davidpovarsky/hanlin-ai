@@ -1,0 +1,855 @@
+{
+  "schemaVersion": 1,
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "product": [
+    {
+      "path": "docs/a2ui/prepare_media_replay_ui.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/source/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9200,
+      "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "physicalMode": 436,
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/App.swift",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/source/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "physicalMode": 436,
+      "gitMode": "100644"
+    },
+    {
+      "path": "docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/source/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "physicalMode": 436,
+      "gitMode": "100644"
+    }
+  ],
+  "evidenceCopies": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/AUTHOR-SOURCE02-CHECKS.json",
+      "destination": "author/immutable01/AUTHOR-SOURCE02-CHECKS.json",
+      "bytes": 1914,
+      "sha256": "c4cb91d3a582e037a36d78cba2c3f773ff7820f37c199761f862fbbfeaeb03c3",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/Diagnostics/CANDIDATE01-AUTHORING.stdout.json",
+      "destination": "author/immutable01/Diagnostics/CANDIDATE01-AUTHORING.stdout.json",
+      "bytes": 1304,
+      "sha256": "a25f976d48bb6541723a438f9cf389440427c9eba09ce1cde1f75fb54d23a4db",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/Diagnostics/CANDIDATE02-AUTHORING.stdout.json",
+      "destination": "author/immutable01/Diagnostics/CANDIDATE02-AUTHORING.stdout.json",
+      "bytes": 1719,
+      "sha256": "7ca32e8e9696d552613930890187ea456eca36301dc8afa74458fa73c95cd3e3",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/Diagnostics/CANDIDATE02-INVERSE-ASSERTION.txt",
+      "destination": "author/immutable01/Diagnostics/CANDIDATE02-INVERSE-ASSERTION.txt",
+      "bytes": 362,
+      "sha256": "58f3a78d27ef2d152c6d1f825dac7e87d8e13ff5e3f26118f13ca7bf2366b0fd",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/Diagnostics/CORRECTION.json",
+      "destination": "author/immutable01/Diagnostics/CORRECTION.json",
+      "bytes": 407,
+      "sha256": "39f2b5f451f575abc615b0f455dca42d41cf64925b6dfafd8869e0c567f354ad",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/Diagnostics/MANIFEST-ASSEMBLY-CORRECTION.json",
+      "destination": "author/immutable01/Diagnostics/MANIFEST-ASSEMBLY-CORRECTION.json",
+      "bytes": 468,
+      "sha256": "10ac2aed36bdf265ba41a1b7a68f0a0c6f8cfad59efd7886b1d1b5ecca957ec6",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/Diagnostics/MANIFEST-ASSEMBLY-KEY-ASSUMPTION.txt",
+      "destination": "author/immutable01/Diagnostics/MANIFEST-ASSEMBLY-KEY-ASSUMPTION.txt",
+      "bytes": 311,
+      "sha256": "dc799b588c9b1e7900a93f94b1aec053c1c2ba100ce3c61b1569eccd9f1e99d3",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/GIT-DIFF-CHECK.stderr",
+      "destination": "author/immutable01/GIT-DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/GIT-DIFF-CHECK.stdout",
+      "destination": "author/immutable01/GIT-DIFF-CHECK.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/GIT-STATUS.z",
+      "destination": "author/immutable01/GIT-STATUS.z",
+      "bytes": 129,
+      "sha256": "dc0c82c3b57467dd2a8498f20f90b6750f00162bdba05472e1b59cf70be4729b",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/PLAN.json",
+      "destination": "author/immutable01/PLAN.json",
+      "bytes": 7140,
+      "sha256": "217a5aaecf26e108064ba8970fbe2c71737cb038dcdc33fee1226189c219bb09",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/PRODUCT.patch",
+      "destination": "author/immutable01/PRODUCT.patch",
+      "bytes": 34243,
+      "sha256": "a94b937cd2e24bc6f856b067b72ba84f83f731e358e92e725493078b783a6b2a",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/PUBLIC-SYMBOLS.json",
+      "destination": "author/immutable01/PUBLIC-SYMBOLS.json",
+      "bytes": 1609,
+      "sha256": "3c155be9f063659e942813221d263dd2d4172354e6baf49442b34e31e4f20892",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/README.md",
+      "destination": "author/immutable01/README.md",
+      "bytes": 2210,
+      "sha256": "2776cf7ee15b36117ce3b4bb2fef2898ac8dd22f2c14ddf518ed2645112fd8bf",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/REVERSE-TO-BASE.json",
+      "destination": "author/immutable01/REVERSE-TO-BASE.json",
+      "bytes": 93819,
+      "sha256": "2d4f27325075a95b58f24afdd9517005510c0ad7abb8b53fa457b20405c4b471",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/REVERSE-TO-CANDIDATE01.json",
+      "destination": "author/immutable01/REVERSE-TO-CANDIDATE01.json",
+      "bytes": 70049,
+      "sha256": "24fd69cfdc1e1ffc22970a8e4b436d5471ad5f2ccfb67789a5f1422417e793a1",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/ROOT-SOURCE-AUTHORITY.json",
+      "destination": "author/immutable01/ROOT-SOURCE-AUTHORITY.json",
+      "bytes": 875,
+      "sha256": "a3665d4ebe51301fffaf5dbecc4f8d614c02544308001417967d20a57e334a26",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/SETUP.json",
+      "destination": "author/immutable01/SETUP.json",
+      "bytes": 1444,
+      "sha256": "d4bc1cd922f3f623a2baf9a58e058c9706240e8ef14b6467dc5eabf61eca656b",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/SOURCE-COPY-MAP.json",
+      "destination": "author/immutable01/SOURCE-COPY-MAP.json",
+      "bytes": 30180,
+      "sha256": "f14445816b17bfa574d7deb5cd114a178aadca34904c0166ad0404dd8294e324",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/STATIC-SOURCE-CHECKS.json",
+      "destination": "author/immutable01/STATIC-SOURCE-CHECKS.json",
+      "bytes": 2198,
+      "sha256": "c34ccf60f091a14ae1613aea31c0f8ed3aa40f66a4da4379d79f64ec4a2d023f",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/TEST-LEDGER.json",
+      "destination": "author/immutable01/TEST-LEDGER.json",
+      "bytes": 4620,
+      "sha256": "1066cbf92cc02aedc24a761644f591273a60529ba212631559ab1b8ee580152b",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/history/candidate-source01/PRODUCT.patch",
+      "destination": "author/immutable01/history/candidate-source01/PRODUCT.patch",
+      "bytes": 32504,
+      "sha256": "076986bc594b7c37a668fbefaab7140866952a4b14dc458aea69c7510bb2e8f2",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/history/candidate-source01/REVERSE-OPERATIONS.json",
+      "destination": "author/immutable01/history/candidate-source01/REVERSE-OPERATIONS.json",
+      "bytes": 93819,
+      "sha256": "2d4f27325075a95b58f24afdd9517005510c0ad7abb8b53fa457b20405c4b471",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/history/candidate-source01/SOURCE-CHECKS.json",
+      "destination": "author/immutable01/history/candidate-source01/SOURCE-CHECKS.json",
+      "bytes": 1479,
+      "sha256": "4ffc7e49c3bdb386aeaa4aedf9ba859fd2548675d78d15fa2798440de01fc5f9",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/history/candidate-source01/docs/a2ui/MediaReplayUI/App.swift",
+      "destination": "author/immutable01/history/candidate-source01/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22103,
+      "sha256": "3c50cab72d3d630a99f946002b84cd4fa3a4bccf8b59b9ff1ed7218fe182e576",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/history/candidate-source01/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "destination": "author/immutable01/history/candidate-source01/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 27518,
+      "sha256": "7a2bfe2d1946b77c69fa587c4e46aa86d0f996a93c22189d6f4f6b1e4deacf29",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/history/candidate-source01/docs/a2ui/prepare_media_replay_ui.py",
+      "destination": "author/immutable01/history/candidate-source01/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9150,
+      "sha256": "89b83ef21166b92623df54f24865e8ee2304bd520f92293837f02a770f68dddb",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/original/docs/a2ui/MediaReplayUI/App.swift",
+      "destination": "author/immutable01/original/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 10033,
+      "sha256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/original/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "destination": "author/immutable01/original/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 18557,
+      "sha256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/original/docs/a2ui/prepare_media_replay_ui.py",
+      "destination": "author/immutable01/original/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 5408,
+      "sha256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/ownership01/HEARTBEAT.stderr.log",
+      "destination": "author/immutable01/ownership01/HEARTBEAT.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/ownership01/HEARTBEAT.stdout.json",
+      "destination": "author/immutable01/ownership01/HEARTBEAT.stdout.json",
+      "bytes": 662,
+      "sha256": "e967051e9dc16c5688abac307d76f0cc9b08026c334be7b51a648484cb3b92e0",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/ownership01/INBOX.stderr.log",
+      "destination": "author/immutable01/ownership01/INBOX.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/ownership01/INBOX.stdout.json",
+      "destination": "author/immutable01/ownership01/INBOX.stdout.json",
+      "bytes": 49643,
+      "sha256": "4bbca9049549ff51ce9b3b30fd4e7cced7e4fadc3f287895078964972a8ea59d",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/ownership01/READ.json",
+      "destination": "author/immutable01/ownership01/READ.json",
+      "bytes": 2186,
+      "sha256": "eb0bacbaa61c6f8f4cc343cbb278b34218615b34a8695996742c7f871b25b5ad",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/CANONICAL-PACKAGE-INPUTS.json",
+      "destination": "author/immutable01/readset/CANONICAL-PACKAGE-INPUTS.json",
+      "bytes": 370792,
+      "sha256": "b3d82d5090c241f2ae9546952a483d4d51ee83d8deda91395dd6a0ae7221381f",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/READSET-MANIFEST.json",
+      "destination": "author/immutable01/readset/READSET-MANIFEST.json",
+      "bytes": 17855,
+      "sha256": "ceab42240c6d1eb3084615e1133a6ec8cc330760c4014b4df4caea70bc71c548",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "destination": "author/immutable01/readset/original-git/AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/AI_HLYUITests/Fixtures/A2UIReplayMedia.jsonl",
+      "destination": "author/immutable01/readset/original-git/AI_HLYUITests/Fixtures/A2UIReplayMedia.jsonl",
+      "bytes": 760,
+      "sha256": "1f0fbb0926011673b95bfae719babede6bc138119559156543b81a97acc5cb1e",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/Packages/HanlinAgentSDK/Package.swift",
+      "destination": "author/immutable01/readset/original-git/Packages/HanlinAgentSDK/Package.swift",
+      "bytes": 3867,
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/Packages/HanlinPlatform/Package.swift",
+      "destination": "author/immutable01/readset/original-git/Packages/HanlinPlatform/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "destination": "author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "bytes": 5858,
+      "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+      "destination": "author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIIngress.swift",
+      "bytes": 5951,
+      "sha256": "a396b15bad93130e9853d2edbbeefba1cd843c4c774dbf3baa6adb88a7d38322",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "destination": "author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/MessageOpenUIStateStore.swift",
+      "bytes": 7649,
+      "sha256": "227a3dc077dd20c31ef796c1c5480123d7199ce8b39d4c38ca16c29dce5a3b46",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "destination": "author/immutable01/readset/original-git/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 27260,
+      "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Asana/arch-excerpts.json",
+      "destination": "author/immutable01/readset/proposal/Asana/arch-excerpts.json",
+      "bytes": 7025,
+      "sha256": "655998df1cc7817044026369b34f50c57273a803cce865fb3de9425a8464a422",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Asana/component.json",
+      "destination": "author/immutable01/readset/proposal/Asana/component.json",
+      "bytes": 26606,
+      "sha256": "a0bb8dca519abbd1c74cd1fe36984c76ae2c7dc66ee0dc55b9515f4e7ce4d6ea",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Asana/presentation.json",
+      "destination": "author/immutable01/readset/proposal/Asana/presentation.json",
+      "bytes": 62350,
+      "sha256": "3385db4878447bf28b0b16d54b871908e5b188df96d34c3bf49dfb15cd39579c",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Asana/studio.json",
+      "destination": "author/immutable01/readset/proposal/Asana/studio.json",
+      "bytes": 7061,
+      "sha256": "777f1e7d2426d50b48df6e834af939e88ebcc4bc4be35e7ad031c5f2f03bee1d",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Asana/taskworkspace.json",
+      "destination": "author/immutable01/readset/proposal/Asana/taskworkspace.json",
+      "bytes": 20853,
+      "sha256": "3b80b9d237628fac598abbea47fb98fa07b3c0f66875b9d2b0b5b67159c1acde",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/CURRENT-SOURCE-JOIN.json",
+      "destination": "author/immutable01/readset/proposal/CURRENT-SOURCE-JOIN.json",
+      "bytes": 7427,
+      "sha256": "697d5f9071a22277bc6a70816d613c19ef322db671191fc406fcbd58862c90b9",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/DECLARED-PROJECT-DEPENDENCIES.json",
+      "destination": "author/immutable01/readset/proposal/DECLARED-PROJECT-DEPENDENCIES.json",
+      "bytes": 1264,
+      "sha256": "3b8bc63f0410bb8aa3e67f5326b39fb91d9be331fe72fe6ba254e500e6a9d18f",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/LEGACY-COMPATIBILITY-INPUT.json",
+      "destination": "author/immutable01/readset/proposal/LEGACY-COMPATIBILITY-INPUT.json",
+      "bytes": 804,
+      "sha256": "1e60c80ee5ad703a2e3f4e78effc045abab734555dd14c26e04cb206b252fda4",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/MANIFEST.json",
+      "destination": "author/immutable01/readset/proposal/MANIFEST.json",
+      "bytes": 5674,
+      "sha256": "df8be7f53dff9c52cdcd778d297987f26b3c622413b418565f1083a90d34b0a5",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/ORIGINAL-CI-REFERENCE.json",
+      "destination": "author/immutable01/readset/proposal/ORIGINAL-CI-REFERENCE.json",
+      "bytes": 1958,
+      "sha256": "9a647821a6c6ab820edc2707928efb15407dda1f630ed25559f091e0a77ea919",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/ORIGINAL-PREPARE-IMPORTS.json",
+      "destination": "author/immutable01/readset/proposal/ORIGINAL-PREPARE-IMPORTS.json",
+      "bytes": 3006,
+      "sha256": "b81fc74c97f95f2204a3d6390dc30419fe8cd3d7a74c5b23052c193e62d5b18c",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/ORIGINAL-PRODUCER-ROOTS.json",
+      "destination": "author/immutable01/readset/proposal/ORIGINAL-PRODUCER-ROOTS.json",
+      "bytes": 4497,
+      "sha256": "5a9eadfca7ed0b714aa142b74d529276e8af027b01df831ab37403dae4dc2d2a",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/ORIGINAL-VALIDATION-COMMANDS.json",
+      "destination": "author/immutable01/readset/proposal/ORIGINAL-VALIDATION-COMMANDS.json",
+      "bytes": 2474,
+      "sha256": "ea958b3fc56e106727a8baa0db0b610df0fa816d520b66e9bbb738f0cc624b13",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultOwner.swift",
+      "destination": "author/immutable01/readset/proposal/Original/AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultOwner.swift",
+      "bytes": 548,
+      "sha256": "e7d70d5efa07ba7811638e3b32df2f68b26ce9c596d8a5ce4d9f8a0ca631d2b7",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/Docs/SDK/TaskWorkspaceA2UIAdapter.md",
+      "destination": "author/immutable01/readset/proposal/Original/Docs/SDK/TaskWorkspaceA2UIAdapter.md",
+      "bytes": 12260,
+      "sha256": "ac41883c83ba41a5eb388a96e2ea4b363b6f77d1e0211d586abeb6b6518d310c",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Package.swift",
+      "destination": "author/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+      "destination": "author/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIResultOwner.swift",
+      "bytes": 14380,
+      "sha256": "6ad4c82fe8b4038ebe84ad56c9b445cb116020192b4e54949efbd16e0c90eadc",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "destination": "author/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+      "bytes": 7787,
+      "sha256": "bc0cb5272a5185ac8cebbf505940b23d706f22557b5cff2ad5b801eefa9d957c",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "destination": "author/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+      "bytes": 3283,
+      "sha256": "e37bee2bc4851c2e2ed5ad0ff3f3b38e01eeb1cb1606b33d3c94c8ca4e543cb8",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "destination": "author/immutable01/readset/proposal/Original/Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+      "bytes": 2271,
+      "sha256": "96ed8de1656231e11f7c55f614a756b938d11c0f7f953f2de52d4cd5fd777e01",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/docs/a2ui/MEDIA_REPLAY_UI_2026-11-15.md",
+      "destination": "author/immutable01/readset/proposal/Original/docs/a2ui/MEDIA_REPLAY_UI_2026-11-15.md",
+      "bytes": 13972,
+      "sha256": "e5ab18be305b43308ac5185227e9e7de8e5e1fe34ca46720559dd80b5dca8ce8",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/docs/a2ui/MediaReplayUI/App.swift",
+      "destination": "author/immutable01/readset/proposal/Original/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 10033,
+      "sha256": "b07abda80fcde046c04f1ff5355a1d5a7962458a2984c59838443a4679a582b9",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "destination": "author/immutable01/readset/proposal/Original/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 18557,
+      "sha256": "e2cb2d2c02aaa7cf9af4827b67c405b9c8b0ccd0d57c7efaa486e13b5f63ce8f",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/docs/a2ui/prepare_exact_pin_proof.py",
+      "destination": "author/immutable01/readset/proposal/Original/docs/a2ui/prepare_exact_pin_proof.py",
+      "bytes": 21695,
+      "sha256": "9ca1d52d75d51db676af512e5f49e71735ba8c1c85979a687b4b4cc2a4bd3606",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/docs/a2ui/prepare_media_replay_ui.py",
+      "destination": "author/immutable01/readset/proposal/Original/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 5408,
+      "sha256": "418c42ba901d82610c59e5182a8e3529a144d8b06f1f0be314de49f9327f2853",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/Original/docs/a2ui/run_media_replay_ui.sh",
+      "destination": "author/immutable01/readset/proposal/Original/docs/a2ui/run_media_replay_ui.sh",
+      "bytes": 9701,
+      "sha256": "cbc03cabbee8b851e2ccdb6cc99282ad39a91b54cba81eaac256dd082636f2dd",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/REPORT.json",
+      "destination": "author/immutable01/readset/proposal/REPORT.json",
+      "bytes": 10205,
+      "sha256": "96bd78206e8a45e280c67765ed73eaebe3624480901006611508184ac76f8730",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/SOURCE-COPY-MAP.json",
+      "destination": "author/immutable01/readset/proposal/SOURCE-COPY-MAP.json",
+      "bytes": 5279,
+      "sha256": "4898615f3998b89c0f7f3ec1d65491cd70086341ef9f989d0285d13e7719ebb1",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/proposal/TASKVIZ-PIN-COMPARE.json",
+      "destination": "author/immutable01/readset/proposal/TASKVIZ-PIN-COMPARE.json",
+      "bytes": 11624,
+      "sha256": "69b51332a3842b50a41f34186b00186ea8821a3ae5014465b4fe343bf5bffdbf",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/taskviz-c26/Package.swift",
+      "destination": "author/immutable01/readset/taskviz-c26/Package.swift",
+      "bytes": 1112,
+      "sha256": "664c3ecaf1909ae8fc93f55df1697b79c0e8ec5981d3c8b3daf749587817ab67",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/taskviz-c26/README.md",
+      "destination": "author/immutable01/readset/taskviz-c26/README.md",
+      "bytes": 6951,
+      "sha256": "557cfca0cac9e961512552abd8836236d358ebc6fe69d446a5349b3b4fb04ea2",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceModels.swift",
+      "destination": "author/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceModels.swift",
+      "bytes": 4169,
+      "sha256": "6da941144bcda6871b6820b372c4d97104e6b5e7a05227fd636f217b3632efeb",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspacePresentationState.swift",
+      "destination": "author/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspacePresentationState.swift",
+      "bytes": 7916,
+      "sha256": "7fee02ba95803ee4a8b9b83bf0a2e7d6b7296eb6a49babea95b86566c1daa4cb",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+      "destination": "author/immutable01/readset/taskviz-c26/Sources/TaskVisualizationKit/TaskWorkspaceView.swift",
+      "bytes": 12975,
+      "sha256": "b2f176d3bf4bba7d3a43823b7a77373fcc9dd4e9b51bac9f47b6f36ea48432ab",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/readset/xcodegen/Docs/ProjectSpec.md",
+      "destination": "author/immutable01/readset/xcodegen/Docs/ProjectSpec.md",
+      "bytes": 73084,
+      "sha256": "20e4cdd5dbd90f602005984f778aef709799764ea494156f5688f89eeac57f81",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/source/docs/a2ui/MediaReplayUI/App.swift",
+      "destination": "author/immutable01/source/docs/a2ui/MediaReplayUI/App.swift",
+      "bytes": 22595,
+      "sha256": "ab82ab6f71d3b870f3cc3235ed156bc4a00be06686639b675ff3a87f95093b0b",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/source/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "destination": "author/immutable01/source/docs/a2ui/MediaReplayUI/MediaReplayUITests.swift",
+      "bytes": 28530,
+      "sha256": "e40fe8037e4c3e067fcdfc9f322cee2c8f5f7a226f7c9b09b4b4660905df78d7",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/source/docs/a2ui/prepare_media_replay_ui.py",
+      "destination": "author/immutable01/source/docs/a2ui/prepare_media_replay_ui.py",
+      "bytes": 9200,
+      "sha256": "e7567054579c256f8a086bd4dadce0bfd00bf1ec50f46a3d314c8863450c3f31",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/immutable01/MANIFEST.json",
+      "destination": "author/immutable01/MANIFEST.json",
+      "bytes": 17165,
+      "sha256": "7ed8e2d261b2d4040e404a122201f8fa4340d622e3863bc1a63c4cd947baf0d2",
+      "mode": 420,
+      "cohort": "author"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/ADDITIONAL-READSET/HanlinA2UIResultProjectionSource.swift",
+      "destination": "peer/ADDITIONAL-READSET/HanlinA2UIResultProjectionSource.swift",
+      "bytes": 1582,
+      "sha256": "8b6da50e32d8e7ba2e15eafc3b77b51fa0eb98541592a361329c20e7eecdd3ab",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/ADDITIONAL-READSET/HanlinA2UIResultView.swift",
+      "destination": "peer/ADDITIONAL-READSET/HanlinA2UIResultView.swift",
+      "bytes": 1997,
+      "sha256": "a6e42ae91cf512c97a8c33520820dc41d4081be9184f02bc098ab1b960acf1b1",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/ADDITIONAL-READSET/SOURCE-IDENTITIES.json",
+      "destination": "peer/ADDITIONAL-READSET/SOURCE-IDENTITIES.json",
+      "bytes": 618,
+      "sha256": "3620821ef0764c3b90a28ee529ad10b915d9f7744736e0c1362fbd3650e08072",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/AUTHOR-MANIFEST.json",
+      "destination": "peer/AUTHOR-MANIFEST.json",
+      "bytes": 17165,
+      "sha256": "7ed8e2d261b2d4040e404a122201f8fa4340d622e3863bc1a63c4cd947baf0d2",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/FINAL-MANIFEST-CHECK-SOURCE.py",
+      "destination": "peer/FINAL-MANIFEST-CHECK-SOURCE.py",
+      "bytes": 1690,
+      "sha256": "94b44d2d06495bc4fec91b822a95c1c5be8c2ecd30219e3ba16766251cec2c21",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/FINAL-MANIFEST-CHECK.json",
+      "destination": "peer/FINAL-MANIFEST-CHECK.json",
+      "bytes": 22823,
+      "sha256": "5c0a86f65c94111ae1cc45ef65b6396a18682d684f5eb50551c555af306e500f",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/FINAL-ORIGIN-CHECK-SOURCE.py",
+      "destination": "peer/FINAL-ORIGIN-CHECK-SOURCE.py",
+      "bytes": 1750,
+      "sha256": "ada54525568a4188aaf87488f71139df8cd1ccfa4dcfb8489967e354ada6495b",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/FINAL-ORIGIN-CHECK.json",
+      "destination": "peer/FINAL-ORIGIN-CHECK.json",
+      "bytes": 48151,
+      "sha256": "f90f4cf9fb39ff4d4ee83bb1af60b18afb86beda8cf93c36c6161c4016fa0cae",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/INDEPENDENT-CHECK-SOURCE.py",
+      "destination": "peer/INDEPENDENT-CHECK-SOURCE.py",
+      "bytes": 5266,
+      "sha256": "00c2f6edea8f1a9660370f2e2f97765cfd7b78849529d8b443388efd3cbb6cea",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/INDEPENDENT-CHECKS.json",
+      "destination": "peer/INDEPENDENT-CHECKS.json",
+      "bytes": 27786,
+      "sha256": "2c3797ee15bff743366287b4f8f76507f428452cbfff697749833be61b3162dd",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/ORIGINAL-CONTRACT-EXCERPTS.json",
+      "destination": "peer/ORIGINAL-CONTRACT-EXCERPTS.json",
+      "bytes": 15731,
+      "sha256": "f18666cf846c49cabb9c8db68de27e0ea2c2800e2e8e6138380e71e8e1011837",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/REVIEW.json",
+      "destination": "peer/REVIEW.json",
+      "bytes": 15855,
+      "sha256": "e4718f68724875e69dfe26f41e27534a5fcf3aac868625fbb4b1ce73703525bc",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/REVIEWER-DIAGNOSTICS.json",
+      "destination": "peer/REVIEWER-DIAGNOSTICS.json",
+      "bytes": 1913,
+      "sha256": "a342442c65112dc2589271edeee86bcbe5f79299aa725adbf73858cff0781186",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/MANIFEST.json",
+      "destination": "peer/MANIFEST.json",
+      "bytes": 2595,
+      "sha256": "e60fcf73d7f55e67de53f0d4863f3623346a1a7733dbcd586f7e8f62cad9afb9",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-media-taskworkspace-source01/READBACK.json",
+      "destination": "peer/READBACK.json",
+      "bytes": 3039,
+      "sha256": "5dc5eb40183827c6976a36cf0e64a9cb339bd633c3da98b8f58bd25a5761a62c",
+      "mode": 420,
+      "cohort": "peer"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/final-readback01/READBACK.json",
+      "destination": "author/final-readback01/READBACK.json",
+      "bytes": 18379,
+      "sha256": "fd5d0f1601ffef719833c2873967dc178fda8d4a8428b24be76aa94825a1a317",
+      "mode": 420,
+      "cohort": "acceptance-readback"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-source01/final-readback01/HANDOFF.json",
+      "destination": "author/final-readback01/HANDOFF.json",
+      "bytes": 1677,
+      "sha256": "a92f54fb059f8715baa8e8dc583f68682662617d7d07393e851293e88839969a",
+      "mode": 420,
+      "cohort": "acceptance-readback"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-root-review01/REVIEW.json",
+      "destination": "root/REVIEW.json",
+      "bytes": 4473,
+      "sha256": "84f2d72a08cbdae47b7a965b35ee379d0b0adfb45f4a40b15e8d76064156b23e",
+      "mode": 420,
+      "cohort": "acceptance-readback"
+    }
+  ],
+  "newPublicationFiles": [
+    "README.md",
+    "SOURCE-COPY-MAP.json"
+  ],
+  "authorManifestSHA256": "7ed8e2d261b2d4040e404a122201f8fa4340d622e3863bc1a63c4cd947baf0d2",
+  "peerReviewSHA256": "e4718f68724875e69dfe26f41e27534a5fcf3aac868625fbb4b1ce73703525bc",
+  "rootReviewSHA256": "84f2d72a08cbdae47b7a965b35ee379d0b0adfb45f4a40b15e8d76064156b23e"
+}

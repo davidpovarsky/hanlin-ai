@@ -1,0 +1,77 @@
+{
+  "scope": "Final identity and run-evidence join for rejected predecessor01; successor review remains pending",
+  "status": "PREDECESSOR_REJECTED_FOR_COPY_COLLISION",
+  "reviewer": "/root/shortcuts_source",
+  "authorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/immutable01/MANIFEST.json",
+    "sha256": "6ada80c3b8e2d5c45ebcb1f302be13603e6aebb762e8f409c43d037434616c48",
+    "payloads": 64,
+    "payloadBytes": 1110299,
+    "allBytesAndRecordedModesVerified": true
+  },
+  "priorIndependentFinding": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-openui-authoring-source01/interim01/FINDING.json",
+    "sha256": "0e2f456839c930523d3af5882bfefffa6ee1eb601a16003be75809d8346968ca",
+    "disposition": "Root accepted as integration blocker"
+  },
+  "runJoin": {
+    "sameProduct": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+    "sameTest": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+    "baseline": {
+      "result": "e29c348c7badd296351a53bf17245d1750a91ec8704a888f7c49d9bdef2d86c3",
+      "methods": 1,
+      "pass": 0,
+      "fail": 1
+    },
+    "candidateGrouped": {
+      "result": "28e1c7a51433a18f9521dceb963e5dfc9221ba1843284da0451417e7819a613f",
+      "completedPassMethods": 5,
+      "cancelled": 1,
+      "timedOut": true,
+      "successfulRun": false
+    },
+    "sourceContinuation": {
+      "result": "e90186fed9ab0167fe7937a397ce2767f9575d081ad839129c7489b30c4addec",
+      "raw": "60de7acf094d028b601979c71a8b8615e0290de13d7b11c5222bf938c6d61de0",
+      "methods": 1,
+      "pass": 1,
+      "naturalExit": 0
+    },
+    "widgetContinuation": {
+      "result": "a24dfbd4b5053877950850d0de4c8055dabe659d86c600023a01038b05affe98",
+      "raw": "203d9d96fe6393c4742f0351d50159a31b2ed65df1e9b72a6b79933bd342baac",
+      "methods": 1,
+      "pass": 1,
+      "naturalExit": 0
+    },
+    "uniqueCompletedSelectedMethods": 7,
+    "successfulSevenMethodGroupedRun": false,
+    "oldMethodsSourcePreserved": 27,
+    "oldMethodsSelected": 3,
+    "oldMethodsNotRerun": 24,
+    "authoredTotalMethods": 31,
+    "newVariantRows": 36,
+    "variantRowsAreNotReportedNodeTests": true,
+    "knownScope": "Author post-portable57c770ef observes each of four recorded PID/PGID pairs absent twice. The timed-out fixture is retained with an inventory; no cleanup or global-descendant claim.",
+    "native": "NOT_RUN",
+    "installedHostTypeScript603": "NOT_RUN",
+    "actualFixtureCompiler": "retained TypeScript5.9.3 through original explicit override",
+    "expoBuild": "NOT_RUN"
+  },
+  "additionalCopyBoundary": {
+    "finding": "The final NativeScript copyResources pass is newly enabled when an OpenUI source makes the native source set nonempty. It can overwrite prepared output even if the declared OpenUI path itself is harmless.",
+    "scope": "Apply the same narrow pre-write ownership check to that final pass via the existing resource copier optional parameter. Preserve original callers/default behavior. No separate resource or output-name engine.",
+    "sourceOnly": true,
+    "oldCollisionExecuted": false
+  },
+  "successorReuseBoundary": {
+    "authorProposal": "Reuse actual retained-source destination, hoisted original future metadata paths, and existing target stat/bytes. Reject protected overlap, directory/symlink/differing files; preserve harmless equal regular bytes and ordinary sibling names.",
+    "pending": "Actual successor code, exact reversals and only directly affected defensive method evidence. This note does not clear unseen source."
+  },
+  "reviewerExecution": {
+    "tests": 0,
+    "candidateFunctions": 0,
+    "macCalls": 0,
+    "sourceEdits": 0
+  }
+}

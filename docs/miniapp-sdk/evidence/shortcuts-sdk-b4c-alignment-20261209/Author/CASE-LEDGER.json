@@ -1,0 +1,77 @@
+{
+  "schema": "HANLIN_SDK_B4C_EIGHT_ORIGINAL_CASES01",
+  "raw": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/test01/stderr.log",
+    "bytes": 1176,
+    "sha256": "544b69e0d065a666e997cde25d1606d3473a18d0552d1f2ada169d067cbb3ae0",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1
+  },
+  "result": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/hanlin-shortcuts-sdk-b4c-alignment-source01/test01/RESULT.json",
+    "bytes": 1112,
+    "sha256": "d6a299676fab314ca10449da23ddd9a7086f4555ff3ed5b0446605068f571d9a",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1
+  },
+  "sourceSHA256": "52b0c61b58c9d03363821a34caa29f2c5b9a945f99c4a762cd7a62573dfb18db",
+  "sourceBytes": 6795,
+  "originalBodiesByteExact": true,
+  "cases": [
+    {
+      "method": "test_compile_opt_in_has_one_executable_owner",
+      "id": "__main__.ShortcutsSDKHostTests.test_compile_opt_in_has_one_executable_owner",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_existing_extension_and_signing_inventory_is_preserved",
+      "id": "__main__.ShortcutsSDKHostTests.test_existing_extension_and_signing_inventory_is_preserved",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_hanlin_keeps_its_original_snippet_and_share_owners",
+      "id": "__main__.ShortcutsSDKHostTests.test_hanlin_keeps_its_original_snippet_and_share_owners",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_immutable_pin_and_generator_idempotency",
+      "id": "__main__.ShortcutsSDKHostTests.test_immutable_pin_and_generator_idempotency",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_moving_ref_is_rejected",
+      "id": "__main__.ShortcutsSDKHostTests.test_moving_ref_is_rejected",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_original_sdk_links_only_into_miniapps",
+      "id": "__main__.ShortcutsSDKHostTests.test_original_sdk_links_only_into_miniapps",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_pin_update_preserves_every_other_graph_object",
+      "id": "__main__.ShortcutsSDKHostTests.test_pin_update_preserves_every_other_graph_object",
+      "outcome": "ok"
+    },
+    {
+      "method": "test_storage_namespace_uses_existing_entitled_group",
+      "id": "__main__.ShortcutsSDKHostTests.test_storage_namespace_uses_existing_entitled_group",
+      "outcome": "ok"
+    }
+  ],
+  "counts": {
+    "methods": 8,
+    "pass": 8,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "unittestReportedSeconds": 0.296,
+  "outerSeconds": 0.5364231229759753,
+  "invocations": 1,
+  "baselineReplayed": false,
+  "newTests": 0,
+  "SwiftNativeResolver": "NOT_RUN"
+}

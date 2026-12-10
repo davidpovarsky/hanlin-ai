@@ -1,0 +1,77 @@
+{
+  "reviewer": "/root/presentation_sdk",
+  "atUTC": "2026-12-08T19:35:33.574824+00:00",
+  "status": "CURRENT_RAW_834_CASES_INDEPENDENTLY_RECONCILED",
+  "sourceCommit": "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+  "inputPins": {
+    "ACCEPTANCE.json": "0335fb68a9ae88a32ebdd7bbe0f391b7bbf0780c84bb1489511a08d32b5edc2d",
+    "CONTENTS.json": "262cb35e8daaa85e1b0751729dd3598cd77a2fb86dddd101f294bf2341ebf63b",
+    "RESULT.json": "77c695449684bb3ec8f139603c998213e68d438fd53eab5b9b4d03b192e84490",
+    "UNIQUE-CASE-LEDGER.json": "da51b7331a72d57ac6b2c6b577d5f66faed9d34d3382047c6ec80f4f80e0fbce",
+    "ci-router-cache-inputs.log": "ec7fb51038b02d6b522a22a644b392855cd3c2e543e8a42d42d535c14ca4d860",
+    "INDEPENDENT-CLOSURE.json": "ff067aa4c3149579a881a9916c8531ea84a5fd6ba27a26b9119224a77c3dc7e9"
+  },
+  "actualRawUniqueIds": 834,
+  "actualStatuses": {
+    "PASS": 832,
+    "SKIPPED": 2
+  },
+  "missingDuplicateUnexpectedIds": 0,
+  "unresolvedOutcomes": 0,
+  "skips": [
+    {
+      "id": "test_expo_xcframework_preparation.TestExpoXCFrameworkPreparation.test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links",
+      "status": "SKIPPED",
+      "headerLine": 300,
+      "skipReasonRaw": "'Artifacts directory is not staged'"
+    },
+    {
+      "id": "hanlin_python_packaging_acceptance.PythonPackagingTests.test_real_flit_backend_download_build_install_and_import",
+      "status": "SKIPPED",
+      "headerLine": 614,
+      "skipReasonRaw": "'explicit real PyPI/backend integration'"
+    }
+  ],
+  "allLedgerOutcomesAndHeadersMatchRaw": true,
+  "outcomeReuseFromHistory": 0,
+  "sourceFiles72ExactAndCurrentGitClean": true,
+  "caseSourceFilesExact": 69,
+  "priorFailureArtifacts5Unchanged": true,
+  "independentClosure": {
+    "twoSamples": true,
+    "exactPIDs": [
+      3139386,
+      3139387,
+      3139412
+    ],
+    "exactPGIDs": [
+      3139386,
+      3139412
+    ],
+    "observerNotNewlyProbedByReviewer": true,
+    "signals": []
+  },
+  "timing": {
+    "unittestSeconds": 75.015,
+    "controllerSeconds": 76.76031625794712,
+    "transportReportedSeconds": 77.22,
+    "currentOperationalCeilingSeconds": 180,
+    "cleanupSeconds": 5,
+    "requestedToolEnvelopeSeconds": 220,
+    "returnedTransportTimeoutSeconds": 235,
+    "historicalWrapperBound": "NOT_RETAINED",
+    "historicalElapsedOnly": 77.74510047002696,
+    "originalPhase1WorkflowMinutes": 60,
+    "deadlineExercised": false
+  },
+  "testExecutionsByReviewer": 0,
+  "MacCallsByReviewer": 0,
+  "candidateChangesByReviewer": 0,
+  "limits": [
+    "Current portable command acceptance at3da0 only; no native/Mac/resolver/real PyPI integration acceptance.",
+    "Two original skips remain skips, including unstaged Expo artifact verification and explicit real PyPI/Flit integration.",
+    "Raw closure covers exact recorded controller/test identities and groups, not an unbounded descendant inventory or observer self-closure.",
+    "180s is the separately authorized current operational ceiling;220 requested versus235 returned is preserved without claiming the transport enforced220. The successful run did not exercise timeout cleanup.",
+    "Historical815/107 failed outputs remain failures; prior ledger contributes identities/source metadata only."
+  ]
+}

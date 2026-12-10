@@ -1,0 +1,119 @@
+{
+  "status": "PASS",
+  "argv": [
+    "node",
+    "build.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-share-form-validation-3be487f3/Scripts/OpenUI",
+  "pid": 3203134,
+  "exitCode": 0,
+  "timedOut": false,
+  "elapsedSeconds": 10.52861032099463,
+  "sources": {
+    "Scripts/OpenUI/build.mjs": "50364e39c6bf590c9f476f30d93c197fd3555858ca4b3ef885766e3ade41d4fa",
+    "Scripts/OpenUI/bridge.jsx": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+    "Scripts/OpenUI/native-runtime.mjs": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+    "Scripts/OpenUI/package-lock.json": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9",
+    "Scripts/OpenUI/invocation-metadata.mjs": "c4fce0aa4ced53f62b2662d9d3f50acf32edda925956f9847842754857975560"
+  },
+  "before": {
+    ".gitattributes": {
+      "sha256": "ef8722d0d0dd44cfb82678da6fd1056f9e9a9c6d943e9125bcd6f6a5460e88e6",
+      "bytes": 162,
+      "mode": "0o664"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "c7eaf8bc243f095f8bef9e2c72a3491a0e7770acf207f5fbef7eaa38a38a7b10",
+      "bytes": 5980,
+      "mode": "0o664"
+    },
+    "bridge.css": {
+      "sha256": "01b2fc59db6e134e86341cc8e9a1a5dd0e9c2831930744591812907dcc195b58",
+      "bytes": 356964,
+      "mode": "0o664"
+    },
+    "bridge.js": {
+      "sha256": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9",
+      "bytes": 3589746,
+      "mode": "0o664"
+    },
+    "bridge.js.LEGAL.txt": {
+      "sha256": "cc72edf544f42b902a91e479860f87404d8408e74e7908b33ff2b78173bc81df",
+      "bytes": 76610,
+      "mode": "0o664"
+    },
+    "catalog-manifest.json": {
+      "sha256": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30",
+      "bytes": 7006,
+      "mode": "0o664"
+    },
+    "index.html": {
+      "sha256": "460c6bdfd6dd964f251954900bbbb34481e3c0f0b25ca3165031fafd643d1b54",
+      "bytes": 469,
+      "mode": "0o664"
+    },
+    "original-prompt.txt": {
+      "sha256": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+      "bytes": 34269,
+      "mode": "0o664"
+    },
+    "torah-prompt.txt": {
+      "sha256": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+      "bytes": 35025,
+      "mode": "0o664"
+    }
+  },
+  "after": {
+    ".gitattributes": {
+      "sha256": "ef8722d0d0dd44cfb82678da6fd1056f9e9a9c6d943e9125bcd6f6a5460e88e6",
+      "bytes": 162,
+      "mode": "0o664"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "sha256": "c7eaf8bc243f095f8bef9e2c72a3491a0e7770acf207f5fbef7eaa38a38a7b10",
+      "bytes": 5980,
+      "mode": "0o664"
+    },
+    "bridge.css": {
+      "sha256": "01b2fc59db6e134e86341cc8e9a1a5dd0e9c2831930744591812907dcc195b58",
+      "bytes": 356964,
+      "mode": "0o664"
+    },
+    "bridge.js": {
+      "sha256": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510",
+      "bytes": 3590188,
+      "mode": "0o664"
+    },
+    "bridge.js.LEGAL.txt": {
+      "sha256": "cc72edf544f42b902a91e479860f87404d8408e74e7908b33ff2b78173bc81df",
+      "bytes": 76610,
+      "mode": "0o664"
+    },
+    "catalog-manifest.json": {
+      "sha256": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+      "bytes": 7006,
+      "mode": "0o664"
+    },
+    "index.html": {
+      "sha256": "460c6bdfd6dd964f251954900bbbb34481e3c0f0b25ca3165031fafd643d1b54",
+      "bytes": 469,
+      "mode": "0o664"
+    },
+    "original-prompt.txt": {
+      "sha256": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+      "bytes": 34269,
+      "mode": "0o664"
+    },
+    "torah-prompt.txt": {
+      "sha256": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+      "bytes": 35025,
+      "mode": "0o664"
+    }
+  },
+  "changed": [
+    "bridge.js",
+    "catalog-manifest.json"
+  ],
+  "rawLogSHA256": "176744505946b07911667583da673b0e8f68d09cedf6010d8bd8c1fab139b15b",
+  "scope": "Original GCP JS asset producer; no Swift/Apple/native/device execution"
+}

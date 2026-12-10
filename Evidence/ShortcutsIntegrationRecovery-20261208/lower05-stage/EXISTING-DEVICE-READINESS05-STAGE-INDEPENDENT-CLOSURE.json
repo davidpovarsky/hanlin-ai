@@ -1,0 +1,36 @@
+{
+  "owner": "/root",
+  "atUTC": "2026-12-08T17:51:26.374316+00:00",
+  "observerPID": 24050,
+  "observerPGID": 24050,
+  "job": "job_2433d912c51b",
+  "receiptSHA256": "e7eddaaf4b29cb35f1b99e56ecc6a3a201c31da7891d861ee6eaa83c685a8bf6",
+  "status": "STAGE_FAILED_MISSING_ORIGINAL_RESOURCE_BUNDLE_BEFORE_CONTROLLER_WRITES",
+  "changedFiles": 0,
+  "phaseInvocations": 0,
+  "deviceActions": 0,
+  "samplesCount": 0,
+  "knownProcessObservations": [
+    {
+      "atUTC": "2026-12-08T17:51:26.373560+00:00",
+      "states": {
+        "pid": "ABSENT_ESRCH",
+        "pgid": "ABSENT_ESRCH"
+      }
+    },
+    {
+      "atUTC": "2026-12-08T17:51:26.373792+00:00",
+      "states": {
+        "pid": "ABSENT_ESRCH",
+        "pgid": "ABSENT_ESRCH"
+      }
+    }
+  ],
+  "controllerAndReadinessAbsent": true,
+  "missingResourcePath": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+  "missingResourceExists": false,
+  "missingResourceSymlink": false,
+  "signalsSent": [],
+  "retry": false,
+  "failurePreserved": true
+}

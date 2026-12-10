@@ -1,0 +1,1213 @@
+{
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "rootRemoteComparison": [
+    {
+      "identity": "a2ui",
+      "requirement": {
+        "revision": [
+          "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+        ]
+      },
+      "pinnedState": {
+        "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "corexlsx",
+      "requirement": {
+        "revision": [
+          "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+        ]
+      },
+      "pinnedState": {
+        "revision": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "hanlin-streaming-markdown",
+      "requirement": {
+        "revision": [
+          "a5b5448cbc375089618cf7d465c456501c759481"
+        ]
+      },
+      "pinnedState": {
+        "revision": "a5b5448cbc375089618cf7d465c456501c759481"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "ios-spm",
+      "requirement": {
+        "exact": [
+          "9.1.1"
+        ]
+      },
+      "pinnedState": {
+        "revision": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+        "version": "9.1.1"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "latexswiftui",
+      "requirement": {
+        "revision": [
+          "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+        ]
+      },
+      "pinnedState": {
+        "revision": "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "llm.swift",
+      "requirement": {
+        "revision": [
+          "4b2517839f24498bea0695bae8967b359b9a35c4"
+        ]
+      },
+      "pinnedState": {
+        "revision": "4b2517839f24498bea0695bae8967b359b9a35c4"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "lrucache",
+      "requirement": {
+        "exact": [
+          "1.3.0"
+        ]
+      },
+      "pinnedState": {
+        "revision": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+        "version": "1.3.0"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "markdownui",
+      "requirement": {
+        "revision": [
+          "5f613358148239d0292c0cef674a3c2314737f9e"
+        ]
+      },
+      "pinnedState": {
+        "revision": "5f613358148239d0292c0cef674a3c2314737f9e"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "opentelemetry-swift-core",
+      "requirement": {
+        "exact": [
+          "2.6.0"
+        ]
+      },
+      "pinnedState": {
+        "revision": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+        "version": "2.6.0"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "richtextkit",
+      "requirement": {
+        "revision": [
+          "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+        ]
+      },
+      "pinnedState": {
+        "revision": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swcompression",
+      "requirement": {
+        "revision": [
+          "c729f0baa49e91bafef3921fea663db2b75acc46"
+        ]
+      },
+      "pinnedState": {
+        "revision": "c729f0baa49e91bafef3921fea663db2b75acc46"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swift",
+      "requirement": {
+        "exact": [
+          "2.1.0"
+        ]
+      },
+      "pinnedState": {
+        "revision": "9a9467181782bbe319ad4935d0993c77cd8a5fbc",
+        "version": "2.1.0"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swift-ai-sdk",
+      "requirement": {
+        "revision": [
+          "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+        ]
+      },
+      "pinnedState": {
+        "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swift-log",
+      "requirement": {
+        "revision": [
+          "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+        ]
+      },
+      "pinnedState": {
+        "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swift-sdk",
+      "requirement": {
+        "revision": [
+          "a0ae212ebf6eab5f754c3129608bc5557637e605"
+        ]
+      },
+      "pinnedState": {
+        "revision": "a0ae212ebf6eab5f754c3129608bc5557637e605"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swift-tree-sitter",
+      "requirement": {
+        "revision": [
+          "08ef81eb8620617b55b08868126707ad72bf754f"
+        ]
+      },
+      "pinnedState": {
+        "revision": "08ef81eb8620617b55b08868126707ad72bf754f"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swiftsoup",
+      "requirement": {
+        "revision": [
+          "bba848db50462894e7fc0891d018dfecad4ef11e"
+        ]
+      },
+      "pinnedState": {
+        "revision": "bba848db50462894e7fc0891d018dfecad4ef11e"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "swiftyjson",
+      "requirement": {
+        "exact": [
+          "5.0.1"
+        ]
+      },
+      "pinnedState": {
+        "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+        "version": "5.0.1"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "task-visualization-kit",
+      "requirement": {
+        "revision": [
+          "c26ea9b07345e0950d2849830bb6e8883016d626"
+        ]
+      },
+      "pinnedState": null,
+      "status": "MISSING_PIN"
+    },
+    {
+      "identity": "torahinspectorkit",
+      "requirement": {
+        "revision": [
+          "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+        ]
+      },
+      "pinnedState": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "tree-sitter",
+      "requirement": {
+        "revision": [
+          "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+        ]
+      },
+      "pinnedState": {
+        "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "tree-sitter-bash",
+      "requirement": {
+        "revision": [
+          "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+        ]
+      },
+      "pinnedState": {
+        "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "uim-swift",
+      "requirement": {
+        "revision": [
+          "c43082ca764fae39e3b4ebae644d93aa23a5070b"
+        ]
+      },
+      "pinnedState": {
+        "revision": "c43082ca764fae39e3b4ebae644d93aa23a5070b"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "yams",
+      "requirement": {
+        "exact": [
+          "6.2.2"
+        ]
+      },
+      "pinnedState": {
+        "revision": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+        "version": "6.2.2"
+      },
+      "status": "EXACT"
+    },
+    {
+      "identity": "zipfoundation",
+      "requirement": {
+        "range": [
+          {
+            "lowerBound": "0.9.19",
+            "upperBound": "0.10.0"
+          }
+        ]
+      },
+      "pinnedState": {
+        "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+        "version": "0.9.19"
+      },
+      "status": "RANGE_REQUIRES_ORIGINAL_RESOLVER"
+    }
+  ],
+  "projectRemoteDependencies": [
+    {
+      "id": "C60000000000000000000003",
+      "url": "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+      "requirement": {
+        "kind": "revision",
+        "revision": "a5b5448cbc375089618cf7d465c456501c759481"
+      }
+    },
+    {
+      "id": "A10000000000000000000040",
+      "url": "https://github.com/modelcontextprotocol/swift-sdk.git",
+      "requirement": {
+        "kind": "exactVersion",
+        "version": "0.12.1"
+      }
+    },
+    {
+      "id": "A10000000000000000000041",
+      "url": "https://github.com/tsolomko/SWCompression.git",
+      "requirement": {
+        "kind": "exactVersion",
+        "version": "4.9.0"
+      }
+    },
+    {
+      "id": "A10000000000000000000042",
+      "url": "https://github.com/apple/swift-log.git",
+      "requirement": {
+        "kind": "exactVersion",
+        "version": "1.6.2"
+      }
+    },
+    {
+      "id": "D786F6AE2E63DE70004DAC20",
+      "url": "https://github.com/eastriverlee/LLM.swift/",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "1.4.3"
+      }
+    },
+    {
+      "id": "D7D5EE3A2DD58CF000B89AAD",
+      "url": "https://github.com/CoreOffice/CoreXLSX",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "0.14.2"
+      }
+    },
+    {
+      "id": "D7D5EE3D2DD58D0600B89AAD",
+      "url": "https://github.com/danielsaidi/RichTextKit.git",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "1.2.0"
+      }
+    },
+    {
+      "id": "D7D5EE402DD58D3800B89AAD",
+      "url": "https://github.com/colinc86/LaTeXSwiftUI",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "1.0.0"
+      }
+    },
+    {
+      "id": "D7D5EE462DD58D7F00B89AAD",
+      "url": "https://github.com/weichsel/ZIPFoundation",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "0.9.19"
+      }
+    },
+    {
+      "id": "D7D5EE492DD590A100B89AAD",
+      "url": "https://github.com/gonzalezreal/MarkdownUI.git",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "2.4.1"
+      }
+    },
+    {
+      "id": "D7D5EE4C2DD590C500B89AAD",
+      "url": "https://github.com/scinfu/SwiftSoup.git",
+      "requirement": {
+        "kind": "upToNextMajorVersion",
+        "minimumVersion": "2.8.7"
+      }
+    },
+    {
+      "id": "AC1700000000000000000001",
+      "url": "https://github.com/a2ui-project/a2ui",
+      "requirement": {
+        "kind": "revision",
+        "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+      }
+    },
+    {
+      "id": "AC170000000000000000000E",
+      "url": "https://github.com/tree-sitter/swift-tree-sitter",
+      "requirement": {
+        "kind": "revision",
+        "revision": "08ef81eb8620617b55b08868126707ad72bf754f"
+      }
+    },
+    {
+      "id": "AC1700000000000000000012",
+      "url": "https://github.com/tree-sitter/tree-sitter",
+      "requirement": {
+        "kind": "revision",
+        "revision": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+      }
+    },
+    {
+      "id": "AC1700000000000000000016",
+      "url": "https://github.com/tree-sitter/tree-sitter-bash",
+      "requirement": {
+        "kind": "revision",
+        "revision": "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+      }
+    },
+    {
+      "id": "AC1E55973218BB779E3F09F3",
+      "url": "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "requirement": {
+        "kind": "revision",
+        "revision": "5361c3a2bf1dab155d70bd04e1ca30a3d58d98ed"
+      }
+    }
+  ],
+  "originalLocks": {
+    "Package.resolved": {
+      "tracked": false
+    },
+    "AI_HLY.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+      "tracked": true,
+      "bytes": 11500,
+      "sha256": "eaec08bc11dca7bc1c8b89cf0e7c783b0afab60137c1e7c6c586cd9af828f992",
+      "pinCount": 44,
+      "pins": [
+        {
+          "identity": "a2ui",
+          "location": "https://github.com/a2ui-project/a2ui",
+          "state": {
+            "revision": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+          }
+        },
+        {
+          "identity": "swift-ai-sdk",
+          "location": "https://github.com/davidpovarsky/swift-ai-sdk.git",
+          "state": {
+            "revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+          }
+        },
+        {
+          "identity": "swift-json-schema",
+          "location": "https://github.com/ajevans99/swift-json-schema",
+          "state": {
+            "revision": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+            "version": "0.13.2"
+          }
+        },
+        {
+          "identity": "swiftyjson",
+          "location": "https://github.com/SwiftyJSON/SwiftyJSON.git",
+          "state": {
+            "revision": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+            "version": "5.0.1"
+          }
+        },
+        {
+          "identity": "torahinspectorkit",
+          "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+          "state": {
+            "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+          }
+        }
+      ],
+      "topKeys": [
+        "originHash",
+        "pins",
+        "version"
+      ]
+    },
+    "RuntimeDependencies.lock.json": {
+      "tracked": true,
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "pinCount": 0,
+      "pins": [],
+      "topKeys": [
+        "schemaVersion",
+        "runtimeBundle",
+        "node",
+        "python",
+        "typescript",
+        "iosSystem",
+        "nodeHostPackages"
+      ]
+    },
+    "Scripts/SDK/application_products.json": {
+      "tracked": true,
+      "bytes": 4850,
+      "sha256": "4c3c2fc46b489b6c79996e75edf3cbd1be7d18920509f14b4fc375fe8ef17fcd",
+      "pinCount": 0,
+      "pins": [],
+      "topKeys": [
+        "schemaVersion",
+        "module",
+        "products",
+        "externalPackages"
+      ],
+      "summary": {
+        "schemaVersion": "int",
+        "module": 9,
+        "products": 58,
+        "externalPackages": 1
+      }
+    },
+    "declaredRootDependencies": [
+      {
+        "sourceControl": [
+          {
+            "identity": "a2ui",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/a2ui-project/a2ui"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "corexlsx",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/CoreOffice/CoreXLSX"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "1391f3832ea2eeee5186ea8abb81ea49ed0609cc"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "hanlin-streaming-markdown",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/davidpovarsky/hanlin-streaming-markdown"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "a5b5448cbc375089618cf7d465c456501c759481"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "ios-spm",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/NativeScript/ios-spm.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "exact": [
+                "9.1.1"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "latexswiftui",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/colinc86/LaTeXSwiftUI"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "c45e0fd45f64923c49c5904a9f9626bc8939f05f"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "llm.swift",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/eastriverlee/LLM.swift/"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "4b2517839f24498bea0695bae8967b359b9a35c4"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "lrucache",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/nicklockwood/LRUCache.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "exact": [
+                "1.3.0"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "markdownui",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/gonzalezreal/MarkdownUI.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "5f613358148239d0292c0cef674a3c2314737f9e"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "opentelemetry-swift-core",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/open-telemetry/opentelemetry-swift-core.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "exact": [
+                "2.6.0"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "richtextkit",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/danielsaidi/RichTextKit.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swcompression",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/tsolomko/SWCompression.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "c729f0baa49e91bafef3921fea663db2b75acc46"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swift",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/phosphor-icons/swift"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "exact": [
+                "2.1.0"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swift-ai-sdk",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/davidpovarsky/swift-ai-sdk.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swift-log",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/apple/swift-log.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swift-sdk",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/modelcontextprotocol/swift-sdk.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "a0ae212ebf6eab5f754c3129608bc5557637e605"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swift-tree-sitter",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/tree-sitter/swift-tree-sitter"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "08ef81eb8620617b55b08868126707ad72bf754f"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swiftsoup",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/scinfu/SwiftSoup"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "bba848db50462894e7fc0891d018dfecad4ef11e"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "swiftyjson",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/SwiftyJSON/SwiftyJSON.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "exact": [
+                "5.0.1"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "task-visualization-kit",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/davidpovarsky/task-visualization-kit"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "c26ea9b07345e0950d2849830bb6e8883016d626"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "torahinspectorkit",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/davidpovarsky/TorahInspectorKit.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "tree-sitter",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/tree-sitter/tree-sitter"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "tree-sitter-bash",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/tree-sitter/tree-sitter-bash"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "a06c2e4415e9bc0346c6b86d401879ffb44058f7"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "uim-swift",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/e-suiss/uim-swift"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "revision": [
+                "c43082ca764fae39e3b4ebae644d93aa23a5070b"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "yams",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/jpsim/Yams.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "exact": [
+                "6.2.2"
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "sourceControl": [
+          {
+            "identity": "zipfoundation",
+            "location": {
+              "remote": [
+                {
+                  "urlString": "https://github.com/weichsel/ZIPFoundation.git"
+                }
+              ]
+            },
+            "productFilter": null,
+            "requirement": {
+              "range": [
+                {
+                  "lowerBound": "0.9.19",
+                  "upperBound": "0.10.0"
+                }
+              ]
+            },
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fileSystem": [
+          {
+            "identity": "sources",
+            "nameForTargetDependencyResolutionOnly": "HanlinExpoNativeCore",
+            "path": "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinExpoNativeAPI/Sources",
+            "productFilter": null,
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fileSystem": [
+          {
+            "identity": "hanlinnativescriptcoresupport",
+            "nameForTargetDependencyResolutionOnly": "HanlinNativeScriptCoreSupport",
+            "path": "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport",
+            "productFilter": null,
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fileSystem": [
+          {
+            "identity": "node",
+            "nameForTargetDependencyResolutionOnly": "HanlinNodeBridge",
+            "path": "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3/source/AI_HLY/Downstream/RuntimeCore/Node",
+            "productFilter": null,
+            "traits": [
+              {
+                "name": "default"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "testDefinitions": {
+      "sha256": "5b61920a4616c80cdc548823393b99ddaab56bf6e6f9c79947f0973eee956197",
+      "excerpts": "15: struct CanonicalMiniAppIntegrationTests {\n16:     @MainActor\n17:     @Test(\"An absent host response schema preserves legacy native values without JSON conversion\")\n18:     func hostResponseSchemaAbsenceKeepsLegacyValues() throws {\n19:         let validateResponse = try HanlinMiniAppHost.prepareResponseValidation(outputSchema: nil)\n20:         #expect(validateResponse == nil)\n21:         // Neither inline Data nor non-finite numbers are plain canonical JSON.\n22:         // Legacy actions must not acquire a conversion merely by taking this path.\n23:         let nativeData = HanlinValue.data(Data([0, 1, 255]))\n24:         try validateResponse?(nativeData)\n25:         try validateResponse?(.number(.infinity))\n29:     @MainActor\n30:     @Test(\"The real host response plan retains exact native Int64 assertions\",\n31:           arguments: [Int64.min, Int64.max, 9_007_199_254_740_993])\n32:     func hostResponseSchemaPreservesNativeIntegers(value: Int64) throws {\n33:         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n34:             Data(\"{\\\"const\\\":\\(value)}\".utf8), defaultDialect: .draft2020_12)\n35:         let validateResponse = try #require(\n36:             HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))\n37:         try validateResponse(.integer(value))\n38:         let adjacent = value == Int64.max ? value - 1 : value + 1\n39:         #expect(throws: (any Error).self) {\n43: \n44:     @MainActor\n45:     @Test(\"The real host plan rejects typed and additional-property output mismatches\")\n46:     func hostResponseSchemaRejectsMismatchedOutput() throws {\n47:         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n48:             Data(#\"{\"type\":\"object\",\"properties\":{\"text\":{\"type\":\"string\"}},\"required\":[\"text\"],\"additionalProperties\":false}\"#.utf8),\n49:             defaultDialect: .draft2020_12)\n50:         let validateResponse = try #require(\n51:             HanlinMiniAppHost.prepareResponseValidation(outputSchema: schema))\n52:         try validateResponse(.object([\"text\": .string(\"שלום🙂\")]))\n53:         #expect(throws: (any Error).self) {\n64:             #\"{\"$ref\":\"https://unavailable.example/schema\"}\"#,\n65:             #\"{\"$schema\":\"https://unavailable.example/dialect\",\"$vocabulary\":{\"https://unavailable.example/vocab\":true}}\"#\n66:           ])\n67:     func hostResponseSchemaFailurePrecedesBrokerHandler(json: String) async throws {\n68:         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n69:             Data(json.utf8), defaultDialect: .draft2020_12)\n70:         let request = HanlinMiniAppRequest(\n71:             caller: try HanlinAppID(validating: \"schema.host.caller\"),\n72:             target: try HanlinAppID(validating: \"schema.host.target\"),\n73:             action: try HanlinActionID(validating: \"ReadValue\"),\n74:             capability: try HanlinCapabilityID(validating: \"inter-app.share\"),\n97: \n98:     @MainActor\n99:     @Test(\"The original compiled parity intent remains valid without an action declaration\")\n100:     func directResponseSchemaKeepsUndeclaredCompiledIntent() throws {\n101:         let provider = try #require(CompiledMiniAppExposureRegistry.provider(\n102:             packageID: try HanlinPackageID(validating: \"hanlin.demo.swift-parity\")))\n103:         let bridge = try #require(provider.descriptor.entryPoints.first { $0.kind == .appIntentBridge })\n104:         #expect(provider.intentNames.contains(\"ReadSwiftParityState\"))\n105:         #expect(!provider.descriptor.actions.contains { $0.id.rawValue == \"ReadSwiftParityState\" })\n106:         let validateResponse = try HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n107:             actionName: \"ReadSwiftParityState\", handler: bridge.handler,\n111: \n112:     @MainActor\n113:     @Test(\"A legacy action without a declared handler still enforces its output schema\")\n114:     func directResponseSchemaKeepsHandlerlessDeclaration() throws {\n115:         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n116:             Data(#\"{\"type\":\"string\"}\"#.utf8), defaultDialect: .draft2020_12)\n117:         let action = try directResponseAction(handler: nil, outputSchema: schema)\n118:         let validateResponse = try #require(\n119:             HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n120:                 actionName: \"ReadValue\", handler: \"legacy.js\", exportedSymbol: \"ReadValue\",\n121:                 declaredActions: [action]))\n134:     @MainActor\n135:     @Test(\"Direct registrations never borrow a suffix or case-normalized action schema\",\n136:           arguments: [\"package::ReadValue\", \"readvalue\"])\n137:     func directResponseSchemaKeepsExactRegistrationName(actionName: String) throws {\n138:         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n139:             Data(#\"{\"const\":\"exact action\"}\"#.utf8), defaultDialect: .draft2020_12)\n140:         let action = try directResponseAction(outputSchema: schema)\n141:         let exact = try #require(\n142:             HanlinScriptingPlatform.prepareDirectIntentResponseValidation(\n143:                 actionName: \"ReadValue\", handler: \"intent.js\", exportedSymbol: \"ReadValue\",\n144:                 declaredActions: [action]))\n154:     @MainActor\n155:     @Test(\"The direct helper retains the original exact action authority checks\",\n156:           arguments: [\"handler\", \"duplicate\", \"symbol\"])\n157:     func directResponseSchemaRejectsInvalidBinding(mismatch: String) throws {\n158:         let schema = try HanlinJSONSchemaDocument.decodeCanonicalJSON(\n159:             Data(#\"{\"type\":\"string\"}\"#.utf8), defaultDialect: .draft2020_12)\n160:         let action = try directResponseAction(outputSchema: schema)\n161:         let handler = mismatch == \"handler\" ? \"other.js\" : \"intent.js\"\n162:         let exportedSymbol = mismatch == \"symbol\" ? \"OtherValue\" : \"ReadValue\"\n163:         let actions = mismatch == \"duplicate\" ? [action, action] : [action]\n164: \n178:         }\n179:     }\n180: \n181:     private func directResponseAction(\n182:         handler: String? = \"intent.js\", outputSchema: HanlinJSONSchemaDocument?\n183:     ) throws -> HanlinActionDescriptor {\n184:         .init(id: try HanlinActionID(validating: \"ReadValue\"),\n185:               title: try LocalizedValue([\"en\": \"Read value\"]),\n186:               inputSchema: try .init(dialect: .draft2020_12, root: .object([:])),\n187:               outputSchema: outputSchema, handler: handler, risk: .read)\n188:     }\n189: \n190:     @MainActor\n191:     @Test(\"Existing compiled intent returns its real value through durable host delivery\")\n192:     func compiledIntentPublishesItsActualDurableResultAndRejectsStaleIdentity() async throws {\n193:         let provider = try #require(CompiledMiniAppExposureRegistry.all.first)\n194:         let entrypoint = try #require(provider.descriptor.entryPoints.first(where: { $0.kind == .appIntentBridge }))\n195:         let identity = try provider.identity(entrypoint: entrypoint)\n196:         let root = FileManager.default.temporaryDirectory.appending(path: \"compiled-delivery-\\(UUID().uuidString)\", directoryHint: .isDirectory)\n197:         defer { try? FileManager.default.removeItem(at: root) }\n198:         let queue = HanlinScriptExtensionStore(root: root)\n199:         let executor = HanlinInvocationExecutor(store: queue)\n220: \n221:     @MainActor\n222:     @Test(\"Compiled package exposure registry derives Widget and App Intent from canonical descriptor\")\n223:     func compiledExposures() async throws {\n224:         let provider = try #require(CompiledMiniAppExposureRegistry.all.first)\n225:         #expect(provider.descriptor.supportedExposures.contains(.widget))\n226:         #expect(provider.descriptor.supportedExposures.contains(.appIntent))\n227:         let node = try await provider.widget(\"systemMedium\")\n228:         #expect(node.kind == .vStack)\n229:         let result = try await provider.performIntent(provider.intentNames[0], .object([\"request\": .string(\"state\")]))\n230:         #expect(result != .null)\n232: \n233:     @MainActor\n234:     @Test(\"Swift parity state transitions from 7 to 8 reflected in widget and intent\")\n235:     func swiftParityStateTransitions() async throws {\n236:         let storeRoot = try HanlinMiniAppDataStore.applicationSupportRoot()\n237:         let dataStore = try HanlinMiniAppDataStore(root: storeRoot)\n238:         let appID = try HanlinAppID(validating: \"hanlin.demo.swift-parity\")\n239: \n240:         let state7 = Data(#\"{\"counter\": 7, \"name\": \"ParityTest\"}\"#.utf8)\n241:         try await dataStore.write(state7, appID: appID, area: .state, path: \"parity.json\")\n242: "
+    }
+  },
+  "qualification": "Original root Package native evaluation and Git source/lock analysis only. No resolution performed."
+}

@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-08T04:38:41.562307+00:00",
+  "owner": "/root/shortcuts_source",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "sourceCommit": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "phase": "root30",
+  "controllerPID": 91909,
+  "controllerPGID": 91909,
+  "uid": 501,
+  "euid": 501,
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/shortcuts-root-manifest-1d1c0af1-3be487f3/controller/run_native.py",
+    "--phase",
+    "root",
+    "--peer-reserve-bytes",
+    "15032385536"
+  ],
+  "runnerSHA256": "99e7cab351b008333bfa7452ac404adb2eed87756758352124cc3feba3a7963c",
+  "stageReceiptSHA256": "856a5db208672bdd3c3da07ade0c44f03ea4acad36c097111548abb11cad61f9",
+  "priorNative25ResultSHA256": "16b3e7c9ffb29d9fb5b26090a884d180b5a31f880762b93dbad806cf97fa6390",
+  "priorNative25": "Compile failure retained; all three PID/PGIDs observedESRCH immediately before this independent phase",
+  "reference": "Actual parent admission for one separate root30 after native25 terminal/closure; original30/27; fresh resource gates remain in immutable controller",
+  "phaseResult": "PENDING"
+}

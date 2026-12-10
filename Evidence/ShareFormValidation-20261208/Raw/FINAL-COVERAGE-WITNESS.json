@@ -1,0 +1,29 @@
+{
+  "scope": "Source reuse, not another test execution",
+  "firstRun": {
+    "receipt": "FOCUSED-JS01.json",
+    "reportedTests": 52,
+    "pass": 51,
+    "fail": 1
+  },
+  "reversedTestSHA256": "d400015d7c0ba91065c2841d795f928c0aa22e87340af3560a24261a56894a57",
+  "testDelta": "Only invalid multiple-Form fixture null buttons corrected to original Buttons([]), with parse-success assertion. Exact corrected case executed separately.",
+  "reversedRuntimeSHA256": "c8c9c36017c8dfc5db4b94e83fdbe4c6800e16e54c31c2cff6e33efa6d6e2c83",
+  "runtimeDelta": "Comment only; every executable byte equals original focused run",
+  "unchanged": {
+    "bridge.jsx": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+    "bridge.test.mjs": "2d2ab20154b7d582c7e9f625c070659dcdb5f4e61cbd5c8558e98a68d59d330a",
+    "native-selection-chart.test.mjs": "915a77a6962679a0ea3f2f52339fa32981a1612e934ef129edeb6b017d87b4ee",
+    "package-lock.json": "be4f037a6b2030605906d348606b18687d65034c0bae43c51e2022800397e3d9"
+  },
+  "finalCoverage": {
+    "reportedTestCases": 52,
+    "reuseFromOriginalFocusedRun": 50,
+    "freshCorrectedMultiForm": 1,
+    "freshGeneratedBundleCheck": 1
+  },
+  "scopeLimits": [
+    "Combined source-matched evidence, not a fresh52/52 suite execution",
+    "All Swift, WKWebView, UIKit, Share, Shortcuts, Apple-package, device acceptance NOT_RUN"
+  ]
+}

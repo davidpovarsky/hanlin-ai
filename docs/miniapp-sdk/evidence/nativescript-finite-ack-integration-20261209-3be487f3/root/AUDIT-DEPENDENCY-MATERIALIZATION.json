@@ -1,0 +1,15 @@
+{
+  "atUTC": "2026-12-09T14:50:49.263083+00:00",
+  "head": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "operation": "Materialize existing original tracked dependency into Root-owned sparse worktree",
+  "path": "Scripts/ProductSplit/extension_inventory.py",
+  "bytes": 4427,
+  "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+  "sourceEdited": false,
+  "producerEdited": false,
+  "dependencyOrigin": "Original Scripts/CI/IntegrationValidation/project_graph.py imports exact Scripts/ProductSplit/extension_inventory.py via its own unchanged sys.path insertion",
+  "priorFailureSHA256": "c7c73570487ad8ab9b86cfe66ce537ed0c4b08d712c92ddf8929fbee51d09669",
+  "originalSuccessfulSourceWriteSHA256": "fd9db1584dd905bd7e6f9404b13d7ca5b8572ba546769faba864adffa7737f63",
+  "next": "Only original reachability-write, source-inventory-check and reachability-check; no replay of passed source-inventory-write.",
+  "native": false
+}

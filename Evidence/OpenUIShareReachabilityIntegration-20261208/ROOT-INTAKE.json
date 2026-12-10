@@ -1,0 +1,68 @@
+{
+  "atUTC": "2026-12-08T05:41:12.919757+00:00",
+  "reviewer": "/root",
+  "baseCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+  "incomingSourceCommit": "5f03fa404908d4408411e4ec2083225566a95f76",
+  "incomingProofCommit": "22259d4256f6ef13af1b36ed79c2a3694fc187fa",
+  "status": "SOURCE_CATALOG_INTEGRATION_PASS",
+  "fourSourceAndTestFilesExact": true,
+  "all27OwnerProofPayloadsVerified": true,
+  "originalCommandsActuallyExecuted": [
+    {
+      "receipt": "authority-generate02.json",
+      "sha256": "d0e684a0ca264887d0ad2922f522f5bf651362ef8934a8afbb8fbe6de798e0c6",
+      "returncode": 0
+    },
+    {
+      "receipt": "authority-check02.json",
+      "sha256": "3c92f05e33df1daa6c499326d56d1e951fd7d0cba803caab5e931987166c1cde",
+      "returncode": 0
+    },
+    {
+      "receipt": "reachability-generate01.json",
+      "sha256": "734d4e213a28c48d02e9705fd1e2c18106c63bee19a3baab5d7b6d2879585c23",
+      "returncode": 0
+    },
+    {
+      "receipt": "reachability-check01.json",
+      "sha256": "26a8bf78571ff6cdd6d21e821144f07c4b3ab5b145bef7f856304b1a782a84c9",
+      "returncode": 0
+    }
+  ],
+  "sourceReferencesVerified": 178,
+  "authoritySourcesVerified": 104,
+  "localExports": 223,
+  "canonicalMatrixRowsUnchanged": 100,
+  "resultRoutes": 4,
+  "allRealSurfaceE2ERemainFalse": true,
+  "generated": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "sha256": "94c3ff708be563f09062aad134c35fdc516b1b064c00d660263781264805e966",
+      "bytes": 146748
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "sha256": "7911d15f64a82ace59e4fae5232715bae1cdd478735de2c0b94c6c5e55bf4fd8",
+      "bytes": 242787
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "sha256": "5ab87ecd4cfe1af4a18ca73a389f9c76d9cee90989b0f952f991718246863b98",
+      "bytes": 56062
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "sha256": "d501f010c64df801b018e60b051976fd94c1c45f39aa8eafbdb42f85054af845",
+      "bytes": 593380
+    }
+  ],
+  "generatedDeltaFromOwner": "Only sourceCommit provenance and Package.swift hash change for the already integrated TaskViz pin; all other JSON values remain identical. MANIFEST_REFERENCE is byte-identical.",
+  "historicalFailuresPreserved": [
+    "INTAKE01-MATERIALIZATION-REFUSAL.json",
+    "authority-generate01.json"
+  ],
+  "sourceOnlyRepair": "136 missing tracked authority inputs were materialized from the exact baseline Git blobs; original compiler, producer, assertions and commands preserved.",
+  "priorTestsNotReplayed": "The original owner 2 manifest tests and 6 reachability tests are reviewed evidence on identical source. Four original generation/check commands were necessary on the combined base.",
+  "nativeAcceptance": "NOT_INFERRED"
+}

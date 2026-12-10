@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "manifestSHA256": "59d0d247bfe3d60f20cbb12a6652eef2ad5f9e55246a7ff119927bcde4b605f3",
+  "allExact": true,
+  "copiedOriginsExact": 41,
+  "files": [
+    {
+      "path": "DOCS-COMMIT-CHECKS.json",
+      "bytes": 83986,
+      "sha256": "7ea9ee6b11caa3e0ae35868500ffb380796a41ac68d86ef47d20b4a59ac91237",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "DOCS-COMMIT-READ.py",
+      "bytes": 7623,
+      "sha256": "a555eaef209650feca09df2898a601dd97a6a4b81111ba6fdba0e3008ab5bfa1",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "FINALIZE.py",
+      "bytes": 4299,
+      "sha256": "8fd251817759fb8e8c1efc5b95dda36836d6600e2029f71821dcd1519ec53508",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "MATERIALIZATION-READ.py",
+      "bytes": 5505,
+      "sha256": "c0695b20a35a06486c270701ab9026d2ee491933e4239b0bd3d2b7cf09c1010c",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "MATERIALIZATION-READBACK.json",
+      "bytes": 58153,
+      "sha256": "cb500fe6c7b473245db1be365e0581084350ac384fff576036fefb85e31aa1ec",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ORIGINS.json",
+      "bytes": 15077,
+      "sha256": "da51260064eea2e169759b32d2fdbaeba8df04e7f1015c040d05c213b53de21e",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Original-AUDIT-d204.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Outputs/After/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "dacc8ed24a68e05d7f8fb606df197d1760d1c7c12837d773f71e374438f58e26",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Outputs/After/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "b2be4b12c46112229658d77d31a08d4a49b061f41e4a27ad7d359dfca57d5696",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Outputs/Before/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Outputs/Before/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REACHABILITY-ACTUAL-CHECKS.json",
+      "bytes": 35331,
+      "sha256": "b947637ff03a591d6a4f2f4fca22cf6975cb63014b612dd43eeea7dfa2486c1d",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REACHABILITY-ACTUAL-READ.py",
+      "bytes": 8470,
+      "sha256": "1cd6d29b8d7e9c8a0c4fd16c1023c78a9be4fc287e0302bd62c4e308f1486d47",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REACHABILITY-BINDING-PEER.json",
+      "bytes": 4637,
+      "sha256": "5b2b27c6b6951281a530875540b827e806435a653b041f002e317cdd7272f816",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REACHABILITY-BINDING-READ.py",
+      "bytes": 5381,
+      "sha256": "fc02bae5bf97ff4aeeb598e34fcf778b6f94d261fee1f70ac053400fe6feed56",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 14560,
+      "sha256": "aeeac1f9638304871379f398401ae16786ebf39071438a3d261f5c2e1bb6ba09",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REVIEWER-INITIAL-CHECK.py",
+      "bytes": 7155,
+      "sha256": "e5fbe5b9f8b2f949f10f386302e7a991ea91c77197404cd47baf94246f949d5e",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REVIEWER-INITIAL-MERGE-CHECK.py",
+      "bytes": 4855,
+      "sha256": "f56c7d0a428a147cea18fffe3a934831bfe3f51b3c932806d67cc29a362c0fe7",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REVIEWER-MERGE-DIGEST-PARSE-DIAGNOSTIC.json",
+      "bytes": 1196,
+      "sha256": "01a39e355ed2eac5d1d1e6497df543f4040af313ed4e7278ab8c6f350ed1711f",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "REVIEWER-MODE-ASSUMPTION-DIAGNOSTIC.json",
+      "bytes": 1183,
+      "sha256": "73aae74bcbafa54849b9672fcd918a5dab0f5e17f83de6e7ff669957f2f72400",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/OUTPUTS.patch",
+      "bytes": 1864,
+      "sha256": "86b0c3a4b7eda338381c127366e1b474fdb021654b6205ebe506fe1103ac26f1",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/PRE.json",
+      "bytes": 16427,
+      "sha256": "0eab8e46620512268e718da6d6e668472dbda7bec9aa939a1689abf799f63483",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/PROVIDER-JOB.json",
+      "bytes": 3178,
+      "sha256": "eeacb311dff8fd3ba8842ec4681ed95799e00a081ab735c6ddcd6aa8db81dbb9",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/ROOT-PHYSICAL-CLOSURE.json",
+      "bytes": 1122,
+      "sha256": "c0d60975230bb9513e9ab4977dad566b9772323b150cf6830f5f7f9316f24356",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/RUN.py",
+      "bytes": 5857,
+      "sha256": "9ab94c9d0d4b0df28454b22458260dacab106b07eb1d57cd8361854e307c6d39",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/SUMMARY.json",
+      "bytes": 1946,
+      "sha256": "8f02066d9cd8f567ed66cd67d8c31f171d5a068e516cefd3c516c6bfd178fa97",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/reachability-check.json",
+      "bytes": 769,
+      "sha256": "88c8976f1d67bcf32271f8e4224b32fd888ecd280415c58fbff5c8af20a61585",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/reachability-write.json",
+      "bytes": 827,
+      "sha256": "0df4a8fec7da138e966223e12e780c0495de29160a17e9c9169fd48d4a785a78",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "ReachabilityActual/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Root-REACHABILITY-BINDING.json",
+      "bytes": 1354,
+      "sha256": "f2ca1e655725637176a0ac28f365a94d14224ac9614ee0c537b22d98290bd030",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "Root-REACHABILITY-BOUND.py",
+      "bytes": 5857,
+      "sha256": "9ab94c9d0d4b0df28454b22458260dacab106b07eb1d57cd8361854e307c6d39",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-FULL-DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-FULL-DIFF-CHECK.stdout",
+      "bytes": 1684,
+      "sha256": "a6024a429a01d4ad000efb332bb9db7210ff420072ae652e126da768a62bfe16",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-LOCAL-COMMIT.json",
+      "bytes": 31425,
+      "sha256": "7b64bbb58074da09281c427fac64bb3bae3701982b1dad87eea10883109c325c",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-PREPARE-AND-COMMIT.py",
+      "bytes": 9469,
+      "sha256": "72cd2123826ebd5f14d1c926392bceb88db050697aff902a4771990ff3087a85",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-PREPARE-AND-COMMIT02.py",
+      "bytes": 12460,
+      "sha256": "870f48474743299dde6357912a8dfc7f630ccc55f19c22cb311644c6359ed866",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-PRODUCT-DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-PRODUCT-DIFF-CHECK.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-PROOF-COPY-JOIN.json",
+      "bytes": 14537,
+      "sha256": "41ee5d3c5974c01f971b441f5c740a872def3dfa40157a49a7cec9daa940537d",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-PROVIDER-COMMIT.json",
+      "bytes": 4150,
+      "sha256": "e71bafd418f6344886d153ae8f956f07eaaba2158803f6d67d3311e8f0212a07",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-STAGING.json",
+      "bytes": 12994,
+      "sha256": "1b5c58c0f218c51cfa47e7bff5d07518eb8d027c22e30b4e25023ca8e59adf0f",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootDocs-WCI-ISOLATION-DECISION.json",
+      "bytes": 2167,
+      "sha256": "469ebb9240f07391df45fa5b13cd46faf50ba309f7782e17051a97fbd23542ed",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-MERGE.py",
+      "bytes": 4500,
+      "sha256": "6c31faa4233e02c428c9aa095e524f57a63f7a84f556d25eb52cc99c9e35ed29",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-MERGE.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-MERGE.stdout",
+      "bytes": 12736,
+      "sha256": "94c61dee1c34356e43c3f2cc7ef9d9475e63be9c935ac8f089def7d29e53e30c",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-POSTMERGE-SPARSE-DIAGNOSTIC.json",
+      "bytes": 79595,
+      "sha256": "c3a7ea7b57a88c6aa38b0ed77f1b82535e523928b878a10a0479339326f8defc",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-PREMERGE.json",
+      "bytes": 2282,
+      "sha256": "0721469121c0e5885fd65de47c6b8a0e9305a8d168747bf79bd43e4fee880786",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-SOURCE-INTEGRATION.json",
+      "bytes": 1267,
+      "sha256": "41364b77a47a5c27dd7cc196b6a699df66a0512e37587c3d6f7060a0574c29f2",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-SPARSE-ADD.paths",
+      "bytes": 18794,
+      "sha256": "1294c1218424d01eaec9458a435820e8aed0a23b4576e7bafe849e61437ccf64",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-SPARSE-ADD.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-SPARSE-ADD.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-SPARSE-BEFORE.original",
+      "bytes": 46391,
+      "sha256": "980f0e12c96fa7c52034c303253e81d2c643b47752756e8207d031958edab617",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "RootWait-SPARSE-MATERIALIZATION-PREFLIGHT.json",
+      "bytes": 42211,
+      "sha256": "1138b5647d8624fb7bff8bd8f129e28e898c60d514c3947cf2bd714e2887a364",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "WAIT-MERGE-GIT-CHECKS.json",
+      "bytes": 73992,
+      "sha256": "29f044cb8df6f5326846555d4ee92981c38f6dc3c56110ee1acf53d75a0db13a",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "WAIT-MERGE-GIT-READ.py",
+      "bytes": 5214,
+      "sha256": "681642a6dc06fdeb4b21db1507a20f9dd08dca07012dc58524f8132dd8d24eec",
+      "mode": 420,
+      "exact": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 11169,
+      "sha256": "59d0d247bfe3d60f20cbb12a6652eef2ad5f9e55246a7ff119927bcde4b605f3",
+      "mode": 420,
+      "exact": true
+    }
+  ]
+}

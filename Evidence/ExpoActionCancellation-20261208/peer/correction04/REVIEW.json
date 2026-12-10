@@ -1,0 +1,36 @@
+{
+  "kind": "INDEPENDENT_EXPO_CANCELLATION_IMMUTABLE04_TEST_SCOPE_ADDENDUM",
+  "status": "CORRECTION_SOURCE_CLEAR",
+  "reviewer": "/root/presentation_sdk",
+  "candidateDirectory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-cancellation-source01/immutable04",
+  "manifestSHA256": "653f86ebbc230885e036da3de91198bbe484af1e9c44874bfe63664a6d153cff",
+  "priorReviews": [
+    "5fe20bbf6ca5d71bc0c33754741226452a5cf7430be418802a9a4204e35e0583",
+    "3791fcfd316c7ce0a86252667e23a10652936bb7e98627b9d4edbe260a10a534"
+  ],
+  "finding": "The owner identified two same-scope Swift guard pattern bindings named error in the new queued-cancellation test. Earlier source reviews did not catch this unexecuted test-source issue; their native NOT_RUN limits remain.",
+  "resolution": "Exactly four identifier occurrences change to duplicateError/cancellationError, at the original binding and its matching assertion. Independently replacing those two names with error restores the entire prior5674 test byte-for-byte. No assertion, type, scheduling, control flow or fixture changes.",
+  "testSource": {
+    "oldSHA256": "5674b5a58d30bc6f596023f08d929acf454c49f2593909b80bfc37e01df899f6",
+    "newSHA256": "ea8299c85cd6226a0fc135801b306ef778db0b0a86f7b9882fed52154976cfc0",
+    "bytes": 17011,
+    "fourLiteralReversal": true
+  },
+  "verification": {
+    "all28DurableManifestRowsHashSizeRegularVerified": true,
+    "changedProductPaths": 1,
+    "unchangedOperationalProductFiles": 3,
+    "unchangedJavaScriptTests": true,
+    "unchangedDocumentation": true,
+    "rawNodeReceiptsUnchanged": true,
+    "originalFourSwiftMethodsUnchangedByExactReversal": true,
+    "reviewerTestReplay": false,
+    "macAction": false
+  },
+  "limits": [
+    "All12 Swift methods, native adapter and Apple typecheck remain NOT_RUN.",
+    "The exact existing Node receipt still references5674 as a source snapshot; no claim that Node executed Swift or that a rerun occurred. Its executed TS source/tests are byte-identical.",
+    "Earlier immutable01/03 and source/metadata failure evidence remain preserved. This addendum clears only the final test-source naming correction."
+  ],
+  "readyFor": "Root integration review of final immutable04 six-file cut together with5fe20/3791; no native admission."
+}

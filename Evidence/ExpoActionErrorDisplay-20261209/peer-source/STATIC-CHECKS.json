@@ -1,0 +1,382 @@
+{
+  "kind": "INDEPENDENT_BYTES_STRING_AND_RETAINED_LOG_CHECKS",
+  "atUTC": "2026-12-09T03:07:37.209217+00:00",
+  "reviewedCodeExecuted": false,
+  "nodeSwiftTestsExecuted": false,
+  "checks": [
+    {
+      "name": "frozenManifestIdentity",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "payload:ADDED-TESTS.mjs.txt",
+      "passed": true,
+      "evidence": {
+        "path": "ADDED-TESTS.mjs.txt",
+        "bytes": 2838,
+        "sha256": "85d36b0b8276a4c387deb9d2fd3f59c65a32d5c5f298d23743222dd3a3220a2b",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:OWNERSHIP.json",
+      "passed": true,
+      "evidence": {
+        "path": "OWNERSHIP.json",
+        "bytes": 1720,
+        "sha256": "c4d61910717f3c9691a123a0063edb6db1e2e7c35e03ac9de2b8ae35860b83f5",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:PRODUCT.patch",
+      "passed": true,
+      "evidence": {
+        "path": "PRODUCT.patch",
+        "bytes": 4525,
+        "sha256": "cc639138e57f4ff3e3dd99906c4aed13fca813c07a44deaca679ace78e3d23e6",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:README.md",
+      "passed": true,
+      "evidence": {
+        "path": "README.md",
+        "bytes": 3708,
+        "sha256": "c71c33c5e79d602e6d8af331356ec6d08146277be304dd47985f6a4e58852b73",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:READSET-REFERENCE.json",
+      "passed": true,
+      "evidence": {
+        "path": "READSET-REFERENCE.json",
+        "bytes": 747,
+        "sha256": "636d39e1371895aae1935253ec03d74929239f445e0d906b6c9feb24b77c825a",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:REQUIREMENTS.json",
+      "passed": true,
+      "evidence": {
+        "path": "REQUIREMENTS.json",
+        "bytes": 1367,
+        "sha256": "c8c26616e8f089c980cd4176b28854aaf0da9a1fffd0548fc0047c8cc0ea8c9d",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:REVERSAL.json",
+      "passed": true,
+      "evidence": {
+        "path": "REVERSAL.json",
+        "bytes": 1199,
+        "sha256": "3e3dd57821ed8d55d5ce042a0cdf90c5008602a46392435b83ecacc13625388d",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:SCOPE.json",
+      "passed": true,
+      "evidence": {
+        "path": "SCOPE.json",
+        "bytes": 1678,
+        "sha256": "9518a6bb4dab3eea74a149158d3baadcabf79daf0469473fa4617cfb8c5a7528",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:SOURCE-BOUNDARIES.json",
+      "passed": true,
+      "evidence": {
+        "path": "SOURCE-BOUNDARIES.json",
+        "bytes": 2968,
+        "sha256": "9f16b54be5487c8ad2fffb42c91f1f37e948c2befd606a99e96e5365300060fe",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:TEST-LEDGER.json",
+      "passed": true,
+      "evidence": {
+        "path": "TEST-LEDGER.json",
+        "bytes": 3122,
+        "sha256": "dce7200892fb9d6732649a25c66be2594937639e7a2a762378896894de30602c",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:WORKTREE-SETUP.json",
+      "passed": true,
+      "evidence": {
+        "path": "WORKTREE-SETUP.json",
+        "bytes": 3518,
+        "sha256": "c37d934c3407e188c8d1e169da2c04ed37d5266d14b6ab3bd9c26b99a74a713b",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:baseline01/RESULT.json",
+      "passed": true,
+      "evidence": {
+        "path": "baseline01/RESULT.json",
+        "bytes": 2119,
+        "sha256": "31b320a99403e9ec78e122480558adb5c38b5c32b4eb703f96aac5d891a85630",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:baseline01/stderr.log",
+      "passed": true,
+      "evidence": {
+        "path": "baseline01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:baseline01/stdout.log",
+      "passed": true,
+      "evidence": {
+        "path": "baseline01/stdout.log",
+        "bytes": 4867,
+        "sha256": "5f5ceda6311fa956ebbf1f95832f3075996fb5effe5ec9e7c427b239f5d8ee1a",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:focused01/RESULT.json",
+      "passed": true,
+      "evidence": {
+        "path": "focused01/RESULT.json",
+        "bytes": 1483,
+        "sha256": "759a9ce8c26e0926413f22341a0c23d70d7c109f9fa8f083e6ecb38a198106de",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:focused01/stderr.log",
+      "passed": true,
+      "evidence": {
+        "path": "focused01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:focused01/stdout.log",
+      "passed": true,
+      "evidence": {
+        "path": "focused01/stdout.log",
+        "bytes": 2912,
+        "sha256": "31a09f70a594f32f35ca911b2cdaabb078916971b59c24ca0f02075dbbf428cf",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "passed": true,
+      "evidence": {
+        "path": "original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "bytes": 4893,
+        "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "passed": true,
+      "evidence": {
+        "path": "original/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "bytes": 17366,
+        "sha256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "passed": true,
+      "evidence": {
+        "path": "source/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+        "bytes": 5153,
+        "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "passed": true,
+      "evidence": {
+        "path": "source/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "bytes": 20204,
+        "sha256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payload:test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "passed": true,
+      "evidence": {
+        "path": "test-before-product-edit/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+        "bytes": 20204,
+        "sha256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+        "mode": "0644"
+      }
+    },
+    {
+      "name": "payloadTotals",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "uniqueCatchReplacement",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "wholeServiceReverse",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "prefixAndEntireCompletionSuffixExact",
+      "passed": true,
+      "evidence": {
+        "prefixSHA256": "6e1087c391d213a38b8ec1f2992b7282d99488c32c3121f0a3ae6716039e2187",
+        "suffixSHA256": "ceda1a93fdf255e2265df9999e2a12e0929440f27ad28d937bb8402a298726a1"
+      }
+    },
+    {
+      "name": "capturedIdentityAndSnapshotBeforeChange",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "completionAndACKAfterChange",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "originalTestPrefixAndExactSuffix",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "identicalBaselineAndCandidateTests",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "methodMembershipPreserved",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "recordedGitReadsSucceeded",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "recordedGitHEADIsExactBase",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "liveStagedProductDiffEqualsFrozenPatch",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "recordedOriginalAndLiveBytesExact",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseGitOID:Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseGitOID:Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseline01:rawHashes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseline01:sourceAndSameTestBinding",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseline01:reportedCountsMatchParsed",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseline01:uniqueCaseIdentities",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baseline01:originalTimeAndNoReplayClaim",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "focused01:rawHashes",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "focused01:sourceAndSameTestBinding",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "focused01:reportedCountsMatchParsed",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "focused01:uniqueCaseIdentities",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "focused01:originalTimeAndNoReplayClaim",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "baselineFourOnlyNoFailureFooterDoubleCount",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "currentCandidateThirtySevenPass",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "candidateExactlyTwentyOneTopAndSixteenNested",
+      "passed": true,
+      "evidence": null
+    },
+    {
+      "name": "candidateAllOriginalThirtyThreeOutcomesPresent",
+      "passed": true,
+      "evidence": null
+    }
+  ],
+  "allPassed": true
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent source-only review of candidate01 OpenUI authoring delta before final author freeze",
+  "reviewer": {
+    "agent": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6"
+  },
+  "status": "SCOPED_COPY_COLLISION_FINDING_PENDING_AUTHOR_AND_ROOT_DISPOSITION",
+  "sourceCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "candidate": {
+    "productSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+    "testSHA256": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+    "patchSHA256": "a95e6e8a1276a31d1e0eb90c4a47e155a23ee080d1d2a7c91b6fc785c7709d4d"
+  },
+  "findings": [
+    {
+      "id": "OPENUI-COPY-COLLISION",
+      "priority": "Source correctness blocker for new route pending narrow disposition",
+      "summary": "The newly accepted OpenUI source can replace a generated foreground package file during the existing final native-source copy.",
+      "evidence": [
+        "validateNativePresentations queues a normalized, existing regular UTF-8 source into sourceFiles at candidate line462. Its new OpenUI branch does not reserve generated destinations or compile the declared program.",
+        "buildNativeScript writes the original runnable foreground bundle at nativescript/app/bundle.mjs at807, and the prepared script.json at829.",
+        "runMiniAppOperation calls copyNativePresentationSources after the engine builder at1036. The original copier maps the declared relative path directly into stage and unconditionally copies over any existing target at540.",
+        "The later compiledHashes are taken after this copy. They authenticate the resulting bytes but do not prove the generated entry remains runnable.",
+        "buildExpo similarly writes bundle.js and its prepared manifest before the same shared copier. No Expo build was executed for this review."
+      ],
+      "concreteScope": "A declared OpenUI source whose relative path equals the generated NativeScript bundle path is admitted by the new text-envelope path and reaches the overwrite. Selecting script.json is also admitted by the envelope-only branch. These are source-flow deductions, not executed reproduction results.",
+      "originalVersusNew": "The unconditional generic copier predates the candidate. This review does not claim all collisions were previously impossible. The new branch introduces OpenUI program sources into that copier without the prior widget compiler route; it therefore inherits an unresolved output-ownership conflict.",
+      "consumerImpact": "A build can retain its OpenUI text while replacing generated foreground code or prepared metadata. Recording the overwritten bytes as compiledHashes does not establish a runnable package.",
+      "requestedDisposition": "Root and author should resolve the newly admitted OpenUI destination conflict with the existing copier/output ownership mechanism before source clearance. Preserve original widget behavior and existing safe source retention; do not add a renderer or parser.",
+      "execution": "No candidate, fixture, helper or test executed by reviewer."
+    }
+  ],
+  "positiveChecks": [
+    "All16 frozen original/readset files match exact base Git bytes and modes.",
+    "Two inverse operations reconstruct the complete original authoring file exactly; no other source byte changed.",
+    "The38723-byte original test prefix is exact. All27 original method identities remain in order, with four appended methods and one helper.",
+    "New branch uses the public OpenUI discriminator, exact nonempty/control-free UTF-8 profile/result keys, positive safe integer version, exactly one appIntent declaration, foreground Expo/NativeScript restriction and widget-only field refusal.",
+    "Path guard retains package containment, rejects unnormalized dot/backslash/drive paths, requires regular source, checks canonical containment and validates nonempty round-trip UTF-8 text.",
+    "Native profile/catalog availability, full program limits and rendering remain original host responsibilities. No new OpenUI interpreter or native acceptance is claimed.",
+    "Legacy widget omitted/explicit-widget discrimination is retained; explicit null and unknown discriminator reject consistently with native enum decoding."
+  ],
+  "resolvedQuestions": [
+    {
+      "question": "Should JS enforce byte-identical NFC source paths?",
+      "resolution": "No such change requested. Native Swift String equality treats canonical equivalents as equal; comparing native normalized NFC to the original Swift string does not establish a byte-normalization rejection. The retained HanlinValue source explicitly distinguishes exact UTF-8 key identity from Swift String canonical equivalence. Adding JS normalized-byte equality would impose a stronger condition.",
+      "basis": "Source and standard language semantics only; no Swift or Mac execution."
+    }
+  ],
+  "runEvidence": {
+    "baseline": "Original product aebff with the same972d test: one selected positive method failed with MINIAPP_NATIVE_PRESENTATION_INVALID; e29c348c / rawc68f438e.",
+    "candidate01": "28e1c7a5 timed out at120s and received SIGTERM. Its raw log records five completed PASS methods and one cancelled run; it is not an overall PASS.",
+    "continuation": "Only the interrupted source/path method was run separately by the author with unchanged871475/972d and120s bound; e90186fe records natural0, one PASS, two known PID/PGID ESRCH observations and no fixture residue.",
+    "pending": "Legacy discriminator continuation and final immutable manifest were not yet bound in this interim review.",
+    "limits": "Original fixture uses explicit retained TypeScript5.9.3 override; current package.json's declared TypeScript6.0.3 is not qualified by these runs. Expo positive is validate-only; NativeScript positive builds/revalidates. Swift/native/real Share/renderer remain NOT_RUN. Known-scope closure is not a global-descendant claim."
+  },
+  "reviewerDiagnostics": [
+    "An oversized stored read display was truncated. Critical changed function, copy/build flow, appended tests, original selected tests, native/public contracts and raw outputs were reread in bounded segments. This caused no candidate or test mutation.",
+    "Initial NFC concern was withdrawn after the original Swift equality distinction was established; no product correction was requested for it."
+  ],
+  "prohibitionsObserved": {
+    "macCalls": 0,
+    "candidateExecutions": 0,
+    "testReplays": 0,
+    "worktreeEdits": 0,
+    "producerInvocations": 0,
+    "sourceGrant": false
+  },
+  "writtenAt": "2026-12-09T14:08:02.930845+00:00"
+}

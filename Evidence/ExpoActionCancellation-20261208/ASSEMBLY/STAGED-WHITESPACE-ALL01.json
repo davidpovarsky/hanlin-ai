@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--cached",
+    "--check"
+  ],
+  "exitCode": 2,
+  "stdout": "Evidence/ExpoActionCancellation-20261208/FULL.patch:7: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:12: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:43: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:50: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:59: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:348: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:363: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:374: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:396: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:418: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:451: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:492: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:505: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:726: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:728: trailing whitespace.\n+ \nEvidence/ExpoActionCancellation-20261208/FULL.patch:776: trailing whitespace.\n+ \n",
+  "stderr": "",
+  "kind": "ALL_STAGED_WHITESPACE_DIAGNOSTIC"
+}

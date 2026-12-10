@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_METADATA_KNOWN_SCOPE_PAIRED_CLOSURE",
+  "dependencySHA256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+  "dependencyBytes": 149668,
+  "rawFilePhysicalIdentity": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-qualification02/DEPENDENCIES.json",
+    "bytes": 149668,
+    "sha256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+    "mode": "0o644",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 5592072,
+    "device": 2049,
+    "mtimeNs": 1796925709563752916
+  },
+  "observations": [
+    {
+      "atUTC": "2026-12-10T18:10:21.646274+00:00",
+      "closure": {
+        "firstMetadataPID": "ESRCH",
+        "firstMetadataPGID": "ESRCH",
+        "retainedMetadataPID": "ESRCH",
+        "retainedMetadataPGID": "ESRCH"
+      },
+      "dependencyRowsExact": 336,
+      "toolLinksExact": 1,
+      "rawFileIdentityExact": true
+    },
+    {
+      "atUTC": "2026-12-10T18:10:22.216164+00:00",
+      "closure": {
+        "firstMetadataPID": "ESRCH",
+        "firstMetadataPGID": "ESRCH",
+        "retainedMetadataPID": "ESRCH",
+        "retainedMetadataPGID": "ESRCH"
+      },
+      "dependencyRowsExact": 336,
+      "toolLinksExact": 1,
+      "rawFileIdentityExact": true
+    }
+  ],
+  "metadataObserverPID": 446902,
+  "metadataObserverPGID": 446901,
+  "knownScopeOnly": true,
+  "observerOwnPhysicalClosureNotClaimed": true,
+  "firstClippedQualificationNotAccepted": true,
+  "producerOrTestsExecuted": false,
+  "RSSSampleKiB": 61916
+}

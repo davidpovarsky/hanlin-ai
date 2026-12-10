@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-10T00:52:21.970920+00:00",
+  "total": 2,
+  "pass": 2,
+  "fail": 0,
+  "skip": 0,
+  "error": 0,
+  "rows": [
+    {
+      "selector": "test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact",
+      "status": "EXECUTED_PASS",
+      "resultSHA256": "cc4f6238c4da1b3fa5079ff825f2fbae7cadc11f3c1c9cb879dcb907c3eb0df6",
+      "stderrSHA256": "6dd82a0ceaf1ae7f5eb5731199336a1831b74ee3eafbcb4c2175d0f978cfd2ee",
+      "stderr": "test_scenario_v_workflow_yaml_syntax_and_structure_intact (test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact)\nScenario V: Workflow file is fully valid YAML and declares all required jobs and outputs. ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.249s\n\nOK\n",
+      "elapsedSeconds": 0.4665962419239804,
+      "pid": 4065544,
+      "pgid": 4065544,
+      "signals": [],
+      "timedOut": false
+    },
+    {
+      "selector": "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions",
+      "status": "EXECUTED_PASS",
+      "resultSHA256": "95b8ab52eb406981e85f3b72ebe523ff4aab1620432b1e56120bffd30724608e",
+      "stderrSHA256": "7dc28fc773df95ec000bebe9e93ad1fb83e5c45df60acbf4606e26113a40d35b",
+      "stderr": "test_n_workflow_safety_and_permissions (test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nOK\n",
+      "elapsedSeconds": 0.2658653639955446,
+      "pid": 4065545,
+      "pgid": 4065545,
+      "signals": [],
+      "timedOut": false
+    }
+  ],
+  "pyyamlBranch": "yaml.safe_load with qualified6.0.1",
+  "notWorkflowOrFull14Execution": true,
+  "reviewerFormattingDiagnosticPreserved": "POSTRUN-PARSER-DIAGNOSTIC01.json"
+}

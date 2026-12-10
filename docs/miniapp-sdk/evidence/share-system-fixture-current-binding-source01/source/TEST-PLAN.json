@@ -1,0 +1,170 @@
+{
+  "status": "NOT_RUN_REQUIRES_ROOT_REVIEW_BEFORE_EXECUTION",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/SDK/tests",
+    "-p",
+    "test_miniapp_share_adapter.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3",
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "originalPortableMethods": [
+    "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+    "test_duplicate_adapter_declaration_is_rejected",
+    "test_optional_adapter_has_one_shipping_owner",
+    "test_original_extension_generator_is_idempotent",
+    "test_stale_plain_share_dependency_is_rejected"
+  ],
+  "newPortableMethods": [
+    "test_optional_preparation_binds_original_targets_storage_and_producers",
+    "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+    "test_optional_preparation_refuses_occupied_or_overlapping_outputs",
+    "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources"
+  ],
+  "counts": {
+    "originalMethods": 5,
+    "newMethods": 4,
+    "totalMethods": 9,
+    "newPositiveScenarios": 2,
+    "newNegativeVariants": 13,
+    "newAuthoredScenarioVariants": 15,
+    "originalUI methods": 11
+  },
+  "caseAccounting": "The unchanged original adding-adapter method contains three subtests. Unittest's top-level method count is distinct from subtest variants. No current execution outcome is inferred.",
+  "realDependencies": [
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": "0o664",
+      "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7"
+    },
+    {
+      "path": "Scripts/ProductSplit/miniapps_extensions.py",
+      "bytes": 9346,
+      "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3",
+      "mode": "0o664",
+      "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": "0o664",
+      "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": "0o664",
+      "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53"
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": "0o664",
+      "gitBlob": "88299c5d455a09c6e696ebed3ad8ca3865a3de36"
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": "0o775",
+      "gitBlob": "019f556042a1bc44a934657a7def750649e7022d"
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "mode": "0o664",
+      "gitBlob": "503fef2271b52deb9ae98139673f6604c7a6c935"
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "mode": "0o775",
+      "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "bytes": 20612,
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "mode": "0o664",
+      "gitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 4990,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "mode": "0o664",
+      "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07"
+    }
+  ],
+  "candidateDependencyPaths": [
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+    "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+    "Scripts/SDK/tests/test_miniapp_share_adapter.py"
+  ],
+  "originalSDKDataFixtures": {
+    "count": 7,
+    "allByteExact": true,
+    "notTheFullNative44": true,
+    "actualSDK44SeparatelyVerified": true
+  },
+  "tools": [
+    {
+      "role": "python",
+      "path": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "mode": "0o755",
+      "nlink": 1
+    },
+    {
+      "role": "git",
+      "path": "/usr/bin/git",
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+      "mode": "0o755",
+      "nlink": 1
+    }
+  ],
+  "pythonVersion": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "newTestOperations": [
+    "temporary local Git repositories with original source data",
+    "real prepare_actions_lab data function",
+    "read-only Git input authentication",
+    "owned five-file data writes",
+    "stdlib plist/JSON parsing",
+    "temporary test cleanup"
+  ],
+  "prohibitedForThisRun": [
+    "--generate",
+    "either installer",
+    "SDK generate.py",
+    "XcodeGen",
+    "Swift compiler",
+    "native build/UI",
+    "Mac calls"
+  ],
+  "sourceBudget": {
+    "diskBytes": 67108864,
+    "RAMBytes": 268435456,
+    "hostFreeFloorBytes": 5368709120,
+    "hostAvailableRAMFloorBytes": 1073741824
+  },
+  "executionBounds": "The original single-file command must receive a separately accepted bounded invocation before execution; this cut supplies no execution grant."
+}

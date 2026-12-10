@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "reviewer": "/root/shortcuts_source",
+  "agent": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "scope": "Independent read-only review of original audit/reachability generated-output refresh and prospective14 product/doc paths after the already-reviewed NativeScript source correction.",
+  "observedUTC": "2026-12-09T07:50:30.542838+00:00",
+  "baseCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+  "authorPeer": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-nativescript-action-error-display-source01/REVIEW.json",
+    "sha256": "280f81ada7ed408a828cb9fda1c74e320e3c9abaad25c0bd3be45d1ef588920b",
+    "scope": "Original authored2/generated9, exact TypeScript5.9.3 custody and actual baseline/write/check pair; reused without replay."
+  },
+  "rootInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/ROOT-PREAPPLY.json",
+      "bytes": 7948,
+      "sha256": "c599ce97866d493e03149423fd483e8d9473a168a15c0043990b0679810426b0"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/ROOT-APPLIED.json",
+      "bytes": 1733,
+      "sha256": "09fea560f1472018208857b858db25eec979a0ff0a2e1c7af83036917a58db08"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/PRE.json",
+      "bytes": 1261,
+      "sha256": "e001f13ce09411a2b656b40d301b36a148159122d7e1420de62b11340349d647"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/SUMMARY.json",
+      "bytes": 1361,
+      "sha256": "faafb9badcb1c8201bffd603663287abc73a472a4cf6656e2272ee6f57f4f9f3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-write.json",
+      "bytes": 942,
+      "sha256": "9644e89d40adfb54b28875953582721abd0c4437e40fc8e4f129342b66f89db6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/source-inventory-check.json",
+      "bytes": 938,
+      "sha256": "f896fe49f80eeeaca37d3553de44b36426a335503abeac67af2398479bec4cee"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-write.json",
+      "bytes": 823,
+      "sha256": "b2bf3ea5a46ce65130fe49c68edd228d3ca50f6625807ba56558dd0eb1ba4386"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-action-error-display-root-integration01/audits01/reachability-check.json",
+      "bytes": 764,
+      "sha256": "dde395ce46cff6a9f5c09b13063dcb261361ecb8d9830292ce9e30e87467cdd9"
+    }
+  ],
+  "findings": [
+    {
+      "boundary": "Source inventory",
+      "result": "104 unique source paths preserve exact order/membership. Independently read all104 current regular files,2,142,811 bytes; all SHA256 values equal both current source-inventory.sources and reachability.sdkSources. Only four source hashes changed from base-generated documentation.",
+      "changedPaths": [
+        {
+          "jsonPath": "$.sources[52].sha256",
+          "before": "c74b210d8aa5cfc2ff3b22461e9d14901b4a0d0f141a0d28d429d1f0e25964df",
+          "after": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f"
+        },
+        {
+          "jsonPath": "$.sources[53].sha256",
+          "before": "9a08a9d4bd13dedce0ff0446739a89155f3a9b610067fb1fe27361147deb3399",
+          "after": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52"
+        },
+        {
+          "jsonPath": "$.sources[97].sha256",
+          "before": "50aeb5deb5080898a3dbbac6dc248c18e89831aa31c16782de5ef12744d59538",
+          "after": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157"
+        },
+        {
+          "jsonPath": "$.sources[98].sha256",
+          "before": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+          "after": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26"
+        }
+      ],
+      "scope": "Hash-current source qualification only, no new runtime or test acceptance."
+    },
+    {
+      "boundary": "Public API and other source semantics",
+      "result": "Complete NativeScript and Expo JSON subtrees are unchanged; both publicExports arrays are value-for-value identical,20 NativeScript plus203 Expo=223. Manifest coverage, parser/version metadata, runtime contracts, gaps and all other inventory values are unchanged except the sourceCommit/current-uncommitted provenance fields and four source hashes.",
+      "exportArrays": [
+        {
+          "jsonPath": "$.nativeScript.publicExports",
+          "type": "list",
+          "count": 20,
+          "valueSHA256": "6cec68707aef97f08742964dbd5fa0ef29ea6013b6936741e44dd763542a18a2"
+        },
+        {
+          "jsonPath": "$.expo.publicExports",
+          "type": "list",
+          "count": 203,
+          "valueSHA256": "fc9b2d5f1f701e7ec6b463cbbb4224c26b4d291fe7cdf3fabb95ef23e5565252"
+        }
+      ]
+    },
+    {
+      "boundary": "Provenance",
+      "result": "sourceCommit updates the existing generated snapshot marker202e9c2564e0398e97dbdc21a86bfde7d4babda1 to actual precommitHEAD1f05e66. Current uncommittedSourcePaths now lists the four selected changed sources; reachability lists its one changed direct input. Exact hashes remain the snapshot authority; no current commit not yet created is claimed.",
+      "beforeAndAfter": {
+        "inventoryBefore": [
+          "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+          "Scripts/Audit/miniapp-expo-operations.mjs"
+        ],
+        "inventoryAfter": [
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+          "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+          "Scripts/NativeScript/host-service-actions.test.mjs",
+          "Scripts/NativeScript/host-services.ts"
+        ],
+        "reachBefore": [],
+        "reachAfter": [
+          "Scripts/NativeScript/host-services.ts"
+        ]
+      }
+    },
+    {
+      "boundary": "Reachability",
+      "result": "All100 unique surface/engine/runtime cells, complete per-cell qualifiers and top-level acceptance are unchanged. Counts remain90 partially-wired,10 not-tested; executed E2E0 and signedPhysicalAcceptance NOT_RUN. No native/physical/E2E status is promoted.",
+      "matrix": {
+        "count": 100,
+        "unique": 100,
+        "statusCounts": {
+          "partially-wired": 90,
+          "not-tested": 10
+        },
+        "unchanged": true,
+        "acceptance": {
+          "fourExtensionCategoriesByTwoEnginesByFiveRuntimes": 40,
+          "additionalSurfaceCells": 60,
+          "canonicalHostRuntimeCells": 100,
+          "executedSurfaceE2EPasses": 0,
+          "signedPhysicalAcceptance": "NOT_RUN"
+        }
+      }
+    },
+    {
+      "boundary": "Additional reference catch-up",
+      "result": "nativeFacade ref follows the reviewed272a source and exact original anchor line109. projectTargets ref changes only to the actual already-committed1f05 PBX bytes7c177b7a; live PBX equals the base Git blob and anchor line4725. This doc refresh does not add a PBX product edit.",
+      "references": [
+        {
+          "key": "nativeFacade",
+          "file": "Scripts/NativeScript/host-services.ts",
+          "sha256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+          "baseSHA256": "f64b50721b12af6c527c0015a52ba9387ad07e62da6da40de0f9181c326c439f",
+          "baseEqual": false,
+          "anchorAtExactLine": true,
+          "line": 109
+        },
+        {
+          "key": "projectTargets",
+          "file": "AI_HLY.xcodeproj/project.pbxproj",
+          "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+          "baseSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+          "baseEqual": true,
+          "anchorAtExactLine": true,
+          "line": 4725
+        }
+      ]
+    },
+    {
+      "boundary": "Markdown and manifest reference",
+      "result": "Reachability Markdown changes one Base commit line only. MANIFEST_REFERENCE.md remains byte-exact0eaa0896 and is not part of the prospective14 paths."
+    },
+    {
+      "boundary": "Original producers and actual receipts",
+      "result": "Both original audit producers are byte-identical to1f05. The four root-owned write/check command receipts record natural exit0, no timeout/signals and their known PID/PGID closure; all8 raw stdout/stderr files independently match receipt hashes/text. Reviewer invoked none of those commands.",
+      "unchangedProducers": [
+        {
+          "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+          "bytes": 22009,
+          "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+          "baseEqual": true
+        },
+        {
+          "path": "Scripts/Audit/audit_miniapp_reachability.py",
+          "bytes": 78914,
+          "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+          "baseEqual": true
+        }
+      ]
+    },
+    {
+      "boundary": "Prospective change scope",
+      "result": "Exactly11 previously reviewed source/generated paths plus3 generated documentation paths, all current hashes verified. No other intended source path. Index was empty at observation. Prospective commit not yet observed or approved beyond this source scope.",
+      "paths": [
+        {
+          "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs",
+          "bytes": 5106,
+          "sha256": "de88661fd744b0ac27f78f0dd3afeff9b3048d693e2ba3ab61de427219c6b659",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts",
+          "bytes": 6566,
+          "sha256": "0b80fa6b6a187b7603fae34651a158fe6d85f17c1c1f57e1666a476a626ea72b",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs",
+          "bytes": 2934,
+          "sha256": "f7aa6eb5ea202986c60231b57b963a1868d39701d5bcb78a085a8e2eb155b464",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+          "bytes": 8118,
+          "sha256": "f5a2388f878d4cbc93e17cfc13a8e08d769ed1421b58dc9d5fc343404d70768f",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+          "bytes": 10448,
+          "sha256": "f400910c1cd2a452dbe4bcde3a9ea2982fd1d6b80e8c9c5c5ae64efecdaffa52",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts",
+          "bytes": 3578,
+          "sha256": "1eedb7db75c895e85b0e284969a1fbbf1ba87c2b5f471c8b1b8801988ac375f7",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs",
+          "bytes": 4566,
+          "sha256": "5ca079cb432f0048ab1e7e575e0e7310085b1d7d36a43f080b0b54e2c056a49a",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts",
+          "bytes": 3788,
+          "sha256": "54602493f4f4e34c83a9fb48e0d7f1f2d2316b7c17b22e985ca9f2f7f2587f32",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs",
+          "bytes": 159,
+          "sha256": "8b3c5b6aa94dc9116524522d189cbff7e8ab8f2478b015761a5de0659f3586fd",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+          "bytes": 7234,
+          "sha256": "e9c34c46e265bcb55d2d540a21e7f519c6a35cd0c57f367f2a479d26aacd8157",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "Scripts/NativeScript/host-services.ts",
+          "bytes": 15051,
+          "sha256": "272a289c0b8dec5754447eb525df702543fc21f3cccacdeb01fcf9320da41e26",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "docs/miniapp-sdk/extension-reachability.json",
+          "bytes": 244800,
+          "sha256": "1a0b1ef6cd4637ab02553139cde0c02f50164b32b2d697f8e99091d0374f4793",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "docs/miniapp-sdk/extension-reachability.md",
+          "bytes": 57099,
+          "sha256": "b7090e45ce79cf99fe9d0bbeac6e6f4165403c5359ba0a1958c80ece15478f1f",
+          "mode": "0o664",
+          "nlink": 1
+        },
+        {
+          "path": "docs/miniapp-sdk/source-inventory.json",
+          "bytes": 594118,
+          "sha256": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+          "mode": "0o664",
+          "nlink": 1
+        }
+      ]
+    },
+    {
+      "boundary": "Foreign worktree state",
+      "result": "All13 preexisting foreign states match ROOT-PREAPPLYc599ce:11 missing evidence paths remain missing; both mode-only linked files retain identical SHA/mode/UID/inode/mtime/size/nlink63. Attribution remainsUNKNOWN. None was restored, edited or staged by this peer.",
+      "foreignCount": 13,
+      "details": "INDEPENDENT-CHECKS.json"
+    }
+  ],
+  "generatedOutputs": [
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "beforeSHA256": "f4c90eea1eeb971a35c470c022d508856bf9515be628f4815881dbd59d84cf1f",
+      "afterSHA256": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+      "beforeBytes": 593859,
+      "afterBytes": 594118,
+      "physicalMode": "0o664"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "beforeSHA256": "277e323212276772a840be12b09ca9b0deafe9f2bb475bd3dab4e77358268bac",
+      "afterSHA256": "1a0b1ef6cd4637ab02553139cde0c02f50164b32b2d697f8e99091d0374f4793",
+      "beforeBytes": 244753,
+      "afterBytes": 244800,
+      "physicalMode": "0o664"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "beforeSHA256": "985ed74b2a459cc9091384192b5f80f755c203ae03652dca892b2368fea4e02a",
+      "afterSHA256": "b7090e45ce79cf99fe9d0bbeac6e6f4165403c5359ba0a1958c80ece15478f1f",
+      "beforeBytes": 57099,
+      "afterBytes": 57099,
+      "physicalMode": "0o664"
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "beforeSHA256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+      "afterSHA256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+      "beforeBytes": 146859,
+      "afterBytes": 146859,
+      "physicalMode": "0o664"
+    }
+  ],
+  "executions": {
+    "peerTestRuns": 0,
+    "peerGeneratorRuns": 0,
+    "compilerRuns": 0,
+    "MacCalls": 0,
+    "allocations": 0,
+    "sourceWrites": 0,
+    "GitIndexWrites": 0,
+    "commits": 0,
+    "pushes": 0,
+    "sourceMetadataChecksOnly": true,
+    "original11PassRetained": "8887766cbd140dc9fb268e6a4ff9b95d233e39eaadf5dcdc58ebee038900063d",
+    "baselineFailureRetained": "1ddba2158449287c008366b1cea2ca03a2a9438a80718a6aa5d2d8988321b1f5"
+  },
+  "limits": [
+    "This source/doc peer does not run or certify GitHub CI, Swift/native, simulator/device or end-to-end action execution.",
+    "Root remains sole integration/publication owner; evidence/CI-map additions and final commit/public refs require root's own scope checks.",
+    "Root known closure receipts were read; this peer performed no fresh process or Mac observation.",
+    "Physical0664 working source/doc modes were observed and retained; Git100644 is not asserted to mean physical0644."
+  ],
+  "recommendation": "The exact14 product/doc source scope can proceed to root's original staged-path/integration review without replaying unchanged11 tests."
+}

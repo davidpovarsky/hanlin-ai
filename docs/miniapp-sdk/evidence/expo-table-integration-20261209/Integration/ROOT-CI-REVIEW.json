@@ -1,0 +1,33 @@
+{
+  "atUTC": "2026-12-09T03:46:06.123197+00:00",
+  "status": "ACCEPTED_CURRENT_PORTABLE_CI_ONLY",
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "rawSHA256": "4e24c8f551058308f18aa1183900f8af8d21df66b5caa6b986a33b09fee7d8fa",
+  "resultSHA256": "01b2f3f665b6b054aec749249cd25c350cf7112af5f9a1fdfdf37889964b1944",
+  "ledgerSHA256": "236b1de9c13bea36e3258710a9a13c7fb0a3f7219c4d84aa23a28b657ccc8dbc",
+  "mapSHA256": "523da8fe8d72159c7190aa970526a0ac145104f384405361e92b8645819f6ff0",
+  "actualCounts": {
+    "PASS": 833,
+    "SKIPPED": 2
+  },
+  "actualUniqueIdentities": 835,
+  "allRawHeadersAndStatusBlocksVerified": true,
+  "everyCaseCurrentSourceHashVerified": true,
+  "sixCRLFMetadataFieldsOnlyCorrected": true,
+  "parser02BodyExactlyReversesToParser01": true,
+  "falseFirstLedgerRetained": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43",
+  "physicalClosureSHA256": "dd4b15ad4abc2be02415c2f64809f26ead6da2f1df07525ab29e58d3578499ec",
+  "readScope": "Full original runner binding diff, parser02, correction source and acceptance, physical closure and result read. Independently compared all835 raw header/status blocks, IDs and current file hashes; six definition SHA-only corrections and unchanged raw outcomes verified.",
+  "skips": [
+    {
+      "id": "test_expo_xcframework_preparation.TestExpoXCFrameworkPreparation.test_staged_artifacts_have_valid_plists_only_ios_slices_and_no_broken_links",
+      "reason": "'Artifacts directory is not staged'"
+    },
+    {
+      "id": "hanlin_python_packaging_acceptance.PythonPackagingTests.test_real_flit_backend_download_build_install_and_import",
+      "reason": "'explicit real PyPI/backend integration'"
+    }
+  ],
+  "noTestReplay": true,
+  "nativeAcceptance": false
+}

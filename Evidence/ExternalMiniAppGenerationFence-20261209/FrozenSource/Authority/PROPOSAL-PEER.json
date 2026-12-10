@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "title": "Independent proposal review: originating load identity for external MiniApp callbacks",
+  "reviewer": {
+    "agent": "/root/presentation_sdk",
+    "agentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "run": "chat-1682cab8f30c4c4c8a903aa30b05086b"
+  },
+  "verdict": "SOURCE_PROPOSAL_SUPPORTED; IMPLEMENTATION_AND_TEST_HELPERS_NOT_YET_AUTHORED_OR_REVIEWED",
+  "blockingProposalFindings": [],
+  "proposalRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-interface-result-audit03",
+  "bindings": {
+    "reportSHA256": "5ba68db79983629ea52e6a2c42592f16a72d23ef48f7268fa4d3fd30b5835b38",
+    "contractSHA256": "3955aff7a8ef96d1a2e191fb3ea0d17ddff2892b3563437c1252797adb73b5e1",
+    "regressionProposalSHA256": "fed54fd0c63111579109764d2dc50a28578f5dc9224b84fe1318ec51fccec7d8",
+    "manifestSHA256": "ba1f1ee462e60cbf01c5fcf727dd2aa845443dc100b5eb950945a13535187787",
+    "sessionSHA256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+    "testsSHA256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+    "storeSHA256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+  },
+  "sourceCommits": [
+    "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "ed143dd0d90e608058d33e5049e533640048fef4"
+  ],
+  "scope": "Read-only source/contract/regression proposal. No operational patch or extracted helper exists in this frozen cut. This receipt cannot qualify later helper wiring, Swift compilation or runtime behavior.",
+  "independentEvidence": {
+    "payloads": 33,
+    "payloadBytes": 662712,
+    "allHashByteModeExact": true,
+    "sourceBlobs": 24,
+    "gitComparisons": 48,
+    "originalTestMethods": 12,
+    "newMethodsAuthored": 0,
+    "testRuns": 0,
+    "macCalls": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "kind": "CONFIRMED_SOURCE_OMISSION",
+      "statement": "Both load-created escaped callbacks capture weak self and invoke current perform/complete without the originating loadGeneration. The separate launch-admission closure does capture/check generation.",
+      "source": "HanlinExternalMiniAppSession.swift",
+      "lines": [
+        [
+          57,
+          96
+        ]
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "BOUNDED_SOURCE_INFERENCE",
+      "statement": "The same-generation CancellationError path can clear request/provider/platform while leaving the durable request pending and result nil. A subsequent load creates a new generation and restores the same immutable requestID. A retained old callback then has no originating-generation comparison before entering current state. Actual delayed native dispatch was not reproduced.",
+      "source": "HanlinExternalMiniAppSession.swift",
+      "lines": [
+        [
+          57,
+          65
+        ],
+        [
+          98,
+          107
+        ],
+        [
+          121,
+          158
+        ]
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "IDENTITY_SCOPE",
+      "statement": "requestID is immutable. This is a same-invocation, old-load/new-load correctness gap, not evidence that another request UUID was overwritten or that the store's terminal-winner rule failed.",
+      "source": "HanlinExternalMiniAppSession.swift",
+      "lines": [
+        [
+          14,
+          34
+        ]
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "ESCAPE_EVIDENCE",
+      "statement": "The platform passes operation closure values to Expo and NativeScript adapters, which retain them. Native destinations receive the completion through HanlinMiniAppHostContext. Clearing the platform property does not revoke a previously copied closure. NativeScript's shown cancellation/invalidation checks follow the awaited operation; no assumption that teardown suppresses every earlier retained callback is justified by these source lines.",
+      "source": "SOURCE-EXCERPTS.json",
+      "lines": "Recorded adapter/provider/platform/native-context ranges"
+    },
+    {
+      "id": "F5",
+      "kind": "EXISTING_COMMIT_AUTHORITY",
+      "statement": "finish performs the original synchronous mailbox result/read and complete transaction before returning to the source. MiniAppBridgeStore.complete preserves the first result, permits only exact encoded-byte retries and throws conflictingResult otherwise. Generation fencing must preserve that authority and result synchronization.",
+      "source": "HanlinExternalMiniAppSession.swift + MiniAppBridgeStore.swift",
+      "lines": [
+        [
+          255,
+          269
+        ],
+        [
+          99,
+          116
+        ]
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "AWAIT_BOUNDARY",
+      "statement": "MainActor isolation does not justify dropping captured identity across async calls. No claim is made that every await suspends. The originating pair should reach the final effect/write admission. After the original result transaction has committed, a synchronous reentrant or suspended openSource callback must not cause a newly added stale/cancellation error to reclassify that saved result.",
+      "source": "HanlinExternalMiniAppSession.swift",
+      "lines": [
+        [
+          211,
+          269
+        ]
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "TEST_SEAM_NOT_YET_VERIFIABLE",
+      "statement": "The proposed internal extraction is a reasonable way to test pending-load cancellation without launching a real engine, but no actual helper or test exists yet. Production usage, unchanged ordering and absence of a test-only lifecycle model remain required implementation-review items.",
+      "source": "REGRESSION-PROPOSAL.json"
+    }
+  ],
+  "requiredImplementationBoundaries": [
+    {
+      "id": "I1",
+      "boundary": "Capture the load's existing generation plus immutable request identity in both actual production callback values. Retain weak-self lifetime semantics. Never substitute the current generation when a callback later executes."
+    },
+    {
+      "id": "I2",
+      "boundary": "Validate the captured pair against the session generation and restored request identity before context/attachment/completion/return effects. Propagate the same origin to the final original synchronous transaction rather than stopping at closure entry."
+    },
+    {
+      "id": "I3",
+      "boundary": "Standalone miniapps.return is also an effect path. Its original actual-open acknowledgement must remain accurate. Any identity check added for that entry must not be reused as a post-commit failure rule in finish's return path."
+    },
+    {
+      "id": "I4",
+      "boundary": "Keep direct perform/complete entrypoint semantics. Do not blanket-reject result != nil: exact retries and miniapps.return deliberately use a saved result. Preserve conflictingResult, malformed-input and unrelated store errors."
+    },
+    {
+      "id": "I5",
+      "boundary": "Keep miniapps.cancel's current terminal-only behavior without rotating generation. UI cancel and close keep their existing rotation and store ordering. Add no blanket Task.checkCancellation or terminal permission policy."
+    },
+    {
+      "id": "I6",
+      "boundary": "Minimal lifecycle extraction must be called by actual load. Preserve initial request==nil/!loading guard, original loading transition, same-generation catch, owned-platform cleanup and defer's loading reset. A pending cancellation fixture must exercise those exact production transitions, not setters or a duplicate lifecycle."
+    },
+    {
+      "id": "I7",
+      "boundary": "New tests must retain and invoke the production-created operation/completion closures from generation A, then establish B through production-used transitions. Calling only existing direct methods would not test the missing closure-origin fence. Use the original real MiniAppBridgeStore fixture."
+    },
+    {
+      "id": "I8",
+      "boundary": "Preserve all12 original methods/assertions. Keep current-generation byte-exact retry, byte-distinct conflict, separate-session cancellation, actual-open success/failure and cold restore. Deterministic awaited-return tests should synchronize on actual callback entry/result observability, without sleeps or a new engine."
+    },
+    {
+      "id": "I9",
+      "boundary": "No public API, adapter/runtime/TS/store schema, identity registry, retry scheduler or alternative rendering engine is required by this proposal. Internal test access is acceptable only for actual production-used extraction."
+    }
+  ],
+  "regressionDisposition": {
+    "proposedGroups": 6,
+    "authoredOrExecutedCountClaimed": false,
+    "supported": [
+      "Stale operation after pending cancelled-load retry",
+      "Stale native completion after retry",
+      "UI cancel/lifetime close retirement",
+      "Current-generation exact completion retry and original errors",
+      "Synchronous reentrant source opening after durable commit",
+      "Awaited source opening after close"
+    ],
+    "note": "These are proposed groups, not authored test methods or PASS results. A later concrete patch needs its own source preservation and method/case ledger."
+  },
+  "a2ui": {
+    "witnessSHA256": "fe9b9d7b8c91f4778a940fe5b712205c8c1f766928b5656b34ff3edf8d0a9d91",
+    "frozenPacketManifestSHA256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+    "packetMembership": 837,
+    "intersectingPath": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "frozenSourceSHA256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+    "authored14Intersection": 0,
+    "packetModified": false,
+    "decision": "Witness read and tied to the independently verified original source. A later session edit must be identified as a new input vector; frozen packet837 is not relabeled or qualified as that successor."
+  },
+  "nextReview": "Review the later exact two-file implementation for helper call edges, origin propagation, unchanged original methods and no new cancellation policy. Root remains the authority for source publication and any native execution.",
+  "limits": {
+    "liveCallbackObserved": false,
+    "crossUUIDMutationObserved": false,
+    "storeBypassObserved": false,
+    "swiftRun": false,
+    "nativeRun": false,
+    "macAllocation": 0,
+    "originalSourcesEdited": false,
+    "proposalEdited": false
+  }
+}

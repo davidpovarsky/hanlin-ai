@@ -1,0 +1,76 @@
+{
+  "compiler": [
+    {
+      "role": "compilerAlias",
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "bytes": 45,
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "declaredOrReportedVersion": "6.0.2"
+    },
+    {
+      "role": "reportedCompiler",
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "bytes": 9144216,
+      "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "declaredOrReportedVersion": "6.0.3"
+    }
+  ],
+  "manifestMarkdown": {
+    "onlyLineAnchorsForTwoReviewedFiles": true,
+    "baseSHA256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+    "currentSHA256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e"
+  },
+  "reachabilityMarkdown": {
+    "onlyCommitAndExpoAnchor": true,
+    "commitCount": 1,
+    "expoAnchorCount": 1,
+    "currentSHA256": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c"
+  },
+  "rootClosureJoin": {
+    "sha256": "396811625c4ae808810cede3f81b1fda7beddf92607fa6c105b5999895d4a3ef",
+    "observations": [
+      "2026-12-09T16:31:23.003745+00:00",
+      "2026-12-09T16:31:24.008796+00:00"
+    ],
+    "knownPIDPGIDRowsPerObservation": 8,
+    "allExactRecordsAbsentTwice": true,
+    "signalsSent": [],
+    "scope": "Only four recorded child leaders and their groups; no arbitrary descendants/global-idle claim",
+    "providerSHA256": "8de7ac77a8dac8c86425c22ae58efe5b24a21734ccb02fd426cbb525a21b74ef",
+    "providerId": "job_91ad5ad75b3b",
+    "providerTimeoutSeconds": 300,
+    "providerNatural0": true
+  },
+  "waitDependency": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "fixedBe486SHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "candidateSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "direct104Member": false,
+      "directSourceRefMember": false,
+      "AIHLYShareCallerCandidate": false,
+      "optionalSurfaceMatches": {
+        "before": [],
+        "candidate": []
+      },
+      "allSwiftScanInput": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "fixedBe486SHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "candidateSHA256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "direct104Member": false,
+      "directSourceRefMember": false,
+      "AIHLYShareCallerCandidate": false,
+      "optionalSurfaceMatches": {
+        "before": [],
+        "candidate": []
+      },
+      "allSwiftScanInput": true
+    }
+  ],
+  "resources": {
+    "selfMaxRSSBytes": 19435520,
+    "childMaxRSSBytes": 39763968
+  }
+}

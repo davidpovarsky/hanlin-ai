@@ -1,0 +1,68 @@
+{
+  "atUTC": "2026-12-09T15:05:09.845466+00:00",
+  "sourceCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
+  "records": [
+    {
+      "path": "audits01/source-inventory-write.json",
+      "sha256": "fd9db1584dd905bd7e6f9404b13d7ca5b8572ba546769faba864adffa7737f63",
+      "returncode": 0,
+      "pid": 3722557,
+      "pgid": 3722557,
+      "currentKnownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "path": "audits01/reachability-write.json",
+      "sha256": "c7c73570487ad8ab9b86cfe66ce537ed0c4b08d712c92ddf8929fbee51d09669",
+      "returncode": 1,
+      "pid": 3722602,
+      "pgid": 3722602,
+      "currentKnownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "path": "audits02remaining/reachability-write.json",
+      "sha256": "489dd5f3d206b92deb7599d019bde5d0f3eb6c56495fd278b98636abbf0e8836",
+      "returncode": 0,
+      "pid": 3727716,
+      "pgid": 3727716,
+      "currentKnownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "path": "audits02remaining/source-inventory-check.json",
+      "sha256": "980c97e3852534dfa523c4d45c086e5c81acd594e0878e07af213bbcd12cc2ca",
+      "returncode": 0,
+      "pid": 3728081,
+      "pgid": 3728081,
+      "currentKnownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "path": "audits02remaining/reachability-check.json",
+      "sha256": "fc86873215958125a7ae3569a3f50305a0a0ce4ad8aa08369caea7a823dfc37c",
+      "returncode": 0,
+      "pid": 3728092,
+      "pgid": 3728092,
+      "currentKnownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "scope": "Only these five original child PID/PGID pairs; no global idle claim",
+  "managedJobs": {
+    "job_7781e4ef4e1a": "terminal natural 1, initial missing sparse dependency",
+    "job_0c2390e3cc85": "terminal natural 0, remaining original commands"
+  },
+  "productTestsReplayed": false,
+  "nativeAcceptance": "NOT_RUN"
+}

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "node",
+    "--test",
+    "--test-name-pattern",
+    "^Share Done validates each named Form",
+    "native-input-order.test.mjs"
+  ],
+  "pid": 3198615,
+  "pgid": 3198615,
+  "exitCode": 0,
+  "timedOut": false,
+  "duration": 6.85126418794971,
+  "scope": "Only previously failed new fixture corrected to original required Buttons([]); other51 cases retain actual focused-js01 result",
+  "sourceSHA256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+  "testSHA256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4",
+  "logSHA256": "721bb074a8a815feb7e22190e7267fb9e46e9b816ca5de8ee5f1c57e8ddf5a7c",
+  "nativeExecution": false
+}

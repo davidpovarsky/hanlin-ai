@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e7ae14244dd401a80e30625449f77cd/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e7ae14244dd401a80e30625449f77cd/script.py\\\", line 10, in <module>\\n    assert stat.S_IMODE(p.stat().st_mode)==row['mode']\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\",\"duration\":0.23,\"returncode\":1,\"hub_request_id\":\"hreq_a11aa21cde4a4056\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e7ae14244dd401a80e30625449f77cd/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9e7ae14244dd401a80e30625449f77cd/script.py\", line 10, in <module>\n    assert stat.S_IMODE(p.stat().st_mode)==row['mode']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.23,
+    "returncode": 1,
+    "hub_request_id": "hreq_a11aa21cde4a4056"
+  },
+  "isError": false
+}

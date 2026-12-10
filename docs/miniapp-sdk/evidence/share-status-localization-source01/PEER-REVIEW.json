@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING_NATIVE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "scope": {
+    "products": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+        "bytes": 761820,
+        "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+        "proposedMode": "100644"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+        "gitBlob": "c390d19c182bfd48368023694b51515d5eab3fd2",
+        "bytes": 6727,
+        "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd",
+        "proposedMode": "100644"
+      }
+    ],
+    "author": "/root/miniapps_share",
+    "ownershipNotice": "msg-abaf7e5e25ad4249bd6fc7b2d74d113c",
+    "reviewerCurrentInclusiveScope": "msg-078bce736c884ac2adaf8700445ebb12",
+    "resourceEnvelope": {
+      "metadataDiskBytes": 16777216,
+      "metadataRAMBytes": 134217728
+    },
+    "authorization": "Root assigned the sole independent source review after the separate DateComponents cut; no source authoring or runtime is included."
+  },
+  "packet": {
+    "manifest": {
+      "kind": "manifest",
+      "git": "25150e087063fce6aa966311d2bbedcd55e36d74",
+      "bytes": 6585,
+      "sha256": "1f5be0e9178e04520fc3d279d133ea4f875da84467ae22b2e7f237f4e6681ba4"
+    },
+    "authorReadback": {
+      "kind": "authorReadback",
+      "git": "4be7c1bf30c9033f538e3b92089e76f364e60123",
+      "bytes": 3356,
+      "sha256": "095f17f38f9dc7a05dce91d4613ec5cc54ddc9b60479f76530eef5fb4f0bf8f4"
+    },
+    "allNineObjectsFullReadbackExact": true,
+    "objects": [
+      {
+        "kind": "catalog",
+        "git": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+        "bytes": 761820,
+        "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691"
+      },
+      {
+        "kind": "tests",
+        "git": "c390d19c182bfd48368023694b51515d5eab3fd2",
+        "bytes": 6727,
+        "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd"
+      },
+      {
+        "kind": "patch",
+        "git": "dd5257278ab5b0ffe5a976db6555c06ae56fc5d7",
+        "bytes": 6635,
+        "sha256": "15d55b63ac9676a2a83c9a997bc0420ca524c63e140a564c3dbad58ff509037e"
+      },
+      {
+        "kind": "checks",
+        "git": "42543ff809babb8d27b5828b30bda4dbf3ba36f3",
+        "bytes": 5070,
+        "sha256": "6df4aca3565d3f3ecb2cdcf7124e46fa52947bfb9b7a1adb164386fd8c80bc51"
+      },
+      {
+        "kind": "inverse",
+        "git": "486964642c6e8a1edb0eb293481e5be9fd780bda",
+        "bytes": 8503,
+        "sha256": "a5a672d91e7f38234bf4c8e851279faff0ea3c5b7b6337cdc28cb3a65d42db13"
+      },
+      {
+        "kind": "testPlan",
+        "git": "1d2792c81352f2db707bedf431dc744c0ea55c24",
+        "bytes": 5020,
+        "sha256": "99ae2af5460fd26bb87bc3d560c9fbfd29a9a20f36a138658cf7ad2c2f5d3c41"
+      },
+      {
+        "kind": "readme",
+        "git": "26e74959c06962a185f1a63412cf22300d2eb799",
+        "bytes": 2989,
+        "sha256": "c457d12d460836b62ba379cd9092e0db8495efec3f8f8eaa6ba96b93a2bae8a7"
+      },
+      {
+        "kind": "manifest",
+        "git": "25150e087063fce6aa966311d2bbedcd55e36d74",
+        "bytes": 6585,
+        "sha256": "1f5be0e9178e04520fc3d279d133ea4f875da84467ae22b2e7f237f4e6681ba4"
+      },
+      {
+        "kind": "authorReadback",
+        "git": "4be7c1bf30c9033f538e3b92089e76f364e60123",
+        "bytes": 3356,
+        "sha256": "095f17f38f9dc7a05dce91d4613ec5cc54ddc9b60479f76530eef5fb4f0bf8f4"
+      }
+    ],
+    "payloadCount": 7,
+    "payloadBytes": 796764,
+    "allObjectCount": 9,
+    "allObjectBytes": 806705
+  },
+  "originalFixedCommitReads": [
+    {
+      "kind": "originalCatalog",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "533ba89dc1a2f547d33f2c8a587684b831bbea88",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "fixedSourceExact": true
+    },
+    {
+      "kind": "originalTests",
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "99f6d1ba4968066da514a7f62f9bd6d63dc96dbd",
+      "bytes": 4863,
+      "sha256": "4b20056ba96ba0ed9561d32c3b8e8e93bd89d5a6aa093eb5a1a4d8a1b9f0951e",
+      "fixedSourceExact": true
+    },
+    {
+      "kind": "controller",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+      "bytes": 10625,
+      "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+      "fixedSourceExact": true
+    },
+    {
+      "kind": "bundle",
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "42cd9a756ffafa173c74f54e131b670428d12e19",
+      "bytes": 829,
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e",
+      "fixedSourceExact": true
+    },
+    {
+      "kind": "package",
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "fixedSourceExact": true
+    },
+    {
+      "kind": "runner",
+      "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+      "bytes": 3025,
+      "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9",
+      "fixedSourceExact": true
+    },
+    {
+      "kind": "workflow",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+      "git": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "fixedSourceExact": true
+    }
+  ],
+  "independentPreservation": {
+    "wholeFileInverses": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "groups": 1,
+        "wholeOriginalGit": "533ba89dc1a2f547d33f2c8a587684b831bbea88",
+        "wholeCandidateGit": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+        "exact": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+        "groups": 4,
+        "wholeOriginalGit": "99f6d1ba4968066da514a7f62f9bd6d63dc96dbd",
+        "wholeCandidateGit": "c390d19c182bfd48368023694b51515d5eab3fd2",
+        "exact": true
+      }
+    ],
+    "groups": 5,
+    "forwardReconstructionAlsoExact": true,
+    "catalog": {
+      "oldEntries": 1465,
+      "newEntries": 1469,
+      "allOldValuesAndOrderExact": true,
+      "onlyFourKeysAdded": true,
+      "duplicateStringKeys": false,
+      "sourceLanguage": "zh-Hans",
+      "version": "1.0",
+      "rootMetadataExact": true,
+      "locales": [
+        "en",
+        "he",
+        "zh-Hans"
+      ],
+      "twelveNewStringUnitsExactAgainstAuthoredExpectedValues": true
+    },
+    "tests": {
+      "methods": [
+        "resourceBundleIsIndependentOfHost",
+        "deferredOriginalTitleKeepsItsTableLocaleAndBundle",
+        "originalTranslationTablesRemainAvailable",
+        "labelsKeepTheOriginalNativeTypes",
+        "sharedAssetsLoadFromTheirCanonicalBundle"
+      ],
+      "methodCount": 5,
+      "otherFourMethodsAndAllOutsideModifiedMethodExact": true,
+      "localeArguments": [
+        "en",
+        "he",
+        "zh-Hans"
+      ],
+      "oldComparisons": 9,
+      "addedComparisons": 12,
+      "totalComparisons": 21,
+      "unchangedRealBundleAssertion": true,
+      "DarwinGuardExact": true,
+      "allRuntime": "NOT_RUN"
+    }
+  },
+  "sourceAssessment": [
+    {
+      "finding": "The gap is reachable in the existing ordinary Share UI.",
+      "evidence": "The fixed controller invokes the four exact English keys with HanlinLocalization.bundle at initial saving, two ordinary post-commit states, and pre-commit failure. None of those keys exists in the original catalog.",
+      "result": "Four canonical catalog entries are sufficient for the scoped source gap; the controller and state transitions remain unchanged."
+    },
+    {
+      "finding": "The target resource bundle is the existing SDK-owned bundle.",
+      "evidence": "HanlinLocalization.bundle returns .module. Package.swift retains defaultLocalization zh-Hans, the HanlinLocalization Resources process rule, and the existing HanlinLocalizationTests dependency.",
+      "result": "No new catalog, bundle, target, dependency, renderer or host alias is introduced."
+    },
+    {
+      "finding": "The translations preserve the ordinary status and action boundary.",
+      "evidence": "All English values equal the caller keys. Both completion messages in Hebrew and Simplified Chinese retain that no action has run; saving and failed-save messages retain their meaning.",
+      "result": "The change makes these existing statuses available in the three existing languages without altering ingestion, durable commit, ACK, cancellation, completeRequest or interactive-handler behavior."
+    },
+    {
+      "finding": "The regression extends the original real-bundle oracle.",
+      "evidence": "The original three locale arguments, language bundle lookup and localizedString assertion remain exact. Original nine expected lookups are retained and twelve are added; the four other method bodies and all bytes outside the one modified method are exact.",
+      "result": "Five method definitions remain five. The affected parameterized method still has three locale arguments and now contains 21 total comparisons, not 21 tests."
+    }
+  ],
+  "runtimeApplicability": {
+    "status": "NOT_RUN",
+    "baseline": {
+      "sourceExpectedNonEnglishMismatches": 8,
+      "actualBaselineRun": false,
+      "qualification": "English fallback may equal the missing English key. The Hebrew and Simplified Chinese values differ, so the eight new non-English comparisons are meaningful once the genuine compiled bundles and original nine comparisons are qualified.",
+      "primaryAPI": {
+        "url": "https://developer.apple.com/documentation/foundation/bundle/localizedstring(forkey:value:table:).md",
+        "retrievalRef": "turn513602161view0",
+        "paraphrase": "For a missing key and nil or empty fallback, Bundle returns the key. A debug nonlocalized-strings setting can alter its presentation."
+      }
+    },
+    "originalRoute": {
+      "runner": {
+        "kind": "runner",
+        "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+        "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+        "git": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+        "bytes": 3025,
+        "sha256": "7310fb21d32445c5116f6f5e2fd0dfb06583c3cfdd2fe7d498243dfd4407e4f9",
+        "fixedSourceExact": true
+      },
+      "workflow": {
+        "kind": "workflow",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+        "git": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+        "fixedSourceExact": true
+      },
+      "filterEnvironment": {
+        "HANLIN_PRESENTATION_TEST_FILTER": "HanlinLocalizationTests"
+      },
+      "package": "Packages/HanlinPresentationSDK",
+      "testTarget": "HanlinLocalizationTests",
+      "platformGuard": "#if canImport(Darwin)",
+      "sourceArchive": "git archive HEAD Packages/HanlinPresentationSDK Packages/HanlinPlatform Packages/HanlinAgentSDK",
+      "unconditionalAdditionalBuild": "HanlinChatUI generic iOS Simulator xcodebuild build",
+      "workflowJob": "presentation-sdk-proof",
+      "workflowTimeoutMinutes": 15,
+      "workflowRunnerLabel": "xcode-27",
+      "workflowOriginalGate": "target_validation_group == agent_sdk_session_only_proof; exact_test_selector != HanlinAgentCoreTests,HanlinChatCoreTests; no testflight upload",
+      "qualification": "The complete runner and exact job block were read. No installed toolchain, package resolution, native resource budget, physical runner identity or actual output has been qualified here."
+    },
+    "boundaries": [
+      "Resource compilation, locale lookup runtime, Share UI and following Shortcut acceptance remain NOT_RUN.",
+      "Existing e959/SDK1f1 prepared inputs are historical, distinct source inputs; they do not include this new catalog cut without a separately exact source transition.",
+      "The Darwin-guarded locale method cannot be represented as a completed Linux test.",
+      "No old portable33, Get19, native or device result is relabeled or replayed."
+    ]
+  },
+  "requestedSourceCorrections": [],
+  "reviewerDiagnostics": [],
+  "reviewerActions": {
+    "metadataParsingAndHashing": true,
+    "fullImmutableGitReads": true,
+    "operativeImports": false,
+    "tests": false,
+    "swift": false,
+    "compiler": false,
+    "generator": false,
+    "macOrSSH": false,
+    "sourceOrIndexOrWorktreeWrites": false,
+    "refsOrCommits": false,
+    "onlyOutput": "This unreferenced immutable review blob."
+  },
+  "nextStep": "Root may review and integrate the exact two source paths. Any native validation remains a separate admission using the original route and actual compiled resource inputs."
+}

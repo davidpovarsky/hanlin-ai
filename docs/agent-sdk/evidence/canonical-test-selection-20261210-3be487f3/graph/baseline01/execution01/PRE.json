@@ -1,0 +1,124 @@
+{
+  "atUTC": "2026-12-10T07:41:01.244110+00:00",
+  "head": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "phase": "baseline01",
+  "baselineGeneratorCommit": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887",
+  "inputHashes": {
+    "Scripts/SDK/tests/test_dynamic_package_boundaries.py": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee",
+    "Scripts/SDK/install.py": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+    "Scripts/SDK/generate_manifest.py": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+    "Scripts/CI/IntegrationValidation/project_graph.py": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+    "Scripts/ProductSplit/extension_inventory.py": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+  },
+  "physicalInputs": [
+    {
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "bytes": 24324,
+      "sha256": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41277,
+      "mtimeNs": 1796888435251851508
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 29635,
+      "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+      "mode": 493,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41278,
+      "mtimeNs": 1796888435252114386
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41279,
+      "mtimeNs": 1796888435252429094
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41282,
+      "mtimeNs": 1796888435252675091
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41284,
+      "mtimeNs": 1796888435252879145
+    }
+  ],
+  "inputVectorSHA256": "d07ca02e45ca853f91f9eae215b18717529188259c71eca05ff49da62c5b9cfc",
+  "rootAuthoritySHA256": "efb29d57eb4e56a5c876dd5b771d7ee1d31823bb4029f0902d684c2ba27001e6",
+  "resourceCommit": "msg-592054391b874a05925a5455319bd0e8",
+  "freeBytes": 4605042688,
+  "memAvailableBytes": 7588306944,
+  "minimumFreeBytes": 3573547008,
+  "minimumMemAvailableBytes": 6845104128,
+  "storagePolicy": "REVIEWED_TMPFS_SPECIFIC_INCREMENTAL_ADMISSION",
+  "originalMntSourceWriteFloorUnchangedBytes": 5368709120,
+  "commands": [
+    [
+      "graph-tests",
+      [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "test_dynamic_package_boundaries"
+      ]
+    ]
+  ],
+  "selectedMethods": 15,
+  "PYTHONPATH": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests",
+  "TMPDIR": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/execution01/tmp",
+  "python": {
+    "realPath": "/usr/bin/python3.12",
+    "bytes": 8025024,
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "mode": 493,
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 4291,
+    "mtimeNs": 1795630396000000000
+  },
+  "childSeconds": 60,
+  "termDrainSeconds": 5,
+  "killWaitSeconds": 2,
+  "outerSeconds": 180,
+  "retainedScopeCapBytes": 67108864,
+  "addressSpacePerProcessCapBytes": 268435456,
+  "perFileOutputCapBytes": 8388608,
+  "allocatedBeforeBytes": 155648,
+  "noInstall": true,
+  "noNative": true,
+  "expectedNoGitOrSwiftSubprocess": true,
+  "originalProcessControlSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"
+}

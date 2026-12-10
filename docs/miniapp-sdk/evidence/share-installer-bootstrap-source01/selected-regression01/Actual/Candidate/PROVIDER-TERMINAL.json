@@ -1,0 +1,21 @@
+{
+  "kind": "ACTUAL_SENTINEL_JOB_TERMINAL_NORMALIZED",
+  "source": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/provider/candidate01/PROVIDER-RAW.json",
+    "sha256": "03672349dcbc2bf679a1bf3c70848112265e609809a00fc17e093c4725faa345"
+  },
+  "fieldsCopiedFromActualProvider": {
+    "ok": true,
+    "returncode": 0
+  },
+  "normalization": {
+    "returncodeSource": "structuredContent.job.exit_code",
+    "okDefinition": "job.status == succeeded and job.exit_code == 0; outer transport ok is not the command result",
+    "statusSource": "succeeded",
+    "jobID": "job_ef0ade8de910",
+    "startedAtUTC": "2026-12-09T23:54:57.201730+00:00",
+    "finishedAtUTC": "2026-12-09T23:54:58.643817+00:00",
+    "durationSeconds": 1.44,
+    "error": null
+  }
+}

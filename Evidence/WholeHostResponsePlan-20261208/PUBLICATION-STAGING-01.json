@@ -1,0 +1,49 @@
+{
+  "scope": "GCP publication preparation only; no native actions",
+  "firstAttempt": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c0236e525a34496c9988e8be2201d268/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c0236e525a34496c9988e8be2201d268/script.py\", line 9, in <module>\n    prefix='Evidence/WholeHostResponsePlan-20261208';dest=repo/prefix;assert not dest.exists();dest.mkdir()\n                                                                                               ^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1313, in mkdir\n    os.mkdir(self, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/worktrees/hanlin-response-evidence-routing-3be487f3/Evidence/WholeHostResponsePlan-20261208'",
+    "duration": 0.56,
+    "returncode": 1,
+    "hub_request_id": "hreq_a18dda499a5b4e8f"
+  },
+  "readOnlyReconciliation": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_74df4b076edb4286b6adf721a00262fe/script.py"
+    ],
+    "output": "{\"head\": \"e7a147f7a364be293460d26c4361859ef3f90a5e\", \"branch\": \"fix/shortcuts-evidence-routing-20261208-3be487f3\", \"status\": \"\", \"staged\": \"\", \"evidenceParentExists\": false, \"destinationExists\": false, \"destinationFiles\": 0}",
+    "duration": 0.3,
+    "returncode": 0
+  },
+  "correction": "Create the absent Evidence parent with parents=True; preserve prior fast-forward, no content existed after failed mkdir.",
+  "secondAttempt": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ce0aec59f504d16843d599c2654f325/script.py"
+    ],
+    "output": "Evidence/WholeHostResponsePlan-20261208/planner-successor02/stdout.log:69: new blank line at EOF.\nEvidence/WholeHostResponsePlan-20261208/planner-successor03/stdout.log:69: new blank line at EOF.\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ce0aec59f504d16843d599c2654f325/script.py\", line 42, in <module>\n    subprocess.run(['git','-C',str(repo),'diff','--cached','--check'],check=True)\n  File \"/usr/lib/python3.12/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', '-C', '/mnt/development/projects/worktrees/hanlin-response-evidence-routing-3be487f3', 'diff', '--cached', '--check']' returned non-zero exit status 2.",
+    "duration": 1.31,
+    "returncode": 1,
+    "hub_request_id": "hreq_b923a14558464017"
+  },
+  "rawWhitespaceScope": "Full git diff --check returns 2 solely for original planner-successor02/03 stdout trailing blank lines. Raw bytes are retained; source map and authored documentation checked separately."
+}

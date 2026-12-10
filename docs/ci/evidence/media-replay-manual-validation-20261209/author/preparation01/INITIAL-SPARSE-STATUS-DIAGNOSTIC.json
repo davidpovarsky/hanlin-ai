@@ -1,0 +1,37 @@
+{
+  "head": {
+    "returncode": 0,
+    "stdout": "f43a5753216da626774ee2b2d0b0b00b4d0852c0\n",
+    "stderr": "",
+    "sha256": "f3fb632477dc657a5bcd2170b07f48f1bebc1decbdd68932b2c0c1f5ac4feab3"
+  },
+  "gitdir": {
+    "returncode": 0,
+    "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3\n",
+    "stderr": "",
+    "sha256": "7497b8744301a35371acb3fea69d8d68d9b7b593b2c5b23bd1c920562a2a4dea"
+  },
+  "status": {
+    "returncode": 0,
+    "stdout": " D .github/workflows/build-ios26-unsigned-ipa.yml\u0000 D AGENTS.md\u0000 D PROJECT_AGENT_GUIDANCE.md\u0000 D Scripts/CI/Tests/test_affected_validation.py\u0000 D Scripts/CI/affected-validation-map.json\u0000 D Scripts/CI/plan_affected_validation.py\u0000",
+    "stderr": "",
+    "sha256": "d7de06ed4c520d565aa1b6ae3520c777cab3ef339a8a07ea7f04af577ff38d25"
+  },
+  "selectedIndex": {
+    "returncode": 0,
+    "stdout": "H 100644 750ece5d2c3b6a602c00120898df0b0d65e680aa 0\t.github/workflows/build-ios26-unsigned-ipa.yml\nH 100644 9b44996af167f35c6e660695f651e4cfb20bd82b 0\tAGENTS.md\nH 100644 5e8d8b3c195ddb5167dc68afac8c4590d0db76b4 0\tPROJECT_AGENT_GUIDANCE.md\nH 100644 effdcf3518e9284e9600db1d5ed1c08ff7fcb09f 0\tScripts/CI/Tests/test_affected_validation.py\nH 100644 a32d1efe360c225352d1a9a3b9d8acaf5fddda0d 0\tScripts/CI/affected-validation-map.json\nH 100644 f9363862414865316ae83288da3eb53fb64ca6cd 0\tScripts/CI/plan_affected_validation.py\n",
+    "stderr": "",
+    "sha256": "82ef6549cd78e04a5cdd5df2343a51557e8c2ce5c231c0efa758588af090a73e"
+  },
+  "sparse": "/AGENTS.md\n/PROJECT_AGENT_GUIDANCE.md\n/Scripts/CI/affected-validation-map.json\n/Scripts/CI/plan_affected_validation.py\n/Scripts/CI/Tests/test_affected_validation.py\n/.github/workflows/build-ios26-unsigned-ipa.yml\n",
+  "physical": [
+    {
+      "path": ".git",
+      "bytes": 117,
+      "mode": 436,
+      "sha256": "12d66b988c22765490c66cec0cd50820c0a6c4296c2f48e0360f935b2e591579"
+    }
+  ],
+  "commonConfigSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "worktreeConfig": "[core]\n\tsparseCheckout = true\n\tsparseCheckoutCone = false\n"
+}

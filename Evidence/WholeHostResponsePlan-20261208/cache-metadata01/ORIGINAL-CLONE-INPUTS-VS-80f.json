@@ -1,0 +1,66 @@
+{
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "scope": "Original9 reuse inputs plus NodeUnicode source gate, byte/hash-only read; no producer execution",
+  "rows": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "actualMacSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "currentSourceSHA256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d",
+      "match": true
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "actualMacSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "currentSourceSHA256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540",
+      "match": true
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "actualMacSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "currentSourceSHA256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "actualMacSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "currentSourceSHA256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173",
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "actualMacSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "currentSourceSHA256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "match": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "actualMacSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "currentSourceSHA256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "match": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "actualMacSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "currentSourceSHA256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "match": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "actualMacSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "currentSourceSHA256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1",
+      "match": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "actualMacSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "currentSourceSHA256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd",
+      "match": true
+    },
+    {
+      "path": "Scripts/Runtime/generate-yarn-unicode-patch.mjs",
+      "actualMacSHA256": "fb738ab65d09f2a90ad0561994b7e7802653140f8adc38c486af2dab3a9335b7",
+      "currentSourceSHA256": "fb738ab65d09f2a90ad0561994b7e7802653140f8adc38c486af2dab3a9335b7",
+      "match": true
+    }
+  ]
+}

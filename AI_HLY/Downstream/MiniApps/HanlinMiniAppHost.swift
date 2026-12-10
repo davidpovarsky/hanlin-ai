@@ -4,6 +4,7 @@ import HanlinMiniAppCore
 import HanlinParityMiniApp
 import HanlinPlatformContracts
 import HanlinScriptStore
+import HanlinSchemaValidation
 import HanlinProductSplit
 import Observation
 import SwiftUI
@@ -85,6 +86,20 @@ final class HanlinMiniAppHost {
         }
     }
 
+    /// Prepare the original schema engine once, before this action's user code.
+    /// A legacy action without a schema keeps its original native value untouched.
+    nonisolated static func prepareResponseValidation(
+        outputSchema: HanlinJSONSchemaDocument?
+    ) throws -> HanlinMiniAppRequestBroker.ResponseValidator? {
+        guard let outputSchema else { return nil }
+        let plan = try HanlinSchemaValidation(schemaJSON: outputSchema.canonicalJSONData())
+        return { output in
+            // Plain JSON preserves native Int64 values. Tagged persistence
+            // encoding is not the action's declared JSON Schema contract.
+            try plan.validate(argumentsJSON: output.jsonValue().canonicalJSONData(limits: .canonical))
+        }
+    }
+
     public func registerFallbackRoutes() async {
         let broker = requestBroker
         let store = dataStore
@@ -107,17 +122,27 @@ final class HanlinMiniAppHost {
 
             for action in item.descriptor.actions {
                 guard action.handler != nil else { continue }
+                let prepareResponseValidation: HanlinMiniAppRequestBroker.ResponseValidatorFactory?
+                if let schema = action.outputSchema {
+                    prepareResponseValidation = {
+                        try Self.prepareResponseValidation(outputSchema: schema)
+                    }
+                } else {
+                    prepareResponseValidation = nil
+                }
                 for cap in action.capabilities {
                     guard capabilities.contains(cap) else { continue }
                     let actionID = action.id
-                    await broker.register(target: targetID, action: actionID, capability: cap) { request in
+                    await broker.register(target: targetID, action: actionID, capability: cap,
+                                          prepareResponseValidation: prepareResponseValidation) { request in
                         return try await HanlinScriptingPlatform.platform(forInvocationID: request.id).executeHeadlessAction(
                             caller: request.caller,
                             targetAppID: targetID,
                             action: actionID,
                             capability: cap,
                             payload: request.payload,
-                            invocationID: request.id
+                            invocationID: request.id,
+                            expectedAction: action
                         )
                     }
                 }

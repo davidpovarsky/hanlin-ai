@@ -1,0 +1,136 @@
+{
+  "root": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+  "records": [
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "bytes": 12375,
+      "sha256": "d860b5c0cdbca3dee7b841a8d3b4cc75090bf26dcc5b1c29ec2f7cbdbf3e0db7",
+      "blob": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
+      "sameAsOwnBase8321": true,
+      "lineCount": 240,
+      "slices": [
+        {
+          "fromLine": 182,
+          "throughLine": 200,
+          "text": "        let source = FileManager.default.temporaryDirectory.appending(path: \"share-source-\" + nonce.uuidString + \".txt\")\n        defer { try? FileManager.default.removeItem(at: source); try? store.abort(id) }\n        try Data((\"SHARED_FILE_\" + nonce.uuidString).utf8).write(to: source)\n        let file = try store.copyFile(source, batchID: id, ordinal: 2,\n            typeIdentifier: UTType.plainText.identifier, suggestedName: \"shared-note.txt\")\n        _ = try store.commit(id, items: [\n            .text(marker, ordinal: 0, typeIdentifier: UTType.plainText.identifier),\n            .text(\"https://example.org/hanlin-share?case=\" + nonce.uuidString,\n                  ordinal: 1, typeIdentifier: UTType.url.identifier, isURL: true), file\n        ])\n        UserDefaults.standard.set(id.uuidString, forKey: seedKey)\n    }\n#endif\n\n    private func ownedStore() throws -> HanlinShareInboxStore {\n        guard let groupID, !groupID.isEmpty, let container = FileManager.default.containerURL(\n            forSecurityApplicationGroupIdentifier: groupID\n        ) else { throw HanlinShareInboxError.invalidPath }\n        return try HanlinShareInboxStore(container: HanlinExtensionHostConfiguration.load().storageContainer(in: container, createIfNeeded: true))"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "bytes": 20068,
+      "sha256": "ce4058f1a6fcf36b70997fbe1534d64ffea96b1f2c76e844af228d0facf7fd49",
+      "blob": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+      "sameAsOwnBase8321": true,
+      "lineCount": 408,
+      "slices": [
+        {
+          "fromLine": 202,
+          "throughLine": 220,
+          "text": "            }\n        case .file:\n            Button {\n                Task {\n                    do {\n                        previewFile = try await ChavrusaShareInbox.shared.ownedFile(batchID: batch.id, itemID: item.id)\n                        unavailableFiles.remove(item.id)\n                    } catch { unavailableFiles.insert(item.id) }\n                }\n            } label: {\n                Label {\n                    VStack(alignment: .leading, spacing: 4) {\n                        Text(item.name ?? String(localized: \"Shared file\", bundle: HanlinLocalization.bundle))\n                        if unavailableFiles.contains(item.id) {\n                            Text(\"File unavailable\", bundle: HanlinLocalization.bundle)\n                                .font(HanlinTypography.caption).foregroundStyle(.secondary)\n                        } else if let bytes = item.bytes {\n                            Text(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file))\n                                .font(HanlinTypography.caption).foregroundStyle(.secondary)"
+        },
+        {
+          "fromLine": 231,
+          "throughLine": 249,
+          "text": "\n    private func legacyItem(_ item: ChavrusaSharedItem) -> some View {\n        VStack(alignment: .leading, spacing: 4) {\n            if let text = item.text, !text.isEmpty {\n                Label { Text(text).textSelection(.enabled) } icon: { Image(systemName: \"text.alignleading\") }\n            } else if let url = item.url, !url.isFileURL {\n                Label { Text(url.absoluteString).textSelection(.enabled) } icon: { Image(systemName: \"link\") }\n            } else {\n                Label(item.fileName.map { ($0 as NSString).lastPathComponent }\n                      ?? String(localized: \"Shared file\", bundle: HanlinLocalization.bundle), systemImage: \"doc\")\n                Text(\"File unavailable\", bundle: HanlinLocalization.bundle)\n                    .font(HanlinTypography.caption).foregroundStyle(.secondary)\n            }\n            Text(item.createdAt, style: .date)\n                .font(HanlinTypography.caption).foregroundStyle(.secondary)\n        }\n        .accessibilityIdentifier(\"hanlin-share-legacy-\" + item.id.uuidString.lowercased())\n    }\n"
+        }
+      ]
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 13500,
+      "sha256": "0c111114d4648528f315783a24df48c2752dc67f17947695379af3c50a6a597a",
+      "blob": "55c40d3342d2422e6887eb8331c24fd561be88c8",
+      "sameAsOwnBase8321": true,
+      "lineCount": 282,
+      "slices": [
+        {
+          "fromLine": 146,
+          "throughLine": 164,
+          "text": "            }\n            .task {\n                if bootstrap.phase == .idle { await bootstrap.prepare() }\n            }\n            .handlesExternalEvents(preferring: preferredExternalEvents, allowing: [\"*\"])\n            .onOpenURL { url in\n                if !incomingURLs.contains(url) { incomingURLs.append(url) }\n            }\n            .task(id: bootstrap.phase == .ready ? incomingURL : nil) {\n                guard bootstrap.phase == .ready, let url = incomingURL else { return }\n                if let transferID = MiniAppAuthoringTransfer.reference(in: url, purpose: .install) {\n                    // Keep an existing import presentation under its owner's\n                    // control. Completing publication after it was dismissed\n                    // must not reopen an empty importer over the installed app.\n                    let hadImportPresentation = HanlinScriptingPlatform.shared.hasImportPresentation\n                    var failedAttemptID: UUID?\n                    do {\n                        failedAttemptID = try await MiniAppAuthoringDelivery.receiveImport(transferID, platform: .shared)\n                    } catch {"
+        },
+        {
+          "fromLine": 192,
+          "throughLine": 210,
+          "text": "                        foreground.error = error.localizedDescription\n                    }\n                } else if SplitCompanionCatalogRoute.matches(url) {\n                    // The existing root is already the catalog. Never execute an\n                    // action or discard an in-flight operation on a catalog wake.\n                } else if url.isFileURL {\n                    importAttemptID = await HanlinScriptingPlatform.shared.importPackage(from: url)\n                    showsImport = importAttemptID != nil\n                } else {\n                    await foreground.open(url)\n                }\n                if incomingURLs.first == url { incomingURLs.removeFirst() }\n            }\n            .sheet(isPresented: $showsImport) {\n                NavigationStack {\n                    ScriptingPackageImportView(platform: .shared, existingImportAttemptID: importAttemptID)\n                }\n            }\n            .fullScreenCover(item: $foreground.presentation) { destination in"
+        },
+        {
+          "fromLine": 202,
+          "throughLine": 220,
+          "text": "                }\n                if incomingURLs.first == url { incomingURLs.removeFirst() }\n            }\n            .sheet(isPresented: $showsImport) {\n                NavigationStack {\n                    ScriptingPackageImportView(platform: .shared, existingImportAttemptID: importAttemptID)\n                }\n            }\n            .fullScreenCover(item: $foreground.presentation) { destination in\n                NavigationStack {\n                    destination.view.toolbar {\n                        ToolbarItem(placement: .cancellationAction) {\n                            Button(\"Cancel\") { Task { await foreground.cancelAndClose(openURL: openReturnURL) } }\n                                .disabled(foreground.returning)\n                        }\n                        ToolbarItem(placement: .confirmationAction) {\n                            Button(\"Return to Hanlin\") { Task { await foreground.returnToOrigin(openURL: openReturnURL) } }\n                                .disabled(foreground.returning)\n                                .accessibilityIdentifier(\"miniapps.return-to-origin\")"
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "bytes": 10153,
+      "sha256": "8e1ddb0708df0205d3748f28f1dc2fdba69499739e7f5ac81ffdf6fdfcf13c56",
+      "blob": "10a5e9556ec0fb34fc33ed25967c855dbcf67f56",
+      "sameAsOwnBase8321": true,
+      "lineCount": 231,
+      "slices": [
+        {
+          "fromLine": 129,
+          "throughLine": 147,
+          "text": "            staging = (store, batchID)\n            let inputs = extensionContext?.inputItems\n                .compactMap { $0 as? NSExtensionItem } ?? []\n            let items = try await HanlinShareItemLoader.load(inputs, store: store, batchID: batchID)\n            try Task.checkCancellation()\n            let batch = try store.commit(batchID, items: items)\n            staging = nil\n            didCommitBatch = true\n            isHandlingCommittedBatch = true\n            let handled: Bool\n            do {\n                handled = try await handleCommittedBatch(batch, store: store)\n                isHandlingCommittedBatch = false\n            } catch {\n                isHandlingCommittedBatch = false\n                throw error\n            }\n            try Task.checkCancellation()\n            guard !didFinishRequest else { return }"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "bytes": 5387,
+      "sha256": "488ad44bb93bab8b817e5becc4d9d3a0c4e02083ab621ec0811dadb837986445",
+      "blob": "cfcc0691078edec6965e0050b16612f0275de9d1",
+      "sameAsOwnBase8321": true,
+      "lineCount": 112,
+      "slices": [
+        {
+          "fromLine": 64,
+          "throughLine": 82,
+          "text": "                    await context.handleScenePhase(scenePhase)\n                }\n                .onChange(of: scenePhase) { _, newPhase in\n                    Task { await context.handleScenePhase(newPhase) }\n                }\n                .onOpenURL { url in\n                    if url.scheme == \"chavrusachat\", url.host == \"miniapp-authoring\" {\n                        let repairs = MiniAppRepairCoordinator.shared\n                        if let claim = repairs.claim(url, window: receivingWindowID) {\n                            Task { @MainActor in\n                                await repairs.receive(claim, window: receivingWindowID, context: context)\n                            }\n                        }\n                    } else if url.scheme?.lowercased() == \"chavrusachat\", url.host?.lowercased() == \"split\" {\n                        let receiver = HanlinAppSplitOriginCoordinator.shared\n                        if let claimID = receiver.claimReturn(url, receivingWindowID: receivingWindowID) {\n                            Task { @MainActor in\n                                await receiver.receiveReturn(url, modelContext: context.modelContainer.mainContext,\n                                    receivingWindowID: receivingWindowID, claimID: claimID)"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "bytes": 6963,
+      "sha256": "c6ba09129bdab7fadcae8ac02468081332a8f7296a656a84df650b78e8db0195",
+      "blob": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+      "sameAsOwnBase8321": true,
+      "lineCount": 115,
+      "slices": [
+        {
+          "fromLine": 9,
+          "throughLine": 27,
+          "text": "struct ShareInboxHostIntegrationTests {\n    @Test func mixedBatchBecomesNamedVerifiedChatAttachmentsWithoutConsumingTheInbox() async throws {\n        let (store, id, source, item) = try makeDraftFile()\n        defer { removeOwnedBatch(store, id: id, source: source) }\n        let text = \"shared שלום🙂\", link = \"https://example.org/original?q=1\"\n        let batch = try store.commit(id, items: [\n            .text(text, ordinal: 0, typeIdentifier: UTType.plainText.identifier),\n            .text(link, ordinal: 1, typeIdentifier: UTType.url.identifier, isURL: true), item\n        ])\n        let prepared = try await ChavrusaShareInbox.shared.prepareDraft(batchID: id, availableFileSlots: 1)\n        #expect(prepared.text == text + \"\\n\\n\" + link)\n        #expect(prepared.files.count == 1 && prepared.files[0].lastPathComponent == \"original.txt\")\n        #expect(try Data(contentsOf: prepared.files[0]) == Data(contentsOf: source))\n        #expect(prepared.files[0].path.contains(\"/Library/Application Support/SharedChatAttachments/\"))\n        #expect(try store.batch(id) == batch)\n        await ChavrusaShareInbox.shared.discardPreparedDraft(prepared)\n        #expect(!FileManager.default.fileExists(atPath: prepared.files[0].path))\n        #expect(try Data(contentsOf: store.ownedFile(batchID: id, itemID: item.id)) == Data(contentsOf: source))\n    }"
+        },
+        {
+          "fromLine": 27,
+          "throughLine": 45,
+          "text": "    }\n\n    @Test func invalidCapacityRejectedItemsAndTamperedBytesCannotChangeTheSourceBatch() async throws {\n        let (store, id, source, item) = try makeDraftFile(ordinal: 0)\n        defer { removeOwnedBatch(store, id: id, source: source) }\n        let batch = try store.commit(id, items: [item])\n        do {\n            _ = try await ChavrusaShareInbox.shared.prepareDraft(batchID: id, availableFileSlots: 0)\n            Issue.record(\"A full Composer must reject the entire addition\")\n        } catch ChavrusaShareDraftError.fileLimit { }\n        let owned = try store.ownedFile(batchID: id, itemID: item.id)\n        try Data(\"tampered\".utf8).write(to: owned)\n        do {\n            _ = try await ChavrusaShareInbox.shared.prepareDraft(batchID: id, availableFileSlots: 5)\n            Issue.record(\"Corrupt source bytes must never become a chat attachment\")\n        } catch HanlinShareInboxError.integrityMismatch { }\n        #expect(try store.batch(id) == batch)\n        #expect(try Data(contentsOf: owned) == Data(\"tampered\".utf8))\n        let rejected = try store.begin()"
+        },
+        {
+          "fromLine": 42,
+          "throughLine": 60,
+          "text": "        } catch HanlinShareInboxError.integrityMismatch { }\n        #expect(try store.batch(id) == batch)\n        #expect(try Data(contentsOf: owned) == Data(\"tampered\".utf8))\n        let rejected = try store.begin()\n        defer { removeOwnedBatch(store, id: rejected, source: nil) }\n        _ = try store.commit(rejected, items: [.rejected(ordinal: 0, typeIdentifier: \"public.data\", failure: .providerFailed)])\n        do {\n            _ = try await ChavrusaShareInbox.shared.prepareDraft(batchID: rejected, availableFileSlots: 5)\n            Issue.record(\"An incomplete batch must not silently omit an item\")\n        } catch ChavrusaShareDraftError.incompleteBatch { }\n        #expect(try store.batch(rejected).items.count == 1)\n    }\n\n    @Test func cancelledDraftPreparationKeepsTheOriginalFile() async throws {\n        let (store, id, source, item) = try makeDraftFile(ordinal: 0)\n        defer { removeOwnedBatch(store, id: id, source: source) }\n        let batch = try store.commit(id, items: [item])\n        let operation = Task {\n            withUnsafeCurrentTask { $0?.cancel() }"
+        },
+        {
+          "fromLine": 53,
+          "throughLine": 71,
+          "text": "    }\n\n    @Test func cancelledDraftPreparationKeepsTheOriginalFile() async throws {\n        let (store, id, source, item) = try makeDraftFile(ordinal: 0)\n        defer { removeOwnedBatch(store, id: id, source: source) }\n        let batch = try store.commit(id, items: [item])\n        let operation = Task {\n            withUnsafeCurrentTask { $0?.cancel() }\n            return try await ChavrusaShareInbox.shared.prepareDraft(batchID: id, availableFileSlots: 5)\n        }\n        do { _ = try await operation.value; Issue.record(\"Cancelled preparation returned content\") }\n        catch is CancellationError { }\n        #expect(try store.batch(id) == batch)\n        #expect(try Data(contentsOf: store.ownedFile(batchID: id, itemID: item.id)) == Data(contentsOf: source))\n    }\n\n    private func makeDraftFile(ordinal: Int = 2) throws -> (HanlinShareInboxStore, UUID, URL, HanlinShareItem) {\n        let group = try #require(FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: \"group.com.itorah.chavrusachat\"))\n        let store = try HanlinShareInboxStore(container: group), id = try store.begin()"
+        },
+        {
+          "fromLine": 103,
+          "throughLine": 115,
+          "text": "        let item: HanlinShareItem = await withCheckedContinuation { continuation in\n            HanlinShareItemLoader.load(provider, store: store, batchID: id, ordinal: 0) { continuation.resume(returning: $0) }\n        }\n        try FileManager.default.removeItem(at: source)\n        #expect(item.content == .file)\n        let batch = try store.commit(id, items: [item])\n        let pending = try await ChavrusaShareInbox.shared.pendingBatches()\n        #expect(pending.batches.first(where: { $0.id == id }) == batch)\n        let owned = try await ChavrusaShareInbox.shared.ownedFile(batchID: id, itemID: item.id)\n        #expect(try Data(contentsOf: owned) == bytes)\n        #expect(owned.path.hasPrefix(batchRoot.path + \"/Files/\"))\n    }\n}"
+        }
+      ]
+    }
+  ],
+  "symbolSearch": {
+    "exitCode": 1,
+    "stdout": "",
+    "stderr": "",
+    "scope": "AI_HLY/HanlinMiniAppsApp/Packages/AI_HLYTests tracked source at47e71"
+  }
+}

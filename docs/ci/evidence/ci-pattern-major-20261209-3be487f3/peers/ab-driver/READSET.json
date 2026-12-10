@@ -1,0 +1,201 @@
+{
+  "scope": "Exact references retained in existing immutable cohorts; no repeated large payload copies",
+  "references": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/MANIFEST.json",
+      "role": "author frozen driver manifest",
+      "bytes": 3008,
+      "sha256": "02d49888a153450305f6c7c93ff632d2d55090790c8393587b1fcd798a4a55f7",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/BINDING.json",
+      "role": "author frozen driver payload",
+      "bytes": 1718,
+      "sha256": "54156c5d1cc74e449db093019cbfd41401668a97e9d1d4db39730209d8e75e05",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/CANDIDATE-TEST-SELECTION.json",
+      "role": "author frozen driver payload",
+      "bytes": 23237,
+      "sha256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/INPUTS.json",
+      "role": "author frozen driver payload",
+      "bytes": 22046,
+      "sha256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/ORIGIN-COPIES.json",
+      "role": "author frozen driver payload",
+      "bytes": 994,
+      "sha256": "3d5bc73fc048f8c8aa28a46ed9e7afffa96d437546203ce8f37b9c93575d8702",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/Original/INPUTS.json",
+      "role": "author frozen driver payload",
+      "bytes": 30759,
+      "sha256": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/Original/RUN.py",
+      "role": "author frozen driver payload",
+      "bytes": 8791,
+      "sha256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/Original/SELECTION.json",
+      "role": "author frozen driver payload",
+      "bytes": 10475,
+      "sha256": "aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/README.md",
+      "role": "author frozen driver payload",
+      "bytes": 940,
+      "sha256": "48439233d2709c8334345b03ffccce92e1072d2c9dd19ca07b21701104e2bdf1",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/REVERSE-OPERATIONS.json",
+      "role": "author frozen driver payload",
+      "bytes": 5637,
+      "sha256": "ba170059ae11b318f121138f334c7c8e6e1616830887e02fc00e11a00792ed65",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-AB.UNBOUND.py",
+      "role": "author frozen driver payload",
+      "bytes": 8759,
+      "sha256": "ea3d8c50f37c8206c5efcde707cec65e1aba80ff64c1abaacfb76ab23f3ae45a",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-AB.patch",
+      "role": "author frozen driver payload",
+      "bytes": 7766,
+      "sha256": "b6d78695e8f5e0519f2a0e7360de8c0ccf667c2f6bc062e9355e8669b5fff6eb",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-CD.UNBOUND.py",
+      "role": "author frozen driver payload",
+      "bytes": 8745,
+      "sha256": "0a910841dec3428f8c68c5d7305526d6597efdd9cd74923af9673f8595055559",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-CD.patch",
+      "role": "author frozen driver payload",
+      "bytes": 7752,
+      "sha256": "5e94d50bdfd63ddb413cee561e75da2e29713edd7aec5eaa91432526f0672a0f",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/SELECTION-AB.UNBOUND.json",
+      "role": "author frozen driver payload",
+      "bytes": 9732,
+      "sha256": "cec4f7c12f478a6da730954684d32f206b9f936648043e0af11f3c867c3924c3",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/SELECTION-CD.UNBOUND.json",
+      "role": "author frozen driver payload",
+      "bytes": 10319,
+      "sha256": "8a522525d7640f3086e8a5d180a05586b65d699a5a988ebb7da2e170d83f071d",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/SOURCE-CHECKS.json",
+      "role": "author frozen driver payload",
+      "bytes": 1522,
+      "sha256": "bcac5007a2adc95b8f8be613657961e27aa37cd4b9407f446c7b3516de055782",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/BEFORE.json",
+      "role": "separate authored preparation; no replay",
+      "bytes": 2352,
+      "sha256": "0ebd04883c66e1df6d92e4d13e01326cf2736f8830a2cc74a154784285b4a49e",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/RESULT.json",
+      "role": "separate authored preparation; no replay",
+      "bytes": 4561,
+      "sha256": "c91a730cfa717ddb9dd1b44420503dc23a03ebfeaa0868c74703a948af890ea4",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/SPARSE-BEFORE.txt",
+      "role": "separate authored preparation; no replay",
+      "bytes": 86,
+      "sha256": "576d6b85607c7a44f58e6c1498f1d046b2b731ae0da5c1cf63e80143ab97be4b",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/SPARSE-AFTER.txt",
+      "role": "separate authored preparation; no replay",
+      "bytes": 213,
+      "sha256": "f6e0be81d8c0a413ce97ec5d3bdfa04c2306dc1ed5dbbacbb8604c24b4836d08",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/STEPS.json",
+      "role": "separate authored preparation; no replay",
+      "bytes": 1161962,
+      "sha256": "2f915ef0f8cc9c3f8f600e8b7ec68db178c86d1f74ea16296425c722eb0b89c9",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/driver-authoring01/DIAGNOSTIC.json",
+      "role": "separate authored preparation; no replay",
+      "bytes": 514,
+      "sha256": "0c5b95c986967057d52feee4dd629d80d10891f27ad7868863d06e76116b91a6",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/custody01/READBACK.json",
+      "role": "author full readback",
+      "bytes": 573,
+      "sha256": "341a86587efa870661454fe47ad5f9ef27b52b845c0b3706355ce3e47dd5189c",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-planner-pattern-major-source01/REVIEW.json",
+      "role": "prior independent source semantic review",
+      "bytes": 14258,
+      "sha256": "ee17790f8121ef71f2c363487ae75c287fd960558bb6f47a30bcd072eb0e8c8c",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-planner-pattern-major-source01/CANDIDATE-TEST-SELECTION.json",
+      "role": "independent exact selector arrays",
+      "bytes": 23237,
+      "sha256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+      "role": "authentic prior current-head planner timeout",
+      "bytes": 1611,
+      "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+      "mode": 420
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/POSTRUN-CUSTODY.json",
+      "role": "authentic prior timeout scoped custody",
+      "bytes": 827,
+      "sha256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54",
+      "mode": 420
+    }
+  ]
+}

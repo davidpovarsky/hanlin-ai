@@ -1,0 +1,162 @@
+{
+  "schema": "HANLIN_SHARE_INBOX_INPUT_KIND_SOURCE_SCOPE_01",
+  "owner": "/root/miniapps_share",
+  "auditBase": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+  "proposedImplementationBase": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "baseAncestry": [
+    {
+      "ancestor": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+      "exit": 0
+    },
+    {
+      "ancestor": "4b59f29b9731d3aad148cd3a89faad3342556cb1",
+      "exit": 0
+    }
+  ],
+  "stage": "READ_ONLY_SCOPE_FROZEN_BEFORE_PRODUCT_EDIT",
+  "requirementTasks": [
+    {
+      "gid": "1220373923201005",
+      "name": "[INT-02][CORE] Unified MiniApp Invocation Router, typed envelope, durable AppGroup inbox/outbox",
+      "completed": false,
+      "modified_at": "2026-12-09T01:11:26.639Z",
+      "commentIDs": [
+        "1221157243520812",
+        "1221305829287482",
+        "1221306125546248"
+      ]
+    },
+    {
+      "gid": "1220374076182161",
+      "name": "[INT-04][SHARE] Complete Share Extension -> MiniApp action dispatch, attachments and receipts",
+      "completed": false,
+      "modified_at": "2026-12-09T00:11:21.503Z",
+      "commentIDs": [
+        "1221265550247528",
+        "1221303839435275",
+        "1221305110553989"
+      ]
+    },
+    {
+      "gid": "1220917834401761",
+      "name": "[P0][MINIAPPS-SCRIPTABLE-1.8] השלמת יכולות מערכת, ווידג׳טים, Shortcuts ו־SDK — פערים ואימות מלא",
+      "completed": false,
+      "modified_at": "2026-12-08T01:04:26.753Z",
+      "commentIDs": [
+        "1221233888191140",
+        "1221236090568257"
+      ]
+    },
+    {
+      "gid": "1221233946586333",
+      "name": "[ARCH-01][SDK MAP] מפת ספריות ומנועים קנוניים — Hanlin, MiniApps, Shortcuts, GSD/Lorvex ו-iTorah",
+      "completed": false,
+      "modified_at": "2026-12-09T01:11:28.299Z",
+      "commentIDs": [
+        "1221305924135563",
+        "1221305926823832",
+        "1221306125712627"
+      ]
+    }
+  ],
+  "finding": "Three existing read opens can wait before their unchanged regular-file descriptor checks. This is source-order analysis supported by existing project patterns and primary open documentation, not a reproduced Darwin failure.",
+  "productScope": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift"
+  ],
+  "opens": [
+    {
+      "function": "copyFile(_:batchID:ordinal:typeIdentifier:suggestedName:checkingCancellation:)",
+      "line": 89,
+      "caller": "HanlinShareItemLoader.copy lines 139–149 (file representation, file URL, rich text file callbacks); retryBatch line 246; existing public synchronous API",
+      "checks": "source file URL, real staging/Files, original security scope, fstat S_IFREG; original stream/hash/cancellation and exclusive destination retained"
+    },
+    {
+      "function": "verify(_:at:)",
+      "line": 330,
+      "caller": "commit -> validate verifyFiles=true line 129/312; ownedFile line 172; explicit retry calls ownedFile line 245",
+      "checks": "exact item UUID path, real Files directory, fstat S_IFREG and nlink 1, exact byte count/SHA"
+    },
+    {
+      "function": "readRegularFile(_:)",
+      "line": 383,
+      "caller": "scan line 157; batch line 178; retry record line 229; removal record line 280",
+      "checks": "fstat S_IFREG and nlink 1; original caller decode/identity and rejected-item isolation"
+    }
+  ],
+  "originalFlags": "O_RDONLY | O_NOFOLLOW | O_CLOEXEC",
+  "proposedFlags": "O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK",
+  "existingPattern": {
+    "queue": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "lines": "266–278",
+      "visibility": "private",
+      "semantics": "Existing queue metadata read uses O_NONBLOCK followed by original regular-file/nlink checks."
+    },
+    "resource": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleResourceAccess.swift",
+      "sha256": "ee995fb6264f6a021a51c51ff35c68f71754e72acae334f2ac4c2f34e71941a5",
+      "lines": "123–140",
+      "visibility": "private in internal DeviceServices enum",
+      "semantics": "Existing descriptor-bounded source copy uses O_NONBLOCK before fstat."
+    },
+    "dependencyDecision": "Reuse the established POSIX flag pattern in place. Neither private helper is an accessible ScriptStore API; importing either downstream module or moving coordinated-copy logic would broaden dependencies and change semantics. No new engine/helper/dependency."
+  },
+  "preservation": [
+    "All existing fstat/type/nlink/path/hash/byte-count guards",
+    "Original public APIs and schemas",
+    "Original exclusive-output writes and incomplete-new-output cleanup",
+    "Original provider cancellation lifetime and copy loop checkpoints",
+    "Retry/removal ownership and UUID checks",
+    "Current prepared-request quota and richForm ACK/cancellation",
+    "All 12 original InboxStore methods and every old assertion"
+  ],
+  "focusedTests": {
+    "planned": "Three bounded direct-store input-kind methods: directory source rejection plus regular copy; directory replacing verified owned file plus healthy batch; directory metadata rejection while healthy batch remains readable.",
+    "existingRelevant": [
+      "copiedFilesSurviveProviderDeletionAndPublishOnlyWithTheirWholeBatch",
+      "cancelledStagingAndCorruptBatchesCannotRemoveOrStarveHealthyItems",
+      "tamperedPathsLinksAndBytesCannotBecomeVerifiedOwnedFiles",
+      "realItemProvidersCopyFilesAndPreserveTextURLAndPerItemErrors",
+      "explicitRetriesUseOneDurableSuccessorAndPreserveMixedInput",
+      "rejectedAndTamperedInputNeverBecomesARetry",
+      "corruptRemovalRecordsCannotHideOtherBatchesOrOverwriteOriginalData"
+    ],
+    "relatedExisting": "HanlinShareRichTextFileIntakeTests.richFileDirectoryDoesNotCreateAnOwnedFile already covers provider/directory rejection but not direct store metadata/owned-file call sites.",
+    "execution": "NOT_RUN; Swift unavailable in GCP; no alternative harness, unmodified blocking-path execution, live extension/Shortcuts hang scenario or Darwin claim."
+  },
+  "coveredRequirements": [
+    {
+      "area": "exact invocation result",
+      "status": "Existing exact-UUID intent/helper and original status/no-replay tests present; remaining system acceptance is separate."
+    },
+    {
+      "area": "ACK/real cancellation",
+      "status": "Published Form/Share and Expo token-aware ACK/cancellation corrections preserved."
+    },
+    {
+      "area": "prepared request retention",
+      "status": "Current original per-package reservation bounds new prepared-request bytes/count; older unbounded-growth task comment does not establish a missing current admission fix. No TTL/physical cleanup completion claim."
+    }
+  ],
+  "ownership": {
+    "root": "Integration, approvals and any native execution",
+    "source": "Confirmed no writer overlap in exact two files",
+    "presentation": "Current three-file profile-selection scope is separate; no Share/Expo edits",
+    "originalInbox": "OWNERSHIP-INBOX-READ01.json; bounded latest 20 messages, not exhaustive ownership history",
+    "mac1FutureBytes": 0,
+    "mac2FutureBytes": 0
+  },
+  "primaryReferences": [
+    {
+      "url": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/open.2.html",
+      "scope": "Official archived Apple documentation for O_NONBLOCK and O_NOFOLLOW; not current installed-SDK or runtime qualification."
+    },
+    {
+      "url": "https://docs.oracle.com/cd/E86824_01/html/E54765/open-2.html",
+      "scope": "Official documented FIFO open semantics on another POSIX platform; not a Darwin observation."
+    }
+  ],
+  "authorization": "Root: The narrow three-flag correction can proceed once exact scope/readset is frozen; original InboxStore and existing test target only, bounded negative input-kind assertions, no unmodified blocking-path/live extension run; Swift/Darwin NOT_RUN absent separate admitted original run."
+}

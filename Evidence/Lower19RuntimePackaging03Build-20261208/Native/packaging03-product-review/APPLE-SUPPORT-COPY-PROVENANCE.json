@@ -1,0 +1,1607 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T10:02:48.928843+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "originalProductReviewSHA256": "82bf686ddbf57490bb42ad2ef2f1300f74a4d00a817e0d631b69f6b982f89bc7",
+  "nativeLogSHA256": "d03e2f047af5ecd71a8cb219f6898b155dc03fd129e352f2ee0ba61780afbb1c",
+  "scope": "Read-only provenance of actual Xcode support copies. Output framework strict failures are retained; byte-exact code and explicit header/module exclusions do not assert runtime success.",
+  "supports": [
+    {
+      "name": "Testing.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/Testing.framework",
+      "copyLogLine": 301,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+      "destinationBinarySHA256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 905,
+          "destinationBytes": 905,
+          "sourceSHA256": "7b3ac268e902a44aa3731695665c3f7cd6134ae6e579b2f986fed9e06ca61992",
+          "destinationSHA256": "7b3ac268e902a44aa3731695665c3f7cd6134ae6e579b2f986fed9e06ca61992",
+          "modeExact": true
+        },
+        {
+          "relative": "Testing",
+          "sourceBytes": 7094480,
+          "destinationBytes": 7094480,
+          "sourceSHA256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+          "destinationSHA256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 4780,
+          "destinationBytes": 4780,
+          "sourceSHA256": "4de2e4102665205a7f426682c28255202263a92e7e295458a5c546ed56c49f55",
+          "destinationSHA256": "4de2e4102665205a7f426682c28255202263a92e7e295458a5c546ed56c49f55",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 516,
+          "destinationBytes": 516,
+          "sourceSHA256": "182d328f97561006f6202248484f977310b5c75a18184bd761035ecc12139491",
+          "destinationSHA256": "182d328f97561006f6202248484f977310b5c75a18184bd761035ecc12139491",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [
+        {
+          "relative": "Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftcrossimport/Foundation.swiftoverlay",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftcrossimport/UIKit.swiftoverlay",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftmodule/x86_64-apple-ios-simulator.swiftdoc",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/Testing.swiftmodule/x86_64-apple-ios-simulator.swiftinterface",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        }
+      ],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 1,
+      "outputSignatureMissingPaths": [
+        "Modules/Testing.swiftcrossimport/CoreImage.swiftoverlay",
+        "Modules/Testing.swiftcrossimport/CoreGraphics.swiftoverlay",
+        "Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+        "Modules/Testing.swiftcrossimport/CoreTransferable.swiftoverlay",
+        "Modules/Testing.swiftmodule/x86_64-apple-ios-simulator.swiftdoc",
+        "Modules/Testing.swiftcrossimport/UIKit.swiftoverlay",
+        "Modules/Testing.swiftcrossimport/Foundation.swiftoverlay",
+        "Modules/Testing.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+        "Modules/Testing.swiftmodule/x86_64-apple-ios-simulator.swiftinterface"
+      ],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework: valid on disk\n/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework: satisfies its Designated Requirement\n"
+      }
+    },
+    {
+      "name": "XCTAutomationSupport.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/XCTAutomationSupport.framework",
+      "copyLogLine": 297,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTAutomationSupport.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb",
+      "destinationBinarySHA256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 947,
+          "destinationBytes": 947,
+          "sourceSHA256": "023a5ddb177f2bb3be5e727e174ad3a5c10ace4c568adc7a9d58dbc3c7b39bb3",
+          "destinationSHA256": "023a5ddb177f2bb3be5e727e174ad3a5c10ace4c568adc7a9d58dbc3c7b39bb3",
+          "modeExact": true
+        },
+        {
+          "relative": "XCTAutomationSupport",
+          "sourceBytes": 1535504,
+          "destinationBytes": 1535504,
+          "sourceSHA256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb",
+          "destinationSHA256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 2018,
+          "destinationBytes": 2018,
+          "sourceSHA256": "3912da2d37dd7c435f3ed097f93981c86984a17bafae7d26be5f5b666e9c09a8",
+          "destinationSHA256": "3912da2d37dd7c435f3ed097f93981c86984a17bafae7d26be5f5b666e9c09a8",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 517,
+          "destinationBytes": 517,
+          "sourceSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "destinationSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 0,
+      "outputSignatureMissingPaths": [],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": null
+    },
+    {
+      "name": "XCTest.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/XCTest.framework",
+      "copyLogLine": 293,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+      "destinationBinarySHA256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 869,
+          "destinationBytes": 869,
+          "sourceSHA256": "c3c87ea592b649711508bf18e29397d7f99fb4bae4fc140bdb521dd2e91cca0d",
+          "destinationSHA256": "c3c87ea592b649711508bf18e29397d7f99fb4bae4fc140bdb521dd2e91cca0d",
+          "modeExact": true
+        },
+        {
+          "relative": "XCTest",
+          "sourceBytes": 207504,
+          "destinationBytes": 207504,
+          "sourceSHA256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+          "destinationSHA256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 17362,
+          "destinationBytes": 17362,
+          "sourceSHA256": "52a91ee205bb9167ff79f0a2726b0eb42b97b4928ef594ca1c59aac853e70417",
+          "destinationSHA256": "52a91ee205bb9167ff79f0a2726b0eb42b97b4928ef594ca1c59aac853e70417",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 517,
+          "destinationBytes": 517,
+          "sourceSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "destinationSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [
+        {
+          "relative": "Headers/XCAbstractTest.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTActivity.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTAttachment+XCUIScreenshot.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTAttachment.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTAttachmentLifetime.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTContext.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTDarwinNotificationExpectation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTExpectedFailure.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTIssue.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTKVOExpectation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTMeasureOptions.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTMetric+UIAutomation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTMetric.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTNSNotificationExpectation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTNSPredicateExpectation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTSourceCodeContext.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTWaiter.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTest.apinotes",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTest.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestAssertions.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestAssertionsImpl.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestCase+AsynchronousTesting.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestCase+XCUIApplicationLaunchTesting.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestCase+XCUIInterruptionMonitoring.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestCase.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestCaseRun.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestCore.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestDefines.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestErrors.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestExpectation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestLog.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestObservation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestObservationCenter.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestObserver.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestProbe.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestRun.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestSkipping.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestSkippingImpl.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestSuite.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCTestSuiteRun.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAccessibilityAuditIssue.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAccessibilityAuditTypes.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIApplication.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAutomation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAutomationDefines.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUICoordinate.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIDevice.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIDeviceButton.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIDeviceHandGesture.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElement.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementAttributes.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementQuery.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementTypeQueryProvider.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementTypes.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIKeyboardKeys.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUILocation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIProtectedResource.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIRemote.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIScreen.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIScreenshot.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIScreenshotProviding.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUISiriService.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUISystem.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Modules/module.modulemap",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        }
+      ],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 1,
+      "outputSignatureMissingPaths": [
+        "Headers/XCUIScreen.h",
+        "Headers/XCTestExpectation.h",
+        "Headers/XCTestCase+AsynchronousTesting.h",
+        "Headers/XCTestObservation.h",
+        "Headers/XCTestSuite.h",
+        "Headers/XCTestAssertionsImpl.h",
+        "Headers/XCTMetric+UIAutomation.h",
+        "Headers/XCTestSuiteRun.h",
+        "Headers/XCUIScreenshot.h",
+        "Headers/XCUIAccessibilityAuditIssue.h",
+        "Headers/XCUICoordinate.h",
+        "Headers/XCUIElementAttributes.h",
+        "Headers/XCTestSkipping.h",
+        "Headers/XCUIDeviceHandGesture.h",
+        "Headers/XCUIAutomationDefines.h",
+        "Headers/XCTDarwinNotificationExpectation.h",
+        "Headers/XCTContext.h",
+        "Headers/XCUIKeyboardKeys.h",
+        "Headers/XCUILocation.h",
+        "Headers/XCUIRemote.h",
+        "Headers/XCUISystem.h",
+        "Modules/module.modulemap",
+        "Headers/XCUIProtectedResource.h",
+        "Headers/XCTestProbe.h",
+        "Headers/XCTExpectedFailure.h",
+        "Headers/XCTNSNotificationExpectation.h",
+        "Headers/XCTAttachment.h",
+        "Headers/XCTest.h",
+        "Headers/XCUIElementTypes.h",
+        "Headers/XCTWaiter.h",
+        "Headers/XCAbstractTest.h",
+        "Headers/XCTestCase+XCUIApplicationLaunchTesting.h",
+        "Headers/XCTestErrors.h",
+        "Headers/XCTActivity.h",
+        "Headers/XCTNSPredicateExpectation.h",
+        "Headers/XCUIApplication.h",
+        "Headers/XCUIElementQuery.h",
+        "Headers/XCTestSkippingImpl.h",
+        "Headers/XCTestAssertions.h",
+        "Headers/XCUIAccessibilityAuditTypes.h",
+        "Headers/XCTestCore.h",
+        "Headers/XCTestCase+XCUIInterruptionMonitoring.h",
+        "Headers/XCUIElement.h",
+        "Headers/XCTKVOExpectation.h",
+        "Headers/XCTSourceCodeContext.h",
+        "Headers/XCTestRun.h",
+        "Headers/XCTIssue.h",
+        "Headers/XCTestCase.h",
+        "Headers/XCTest.apinotes",
+        "Headers/XCTMeasureOptions.h",
+        "Headers/XCTestDefines.h",
+        "Headers/XCUISiriService.h",
+        "Headers/XCTestCaseRun.h",
+        "Headers/XCUIDeviceButton.h",
+        "Headers/XCTMetric.h",
+        "Headers/XCTestObserver.h",
+        "Headers/XCUIElementTypeQueryProvider.h",
+        "Headers/XCUIScreenshotProviding.h",
+        "Headers/XCTAttachment+XCUIScreenshot.h",
+        "Headers/XCTAttachmentLifetime.h",
+        "Headers/XCTestLog.h",
+        "Headers/XCUIAutomation.h",
+        "Headers/XCUIDevice.h",
+        "Headers/XCTestObservationCenter.h"
+      ],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework: valid on disk\n/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework: satisfies its Designated Requirement\n"
+      }
+    },
+    {
+      "name": "XCTestCore.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/XCTestCore.framework",
+      "copyLogLine": 289,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestCore.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7",
+      "destinationBinarySHA256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 877,
+          "destinationBytes": 877,
+          "sourceSHA256": "1e9589089a4afbe19b58d4cc2620ca04b19515dc25092bc4f95cd1b727d7d644",
+          "destinationSHA256": "1e9589089a4afbe19b58d4cc2620ca04b19515dc25092bc4f95cd1b727d7d644",
+          "modeExact": true
+        },
+        {
+          "relative": "XCTestCore",
+          "sourceBytes": 4406032,
+          "destinationBytes": 4406032,
+          "sourceSHA256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7",
+          "destinationSHA256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 2018,
+          "destinationBytes": 2018,
+          "sourceSHA256": "11acd3ebbb625bda0191a8e5946f3e6de35c4b3024500ab4b0ac69a365d1f6a9",
+          "destinationSHA256": "11acd3ebbb625bda0191a8e5946f3e6de35c4b3024500ab4b0ac69a365d1f6a9",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 517,
+          "destinationBytes": 517,
+          "sourceSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "destinationSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 0,
+      "outputSignatureMissingPaths": [],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": null
+    },
+    {
+      "name": "XCTestSupport.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/XCTestSupport.framework",
+      "copyLogLine": 285,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/PrivateFrameworks/XCTestSupport.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906",
+      "destinationBinarySHA256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 883,
+          "destinationBytes": 883,
+          "sourceSHA256": "a7037a37da85150ede70d4b69b216253a98080a4497da567fe86270646c1f408",
+          "destinationSHA256": "a7037a37da85150ede70d4b69b216253a98080a4497da567fe86270646c1f408",
+          "modeExact": true
+        },
+        {
+          "relative": "XCTestSupport",
+          "sourceBytes": 300816,
+          "destinationBytes": 300816,
+          "sourceSHA256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906",
+          "destinationSHA256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 2018,
+          "destinationBytes": 2018,
+          "sourceSHA256": "ff121f847505817b7d9235428cc02a88a45b9629d5e6743c39c44392f6556539",
+          "destinationSHA256": "ff121f847505817b7d9235428cc02a88a45b9629d5e6743c39c44392f6556539",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 517,
+          "destinationBytes": 517,
+          "sourceSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "destinationSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 0,
+      "outputSignatureMissingPaths": [],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": null
+    },
+    {
+      "name": "XCUIAutomation.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/XCUIAutomation.framework",
+      "copyLogLine": 281,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224",
+      "destinationBinarySHA256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 885,
+          "destinationBytes": 885,
+          "sourceSHA256": "4a8dbd00dc38294605e21f5cec1daa918dd0d0e96a04d95c95bd8c37d6825069",
+          "destinationSHA256": "4a8dbd00dc38294605e21f5cec1daa918dd0d0e96a04d95c95bd8c37d6825069",
+          "modeExact": true
+        },
+        {
+          "relative": "XCUIAutomation",
+          "sourceBytes": 3620384,
+          "destinationBytes": 3620384,
+          "sourceSHA256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224",
+          "destinationSHA256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 10084,
+          "destinationBytes": 10084,
+          "sourceSHA256": "fbad026d0969d5252e040c98297062708e388e446ff32134c664c48fc4b4f058",
+          "destinationSHA256": "fbad026d0969d5252e040c98297062708e388e446ff32134c664c48fc4b4f058",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 517,
+          "destinationBytes": 517,
+          "sourceSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "destinationSHA256": "7c99bd63bb98fe041af1e578507255b2f0f9bcc0c26b23540a18a54e05a5629e",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [
+        {
+          "relative": "Headers/XCUIAccessibilityAuditIssue.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAccessibilityAuditTypes.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIApplication.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAutomation.apinotes",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAutomation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIAutomationDefines.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUICoordinate.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIDevice.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIDeviceButton.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIDeviceHandGesture.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElement.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementAttributes.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementQuery.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementTypeQueryProvider.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIElementTypes.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIKeyboardKeys.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUILocation.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIProtectedResource.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIRemote.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIScreen.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIScreenshot.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIScreenshotProviding.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUISiriService.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUISystem.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIVoiceOverOutput.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIVoiceOverService.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Headers/XCUIVoiceOverServiceError.h",
+          "matchingActualCopyExclusions": [
+            "Headers"
+          ]
+        },
+        {
+          "relative": "Modules/XCUIAutomation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/XCUIAutomation.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/XCUIAutomation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/XCUIAutomation.swiftmodule/x86_64-apple-ios-simulator.swiftinterface",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/module.modulemap",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        }
+      ],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 1,
+      "outputSignatureMissingPaths": [
+        "Headers/XCUIAccessibilityAuditIssue.h",
+        "Headers/XCUIDevice.h",
+        "Headers/XCUIAutomation.apinotes",
+        "Headers/XCUIRemote.h",
+        "Headers/XCUIDeviceButton.h",
+        "Headers/XCUILocation.h",
+        "Headers/XCUIElementAttributes.h",
+        "Headers/XCUIVoiceOverOutput.h",
+        "Headers/XCUIVoiceOverServiceError.h",
+        "Headers/XCUISystem.h",
+        "Modules/XCUIAutomation.swiftmodule/x86_64-apple-ios-simulator.swiftinterface",
+        "Headers/XCUIApplication.h",
+        "Headers/XCUICoordinate.h",
+        "Headers/XCUIDeviceHandGesture.h",
+        "Headers/XCUIElementTypeQueryProvider.h",
+        "Modules/XCUIAutomation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+        "Headers/XCUIElement.h",
+        "Headers/XCUIKeyboardKeys.h",
+        "Headers/XCUIScreenshotProviding.h",
+        "Headers/XCUIScreenshot.h",
+        "Modules/XCUIAutomation.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+        "Headers/XCUIScreen.h",
+        "Headers/XCUIAutomationDefines.h",
+        "Modules/module.modulemap",
+        "Headers/XCUIElementQuery.h",
+        "Headers/XCUIAccessibilityAuditTypes.h",
+        "Headers/XCUISiriService.h",
+        "Modules/XCUIAutomation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc",
+        "Headers/XCUIVoiceOverService.h",
+        "Headers/XCUIAutomation.h",
+        "Headers/XCUIElementTypes.h",
+        "Headers/XCUIProtectedResource.h"
+      ],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework: valid on disk\n/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCUIAutomation.framework: satisfies its Designated Requirement\n"
+      }
+    },
+    {
+      "name": "_Testing_Foundation.framework",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/_Testing_Foundation.framework",
+      "copyLogLine": 277,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7",
+      "destinationBinarySHA256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "Info.plist",
+          "sourceBytes": 938,
+          "destinationBytes": 938,
+          "sourceSHA256": "be8ad629d03e3c0db02ac23e8228ada1103bdf938a99cf85ea5f2eb0156b2aaa",
+          "destinationSHA256": "be8ad629d03e3c0db02ac23e8228ada1103bdf938a99cf85ea5f2eb0156b2aaa",
+          "modeExact": true
+        },
+        {
+          "relative": "_CodeSignature/CodeResources",
+          "sourceBytes": 3382,
+          "destinationBytes": 3382,
+          "sourceSHA256": "11c2f07567d9ad66a0550e68163c83383c353fb47a51605375f11e896f20e096",
+          "destinationSHA256": "11c2f07567d9ad66a0550e68163c83383c353fb47a51605375f11e896f20e096",
+          "modeExact": true
+        },
+        {
+          "relative": "_Testing_Foundation",
+          "sourceBytes": 237056,
+          "destinationBytes": 237056,
+          "sourceSHA256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7",
+          "destinationSHA256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7",
+          "modeExact": true
+        },
+        {
+          "relative": "version.plist",
+          "sourceBytes": 516,
+          "destinationBytes": 516,
+          "sourceSHA256": "182d328f97561006f6202248484f977310b5c75a18184bd761035ecc12139491",
+          "destinationSHA256": "182d328f97561006f6202248484f977310b5c75a18184bd761035ecc12139491",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [
+        {
+          "relative": "Modules/_Testing_Foundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/_Testing_Foundation.swiftmodule/arm64-apple-ios-simulator.swiftinterface",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/_Testing_Foundation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        },
+        {
+          "relative": "Modules/_Testing_Foundation.swiftmodule/x86_64-apple-ios-simulator.swiftinterface",
+          "matchingActualCopyExclusions": [
+            "Modules"
+          ]
+        }
+      ],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 1,
+      "outputSignatureMissingPaths": [
+        "Modules/_Testing_Foundation.swiftmodule/x86_64-apple-ios-simulator.swiftinterface",
+        "Modules/_Testing_Foundation.swiftmodule/x86_64-apple-ios-simulator.swiftdoc",
+        "Modules/_Testing_Foundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+        "Modules/_Testing_Foundation.swiftmodule/arm64-apple-ios-simulator.swiftinterface"
+      ],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=2",
+          "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework"
+        ],
+        "returncode": 0,
+        "stdout": "",
+        "stderr": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework: valid on disk\n/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/_Testing_Foundation.framework: satisfies its Designated Requirement\n"
+      }
+    },
+    {
+      "name": "libXCTestBundleInject.dylib",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "copyLogLine": 273,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestBundleInject.dylib",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+      "destinationBinarySHA256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "libXCTestBundleInject.dylib",
+          "sourceBytes": 140496,
+          "destinationBytes": 140496,
+          "sourceSHA256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+          "destinationSHA256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 0,
+      "outputSignatureMissingPaths": [],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": null
+    },
+    {
+      "name": "libXCTestSwiftSupport.dylib",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "copyLogLine": 269,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+      "destinationBinarySHA256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "libXCTestSwiftSupport.dylib",
+          "sourceBytes": 2153680,
+          "destinationBytes": 2153680,
+          "sourceSHA256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+          "destinationSHA256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 0,
+      "outputSignatureMissingPaths": [],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": null
+    },
+    {
+      "name": "lib_TestingInterop.dylib",
+      "source": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/lib_TestingInterop.dylib",
+      "destination": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/lib_TestingInterop.dylib",
+      "copyLogLine": 265,
+      "actualCopyArgv": [
+        "builtin-copy",
+        "-exclude",
+        ".DS_Store",
+        "-exclude",
+        "CVS",
+        "-exclude",
+        ".svn",
+        "-exclude",
+        ".git",
+        "-exclude",
+        ".hg",
+        "-exclude",
+        "Headers",
+        "-exclude",
+        "PrivateHeaders",
+        "-exclude",
+        "Modules",
+        "-exclude",
+        "*.tbd",
+        "-resolve-src-symlinks",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/lib_TestingInterop.dylib",
+        "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging03/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks"
+      ],
+      "actualCopyExclusions": [
+        ".DS_Store",
+        "CVS",
+        ".svn",
+        ".git",
+        ".hg",
+        "Headers",
+        "PrivateHeaders",
+        "Modules",
+        "*.tbd"
+      ],
+      "sourceBinarySHA256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1",
+      "destinationBinarySHA256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1",
+      "binaryByteExact": true,
+      "copiedFiles": [
+        {
+          "relative": "lib_TestingInterop.dylib",
+          "sourceBytes": 137968,
+          "destinationBytes": 137968,
+          "sourceSHA256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1",
+          "destinationSHA256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1",
+          "modeExact": true
+        }
+      ],
+      "allCopiedFilesByteExact": true,
+      "sourceOmittedFiles": [],
+      "allOmittedFilesExplainedByActualExclusions": true,
+      "outputStrictSignatureReturnCode": 0,
+      "outputSignatureMissingPaths": [],
+      "missingPathsAreOmittedHeadersOrModules": true,
+      "completeSourceStrictSignature": null
+    }
+  ],
+  "supportCount": 10,
+  "manualCopiesOrSignatures": 0,
+  "runtimeTests": 0
+}

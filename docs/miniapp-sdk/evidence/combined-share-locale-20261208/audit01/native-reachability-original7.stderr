@@ -1,0 +1,21 @@
+test_later_studio_notification_ownership_split_is_retained (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_later_studio_notification_ownership_split_is_retained) ... ok
+test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_local_results_do_not_inflate_canonical_runtime_or_os_acceptance) ... ok
+test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_openui_draft_ack_output_and_schema_records_follow_original_source_boundaries) ... ok
+test_openui_is_a_share_only_variant_of_the_existing_four_routes (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_openui_is_a_share_only_variant_of_the_existing_four_routes) ... ok
+test_removed_native_intent_or_share_adapter_fails_source_admission (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_removed_native_intent_or_share_adapter_fails_source_admission) ... 
+  test_removed_native_intent_or_share_adapter_fails_source_admission (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_removed_native_intent_or_share_adapter_fails_source_admission) (source='nativeOpenUIFormRules') ... FAIL
+test_result_routes_use_actual_intents_and_one_original_result_conversion (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_result_routes_use_actual_intents_and_one_original_result_conversion) ... ok
+test_share_form_validation_is_an_original_opt_in_before_confirmation (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_share_form_validation_is_an_original_opt_in_before_confirmation) ... ok
+
+======================================================================
+FAIL: test_removed_native_intent_or_share_adapter_fails_source_admission (Scripts.Audit.Tests.test_native_presentation_reachability.NativePresentationReachabilityTests.test_removed_native_intent_or_share_adapter_fails_source_admission) (source='nativeOpenUIFormRules')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3/Scripts/Audit/Tests/test_native_presentation_reachability.py", line 182, in test_removed_native_intent_or_share_adapter_fails_source_admission
+    with self.assertRaisesRegex(ValueError, "SDK authority is stale|Audit anchor changed"):
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 23.039s
+
+FAILED (failures=1)

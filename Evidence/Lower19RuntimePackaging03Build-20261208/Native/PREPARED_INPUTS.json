@@ -1,0 +1,2599 @@
+{
+  "utc": "2026-12-08T00:54:40.200777+00:00",
+  "status": "EXACT_SOURCE_AND_CACHED_INPUTS_PREPARED_NO_NATIVE_COMPILER",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "fixtureManifestSHA256": "deafa9aa27db480a7e0b8748aadb4023acb56d688d1db1f763384c12933b1c48",
+  "freshOriginalSwiftFiles": 145,
+  "moduleFileHashes": [
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UICore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UICore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 147928,
+      "sha256": "d09263600c5355715271508487cfae2880612d9b3ef8024055ec14723af96ac4"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UICore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 978392,
+      "sha256": "bc153e7f7161c570ef5bf1b096fe764b904315f9cf214775181c5cfa8a7cd6e0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UIJSON.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UIJSON.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3748,
+      "sha256": "1315de46ea11c7cf54e7b4f9470e91f7c8d927611f3593765ccbecca6d71dc65"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UIJSON.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 51192,
+      "sha256": "0daf06f88a51474b06f8e18294b5eba2f5b0f01caa8a27c56a86b75a81cf8945"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UISwiftUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UISwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 20892,
+      "sha256": "adfe4d0063c0230e7f25738902d1fc05fd6910c37194ac4c3ad84a5c1a474f99"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/A2UISwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 122632,
+      "sha256": "568920aa85d8e3d9848e5a8560289a56f02ee9ddeb26d135dbd50a0862fbf5d3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKJSONSchema.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKJSONSchema.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 408,
+      "sha256": "27801faee07034b0d4c886cb9b18791b5342f91e928aebcad69b496927012dc9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKJSONSchema.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 99572,
+      "sha256": "36c40fc42a9a0a6b0f80fd6c7a0e1bbbcbff3bab2c73d153e001f539dd60c524"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 213756,
+      "sha256": "400c3586d886aa780e3b43fd48c66e4dc36cf38214afdbe2239a95399a14d449"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1534220,
+      "sha256": "3dfc7fc442d66ff0d16a53ed4b78223d6eacfbb04f8fef24b8f686e52b1522dc"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKProviderUtils.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKProviderUtils.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 89204,
+      "sha256": "5bf5af3eb5e174a8a66da6bb48ea41473143858b78e6cef8c1aa152acbec5e1f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKProviderUtils.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 633068,
+      "sha256": "a5e89258af76b270d37d750fc7b934901640d4964b0d9c64f5ef07403b339e7a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKZodAdapter.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKZodAdapter.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 408,
+      "sha256": "5136f06e54e4e853bfcf6d39f84225c0817a5aa068244e54ab9c273eb38ee437"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AISDKZodAdapter.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 233108,
+      "sha256": "05d65d72b115dd96fac012de41e9d7f5f9a855de02802e22e2bb192188b5121b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_HLYUITests.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 8148,
+      "sha256": "f67e1ae9d7d45ca2de3d152e57e66823f68f67bd212c2e24c78791283b865801"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_HLYUITests.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_HLYUITests.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 408,
+      "sha256": "39cef269a7fb36cf57ca802c456e50ea7a5554e1a12f10523562df4a71ad49e5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_HLYUITests.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 536588,
+      "sha256": "fc35fd2cb08e30d4c6421d51639727bea8a1dc9eb1e244babb163b78316b3902"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_Hanlin.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_Hanlin.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 129248,
+      "sha256": "60abfe53ebc915ef5c42cefcdeb244cecaa1b9bf7df57937b0c6f4046b4a00de"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AI_Hanlin.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 12076576,
+      "sha256": "a52286eca6000ab9e0d6b3ab9f27873f12b6dadcc0fa24b876b3a6845becf4ad"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AnthropicProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AnthropicProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 32592,
+      "sha256": "ca5ee1699679fab2cbc877e9f5d9442d7a9b54cb55c8ed719f93e07b51251af1"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/AnthropicProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1003700,
+      "sha256": "dac9b2519fc053b1a8369286670d2fc5ac50816210f39a48b334e5610ad498aa"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BasicCatalog.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BasicCatalog.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 25164,
+      "sha256": "86f5abde039145f8543c081d931a7c34d633565a49bf72aad20e8c09da66955c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BasicCatalog.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 275836,
+      "sha256": "f33815511ada665f185a1267d3904110adc8c132a4ede1823a45e539cd6a8003"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BasicCatalogSwiftUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BasicCatalogSwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 22964,
+      "sha256": "b2cd4d464e85161ac80653c2068c33d7c9bbbc8f84962977605958a0b0988fbc"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BasicCatalogSwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 391872,
+      "sha256": "149fd2a8d640762784922833f8fd27df27af44f6b47992e08853c1c55d800f3f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BitByteData.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BitByteData.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 52532,
+      "sha256": "7dcec56a96218c30b25164e38115a14980158db8c537526c9ecfa7a42ff464a2"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/BitByteData.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 154540,
+      "sha256": "57722ade6299259fd24889ee74c1dcb3cf92eb4fd677645bf8666fc7b7a81656"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatNotificationService.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 720,
+      "sha256": "a37ac083b71dee33b4a20a608d50d1fd1159cff0c8df01cf1c6e17b5ff3fab66"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatNotificationService.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatNotificationService.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 424,
+      "sha256": "5da856112d5de909bccfb04107c1b2662047714d6f029adda44fb2d2b27832ed"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatNotificationService.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 28808,
+      "sha256": "5e54db932eb9def1902d53fe465fb62d00775525d1efc9cd66c21e0f5b785d69"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatShare.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 692,
+      "sha256": "60fdd87b4cd95acdef16e4f5db7c865fc5ef0333fb12501d345ef5112eb02f8a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatShare.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatShare.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 412,
+      "sha256": "2f0b3167866d84be53ec9db71914602adc9033b6b59c5aa20b7b3bcfe706eb9a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatShare.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 29596,
+      "sha256": "ac7b1ff7eddf66a8f2421ea9af847476cf188de4b00e8eb51cc1ca427d3b1d43"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatTranslationProvider.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 2196,
+      "sha256": "2083ddecedec91ca8a4ea7218136b3369209cdaeb15a26aa40dde1ecc8291da9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatTranslationProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatTranslationProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 424,
+      "sha256": "ccbfb63b94002711a9c5bb78bebd285e40117e9f3524b6fd43bc60f5d278c423"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ChavrusaChatTranslationProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 34468,
+      "sha256": "bd4f2a65a21b703f378cd47dad08e376e4d73d7e3dc12f24e8c89665e04ea5e3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/CoreXLSX.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/CoreXLSX.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 15072,
+      "sha256": "a65149d55dbee820eb64f10f6759db1d845468e9ec2afa77308fcc5c6d72d293"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/CoreXLSX.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 513948,
+      "sha256": "0852ba4ad5b013d7e7a7176140ebe840006a155ad13c9dc2f7cb04b24c175478"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Equatable.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Equatable.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 12512,
+      "sha256": "48f8db2eec7e64dbb515b7618d8bf1841d5556d2453fce84f6ba8008fee6f4f8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Equatable.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 31644,
+      "sha256": "b138290aab218d0fa37c11d038ceb4ba865de3f5c5551eaff91646c774a15350"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EsuissUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EsuissUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 400,
+      "sha256": "46c64e37e255a3520abe04fb848d1d6af57909c289720ea348e797e12d5df52e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EsuissUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 5265932,
+      "sha256": "0743e8822c9237254fc04a00f75c2683d57abaf23debd00d4e00aa90c170aba2"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EventSource.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EventSource.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 8024,
+      "sha256": "4f6faf68fc22841cdff317496fc3d5e349abffe7be712a30fbea565e1eec48ae"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EventSource.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 89412,
+      "sha256": "be55570daad72215aeaeb96c89aa5f93ebee79682cb4d81d6953bcf60220d398"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EventSourceParser.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EventSourceParser.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 784,
+      "sha256": "4df501e50f9089f5ab400151aa4019ebea438292258dcc8eaf5797482aebc67d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/EventSourceParser.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 65468,
+      "sha256": "458663ef72b095c333fcd3d3a52b55a4b3fcfd2eb655c813dcf056788c633655"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ExpoWidgets.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ExpoWidgets.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 2276,
+      "sha256": "e9bfec2fbd884da608564a316f47be909c83c6d8fef50dc98e571989e6ccb010"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ExpoWidgets.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 312888,
+      "sha256": "91c0a05dcb420cd45557c82a55328f26eb9d1bb7c17dd1f51c8b7ec434f19f24"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ExpoWidgetsHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ExpoWidgetsHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 424,
+      "sha256": "14f13ef81e0f8c8ceeb5e1fc8f9580424a88f0321f46257b83d9b40383c0ce50"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ExpoWidgetsHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 75432,
+      "sha256": "cd35d4a025102efe75a2b555ad96e18a877b4941277296418b5e7288a9bf3682"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/GatewayProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/GatewayProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 6216,
+      "sha256": "729a9ea0d6751d80eff2f4eb819a01a127f30ad6d75df99553b5039434ee6c3b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/GatewayProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 484384,
+      "sha256": "68ef2488fd2a154e4b58f26b32f908538720b859056a6d5d147a0fac672b8108"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/GoogleProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/GoogleProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 5016,
+      "sha256": "80dea1fcfe4260cdd1cb6fd368b7548236d21431fe3585a128ba563493170f82"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/GoogleProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 578592,
+      "sha256": "4ee208a3627180f3627a17506a0c7816319a1f1a20e283b220cfab354a8c3b01"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HTMLEntities.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HTMLEntities.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 8944,
+      "sha256": "a19e6536901cce0a4b07498679b82ce9f77e380658ca4d788a1b5b6b4df620c5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HTMLEntities.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 48500,
+      "sha256": "28344fa1dcb3e834cfbae71ec6f15f989b2c6b2e724fdff227a19908652d6f36"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinA2UI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinA2UI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 18884,
+      "sha256": "6f0b920219972ab9d861f9b32ec1915fa8ba67bf7f0e936fdb692e6c6792b8c9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinA2UI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 491184,
+      "sha256": "35c3043b9cf2f50bf7f47dfb932d821faea1adc3c37d6cb71d8e25fea013b9ac"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinA2UIAgentPresentation.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinA2UIAgentPresentation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 10632,
+      "sha256": "0da84a747518eb5005a9a5bb457a7ad8f76cb317fcc69666400ca980e7e3be52"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinA2UIAgentPresentation.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 108688,
+      "sha256": "1142ba4599dfa517c92da5243ca3920bf147c406fa6a6aebc9c39dd55cdbde68"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentActivityCore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentActivityCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 19332,
+      "sha256": "02292f82b6938a3ec3541510c427b3b1a726b8ddba34ed44fa9e8a60289dad86"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentActivityCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1061724,
+      "sha256": "f30f9776774f7011c72ff092be655ac0f6acdf22632f745cc647751d2c3d4fe8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentActivityUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentActivityUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1204,
+      "sha256": "972ad6047e03368a9a73f4243c030acf6b4bae882d9957d7f7ace2dc6bb6735f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentActivityUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 111936,
+      "sha256": "ed3fc1ed17421b8fea789a70d4ee649c1b984ac152e6412bb5805542cf76fb9a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 44652,
+      "sha256": "5ba03b54726a52b100fa08d05876083f02da4c5dd8b676c25e24af52f6044300"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 756804,
+      "sha256": "9eeb9533c4dc0bef41472bd439091ef54f35b39f727a2bbec142b2097f0d078d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentTestingUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentTestingUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 5876,
+      "sha256": "377a6e825c940bf7d86502a62a6e3a364ab4a56eebfb941a7024356caab84893"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinAgentTestingUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 184800,
+      "sha256": "a3e9ec6d684f6db86c4e692da5ee345703feaded76fbc5c9eed4b2def7b37ae6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinApp.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 3532,
+      "sha256": "b2eab82d3b49dbb7eedd1750365fd4b31e9598c1ed8ef33a8ef8e23697884b12"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinApp.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 404,
+      "sha256": "2e953851fd4f29b6718c31a8f01b3669fec3dbaee55f05e4fb03f0f2638061e7"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 51124,
+      "sha256": "61afe9ee8ee2687f0a157dfc342008949452bc248b2067e0d41b764eb36f500c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinCameraCaptureUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinCameraCaptureUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1780,
+      "sha256": "8d94b2bf2dc0e48d2cb8d6f86981417d43a75fd95c5616413b83e95fe633b1c7"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinCameraCaptureUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 262800,
+      "sha256": "079d5ea3c73292cdd923dc687bd3b4dd7492bd010b270257dcf9be161d797d19"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatCore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 30260,
+      "sha256": "44295ee8e1a3c2f299b341a3110684412683ef31e0efc58e8d4f0dc89418a736"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 676416,
+      "sha256": "fb99e6cf5d6550e2b67a7f7b3e7e6b68a9205c2a585a3ae692f631feb6d30a3d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatPresentation.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatPresentation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 5200,
+      "sha256": "e0c2702808aea9cd3b169f0b45b574a44e458d759b50eea9fb03d07807565511"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatPresentation.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 191848,
+      "sha256": "7e1c15959af0e60ec7b4b0c9366cef26b6c43fb9e56ac68ea3bd6413cdf18ad2"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 54724,
+      "sha256": "fca5014330bad86eef2c75409324deff4f257e65c7b6c0bd25716a0de87c42b3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinChatUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1671108,
+      "sha256": "540abd4cfcef3d63d0270574d81c45f51b5442ac1d2899292fb76492aaa28a95"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinComponentKit.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinComponentKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3244,
+      "sha256": "98a0959604e8b3edb358695733a9b59873ed194576e7714122677158ac510c4e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinComponentKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 92396,
+      "sha256": "3026c8d1c5ebead95b79664589cd2e669df87c4748862a78dcabb601160378d9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExactJSONSchema.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExactJSONSchema.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 69920,
+      "sha256": "cf7924a00843cd5d3fe896d9cce4580472087c45d6ae12b9406d3bfda3175ab1"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExactJSONSchema.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 287584,
+      "sha256": "4c06bb4bbdbadc318bf21b6a9d328c562ebd028a200d516e5b1d3dacceeb0c8f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoNativeAPI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoNativeAPI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 412,
+      "sha256": "029fec45fd229896f9df07caebac16234f4c2e77667ea4f384a5e0d4bc5d7e1d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoNativeAPI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 38120,
+      "sha256": "8a3bf1d0914ca406230edfaf7ad68cbefeb75965c316a3eb2d057785b85b2ec6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoRuntime.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoRuntime.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1084,
+      "sha256": "f13ccda465991f9753d8e670dd459f3aa89ae23e9855760f73180c306b25da4d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoRuntime.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 2543284,
+      "sha256": "ec65d27437dbff3b919c1faaf3b13353c7fd69eb15e6b00155440d1e9c4b2623"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoWidgetSubset.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoWidgetSubset.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 10576,
+      "sha256": "5f01e6c7e2fbdb7eb1a5d72a89ef79f082c5732e902ae2c8ce4120d15a2a1f47"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExpoWidgetSubset.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1397352,
+      "sha256": "94da37df1924056c97a0d28ded9c4b7173c1ecfdb49b9fe1bbdbdf584a9fb708"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExtensionContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExtensionContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 2396,
+      "sha256": "cc73cadee16dcab74b06fcecd06aca7edd6b7d3b35b8271eb169f03af2ad0de0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExtensionContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 53584,
+      "sha256": "3e71a7e13ec70d5478483e836adf7fb9cc5194fc516cd356fd0951e74c008eca"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExternalBridge.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExternalBridge.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 7176,
+      "sha256": "b5bed4aea6b18d509a19ac5ec4e0dd540ad9c69630f7f45d5d7f48e5fcf4d9f0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExternalBridge.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 281992,
+      "sha256": "9d101c1cac8748b0399e08f85800447c2fc00609401a43eca141e243c33c7faa"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExternalBridgeUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExternalBridgeUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 7812,
+      "sha256": "0e7ca41e71dd47bb64b341488c0f256658ed5938ad6a7d76f4b779bf59ff0523"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinExternalBridgeUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 164388,
+      "sha256": "f0ae3c16f8332a1e1597819e784eadf88b08cfbd83799f1a27a67ce532fa2bec"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 39484,
+      "sha256": "397675fc28eebbba7ee846758ba78c18716660609bb326ecf7dd7e0767511ab6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinHostContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1709208,
+      "sha256": "bcfed0e2abe333c6318b1daaaf19dfc683d6043fed818396aba79428938b8b50"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppCore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppCore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 12296,
+      "sha256": "4f15112b7387305dc778c9b99fdc27d95e02d6dc18cec1836b42f94463932d69"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppCore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 344480,
+      "sha256": "0b401f651b64f72ce1a07d9c7996b409e82c7b798cea8fc409a12b8c84328a8d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsBridge.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsBridge.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 4696,
+      "sha256": "d85443c0572b308c50474d2493dd5812c41857cd02fc34caabeeaba8fd88428f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsBridge.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 246084,
+      "sha256": "b98057b9db59f160026b7bcda05330257f70f9ba76a04428b2a6162f5895e214"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsPicker.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsPicker.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1192,
+      "sha256": "2c9dbc868de999ff0cd86751c6c126dd4fc9d9a4e3b83fa9ac0522c936e373dd"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsPicker.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 101468,
+      "sha256": "4d0290642a5ac333f16cdc0eb8d3356d6d7c79ec20bb2c302ec37a2e938efb92"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1672,
+      "sha256": "eebaaa2bd20a17702c312d6ae96eb0d834e3f9a288c6dfdede325a7f55dff8b7"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinMiniAppsUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 81660,
+      "sha256": "df80c9ee213bb58b21fc3e5d96ef031d2ae26c8284095afd5e224c58337cf028"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinNativeScriptRuntime.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinNativeScriptRuntime.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 2296,
+      "sha256": "cd92dd365fb5a8af535e8e559f089baf7e892796d8872e69c300c9c0302cb1c5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinNativeScriptRuntime.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 189456,
+      "sha256": "5a4dae30e9dc6b1a8aa33a3260a2b15d2559ff643e61877d16393b9b3f5d6813"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinNotificationExtension.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinNotificationExtension.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420,
+      "sha256": "764684e27152e06cb218c63ba5d0ed027bda8a6087e7d5973a06919cac5320da"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinNotificationExtension.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 36352,
+      "sha256": "c3c2e74a9c4443014b1da0a326985ca0221ec7830580616545d4ae3bf35dd1a6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinParityMiniApp.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinParityMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 808,
+      "sha256": "97616785a4cfdbc9711ae3663e5f76e797bb17d24d1d74ed335facd4b28965d4"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinParityMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 78452,
+      "sha256": "94beb64fb9749c5fd7a44045af736ba343ba46e41a9bc9df4145b7e074cfada3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinPersistenceAdapters.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinPersistenceAdapters.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 13408,
+      "sha256": "cf9a2e1edc34e48d727783188f5ce181310802998707b6ebcf43173d752a015e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinPersistenceAdapters.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 229264,
+      "sha256": "0b4cee8967e246465f15f5fe1f2fd9c21b65ef76a8155bf84a2082dee7652da9"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinProductSplit.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinProductSplit.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 13304,
+      "sha256": "f5f78381ade655dec41a8aaa1db4c694d162dd606b255474b3d3995990c7fccd"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinProductSplit.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 368988,
+      "sha256": "f47e860347a64ef920a0c1a0d80fa4ee128b2127ca4f332879ed6e630b5c0b88"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptDeviceServices.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptDeviceServices.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 136984,
+      "sha256": "8efffeada6c15ee29e2980bac3bda47b6efe8a528879afd3cc7dde1317e05087"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptDeviceServices.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 9432924,
+      "sha256": "a814d3a4d9235f17407331e546f9017cea60acac834cc4753c2f6d45e94655ea"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptServices.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptServices.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 412,
+      "sha256": "c8a21e63ce565d836a96b49c3b6aaeabdb9e512d9b0e1aa8b5657f65ece0580c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptServices.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 157956,
+      "sha256": "30473c0280f7b35fadb1d6d88980cc8964f185afdbd193dbe07c317df0fe5b16"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 408,
+      "sha256": "7942d41adb227a4acc06a99584df3a64f1b7f9124b660a29a661f4a3bb3633db"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 341844,
+      "sha256": "f4b70049e6b6ceb954ecfac1e79123c147050ba624b6005b9a39ae23514766ce"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptWidgetOriginal.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptWidgetOriginal.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3456,
+      "sha256": "4617f00253f8e55fe44a420a2452fd8a29d3087206bf31553e8b54cd04c2697d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptWidgetOriginal.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1336508,
+      "sha256": "66bdbf5720662dfa05201b9331ceffa67165c116b0bdef7dadebd865832c5021"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingApplicationRuntime.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingApplicationRuntime.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1280,
+      "sha256": "fcf32c548b79a016e01ba5ad9ad8d74236176e790549e685fc649d857f2121ee"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingApplicationRuntime.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 539572,
+      "sha256": "96200213dfbfb6bee9e87c780fee04c8d872c6325d811b2da6b76753300b86e8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingSDK.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingSDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 412,
+      "sha256": "edabcd0584fc77aa764b0251233b3b65984f7bda352fa61ef57ed607c77bfc83"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingSDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 77344,
+      "sha256": "212809e6011282695e86dbe878093317aab7384a83819dcdac92af8f470c7796"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgets.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgets.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 4184,
+      "sha256": "a9edec12fbaf0fe47d450a6b4cf8d0939f6245a543a21939317776e78a1653a2"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgets.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 418876,
+      "sha256": "09caa284972116d82aa3fc0d4260f585a90ea67e52cdf7c6580c4d49f09fc507"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgetsHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 1412,
+      "sha256": "bb1cdc5f77107cabfdd149c9d16863d69cd5efcc11fd1930f3e8d384da18e487"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgetsHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgetsHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420,
+      "sha256": "d585b4ef15bab598d3d53833f7bff45b543741cfa5869394a3047c7b3c3ec6b6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinScriptingWidgetsHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 39408,
+      "sha256": "4749eba61dfeebc6c7f199fec85f4ab7c44891eec72ed5f21b269c955445a741"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinSefariaMiniApp.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinSefariaMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 412,
+      "sha256": "7c31418e5d1d6148e79b19916e672a559907928eafafd2d2cc748b3ea82716f6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinSefariaMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 266476,
+      "sha256": "c55dbf757a2e9475c569e4f8dca2908547b9546aeab7b2640dbf87bdd3a566ee"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinSkillFormat.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinSkillFormat.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3780,
+      "sha256": "096ab2897736c2d0a117683ae0aac6d3e953f60d9cc982948133eb4ca2d6e4c5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinSkillFormat.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 178344,
+      "sha256": "eed1b8fc914391f36ca5deb25afb2babd05e536fa9ae3ee293e0ffed37af2fb8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinTextStudioMiniApp.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinTextStudioMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 416,
+      "sha256": "a970c7dc5b8a2ddac9893398849a0646be56eb09f331347db73f36d466508993"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinTextStudioMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 234288,
+      "sha256": "e7dc62c0acd75d93cf1ee6b7ef76e645967ea67a308a8f57c014a15120d76e43"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWidgetCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWidgetCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 940,
+      "sha256": "136ad77bdb64c93c982935e40bfb508e2a746d53512ab94c0313a16bf81f9ff1"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWidgetCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 83620,
+      "sha256": "ea9e7e6ea81af8e406476a52f016672522284141fb4a37ac0f178eac6b727f35"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWidgetUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWidgetUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 408,
+      "sha256": "c37c4a0abc38f0f7fc63bc62bc4c29778041c266aa3d08cd28fe013194244937"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWidgetUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 25196,
+      "sha256": "818859c78fb4c760eb85ce829f27a51304e2edda10249dc2085b6a6bf83e77c3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWikipediaMiniApp.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWikipediaMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 416,
+      "sha256": "ef2d62794de2c74153d373d9d67894194826e22193464060b852308f65880c25"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HanlinWikipediaMiniApp.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 235888,
+      "sha256": "64f0a80537c417e735ad362a6d1616aa4a169c178955d150ad6e6875aa54ee12"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HighlightSwift.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HighlightSwift.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 8232,
+      "sha256": "23128ec48787609be19ae00d7204b07f75f9b4f4584008f72d1177cbd096bfa5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/HighlightSwift.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 190112,
+      "sha256": "b4ddf4822b06d1b58295846d6b4e37b7cb80f4e95994a34747914580a11625da"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/IOSSystemLite.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/IOSSystemLite.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 968,
+      "sha256": "939789dc56008064376291a48b601ed15ff647f9d6c8f908507f40f2b531d0bb"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/IOSSystemLite.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 122128,
+      "sha256": "04dd90ff0fecb4338debfd7d98b42871e7c6f6681fd5a9e2bfb0867189e43ec3"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/InternalCollectionsUtilities.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/InternalCollectionsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 14636,
+      "sha256": "067f1b3567cbf8fd95032da51fad371e79597000f4f9bb0a94a4978c062445d6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/InternalCollectionsUtilities.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 230788,
+      "sha256": "b4b92915f00ba609d71ddb01f3a716fbfa9ed4cf7a3faaf489a99f5093700cb6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSON.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSON.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 144292,
+      "sha256": "28246ad007e5eda47a10f0ff530fe1f010068aa1e63f79ad2e8959f4464362b6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSON.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 578440,
+      "sha256": "bfd5aa40f6f00dbb4ac47146be38e91823b78b395c61fdab588e3a34f8dfa09a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSONRegexRuntime.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSONRegexRuntime.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 408,
+      "sha256": "293866ed2dd2c8b2cb11ea843a55f2df256922ddc6dbb9d33fd83ea36020560c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSONRegexRuntime.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 61664,
+      "sha256": "f815859c613baa06979aabb46ff9318e9ee677ddf5addb4449ede498c4d211fc"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSONSchema.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSONSchema.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 11592,
+      "sha256": "7aed713b81720ace2edb797cd9632877059ccbbb2c03c9922116d6527aa71377"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/JSONSchema.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 413672,
+      "sha256": "94674d6feb0063717364034368ad29fdd8289d76457df4c644b2d9e2f5fe0ee4"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LLM.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LLM.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 412,
+      "sha256": "f3468ea8172bfe1a9e845becd2cf8e2fe21c5746298aa1a3f6143e29c1cf0561"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LLM.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 187740,
+      "sha256": "cb1c5e962c8e5e5f019fe43024722c30906b7baeee8379ed5531ac9b13c0abca"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LRUCache.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LRUCache.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 7192,
+      "sha256": "a59d01288f7e6fb4f2ea6d99da326c16aea2822878c3b7bbd97ec84d43065b54"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LRUCache.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 46040,
+      "sha256": "7723e8af2764ed8f179a082c68f05a825abe063fdf84ccab369436ea88eed519"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LaTeXSwiftUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LaTeXSwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 14600,
+      "sha256": "20123d3a73edc97d1f59843771c124b6a2bb1fb84151b5632ee8a5cb15e3fa2c"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/LaTeXSwiftUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 239996,
+      "sha256": "3f00f5c90beb99c93fbebe7a8060e820abf6a6abe8caa2d6c3329af7d341671d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Logging.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Logging.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 54632,
+      "sha256": "37ffad8f60914dd8146166c796047a9e990a27094d9a05a13c4ecd66949f606e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Logging.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 235956,
+      "sha256": "7ffc0bc7920d74536804716afaf7b787696b2c6f511af4bbbd06ebe95ac66a07"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MCP.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MCP.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 235104,
+      "sha256": "e30742c9df0a934c8401729a3c283d6c562f8b9e470b4722e3a45385a4fd3451"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MCP.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1636732,
+      "sha256": "14ce4dc06c79a807ebfcf4f804bba4cc4de7599206fbda176e9bd051bcefe561"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Markdown.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Markdown.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 101708,
+      "sha256": "729c1719bcaea11a43a405da04b95ef8ef457a5a3e2ccc1f531b40ce4efa72b8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Markdown.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 762164,
+      "sha256": "333db33d345e565605f438f232eb5da6d267b1dc7a631eee85cfdd894107f825"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MarkdownUI.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MarkdownUI.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 125448,
+      "sha256": "32a2f80aa652ea2af0038464b88d7f2730747ccc86717cc9d2b165eae4d81d94"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MarkdownUI.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 637668,
+      "sha256": "7789065aae14280d0b8de0b70448b3e65dda32e5e73a1f53c97b92f1737cebe5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MathJaxSwift.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MathJaxSwift.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 34324,
+      "sha256": "6b5b6fa02989f4529bc68ef15fc3ca9598379018567945d16356df3d1f5d2ab0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/MathJaxSwift.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1024444,
+      "sha256": "409d9a98d56ea9ed1f6e7e748de25624a0dab2d09e560db8f3546c1abca0447d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/NetworkImage.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/NetworkImage.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 10992,
+      "sha256": "c3efa0f46311ebf4e826d3fe487986e2b7c9c6d46c4824a5f0734b89c485593e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/NetworkImage.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 88696,
+      "sha256": "9fdf8f3d09bf17c5eb00e1919b079e67eb7dc6878e09ade40784aa82d0c0472a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenAICompatibleProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenAICompatibleProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 1968,
+      "sha256": "4557e7c9c54ef5ba9258e914d12e7f39c013783ae80d98d4d602d7f98a8c8a9d"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenAICompatibleProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 444028,
+      "sha256": "f3fde0e0b492f11cd6b1f3374a39f51e5bc65786ccf67f69274fef8fce2ad52e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenAIProvider.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenAIProvider.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 8360,
+      "sha256": "0685cdcfe3c61c60f59e42e8b3b00c27c8c896d1d8f01380714eea75ec76b15b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenAIProvider.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1235424,
+      "sha256": "a8ae42c4c3e655e717e92bf5de8b9ae611efafd357b510688112d3cd4a3dc4ea"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenTelemetryApi.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenTelemetryApi.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 840580,
+      "sha256": "146528aed64b10bce37199022b0d9c57c44d563fda98cfba24e35e7a056f5844"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenTelemetryApi.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 2326496,
+      "sha256": "f358e8a2cf4564417f190aeb5e837ee9ad748dd7650f94558bf241e55960eb73"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenTelemetrySdk.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenTelemetrySdk.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 113724,
+      "sha256": "422da9bac68fa74302b99d549bfe35268e0013ee35e3bc9d696c5615b55fe3ed"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OpenTelemetrySdk.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1224500,
+      "sha256": "6c79907baeb0f82342ddae718a4959a9d452fc6d1c04d9ddf8fe7fc650d184f5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OrderedCollections.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OrderedCollections.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 316844,
+      "sha256": "846cdd405f553dd9bcdddcb2e25a7fa01183d8dbe01c3effd46e78643a194e1a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OrderedCollections.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 866488,
+      "sha256": "ce5a58f590ff78ac7b3ba4a6a572c0ef5bac78ae5b94fadd0267200972eba54f"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OrderedJSON.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OrderedJSON.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 10644,
+      "sha256": "f11cbe701fadbdf1c3f605b9d508915bb8ce1e272457b12a7deebeecbcd844d6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/OrderedJSON.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 114520,
+      "sha256": "544c2d36084b0ba8e52e692253c166ed9b4e071324c178d51e25e99d35080c23"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/PhosphorSwift.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/PhosphorSwift.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 424,
+      "sha256": "b28b2d856c02b6edbf16ea2c88d5aafaa97c22833e5a29da6d317af5b6e42561"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/PhosphorSwift.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 2637436,
+      "sha256": "21a12af5e3c9f199e0ed12cd5eac2201a74c3e10a8244d9885570ebe2afea54e"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/RichTextKit.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/RichTextKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 156876,
+      "sha256": "2c5a66f303e9920d312c74b6c862bf46667b9a9b43ab4026f7f1ae8028ed0493"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/RichTextKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1093052,
+      "sha256": "12c82862b4657cb33a63bb4edd0233785393954e6b3779a2cdb3a3b2321d22ad"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SWCompression.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SWCompression.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 106216,
+      "sha256": "c8790b7f2a8e76a26caae2e37ff8642c67d9fa43accf69b816796df78725b795"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SWCompression.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 434020,
+      "sha256": "8ef4cf331a4d919e9ab64bde60c073132b3b187dfd27e2d20a2a258965fca018"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Shimmer.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Shimmer.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3684,
+      "sha256": "101a3854d12f8443cc6019d8126ecd5f888076ed716541dabdce79ba506b41f5"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Shimmer.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 49636,
+      "sha256": "5461ec1a097f2eb6c98a818983c03694f12091db96d671fc05dd2b0ebb880ad8"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftAISDK.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftAISDK.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 329492,
+      "sha256": "3e0753d685e98b6d192e944b20c4be7940c67e620502c0f86b60c865229caaab"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftAISDK.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 3227980,
+      "sha256": "0a9a64dca3b42f3179f2b13a3b2bd861df319f83f92a6b0c1d0a5c22f830aef0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftDraw.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftDraw.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 876,
+      "sha256": "0bb101d019f621dbcae79a7cbc17044434da184d8b49a5b51fbcb51022b85f41"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftDraw.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 647924,
+      "sha256": "865ed3abed341315f03461814b5bb8303b6c952c7111bed7a7cf47b84814a0ec"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftSoup.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftSoup.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 190536,
+      "sha256": "d26cd15f7fe788f80456d836cc9022b8545d5bb07def30bedba9cb3dc094393b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftSoup.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1190592,
+      "sha256": "807c7894d7678d44bd58d6eafa79ff32b055cedca22b4d0cd937a242b422cd4a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftStreamingMarkdown.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftStreamingMarkdown.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 66412,
+      "sha256": "e69ab4c5e857deef1044ab8d5c0d2baebd7c9845142a0688283f5137127df839"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftStreamingMarkdown.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 875828,
+      "sha256": "3298c954e8a5698989533e29909ba607ea395ac14d0f4df03a935cd5ceaa6f31"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftTreeSitter.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftTreeSitter.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 19184,
+      "sha256": "d2132a9b111c86afa471ea2416f10b91f663d534c327273ba85f5b6d4444545a"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftTreeSitter.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 296480,
+      "sha256": "4492b0525992f52d1c9393b64a3c19aa5f80ec55f6fe8c185eb9ef81859badd0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftyJSON.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftyJSON.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 5348,
+      "sha256": "ed96f4fcb375e928c1998c459d035261422a02bdfb182090ebfff88e30e5d71b"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SwiftyJSON.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 194900,
+      "sha256": "0bee9dcdc69cb2b87e21fc10cd2cdae5136598573e41e68cba2fd2e27b1f85b0"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SystemPackage.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SystemPackage.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 132472,
+      "sha256": "326c1fb2cb3573fb73e44f4c001f13420fc5bce7d87ed1dcf44adb2cf07f02e6"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/SystemPackage.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 568940,
+      "sha256": "d7ecf8c8060082ad3a2448419626772d01813129f62c51555cc72e2a60de5206"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/TorahLibraryKit.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/TorahLibraryKit.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 9172,
+      "sha256": "6abad1013f98ac4e02670790c7908c0686ce7a79753c160b5709a5f769c24157"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/TorahLibraryKit.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 509856,
+      "sha256": "5324f2f15186020f7067b149ba0e8da6faaca72a0f6432fae16edcc294ffebd7"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/XMLCoder.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/XMLCoder.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 32100,
+      "sha256": "9872ccc4b3838c9cbda29faf0be275987341c51a29c44b937c1de254e4ab93e7"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/XMLCoder.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 337180,
+      "sha256": "a1709f55a3854e8415d034a8a0cb4f50b3dfc27921cff45d175fd129c1a362de"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Yams.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Yams.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 103052,
+      "sha256": "2f4e2b5099ac38f2d408580ce15c3e523019d591546f002514ee8b292ff9ba88"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/Yams.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 669208,
+      "sha256": "5c6ea88e1dcb82950f022ad476f051da905fc63b56c0290e080e2d42eb90dadc"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 29192,
+      "sha256": "ecbf8ca37f859409911780c85567f8d7703ac479516ec6face81174a10127cbc"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules/ZIPFoundation.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 204640,
+      "sha256": "45b28a5bf9d836a901a90d3647985631847ea754888682729087502f76597604"
+    }
+  ],
+  "moduleCount": 105,
+  "retainedArchive": {
+    "path": "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedOriginalDependencies-113.a",
+    "bytes": 244651200,
+    "sha256": "e8a48bbd1c54e1f7fb6244da57c16cc211abaa932aacf6e40766b43408f2666e"
+  },
+  "retainedObjects": {
+    "A2UICore.o": {
+      "bytes": 3022192,
+      "sha256": "da1ab5667cdb7f07e7d5553e03b85c831a5ed3bd9f1d3d8f4523d4d8d3b809ec"
+    },
+    "A2UIJSON.o": {
+      "bytes": 151000,
+      "sha256": "79a035f33cf74f540e847b6f27f8c9b1794baa5177324da601ac6ca2191c7620"
+    },
+    "A2UISwiftUI.o": {
+      "bytes": 392488,
+      "sha256": "821f0c887e3a4d79fde59ae3c9c25aa32a5dedb8a650034559847426fd2555c4"
+    },
+    "AISDKJSONSchema.o": {
+      "bytes": 203576,
+      "sha256": "ab560317f73f1cae003706bb3ca9ff9c2f64db12147a23d69d66766eebdbdd15"
+    },
+    "AISDKProvider.o": {
+      "bytes": 5008720,
+      "sha256": "4f11575fcabf3b5d39eedcdc82928d4da6d4eadbdfa11035ed4a4e40245db152"
+    },
+    "AISDKProviderUtils.o": {
+      "bytes": 1933136,
+      "sha256": "5c5018d32f5a5318d41168483aa4fb1449e4dbe7e5f79f6207aa5fa6ae897364"
+    },
+    "AISDKZodAdapter.o": {
+      "bytes": 461088,
+      "sha256": "b69898211680474ca3f9834d77993ecd6e6bca84b5ebbc9561f198a063dad6b6"
+    },
+    "AnthropicProvider.o": {
+      "bytes": 3840088,
+      "sha256": "8dc4649875788829fccc2aac85a4be22c0b3f20cf8494b460355db501d744791"
+    },
+    "BasicCatalog.o": {
+      "bytes": 634328,
+      "sha256": "cb256681455bf73098cbd75d0c6004a7dfa352ed4ceff7ac40e7158713b4e089"
+    },
+    "BasicCatalogSwiftUI.o": {
+      "bytes": 1904640,
+      "sha256": "a7a9b4349d0ae5803c8732a4b9359b2ad198afcb1a104c24368b639cfa2fe880"
+    },
+    "BitByteData.o": {
+      "bytes": 139344,
+      "sha256": "c61a059bdf20dfec6b5537c87cf5a49d922f8288b07ba4a9bbac8fa9230e6d46"
+    },
+    "CAtomic.o": {
+      "bytes": 1272,
+      "sha256": "6594e7b264da69c5793fd33f5c12603ddf92bf43ee91703278d290f4e71f1d90"
+    },
+    "CQuickJS.o": {
+      "bytes": 1134792,
+      "sha256": "649c15e36c078a9d9b9c7f140eb24f0f3cf1eeaa8fb56e5895921a1c45a2c32d"
+    },
+    "CSystem.o": {
+      "bytes": 216,
+      "sha256": "d61b2366ddde38d5298d2d724a5ad0e9b1fdf150b1c3454aafe96d01025413ae"
+    },
+    "CYaml.o": {
+      "bytes": 128848,
+      "sha256": "afcc0701fd983a4caafe3e0194d342b89d51c02f709a43bffd7bd41593c11351"
+    },
+    "CoreXLSX.o": {
+      "bytes": 1639896,
+      "sha256": "c0f92e4b908fb89b3a809683df62bc5bfdabe6f6ad74937e8ae3da38a29de4c3"
+    },
+    "Equatable.o": {
+      "bytes": 8720,
+      "sha256": "09df912256a9943fc4f5813e04434e2cce83d99b351b64134507b50235399eb6"
+    },
+    "EsuissUI.o": {
+      "bytes": 34162152,
+      "sha256": "a15dc000b66d2a6c045abc0381cf52ece0fd040a8d3ddbefe80f41b6af7deb59"
+    },
+    "EventSource.o": {
+      "bytes": 176552,
+      "sha256": "90003fde9206ef53673b3a345e10292ed04ae43f9ab13bcb0c58362ed86ece9c"
+    },
+    "EventSourceParser.o": {
+      "bytes": 122616,
+      "sha256": "d8185364822be154e2c55352ef40d6e2d2cf468a0206f17d17f7f0b9a140d6c7"
+    },
+    "ExpoWidgets.o": {
+      "bytes": 1159624,
+      "sha256": "dbb5f269ae275d18b9a2cdf7f1c429873aad6b92dcdb67792f7648319cbbdc42"
+    },
+    "ExpoWidgetsHost.o": {
+      "bytes": 282824,
+      "sha256": "92a279a76f0e6d552f2308f0143ac4bae5157643f04c21d1239e72dd7f9adfc9"
+    },
+    "GatewayProvider.o": {
+      "bytes": 1176760,
+      "sha256": "51859a4b9587dc0d61800984270d7e90e6adcebd9d7c954514276d883a6420b2"
+    },
+    "GoogleProvider.o": {
+      "bytes": 1634448,
+      "sha256": "04c71f4fda7e875a7777a065a80d2c30cc55e4b9487a3a7598fcc73919980fdd"
+    },
+    "HTMLEntities.o": {
+      "bytes": 140216,
+      "sha256": "2db5af1887952fc66fd3a7a0139570ec3fda00d86593d265508b2a8099cbce4c"
+    },
+    "HanlinA2UI.o": {
+      "bytes": 2063352,
+      "sha256": "9c77d6ecc541d1b89ab36649a21065e1cd1f1d33230dc7087a782835f6d2b9cb"
+    },
+    "HanlinA2UIAgentPresentation.o": {
+      "bytes": 244792,
+      "sha256": "45cfd7864f91708277a83bfc4a9e7b3f353a4e8cf64752d71606410c891cc88e"
+    },
+    "HanlinAgentActivityCore.o": {
+      "bytes": 2353792,
+      "sha256": "c1f46d175726b7357e08648793ba6034d2e3300ef1573425649714f28a4d550d"
+    },
+    "HanlinAgentActivityUI.o": {
+      "bytes": 792960,
+      "sha256": "d0a6e163fde4fb81c8a47ca8a92c6e086070bc62f00b951e473696e219a3d0ba"
+    },
+    "HanlinAgentCore.o": {
+      "bytes": 4066648,
+      "sha256": "931e4dcfe6d979aaf07fb898494078c2aea6ec4fad722c52f15cb7c942a0b323"
+    },
+    "HanlinAgentTestingUI.o": {
+      "bytes": 1414800,
+      "sha256": "7fca2ef09f76d5298b8a4d873b7451532a400d2194a62bab57f6d40edd49f4e7"
+    },
+    "HanlinCameraCaptureUI.o": {
+      "bytes": 752400,
+      "sha256": "ac8de9f7a2500b2e58fed22d4daa7ce5cce01ed02af3f505182341b611c5ef8b"
+    },
+    "HanlinChatCore.o": {
+      "bytes": 2546032,
+      "sha256": "31a4248094661ecf6023f1af4fa2fec77efcc70a88c38ccf0459ce7546faf72a"
+    },
+    "HanlinChatPresentation.o": {
+      "bytes": 557104,
+      "sha256": "48fe63c376c2c3596a1bbf9adf992d0ce65ba0fe0dd9c81d24423645e2f8b151"
+    },
+    "HanlinChatUI.o": {
+      "bytes": 8662592,
+      "sha256": "a56dfb5812a9b89ec0f9327235e5f69ccbc0d6e867347f2a7793cfa8fa60e2f4"
+    },
+    "HanlinComponentKit.o": {
+      "bytes": 194304,
+      "sha256": "0eb57fe8f897b51d9afa264920a2e63052651703983922557aac0102a6f64e29"
+    },
+    "HanlinExactJSONSchema.o": {
+      "bytes": 1122288,
+      "sha256": "1a612976bc19d9628a9673e042bcc7a0b60208358226f47ef01197eb1ca46a08"
+    },
+    "HanlinExpoNativeAPI.o": {
+      "bytes": 30808,
+      "sha256": "bf39012eb3782d8102c97657586ae32cf31d893ed65ce76a4e99a2534c9cc2b5"
+    },
+    "HanlinExpoNativeAPICore.o": {
+      "bytes": 18614680,
+      "sha256": "0e80246c3dee4bf2bfd35e67143e6e22338865744f4b2752f6a581830dc721fd"
+    },
+    "HanlinExpoRuntime.o": {
+      "bytes": 3771216,
+      "sha256": "001f5dbe47e99f51efc1639284216d9f5b4892222eaead0936af8d2e98affeab"
+    },
+    "HanlinExpoWidgetSubset.o": {
+      "bytes": 6690320,
+      "sha256": "3de95f5d1aeaaad776b46d95855d6ffe78d83caac437205fe3da05b3972bded9"
+    },
+    "HanlinExpoWorklets.o": {
+      "bytes": 1957512,
+      "sha256": "8df9f70b6d3c222f19249b1651d4d78848859ec68f3efbd11b21bc55fc103730"
+    },
+    "HanlinExtensionContracts.o": {
+      "bytes": 53912,
+      "sha256": "55ee2f2b8c83f08d01a265486f7b56f13319d8d75d5fa0373209d731d1724dd0"
+    },
+    "HanlinExternalBridge.o": {
+      "bytes": 1151816,
+      "sha256": "3d2e51480da07861c6beac2e949c7d286b284a080eec3275b266ea0676ae7f87"
+    },
+    "HanlinExternalBridgeUI.o": {
+      "bytes": 781576,
+      "sha256": "0ff07fb21f0dd22e250db4af1f2587518225c975f6253e2283d9b2e395f57973"
+    },
+    "HanlinHostContracts.o": {
+      "bytes": 4869544,
+      "sha256": "5a340c68c1a71ca83ffac17afcb9330459cd657445e874b6ef9dcd053233ac1b"
+    },
+    "HanlinMiniAppCore.o": {
+      "bytes": 846616,
+      "sha256": "5a61e7a2d9a9b89d2763535d0c179b33403214d654836038d21015ab5f9e4dd8"
+    },
+    "HanlinMiniAppsBridge.o": {
+      "bytes": 583272,
+      "sha256": "6b01c8f2165368eaed49a72cf5015c3c49f48d7c8839aef8ebff197c8ecf82b9"
+    },
+    "HanlinMiniAppsPicker.o": {
+      "bytes": 724376,
+      "sha256": "17777ecad1075f4c9d9f05d709f9445403b39cbb833043b23204c15c5a716a2a"
+    },
+    "HanlinMiniAppsUI.o": {
+      "bytes": 323360,
+      "sha256": "c4be46693d6110c58bf6dd9230e122ce7a2decb5260a2c9636e982428dbf6d00"
+    },
+    "HanlinNativeScriptCoreSupport.o": {
+      "bytes": 240064,
+      "sha256": "6455a77b2db02ba4df5d14b730b85cfceb50f26ce140f8b588202aee92f5dfe2"
+    },
+    "HanlinNativeScriptRuntime.o": {
+      "bytes": 357816,
+      "sha256": "e3d188b4424d6fbf42bb65fe91fafb00f2be8cd740aa34fe2b6033dfea88c6a1"
+    },
+    "HanlinNodeBridge.o": {
+      "bytes": 8880,
+      "sha256": "a74dc6346c38520213570d4d9d98da44e8239247468a6823a7d6849201e0cb89"
+    },
+    "HanlinNotificationExtension.o": {
+      "bytes": 100568,
+      "sha256": "4eeef0a61282a1fb5ea4b4f891590e305be8f55bc0690f55a3ddb479f14f2a17"
+    },
+    "HanlinParityMiniApp.o": {
+      "bytes": 263008,
+      "sha256": "8577d424aa8c6a5cdcbd334b5226d3b63251430ef9e63e081faa60295b11c0b6"
+    },
+    "HanlinPersistenceAdapters.o": {
+      "bytes": 797440,
+      "sha256": "531c5230b997749163bec0624b51c40442952a463255b24bb2ad26d4aaa5410f"
+    },
+    "HanlinProductSplit.o": {
+      "bytes": 998600,
+      "sha256": "8d0b47419dd100e379d8c861c24c7fcaa88a192789f11b437d7428e0047e15ec"
+    },
+    "HanlinPythonBridge.o": {
+      "bytes": 60992,
+      "sha256": "7663237216f5f631ea288aeee239d135a15d4774eef23924a0d1b7c272719c4f"
+    },
+    "HanlinScriptDeviceServices.o": {
+      "bytes": 30074272,
+      "sha256": "5d90d41a0a7da73b8a271635c82b6da82dea80ef12952ca14de46fe69f566495"
+    },
+    "HanlinScriptServices.o": {
+      "bytes": 299280,
+      "sha256": "3bca16e7b55e24253884305e85230f3be016779501442d19db7249c958518f4d"
+    },
+    "HanlinScriptUI.o": {
+      "bytes": 1726080,
+      "sha256": "ac4f81bd801051ead4c5f108efce740aba87e5a34f1a572547bcd804647f6663"
+    },
+    "HanlinScriptWidgetOriginal.o": {
+      "bytes": 6745824,
+      "sha256": "91734d082c0fad9534a9b87b8b90ece9dfa0cee482d54fd197159b24b71d2d6a"
+    },
+    "HanlinScriptingApplicationRuntime.o": {
+      "bytes": 1501232,
+      "sha256": "eeb40d5a64751e75116e64e58f88e03e52a83c9e416f5b3f20eee2fd324707c1"
+    },
+    "HanlinScriptingSDK.o": {
+      "bytes": 183224,
+      "sha256": "01a04a0eb5cc7ea49449999dfd077ef5ee20b4a3e51b0982e883dafb808d7d1f"
+    },
+    "HanlinScriptingWidgets.o": {
+      "bytes": 1559552,
+      "sha256": "eb31ac703abb7e155d4d72445c2b850ddf21332ee8053fb2b6fcf38fe025ad42"
+    },
+    "HanlinSefariaMiniApp.o": {
+      "bytes": 865088,
+      "sha256": "e4952da62770177fd7c239f8a185c44cf406b455ee4e75bfaedf636b0c48dc7c"
+    },
+    "HanlinSkillFormat.o": {
+      "bytes": 503816,
+      "sha256": "79a60678ec42ae7fe78c2407ffded4651405f84c04fc819f505edcdba9017d5f"
+    },
+    "HanlinTextStudioMiniApp.o": {
+      "bytes": 730752,
+      "sha256": "788e9ff2725ba08e9b114f3cc673c197ae652d4739b6b6d733a35ed50b5fa408"
+    },
+    "HanlinWidgetCompiler.o": {
+      "bytes": 270824,
+      "sha256": "dccd4fecf9ed36f99e19f71260adaf6b959acec60bcf55dd672b994fe02d40c5"
+    },
+    "HanlinWidgetUI.o": {
+      "bytes": 10792,
+      "sha256": "15cf6fb5a4ab3adcdc11e62ab4e88b995f31ed160d2fe8ebdd5a10ae746f69a3"
+    },
+    "HanlinWikipediaMiniApp.o": {
+      "bytes": 808648,
+      "sha256": "5a1bb4effa4014b44a96648df6bf534b5a78e33cafa0a8f1589417f786180b4a"
+    },
+    "HighlightSwift.o": {
+      "bytes": 390736,
+      "sha256": "ec36b1659d26080bbe814946a4931ea4cd182e303421a209c630511b71a0424b"
+    },
+    "IOSSystemLite.o": {
+      "bytes": 268840,
+      "sha256": "0a566c4d778ae25b2d068dba04efef674d797f53a01299fa182c5fd9f2e867c5"
+    },
+    "IOSSystemStreamBridge.o": {
+      "bytes": 2160,
+      "sha256": "e56b8574f3979fbef16a07591fa88d7a3a2e8dd54d43c0c76538704e9c5bcb71"
+    },
+    "InternalCollectionsUtilities.o": {
+      "bytes": 123856,
+      "sha256": "313ebdfbf9b849e590d171be2944a9b77a51282ef7e0d938940f5d92bda53504"
+    },
+    "JSON.o": {
+      "bytes": 1519832,
+      "sha256": "b0f6f24a429074432055ab416e1a8465fa1f1c1eca40a3edd8f03dc5a7956db0"
+    },
+    "JSONRegexRuntime.o": {
+      "bytes": 491520,
+      "sha256": "43a8c3e3fdd9653ff16536084e3e9385a3758653e1882261899ae595498ac385"
+    },
+    "JSONSchema.o": {
+      "bytes": 2079936,
+      "sha256": "7e408a7390864023074da2dcd020625fc0cfa1e8ac1803917cd792955761ab19"
+    },
+    "LLM.o": {
+      "bytes": 282568,
+      "sha256": "fdf1471aacfd025ae9a81c94f75e08a2617a99f4cf27360695f7ad607e38e19d"
+    },
+    "LRUCache.o": {
+      "bytes": 48672,
+      "sha256": "c3405321ff40f20cab452784e8f0de86f35b291c4e83faf2b01e0f9b7ae66c30"
+    },
+    "LaTeXSwiftUI.o": {
+      "bytes": 738664,
+      "sha256": "7a228d6d26a8f48deb00fec2ef9b5bf718408c8206e831253fb3e47260082326"
+    },
+    "Logging.o": {
+      "bytes": 252856,
+      "sha256": "082113dc2b4f685dca7687d1d39a02de091e6511639e19b764048f12765db880"
+    },
+    "MCP.o": {
+      "bytes": 5349280,
+      "sha256": "37d9ad39e18f1c2de0de1ce72f549350521ac970db60e32a5c27f3af406da8ad"
+    },
+    "Markdown.o": {
+      "bytes": 1837032,
+      "sha256": "508312426c976347c846f0c7c2099a6ff3ccfcb05ae1aa9df583df7fdbe9c4ec"
+    },
+    "MarkdownUI.o": {
+      "bytes": 2289720,
+      "sha256": "20c16d078bfebaa6be3450ffbc8378b6d561f23fe03a2d3ad8d413afa0e40e5c"
+    },
+    "MathJaxSwift.o": {
+      "bytes": 1643584,
+      "sha256": "f907eb1fe4997411ef46f77f418311afcd91531462958dfb8d11efc329f9beb8"
+    },
+    "NetworkImage.o": {
+      "bytes": 211928,
+      "sha256": "aa972f96391ee2dd14ad1501765d17ba7cb6beb219b40df41f667761c88fd788"
+    },
+    "OpenAICompatibleProvider.o": {
+      "bytes": 1920080,
+      "sha256": "7cc1b7def0a1cfbcfd7efbe730adcdfbc83a1e0887496dfce9f846f8f095b81d"
+    },
+    "OpenAIProvider.o": {
+      "bytes": 5087176,
+      "sha256": "37e16d70576c31af1a262076e0e9793a140f22a7a0c265a76e68886c3d8bd1d1"
+    },
+    "OpenTelemetryApi.o": {
+      "bytes": 3460808,
+      "sha256": "3e77e6d9ff0436c2bd887bb5d2fa560dd12eaf546a7ae4b74f41de8031ad5c31"
+    },
+    "OpenTelemetrySdk.o": {
+      "bytes": 2818280,
+      "sha256": "9cc84788fe85415c94e7ca3d0a536078cc4a9a5f3b1e5130734466d5965334cd"
+    },
+    "OrderedCollections.o": {
+      "bytes": 624800,
+      "sha256": "78a81aacb786b52768956be8cb92772298ecdf8e1667450118626460e486fc6f"
+    },
+    "OrderedJSON.o": {
+      "bytes": 192640,
+      "sha256": "a0b57da819c1071a3de51e798023af3ddba0fa6e50b294273dba2687d92adeab"
+    },
+    "PhosphorSwift.o": {
+      "bytes": 339168,
+      "sha256": "03009fd3879bdb547752c90ec9867a67a9cc468f7740dfc9db8d4c5f40fa272e"
+    },
+    "RichTextKit.o": {
+      "bytes": 2607768,
+      "sha256": "1630adab909f1c5a9ffe0ede3f1560f1670646f70b14eefa649396b5659807bf"
+    },
+    "SWCompression.o": {
+      "bytes": 1025504,
+      "sha256": "1746b633e5fdd0af8da3a5bdcc176c35d89b8923108338e5f584fa0c5ae18ab3"
+    },
+    "Shimmer.o": {
+      "bytes": 84744,
+      "sha256": "00131daff926b4c01fc340152ee09544f054431a4ee18ea784778a22aee297e3"
+    },
+    "SwiftAISDK.o": {
+      "bytes": 11992064,
+      "sha256": "2419e7f2a5285cf6653d08e2893f96e761a11ebb7f58c08632b25262191eb5b7"
+    },
+    "SwiftDraw.o": {
+      "bytes": 1790984,
+      "sha256": "7f0dee0ed5016145172cba127d518c9d3159faa7c966cb423f20ef69f83e89ac"
+    },
+    "SwiftSoup.o": {
+      "bytes": 2151840,
+      "sha256": "63cf5d1cb7d7cefda380d7563f23306ddcb195cbf06b70ad2b99982248d4e30f"
+    },
+    "SwiftStreamingMarkdown.o": {
+      "bytes": 3615936,
+      "sha256": "4efecafc9fb8e5d21b9f2d18744ed692e822105b18b7f924aa6c22ac750a8094"
+    },
+    "SwiftTreeSitter.o": {
+      "bytes": 475984,
+      "sha256": "ecdd627552dee02c57d02591ba932859293e56f54adf3645d1d59b24296820ca"
+    },
+    "SwiftyJSON.o": {
+      "bytes": 266640,
+      "sha256": "b1bf27b03811497b919c6ec3e2c1d8b4b0c5c6f94ccc2dab18b27a37739aed17"
+    },
+    "SystemPackage.o": {
+      "bytes": 535480,
+      "sha256": "2599d1fd3bb7b2391dd541d6dd8e95561e14918bb7106de364c4b4113b549b37"
+    },
+    "TorahLibraryKit.o": {
+      "bytes": 1234824,
+      "sha256": "f3d1c06477f27dc3ac20f71c383a78030562a44cb9efb3eaa4a5ef9d708303de"
+    },
+    "TreeSitter.o": {
+      "bytes": 244976,
+      "sha256": "3e90aa000fd18852cc9aca29d65401438acade8b50e8f7402d716e7dacd6a87c"
+    },
+    "TreeSitterBash.o": {
+      "bytes": 1397088,
+      "sha256": "ea2b7c01186925d45cd06b21cda5a7f1beb202c4e050ca9d64ab68055cc0e431"
+    },
+    "XMLCoder.o": {
+      "bytes": 1216744,
+      "sha256": "b6c8ee1a80a0fc3698aac0be2f7f6e58b99352501274c8ee8352457bac42f2ed"
+    },
+    "Yams.o": {
+      "bytes": 1378152,
+      "sha256": "cd6a1c7b4a80da35be6b83f2f21398f579360fc9beaf5c0bf7551a9618006fe4"
+    },
+    "ZIPFoundation.o": {
+      "bytes": 428744,
+      "sha256": "3c851179bf5fea588237ee16fd469ff1773295b77f5de0f3f9c341008ad434ae"
+    },
+    "cmark-gfm-extensions.o": {
+      "bytes": 47584,
+      "sha256": "977a48bbe446845293f737b18175053338a85a6e899c9235d18813578331b45f"
+    },
+    "cmark-gfm.o": {
+      "bytes": 356296,
+      "sha256": "8b5ef0790a4cbc1a588ba897d021c1edef95ad0a23f81a9a9b8a97674adc0b65"
+    },
+    "iosMath.o": {
+      "bytes": 677008,
+      "sha256": "d7155e59762d0cc03b14de5e381719d1001125a510671e70459c203c6f77f121"
+    }
+  },
+  "originalResourceFiles": [
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681,
+      "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599,
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+    }
+  ],
+  "activeLookupPaths": [
+    "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include/module.modulemap",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath/module.modulemap",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include/module.modulemap",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include/module.modulemap",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include/module.modulemap",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinAgentSDK/Sources/CSQLite/module.modulemap",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers/react",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+    "/Users/m1/builds/hanlin-openui-share-3be487f3/native-ui-attempt01/RetainedModules",
+    "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/PackageFrameworks",
+    "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/Developer/Library/Frameworks",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-markdown/Sources/CAtomic/include",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/iosMath/iosMath",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/Yams/Sources/CYaml/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter/lib/include",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/tree-sitter-bash/bindings/swift",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-system/Sources/CSystem/include",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/src/include",
+    "/Users/m1/caches/managed/sources/90b41f2454038356325f696d/checkouts/swift-cmark/extensions/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Node/Native",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/AI_HLY/Downstream/RuntimeCore/Python/Native",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/IOSSystemLite/Sources/IOSSystemStreamBridge/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinQuickJS/Sources/CQuickJS/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/include",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/React.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/react.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers",
+    "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/derived/Build/Products/Debug-iphonesimulator/Python.framework/Headers",
+    "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/module-cache",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing"
+  ],
+  "originalCacheMutations": 0,
+  "nativeTestsExecuted": 0,
+  "producerSourceCommit": "d411be118c972ab4bc13c38caf6ce216fb70876d",
+  "producerRoot": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01",
+  "reusedInputFiles": [
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 370720,
+      "sha256": "b8ea360c4654348963013287134585b9a519dcc88f565aafb68fd469b0fec62b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 50344,
+      "sha256": "5c8842cfce828c65bd5b360720b9e3f3acbeb5738e877f9639192ddf7d562334",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinPlatformContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 2374728,
+      "sha256": "06e183a3c317f31ef9deb948d196f545f363ce6f68749f9a4762ba0d1963425d",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 77268,
+      "sha256": "fef8480d8034130f6536dc202338a27952cd4df3b4a797ff8c631345d91d04f3",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 6144,
+      "sha256": "42aa91b664282b155cce296b23c268666a18f5f10cdb1bd712a85dc131c2aac6",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptContracts.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 484172,
+      "sha256": "733b610f84e0ac1bcdd779ffd9be1589f9c8e191a698db915737ef256c8d2223",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 35680,
+      "sha256": "f2a5d7aa37e05a62e38a038892cb29e5b38e9f4126781bb7fce686f22f61392e",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 3864,
+      "sha256": "f8a1595d9efe6d33697717f6f1c2011af1aca2699df45e5d92cbeb5d44fabd68",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptCompiler.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 316228,
+      "sha256": "ba36be71a1a667b10e4842d24c497f8ab65f292ae05d61e8effa1492f37ff32b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 43356,
+      "sha256": "70f6a86ed84cfeec0b72eb0165835fcc19974989da32d1170a6b5d1f539ab92b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 9300,
+      "sha256": "64443f23e69c0a9c887c8214915248e980d6c7ee6f4b30639b291029acb70ed6",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptStore.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 307052,
+      "sha256": "406c780c0fce2ca41fcd2521ef4a2b4b1992c9593b864649528c17791b46a27b",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 367044,
+      "sha256": "a635f13b9f22d280f1a1e26805f746cf7bd194928ac5ad8b1a74f736cc607d71",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 60352,
+      "sha256": "86cfdf7e70fcc1d31058a9b2bcf18f36a01971c42b0de62a55852082aeebe903",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinScriptExtensions.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 1660936,
+      "sha256": "751040112c05791dd793d650a848f1578a3d1aaed381e2d6146af347f5d86c41",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 22800,
+      "sha256": "14ecbb570f526a577db153f9a6cf956cadff0486621621a8cbaec48ec7dd6255",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 424,
+      "sha256": "70146ea278be9b1a23683ef07e60376714132d45a0c36a40b659126273016816",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinLegacyWidgetStoreFixture.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 223272,
+      "sha256": "90dcfe7d42c2182a6f6309b86ba328d25f7c98daac902819b3631da40fb55663",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo",
+      "bytes": 920,
+      "sha256": "70cfb3be038042e1ebdd119790ce5fe48bd1792b3178eebca172ae67a0be6223",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftdoc",
+      "bytes": 420,
+      "sha256": "b1fe74d331ff913ebea6aa3b8b781478b3f246dc0a78fd46ab6d56fdc2ed7f6c",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/FreshModules/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateNativeHost.swiftmodule/arm64-apple-ios-simulator.swiftmodule",
+      "bytes": 115784,
+      "sha256": "e083b6f0fe8827c6fd0c0b3edae47b390a3f5f072b375a82a31fb2cf54fec0bc",
+      "kind": "fresh-original-module"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost",
+      "bytes": 83340392,
+      "sha256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+      "kind": "completed-dynamic-product"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRichStateNativeHost.framework/Info.plist",
+      "bytes": 782,
+      "sha256": "caab22aa170dd3d418baf7296308718f1a0cc3e10802289efbbc21c57f8de919",
+      "kind": "completed-dynamic-product"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+      "bytes": 702,
+      "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+      "bytes": 696,
+      "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+      "bytes": 629,
+      "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+      "bytes": 3936,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+      "bytes": 839,
+      "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+      "bytes": 698,
+      "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+      "bytes": 102063,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+      "bytes": 700,
+      "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+      "bytes": 707,
+      "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+      "bytes": 1681,
+      "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+      "bytes": 731,
+      "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+      "bytes": 58862,
+      "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+      "bytes": 1025,
+      "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+      "bytes": 719,
+      "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+      "bytes": 2805380,
+      "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+      "bytes": 11782,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+      "bytes": 711,
+      "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Resources/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+      "bytes": 599,
+      "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619",
+      "kind": "original-resource-bundle"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/PREPARED_INPUTS.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/PREPARED_INPUTS.json",
+      "bytes": 117731,
+      "sha256": "5839d452d6010ba3dbacb0dba8773d3c29714a411a52326eab734667556cb8e5",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/COMPLETED_PRODUCT_REUSE_REVIEW01.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/COMPLETED_PRODUCT_REUSE_REVIEW01.json",
+      "bytes": 371045,
+      "sha256": "22fc53d3b39ed791833bc5e3b2fe26738b81075a053b158c92c013c8e27c535d",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/COMPLETED_LINK_RESOURCE_REVIEW02.json",
+      "bytes": 6821,
+      "sha256": "fdf52f3152f6b1d7285c778424a2d6901a798919edd83271db244942489b1cdd",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/RESULT.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/execution-build01/RESULT.json",
+      "bytes": 51871,
+      "sha256": "9fadb1d3803f2788641359e50362f36ef3e43f1088df69f0184945fded327ee9",
+      "kind": "prior-native-provenance"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/Inputs/Provenance/BUILD_DIAGNOSIS01.json",
+      "producerPath": "/Users/m1/builds/hanlin-rich-state-d411-3be487f3/native-attempt01/BUILD_DIAGNOSIS01.json",
+      "bytes": 8832,
+      "sha256": "ea937e16915fb10c4ab631869cf7ac36a918c72d76aa74b62fe9a067f098eac4",
+      "kind": "prior-native-provenance"
+    }
+  ],
+  "producerFixtureManifestSHA256": "deafa9aa27db480a7e0b8748aadb4023acb56d688d1db1f763384c12933b1c48",
+  "singleDynamicProductSHA256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+  "freshSwiftCompilationInputs": 3,
+  "scope": "Unchanged original six-module native product reused; whole original corrected test only, two unchanged harness files. No production recompile and no extra static archive link."
+}

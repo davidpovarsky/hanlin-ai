@@ -1,0 +1,24 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aa0169ea5f4d4084a4d35356cb049ca0/script.py\"],\"output\":\"{\\\"outputs\\\": {\\\"ledger\\\": {\\\"path\\\": \\\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/CASE-LEDGER.json\\\", \\\"bytes\\\": 48002, \\\"sha256\\\": \\\"6fbf0557d20376792cd576fe3bab210987c3f9742ce4b90523f278295686f66f\\\"}, \\\"custody\\\": {\\\"path\\\": \\\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/POSTRUN-CUSTODY.json\\\", \\\"bytes\\\": 18707, \\\"sha256\\\": \\\"2c6ecb4293c22485cbcb7d9bd070f271ac84bd7885882ac09761002c1aded8ba\\\"}}, \\\"status\\\": \\\"CD_KNOWN_SCOPE_CLOSED_AND_INPUT_CUSTODY_VERIFIED\\\", \\\"knownScopeClosed\\\": true, \\\"inputCustodyVerified\\\": true, \\\"physicalObservations\\\": [{\\\"atUTC\\\": \\\"2026-12-09T21:22:08.633073+00:00\\\", \\\"rows\\\": [{\\\"name\\\": \\\"affected-validation-planner-c48\\\", \\\"pid\\\": 3967943, \\\"pgid\\\": 3967943, \\\"pidObservation\\\": \\\"ESRCH\\\", \\\"pgidObservation\\\": \\\"ESRCH\\\"}, {\\\"name\\\": \\\"affected-validation-infrastructure22\\\", \\\"pid\\\": 3968095, \\\"pgid\\\": 3968095, \\\"pidObservation\\\": \\\"ESRCH\\\", \\\"pgidObservation\\\": \\\"ESRCH\\\"}]}, {\\\"atUTC\\\": \\\"2026-12-09T21:22:08.833308+00:00\\\", \\\"rows\\\": [{\\\"name\\\": \\\"affected-validation-planner-c48\\\", \\\"pid\\\": 3967943, \\\"pgid\\\": 3967943, \\\"pidObservation\\\": \\\"ESRCH\\\", \\\"pgidObservation\\\": \\\"ESRCH\\\"}, {\\\"name\\\": \\\"affected-validation-infrastructure22\\\", \\\"pid\\\": 3968095, \\\"pgid\\\": 3968095, \\\"pidObservation\\\": \\\"ESRCH\\\", \\\"pgidObservation\\\": \\\"ESRCH\\\"}]}], \\\"allocation\\\": 8351744, \\\"error\\\": null}\",\"duration\":0.71,\"returncode\":0}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_aa0169ea5f4d4084a4d35356cb049ca0/script.py"
+    ],
+    "output": "{\"outputs\": {\"ledger\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/CASE-LEDGER.json\", \"bytes\": 48002, \"sha256\": \"6fbf0557d20376792cd576fe3bab210987c3f9742ce4b90523f278295686f66f\"}, \"custody\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/cd-custody01/POSTRUN-CUSTODY.json\", \"bytes\": 18707, \"sha256\": \"2c6ecb4293c22485cbcb7d9bd070f271ac84bd7885882ac09761002c1aded8ba\"}}, \"status\": \"CD_KNOWN_SCOPE_CLOSED_AND_INPUT_CUSTODY_VERIFIED\", \"knownScopeClosed\": true, \"inputCustodyVerified\": true, \"physicalObservations\": [{\"atUTC\": \"2026-12-09T21:22:08.633073+00:00\", \"rows\": [{\"name\": \"affected-validation-planner-c48\", \"pid\": 3967943, \"pgid\": 3967943, \"pidObservation\": \"ESRCH\", \"pgidObservation\": \"ESRCH\"}, {\"name\": \"affected-validation-infrastructure22\", \"pid\": 3968095, \"pgid\": 3968095, \"pidObservation\": \"ESRCH\", \"pgidObservation\": \"ESRCH\"}]}, {\"atUTC\": \"2026-12-09T21:22:08.833308+00:00\", \"rows\": [{\"name\": \"affected-validation-planner-c48\", \"pid\": 3967943, \"pgid\": 3967943, \"pidObservation\": \"ESRCH\", \"pgidObservation\": \"ESRCH\"}, {\"name\": \"affected-validation-infrastructure22\", \"pid\": 3968095, \"pgid\": 3968095, \"pidObservation\": \"ESRCH\", \"pgidObservation\": \"ESRCH\"}]}], \"allocation\": 8351744, \"error\": null}",
+    "duration": 0.71,
+    "returncode": 0
+  },
+  "isError": false
+}

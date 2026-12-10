@@ -1,0 +1,696 @@
+{
+  "kind": "FULL14_IMMUTABLE_DONOR_AND_MERGED_GIT_SOURCE_JOIN",
+  "atUTC": "2026-12-10T00:30:51.106964+00:00",
+  "donor": {
+    "commit": "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+    "tree": "15fa0d9f4d303e779f01225b9f20cb8774123e0d",
+    "parents": [
+      "17449361a75d9baf9232efad31a4158041e12f04"
+    ]
+  },
+  "merged": {
+    "commit": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "tree": "0d711e92b1fe81c92c1366e1120f505bc31cb0f7",
+    "parents": [
+      "92a35f7746da58b59f5d45270a18166590d78a6d",
+      "6315f47e8c49c544e35c591d1b8a98a9257cd377"
+    ]
+  },
+  "donorChangedPaths": [
+    "Scripts/SDK/install.py",
+    "Scripts/SDK/tests/test_install.py"
+  ],
+  "donorReceipt": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-installer-bootstrap-local-commit01/LOCAL-COMMIT.json",
+    "bytes": 13263,
+    "sha256": "bd9902b1a90be25fc462f46e27ded2e494fe5b6e31ca01ae40da28ebbe22dc2f"
+  },
+  "preDonorRecord": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/SOURCE-CLOSURE-PRE-DONOR.json",
+    "bytes": 10819,
+    "sha256": "e09072c35b5c619fcd9f548b7d3862fba12e57bd288ce53ab10788a60c5943fe"
+  },
+  "rows": [
+    {
+      "path": "Scripts/SDK/tests/test_install.py",
+      "bytes": 22628,
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/tests/test_install.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+          "bytes": 22628,
+          "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "0ed534a534762aa3e216d42d69dd50b3b5f5ada6",
+          "bytes": 22628,
+          "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1"
+        }
+      }
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/install.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100755",
+          "blob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+          "bytes": 28012,
+          "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100755",
+          "blob": "57da54ad1bf5fbb3e61d50279861a0f3c290b872",
+          "bytes": 28012,
+          "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301"
+        }
+      }
+    },
+    {
+      "path": "Scripts/SDK/native_artifacts.py",
+      "bytes": 55791,
+      "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/native_artifacts.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100755",
+          "blob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+          "bytes": 55791,
+          "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100755",
+          "blob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+          "bytes": 55791,
+          "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+        }
+      }
+    },
+    {
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "bytes": 18146,
+      "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "1fc1469b9f5ff0670f614e324baa3e2e1e64b497",
+          "bytes": 18146,
+          "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "1fc1469b9f5ff0670f614e324baa3e2e1e64b497",
+          "bytes": 18146,
+          "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb"
+        }
+      }
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/SDK/generate_manifest.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "503fef2271b52deb9ae98139673f6604c7a6c935",
+          "bytes": 30015,
+          "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "503fef2271b52deb9ae98139673f6604c7a6c935",
+          "bytes": 30015,
+          "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+          "bytes": 27514,
+          "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+          "bytes": 27514,
+          "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+        }
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Scripts/ProductSplit/extension_inventory.py",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "bytes": 4427,
+          "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "bytes": 4427,
+          "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "bytes": 1217,
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Packages/HanlinNativeScriptRuntime/Package.swift",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+          "bytes": 1217,
+          "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+          "bytes": 1217,
+          "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7"
+        }
+      }
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "bytes": 1439,
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "stagedSourceCopy": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full-suite-entrypoint-source01/Readset/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "Git": {
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377": {
+          "mode": "100644",
+          "blob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+          "bytes": 1439,
+          "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936"
+        },
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f": {
+          "mode": "100644",
+          "blob": "35bd6eb631b8c634faa3fead828b721082b6ba64",
+          "bytes": 1439,
+          "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936"
+        }
+      }
+    }
+  ],
+  "count": 9,
+  "sourceBytes": 189189,
+  "bothCommitsExact": true,
+  "gitReads": [
+    {
+      "args": [
+        "show",
+        "-s",
+        "--format=%H%n%T%n%P",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 123,
+      "stdoutSHA256": "c0307c9bdf26cee3d4969aecfc64080f1e57300556e0b28f1ab62bf4615175fa",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "-s",
+        "--format=%H%n%T%n%P",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 164,
+      "stdoutSHA256": "738e84a8fa116b8cab0a3f0c2cbdd69bcd481ad0f8d99a10b8867c46ff36c649",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "diff-tree",
+        "--no-commit-id",
+        "--name-only",
+        "-r",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 57,
+      "stdoutSHA256": "a85fc75e62381428cbadf5cc0c56f88f55dd843803ffe7c3af7cf41c4fe77c5a",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/SDK/tests/test_install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 22628,
+      "stdoutSHA256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/SDK/tests/test_install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 87,
+      "stdoutSHA256": "f0724f9038082ed6c60088ee4b71b88805e374faa5960a38e96a31427ec0fb88",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/SDK/tests/test_install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 22628,
+      "stdoutSHA256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/SDK/tests/test_install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 87,
+      "stdoutSHA256": "f0724f9038082ed6c60088ee4b71b88805e374faa5960a38e96a31427ec0fb88",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/SDK/install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 28012,
+      "stdoutSHA256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/SDK/install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 76,
+      "stdoutSHA256": "99df7c70038a502d5b04a2be83b0c6cd19b29f21ce3995766be34ac879a3196e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/SDK/install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 28012,
+      "stdoutSHA256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/SDK/install.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 76,
+      "stdoutSHA256": "99df7c70038a502d5b04a2be83b0c6cd19b29f21ce3995766be34ac879a3196e",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/SDK/native_artifacts.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 55791,
+      "stdoutSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/SDK/native_artifacts.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 85,
+      "stdoutSHA256": "1b9608e1e71d03b609953561e23b5776d5a88fee3f937da45917d9e23e07a935",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/SDK/native_artifacts.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 55791,
+      "stdoutSHA256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/SDK/native_artifacts.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 85,
+      "stdoutSHA256": "1b9608e1e71d03b609953561e23b5776d5a88fee3f937da45917d9e23e07a935",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/SDK/tests/test_dynamic_package_boundaries.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 18146,
+      "stdoutSHA256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/SDK/tests/test_dynamic_package_boundaries.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 106,
+      "stdoutSHA256": "eec54d88c3abd8769f87fa63201e5820a45be4b8a4a09916cfb672dd65118773",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/SDK/tests/test_dynamic_package_boundaries.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 18146,
+      "stdoutSHA256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/SDK/tests/test_dynamic_package_boundaries.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 106,
+      "stdoutSHA256": "eec54d88c3abd8769f87fa63201e5820a45be4b8a4a09916cfb672dd65118773",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/SDK/generate_manifest.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 30015,
+      "stdoutSHA256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/SDK/generate_manifest.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 86,
+      "stdoutSHA256": "92833f357b1cb682bb83a9224f61b6d6ae266c08d3d90dc403cb1eb862ffe813",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/SDK/generate_manifest.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 30015,
+      "stdoutSHA256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/SDK/generate_manifest.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 86,
+      "stdoutSHA256": "92833f357b1cb682bb83a9224f61b6d6ae266c08d3d90dc403cb1eb862ffe813",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/CI/IntegrationValidation/project_graph.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 27514,
+      "stdoutSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/CI/IntegrationValidation/project_graph.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 103,
+      "stdoutSHA256": "f69e49e4271428026abbc4dc5bce13ec5a207ee1441a94a4b65211fbbc67e1b6",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/CI/IntegrationValidation/project_graph.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 27514,
+      "stdoutSHA256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/CI/IntegrationValidation/project_graph.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 103,
+      "stdoutSHA256": "f69e49e4271428026abbc4dc5bce13ec5a207ee1441a94a4b65211fbbc67e1b6",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Scripts/ProductSplit/extension_inventory.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 4427,
+      "stdoutSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Scripts/ProductSplit/extension_inventory.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 97,
+      "stdoutSHA256": "bc6829aa8312ff5cb035ead266524880e840db57f10dc0ce7a210878e391a203",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Scripts/ProductSplit/extension_inventory.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 4427,
+      "stdoutSHA256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Scripts/ProductSplit/extension_inventory.py"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 97,
+      "stdoutSHA256": "bc6829aa8312ff5cb035ead266524880e840db57f10dc0ce7a210878e391a203",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Packages/HanlinNativeScriptRuntime/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 1217,
+      "stdoutSHA256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Packages/HanlinNativeScriptRuntime/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 102,
+      "stdoutSHA256": "6e9aa3ad82e50d6782090be0fbcef83c8f491bbbe5f89248af54dbb87286c54c",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Packages/HanlinNativeScriptRuntime/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 1217,
+      "stdoutSHA256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Packages/HanlinNativeScriptRuntime/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 102,
+      "stdoutSHA256": "6e9aa3ad82e50d6782090be0fbcef83c8f491bbbe5f89248af54dbb87286c54c",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377:Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 1439,
+      "stdoutSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "6315f47e8c49c544e35c591d1b8a98a9257cd377",
+        "--",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 140,
+      "stdoutSHA256": "ceeba04e11647d7da3cd17f872e146eb5d8f98801e5b2c34ffa20e706a8bc0c5",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "show",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f:Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 1439,
+      "stdoutSHA256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "args": [
+        "ls-tree",
+        "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+        "--",
+        "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift"
+      ],
+      "returncode": 0,
+      "stdoutBytes": 140,
+      "stdoutSHA256": "ceeba04e11647d7da3cd17f872e146eb5d8f98801e5b2c34ffa20e706a8bc0c5",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "readOnlyFixedObjects": true,
+  "worktreeOrIndexMutation": false,
+  "testsOrSwiftOrGeneratorExecution": false,
+  "wholeHostStabilityClaim": false
+}

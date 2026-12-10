@@ -1,0 +1,23 @@
+{
+  "reason": "Initialize the new --no-checkout worktree empty index through original Git; no authored source existed.",
+  "argv": [
+    "git",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3",
+    "read-tree",
+    "--reset",
+    "-u",
+    "HEAD"
+  ],
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "head": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "branch": "hanlin/openui-authoring-contract-20261209-3be487f3",
+  "status": "",
+  "indexRows": 25422,
+  "sourceEdits": 0,
+  "testExecutions": 0,
+  "macActions": 0,
+  "createdAt": "2026-12-09T13:46:56.514021+00:00"
+}

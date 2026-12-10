@@ -1,0 +1,43 @@
+{
+  "status": "PASS_CHANGED_WORKFLOW_SCOPE",
+  "baseCommit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "workflowSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+  "sourceSemantics": "EXECUTED_PASS_SOURCE_SEMANTICS",
+  "bashSyntax": {
+    "argv": [
+      "/usr/bin/bash",
+      "-n",
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation/workflow-run-block.sh"
+    ],
+    "cwd": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/validation",
+    "timeoutSeconds": 5,
+    "returncode": 0,
+    "elapsedSeconds": 0.0033943119924515486,
+    "closureScope": "subprocess.run returned synchronously; no independent PID/PGID observation"
+  },
+  "pipelineFixtureCases": 3,
+  "pipelineFixtureExitCodes": [
+    0,
+    23,
+    1
+  ],
+  "originalYAMLMethod": {
+    "status": "EXECUTED_PASS",
+    "count": 1,
+    "selector": "Scripts.CI.Tests.test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact",
+    "elapsedSeconds": 0.5338421700289473
+  },
+  "unchangedNodeSeven": "NOT_RERUN",
+  "broadPythonCI": "NOT_RUN",
+  "githubActions": "NOT_RUN",
+  "appleNative": "NOT_RUN",
+  "worktreeStatus": "One intended workflow modification, unstaged",
+  "diffCheck": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "closureScope": "Synchronous bounded subprocess returns and normal own fixture cleanup; no independent PID/PGID proof",
+  "committed": false,
+  "pushed": false
+}

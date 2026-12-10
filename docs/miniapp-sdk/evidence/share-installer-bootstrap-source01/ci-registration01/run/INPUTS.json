@@ -1,0 +1,531 @@
+{
+  "base": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3",
+  "files": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 229248,
+          "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+        }
+      }
+    },
+    {
+      "path": "AGENTS.md",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 14136,
+          "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+        }
+      }
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 21181,
+          "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 113337,
+          "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 34223,
+          "sha256": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 192084,
+          "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/generate_performance_report.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 22940,
+          "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 87769,
+          "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/stage_modular_headers.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 25886,
+          "sha256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/stage_simulator_fixtures.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 12458,
+          "sha256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72"
+        }
+      }
+    },
+    {
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "physicalUID": 0,
+      "phase": {
+        "candidate01": {
+          "bytes": 10059,
+          "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4"
+        }
+      }
+    }
+  ],
+  "tools": [
+    {
+      "requestedPath": "/usr/bin/python3",
+      "resolvedPath": "/usr/bin/python3.12",
+      "bytes": 8025024,
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "requestedPath": "/usr/bin/git",
+      "resolvedPath": "/usr/bin/git",
+      "bytes": 4066232,
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+      "mode": 493,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "protected": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/.git",
+      "bytes": 108,
+      "sha256": "ed5e37800e85685f0480b6356dbadd7b3a997a3a120f23984e125096fdd50c92",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+      "bytes": 63,
+      "sha256": "7830ac9beedcfbba1b3b3224a9eaff4f46477ac32f51290c6f7b2505d869daa8",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+      "bytes": 4687249,
+      "sha256": "166a46e3c70c8e8b67e43090c3a5a31d7b043e9dc84d1e4c794ffdd7ad6206b0",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/commondir",
+      "bytes": 6,
+      "sha256": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/gitdir",
+      "bytes": 79,
+      "sha256": "ee65ccd633d7499d4a8f75d151f616a5a038b2213df44cc151b8dd0dfd83d333",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/config.worktree",
+      "bytes": 59,
+      "sha256": "124d889a43022079df5ec1f8bc305edd702b2d925d823ff4622705b664d37c7a",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/info/sparse-checkout",
+      "bytes": 425,
+      "sha256": "60f1af004c10dba39877542bc39d60b8363518c2b5a32a7de271e648180099ff",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/logs/HEAD",
+      "bytes": 6529,
+      "sha256": "3ac38e4479b9e5a609d048fab7502672911cbabf0bb5ea3b272445bb81e49a09",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/.git",
+      "bytes": 115,
+      "sha256": "de51bf175d985392746a57ceb193be52c9bc44c256ed4cfb6215a8c208bb83c6",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/HEAD",
+      "bytes": 80,
+      "sha256": "6b761af3a02141eef0feb0a9ed9457fe4ec02b40873e9421ae3ee25cd4071a5b",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/index",
+      "bytes": 5051526,
+      "sha256": "b105cb61bd9e1e154ed8fc02144ca0518785c9b3ddfb3b6ebf0d6c45014a0753",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/commondir",
+      "bytes": 6,
+      "sha256": "340ddcb67a6204f742cd1e28e5b462622dde7daaa8ee36001897196aacdc6d47",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/gitdir",
+      "bytes": 86,
+      "sha256": "fff7f48e8a86a130d88107e76c2666d12f15b0129c88fe94b38e1b5b28766be9",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/info/sparse-checkout",
+      "bytes": 197,
+      "sha256": "ef4528c9d82fc62b7ac3806b059cbf2b42d4873df1de48c63548f03cc8bf5156",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/logs/HEAD",
+      "bytes": 396,
+      "sha256": "c075126614451b0a7deef1ec2c2ea6857f965940535fbddd94ccc61e55bd6e1d",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/installer-bootstrap-nativescript-manifest-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "b38ed9fe05010997db11e1266e8ebfe2f2b9af915e6c37072fddcc25dcfd01e3",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/logs/refs/heads/fix/installer-bootstrap-nativescript-manifest-20261209-3be487f3",
+      "bytes": 458,
+      "sha256": "f987048ebdc6fa4cfef6406afa17654db29d32b068d681aa53abf013a908237a",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/Scripts/SDK/install.py",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "mode": 509,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3/Scripts/SDK/tests/test_install.py",
+      "bytes": 22628,
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-installer-ci-registration-3be487f3/.git",
+      "bytes": 112,
+      "sha256": "eebcb7e0bc971ff476b64bff4f703f941e6ef0f5313558e31f87b5155bf65bf5",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/HEAD",
+      "bytes": 67,
+      "sha256": "7d55d492d46f5e183f5badfe55ca623e325662273cc56e3cdc493eb38c802d5c",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/index",
+      "bytes": 5054559,
+      "sha256": "d039c1375dac1f0fd72a389e8696f14fdfd742ec7644c706d27f2d808530b205",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-installer-ci-registration-3be487f3/info/sparse-checkout",
+      "bytes": 419,
+      "sha256": "bf44bde4f83c82fe2da30bed08d6a4dbb87b081ce388435a00d59837aef6db31",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/installer-ci-registration-20261210-3be487f3",
+      "bytes": 41,
+      "sha256": "dc74e06cdbcdb5ff134a8bd14d82395285fd6daf4e68b284cccb1601bf2e9d5e",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/__init__.py",
+      "bytes": 12311,
+      "sha256": "6e1974e6a49e3bed59c654918c6aef9769bd9eb5dbd67f7e1906ad4cdd0caea7",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/_yaml.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 229216,
+      "sha256": "43b3b0036fab5c1385d5dc2a5bc1a070f276a317a4d5aee42deac884f8ea57eb",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/composer.py",
+      "bytes": 4883,
+      "sha256": "fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/constructor.py",
+      "bytes": 28639,
+      "sha256": "90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/cyaml.py",
+      "bytes": 3851,
+      "sha256": "e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/dumper.py",
+      "bytes": 2837,
+      "sha256": "3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/emitter.py",
+      "bytes": 43006,
+      "sha256": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/error.py",
+      "bytes": 2533,
+      "sha256": "021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/events.py",
+      "bytes": 2445,
+      "sha256": "e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/loader.py",
+      "bytes": 2061,
+      "sha256": "5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/nodes.py",
+      "bytes": 1440,
+      "sha256": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/parser.py",
+      "bytes": 25495,
+      "sha256": "8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/reader.py",
+      "bytes": 6794,
+      "sha256": "d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/representer.py",
+      "bytes": 14190,
+      "sha256": "22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/resolver.py",
+      "bytes": 9004,
+      "sha256": "f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/scanner.py",
+      "bytes": 51279,
+      "sha256": "60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/serializer.py",
+      "bytes": 4165,
+      "sha256": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/usr/lib/python3/dist-packages/yaml/tokens.py",
+      "bytes": 2573,
+      "sha256": "953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e",
+      "mode": 420,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "testSHA256s": {
+    "Scripts/CI/Tests/test_affected_validation.py": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+    "Scripts/CI/Tests/test_cache_and_ci_optimization.py": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5"
+  },
+  "pyyamlQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/PYYAML-QUALIFICATION.json",
+    "bytes": 4563,
+    "sha256": "7790c544887db8903c6df826760a6d772ed49978d6951355a5a93cc5a846b467"
+  },
+  "RootWNotFrozen": true,
+  "WCIAndDonorAndCommonPreserved": true
+}

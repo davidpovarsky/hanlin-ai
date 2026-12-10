@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "base": "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+  "sourceManifestSHA256": "34639120710f396d4e59bccf110cb77e81e7ac6f52263d7e617973d34230c635",
+  "peerReviewSHA256": "e1a5d4ac51c55b3ad872f472541c7a69b188394c49d59e8d558e40064d3d3117",
+  "files": [
+    {
+      "path": "Peer/MANIFEST.json",
+      "bytes": 919,
+      "sha256": "6837dcca6f69caea2c2092f236d851761057a3173f518ad0981692073a499497",
+      "mode": "0644"
+    },
+    {
+      "path": "Peer/REVIEW-METHOD.json",
+      "bytes": 367,
+      "sha256": "091eba5f25b11bc3b523e59d6253ebd1cd8e5f81d66676ffc8f470d4c5ef700e",
+      "mode": "0644"
+    },
+    {
+      "path": "Peer/REVIEW.json",
+      "bytes": 7330,
+      "sha256": "e1a5d4ac51c55b3ad872f472541c7a69b188394c49d59e8d558e40064d3d3117",
+      "mode": "0644"
+    },
+    {
+      "path": "Peer/SOURCE-VERIFICATION.json",
+      "bytes": 4662,
+      "sha256": "b370e02c3bbe9f4e3e68720f037467f9958f1f7803b9e1868a1ce18d02562852",
+      "mode": "0644"
+    },
+    {
+      "path": "Peer/TRANSFER.json",
+      "bytes": 1141,
+      "sha256": "7d7fcd45e0538176a3fa34c0ddaa9ab57c8e8d1060a50fe57180208500531574",
+      "mode": "0644"
+    },
+    {
+      "path": "Peer/VERIFY-SOURCE.py",
+      "bytes": 4615,
+      "sha256": "bd61668ede3e6aaa1978ac220373496622476c9163779e2cc6c558104a67da5b",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1214,
+      "sha256": "5f5e6fb682f0d955442cf57420a71e1465b717213584cacc374baaf0ee5fc5ef",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Authority/AUTHORITY.json",
+      "bytes": 56574,
+      "sha256": "6de521f1767a619aac5fa2096886b3bc745667ec0728d9815bf9ad8907edb926",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Authority/FINDING.json",
+      "bytes": 6691,
+      "sha256": "c97911c01eef35917f0bf1092ea6052f2eda5948ac57d79e333446886ce42281",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Authority/SOURCE-WITNESS.json",
+      "bytes": 113370,
+      "sha256": "79e1d2305e50fdf52fc0dcc392646e43b38706a7af779581966e96c346338978",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/MANIFEST.json",
+      "bytes": 5311,
+      "sha256": "34639120710f396d4e59bccf110cb77e81e7ac6f52263d7e617973d34230c635",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Original/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 18912,
+      "sha256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Original/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 15237,
+      "sha256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/PLAN.json",
+      "bytes": 2480,
+      "sha256": "c41ea93be8ac1c9770c1e77436b88b55bc0c47e9376584bb3ee811b6fcf9f653",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/PRODUCT.patch",
+      "bytes": 8194,
+      "sha256": "e77e96c9abebf58cc151eda9e059d1d7af5f38e81e1e686bdfb3e479474ea407",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/README.md",
+      "bytes": 1947,
+      "sha256": "78ec4183b756ddde4a8b85a7959e94fea185a561798e21e161fa50cf19f97e54",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/READSET.json",
+      "bytes": 2282,
+      "sha256": "66a02420dec25cf7e29a783cdf0fd8e96a7c9edad488683f84c232e58aef75e6",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/REVERSAL.json",
+      "bytes": 7230,
+      "sha256": "e05fb3f221415620fdec0dcf832cd52a493daa18fe7736d421f76afac1044a92",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/REVIEW-METHOD.json",
+      "bytes": 1048,
+      "sha256": "10d0ac395c48a886c15e56d1e4d2dc2e9849793909faaeccf6b5011dbd3de0e8",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Readset/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "bytes": 57167,
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Readset/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/HanlinComponentDefinition.swift",
+      "bytes": 13273,
+      "sha256": "8e71d75966cda8b7d0133cf6f9959f03908a7f0baba5892d3087c6b9d76b5b23",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Readset/react-ui/package.json",
+      "bytes": 7842,
+      "sha256": "2c243c08ccdfeccab5fa89d2cafcf809e892ff3eaa2b509cac9d08084209fa18",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Readset/react-ui/src/genui-lib/Table/index.tsx",
+      "bytes": 4236,
+      "sha256": "15b041a4f41a98638abd1cd422e523cbc83f36cccbf742d1679e0def0c956b6c",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Readset/react-ui/src/genui-lib/Table/schema.ts",
+      "bytes": 361,
+      "sha256": "8de6c32c093391c9daead9b192ccf982134e65c9f7f91a0f25f75dcb20d2aeb2",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Readset/react-ui/src/genui-lib/helpers.ts",
+      "bytes": 2175,
+      "sha256": "1c470b702f4014dc8b6fb933aa49ebc4e83f414039717a08ce77796ac1755ab9",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/SOURCE-CHECKS.json",
+      "bytes": 3261,
+      "sha256": "6577ce405e742fafb4fd2e7c668181f2ce47a2c247f75a2162705355a7ae0550",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Setup/FREEZE01-STATIC-COUNT-DIAGNOSTIC.json",
+      "bytes": 1532,
+      "sha256": "15de087b9aca50a782bb732b2ea159a1ed401e8744bbaac3e81d901186bf563b",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Setup/SETUP-MATERIALIZATION.json",
+      "bytes": 3338,
+      "sha256": "ad4974821805e3951b54e1aea74fabab9abe20b0c45d5babc2b9c5d7de2614cb",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Setup/SETUP-RECONCILIATION.json",
+      "bytes": 1290,
+      "sha256": "2015c910eead3ca5bd097a074b1eb84121ba4929eb7ad15f8018b71aed59a198",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Setup/SETUP01.json",
+      "bytes": 1438,
+      "sha256": "09ccf9de75b5dda2d6b295d3c7ffec0652a4f2d0f3fba221de837a8eeb6008d9",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Setup/SETUP02.json",
+      "bytes": 1708,
+      "sha256": "8d456ffb8c525c0b25b6846cabad76288613181bf892fd279205eaaaa384c8d0",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 19715,
+      "sha256": "2a60cd96df9c9514b4b66e3dfad726b3b946d35563c48edd4d3e7f318f5061df",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/Source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 19297,
+      "sha256": "05009fc0a5482f1485c58b8fd2181ef8673c3031ac23dd7c5d42c2d7471659e0",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/TEST-LEDGER.json",
+      "bytes": 2121,
+      "sha256": "3e00cab0058ca82962d9b3d5e12b72d47b950ad88bbfad9ac1d623512951cb74",
+      "mode": "0644"
+    }
+  ],
+  "allSwiftTests": "NOT_RUN",
+  "methods": 9,
+  "authoredCases": 16
+}

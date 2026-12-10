@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "kind": "METADATA_PACKAGING_DIAGNOSTIC",
+  "error": "Original Git mismatch Original/RUN.py",
+  "cause": "The manifest writer expected a sha field in fetch_blob structuredContent; that response supplies the body rather than the assumed sha metadata.",
+  "boundary": "Stopped before any Git create/fetch, GCP write, stage or runtime call in the failed metadata cell.",
+  "correction": "Compare the full body-derived Git identity to the actual immutable blob ID used by the retained fetch call. No source/control/dependency body changes.",
+  "sourceOrRuntimeOutcomeChanged": false
+}

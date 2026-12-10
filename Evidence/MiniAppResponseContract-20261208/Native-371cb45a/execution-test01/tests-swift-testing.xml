@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+    <testsuite name="TestResults" errors="0" tests="5" failures="0" skipped="0" time="0.885336416">
+        <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="originalByteLimitsRemainOnBothDocuments()" time="0.574228"/>
+        <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="exactNumbersAndOriginalAssertionsRemainExact()" time="0.884867667"/>
+        <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="invalidResultsFailTheOriginalAssertions(json:)" time="0.582012041"/>
+        <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="originalOfflineRegistryDoesNotFetchOrWeakenUnsupportedSchemas(json:)" time="0.164873959"/>
+        <testcase classname="HanlinSchemaValidationTests.HanlinSchemaValidationTests" name="cancellationCannotProduceAValidationVerdict()" time="0.574639167"/>
+    </testsuite>
+    <testsuite name="TestResults" errors="0" tests="12" failures="0" skipped="0" time="16.636815167">
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests" name="actualPersonalHostActionOutlivesTheOldFifteenSecondDeadline()" time="16.635855624999998"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests" name="explicitlyRequestedDeadlinesAndSizeBudgetsAreStillEnforced()" time="0.117405292"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppRequestLifetimeTests" name="uncappedRequestCancellationDrainsItsRealHandlerBeforeReportingCancelled()" time="0.002115333"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppCoreTests" name="broker()" time="0.002124625"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="rejectedResponseCannotReturnOrRecordSuccess(timed:)" time="0.002176542"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="legacyAndValidatedResponsesKeepExactIdentity(timed:)" time="0.002081708"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="routeReplacementCannotChangeAnInflightResultContract()" time="0.002003833"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="authorizationPrecedesPlanPreparation()" time="0.002048083"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="invalidPlanCannotStartTheHandler(timed:)" time="0.002081667"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="responseSizeGuardPrecedesValidation(timed:)" time="0.002198875"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="cancellationAtEitherValidationStageCannotSucceed(duringPreparation:)" time="0.0021345"/>
+        <testcase classname="HanlinMiniAppCoreTests.HanlinMiniAppResponseValidationTests" name="cancelledInvocationDoesNotPoisonThePublishedRoute()" time="0.000913917"/>
+    </testsuite>
+</testsuites>

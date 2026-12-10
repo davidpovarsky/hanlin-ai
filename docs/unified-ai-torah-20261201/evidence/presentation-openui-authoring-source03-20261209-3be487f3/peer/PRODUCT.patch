@@ -1,0 +1,433 @@
+diff --git a/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs b/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs
+index 8cacf616ade..ac31e46a2b1 100644
+--- a/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs
++++ b/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs
+@@ -622,3 +622,266 @@ test('authoring build receipt success agrees with the returned package and survi
+   assert.deepEqual(revalidated.diagnostics, []);
+   assert.equal(revalidated.sdk.compilerVersion, ts.version);
+ });
++
++
++async function openUIPresentationManifest(f, engine = 'nativescript') {
++  const sourcePath = 'native/form.openui';
++  const program = '\nroot = TextContent("שלום🙂")\n$result = {"contact":"original"}\n';
++  await fs.mkdir(path.join(f.project, 'native'));
++  await fs.writeFile(path.join(f.project, sourcePath), program);
++  const script = JSON.parse(await fs.readFile(path.join(f.project, 'script.json')));
++  const foreground = engine === 'expo' ? 'bundle.js' : 'nativescript/app/bundle.mjs';
++  script.entrypoints = [{id: 'form', kind: 'appIntent', sourcePath: foreground, exportedSymbol: 'form.submit'}];
++  script.actions = [{id: 'form.submit', handler: foreground}];
++  script.nativePresentations = {form: {
++    contentType: 'openUI', sourcePath, profileID: 'hanlin.standard',
++    profileVersion: 1, resultStateKey: '$result'
++  }};
++  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++  return {script, program, sourcePath};
++}
++
++test('OpenUI native presentations preserve original source and exact profile through authoring', async t => {
++  for (const engine of ['nativescript', 'expo']) {
++    const f = await fixture(t, engine);
++    const {script, program, sourcePath} = await openUIPresentationManifest(f, engine);
++    // The original authoring fixture has only its foreground SDK; OpenUI is not a widget compiler.
++    const sdk = JSON.parse(await fs.readFile(path.join(f.sdk, 'miniapp-sdk.json')));
++    assert.deepEqual(Object.keys(sdk.engines), [engine]);
++    const report = await f.run(engine === 'nativescript' ? 'build' : 'validate');
++    assert.equal(report.succeeded, true, JSON.stringify(report));
++    assert.deepEqual(report.diagnostics, []);
++    if (report.preparedPackagePath) {
++      const stage = report.preparedPackagePath;
++      assert.equal(await fs.readFile(path.join(stage, sourcePath), 'utf8'), program);
++      assert.equal(await fs.readFile(path.join(stage, 'source', sourcePath), 'utf8'), program);
++      const built = JSON.parse(await fs.readFile(path.join(stage, 'script.json')));
++      assert.deepEqual(built.nativePresentations, script.nativePresentations);
++      assert.deepEqual(built.entrypoints, script.entrypoints);
++      assert.deepEqual(built.actions, script.actions);
++      const revalidated = await f.run('validate', {projectRoot: stage});
++      assert.equal(revalidated.succeeded, true, JSON.stringify(revalidated));
++      assert.deepEqual(revalidated.diagnostics, []);
++    }
++  }
++});
++
++test('OpenUI native declarations reject invalid profile pins and widget-only fields', async t => {
++  const f = await fixture(t);
++  const {script: original} = await openUIPresentationManifest(f);
++  const invalid = [
++    ['missing profile', s => { delete s.nativePresentations.form.profileID; }],
++    ['empty profile', s => { s.nativePresentations.form.profileID = ''; }],
++    ['profile UTF-8 limit', s => { s.nativePresentations.form.profileID = 'א'.repeat(129); }],
++    ['profile control character', s => { s.nativePresentations.form.profileID = 'bad\tprofile'; }],
++    ['missing version', s => { delete s.nativePresentations.form.profileVersion; }],
++    ['unpinned version', s => { s.nativePresentations.form.profileVersion = 0; }],
++    ['fractional version', s => { s.nativePresentations.form.profileVersion = 1.5; }],
++    ['string version', s => { s.nativePresentations.form.profileVersion = '1'; }],
++    ['inexact numeric version', s => { s.nativePresentations.form.profileVersion = Number.MAX_SAFE_INTEGER + 1; }],
++    ['missing result key', s => { delete s.nativePresentations.form.resultStateKey; }],
++    ['empty result key', s => { s.nativePresentations.form.resultStateKey = ''; }],
++    ['result UTF-8 limit', s => { s.nativePresentations.form.resultStateKey = 'א'.repeat(129); }],
++    ['result control character', s => { s.nativePresentations.form.resultStateKey = '$\nresult'; }],
++    ['widget engine', s => { s.nativePresentations.form.engine = 'scriptwidget'; }],
++    ['widget source format', s => { s.nativePresentations.form.sourceFormat = 'tsx'; }],
++    ['widget actions', s => { s.nativePresentations.form.actions = []; }],
++    ['widget input', s => { s.nativePresentations.form.input = {title: 'Input', submitTitle: 'Done'}; }],
++    ['missing appIntent', s => { s.entrypoints = []; }],
++    ['Share is a surface, not the declaration entrypoint kind', s => { s.entrypoints[0].kind = 'share'; }],
++    ['duplicate entrypoint', s => { s.entrypoints.push({...s.entrypoints[0]}); }],
++    ['another declaration of the same file still needs its own profile pin', s => {
++      s.entrypoints.push({...s.entrypoints[0], id: 'second'});
++      s.nativePresentations.second = {...s.nativePresentations.form, profileVersion: 0};
++    }]
++  ];
++  for (const [label, mutate] of invalid) {
++    const script = structuredClone(original); mutate(script);
++    await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++    const report = await f.run('build');
++    assert.equal(report.succeeded, false, label);
++    assert.equal(report.preparedPackagePath, undefined, label);
++    assert(report.diagnostics.some(item => item.code === 'MINIAPP_NATIVE_PRESENTATION_INVALID'
++      && item.category === 'error' && item.file === 'script.json'), label + ': ' + JSON.stringify(report));
++  }
++  await assert.rejects(fs.stat(path.join(f.project, '.hanlin-build')), {code: 'ENOENT'});
++});
++
++test('OpenUI native sources retain original path containment and reject invalid text envelopes', async t => {
++  const f = await fixture(t);
++  const {script: original, sourcePath, program} = await openUIPresentationManifest(f);
++  const outside = path.join(f.root, 'outside.openui');
++  await fs.writeFile(outside, 'outside source stays outside the authored package');
++  for (const [label, source, bytes] of [
++    ['parent path', '../outside.openui'],
++    ['absolute path', outside],
++    ['noncanonical path', './' + sourcePath],
++    ['noncanonical separator', 'native\\form.openui'],
++    ['missing source', 'native/missing.openui'],
++    ['directory source', 'native'],
++    ['empty source', sourcePath, Buffer.from(' \n\t')],
++    ['invalid UTF-8', sourcePath, Buffer.from([0xff])]
++  ]) {
++    await fs.writeFile(path.join(f.project, sourcePath), bytes ?? program);
++    const script = structuredClone(original);
++    script.nativePresentations.form.sourcePath = source;
++    await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++    const report = await f.run('build');
++    assert.equal(report.succeeded, false, label + ': ' + JSON.stringify(report));
++    assert.equal(report.preparedPackagePath, undefined, label);
++    assert(report.diagnostics.some(item => item.category === 'error'), label);
++  }
++  await fs.unlink(path.join(f.project, sourcePath));
++  await fs.symlink(outside, path.join(f.project, sourcePath));
++  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(original));
++  const linked = await f.run('validate');
++  assert.equal(linked.succeeded, false, JSON.stringify(linked));
++  assert.equal(linked.preparedPackagePath, undefined);
++  assert.equal(await fs.readFile(outside, 'utf8'), 'outside source stays outside the authored package');
++  await assert.rejects(fs.stat(path.join(f.project, '.hanlin-build')), {code: 'ENOENT'});
++});
++
++test('native widget presentation discriminators preserve legacy declarations and reject unknown types', async t => {
++  const f = await fixture(t, 'scriptwidget');
++  const script = JSON.parse(await fs.readFile(path.join(f.project, 'script.json')));
++  script.entrypoints = [{id: 'panel', kind: 'appIntent', sourcePath: 'widget.tsx'}];
++  const panel = {engine: 'scriptwidget', sourcePath: 'widget.tsx', sourceFormat: 'tsx'};
++  for (const contentType of [undefined, 'widget', null, 'unknown']) {
++    script.nativePresentations = {panel: {...panel, ...(contentType === undefined ? {} : {contentType})}};
++    await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++    const report = await f.run('validate');
++    if (contentType === undefined || contentType === 'widget') {
++      assert.equal(report.succeeded, true, JSON.stringify(report));
++      assert.deepEqual(report.diagnostics, []);
++    } else {
++      assert.equal(report.succeeded, false, JSON.stringify(report));
++      assert(report.diagnostics.some(item => item.code === 'MINIAPP_NATIVE_PRESENTATION_INVALID'));
++    }
++  }
++});
++
++
++async function assertOpenUICopyConflict(t, sourcePath, resourceOnly = false) {
++  const f = await fixture(t);
++  const {script, program} = await openUIPresentationManifest(f);
++  if (!resourceOnly) script.nativePresentations.form.sourcePath = sourcePath;
++  const source = path.join(f.project, sourcePath);
++  await fs.mkdir(path.dirname(source), {recursive: true});
++  try { await fs.access(source); }
++  catch (error) { if (error.code !== 'ENOENT') throw error; await fs.writeFile(source, program); }
++  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++  if (resourceOnly) {
++    const author = JSON.parse(await fs.readFile(path.join(f.project, 'hanlin.authoring.json')));
++    author.resources.push(sourcePath);
++    await fs.writeFile(path.join(f.project, 'hanlin.authoring.json'), JSON.stringify(author));
++  }
++  const before = await fs.readFile(source);
++  const outputDirectory = path.join(f.root, 'prepared');
++  const report = await f.run('build', {outputDirectory});
++  assert.equal(report.succeeded, false, sourcePath + ': ' + JSON.stringify(report));
++  assert.equal(report.preparedPackagePath, undefined, sourcePath);
++  assert(report.diagnostics.some(item => item.code === 'MINIAPP_PRESENTATION_OUTPUT_CONFLICT'
++    && item.category === 'error' && item.file === sourcePath), sourcePath + ': ' + JSON.stringify(report));
++  assert.deepEqual(await fs.readFile(source), before, sourcePath);
++  await assert.rejects(fs.lstat(outputDirectory), {code: 'ENOENT'});
++}
++
++test('OpenUI package copies refuse generated files and directory or ancestor conflicts', async t => {
++  for (const sourcePath of [
++    'nativescript/app/bundle.mjs',
++    'script.json',
++    'nativescript',
++    'nativescript/app/bundle.mjs/child.openui'
++  ]) await assertOpenUICopyConflict(t, sourcePath);
++});
++
++test('OpenUI package copies preserve retained sources and future authoring receipts', async t => {
++  for (const sourcePath of [
++    'source',
++    'source/form.openui',
++    'hanlin.authoring.json',
++    'hanlin.validation.json'
++  ]) await assertOpenUICopyConflict(t, sourcePath);
++});
++
++test('OpenUI final resource copying cannot replace a prepared package manifest', async t => {
++  await assertOpenUICopyConflict(t, 'script.json', true);
++});
++
++test('OpenUI copies preserve identical resources and ordinary sibling names', async t => {
++  const f = await fixture(t);
++  const {script, program} = await openUIPresentationManifest(f);
++  const declarations = [
++    ['form', 'nativescript/app/modules/form.openui'],
++    ['receipt-sibling', 'native/script.json'],
++    ['source-sibling', 'source-copy/form.openui']
++  ];
++  for (const [identifier, sourcePath] of declarations) {
++    await fs.mkdir(path.dirname(path.join(f.project, sourcePath)), {recursive: true});
++    await fs.writeFile(path.join(f.project, sourcePath), program);
++    script.nativePresentations[identifier] = {...script.nativePresentations.form, sourcePath};
++    if (identifier !== 'form') script.entrypoints.push({...script.entrypoints[0], id: identifier});
++  }
++  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++  await fs.writeFile(path.join(f.project, 'form.openui'), program);
++  const author = JSON.parse(await fs.readFile(path.join(f.project, 'hanlin.authoring.json')));
++  author.resources.push('form.openui');
++  await fs.writeFile(path.join(f.project, 'hanlin.authoring.json'), JSON.stringify(author));
++  const report = await f.run('build');
++  assert.equal(report.succeeded, true, JSON.stringify(report));
++  assert.deepEqual(report.diagnostics, []);
++  const stage = report.preparedPackagePath;
++  for (const [, sourcePath] of declarations) {
++    assert.equal(await fs.readFile(path.join(stage, sourcePath), 'utf8'), program);
++    assert.equal(await fs.readFile(path.join(stage, 'source', sourcePath), 'utf8'), program);
++  }
++  assert.equal(await fs.readFile(path.join(stage, 'form.openui'), 'utf8'), program);
++  assert.equal(await fs.readFile(path.join(stage, 'nativescript/app/bundle.mjs'), 'utf8'),
++    'import "./modules/index.mjs";\n');
++  const built = JSON.parse(await fs.readFile(path.join(stage, 'script.json')));
++  assert.deepEqual(built.nativePresentations, script.nativePresentations);
++  const authoring = JSON.parse(await fs.readFile(path.join(stage, 'hanlin.authoring.json')));
++  assert.equal(authoring.sourceRoot, 'source');
++  const revalidated = await f.run('validate', {projectRoot: stage});
++  assert.equal(revalidated.succeeded, true, JSON.stringify(revalidated));
++  assert.deepEqual(revalidated.diagnostics, []);
++});
++
++
++test('OpenUI protected paths use the original archive collision identity', async t => {
++  for (const sourcePath of [
++    'HANLIN.AUTHORING.JSON',
++    'Hanlin.Validation.json',
++    'SOURCE',
++    'SoUrCe/form.openui'
++  ]) await assertOpenUICopyConflict(t, sourcePath);
++});
++
++test('OpenUI archive identity comparison preserves raw ordinary sibling paths', async t => {
++  const f = await fixture(t);
++  const {script, program} = await openUIPresentationManifest(f);
++  const declarations = [
++    ['form', 'native/HANLIN.AUTHORING.JSON'],
++    ['case-sibling', 'SoUrCe-copy/form.openui']
++  ];
++  for (const [identifier, sourcePath] of declarations) {
++    await fs.mkdir(path.dirname(path.join(f.project, sourcePath)), {recursive: true});
++    await fs.writeFile(path.join(f.project, sourcePath), program);
++    script.nativePresentations[identifier] = {...script.nativePresentations.form, sourcePath};
++    if (identifier !== 'form') script.entrypoints.push({...script.entrypoints[0], id: identifier});
++  }
++  await fs.writeFile(path.join(f.project, 'script.json'), JSON.stringify(script));
++  const report = await f.run('build');
++  assert.equal(report.succeeded, true, JSON.stringify(report));
++  assert.deepEqual(report.diagnostics, []);
++  const stage = report.preparedPackagePath;
++  for (const [, sourcePath] of declarations) {
++    assert.equal(await fs.readFile(path.join(stage, sourcePath), 'utf8'), program);
++    assert.equal(await fs.readFile(path.join(stage, 'source', sourcePath), 'utf8'), program);
++  }
++  const built = JSON.parse(await fs.readFile(path.join(stage, 'script.json')));
++  assert.deepEqual(built.nativePresentations, script.nativePresentations);
++  const revalidated = await f.run('validate', {projectRoot: stage});
++  assert.equal(revalidated.succeeded, true, JSON.stringify(revalidated));
++  assert.deepEqual(revalidated.diagnostics, []);
++});
+diff --git a/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs b/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+index 3f0df731c8f..f43fa15aa4d 100644
+--- a/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
++++ b/AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs
+@@ -416,7 +416,54 @@ async function validateNativePresentations(input, sdk, compiler) {
+   const diagnostics = [...metadataDiagnostics];
+   const visited = new Set();
+   for (const [identifier, presentation] of Object.entries(declarations)) {
+-    if (!presentation || !['expo', 'scriptwidget'].includes(presentation.engine) ||
++    if (presentation?.contentType === 'openUI') {
++      // Validate the shared declaration and text envelope, not another OpenUI
++      // language or catalog. The installed Share host resolves the exact profile
++      // and its capabilities through the original native renderer.
++      const validKey = value => typeof value === 'string' && value.length > 0
++        && Buffer.byteLength(value, 'utf8') <= 256
++        && Buffer.from(value, 'utf8').toString('utf8') === value
++        && !/[\p{Cc}\p{Cf}]/u.test(value);
++      const matches = entries.filter(entry => entry?.id === identifier);
++      if (!['expo', 'nativescript'].includes(input.engine)
++          || matches.length !== 1 || matches[0].kind !== 'appIntent'
++          || typeof presentation.sourcePath !== 'string'
++          || !validKey(presentation.profileID) || !Number.isSafeInteger(presentation.profileVersion)
++          || presentation.profileVersion <= 0 || !validKey(presentation.resultStateKey)
++          || ['engine', 'sourceFormat', 'actions', 'input'].some(key => Object.hasOwn(presentation, key))) {
++        diagnostics.push(finding('MINIAPP_NATIVE_PRESENTATION_INVALID',
++          'OpenUI presentation ' + identifier + ' requires one appIntent entrypoint, sourcePath, an exact positive profile version, profileID and resultStateKey, without widget-only fields.',
++          'script.json', 'Use the OpenUIPresentationDefinition from the original system-surface declarations; native profile and Share availability are checked by the installed host.'));
++        continue;
++      }
++      const entryFile = child(input.sourceRoot, presentation.sourcePath);
++      if (presentation.sourcePath.includes('\\') || /^\p{L}:/u.test(presentation.sourcePath)
++          || slash(path.relative(input.sourceRoot, entryFile)) !== presentation.sourcePath) {
++        diagnostics.push(finding('MINIAPP_PRESENTATION_SOURCE_INVALID',
++          'OpenUI sourcePath must be a normalized package-relative path.', presentation.sourcePath));
++        continue;
++      }
++      if (!await fs.stat(entryFile).then(info => info.isFile(), () => false)) {
++        diagnostics.push(finding('MINIAPP_PRESENTATION_SOURCE_MISSING',
++          'Native presentation source does not exist: ' + presentation.sourcePath, presentation.sourcePath));
++        continue;
++      }
++      const actual = await fs.realpath(entryFile);
++      if (!inside(input.sourceRoot, actual)) throw new Error('Project source resolves outside its source directory: ' + presentation.sourcePath);
++      const bytes = await fs.readFile(actual);
++      const program = bytes.toString('utf8');
++      if (!program.trim() || !Buffer.from(program, 'utf8').equals(bytes)) {
++        diagnostics.push(finding('MINIAPP_PRESENTATION_PROGRAM_INVALID',
++          'OpenUI source must contain a nonempty UTF-8 program.', presentation.sourcePath));
++        continue;
++      }
++      // The existing package copier retains these bytes verbatim. Native import
++      // still enforces its original program limits and profile/rendering contract.
++      sourceFiles.push(entryFile);
++      continue;
++    }
++    if (!presentation || (Object.hasOwn(presentation, 'contentType') && presentation.contentType !== 'widget')
++        || !['expo', 'scriptwidget'].includes(presentation.engine) ||
+         !['jsx', 'tsx', 'javascript', 'expo-layout'].includes(presentation.sourceFormat) ||
+         (presentation.sourceFormat === 'expo-layout' && presentation.engine !== 'expo') ||
+         typeof presentation.sourcePath !== 'string') {
+@@ -481,18 +528,49 @@ async function validateNativePresentations(input, sdk, compiler) {
+   return {programs, sourceFiles, diagnostics: deduplicate(diagnostics)};
+ }
+ 
+-async function copyNativePresentationSources(input, programs, stage, declaredSources = []) {
++async function copyNativePresentationSources(input, programs, stage, declaredSources = [], protectedPaths = []) {
+   const sources = new Set(declaredSources);
++  const openUISources = new Set(Object.values(input.script.nativePresentations ?? {})
++    .filter(presentation => presentation?.contentType === 'openUI')
++    .map(presentation => child(input.sourceRoot, presentation.sourcePath)));
++  const mayCopyOpenUI = async (relative, bytes, target) => {
++    const conflict = () => Object.assign(
++      new Error('OpenUI presentation sources and resources must not replace generated or retained package content: ' + relative),
++      {miniAppCode: 'MINIAPP_PRESENTATION_OUTPUT_CONFLICT', filename: child(input.sourceRoot, relative)});
++    // Match the original archive collision policy for comparison only; do not
++    // change filesystem paths or the caller's raw source/profile/result keys.
++    const pathKey = value => value.normalize('NFC').toLowerCase();
++    const targetKey = pathKey(target);
++    if (protectedPaths.some(owned => inside(pathKey(owned), targetKey) || inside(targetKey, pathKey(owned)))) throw conflict();
++    // Check actual output ancestors as well as the leaf; an absent leaf below a
++    // link or non-directory must not be treated as an available destination.
++    for (let directory = path.dirname(target); inside(stage, directory); directory = path.dirname(directory)) {
++      try {
++        const info = await fs.lstat(directory);
++        if (!info.isDirectory() || info.isSymbolicLink()) throw conflict();
++      } catch (error) { if (error.code !== 'ENOENT') throw error; }
++      if (directory === stage) break;
++    }
++    let info;
++    try { info = await fs.lstat(target); }
++    catch (error) { if (error.code !== 'ENOENT') throw error; return true; }
++    if (!info.isFile() || info.isSymbolicLink()) throw conflict();
++    if (!(await fs.readFile(target)).equals(bytes)) throw conflict();
++    return false; // Preserve an already identical regular output without rewriting it.
++  };
+   for (const program of programs) for (const source of program.getSourceFiles()) {
+     if (!source.isDeclarationFile && inside(input.sourceRoot, source.fileName) &&
+         !source.fileName.includes(path.sep + 'node_modules' + path.sep)) sources.add(source.fileName);
+   }
+   for (const source of sources) {
+-    const target = child(stage, path.relative(input.sourceRoot, source));
++    const relative = path.relative(input.sourceRoot, source);
++    const target = child(stage, relative);
++    if (openUISources.has(source) && !await mayCopyOpenUI(relative, await fs.readFile(source), target)) continue;
+     await fs.mkdir(path.dirname(target), {recursive: true});
+     await fs.copyFile(source, target);
+   }
+-  if (sources.size && input.engine === 'nativescript') await copyResources(input, stage);
++  if (sources.size && input.engine === 'nativescript')
++    await copyResources(input, stage, undefined, stage, openUISources.size ? mayCopyOpenUI : undefined);
+ }
+ 
+ async function retainSources(input, stage, parsed, nativePrograms = []) {
+@@ -533,10 +611,10 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
+   }
+   await walk(input.sourceRoot);
+   await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); }, stage);
+-  return hashes;
++  return {hashes, destination};
+ }
+ 
+-async function copyResources(input, root, didCopy, excludedRoot = root) {
++async function copyResources(input, root, didCopy, excludedRoot = root, willCopy) {
+   const outputRoot = await fs.realpath(excludedRoot);
+   const copy = async (relative, ancestors = new Set()) => {
+     const actual = await fs.realpath(child(input.sourceRoot, relative));
+@@ -554,6 +632,7 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
+     if (!info.isFile()) throw new Error('Resource must be a regular file or directory: ' + relative);
+     const bytes = await fs.readFile(actual);
+     const target = child(root, relative);
++    if (willCopy && !await willCopy(relative, bytes, target)) return;
+     await fs.mkdir(path.dirname(target), {recursive: true});
+     await fs.writeFile(target, bytes);
+     didCopy?.(relative, bytes);
+@@ -981,20 +1060,23 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
+     await fs.mkdir(path.dirname(stage), {recursive: true});
+     await fs.mkdir(stage, {recursive: false});
+     ownsStage = true;
+-    const sourceHashes = await retainSources(input, stage, parsed, native.programs);
++    const {hashes: sourceHashes, destination: retainedSourceDirectory} = await retainSources(input, stage, parsed, native.programs);
++    const authoringPath = path.join(stage, 'hanlin.authoring.json');
++    const validationPath = path.join(stage, 'hanlin.validation.json');
+     if (input.engine === 'nativescript')
+       report.diagnostics.push(...await buildNativeScript(ts, input, parsed, stage, descriptor));
+     else if (input.engine === 'expo') await buildExpo(input, parsed, stage, descriptor);
+     else await buildScriptWidget(input, parsed, stage);
+-    await copyNativePresentationSources(input, native.programs, stage, native.sourceFiles);
++    await copyNativePresentationSources(input, native.programs, stage, native.sourceFiles,
++      [retainedSourceDirectory, authoringPath, validationPath]);
+     if (report.diagnostics.some(item => item.category === 'error')) return report;
+-    await writeJSON(path.join(stage, 'hanlin.authoring.json'), {
++    await writeJSON(authoringPath, {
+       schemaVersion: 1, engine: input.engine, entry: input.entry,
+       tsconfig: input.author.tsconfig ?? 'tsconfig.json', sourceRoot: 'source',
+       sourceHashes, compiledHashes: await fileHashes(stage, new Set(['source'])), sdk: report.sdk
+     });
+     // A failed receipt write must retain the failure result and owned-stage cleanup.
+-    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, succeeded: true,
++    await writeJSON(validationPath, {...report, succeeded: true,
+       sourceRoot: 'source', preparedPackagePath: undefined});
+     report.preparedPackagePath = stage;
+     report.succeeded = true;

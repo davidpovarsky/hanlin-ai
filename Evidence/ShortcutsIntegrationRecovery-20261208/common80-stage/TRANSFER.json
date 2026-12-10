@@ -1,0 +1,59 @@
+{
+  "operation": "one original single-use source packet transfer, no stage invocation",
+  "atUTC": "2026-12-08T17:20:26.481088+00:00",
+  "pid": 10685,
+  "pgid": 10685,
+  "sample": {
+    "utc": "2026-12-08T17:20:26.415685+00:00",
+    "ownAllocatedBytes": 3055616,
+    "ownFiles": 281,
+    "concurrentDisappearedEntries": 0,
+    "freeBytes": 34266472448,
+    "pressure": 1,
+    "swap": "total = 7168.00M  used = 5886.25M  free = 1281.75M  (encrypted)",
+    "swapouts": 24140186,
+    "pageSize": 16384,
+    "vmStat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     3991.\nPages active:                                 331911.\nPages inactive:                               288093.\nPages speculative:                              3730.\nPages throttled:                                   0.\nPages wired down:                             288848.\nPages purgeable:                                4172.\n\"Translation faults\":                    26180315737.\nPages copy-on-write:                       671107721.\nPages zero filled:                       15459621698.\nPages reactivated:                        1017201427.\nPages purged:                               69251396.\nFile-backed pages:                            194445.\nAnonymous pages:                              429289.\nPages stored in compressor:                   312995.\nPages occupied by compressor:                  98475.\nDecompressions:                           1068488824.\nCompressions:                             1510998700.\nPageins:                                   903275197.\nPageouts:                                    3288812.\nSwapins:                                    19810347.\nSwapouts:                                   24140186.\n",
+    "uid": 501,
+    "uidProcesses": 1880,
+    "uidProcessLimit": 2666,
+    "uidProcessHeadroom": 786,
+    "ownGroupID": null,
+    "ownGroupRSSBytes": 0,
+    "ownGroupPIDs": [],
+    "availablePagesEstimateBytes": 4785504256,
+    "globalProcesses": 2075,
+    "globalProcessLimit": 4000,
+    "globalProcessHeadroom": 1925,
+    "observedOwnCompilerPIDs": [],
+    "observedOwnCompilerAndGroupRSSBytes": 0,
+    "groupRSSScope": "Own process group plus exact compiler executable/UID/own-output matches, counted once. Shared build services excluded; global memory/swap guards retained."
+  },
+  "files": [
+    {
+      "name": "ROOT-ADMISSION.json",
+      "bytes": 6112,
+      "sha256": "169577aca66d144296af6118c53b23225080057b6b13f827addf48b29dd9c8cd"
+    },
+    {
+      "name": "STAGE.py",
+      "bytes": 20261,
+      "sha256": "8884d49cd73e9b6ce5ed3fdeff9e4b4b82bccf4969c0b227d4aa9a21fc1e2c2b"
+    },
+    {
+      "name": "source-payload-cdc06bb6.json.gz",
+      "bytes": 1556063,
+      "sha256": "cdc06bb6ab43f4968f6d8c41e103266f6e0c0eebaa9ceef100e2f22502c66d71"
+    }
+  ],
+  "signals": [],
+  "stageStarted": false,
+  "curlPID": 10693,
+  "curlPGID": 10693,
+  "curlReturncode": 0,
+  "curlStderr": "",
+  "curlPIDState": "ABSENT_ESRCH",
+  "curlGroupState": "ABSENT_ESRCH",
+  "status": "EXACT_PACKET_AND_STAGER_TRANSFERRED_NO_STAGE",
+  "finishedAtUTC": "2026-12-08T17:20:27.431719+00:00"
+}

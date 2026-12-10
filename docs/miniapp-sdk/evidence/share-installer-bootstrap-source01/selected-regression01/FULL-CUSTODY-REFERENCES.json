@@ -1,0 +1,48 @@
+{
+  "kind": "REFERENCES_TO_UNMODIFIED_COMPLETE_ORIGINALS_NOT_REPLACEMENT_CLOSURES",
+  "references": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline01-custody/CLOSURE.json",
+      "bytes": 247061,
+      "sha256": "c69fa4f3e727dd9699b3fa98dd7863723e825133e4ee65138845be38f8ff6a71"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/candidate01-custody/CLOSURE.json",
+      "bytes": 247097,
+      "sha256": "170e6ea6a78be7f57cbb374401ab8db16b25e454b472605ed1f312ec6f6c067f"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source01/INPUTS-CURRENT.json",
+      "bytes": 146146,
+      "sha256": "4f5c366688f18603e80d1634d6205aa9c2e734683647247b7c65249abbf14dbb"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source01/RUN.py",
+      "bytes": 11611,
+      "sha256": "5496301e3269775a3c0eab4bb1b79067f82c419b6d32232d8d84af735c989eea"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/portable-driver-source02/CLOSE.py",
+      "bytes": 9079,
+      "sha256": "a9d72c8408b28b1ada3519af9a5c41ab3a3c55ef8b1f2bab5d896936b36ba2cf"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-installer-bootstrap-source01/REVIEW.json",
+      "bytes": 11870,
+      "sha256": "17983e43d1a5703b49437ce9fce2c3c65c14005f14b0944b27da5eeea4e487db"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-share-installer-bootstrap-driver-source01/REVIEW.json",
+      "bytes": 7286,
+      "sha256": "edc3ab7bfd06d16fc3ba964ff727edde7584c18397041cb4b66d54f6977e68e5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-installer-bootstrap-local-commit01/LOCAL-COMMIT.json",
+      "bytes": 13263,
+      "sha256": "bd9902b1a90be25fc462f46e27ded2e494fe5b6e31ca01ae40da28ebbe22dc2f"
+    }
+  ],
+  "originalProtectedRows": 209,
+  "originalDistinctProtectedPaths": 207,
+  "whyNotCopied": "The two complete paired custody records include duplicate full physical vectors. Their original hashes, Root acceptance and authentic closure-provider outputs are preserved; this reference file is not a new closure or a substitute for the originals."
+}

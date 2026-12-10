@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_TS_SERVICE_DELIVERED_ID_FOCUSED_TESTS",
+  "scope": "One complete directly affected original Node test-file execution; original14 methods and three new ordinary synthetic identity contracts. No Swift/native/foreign invocation.",
+  "startUTC": "2026-12-09T01:52:19.825486+00:00",
+  "elapsedSeconds": 0.27798846107907593,
+  "argv": [
+    "/usr/local/bin/node",
+    "--test",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3",
+  "nodeVersion": "v24.22.0",
+  "exitCode": 0,
+  "timeoutOccurred": false,
+  "outerTestSeconds": 15,
+  "files": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "sha256": "88f79e97a9f6b3dbf00be43edbde6926a7506cd007427513f8bf3f4be62e1d3a"
+    }
+  ],
+  "sourcesUnchangedDuringRun": true,
+  "sameBaselineTests": true,
+  "reportedNodeCounts": {
+    "tests": 33,
+    "suites": 0,
+    "pass": 33,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "stdoutSHA256": "c693be8919bcaf827e178692127d2327322a99a29b8aa73f15892e6c20791627",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeSwift": "NOT_RUN",
+  "externalService": false
+}

@@ -1,0 +1,143 @@
+{
+  "title": "Independent original CI pattern-major AB driver and six-input preparation review",
+  "reviewer": "/root/shortcuts_source",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Read-only review of frozen original-driver derivatives and current six-input custody. The immediate admission recommendation covers one AB invocation only after Root's remaining conditions. CD is reviewed as an inert future derivative, not granted execution.",
+  "candidate": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01",
+    "manifestSHA256": "02d49888a153450305f6c7c93ff632d2d55090790c8393587b1fcd798a4a55f7",
+    "payloads": 16,
+    "payloadBytes": 159192,
+    "AB": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-AB.UNBOUND.py",
+      "sha256": "ea3d8c50f37c8206c5efcde707cec65e1aba80ff64c1abaacfb76ab23f3ae45a",
+      "bytes": 8759
+    },
+    "CD": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/RUN-CD.UNBOUND.py",
+      "sha256": "0a910841dec3428f8c68c5d7305526d6597efdd9cd74923af9673f8595055559",
+      "bytes": 8745
+    },
+    "inputVector": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/driver-source01/INPUTS.json",
+      "sha256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1"
+    },
+    "authorReadback": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/custody01/READBACK.json",
+      "sha256": "341a86587efa870661454fe47ad5f9ef27b52b845c0b3706355ce3e47dd5189c"
+    }
+  },
+  "sourceReview": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-planner-pattern-major-source01/REVIEW.json",
+    "sha256": "ee17790f8121ef71f2c363487ae75c287fd960558bb6f47a30bcd072eb0e8c8c",
+    "boundary": "Prior source semantics, original 125 methods and five added contracts remain frozen; this review does not replay tests or claim measured performance."
+  },
+  "original": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/remaining-source02/RUN.py",
+    "sha256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+    "inputVectorSHA256": "b1e8eec93f6e232b0dd70d77e7372abb3442b84f1a63361c4fd5154a06a88925",
+    "selectionSHA256": "aa337b4c2401c2b7f53ccec5edbf774767a41738e2b45170a3b87346080f7e88"
+  },
+  "independentChecks": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-pattern-major-validation-driver01/INDEPENDENT-CHECKS.json",
+    "sha256": "02b2dd6df3504ffaba0a1c6384b47e7917c883caeed62022b1db97aa45726d1d",
+    "bytes": 17369
+  },
+  "sourcePreservation": {
+    "wholeInverse": "Each derivative independently reversed through 16 groups / 17 literal occurrences to the complete original 7a06 bytes.",
+    "helperBodies": "All three original write/git/allocation function bodies and ASTs match exactly.",
+    "fullLoop": {
+      "bytes": 1650,
+      "sha256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+      "range": "records=[] through before the final HEAD custody assertion"
+    },
+    "namedLoop": {
+      "bytes": 1639,
+      "sha256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+      "range": "for name,argv in commands through before the final HEAD custody assertion; excludes the records=[] prefix"
+    },
+    "changedData": "Owned worktree/evidence/phase paths; fixed b9a head and input/selection hashes; exact two-file dirty status; cohort counts; truthful prior-evidence/125-preservation labels; resourceCommit null. No process-control, timeout, environment, oracle or cap edits.",
+    "retainedOriginalBehavior": "The original two-command loop starts a new child session, captures raw stdout/stderr, waits 60 seconds, then applies only its original TERM/5 and KILL/2 sequence. It records one immediate PID/PGID absence observation. A nonzero result, timeout, or non-ESRCH known scope writes FAILED and exits before the final success-custody assertions."
+  },
+  "inputAndSparseCustody": {
+    "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+    "files": 6,
+    "runtimeFiles": 4,
+    "guidanceRows": 2,
+    "protectedMetadataRows": 6,
+    "tools": 2,
+    "currentPlannerSHA256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+    "currentTestSHA256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+    "unchangedMapSHA256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+    "unchangedWorkflowSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+    "originalGitBlobs": "All six declared baseline blob identities and bytes independently match fixed b9a; four unchanged current files match those baseline bytes, and both candidate files match the reviewed current hashes.",
+    "currentStatus": "Exactly two unstaged modified planner/test paths, no staged paths. No map modification.",
+    "physical": "All six inputs remain regular, UID 0, nlink 1, physical 0664 / Git 100644; no chmod. All six index/HEAD/sparse/config.worktree/common-config/owned-ref identities and bytes were read and matched the declared vector before and after this peer's reads.",
+    "preparation": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-validation01/preparation01/RESULT.json",
+      "sha256": "c91a730cfa717ddb9dd1b44420503dc23a03ebfeaa0868c74703a948af890ea4",
+      "beforeSHA256": "0ebd04883c66e1df6d92e4d13e01326cf2736f8830a2cc74a154784285b4a49e",
+      "stepsSHA256": "2f915ef0f8cc9c3f8f600e8b7ec68db178c86d1f74ea16296425c722eb0b89c9",
+      "additionalLogicalBytes": 456140,
+      "scope": "The original two sparse lines are retained, with exactly the map, workflow, AGENTS and PROJECT_AGENT_GUIDANCE added. One original sparse-checkout set --no-cone --stdin operation changed only index and sparse metadata; old source-review metadata remains historical, not relabeled current."
+    },
+    "toolsQualified": "Current /usr/bin/python3 resolves to /usr/bin/python3.12 and /usr/bin/git remains canonical. Both complete binary hashes/sizes/modes/UID/nlink match the original vector exactly. No version command, tool installation or replacement was performed.",
+    "sourceReadbackBoundary": "Author readback and current independent checks agree. This does not assert that future files cannot change; the original driver will recheck them at execution."
+  },
+  "selection": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-ci-planner-pattern-major-source01/CANDIDATE-TEST-SELECTION.json",
+    "sha256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+    "counts": [
+      30,
+      30,
+      48,
+      22
+    ],
+    "total": 130,
+    "derivation": "Independently parsed frozen test AST, sorted methods in the original unittest order, and joined every actual argv element. The first 108 methods belong to Planner, followed by 14 Comprehensive and 8 Ledger; A/B/C split Planner at 30/60. No duplicate, missing or excluded method.",
+    "AB": "One original invocation, A30 then B30. Exact prefix /usr/bin/python3 -B -m unittest -v, cwd the owned worktree, PYTHONPATH Scripts/CI/Tests and private output TMPDIR.",
+    "CD": "Only a later separately admitted invocation, C48 then D22, after authentic AB summary/case-ledger/paired custody. No AB replay.",
+    "priorEvidence": "AB's previousResult is the authentic current-head planner timeout d3dae986, previousLedger is a source-derived selection (not executed outcomes), and previousCustody is the authentic 13e013 timeout closure. All three references were independently hash-joined. CD's three future evidence hashes remain null."
+  },
+  "limits": {
+    "childSeconds": 60,
+    "termDrainSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerSecondsPerInvocation": 180,
+    "childrenPerInvocation": 2,
+    "addressSpaceCapBytes": 268435456,
+    "perFileOutputCapBytes": 8388608,
+    "ownedAllocationCapBytes": 67108864,
+    "minimumHostFreeBytes": 5368709120,
+    "minimumMemAvailableBytes": 1073741824,
+    "boundary": "Original per-process RLIMIT_AS/FSIZE and pre/post aggregate allocation checks remain; they are not a new continuous descendant-tree memory/disk monitor. Outer180 is an original transport admission bound, not a new watchdog inside the driver. Two child worst-case 134 seconds leave outer margin; no four-child single180 invocation is proposed.",
+    "outcomes": "Fresh gates and measured current outcomes are not inferred from source. Prior whole-module60s timeout and prior current-head planner60s timeout stay historical failures."
+  },
+  "admissionRecommendation": {
+    "AB": "No blocking source or current input-custody finding. Recommend Root's already conditional single AB admission only after an authentic current 64 MiB / 256 MiB resource notice, exactly one resourceCommit binding in a separately retained derivative, the required original fresh gates, and Root's final review.",
+    "resourceMetadata": "resourceCommit None in the frozen source is metadata, not a code-enforced authorization gate. The UNBOUND label/selection nulls are not themselves an operational permission. Root/P must follow the externally owned actual admission/binding protocol.",
+    "CD": "No execution recommendation yet. Future result/ledger/custody hashes must be bound only to actual accepted AB evidence, with a fresh Root grant and retained exact literal inverse. This task will review that later binding separately.",
+    "afterActual": "Retain each raw terminal and one immediate original closure observation. Perform the separately authorized paired known-PID/PGID and source/input custody before accepting AB. Do not convert that scoped evidence into arbitrary-descendant/global-idle or native acceptance."
+  },
+  "diagnostics": [
+    "Author PRE and SUMMARY use two different original116 metadata key spellings. The retained authoring count diagnostic was corrected only in assembly bookkeeping; both truthful new125 labels are explicit inverse groups.",
+    "Reviewer connector Internal error plus mistyped inbox preflight hash are retained. A fresh read proved the new own scope absent before corrected creation; no source/runtime inference.",
+    "Reviewer display attempt requested the entire 1.16 MB preparation step log and was truncated by the connector; bounded metadata/command/hash projections were then read. Full payload hashes were computed remotely. No full displayed-body claim is made for the large captured Git stdout values.",
+    "Reviewer checker initially treated selection.methods as an array although it is the declared integer count. The raw assertion is retained; correction compared count to AST-derived length and argv to the complete AST-derived selectors. No author bytes changed.",
+    "A chat-only optional stored-value slice caused a TypeError after both selection metadata displays. It made no tool, file or candidate action."
+  ],
+  "executed": {
+    "candidateDrivers": 0,
+    "tests": 0,
+    "planner": 0,
+    "compiler": 0,
+    "generator": 0,
+    "Mac": 0,
+    "native": 0,
+    "GitMutation": 0,
+    "authorFileWrites": 0
+  },
+  "nativeAcceptance": "NOT_RUN_AND_NOT_INFERRED",
+  "atUTC": "2026-12-09T21:01:38.082451+00:00"
+}

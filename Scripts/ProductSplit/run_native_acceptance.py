@@ -33,7 +33,7 @@ UI_PLANS = {
                   'HanlinMiniAppsUITests/MiniAppsNativeScriptWindowUITests',
                   'HanlinMiniAppsUITests/MiniAppsNativeScriptPackageWindowUITests'], 26),
     'baseline': (['HanlinMiniAppsUITests/HanlinMiniAppsUITests',
-                  'HanlinMiniAppsUITests/MiniAppsProviderUITests'], 24),
+                  'HanlinMiniAppsUITests/MiniAppsProviderUITests'], 25),
     # The complete affected scope includes the original producer cases plus
     # actual per-window NativeScript UI/lifetime. Authenticate and retain the
     # unchanged individual native passes before selecting only remaining cases.

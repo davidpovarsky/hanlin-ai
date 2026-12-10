@@ -1,0 +1,22 @@
+{
+  "atUTC": "2026-12-09T04:33:04.317769+00:00",
+  "sourceCommit": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "fourExactOriginalCaseIDs": [
+    "test_affected_validation.AffectedValidationPlannerTests.test_unknown_widget_archive_still_fails_closed",
+    "test_affected_validation.AffectedValidationPlannerTests.test_unknown_path_fails_planner_without_full_fallback",
+    "test_affected_validation.TestDependencyLedgerTests.test_ledger_fails_closed_on_unknown_suite",
+    "test_affected_validation.TestDependencyLedgerTests.test_consumed_docs_not_treated_as_no_impact"
+  ],
+  "caseCount": 4,
+  "PASS": 4,
+  "FAIL": 0,
+  "SKIP": 0,
+  "testSource": "Scripts/CI/Tests/test_affected_validation.py",
+  "testSourceSHA256": "4a726034b9735d7017e4e3af00c2b36c06e29144aae06df52a461b8a5335f55d",
+  "resultSHA256": "1baefda564ebf7f9cf3a6a42b40637f01070e1d52d9d9a0075b052ed2bf4444a",
+  "rawSHA256": "468aa5dd4b9bb49ad547c4553480746828002d10ea389184adb98d66c872d704",
+  "reachabilityCheckSHA256": "47a8f6942424546f5e5b36f1b9d385729822df90f65e1687571126cd4e4105e9",
+  "originalBroad835": "Retains its ed143 identity; no 839-test total or whole-Radar qualification",
+  "SwiftAndNative": "NOT_RUN",
+  "closure": "Synchronous completion of these commands only; no independent kernel/global-host claim"
+}

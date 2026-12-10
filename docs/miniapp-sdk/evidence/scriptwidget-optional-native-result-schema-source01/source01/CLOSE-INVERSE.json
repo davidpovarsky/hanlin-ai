@@ -1,0 +1,19 @@
+{
+  "original": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/DriverSource/CLOSE.py",
+    "bytes": 3540,
+    "sha256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857"
+  },
+  "changes": [
+    {
+      "old": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01",
+      "new": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01"
+    },
+    {
+      "old": "assert phase in ('baseline','generator','candidate')",
+      "new": "assert phase in ('baseline','candidate')"
+    }
+  ],
+  "reverseOrder": true,
+  "originalPairedLoopAndJoinUnchanged": true
+}

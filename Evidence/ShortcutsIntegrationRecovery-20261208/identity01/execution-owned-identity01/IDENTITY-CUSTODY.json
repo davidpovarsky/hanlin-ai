@@ -1,0 +1,71 @@
+{
+  "owner": "/root/shortcuts_source",
+  "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+  "status": "OWN_CHILD_IDENTITY_NOT_QUALIFIED",
+  "workerPID": 88442,
+  "workerPGID": 88440,
+  "uid": 501,
+  "euid": 501,
+  "sourceCommitReferenceOnly": "d3a0f11f2ba2a488aeda6e9c4477f9b22d875c51",
+  "observerSHA256": "5d2ca4bc64e826324649c56fd4eb5fe61152c41ca50c53a547b3f875d06e4259",
+  "helperSHA256": "bb7bf573867ac5640466a86c3e2597bfb3b013939e3132f204b9f399a02ebf34",
+  "installedHeaders": [
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/libproc.h",
+      "bytes": 7575,
+      "sha256": "246d87709fc6b9157ce5cf3c475656ac48e0e1ae8bbdc46cf45acd34294448cd"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/proc_info.h",
+      "bytes": 31262,
+      "sha256": "e427fa96b348537b21552b9de71e01039410bcad2cedee5584c5e5fddafd70fc"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/param.h",
+      "bytes": 9948,
+      "sha256": "10d7a9553d341c5bc0b473444802920a7ec2e6222281eeaeb61b32dfff29c4b4"
+    },
+    {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/syslimits.h",
+      "bytes": 6296,
+      "sha256": "170629c923b4ef2b7132dc8a9d71e9f010332bada56363f619b7c758e17d2c83"
+    }
+  ],
+  "childrenInspected": 0,
+  "privateReadCalls": 1,
+  "fleetScan": false,
+  "rawEnvironmentOutput": false,
+  "signalsFromWorker": [],
+  "resolverExecuted": false,
+  "nativeProductBuild": false,
+  "scope": "One owned Python child and helper self-control only; no Git/Xcode inheritance or complete detached discovery qualification.",
+  "errors": [
+    {
+      "type": "RuntimeError",
+      "errno": null
+    }
+  ],
+  "childCreationWallBeforeNs": 1796749284266857000,
+  "childPID": 88446,
+  "childPGID": 88440,
+  "childReadyObservedWallNs": 1796749284290350000,
+  "childReady": {
+    "event": "OWN_CHILD_READY",
+    "runUUID": "7b90ae34-746f-4652-ba6f-d3437341f9d3",
+    "pid": 88446,
+    "ppid": 88442,
+    "pgid": 88440,
+    "uid": 501,
+    "euid": 501,
+    "executable": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+    "cwd": "/Users/m1/builds/hanlin-s3-darwin-identity-3be487f3/execution-owned-identity01/owned-child-cwd",
+    "syntheticMarkerExact": true,
+    "wallTimeNs": 1796749284290258000,
+    "autonomousDeadlineClock": 1233098.127098
+  },
+  "privateReadStartedClock": 1233093.127312,
+  "childReturnCode": 0,
+  "childPIDState": "ABSENT_ESRCH",
+  "controlSourcesUnchanged": true,
+  "groupClosureDeferredToOriginalGuardian": true
+}

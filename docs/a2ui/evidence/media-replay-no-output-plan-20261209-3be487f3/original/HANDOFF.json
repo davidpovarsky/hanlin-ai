@@ -1,0 +1,110 @@
+{
+  "schema": "MEDIA_PENDING_FIXTURE_PORTABLE_PLAN_FINAL_HANDOFF_1",
+  "status": "PASS_ORIGINAL_NO_OUTPUT_PLAN_ONLY",
+  "head": "0b4a2242c7297273e3d81a4caf3677af0caa48a7",
+  "sourceCommitParent": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "sourceTree": "db043d9cf66858c0481c918111111046dca8c236",
+  "localPublication": {
+    "receipt": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/local-publication01/LOCAL-COMMIT.json",
+    "sha256": "418228496c5015957f8820d1d160ac4fe670f5da90269553bf652381c3608c33",
+    "paths": 31,
+    "products": 3,
+    "compactProof": 28
+  },
+  "portable": {
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "docs/a2ui/prepare_media_replay_ui.py"
+    ],
+    "cwd": "/mnt/development/projects/worktrees/hanlin-media-workspace-pending-retirement-3be487f3",
+    "startedUTC": "2026-12-09T19:26:38.694370+00:00",
+    "endedUTC": "2026-12-09T19:26:39.714097+00:00",
+    "reportedDriverElapsedSeconds": 1.019725359044969,
+    "returncode": 0,
+    "invocations": 1,
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/RESULT.json",
+      "sha256": "6ee23bdea2d794bfdf3b878afefa5165ed53711cc8691e2d24740e93b5ce50f1"
+    },
+    "raw": {
+      "stdout": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/stdout.json",
+        "bytes": 333763,
+        "sha256": "55513e276af84b510a4cf574ab471e80413f7a693dc0217520869be0bd9ed517"
+      },
+      "stderr": {
+        "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "sourceFiles": 1554,
+    "sourceBytes": 48705123,
+    "mediaMethodsSelected": 12,
+    "workspaceMethodsSelected": 6,
+    "totalMethodsSelected": 18,
+    "projectSpecSHA256": "1537ef5e775ad60b4de2c23ecf7384404da1f861af5af33a7a5c0bfbab96d53d",
+    "planScope": "shared SDK component UI; full app/provider/domain persistence/Share/Snippet/physical NOT_RUN"
+  },
+  "closure": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/execution01/KNOWN-CLOSURE-READBACK.json",
+    "sha256": "9fd30990b1a0df144531c5b9b7a0be4410bbe8935a741eb5a65fc13ff21b2ed5",
+    "pid": 3895901,
+    "pgid": 3895901,
+    "pairedESRCH": true,
+    "signals": 0,
+    "allDescendantsClaim": false
+  },
+  "custody": {
+    "protectedCommittedFiles": 31,
+    "extraTrackedInputs": 1553,
+    "physicalWorktreeFilesIncludingGitFile": 1585,
+    "allBytesModesGitBlobsExact": true,
+    "headIndexSparseTrackedVectorSharedConfigUnchangedDuringProducer": true,
+    "clean": true,
+    "materializationReceiptSHA256": "72cd4fa07350cbc44930fe6742ec1bbfa893ebdb755ac430275488635b9be09a",
+    "inputManifestSHA256": "7f74e1b4d6403c7cf59b6bb31460326e15334499872117b25e31c0154b1a9808",
+    "sparseExpansionWasExplicitlyAuthorized": true,
+    "finalIndexSHA256": "2becdf534a088a50d307b9dcea59b877392c33a0d177a15fb361341629b4b477",
+    "finalSparseSHA256": "303188657510346a87b01438bc7a76939c061b088f3fb2f9f549daf8ed47ec3a"
+  },
+  "budgets": {
+    "wholeOwnedDiskCapBytes": 67108864,
+    "lastObservedAllocatedBytes": 63217664,
+    "addressSpaceBytes": 268435456,
+    "hostFreeFloorBytes": 5368709120,
+    "hostAvailableMemoryFloorBytes": 1073741824,
+    "childSeconds": 60,
+    "termSeconds": 5,
+    "killWaitSeconds": 2,
+    "outerSeconds": 180,
+    "rawOutputCeilingBytes": 8388608,
+    "actualOutputBytes": 333763,
+    "additionalWholeBudgetOutputGuard": "Both raw files were further bounded by the measured remaining whole-scope budget; no threshold increased."
+  },
+  "diagnostics": [
+    "Preparation-only interior-! filename predicate rejected before writes; exact literal sparse inclusion corrected.",
+    "Original raw tool JSON literal newline trailer retained; separate decoded view bound.",
+    "Driver provenance hash transcription missing two digits retained; exact original byte digest in DRIVER-BINDING02.",
+    "Prior source33/producer hold/three-path resolution and all publication diagnostics remain unchanged outside this new run."
+  ],
+  "release": {
+    "messageID": "msg-d7387c57da73495ebd827347ab9777d2",
+    "receipt": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-media-taskworkspace-pending-source01/no-output-plan01/RESOURCE-RELEASE.json",
+      "bytes": 1626,
+      "sha256": "d122208dd8c599587014108716683d266545f37afef2b15762434acec852b027"
+    }
+  },
+  "acceptanceLimits": {
+    "nativeMethods": "18 NOT_RUN",
+    "nativeOutputCreated": false,
+    "compilerExecuted": false,
+    "dependencyResolveExecuted": false,
+    "macCalls": 0,
+    "workflowDispatches": 0,
+    "producerReplay": false,
+    "mergedRootVectorNotAutomaticallyQualified": true
+  }
+}

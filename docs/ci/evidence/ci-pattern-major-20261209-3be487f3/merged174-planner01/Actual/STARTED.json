@@ -1,0 +1,32 @@
+{
+  "atUTC": "2026-12-09T22:11:46.435138+00:00",
+  "head": "17449361a75d9baf9232efad31a4158041e12f04",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--base-sha",
+    "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+    "--head-sha",
+    "17449361a75d9baf9232efad31a4158041e12f04",
+    "--event-name",
+    "workflow_dispatch",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-root-integration01/ci-plan01/CI-PLAN.json"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3",
+  "plannerSHA256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+  "purpose": "Original affected-validation planning only; no workflow dispatch or tests",
+  "limits": {
+    "seconds": 60,
+    "TERMDrain": 5,
+    "KILLWait": 2,
+    "childAddressSpaceBytes": 536870912,
+    "perFileBytes": 8388608,
+    "diskCapBytes": 33554432
+  },
+  "preflight": {
+    "freeBytes": 12289986560,
+    "availableRAMBytes": 7619133440
+  }
+}

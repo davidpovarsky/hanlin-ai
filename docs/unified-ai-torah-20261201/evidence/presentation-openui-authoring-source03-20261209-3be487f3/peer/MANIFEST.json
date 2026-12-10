@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "scope": "Independent OpenUI source03 peer; source/raw evidence only",
+  "payloads": 25,
+  "payloadBytes": 391189,
+  "files": [
+    {
+      "path": "AUTHOR-CURRENT-INPUT-CUSTODY.json",
+      "bytes": 127897,
+      "sha256": "df3ef7afad55213186d9d646f10427f71dc95c2aa34ed4ee8735a6be6395647d",
+      "mode": 420
+    },
+    {
+      "path": "AUTHOR-MANIFEST.json",
+      "bytes": 27655,
+      "sha256": "5359cfc870312af294ae2e903831ba66d08f68797c0abd8e08444bbd38ec5dce",
+      "mode": 420
+    },
+    {
+      "path": "AUTHOR-README.md",
+      "bytes": 7852,
+      "sha256": "a8d7fef2d0dd8679cbd665e559596b249fd1786f4dffa64249927f30e3ba746b",
+      "mode": 420
+    },
+    {
+      "path": "AUTHOR-TEST-LEDGER.json",
+      "bytes": 3529,
+      "sha256": "a13fa8da2f8546adf6b001cac909878e55588d5af38b90ca5ac6d4b8608e95de",
+      "mode": 420
+    },
+    {
+      "path": "CHECK-COHORT.py",
+      "bytes": 2289,
+      "sha256": "dc1d4cc649966b3c39e2b42e9924ea96b7477881acf301f72193c2dc3d9bc7cb",
+      "mode": 420
+    },
+    {
+      "path": "CHECK-INPUTS-RAW.py",
+      "bytes": 4074,
+      "sha256": "30845c2fb2869fd2a625db50383d88fca2eab5a94279efcdfbe89b3d248e7974",
+      "mode": 420
+    },
+    {
+      "path": "CHECK-SOURCE.py",
+      "bytes": 4411,
+      "sha256": "3479773fb5621d7e9a4493453973ccf9e957760c60bae1c29dbaea7c0896846d",
+      "mode": 420
+    },
+    {
+      "path": "Current/miniapp-authoring.mjs",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+      "mode": 420
+    },
+    {
+      "path": "Current/miniapp-authoring.test.mjs",
+      "bytes": 53432,
+      "sha256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-COHORT-CHECKS.json",
+      "bytes": 1002,
+      "sha256": "057cf0125ef7269cfe8c56461c8902ce5e49b94e2945acc397b67d5c18fe5181",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-INPUT-RAW-CHECKS.json",
+      "bytes": 2069,
+      "sha256": "1b2db5d613c1becf52b286295e197ae5ff26dda2be4a12b38d08b8b20a6c7a7a",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-SOURCE-CHECKS.json",
+      "bytes": 6897,
+      "sha256": "7494d247602844efcec92386ae17f50ec422a928fa1512e844cd3e6b145793c9",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 26176,
+      "sha256": "a9ae4457a7b8f52e3a6657af687955c1e95e04b102c991cb19394471ec62348b",
+      "mode": 420
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 11647,
+      "sha256": "8807d995fb4eef778bce427935d5d1f16eb0bc1a971e9c5e8baee13d12748756",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE03-DELTA.patch",
+      "bytes": 1229,
+      "sha256": "05e34a1bfc1128bdfa4b5c979eb78b4596929a81d53a179cc784167ccabee506",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE03-REVERSAL.json",
+      "bytes": 1619,
+      "sha256": "a254fff78f91b3ce4396b88bc21d2a57bf424e3341bc82ed36c48b5c3d2848ef",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-alias01/RESULT.json",
+      "bytes": 2041,
+      "sha256": "97b025b80c811bd95023e37bcaff93b4adafa0f6d1c0f12d39e6d9d22adb38ff",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-alias01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-alias01/stdout.log",
+      "bytes": 205,
+      "sha256": "32384797ca6db2e7483ede4ad0bf70018ac2a6c443cc9fae67989a8512171028",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-positive03/RESULT.json",
+      "bytes": 2145,
+      "sha256": "fbfa7b9a4dae9ff7e8f41db845b5110b038f4cd3c58843e612c181a6a4cccd97",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-positive03/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-positive03/stdout.log",
+      "bytes": 318,
+      "sha256": "b19968ba03c5b23979ebbd651902e31fa02d00d3a8b66c3b0f4628d3928156e3",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-reference02/RESULT.json",
+      "bytes": 2142,
+      "sha256": "7cb09e6dd0a014851c7b09a3bc6a4c1be55177374508de43225a413a5296e0f3",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-reference02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "actual/successor03-reference02/stdout.log",
+      "bytes": 308,
+      "sha256": "d60d211f28d9149f6aeedecd9eafd6c4024ba16f67521d372ac655696e85d393",
+      "mode": 420
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "kind": "NEXT_SHARE_SOURCE_REUSE_SCOPE",
+  "observedUTC": "2026-12-08T23:16:12.394484+00:00",
+  "rootSourceRead": "47e71e4036e9f50c10fe2d1b3365d8d671b91e54",
+  "frozenCancellationCommit": "cfeb6c757e50a5b23e320b42e764a44b68465642",
+  "task": {
+    "id": "1221152680456641",
+    "name": "MINIAPPS-UX-SHARE-03",
+    "assignee": null,
+    "historicalSourceComments": [
+      "1221248374833719",
+      "1221251186992006"
+    ]
+  },
+  "finding": "Current combined consumer lacks original owned package ingestion/Open In/active-host wake wiring. This is an integration gap with existing original source, not a request for a new parser/store/queue.",
+  "currentEvidence": "CURRENT-SOURCE-READ01.json",
+  "exactOriginalFivePreimages": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "originalPreimageBlob": "cfcc0691078edec6965e0050b16612f0275de9d1",
+      "currentRootBlob": "cfcc0691078edec6965e0050b16612f0275de9d1",
+      "exact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "originalPreimageBlob": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
+      "currentRootBlob": "00341597ea77fb9ad2e5ef203e32fdc202e7857c",
+      "exact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "originalPreimageBlob": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+      "currentRootBlob": "6f57c21488337bea06c88e74fe64e2bb46e014c7",
+      "exact": true
+    },
+    {
+      "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "originalPreimageBlob": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+      "currentRootBlob": "4b6dc97ff586628c9a1c86b5d49878f98d597cac",
+      "exact": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "originalPreimageBlob": "55c40d3342d2422e6887eb8331c24fd561be88c8",
+      "currentRootBlob": "55c40d3342d2422e6887eb8331c24fd561be88c8",
+      "exact": true
+    }
+  ],
+  "originalSources": [
+    {
+      "commit": "8a5cf4f027c2f80ff335639e030adacac1317bb8",
+      "scope": "Five original host/UI/test ingress edits",
+      "patchSHA256": "49819932356048f98b42b11f5780a5bcfd1fa9d4333e46edfa11167e45ec62aa"
+    },
+    {
+      "commit": "4b0184f06db008c73f177aa484394664755b1b0f",
+      "scope": "Original wake and corrupt-item non-starvation refinements; only narrow wake hunk in newer Share controller",
+      "patchSHA256": "99d02b0e52bfbf325da110916e6b4d58835bc44c4bd3e944483179a5d0ab3f81"
+    },
+    {
+      "commit": "33771f7ed37960d852708af92de896bf5d267dae",
+      "scope": "Exact two-file ZIP type correction and original tests, read through canonical GitHub connector; local short object absent",
+      "sourceReceipt": "ORIGINAL-OPENIN-COMMIT-GITHUB.json"
+    }
+  ],
+  "scopePaths": [
+    "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+    "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+    "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+    "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+    "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift"
+  ],
+  "mustPreserve": [
+    "Original HanlinShareInboxStore/loader/owned file verification and HanlinPackageCenter validation",
+    "Current Share committed-batch/terminal/cancellation guards; do not replace whole newer controller",
+    "Current cfeb cancellation source and Form validation source",
+    "Original UI/API authoring dependencies and ordinary QuickLook behavior",
+    "No broad12-commit range merge; GitHub compare reports12 ahead commits with unrelated changes"
+  ],
+  "currentAPIs": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift",
+      "bytes": 34543,
+      "sha256": "8adb42c0f8b480dc38f454f637abcd698e8e673eb328d162413ae7ffb25d9896",
+      "spans": [
+        {
+          "line": 20,
+          "text": "    static let hanlinMiniAppPackageTypes: [UTType] = [.hanlinScriptingPackage, .zip]\n}\n\nstruct ScriptingPackageImportView: View {\n    let platform: HanlinScriptingPlatform\n    var initialImportURL: URL? = nil\n    var existingImportAttemptID: UUID? = nil\n    var onInstalled: (() -> Void)? = nil\n    @Environment(\\.dismiss) private var dismiss\n    @State private var showsImporter = false\n    @State private var diagnosticsSelection: MiniAppImportDiagnosticsSelection?\n    @State private var importPresentationID = UUID()\n    @State private var didImportInitialURL = false\n    @State private var ownedImportAttemptID: UUID?\n    @State private var selectionTask: Task<Void, Never>?"
+        },
+        {
+          "line": 22,
+          "text": "\nstruct ScriptingPackageImportView: View {\n    let platform: HanlinScriptingPlatform\n    var initialImportURL: URL? = nil\n    var existingImportAttemptID: UUID? = nil\n    var onInstalled: (() -> Void)? = nil\n    @Environment(\\.dismiss) private var dismiss\n    @State private var showsImporter = false\n    @State private var diagnosticsSelection: MiniAppImportDiagnosticsSelection?\n    @State private var importPresentationID = UUID()\n    @State private var didImportInitialURL = false\n    @State private var ownedImportAttemptID: UUID?\n    @State private var selectionTask: Task<Void, Never>?\n    @State private var isPreparingImport = false\n    @State private var isInstallingOwnImport = false"
+        },
+        {
+          "line": 24,
+          "text": "    let platform: HanlinScriptingPlatform\n    var initialImportURL: URL? = nil\n    var existingImportAttemptID: UUID? = nil\n    var onInstalled: (() -> Void)? = nil\n    @Environment(\\.dismiss) private var dismiss\n    @State private var showsImporter = false\n    @State private var diagnosticsSelection: MiniAppImportDiagnosticsSelection?\n    @State private var importPresentationID = UUID()\n    @State private var didImportInitialURL = false\n    @State private var ownedImportAttemptID: UUID?\n    @State private var selectionTask: Task<Void, Never>?\n    @State private var isPreparingImport = false\n    @State private var isInstallingOwnImport = false\n    @State private var installedPackageID: HanlinInstalledPackageID?\n    @State private var installationFailure: String?"
+        },
+        {
+          "line": 37,
+          "text": "    @State private var installedPackageID: HanlinInstalledPackageID?\n    @State private var installationFailure: String?\n\n    init(platform: HanlinScriptingPlatform, initialImportURL: URL? = nil,\n         existingImportAttemptID: UUID? = nil, onInstalled: (() -> Void)? = nil) {\n        self.platform = platform\n        self.initialImportURL = initialImportURL\n        self.existingImportAttemptID = existingImportAttemptID\n        self.onInstalled = onInstalled\n        _ownedImportAttemptID = State(initialValue: existingImportAttemptID)\n    }\n\n    private var displayedAttemptID: UUID? { ownedImportAttemptID }\n    private var isCurrentAttempt: Bool {\n        guard let displayedAttemptID else { return false }"
+        },
+        {
+          "line": 38,
+          "text": "    @State private var installationFailure: String?\n\n    init(platform: HanlinScriptingPlatform, initialImportURL: URL? = nil,\n         existingImportAttemptID: UUID? = nil, onInstalled: (() -> Void)? = nil) {\n        self.platform = platform\n        self.initialImportURL = initialImportURL\n        self.existingImportAttemptID = existingImportAttemptID\n        self.onInstalled = onInstalled\n        _ownedImportAttemptID = State(initialValue: existingImportAttemptID)\n    }\n\n    private var displayedAttemptID: UUID? { ownedImportAttemptID }\n    private var isCurrentAttempt: Bool {\n        guard let displayedAttemptID else { return false }\n        return platform.currentImportAttemptID == displayedAttemptID"
+        },
+        {
+          "line": 40,
+          "text": "    init(platform: HanlinScriptingPlatform, initialImportURL: URL? = nil,\n         existingImportAttemptID: UUID? = nil, onInstalled: (() -> Void)? = nil) {\n        self.platform = platform\n        self.initialImportURL = initialImportURL\n        self.existingImportAttemptID = existingImportAttemptID\n        self.onInstalled = onInstalled\n        _ownedImportAttemptID = State(initialValue: existingImportAttemptID)\n    }\n\n    private var displayedAttemptID: UUID? { ownedImportAttemptID }\n    private var isCurrentAttempt: Bool {\n        guard let displayedAttemptID else { return false }\n        return platform.currentImportAttemptID == displayedAttemptID\n    }\n    private var currentPreview: HanlinImportPreview? { isCurrentAttempt ? platform.preview : nil }"
+        },
+        {
+          "line": 42,
+          "text": "        self.platform = platform\n        self.initialImportURL = initialImportURL\n        self.existingImportAttemptID = existingImportAttemptID\n        self.onInstalled = onInstalled\n        _ownedImportAttemptID = State(initialValue: existingImportAttemptID)\n    }\n\n    private var displayedAttemptID: UUID? { ownedImportAttemptID }\n    private var isCurrentAttempt: Bool {\n        guard let displayedAttemptID else { return false }\n        return platform.currentImportAttemptID == displayedAttemptID\n    }\n    private var currentPreview: HanlinImportPreview? { isCurrentAttempt ? platform.preview : nil }\n    private var currentFailure: String? {\n        if let installationFailure { return installationFailure }"
+        },
+        {
+          "line": 171,
+          "text": "            platform.setImportPresentation(importPresentationID, visible: false)\n        }\n        .task {\n            guard let initialImportURL, !didImportInitialURL else { return }\n            didImportInitialURL = true\n            selectPackage(initialImportURL)\n        }\n        .onChange(of: existingImportAttemptID) {\n            selectionTask?.cancel()\n            ownedImportAttemptID = existingImportAttemptID\n            isPreparingImport = false\n            installedPackageID = nil\n            installationFailure = nil\n            diagnosticsSelection = nil\n        }"
+        },
+        {
+          "line": 173,
+          "text": "        .task {\n            guard let initialImportURL, !didImportInitialURL else { return }\n            didImportInitialURL = true\n            selectPackage(initialImportURL)\n        }\n        .onChange(of: existingImportAttemptID) {\n            selectionTask?.cancel()\n            ownedImportAttemptID = existingImportAttemptID\n            isPreparingImport = false\n            installedPackageID = nil\n            installationFailure = nil\n            diagnosticsSelection = nil\n        }\n        .onChange(of: platform.importAttemptID) {\n            if !isCurrentAttempt { diagnosticsSelection = nil }"
+        },
+        {
+          "line": 257,
+          "text": "            switch result {\n            case .installed(let packageID):\n                installedPackageID = packageID\n                onInstalled?()\n            case .rejected(let message):\n                installationFailure = message\n            }\n        }\n    }\n}\n\n/// The same system picker and cancellation behavior are used by the catalog\n/// and the original import screen. All selected files still enter the single\n/// security-scoped staging, validation and installation pipeline.\nextension View {"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "spans": [
+        {
+          "line": 111,
+          "text": "    private var repairWakeURL: URL?\n    private var importPresentations: Set<UUID> = []\n\n    var hasImportPresentation: Bool { !importPresentations.isEmpty }\n\n    func setImportPresentation(_ id: UUID, visible: Bool) {\n        if visible { importPresentations.insert(id) }\n        else { importPresentations.remove(id) }\n    }\n\n    var canInstallPreview: Bool {\n        preview?.canInstall == true && (authoringReport?.succeeded ?? true)\n    }\n\n    var canRepairImport: Bool {"
+        },
+        {
+          "line": 213,
+          "text": "              command.invocation.delivery?.canPresentUI == true,\n              command.invocation.continueInForeground,\n              UIApplication.shared.applicationState == .active,\n              !isTransferringProductData, !isLaunching,\n              activeApplicationID == nil, shortcutPresentation == nil,\n              !hasImportPresentation, systemUIPresentation == nil,\n              extensionStore?.root == store.root, platform.extensionStore?.root == store.root,\n              try store.command(for: command.id) == command,\n              let receipt = try store.receipt(for: command.id),\n              receipt.status == .running, receipt.leaseID != nil, !receipt.cancellationRequested,\n              receipt.leaseExpiresAt.map({ $0 > .now }) == true else {\n            throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost)\n        }\n        shortcutPresentation = .init(id: command.id, platform: platform, store: store)\n        // A dedicated provider can touch the same product storage as this"
+        },
+        {
+          "line": 296,
+          "text": "    }\n    private var expoSession: HanlinExpoSession?\n    private var expoHostServices: ExpoHostServicesAdapter?\n    private(set) var isTransferringProductData = false\n    private var activeStoreOperations = 0\n    private var scriptingStorageCheckpoint: UUID?\n    // Native engine teardown can finish on another thread.\n    // A fresh process gives transfer an observable quiescence boundary.\n    private var needsFreshProcessForTransfer = false\n    private var isLaunching = false\n    private var isExecutingHeadlessNativeScriptAction = false\n    private var isProcessingResumeCommands = false\n    private var resumeDrainRequested = false\n    private var pendingNotificationEvents: [UUID: HanlinNotificationEvent] = [:]\n    private var queuedNativeScriptAdmissions: Set<UUID> = []"
+        },
+        {
+          "line": 432,
+          "text": "        let entrypoints = HanlinMiniAppSystemEntrypoints.shared\n        let snapshot = [\n            \"activityIdle=\\(idle)\",\n            \"productTransferActive=\\(isTransferringProductData)\",\n            \"activeStoreOperations=\\(activeStoreOperations)\",\n            \"entrypointsPending=\\(entrypoints.hasPendingWork)\",\n            \"pendingDisposals=\\(HanlinScriptingApplicationSession.hasPendingDisposals)\",\n            \"launching=\\(isLaunching)\",\n            \"headlessNativeScriptAction=\\(isExecutingHeadlessNativeScriptAction)\",\n            \"processingResumeCommands=\\(isProcessingResumeCommands)\",\n            \"queuedNativeScriptAdmissions=\\(queuedNativeScriptAdmissions.count)\",\n            \"activeApplication=\\(activeApplicationID != nil)\",\n            \"shortcutPresentation=\\(shortcutPresentation != nil)\",\n            \"applicationSession=\\(applicationSession != nil)\",\n            \"nativeScriptApplicationSession=\\(hasNativeScriptApplicationSession)\","
+        },
+        {
+          "line": 462,
+          "text": "        case .idle, .failed: idle = true\n        case .importing, .previewReady, .installing: idle = false\n        }\n        guard idle, !isTransferringProductData, activeStoreOperations == 0,\n              !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,\n              !HanlinScriptingApplicationSession.hasPendingDisposals,\n              !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,\n              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,\n              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,\n              systemUIContinuation == nil else {\n            #if DEBUG || HANLIN_TESTING\n            traceProductTransferRejection(\"combined-guard\", idle: idle)\n            #endif\n            throw HanlinProductTransferError.busy\n        }"
+        },
+        {
+          "line": 484,
+          "text": "            #endif\n            throw HanlinProductTransferError.busy\n        }\n        isTransferringProductData = true\n    }\n\n    private func endProductTransfer() {\n        if let token = scriptingStorageCheckpoint {\n            HanlinScriptingApplicationSession.endStorageCheckpoint(token)\n            scriptingStorageCheckpoint = nil\n        }\n        isTransferringProductData = false\n        Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }\n    }\n"
+        },
+        {
+          "line": 492,
+          "text": "            HanlinScriptingApplicationSession.endStorageCheckpoint(token)\n            scriptingStorageCheckpoint = nil\n        }\n        isTransferringProductData = false\n        Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }\n    }\n\n    func createProductTransfer() async throws -> HanlinProductTransferReceipt {\n        guard Bundle.main.bundleIdentifier == \"com.itorah.chavrusachat\",\n              let store else { throw HanlinProductTransferError.invalidCheckpoint }\n        try beginProductTransfer()\n        defer { endProductTransfer() }\n        return try await store.createProductTransfer(dataRoot: HanlinMiniAppDataStore.applicationSupportRoot(),\n                                                     outbox: Self.productTransferOutbox())\n    }"
+        },
+        {
+          "line": 584,
+          "text": "        trace(\"begin\")\n        defer { trace(\"exit\") }\n        #endif\n        guard !isTransferringProductData else { return }\n        #if DEBUG || HANLIN_TESTING\n        trace(\"notification-events.persist.begin\")\n        #endif\n        persistPendingNotificationEvents()\n        #if DEBUG || HANLIN_TESTING\n        trace(\"notification-events.persist.end\")\n        #endif\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {"
+        },
+        {
+          "line": 645,
+          "text": "    func withAssistantToolExecution(\n        _ operation: @MainActor () async throws -> HanlinValue\n    ) async throws -> HanlinValue {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        return try await operation()\n    }\n\n    /// Read-only admission snapshot; unlike restore(), this never processes queued actions.\n    func assistantToolPackages() async throws -> [HanlinStoredPackageSnapshot] {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        guard let store else { throw HanlinMiniAppRequestError.routeNotFound }\n        return try await store.snapshots()\n    }"
+        },
+        {
+          "line": 653,
+          "text": "\n    /// Read-only admission snapshot; unlike restore(), this never processes queued actions.\n    func assistantToolPackages() async throws -> [HanlinStoredPackageSnapshot] {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        guard let store else { throw HanlinMiniAppRequestError.routeNotFound }\n        return try await store.snapshots()\n    }\n\n    func activeArtifactURL(for package: HanlinStoredPackageSnapshot) -> URL? {\n        guard let storeRoot = store?.root else { return nil }\n        return storeRoot\n            .appending(path: \"packages/\\(package.record.installedPackageID.rawValue)/generations/\\(package.record.activeGeneration)\", directoryHint: .isDirectory)\n    }\n\n    /// System surfaces use the same installed action queue/receipts as existing"
+        },
+        {
+          "line": 671,
+          "text": "        installedPackageID: HanlinInstalledPackageID, entrypointID: String, generation: UInt64,\n        parameters: HanlinValue, invocationID: UUID = UUID(), createdAt: Date = .now\n    ) async throws -> UUID? {\n        guard !isTransferringProductData, let store else { throw HanlinMiniAppSystemEntrypointError.unavailable }\n        try requireLaunchAdmission()\n        // Other app-owned store actors can commit while this platform is alive.\n        // Reload the persisted registry at admission, not only this actor's cache.\n        installedPackages = try await store.restore()\n        guard let package = installedPackages.first(where: { $0.record.installedPackageID == installedPackageID }),\n              package.enabled else { throw HanlinMiniAppSystemEntrypointError.unavailable }\n        guard package.record.activeGeneration == generation else { throw HanlinMiniAppSystemEntrypointError.staleGeneration }\n        guard let entry = package.entrypoints.first(where: { $0.id == entrypointID &&\n            ($0.kind == .spotlight || $0.kind == .capture) }),\n              entry.supportedContexts.contains(.mainApplication),\n              let app = package.entrypoints.first(where: { $0.kind == .app &&"
+        },
+        {
+          "line": 751,
+          "text": "    }\n\n    private func persistPendingNotificationEvents() {\n        guard !pendingNotificationEvents.isEmpty, !isTransferringProductData else { return }\n        if extensionStore == nil {\n            do {\n                let sharedStore = try initialization.makeExtensionStore()\n                extensionStore = sharedStore\n                invocationExecutor = HanlinInvocationExecutor(store: sharedStore)\n                registerWidgetHostActionContinuation()\n            } catch {\n                Self.logger.error(\"Notification ingress retained until its App Group is available.\")\n                return\n            }\n        }"
+        },
+        {
+          "line": 782,
+          "text": "    /// Called by both products' existing foreground lifecycle. Persisted\n    /// extension events remain queued while the Host is inactive/unavailable.\n    func resumePendingInvocations(recoverDeliveredNotifications: Bool = false) async {\n        guard UIApplication.shared.applicationState == .active, !isTransferringProductData else { return }\n        persistPendingNotificationEvents()\n        if recoverDeliveredNotifications {\n            // Local/nonmutable background notifications have no service\n            // extension callback. Recover the OS's actual delivered envelopes\n            // once on foreground, including delivery while storage was locked.\n            for notification in await UNUserNotificationCenter.current().deliveredNotifications() {\n                do {\n                    if let event = try HanlinNotificationEvent.decode(userInfo: notification.request.content.userInfo) {\n                        if let previous = pendingNotificationEvents[event.id], previous != event {\n                            throw HanlinInvocationQueueError.duplicateIdentity\n                        }"
+        },
+        {
+          "line": 863,
+          "text": "              command.invocation.delivery?.canPresentUI == allowsUI,\n              command.invocation.continueInForeground == allowsUI,\n              actionPresentationAllowed == allowsUI,\n              !isTransferringProductData, let store else {\n            throw HanlinInvocationDispatchError(.failed, .invalidEnvelope)\n        }\n        if allowsUI, UIApplication.shared.applicationState != .active {\n            throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost)\n        }\n        await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)\n        installedPackages = try await store.restore()\n        // This surface exposes only the two active package engines.\n        guard let package = installedPackages.first(where: {\n            $0.record.installedPackageID == command.invocation.identity.installedPackageID\n        }), package.entrypoints.contains(where: {"
+        },
+        {
+          "line": 950,
+          "text": "\n    @discardableResult\n    func importPackage(from sourceURL: URL, attemptID: UUID = UUID()) async -> UUID? {\n        guard !isTransferringProductData, !Task.isCancelled,\n              importOperationID != attemptID, !importArtifactReaders.contains(attemptID) else { return nil }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        print(\"HANLIN_IMPORT_PACKAGE_STARTED: url=\\(sourceURL.path(percentEncoded: false))\")\n        discardPreview()\n        let operationID = attemptID\n        importOperationID = operationID\n        importAttemptID = operationID\n        importArtifactReaders.insert(operationID)\n        var ownedArchive: URL?\n        var inspectedPackage: HanlinStagedPackage?"
+        },
+        {
+          "line": 1056,
+          "text": "\n    @discardableResult\n    func installPreview(expectedAttemptID: UUID? = nil) async -> ImportInstallationResult {\n        guard !isTransferringProductData else {\n            return .rejected(\"Package storage is temporarily busy.\")\n        }\n        guard let operationID = importOperationID,\n              expectedAttemptID == nil || expectedAttemptID == operationID else {\n            return .rejected(\"This import is no longer current.\")\n        }\n        guard !installingImportAttempts.contains(operationID) else {\n            return .rejected(\"This package is already being installed.\")\n        }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }"
+        },
+        {
+          "line": 1239,
+          "text": "    }\n\n    func uninstall(_ id: HanlinInstalledPackageID) async {\n        guard !isTransferringProductData else { return }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            try invalidateExtensionWidgets(for: id)\n            if activeApplicationID == id { dismissActiveApplication() }\n            try await store.uninstall(id)\n            widgetPublicationDiagnostics[id] = nil\n            installedPackages = try await store.snapshots()\n            try await refreshExtensionSnapshot()\n        } catch {"
+        },
+        {
+          "line": 1256,
+          "text": "    }\n\n    func rollback(_ id: HanlinInstalledPackageID, to generation: UInt64) async {\n        guard !isTransferringProductData else { return }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            try invalidateExtensionWidgets(for: id)\n            if activeApplicationID == id { dismissActiveApplication() }\n            _ = try await store.rollback(id, to: generation)\n            installedPackages = try await store.snapshots()\n            try await refreshExtensionSnapshot()\n        } catch {\n            activity = .failed(Self.safeMessage(error))"
+        },
+        {
+          "line": 1272,
+          "text": "    }\n\n    func setEnabled(_ enabled: Bool, for id: HanlinInstalledPackageID) async {\n        guard !isTransferringProductData else { return }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            try invalidateExtensionWidgets(for: id)\n            if !enabled, activeApplicationID == id { dismissActiveApplication() }\n            try await store.setEnabled(enabled, for: id)\n            if !enabled { widgetPublicationDiagnostics[id] = nil }\n            installedPackages = try await store.snapshots()\n            try await refreshExtensionSnapshot()\n        } catch {"
+        },
+        {
+          "line": 1377,
+          "text": "        capability: HanlinCapabilityID,\n        for id: HanlinInstalledPackageID\n    ) async {\n        guard !isTransferringProductData else { return }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)\n            try await store.setCapabilityGranted(granted, capability: capability, for: id)\n            installedPackages = try await store.snapshots()\n            try await refreshExtensionSnapshot()\n        } catch {\n            activity = .failed(Self.safeMessage(error))\n        }"
+        },
+        {
+          "line": 1392,
+          "text": "    }\n\n    func launch(_ id: HanlinInstalledPackageID) async {\n        guard !isTransferringProductData else { return }\n        guard !isLaunching else { return }\n        if activeApplicationID == id { return }\n        isLaunching = true\n        defer {\n            isLaunching = false\n            Task { @MainActor [weak self] in try? await self?.processPendingResumeCommands() }\n        }\n\n        guard let store,\n              let package = installedPackages.first(where: { $0.record.installedPackageID == id }) else {\n            activity = .failed(\"The installed package could not be found.\")"
+        },
+        {
+          "line": 1707,
+          "text": "        invocationID: UUID? = nil,\n        expectedAction: HanlinActionDescriptor? = nil\n    ) async throws -> HanlinValue {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else {\n            throw HanlinMiniAppRequestError.routeNotFound\n        }\n\n        guard let package = installedPackages.first(where: {\n            ($0.manifest?.hanlinAppID == targetAppID.rawValue || $0.record.packageID.rawValue == targetAppID.rawValue)\n                && $0.enabled\n        }) else {\n            throw HanlinMiniAppRequestError.routeNotFound"
+        },
+        {
+          "line": 1963,
+          "text": "        expectedGeneration: UInt64, sessionID: String,\n        entrypointID: String, variantID: String, props: [String: HanlinValue]\n    ) async throws -> String {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store, let extensionStore,\n              let session = expoSession, session.isActive, session.sessionID == sessionID,\n              session.installedPackageID == installedPackageID.rawValue,\n              session.packageGeneration == expectedGeneration else {\n            throw HanlinWidgetActionError.inactiveInstance\n        }\n        guard let package = try await store.snapshots().first(where: {\n            $0.record.installedPackageID == installedPackageID && $0.appID == appID\n        }), package.enabled, package.record.activeGeneration == expectedGeneration,"
+        },
+        {
+          "line": 2016,
+          "text": "        root: HanlinScriptUINode,\n        validUntil: Date?\n    ) async throws {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let package = installedPackages.first(where: {\n            $0.record.installedPackageID == installedPackageID && ($0.appID == appID || $0.record.packageID.rawValue == appID.rawValue)\n        }), package.enabled else {\n            throw HanlinHostServiceError.invalidRequest(\"Package is not installed or enabled: \\(installedPackageID.rawValue)\")\n        }\n\n        guard !entrypointID.isEmpty,\n              !entrypointID.contains(\"/\"),\n              !entrypointID.contains(\"\\\\\"),"
+        },
+        {
+          "line": 2076,
+          "text": "        trace(\"begin\")\n        defer { trace(\"exit\") }\n        #endif\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store, let extensionStore else { return }\n\n        // Original Expo registrations share the same installed catalog lifecycle.\n        // Keep disabled choices, remove uninstalled data, and invalidate old\n        // generation layouts before any asynchronous extension publication.\n        HanlinExpoWidgetsIntegration.reconcileRegistrations(\n            installedIDs: Set(installedPackages.map { $0.record.installedPackageID.rawValue }),\n            activeGenerations: Dictionary(uniqueKeysWithValues: installedPackages.filter(\\.enabled).map {\n                ($0.record.installedPackageID.rawValue, $0.record.activeGeneration)"
+        },
+        {
+          "line": 2684,
+          "text": "    }\n\n    private func processPendingResumeCommands() async throws {\n        guard !isTransferringProductData, shortcutPresentation == nil else { return }\n        guard let invocationExecutor else { return }\n        guard !isProcessingResumeCommands else {\n            resumeDrainRequested = true\n            return\n        }\n        isProcessingResumeCommands = true\n        defer { isProcessingResumeCommands = false }\n        repeat {\n            resumeDrainRequested = false\n            for command in pendingResumeCommands {\n                let expiresAt = command.invocation.delivery?.expiresAt"
+        },
+        {
+          "line": 2784,
+          "text": "    }\n\n    func dispatchResumeCommand(_ command: HanlinScriptResumeCommand) async throws -> HanlinValue {\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { throw HanlinInvocationDispatchError(.needsForeground, .unavailableHost) }\n        installedPackages = try await store.restore()\n        let identity = command.invocation.identity\n        if command.invocation.delivery?.source == .notification {\n            try HanlinNotificationInvocation.validateTarget(command, packages: installedPackages,\n                                                             hostIsActive: UIApplication.shared.applicationState == .active)\n        }\n        try validateForegroundHostAction(command)\n        if command.invocation.delivery?.source != .notification,"
+        }
+      ]
+    }
+  ],
+  "ownership": {
+    "sourcePreparation": "/root/miniapps_share",
+    "integration": "/root",
+    "historicalOriginalTaskOwner": "Main-session Noam/user-authored commits; task assignee is null, active external writer not established by task metadata",
+    "otherCurrentLanes": "Presentation and Shortcuts source reported no overlapping Share Inbox/host source edits"
+  },
+  "next": {
+    "newIsolatedBranchBase": null,
+    "rootWillProvideCombinedHead": true,
+    "sourceMutationDone": false,
+    "nativeOrMacAuthority": false,
+    "testsExecutedInAudit": false,
+    "nativeOwnerReportedFourPass": "Asana historical report only; raw receipts/source acceptance not yet qualified here"
+  }
+}

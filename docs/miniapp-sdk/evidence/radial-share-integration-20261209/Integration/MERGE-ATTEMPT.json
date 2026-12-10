@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "git",
+    "merge",
+    "--no-ff",
+    "--no-commit",
+    "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+    "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+  ],
+  "exit": 0,
+  "stdout": "Trying simple merge with e1430f9063827a3e27f0382f2b7ad7008aceaf76\nTrying simple merge with 7c7c9dfd67f838625e998c13dbc74ece23ccdbda\n",
+  "stderr": "Automatic merge went well; stopped before committing as requested\n"
+}

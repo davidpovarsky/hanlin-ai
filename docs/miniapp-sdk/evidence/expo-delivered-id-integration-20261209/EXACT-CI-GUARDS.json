@@ -1,0 +1,36 @@
+{
+  "cases": {
+    "evidenceOnly": {
+      "changed_files_count": 34,
+      "affected_components": {},
+      "selected_groups": {},
+      "selected_tests": [],
+      "required_build_type": "None (Documentation / Non-Runtime Change)"
+    },
+    "docsOnly": {
+      "changed_files_count": 1,
+      "affected_components": {},
+      "selected_groups": {},
+      "selected_tests": [],
+      "required_build_type": "None (Documentation / Non-Runtime Change)"
+    },
+    "mapOnly": {
+      "changed_files_count": 1,
+      "affected_components": {
+        "ci_router": [
+          "directly modified: Scripts/CI/affected-validation-map.json"
+        ]
+      },
+      "selected_groups": {
+        "ci_router": [
+          "component 'ci_router' was affected (directly modified: Scripts/CI/affected-validation-map.json)"
+        ]
+      },
+      "selected_tests": [],
+      "required_build_type": "Phase 1 Swift Package & Baseline Validation"
+    }
+  },
+  "unknownRejected": "Evidence/ExpoActionDeliveredIdentity-20261209/unlisted-new-proof.json",
+  "originalAPI": true,
+  "testReplay": false
+}

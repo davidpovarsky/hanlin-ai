@@ -1,0 +1,178 @@
+{
+  "status": "SOURCE03_FROZEN_EXECUTION_NOT_STARTED",
+  "scope": "Narrow original archive-policy comparison correction in original OpenUI native-presentation copier",
+  "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "predecessor": {
+    "sourceSHA256": "93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533",
+    "manifestSHA256": "c62ea39ce0f15d007923e5178b33ea6d5bd8ff4644edcf9296aa6d109fa47cfc",
+    "status": "PATH_IDENTITY_REVIEW_PENDING",
+    "sixPriorPASSRemainPredecessorOnly": true
+  },
+  "sourceSHA256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+  "testSHA256": "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a",
+  "originalPolicy": {
+    "path": "readset/Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinArchivePolicy.swift",
+    "sha256": "57b142d4770a8f8916d3d651f1a727a0ae55254cc05a082db12e1c5d22f30ba2",
+    "ranges": [
+      [
+        174,
+        197
+      ],
+      [
+        359,
+        382
+      ]
+    ],
+    "operation": "NFC and en_US_POSIX lowercase collision identity"
+  },
+  "sourceDelta": "One replacement only. NFC plus locale-independent lowercase on protected-path comparison operands; original inside()/child(), raw paths/keys and all writers/lstat/resource guards unchanged.",
+  "tests": {
+    "oldPrefixBytes": 51582,
+    "oldMethodsPreserved": 35,
+    "newMethods": 2,
+    "newAuthoredScenarios": 6,
+    "currentFileMethods": 37,
+    "selectedRuns": [
+      {
+        "directory": "successor03-alias01",
+        "driver": "execution-source/SUCCESSOR03-ALIAS01.py",
+        "pattern": "^OpenUI protected paths use the original archive collision identity$",
+        "expectedReportedMethods": 1
+      },
+      {
+        "directory": "successor03-reference02",
+        "driver": "execution-source/SUCCESSOR03-REFERENCE02.py",
+        "pattern": "^(?:OpenUI package copies preserve retained sources and future authoring receipts|OpenUI archive identity comparison preserves raw ordinary sibling paths)$",
+        "expectedReportedMethods": 2
+      },
+      {
+        "directory": "successor03-positive03",
+        "driver": "execution-source/SUCCESSOR03-POSITIVE03.py",
+        "pattern": "^(?:OpenUI native presentations preserve original source and exact profile through authoring|OpenUI copies preserve identical resources and ordinary sibling names)$",
+        "expectedReportedMethods": 2
+      }
+    ],
+    "aliasBaselineExecuted": false,
+    "fullSuiteRun": false,
+    "unchangedLongProfilePathGroupsReplay": false
+  },
+  "bounds": {
+    "childSeconds": 120,
+    "termDrain": 5,
+    "killDrain": 5,
+    "toolRequestSeconds": 140,
+    "originalDriver": true
+  },
+  "forecast": {
+    "gcpDiskBytes": 268435456,
+    "gcpRAMBytes": 1073741824,
+    "kind": "prospective forecast, not a measured hard cap",
+    "sequential": true,
+    "macDiskBytes": 0,
+    "macRAMBytes": 0,
+    "nativeAllocation": 0
+  },
+  "acceptanceLimits": [
+    "Apple filesystem behavior not executed; deterministic portable collision comparison is tested on GCP",
+    "No arbitrary Unicode filesystem equivalence or concurrent-writer guarantee",
+    "Original native profiles/capabilities/rendering/Swift remain NOT_RUN",
+    "TypeScript5.9.3 original fixture override remains distinct from installed6.0.3 qualification",
+    "No commit/merge/push/shared WCI or frozen Mac snapshot mutation"
+  ],
+  "authorization": "Root approved source03 and original affected tests; Source sole independent reviewer",
+  "driverRecords": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR03-ALIAS01.py",
+      "bytes": 3475,
+      "sha256": "e4d1054949862ea4a0804ac8c6cdde68c69ed762b4c4a2425f22d0945484413a",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor03-alias01\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^OpenUI protected paths use the original archive collision identity$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR03-ALIAS01.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Candidate-only four protected-path alias scenarios using original archive collision comparison policy. No old alias path execution; original Node file harness and120s limit."
+        ]
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR03-REFERENCE02.py",
+      "bytes": 3579,
+      "sha256": "b729dbb5b7890a5152c0f7d4a892e990b09ce0c47ee11d24bd34e9d70d6998b4",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor03-reference02\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^(?:OpenUI package copies preserve retained sources and future authoring receipts|OpenUI archive identity comparison preserves raw ordinary sibling paths)$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR03-REFERENCE02.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Revised comparison verification: unchanged four canonical protected-path scenarios plus two raw mixed-case ordinary sibling controls in two original-file methods. Original120s limit."
+        ]
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/execution-source/SUCCESSOR03-POSITIVE03.py",
+      "bytes": 3581,
+      "sha256": "cc4d3a9f33b2aa4b1ffdf6f72b92cf374523cef938c09d461ca53b20001e2ab0",
+      "replacements": [
+        [
+          "D=E/'remaining-widget03'",
+          "D=E/\"successor03-positive03\""
+        ],
+        [
+          "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+          "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+        ],
+        [
+          "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+          "2bdcd4613f3b24926ed28106f5c33bcb0ca71d07de883b51909bee02b467fc1a"
+        ],
+        [
+          "--test-name-pattern=^native widget presentation discriminators preserve legacy declarations and reject unknown types$",
+          "--test-name-pattern=^(?:OpenUI native presentations preserve original source and exact profile through authoring|OpenUI copies preserve identical resources and ordinary sibling names)$"
+        ],
+        [
+          "execution-source/REMAINING-WIDGET03.py",
+          "execution-source/SUCCESSOR03-POSITIVE03.py"
+        ],
+        [
+          "Only the previously unstarted original-file legacy widget discriminator method; same frozen source/test bytes and120s limit. No completed method is selected again.",
+          "Revised comparison affected positive OpenUI build/revalidation and identical-resource/sibling cases. Prior-source PASS is not transferred; unchanged original120s per invocation."
+        ]
+      ]
+    }
+  ]
+}

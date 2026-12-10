@@ -1,0 +1,31 @@
+{
+  "atUTC": "2026-12-10T01:01:21.157757+00:00",
+  "commit": "fc3abfe2e70295a753463c5841559af0c791c2e6",
+  "tree": "65bf230882337d0fa28d529806af4dfbb5410ba1",
+  "parents": [
+    "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "47406eef24ddd939c6b2c276c5ab125080c6ca55"
+  ],
+  "sourceIntegrationSHA256": "fbe84142547fb674c58a268717614981f8fbf4c96792c355b457c7f5aacaee11",
+  "knownMergePID": 4071411,
+  "knownMergePGID": 4071411,
+  "samples": [
+    {
+      "atUTC": "2026-12-10T01:01:19.866254+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-10T01:01:20.116438+00:00",
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "protectedRowsExact": 24,
+  "commonConfigurationExact": true,
+  "rootClean": true,
+  "workflowValidatorSourceRowsExact": 11,
+  "installerFull14SourceRowsExact": 9,
+  "actualTestReruns": 0,
+  "published": false
+}

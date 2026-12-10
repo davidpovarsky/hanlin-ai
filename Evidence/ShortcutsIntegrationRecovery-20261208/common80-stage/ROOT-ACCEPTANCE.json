@@ -1,0 +1,47 @@
+{
+  "owner": "/root",
+  "acceptedAtUTC": "2026-12-08T17:24:35.659447+00:00",
+  "status": "OWNED80_SOURCE_MATERIALIZATION_ACCEPTED_NO_PREPARATION_OR_RUNTIME",
+  "stageSHA256": "b7983b2195950650a51eac07c6913ec2c24abc210ba76ab42876f4fa6cbd9923",
+  "independentCustodyClosureSHA256": "5ce2f53f952cee97beba2b1bd5997ba7556d9de930a4edff821d848fc7efa951",
+  "payloadInventorySHA256": "92c447f561ec24a1b711df4abff8866501af823c412a6dd3b767403aa811705d",
+  "sourceReviewSHA256": "0fea9d3024226102439d84fe341a200c1bdd43ce997d5e6e1834479290228c9f",
+  "peerSHA256": "caad00b7c3527e3185f6ed4df23be338b75809d49f46462e189271d335537745",
+  "helperSHA256": "c3d92289bd2b1d0f8e259b1e0ec39b68f2bb4faa4c30a02989062ab72a4424fe",
+  "bindingSHA256": "2a805bd6392c649f8ddedba253e5c39338dec05a9aa3cb9879cc497115a9c378",
+  "payloadCount": 284,
+  "newSourceAllocatedBytes": 4612096,
+  "preservedOriginalFiles": 203,
+  "preservedPrepare02Files": 7,
+  "preservedHistoryReceipts": 10,
+  "exact80OriginalGitBlobsAndModes": true,
+  "allPhaseFlagsFalseAtAcceptance": true,
+  "source59Prepare03": "NOT_RUN",
+  "source59Native59": "NOT_RUN",
+  "lowerRuntime19": "NOT_RUN",
+  "compiledABIQualified": false,
+  "knownNativeProcessesAbsent": true,
+  "fullDescendantClosureClaim": false,
+  "proofFiles": [
+    {
+      "path": "OWNED80-SUCCESSOR-STAGE01.json",
+      "bytes": 100953,
+      "sha256": "b7983b2195950650a51eac07c6913ec2c24abc210ba76ab42876f4fa6cbd9923"
+    },
+    {
+      "path": "owned80-stage01-readback/PAYLOAD-INVENTORY.json",
+      "bytes": 69160,
+      "sha256": "92c447f561ec24a1b711df4abff8866501af823c412a6dd3b767403aa811705d"
+    },
+    {
+      "path": "owned80-stage01-readback/CUSTODY-CLOSURE.json",
+      "bytes": 2984,
+      "sha256": "5ce2f53f952cee97beba2b1bd5997ba7556d9de930a4edff821d848fc7efa951"
+    },
+    {
+      "path": "TRANSFER.json",
+      "bytes": 3170,
+      "sha256": "1ba42d20c88a745ad21d48af85b52235f386598af9e70a28bffc936156485bee"
+    }
+  ]
+}

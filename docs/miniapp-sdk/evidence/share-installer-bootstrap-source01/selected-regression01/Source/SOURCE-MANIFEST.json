@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "scope": "Two-path installer bootstrap source plus original test/contract provenance",
+  "base": "17449361a75d9baf9232efad31a4158041e12f04",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3",
+  "branch": "fix/installer-bootstrap-nativescript-manifest-20261209-3be487f3",
+  "productPaths": [
+    "Scripts/SDK/install.py",
+    "Scripts/SDK/tests/test_install.py"
+  ],
+  "payloads": 24,
+  "payloadBytes": 223142,
+  "files": [
+    {
+      "path": "AUTHORIZATION-AND-OWNERSHIP.json",
+      "bytes": 1164,
+      "sha256": "18ec82291cd441e018d5c145cddc0439a2bbae989ffe035d85521437c341a40e",
+      "mode": 420
+    },
+    {
+      "path": "Candidate/Scripts/SDK/install.py",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "mode": 420
+    },
+    {
+      "path": "Candidate/Scripts/SDK/tests/test_install.py",
+      "bytes": 22628,
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "mode": 420
+    },
+    {
+      "path": "DIFF-CHECK-ORIGINAL-HELPER.json",
+      "bytes": 682,
+      "sha256": "75a2fcffaef3f3c6b30f42494cf9000de8bccffede95bf82df054a89c3a1dc2a",
+      "mode": 420
+    },
+    {
+      "path": "DIFF-CHECK.json",
+      "bytes": 130,
+      "sha256": "af4689a6a76cecc52006c12169dc7131e7603b50cfd68c548b7c27be6b413415",
+      "mode": 420
+    },
+    {
+      "path": "HISTORY-AND-LIMITS.json",
+      "bytes": 3358,
+      "sha256": "901061f772f211b3dc178d88d0035963f59820ede16fc2058b35190e7d346786",
+      "mode": 420
+    },
+    {
+      "path": "INPUT-IMPACT.json",
+      "bytes": 3569,
+      "sha256": "88cf532f571f4017ae77b282a6a8d0a1b6ebee54a4d61cf5c5c3bce0f432981f",
+      "mode": 420
+    },
+    {
+      "path": "ORIGINS.json",
+      "bytes": 1545,
+      "sha256": "370250b2cce43551213b841a31131997cf09dd2de02f3bd7e38fe8a6565ce492",
+      "mode": 420
+    },
+    {
+      "path": "Original/Scripts/SDK/install.py",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "mode": 420
+    },
+    {
+      "path": "Original/Scripts/SDK/tests/test_install.py",
+      "bytes": 20286,
+      "sha256": "5d8e49dd0c35b27b7a20a3672b14e1f6da371adf334b5029e92d4c4ee7d1cea8",
+      "mode": 420
+    },
+    {
+      "path": "PRESERVATION.json",
+      "bytes": 3338,
+      "sha256": "580416dd397f04657fba58a599c8cbfbbceed13e85993fb83dda0deeb8019c7f",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 3430,
+      "sha256": "04cc48b6a23c2ca41a0d456d932d5f525a74360898ffbf180eb9c5706edeb557",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 1965,
+      "sha256": "88ba6ae1fe14b94b89e6f83e24dbe1154bdc4528a6d684c97e0d048ef0dfd147",
+      "mode": 420
+    },
+    {
+      "path": "READSET-ORIGINS.json",
+      "bytes": 2277,
+      "sha256": "005eae6e925d641e96bc7af21c0acaf023e07cc0d529da9f60e1cca8628a0dd1",
+      "mode": 420
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 3562,
+      "sha256": "7a4c8cabf9f486ca3f9b25e87dd2c9a4a4c8be98aa296b98eed363af16348013",
+      "mode": 420
+    },
+    {
+      "path": "Readset/ORIGINAL-RUN90093.py",
+      "bytes": 8965,
+      "sha256": "90093dfa5c215eb49429ce4d1081fc94d586c80b2350ce497bdeb5a8ad0fab10",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinNativeScriptRuntime/Package.swift",
+      "bytes": 1217,
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "bytes": 1439,
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "mode": 420
+    },
+    {
+      "path": "Readset/Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "bytes": 18146,
+      "sha256": "8585bebc68d5f364d34a7a8c1856efda0c7b52633e09f1c7070866125f6826cb",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 2979,
+      "sha256": "99424f631e96a0a8f5cb93028ec6d5adfba0cf0d603adaaee6010c7c0d00a9d6",
+      "mode": 420
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "bytes": 4577,
+      "sha256": "aa4432445c20e3b53378ce958ea0a017a733f0436520a7515f681a42d34d2239",
+      "mode": 420
+    }
+  ],
+  "actualTests": 0,
+  "native": "NOT_RUN"
+}

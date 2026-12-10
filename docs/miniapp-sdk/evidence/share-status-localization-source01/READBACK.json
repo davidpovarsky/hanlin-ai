@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "state": "FULL_UNREFERENCED_BLOB_READBACK_EXACT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "manifest": {
+    "bytes": 6585,
+    "sha256": "1f5be0e9178e04520fc3d279d133ea4f875da84467ae22b2e7f237f4e6681ba4",
+    "gitBlob": "25150e087063fce6aa966311d2bbedcd55e36d74"
+  },
+  "rows": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+      "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+      "bytes": 761820,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "gitBlob": "c390d19c182bfd48368023694b51515d5eab3fd2",
+      "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd",
+      "bytes": 6727,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-status-localization-source01/SOURCE.patch",
+      "gitBlob": "dd5257278ab5b0ffe5a976db6555c06ae56fc5d7",
+      "sha256": "15d55b63ac9676a2a83c9a997bc0420ca524c63e140a564c3dbad58ff509037e",
+      "bytes": 6635,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-status-localization-source01/SOURCE-CHECKS.json",
+      "gitBlob": "42543ff809babb8d27b5828b30bda4dbf3ba36f3",
+      "sha256": "6df4aca3565d3f3ecb2cdcf7124e46fa52947bfb9b7a1adb164386fd8c80bc51",
+      "bytes": 5070,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-status-localization-source01/WHOLE-SOURCE-INVERSE.json",
+      "gitBlob": "486964642c6e8a1edb0eb293481e5be9fd780bda",
+      "sha256": "a5a672d91e7f38234bf4c8e851279faff0ea3c5b7b6337cdc28cb3a65d42db13",
+      "bytes": 8503,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-status-localization-source01/TEST-PLAN.json",
+      "gitBlob": "1d2792c81352f2db707bedf431dc744c0ea55c24",
+      "sha256": "99ae2af5460fd26bb87bc3d560c9fbfd29a9a20f36a138658cf7ad2c2f5d3c41",
+      "bytes": 5020,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-status-localization-source01/README.md",
+      "gitBlob": "26e74959c06962a185f1a63412cf22300d2eb799",
+      "sha256": "c457d12d460836b62ba379cd9092e0db8495efec3f8f8eaa6ba96b93a2bae8a7",
+      "bytes": 2989,
+      "fullReadbackExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/share-status-localization-source01/MANIFEST.json",
+      "bytes": 6585,
+      "sha256": "1f5be0e9178e04520fc3d279d133ea4f875da84467ae22b2e7f237f4e6681ba4",
+      "gitBlob": "25150e087063fce6aa966311d2bbedcd55e36d74",
+      "fullReadbackExact": true
+    }
+  ],
+  "verifiedObjects": 8,
+  "verifiedLogicalBytes": 803349,
+  "selfReference": false,
+  "readbackMethod": "Each GitHub fetch_blob complete UTF-8 body compared exactly with its prepared canonical body. Original and candidate Git SHA-1 and SHA-256 identities were independently calculated in bounded metadata-only Python.",
+  "noRefOrCommitMutation": true,
+  "noLocalProjectWrites": true,
+  "noCompilerOrTests": true,
+  "localeNativeStatus": "NOT_RUN",
+  "ownershipNotice": "msg-abaf7e5e25ad4249bd6fc7b2d74d113c"
+}

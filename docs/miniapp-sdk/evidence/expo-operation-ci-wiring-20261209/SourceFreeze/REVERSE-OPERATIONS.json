@@ -1,0 +1,16 @@
+{
+  "operations": [
+    {
+      "before": "      - name: Upload validation plan artifact\n",
+      "after": "      - name: Set up pinned Node for Expo operation contract tests\n        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}\n        uses: actions/setup-node@v7.1.0\n        with:\n          node-version: 24.5.0\n\n      - name: Test Expo operation audit contracts\n        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}\n        run: |\n          set -euo pipefail\n          node --test Scripts/Audit/Tests/expo-operation-contract.test.mjs \\\n            2>&1 | tee expo-operation-contract-tests.log\n\n      - name: Upload validation plan artifact\n",
+      "count": 1
+    },
+    {
+      "before": "            ci-validation-plan.json\n            simulator-acceptance-python-tests.log\n",
+      "after": "            ci-validation-plan.json\n            simulator-acceptance-python-tests.log\n            expo-operation-contract-tests.log\n",
+      "count": 1
+    }
+  ],
+  "reverseOrder": "reverse array order, replacing after with before",
+  "wholeOriginalRestored": true
+}

@@ -1,0 +1,198 @@
+{
+  "status": "EXECUTED_PASS_SOURCE_SEMANTICS",
+  "yamlVersion": "6.0.1",
+  "loader": "yaml.BaseLoader",
+  "fullWorkflowByteReverseExact": true,
+  "fullWorkflowNormalizedEqualsOriginal": true,
+  "jobsCountPreserved": 29,
+  "oldStepCount": 7,
+  "newStepCount": 9,
+  "existingPythonStepExact": true,
+  "condition": "${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}",
+  "sourceDerivedConditionTable": [
+    {
+      "run_ci_router": "",
+      "run_full_validation": "",
+      "sourceDerivedSelected": false
+    },
+    {
+      "run_ci_router": "",
+      "run_full_validation": "false",
+      "sourceDerivedSelected": false
+    },
+    {
+      "run_ci_router": "",
+      "run_full_validation": "true",
+      "sourceDerivedSelected": true
+    },
+    {
+      "run_ci_router": "false",
+      "run_full_validation": "",
+      "sourceDerivedSelected": false
+    },
+    {
+      "run_ci_router": "false",
+      "run_full_validation": "false",
+      "sourceDerivedSelected": false
+    },
+    {
+      "run_ci_router": "false",
+      "run_full_validation": "true",
+      "sourceDerivedSelected": true
+    },
+    {
+      "run_ci_router": "true",
+      "run_full_validation": "",
+      "sourceDerivedSelected": true
+    },
+    {
+      "run_ci_router": "true",
+      "run_full_validation": "false",
+      "sourceDerivedSelected": true
+    },
+    {
+      "run_ci_router": "true",
+      "run_full_validation": "true",
+      "sourceDerivedSelected": true
+    }
+  ],
+  "conditionScope": "Source-derived interpretation only, not a GitHub expression evaluator",
+  "nodeSetupMatchesOriginalPhase1": true,
+  "artifactAlwaysAndSettingsPreserved": true,
+  "inputsUnchanged": [
+    {
+      "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "bytes": 14180,
+      "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "gitRow": "100644 28680823578dfe2119a280edc836953e72457240 0\tScripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "gitRow": "100644 5cbb10d993b364554fdfaf3b3de38482083afc8a 0\tScripts/Audit/miniapp-expo-operations.mjs",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "gitRow": "100644 f763b284faaf69fa521ab1db869feba628cd52e7 0\tPackages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "gitRow": "100644 b79fd604c54a9214686c7fffc49f40106f2b3650 0\tPackages/HanlinExpoUI/src/host-services.ts",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "gitRow": "100644 6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08 0\tAI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "gitRow": "100644 b08e5574aefeacabc5f7d3180368238c69ae826b 0\tAI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "gitRow": "100644 bde661c558fe445576949bf6773b7b3e1f39a4da 0\tHanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "gitRow": "100644 524b03a0e61a7a887a7c2a9d086de36352e0dfd1 0\tAI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "gitRow": "100644 a32d1efe360c225352d1a9a3b9d8acaf5fddda0d 0\tScripts/CI/affected-validation-map.json",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "bytes": 34223,
+      "sha256": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5",
+      "gitRow": "100644 2e566b7024a85b440635d6b327eded2100049410 0\tScripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "gitRow": "100644 f9363862414865316ae83288da3eb53fb64ca6cd 0\tScripts/CI/plan_affected_validation.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/stage_modular_headers.py",
+      "bytes": 25886,
+      "sha256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273",
+      "gitRow": "100644 0118739a36e5fc0c97486a9cd7fd2440f0ad18cc 0\tScripts/CI/stage_modular_headers.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/stage_simulator_fixtures.py",
+      "bytes": 12458,
+      "sha256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72",
+      "gitRow": "100644 6a4f020b96b76e73cdb250278ecf569d52f5815e 0\tScripts/CI/stage_simulator_fixtures.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/generate_performance_report.py",
+      "bytes": 22940,
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "gitRow": "100644 8d740a17a5f86e4be30eb977c29c1508307513cc 0\tScripts/CI/generate_performance_report.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "bytes": 10059,
+      "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4",
+      "gitRow": "100644 ede9452251e82eab7cbd3b98951b4f1dd6472c55 0\tScripts/CI/xcode_cache_inputs.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    }
+  ],
+  "existingNodeTests": {
+    "count": 7,
+    "names": [
+      "actual Expo grouped cases and explicitly connected external cases cover the typed facade",
+      "a delegated prefix cannot hide a missing operation or a disconnected callback",
+      "the connected assistant factory is explicit without relaxing other constructor arguments",
+      "Shortcuts progress requires its actual validated callback and owned claimed dispatch",
+      "unconnected or dead helper validation cannot qualify the Shortcuts operation",
+      "external operation audit follows the actual generation-bound load callback",
+      "unused generation validation cannot qualify an unconnected external callback"
+    ],
+    "status": "NOT_RERUN_UNCHANGED"
+  },
+  "githubActions": "NOT_RUN"
+}

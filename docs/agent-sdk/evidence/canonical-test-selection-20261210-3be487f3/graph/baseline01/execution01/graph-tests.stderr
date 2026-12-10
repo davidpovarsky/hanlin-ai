@@ -1,0 +1,164 @@
+test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest) ... ok
+test_existing_flattened_modules_still_flatten_but_retained_product_does_not (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_existing_flattened_modules_still_flatten_but_retained_product_does_not) ... ok
+test_explicit_test_roots_reuse_existing_closure_and_renderer (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_explicit_test_roots_reuse_existing_closure_and_renderer) ... ERROR
+test_generator_rejects_a_static_bypass_to_a_retained_module (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_generator_rejects_a_static_bypass_to_a_retained_module) ... ok
+test_generator_rejects_ambiguous_package_names_and_generic_path_identities (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_generator_rejects_ambiguous_package_names_and_generic_path_identities) ... ok
+test_installer_detects_transitive_product_cycle (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_detects_transitive_product_cycle) ... ok
+test_installer_rejects_missing_product_and_duplicate_module_owner (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_rejects_missing_product_and_duplicate_module_owner) ... ok
+test_installer_rejects_unavailable_transitive_manifest (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_rejects_unavailable_transitive_manifest) ... ok
+test_installer_selects_transitive_packages_original_sources_and_binaries_once (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_selects_transitive_packages_original_sources_and_binaries_once) ... ok
+test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) ... 
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (selection=['MissingTests']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (selection=['HanlinExpoNativeAPI']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid='CanonicalTests') ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=True) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=[False]) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=[7]) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['../CanonicalTests']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['1CanonicalTests']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['Canonical-Tests']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['CanonicalTests', 'CanonicalTests']) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (products=None) ... ERROR
+  test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (products=[]) ... ERROR
+test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) ... ERROR
+test_nativescript_dynamic_owner_keeps_original_sibling_binary_locations (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_nativescript_dynamic_owner_keeps_original_sibling_binary_locations) ... ok
+test_path_escape_and_symlink_boundary_are_rejected_before_evaluation (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_path_escape_and_symlink_boundary_are_rejected_before_evaluation) ... ok
+test_read_only_closure_check_detects_missing_sources_and_manifest_drift (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_read_only_closure_check_detects_missing_sources_and_manifest_drift) ... ok
+test_selected_native_api_profile_does_not_retain_node_or_its_binary (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_selected_native_api_profile_does_not_retain_node_or_its_binary) ... ok
+test_unreferenced_nested_product_never_materializes_its_sources (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_unreferenced_nested_product_never_materializes_its_sources) ... ok
+
+======================================================================
+ERROR: test_explicit_test_roots_reuse_existing_closure_and_renderer (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_explicit_test_roots_reuse_existing_closure_and_renderer)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 312, in test_explicit_test_roots_reuse_existing_closure_and_renderer
+    empty_text, empty_receipt = self.generate(["HanlinExpoNativeAPI"], include_test_targets=[])
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 123, in generate
+    return generator.generate(products, include_test_targets=include_test_targets)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (selection=['MissingTests'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 351, in test_invalid_test_roots_and_profile_combinations_reject
+    self.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 123, in generate
+    return generator.generate(products, include_test_targets=include_test_targets)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (selection=['HanlinExpoNativeAPI'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 351, in test_invalid_test_roots_and_profile_combinations_reject
+    self.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 123, in generate
+    return generator.generate(products, include_test_targets=include_test_targets)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid='CanonicalTests')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=[False])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=[7])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=[''])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['../CanonicalTests'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['1CanonicalTests'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['Canonical-Tests'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (invalid=['CanonicalTests', 'CanonicalTests'])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 358, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (products=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 363, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(products, include_test_targets=["CanonicalTests"])
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) (products=[])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 363, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(products, include_test_targets=["CanonicalTests"])
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+======================================================================
+ERROR: test_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py", line 366, in test_invalid_test_roots_and_profile_combinations_reject
+    generator.generate(profile=generator.COREAI_APPLICATION_PROFILE,
+TypeError: generate() got an unexpected keyword argument 'include_test_targets'
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.095s
+
+FAILED (errors=15)

@@ -1,0 +1,27 @@
+{
+  "classification": "Git threaded lstat could not create a worker during read-only preflight. No publication directory, evidence copy, index edit or commit had been reached.",
+  "duration": 0.34,
+  "failedArgv": [
+    "git",
+    "-c",
+    "core.packedGitWindowSize=1m",
+    "-c",
+    "core.packedGitLimit=8m",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+    "diff",
+    "--name-only"
+  ],
+  "failedGitReturncode": 128,
+  "kind": "PRESERVED_READ_ONLY_PUBLICATION_PREFLIGHT_REFUSAL",
+  "metadataOperationReturncode": 1,
+  "rawToolOutput": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1b9374474dae4939843e167c89cfdbff/script.py\", line 19, in <module>\n    assert not git(\"diff\",\"--name-only\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1b9374474dae4939843e167c89cfdbff/script.py\", line 13, in git\n    assert r.returncode==0,(a,r.returncode,r.stderr.decode());return r.stdout\n           ^^^^^^^^^^^^^^^\nAssertionError: (['git', '-c', 'core.packedGitWindowSize=1m', '-c', 'core.packedGitLimit=8m', '-C', '/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3', 'diff', '--name-only'], 128, 'fatal: unable to create threaded lstat: Resource temporarily unavailable\\n')",
+  "retry": {
+    "commonConfigChanged": false,
+    "metadataAddressSpaceLimitBytes": 134217728,
+    "onlyCommandLocalConfig": {
+      "core.preloadIndex": false
+    },
+    "originalHostGateChanged": false
+  }
+}

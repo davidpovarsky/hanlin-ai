@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-09T15:39:53.312134+00:00",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "verdict": "ACCEPT_TEST_ONLY_LOCAL_COMMIT_WITH_SWIFT_NOT_RUN",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "target": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+  "sourceSHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+  "patchSHA256": "fb468a7077282963dffec633511fcd660db5fb1a93b5a5bf253be08ce1731ee5",
+  "all30PayloadsBytesModesMembershipExact": true,
+  "old11525BytesRestoredExactly": true,
+  "peerSHA256": "0ae77e6279cc34dcbf8d57b43bd5e55935210621da6b23a8fd8852f07ffe82de",
+  "reasoning": "Self-cancellation occurs in a separate Void task before the synchronous actual read; both canonical receipts are already succeeded, so stored cancellation cannot satisfy the oracle. Only CancellationError is caught, successful return records Issue, and unexpected errors propagate. Parent cancellation, both complete receipts, exact recursive record bytes, and independent exact-ID retries are asserted using existing APIs/helpers. No production edit or new runtime.",
+  "caseCount": {
+    "methods": 8,
+    "authoredExpandedCases": 15,
+    "executed": 0,
+    "status": "NOT_RUN"
+  },
+  "limits": "No claim of cancellation timing during conversion, checkpoint-isolation proof, Swift typecheck or Apple execution.",
+  "resourceObservation": {
+    "forecastBytes": 67108864,
+    "observedGitChildMaxRSSBytes": 76890112,
+    "overageBytes": 9781248,
+    "pastForecastPreserved": true,
+    "futureMetadataRecommendationBytes": 134217728
+  },
+  "next": "Author may commit exact one accepted test and frozen author/peer/Root proof only, preserve source acceptance limits and original diagnostics, no publicpush. Root owns integration and native admission."
+}

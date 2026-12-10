@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_REVIEW_COMPLETE_NO_BLOCKING_FINDING",
+  "reviewer": "/root/presentation_sdk",
+  "author": "/root/miniapps_share",
+  "project": "ספרית פעולות קיצורי הדרך",
+  "task": "Share OpenUI Form Done validation",
+  "baseCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-form-validation-source01/candidate03",
+    "manifestSHA256": "bf8cedea0006f7b2003dc4a6788789749d184238de90c3a57f18c8b4970fc544",
+    "authoredPatch": {
+      "path": "AUTHORED.patch",
+      "sha256": "562dd97c458e63e143ea4f0f07cccc7d09c2f1c74fd78021b6080cfa5b629a57",
+      "bytes": 62973
+    },
+    "fullPatch": {
+      "path": "FULL.patch",
+      "sha256": "ee8c457f90945b6d444b14a12d5e3b9e8125652a980f1d726038b85e1a8deb06",
+      "bytes": 7132893
+    },
+    "sourceFiles": [
+      {
+        "path": "Docs/SDK/MiniAppOpenUIShare.md",
+        "sha256": "ee08b723b2cb006840c49b7eb1319ec8d24efebf72df983a31e2e7046ec94f7f",
+        "bytes": 12203,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362",
+        "baseBytes": 10118
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292",
+        "bytes": 11073,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "baseBytes": 11046
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift",
+        "sha256": "b948b5398ccadffeb71fa5bb21e16467b438ac8a677e144b56dfff101764f4c1",
+        "bytes": 42465,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "8fedf00eaed827bfab811425d210d4bdd080f51857236fc75731d2a4b4c2bc38",
+        "baseBytes": 39713
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings",
+        "sha256": "059a523216b6275b173cf0d350905bed14d04ec7a2a05b6e85025ab2efb9af5a",
+        "bytes": 5035,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "ee960e8f1045bb7c03e0155f12fe59916416c4935725244dadda77b01e3dd898",
+        "baseBytes": 3948
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+        "sha256": "f5adca4139fea016f8c5b971aaa9f64b35977ad0adc86ec5c933ff26f05a574b",
+        "bytes": 44620,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "7531e87390a7f4285bc03d3fdbc4e4d5388a7b8d9ef9eca2684515e09f697c5b",
+        "baseBytes": 44008
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+        "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+        "bytes": 13824,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "5ad5a7427f5180efe646948733af8438350943d09f91b1775aeed2ea51ca3d8c",
+        "baseBytes": 12515
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+        "sha256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3",
+        "bytes": 18172,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "74e6f108a15c9a167ee2b7396e1d4d37c2ecf37a47b3c53af1e76fce55240905",
+        "baseBytes": 17751
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/bridge.js",
+        "sha256": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510",
+        "bytes": 3590188,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9",
+        "baseBytes": 3589746
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/Resources/OpenUI/catalog-manifest.json",
+        "sha256": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+        "bytes": 7006,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "f06fdf5ce0e873fe092272bd0fd10e97f4638d236b49966c8a326ec863b89b30",
+        "baseBytes": 7006
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift",
+        "sha256": "35ec914b48e2f49091d19967f8f118f675cb41846c03efa82da2c85144276a45",
+        "bytes": 19719,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "8f227b359b447dacdf3cf06b30a0f3f9d24b7e88b3d29317042ed92947cb4696",
+        "baseBytes": 17039
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+        "sha256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a",
+        "bytes": 12747,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "3f792e6cd3e21a0683b38293963ae38dd45c92cf9da8f7e9a21c129edd51f24f",
+        "baseBytes": 11663
+      },
+      {
+        "path": "Scripts/Audit/Tests/test_native_presentation_reachability.py",
+        "sha256": "1f6936668f4ffefa09de3123d3983071b5dbb05d93f6e67484fa229d2cf63e0a",
+        "bytes": 11201,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "6d5b3371de60a52a4f8f988dc71b93e1923589aa7ed08fbb245f43c8b0b11234",
+        "baseBytes": 9911
+      },
+      {
+        "path": "Scripts/Audit/audit_miniapp_reachability.py",
+        "sha256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+        "bytes": 78912,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "4c8e8381b8fe52ab34268cf62bec5d02548a6a2355d17fb3b98551dfede886a4",
+        "baseBytes": 77406
+      },
+      {
+        "path": "Scripts/OpenUI/bridge.jsx",
+        "sha256": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+        "bytes": 11360,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "f769b1ecc43f3109a83d440c54c373522c2e1002739bee2f583a2d5931d86d46",
+        "baseBytes": 10483
+      },
+      {
+        "path": "Scripts/OpenUI/native-input-order.test.mjs",
+        "sha256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4",
+        "bytes": 21550,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "d626d631c4beba1ee5724f71cc41c999bf0cbfe1e1a9faeaaadcde2060c4b104",
+        "baseBytes": 12321
+      },
+      {
+        "path": "Scripts/OpenUI/native-runtime.mjs",
+        "sha256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+        "bytes": 15375,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "34b2b3a727872501e85b4108be59ff8d91583cbcc4b63b8f081f063300ce5a45",
+        "baseBytes": 14840
+      },
+      {
+        "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+        "sha256": "bf4860f656cc3c877b72102132121a5b3016d7764736cb23cd981b4d2582091d",
+        "bytes": 30658,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "6f40fec64c18b77a05454641d4242593b3983dd9fbcf3a369d4d8bceb84b8805",
+        "baseBytes": 29975
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.json",
+        "sha256": "7a30d513e3bbf343c0129dfd4fbd4b50067e0b5153155c923175a15a2ed241ea",
+        "bytes": 245199,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "e2de54e14904442a5c98da7c1bd256b3ca656d63b5f779d40a996610ea230767",
+        "baseBytes": 242734
+      },
+      {
+        "path": "docs/miniapp-sdk/extension-reachability.md",
+        "sha256": "ed9c97319389107c138871368daede984e15ddaefcba51a0d4db49bb422c76b9",
+        "bytes": 57099,
+        "observedMode": "0o664",
+        "gitMode": "100644",
+        "baseSHA256": "9abce2fc5cc7b65b77121d3c3bc9e46654774a88ea80d4123f543281c69a772a",
+        "baseBytes": 56062
+      }
+    ]
+  },
+  "readScope": {
+    "authoredChanges": "All 15 authored-file change sets read from exact candidate01 source snapshot and independently matched to AUTHORED.patch; candidate02 test-only and candidate03 documentation/derived-hash corrections then read in full.",
+    "originalContracts": "Exact289b native runtime, bridge, original commit scope, OpenUIBlock invoke/ACK/generation/lifecycle, Share draft/CAS/retirement/Done ownership and original tests; see PRE-REVIEW and original validator excerpts.",
+    "actualEvidence": "Full focused51/52 log, original Form-null diagnostic, corrected single case, regenerated bundle single case, asset producer receipt,3 focused reachability results, generation/check results and final source-reuse witness.",
+    "minifiedBundle": "Hashed full frozen bundle and linked original build receipt; not manually reviewed as7MB minified diff. Actual source implementation and artifact tuple were reviewed.",
+    "finalReadback": {
+      "status": "EXACT_SOURCE03_READBACK",
+      "sourceFiles": 19,
+      "rawEvidenceFiles": 34,
+      "allHashesBytesModesExact": true,
+      "onlySource02Differences": [
+        "Docs/SDK/MiniAppOpenUIShare.md",
+        "docs/miniapp-sdk/extension-reachability.json"
+      ],
+      "documentationReverseExact": true,
+      "generatedJSONSingleHashReverseExact": true,
+      "fullPatchSHA256": "ee8c457f90945b6d444b14a12d5e3b9e8125652a980f1d726038b85e1a8deb06",
+      "authoredPatchSHA256": "562dd97c458e63e143ea4f0f07cccc7d09c2f1c74fd78021b6080cfa5b629a57"
+    }
+  },
+  "conclusions": [
+    "The original public commitPendingChanges(for:validating:) remains present and delegates with validatingFormRules=false. The new overload carries the opt-in through the original package protocol, scope and JS bridge; only Share's existing Done caller opts in.",
+    "The original15-second deadline, participant membership/generation checks, pending-input and host-action checks, cancellation and public host validator remain in place. Both actual protocol conformers are updated; no public error visibility is broadened.",
+    "The bridge forces the original complete-state ACK, then checks generation/channel/edit sequence. The opt-in also compares the encoded original state before and after the unchanged core-rule loop. Local Set/Reset and host changes cannot be accepted merely because editSequence stayed the same.",
+    "Form validation is the original field frontier, validationValue/default handling and pinned lang-core validate implementation, factored from primary Form act. Primary Form submit remains subject to the same rules; no new parser, store, dispatcher, rule engine or host fallback.",
+    "Ordinary invalid rules produce formsValid=false and existing field errors. Swift rejects that value inside commit completion, outside invoke's transport-error path, so an ordinary validation rejection does not latch renderer error/readiness. Fields and the already accepted durable draft remain available for repair.",
+    "Opted-in unsupported/React validation returns null and Swift fails with formValidationUnavailable. Default React ACK behavior is unchanged. This was source-reviewed, not qualified with a new React/native runtime test.",
+    "Share still uses the original owner/mount/profile/artifact/CAS and terminal coordinator. Its original isAcknowledging/hit-testing and cancellation/retirement rules remain; ACK may persist editable drafts, while failed Form rules stop subsequent Done confirmation.",
+    "Generated assets come from the original build.mjs with unchanged locked dependencies. Only bridge.js and catalog-manifest changed; the manifest's sole structural change is invocationMetadata.bridgeSHA256. One complete new approved resource tuple is appended, with every prior tuple and mixed/incomplete rejection retained.",
+    "The reachability producer adds four source references and a Form rule description. Structured comparison retains all prior route/physical/native gates and original reference membership; the new source still permits Share only.",
+    "English/Hebrew retry messages use the existing RichDocument table. They do not overlap the separate native Snippet/AppIntents localization files."
+  ],
+  "fixtureCorrection": {
+    "priorRun": "51 PASS /1 FAIL retained as failure; not rewritten",
+    "observedCause": "The new multiple-Form fixture passed null to the original required Buttons parameter. Actual original parser diagnostic removed both Forms and left no fields; the failing assertion was true !== false.",
+    "correction": "Only the two required Buttons values become original Buttons([]), and a parse-success assertion is added before validity checks.",
+    "assertionIntegrity": "Original invalid second Form, valid first Form, repair-to-success and zero action/tool/error assertions remain. No product change permits invalid Form syntax.",
+    "independentReverseSHA256": "d400015d7c0ba91065c2841d795f928c0aa22e87340af3560a24261a56894a57",
+    "originalTestPrefix": "All original289b native-input-order test bytes remain an exact prefix."
+  },
+  "testEvidence": {
+    "actualFocused": {
+      "receiptSHA256": "af1e999ee0144295a4d291274ccdfc29ffc3d741d7554ca003ab9bc8b45f4183",
+      "rawSHA256": "fbefa2218d75f728ef4df387dbac1ada3e1807561d0319264a0d1b33734f5e32",
+      "reportedCases": 52,
+      "pass": 51,
+      "fail": 1
+    },
+    "sourceReuse": "Exact test fixture reversal restores d400 and exact comment-only runtime reversal restores c8c9; all executable source bytes and unchanged bridge/test/selection/lock bindings retained.",
+    "correctedCase": {
+      "receiptSHA256": "bcf3aacdeecab14281189d3717eabf755989a7238ccb31ca0131cfa1b33c08ba",
+      "rawSHA256": "721bb074a8a815feb7e22190e7267fb9e46e9b816ca5de8ee5f1c57e8ddf5a7c",
+      "actualPass": 1
+    },
+    "generatedBundleCase": {
+      "receiptSHA256": "726a51983fa3c03017c6b61428d9cf692a3b8527b43b8f23f54e27162831d061",
+      "rawSHA256": "edcab648d94705bae74d757c876e59c6bf0cff7862de96d6966d19093d645ac7",
+      "actualPass": 1,
+      "scope": "Original automatic-JSX bundled bridge case, not a new native Form acceptance"
+    },
+    "finalCombinedCoverage": {
+      "reusedFocusedCases": 50,
+      "correctedCase": 1,
+      "newBundleCase": 1,
+      "total": 52,
+      "isFresh52CaseRun": false
+    },
+    "focusedReachability": {
+      "actualTestsPassed": 3,
+      "receiptSHA256": "b1c34f9552e32e15d5f0f66263692e84d5c14350087dcd90c28bf67f9716013a",
+      "rawSHA256": "35ecaf3f5c0596352106e4b0e3b8e7f86301b8bfa3593ff37675d48137147375"
+    },
+    "finalDocsProjection": {
+      "generatorReceiptSHA256": "c3102cefdd42cb13816d77bf7227236c0bcffb82dd048e85fae8b7f83edb6fcd",
+      "checkReceiptSHA256": "def984c5dca36643003c6f81e95b86bccdd528d8923404223372a7d9bf6279a6",
+      "actualExitCodes": [
+        0,
+        0
+      ]
+    },
+    "baseline": "Original source RED and separate initial setup timeout remain preserved. They are not current acceptance.",
+    "testsRunByReviewer": 0
+  },
+  "findings": [
+    {
+      "id": "NON_EQUATABLE_ERROR_ASSERTION",
+      "origin": "Author self-review, independently confirmed",
+      "status": "CLOSED_IN_CANDIDATE02",
+      "detail": "The new Swift test used error-value #expect with a non-Equatable error. Exact catch of formValidationFailed plus rejected assertion preserves wrong-error failure; independent reverse restores original candidate01 test5008. Swift execution remains NOT_RUN."
+    },
+    {
+      "id": "HISTORICAL_NATIVE_TEST_COUNTS",
+      "origin": "Independent reviewer",
+      "status": "CLOSED_IN_CANDIDATE03",
+      "detail": "Both26/37 references are explicitly historical and not current totals. Exact two-paragraph reverse and single generated source-ref hash reverse verified. No product/tests/assets changed."
+    }
+  ],
+  "limits": [
+    "No Swift compilation, WKWebView/UIKit run, native Share/Shortcuts, physical input, package-boundary or end-to-end acceptance is inferred.",
+    "Lower19, Share11, Source59 and whole-host/native15 gates remain unchanged and unaccepted.",
+    "React opt-in failure and native retry/cancellation tests are source-reviewed; authored Swift additions remain NOT_RUN.",
+    "The change preserves original upstream validation semantics, including selection defaults, numeric conversion and unknown-rule behavior; it does not promise extra coercion or whole-action-plan atomicity.",
+    "The expanded original missing-anchor negative test is authored; the inspected fresh reachability run reports only its exact three selected cases.",
+    "A read-only source packet exceeded transport output capacity before local writes. It was reduced; final19-source/34-evidence hashes and modes were subsequently independently read back."
+  ],
+  "actions": {
+    "productEdits": 0,
+    "testReplay": 0,
+    "helperInvocation": 0,
+    "MacCalls": 0,
+    "GitCommitOrPush": 0
+  }
+}

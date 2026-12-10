@@ -1,0 +1,366 @@
+{
+  "repository_full_name": "davidpovarsky/task-visualization-kit",
+  "base": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+  "head": "c26ea9b07345e0950d2849830bb6e8883016d626",
+  "status": "ahead",
+  "ahead_by": 8,
+  "behind_by": 0,
+  "total_commits": 8,
+  "too_large": null,
+  "base_commit": {
+    "sha": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "url": "https://api.github.com/repos/davidpovarsky/task-visualization-kit/commits/6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "html_url": "https://github.com/davidpovarsky/task-visualization-kit/commit/6492b3bc8c72f1cd8d83f1443df73f0d98b839a0"
+  },
+  "merge_base_commit": {
+    "sha": "6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "url": "https://api.github.com/repos/davidpovarsky/task-visualization-kit/commits/6492b3bc8c72f1cd8d83f1443df73f0d98b839a0",
+    "html_url": "https://github.com/davidpovarsky/task-visualization-kit/commit/6492b3bc8c72f1cd8d83f1443df73f0d98b839a0"
+  },
+  "files": [
+    {
+      "filename": "Sources/TaskVisualizationKit/TaskGraphOverlayGeometry.swift",
+      "status": "modified",
+      "additions": 36,
+      "deletions": 6,
+      "changes": 42,
+      "previous_filename": null
+    },
+    {
+      "filename": "Sources/TaskVisualizationKit/TaskGraphView.swift",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 16,
+      "changes": 44,
+      "previous_filename": null
+    },
+    {
+      "filename": "Tests/TaskVisualizationKitTests/TaskGraphOverlayGeometryTests.swift",
+      "status": "modified",
+      "additions": 152,
+      "deletions": 0,
+      "changes": 152,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/development/FLOW_OVERLAY_PIXEL_CLEARANCE_20261208.md",
+      "status": "added",
+      "additions": 62,
+      "deletions": 0,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/c301f032-combined-binding-graph-20261207.json",
+      "status": "added",
+      "additions": 48,
+      "deletions": 0,
+      "changes": 48,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/ACCEPTANCE.md",
+      "status": "added",
+      "additions": 129,
+      "deletions": 0,
+      "changes": 129,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/EVIDENCE_CHECKS.json",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/ARCHIVE_STATUS_ATTEMPT.json",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/ARCHIVE_TRANSFER_MANIFEST.json",
+      "status": "added",
+      "additions": 58,
+      "deletions": 0,
+      "changes": 58,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/archive-attempt02.py",
+      "status": "added",
+      "additions": 99,
+      "deletions": 0,
+      "changes": 99,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/build.py",
+      "status": "added",
+      "additions": 78,
+      "deletions": 0,
+      "changes": 78,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/prepare.py",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0,
+      "changes": 85,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/Controllers/run-ui.py",
+      "status": "added",
+      "additions": 82,
+      "deletions": 0,
+      "changes": 82,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/DEVICE_HANDOFF.json",
+      "status": "added",
+      "additions": 12,
+      "deletions": 0,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/ROOT_REVIEW.json",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0,
+      "changes": 14,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/TOOLCHAIN.json",
+      "status": "added",
+      "additions": 5,
+      "deletions": 0,
+      "changes": 5,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/TRANSFER_MANIFEST.json",
+      "status": "added",
+      "additions": 87,
+      "deletions": 0,
+      "changes": 87,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/ARCHIVE_RESULT.json",
+      "status": "added",
+      "additions": 167,
+      "deletions": 0,
+      "changes": 167,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-BuildProducts.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-Controllers.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-NativeAttempt02.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/copy-PreparationAttempt01.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/get.log",
+      "status": "added",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/local-restore.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/pack.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/payload/PAYLOAD_MANIFEST.json",
+      "status": "added",
+      "additions": 1433,
+      "deletions": 0,
+      "changes": 1433,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/put.log",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence-attempt02/readback-restore.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/closed-evidence/ARCHIVE_RESULT.json",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0,
+      "changes": 75,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/PREPARATION_RESULT.json",
+      "status": "added",
+      "additions": 414,
+      "deletions": 0,
+      "changes": 414,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/clone-AdvancedKanban.log",
+      "status": "added",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/clone-ForceGraph.log",
+      "status": "added",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/clone-SwiftFlow.log",
+      "status": "added",
+      "additions": 2,
+      "deletions": 0,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/resolve.log",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt01/xcodegen.log",
+      "status": "added",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/BUILD_RESULT.json",
+      "status": "added",
+      "additions": 426,
+      "deletions": 0,
+      "changes": 426,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/build.log",
+      "status": "added",
+      "additions": 1927,
+      "deletions": 0,
+      "changes": 1927,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/RESULT.json",
+      "status": "added",
+      "additions": 221,
+      "deletions": 0,
+      "changes": 221,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/SUMMARY.json",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0,
+      "changes": 54,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/boot-status.log",
+      "status": "added",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/boot.log",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/evidence/workspace-presentation-binding-20261207/native/native-ui-attempt02/execution01/tests.log",
+      "status": "added",
+      "additions": 389,
+      "deletions": 0,
+      "changes": 389,
+      "previous_filename": null
+    },
+    {
+      "filename": "docs/workspace-presentation-binding-20261207.md",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 5,
+      "changes": 13,
+      "previous_filename": null
+    }
+  ]
+}

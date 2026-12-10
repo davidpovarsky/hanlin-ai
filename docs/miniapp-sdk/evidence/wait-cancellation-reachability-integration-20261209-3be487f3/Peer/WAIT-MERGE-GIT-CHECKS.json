@@ -1,0 +1,1648 @@
+{
+  "atUTC": "2026-12-09T17:13:11.549260+00:00",
+  "merge": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "parents": [
+    "1d2b5a48faa0d927bf5484e6e2ae539fe5883e40",
+    "79033c4ff9715d5f3a87acd93fe598d46668a525"
+  ],
+  "tree": "b45c2d5425e2e9d7c164ad95457108830155efb7",
+  "changedAgainstFirstParent": 67,
+  "all67AcceptedDonorBlobsExact": true,
+  "donor": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+  "donorLocalReceiptSHA256": "666730bc08f3e2c4601d4381f58e630b698ab6c9488f6707f6f1f9e53c69a5e6",
+  "rows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "mergeBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "acceptedDonorBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "mergeBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+      "acceptedDonorBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+      "mergeBlob": "0bba0d3b7e4f2178013f75e9248f9cb3719a6986",
+      "acceptedDonorBlob": "0bba0d3b7e4f2178013f75e9248f9cb3719a6986",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json",
+      "mergeBlob": "04ef08b0568ac0f7eaf185863a1b1696910a8f74",
+      "acceptedDonorBlob": "04ef08b0568ac0f7eaf185863a1b1696910a8f74",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/READBACK.json",
+      "mergeBlob": "d6377dbc73bb22050d720026982be05dd006bf04",
+      "acceptedDonorBlob": "d6377dbc73bb22050d720026982be05dd006bf04",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json",
+      "mergeBlob": "cec524ff95d4a467552cb15fd2cf68c9e20dc156",
+      "acceptedDonorBlob": "cec524ff95d4a467552cb15fd2cf68c9e20dc156",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json",
+      "mergeBlob": "7c0a92b7f938476b3831d6cfbb6d6dc92d33b328",
+      "acceptedDonorBlob": "7c0a92b7f938476b3831d6cfbb6d6dc92d33b328",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json",
+      "mergeBlob": "5f1cc2b5963a5cda84f395c9d5c0b1ef87585669",
+      "acceptedDonorBlob": "5f1cc2b5963a5cda84f395c9d5c0b1ef87585669",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json",
+      "mergeBlob": "29cea12260724f3e83fae806fb3a28f5259aff8c",
+      "acceptedDonorBlob": "29cea12260724f3e83fae806fb3a28f5259aff8c",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json",
+      "mergeBlob": "f3d7522c9105fdca243e032553bf10ebae91e633",
+      "acceptedDonorBlob": "f3d7522c9105fdca243e032553bf10ebae91e633",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json",
+      "mergeBlob": "6cbb32185329f6b093d24526e311fb2b00e75a59",
+      "acceptedDonorBlob": "6cbb32185329f6b093d24526e311fb2b00e75a59",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json",
+      "mergeBlob": "776f9768bb1a33964c7d7f37dd14c5520a863c06",
+      "acceptedDonorBlob": "776f9768bb1a33964c7d7f37dd14c5520a863c06",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json",
+      "mergeBlob": "58cf0a8bfb6aee13d4416fa295757514624b7441",
+      "acceptedDonorBlob": "58cf0a8bfb6aee13d4416fa295757514624b7441",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json",
+      "mergeBlob": "9896c9c62deb8a1c02f094a0d4cb7d1fd37af6a8",
+      "acceptedDonorBlob": "9896c9c62deb8a1c02f094a0d4cb7d1fd37af6a8",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json",
+      "mergeBlob": "263db21de96202ce71357ac03bd73a23278115f4",
+      "acceptedDonorBlob": "263db21de96202ce71357ac03bd73a23278115f4",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json",
+      "mergeBlob": "46bb3f10fb6e20fece3d10b06ad95a3ec0e27841",
+      "acceptedDonorBlob": "46bb3f10fb6e20fece3d10b06ad95a3ec0e27841",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json",
+      "mergeBlob": "8cf0111b32ec2ed24c5b24f5e494c259f0b0bc7e",
+      "acceptedDonorBlob": "8cf0111b32ec2ed24c5b24f5e494c259f0b0bc7e",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json",
+      "mergeBlob": "677b7c1e2c2809768e75b03ce4bdd8a1a04f9822",
+      "acceptedDonorBlob": "677b7c1e2c2809768e75b03ce4bdd8a1a04f9822",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "mergeBlob": "72c9b831140d9bc1d40b6ef6123a45d061c99241",
+      "acceptedDonorBlob": "72c9b831140d9bc1d40b6ef6123a45d061c99241",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json",
+      "mergeBlob": "4088415c26522027ee9cb10b3ae1f8914adb0768",
+      "acceptedDonorBlob": "4088415c26522027ee9cb10b3ae1f8914adb0768",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+      "mergeBlob": "4b276e0a27b49e595850218ae7524f26f77f4d29",
+      "acceptedDonorBlob": "4b276e0a27b49e595850218ae7524f26f77f4d29",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json",
+      "mergeBlob": "80f4bcd82b09dd930aba9ed087b58bded4a6d2af",
+      "acceptedDonorBlob": "80f4bcd82b09dd930aba9ed087b58bded4a6d2af",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+      "mergeBlob": "41981772bfee62edcbfe07c2de1f7f5a61e359b2",
+      "acceptedDonorBlob": "41981772bfee62edcbfe07c2de1f7f5a61e359b2",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "mergeBlob": "3d72f3c82250aabc2084a5d3d431157721a39c22",
+      "acceptedDonorBlob": "3d72f3c82250aabc2084a5d3d431157721a39c22",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "mergeBlob": "fbf496565efac8fd81e8ab779f36ade595a947b9",
+      "acceptedDonorBlob": "fbf496565efac8fd81e8ab779f36ade595a947b9",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PLAN.json",
+      "mergeBlob": "948962a2f107d8df8d28b5b097a1f63bcc73435b",
+      "acceptedDonorBlob": "948962a2f107d8df8d28b5b097a1f63bcc73435b",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json",
+      "mergeBlob": "d105ae9195ff7ec23d02c8b6967312d34c83b66b",
+      "acceptedDonorBlob": "d105ae9195ff7ec23d02c8b6967312d34c83b66b",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+      "mergeBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "acceptedDonorBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+      "mergeBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "acceptedDonorBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+      "mergeBlob": "a5634bc390b38f602203b2cbafdf35aa0340dbf7",
+      "acceptedDonorBlob": "a5634bc390b38f602203b2cbafdf35aa0340dbf7",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/README.md",
+      "mergeBlob": "cc48074e204dffa7c32f8f74ab489f6a65daa717",
+      "acceptedDonorBlob": "cc48074e204dffa7c32f8f74ab489f6a65daa717",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json",
+      "mergeBlob": "b5ea13ffc8076bbd64a88fe1f66d45b5b4b6e201",
+      "acceptedDonorBlob": "b5ea13ffc8076bbd64a88fe1f66d45b5b4b6e201",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "mergeBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "acceptedDonorBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "mergeBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106",
+      "acceptedDonorBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "mergeBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+      "acceptedDonorBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "mergeBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "acceptedDonorBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "mergeBlob": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+      "acceptedDonorBlob": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "mergeBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+      "acceptedDonorBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "mergeBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "acceptedDonorBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "mergeBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "acceptedDonorBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "mergeBlob": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "acceptedDonorBlob": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "mergeBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+      "acceptedDonorBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "mergeBlob": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+      "acceptedDonorBlob": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+      "mergeBlob": "2a9d17c1e486c9369e3003a2b8e7c2bcad755957",
+      "acceptedDonorBlob": "2a9d17c1e486c9369e3003a2b8e7c2bcad755957",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "mergeBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "acceptedDonorBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "mergeBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+      "acceptedDonorBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift",
+      "mergeBlob": "b2c66b44cd1267cd2c4319010f2f58e0d7a26664",
+      "acceptedDonorBlob": "b2c66b44cd1267cd2c4319010f2f58e0d7a26664",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json",
+      "mergeBlob": "189b020cab0606170f4abb95f2820b3a19b1db83",
+      "acceptedDonorBlob": "189b020cab0606170f4abb95f2820b3a19b1db83",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json",
+      "mergeBlob": "322d59d6bfe1526337bbb5cd65800748ca1c32f0",
+      "acceptedDonorBlob": "322d59d6bfe1526337bbb5cd65800748ca1c32f0",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-root/REVIEW.json",
+      "mergeBlob": "77fcc17b08e1b0fd2e9c82b99b1923efc0e7295c",
+      "acceptedDonorBlob": "77fcc17b08e1b0fd2e9c82b99b1923efc0e7295c",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+      "mergeBlob": "f9a9c1863aac756fca5969bfa26a4133878fb89e",
+      "acceptedDonorBlob": "f9a9c1863aac756fca5969bfa26a4133878fb89e",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+      "mergeBlob": "cef2bcfe232f3585d3b5f913199f796f6846c6b9",
+      "acceptedDonorBlob": "cef2bcfe232f3585d3b5f913199f796f6846c6b9",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK-RESULT.json",
+      "mergeBlob": "0432b581ed6ab24c77c043830abf31b72e97bd7c",
+      "acceptedDonorBlob": "0432b581ed6ab24c77c043830abf31b72e97bd7c",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK.py",
+      "mergeBlob": "6009eaf2788aaeeefe16044ffc877fadde6cc617",
+      "acceptedDonorBlob": "6009eaf2788aaeeefe16044ffc877fadde6cc617",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.json",
+      "mergeBlob": "f021da77c62cffe83333bc01cdf799ff0f8f436f",
+      "acceptedDonorBlob": "f021da77c62cffe83333bc01cdf799ff0f8f436f",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.py",
+      "mergeBlob": "579dc5bbbd8c6e23f420194b74bb6b83da00e8e1",
+      "acceptedDonorBlob": "579dc5bbbd8c6e23f420194b74bb6b83da00e8e1",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECK.py",
+      "mergeBlob": "68c91e3369722aad3037927a103c6023ef604b3f",
+      "acceptedDonorBlob": "68c91e3369722aad3037927a103c6023ef604b3f",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECKS.json",
+      "mergeBlob": "8d0e4df4a67d289716dc308d5b300c47cbf8620a",
+      "acceptedDonorBlob": "8d0e4df4a67d289716dc308d5b300c47cbf8620a",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/MANIFEST.json",
+      "mergeBlob": "27c059008a86e4d1b5011ea556b355ef49d02b91",
+      "acceptedDonorBlob": "27c059008a86e4d1b5011ea556b355ef49d02b91",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/READBACK.json",
+      "mergeBlob": "75afd053ade54e1d6ddf4032589117ced8438dc6",
+      "acceptedDonorBlob": "75afd053ade54e1d6ddf4032589117ced8438dc6",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/REVIEW.json",
+      "mergeBlob": "a203a61027505dfa98ec2a4b9a9909921ff75408",
+      "acceptedDonorBlob": "a203a61027505dfa98ec2a4b9a9909921ff75408",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-HANDOFF.json",
+      "mergeBlob": "0bba0d3b7e4f2178013f75e9248f9cb3719a6986",
+      "acceptedDonorBlob": "0bba0d3b7e4f2178013f75e9248f9cb3719a6986",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-READBACK.json",
+      "mergeBlob": "d6377dbc73bb22050d720026982be05dd006bf04",
+      "acceptedDonorBlob": "d6377dbc73bb22050d720026982be05dd006bf04",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/FIXTURE-CONTRACT-RANGES.json",
+      "mergeBlob": "812af8dd569df14171510d44051842852745f620",
+      "acceptedDonorBlob": "812af8dd569df14171510d44051842852745f620",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/Package.swift",
+      "mergeBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "acceptedDonorBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/COPY-MAP.json",
+      "mergeBlob": "6d3b38c6ac4b8fbcfd14c97dd0e26c8d89dcf47d",
+      "acceptedDonorBlob": "6d3b38c6ac4b8fbcfd14c97dd0e26c8d89dcf47d",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/SCOPE.json",
+      "mergeBlob": "b6315d816023e263d1e81e659afdb33073b53c73",
+      "acceptedDonorBlob": "b6315d816023e263d1e81e659afdb33073b53c73",
+      "exact": true
+    }
+  ],
+  "all98DocsCommitPathsPreserved": true,
+  "preservedDocsCommitRows": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "blob": "9dfd79c486e64ca8f57c93efad924d92f181e10a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/PRE.json",
+      "blob": "272ab1019145cc967fb2276d7990b16d53c85334",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/PROVIDER-JOB.json",
+      "blob": "894ef5cc6f0f506e2d06d2ca39e7870c70ac0b4c",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/ROOT-PHYSICAL-CLOSURE.json",
+      "blob": "6146dd46db705006c5d68d3ae3172d81c25832c5",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/RUN.py",
+      "blob": "d89a8624c88e39c904518c530b65fa36b02b9070",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/SUMMARY.json",
+      "blob": "c6d25b93be9d765beafbd414e016c54e6b9de1a6",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-check.json",
+      "blob": "0256570c085e4fd9655dd7085bb603b230387100",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-check.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-check.stdout",
+      "blob": "007a838e3b114e6dd7f9a5a6f43e2b062ea9d29a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-write.json",
+      "blob": "a4b0a9d3ff3ec8cf92dac665a7a83d044fe76985",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-write.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-write.stdout",
+      "blob": "1dfaded8b010b2a0370a57ac036c577e8b0afa31",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-check.json",
+      "blob": "e1b6fa6428050c9c80f650946dec2e4435013ec4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-check.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-check.stdout",
+      "blob": "e76e0f6aec1d2afe3eb0aca674e9e316fadcf91e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-write.json",
+      "blob": "2aa1f06b37e088bcb4576e0b2854990c81a2140f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-write.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-write.stdout",
+      "blob": "63984af1b06143bf9dfdcd3f3e972a6f9a9ff8eb",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/AUDIT-CONTROLLER-BINDING.json",
+      "blob": "b019c17e0608ccc90b3371bac4bc8770645f9cbc",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/EXPO-COMMIT-JOIN.json",
+      "blob": "859b22c1048a53dff0b7a8079576b319ac0cac6e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/OPENUI-COMMIT-JOIN.json",
+      "blob": "bbb0edecd7514cf0b09ca49945f824c209771de4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/OPENUI-EXPO-INTEGRATION.json",
+      "blob": "f604d02ad87916e59567aabff7e4a73ab6389a15",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/PRESENTATION-COMMIT-JOIN.json",
+      "blob": "8f98e605f14cd464ab12455d9513111afe70bedd",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/PRESENTATION-INTEGRATION.json",
+      "blob": "5ed5140c508e9bb0103d9d50d3b49e225d952baf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/READER-COMMIT-JOIN.json",
+      "blob": "91ad4f2bdd1df4965692fce645f20f5603f98e80",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/READER-INTEGRATION.json",
+      "blob": "b1fa9f3a6814850f61f3e706496386ebf8445c2a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/MANIFEST.json",
+      "blob": "e6bcf4ba51e4c1345154966521a36468228b6128",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/CHECKS.json",
+      "blob": "dd63d5fb2b7fd58f161f8306783689d2ff2b4cd4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/CHECK-318-RESULT.json",
+      "blob": "b7e834342f18aefa9d4441388ac5c620be08c285",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/CHECK-318.py",
+      "blob": "d3863a23ede1b074b2739f97b252fd36e7280734",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/CHECKER-CORRECTION.json",
+      "blob": "1b76de2ff8b9204f0357631e29b25a54795ace33",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/PREPARATION-321.json",
+      "blob": "6af7dfcd0da52b5fb5f9e2ff17b7eab5ec98b626",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/READ-313.json",
+      "blob": "10e3012ff93bba5b9a3b24ef4c1a73b1f7920ff9",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/FINAL-CHECKS.json",
+      "blob": "b1138808d31a0484ca2a0f5727901ab72715ab86",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/FINAL-METADATA-CHECK.py",
+      "blob": "a8475d154d7d2763de7fb50c1ad7825f9f76ea00",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/MANIFEST.json",
+      "blob": "cd366b24e9be758db56746275f1244678176aaad",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/METADATA-CHECK.py",
+      "blob": "d2920d108498ef82670b452efce04a72e9fac21d",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/ORIGINS.json",
+      "blob": "f619bdc79261b08ac631522c829a695d61639d35",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/OUTPUT-SEMANTIC-DIFF.json",
+      "blob": "bb9e0775b4a3070559ca918c6e23e583de10f150",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/PRE.json",
+      "blob": "272ab1019145cc967fb2276d7990b16d53c85334",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/PROVIDER-JOB.json",
+      "blob": "894ef5cc6f0f506e2d06d2ca39e7870c70ac0b4c",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/ROOT-PHYSICAL-CLOSURE.json",
+      "blob": "6146dd46db705006c5d68d3ae3172d81c25832c5",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/RUN.py",
+      "blob": "d89a8624c88e39c904518c530b65fa36b02b9070",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/SUMMARY.json",
+      "blob": "c6d25b93be9d765beafbd414e016c54e6b9de1a6",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-check.json",
+      "blob": "0256570c085e4fd9655dd7085bb603b230387100",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-check.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-check.stdout",
+      "blob": "007a838e3b114e6dd7f9a5a6f43e2b062ea9d29a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-write.json",
+      "blob": "a4b0a9d3ff3ec8cf92dac665a7a83d044fe76985",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-write.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-write.stdout",
+      "blob": "1dfaded8b010b2a0370a57ac036c577e8b0afa31",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-check.json",
+      "blob": "e1b6fa6428050c9c80f650946dec2e4435013ec4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-check.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-check.stdout",
+      "blob": "e76e0f6aec1d2afe3eb0aca674e9e316fadcf91e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-write.json",
+      "blob": "2aa1f06b37e088bcb4576e0b2854990c81a2140f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-write.stderr",
+      "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-write.stdout",
+      "blob": "63984af1b06143bf9dfdcd3f3e972a6f9a9ff8eb",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/AUDIT-CONTROLLER-BINDING.json",
+      "blob": "1baa3166336c75bed5865016a6a18da574bb1d82",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/AUDIT-PREFLIGHT-FAILED.json",
+      "blob": "2123ef2060b106e455459007b2205e0d33fa1fbf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/AUDITS02-FORECAST.json",
+      "blob": "7ba234ef7b4537131f12bf1dc6b13f1326773b41",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/DONOR-RUN.py",
+      "blob": "9a4813904e3c9f0575be95e4d9a70de473eef409",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/ORIGINAL-AUDIT-BOUND.py",
+      "blob": "70521964e02f41e2dadd48502425bdea0f6c81e4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/ORIGINAL-AUDIT-BOUND02.py",
+      "blob": "d89a8624c88e39c904518c530b65fa36b02b9070",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "blob": "ec2113cb07c8247d0926eade86019e92d2b1a7e6",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "blob": "9a671320165fbf6600cf0666df73d550cff27458",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "blob": "1b7ad50a8e403f95a753634a4e92408bb613e51f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "blob": "2ff80c54103d7066df615669523e774213a6ff7a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "blob": "9dfd79c486e64ca8f57c93efad924d92f181e10a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "blob": "1417ad07471adc6ae712755f3c44fffd42b0cbd3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "blob": "f9f8b880ec3edfb5a25ee23ac8d8dd6f0ec4b92b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "blob": "d498b48b85cff7df979a191a88a629a0cdb5d34e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/READBACK.json",
+      "blob": "b180d4eb7fb724c1bb8efbf7904b6f698d451125",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/README.md",
+      "blob": "0f98ed5747b1e9d3acdc2f9ce14c6a6256b097fa",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/REVIEW.json",
+      "blob": "17893667985bba7bc0f180da9b1465a5348d5b1e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "blob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "blob": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/miniapp-expo-operations.mjs",
+      "blob": "5cbb10d993b364554fdfaf3b3de38482083afc8a",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "blob": "722e830c34603a11062d02c897de1465eb67a050",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/miniapp-runtime-contract.mjs",
+      "blob": "9154e06990df6d3e961361e7004e476c13870f58",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "blob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/WAIT-DEPENDENCY.json",
+      "blob": "b37a21caf09004f3642fce578c13883c889fcc60",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/PriorFailure/CONTROLLER-BINDING.json",
+      "blob": "1baa3166336c75bed5865016a6a18da574bb1d82",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/PriorFailure/PROVIDER-JOB.json",
+      "blob": "2123ef2060b106e455459007b2205e0d33fa1fbf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/PriorFailure/RUN.py",
+      "blob": "70521964e02f41e2dadd48502425bdea0f6c81e4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/README.md",
+      "blob": "cf270084758f5a84828a982e5eba707d90da2ded",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Root/GENERATED-DOCUMENTS.patch",
+      "blob": "c2d4ea9008d14af70bafd53925147ba667544ef1",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Root/GITHUB-BEFORE.json",
+      "blob": "f6bf77511fe4a20c3f290046d2fc4d125127247d",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Root/ROOT-SEMANTIC-REVIEW.json",
+      "blob": "eb874560feb1f477ebdd6eea3be66874fff1f8f0",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/HISTORICAL-13-RECONSTRUCTED.z",
+      "blob": "10744de29c71b83c5ced74a987a7563aebdf4f3c",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/INITIAL-DIAGNOSTIC.json",
+      "blob": "feab1bb3d7208f50ab3f131351c1c2d2b344c42b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/ORIGINAL-FAILED-SCRIPT.py",
+      "blob": "bf34f31ac4a0a9232771859f8516c64306987f88",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/PROVIDER-FAILED.json",
+      "blob": "2fa7311ead237754699e2d895c30be073fb94fdf",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/ROOT-DECISION.json",
+      "blob": "94707e7137cf98c5bc53422c0ede9f9bc761027c",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/STATUS-DELTA.json",
+      "blob": "f679ea5f59dad41e3a94db4260f36b2b75a7f554",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/WCI-STATUS.z",
+      "blob": "f4ca7d0fceb57b47da29c803dc14f6ed55440adb",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/WORKTREE-SEPARATION.json",
+      "blob": "18ba8f19a311d464208fdc6b0aa6e7c51ff7b6bb",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "blob": "1417ad07471adc6ae712755f3c44fffd42b0cbd3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "blob": "f9f8b880ec3edfb5a25ee23ac8d8dd6f0ec4b92b",
+      "unchanged": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "blob": "d498b48b85cff7df979a191a88a629a0cdb5d34e",
+      "unchanged": true
+    }
+  ],
+  "all104InventoryInputsExact": true,
+  "sourceRows": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "mergeBlob": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "bytes": 27800,
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "mergeBlob": "e2e15af59b5f37e4b9f93db8bbab5ff3224f0f86",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift",
+      "bytes": 9275,
+      "sha256": "1f75d9d7d74a607618f2fed648c987a31cdf90870d7e563359d461c787362efc",
+      "mergeBlob": "144aec559729e9ba83c497f57c1f6345aebfbca4",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+      "bytes": 8336,
+      "sha256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
+      "mergeBlob": "961ee060bb02d10835e5631b7009ee06e98caa85",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift",
+      "bytes": 1555,
+      "sha256": "38ea9cf373f082c93701f58fa801bde577ed4d278134970e524877a2862bb515",
+      "mergeBlob": "5c6246846baa20c4880d8467d7667106981d57c4",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/System/HanlinSystemServicesBroker.swift",
+      "bytes": 68514,
+      "sha256": "4a9ba7d6b062bcdd710beb621c375d230baeeeb414c45df94c728b298ff4106f",
+      "mergeBlob": "71399882e3f43ce1dbb389377c6e9b0784c2da2b",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+      "mergeBlob": "035411e01503547e7aa0506ac8286b4795a227fd",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/NativeScript/HanlinNativeServicesBridge.swift",
+      "bytes": 12713,
+      "sha256": "f0efcee8a74ac026d5faa2b6924b3f1a0088ae1dc74957e381b4b2bd4d6e7244",
+      "mergeBlob": "863c6fdc560e5830ee4c4f9559646a455dd705a4",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "mergeBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-assistant-tools.mjs",
+      "bytes": 15917,
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943",
+      "mergeBlob": "9ae72544e35ba17a4c2b55a6112bad6cbd6d794c",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+      "bytes": 102252,
+      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+      "mergeBlob": "f43fa15aa4daf523d93cc403cb2963111e22824d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "mergeBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Fixtures/ExpoNativeAPIProbe/tsconfig.json",
+      "bytes": 1663,
+      "sha256": "2ef0da47a48f9f41136b957deeadb8337f3e663502e430a38dadbb16ab933ed0",
+      "mergeBlob": "7afbce46e7a4b7dc0c88cacc978d36277e7193e7",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Fixtures/ExpoSwiftUIProbe/tsconfig.json",
+      "bytes": 1144,
+      "sha256": "1b682272df710c0d8b97b3fcde9c795204e28e287e6e7ba9b1850112e92854f4",
+      "mergeBlob": "dbb12db5887e05862b5dd9e9d0b51b3bb818f950",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Generated/SwiftUIBridge/HanlinGeneratedViews.swift",
+      "bytes": 3269,
+      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18",
+      "mergeBlob": "b42864dd0d493c5d414ffd047b2808bcfbe0aa96",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Generated/SwiftUIBridge/bridge-manifest.ts",
+      "bytes": 39972,
+      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37",
+      "mergeBlob": "fcfe35c3556446b7c177ea4854fbe167617e3cc2",
+      "matchesPremerge": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "mergeBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mergeBlob": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Package.swift",
+      "bytes": 1018,
+      "sha256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+      "mergeBlob": "208c283a036b8ae6312089a7946416f78de0c5c9",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIHostVersions.swift",
+      "bytes": 248,
+      "sha256": "3094b19bbeef676478a22be01efe6ad4679039fb5832bb10d0e7630305b5d138",
+      "mergeBlob": "a020fcabf5b05518906414663814864577021b89",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/HanlinExpoNativeAPIManager.swift",
+      "bytes": 3009,
+      "sha256": "e714fc23dd1507ba915a674b3beddfd59ecfbf73128d0db655be9ce8dfd1ef48",
+      "mergeBlob": "50fbbf0d81fba146fbcdf3a26df2967a2ec991f1",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "bytes": 6428,
+      "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+      "mergeBlob": "36b77ae20959666bf2b714a08284e9fa3ce35a31",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPIJS/package.json",
+      "bytes": 430,
+      "sha256": "7a46122e4b3ca8e9fb1caa54bb7bdd0a6e4c56226b6c3bdded20e6134bb5909e",
+      "mergeBlob": "37caf5c6e0e5b7e445e355cdd1c9cb6c0cb17a31",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPIJS/src/index.ts",
+      "bytes": 1783,
+      "sha256": "000de857839c76e86a426123d4bce30f0b56854f7655d4021342b2d932b98390",
+      "mergeBlob": "38d905afc6ffe584c465b6a8ca1f1dee2fa0f2a9",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Package.swift",
+      "bytes": 10403,
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "mergeBlob": "1c9df26718e8430f70f337569f381da515032f49",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedModifiers.swift",
+      "bytes": 56853,
+      "sha256": "4ea7dbd64875d5ebad1e5731b72449b5a25ff4bd52cec5b2bc966bd93b322ae6",
+      "mergeBlob": "576dbe1e1304b03945524fc639135c40465f1033",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/Generated/HanlinGeneratedViews.swift",
+      "bytes": 3269,
+      "sha256": "659364752ba7b69ef70d90f5aad061f391526cb8b6f135a47bf72f0f19b00e18",
+      "mergeBlob": "b42864dd0d493c5d414ffd047b2808bcfbe0aa96",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoBridgeMetadata.swift",
+      "bytes": 1401,
+      "sha256": "45d95e05bd6def0ab99a87515829f1abeaea5404e312fee8b89d12b4282eabee",
+      "mergeBlob": "ab3f82a6f982a1e95c9f0efe13e5d4eee890f6da",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "mergeBlob": "5d35da2cd358db8367606ca90811d1ad8785635f",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostVersions.swift",
+      "bytes": 490,
+      "sha256": "5c28d3e33ecd38d42ddf13e44ddaab9d277d8dfd9b2742bf6d14293675437a8c",
+      "mergeBlob": "af74cd49cee624d5b0efbdd7fe11e85a093cbbc4",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift",
+      "bytes": 14831,
+      "sha256": "8de104715db099ce1087971032575e3a29d42f0feb940b5a70765ab72d44e9b5",
+      "mergeBlob": "d1fea903b3ef96ce2f42180d2ee4adc1beab659a",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "mergeBlob": "f763b284faaf69fa521ab1db869feba628cd52e7",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "mergeBlob": "ebb835c8b080e4769db7640768d62b8acf84225d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "mergeBlob": "e5b04ed14cd4947b9d8c094d85e935060d565bec",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/bridge-manifest.ts",
+      "bytes": 39972,
+      "sha256": "a56c8a16334bfe76ebe6489fc1f018f25f28f7cadba6c1ef11a268e5336f3b37",
+      "mergeBlob": "fcfe35c3556446b7c177ea4854fbe167617e3cc2",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/modifiers.ts",
+      "bytes": 14525,
+      "sha256": "fee40e3a17dd3466ad2a97301e877501832f044968360684af8e473fe6055483",
+      "mergeBlob": "d52a3ad21ed370b6022d679880224413b012b038",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/generated/views.tsx",
+      "bytes": 2798,
+      "sha256": "7c3bf97da0a680dc80d1a1d19f915b67778e17f42021355c5d99ea4f99c85c74",
+      "mergeBlob": "3561833a4e718ef76e3cd24b2c498496fd595db3",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10788,
+      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "mergeBlob": "ca1c201ffba9deceb671934754f41345a9dc5714",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/index.ts",
+      "bytes": 222,
+      "sha256": "0617eac5c3a1273f69cdc3770371f5e1918780a5af74858196dd7cb0ebe8f2cf",
+      "mergeBlob": "2db68d8691a5081b61e545e02604e5d2e48f00a2",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/manual-components.tsx",
+      "bytes": 11834,
+      "sha256": "b95b387fce797a3c0ffe8c258e1fe0b411e76956e6cd50ae9235267f5b638da6",
+      "mergeBlob": "5623377bb989109630ffe335275e2785613af54d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "mergeBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "mergeBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/modifiers.ts",
+      "bytes": 472,
+      "sha256": "56b1efa29241c519d325682828e944becae6b516887908777661b3a574821782",
+      "mergeBlob": "1e0104b4746222faccb3780ebb46341c4c3d2536",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/system-surfaces.ts",
+      "bytes": 3491,
+      "sha256": "7a0ff824ab5bb6c3a4cae705022bf0103d15caa17ed72500aeb5a28cd117c432",
+      "mergeBlob": "389c4fe3d2c0ba6eaa987f60cf3c3b9b72ea3b8d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/widget-types.ts",
+      "bytes": 1439,
+      "sha256": "d319693684e39548153e7c09deebda20101c2b6c924d574a3204b5edc9bcc2b6",
+      "mergeBlob": "479254f235a30f905eed979c06b39aa43cfc7b44",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Package.swift",
+      "bytes": 1217,
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "mergeBlob": "7f20d5e4b9d025814ccc4ba7b6bad3559a154335",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeScriptCoreSupport.mm",
+      "bytes": 20414,
+      "sha256": "84ccdc1560eb3798f4d0af5475b53992ed5e56456c4eb3151d9ea43ba12b9199",
+      "mergeBlob": "258b0aec5e0e792e76e5e90d1a405b0544dbfe5b",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+      "bytes": 35889,
+      "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
+      "mergeBlob": "7bbc804da241fe31d6e860eaedd064a192b97e49",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
+      "bytes": 8837,
+      "sha256": "c2e8a138628dfd568a30dcaf0b2fd899347b6065354c86350db7d3f36f4c0b19",
+      "mergeBlob": "a6cb15c4f1e670a7208122b950e8408be6201b5c",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptHostVersions.swift",
+      "bytes": 236,
+      "sha256": "caee618f90412968d0390d1cee3c9938417de019fa64a372f70a3ac2682e8d78",
+      "mergeBlob": "4967c0af4a8c47fdb64c4bff61a68e98300c8337",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift",
+      "bytes": 12281,
+      "sha256": "669bf8cd0d83fd17e8c9b6a07fdb4723d8c506ba1f6c5c8466d7796c24681c76",
+      "mergeBlob": "b14dd15437a8ed95e43df82bdec5a98f95a9f62b",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptWindowSession.swift",
+      "bytes": 8707,
+      "sha256": "de1329ae3359e51f0c101083f76733712076a7689a059ea60241f51516c91f8e",
+      "mergeBlob": "ed2d606d7eac301362779123298b0c5fc5083bd7",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts",
+      "bytes": 8118,
+      "sha256": "7640a7ed0a23859c2042862ecdfe834e97849d261fcdb8d8424d2cff1ae30cc5",
+      "mergeBlob": "c548d97c5bae27ab91bb92a29a352c8ba840233d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs",
+      "bytes": 11183,
+      "sha256": "8cd0fbd80ce35cb579adfaca1d67f5ae148842db76a7bdf7257774d7f59bfd4e",
+      "mergeBlob": "e8ab71a96d8624854222ba21b936b0bdedfa0e9d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/package.json",
+      "bytes": 147,
+      "sha256": "c42e3fe3eb38b7289ba3cf49ca0b56bcbd7ac2d27d68955f27e3d5e33e642a7e",
+      "mergeBlob": "67c1071c58c9e62984720f225a3ada3d2f147fd1",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+      "bytes": 9602,
+      "sha256": "550842130dd38bb609e6fbbae212afa6bcac53dc8083626c88cbb7d24b792281",
+      "mergeBlob": "a2f42f728596a6a922dbde70761ea0d27f70c84d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinAssistantToolDeclaration.swift",
+      "bytes": 5839,
+      "sha256": "eced270fa6b134eb082125550af2518f59d43b72ff99fe75ec05b7150aa8b6ab",
+      "mergeBlob": "c31b1de6b371dbcdf8e792aa6fa24049f72bd247",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinComposerConfiguration.swift",
+      "bytes": 15251,
+      "sha256": "3693dca787f4c4baf6f3362073013845712ed59557b67eac3f45dbc682f0bf86",
+      "mergeBlob": "2d531a3305dd26654679ed08972e9ff8d211d7df",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift",
+      "bytes": 1806,
+      "sha256": "e7e6dcb882b853a086c8ea33023de3a3f6889eefd6ed7c7075ba26d1ba511134",
+      "mergeBlob": "34c86b40cd1741240ef4553f8dc4862a9a1e0e27",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinVersions.swift",
+      "bytes": 15847,
+      "sha256": "014a9f0d5d078b84cda43d805e8b95b89203cabd834254f4e30030805e8dad0f",
+      "mergeBlob": "c44dfa46ed185941df4a7e97d1ac5070c7461626",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/Resources/HanlinAppManifest.schema.json",
+      "bytes": 26766,
+      "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01",
+      "mergeBlob": "7eed68e359738d9cf720b2a6d063713b9bda8d8e",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinMiniAppHostVersions.swift",
+      "bytes": 825,
+      "sha256": "8e99e562bacbe6354bc23caf6a1233930a1e0d61c3abe0444195dd36164f747d",
+      "mergeBlob": "007141eaa5b2be1ce1cced783b00ec21e802d76e",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift",
+      "bytes": 60765,
+      "sha256": "f8aa0682f9a3deb48379c9186f4bc06689eb43b092a1e228ac506a5db7612ed6",
+      "mergeBlob": "9b2eaae3b1379e8235f4d008f9574e544bbd6e46",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinInstallContracts.swift",
+      "bytes": 17756,
+      "sha256": "b811c01bb354a8c8bf9e1dbe1a354bf2dd08cd822f82438661286cc5872b08e6",
+      "mergeBlob": "05e714e1a2b5e773a87d47fb3e7240881dec4d41",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinNativePresentationMetadata.swift",
+      "bytes": 2471,
+      "sha256": "99949d3e4d9b1ade6309b773e2978a3bd1a47d1c76441fd65a30ecabb8f3b844",
+      "mergeBlob": "12af55d026b0c79e1a9c6f6e25377de4ad52e50a",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinPackageContracts.swift",
+      "bytes": 16364,
+      "sha256": "226d7dbbd6ea1f5ec700fd1d957fbe29a2b96e4932afdc6e09388bce4589b751",
+      "mergeBlob": "cfdbd1d3ff7a74b6203860d948957defc4288c58",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "bytes": 5834,
+      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+      "mergeBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift",
+      "bytes": 3434,
+      "sha256": "ce2b136f95d1eccfd27fc876e10307133602d673fd42d860816559510b5a5960",
+      "mergeBlob": "c71e0c20d3f962e0ae12ed8f26bc1705dd5fd2d1",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "bytes": 22385,
+      "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+      "mergeBlob": "1f425879b377f498d87b0a003beb76a20df2176c",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinStoredPackageSnapshot+MiniAppRegistration.swift",
+      "bytes": 18734,
+      "sha256": "59c2bbe507c08be2e872fb2cd81645c7ba42f7ce15179c9513644160e8a2739e",
+      "mergeBlob": "e5a10f8ba31219c85ecc29bfda779e665cb86884",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
+      "bytes": 3638,
+      "sha256": "f79c2efa49d41f215a38293d9dbd068283af9d49066878f5a67c6da03b383063",
+      "mergeBlob": "6500ef152e863d5ab9a191cce73567251703ab9e",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "bytes": 24769,
+      "sha256": "f1b202b4caef78877cad69700ff698350066066c12f7fcc5bf557810aa1234f9",
+      "mergeBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "bytes": 102335,
+      "sha256": "ed53d29bcacb28363fecf58e829859218082fe6e6f3b6454b73496e361afb7af",
+      "mergeBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+      "bytes": 17233,
+      "sha256": "e21e968750633829a31010cacc448387d2d975c241b46b13880e2e82725f2b80",
+      "mergeBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "bytes": 33123,
+      "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+      "mergeBlob": "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Packages/HanlinSwiftUIBridgeGenerator/Sources/HanlinSwiftUIBridgeCore/OutputGenerator.swift",
+      "bytes": 51603,
+      "sha256": "9468d0da401cbe55a4f041918c107ecc2b676159ee0f6d309d26de7d19750cd8",
+      "mergeBlob": "da3768cbe1cf4a24df741b6194a96ddb507bd4c7",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "mergeBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mergeBlob": "5cbb10d993b364554fdfaf3b3de38482083afc8a",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "mergeBlob": "722e830c34603a11062d02c897de1465eb67a050",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-runtime-contract.mjs",
+      "bytes": 15553,
+      "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2",
+      "mergeBlob": "9154e06990df6d3e961361e7004e476c13870f58",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Expo/build-probe.mjs",
+      "bytes": 7556,
+      "sha256": "cdead47d9914543725e0e3160a14a13d91b31b2d584b737f0eb95c1b5539618c",
+      "mergeBlob": "beed016ccc35094bc6f2b8a4415b0ac1879d9907",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Expo/check-ui-type-contract.mjs",
+      "bytes": 4559,
+      "sha256": "5271bdb790f0053b44d912ff227a4fdf63b5cbf50f99999f750893a3798df143",
+      "mergeBlob": "4db75809991ad4f7139466a2c4747759784fdbac",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Expo/dependency-lock.json",
+      "bytes": 5375,
+      "sha256": "b9e3ad6d863e3e5136ad93924ce4edcb37da87578b113523640110af347eec65",
+      "mergeBlob": "dc939d165152f098e06f9950e90f227dda9c6ea2",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "mergeBlob": "88d328637a04350a00f9c955290057e5d0888659",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "mergeBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/Expo/prepare-types.mjs",
+      "bytes": 7336,
+      "sha256": "e32603c7fd4a24f2c5223155185e35bc59ad87455859cf3bf321a23a5e6f878e",
+      "mergeBlob": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "bytes": 1645,
+      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768",
+      "mergeBlob": "44f4c40d63b8bb1cbd58153294bf5ce18f49b47d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+      "bytes": 12810,
+      "sha256": "2c768de46884937c6ac6e99a0430c754be99257c32571e80c6a7210dbe049aff",
+      "mergeBlob": "7914cb2f31e68d130d7016b7f51c5f201c0e0556",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "bytes": 30118,
+      "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+      "mergeBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "bytes": 13048,
+      "sha256": "c03efaa9e68fda4e54cef6cdc056563299c46312c78b7e578dd5a0dd7fc86396",
+      "mergeBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+      "bytes": 13230,
+      "sha256": "d41996200f04b4a1feff7e1df7961363d59380ff91a3b925631f180f62de285e",
+      "mergeBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/invalid.ts",
+      "bytes": 312,
+      "sha256": "47f20182b5dfe1051d380453ad6b467adf3b439fd07e433500f4a87d5b7cfd8d",
+      "mergeBlob": "93d7bd2bd7093d5dd76b99ce8152af69de27793e",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/Fixtures/HostServices/valid.ts",
+      "bytes": 728,
+      "sha256": "d07969601e7289e2f1cebc2d65304322996fd24de4505e9d18aa2674e9c86d8e",
+      "mergeBlob": "37209e34c9cac03b755aad81f7031ee786d1b066",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-host-services.mjs",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "mergeBlob": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "bytes": 8098,
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5",
+      "mergeBlob": "d18df9cc24b68ade2a46f3c851c626edbca96a06",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/build-step-metadata-generator-wrapper.py",
+      "bytes": 13106,
+      "sha256": "1d54c7dd119225e9fa12e631e3d137b81406aa6f5c62256347bc7e7927beba3c",
+      "mergeBlob": "a84d85e723ab7569e1c2ee7e1de8d04965c1d3c6",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "bytes": 1274,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5",
+      "mergeBlob": "cbc40071262fe0eaf9c7bffde6afff8594e08d0d",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-service-actions.test.mjs",
+      "bytes": 9611,
+      "sha256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+      "mergeBlob": "587e63d4678865be8b61c5eb1353972e702065d7",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "bytes": 15723,
+      "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "mergeBlob": "88583a8755a4894dc523645500274f97c2d4fb8a",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/metadata_public_headers.py",
+      "bytes": 8522,
+      "sha256": "5a8a110a3fe4a692faede3211a22b0326065cd43026a4f47c3e3d7d1d5de4e5f",
+      "mergeBlob": "481c0243c5afe7b2860e614b10123934ff900598",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/package.json",
+      "bytes": 851,
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+      "mergeBlob": "aba15c8760c59aa95e438620612d36df11f267dc",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Scripts/NativeScript/prepare-ios-dependencies.mjs",
+      "bytes": 79003,
+      "sha256": "d8b92b178857001d13d32359444a5301b32a1dd7a553341d1f0b7f7fbb27ff75",
+      "mergeBlob": "245e8695931aa1e8fff780173c144792f1c2eae2",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Tools/SwiftUIBridge/configuration.json",
+      "bytes": 12350,
+      "sha256": "a8711bcfc51ae85ee58cf8ebd5a5724c6a142994dcbe3d558e8644d9c48fda8a",
+      "mergeBlob": "a2828be69c3ea4a25d04841551e82e06ae36ee2b",
+      "matchesPremerge": true
+    },
+    {
+      "path": "Tools/SwiftUIBridge/expo-reviewed-capabilities.json",
+      "bytes": 692,
+      "sha256": "0812fbfcc16110af5d9c9f6d47b63b16aa20813648ad4bdac0467993b9f8f8b5",
+      "mergeBlob": "e95674767137a627de00786b8c6f1fe42b7e95ff",
+      "matchesPremerge": true
+    }
+  ],
+  "actualJobBoundary": "Original merge job43d995cf5bec committed this merge, then failed its post-merge physical file read in the existing sparse checkout. This fixed-Git verification does not relabel that job PASS, replay the merge or imply materialization completed.",
+  "physicalMaterialization": "Pending Root's separate authentic receipt; this check does not read or mutate moving ROOTW physical files.",
+  "priorWaitAcceptance": "Exact source6f073/test6fed accepted through original2ee990 and peers939ea235/5627a8aa. All10 methods/19 authored cases remain NOT_RUN.",
+  "resources": {
+    "selfMaxRSSBytes": 21958656,
+    "childMaxRSSBytes": 66576384
+  }
+}

@@ -1,0 +1,850 @@
+diff --git a/Docs/SDK/MiniAppOpenUIShare.md b/Docs/SDK/MiniAppOpenUIShare.md
+index 35ecb807426..6124327a828 100644
+--- a/Docs/SDK/MiniAppOpenUIShare.md
++++ b/Docs/SDK/MiniAppOpenUIShare.md
+@@ -18,7 +18,7 @@ The lower original state seeds `$input` from request.parameters and `$inputText`
+ 
+ The upper presentation retains one original MessageOpenUIStateStore and one original OpenUICommitScope. The original renderer's throwing state-validation callback converts the full merged candidate and synchronously stages it through the existing durable CAS. Only a successful write replaces the current prepared revision; the original state store then accepts the values and acknowledges that renderer input. No asynchronous void onChange save is used. Failed validation or a stale/cancelled/profile-changed session leaves the previously accepted state intact and keeps unacknowledged native typing as a draft. Accepted edits therefore survive owner recreation before Done. A view mount gets a fresh lease. An older callback cannot regain authority when that same presentation object is mounted again. Before refresh discards an owner, cancellation starts or a terminal result finishes, the original session calls retireMount() synchronously. This permanently retires that owner's local mount witness, including a late onAppear; ordinary disappearance alone still permits a fresh active mount. Retiring this witness never writes a durable outcome.
+ 
+-The existing Share session calls acknowledgedValues(endingInput:) during explicit Done. Its input closure ends native/marked text only in this extension's mounted view. The original transport then waits for the exact renderer's input acknowledgement. The upper host checks the original live catalog, artifact, session revision, identity, profile and mount before accepting the snapshot. It validates the aggregate plain-JSON state budget and requires the exact declared output key.
++The existing Share session calls acknowledgedValues(endingInput:) during explicit Done. Its input closure ends native/marked text only in this extension's mounted view. The original transport then waits for the exact renderer's input acknowledgement and runs the original native Form validator against that same generation, edit sequence and acknowledged state. Invalid fields return a retryable commit failure, without poisoning renderer readiness or reloading the draft. The upper host checks the original live catalog, artifact, session revision, identity, profile and mount before accepting the snapshot. It validates the aggregate plain-JSON state budget and requires the exact declared output key.
+ 
+ A missing declared result at Done leaves the already accepted draft durable. Returning acknowledged values does not complete an invocation. The existing session must call stageRich with the owner's latest prepared revision, then confirm the returned revision. Both operations retain the original locking and terminal winner rules. Cancellation uses the existing cancel operation; an already committed success remains success. Failures keep the editable state available and do not open the main app. Each accepted input updates the same owner's prepared revision. After a separate caller stages a change, it must use that returned revision for confirmation or an explicit refresh; a superseded owner cannot write again.
+ 
+@@ -28,12 +28,30 @@ This first adapter uses the original native OpenUI controls and their existing l
+ 
+ The adapter rejects host ToAssistant/default-button, URL, Query and Mutation callbacks. It does not translate them into MiniApp actions or AI calls. Original local Set/Reset expressions remain local. Direct native links are also discarded by the host environment. Existing renderer asset/media behavior is not replaced by the adapter.
+ 
+-An input acknowledgement does not run the original Form submit validators. Required/minimum and other form rules retain the original edit/submit behavior. Set/Reset are intentionally available without a submit, and this first explicit-Done path makes no automatic Form-submit validation promise. In live policy, a mixed action plan may make local changes before a later unsupported host action fails; there is no whole-plan atomicity claim. The original native runtime has a reusable validation loop, but its public bridge currently has no separate no-effect validation endpoint.
++An input acknowledgement alone retains its existing transport and durable-draft semantics. Share Done explicitly opts into the same validation loop used by original native Form submission, after that ACK and before Done returns values for terminal confirmation. It validates all named Forms using the pinned lang-core rules: required, min/max, minLength/maxLength, email, url, numeric and pattern. Values and selection defaults keep the original interpreter semantics; no independent coercion or rule engine is introduced. Untouched required fields are included. Invalid rules leave the accepted draft editable, and repair can be retried without remounting.
++
++Validation does not invoke a submit action, tool or mutation. Original Set/Reset remain available to repair the form; standalone fields and default ACK-only commit callers are unchanged. The public validation overload fails closed when the renderer cannot return a Form-validation result, including React. This adds no React or other-surface Form-Done capability. In live policy, a mixed action plan may still make local changes before a later unsupported host action fails; there is no whole-plan atomicity claim.
+ 
+ ## Acceptance scope
+ 
+-New focused tests cover declared-key isolation, absent versus null, Unicode key identity, original date/negative-zero output, resumed values, original numeric/collision checks, aggregate JSON limits and exact profile admission. Original-store cases also exercise remount leases, invalidation before mount, revision replacement, cancellation and rejected host actions. Mounted component tests also cover accepted input surviving owner recreation, a missing result preserving durable input, and real renderer rejection after cancellation, revision replacement or a profile change. The held-ACK test uses the actual bundled OpenUIBlock, UIKit Input and original commit operation; it holds the real acknowledgement reply, then checks successful confirmation, cancellation, a newer durable revision and failed reply delivery. All 26 authored methods / 37 expanded cases remain NOT_RUN until compiled and executed against the frozen lower contract and real original resources. These authored mounted cases still require actual native execution; physical marked-text composition and independent concurrent invocations remain separate acceptance work. Actual Share and Shortcuts execution, final receipt/Get output, the next action and absence of foreground app launch remain separate gates.
++New focused tests cover declared-key isolation, absent versus null, Unicode key identity, original date/negative-zero output, resumed values, original numeric/collision checks, aggregate JSON limits and exact profile admission. Original-store cases also exercise remount leases, invalidation before mount, revision replacement, cancellation and rejected host actions. Mounted component tests also cover accepted input surviving owner recreation, a missing result preserving durable input, and real renderer rejection after cancellation, revision replacement or a profile change. The held-ACK test uses the actual bundled OpenUIBlock, UIKit Input and original commit operation; it holds the real acknowledgement reply, then checks successful confirmation, cancellation, a newer durable revision and failed reply delivery. The earlier 26-method / 37-case record is a historical source-review cohort, not the current suite total. Its native qualification and every newer authored case remain NOT_RUN until compiled and executed against their exact lower contract and real original resources. These authored mounted cases still require actual native execution; physical marked-text composition and independent concurrent invocations remain separate acceptance work. Actual Share and Shortcuts execution, final receipt/Get output, the next action and absence of foreground app launch remain separate gates.
++
++
++## Form Done validation evidence
++
++The focused JavaScript cases execute the actual bridge and original native interpreter with
++the existing WK-message test endpoint. They cover untouched required fields, original
++numeric and length bounds, typed values, several named Forms, repair without reload,
++ACK-only callers, and edited/replaced/disposed or changed-state acknowledgements. Original
++Form submission, selection/default behavior and local Set repair keep their existing tests.
++A new mounted Share case and commit-scope cases are authored but remain **NOT_RUN** on
++Apple platforms. JavaScript/source checks do not prove native UI, package compilation,
++Share return propagation or physical acceptance.
+ 
++The new public `OpenUICommitScope.commitPendingChanges(for:validatingFormRules:validating:)`
++overload is an explicit native-Form opt-in. The original public overload remains ACK-only.
++Share requests the opt-in; the original scope, MessageOpenUIStateStore and Share session
++retain all identity, state, cancellation and terminal authority.
+ 
+ ## Separate-package consumer boundary
+ 
+@@ -41,7 +59,7 @@ The adapter uses only public Presentation SDK APIs. Its local mount, renderer, i
+ 
+ A source review of the first unexecuted candidate found cross-package references to `package`-scoped `OpenUICommitError`, non-Equatable error-value assertions, and a test call missing the public `validating:` argument. These are corrected in the owned adapter/test files without broadening original renderer visibility. Exact public-error pattern matchers preserve the expected stale-authority cause. The failed-reply test now requires its unique original WK exception message; the three renderer-rejection cases require the original public validator's exact localized reason, so unrelated timeout/readiness failures cannot satisfy them. Original state, input preservation and durable revision assertions remain.
+ 
+-A flat single-package native wrapper would conceal package access-control failures. The pending native qualification must preserve the original HanlinPlatform, HanlinPresentationSDK, HanlinExpoRuntime and HanlinAppExtensionsSDK package identities, independently of the dynamic host's single-image link ownership. The 26 methods /37 expanded upper cases remain NOT_RUN at this source-review checkpoint.
++A flat single-package native wrapper would conceal package access-control failures. The pending native qualification must preserve the original HanlinPlatform, HanlinPresentationSDK, HanlinExpoRuntime and HanlinAppExtensionsSDK package identities, independently of the dynamic host's single-image link ownership. That historical 26-method / 37-case count is retained for provenance; it does not describe the current test files. Newer authored upper cases likewise require their own native qualification.
+ 
+ ## Declared action output schema
+ 
+@@ -52,8 +70,8 @@ in HanlinTranslationUI. It uses the original bounded offline schema engine and p
+ JavaScript Binary64 conversion policy. A declared schema without a usable validator fails
+ closed; a rejected result remains a durable draft, and an already completed winner is retained.
+ 
+-This output assertion is separate from the original Form submit rules described above. It
+-does not trigger a Form submit or promise that every component-specific edit rule was run.
++This output assertion is separate from the Form-Done validation described above. Neither
++step triggers a Form action, and neither broadens the original component-specific rule semantics.
+ The shared schema adapter adds no renderer, action dispatcher or state owner. See the
+ [shared presentation contract](MiniAppShortcutsSurfaces.md#declared-output-schemas) and
+ [exact new candidate evidence](../../Evidence/NativeOutputSchema-20261208/README.md).
+diff --git a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift
+index 41ad68ff310..f5819ba25a4 100644
+--- a/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift
++++ b/Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift
+@@ -176,7 +176,7 @@ final class HanlinMiniAppOpenUIPresentation: ObservableObject {
+         try Task.checkCancellation()
+         try requireCurrent(lease, renderer: expectedRenderer)
+         try endingInput()
+-        try await inputScope.commitPendingChanges(for: [part]) { [weak self] in
++        try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true) { [weak self] in
+             guard let self else { throw HanlinNativePresentationError.staleAction }
+             try self.requireCurrent(lease, renderer: expectedRenderer)
+         }
+diff --git a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift
+index f66b5935b22..780c934cac9 100644
+--- a/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift
++++ b/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/HanlinMiniAppOpenUIPresentationTests.swift
+@@ -542,6 +542,59 @@ struct HanlinMiniAppOpenUIPresentationTests {
+         }
+     }
+ 
++
++    @Test func formRulesKeepTheOriginalDraftEditableUntilValidDone() async throws {
++        let program = """
++        $result = ""
++        field = Input("shareDraft", "Share draft", "text", {required: true, minLength: 3, maxLength: 12}, $result)
++        root = Form("response", Buttons([]), [FormControl("Share draft", field)])
++        """
++        let fixture = try Fixture(source: program)
++        defer { fixture.remove() }
++        let session = HanlinMiniAppShareSession(request: fixture.request, store: fixture.store,
++            richAppID: "test.original.openui.share")
++        await session.prepareRich(generation: session.generation)
++        let owner = try #require(session.richPresentation)
++        defer { owner.retireMount() }
++        try await withHost(HanlinMiniAppOpenUIContent(presentation: owner)) { controller in
++            _ = try await readyWebView(in: controller.view)
++            try await eventually { owner.canAcknowledge && findTextField(in: controller.view) != nil }
++            let field = try #require(findTextField(in: controller.view))
++            for invalid in ["", "ab", "ThirteenChars!"] {
++                #expect(field.becomeFirstResponder())
++                field.selectAll(nil)
++                if field.hasText { field.deleteBackward() }
++                if !invalid.isEmpty { field.insertText(invalid) }
++                session.confirm {
++                    field.unmarkText()
++                    controller.view.endEditing(false)
++                }
++                try await eventually { session.errorMessage != nil && !session.isConfirming }
++                #expect(!session.isClosing && session.canConfirm)
++                #expect(field.text == invalid)
++                #expect(owner.state.values["$result"] == .string(invalid))
++                let retained = try fixture.prepare()
++                #expect(retained.values["$result"] == .string(invalid))
++                #expect(retained.revision == owner.prepared.revision)
++            }
++            let corrected = "שלום valid"
++            #expect(field.becomeFirstResponder())
++            field.selectAll(nil)
++            field.insertText(corrected)
++            let output = try await session.wait {
++                session.confirm {
++                    field.unmarkText()
++                    controller.view.endEditing(false)
++                }
++            }
++            #expect(output == .string(corrected))
++            #expect(session.isClosing && !session.canConfirm)
++            let reopened = HanlinScriptExtensionStore(root: fixture.root)
++            #expect(try HanlinNativePresentationExecutor.confirm(fixture.request,
++                revision: owner.prepared.revision, store: reopened) == output)
++        }
++    }
++
+     @Test func missingDeclaredResultAtDonePreservesTheAlreadyAcceptedOriginalDraft() async throws {
+         let fixture = try Fixture(resultStateKey: "$notProduced")
+         defer { fixture.remove() }
+@@ -686,7 +739,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
+         let request: HanlinNativePresentationRequest
+         let descriptor: HanlinRichPresentationDescriptor
+ 
+-        init(resultStateKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil) throws {
++        init(resultStateKey: String = "$result", outputSchema: HanlinJSONSchemaDocument? = nil, source: String? = nil) throws {
+             root = FileManager.default.temporaryDirectory
+                 .appending(path: "hanlin-openui-share-" + UUID().uuidString)
+                 .resolvingSymlinksInPath()
+@@ -699,7 +752,7 @@ struct HanlinMiniAppOpenUIPresentationTests {
+             request = .init(identity: identity, kind: .share, actionName: "present",
+                 inputText: "Original input text", parameters: .object(["privateInput": .string("Kept")]),
+                 requiresConfirmation: true)
+-            let source = """
++            let source = source ?? """
+             $result = "Initial draft"
+             root = Input("shareDraft", "Share draft", "text", null, $result)
+             """
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings
+index b66dbc39951..b33612fd6ef 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/RichDocumentLocalizable.xcstrings
+@@ -119,6 +119,40 @@
+           }
+         }
+       }
++    },
++    "Check the highlighted form fields and try again.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Check the highlighted form fields and try again."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "יש לתקן את השדות המסומנים בטופס ולנסות שוב."
++          }
++        }
++      }
++    },
++    "Form validation is unavailable for this content. Your edits have been kept.": {
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Form validation is unavailable for this content. Your edits have been kept."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "לא ניתן לבדוק את הטופס בתוכן הזה. העריכות נשמרו בטיוטה."
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
+index 6deea0e4cdb..340037cbbcb 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift
+@@ -314,7 +314,7 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
+         }
+     }
+ 
+-    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
++    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool = false) async throws {
+         guard isReadyForCommit else { throw OpenUICommitError.notReady }
+         guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
+         guard hostActionCount == 0 else { throw OpenUICommitError.actionInProgress }
+@@ -330,8 +330,9 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
+                     self?.finishCommit(id, .failure(OpenUICommitError.timedOut))
+                 }
+                 commits[id] = .init(continuation: continuation, timeout: timeout)
+-                invoke("return await window.hanlinOpenUI.commit(generation, editSequence)",
+-                    arguments: ["generation": generation, "editSequence": sequence]) { [weak self] result in
++                invoke("return await window.hanlinOpenUI.commit(generation, editSequence, validatingFormRules)",
++                    arguments: ["generation": generation, "editSequence": sequence,
++                                "validatingFormRules": validatingFormRules]) { [weak self] result in
+                         guard let self else { return }
+                         do {
+                             let value = try result.get() as? [String: Any]
+@@ -340,6 +341,12 @@ final class OpenUIBridgeModel: OpenUICommitParticipant {
+                             guard value?["editSequence"] as? Int == sequence,
+                                   nativeInput.latestEditSequence == sequence,
+                                   nativeInput.acknowledgedEditSequence >= sequence else { throw OpenUICommitError.changedDuringCommit }
++                            if validatingFormRules {
++                                guard let valid = value?["formsValid"] as? Bool else { throw OpenUICommitError.formValidationUnavailable }
++                                guard valid else { throw OpenUICommitError.formValidationFailed }
++                            }
++                            // A rule rejection belongs to this commit completion,
++                            // not invoke's transport error/readiness state.
+                             finishCommit(id, .success(()))
+                         } catch { finishCommit(id, .failure(error)) }
+                     }
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift
+index ba19272562f..17754de0fb0 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift
+@@ -7,6 +7,7 @@ import HanlinLocalization
+ package enum OpenUICommitError: Error, LocalizedError {
+     case notReady, closed, replaced, changedDuringCommit, actionInProgress, alreadyCommitting, timedOut
+     case invalidState(String)
++    case formValidationFailed, formValidationUnavailable
+     package var errorDescription: String? {
+         switch self {
+         case .notReady: String(localized: HanlinLocalization.resource("The content is still loading. Your edits have been kept. Try saving again.", table: "RichDocumentLocalizable"))
+@@ -17,6 +18,8 @@ package enum OpenUICommitError: Error, LocalizedError {
+         case .alreadyCommitting: String(localized: HanlinLocalization.resource("The content is already being saved.", table: "RichDocumentLocalizable"))
+         case .timedOut: String(localized: HanlinLocalization.resource("The content did not confirm its edits. Your draft is still open. Try saving again.", table: "RichDocumentLocalizable"))
+         case .invalidState(let reason): reason
++        case .formValidationFailed: String(localized: HanlinLocalization.resource("Check the highlighted form fields and try again.", table: "RichDocumentLocalizable"))
++        case .formValidationUnavailable: String(localized: HanlinLocalization.resource("Form validation is unavailable for this content. Your edits have been kept.", table: "RichDocumentLocalizable"))
+         }
+     }
+ }
+@@ -38,7 +41,7 @@ package protocol OpenUICommitParticipant: AnyObject {
+     var hostActionCount: Int { get }
+     var isReadyForCommit: Bool { get }
+     var commitReadinessError: String? { get }
+-    func commitPendingInput(until deadline: ContinuousClock.Instant) async throws
++    func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool) async throws
+     func discardPendingInput()
+ }
+ 
+@@ -87,12 +90,23 @@ public final class OpenUICommitScope {
+     /// A failure leaves the original state and pending input available to the host;
+     /// it does not authorize persistence, discard, reload or action replay.
+     public func commitPendingChanges(for parts: [MessageRichPart],
++        validating validate: @escaping @MainActor () throws -> Void) async throws {
++        try await commitPendingChanges(for: parts, validatingFormRules: false, validating: validate)
++    }
++
++    /// Optionally validates every named Form in the original native interpreter
++    /// after its input ACK and before the host confirms a result. The ACK may
++    /// already have persisted the host's editable draft.
++    /// This does not submit a Form action. Invalid fields remain editable; an
++    /// unsupported renderer or missing validation reply cannot authorize Done.
++    /// Existing ACK-only callers keep using the overload above.
++    public func commitPendingChanges(for parts: [MessageRichPart], validatingFormRules: Bool,
+         validating validate: @escaping @MainActor () throws -> Void) async throws {
+         let expected = Set(parts.compactMap { part -> OpenUICommitPart? in
+             guard case .openUI = part.payload else { return nil }
+             return .init(identity: part.identity, partID: part.id)
+         })
+-        try await commitPendingChanges(expectedParts: expected, validating: validate)
++        try await commitPendingChanges(expectedParts: expected, validatingFormRules: validatingFormRules, validating: validate)
+     }
+ 
+     package var registeredParts: Set<OpenUICommitPart> {
+@@ -137,6 +151,7 @@ public final class OpenUICommitScope {
+     /// same deadline bounds registration, loading and every acknowledgement.
+     package func commitPendingChanges(expectedParts: Set<OpenUICommitPart> = [],
+         until deadline: ContinuousClock.Instant = ContinuousClock().now.advanced(by: .seconds(15)),
++        validatingFormRules: Bool = false,
+         validating validate: @escaping @MainActor () throws -> Void = {}) async throws {
+         guard !isCommitting else { throw OpenUICommitError.alreadyCommitting }
+         guard detachedPendingParts.isEmpty, !hasUnscopedDetachedInput else { throw OpenUICommitError.closed }
+@@ -154,7 +169,7 @@ public final class OpenUICommitScope {
+             guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
+             try validate()
+             try validateSnapshot(snapshot)
+-            try await participant.commitPendingInput(until: deadline)
++            try await participant.commitPendingInput(until: deadline, validatingFormRules: validatingFormRules)
+             guard ContinuousClock().now < deadline else { throw OpenUICommitError.timedOut }
+         }
+         try Task.checkCancellation()
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
+index 215f809dea5..35378a3d0e8 100644
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift
+@@ -87,6 +87,12 @@ enum OpenUIComponentMetadataSource {
+             "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+             "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+             "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
++        ],
++        [
++            "catalog-manifest.json": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
++            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
++            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
++            "bridge.js": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510"
+         ]
+     ]
+ 
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift
+index 6ba76066c63..7d0bc430852 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/HanlinRichDocumentCommitTests.swift
+@@ -32,16 +32,79 @@ struct HanlinRichDocumentCommitTests {
+         var isReadyForCommit = true
+         var commitReadinessError: String?
+         var receivedDeadline: ContinuousClock.Instant?
++        var validatesFormRules = false
+         let operation: @MainActor () async throws -> Void
+         init(_ operation: @escaping @MainActor () async throws -> Void) { self.operation = operation }
+-        func commitPendingInput(until deadline: ContinuousClock.Instant) async throws {
++        func commitPendingInput(until deadline: ContinuousClock.Instant, validatingFormRules: Bool) async throws {
+             guard isReadyForCommit else { throw OpenUICommitError.notReady }
+             receivedDeadline = deadline
++            validatesFormRules = validatingFormRules
+             try await operation()
+             hasPendingInput = false; committed = true
+         }
+         func discardPendingInput() { hasPendingInput = false; commitGeneration += 1 }
+     }
++
++    @Test func formValidationIsExplicitAndTheOriginalPublicCommitRemainsACKOnly() async throws {
++        let scope = OpenUICommitScope()
++        let participant = Participant {}
++        scope.attach(participant)
++        let originalCommit = scope.commitPendingChanges(for:validating:)
++        try await originalCommit([], {})
++        #expect(!participant.validatesFormRules)
++
++        let deadline = ContinuousClock.now.advanced(by: .seconds(1))
++        try await scope.commitPendingChanges(until: deadline, validatingFormRules: true)
++        #expect(participant.validatesFormRules)
++        #expect(participant.receivedDeadline == deadline)
++        #expect(!scope.isCommitting)
++    }
++
++    @Test func formRuleRejectionKeepsTheCommitRetryable() async throws {
++        let scope = OpenUICommitScope()
++        var invalid = true
++        let participant = Participant {
++            if invalid { throw OpenUICommitError.formValidationFailed }
++        }
++        // Form rules run after the input ACK, including untouched fields.
++        participant.hasPendingInput = false
++        scope.attach(participant)
++        var rejected = false
++        do { try await scope.commitPendingChanges(validatingFormRules: true) }
++        catch OpenUICommitError.formValidationFailed { rejected = true }
++        #expect(rejected)
++        #expect(!scope.isCommitting)
++        #expect(participant.commitReadinessError == nil)
++        #expect(!participant.hasPendingInput)
++        invalid = false
++        try await scope.commitPendingChanges(validatingFormRules: true)
++        #expect(participant.committed && !scope.hasPendingChanges)
++    }
++
++    @Test(arguments: [false, true])
++    func formCommitRetainsCancellationAndGenerationChecks(_ cancellation: Bool) async throws {
++        let scope = OpenUICommitScope(), gate = Gate()
++        let participant = Participant { await gate.pause() }
++        scope.attach(participant)
++        let pending = Task { @MainActor in
++            try await scope.commitPendingChanges(validatingFormRules: true)
++        }
++        await gate.entered()
++        #expect(participant.validatesFormRules)
++        if cancellation { pending.cancel() }
++        else { participant.commitGeneration += 1 }
++        gate.release()
++        do {
++            try await pending.value
++            Issue.record("A cancelled or replaced Form commit must not complete")
++        } catch is CancellationError {
++            #expect(cancellation)
++        } catch OpenUICommitError.replaced {
++            #expect(!cancellation)
++        }
++        #expect(!scope.isCommitting)
++    }
++
+     private func makeSession() throws -> HanlinRichDocumentSession {
+         HanlinRichDocumentSession(document: try OpenUICatalogs.richDocument(appID: "commit-proof",
+             containerID: UUID(), documentID: UUID(), source: "Details", plainText: "Details"))
+diff --git a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
+index 4b65a84a138..31acc0ba2e3 100644
+--- a/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
++++ b/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift
+@@ -131,6 +131,23 @@ struct OpenUIComponentMetadataTests {
+                 prompt: promptDigest,
+                 "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
+             ]
++            let formCommitSuccessor = [
++                "catalog-manifest.json": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
++                prompt: promptDigest,
++                "bridge.js": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510"
++            ]
++            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(formCommitSuccessor))
++            for earlier in [original, successor, tabsSuccessor] {
++                var mixedForm = earlier
++                mixedForm["bridge.js"] = formCommitSuccessor["bridge.js"]
++                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedForm))
++                mixedForm = formCommitSuccessor
++                mixedForm["bridge.js"] = earlier["bridge.js"]
++                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedForm))
++            }
++            var incompleteForm = formCommitSuccessor
++            incompleteForm.removeValue(forKey: "bridge.js")
++            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incompleteForm))
+             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(original))
+             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(successor))
+             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(tabsSuccessor))
+diff --git a/Scripts/Audit/Tests/test_native_presentation_reachability.py b/Scripts/Audit/Tests/test_native_presentation_reachability.py
+index 38ccf368992..17acd4b20e1 100644
+--- a/Scripts/Audit/Tests/test_native_presentation_reachability.py
++++ b/Scripts/Audit/Tests/test_native_presentation_reachability.py
+@@ -115,7 +115,7 @@ class NativePresentationReachabilityTests(unittest.TestCase):
+         upper = source("nativeOpenUIDurableDraft")
+         self.assertIn("validateState: { try presentation.validateRendererState($0, lease: lease) }", upper)
+         self.assertIn("prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)", upper)
+-        self.assertIn("try await inputScope.commitPendingChanges(for: [part])", upper)
++        self.assertIn("try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)", upper)
+         self.assertIn("try self.requireCurrent(lease, renderer: expectedRenderer)", upper)
+         self.assertIn("guard !isRetired else { return lease }", upper)
+         output = source("nativeOpenUIResultKey")
+@@ -141,12 +141,32 @@ class NativePresentationReachabilityTests(unittest.TestCase):
+         self.assertIn("explicitly present null is a value", rich["stateAndResult"])
+         self.assertIn("before the original terminal write", rich["outputSchema"])
+ 
++    def test_share_form_validation_is_an_original_opt_in_before_confirmation(self):
++        rich = self.native["resultRoutes"]["interactiveShare"]["contentVariants"]["openUI"]
++        self.assertEqual(rich["allowedKinds"], ["share"])
++        self.assertIn("after the forced input ACK", rich["formRules"])
++        self.assertIn("every named Form", rich["formRules"])
++        self.assertIn("failed rules prevent Done confirmation", rich["formRules"])
++        self.assertIn("other ACK-only commit callers are unchanged", rich["formRules"])
++        self.assertIn(rich["formRules"], audit.markdown(self.value))
++        self.assertFalse(rich["realSurfaceE2E"])
++        self.assertIsNone(rich["onDeviceProof"])
++        sources = audit.TrackedSources(ROOT)
++        for key in ["nativeOpenUIFormRules", "nativeOpenUIFormACK",
++                    "nativeOpenUIFormCommit", "nativeOpenUIFormChecks"]:
++            self.assertIn(key, rich["refs"])
++            ref = self.value["sourceRefs"][key]
++            data = sources.read_bytes(ref["file"])
++            self.assertEqual(hashlib.sha256(data).hexdigest(), ref["sha256"])
++            self.assertIn(ref["anchor"], data.decode())
++
+     def test_removed_native_intent_or_share_adapter_fails_source_admission(self):
+         original = audit.TrackedSources.read_bytes
+         for key in ["nativeSharePrepare", "nativeGetResult", "miniAppsSharePrincipal",
+                     "nativeShareRequestFile", "nativeOpenUIDeclaration", "nativeOpenUIProfile",
+                     "nativeOpenUIDurableDraft", "nativeOpenUIInputACK", "nativeOpenUIResultKey",
+-                    "nativeOutputSchemaValidation"]:
++                    "nativeOutputSchemaValidation", "nativeOpenUIFormRules", "nativeOpenUIFormACK",
++                    "nativeOpenUIFormCommit"]:
+             ref = self.value["sourceRefs"][key]
+             expected = ref["anchor"].encode()
+ 
+diff --git a/Scripts/Audit/audit_miniapp_reachability.py b/Scripts/Audit/audit_miniapp_reachability.py
+index 4d61e6b999f..ece58dbd658 100644
+--- a/Scripts/Audit/audit_miniapp_reachability.py
++++ b/Scripts/Audit/audit_miniapp_reachability.py
+@@ -191,7 +191,11 @@ def build() -> dict:
+     ref("nativeOpenUIRenderTarget", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "guard resolved.renderTargets.contains(.swiftui)")
+     ref("nativeOpenUIRenderer", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "OpenUIBlock(")
+     ref("nativeOpenUIDurableDraft", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "prepared = try HanlinNativePresentationExecutor.stageRich(prepared, values: values, store: store)")
+-    ref("nativeOpenUIInputACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "try await inputScope.commitPendingChanges(for: [part])")
++    ref("nativeOpenUIInputACK", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "try await inputScope.commitPendingChanges(for: [part], validatingFormRules: true)")
++    ref("nativeOpenUIFormRules", "Scripts/OpenUI/native-runtime.mjs", "validateFormRules(formName)")
++    ref("nativeOpenUIFormACK", "Scripts/OpenUI/bridge.jsx", "formsValid = native.validateFormRules()")
++    ref("nativeOpenUIFormCommit", "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift", "throw OpenUICommitError.formValidationFailed")
++    ref("nativeOpenUIFormChecks", "Scripts/OpenUI/native-input-order.test.mjs", "Share Done validates an untouched required Form after ACK and allows repair without reload")
+     ref("nativeOpenUIResultKey", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift", "$0.key.utf8.elementsEqual(resultStateKey.utf8)")
+     ref("nativeOpenUIFinalConfirmation", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift", "let values = try await richPresentation.acknowledgedValues(endingInput: endingInput)")
+     ref("nativeOpenUIActionPolicy", "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift", "func rejectHostAction(")
+@@ -374,15 +378,18 @@ def build() -> dict:
+                                      "nativeOpenUIShareOnly", "nativeOpenUICatalog", "nativeOpenUIProfile",
+                                      "nativeOpenUIRenderTarget", "nativeOpenUIRenderer", "nativeOpenUIPrepare",
+                                      "nativeOpenUIStage", "nativeOpenUIValidate", "nativeOpenUIDurableDraft",
+-                                     "nativeOpenUIInputACK", "nativeOpenUIResultKey", "nativeOpenUIFinalConfirmation",
++                                     "nativeOpenUIInputACK", "nativeOpenUIFormRules", "nativeOpenUIFormACK",
++                                     "nativeOpenUIFormCommit", "nativeOpenUIFormChecks",
++                                     "nativeOpenUIResultKey", "nativeOpenUIFinalConfirmation",
+                                      "nativeOpenUIActionPolicy", "nativeOpenUIRetirement", "nativeOutputSchemaAuthority",
+                                      "nativeOutputSchemaBeforeTerminal", "nativeOutputSchemaValidation", "nativeOpenUIAuthoring"],
+                             "admission": "Explicit contentType openUI names a bounded original UTF-8 program, pinned profile ID/version and exact raw resultStateKey in the same installed action namespace. Original OpenUICatalogs and ProfileResolver must admit the pinned profile with the host's filtered capabilities and a swiftui render target. HanlinRichUI.OpenUIBlock owns rendering; no second catalog, renderer or widget-engine identity is introduced.",
+                             "input": "Only a new original session seeds $input from request.parameters and $inputText from request.inputText. Resume restores accepted edits. Plain JSON conversion uses the original canonical limits and JavaScript binary64 boundary; unsupported native values or distinct UTF-8 keys that collide in the destination dictionary fail closed.",
+                             "stateAndResult": "The original throwing validateState callback stages accepted drafts through stageRich CAS before renderer acknowledgement and updates the prepared revision. Original input commit ACK, current mount/renderer and live session/artifact/profile checks precede explicit Done. Done selects only resultStateKey by exact UTF-8 bytes: missing output is unavailable, while an explicitly present null is a value. It stages the final values and uses the same original confirm/receipt coordinator. Rejected validation preserves the accepted draft; cancellation retires the mount and obsolete callbacks cannot revive it.",
++                            "formRules": "Share Done opts into the original native interpreter's Form validation after the forced input ACK, with the same generation, edit sequence and acknowledged state. It validates every named Form using the original lang-core rules and native field/default semantics: required, min/max, minLength/maxLength, email, url, numeric and pattern. Invalid fields remain editable and retryable; the ACK may already have persisted that draft, but failed rules prevent Done confirmation. No submit action, tool or mutation is invoked. Standalone fields retain their original edit semantics; other ACK-only commit callers are unchanged and an opted-in unsupported renderer cannot authorize Done.",
+                             "outputSchema": "The exact declared action authority binds its outputSchema. The existing bounded offline HanlinSchemaValidation adapter validates the selected output before the original terminal write. Missing validator, unsupported schema and rejected output fail closed; a genuinely undeclared legacy action may retain no schema. This is separate from OpenUI Form submission rules.",
+                             "actions": "Original local Set/Reset remain local. ToAssistant (including default buttons), tools, URLs and other host actions are rejected by this Share adapter; no implicit AI, query/mutation or foreground route is granted.",
+-                            "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Done does not automatically run Form submission rules, and no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence."}
++                            "limitations": "Source wiring only. OpenUI is not admitted to Snippet, widgets, Live Activities, keyboard or translation by this variant. Form submission rules apply to the named Forms supported by the original native interpreter; no atomic whole action-plan promise is made. Actual mounted input, process/package boundaries, Share return propagation, next Shortcut action and physical acceptance require separate executed evidence."}
+                     }},
+                 "exactResultLookup": {
+                     "action": "Get MiniApp Result", "intentRef": "nativeGetResult",
+@@ -525,7 +532,7 @@ def markdown(value: dict) -> str:
+                         variant_links.append(f"[{key}](../../{ref['file']}#L{ref['line']})")
+                     lines += [f"### {result_route['action']}: {name}", "",
+                               "Allowed local surface kinds: " + ", ".join(variant["allowedKinds"]) + ". Source wiring only; realSurfaceE2E is false.", ""]
+-                    for key in ["admission", "input", "stateAndResult", "outputSchema", "actions", "limitations"]:
++                    for key in ["admission", "input", "stateAndResult", "formRules", "outputSchema", "actions", "limitations"]:
+                         if key in variant:
+                             lines += [variant[key], ""]
+                     lines += ["Sources: " + ", ".join(variant_links) + ".", ""]
+diff --git a/Scripts/OpenUI/bridge.jsx b/Scripts/OpenUI/bridge.jsx
+index d47b0bef309..0f1ce351b33 100644
+--- a/Scripts/OpenUI/bridge.jsx
++++ b/Scripts/OpenUI/bridge.jsx
+@@ -164,17 +164,28 @@ window.hanlinOpenUI = {
+     const channel = nativeChannel;
+     if (channel?.generation === generation) native?.act(id).catch(error => reportNative(channel, error));
+   },
+-  async commit(generation, editSequence) {
++  async commit(generation, editSequence, validateForms = false) {
+     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
++    // null explicitly means this renderer cannot validate native Form rules.
++    // Ordinary ACK-only callers retain their original reply and behavior.
++    let formsValid = null;
+     if (current.target === 'swiftui') {
+       const channel = nativeChannel;
+       if (!native || !channel || channel.generation !== generation) throw new Error('Presentation replaced');
+       if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
+       // The reply resolves only after the native state store and the document's
+       // synchronous onChange have accepted the full original-interpreter value.
++      const acknowledgedState = validateForms ? JSON.stringify(encodeState(native.lastState)) : null;
+       await channel.state(native.lastState, true);
+       if (nativeChannel !== channel) throw new Error('Presentation replaced');
+       if (channel.editSequence !== editSequence) throw new Error('Native input changed during commit');
++      if (validateForms) {
++        // Local Set/Reset or host updates can change state without a native edit
++        // sequence. Rules must describe the same state that crossed this ACK.
++        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');
++        formsValid = native.validateFormRules();
++        if (JSON.stringify(encodeState(native.lastState)) !== acknowledgedState) throw new Error('Form state changed during commit');
++      }
+     } else {
+       // An explicit external save boundary is a supported React integration
+       // point. Blur uses the original component's editing behavior; no action
+@@ -183,7 +194,7 @@ window.hanlinOpenUI = {
+       await reactStateAcknowledgement;
+     }
+     if (!current || current.generation !== generation) throw new Error('Presentation replaced');
+-    return { generation, editSequence };
++    return validateForms ? { generation, editSequence, formsValid } : { generation, editSequence };
+   },
+   dispose() { native?.dispose(); native = undefined; nativeChannel = undefined; reactChannel = undefined; current = undefined; mounted?.unmount(); },
+ };
+diff --git a/Scripts/OpenUI/native-input-order.test.mjs b/Scripts/OpenUI/native-input-order.test.mjs
+index 260079d59e4..59c0e7bc1e8 100644
+--- a/Scripts/OpenUI/native-input-order.test.mjs
++++ b/Scripts/OpenUI/native-input-order.test.mjs
+@@ -251,3 +251,185 @@ test('an immediate action sees the full field state only after its host acknowle
+     h.api.dispose();
+   }
+ });
++
++const shareFormProgram = (value, rules) => `$answer = ${JSON.stringify(value)}
++field = Input("answer", "Answer", "text", ${JSON.stringify(rules)}, $answer)
++submit = Button("Submit", @ToAssistant("Use this answer"))
++root = Form("response", Buttons([submit]), [FormControl("Answer", field)])`;
++async function shareFormBridge(value, rules, onState) {
++  const h = await bridge(undefined, onState);
++  h.api.update({ ...h.input, program: shareFormProgram(value, rules),
++    generation: 2, updateSequence: 1, state: {} });
++  await settle();
++  return h;
++}
++
++test('Share Done validates an untouched required Form after ACK and allows repair without reload', async () => {
++  let pause = false, waiting = [];
++  const h = await shareFormBridge('', { required: true }, () => pause
++    ? new Promise(resolve => waiting.push(resolve)) : Promise.resolve(null));
++  try {
++    pause = true;
++    let returned = false;
++    const committing = h.api.commit(2, 0, true).then(value => { returned = true; return value; });
++    await settle();
++    assert.equal(returned, false, 'Form submission must await the original state ACK');
++    assert.equal(h.field('answer').props.validationError, null, 'Rules run after the ACK');
++    pause = false;
++    for (const release of waiting.splice(0)) release(null);
++    const rejected = await committing;
++    await settle();
++    assert.equal(rejected.formsValid, false, 'An untouched required field blocks Done');
++    assert.equal(typeof h.field('answer').props.validationError, 'string');
++    assert.equal(h.state().$answer, '');
++    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
++    h.api.field(h.field('answer').id, 'דוד Cohen', 2, 1);
++    await settle();
++    const accepted = await h.api.commit(2, 1, true);
++    await settle();
++    assert.equal(accepted.formsValid, true);
++    assert.equal(h.field('answer').props.validationError, null);
++    assert.equal(h.state().$answer, 'דוד Cohen');
++    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
++  } finally {
++    for (const release of waiting.splice(0)) release(null);
++    h.api.dispose();
++  }
++});
++
++test('Share Done uses original min/max and length rules without changing value types', async t => {
++  const cases = [
++    { value: 1, rules: { min: 2, max: 4 }, valid: false },
++    { value: 2, rules: { min: 2, max: 4 }, valid: true },
++    { value: 4, rules: { min: 2, max: 4 }, valid: true },
++    { value: 5, rules: { min: 2, max: 4 }, valid: false },
++    { value: '1', rules: { min: 2, max: 4 }, valid: false },
++    { value: '2', rules: { min: 2, max: 4 }, valid: true },
++    { value: '4', rules: { min: 2, max: 4 }, valid: true },
++    { value: '5', rules: { min: 2, max: 4 }, valid: false },
++    { value: 'a', rules: { minLength: 2, maxLength: 4 }, valid: false },
++    { value: 'ab', rules: { minLength: 2, maxLength: 4 }, valid: true },
++    { value: 'abcd', rules: { minLength: 2, maxLength: 4 }, valid: true },
++    { value: 'abcde', rules: { minLength: 2, maxLength: 4 }, valid: false },
++  ];
++  for (const item of cases) await t.test(`${typeof item.value} ${JSON.stringify(item.value)} ${JSON.stringify(item.rules)}`, async () => {
++    const h = await shareFormBridge(item.value, item.rules);
++    try {
++      const result = await h.api.commit(2, 0, true);
++      await settle();
++      assert.equal(result.formsValid, item.valid);
++      assert.deepEqual(h.state().$answer, item.value, 'Validation must not coerce the acknowledged result');
++      assert.equal(h.field('answer').props.validationError === null, item.valid);
++      assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
++    } finally { h.api.dispose(); }
++  });
++});
++
++test('ordinary commit remains ACK-only even when a Form declares required rules', async () => {
++  const h = await shareFormBridge('', { required: true });
++  try {
++    assert.deepEqual(await h.api.commit(2, 0), { generation: 2, editSequence: 0 });
++    await settle();
++    assert.equal(h.field('answer').props.validationError, null);
++    assert.equal(h.state().$answer, '');
++  } finally { h.api.dispose(); }
++});
++
++test('Share Done validates each named Form without requiring or invoking a submit action', async () => {
++  const h = await bridge();
++  try {
++    const program = `$one = "Ready"
++$two = ""
++first = Input("one", "First", "text", {required: true}, $one)
++second = Input("two", "Second", "text", {required: true}, $two)
++root = Stack([Form("first", Buttons([]), [FormControl("First", first)]), Form("second", Buttons([]), [FormControl("Second", second)])])`;
++    h.api.update({ ...h.input, program, generation: 2, updateSequence: 1, state: {} });
++    await settle();
++    assert.equal(h.messages.filter(m => m.kind === 'error').length, 0, 'The program must be valid in the original catalog');
++    assert.equal((await h.api.commit(2, 0, true)).formsValid, false);
++    await settle();
++    assert.equal(h.field('one').props.validationError, null);
++    assert.equal(typeof h.field('two').props.validationError, 'string');
++    h.api.field(h.field('two').id, 'Also ready', 2, 1);
++    await settle();
++    assert.equal((await h.api.commit(2, 1, true)).formsValid, true);
++    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
++  } finally { h.api.dispose(); }
++});
++
++test('Share Done cannot validate a changed edit, replacement or disposed mount after a delayed ACK', async t => {
++  for (const boundary of ['edit', 'replacement', 'dispose']) await t.test(boundary, async () => {
++    let pause = false, waiting = [];
++    const h = await shareFormBridge('Valid', { required: true }, () => pause
++      ? new Promise(resolve => waiting.push(resolve)) : Promise.resolve(null));
++    try {
++      pause = true;
++      const outcome = h.api.commit(2, 0, true).then(value => ({ value }), error => ({ error }));
++      await settle();
++      if (boundary === 'edit') h.api.field(h.field('answer').id, 'New edit', 2, 1);
++      if (boundary === 'replacement') h.api.update({ ...h.input, program: shareFormProgram('', { required: true }),
++        generation: 3, updateSequence: 1, state: {} });
++      if (boundary === 'dispose') h.api.dispose();
++      pause = false;
++      for (const release of waiting.splice(0)) release(null);
++      const result = await outcome;
++      assert.ok(result.error, 'A stale ACK must never authorize submission');
++      assert.match(String(result.error), /replaced|changed/i);
++      if (boundary === 'replacement') {
++        await settle();
++        assert.equal(h.field('answer').props.currentValue, '');
++        assert.equal(h.field('answer').props.validationError, null, 'Old validation cannot affect the replacement');
++      }
++      assert.equal(h.messages.filter(m => ['action', 'tool'].includes(m.kind)).length, 0);
++    } finally {
++      for (const release of waiting.splice(0)) release(null);
++      h.api.dispose();
++    }
++  });
++});
++
++test('Share Done rejects a changed acknowledged state even with the same generation and edit sequence', async () => {
++  let pause = false, waiting = [];
++  const h = await shareFormBridge('Accepted draft', { required: true }, () => pause
++    ? new Promise(resolve => waiting.push(resolve)) : Promise.resolve(null));
++  try {
++    pause = true;
++    const outcome = h.api.commit(2, 0, true).then(value => ({ value }), error => ({ error }));
++    await settle();
++    h.api.update({ ...h.input, program: shareFormProgram('Accepted draft', { required: true }),
++      generation: 2, updateSequence: 2, acknowledgedEditSequence: 0, state: { $answer: 'New host state' } });
++    pause = false;
++    for (const release of waiting.splice(0)) release(null);
++    const result = await outcome;
++    assert.ok(result.error, 'State equality is required in addition to the edit sequence');
++    assert.match(String(result.error), /state changed/i);
++    assert.equal(h.field('answer').props.currentValue, 'New host state');
++  } finally {
++    for (const release of waiting.splice(0)) release(null);
++    h.api.dispose();
++  }
++});
++
++test('Share Done leaves standalone fields unchanged and original local Set repair remains available', async () => {
++  const h = await bridge();
++  try {
++    const program = `$answer = ""
++$outside = ""
++inside = Input("answer", "Answer", "text", {required: true}, $answer)
++outside = Input("outside", "Outside", "text", {required: true}, $outside)
++repair = Button("Repair", @Set($answer, "Fixed"))
++root = Stack([outside, Form("response", Buttons([repair]), [FormControl("Answer", inside)])])`;
++    h.api.update({ ...h.input, program, generation: 2, updateSequence: 1, state: {} });
++    await settle();
++    assert.equal((await h.api.commit(2, 0, true)).formsValid, false);
++    await settle();
++    assert.equal(h.field('outside').props.validationError, null);
++    const repair = nodes(h.messages.findLast(m => m.kind === 'tree').tree).find(n => n.props?.label === 'Repair');
++    h.api.action(repair.id, 2);
++    await settle();
++    assert.equal((await h.api.commit(2, 0, true)).formsValid, true);
++    assert.equal(h.state().$answer, 'Fixed');
++    assert.equal(h.state().$outside, '');
++    assert.equal(h.messages.filter(m => ['action', 'tool', 'error'].includes(m.kind)).length, 0);
++  } finally { h.api.dispose(); }
++});
+diff --git a/Scripts/OpenUI/native-runtime.mjs b/Scripts/OpenUI/native-runtime.mjs
+index f88d9fd00dc..2175cb4d516 100644
+--- a/Scripts/OpenUI/native-runtime.mjs
++++ b/Scripts/OpenUI/native-runtime.mjs
+@@ -202,6 +202,24 @@ export class NativeRuntime {
+     }
+   }
+ 
++  // The explicit host Done boundary and the original primary Form button use
++  // the same field frontier and lang-core validators. This only updates the
++  // existing field errors and schedules their normal projection. It does not
++  // render to refresh fields, change values or invoke actions.
++  // Without a form name, validate every named Form in this mounted part.
++  validateFormRules(formName) {
++    if (this.disposed || this.stream) return null;
++    let valid = true;
++    for (const [fieldID, field] of this.fields) {
++      if (!field.formName || (formName !== undefined && field.formName !== formName) || !field.rules?.length) continue;
++      const error = validate(validationValue(field, field.value, true), field.rules);
++      if (error) { this.errors.set(fieldID, error); valid = false; }
++      else this.errors.delete(fieldID);
++    }
++    this.schedule();
++    return valid;
++  }
++
+   // Classify the complete plan produced by the original evaluator before its
+   // first step. A mixed Set/OpenUrl or Set/Run plan must not partly mutate state.
+   permitsAction(action) {
+@@ -235,15 +253,7 @@ export class NativeRuntime {
+       step.type === 'continue_conversation' || step.type === 'custom_action' ||
+       (step.type === 'run' && step.refType === 'mutation'));
+     if (formName && entry.primaryButton && needsValidation) {
+-      let valid = true;
+-      for (const [fieldID, field] of this.fields) {
+-        if (field.formName !== formName || !field.rules?.length) continue;
+-        const error = validate(validationValue(field, field.value, true), field.rules);
+-        if (error) { this.errors.set(fieldID, error); valid = false; }
+-        else this.errors.delete(fieldID);
+-      }
+-      this.schedule();
+-      if (!valid) return;
++      if (!this.validateFormRules(formName)) return;
+     }
+     const formPayload = () => {
+       const form = formName ? this.store.get(formName) : undefined;
+diff --git a/docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md b/docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md
+index 8efb7951ac6..48b01762bcf 100644
+--- a/docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md
++++ b/docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md
+@@ -416,11 +416,21 @@ projection.
+ 
+ Accepted edits pass through the existing durable revision/CAS store before the
+ original renderer acknowledges them. Done ends input in the extension's own
+-view and waits for its actual commit acknowledgment before the original
+-confirmation writes the terminal result. Cancellation retains the original
+-terminal-winner rules and retires stale callbacks. An input acknowledgment is
+-not an automatic Form-submit validation or output-schema validation promise.
+-Form required/minimum rules and schema acceptance must be qualified separately.
++view and waits for its actual commit acknowledgment, then opts into the original
++native Form validator before the original confirmation writes the terminal
++result. Every named Form uses the existing required, min/max, minLength/maxLength,
++email, url, numeric and pattern rules with their original typed-value and
++selection-default semantics. Invalid fields stay editable and can be repaired
++without reloading; the acknowledged draft may already be durable, but it cannot
++be confirmed until these rules pass. Validation invokes no submit action, tool
++or mutation. Standalone fields and ordinary ACK-only commit callers retain
++their existing behavior. An opted-in unsupported renderer cannot authorize Done.
++
++The same renderer generation, edit sequence and state must survive the ACK.
++Cancellation retains the original terminal-winner rules and retires stale
++callbacks. The declared output schema is still a separate original validation
++step before the terminal write. These source capabilities do not establish
++native Share, Shortcuts return or physical acceptance.
+ 
+ The Shortcuts sequence remains Prepare MiniApp Share → system Share → Get
+ MiniApp Result using the exact invocation ID returned by Prepare →

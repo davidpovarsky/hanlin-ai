@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/shortcuts_source",
+  "author": "/root/presentation_sdk",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Independent source-only review of two-file CI pattern-major candidate and finite original test admission selection; no execution or admission grant.",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "authorWorktree": "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+  "authorManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-source01/MANIFEST.json",
+    "sha256": "82db30ef0cbab6fa95fe7e9aa31c2ac9aad88dd717cd234f0bdf204a6b39eee8",
+    "bytes": 8564,
+    "payloads": 44,
+    "payloadBytes": 1394757
+  },
+  "authorReadback": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-source01-readback/READBACK.json",
+    "sha256": "32cedb1da15c7b85f1ff970e546d6cb0e57ccb198df19feb9edcd7895360347f"
+  },
+  "products": [
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "originalSHA256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "originalBytes": 86963,
+      "candidateSHA256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "candidateBytes": 87769
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "originalSHA256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "originalBytes": 106256,
+      "candidateSHA256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "candidateBytes": 113337
+    }
+  ],
+  "patchSHA256": "3cb8db09fd7fd76a7e870f5fc8cd4b31cf787ae00d46ac5cb9790118069dc59e",
+  "checks": {
+    "fullDelta": "Read the complete 10,008-byte patch, the new helper and classification flow, all five appended public-plan methods, original matcher, downstream file/reason/consumer traversal and both reuse paths.",
+    "wholeFileReversals": "Five unique literal inverse groups independently restore both complete fixed-b9a Git originals.",
+    "plannerPreservation": "One original function changes (plan_affected_validation), and one private helper is added. All 22 other original function/method definitions are byte- and AST-exact. Whole-file inverse also proves unrelated imports, class constants, CLI, outputs and globals unchanged.",
+    "testPreservation": "All 125 original methods and five original helpers remain byte- and AST-exact, including both @classmethod decorators. Five new methods yield 130 total, all NOT_RUN on the candidate.",
+    "map": "Exact541b map remains 118 components,25 validation groups,1,246 no-impact patterns; no map or workflow edit.",
+    "liveJoin": "Author branch/base, complete live two-path diff, both candidate bytes, empty staged diff and Git metadata before/after were read independently in3914. Later Root-authorized sparse/input preparation is a separate action; this receipt does not pretend the old index identity is a permanent freeze.",
+    "originJoin": "All44 declared author payloads verified by bytes/hash/mode;15 SOURCE-COPY-MAP origins independently joined to fixed Git blobs or exact physical originals/candidate files. No whole-cohort duplication.",
+    "testSelection": "Author TEST-PLAN4234930c arrays independently equal selection48d63136; all130 methods form a disjoint exact union, no omitted methods or manufactured baseline failure."
+  },
+  "semanticReview": [
+    {
+      "area": "Pattern-major membership",
+      "finding": "The helper retains distinct raw strings in first-occurrence order, applies the unchanged matcher to each still-unmatched path in original pattern order, and removes a path only after its first match. For the declared string-list inputs, its set is exactly the original per-path any() membership. It does not normalize returned keys or mutate input lists/maps.",
+      "evidence": [
+        "Candidate/Scripts/CI/plan_affected_validation.py:_matching_paths",
+        "INDEPENDENT-SOURCE-CHECKS.json"
+      ]
+    },
+    {
+      "area": "Original file-major reconstruction",
+      "finding": "The original outer changed_files loop and component iteration remain. Duplicate files still append component reasons repeatedly into the original first-insertion file grouping. Components, direct reasons, consumer queue order, selected-group first reasons and no-impact duplicate order therefore retain the original ordering.",
+      "evidence": [
+        "Candidate/Scripts/CI/plan_affected_validation.py:plan_affected_validation",
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py:test_routing_keeps_unsorted_duplicate_paths_and_component_reason_order"
+      ]
+    },
+    {
+      "area": "Overlap and classification precedence",
+      "finding": "A file may still belong to every matching component. Manual affected_files remains the unchanged sorted unique exact intersection. A component or manual match excludes the file from no-impact/unknown lists. The no-impact matcher is still evaluated even when a component or manual match exists; no new skip waives reached errors.",
+      "evidence": [
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py:test_routing_preserves_component_manual_and_no_impact_precedence",
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py:test_routing_preserves_per_path_pattern_short_circuit_and_errors"
+      ]
+    },
+    {
+      "area": "Unknown paths and overrides",
+      "finding": "Unmapped paths retain original order and duplicate occurrences. The unchanged UnmappedPathsError guard remains before full validation, exact selectors, target groups and manual-mode overrides. No automatic full fallback is introduced.",
+      "evidence": [
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py:test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides",
+        "Candidate/Scripts/CI/plan_affected_validation.py:plan_affected_validation"
+      ]
+    },
+    {
+      "area": "Empty inputs, short circuit and exceptions",
+      "finding": "Empty file input returns empty membership before evaluating patterns. Empty pattern lists match nothing. Matched paths are removed before later patterns, preserving skipped-empty-pattern behavior; reached empty patterns continue through the exact matcher and raise ValueError. There is no catch, error suppression or fallback. The review covers declared string-list inputs and the actual valid map; it does not assert an identical first-error schedule across arbitrary malformed custom configuration objects.",
+      "evidence": [
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py:test_routing_preserves_empty_input_and_empty_pattern_lists",
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py:test_routing_preserves_per_path_pattern_short_circuit_and_errors"
+      ]
+    },
+    {
+      "area": "Both reuse sites",
+      "finding": "Whole TestDependencyLedger.evaluate_test_reuse remains byte/AST-exact, including global and specific file-major comprehensions, global-first return, unknown-suite failure, diff ordering/duplicates, first-three-hit reasons, status/toolchain/fixture/config and ancestry checks. The helper is not used by these sites.",
+      "evidence": [
+        "INDEPENDENT-SOURCE-CHECKS.json",
+        "Original/Scripts/CI/plan_affected_validation.py:TestDependencyLedger.evaluate_test_reuse"
+      ]
+    },
+    {
+      "area": "Test meaning",
+      "finding": "Five appended methods contain13 authored scenarios. They call the existing public planner through the original plan_files helper and supply small mapping fixtures; no matcher or planner implementation is mocked. Assertions cover raw backslash paths, input immutability, overlapping components, duplicate reasons and downstream order, manual/no-impact overlap, three unknown/override variants, empty cases and reached/skipped errors.",
+      "evidence": [
+        "Candidate/Scripts/CI/Tests/test_affected_validation.py",
+        "CANDIDATE-TEST-SELECTION.json"
+      ]
+    },
+    {
+      "area": "Performance interpretation",
+      "finding": "The copied installed pathlib.match calls _compile_pattern_lines with the functools default128-entry cache; fnmatch uses its separate32768 cache. The exact map has1719 pattern slots,1575 outside the plain-directory fast path. Grouping a pattern's comparisons can improve cache locality. This is a supported source inference, not measured cache misses, exclusive timeout causation, speedup, RSS or proof of deadline fit.",
+      "evidence": [
+        "PROVENANCE-AND-SELECTION-CHECKS.json",
+        "author STATIC-PERFORMANCE-FINDING.json8c3a74c8",
+        "author readset/stdlib/pathlib.py",
+        "author readset/stdlib/functools.py",
+        "author readset/stdlib/fnmatch.py"
+      ]
+    }
+  ],
+  "admissionRecommendation": {
+    "status": "RECOMMEND_EXACT_EXISTING_CANDIDATE_COHORTS_AFTER_ROOT_DRIVER_AND_INPUT_ADMISSION",
+    "selection": {
+      "path": "CANDIDATE-TEST-SELECTION.json",
+      "bytes": 23237,
+      "sha256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363"
+    },
+    "existingDriver": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/remaining-source02/RUN.py",
+      "sha256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+      "bytes": 8791
+    },
+    "invocations": [
+      {
+        "cohorts": [
+          "A30",
+          "B30"
+        ],
+        "methods": 60,
+        "outerSeconds": 180
+      },
+      {
+        "cohorts": [
+          "C48",
+          "D22"
+        ],
+        "methods": 70,
+        "outerSeconds": 180,
+        "precondition": "First invocation natural terminal plus original input custody and separately authenticated known PID/PGID closure; Root admits the second."
+      }
+    ],
+    "selectionProof": "A+B is exactly the prior60 explicit-ok raw prefix. C minus the newfive is exactly the old43-method selection. D is exactly the old14 Comprehensive plus8 Ledger selection. No overlap, missing or excluded current method.",
+    "bounds": {
+      "perChildSeconds": 60,
+      "TERMDrainSeconds": 5,
+      "KILLWaitSeconds": 2,
+      "outerSecondsEach": 180,
+      "ownedDiskBytes": 67108864,
+      "addressSpacePerProcessBytes": 268435456,
+      "perOutputFileBytes": 8388608,
+      "hostMinimumFreeBytes": 5368709120,
+      "hostMinimumAvailableMemoryBytes": 1073741824
+    },
+    "originalInputs": [
+      "AGENTS.md",
+      "PROJECT_AGENT_GUIDANCE.md",
+      "Scripts/CI/affected-validation-map.json",
+      "Scripts/CI/plan_affected_validation.py",
+      "Scripts/CI/Tests/test_affected_validation.py",
+      ".github/workflows/build-ios26-unsigned-ipa.yml"
+    ],
+    "requiredBindings": "Use the existing two-command driver with literal task/source/vector/selection bindings only; independently qualify fresh six-input/tool/Git metadata and source hashes before any execution. The original process-control loop, private TMPDIR, failure preservation, gates and paired custody remain required.",
+    "timingBasis": "Previous whole125 timed out after60 completed; old43 took43.708178246044554s and old22 took6.808840270037763s. Splitting the60 into30+30 and retaining43+five/new and22 reduces aggregate-child exposure without raising a cap. Current timing remains unmeasured.",
+    "baseline": "No new baseline proposed merely to make the five preservation contracts fail. Authentic current-head planner timeout d3dae986 remains the operational failure; no stale result is relabeled.",
+    "futurePerformance": "Any original current-head planner acceptance is Root-owned, on a truthful current source/HEAD binding under unchanged60/5/2,512MiB,8MiB per-file and recorded32MiB envelope. No planner execution is authorized by this peer.",
+    "actualStatuses": "All130 current methods and candidate planner are NOT_RUN. This source receipt is not an execution grant, a passing run or a native/workflow result."
+  },
+  "historicalFailure": {
+    "result": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-manual-validation-root-integration01/ci-plan01/RESULT.json",
+    "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+    "returncode": -15,
+    "timedOut": true,
+    "seconds": 60.00715067295823,
+    "signals": [
+      "TERM"
+    ],
+    "planProduced": false,
+    "closureSHA256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54"
+  },
+  "evidence": {
+    "independentSourceChecks": {
+      "path": "INDEPENDENT-SOURCE-CHECKS.json",
+      "sha256": "3914c9ad75eed33b88eb7864d138260eefc9c5398a77cd85b621c352f7420d3e"
+    },
+    "authorManifestReadback": {
+      "path": "AUTHOR-MANIFEST-READBACK.json",
+      "sha256": "428a181e42154cea2605ee5ca56dd2a9063f692cce436a926fe1d8e1fc0774d9"
+    },
+    "provenanceAndSelection": {
+      "path": "PROVENANCE-AND-SELECTION-CHECKS.json",
+      "sha256": "7883befa7ee2ee944853e0fcdd6b9194d33b6ea2ae594654ea8e13add93135da"
+    }
+  },
+  "diagnostics": {
+    "author": "Original diff-check128 omitted constrained preload settings; exact failure retained and corrected original read-only Git argv returned0. No product rewrite or test/planner execution inferred.",
+    "reviewer": "Missing rg metadata search and two classmethod hash-range mismatch diagnostics are retained. The latter compared decorator-inclusive peer ranges with author def-to-end ranges; both ranges reconcile and complete candidate/original decorators remain exact. No candidate change was requested.",
+    "physicalModes": "Author originals/candidates and live product files are0664/Git100644; independent Source copies are0644. Bytes and modes are qualified separately, with no chmod."
+  },
+  "boundaries": {
+    "sourceMutationByReviewer": false,
+    "authorSourceExecution": false,
+    "testExecution": false,
+    "plannerExecution": false,
+    "benchmarkExecution": false,
+    "MacOrNativeAction": false,
+    "commitOrPush": false,
+    "noBlockingFindingIsSourceOnly": true,
+    "resourcePeakMeasurement": "Reviewer metadata peak not measured; original small16MiB/128MiB reservation only."
+  },
+  "atUTC": "2026-12-09T20:50:44.955188+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-08T07:37:18.487761+00:00",
+  "ownerCommit": "bf98702798c9cd139ef27b46dbb096325e269ad9",
+  "prefix": "Evidence/NativeSchemaQuotaControl-20261208/",
+  "manifestSHA256": "624c9b9e0338062b251713e4d774146e9012d3eeedd0ad7614bcbe9ea217200f",
+  "gitFiles": 26,
+  "payloads": 25,
+  "payloadBytes": 219878,
+  "exactGitBytesAndModes": true,
+  "changeScopeOnlyDeclaredEvidence": true,
+  "reviewer": "/root",
+  "scope": "Independent published Git payload and change-scope intake; source-only proposal, no Mac execution",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "peerReview": "f0c9c04c33d6cd6c9d32fa50745e09771ced8496687b5e3f6c1c4283d317670f",
+  "resourceProposal": "649e86554dd57cebfd48825e3aef7c09c649728df6242602a9e1ae42ae1eb239",
+  "countClarification": {
+    "originalRows": 173,
+    "swiftRowsIncludingProvenance": 160,
+    "freshTargetSwift": 104,
+    "retainedTargetSwift": 52,
+    "wholeTestSwift": 3,
+    "originalPackageProvenanceSwift": 1,
+    "fixtureSwiftIncludingHarnessAndProjectedPackages": 165
+  },
+  "nativeTestsExecuted": 0,
+  "phaseAuthorization": false,
+  "recordedAtUTC": "2026-12-08T07:49:29.855412+00:00"
+}

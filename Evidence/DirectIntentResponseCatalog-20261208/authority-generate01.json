@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-08T08:37:24.740253+00:00",
+  "command": [
+    "node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--write"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "durationSeconds": 0.9478721059858799,
+  "returncode": 0,
+  "timedOut": false,
+  "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "sourceOnly": true,
+  "nativeExecutions": 0
+}

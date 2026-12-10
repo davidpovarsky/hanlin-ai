@@ -1,0 +1,36 @@
+{
+  "originalDriverSHA256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5",
+  "inputVectorSHA256": "d1c8e2c01194296038572b3e24819ccb4c76cec125c6c40469275184da0558b1",
+  "peerSelectionSHA256": "48d6313658d262a30f197c673b83c5edbded5042236f3b6ae62d6e61433ce363",
+  "originalLoopRange": "records=[] through before final head custody assertion",
+  "originalLoopBytes": 1650,
+  "originalLoopSHA256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+  "originalNamedProcessControlSHA256Unchanged": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+  "threeHelperBodiesExact": {
+    "write": "316b23d9126d02fb7fefb7d54eb5a1ba97bef0f0880487c7f74ea287679b83ef",
+    "git": "929247d6506d7b7e41bce705bdc4d00567487c5508c9f252d2f79de30b9f63b4",
+    "allocation": "6e4669b6fb1043eb363382304a512fbe1c943df21dfa424809410dfcf2f662a0"
+  },
+  "bindings": {
+    "AB": {
+      "bytes": 8759,
+      "sha256": "ea3d8c50f37c8206c5efcde707cec65e1aba80ff64c1abaacfb76ab23f3ae45a",
+      "reverseGroups": 16,
+      "reverseOccurrences": 17,
+      "wholeReverseExact": true,
+      "helperASTsAndBytesExact": true,
+      "processLoopExact": true
+    },
+    "CD": {
+      "bytes": 8745,
+      "sha256": "0a910841dec3428f8c68c5d7305526d6597efdd9cd74923af9673f8595055559",
+      "reverseGroups": 16,
+      "reverseOccurrences": 17,
+      "wholeReverseExact": true,
+      "helperASTsAndBytesExact": true,
+      "processLoopExact": true
+    }
+  },
+  "sourceParsedOnly": true,
+  "executionCount": 0
+}

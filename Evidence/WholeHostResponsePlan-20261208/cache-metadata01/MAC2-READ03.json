@@ -1,0 +1,549 @@
+{
+  "at": "2026-12-08T09:09:35.563663+00:00",
+  "scope": "Read-only raw existing custody/lock/provenance evidence; no cache mutation or reuse",
+  "checkoutIdentities": [
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/BitByteData",
+      "pid": 30996,
+      "pgid": 30996,
+      "signals": [],
+      "exit": 0,
+      "head": "e1a5443be67daf0833cbb5f4fa3a06a265ca3105",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/CoreXLSX",
+      "pid": 30997,
+      "pgid": 30997,
+      "signals": [],
+      "exit": 0,
+      "head": "1391f3832ea2eeee5186ea8abb81ea49ed0609cc",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/LLM.swift",
+      "pid": 30998,
+      "pgid": 30998,
+      "signals": [],
+      "exit": 0,
+      "head": "4b2517839f24498bea0695bae8967b359b9a35c4",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/LRUCache",
+      "pid": 30999,
+      "pgid": 30999,
+      "signals": [],
+      "exit": 0,
+      "head": "f0570e943ea4445d258113ba73f50cb2b7e564ac",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/LaTeXSwiftUI",
+      "pid": 31000,
+      "pgid": 31000,
+      "signals": [],
+      "exit": 0,
+      "head": "c45e0fd45f64923c49c5904a9f9626bc8939f05f",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/MarkdownUI",
+      "pid": 31001,
+      "pgid": 31001,
+      "signals": [],
+      "exit": 0,
+      "head": "5f613358148239d0292c0cef674a3c2314737f9e",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/MathJaxSwift",
+      "pid": 31002,
+      "pgid": 31002,
+      "signals": [],
+      "exit": 0,
+      "head": "e23d6eab941da699ac4a60fb0e60f3ba5c937459",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/NetworkImage",
+      "pid": 31003,
+      "pgid": 31003,
+      "signals": [],
+      "exit": 0,
+      "head": "2849f5323265386e200484b0d0f896e73c3411b9",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/RichTextKit",
+      "pid": 31004,
+      "pgid": 31004,
+      "signals": [],
+      "exit": 0,
+      "head": "8aa44cfa645404ad84e52e3ab7723ecf4b82f92b",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/SWCompression",
+      "pid": 31005,
+      "pgid": 31005,
+      "signals": [],
+      "exit": 0,
+      "head": "c729f0baa49e91bafef3921fea663db2b75acc46",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/SwiftDraw",
+      "pid": 31006,
+      "pgid": 31006,
+      "signals": [],
+      "exit": 0,
+      "head": "2a36e6ce369cbecdd031ee95f5b5b3faa69ef50f",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/SwiftSoup",
+      "pid": 31007,
+      "pgid": 31007,
+      "signals": [],
+      "exit": 0,
+      "head": "bba848db50462894e7fc0891d018dfecad4ef11e",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/SwiftUI-Shimmer",
+      "pid": 31008,
+      "pgid": 31008,
+      "signals": [],
+      "exit": 0,
+      "head": "0226e21f9bf355d40e07e5f5e1c33679d50e167f",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/SwiftyJSON",
+      "pid": 31009,
+      "pgid": 31009,
+      "signals": [],
+      "exit": 0,
+      "head": "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/TorahInspectorKit",
+      "pid": 31010,
+      "pgid": 31010,
+      "signals": [],
+      "exit": 0,
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/XMLCoder",
+      "pid": 31011,
+      "pgid": 31011,
+      "signals": [],
+      "exit": 0,
+      "head": "ca932442d7481700f5434a7b138c47dd42d9902b",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/Yams",
+      "pid": 31012,
+      "pgid": 31012,
+      "signals": [],
+      "exit": 0,
+      "head": "a27b21e0c81c5bf42049b897a62aaf387e80f279",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/ZIPFoundation",
+      "pid": 31013,
+      "pgid": 31013,
+      "signals": [],
+      "exit": 0,
+      "head": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/a2ui",
+      "pid": 31014,
+      "pgid": 31014,
+      "signals": [],
+      "exit": 0,
+      "head": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/equatable",
+      "pid": 31015,
+      "pgid": 31015,
+      "signals": [],
+      "exit": 0,
+      "head": "597c2bb34af0c51331eb3b5e705f942d8ee20daa",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/eventsource",
+      "pid": 31016,
+      "pgid": 31016,
+      "signals": [],
+      "exit": 0,
+      "head": "e83f076811f32757305b8bf69ac92d05626ffdd7",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/hanlin-streaming-markdown",
+      "pid": 31017,
+      "pgid": 31017,
+      "signals": [],
+      "exit": 0,
+      "head": "a5b5448cbc375089618cf7d465c456501c759481",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/highlightswift",
+      "pid": 31018,
+      "pgid": 31018,
+      "signals": [],
+      "exit": 0,
+      "head": "99c431b38a1444a5fd6a4978307fbbefe3a7af53",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/ios-spm",
+      "pid": 31019,
+      "pgid": 31019,
+      "signals": [],
+      "exit": 0,
+      "head": "33605a91197dc86bd9f15fecaad6e897223caa8a",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/iosMath",
+      "pid": 31020,
+      "pgid": 31020,
+      "signals": [],
+      "exit": 0,
+      "head": "ba9ab7729b151329c54fd895a7c1859981d9484c",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/opentelemetry-swift-core",
+      "pid": 31021,
+      "pgid": 31021,
+      "signals": [],
+      "exit": 0,
+      "head": "c6fcee77cfc21ba400366f12475217c7b6e1d605",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift",
+      "pid": 31022,
+      "pgid": 31022,
+      "signals": [],
+      "exit": 0,
+      "head": "9a9467181782bbe319ad4935d0993c77cd8a5fbc",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-ai-sdk",
+      "pid": 31023,
+      "pgid": 31023,
+      "signals": [],
+      "exit": 0,
+      "head": "abf0921c6e89e6521cc2b510ff11016b45a0ef08",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-argument-parser",
+      "pid": 31024,
+      "pgid": 31024,
+      "signals": [],
+      "exit": 0,
+      "head": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-atomics",
+      "pid": 31025,
+      "pgid": 31025,
+      "signals": [],
+      "exit": 0,
+      "head": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-cmark",
+      "pid": 31026,
+      "pgid": 31026,
+      "signals": [],
+      "exit": 0,
+      "head": "08ddb528923cc1a6527e02b7a1aee9e516ca749a",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-collections",
+      "pid": 31027,
+      "pgid": 31027,
+      "signals": [],
+      "exit": 0,
+      "head": "7b847a3b7008b2dc2f47ca3110d8c782fb2e5c7e",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-html-entities",
+      "pid": 31029,
+      "pgid": 31029,
+      "signals": [],
+      "exit": 0,
+      "head": "d8ca73197f59ce260c71bd6d7f6eb8bbdccf508b",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-json-schema",
+      "pid": 31030,
+      "pgid": 31030,
+      "signals": [],
+      "exit": 0,
+      "head": "c0a9375ea9cd3fd47d875c98ed7f027ea61c03cb",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-log",
+      "pid": 31031,
+      "pgid": 31031,
+      "signals": [],
+      "exit": 0,
+      "head": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-markdown",
+      "pid": 31032,
+      "pgid": 31032,
+      "signals": [],
+      "exit": 0,
+      "head": "7d9a5ce307528578dfa777d505496bd5f544ad94",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-nio",
+      "pid": 31033,
+      "pgid": 31033,
+      "signals": [],
+      "exit": 0,
+      "head": "5e72fc102906ebe75a3487595a653e6f43725552",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-sdk",
+      "pid": 31034,
+      "pgid": 31034,
+      "signals": [],
+      "exit": 0,
+      "head": "a0ae212ebf6eab5f754c3129608bc5557637e605",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-syntax",
+      "pid": 31035,
+      "pgid": 31035,
+      "signals": [],
+      "exit": 0,
+      "head": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-system",
+      "pid": 31036,
+      "pgid": 31036,
+      "signals": [],
+      "exit": 0,
+      "head": "c8a44d836fe7913603e246acab7c528c2e780168",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/swift-tree-sitter",
+      "pid": 31037,
+      "pgid": 31037,
+      "signals": [],
+      "exit": 0,
+      "head": "08ef81eb8620617b55b08868126707ad72bf754f",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter",
+      "pid": 31038,
+      "pgid": 31038,
+      "signals": [],
+      "exit": 0,
+      "head": "da6fe9beb4f7f67beb75914ca8e0d48ae48d6406",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/tree-sitter-bash",
+      "pid": 31039,
+      "pgid": 31039,
+      "signals": [],
+      "exit": 0,
+      "head": "a06c2e4415e9bc0346c6b86d401879ffb44058f7",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/uim-swift",
+      "pid": 31040,
+      "pgid": 31040,
+      "signals": [],
+      "exit": 0,
+      "head": "c43082ca764fae39e3b4ebae644d93aa23a5070b",
+      "stderr": "",
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "identityElapsed": 0.47330325,
+  "files": [
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/RESULT.json",
+      "bytes": 153184,
+      "mode": 384,
+      "mtimeNS": 1796529258757899000,
+      "sha256": "452503f511454876a27283d45d775ec6f08c43aa2647a7ce9669632c819a4e8b",
+      "evidencePath": "original-custody-raw/RESULT.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-receipt.json",
+      "bytes": 20269,
+      "mode": 420,
+      "mtimeNS": 1796528888141729800,
+      "sha256": "5dca15809b44273de687701b0712790982ea26aeb459ce2df6b9bd54b32dc549",
+      "evidencePath": "original-custody-raw/donor-attempt-receipt.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/donor-attempt-ORIGINAL-UNIT-HOST.json",
+      "bytes": 4030,
+      "mode": 420,
+      "mtimeNS": 1796528883012292000,
+      "sha256": "7266be839bf776399c6cf116427347cdd20410c4099728ac18365b1cbb0b111c",
+      "evidencePath": "original-custody-raw/donor-attempt-ORIGINAL-UNIT-HOST.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/original-unit-acceptance-plan.json",
+      "bytes": 20634,
+      "mode": 420,
+      "mtimeNS": 1796528506089451800,
+      "sha256": "c8674adc6e066a771c1994a6537230a72f3275ad67cc6d3ecee3c645bfd988a9",
+      "evidencePath": "original-custody-raw/original-unit-acceptance-plan.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/source-identity.json",
+      "bytes": 399,
+      "mode": 384,
+      "mtimeNS": 1796529223932914000,
+      "sha256": "3ebd3ef9de6b96bcfbb40199b31bb88adf626a27975401911b195bbb2e78fef9",
+      "evidencePath": "original-custody-raw/source-identity.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof/native-copy-derived.json",
+      "bytes": 435,
+      "mode": 384,
+      "mtimeNS": 1796529245402699000,
+      "sha256": "0289fabb4da8d471cb3ed511da3988ca64a8a98f17013d87689083f862ac40a3",
+      "evidencePath": "original-custody-raw/native-copy-derived.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/workspace-state.json",
+      "bytes": 45046,
+      "mode": 420,
+      "mtimeNS": 1796706030239807000,
+      "sha256": "5e71fec3145527695617eab7974d643e1602309231564343c71c472fbc83c290",
+      "evidencePath": "original-custody-raw/workspace-state.json",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/.storage-keep",
+      "bytes": 1185,
+      "mode": 384,
+      "mtimeNS": 1796546424633841000,
+      "sha256": "0e112be7eaf171de19f5dde22170d00f17469f55f00056d3f771f2a69d77068e",
+      "evidencePath": "original-custody-raw/cache.storage-keep",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    },
+    {
+      "path": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/.storage-pin",
+      "bytes": 2186,
+      "mode": 384,
+      "mtimeNS": 1796506273508654300,
+      "sha256": "43cb4292b225858636ced9c37b30d84acd09748110bf7f983e23d8f65cdd219f",
+      "evidencePath": "original-custody-raw/cache.storage-pin",
+      "GCPBytesSHA256Verified": true,
+      "GCPModeVerified": true,
+      "originalNumericOwnershipNotRestoredOrClaimed": true
+    }
+  ],
+  "collectorSource": "\nimport pathlib, json, base64, gzip, hashlib, datetime, os, subprocess, time, signal\nbase=pathlib.Path('/Users/m1/builds/hanlin-integration-unit-host-7d404929/closed-cache-custody-90b4-e4147889/proof')\npaths=[base/'RESULT.json',base/'donor-attempt-receipt.json',base/'donor-attempt-ORIGINAL-UNIT-HOST.json',base/'original-unit-acceptance-plan.json',base/'source-identity.json',base/'native-copy-derived.json']\ncache=pathlib.Path('/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de')\npaths += [cache/'workspace-state.json',cache/'.storage-keep',cache/'.storage-pin']\nout={'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'Read-only raw existing custody/lock/provenance evidence; no cache mutation or reuse','files':[],'checkoutIdentities':[]}\nfor p in paths:\n s=p.stat();b=p.read_bytes()\n assert len(b)<600000\n out['files'].append({'path':str(p),'bytes':len(b),'mode':s.st_mode&0o777,'mtimeNS':s.st_mtime_ns,'sha256':hashlib.sha256(b).hexdigest(),'gzipBase64':base64.b64encode(gzip.compress(b,mtime=0)).decode()})\nstarted=time.monotonic()\nfor p in sorted((cache/'checkouts').iterdir()):\n if not p.is_dir() or p.is_symlink():continue\n if time.monotonic()-started>8:\n  out['identityReadStopped']='8-second bounded enumeration';break\n env=dict(os.environ);env['GIT_OPTIONAL_LOCKS']='0'\n process=subprocess.Popen(['/usr/bin/git','-C',str(p),'rev-parse','HEAD'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,start_new_session=True,env=env)\n row={'path':str(p),'pid':process.pid,'pgid':process.pid,'signals':[]}\n try:o,e=process.communicate(timeout=1)\n except subprocess.TimeoutExpired:\n  row['timeout']=True\n  try:os.killpg(process.pid,signal.SIGTERM);row['signals'].append('TERM_OWN_GIT_HELPER')\n  except ProcessLookupError:pass\n  try:o,e=process.communicate(timeout=0.3)\n  except subprocess.TimeoutExpired:\n   os.killpg(process.pid,signal.SIGKILL);row['signals'].append('KILL_OWN_GIT_HELPER');o,e=process.communicate(timeout=0.5)\n finally:\n  if process.poll() is None:os.killpg(process.pid,signal.SIGKILL);process.wait(timeout=0.5)\n row.update(exit=process.returncode,head=o.decode().strip(),stderr=e.decode()[:500])\n try:os.killpg(process.pid,0);row['groupState']='PRESENT'\n except ProcessLookupError:row['groupState']='ABSENT_ESRCH'\n except PermissionError:row['groupState']='UNKNOWN_EPERM'\n out['checkoutIdentities'].append(row)\nout['identityElapsed']=time.monotonic()-started\nprint(json.dumps(out))\n"
+}

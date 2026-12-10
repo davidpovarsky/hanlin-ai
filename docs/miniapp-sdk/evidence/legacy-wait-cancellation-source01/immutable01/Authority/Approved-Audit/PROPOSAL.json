@@ -1,0 +1,57 @@
+{
+  "schema": "LEGACY_WAIT_CANCELLATION_PROPOSAL_1",
+  "state": "PROPOSED_ONLY_NO_PRODUCT_EDIT",
+  "sourceBase": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "paths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "change": [
+    "perform retains UUID validation, default store creation and existing result+Snippet wrapper.",
+    "Extract only the real existing command lookup/deadline/poll/String projection into internal static waitForResult(_:from:) async throws -> String on the existing HanlinAwaitInvocationResultIntent; perform calls it. No new type, public API, clock, store or parallel reader.",
+    "Add only case .cancelled: throw CancellationError() before the existing default. The success branch returns its existing String to perform."
+  ],
+  "preserve": [
+    "Legacy identifier, parameter/init/title/description/localization, openAppWhenRun=true and String result type.",
+    "Invalid UUID and missing-command/receipt errors; default store constructor.",
+    "Delivery expiry or createdAt+86_400; top-of-loop Task.checkCancellation before lookup.",
+    "Success branch stays before expiry checks; never reinterpret cancellationRequested as terminal cancellation or add a post-success cancellation check.",
+    "Original text passthrough/data.base64EncodedString()/nil=>null/jsonValue().canonicalJSONData() conversion.",
+    "Only queued/running check expiresAt>.now and sleep100ms; other terminal-status mapping unchanged.",
+    "No queue mutation/replay/acknowledgement/new cancellation request/latest fallback.",
+    "All eight current test methods and every existing helper remain byte exact."
+  ],
+  "tests": [
+    {
+      "name": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+      "shape": "one new async method",
+      "fixture": "Existing temporaryRoot/command/recordBytes helpers and original store. Queued A is actually cancelled by requestCancellation; distinct B succeeds.",
+      "assertions": [
+        "Calling the production Wait helper for A throws CancellationError and returns no String; unrelated errors must propagate/fail.",
+        "The same helper returns only B's exact distinct String.",
+        "Both complete persisted receipts and recursive record bytes remain unchanged before/after every read."
+      ],
+      "originalBehavior": "Source-inferred mismatch: original default throws HanlinInvocationResultError.finished(.cancelled). No executed baseline.",
+      "execution": "NOT_RUN"
+    },
+    {
+      "name": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+      "shape": "one new async method with three proposed parameterized values",
+      "fixture": "Use original models and the existing store claim/requestCancellation/complete now parameters to create valid historical succeeded records with cancellationRequested=true and expiry already past. Existing helpers stay exact; no sleeps/clock replacement.",
+      "values": [
+        "text passes through exactly",
+        "bytes00ff0a produceAP8K",
+        "finite integer/bool object produces exact literal canonicalJSON"
+      ],
+      "assertions": [
+        "Current Task is not cancelled; actual succeeded status wins over cancellationRequested and the elapsed command expiry.",
+        "String/base64/JSON format and complete receipts/record bytes remain unchanged.",
+        "Terminal fixtures never enter polling; exact original queued/running deadline/sleep spans must also be proven unchanged in the source inverse."
+      ],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "counts": "Two proposed methods/four proposed fixture outcomes; not yet authored or executed. Current8methods/15cases remain NOT_RUN.",
+  "baselineLimit": "No compiler/test/system run here. A later extraction-only baseline, if used, must be identified as a separately proven source-preserving refactor, not unmodified original execution.",
+  "rootDecision": "Exact proposal requires Root review before edits; no branch/worktree/product mutation is authorized by this artifact."
+}

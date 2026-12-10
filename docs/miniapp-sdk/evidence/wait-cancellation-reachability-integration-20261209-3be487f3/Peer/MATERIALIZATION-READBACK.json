@@ -1,0 +1,1449 @@
+{
+  "atUTC": "2026-12-09T17:16:37.697515+00:00",
+  "sourceIntegrationSHA256": "41364b77a47a5c27dd7cc196b6a699df66a0512e37587c3d6f7060a0574c29f2",
+  "originalMergeJobRemainsFailed": true,
+  "mergeNotReplayed": true,
+  "fixedMerge": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "oldSparseSHA256": "980f0e12c96fa7c52034c303253e81d2c643b47752756e8207d031958edab617",
+  "newSparseSHA256": "7fa5d0d29a7cee329ca77593a77ac0688557a02a30805f69b13d3d79495fa9be",
+  "oldLines": 680,
+  "addedExactPaths": 161,
+  "wholeNewSparseBytesEqualOldPlusExactAdd": true,
+  "commonConfigSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "all163NonReachabilityPhysicalPathsExact": true,
+  "physicalRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17672,
+      "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json",
+      "bytes": 1562,
+      "sha256": "1bf291e5f5c7dda91808e5fe763e60fa631d85130dde894a11109f41d6a2e060",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json",
+      "bytes": 1754,
+      "sha256": "4096b053b467e67144a8544feccc28c414de66c15fa30a54fb8c3f28ccf6ca4c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json",
+      "bytes": 6603,
+      "sha256": "7d9eb3c5a27fd47099969b928d532bed1911eeb0c02ca20a6b5ab53e69f87775",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json",
+      "bytes": 4168,
+      "sha256": "e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json",
+      "bytes": 986,
+      "sha256": "ce218cd16b90aa698f64f93c4501ed7314e86cf499f2499445897afa914a76a2",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json",
+      "bytes": 6499,
+      "sha256": "34ff256cddac7ee822577204991726d8eceff748168e7672b1135a65b4848b3a",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json",
+      "bytes": 67530,
+      "sha256": "8136bdaa9167754339ac89c5b21389ad89f8773192f51bbaed2cb1bde0825933",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json",
+      "bytes": 43556,
+      "sha256": "ccb444998ea5593cc5ac0fc6ce3615de49c77f41220e9eb34502bf410587dfde",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json",
+      "bytes": 14538,
+      "sha256": "184143798336671c5866a6e24c4da7aedb4fa915fa0b2f6354f55a9316fecba6",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json",
+      "bytes": 2540,
+      "sha256": "7a435ca2e12e256dea95cc72e226e702960d6beab3885fd3a4554e7caacbe8a5",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json",
+      "bytes": 14185,
+      "sha256": "2007430ea26e1dab787701d9acd97cbd6fa781b516c635441eb00e1faf8e3adf",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json",
+      "bytes": 703,
+      "sha256": "14c653b37110bba175dc7fe4f290bcd55fd2116a2f45127397b72f97cf724422",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json",
+      "bytes": 1617,
+      "sha256": "209fb93668a7d49a910ac7aa74e6ab70aa5baca4dd2564b18da1d4d38f0be02e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json",
+      "bytes": 1637,
+      "sha256": "9195a4eef9c3d0ee670912ba8f030c9696407b00b065f54ebcd13fffdc73d455",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "bytes": 10252,
+      "sha256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json",
+      "bytes": 353575,
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+      "bytes": 4679,
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json",
+      "bytes": 2182,
+      "sha256": "56a1963dfaa9b319ada89cf3e65fff818c7ffb5f9ca5d659e7642295e10f4015",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+      "bytes": 15338,
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8677,
+      "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 13732,
+      "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PLAN.json",
+      "bytes": 3322,
+      "sha256": "cdc60bf72e5bf3ee90d08e689ecc7f80e783af951a1624fc7722a8623054be45",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json",
+      "bytes": 63839,
+      "sha256": "e6babcc60afc33faff8556ef63478b23dfc4105f9886152adb76ff5f5ae59439",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+      "bytes": 6682,
+      "sha256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/README.md",
+      "bytes": 2378,
+      "sha256": "5c857c14a4cda669c1cc94838fd6ea56d9a3e4e76bac89069f97c975f0785830",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json",
+      "bytes": 539,
+      "sha256": "50229a95fe2ab977ba6e4e711db935737cc0c4f5a148812cb0952296abb66787",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "bytes": 11575,
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "bytes": 4806,
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "bytes": 31860,
+      "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+      "bytes": 2241,
+      "sha256": "21c5413147016cc96b4f107f87c583b6d37492957b071060746712ddbafbce48",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17672,
+      "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift",
+      "bytes": 3940,
+      "sha256": "41772d34473fc07190c0bc6804738e52285c41590517d05da8abf86235bb3601",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json",
+      "bytes": 4431,
+      "sha256": "e916a548d391cd86ff27a54564f00ee46bdb5568d89ed9d931e092dcd55bb4d1",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json",
+      "bytes": 29461,
+      "sha256": "b739cbaace8e6a91ca29b803f94e3ebd59f52aa5f2f8594e22c8957828b273aa",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-root/REVIEW.json",
+      "bytes": 2205,
+      "sha256": "f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+      "bytes": 631,
+      "sha256": "2fc05dc2279a07b3bf38f194f3433b5fa30cb6822d6f0b6754f1fa101f6ee6d0",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+      "bytes": 1312,
+      "sha256": "c66934fde66878217bf9967b0416ee36eae3d281dee5c54bb9c006e40bc19fd3",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK-RESULT.json",
+      "bytes": 943,
+      "sha256": "6129b3cf5666d5b32369a321fb2d36670f5a423b691c13fef58e968d066278e6",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK.py",
+      "bytes": 7513,
+      "sha256": "8912a0e9171159620e3e5f64d2ea2681159f593d6f05dd72273ccdbd7481c9a3",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.json",
+      "bytes": 1562,
+      "sha256": "fbe8a534cd9edf3f759064fa46cd5e2713ddf3471331222dc6cf58cb412b0dcc",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.py",
+      "bytes": 1080,
+      "sha256": "6660b6ee90a23499ed6e541bcc4e6b35cdd85d01add7366b015986f53170b396",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECK.py",
+      "bytes": 7513,
+      "sha256": "a259c981507d7c765c334cb93a41bd36c644931a8ca25b6cd4f61bcd861b4f12",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECKS.json",
+      "bytes": 39496,
+      "sha256": "ddef6f35ebb351305c1b7da6075d16574259927864b918d6be3dcae9a1880218",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/MANIFEST.json",
+      "bytes": 2824,
+      "sha256": "659352f1c45a788afb0e9530b6908766edde3fbdf1804ef390faf04367121445",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/READBACK.json",
+      "bytes": 3072,
+      "sha256": "03209492b742acf85f631365f168eeaf3a5a10763ea9682f4d1cbc6724763ca1",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/REVIEW.json",
+      "bytes": 18729,
+      "sha256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/FIXTURE-CONTRACT-RANGES.json",
+      "bytes": 6623,
+      "sha256": "18e57d98c7ea874c5dfc8922cb4614070c1fe5c7cd14457b370ca9d55d269a13",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/COPY-MAP.json",
+      "bytes": 53120,
+      "sha256": "caa0f606f82efb23826ddd2c65417b63a94797c52c11f5c2a1a828d7f63a97ff",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/SCOPE.json",
+      "bytes": 1498,
+      "sha256": "a99eee54cdf90d7ebd576914fb87ff8a811ccabe311d37825d05e53d3c6322da",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146867,
+      "sha256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/PRE.json",
+      "bytes": 17088,
+      "sha256": "466ab2509f2365daaaf75ac7bed7d3aaf076449d2f5e25dc6c34462a2a71609e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/PROVIDER-JOB.json",
+      "bytes": 2084,
+      "sha256": "8de7ac77a8dac8c86425c22ae58efe5b24a21734ccb02fd426cbb525a21b74ef",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/ROOT-PHYSICAL-CLOSURE.json",
+      "bytes": 2750,
+      "sha256": "396811625c4ae808810cede3f81b1fda7beddf92607fa6c105b5999895d4a3ef",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/SUMMARY.json",
+      "bytes": 2488,
+      "sha256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-check.json",
+      "bytes": 769,
+      "sha256": "255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-write.json",
+      "bytes": 826,
+      "sha256": "79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-check.json",
+      "bytes": 943,
+      "sha256": "97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-write.json",
+      "bytes": 947,
+      "sha256": "11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Audits/source-inventory-write.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/AUDIT-CONTROLLER-BINDING.json",
+      "bytes": 1017,
+      "sha256": "c7eb346d8a0d633f4d08286f0043a5c62f8bb7d20463926686df8fff09772c38",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/EXPO-COMMIT-JOIN.json",
+      "bytes": 39008,
+      "sha256": "de3821ca4b646e4550f0909993b510b60e2a476be189865f7de0b2e114c64c00",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/OPENUI-COMMIT-JOIN.json",
+      "bytes": 88993,
+      "sha256": "4a3ccd2902ea9c57d1f52b932221792e6e40b6bf5e860164ddd1d18d6f66248b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/OPENUI-EXPO-INTEGRATION.json",
+      "bytes": 509,
+      "sha256": "7118e4b12364d952f60c28063261506447476cf75a8008b8bbe3faba490652fc",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/PRESENTATION-COMMIT-JOIN.json",
+      "bytes": 37481,
+      "sha256": "8c85b7d7947e9471a2e446b0ccd2a1e130c7fe469cedb69b301e8c7f29d56d13",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/PRESENTATION-INTEGRATION.json",
+      "bytes": 550,
+      "sha256": "fe846567ffa576709ee5430f940fd94c3bc803a1832c6e2cda9fc83f3b2ff4c1",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/READER-COMMIT-JOIN.json",
+      "bytes": 15971,
+      "sha256": "fbe90018c4cfc6486371e1796b883d92c9750110f00dec8fa7b0088331b79de1",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Integration/READER-INTEGRATION.json",
+      "bytes": 461,
+      "sha256": "02ba4b8d4910d465656d7ccd306cabeed98c17c21786ca3ae7ab44daa8e8ec65",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/MANIFEST.json",
+      "bytes": 35392,
+      "sha256": "45febe945fb5482ba3df5998ea999567ecaf8e04f15179abd5c68f4dbc0422d3",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/CHECKS.json",
+      "bytes": 94463,
+      "sha256": "d315c63d44d11f748e6a67fcb06e86ecffb94df381c2f19ffffa5aa5f77321f6",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/CHECK-318-RESULT.json",
+      "bytes": 993,
+      "sha256": "1be1726386d8f7cc6799f26eff242bcafd4f621760d1501c4d6f13cddafaee0c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/CHECK-318.py",
+      "bytes": 5872,
+      "sha256": "f9f7c4f9dc3aa0c19ec5778e5c47e50adc81dd437e532f7697b7a6fe881a0318",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/CHECKER-CORRECTION.json",
+      "bytes": 780,
+      "sha256": "f9beb272ab26d7281d06c74de223248ca06d04de91677f18200315d2ac0c3cf8",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/PREPARATION-321.json",
+      "bytes": 361,
+      "sha256": "4e69fe6baa9b6ba3a47b3a5395f6e3b8246dd5e7056d278e91fecd12a95bce22",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Diagnostics/READ-313.json",
+      "bytes": 226,
+      "sha256": "0f7d3e01e5e75366ac6f4ba21713d55a0312455513ba5bbd813050c804c57326",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/FINAL-CHECKS.json",
+      "bytes": 2972,
+      "sha256": "1999d074eac9ce573e77702f42addb508b9e60ac46720e7e816b94d043833fed",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/FINAL-METADATA-CHECK.py",
+      "bytes": 5193,
+      "sha256": "70d8de27321b4bb6f7961656cdb6d3625f26839600034cacf727baeed8902ae8",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/MANIFEST.json",
+      "bytes": 10012,
+      "sha256": "23548a867272fc79a5d28264220575b0355f927771f7524ffc4a523c533341f5",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/METADATA-CHECK.py",
+      "bytes": 6053,
+      "sha256": "fb19d47cccf5e3e96fe2c2a4f2277064a53cd82a97b73b518881c67202e884bd",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/ORIGINS.json",
+      "bytes": 13776,
+      "sha256": "c2c7f5bab29183a771d220e79c9f2d0505c9861f8409cd5d8279970816be42b7",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/OUTPUT-SEMANTIC-DIFF.json",
+      "bytes": 49110,
+      "sha256": "2a086070519256b6b71321e1f53db22c5aeb2327765aefc82ebe375907516cfc",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/PRE.json",
+      "bytes": 17088,
+      "sha256": "466ab2509f2365daaaf75ac7bed7d3aaf076449d2f5e25dc6c34462a2a71609e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/PROVIDER-JOB.json",
+      "bytes": 2084,
+      "sha256": "8de7ac77a8dac8c86425c22ae58efe5b24a21734ccb02fd426cbb525a21b74ef",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/ROOT-PHYSICAL-CLOSURE.json",
+      "bytes": 2750,
+      "sha256": "396811625c4ae808810cede3f81b1fda7beddf92607fa6c105b5999895d4a3ef",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/SUMMARY.json",
+      "bytes": 2488,
+      "sha256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-check.json",
+      "bytes": 769,
+      "sha256": "255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-write.json",
+      "bytes": 826,
+      "sha256": "79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-check.json",
+      "bytes": 943,
+      "sha256": "97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-write.json",
+      "bytes": 947,
+      "sha256": "11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Audit/source-inventory-write.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/AUDIT-CONTROLLER-BINDING.json",
+      "bytes": 983,
+      "sha256": "8c016075b438a57f306bd8e4d8586b9666fac003f13326e53f538e1aa8a4175f",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/AUDIT-PREFLIGHT-FAILED.json",
+      "bytes": 881,
+      "sha256": "d113eb2d4fee57865d4d9e38bb24575f25db667089ccadb02360b4e631662cea",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/AUDITS02-FORECAST.json",
+      "bytes": 1395,
+      "sha256": "25ec0f9911a1f9dc499c139f8c0cd576f5459a67012bada1bdee094348fbce0b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/DONOR-RUN.py",
+      "bytes": 5714,
+      "sha256": "a99fc4205aef7e6b91736e21cf48d92f917cb463ba59c91b4c337f4a41b4ef4c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/ORIGINAL-AUDIT-BOUND.py",
+      "bytes": 5710,
+      "sha256": "fa87226ca7fb149af773ba647d25c02c707fbbace8f5b687ab0f532e02a544fd",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Controller/ORIGINAL-AUDIT-BOUND02.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146859,
+      "sha256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "0212df78711a57d6f03afb3a4188f1952246095e1e44450441ca711948ec07f3",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "3ee74a98aa44cfbffda1e989d97b45bd8e5ed2c299d02d3dabe226bce46a4d41",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Original/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593724,
+      "sha256": "c82fbec8d87aeb162734a4347030b6eb7014d30c3053634efdbec5558b5e78ad",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146867,
+      "sha256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593732,
+      "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/READBACK.json",
+      "bytes": 10491,
+      "sha256": "18f6fae8600f7208fe608dc9502c33d71916548a6d636082d5e1f702685bae56",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/README.md",
+      "bytes": 1159,
+      "sha256": "c6e209e2d19a49e518fc9acb061decfb2064b42837ec5f83a571bacb4b34ded7",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/REVIEW.json",
+      "bytes": 18208,
+      "sha256": "1255d96e3043a6f707c586c1a3621f928b5ed3ed2634abeb4f241a0539613d19",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/Audit/miniapp-runtime-contract.mjs",
+      "bytes": 15553,
+      "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Peer/WAIT-DEPENDENCY.json",
+      "bytes": 3396,
+      "sha256": "276a349b3ae0834ebc249324232b005f0ab0a64b669ab166af267a9b84edbfe4",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/PriorFailure/CONTROLLER-BINDING.json",
+      "bytes": 983,
+      "sha256": "8c016075b438a57f306bd8e4d8586b9666fac003f13326e53f538e1aa8a4175f",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/PriorFailure/PROVIDER-JOB.json",
+      "bytes": 881,
+      "sha256": "d113eb2d4fee57865d4d9e38bb24575f25db667089ccadb02360b4e631662cea",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/PriorFailure/RUN.py",
+      "bytes": 5710,
+      "sha256": "fa87226ca7fb149af773ba647d25c02c707fbbace8f5b687ab0f532e02a544fd",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/README.md",
+      "bytes": 2692,
+      "sha256": "af89435fcf1b092b66705eac469efe9dd3de457209ab9e9b89685ef4ce3dbe4e",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Root/GENERATED-DOCUMENTS.patch",
+      "bytes": 52613,
+      "sha256": "df805591c7ac8639c708ab8241ddabf9250809842a2f598922b0000618187b38",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Root/GITHUB-BEFORE.json",
+      "bytes": 28099,
+      "sha256": "53739ee5428dcbf614d17e427a1507b3e41e3643b9d7ed075a62cc043fb7f613",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/Root/ROOT-SEMANTIC-REVIEW.json",
+      "bytes": 21133,
+      "sha256": "ff3588eef135007a1be2792ea4ea8de1add3fba0fffa3aee56f114351227e62b",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/HISTORICAL-13-RECONSTRUCTED.z",
+      "bytes": 2359,
+      "sha256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/INITIAL-DIAGNOSTIC.json",
+      "bytes": 7899,
+      "sha256": "ff7fda67a73d1ead41a8842266adc99bbed8bc167660d68876e4aa9e16f1f2df",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/ORIGINAL-FAILED-SCRIPT.py",
+      "bytes": 9469,
+      "sha256": "72cd2123826ebd5f14d1c926392bceb88db050697aff902a4771990ff3087a85",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/PROVIDER-FAILED.json",
+      "bytes": 2663,
+      "sha256": "944c5749bd969d468e63d9acab77144e4527b934c3c6cb32f2098c94b2bb4746",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/ROOT-DECISION.json",
+      "bytes": 2167,
+      "sha256": "469ebb9240f07391df45fa5b13cd46faf50ba309f7782e17051a97fbd23542ed",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/STATUS-DELTA.json",
+      "bytes": 30988,
+      "sha256": "9021c003ae71b68736f50090942555f7a98ea04aed83d12d496cfb2382b2c8a2",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/WCI-STATUS.z",
+      "bytes": 6639,
+      "sha256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/openui-expo-presentation-integration-20261209-3be487f3/WorktreeIncident/WORKTREE-SEPARATION.json",
+      "bytes": 7299,
+      "sha256": "03d7e2f74d0762eef7921b03065d3b8bac8e8cfa9583d931135d1275e87168b9",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593732,
+      "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+      "mode": 436,
+      "gitMode": "100644",
+      "exact": true
+    }
+  ],
+  "excludedCurrentPhysicalDocs": [
+    "docs/miniapp-sdk/extension-reachability.json",
+    "docs/miniapp-sdk/extension-reachability.md"
+  ],
+  "exclusionReason": "Root may run the separately reviewed reachability writer concurrently; these two doc blobs were already fixed-Git checked and their new physical bytes will be reviewed from the actual audit output evidence.",
+  "wciCurrent44HeadStatusAndFourMetadataIdentitiesExactToPremerge": true,
+  "WCI": {
+    "head": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "statusZSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+    "historicalStatusZSHA256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+    "historicalDriftStillOpen": true,
+    "identities": [
+      {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+        "bytes": 4687249,
+        "sha256": "166a46e3c70c8e8b67e43090c3a5a31d7b043e9dc84d1e4c794ffdd7ad6206b0",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "dev": 2049,
+        "inode": 5102460,
+        "mtimeNS": 1796833190231730499,
+        "ctimeNS": 1796833190235730913
+      },
+      {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+        "bytes": 63,
+        "sha256": "7830ac9beedcfbba1b3b3224a9eaff4f46477ac32f51290c6f7b2505d869daa8",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "dev": 2049,
+        "inode": 5094790,
+        "mtimeNS": 1796775292886187070,
+        "ctimeNS": 1796775292886187070
+      },
+      {
+        "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/.git",
+        "bytes": 108,
+        "sha256": "ed5e37800e85685f0480b6356dbadd7b3a997a3a120f23984e125096fdd50c92",
+        "mode": 436,
+        "uid": 0,
+        "nlink": 1,
+        "dev": 2049,
+        "inode": 2213884,
+        "mtimeNS": 1796775292876058004,
+        "ctimeNS": 1796775292876058004
+      },
+      {
+        "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+        "bytes": 41,
+        "sha256": "c1e7a78a014aad76eae063df68406b0187acbe5e0414d2a73cf9c702b449aebc",
+        "mode": 432,
+        "uid": 0,
+        "nlink": 1,
+        "dev": 2049,
+        "inode": 4575670,
+        "mtimeNS": 1796803471177783945,
+        "ctimeNS": 1796803471177903729
+      }
+    ]
+  },
+  "copiedPrimaries": [
+    {
+      "path": "RootWait-MERGE.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/MERGE.py",
+      "bytes": 4500,
+      "sha256": "6c31faa4233e02c428c9aa095e524f57a63f7a84f556d25eb52cc99c9e35ed29"
+    },
+    {
+      "path": "RootWait-MERGE.stdout",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/MERGE.stdout",
+      "bytes": 12736,
+      "sha256": "94c61dee1c34356e43c3f2cc7ef9d9475e63be9c935ac8f089def7d29e53e30c"
+    },
+    {
+      "path": "RootWait-MERGE.stderr",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/MERGE.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RootWait-PREMERGE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/PREMERGE.json",
+      "bytes": 2282,
+      "sha256": "0721469121c0e5885fd65de47c6b8a0e9305a8d168747bf79bd43e4fee880786"
+    },
+    {
+      "path": "RootWait-SOURCE-INTEGRATION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SOURCE-INTEGRATION.json",
+      "bytes": 1267,
+      "sha256": "41364b77a47a5c27dd7cc196b6a699df66a0512e37587c3d6f7060a0574c29f2"
+    },
+    {
+      "path": "RootWait-SPARSE-MATERIALIZATION-PREFLIGHT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SPARSE-MATERIALIZATION-PREFLIGHT.json",
+      "bytes": 42211,
+      "sha256": "1138b5647d8624fb7bff8bd8f129e28e898c60d514c3947cf2bd714e2887a364"
+    },
+    {
+      "path": "RootWait-SPARSE-BEFORE.original",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SPARSE-BEFORE.original",
+      "bytes": 46391,
+      "sha256": "980f0e12c96fa7c52034c303253e81d2c643b47752756e8207d031958edab617"
+    },
+    {
+      "path": "RootWait-SPARSE-ADD.paths",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SPARSE-ADD.paths",
+      "bytes": 18794,
+      "sha256": "1294c1218424d01eaec9458a435820e8aed0a23b4576e7bafe849e61437ccf64"
+    },
+    {
+      "path": "RootWait-SPARSE-ADD.stdout",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SPARSE-ADD.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RootWait-SPARSE-ADD.stderr",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-integration01/SPARSE-ADD.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "resourceMaxRSSBytes": {
+    "self": 22908928,
+    "child": 33001472
+  },
+  "limits": "No sparse-checkout command, materialization, index/branch mutation, original producer, test or Mac call by reviewer. WCI historical tracked disappearance remains unresolved."
+}

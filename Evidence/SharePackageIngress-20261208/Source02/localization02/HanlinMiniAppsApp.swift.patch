@@ -1,0 +1,25 @@
+--- a/HanlinMiniAppsApp/HanlinMiniAppsApp.swift
++++ b/HanlinMiniAppsApp/HanlinMiniAppsApp.swift
+@@ -182,7 +182,7 @@
+                         showsImport = true
+                     }
+                     if !showsImport, packageIngress.failedItemCount > 0 {
+-                        packageIngressError = "Some shared packages could not be read. Their files were kept in Shared Items for retry."
++                        packageIngressError = String(localized: "Some shared packages could not be read. Their files were kept in Shared Items for retry.", bundle: HanlinLocalization.bundle)
+                     }
+                 } catch is CancellationError { }
+                 catch { packageIngressError = error.localizedDescription }
+@@ -250,11 +250,11 @@
+                         })
+                 }
+             }
+-            .alert("Package import unavailable", isPresented: Binding(
++            .alert(Text("Package import unavailable", bundle: HanlinLocalization.bundle), isPresented: Binding(
+                 get: { packageIngressError != nil },
+                 set: { if !$0 { packageIngressError = nil } }
+             )) {
+-                Button("OK") { packageIngressError = nil }
++                Button(hanlin: "OK") { packageIngressError = nil }
+             } message: { Text(packageIngressError ?? "") }
+             .fullScreenCover(item: $foreground.presentation) { destination in
+                 NavigationStack {

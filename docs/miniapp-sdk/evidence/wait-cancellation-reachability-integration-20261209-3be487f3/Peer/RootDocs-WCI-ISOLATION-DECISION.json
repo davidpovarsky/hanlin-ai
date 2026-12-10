@@ -1,0 +1,40 @@
+{
+  "schema": "ROOT_ISOLATED_DOCUMENTATION_COMMIT_DECISION_1",
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
+  "historicalExpectedWCIStatusSHA256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+  "currentWCIStatusSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+  "incident": {
+    "oldRows": 13,
+    "newTrackedDeletions": 31,
+    "currentRows": 44,
+    "cause": "UNKNOWN",
+    "authorization": "UNVERIFIED",
+    "ownerInquiry": "msg-f787d57f29d04a88a3dc7104a692d14b",
+    "repairAuthorizedByThisDecision": false
+  },
+  "reviewedEvidence": {
+    "deltaSHA256": "9021c003ae71b68736f50090942555f7a98ea04aed83d12d496cfb2382b2c8a2",
+    "worktreeSeparationSHA256": "03d7e2f74d0762eef7921b03065d3b8bac8e8cfa9583d931135d1275e87168b9",
+    "failedScriptSHA256": "72cd2123826ebd5f14d1c926392bceb88db050697aff902a4771990ff3087a85",
+    "failedProviderSHA256": "944c5749bd969d468e63d9acab77144e4527b934c3c6cb32f2098c94b2bb4746"
+  },
+  "isolation": {
+    "separateWorktreeGitdirsIndexesHEADsAndRefs": true,
+    "sharedObjectDatabase": true,
+    "root104SourceHashesExact": true,
+    "rootFourAuditOutputsExact": true,
+    "rootIndexEmpty": true
+  },
+  "operationScope": "Commit the four already reviewed generated documentation outputs and exact evidence only in independent RootW. Preserve current WCI head, status, index, HEAD file, worktree .git and branch ref physical identity before and after. No WCI recovery, force, push, main merge, producer or native run.",
+  "guardAmendments": [
+    "Bind the current independently diagnosed WCI snapshot, preserving the historical failure and unresolved incident.",
+    "Add exact no-optional-locks index/HEAD/ref physical identity preservation.",
+    "Recheck all104 existing audit source hashes.",
+    "Copy original incident evidence and add disclosure.",
+    "Name WCI invariance explicitly during this operation."
+  ],
+  "wholeOriginalScriptInverseVerified": true,
+  "utc": "2026-12-09T17:05:36.695586+00:00",
+  "amendedScriptSHA256": "870f48474743299dde6357912a8dfc7f630ccc55f19c22cb311644c6359ed866"
+}

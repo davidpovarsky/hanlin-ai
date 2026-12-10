@@ -1,0 +1,89 @@
+{
+  "oldMethods": 8,
+  "oldExpandedCases": 15,
+  "newMethods": 10,
+  "newExpandedCases": 19,
+  "addedMethods": 2,
+  "addedExpandedCases": 4,
+  "methods": [
+    {
+      "method": "actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "originalReceiptReturnsNativeBytesOrLosslessJSON",
+      "caseCount": 4,
+      "arguments": [
+        "HanlinValue.string(\"שלום MiniApps\\nשורה שנייה — exact input\")",
+        ".data(Data([0, 255, 128, 10, 42]))",
+        ".object([\"integer\": .integer(Int64.max), \"boolean\": .bool(true),\n                 \"nothing\": .null, \"nested\": .array([.string(\"עברית\"), .integer(-42)])])",
+        ".array([.integer(9_007_199_254_740_993), .bool(false), .null])"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "terminalFailuresNeverExposeAValue",
+      "caseCount": 5,
+      "arguments": [
+        "HanlinInvocationReceipt.Status.failed",
+        ".stale",
+        ".expired",
+        ".deferred",
+        ".needsForeground"
+      ],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "legacyWaitPreservesARealCancelledReceiptAndTheOtherInvocation",
+      "caseCount": 1,
+      "arguments": [],
+      "status": "NOT_RUN"
+    },
+    {
+      "method": "legacyWaitKeepsSucceededValuesAfterCancellationRequestAndTheOriginalDeadline",
+      "caseCount": 3,
+      "arguments": [
+        "\"text\"",
+        "\"data\"",
+        "\"json\""
+      ],
+      "status": "NOT_RUN"
+    }
+  ],
+  "allOriginalMethodsAndHelpersByteExact": true,
+  "testExecution": "NOT_RUN",
+  "SwiftCompiler": "NOT_RUN",
+  "native": "NOT_RUN"
+}

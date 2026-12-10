@@ -1,0 +1,24 @@
+{
+  "id": "job_2433d912c51b",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796752192.8301735,
+  "started_at": "2026-12-08T17:49:52.971023+00:00",
+  "finished_at": "2026-12-08T17:49:53.355802+00:00",
+  "duration_s": 0.38,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 45,
+  "read": true,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"priorObserverPID\": 18390, \"state\": \"ABSENT_ESRCH\"}\n{\"path\": \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/STAGE-EXISTING-DEVICE-READINESS-CONTROLLER05.json\", \"sha256\": \"e7eddaaf4b29cb35f1b99e56ecc6a3a201c31da7891d861ee6eaa83c685a8bf6\", \"status\": \"STAGE_REFUSED_OR_FAILED\", \"pid\": 23531, \"pgid\": 23531, \"changedFiles\": 0}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_dc456e21a3aa43eaa1f940a7074d3c67/script.py\", line 12, in <module>\n    exec(compile(source,'<exact-reviewed-Lower05-STAGE8b83>','exec'),{'__name__':'__main__'})\n  File \"<exact-reviewed-Lower05-STAGE8b83>\", line 145, in <module>\n  File \"<exact-reviewed-Lower05-STAGE8b83>\", line 111, in source_fences\n  File \"<reviewed-original-input-fences-only>\", line 115, in verify_cached_inputs\n  File \"<reviewed-original-input-fences-only>\", line 109, in stream_sha\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de/Build/Products/Release-iphonesimulator/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist'"
+}

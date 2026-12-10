@@ -1,0 +1,2279 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T10:58:02.741562+00:00",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "productReviewSHA256": "221edb2346120e3d15c3760c4b9b0e8a16e63b7a032be05a5054a6e71b4304ba",
+  "runtimeManifestPath": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/build02-product-review/RUNTIME-APP-MANIFEST.json",
+  "runtimeManifestSHA256": "67eacf3b0c2ad4863b4cddb16f6431cdd1e0d1d47ad71a946df324f5dc9fcded",
+  "runtimeAppFiles": 65,
+  "runtimeAppBytes": 109802485,
+  "currentProductBytesModesExact": true,
+  "linkMaps": [
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost-LinkMap-normal-arm64.txt",
+      "bytes": 18614,
+      "sha256": "d808dfa7d7196768243731ec3fa444b1480451dfc9ce65b6aa35df1ec487ada3",
+      "objectFiles": [
+        "[  0] linker synthesized",
+        "[  1] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost-DebugDylibInstallName-normal-arm64.txt",
+        "[  2] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a(PreviewsJITStubExecutor.o)",
+        "[  3] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost.app-Simulated.xcent",
+        "[  4] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost.app-Simulated.xcent.der",
+        "[  5] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+        "[  6] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libSystem.tbd",
+        "[  7] /usr/lib/system/libdyld.dylib",
+        "[  8] /usr/lib/system/libmacho.dylib",
+        "[  9] /usr/lib/system/libsystem_c.dylib",
+        "[ 10] /usr/lib/system/libsystem_malloc.dylib",
+        "[ 11] /usr/lib/system/libsystem_trace.dylib"
+      ],
+      "duplicatedOriginalTargetOrArchiveObjects": []
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+      "bytes": 602953,
+      "sha256": "6a8727943271362d002dd99b5097e151b29224e14142ec7c4a98de606bd1c08c",
+      "objectFiles": [
+        "[  0] linker synthesized",
+        "[  1] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost",
+        "[  2] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinSharedMiniAppRequestFileTests.o",
+        "[  3] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinSharedMiniAppRequestTests.o",
+        "[  4] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+        "[  5] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libz.tbd",
+        "[  6] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libsqlite3.tbd",
+        "[  7] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/XCTest.framework/XCTest",
+        "[  8] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/usr/lib/libXCTestSwiftSupport.dylib",
+        "[  9] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+        "[ 10] /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+        "[ 11] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/Foundation.framework/Foundation.tbd",
+        "[ 12] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libobjc.tbd",
+        "[ 13] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/libSystem.tbd",
+        "[ 14] /Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/lib/darwin/libclang_rt.iossim.a(os_version_check.c.o)",
+        "[ 15] /usr/lib/system/libdispatch.dylib",
+        "[ 16] /usr/lib/system/libdyld.dylib",
+        "[ 17] /usr/lib/system/libsystem_c.dylib",
+        "[ 18] /usr/lib/system/libsystem_malloc.dylib",
+        "[ 19] /usr/lib/system/libunwind.dylib",
+        "[ 20] /usr/lib/system/libxpc.dylib",
+        "[ 21] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/AppIntents.framework/AppIntents.tbd",
+        "[ 22] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd",
+        "[ 23] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/Library/Frameworks/Testing.framework/Testing",
+        "[ 24] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftARKit.tbd",
+        "[ 25] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftAVFoundation.tbd",
+        "[ 26] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftAccelerate.tbd",
+        "[ 27] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCompression.tbd",
+        "[ 28] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCore.tbd",
+        "[ 29] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreAudio.tbd",
+        "[ 30] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreFoundation.tbd",
+        "[ 31] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreImage.tbd",
+        "[ 32] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreLocation.tbd",
+        "[ 33] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftCoreMIDI.tbd",
+        "[ 34] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftDispatch.tbd",
+        "[ 35] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftGLKit.tbd",
+        "[ 36] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftIntents.tbd",
+        "[ 37] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftMetal.tbd",
+        "[ 38] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftModelIO.tbd",
+        "[ 39] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftNaturalLanguage.tbd",
+        "[ 40] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftOSLog.tbd",
+        "[ 41] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftObjectiveC.tbd",
+        "[ 42] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftQuartzCore.tbd",
+        "[ 43] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSceneKit.tbd",
+        "[ 44] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSpatial.tbd",
+        "[ 45] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftSpriteKit.tbd",
+        "[ 46] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftUniformTypeIdentifiers.tbd",
+        "[ 47] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftXPC.tbd",
+        "[ 48] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_Builtin_float.tbd",
+        "[ 49] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswift_Concurrency.tbd",
+        "[ 50] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftos.tbd",
+        "[ 51] /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/lib/swift/libswiftsimd.tbd",
+        "[ 52] /System/Library/PrivateFrameworks/UIKitCore.framework/UIKitCore"
+      ],
+      "duplicatedOriginalTargetOrArchiveObjects": []
+    }
+  ],
+  "ownSharedFrameworkLoadCommands": {
+    "host": [],
+    "host-debug": [
+      "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name @rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+    ],
+    "whole-test": [
+      "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name @rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+    ]
+  },
+  "imageCommands": [
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "sha256": "422725a87ef4946dbbae676c98eb3db8f75da778d6f9cfd591b2ced8e95a243f",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 104\n         name @rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 028425D2-0D70-3956-8D39-C63144BABA83"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/JavaScriptCore.framework/JavaScriptCore (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 625.2.8\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name /usr/lib/libz.1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.12\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libsqlite3.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 408.0.0\ncompatibility version 9.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.8\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/AVFAudio.framework/AVFAudio (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/AVFoundation.framework/AVFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/ActivityKit.framework/ActivityKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/AlarmKit.framework/AlarmKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/AppIntents.framework/AppIntents (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 301.1.16\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/AudioToolbox.framework/AudioToolbox (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1000.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Charts.framework/Charts (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 8.1.9\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/CloudKit.framework/CloudKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2720.17.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Combine.framework/Combine (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3023.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Contacts.framework/Contacts (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3846.200.91\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/ContactsUI.framework/ContactsUI (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1463.200.91\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreBluetooth.framework/CoreBluetooth (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2701.7.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.8\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2050.1.6\ncompatibility version 64.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreHaptics.framework/CoreHaptics (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreImage.framework/CoreImage (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 7.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreLocation.framework/CoreLocation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3186.0.22\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/CoreML.framework/CoreML (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreMedia.framework/CoreMedia (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3385.14.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreMotion.framework/CoreMotion (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3186.0.22\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/CoreNFC.framework/CoreNFC (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/CoreText.framework/CoreText (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 910.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreVideo.framework/CoreVideo (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 776.2.0\ncompatibility version 1.2.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CryptoKit.framework/CryptoKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 112\n         name /System/Library/Frameworks/DeveloperToolsSupport.framework/DeveloperToolsSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 24.20.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/EventKit.framework/EventKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1976.2.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/HealthKit.framework/HealthKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/HomeKit.framework/HomeKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1520.2.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/ImageIO.framework/ImageIO (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/LocalAuthentication.framework/LocalAuthentication (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2319.42.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/MapKit.framework/MapKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 14.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/MediaIntelligence.framework/MediaIntelligence (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/MediaPlayer.framework/MediaPlayer (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/MessageUI.framework/MessageUI (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3901.200.71\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/MusicKit.framework/MusicKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/MusicUnderstanding.framework/MusicUnderstanding (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 13.0.0\ncompatibility version 13.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/NaturalLanguage.framework/NaturalLanguage (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 114.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Network.framework/Network (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 6681.42.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/PDFKit.framework/PDFKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Photos.framework/Photos (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 916.57.154\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/ReplayKit.framework/ReplayKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/RoomPlan.framework/RoomPlan (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Security.framework/Security (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 62460.40.78\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/ShazamKit.framework/ShazamKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/SoundAnalysis.framework/SoundAnalysis (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Speech.framework/Speech (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/SwiftUI.framework/SwiftUI (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 8.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/TabularData.framework/TabularData (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Translation.framework/Translation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 396.2.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/UserNotifications.framework/UserNotifications (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/VideoToolbox.framework/VideoToolbox (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3385.14.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/Vision.framework/Vision (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.1.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/VisionKit.framework/VisionKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/WeatherKit.framework/WeatherKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1474.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/WebKit.framework/WebKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 625.2.8\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/WidgetKit.framework/WidgetKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 749.2.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/_AppIntents_SwiftUI.framework/_AppIntents_SwiftUI (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 301.1.16\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/_LocationEssentials.framework/_LocationEssentials (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libcompression.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftARKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 781.40.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftAVFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2475.13.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftAccelerate.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 82.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCompression.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 18.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreAudio.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 482.208.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreImage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreLocation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 57.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreMIDI.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 6.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftGLKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftIntents.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 12.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftMetal.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 383.1.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftModelIO.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftNaturalLanguage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 4.3.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftObservation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftQuartzCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSceneKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpatial.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpriteKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftSynchronization.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Builtin_float.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_DarwinFoundation1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_DarwinFoundation2.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_StringProcessing.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftsimd.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @loader_path (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 160\n         path /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing",
+      "sha256": "7e6ce52b24b132d28088e8ebb9c5d623c378ed5262584fbf74aa40bf8c361f6e",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 64\n         name @rpath/Testing.framework/Testing (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid AF63E801-96F6-3081-86B0-3B25F202382F"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name /usr/lib/libc++.1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2200.32.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name @rpath/lib_TestingInterop.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftRegexBuilder.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_StringProcessing.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 48\n         path @loader_path/../../../usr/lib/ (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "sha256": "e18b502e3c71fe896f7e83e444920de9696a2169cf0373511776e65c67e7b5fb",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 88\n         name @rpath/XCTAutomationSupport.framework/XCTAutomationSupport (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 0B5E8AE5-AF28-3DDF-964E-4252DCF43B41"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 104\n         name /System/Library/PrivateFrameworks/AutomationMode.framework/AutomationMode (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreServices.framework/CoreServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1226.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/XCTestSupport.framework/XCTestSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2050.1.5\ncompatibility version 64.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreImage.framework/CoreImage (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 7.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/ImageIO.framework/ImageIO (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/QuartzCore.framework/QuartzCore (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1223.10.10\ncompatibility version 1.2.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/PrivateFrameworks/AXRuntime.framework/AXRuntime (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 112\n         name /System/Library/PrivateFrameworks/DTXConnectionServices.framework/DTXConnectionServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 64578.160.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 112\n         name /System/Library/PrivateFrameworks/AccessibilityAudit.framework/AccessibilityAudit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 192.4.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreImage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreLocation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 57.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftMetal.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 382.5.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftQuartzCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpatial.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSystem.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.0.67\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.9\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftsimd.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @loader_path/../ (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest",
+      "sha256": "554b036dae70edafc34eacfbea12b5c12dc1bb4e99a6f52a18407e445996fc21",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 56\n         name @rpath/XCTest.framework/XCTest (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 5E636743-53DC-3FB6-9D35-F870CD924E3E"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_REEXPORT_DYLIB",
+          "raw": "cmd LC_REEXPORT_DYLIB\n      cmdsize 64\n         name @rpath/XCTestCore.framework/XCTestCore (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_REEXPORT_DYLIB",
+          "raw": "cmd LC_REEXPORT_DYLIB\n      cmdsize 72\n         name @rpath/XCUIAutomation.framework/XCUIAutomation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name @rpath/XCTAutomationSupport.framework/XCTAutomationSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 104\n         name /System/Library/PrivateFrameworks/MetricMeasurement.framework/MetricMeasurement (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2050.1.5\ncompatibility version 64.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 56\n         path @loader_path/../../PrivateFrameworks/ (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "sha256": "6ebbdf8f5ee8e877e61d4df151a72f96f83698c4f5aec89e80dc6a74b75347d7",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 64\n         name @rpath/XCTestCore.framework/XCTestCore (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid DCAF087E-5F44-3F2C-8DD4-11662C1D00B9"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/PrivateFrameworks/CoreSymbolication.framework/CoreSymbolication (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 64578.98.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name /System/Library/Frameworks/MobileCoreServices.framework/MobileCoreServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1226.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name @rpath/XCTAutomationSupport.framework/XCTAutomationSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name @rpath/ResultDataPublisher.framework/ResultDataPublisher (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/Testing.framework/Testing (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/XCTestSupport.framework/XCTestSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 96\n         name /System/Library/PrivateFrameworks/CoreAnalytics.framework/CoreAnalytics (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 112\n         name /System/Library/PrivateFrameworks/DTXConnectionServices.framework/DTXConnectionServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 64578.160.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name @rpath/lib_TestingInterop.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 104\n         name /System/Library/PrivateFrameworks/MetricMeasurement.framework/MetricMeasurement (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libarchive.2.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9.2.0\ncompatibility version 9.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name /usr/lib/libc++.1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2200.32.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreServices.framework/CoreServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1226.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libMobileGestalt.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.9\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @loader_path/../ (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 48\n         path @loader_path/../../Frameworks/ (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 48\n         path @loader_path/../../../usr/lib/ (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport",
+      "sha256": "7ffabe570e2e1f645da5f25d6b65c0810264df3d25f616ed2e112d07e5e5e906",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 72\n         name @rpath/XCTestSupport.framework/XCTestSupport (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 9AB71BF2-F18D-3775-90A3-04D3B90DD772"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation",
+      "sha256": "1c8a198a8dd1f8c1b133a1140532ffb22c84c5c0af1973496e99ac3ea4709224",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 72\n         name @rpath/XCUIAutomation.framework/XCUIAutomation (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid D72F1DFD-42BF-322E-B421-BF71F1F18841"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/XCTestSupport.framework/XCTestSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/XCTestCore.framework/XCTestCore (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreGraphics.framework/CoreGraphics (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2050.1.5\ncompatibility version 64.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name @rpath/XCTAutomationSupport.framework/XCTAutomationSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 112\n         name /System/Library/PrivateFrameworks/DTXConnectionServices.framework/DTXConnectionServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 64578.160.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 120\n         name /System/Library/PrivateFrameworks/AccessibilityUtilities.framework/AccessibilityUtilities (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 104\n         name /System/Library/PrivateFrameworks/AssistantServices.framework/AssistantServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3605.24.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/PrivateFrameworks/AXRuntime.framework/AXRuntime (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 112\n         name /System/Library/PrivateFrameworks/FrontBoardServices.framework/FrontBoardServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1153.2.1\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/QuartzCore.framework/QuartzCore (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1223.10.10\ncompatibility version 1.2.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreImage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreLocation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 57.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftMetal.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 382.5.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftQuartzCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpatial.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.9\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftsimd.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 56\n         path @loader_path/../../PrivateFrameworks/ (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @loader_path/../ (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation",
+      "sha256": "a974f8c0d3a8f06ab3fc8f1289518f4d238954ae8caee84b3648ff4a3f4c83e7",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 88\n         name @rpath/_Testing_Foundation.framework/_Testing_Foundation (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 5A8856E2-8750-34E6-B122-B01F926FA073"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/Testing.framework/Testing (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @loader_path/.. (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "sha256": "7f03d7fcdc70d1506622815b5ae81b9fff7a4cf4f7cae41c8f47592e8ff5eb5b",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 64\n         name @rpath/libXCTestBundleInject.dylib (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid D289B952-834E-376F-85D0-F6342756C7DE"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name @rpath/XCTest.framework/XCTest (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @loader_path (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 56\n         path @loader_path/../../Library/Frameworks (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "sha256": "a0400b0cb934d90672deb7d66c9ce49792d2ebb8f8deabb3526e3c4c5240c13b",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 64\n         name @rpath/libXCTestSwiftSupport.dylib (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 25435.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 9F4C9927-C438-3E57-BA0F-76C4BFA2F4F4"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_REEXPORT_DYLIB",
+          "raw": "cmd LC_REEXPORT_DYLIB\n      cmdsize 56\n         name @rpath/XCTest.framework/XCTest (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreGraphics.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 17.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 112\n         name /System/Library/Frameworks/UniformTypeIdentifiers.framework/UniformTypeIdentifiers (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 709.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.9\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/CoreServices.framework/CoreServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1226.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/XCTestCore.framework/XCTestCore (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/Testing.framework/Testing (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name @rpath/_Testing_Foundation.framework/_Testing_Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 88\n         name @rpath/XCTAutomationSupport.framework/XCTAutomationSupport (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/XCUIAutomation.framework/XCUIAutomation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 104\n         name /System/Library/PrivateFrameworks/PreviewsServices.framework/PreviewsServices (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 24.20.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftsimd.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.3\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.7\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreImage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreLocation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 57.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftMetal.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 382.5.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftQuartzCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpatial.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 56\n         path @loader_path/../../Library/Frameworks/ (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 64\n         path @loader_path/../../Library/PrivateFrameworks/ (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib",
+      "sha256": "b743d9516ac465a67256b6ffb45a2d4109a3dc00b8d5e5517b47038d231583d1",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 56\n         name @rpath/lib_TestingInterop.dylib (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 25CF331D-F581-3A65-AD7E-7769422CCB37"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 17.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name /usr/lib/libc++.1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2200.32.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDarwin.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 428.40.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path /usr/lib/swift (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost",
+      "sha256": "cc73b7da971a5ede8a217ffae25a917e39b428c6038ee5b0ce3c86e29caf2f4e",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 2F469E54-C042-3FE6-A854-D9156681A20C"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/HanlinRequestFileHost.debug.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 32\n         path @executable_path (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 40\n         path @executable_path/Frameworks (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+      "sha256": "0688e9116bf4d10175e348af440c761a2d9a8c5aa00936c18caf7a9a40b26157",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_ID_DYLIB",
+          "raw": "cmd LC_ID_DYLIB\n      cmdsize 72\n         name @rpath/HanlinRequestFileHost.debug.dylib (offset 24)\n   time stamp 1 Thu Jan  1 01:00:01 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid 5DB2654A-5DC5-354A-AC6C-14F5D4D426C7"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name /usr/lib/libz.1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.12\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libsqlite3.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 408.0.0\ncompatibility version 9.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name @rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.8\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.8\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/SwiftUI.framework/SwiftUI (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 8.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftARKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 781.40.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftAVFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2475.13.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftAccelerate.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 82.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCompression.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 18.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreAudio.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 482.208.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreImage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreLocation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 57.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreMIDI.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 6.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftGLKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftIntents.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 12.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftMetal.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 383.1.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftModelIO.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftNaturalLanguage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 4.3.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftQuartzCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSceneKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpatial.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpriteKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Builtin_float.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftsimd.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 40\n         path @executable_path/Frameworks (offset 12)"
+        }
+      ]
+    },
+    {
+      "binary": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "sha256": "2c6f535c7b0176e03fce70969352452f64353e29cba34ccf47391af204fe7609",
+      "argv": [
+        "/usr/bin/otool",
+        "-arch",
+        "arm64",
+        "-l",
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests"
+      ],
+      "commands": [
+        {
+          "cmd": "LC_UUID",
+          "raw": "cmd LC_UUID\n cmdsize 24\n    uuid F1B50D95-372A-3A12-8C3B-3648BB4321E0"
+        },
+        {
+          "cmd": "LC_BUILD_VERSION",
+          "raw": "cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 7\n    minos 27.0\n      sdk 27.2\n   ntools 1\n     tool 3\n  version 27106.1"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name @rpath/HanlinRequestFileHost.debug.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 48\n         name /usr/lib/libz.1.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.12\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libsqlite3.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 408.0.0\ncompatibility version 9.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name @rpath/XCTest.framework/XCTest (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/libXCTestSwiftSupport.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25435.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 104\n         name @rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/Foundation.framework/Foundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.8\ncompatibility version 300.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libobjc.A.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 228.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 56\n         name /usr/lib/libSystem.B.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1359.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 88\n         name /System/Library/Frameworks/AppIntents.framework/AppIntents (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 301.1.16\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 96\n         name /System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5027.1.8\ncompatibility version 150.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 80\n         name /System/Library/Frameworks/UIKit.framework/UIKit (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 9127.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftARKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 781.40.6\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftAVFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2475.13.1\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftAccelerate.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 82.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCompression.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 18.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreAudio.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 482.208.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreFoundation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 120.100.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreImage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 3.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftCoreLocation.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 57.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftCoreMIDI.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 6.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftDispatch.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1605.40.4\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftGLKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftIntents.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 12.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftMetal.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 383.1.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftModelIO.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 2.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswiftNaturalLanguage.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 4.3.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftOSLog.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 10.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftObjectiveC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 973.1.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftQuartzCore.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 5.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSceneKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpatial.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftSpriteKit.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.2.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 80\n         name /usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 919.1.13\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftXPC.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 167.0.2\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Builtin_float.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 72\n         name /usr/lib/swift/libswift_Concurrency.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 0.0.0\ncompatibility version 0.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 56\n         name /usr/lib/swift/libswiftos.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1090.40.3\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_WEAK_DYLIB",
+          "raw": "cmd LC_LOAD_WEAK_DYLIB\n      cmdsize 64\n         name /usr/lib/swift/libswiftsimd.dylib (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 25.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_LOAD_DYLIB",
+          "raw": "cmd LC_LOAD_DYLIB\n      cmdsize 64\n         name @rpath/Testing.framework/Testing (offset 24)\n   time stamp 2 Thu Jan  1 01:00:02 1970\n      current version 1.0.0\ncompatibility version 1.0.0"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 40\n         path @loader_path/Frameworks (offset 12)"
+        },
+        {
+          "cmd": "LC_RPATH",
+          "raw": "cmd LC_RPATH\n      cmdsize 40\n         path @executable_path/Frameworks (offset 12)"
+        }
+      ]
+    }
+  ],
+  "originalInputAndSignedCopyUUIDs": [
+    {
+      "kind": "originalInput",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "returncode": 0,
+      "stdout": "UUID: 028425D2-0D70-3956-8D39-C63144BABA83 (arm64) /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/xcode-derived/Build/Products/Debug-iphonesimulator/PackageFrameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost\n",
+      "stderr": ""
+    },
+    {
+      "kind": "signedCopy",
+      "path": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "returncode": 0,
+      "stdout": "UUID: 028425D2-0D70-3956-8D39-C63144BABA83 (arm64) /Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost\n",
+      "stderr": ""
+    }
+  ],
+  "nonSystemStaticCandidates": [
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing",
+      "installName": "@rpath/lib_TestingInterop.dylib",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "installName": "@rpath/XCTestSupport.framework/XCTestSupport",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest",
+      "installName": "@rpath/XCTestCore.framework/XCTestCore",
+      "command": "LC_REEXPORT_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest",
+      "installName": "@rpath/XCUIAutomation.framework/XCUIAutomation",
+      "command": "LC_REEXPORT_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest",
+      "installName": "@rpath/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "installName": "@rpath/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "installName": "@rpath/ResultDataPublisher.framework/ResultDataPublisher",
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "existingProductCandidates": [],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "installName": "@rpath/Testing.framework/Testing",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "installName": "@rpath/XCTestSupport.framework/XCTestSupport",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore",
+      "installName": "@rpath/lib_TestingInterop.dylib",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/lib_TestingInterop.dylib"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation",
+      "installName": "@rpath/XCTestSupport.framework/XCTestSupport",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestSupport.framework/XCTestSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation",
+      "installName": "@rpath/XCTestCore.framework/XCTestCore",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation",
+      "installName": "@rpath/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation",
+      "installName": "@rpath/Testing.framework/Testing",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestBundleInject.dylib",
+      "installName": "@rpath/XCTest.framework/XCTest",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "installName": "@rpath/XCTest.framework/XCTest",
+      "command": "LC_REEXPORT_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "installName": "@rpath/XCTestCore.framework/XCTestCore",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTestCore.framework/XCTestCore"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "installName": "@rpath/Testing.framework/Testing",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "installName": "@rpath/_Testing_Foundation.framework/_Testing_Foundation",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/_Testing_Foundation.framework/_Testing_Foundation"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "installName": "@rpath/XCTAutomationSupport.framework/XCTAutomationSupport",
+      "command": "LC_LOAD_WEAK_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTAutomationSupport.framework/XCTAutomationSupport"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib",
+      "installName": "@rpath/XCUIAutomation.framework/XCUIAutomation",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCUIAutomation.framework/XCUIAutomation"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost",
+      "installName": "@rpath/HanlinRequestFileHost.debug.dylib",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib",
+      "installName": "@rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "installName": "@rpath/HanlinRequestFileHost.debug.dylib",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/HanlinRequestFileHost.debug.dylib"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "installName": "@rpath/XCTest.framework/XCTest",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/XCTest.framework/XCTest"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "installName": "@rpath/libXCTestSwiftSupport.dylib",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/libXCTestSwiftSupport.dylib"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "installName": "@rpath/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/HanlinRequestFileNativeHost.framework/HanlinRequestFileNativeHost"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    },
+    {
+      "loader": "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests",
+      "installName": "@rpath/Testing.framework/Testing",
+      "command": "LC_LOAD_DYLIB",
+      "existingProductCandidates": [
+        "/Users/m1/builds/hanlin-request-file-af437518-3be487f3/native-reuse-attempt01/consumer-framework02/xcode-derived/Build/Products/Debug-iphonesimulator/HanlinRequestFileHost.app/Frameworks/Testing.framework/Testing"
+      ],
+      "runtimeResolution": "NOT_OBSERVED"
+    }
+  ],
+  "allStrongNonSystemDependenciesHaveProductCandidate": true,
+  "runtimeSingleImageProof": "NOT_RUN; original app-written type/dladdr record remains required",
+  "runtimeTests": 0
+}

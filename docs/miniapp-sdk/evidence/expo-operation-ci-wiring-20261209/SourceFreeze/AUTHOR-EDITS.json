@@ -1,0 +1,32 @@
+{
+  "source": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/Source/.github/workflows/build-ios26-unsigned-ipa.yml",
+    "bytes": 228739,
+    "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+    "mode": "0644"
+  },
+  "patch": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/PRODUCT.patch",
+    "bytes": 1361,
+    "sha256": "c7024612299834d074ee87fa7857aa719d6217bca5f06153f79fa97d15744920",
+    "mode": "0644"
+  },
+  "reverse": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/REVERSE-OPERATIONS.json",
+    "bytes": 1206,
+    "sha256": "ea188163eccc0fd63be81c7844f886c278e61030c5b2e947ceaa9c7d76b50bf4",
+    "mode": "0644"
+  },
+  "status": " M .github/workflows/build-ios26-unsigned-ipa.yml\n",
+  "physicalModePreserved": "0o664",
+  "gitMode": "100644 453e4c5fd3e18342ec1f1061c4f6244111fe2038 0\t.github/workflows/build-ios26-unsigned-ipa.yml\n",
+  "diffCheck": {
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "edits": 2,
+  "committed": false,
+  "testsExecuted": false,
+  "macActions": 0
+}

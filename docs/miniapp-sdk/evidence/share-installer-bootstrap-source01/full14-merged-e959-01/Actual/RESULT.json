@@ -1,0 +1,226 @@
+{
+  "startedUTC": "2026-12-10T00:35:09.379662+00:00",
+  "finishedUTC": "2026-12-10T00:35:24.341048+00:00",
+  "pid": 4058252,
+  "pgid": 4058252,
+  "returncode": 0,
+  "elapsedSeconds": 14.96140342100989,
+  "terminationReason": null,
+  "timedOut": false,
+  "signals": [],
+  "maxObservedAggregateRSSBytes": 90038272,
+  "peakObservedOwnAndKnownCacheGrowthBytes": 1286144,
+  "observedProcesses": [
+    {
+      "pid": 4058252,
+      "ppid": 4058247,
+      "pgid": 4058252,
+      "startTicks": 80239614,
+      "rssBytes": 31617024
+    },
+    {
+      "pid": 4058258,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80239640,
+      "rssBytes": 5169152
+    },
+    {
+      "pid": 4058259,
+      "ppid": 4058258,
+      "pgid": 4058252,
+      "startTicks": 80239640,
+      "rssBytes": 1757184
+    },
+    {
+      "pid": 4058260,
+      "ppid": 4058259,
+      "pgid": 4058252,
+      "startTicks": 80239641,
+      "rssBytes": 4411392
+    },
+    {
+      "pid": 4058271,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80239652,
+      "rssBytes": 57401344
+    },
+    {
+      "pid": 4058400,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240038,
+      "rssBytes": 58150912
+    },
+    {
+      "pid": 4058466,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240124,
+      "rssBytes": 58048512
+    },
+    {
+      "pid": 4058536,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240200,
+      "rssBytes": 49356800
+    },
+    {
+      "pid": 4058560,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240238,
+      "rssBytes": 58822656
+    },
+    {
+      "pid": 4058591,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240288,
+      "rssBytes": 57995264
+    },
+    {
+      "pid": 4058684,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240419,
+      "rssBytes": 57827328
+    },
+    {
+      "pid": 4058738,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240499,
+      "rssBytes": 57921536
+    },
+    {
+      "pid": 4058797,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240578,
+      "rssBytes": 58310656
+    },
+    {
+      "pid": 4058866,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240646,
+      "rssBytes": 12988416
+    },
+    {
+      "pid": 4058896,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240692,
+      "rssBytes": 58052608
+    },
+    {
+      "pid": 4058959,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240769,
+      "rssBytes": 58404864
+    },
+    {
+      "pid": 4059019,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240841,
+      "rssBytes": 58077184
+    },
+    {
+      "pid": 4059110,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80240937,
+      "rssBytes": 57872384
+    },
+    {
+      "pid": 4059179,
+      "ppid": 4058252,
+      "pgid": 4058252,
+      "startTicks": 80241020,
+      "rssBytes": 57700352
+    }
+  ],
+  "resourceSamples": [
+    {
+      "elapsedSeconds": 0.0041333920089527965,
+      "aggregateRSSBytes": 8708096,
+      "ownAndKnownCacheGrowthBytes": 307200,
+      "memAvailableBytes": 7666827264,
+      "diskFreeBytes": 14734082048
+    },
+    {
+      "elapsedSeconds": 2.140342400991358,
+      "aggregateRSSBytes": 76873728,
+      "ownAndKnownCacheGrowthBytes": 1032192,
+      "memAvailableBytes": 7625068544,
+      "diskFreeBytes": 14733418496
+    },
+    {
+      "elapsedSeconds": 4.292958251084201,
+      "aggregateRSSBytes": 73375744,
+      "ownAndKnownCacheGrowthBytes": 1048576,
+      "memAvailableBytes": 7586549760,
+      "diskFreeBytes": 14733295616
+    },
+    {
+      "elapsedSeconds": 6.5010725690517575,
+      "aggregateRSSBytes": 90038272,
+      "ownAndKnownCacheGrowthBytes": 1146880,
+      "memAvailableBytes": 7561748480,
+      "diskFreeBytes": 14324002816
+    },
+    {
+      "elapsedSeconds": 8.70303396799136,
+      "aggregateRSSBytes": 31592448,
+      "ownAndKnownCacheGrowthBytes": 1114112,
+      "memAvailableBytes": 7533051904,
+      "diskFreeBytes": 13982486528
+    },
+    {
+      "elapsedSeconds": 10.899320782977156,
+      "aggregateRSSBytes": 80633856,
+      "ownAndKnownCacheGrowthBytes": 1105920,
+      "memAvailableBytes": 7526653952,
+      "diskFreeBytes": 13982490624
+    },
+    {
+      "elapsedSeconds": 13.06082257500384,
+      "aggregateRSSBytes": 31617024,
+      "ownAndKnownCacheGrowthBytes": 1286144,
+      "memAvailableBytes": 7546535936,
+      "diskFreeBytes": 14733082624
+    }
+  ],
+  "stdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 2216328,
+    "mtimeNs": 1796862909379567254
+  },
+  "stderr": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01/stderr.log",
+    "bytes": 2448,
+    "sha256": "7fce92be09473de83e3da620e7da080c366eaaad4009aa5650a56e7ec90906e4",
+    "mode": 420,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 2216329,
+    "mtimeNs": 1796862924108056106
+  },
+  "full14": "EXIT_ZERO_PENDING_CASE_RECONCILIATION",
+  "nativeAcceptance": false,
+  "testLogicUnchanged": true
+}

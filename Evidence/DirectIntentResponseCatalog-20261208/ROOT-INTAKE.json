@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-08T08:42:29.711898+00:00",
+  "owner": "/root",
+  "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+  "status": "SOURCE_CATALOG_REFRESH_PASS_NATIVE_NOT_RUN",
+  "commands": [
+    {
+      "atUTC": "2026-12-08T08:37:24.740253+00:00",
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+      "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+      "durationSeconds": 0.9478721059858799,
+      "returncode": 0,
+      "timedOut": false,
+      "stdoutSHA256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "sourceOnly": true,
+      "nativeExecutions": 0
+    },
+    {
+      "atUTC": "2026-12-08T08:37:25.717959+00:00",
+      "command": [
+        "node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+      "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+      "durationSeconds": 0.7145992479054257,
+      "returncode": 0,
+      "timedOut": false,
+      "stdoutSHA256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "sourceOnly": true,
+      "nativeExecutions": 0
+    },
+    {
+      "atUTC": "2026-12-08T08:37:26.461971+00:00",
+      "command": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+      "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+      "durationSeconds": 12.132043307996355,
+      "returncode": 0,
+      "timedOut": false,
+      "stdoutSHA256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "sourceOnly": true,
+      "nativeExecutions": 0
+    },
+    {
+      "atUTC": "2026-12-08T08:37:38.624044+00:00",
+      "command": [
+        "python3",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+      "sourceCommit": "4a3496a4cb13d71d432b0f426545886dfb028859",
+      "durationSeconds": 10.416900074924342,
+      "returncode": 0,
+      "timedOut": false,
+      "stdoutSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "sourceOnly": true,
+      "nativeExecutions": 0
+    }
+  ],
+  "review": {
+    "originalSourceCount": 104,
+    "localPublicExportCount": 223,
+    "sourceReferences": 178,
+    "canonicalMatrixCells": 100,
+    "matrixAndSurfaceAcceptanceByteValuesUnchanged": true,
+    "inventoryChange": "Source/base hashes and one original canonical actions registration consumer reference; no new capability status or runtime claim",
+    "originalCompilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5"
+  },
+  "generatedFiles": [
+    {
+      "path": "docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146859,
+      "sha256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 242734,
+      "sha256": "e2de54e14904442a5c98da7c1bd256b3ca656d63b5f779d40a996610ea230767"
+    },
+    {
+      "path": "docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 56062,
+      "sha256": "9abce2fc5cc7b65b77121d3c3bc9e46654774a88ea80d4123f543281c69a772a"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593565,
+      "sha256": "cbe4ab49fb489e73f16199f23ea1c3685e302fb5f6c2238cc756e03437a09b08"
+    }
+  ],
+  "nativeCasesExecuted": 0,
+  "wholeAppBuild": "NOT_RUN",
+  "newDirectResponseCases": "NOT_RUN",
+  "publicationPreparation": {
+    "initialAttempt": "Stopped before commit/push: expected20 staged files, actual12 because8 exact audit raw logs matched ignore rules. All generator receipts remained PASS.",
+    "ignoredRules": [
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/authority-check01.stderr.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/authority-check01.stdout.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/authority-generate01.stderr.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/authority-generate01.stdout.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/reachability-check01.stderr.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/reachability-check01.stdout.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stderr.log",
+      ".gitignore:138:*.log\tEvidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stdout.log"
+    ],
+    "correction": "Explicit force-add only the eight preexisting, receipt-hash-bound original stdout/stderr logs; preserve normal ignore policy.",
+    "logFiles": [
+      "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.stderr.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/authority-check01.stdout.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.stderr.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/authority-generate01.stdout.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.stderr.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/reachability-check01.stdout.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stderr.log",
+      "Evidence/DirectIntentResponseCatalog-20261208/reachability-generate01.stdout.log"
+    ]
+  }
+}

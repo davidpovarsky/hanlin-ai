@@ -1,0 +1,103 @@
+{
+  "sourceCommit": "80f46e64968447a8afdd0ec0bb95fe1d62cf40ff",
+  "allGitBlobs": 23594,
+  "allGitBlobBytes": 734862777,
+  "excludingEvidenceDocs": {
+    "files": 22428,
+    "bytes": 696928645
+  },
+  "runtimeHostZipGitEntry": null,
+  "runtimeHostZipTracked": false,
+  "attributes": "# Preserve the authorized Scripting baseline bytes and accept their original\n# whitespace without weakening checks elsewhere in the repository.\nReference/ScriptingCompatibility/** -text -whitespace\n\n# Preserve the hash-pinned upstream QuickJS-ng vendor source byte-for-byte\n# across platforms so checkout cannot diverge from SHA256SUMS.json.\nPackages/HanlinQuickJS/LICENSE -text\nPackages/HanlinQuickJS/Sources/CQuickJS/** -text\n\n# Preserve the exact physical-iPad regression archive byte-for-byte.\nAI_HLYTests/Fixtures/ScriptingFixtures.bundle/PhysicalIPad/smart-eating-normalized.zip binary\n\n# Packaged SDK mirrors use the same raw, hash-verified bytes as GeneratedSDK.\nPackages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/** -text\n\n# Source-backport manifests and their original upstream evidence are hash pinned.\nScripts/Runtime/Patches/** -text\n",
+  "largestProductBlobs": [
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes/GeneratedSignatureDispatch.inc",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "072a7becedceee16d7829abf934f1cdce13f5cbf",
+      "bytes": 6908349
+    },
+    {
+      "path": "Generated/SwiftUIBridge/swiftui-inventory.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "1f3b9d8c9123d8e9442f362d033ceab4ccbb450a",
+      "bytes": 6445813
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/paired-f103996c-index-conformance-failure/original-evidence.tar.gz",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "b59a8ee690bfa23906e639b46998b42cce7cdd5c",
+      "bytes": 5634240
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/original-runtimecore-b723-recovery/original-evidence.tar.gz",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "a6edc596e35e132dec058d4a49830b360d420783",
+      "bytes": 5627901
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/CodeFences/Resources/HanlinCodeFenceRenderer.js",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "cdcc9559d01a1b82e7630aa1b93ece60694b99ee",
+      "bytes": 5413583
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/paired-4cb22112-studio-shadow-failure/original-evidence.tar.gz",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "7bf3d83fcc014621a07e401a3d683624f4ecf3f3",
+      "bytes": 5299214
+    },
+    {
+      "path": "docs/two-wave-integration/20261128/current-consumer-host188/original/consumer/actual-miniapp-sdk.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "ffdb274b5e4bfc87e01184d3b6681961049f5e14",
+      "bytes": 5267911
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/original-device466/original-evidence.tar.gz",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "dfe4fdfa2d93a72e4e0a79ffacec68f7f3b04909",
+      "bytes": 4928754
+    },
+    {
+      "path": "Generated/SwiftUIBridge/coverage.json",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "134119391d24e51373ee7781d8f0617ddcd48ef0",
+      "bytes": 4616706
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/metadata/metadata.ios.arm64.nsmd",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "0f6d2d27cf8113d5cc9ec73934b4d20890193e2d",
+      "bytes": 4561622
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPI/Resources/metadata/metadata.ios.arm64.nsmd",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "0f6d2d27cf8113d5cc9ec73934b4d20890193e2d",
+      "bytes": 4561622
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/metadata/metadata.ios-sim.x86_64.nsmd",
+      "mode": "100644",
+      "kind": "blob",
+      "gitObject": "5699b8b82ce46bd6faf7fc8fd347be97c1c1098d",
+      "bytes": 4500328
+    }
+  ],
+  "qualifications": [
+    "Git blob bytes only; no checkout allocated-byte forecast or native binary-artifact completeness inferred",
+    "No archive/stage/copy performed",
+    "Initial collector used mandatory next() and raised StopIteration because RuntimeHostResources.zip is not tracked. No source/evidence mutation occurred before that exception. This correction preserves explicit absent state."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "atUTC": "2026-12-09T14:43:52.835893+00:00",
+  "records": [
+    {
+      "name": "source-inventory-write",
+      "resultSHA256": "fd9db1584dd905bd7e6f9404b13d7ca5b8572ba546769faba864adffa7737f63",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    },
+    {
+      "name": "reachability-write",
+      "resultSHA256": "c7c73570487ad8ab9b86cfe66ce537ed0c4b08d712c92ddf8929fbee51d09669",
+      "returncode": 1,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "nativeAcceptance": false
+}

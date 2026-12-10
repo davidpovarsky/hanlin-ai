@@ -1,0 +1,50 @@
+{
+  "created_by_agent": "/root/asana_acceptance",
+  "created_utc": "2026-12-05T21:31:13.470494+00:00",
+  "job_key": "e3550f5715301b02eaed04de",
+  "kind": "workflow-retention-pin",
+  "observed_build_lease": {
+    "before_bytes": 75368136704,
+    "child_pid": 64766,
+    "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+    "ephemeral": false,
+    "estimate_incremental_bytes": 3221225472,
+    "job_key": "e3550f5715301b02eaed04de",
+    "package_key": "d01f5ec1f95b0485c973c839",
+    "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+    "pid": 64761,
+    "profile": "hanlin-integrated-ios27",
+    "project": "HanlinAI",
+    "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+    "started": "2026-12-05T21:23:53.846131+00:00",
+    "state": "running",
+    "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+    "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+  },
+  "observed_build_processes": {
+    "64761": {
+      "exit_code": 0,
+      "identity": "64761 60446   501 Sat Dec  5 22:23:53 2026     /opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+      "stderr": ""
+    },
+    "64766": {
+      "exit_code": 0,
+      "identity": "64766 64761   501 Sat Dec  5 22:23:53 2026     /Applications/Xcode_27.2.app/Contents/Developer/usr/bin/xcodebuild",
+      "stderr": ""
+    }
+  },
+  "owner_agent": "/root",
+  "owner_conversation": "conv-7d4049291abd4b159748121fdf16349c",
+  "profile": "hanlin-integrated-ios27",
+  "purpose": "Preserve this owned integration/release workflow cache across original UI cohorts and final qualification/signing.",
+  "release_condition": "Explicit owner workflow retirement only; UI process completion does not release this pin.",
+  "requested_build_pids": [
+    64761,
+    64766
+  ],
+  "schema": 1,
+  "scope": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+  "source_branch": "hanlin/integration-release-20261205-7d404929",
+  "source_sha": "ea8544d359eba484ab6c0062c341a5b97b07df1d",
+  "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source"
+}

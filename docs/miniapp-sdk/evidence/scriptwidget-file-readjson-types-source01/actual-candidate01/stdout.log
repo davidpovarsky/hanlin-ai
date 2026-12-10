@@ -1,0 +1,14 @@
+✔ generated API inventory agrees with actual installed native exports and original catalog provenance (902.319716ms)
+▶ file JSON reads preserve native undefined results
+  ✔ undefined is handled while object fields retain their original JSON type (594.052517ms)
+  ✔ unguarded object use receives the original strict compiler diagnostics (417.48685ms)
+  ✔ JSON null and arrays are not substituted for the native dictionary result (528.272705ms)
+✔ file JSON reads preserve native undefined results (1542.003116ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3064.235155

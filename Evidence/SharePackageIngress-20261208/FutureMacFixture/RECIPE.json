@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "status": "INERT_INPUT_DELTA_FOR_ORIGINAL_RECIPE",
+  "owner": "/root/miniapps_share",
+  "executionOwner": "/root",
+  "approved": false,
+  "stagingAuthorized": false,
+  "testsAuthorized": false,
+  "nativeBuildAuthorized": false,
+  "deviceAuthorized": false,
+  "rootAdmissionSHA256": null,
+  "currentLedger": null,
+  "currentCapacity": null,
+  "futureNamespaceAbsence": null,
+  "currentCommittedGrowthBytes": 0,
+  "futureRoot": "/Users/m1/builds/hanlin-share-package-ingress-localization-3be487f3",
+  "originalExecutor": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-snippet-localization-mac01/EXECUTE.py",
+    "sha256": "46dd6d6a118a8b8541bf1533137f16765175ac5f791cb10791536aaced5f1597"
+  },
+  "historicalAcceptance": {
+    "sha256": "df22ddbd960ba714115ffb81f8d012db180d94ec21658145fc530b8a442c6363",
+    "resultSHA256": "77366d1e6f6bbd2f07170ca04705840da50d36b19a261265d3f507502c41bb28",
+    "notCurrentAcceptance": true
+  },
+  "sourcePacket": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-package-ingress-reuse-source01/future-mac-fixture-source01/SOURCE-PACKET.tar.gz",
+    "bytes": 117983,
+    "sha256": "a4d956b6004bf2d9a78e6e8625bf1d560df92646baf3b06112c2d3a1aaa2e314",
+    "members": 8
+  },
+  "sourceManifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-package-ingress-reuse-source01/future-mac-fixture-source01/SOURCE-MANIFEST.json",
+    "bytes": 4507,
+    "sha256": "7946e0e691289da4eafe187045bed1cbee8431b5a45003de8fb38ee2d7958f39"
+  },
+  "payloadCount": 7,
+  "payloadLogicalBytes": 936756,
+  "byteDeltas": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "oldSHA256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65",
+      "newSHA256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "oldBytes": 756714,
+      "newBytes": 758886
+    }
+  ],
+  "sameOtherSixPayloads": true,
+  "newCopyModeNormalizations": [],
+  "originalRecipeCommands": [
+    [
+      "<original pinned Python.app>",
+      "-B",
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "--check"
+    ],
+    [
+      "<original pinned Python.app>",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+    ]
+  ],
+  "bounds": {
+    "ownFutureDiskBytes": 268435456,
+    "forecastRAMBytes": 536870912,
+    "operationalBounds": {
+      "authority": "Root current task explicitly retains this existing operational recipe; the exact failed historical inline launcher is not present in the retained directory. No byte-identical launcher claim is made.",
+      "outerSeconds": 220,
+      "ownedGroupCleanupSeconds": 5,
+      "testTimeoutSeconds": 180
+    },
+    "OSMarginBytes": 4294967296,
+    "pairedMinimumAvailableRAMBytes": 4294967296,
+    "normalPressure": 1,
+    "maximumNewSwapouts": 0
+  },
+  "executorRebindingRequired": [
+    "new absent namespace and source packet/manifest identities",
+    "original packet literal length117584 and manifest length4248 to this exact packet/manifest",
+    "fresh root authority/ledger/current paired guards; never inherit prior approved=true or historical capacity/toolchain as current acceptance"
+  ],
+  "unchangedMechanism": "Reuse original46dd resource guards, absence-only writes, manifest verification, environment routing, 180-second selected fixture child and owned group cleanup. No new runner is supplied or authorized by this input proposal.",
+  "excludedAcceptance": [
+    "Eight Share/ingress Swift integration methods",
+    "UIKit/AppGroup/OS Open In or Share Sheet",
+    "Whole Hanlin product compilation",
+    "AppIntent extraction",
+    "Locale/RTL runtime"
+  ],
+  "createdUTC": "2026-12-08T23:39:46.904264+00:00"
+}

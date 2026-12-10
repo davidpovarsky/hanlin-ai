@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinSharedMiniAppIngressTests.swift",
+  "bytes": 15181,
+  "sha256": "76fb107fb7a1561bc0d11857c284f09720f457b83dcbbe5dbb4c664c4af8479f",
+  "originalSourceAndIndexUnchanged": true,
+  "methods": 13,
+  "methodNames": [
+    "aRetainedBatchCannotSelectANewerRequest",
+    "ordinaryJSONRemainsInTheInboxWithoutOpeningAnExecutionStore",
+    "anExplicitRequestFilenameCannotDowngradeToOrdinarySharing",
+    "malformedExplicitFilesFailBeforeExecutionStoreInitialization",
+    "aMalformedLiteralMarkerInTextCannotBecomeOrdinarySharing",
+    "twoMarkedRequestsAreAmbiguousEvenWhenTheUUIDMatches",
+    "anOversizedDeclaredRequestIsRejectedBeforeOpeningTheStore",
+    "aLargeOrdinaryAttachmentIsPreservedWithoutReadingItAsARequest",
+    "aModifiedOwnedFileFailsTheOriginalInboxIntegrityCheck",
+    "aSuppliedSnapshotCannotSubstituteAnotherBatchsItems",
+    "aURLItemIsNeverFetchedOrReinterpretedAsInlineRequestData",
+    "ordinaryAttachmentsAlongsideOneRequestAreRetained",
+    "aValidRequestCannotHideAMalformedMarkedCompanion"
+  ],
+  "baselineExecution": "NOT_RUN",
+  "candidateExecution": "NOT_RUN",
+  "newTests": 0,
+  "replayedTests": 0,
+  "reason": "Existing original ingress contracts remain the coverage surface; this one-operand source correction has no admitted Swift/Darwin run and no artificial race/blocking harness.",
+  "relevantContracts": [
+    "exact retained batch and UUID rather than newer request",
+    "ordinary JSON/large ordinary attachment stay in original inbox without opening execution store",
+    "malformed/oversized explicit request rejection",
+    "modified owned file integrity rejection",
+    "ordinary companion attachment retention",
+    "ambiguous marked request and malformed companion handling"
+  ],
+  "nativeAcceptance": false,
+  "liveNonRegularExercise": false,
+  "timingOracle": false
+}

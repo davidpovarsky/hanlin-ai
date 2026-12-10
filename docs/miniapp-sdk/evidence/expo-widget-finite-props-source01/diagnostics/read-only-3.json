@@ -1,0 +1,25 @@
+{
+  "key": "shareNextExpoWidgetPublisherLocations",
+  "record": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cf6fe675fda04be89e86a6a981674d1e/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cf6fe675fda04be89e86a6a981674d1e/script.py"
+    ],
+    "output": "{\"paths\": [\"AI_HLY/Downstream/ScriptingPlatform/HanlinAppleDeviceSnapshotProvider.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantAIService.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppAssistantToolRuntime.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureInbox.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemCatalog.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemEntrypointsView.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinNodeMobileScriptingCompiler.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinNotificationApplicationDelegate.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingApplicationRuntimeBridge.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingAssistantProviderAdapter.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatformAIIntegration.swift\", \"AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingSystemUI.swift\", \"AI_HLY/Downstream/ScriptingPlatform/MiniAppImportDiagnosticsView.swift\", \"AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCardView.swift\", \"AI_HLY/Downstream/ScriptingPlatform/ScriptingPackageCenterViews.swift\", \"Packages/HanlinPlatform/Tests/HanlinPlatformContractsTests/ExposureContractTests.swift\", \"Packages/HanlinPlatform/Tests/HanlinScriptCompilerTests/HanlinRetainedExpoWidgetArtifactTests.swift\", \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift\", \"Scripts/Expo/Tests/Fixtures/react-native-headers-0.88.1/headers.tar.gz\", \"Scripts/Expo/Tests/Fixtures/react-native-headers-0.88.1/provenance.json\", \"Scripts/Expo/Tests/host-services.test.mjs\", \"Scripts/Expo/Tests/native-api-globals.test.mjs\", \"Scripts/Expo/Tests/react-header-map-reuse.test.mjs\", \"Scripts/Expo/miniapps/modular-text-search/tests/native-transport.integration.cjs\", \"Scripts/Expo/miniapps/modular-text-search/tests/ui-regression.test.cjs\", \"Scripts/ExpoNativeAPI/Tests/artifacts-architecture.test.mjs\", \"Scripts/ExpoNativeAPI/Tests/babel-config.test.mjs\", \"Scripts/ExpoNativeAPI/Tests/bundle-resolution.test.mjs\", \"Scripts/ExpoNativeAPI/Tests/libffi-preparation.test.mjs\", \"Scripts/ExpoNativeAPI/Tests/lock-integrity.test.mjs\", \"Scripts/ExpoNativeAPI/Tests/native-entrypoint-contract.mjs\", \"Scripts/ExpoNativeAPI/Tests/native-entrypoint-contract.test.mjs\", \"Scripts/ExpoNativeAPI/Tests/syntax-and-patch.test.mjs\", \"Tests/ExpoMultiScene/HanlinExpoModifierOwnershipTests.swift\", \"Tests/ExpoMultiScene/HanlinExpoMultiSceneTests.xcodeproj/project.pbxproj\", \"Tests/ExpoMultiScene/HanlinExpoMultiSceneTests.xcodeproj/xcshareddata/xcschemes/HanlinExpoMultiSceneTests.xcscheme\", \"Tests/ExpoMultiScene/HanlinExpoNativeAPISessionTests.mm\", \"Tests/ExpoMultiScene/README.md\", \"Tests/ExpoMultiScene/verify-generation.mjs\"]}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cf6fe675fda04be89e86a6a981674d1e/script.py\", line 10, in <module>\n    r=subprocess.run(a,capture_output=True,timeout=15,env=env);assert r.returncode in (0,1),r.stderr\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 548, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1026, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n  File \"/usr/lib/python3.12/subprocess.py\", line 1955, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nFileNotFoundError: [Errno 2] No such file or directory: 'rg'",
+    "duration": 0.34,
+    "returncode": 1,
+    "hub_request_id": "hreq_ba83b9c03e984449"
+  }
+}

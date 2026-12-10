@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "PROPOSED_EXISTING_PROVIDER_DATA_BINDING_ONLY",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01",
+  "execute": false,
+  "provider": "Existing Sentinel background Python/exec route on link_6b037fa8537081919acb0c7a2cb11e3e / host_d9371d7904a92eba",
+  "rootAuthorityPath": null,
+  "canonicalNoticePath": null,
+  "steps": [
+    {
+      "name": "stage",
+      "sourceGitBlob": "57769cc282339f94634aa26c6322838821a402b5",
+      "scriptArguments": [
+        "stage",
+        "<actual Root authority file>",
+        "<actual original canonical notice envelope>"
+      ],
+      "providerTimeoutSeconds": 180,
+      "effect": "Four read-only authenticated Git blob reads before absent-only owned writes; no producer is invoked."
+    },
+    {
+      "name": "generator",
+      "execArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01/RUN.py",
+        "generator"
+      ],
+      "providerTimeoutSeconds": 180,
+      "samePIDExec": true,
+      "recordActualProviderTerminal": true,
+      "effect": "One unchanged original producer argv."
+    },
+    {
+      "name": "capture-generated",
+      "sourceGitBlob": "57769cc282339f94634aa26c6322838821a402b5",
+      "scriptArguments": [
+        "capture-generated",
+        "<same actual Root authority file>",
+        "<same original canonical notice envelope>"
+      ],
+      "providerTimeoutSeconds": 180,
+      "effect": "Data-only capture of actual output and original-source checks. Failed producer stays failed and creates no check authority."
+    },
+    {
+      "name": "close-generator",
+      "execArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01/CLOSE.py",
+        "generator"
+      ],
+      "providerTimeoutSeconds": 60,
+      "effect": "Original paired known child/controller PID and process-group probes,130 regular identities plus one symlink. Success required before check."
+    },
+    {
+      "name": "check",
+      "execArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01/RUN.py",
+        "check"
+      ],
+      "providerTimeoutSeconds": 180,
+      "samePIDExec": true,
+      "recordActualProviderTerminal": true,
+      "effect": "One unchanged original --check argv; no output write permitted."
+    },
+    {
+      "name": "close-check",
+      "execArgv": [
+        "/usr/bin/python3",
+        "-B",
+        "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01/CLOSE.py",
+        "check"
+      ],
+      "providerTimeoutSeconds": 60,
+      "effect": "Original paired known-process and exact physical identity proof."
+    }
+  ],
+  "prologueBoundary": "Use the existing same-PID exec dispatch convention; these are argv bindings, not a new launch controller. Actual provider IDs and controller/child IDs must come from the real dispatch and RUN result, never prefilling this plan.",
+  "controlFilesMutableAfterStage": false,
+  "onlyOneReviewedRuntimeNoticeLiteralBinding": true,
+  "failedOrAmbiguousStage": "Preserve any partial namespace/raw provider and stop; do not automatically repeat, clean, overwrite or adopt new physical identities.",
+  "notIncluded": [
+    "Swift/Git installer test class",
+    "native AppIntents suite",
+    "Mac",
+    "new checkout",
+    "Git refs/commits",
+    "system Shortcuts acceptance"
+  ]
+}

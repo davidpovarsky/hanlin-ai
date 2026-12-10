@@ -1,0 +1,45 @@
+{
+  "utc": "2026-12-08T20:32:45.265670+00:00",
+  "originalSHA256": "8108dc27464d01e5e250609e0195150bdd6fea0a8d1239b5b8cf31513ec16054",
+  "candidateSHA256": "f7f8193169f65f1c3db2da0c34764e454e77b47d0acfabc48918e164f29b168b",
+  "reversibleEdits": [
+    [
+      "W = Path('/mnt/development/projects/worktrees/hanlin-ci-router-source-contracts-3be487f3')",
+      "W = Path('/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3')"
+    ],
+    [
+      "E = H / 'ci-router-broad-current-candidate01'",
+      "E = H / 'ci-evidence-routing-focused01'"
+    ],
+    [
+      "COMMIT = '3da0e66a167f84ffd72caf602e617022a3a50b7d'",
+      "COMMIT = '289b78e94283d254d5403b5d3ed9c2db8f4f4010'\nEXPECTED_STATUS = ' M Scripts/CI/affected-validation-map.json\\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist\\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist\\n D docs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist\\n D docs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist\\n'"
+    ],
+    [
+      "ARGV = ['python3', '-m', 'unittest', 'discover', '-s', 'Scripts/CI/Tests', '-p', 'test_*.py', '-v']",
+      "ARGV = ['python3', '-m', 'unittest', 'discover', '-s', 'Scripts/CI/Tests', '-p', 'test_affected_validation.py', '-v']"
+    ],
+    [
+      "git('status', '--porcelain') == ''",
+      "git('status', '--porcelain') == EXPECTED_STATUS"
+    ],
+    [
+      "H / 'ci-router-contract-correction01/SOURCE-REVIEW.json'",
+      "H / 'ci-evidence-routing01/TEST-SOURCE-REVIEW.json'"
+    ],
+    [
+      "'sourceStatus': '', 'sample': pre",
+      "'sourceStatus': EXPECTED_STATUS, 'sample': pre"
+    ],
+    [
+      "if current_status or git('rev-parse', 'HEAD').strip() != COMMIT:",
+      "if current_status != EXPECTED_STATUS or git('rev-parse', 'HEAD').strip() != COMMIT:"
+    ],
+    [
+      "'scope': 'Original broad portable Python CI command on complete current candidate'",
+      "'scope': 'Original focused affected-validation test file on 289b plus exact e54d map change; four pre-existing unrelated deleted evidence files retained'"
+    ]
+  ],
+  "originalHelpersCleanupAndBoundsUnchanged": true,
+  "reverseExact": true
+}

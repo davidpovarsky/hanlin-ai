@@ -1,0 +1,25 @@
+{
+  "atUTC": "2026-12-08T22:32:08.408764+00:00",
+  "args": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3",
+    "--base-sha",
+    "f0ad12454cc654a9954d829002de10fb8d76ff90",
+    "--head-sha",
+    "cf3db9a7710f07b4b20b9919a20e58a122982514",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/impact02/PLAN.json"
+  ],
+  "exit": 1,
+  "seconds": 23.17287629796192,
+  "timedOut": false,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "2b3f6bcc6cc09f7c18f4897bcd2d9391cf3a796bfe8326f3e9c1a6efc68afdf8",
+  "priorOperatorTimeoutRetained": "../impact01/TOOL-TIMEOUT.json",
+  "repositoryTimeoutsOrAssertionsChanged": false,
+  "committedRangeOnly": true,
+  "workingProducerFixNotYetCommitted": true
+}

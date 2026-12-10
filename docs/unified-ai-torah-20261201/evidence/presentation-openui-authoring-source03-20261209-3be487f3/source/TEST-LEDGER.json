@@ -1,0 +1,122 @@
+{
+  "authoredMethods": 31,
+  "installedHostTypeScript603": "NOT_RUN",
+  "native": "NOT_RUN",
+  "newAuthoredVariants": {
+    "invalidDeclarations": 21,
+    "invalidSourcesIncludingExternalLink": 9,
+    "positiveEngines": 2,
+    "widgetDiscriminators": 4
+  },
+  "newMethods": 4,
+  "oldCollisionExecution": false,
+  "oldMethodsActuallySelected": 3,
+  "oldMethodsPreserved": 27,
+  "runs": [
+    {
+      "completedPassMethods": [],
+      "directory": "baseline01",
+      "durationSeconds": 4.115011967951432,
+      "logs": [
+        {
+          "bytes": 1802,
+          "path": "stdout.log",
+          "sha256": "c68f438ee76503dba7e469d07d8a3657b652a4e52a9060730eb5f80aacdea4ff"
+        },
+        {
+          "bytes": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "resultSHA256": "e29c348c7badd296351a53bf17245d1750a91ec8704a888f7c49d9bdef2d86c3",
+      "returncode": 1,
+      "timedOut": false
+    },
+    {
+      "completedPassMethods": [
+        "ScriptWidget keeps original source and its explicit ABI declaration",
+        "the exported system-surface declaration is checked by the real TypeScript compiler",
+        "system native presentations require keyboard and notification source declarations",
+        "OpenUI native presentations preserve original source and exact profile through authoring",
+        "OpenUI native declarations reject invalid profile pins and widget-only fields"
+      ],
+      "directory": "candidate01",
+      "durationSeconds": 120.34822828695178,
+      "logs": [
+        {
+          "bytes": 1413,
+          "path": "stdout.log",
+          "sha256": "7c2132fd4c13f407143d39f82aae853050841c22949cd07a80ec31d91db2e9f3"
+        },
+        {
+          "bytes": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "resultSHA256": "28e1c7a51433a18f9521dceb963e5dfc9221ba1843284da0451417e7819a613f",
+      "returncode": 1,
+      "timedOut": true
+    },
+    {
+      "completedPassMethods": [
+        "OpenUI native sources retain original path containment and reject invalid text envelopes"
+      ],
+      "directory": "remaining-source02",
+      "durationSeconds": 15.554598005022854,
+      "logs": [
+        {
+          "bytes": 227,
+          "path": "stdout.log",
+          "sha256": "60de7acf094d028b601979c71a8b8615e0290de13d7b11c5222bf938c6d61de0"
+        },
+        {
+          "bytes": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "resultSHA256": "e90186fed9ab0167fe7937a397ce2767f9575d081ad839129c7489b30c4addec",
+      "returncode": 0,
+      "timedOut": false
+    },
+    {
+      "completedPassMethods": [
+        "native widget presentation discriminators preserve legacy declarations and reject unknown types"
+      ],
+      "directory": "remaining-widget03",
+      "durationSeconds": 21.179715164005756,
+      "logs": [
+        {
+          "bytes": 234,
+          "path": "stdout.log",
+          "sha256": "203d9d96fe6393c4742f0351d50159a31b2ed65df1e9b72a6b79933bd342baac"
+        },
+        {
+          "bytes": 0,
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "resultSHA256": "a24dfbd4b5053877950850d0de4c8055dabe659d86c600023a01038b05affe98",
+      "returncode": 0,
+      "timedOut": false
+    }
+  ],
+  "schemaVersion": 1,
+  "singleSuccessfulGroupedRun": false,
+  "sourcePeerFinding": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-openui-authoring-source01/interim01/FINDING.json",
+  "sourceSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+  "status": "PREDECESSOR_REJECTED_FOR_GENERATED_DESTINATION_COLLISION",
+  "testSHA256": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+  "uniqueCompletedSelectedMethods": [
+    "ScriptWidget keeps original source and its explicit ABI declaration",
+    "the exported system-surface declaration is checked by the real TypeScript compiler",
+    "system native presentations require keyboard and notification source declarations",
+    "OpenUI native presentations preserve original source and exact profile through authoring",
+    "OpenUI native declarations reject invalid profile pins and widget-only fields",
+    "OpenUI native sources retain original path containment and reject invalid text envelopes",
+    "native widget presentation discriminators preserve legacy declarations and reject unknown types"
+  ]
+}

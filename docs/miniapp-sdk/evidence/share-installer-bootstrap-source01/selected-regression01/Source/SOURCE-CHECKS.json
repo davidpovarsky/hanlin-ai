@@ -1,0 +1,81 @@
+{
+  "atUTC": "2026-12-09T23:21:11.563825+00:00",
+  "base": "17449361a75d9baf9232efad31a4158041e12f04",
+  "branch": "fix/installer-bootstrap-nativescript-manifest-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3",
+  "onlyProductPaths": [
+    "Scripts/SDK/install.py",
+    "Scripts/SDK/tests/test_install.py"
+  ],
+  "candidate": [
+    {
+      "path": "Scripts/SDK/install.py",
+      "bytes": 28012,
+      "sha256": "5af797117070e63f31e8e7bca8b451d2f7e0f902e0775b31d160060cd5125301",
+      "physicalMode": 509
+    },
+    {
+      "path": "Scripts/SDK/tests/test_install.py",
+      "bytes": 22628,
+      "sha256": "53a5880957da16c41ed37129aa3661c6b0cd1ddd3d12e5986e740a380f3a0cc1",
+      "physicalMode": 436
+    }
+  ],
+  "oldMethods": 13,
+  "currentMethods": 14,
+  "oldDefinitions": 18,
+  "allOldASTsExact": true,
+  "wholeOldTestBytesRestored": true,
+  "wholeOldInstallerBytesRestored": true,
+  "originalHelperDiffCheckReturnCode": 0,
+  "preservedEarlierMetadataFailure": "DIFF-CHECK.json rc128 threaded lstat; not product test",
+  "stagedPatchSHA256": "04cc48b6a23c2ca41a0d456d932d5f525a74360898ffbf180eb9c5706edeb557",
+  "statusHex": "4d2020536372697074732f53444b2f696e7374616c6c2e7079004d2020536372697074732f53444b2f74657374732f746573745f696e7374616c6c2e707900",
+  "baselineRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline-source01",
+  "sameNewTestBytes": true,
+  "newMethodSelectedTestStatus": "NOT_RUN",
+  "fullFourteenMethodStatus": "NOT_RUN_REQUIRES_ORIGINAL_SWIFT_GENERATOR",
+  "generatorSwiftMacExecuted": false,
+  "guidance": [
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+    },
+    {
+      "path": "docs/continuation-20261117/OWNER_AUTHORIZATION_20261118.md",
+      "bytes": 3732,
+      "sha256": "bb6a179cbd1c38ac42de5bb1ca75f2cbe796379f5230b3a5b7b034d236f96b6e"
+    },
+    {
+      "path": "docs/ai-team/TEAM.md",
+      "bytes": 7567,
+      "sha256": "1e07b8abc9fc718390a04e7e6faf2516e122b620575782fef04a9f73f8957882"
+    },
+    {
+      "path": "docs/ai-team/PROJECT_ASSIGNMENTS.md",
+      "bytes": 4837,
+      "sha256": "25fa724e2a9a5ea6706ad24ec23bfcfc7c9f58ac1e4d14adee8cb017c86cf6bd"
+    },
+    {
+      "path": "docs/ai-team/ASANA_POLICY.md",
+      "bytes": 7325,
+      "sha256": "a7f4e21f6264a05885d959eea9615d379ee6298aca2e80e94d6ca7dcfb21816c"
+    },
+    {
+      "path": ".agents/roles/noam.md",
+      "bytes": 844,
+      "sha256": "b2f1aec90b55ec5ff5315eb0dd65b928f2a25bb2d74c76bd7b97572c8b676aef"
+    },
+    {
+      "path": "PROJECT_BOARD.md",
+      "bytes": 68606,
+      "sha256": "0b7cf7f9bfa025c931289b15c20e755259528666688f5686b3626e45e9904119"
+    }
+  ],
+  "agents": {
+    "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+    "bytes": 14136
+  },
+  "peakChildRSSKiB": 45544
+}

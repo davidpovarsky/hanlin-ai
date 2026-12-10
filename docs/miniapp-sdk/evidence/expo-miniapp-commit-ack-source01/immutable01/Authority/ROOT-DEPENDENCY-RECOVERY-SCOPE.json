@@ -1,0 +1,21 @@
+{
+  "kind": "Root delegated exact existing locked dependency recovery, received through collaboration",
+  "limits": {
+    "url": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+    "maxBytes": 1048576,
+    "maxSeconds": 20,
+    "TLSVerified": true,
+    "beforeExtraction": "Authenticate exact locked SHA512",
+    "destination": "new absent owned GCP evidence namespace",
+    "extraction": "safe regular files/directories only; no absolute or .. paths, links, or overwrites"
+  },
+  "noActions": [
+    "npm",
+    "shared cache install",
+    "global configuration",
+    "dependency change",
+    "Mac action"
+  ],
+  "actualReceipt": "Tooling/base64-js-1.5.1-recovery01/RESULT.json",
+  "notAnInventedInboxReceipt": true
+}

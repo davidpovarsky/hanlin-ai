@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e3f4864306d748daab39b0dd1aa646dd/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_e3f4864306d748daab39b0dd1aa646dd/script.py\", line 4, in <module>\n    args=['python3','-B','Scripts/CI/plan_affected_validation.py','--repository',str(W),'--base-sha','f0ad12454cc654a9954d829002de10fb8d76ff90','--head-sha','cf3db9a7710f07b4b20b9919a20e58a122982514','--json-output',str(E/'PLAN.json')];t=time.monotonic();r=subprocess.run(args,cwd=W,capture_output=True,timeout=20);(E/'stdout.txt').write_bytes(r.stdout);(E/'stderr.txt').write_bytes(r.stderr)\n                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 550, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 1209, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/subprocess.py\", line 2116, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n  File \"/usr/lib/python3.12/subprocess.py\", line 1253, in _check_timeout\n    raise TimeoutExpired(\nsubprocess.TimeoutExpired: Command '['python3', '-B', 'Scripts/CI/plan_affected_validation.py', '--repository', '/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-combined-3be487f3', '--base-sha', 'f0ad12454cc654a9954d829002de10fb8d76ff90', '--head-sha', 'cf3db9a7710f07b4b20b9919a20e58a122982514', '--json-output', '/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/combined-share-locale-integration01/impact01/PLAN.json']' timed out after 20 seconds",
+  "duration": 20.31,
+  "returncode": 1,
+  "hub_request_id": "hreq_7486b7013cba452b"
+}

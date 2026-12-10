@@ -1,0 +1,301 @@
+{
+  "status": "S2_CONTROL_STAGE_CLOSED_ALL_INSTALL_FLAGS_FALSE",
+  "owner": "/root/shortcuts_source",
+  "observerPID": 2608,
+  "observerPGID": 2608,
+  "uid": 501,
+  "atUTC": "2026-12-08T13:43:59.192603+00:00",
+  "materialization": {
+    "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/MATERIALIZATION.json",
+    "bytes": 7339,
+    "sha256": "02fc8382f0397637707a7c4975b2dbf2c7be761c9ab3e9c7b41dcb6364fc1883",
+    "mode": 420
+  },
+  "checks": {
+    "stageControllerAbsent": true,
+    "sixPayloadsExact": true,
+    "allExecutionFlagsFalse": true,
+    "all23S1FailureFencesUnchanged": true,
+    "acceptedSource02ProofExact": true,
+    "sourceHEAD85": true,
+    "artifactExecutionAbsent": true,
+    "artifactCacheAbsent": true,
+    "installedReceiptAbsent": true,
+    "rootAcceptanceExact": true,
+    "retainedPacketExact": true
+  },
+  "states": [
+    {
+      "kind": "PID",
+      "id": 2314,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 2314,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "payloads": [
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/RUN_CONFIG.json",
+      "bytes": 4617,
+      "sha256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+      "mode": 420,
+      "expectedSHA256": "7586be82bea0ab0bdf8e27781c174a7c0e18e00d67e107dee48b936279367b03",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/SOURCE-UPDATE02-ACCEPTANCE.json",
+      "bytes": 6011,
+      "sha256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+      "mode": 420,
+      "expectedSHA256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/install_artifacts.py",
+      "bytes": 16780,
+      "sha256": "6372493fa9a7af88dfa1c67dafd32a494001184bdf316eb92dde1d5773172af8",
+      "mode": 420,
+      "expectedSHA256": "6372493fa9a7af88dfa1c67dafd32a494001184bdf316eb92dde1d5773172af8",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/phase_guard.py",
+      "bytes": 5460,
+      "sha256": "3d132b47e30307b5388facf884518b97e5d589be0bb60727f066c00ac289784c",
+      "mode": 420,
+      "expectedSHA256": "3d132b47e30307b5388facf884518b97e5d589be0bb60727f066c00ac289784c",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/resource_probe.py",
+      "bytes": 1491,
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "mode": 420,
+      "expectedSHA256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-artifacts01/run_artifacts.py",
+      "bytes": 14473,
+      "sha256": "1b4d5f84be3390dc30f777d05dfd0d3c452f8c35454d271493891b2d7fe0ee3f",
+      "mode": 420,
+      "expectedSHA256": "1b4d5f84be3390dc30f777d05dfd0d3c452f8c35454d271493891b2d7fe0ee3f",
+      "match": true
+    }
+  ],
+  "retainedFences": [
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/SOURCE-MANIFEST.json",
+      "bytes": 5630627,
+      "sha256": "37796f13a9d3d0ec9895987aa366fcb5a994b7c1df931e3369271df97ed576c2",
+      "mode": 420,
+      "expectedSHA256": "37796f13a9d3d0ec9895987aa366fcb5a994b7c1df931e3369271df97ed576c2",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source01/RESULT.json",
+      "bytes": 24860,
+      "sha256": "da05748ae6da462653bbb3c03b91970a80b3fd859d8d7f7e53119bea27865995",
+      "mode": 420,
+      "expectedSHA256": "da05748ae6da462653bbb3c03b91970a80b3fd859d8d7f7e53119bea27865995",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source01/SOURCE-CUSTODY.json",
+      "bytes": 3792126,
+      "sha256": "d4397ccec593a758282d70a23e2c766c74ef83b75a9c0457b4d557c19fcbe499",
+      "mode": 420,
+      "expectedSHA256": "d4397ccec593a758282d70a23e2c766c74ef83b75a9c0457b4d557c19fcbe499",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/RUN_CONFIG.json",
+      "bytes": 3115,
+      "sha256": "c6089b91881b450db07b62bd810760c4f349fc288fb137889dec99008ccc5fb4",
+      "mode": 420,
+      "expectedSHA256": "c6089b91881b450db07b62bd810760c4f349fc288fb137889dec99008ccc5fb4",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/run_source.py",
+      "bytes": 12477,
+      "sha256": "d0f8b1e14efc94639da39e82ed2af361f98d8d7a64d020293f7f77c5dc2da1c5",
+      "mode": 420,
+      "expectedSHA256": "d0f8b1e14efc94639da39e82ed2af361f98d8d7a64d020293f7f77c5dc2da1c5",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/phase_guard.py",
+      "bytes": 5457,
+      "sha256": "dd893a3c6bc83721fd261bc259c9fb3d6ca6c543978f66dabd16fd3825b1608f",
+      "mode": 420,
+      "expectedSHA256": "dd893a3c6bc83721fd261bc259c9fb3d6ca6c543978f66dabd16fd3825b1608f",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/resource_probe.py",
+      "bytes": 1491,
+      "sha256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "mode": 420,
+      "expectedSHA256": "16f51e3b0ef3c1080cc720657f86d1d000dad0501c3345a62cc76dcb4ec37ddd",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller/materialize_source.py",
+      "bytes": 11155,
+      "sha256": "67f691089ca6191bb91d6f4179a26ea556d8119a18283bcbc30b45ba2578f7ad",
+      "mode": 420,
+      "expectedSHA256": "67f691089ca6191bb91d6f4179a26ea556d8119a18283bcbc30b45ba2578f7ad",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/RESULT.json",
+      "bytes": 16900,
+      "sha256": "f23d15153fc9c3be9bb06f194f6638199bf6cdc67368de74a517609c9a3e4806",
+      "mode": 420,
+      "expectedSHA256": "f23d15153fc9c3be9bb06f194f6638199bf6cdc67368de74a517609c9a3e4806",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/INDEPENDENT-CLOSURE-DIAGNOSIS.json",
+      "bytes": 13688,
+      "sha256": "f9ef3a21c18566513de9defcd2b179ea0007ece197a8eed0c8733b2db81d34f1",
+      "mode": 420,
+      "expectedSHA256": "f9ef3a21c18566513de9defcd2b179ea0007ece197a8eed0c8733b2db81d34f1",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/FAILURE-SUMMARY.json",
+      "bytes": 7340,
+      "sha256": "f9612119f754845d9494985d6d550f68a90c4307d0476b33ee45c4480f465d58",
+      "mode": 420,
+      "expectedSHA256": "f9612119f754845d9494985d6d550f68a90c4307d0476b33ee45c4480f465d58",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/PREFLIGHT-FIRST.json",
+      "bytes": 1639,
+      "sha256": "41484c98add621635061ccfce88027f69b78547cfa52b7f195b10f31a03722d6",
+      "mode": 420,
+      "expectedSHA256": "41484c98add621635061ccfce88027f69b78547cfa52b7f195b10f31a03722d6",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/PREFLIGHT-SECOND.json",
+      "bytes": 1639,
+      "sha256": "623eb017116f7e513198e2fe1b3147b8fad54d6be57887155cc03dab8f8f666d",
+      "mode": 420,
+      "expectedSHA256": "623eb017116f7e513198e2fe1b3147b8fad54d6be57887155cc03dab8f8f666d",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/PREFLIGHT.json",
+      "bytes": 3906,
+      "sha256": "059d44c54c96c2d8389237ac315b59e6d713412841432d3d7c15b4d9fcb5f741",
+      "mode": 420,
+      "expectedSHA256": "059d44c54c96c2d8389237ac315b59e6d713412841432d3d7c15b4d9fcb5f741",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/GIT-TOOLCHAIN.json",
+      "bytes": 236,
+      "sha256": "c7ade43a5fec5d99cea8256e15935ca8e1dc889e50251e1716b50670db5ccca3",
+      "mode": 420,
+      "expectedSHA256": "c7ade43a5fec5d99cea8256e15935ca8e1dc889e50251e1716b50670db5ccca3",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/RAW-CONTENTS.json",
+      "bytes": 3793,
+      "sha256": "71282dad86a310c75d036e2ca3bc073967a43504842e550f2565e5aab41971f7",
+      "mode": 420,
+      "expectedSHA256": "71282dad86a310c75d036e2ca3bc073967a43504842e550f2565e5aab41971f7",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/05-fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/05-fetch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/source.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/source.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "expectedSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update01/SOURCE-PROGRESS.json",
+      "bytes": 3843873,
+      "sha256": "99eec580bb5e1676f4acca962787c54d3961fadeb378fcfda53d6345bbc3ab1f",
+      "mode": 420,
+      "expectedSHA256": "99eec580bb5e1676f4acca962787c54d3961fadeb378fcfda53d6345bbc3ab1f",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/SOURCE-UPDATE01-RAW-PROOF.tar.gz",
+      "bytes": 975199,
+      "sha256": "c7db115294c4cdc98de2dd4c1d33e7cefa3c326d4e5e15faa10dd2273dc4e56b",
+      "mode": 420,
+      "expectedSHA256": "c7db115294c4cdc98de2dd4c1d33e7cefa3c326d4e5e15faa10dd2273dc4e56b",
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/.git/objects/pack/tmp_pack_C7si7x",
+      "bytes": 214085631,
+      "sha256": "e8763fe9a525d64d9c896fb6b7e94ba6bd61ec4a2f57085b7c45bca8084944e0",
+      "mode": 292,
+      "expectedSHA256": "e8763fe9a525d64d9c896fb6b7e94ba6bd61ec4a2f57085b7c45bca8084944e0",
+      "match": true
+    }
+  ],
+  "acceptedSourceProofs": [
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/RESULT.json",
+      "bytes": 14928,
+      "sha256": "525c2975421505b67ed7ecb295c18345c23227ea52de989b280df7d3829164dc",
+      "mode": 420,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/SOURCE-CUSTODY.json",
+      "bytes": 7633162,
+      "sha256": "02756b817ac9d8101c1df28079ca79fbcc2b27284011bfe64fe2706fd0c155b3",
+      "mode": 420,
+      "match": true
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/INDEPENDENT-CLOSURE.json",
+      "bytes": 14231,
+      "sha256": "713cc4394de262b47f0d826d287a1b1f0e8c8998f1f149fb6e5948aa5441fae7",
+      "mode": 420,
+      "match": true
+    }
+  ],
+  "gitInvocations": 0,
+  "installerInvocations": 0,
+  "signalsSent": []
+}

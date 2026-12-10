@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3/Evidence/MiniAppResponseContract-20261208/regenerate_graph.py", line 60, in <module>
+    assert set(changed) == expected_ids, ("Unexpected project wiring changes", changed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Unexpected project wiring changes', ['3A86CB87F13B3976AB038CFD', '8D99F33AE4F678BB2DE29E45', 'AC1900000000000000000065', 'AC1900000000000000000066', 'B10000000000000000000008', 'B10000000000000000000009', 'D7B6C3E62D50A55E004E3AD6', 'D7B6C3E72D50A55E004E3AD6', 'F80000000000000000000001', 'F8000000000000000000000B', 'F80000000000000000000015', 'F80000000000000000000016'])

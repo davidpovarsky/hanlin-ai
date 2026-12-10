@@ -1,0 +1,319 @@
+{
+  "schemaVersion": 1,
+  "utc": "2026-12-08T11:59:37.717897+00:00",
+  "owner": "/root",
+  "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+  "status": "ROOT_REVIEWED_EXACT_SOURCE_AND_RAW_ACCEPTANCE_EVIDENCE",
+  "sourceCommit": "3b3b4358a4bc13dfca10b4cb228082f414bc5a40",
+  "integrationCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "sourceFileSHA256": {
+    "Scripts/SDK/native_artifacts.py": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+    "Scripts/SDK/tests/test_native_artifacts.py": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43"
+  },
+  "originalManifestSHA256": "635ad4f2ed4887ec45099b15c60d30e67e7967a3750dc98a2a8da14e28e404d3",
+  "rawPayloadCount": 42,
+  "rawPayloadBytes": 107485,
+  "copiedRows": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/FACTS.json",
+      "path": "Raw/FACTS.json",
+      "sha256": "318be8717ea13db595174cfec36e1671352f32c604e04d82246f22f79d8a099d",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/MAC-DIRECTORY-MODES.json",
+      "path": "Raw/MAC-DIRECTORY-MODES.json",
+      "sha256": "0a3cca6e9e2c2b1789e4cc700a81c6d19e6ec30d60c90514e3ee6aacdfbf5698",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/README.md",
+      "path": "Raw/README.md",
+      "sha256": "85baa757346161bc8417646fff9803d9fbccb5ae05e576be3f60cf65de2fe1d8",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/baseline/RESULT.json",
+      "path": "Raw/baseline/RESULT.json",
+      "sha256": "520125bedf31a91fa551dc3f43f0a4759f12a6cc994984b3cb315431b95229bf",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/baseline/stderr.txt",
+      "path": "Raw/baseline/stderr.txt",
+      "sha256": "e0d9eb9d197b02e6e59bdd14aa6f3a6cb841f3979c161e8c79add63861d38089",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/baseline/stdout.txt",
+      "path": "Raw/baseline/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate/FULL.patch",
+      "path": "Raw/candidate/FULL.patch",
+      "sha256": "0db19f846bbfc2497d7857bb0b961f90c6448c2c759b014aa2347d1352380d92",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate/PRODUCT.patch",
+      "path": "Raw/candidate/PRODUCT.patch",
+      "sha256": "021ca899493884e6c320b1a7fde0dc87f0d3a44e22709597b983ae23820bfba2",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate/SOURCE-CANDIDATE.json",
+      "path": "Raw/candidate/SOURCE-CANDIDATE.json",
+      "sha256": "f5ff9c7628fc553a0fc131eb954b94774f74aab64cea6a6c99faa963d8c254d2",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate-tests/RESULT.json",
+      "path": "Raw/candidate-tests/RESULT.json",
+      "sha256": "fee1a2b861fd1b2dfd08dc0db2b2040f277fb37c5c60e874346a2d164776023a",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate-tests/TEST-RESULTS.json",
+      "path": "Raw/candidate-tests/TEST-RESULTS.json",
+      "sha256": "568979cbbfc18554c241d4fae974aec9f71f5e35748986ca4c54b73694fce482",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate-tests/stderr.txt",
+      "path": "Raw/candidate-tests/stderr.txt",
+      "sha256": "b7d23d1181db484b45c6a40bff80722759173c79cee492d1fd61209a24a54f26",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate-tests/stdout.txt",
+      "path": "Raw/candidate-tests/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/candidate-tests/test_runner.py",
+      "path": "Raw/candidate-tests/test_runner.py",
+      "sha256": "0028fdc7090a5c4fbc792eaf290502540a1a2194568db7177e256ce242dbccfb",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/ARCHIVE-VERIFICATION.json",
+      "path": "Raw/original-archive/ARCHIVE-VERIFICATION.json",
+      "sha256": "28f7d61c4c2581f8f963ab144187e9037eff2c2cd565422ea1c1ee73e59a8201",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/GIT-TRACKED-INVENTORY.json",
+      "path": "Raw/original-archive/GIT-TRACKED-INVENTORY.json",
+      "sha256": "9c5dd545436be70bc556e8fe0505e6458db20eea53185d3f7827e6cfb0c93f86",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/MAC-ORIGINAL-VERIFY-SOURCE.json",
+      "path": "Raw/original-archive/MAC-ORIGINAL-VERIFY-SOURCE.json",
+      "sha256": "ef5d1a4b3bc77d4c74a6b27cc31c6f78212862fe66d9a3788d5c1ee7a9c429c7",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/RESULT.json",
+      "path": "Raw/original-archive/RESULT.json",
+      "sha256": "14760f742a8f8c5a8bbdcb37fe48c7b8992ece6e8264e1b0d5bffc18a2360fa8",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/stderr.txt",
+      "path": "Raw/original-archive/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/stdout.json",
+      "path": "Raw/original-archive/stdout.json",
+      "sha256": "03c2bb4ae5c37a410b3d57810709cdfaa9fc3348639fbd1fc2b18dc823d88b98",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/original-archive/verify_published.py",
+      "path": "Raw/original-archive/verify_published.py",
+      "sha256": "1b16f582ba1a6e13048f3c26cd4b8b96fc59d53ffe345bc2b13f5c7a734844e5",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/00.stderr",
+      "path": "Raw/published-archive/00.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/00.stdout",
+      "path": "Raw/published-archive/00.stdout",
+      "sha256": "6cd34a7a30c91f8824aa73077e72de2e1d6984ac87f54525f9ff843787604bf0",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/01.stderr",
+      "path": "Raw/published-archive/01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/01.stdout",
+      "path": "Raw/published-archive/01.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/02.stderr",
+      "path": "Raw/published-archive/02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/02.stdout",
+      "path": "Raw/published-archive/02.stdout",
+      "sha256": "a4ff61712bff8aba3a0c2bf9364e86f1f3146dcbaa1cad9698d4d0ddb486ae97",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/03.stderr",
+      "path": "Raw/published-archive/03.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/03.stdout",
+      "path": "Raw/published-archive/03.stdout",
+      "sha256": "75d4f92d35088e316fa4f4991a3819cfea000dcce9764b6a552d15660f7eaba2",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/04.stderr",
+      "path": "Raw/published-archive/04.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/04.stdout",
+      "path": "Raw/published-archive/04.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/05.stderr",
+      "path": "Raw/published-archive/05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/05.stdout",
+      "path": "Raw/published-archive/05.stdout",
+      "sha256": "508ac8fa9de0305ed58cdbf199cbe5946bda8b66a00654b817ad10bc72a8cd44",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/06.stderr",
+      "path": "Raw/published-archive/06.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/06.stdout",
+      "path": "Raw/published-archive/06.stdout",
+      "sha256": "a47c229b73cc58dd7e9043c04048fd86f6d6dd65acab9264af84967c4ba31805",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/07.stderr",
+      "path": "Raw/published-archive/07.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/07.stdout",
+      "path": "Raw/published-archive/07.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/REPORT.json",
+      "path": "Raw/published-archive/REPORT.json",
+      "sha256": "10c987d144f7ba4b07efdb7d69d10a5e7fce258c41990b25b998c4c4882756d8",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/RESULT.json",
+      "path": "Raw/published-archive/RESULT.json",
+      "sha256": "55300de26325e280c18a039e3339226ccf651a291720dd2635090ef28fffe2a4",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/stderr.txt",
+      "path": "Raw/published-archive/stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/stdout.txt",
+      "path": "Raw/published-archive/stdout.txt",
+      "sha256": "df3763d2d12d83805764a0205bbef9b3fc62425ce02f74791a52505fb33c3f2a",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/published-archive/worker.py",
+      "path": "Raw/published-archive/worker.py",
+      "sha256": "b769e1aeb7a1743b346e8d397ca388ea983ce89814945f73fc28c09ef3c7fca7",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-compact-proof01/CONTENTS.json",
+      "path": "RAW-CONTENTS.json",
+      "sha256": "635ad4f2ed4887ec45099b15c60d30e67e7967a3750dc98a2a8da14e28e404d3",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-candidate01/ROOT-REVIEW.json",
+      "path": "Review/ROOT-SOURCE-REVIEW.json",
+      "sha256": "05dbbc0c1d30cd3febfe7a10e313446616a138741deafddc9e60106e94f0606f",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/peer-reviews/libffi-install-candidate01/REVIEW.json",
+      "path": "Review/SHARE-PEER-REVIEW.json",
+      "sha256": "82f38edfa1260de165dd163384f8af074261f9cc9ad4f137000a52331e24f6fe",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-candidate01/PUSH-READBACK.json",
+      "path": "Publication/SOURCE-PUSH-READBACK.json",
+      "sha256": "1721ade16025a7a4fe9755aa44bf19e5fe8648dc3ce2e09dd96a4b62a1a82ba9",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/root-libffi-integration01/EXECUTION.json",
+      "path": "Publication/INTEGRATION-EXECUTION.json",
+      "sha256": "5972a1b29222bc97ce471a09820a4e0bf948a4cc4cafc3cfa18b532c7f496cd2",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/root-libffi-integration01/original-affected-plan.json",
+      "path": "Publication/INTEGRATION-AFFECTED-PLAN.json",
+      "sha256": "5e21861f1388b28787be9a39318a80988dbf6bd7a2bf4b85c416742069c3f64b",
+      "mode": "0o644"
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/root-libffi-integration01/PUBLISH.json",
+      "path": "Publication/INTEGRATION-PUBLISH.json",
+      "sha256": "7380bc54ab451ad3ed0ccac937f43cf6b124cc636923bb0d2314e90b285ec732",
+      "mode": "0o644"
+    }
+  ],
+  "existingCandidateEvidenceReusedWithoutRerun": true,
+  "methodCount": 9,
+  "subtestCallbacks": 17,
+  "nonparameterMethods": 4,
+  "leafExecutions": 21,
+  "nativeMacAcceptance": false,
+  "sourcePendingRawFactsPreservedAsHistorical": true
+}

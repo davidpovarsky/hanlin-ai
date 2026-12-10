@@ -1,0 +1,37 @@
+{
+  "gid": "1221078484607767",
+  "name": "[W4][P0] Hanlin MiniApps — קטלוג רכיבים, Bridge, יצירת אפליקציות ו־Studio חזותי",
+  "modified_at": "2026-12-09T14:22:13.211Z",
+  "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221078484607767",
+  "notes": "להרחיב HanlinMiniAppsUI, HanlinMiniAppsBridge, HanlinPlatform/HanlinMiniAppCore, HanlinSwiftUIBridgeGenerator/Generated SwiftUIBridge, MiniAppsDeveloperStudio ו-authoring service דרך התשתית המשותפת. \nExpose versioned model-safe component catalog, typed props/binding/events/availability, generator examples/skills/manifest, runtime validation, capability allowlist, render lifecycle, runtime-specific adapters (SwiftUI first; Expo/NativeScript only where actual support proved). Model learns catalog automatically, no need to rewrite animation source each generation. \nPrioritize suiss/ui (forms, Questionnaire, SelectionList, CardStack, Calendar, SignaturePad, TableList, charts and dashboard), ShipSwift (NetworkGraph, Heatmap, chart variations, Full-Screen, Before/After, scanning, stepper), MotionLibrary transitions/cards/scrolls, SweetUI theme tokens/live tuner, SwiftPieces permitted components (inputs, media, navigation, cards, controls), Vortex/Metal/Rive optional for games/media. Source: https://github.com/e-suiss/ui ; https://github.com/e-suiss/uim-swift ; https://shipswift.app/skills ; https://github.com/BigTsung/SwiftUI-Motion-Library ; https://sweetui.dev/ ; https://swiftpieces.com/components ; https://github.com/twostraws/Vortex ; https://github.com/krispuckett/SwiftUIShaders ; https://github.com/rive-app/rive-ios. \nStudio: searchable native gallery, component properties/variants, state/events, theme editor, light/dark/RTL, preview, sample code in actually supported languages, no reflow/keyboard issues; no code distribution without license scope (user reports SwiftPieces permission; retain terms). \nAcceptance: build/install/open/run and interact with >=5 real generated demos (form+quiz, dashboard/chart, image editor, game/particles, reading/study utility); persisted state, actions, invalid inputs, host isolation, runtime matrix Swift/Expo/NativeScript, no privilege escalation/unsafe network/device/tool calls; no unauthorized asset/code exports. Native screenshots and performance, real host tests, versioned docs/examples. PRO-02 owns runtime, PRO-01 UI adapter, PRO-03 integration.\nתוכנית־אב מלאה: https://app.asana.com/0/0/1221078279485730. לקרוא את כל סעיפי המלאי, הארכיטקטורה ותנאי הקבלה שם; כל דרישות המקור, הגרסאות והרישוי חלות גם כאן. סטטוס PLANNED. אין שינוי קוד/dispatch בשלב התיעוד. תיאום בעלות עם סוכני PRO והימנעות מבדיקות כפולות.\n[SHORTCUTS AUTHORING INTEGRATION 2026-12-07 22:08 UTC]\nPublished67656e on root integration (current916819b78b7db0754f0ec0e056ef19da2b28154c), ownerroot conv3be487f3; independent presentation review. Existing public NativePresentationDefinition widget interface preserved; explicit OpenUIPresentationDefinition union in same nativePresentations map, same installed entrypoint/action IDs. @hanlin/system-surfaces source version1.1.0. Originalstage fingerprint includes9 existing OpenUI/native/canonicalcatalog inputs; no competing renderer/JS engine/catalog/store or technical main-screen additions. Actual originalTS6.0.3 strict suite4PASS/0FAIL/0SKIP; generator andcheckPASS,41globals24objects118methods unchanged; original-api.d.ts byte-identical.6changedfiles: native-presentations.d.ts,scriptwidget-services.test.mjs,native-api.json,stage-sdk.mjs,system-surfaces/package.json,SYSTEM_SURFACE_ACTIONS.md. Actual logs retained8b4a7; docs use Get MiniApp Result and exact invocation ID. Native metadata10 separatelyPASS; editable nativeUI, ShortcutsShare/Snippet, stagedSDKdistribution, fullStudio demos and physical acceptance remain distinct OPEN gates. Reference: https://github.com/davidpovarsky/hanlin-ai/blob/916819b78b7db0754f0ec0e056ef19da2b28154c/Evidence/OpenUIShareAuthoring-20261207/README.md . No task completion claimed.\n",
+  "returnedComments": 49,
+  "selectedComments": [
+    {
+      "gid": "1221323982774774",
+      "created_at": "2026-12-09T14:14:33.337Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "Actual development update, 2026-12-09 14:16 UTC. OpenUI authoring remains unmerged pending a concrete independent-review finding: the existing post-build native-presentation copier can overwrite a generated product/manifest destination when the new OpenUI route admits that source path. The rejected two-file candidate (source871475/test972d) and finding0e2f4568 are retained unchanged. Its original grouped120s run timed out after five methods completed; the remaining two methods later completed naturally under the same bound. This is seven unique completed methods across records, not a successful grouped run, and those results do not automatically qualify the revised source. The author and independent peer are now extending the existing copier contract using actual retained-source and receipt-writer destinations plus existing target metadata. No second generated-output registry, renderer or component catalog is being created. Revised acceptance will cover positive OpenUI build/revalidation, the original retained-source ScriptWidget caller, and exact file/directory/receipt collision cases. No native/Snippet/Share UI acceptance or publication is claimed. Root continues the NativeScript runtime integration and original Apple resource coordination in parallel. Evidence: /mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-presentation-openui-authoring-source01/interim01/FINDING.json; conversation conv-3be487f363704f81bcec61339386b15f.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    {
+      "gid": "1221324238961460",
+      "created_at": "2026-12-09T14:22:13.210Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "Timestamp correction for my preceding development comment: Asana recorded its creation at 2026-12-09T14:14:33.337Z; the manually typed 14:16 UTC heading was incorrect. The source/test statuses in that comment remain unchanged. The rejected predecessor is now frozen with author manifest6ada80c3 (64 payloads, 1,110,299 bytes) and independent final review438648ba; the corrected copier implementation is still in progress and has no acceptance claim.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    }
+  ],
+  "limits": "This projection preserves current returned task notes and the named selected comments. It is not a complete historical comment export."
+}

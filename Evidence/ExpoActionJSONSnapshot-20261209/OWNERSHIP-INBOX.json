@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "handoff",
+    "--subject",
+    "Owned source: original Expo action JSON snapshot, two TS/test paths",
+    "--body",
+    "Root approved a narrow baseline-first original Expo service correction in isolated branch from78e3. I own only Packages/HanlinExpoUI/src/miniapp-actions.ts and tests/miniapp-actions.test.mjs. Investigating checked-result vs serialized-result mismatch using synthetic getters/toJSON through existing oneRequest/serveMiniAppActions. Extend the existing validation walk only if baseline shows lossy success; preserve all rules, identity, ACK/cancel and old assertions. P/Source report no overlap. Node-only original focused validation; no Mac/native/external service or resource reservation. Please flag an actual overlapping writer.",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-json-snapshot-source01/SCOPE.json"
+  ],
+  "exit": 0,
+  "stdout": "{\"ok\": true, \"id\": \"msg-f2323d10023f4977885a12570774beb6\", \"created_at\": 1796777436, \"target\": \"all\"}\n",
+  "stderr": ""
+}

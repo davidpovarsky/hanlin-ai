@@ -1,0 +1,146 @@
+{
+  "startedUTC": "2026-12-10T09:21:33.178071+00:00",
+  "finishedUTC": "2026-12-10T09:21:39.042192+00:00",
+  "pid": 156329,
+  "pgid": 156329,
+  "returncode": 1,
+  "elapsedSeconds": 5.8641705450136214,
+  "terminationReason": null,
+  "timedOut": false,
+  "signals": [],
+  "maxObservedAggregateRSSBytes": 85131264,
+  "peakObservedOwnAndKnownCacheGrowthBytes": 1458176,
+  "observedProcesses": [
+    {
+      "pid": 156329,
+      "ppid": 156324,
+      "pgid": 156329,
+      "startTicks": 83397994,
+      "rssBytes": 26763264
+    },
+    {
+      "pid": 156351,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398020,
+      "rssBytes": 9957376
+    },
+    {
+      "pid": 156352,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398025,
+      "rssBytes": 57413632
+    },
+    {
+      "pid": 156422,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398238,
+      "rssBytes": 58175488
+    },
+    {
+      "pid": 156493,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398310,
+      "rssBytes": 10772480
+    },
+    {
+      "pid": 156494,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398317,
+      "rssBytes": 58368000
+    },
+    {
+      "pid": 156554,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398380,
+      "rssBytes": 57958400
+    },
+    {
+      "pid": 156612,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398440,
+      "rssBytes": 58155008
+    },
+    {
+      "pid": 156671,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398498,
+      "rssBytes": 10661888
+    },
+    {
+      "pid": 156672,
+      "ppid": 156329,
+      "pgid": 156329,
+      "startTicks": 83398504,
+      "rssBytes": 57774080
+    }
+  ],
+  "resourceSamples": [
+    {
+      "elapsedSeconds": 0.003982049995101988,
+      "aggregateRSSBytes": 8577024,
+      "ownAndKnownCacheGrowthBytes": 315392,
+      "memAvailableBytes": 7635582976,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585816064,
+        "/root": 3699032064
+      }
+    },
+    {
+      "elapsedSeconds": 2.1230706019559875,
+      "aggregateRSSBytes": 84176896,
+      "ownAndKnownCacheGrowthBytes": 1146880,
+      "memAvailableBytes": 7598723072,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585353216,
+        "/root": 3698769920
+      }
+    },
+    {
+      "elapsedSeconds": 4.243469557957724,
+      "aggregateRSSBytes": 84721664,
+      "ownAndKnownCacheGrowthBytes": 1458176,
+      "memAvailableBytes": 7563235328,
+      "filesystemFreeBytes": {
+        "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3": 4585172992,
+        "/root": 3698753536
+      }
+    }
+  ],
+  "stdout": {
+    "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "device": 26,
+    "inode": 42191,
+    "mtimeNs": 1796894493178002691
+  },
+  "stderr": {
+    "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3/baseline01/stderr.log",
+    "bytes": 16828,
+    "sha256": "ce74db2b375234740e54b40dd3a34b699c2e5cb351a7caceb32645c6600e0d98",
+    "mode": 420,
+    "uid": 0,
+    "gid": 0,
+    "nlink": 1,
+    "device": 26,
+    "inode": 42192,
+    "mtimeNs": 1796894498768243929
+  },
+  "installerSelection": "FAILED_OR_RESOURCE_REFUSED",
+  "phase": "baseline01",
+  "selectedMethods": 4,
+  "nativeAcceptance": false,
+  "testLogicUnchanged": true
+}

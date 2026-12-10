@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact already-executed selected-profile installation/check evidence; no replay",
+  "sdkRevision": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "hanlinRevision": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "copies": [
+    {
+      "path": "ROOT-INSTALL-AND-CHECK-ACCEPTANCE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/ROOT-INSTALL-AND-CHECK-ACCEPTANCE.json",
+      "bytes": 2719,
+      "sha256": "6810db308c9b9452716e722271b20b5773f1d6af750834ce70b36d85dea8f2b3"
+    },
+    {
+      "path": "install/ROOT-INSTALL-ACCEPTANCE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/ROOT-INSTALL-ACCEPTANCE.json",
+      "bytes": 4942,
+      "sha256": "0df36506e923f676ba6f1bfca9fc803925f54266c96e37c5d5dd25871b4d9125"
+    },
+    {
+      "path": "install/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/RESULT.json",
+      "bytes": 7320,
+      "sha256": "03e5141603a7b47ed8c77856d81b7c5a7517e1162cedeb3bcd76b3ddfc61ed26"
+    },
+    {
+      "path": "install/POSTRUN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/POSTRUN.json",
+      "bytes": 2235,
+      "sha256": "30da90ada53ce2abd5553be9235c282b4d89010be042f658bceb7e4900254bcf"
+    },
+    {
+      "path": "install/PROVIDER-RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/PROVIDER-RESULT.json",
+      "bytes": 998,
+      "sha256": "3f792b77686b9c1dd52b38d659340bc0e8d597b0805fec8104c1a0842b9bb1d6"
+    },
+    {
+      "path": "install/INDEPENDENT-OBSERVATION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/root-independent-custody01/OBSERVATION.json",
+      "bytes": 142984,
+      "sha256": "fa8bd89657b0794350bf923c9d2f4cfd2ebe4cafdc787972e748fd935fbabdbe"
+    },
+    {
+      "path": "check/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/RESULT.json",
+      "bytes": 1886,
+      "sha256": "55a8bf754a03ab7e87dc88c2351fe3d98dcdef45e23605a50c8577f5358f1bb9"
+    },
+    {
+      "path": "check/POSTRUN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/POSTRUN.json",
+      "bytes": 2235,
+      "sha256": "95ad06f318d1f32bdfe19bf3a7b76d902df865ebf7ec26a429ca58b60aab4b8d"
+    },
+    {
+      "path": "check/PROVIDER-RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/PROVIDER-RESULT.json",
+      "bytes": 993,
+      "sha256": "c503f681e8a790ea95711fcd198ad8b4c1440652635e29adf52277ae5676a56f"
+    },
+    {
+      "path": "check/INDEPENDENT-OBSERVATION.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/root-independent-custody01/OBSERVATION.json",
+      "bytes": 130274,
+      "sha256": "b69edc1ceff6f292bc52bd022ff52a886a71ede0e4716d7c578be0fc937f1daa"
+    },
+    {
+      "path": "profile/installation.json",
+      "origin": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/.hanlin-sdk/installation.json",
+      "bytes": 8095,
+      "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed"
+    },
+    {
+      "path": "profile/Package.swift",
+      "origin": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift",
+      "bytes": 10503,
+      "sha256": "ee6f3d280606a96678b2f3342b2e17920e4c05fa5eaada28160024c5a569be8b"
+    },
+    {
+      "path": "profile/unified-package-manifest.json",
+      "origin": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/docs/agent-sdk/unified-package-manifest.json",
+      "bytes": 3305,
+      "sha256": "432d7215e52a8f5d9b2d2e9c44fbf85bca32344ab9ff74859ac6fddb34966fd3"
+    }
+  ],
+  "copyCount": 13,
+  "newTestOrInstallRuns": 0
+}

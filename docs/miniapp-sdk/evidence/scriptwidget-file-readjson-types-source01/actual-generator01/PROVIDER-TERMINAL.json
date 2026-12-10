@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_96d494fbedd9",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796908031.670386,
+    "started_at": "2026-12-10T13:07:11.691437+00:00",
+    "finished_at": "2026-12-10T13:07:13.342991+00:00",
+    "duration_s": 1.65,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"result\": {\"phase\": \"generator\", \"command\": [\"/opt/nodejs/bin/node\", \"Scripts/MiniApps/generate-scriptwidget-service-types.mjs\", \"--repository=/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository\"], \"cwd\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository\", \"authoredFreezeSHA256\": \"5193f9af400119200ab91120d92105fdd44fb57a3a4c0490071fc8a64d11e71f\", \"sourceSHA256\": \"447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427\", \"testSHA256\": \"c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5\", \"generatorSHA256\": \"43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a\", \"nodeSHA256\": \"67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c\", \"compilerSHA256\": \"569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39\", \"authoritySHA256\": \"8b12917dccadbfba24e0df0b460c1e928e5922786b1ab71020cb9f4a4583b768\", \"at\": \"2026-12-10T13:07:13.103572+00:00\", \"freeBytes\": 5883981824, \"memAvailableBytes\": 7349956608, \"allocatedBytesBefore\": 2564096, \"deadlineSeconds\": 60, \"drainSeconds\": 5, \"controllerPID\": 249728, \"controllerPGID\": 249727, \"tmpdir\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Tmp\", \"sourceRows\": 59, \"dependencyRows\": 112, \"pid\": 249732, \"pgid\": 249732, \"exit\": 0, \"elapsedSeconds\": 0.21613340999465436, \"timedOut\": false, \"signals\": [], \"closure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"postTestSHA256\": \"c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5\", \"stdoutSHA256\": \"7a01cc7124f377283274759c863830e0dc891f2b8dabdd6e8841de787ce696c3\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"atEnd\": \"2026-12-10T13:07:13.320675+00:00\", \"childMaxRSSKiB\": 143144, \"claim\": \"Original ScriptWidget generator writes only its two original owned output files. Native NOT_RUN.\"}, \"resultSHA256\": \"1538dca121e23de494f3539955f1a805a80a49700f60c9a7307e6e00d6f16356\", \"stdout\": \"{\\\"globals\\\":41,\\\"nativeObjects\\\":24,\\\"nativeMethods\\\":118,\\\"output\\\":\\\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/scriptwidget\\\"}\\n\", \"stderr\": \"\"}"
+  }
+}

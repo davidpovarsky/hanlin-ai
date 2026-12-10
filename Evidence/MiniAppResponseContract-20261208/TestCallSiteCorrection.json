@@ -1,0 +1,31 @@
+{
+  "atUTC": "2026-12-08T04:41:52.762631+00:00",
+  "status": "TEST_CALL_SITE_CORRECTED_NATIVE_SUCCESSOR_NOT_RUN",
+  "previousCandidate": "1d1c0af12e51eb3e3a47da7a84a7ea29f63b9fd1",
+  "path": "Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+  "oldSHA256": "cf6a208bf2534f9c2bf6309d807ecc97731c1ae2e69bfec533fe061861c92858",
+  "newSHA256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4",
+  "sourceChange": "Invoke the original actor-isolated register overload directly with all original labels. Swift6 does not permit partially applying that isolated method.",
+  "assertionsAndTestAttributesByteIdentical": true,
+  "testMethods": 8,
+  "expandedBrokerCases": 13,
+  "productionSourceChanged": false,
+  "originalCaseBodiesOtherwiseUnchanged": true,
+  "failedNativeAttempt": {
+    "jobID": "job_a48bd7a96069",
+    "finishedAtUTC": "2026-12-08T04:36:30.421803+00:00",
+    "resultSHA256": "16b3e7c9ffb29d9fb5b26090a884d180b5a31f880762b93dbad806cf97fa6390",
+    "nativeLogSHA256": "9df668c27ccd34f118ae0362d2e9970b89f826ce004cc51adcd0f731db25541b",
+    "nativeLogBytes": 228870,
+    "nativeExit": 1,
+    "guardianExit": 125,
+    "nativeTestsExecuted": 0,
+    "xmlArtifacts": [],
+    "diagnostic": "actor-isolated instance method 'register(target:action:capability:handler:)' can not be partially applied",
+    "nativeAndGuardianGroups": "ABSENT_ESRCH",
+    "signals": [],
+    "terminationReason": null,
+    "originalSourceUnchanged": true,
+    "sourceReview": "Root read the actual Mac RESULT and complete native-log SHA plus the original compiler diagnostics. Full raw artifacts remain retained at their original phase and are being transferred by source owner."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "check": "STATIC-INVERSE-ASSERTION01",
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_b0afcf2c45aa40e193ee1075f4b69b95/script.py\", line 48, in <module>\n    assert rev.count(newCompiled.encode())==1 and old.count(oldCompiled.encode())==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "claim": "Author-only evidence assembly; no product or test modification."
+}

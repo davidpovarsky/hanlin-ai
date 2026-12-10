@@ -1,0 +1,15 @@
+{
+  "atUTC": "2026-12-08T04:44:28.271836+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "status": "SOURCE_ONLY_NO_BLOCKING_FINDING_TEST_CALLSITE_CORRECTION",
+  "originalTestSHA256": "cf6a208bf2534f9c2bf6309d807ecc97731c1ae2e69bfec533fe061861c92858",
+  "candidateTestSHA256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4",
+  "originalCompileFailureResultSHA256": "16b3e7c9ffb29d9fb5b26090a884d180b5a31f880762b93dbad806cf97fa6390",
+  "originalRawLogSHA256": "9df668c27ccd34f118ae0362d2e9970b89f826ce004cc51adcd0f731db25541b",
+  "onlyExactSpecifiedReplacement": true,
+  "reason": "The original legacy actor-isolated public method is invoked directly with exactly its original target/action/capability/handler labels. The invalid Swift6 partial method reference is removed; no alternate product overload, unchecked isolation, assertion or test argument is introduced.",
+  "preserved": "All other bytes of the complete original test file, including every assertion and all8 method/13 expanded source cases, are byte-identical.",
+  "nativeCandidateExecuted": false,
+  "nativeOriginalCasesExecuted": 0,
+  "scope": "Source-only peer review of a compiler-proven test syntax correction. Fresh candidate runtime remainsNOT_RUN."
+}

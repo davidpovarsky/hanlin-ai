@@ -1,0 +1,38 @@
+{
+  "schema": "REVIEW_METHOD_CORRECTION_01",
+  "rawFirstRead": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":true,\"cwd\":null,\"cleanup\":true,\"command\":[\"sudo\",\"python3\",\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98ebdc2319e346139360bbc40f2b9781/script.py\"],\"output\":\"Traceback (most recent call last):\\n  File \\\"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98ebdc2319e346139360bbc40f2b9781/script.py\\\", line 36, in <module>\\n    assert dp.stdout==(R/\\\"PRODUCT.patch\\\").read_bytes()\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError\",\"duration\":0.43,\"returncode\":1,\"hub_request_id\":\"hreq_67593da9a2264c1c\"}"
+      }
+    ],
+    "structuredContent": {
+      "ok": false,
+      "interpreter": "python3",
+      "sudo": true,
+      "cwd": null,
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98ebdc2319e346139360bbc40f2b9781/script.py"
+      ],
+      "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_98ebdc2319e346139360bbc40f2b9781/script.py\", line 36, in <module>\n    assert dp.stdout==(R/\"PRODUCT.patch\").read_bytes()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+      "duration": 0.43,
+      "returncode": 1,
+      "hub_request_id": "hreq_67593da9a2264c1c"
+    },
+    "isError": false
+  },
+  "correction": {
+    "initialFailure": "hreq_67593da9a2264c1c; unstaged git diff returned no product delta because both exact candidate files were staged",
+    "correctedComparison": "git diff --binary <immutable base> -- <two product paths>",
+    "productChange": false
+  },
+  "resolution": {
+    "bytes": 8371,
+    "sha256": "af0ae227553f966c53633d96f0f8c5c22fa87247bba7b2dae1eaa83362af91f0",
+    "equalsFrozenPatch": true
+  }
+}

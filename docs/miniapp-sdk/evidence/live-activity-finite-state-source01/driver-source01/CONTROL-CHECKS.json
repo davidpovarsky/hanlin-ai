@@ -1,0 +1,41 @@
+{
+  "originalControlPreservedWithOnlyCommandAndCwdBinding": true,
+  "drivers": {
+    "NS-BASELINE.py": {
+      "normalizedControlBytes": 595,
+      "normalizedControlSHA256": "7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387",
+      "sourceSHA256": "d6a6a53a0587819eb1939891844c5821d2f1099c34c3036202b4085023cbb4db"
+    },
+    "EXPO-BASELINE.py": {
+      "normalizedControlBytes": 595,
+      "normalizedControlSHA256": "7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387",
+      "sourceSHA256": "88851ec7a732ad24dd03b837a46503516fa83c305ce6d55c7f7fb57cff3d7403"
+    },
+    "NS-GENERATE.py": {
+      "normalizedControlBytes": 595,
+      "normalizedControlSHA256": "7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387",
+      "sourceSHA256": "513f9af7e88213897ce354fab79f9c72ad77e109bce208dee95359e5e38a14b4"
+    },
+    "NS-CHECK.py": {
+      "normalizedControlBytes": 595,
+      "normalizedControlSHA256": "7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387",
+      "sourceSHA256": "5882fe7db509d8428e5b2b07e5610495aec31b929454e345f35c137559979e77"
+    },
+    "NS-CANDIDATE.py": {
+      "normalizedControlBytes": 595,
+      "normalizedControlSHA256": "7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387",
+      "sourceSHA256": "46df191faaf2097ae4e8d8a5ab35d7ee92b8853680537d73a48c01fcc4acb22c"
+    },
+    "EXPO-CANDIDATE.py": {
+      "normalizedControlBytes": 595,
+      "normalizedControlSHA256": "7ec1fe4b2b9b835dfd86e25f15e61c8be37f2db00249ab47bb730e2283484387",
+      "sourceSHA256": "369cd89fb42666799a4c548159fbdddd026d39b6bdc8005fc02a2448014cd7e9"
+    }
+  },
+  "originalChildrenSeconds": 60,
+  "termDrainSeconds": 5,
+  "killDrainSeconds": 2,
+  "outerSeconds": 180,
+  "newProcessController": false,
+  "newNodeASLimit": false
+}

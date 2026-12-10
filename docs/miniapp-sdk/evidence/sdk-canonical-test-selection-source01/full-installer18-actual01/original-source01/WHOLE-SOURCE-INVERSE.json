@@ -1,0 +1,116 @@
+{
+  "kind": "EXACT_ORIGINAL_INSTALLER_DRIVER_REVERSE",
+  "original": {
+    "bytes": 8647,
+    "sha256": "cd6f69528ffe8f4efb19818b0671a315d29f3c4a32029111a54de8af2653ac14"
+  },
+  "current": {
+    "bytes": 15283,
+    "sha256": "af3a40a5c0678173df8a8a8157f139f02b1670606e5c89f17b0a3063bcb0da56",
+    "gitBlob": "8449e5410f62d072305613846b0d0839a6b49512"
+  },
+  "operations": [
+    {
+      "label": "preserve observed tool links after command",
+      "from": "assert [snap(pathlib.Path(x[\"path\"])) for x in tools]==tools\nfor row in vector[\"toolLinks\"]:\n p=pathlib.Path(row[\"path\"]);s=p.lstat()\n assert p.is_symlink() and os.readlink(p)==row[\"linkTarget\"] and str(p.resolve(strict=True))==row[\"resolvedPath\"]\n assert {k:v for k,v in row.items() if k not in [\"isSymlink\",\"linkTarget\",\"resolvedPath\"]}=={\"path\":str(p),\"bytes\":s.st_size,\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"nlink\":s.st_nlink,\"device\":s.st_dev,\"inode\":s.st_ino,\"mtimeNs\":s.st_mtime_ns}\n",
+      "to": "assert [snap(pathlib.Path(x[\"path\"])) for x in tools]==tools\n"
+    },
+    {
+      "label": "repeat fresh comparisons after tool/custody reads before original Popen",
+      "from": "assert argv[:5]==[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\"] and selectedMethods==({\"baseline01\":4,\"candidate01\":18}[phase])\nassert min(shutil.disk_usage(root).free for root in monitoredFilesystems)>=3408*1024**2 and memavail()>=6656*1024**2\n",
+      "to": "assert argv[:5]==[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\"] and selectedMethods==({\"baseline01\":4,\"candidate01\":18}[phase])\n"
+    },
+    {
+      "label": "postrun whole own scope and original temporary roots",
+      "from": "\"ownAllocationAfter\":allocated(E),\"fixtureRootEmpty\":not any((D/\"fixture-tmp\").iterdir()),\"tmpRootEmpty\":not any((D/\"tmp\").iterdir()),\"phase\":phase,\"allSourcePhysicalIdentitiesExact\":True,\"sourceAndAuthorityControlsExact\":True",
+      "to": "\"ownAllocationAfter\":allocated(D),\"fixtureRootEmpty\":not any((D/\"fixture-tmp\").iterdir())"
+    },
+    {
+      "label": "preserve source physical metadata and exact control records even after failed baseline",
+      "from": " p=pathlib.Path(x[\"physical\"]);assert p.stat().st_size==x[\"bytes\"] and digest(p)==x[\"sha256\"];preserved.append(x[\"path\"])\n assert snap(p)==x[\"physicalIdentity\"]\nassert not any(p.is_symlink() for p in S.rglob(\"*\")) and {p.relative_to(S).as_posix() for p in S.rglob(\"*\") if not p.is_dir()}==set(expectedRows)\nassert digest(vectorPath)==hashlib.sha256(vectorBytes).hexdigest() and digest(authorityPath)==hashlib.sha256(authorityBytes).hexdigest()\nassert digest(D/\"STAGED-INPUTS.json\")==hashlib.sha256(stagedBytes).hexdigest() and snap(pathlib.Path(__file__))==ownDriverBefore\n",
+      "to": " p=pathlib.Path(x[\"physical\"]);assert p.stat().st_size==x[\"bytes\"] and digest(p)==x[\"sha256\"];preserved.append(x[\"path\"])\n"
+    },
+    {
+      "label": "truthful current phase outcome label",
+      "from": "\"installerSelection\":\"EXIT_ZERO_PENDING_CASE_RECONCILIATION\" if code==0 and reason is None else \"FAILED_OR_RESOURCE_REFUSED\",\"phase\":phase,\"selectedMethods\":selectedMethods",
+      "to": "\"full14\":\"EXIT_ZERO_PENDING_CASE_RECONCILIATION\" if code==0 and reason is None else \"FAILED_OR_RESOURCE_REFUSED\""
+    },
+    {
+      "label": "tighter original sampled known scope ceiling",
+      "from": "if delta>64*1024**2:reason=\"KNOWN_SCOPE_DISK\"",
+      "to": "if delta>512*1024**2:reason=\"KNOWN_SCOPE_DISK\""
+    },
+    {
+      "label": "retain separate filesystem measurements",
+      "from": "\"filesystemFreeBytes\":{str(root):shutil.disk_usage(root).free for root in monitoredFilesystems}",
+      "to": "\"diskFreeBytes\":shutil.disk_usage(D).free"
+    },
+    {
+      "label": "sample whole owned phase namespace",
+      "from": "own=allocated(E)[\"bytes\"];caches={str(x):allocated(x) for x in cacheRoots}",
+      "to": "own=allocated(D)[\"bytes\"];caches={str(x):allocated(x) for x in cacheRoots}"
+    },
+    {
+      "label": "monitor both original cache and owned tmpfs filesystems",
+      "from": "elif min(shutil.disk_usage(root).free for root in monitoredFilesystems)<3344*1024**2:reason=\"HOST_FREE_DISK\"",
+      "to": "elif shutil.disk_usage(D).free<4*1024**3:reason=\"HOST_FREE_DISK\""
+    },
+    {
+      "label": "tighter sampled group RSS",
+      "from": "elif rss>512*1024**2:reason=\"OBSERVED_GROUP_RSS\"",
+      "to": "elif rss>2*1024**3:reason=\"OBSERVED_GROUP_RSS\""
+    },
+    {
+      "label": "precise phase and reviewed finite trial limits in original preflight",
+      "from": "save(D/\"PREFLIGHT.json\",{\"atUTC\":utc(),\"phase\":phase,\"selectedMethods\":selectedMethods,\"candidateCommit\":vector[\"candidateCommit\"],\"sourceVectorSHA256\":hashlib.sha256(vectorBytes).hexdigest(),\"rootAuthoritySHA256\":hashlib.sha256(authorityBytes).hexdigest(),\"resourceNotice\":authority[\"resourceNotice\"],\"rootArchiveClosureSHA256\":authority[\"rootArchiveClosureSHA256\"],\"stagedInputsSHA256\":hashlib.sha256(stagedBytes).hexdigest(),\"aggregateMemoryForecastBytes\":640*1024**2,\"preflightMinimumFreeBytesPerFilesystem\":3408*1024**2,\"preflightMinimumMemAvailableBytes\":6656*1024**2,\"originalMntSourceWriteProhibitionBytes\":5*1024**3,\"cacheObservationIsFreshNotAssumedWarm\":True,\"argv\":argv,\"cwd\":str(S),\"taskEnvironment\":{k:env[k] for k in [\"PATH\",\"PYTHONPATH\",\"HANLIN_SDK_TEST_ROOT\",\"TMPDIR\",\"PYTHONDONTWRITEBYTECODE\",\"GIT_OPTIONAL_LOCKS\",\"GIT_CONFIG_NOSYSTEM\",\"GIT_CONFIG_GLOBAL\",\"GIT_NO_REPLACE_OBJECTS\"]},\"HOMEUnchanged\":True,\"tools\":tools,\"protected\":protected,\"knownCachesBefore\":beforeCaches,\"ownAllocationBefore\":beforeDisk,\"filesystemFreeBytes\":{str(p):shutil.disk_usage(p).free for p in monitoredFilesystems},\"memAvailableBytes\":memavail(),\"executionLimits\":{\"wallSeconds\":600,\"TERMSeconds\":10,\"KILLSeconds\":5,\"observedGroupRSSCeilingBytes\":512*1024**2,\"knownScopeIncrementalDiskCeilingBytes\":64*1024**2,\"eachLogBytes\":16*1024**2,\"duringMinimumMemAvailableBytes\":1024**3,\"duringMinimumFreeBytesPerFilesystem\":3344*1024**2,\"ASLimitImposed\":False},\"cacheScopeLimit\":\"Known cache paths and owned fixtures, not exhaustive global cache containment; no cache deletion/override or HOME change.\"})",
+      "to": "save(D/\"PREFLIGHT.json\",{\"atUTC\":utc(),\"argv\":argv,\"cwd\":str(S),\"taskEnvironment\":{k:env[k] for k in [\"PATH\",\"PYTHONPATH\",\"HANLIN_SDK_TEST_ROOT\",\"TMPDIR\",\"PYTHONDONTWRITEBYTECODE\",\"GIT_OPTIONAL_LOCKS\",\"GIT_CONFIG_NOSYSTEM\",\"GIT_CONFIG_GLOBAL\",\"GIT_NO_REPLACE_OBJECTS\"]},\"HOMEUnchanged\":True,\"tools\":tools,\"protected\":protected,\"knownCachesBefore\":beforeCaches,\"ownAllocationBefore\":beforeDisk,\"freeBytes\":shutil.disk_usage(D).free,\"memAvailableBytes\":memavail(),\"executionLimits\":{\"wallSeconds\":600,\"TERMSeconds\":10,\"KILLSeconds\":5,\"observedGroupRSSCeilingBytes\":2*1024**3,\"knownScopeIncrementalDiskCeilingBytes\":512*1024**2,\"eachLogBytes\":16*1024**2,\"duringMinimumMemAvailableBytes\":1024**3,\"duringMinimumFreeBytes\":4*1024**3,\"ASLimitImposed\":False},\"cacheScopeLimit\":\"Known cache paths and owned fixtures, not exhaustive global cache containment; no cache deletion/override or HOME change.\"})"
+    },
+    {
+      "label": "original unittest baseline four and candidate full eighteen",
+      "from": "argv=vector[\"argv\"][phase];selectedMethods=vector[\"selectedMethods\"][phase]\nassert argv[:5]==[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\"] and selectedMethods==({\"baseline01\":4,\"candidate01\":18}[phase])\n",
+      "to": "argv=[\"/usr/bin/python3\",\"-B\",\"-m\",\"unittest\",\"-v\",\"test_install\"]\n"
+    },
+    {
+      "label": "whole owned namespace cap includes both phase evidence",
+      "from": "beforeDisk=allocated(E);assert beforeDisk[\"bytes\"]<64*1024**2\nownDriverBefore=snap(pathlib.Path(__file__)); env=os.environ.copy()\n",
+      "to": "beforeDisk=allocated(D); env=os.environ.copy()\n"
+    },
+    {
+      "label": "current sixteen guards and unchanged actual cache paths",
+      "from": "assert protected==vector[\"protected\"]\ncacheRoots=[pathlib.Path(os.path.expanduser(x)) for x in [\"~/.cache/org.swift.swiftpm\",\"~/.cache/clang\",\"~/.swiftpm\"]]\nassert [str(p) for p in cacheRoots]==vector[\"cacheRoots\"]\nassert all(p.resolve(strict=False)==p for p in cacheRoots)\nassert all((p if p.exists() else p.parent).stat().st_dev==pathlib.Path(\"/root\").stat().st_dev for p in cacheRoots)\n",
+      "to": "cacheRoots=[pathlib.Path(os.path.expanduser(x)) for x in [\"~/.cache/org.swift.swiftpm\",\"~/.cache/clang\",\"~/.swiftpm\"]]\n"
+    },
+    {
+      "label": "qualify six unchanged tools and existing symlink entrypoints",
+      "from": "assert tools==vector[\"tools\"]\nfor row in vector[\"toolLinks\"]:\n p=pathlib.Path(row[\"path\"]);s=p.lstat()\n assert p.is_symlink() and os.readlink(p)==row[\"linkTarget\"] and str(p.resolve(strict=True))==row[\"resolvedPath\"]\n assert {k:v for k,v in row.items() if k not in [\"isSymlink\",\"linkTarget\",\"resolvedPath\"]}=={\"path\":str(p),\"bytes\":s.st_size,\"mode\":stat.S_IMODE(s.st_mode),\"uid\":s.st_uid,\"gid\":s.st_gid,\"nlink\":s.st_nlink,\"device\":s.st_dev,\"inode\":s.st_ino,\"mtimeNs\":s.st_mtime_ns}\nprotected=[snap(G/\"config\")]\n",
+      "to": "protected=[snap(G/\"config\")]\n"
+    },
+    {
+      "label": "physical current source and empty original fixture roots",
+      "from": " p=pathlib.Path(x[\"physical\"]);assert p==S/x[\"path\"] and p.resolve(strict=True)==p\n wanted=expectedRows[x[\"path\"]]\n assert x[\"sha256\"]==wanted[phase][\"sha256\"] and x[\"bytes\"]==wanted[phase][\"bytes\"] and x[\"gitMode\"]==wanted[\"gitMode\"]\n assert p.is_file() and p.stat().st_size==x[\"bytes\"] and digest(p)==x[\"sha256\"]\n assert stat.S_IMODE(p.stat().st_mode)==int(x[\"gitMode\"],8)&0o777\n assert p.lstat().st_uid==os.getuid() and p.lstat().st_nlink==1 and snap(p)==x[\"physicalIdentity\"]\nassert not any(p.is_symlink() for p in S.rglob(\"*\"))\nassert {p.relative_to(S).as_posix() for p in S.rglob(\"*\") if not p.is_dir()}==set(expectedRows)\nassert all(p.is_dir() and not list(p.iterdir()) for p in [D/\"fixture-tmp\",D/\"tmp\"])\n",
+      "to": " p=pathlib.Path(x[\"physical\"]);assert p.is_file() and p.stat().st_size==x[\"bytes\"] and digest(p)==x[\"sha256\"]\n assert stat.S_IMODE(p.stat().st_mode)==int(x[\"gitMode\"],8)&0o777\n"
+    },
+    {
+      "label": "bind actual original nine-row staged input record",
+      "from": "stagedBytes=(D/\"STAGED-INPUTS.json\").read_bytes();assert hashlib.sha256(stagedBytes).hexdigest()==authority[\"stagedInputsSHA256\"]\nstaged=json.loads(stagedBytes);assert len(staged[\"rows\"])==9\nassert staged[\"phase\"]==phase and staged[\"inputVectorSHA256\"]==hashlib.sha256(vectorBytes).hexdigest()\nassert {x[\"path\"] for x in staged[\"rows\"]}=={x[\"path\"] for x in vector[\"files\"]}\nexpectedRows={x[\"path\"]:x for x in vector[\"files\"]}\n",
+      "to": "staged=json.loads((D/\"STAGED-INPUTS.json\").read_bytes());assert len(staged[\"rows\"])==9\n"
+    },
+    {
+      "label": "explicit reviewed tmpfs and root-cache admission plus inert actual authority",
+      "from": "assert E.resolve(strict=True)==E and D.resolve(strict=True)==D and S.resolve(strict=True)==S\nassert stat.S_ISDIR(E.lstat().st_mode) and E.lstat().st_uid==os.getuid() and stat.S_IMODE(E.lstat().st_mode)==0o700\nassert any(row.split()[1:3]==[\"/dev/shm\",\"tmpfs\"] for row in pathlib.Path(\"/proc/mounts\").read_text().splitlines())\nvectorPath=E/\"INPUTS.json\";vectorBytes=vectorPath.read_bytes()\nassert vectorPath.resolve(strict=True)==vectorPath and stat.S_ISREG(vectorPath.lstat().st_mode) and vectorPath.lstat().st_nlink==1\nassert hashlib.sha256(vectorBytes).hexdigest()==\"e2cca984f3c875fe2a217c25d7fb13bc4072b2700943b7ca4bae024c1c6b9063\"\nvector=json.loads(vectorBytes);assert vector[\"namespace\"]==str(E) and len(vector[\"files\"])==9\nassert vector[\"candidateCommit\"]==\"f271a27f702837f5e2f0f3ea831f8c7431495fd2\"\nauthorityPath=D/\"ROOT-AUTHORIZATION.json\";authorityBytes=authorityPath.read_bytes();authority=json.loads(authorityBytes)\nassert authorityPath.resolve(strict=True)==authorityPath and stat.S_ISREG(authorityPath.lstat().st_mode) and authorityPath.lstat().st_nlink==1 and authorityPath.lstat().st_uid==os.getuid()\nassert authority[\"kind\"]==\"ROOT_CANONICAL_INSTALLER_TEST_AUTHORITY\" and authority[\"approved\"] is True and authority[\"phase\"]==phase\nassert authority[\"namespace\"]==str(E) and authority[\"driverSHA256\"]==digest(pathlib.Path(__file__))\nassert authority[\"inputVectorSHA256\"]==hashlib.sha256(vectorBytes).hexdigest() and authority[\"controls\"]==vector[\"controls\"]\nassert isinstance(authority[\"resourceNotice\"],str) and authority[\"resourceNotice\"].startswith(\"msg-\")\nassert authority[\"rootArchivePhaseComplete\"] is True\nassert isinstance(authority[\"rootArchiveClosureSHA256\"],str) and len(authority[\"rootArchiveClosureSHA256\"])==64 and all(c in \"0123456789abcdef\" for c in authority[\"rootArchiveClosureSHA256\"])\nif phase==\"candidate01\":\n prior=authority[\"priorBaseline\"];assert prior[\"classification\"]==\"EXPECTED_FEATURE_ABSENCE\"\n for name,key in [(\"RESULT.json\",\"resultSHA256\"),(\"PROVIDER-TERMINAL.json\",\"providerTerminalSHA256\"),(\"ROOT-CLOSURE.json\",\"rootClosureSHA256\")]:\n  p=E/\"baseline01\"/name;assert p.resolve(strict=True)==p and stat.S_ISREG(p.lstat().st_mode) and p.lstat().st_nlink==1 and digest(p)==prior[key]\nfor name in [\"PREFLIGHT.json\",\"LAUNCH.json\",\"stdout.log\",\"stderr.log\",\"RESULT.json\",\"POSTRUN.json\"]:\n assert not os.path.lexists(D/name)\nassert os.environ.get(\"HOME\")==vector[\"HOME\"]==\"/root\"\nfor key in [\"GIT_CONFIG_COUNT\",\"GIT_CONFIG_PARAMETERS\",\"GIT_TEMPLATE_DIR\",\"GIT_CONFIG_SYSTEM\"]:\n assert not os.environ.get(key)\nmonitoredFilesystems=[E,pathlib.Path(\"/root\")]\nassert E.stat().st_dev==26 and pathlib.Path(\"/root\").stat().st_dev==2049\nassert min(shutil.disk_usage(p).free for p in monitoredFilesystems)>=3408*1024**2 and memavail()>=6656*1024**2\n",
+      "to": "assert shutil.disk_usage(D).free>=5*1024**3 and memavail()>=5*1024**3\n"
+    },
+    {
+      "label": "owned tmpfs phase binding",
+      "from": "E=pathlib.Path(\"/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3\")\nassert len(sys.argv)==2 and sys.argv[1] in (\"baseline01\",\"candidate01\")\nphase=sys.argv[1];D=E/phase\n",
+      "to": "D=pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-full14-actual01\")\n"
+    },
+    {
+      "label": "phase CLI import",
+      "from": "import pathlib,json,hashlib,subprocess,os,time,datetime,signal,shutil,stat,resource,sys\n",
+      "to": "import pathlib,json,hashlib,subprocess,os,time,datetime,signal,shutil,stat,resource\n"
+    }
+  ],
+  "wholeInverseExact": true,
+  "execution": false
+}

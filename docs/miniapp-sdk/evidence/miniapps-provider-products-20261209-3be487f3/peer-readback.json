@@ -1,0 +1,533 @@
+{
+  "schema": "INDEPENDENT_PROVIDER_PROJECTION_PEER_READBACK_1",
+  "atUTC": "2026-12-09T17:41:16.814731+00:00",
+  "reviewSHA256": "6d140fce76070a891f5e01f627bbb199da995270249aec87554adb3fd615b5ec",
+  "manifestSHA256": "aee1f0d63fba5e74ad57e638e5d6324f61ae960eb2749e1a770f7952149aa433",
+  "payloads": 74,
+  "payloadBytes": 1187318,
+  "exactMembership": true,
+  "allPayloadBytesModesExact": true,
+  "copiedOriginsReverified": 48,
+  "authorManifestUnchanged": true,
+  "rows": [
+    {
+      "path": "ACTUAL-RUN-CHECKS.json",
+      "bytes": 4200,
+      "sha256": "b11e3793ad44d1c6d0716e4bb7413bbb02d4cd272f7adcd2e61609b193c5c08d",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "AUDIT-DEPENDENCY-REVIEW.json",
+      "bytes": 8524,
+      "sha256": "eec5ea39a241aa67d5d7f2377df484acf51136e23f461b5997d08bd04706458d",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "AUTHOR-MANIFEST-CHECKS.json",
+      "bytes": 38193,
+      "sha256": "4a82408631c6dbf108c03b928101b98cc7ce2db741b47f7ed21980ea64240296",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/Diagnostics/FREEZE-CONNECTOR-ERROR.json",
+      "bytes": 1881,
+      "sha256": "690c514bf27fa31505b60e8a929c8af6f7907643f1be5d8999c2afe8956e05fb",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/Diagnostics/WORKTREE-SETUP-FAILURES.json",
+      "bytes": 7442,
+      "sha256": "c3f04be87e17054c9ea0cbf80cf03ef4360d61ededdb4d436e7b77a154ca64c4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/FINAL-CUSTODY.json",
+      "bytes": 4412,
+      "sha256": "f44089fa142472dc74aac1ba80e03f4faa8740e578a7ded0942f6613336f45b0",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/IMMUTABLE01-READBACK.json",
+      "bytes": 13156,
+      "sha256": "4f7e19f6d4686686c8a75ab61b1045a27bd12fa1c585f52ceb9288547b509c47",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/MANIFEST.json",
+      "bytes": 11868,
+      "sha256": "f16a205dfa73f43eb1c2f7452382731c9f5f368da85316d58d6d121003761a77",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/PLAN.json",
+      "bytes": 2490,
+      "sha256": "c1b3d86407396e15d3732f4479029d4efa29d2dcc356d890d0588a4d8ba28664",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/PRODUCT.patch",
+      "bytes": 621,
+      "sha256": "221c78ea5871e8d21a6641af9442b317e663165d3f521e2213730fa9e3a56cd5",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/README.md",
+      "bytes": 2969,
+      "sha256": "2fa66f73fed7b12505813f894e1d45693ed6401160a072c81eafaafc9ed78dbd",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/SOURCE-CHECKS.json",
+      "bytes": 6059,
+      "sha256": "e0cc8c6d472027f74b4437996e6955bcdc8897ab9a84a71922c6b454cac5cb32",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/SOURCE-EDIT.json",
+      "bytes": 932,
+      "sha256": "77410314319697f790378cf8b0a2c079cc9ee9cc586030a92c38862df57dea76",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/TEST-INPUT-VECTOR-ACTUAL.json",
+      "bytes": 7729,
+      "sha256": "24fbfd5838b8567100f07a6b9e515a390fe20971ca4f08e77a0f23b26d6616c8",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/TEST-LEDGER.json",
+      "bytes": 2662,
+      "sha256": "ef45282bf66931990b5d10a502a7dfbe008755b82732a02dfc02e962562e1604",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/FAILED.json",
+      "bytes": 345,
+      "sha256": "c00b70ce941128946300a84b816fee35c5a4b4b9d25eb9dcd55545f078ddbc15",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/GCP-TERMINAL.json",
+      "bytes": 552,
+      "sha256": "1657fd222d089b40ffc2bf78bacbd2123e51e5f36a1fd9dfbbd1388272302b03",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/POSTRUN-CUSTODY.json",
+      "bytes": 4460,
+      "sha256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/PRE.json",
+      "bytes": 6817,
+      "sha256": "94a553f56a367830f4c880d48d31322f109ebbdcbf845f422008632797e9834a",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/project-graph-selectors.json",
+      "bytes": 2927,
+      "sha256": "0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/project-graph-selectors.stderr",
+      "bytes": 2045,
+      "sha256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/baseline01/project-graph-selectors.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/GCP-TERMINAL.json",
+      "bytes": 781,
+      "sha256": "991e05d163a358985f78dfa698bf4d457418b59baf7469eadf3f46e879d60367",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/POSTRUN-CUSTODY.json",
+      "bytes": 4534,
+      "sha256": "15e66f06afeabb9975dc049c6be0b9d3ff74918d7483c691d8bc43d6adf92d61",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/PRE.json",
+      "bytes": 6818,
+      "sha256": "5ebeedbcca39f949046f85ea8b598224dc16ec75d32f6358cdb674fd106acea4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/SUMMARY.json",
+      "bytes": 663,
+      "sha256": "a33dc4c92c0a51e5f7556d39fde0ce57f464cd30812e5713b8625c96addaba38",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/project-graph-selectors.json",
+      "bytes": 1163,
+      "sha256": "d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/project-graph-selectors.stderr",
+      "bytes": 318,
+      "sha256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/candidate01/project-graph-selectors.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/driver-source01/REVERSE-OPERATIONS.json",
+      "bytes": 10071,
+      "sha256": "1027bcb394b77532527163fd76cdbf40627b18d59b5bc1ac38c579ce7aa3cb13",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/driver-source01/RUN.py",
+      "bytes": 6752,
+      "sha256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/driver-source01/SOURCE-CHECKS.json",
+      "bytes": 780,
+      "sha256": "603558022d50aa2d30703498852f23cc45001462c6d5ae5bdaea3ba4ba5d5a80",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Author/original-driver/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "COPIED-ORIGINS.json",
+      "bytes": 18372,
+      "sha256": "47ab685bc89736bce491daed5f3b442fc7d8b7a9234a99ac77a818f91f6bd28b",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "CURRENT-INPUT-CHECKS.json",
+      "bytes": 9030,
+      "sha256": "363951a8043b6b2c01249063c9ca6b394e84c61d6b4935d2d6b1bafafc5e24b9",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "DRIVER-AND-TEST-SOURCE-CHECKS.json",
+      "bytes": 2088,
+      "sha256": "f2874f1e04d807d3087c4a309e2c7a974eb65e406240c84c8e59945b40b9c5ba",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/INITIAL-ORCHESTRATION.json",
+      "bytes": 344,
+      "sha256": "e90441bb472ca2fe366d3ff1646354394a618c308105bb411c66d6543fd060c8",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/STATIC-CHECKS-PRINT-DIAGNOSTIC.json",
+      "bytes": 1459,
+      "sha256": "51da3e14f97f7be7c835e7a3d352f8b858c2307a8ac3fd62a76c06523c18fbfa",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/STATIC-PBX-EXTRACTOR-CORRECTION.json",
+      "bytes": 709,
+      "sha256": "4341aca88e1acb57808e2fbd65e65233f4ef2e7f6f67797d4ec7d89fb86e8565",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Diagnostics/STATIC-PBX-EXTRACTOR-INITIAL.json",
+      "bytes": 1238,
+      "sha256": "2a39a93fd5e1d426d69ae7f5a555f62054c21bb65bc917650701135bbd7c63a0",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "FIXED-READSET.json",
+      "bytes": 2230,
+      "sha256": "f62b873019a979cc797c2861c560d7780c209509f8fd4d2ae488cb2c6afa1ef5",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "IMPORT-CLOSURE-READSET.json",
+      "bytes": 1039,
+      "sha256": "4da39502154c83f2ad6c878c87c4926ed9a3e1dbbae699340f6a2727f0361342",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "INVENTORY-104-VECTOR.json",
+      "bytes": 18818,
+      "sha256": "840a2336acdce2ef13771a1f91f2b3f3e7753279c16b5647a3901f29dbac4941",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "PRODUCT-GRAPH-CHECKS.json",
+      "bytes": 16870,
+      "sha256": "b1c1038c6eab3f359c013ece0aa8b5159ef7f7a4ef78ce690f4a9f4e2ff17ad1",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "REACHABILITY-REFS-VECTOR.json",
+      "bytes": 53575,
+      "sha256": "68966047f906501b4c1591ee4026c2c0408a3332544fd4866307531b6c65d066",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "READSET-READ.py",
+      "bytes": 3144,
+      "sha256": "51171fc75031b7364c1fb5d540e4b5a8b9a37067c325181609ead55170f717ae",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 11731,
+      "sha256": "6d140fce76070a891f5e01f627bbb199da995270249aec87554adb3fd615b5ec",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/Audit/miniapp-runtime-contract.mjs",
+      "bytes": 15553,
+      "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21751,
+      "sha256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/run.sh",
+      "bytes": 6741,
+      "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/run_provider.sh",
+      "bytes": 10655,
+      "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "bytes": 16147,
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/validate.py",
+      "bytes": 4902,
+      "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/CI/IntegrationValidation/verify_results.py",
+      "bytes": 2258,
+      "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Readset/Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "Source/Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21837,
+      "sha256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "VERIFY-ACTUALS-AND-DEPENDENCIES.py",
+      "bytes": 11909,
+      "sha256": "a4fcab822ea8eb0391868a9c22800539ca4ef5236e4f02e69cfa777bb9dc108f",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "VERIFY-ACTUALS-AND-DEPENDENCIES.py.json",
+      "bytes": 76,
+      "sha256": "3eae474aaaa2038a110b10396e676e1ebfa1ba5bbf615c82be728b044e77e9a8",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "VERIFY-STATIC-RESUME.py",
+      "bytes": 8005,
+      "sha256": "332d5d72f7b95e436d38f0eab259745feb8146ad9e07de105be679423ee233f9",
+      "mode": 420,
+      "verified": true
+    },
+    {
+      "path": "VERIFY-STATIC.py",
+      "bytes": 11484,
+      "sha256": "4ed876b064b67ca30bf77ca1bfc2a03d5b65a85c59321efb8c5ac0a3b5a53044",
+      "mode": 420,
+      "verified": true
+    }
+  ],
+  "executionScope": "Metadata readback only; zero tests/producer/validator/native/Mac calls."
+}

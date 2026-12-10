@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/miniapps_share",
+  "integrationOwner": "/root",
+  "kind": "LOCAL_SOURCE_PUBLICATION_BINDING",
+  "sourceManifestSHA256": "1313037db14e3a3ffe106b484eb3212fd6f7f4af8fe249e1a43245a6eff6c323",
+  "peer": {
+    "owner": "/root/shortcuts_source",
+    "reviewSHA256": "84724231c7fbaccb867489811b5ab653ba2740e4ad11287348a407a16c8c1a4d",
+    "manifestSHA256": "c16229cdd60be8c0baf4cb1f5971f64194e5cd8f01223c5dde69393fbeebfea3",
+    "transferSHA256": "66f8a7fb3f76166a2476692caa817e0de013e8ac77efcd080a5a8e2e539dda32",
+    "finding": "No blocking scoped source finding. Full receipt read by source owner before publication."
+  },
+  "assignmentHistory": "The frozen REQUIREMENTS.json names the original Presentation reviewer. Root reassigned the independent review to Source before Presentation began; Source847242 is the completed peer. Frozen prior assignment/status records remain byte-exact.",
+  "actualEvidence": {
+    "baseline": {
+      "newMethods": 4,
+      "failed": 3,
+      "passed": 1,
+      "exitCode": 1,
+      "timedOut": false,
+      "resultSHA256": "31b320a99403e9ec78e122480558adb5c38b5c32b4eb703f96aac5d891a85630"
+    },
+    "candidate": {
+      "topLevelMethods": 21,
+      "nestedOutcomes": 16,
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "exitCode": 0,
+      "timedOut": false,
+      "resultSHA256": "759a9ce8c26e0926413f22341a0c23d70d7c109f9fa8f083e6ecb38a198106de"
+    },
+    "sameTestSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+    "originalTestBytesPreserved": 17366
+  },
+  "publicationBoundary": {
+    "localCommitAuthorized": true,
+    "remotePushAuthorized": false,
+    "rootWorktreeEdit": false,
+    "PR47Change": false,
+    "testsReplayed": false,
+    "native": "NOT_RUN",
+    "Swift": "NOT_RUN"
+  },
+  "rawEvidencePolicy": "All raw baseline/candidate logs are copied byte-exact. Product-only diff --check passed. The whole evidence diff --check returned2 for six retained raw baseline stdout whitespace lines; these are original failure-log bytes, not a source failure. No raw log or patch was normalized, hidden or reclassified.",
+  "stagingHistory": "The initial ordinary add staged21 paths but rejected four ignored raw .log paths. Read-only diagnostics were retained; an exact four-path git add -f then staged the already verified logs. No ignore/config edits or test replay.",
+  "preservedPublicationRecords": [
+    {
+      "path": "STAGING-DIAGNOSTIC.json",
+      "sha256": "ddc9414580c1380c60c2087d832adabf4c71881700f841180ac87484fd9b3e22"
+    },
+    {
+      "path": "STAGING-LOG-PATH-DIAGNOSTIC.json",
+      "sha256": "9127ccac98973cf93c001f1b4eb09111da785c3dbc38e1e8c78a0dee47b5bb1e"
+    },
+    {
+      "path": "STAGED-SOURCE-REVIEW.json",
+      "sha256": "1e49720c0aa73c117b657e19bdce7d1f62f358ffac4bd42bf5951bc957c5bff3"
+    }
+  ],
+  "additionalRawDiagnostic": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-action-error-display-publication01/FULL-DIFF-CHECK.stdout",
+    "sha256": "8467c576560cf6801254ac5a43bf4ce53c41f368754acf145e3ab3b9dc685ddb",
+    "bytes": 552,
+    "note": "Retained exact in the durable publication folder; STAGED-SOURCE-REVIEW also records this output verbatim as a JSON string."
+  },
+  "sourceFreezeStatus": "Original source MANIFEST peerReview=PENDING/commitPerformed=false describe the earlier immutable freeze and are not rewritten. This separate binding records the completed review and authorized publication."
+}

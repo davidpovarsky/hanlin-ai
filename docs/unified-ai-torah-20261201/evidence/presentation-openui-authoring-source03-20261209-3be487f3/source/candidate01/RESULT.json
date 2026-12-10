@@ -1,0 +1,54 @@
+{
+  "scope": "Original Node authoring file: four appended OpenUI/discriminator methods plus three unchanged relevant compatibility methods. All other original methods are source-preserved, not re-executed.",
+  "argv": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=^(OpenUI native|native widget presentation discriminators|ScriptWidget keeps original source|the exported system-surface declaration|system native presentations require)",
+    "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3",
+  "environmentBindings": {
+    "HANLIN_AUTHORING_TYPESCRIPT": "file:///mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "HANLIN_AUTHORING_TMP": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/candidate01/tmp",
+    "HANLIN_MINIAPP_REPOSITORY_ROOT": "/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3"
+  },
+  "beganAt": "2026-12-09T13:54:32.085139+00:00",
+  "endedAt": "2026-12-09T13:56:32.433313+00:00",
+  "durationSeconds": 120.34822828695178,
+  "timeoutSeconds": 120,
+  "returncode": 1,
+  "timedOut": true,
+  "pid": 3684396,
+  "pgid": 3684396,
+  "signals": [
+    "SIGTERM"
+  ],
+  "knownScopeObservations": [
+    {
+      "pid": "ESRCH",
+      "pgid": "PRESENT"
+    },
+    {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    }
+  ],
+  "fixtureResidue": [
+    "hanlin-authoring-vVhCIt"
+  ],
+  "productSHA256": "871475df8bc9850857ab2a8172c68cd5eb6496e5c4d79841719ca1a435bf52cd",
+  "testSHA256": "972d591437316ae1f032d086f6c85650cd479851799c8e3f0bad1e7924866efb",
+  "logs": [
+    {
+      "path": "stdout.log",
+      "bytes": 1413,
+      "sha256": "7c2132fd4c13f407143d39f82aae853050841c22949cd07a80ec31d91db2e9f3"
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "nativeTests": "NOT_RUN"
+}

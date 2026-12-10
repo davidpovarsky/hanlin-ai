@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "status": "STATIC_SOURCE_VERIFIED_NATIVE_NOT_RUN",
+  "base": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "originals": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "gitBlob": "533ba89dc1a2f547d33f2c8a587684b831bbea88"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 4863,
+      "sha256": "4b20056ba96ba0ed9561d32c3b8e8e93bd89d5a6aa093eb5a1a4d8a1b9f0951e",
+      "gitBlob": "99f6d1ba4968066da514a7f62f9bd6d63dc96dbd"
+    }
+  ],
+  "candidate": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 761820,
+      "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+      "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 6727,
+      "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd",
+      "gitBlob": "c390d19c182bfd48368023694b51515d5eab3fd2"
+    }
+  ],
+  "readset": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "bytes": 10625,
+      "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+      "gitBlob": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+      "bytes": 829,
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e",
+      "gitBlob": "42cd9a756ffafa173c74f54e131b670428d12e19"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310"
+    }
+  ],
+  "catalog": {
+    "oldEntries": 1465,
+    "newEntries": 1469,
+    "onlyFourKeysAdded": true,
+    "all1465OldEntriesExact": true,
+    "duplicateKeys": false,
+    "sourceLanguageAndVersionExact": true,
+    "exactEnglishSourceKeys": true,
+    "languages": [
+      "en",
+      "he",
+      "zh-Hans"
+    ]
+  },
+  "tests": {
+    "originalMethods": 5,
+    "candidateMethods": 5,
+    "modifiedMethod": "originalTranslationTablesRemainAvailable(locale:)",
+    "existingLocaleArguments": [
+      "en",
+      "he",
+      "zh-Hans"
+    ],
+    "priorLookupsPerLocale": 3,
+    "candidateLookupsPerLocale": 7,
+    "newLookups": 12,
+    "oldLookups": 9,
+    "fourOtherMethodsAndGuardsExact": true,
+    "originalBundleLookupAssertionExact": true,
+    "nativeStatus": "NOT_RUN",
+    "compiledResourceStatus": "NOT_RUN",
+    "runtimeFailureObserved": false
+  },
+  "inverse": {
+    "wholeFiles": 2,
+    "exactReplacementGroups": 5,
+    "restoredOriginalBytes": true
+  },
+  "patch": {
+    "bytes": 6635,
+    "sha256": "15d55b63ac9676a2a83c9a997bc0420ca524c63e140a564c3dbad58ff509037e",
+    "gitBlob": "dd5257278ab5b0ffe5a976db6555c06ae56fc5d7"
+  },
+  "ownershipNotice": "msg-abaf7e5e25ad4249bd6fc7b2d74d113c",
+  "productModes": {
+    "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings": "100644",
+    "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift": "100644"
+  },
+  "metadataVerification": {
+    "mechanism": "Bounded metadata-only Python JSON parsing, hashing, Git-blob identity and literal whole-source reversals; no import of product/test source.",
+    "durationSeconds": 0.33,
+    "providerReturncode": 0
+  },
+  "preservation": {
+    "controllerUnchanged": true,
+    "englishKeysUnchanged": true,
+    "sourceLanguage": "zh-Hans",
+    "originalCatalogBytesRestoredByInverse": true,
+    "originalTestBytesRestoredByInverse": true,
+    "frozenShareInputsUntouched": true
+  },
+  "coordination": {
+    "notice": "msg-abaf7e5e25ad4249bd6fc7b2d74d113c",
+    "sourcePeer": "/root/shortcuts_source",
+    "author": "/root/miniapps_share",
+    "scope": "Existing inclusive GCP 16 MiB disk /128 MiB RAM source and metadata",
+    "overlapResponses": {
+      "shortcuts_source": "No active catalog/test writer; own SDK NativeData/ActionsChecks only.",
+      "presentation_sdk": "No active writer in exact catalog or tests; current postmanual work is separate."
+    }
+  },
+  "guidance": {
+    "base": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+    "agentInstructions": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+    "projectGuidance": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+    "team": "914bd46ac31e882f3f3fbb9ea96f5880a95571f6",
+    "assignments": "d87b147fb675d2a02a455da8b2c8ffade45f3a48",
+    "asanaPolicy": "645269db0d0c7dc90cb5e35efc637e41c2089aca",
+    "engineeringRole": "3be1a49a9a4f3d691a54ffa10089b78e13f7a449",
+    "nestedInstructionsFound": []
+  }
+}

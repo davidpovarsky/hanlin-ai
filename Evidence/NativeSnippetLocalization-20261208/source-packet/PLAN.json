@@ -1,0 +1,102 @@
+{
+  "actualMacNamespaceAbsentProof": null,
+  "actualMacProcessClosure": null,
+  "actualMacResourceLedger": null,
+  "actualMacSwiftToolchain": null,
+  "baseCommit": "f0ad12454cc654a9954d829002de10fb8d76ff90",
+  "existingRecipe": {
+    "bytes": 3261,
+    "mode": "0644",
+    "path": "EXECUTION-RECIPE.json",
+    "sha256": "8679c015a04f0e0e9bea6664e4cb43495e69829c8539966a884e35e9d1228ba3"
+  },
+  "inputClosure": {
+    "bytes": 2217,
+    "mode": "0644",
+    "path": "INPUT-CLOSURE.json",
+    "sha256": "9737cd60a900d560a5a5e553e662aab39cbec900bd03abe19d4ed917bb127843"
+  },
+  "limits": [
+    "The historical GCP preflight ec05 failed before tests or its generator check; it remains FAILED, not two-test PASS.",
+    "A separate root generator --check at21:30:42 returned0 and is retained; this is not the two-test result.",
+    "Module-cache environment hooks do not establish complete installed SwiftPM shared-cache isolation; runtime path behavior remains an observed environment matter.",
+    "Even if run on Mac, these tests establish original installation/selected projection behavior using the tests own fixtures. Native AppIntent extraction and real Hebrew/English UI/RTL remain NOT_RUN."
+  ],
+  "methodCount": 2,
+  "namespace": "/Users/m1/builds/hanlin-appintents-localization-3be487f3",
+  "operationalBounds": {
+    "authority": "Root current task explicitly retains this existing operational recipe; the exact failed historical inline launcher is not present in the retained directory. No byte-identical launcher claim is made.",
+    "outerSeconds": 220,
+    "ownedGroupCleanupSeconds": 5,
+    "testTimeoutSeconds": 180
+  },
+  "owner": "/root/shortcuts_source",
+  "packet": {
+    "bytes": 117584,
+    "mode": "0644",
+    "path": "SOURCE-PACKET.tar.gz",
+    "sha256": "b00552deccea0fe142b0a72bbe34538f36cef61d36cff54050606a5b528b7843"
+  },
+  "packetReview": {
+    "bytes": 1299,
+    "mode": "0644",
+    "path": "PACKET-REVIEW.json",
+    "sha256": "3385761437d72de3e31cf0b66e5fa623f1e1efa09fa4c2f8b84eafc15edf4201"
+  },
+  "plannedCommands": [
+    [
+      "<actualPythonPath>",
+      "-B",
+      "Scripts/SDK/generate_app_intents_resources.py",
+      "--check"
+    ],
+    [
+      "<actualPythonPath>",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "Scripts.SDK.tests.test_app_intents_install.AppIntentsHostResourceInstallTests"
+    ]
+  ],
+  "rootAdmission": null,
+  "schemaVersion": 1,
+  "sixFileScope": {
+    "bytes": 3514,
+    "mode": "0644",
+    "path": "SOURCE-SCOPE.json",
+    "sha256": "6f1decc33d385ac24c59afc9736256d9732690c1cb9e2126fda0adadb9ae4a78"
+  },
+  "sourceBytes": 934584,
+  "sourceCommit": "BASE_PLUS_EXACT_OWNER_OVERLAY_NOT_A_NEW_COMMIT",
+  "sourceCount": 7,
+  "sourceDiscovery": {
+    "bytes": 1977,
+    "mode": "0644",
+    "path": "DISCOVERY.json",
+    "sha256": "7dd79cc2adce03fa4a175fb9dc5ab55356807f81ffa213ed950c307d7cc436b1"
+  },
+  "sourceManifest": {
+    "bytes": 4248,
+    "mode": "0644",
+    "path": "SOURCE-MANIFEST.json",
+    "sha256": "0a0983fd2d6231f1faf115229a9712411cf8a89bdb9754c3a2c7a8a0bf328d18"
+  },
+  "sourceWorktree": "/mnt/development/projects/worktrees/hanlin-native-snippet-localization-3be487f3",
+  "stageAuthorized": false,
+  "stagingContract": [
+    "Use the existing root-owned source transfer/materialization mechanism and exact packet. No new native controller is supplied.",
+    "Future namespace must be absent and non-symlink before any write; stage only exact seven source files plus SOURCE-MANIFEST.json.",
+    "Preserve the listed physical modes; no links, arbitrary tar members or existing destination overwrite.",
+    "Record actual stage ownership/hash/mode and actual toolchain/resource admission before either command."
+  ],
+  "status": "SOURCE_PACKET_READY_FOR_ROOT_REVIEW_NOT_RUN",
+  "tarMembers": 8,
+  "testsAuthorized": false,
+  "validationContract": [
+    "Run the original generator --check and exactly AppIntentsHostResourceInstallTests using the original unittest entry point.",
+    "A two-method PASS requires both exact case IDs, no failure/error/skip, original return0 and proven owned process/group closure.",
+    "Record stdout/stderr/return/duration plus source hash/mode pre/post; retain any failed attempt.",
+    "Do not run imported SDKInstallTests methods, other suites, product compile, native artifact install, remote package resolve, simulator or UI."
+  ]
+}

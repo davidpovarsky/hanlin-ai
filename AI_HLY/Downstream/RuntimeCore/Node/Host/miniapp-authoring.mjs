@@ -416,7 +416,54 @@ async function validateNativePresentations(input, sdk, compiler) {
   const diagnostics = [...metadataDiagnostics];
   const visited = new Set();
   for (const [identifier, presentation] of Object.entries(declarations)) {
-    if (!presentation || !['expo', 'scriptwidget'].includes(presentation.engine) ||
+    if (presentation?.contentType === 'openUI') {
+      // Validate the shared declaration and text envelope, not another OpenUI
+      // language or catalog. The installed Share host resolves the exact profile
+      // and its capabilities through the original native renderer.
+      const validKey = value => typeof value === 'string' && value.length > 0
+        && Buffer.byteLength(value, 'utf8') <= 256
+        && Buffer.from(value, 'utf8').toString('utf8') === value
+        && !/[\p{Cc}\p{Cf}]/u.test(value);
+      const matches = entries.filter(entry => entry?.id === identifier);
+      if (!['expo', 'nativescript'].includes(input.engine)
+          || matches.length !== 1 || matches[0].kind !== 'appIntent'
+          || typeof presentation.sourcePath !== 'string'
+          || !validKey(presentation.profileID) || !Number.isSafeInteger(presentation.profileVersion)
+          || presentation.profileVersion <= 0 || !validKey(presentation.resultStateKey)
+          || ['engine', 'sourceFormat', 'actions', 'input'].some(key => Object.hasOwn(presentation, key))) {
+        diagnostics.push(finding('MINIAPP_NATIVE_PRESENTATION_INVALID',
+          'OpenUI presentation ' + identifier + ' requires one appIntent entrypoint, sourcePath, an exact positive profile version, profileID and resultStateKey, without widget-only fields.',
+          'script.json', 'Use the OpenUIPresentationDefinition from the original system-surface declarations; native profile and Share availability are checked by the installed host.'));
+        continue;
+      }
+      const entryFile = child(input.sourceRoot, presentation.sourcePath);
+      if (presentation.sourcePath.includes('\\') || /^\p{L}:/u.test(presentation.sourcePath)
+          || slash(path.relative(input.sourceRoot, entryFile)) !== presentation.sourcePath) {
+        diagnostics.push(finding('MINIAPP_PRESENTATION_SOURCE_INVALID',
+          'OpenUI sourcePath must be a normalized package-relative path.', presentation.sourcePath));
+        continue;
+      }
+      if (!await fs.stat(entryFile).then(info => info.isFile(), () => false)) {
+        diagnostics.push(finding('MINIAPP_PRESENTATION_SOURCE_MISSING',
+          'Native presentation source does not exist: ' + presentation.sourcePath, presentation.sourcePath));
+        continue;
+      }
+      const actual = await fs.realpath(entryFile);
+      if (!inside(input.sourceRoot, actual)) throw new Error('Project source resolves outside its source directory: ' + presentation.sourcePath);
+      const bytes = await fs.readFile(actual);
+      const program = bytes.toString('utf8');
+      if (!program.trim() || !Buffer.from(program, 'utf8').equals(bytes)) {
+        diagnostics.push(finding('MINIAPP_PRESENTATION_PROGRAM_INVALID',
+          'OpenUI source must contain a nonempty UTF-8 program.', presentation.sourcePath));
+        continue;
+      }
+      // The existing package copier retains these bytes verbatim. Native import
+      // still enforces its original program limits and profile/rendering contract.
+      sourceFiles.push(entryFile);
+      continue;
+    }
+    if (!presentation || (Object.hasOwn(presentation, 'contentType') && presentation.contentType !== 'widget')
+        || !['expo', 'scriptwidget'].includes(presentation.engine) ||
         !['jsx', 'tsx', 'javascript', 'expo-layout'].includes(presentation.sourceFormat) ||
         (presentation.sourceFormat === 'expo-layout' && presentation.engine !== 'expo') ||
         typeof presentation.sourcePath !== 'string') {
@@ -481,18 +528,49 @@ async function validateNativePresentations(input, sdk, compiler) {
   return {programs, sourceFiles, diagnostics: deduplicate(diagnostics)};
 }
 
-async function copyNativePresentationSources(input, programs, stage, declaredSources = []) {
+async function copyNativePresentationSources(input, programs, stage, declaredSources = [], protectedPaths = []) {
   const sources = new Set(declaredSources);
+  const openUISources = new Set(Object.values(input.script.nativePresentations ?? {})
+    .filter(presentation => presentation?.contentType === 'openUI')
+    .map(presentation => child(input.sourceRoot, presentation.sourcePath)));
+  const mayCopyOpenUI = async (relative, bytes, target) => {
+    const conflict = () => Object.assign(
+      new Error('OpenUI presentation sources and resources must not replace generated or retained package content: ' + relative),
+      {miniAppCode: 'MINIAPP_PRESENTATION_OUTPUT_CONFLICT', filename: child(input.sourceRoot, relative)});
+    // Match the original archive collision policy for comparison only; do not
+    // change filesystem paths or the caller's raw source/profile/result keys.
+    const pathKey = value => value.normalize('NFC').toLowerCase();
+    const targetKey = pathKey(target);
+    if (protectedPaths.some(owned => inside(pathKey(owned), targetKey) || inside(targetKey, pathKey(owned)))) throw conflict();
+    // Check actual output ancestors as well as the leaf; an absent leaf below a
+    // link or non-directory must not be treated as an available destination.
+    for (let directory = path.dirname(target); inside(stage, directory); directory = path.dirname(directory)) {
+      try {
+        const info = await fs.lstat(directory);
+        if (!info.isDirectory() || info.isSymbolicLink()) throw conflict();
+      } catch (error) { if (error.code !== 'ENOENT') throw error; }
+      if (directory === stage) break;
+    }
+    let info;
+    try { info = await fs.lstat(target); }
+    catch (error) { if (error.code !== 'ENOENT') throw error; return true; }
+    if (!info.isFile() || info.isSymbolicLink()) throw conflict();
+    if (!(await fs.readFile(target)).equals(bytes)) throw conflict();
+    return false; // Preserve an already identical regular output without rewriting it.
+  };
   for (const program of programs) for (const source of program.getSourceFiles()) {
     if (!source.isDeclarationFile && inside(input.sourceRoot, source.fileName) &&
         !source.fileName.includes(path.sep + 'node_modules' + path.sep)) sources.add(source.fileName);
   }
   for (const source of sources) {
-    const target = child(stage, path.relative(input.sourceRoot, source));
+    const relative = path.relative(input.sourceRoot, source);
+    const target = child(stage, relative);
+    if (openUISources.has(source) && !await mayCopyOpenUI(relative, await fs.readFile(source), target)) continue;
     await fs.mkdir(path.dirname(target), {recursive: true});
     await fs.copyFile(source, target);
   }
-  if (sources.size && input.engine === 'nativescript') await copyResources(input, stage);
+  if (sources.size && input.engine === 'nativescript')
+    await copyResources(input, stage, undefined, stage, openUISources.size ? mayCopyOpenUI : undefined);
 }
 
 async function retainSources(input, stage, parsed, nativePrograms = []) {
@@ -533,10 +611,10 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
   }
   await walk(input.sourceRoot);
   await copyResources(input, destination, (name, bytes) => { hashes[name] = sha256(bytes); }, stage);
-  return hashes;
+  return {hashes, destination};
 }
 
-async function copyResources(input, root, didCopy, excludedRoot = root) {
+async function copyResources(input, root, didCopy, excludedRoot = root, willCopy) {
   const outputRoot = await fs.realpath(excludedRoot);
   const copy = async (relative, ancestors = new Set()) => {
     const actual = await fs.realpath(child(input.sourceRoot, relative));
@@ -554,6 +632,7 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
     if (!info.isFile()) throw new Error('Resource must be a regular file or directory: ' + relative);
     const bytes = await fs.readFile(actual);
     const target = child(root, relative);
+    if (willCopy && !await willCopy(relative, bytes, target)) return;
     await fs.mkdir(path.dirname(target), {recursive: true});
     await fs.writeFile(target, bytes);
     didCopy?.(relative, bytes);
@@ -981,20 +1060,23 @@ export async function runMiniAppOperation(request, {sdkRoot, compiler} = {}) {
     await fs.mkdir(path.dirname(stage), {recursive: true});
     await fs.mkdir(stage, {recursive: false});
     ownsStage = true;
-    const sourceHashes = await retainSources(input, stage, parsed, native.programs);
+    const {hashes: sourceHashes, destination: retainedSourceDirectory} = await retainSources(input, stage, parsed, native.programs);
+    const authoringPath = path.join(stage, 'hanlin.authoring.json');
+    const validationPath = path.join(stage, 'hanlin.validation.json');
     if (input.engine === 'nativescript')
       report.diagnostics.push(...await buildNativeScript(ts, input, parsed, stage, descriptor));
     else if (input.engine === 'expo') await buildExpo(input, parsed, stage, descriptor);
     else await buildScriptWidget(input, parsed, stage);
-    await copyNativePresentationSources(input, native.programs, stage, native.sourceFiles);
+    await copyNativePresentationSources(input, native.programs, stage, native.sourceFiles,
+      [retainedSourceDirectory, authoringPath, validationPath]);
     if (report.diagnostics.some(item => item.category === 'error')) return report;
-    await writeJSON(path.join(stage, 'hanlin.authoring.json'), {
+    await writeJSON(authoringPath, {
       schemaVersion: 1, engine: input.engine, entry: input.entry,
       tsconfig: input.author.tsconfig ?? 'tsconfig.json', sourceRoot: 'source',
       sourceHashes, compiledHashes: await fileHashes(stage, new Set(['source'])), sdk: report.sdk
     });
     // A failed receipt write must retain the failure result and owned-stage cleanup.
-    await writeJSON(path.join(stage, 'hanlin.validation.json'), {...report, succeeded: true,
+    await writeJSON(validationPath, {...report, succeeded: true,
       sourceRoot: 'source', preparedPackagePath: undefined});
     report.preparedPackagePath = stage;
     report.succeeded = true;

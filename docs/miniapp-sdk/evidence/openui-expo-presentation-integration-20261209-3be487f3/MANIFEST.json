@@ -1,0 +1,752 @@
+{
+  "schema": "ROOT_OPENUI_EXPO_PRESENTATION_INTEGRATION_EVIDENCE_1",
+  "sourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
+  "payloadCount": 93,
+  "payloadBytes": 2963731,
+  "files": [
+    {
+      "path": "Audits/PRE.json",
+      "bytes": 17088,
+      "sha256": "466ab2509f2365daaaf75ac7bed7d3aaf076449d2f5e25dc6c34462a2a71609e",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/PRE.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/PROVIDER-JOB.json",
+      "bytes": 2084,
+      "sha256": "8de7ac77a8dac8c86425c22ae58efe5b24a21734ccb02fd426cbb525a21b74ef",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/PROVIDER-JOB.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/ROOT-PHYSICAL-CLOSURE.json",
+      "bytes": 2750,
+      "sha256": "396811625c4ae808810cede3f81b1fda7beddf92607fa6c105b5999895d4a3ef",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/ROOT-PHYSICAL-CLOSURE.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/RUN.py",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/SUMMARY.json",
+      "bytes": 2488,
+      "sha256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/SUMMARY.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/reachability-check.json",
+      "bytes": 769,
+      "sha256": "255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/reachability-check.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/reachability-check.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/reachability-check.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/reachability-write.json",
+      "bytes": 826,
+      "sha256": "79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/reachability-write.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/reachability-write.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/reachability-write.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/source-inventory-check.json",
+      "bytes": 943,
+      "sha256": "97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/source-inventory-check.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/source-inventory-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/source-inventory-check.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/source-inventory-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/source-inventory-check.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/source-inventory-write.json",
+      "bytes": 947,
+      "sha256": "11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/source-inventory-write.json",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/source-inventory-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/source-inventory-write.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Audits/source-inventory-write.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits02/source-inventory-write.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/CHECKS.json",
+      "bytes": 94463,
+      "sha256": "d315c63d44d11f748e6a67fcb06e86ecffb94df381c2f19ffffa5aa5f77321f6",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/CHECKS.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Diagnostics/CHECK-318-RESULT.json",
+      "bytes": 993,
+      "sha256": "1be1726386d8f7cc6799f26eff242bcafd4f621760d1501c4d6f13cddafaee0c",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Diagnostics/CHECK-318-RESULT.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Diagnostics/CHECK-318.py",
+      "bytes": 5872,
+      "sha256": "f9f7c4f9dc3aa0c19ec5778e5c47e50adc81dd437e532f7697b7a6fe881a0318",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Diagnostics/CHECK-318.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Diagnostics/CHECKER-CORRECTION.json",
+      "bytes": 780,
+      "sha256": "f9beb272ab26d7281d06c74de223248ca06d04de91677f18200315d2ac0c3cf8",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Diagnostics/CHECKER-CORRECTION.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Diagnostics/PREPARATION-321.json",
+      "bytes": 361,
+      "sha256": "4e69fe6baa9b6ba3a47b3a5395f6e3b8246dd5e7056d278e91fecd12a95bce22",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Diagnostics/PREPARATION-321.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Diagnostics/READ-313.json",
+      "bytes": 226,
+      "sha256": "0f7d3e01e5e75366ac6f4ba21713d55a0312455513ba5bbd813050c804c57326",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Diagnostics/READ-313.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/FINAL-CHECKS.json",
+      "bytes": 2972,
+      "sha256": "1999d074eac9ce573e77702f42addb508b9e60ac46720e7e816b94d043833fed",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/FINAL-CHECKS.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/FINAL-METADATA-CHECK.py",
+      "bytes": 5193,
+      "sha256": "70d8de27321b4bb6f7961656cdb6d3625f26839600034cacf727baeed8902ae8",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/FINAL-METADATA-CHECK.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/METADATA-CHECK.py",
+      "bytes": 6053,
+      "sha256": "fb19d47cccf5e3e96fe2c2a4f2277064a53cd82a97b73b518881c67202e884bd",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/METADATA-CHECK.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/ORIGINS.json",
+      "bytes": 13776,
+      "sha256": "c2c7f5bab29183a771d220e79c9f2d0505c9861f8409cd5d8279970816be42b7",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/ORIGINS.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/OUTPUT-SEMANTIC-DIFF.json",
+      "bytes": 49110,
+      "sha256": "2a086070519256b6b71321e1f53db22c5aeb2327765aefc82ebe375907516cfc",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/OUTPUT-SEMANTIC-DIFF.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/PRE.json",
+      "bytes": 17088,
+      "sha256": "466ab2509f2365daaaf75ac7bed7d3aaf076449d2f5e25dc6c34462a2a71609e",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/PRE.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/PROVIDER-JOB.json",
+      "bytes": 2084,
+      "sha256": "8de7ac77a8dac8c86425c22ae58efe5b24a21734ccb02fd426cbb525a21b74ef",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/PROVIDER-JOB.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/ROOT-PHYSICAL-CLOSURE.json",
+      "bytes": 2750,
+      "sha256": "396811625c4ae808810cede3f81b1fda7beddf92607fa6c105b5999895d4a3ef",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/ROOT-PHYSICAL-CLOSURE.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/RUN.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/RUN.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/SUMMARY.json",
+      "bytes": 2488,
+      "sha256": "ef9a9a5e1147ef54d16a395376211f2c6555f73220b63b1b3e089fe294c69ccf",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/SUMMARY.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/reachability-check.json",
+      "bytes": 769,
+      "sha256": "255aa83363f1d874a3c8a4db04dac2715840a2fd8a11a4516c7517412099465d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/reachability-check.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/reachability-check.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/reachability-check.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/reachability-write.json",
+      "bytes": 826,
+      "sha256": "79b06b5e79e0b29c22bb8f84aea268188d90fdc7c3115a641fe97824c2974762",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/reachability-write.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/reachability-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/reachability-write.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/reachability-write.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/reachability-write.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/source-inventory-check.json",
+      "bytes": 943,
+      "sha256": "97d651d47f1e3b92c16a3d8392485cc1cb56bc70e2f210e0639e923872e4819d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/source-inventory-check.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/source-inventory-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/source-inventory-check.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/source-inventory-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/source-inventory-check.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/source-inventory-write.json",
+      "bytes": 947,
+      "sha256": "11702cddeac81fc613cb78e133dc605aafba26e77802916d8b28ef7e8fc28e1d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/source-inventory-write.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/source-inventory-write.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/source-inventory-write.stderr",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Audit/source-inventory-write.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Audit/source-inventory-write.stdout",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Controller/AUDIT-CONTROLLER-BINDING.json",
+      "bytes": 983,
+      "sha256": "8c016075b438a57f306bd8e4d8586b9666fac003f13326e53f538e1aa8a4175f",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Controller/AUDIT-CONTROLLER-BINDING.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Controller/AUDIT-PREFLIGHT-FAILED.json",
+      "bytes": 881,
+      "sha256": "d113eb2d4fee57865d4d9e38bb24575f25db667089ccadb02360b4e631662cea",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Controller/AUDIT-PREFLIGHT-FAILED.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Controller/AUDITS02-FORECAST.json",
+      "bytes": 1395,
+      "sha256": "25ec0f9911a1f9dc499c139f8c0cd576f5459a67012bada1bdee094348fbce0b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Controller/AUDITS02-FORECAST.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Controller/DONOR-RUN.py",
+      "bytes": 5714,
+      "sha256": "a99fc4205aef7e6b91736e21cf48d92f917cb463ba59c91b4c337f4a41b4ef4c",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Controller/DONOR-RUN.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Controller/ORIGINAL-AUDIT-BOUND.py",
+      "bytes": 5710,
+      "sha256": "fa87226ca7fb149af773ba647d25c02c707fbbace8f5b687ab0f532e02a544fd",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Controller/ORIGINAL-AUDIT-BOUND.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Controller/ORIGINAL-AUDIT-BOUND02.py",
+      "bytes": 5710,
+      "sha256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Controller/ORIGINAL-AUDIT-BOUND02.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146859,
+      "sha256": "0eaa08963dd833c4b6c888874d876a48d13053ac9a78a0368182e8e5b436473d",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "0212df78711a57d6f03afb3a4188f1952246095e1e44450441ca711948ec07f3",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "3ee74a98aa44cfbffda1e989d97b45bd8e5ed2c299d02d3dabe226bce46a4d41",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Original/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593724,
+      "sha256": "c82fbec8d87aeb162734a4347030b6eb7014d30c3053634efdbec5558b5e78ad",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Original/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "bytes": 146867,
+      "sha256": "e72a1251af3ea167808164b1bcfcd57994a0fdbf5baad443472db3ca9d2a2a0e",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Outputs/docs/miniapp-sdk/MANIFEST_REFERENCE.md",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "bytes": 244753,
+      "sha256": "67364f9b48ed127545ed2ea1d1f35a18e827951a7c4af38b72ecab077f5a5f00",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Outputs/docs/miniapp-sdk/extension-reachability.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "bytes": 57099,
+      "sha256": "7733350aae928803c7ae64665c11c72523a7e790d331fdf75f09669257c5bd5c",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Outputs/docs/miniapp-sdk/extension-reachability.md",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593732,
+      "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Outputs/docs/miniapp-sdk/source-inventory.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/README.md",
+      "bytes": 1159,
+      "sha256": "c6e209e2d19a49e518fc9acb061decfb2064b42837ec5f83a571bacb4b34ded7",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/README.md",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/REVIEW.json",
+      "bytes": 18208,
+      "sha256": "1255d96e3043a6f707c586c1a3621f928b5ed3ed2634abeb4f241a0539613d19",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/REVIEW.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Readset/Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Readset/Scripts/Audit/miniapp-expo-operations.mjs",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Readset/Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "bytes": 45510,
+      "sha256": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Readset/Scripts/Audit/miniapp-manifest-contracts.mjs",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Readset/Scripts/Audit/miniapp-runtime-contract.mjs",
+      "bytes": 15553,
+      "sha256": "9fcc2854885761158b1160cab56ca1def4a4aaad5baaf5cd76f3d449f258d6a2",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Readset/Scripts/Audit/miniapp-runtime-contract.mjs",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/Readset/Scripts/CI/IntegrationValidation/project_graph.py",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/WAIT-DEPENDENCY.json",
+      "bytes": 3396,
+      "sha256": "276a349b3ae0834ebc249324232b005f0ab0a64b669ab166af267a9b84edbfe4",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/WAIT-DEPENDENCY.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/MANIFEST.json",
+      "bytes": 10012,
+      "sha256": "23548a867272fc79a5d28264220575b0355f927771f7524ffc4a523c533341f5",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/MANIFEST.json",
+      "originMode": 420
+    },
+    {
+      "path": "Peer/READBACK.json",
+      "bytes": 10491,
+      "sha256": "18f6fae8600f7208fe608dc9502c33d71916548a6d636082d5e1f702685bae56",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-openui-expo-combined-audits02/READBACK.json",
+      "originMode": 420
+    },
+    {
+      "path": "Root/ROOT-SEMANTIC-REVIEW.json",
+      "bytes": 21133,
+      "sha256": "ff3588eef135007a1be2792ea4ea8de1add3fba0fffa3aee56f114351227e62b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/ROOT-SEMANTIC-REVIEW.json",
+      "originMode": 420
+    },
+    {
+      "path": "Root/GITHUB-BEFORE.json",
+      "bytes": 28099,
+      "sha256": "53739ee5428dcbf614d17e427a1507b3e41e3643b9d7ed075a62cc043fb7f613",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/GITHUB-BEFORE.json",
+      "originMode": 420
+    },
+    {
+      "path": "Root/GENERATED-DOCUMENTS.patch",
+      "bytes": 52613,
+      "sha256": "df805591c7ac8639c708ab8241ddabf9250809842a2f598922b0000618187b38",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/GENERATED-DOCUMENTS.patch",
+      "originMode": 420
+    },
+    {
+      "path": "PriorFailure/RUN.py",
+      "bytes": 5710,
+      "sha256": "fa87226ca7fb149af773ba647d25c02c707fbbace8f5b687ab0f532e02a544fd",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/audits01/RUN.py",
+      "originMode": 420
+    },
+    {
+      "path": "PriorFailure/PROVIDER-JOB.json",
+      "bytes": 881,
+      "sha256": "d113eb2d4fee57865d4d9e38bb24575f25db667089ccadb02360b4e631662cea",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/AUDIT-PREFLIGHT-FAILED.json",
+      "originMode": 420
+    },
+    {
+      "path": "PriorFailure/CONTROLLER-BINDING.json",
+      "bytes": 983,
+      "sha256": "8c016075b438a57f306bd8e4d8586b9666fac003f13326e53f538e1aa8a4175f",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/AUDIT-CONTROLLER-BINDING.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/OPENUI-COMMIT-JOIN.json",
+      "bytes": 88993,
+      "sha256": "4a3ccd2902ea9c57d1f52b932221792e6e40b6bf5e860164ddd1d18d6f66248b",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/OPENUI-COMMIT-JOIN.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/EXPO-COMMIT-JOIN.json",
+      "bytes": 39008,
+      "sha256": "de3821ca4b646e4550f0909993b510b60e2a476be189865f7de0b2e114c64c00",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/EXPO-COMMIT-JOIN.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/OPENUI-EXPO-INTEGRATION.json",
+      "bytes": 509,
+      "sha256": "7118e4b12364d952f60c28063261506447476cf75a8008b8bbe3faba490652fc",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/SOURCE-INTEGRATION.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/PRESENTATION-COMMIT-JOIN.json",
+      "bytes": 37481,
+      "sha256": "8c85b7d7947e9471a2e446b0ccd2a1e130c7fe469cedb69b301e8c7f29d56d13",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-taskworkspace-root-integration01/COMMIT-JOIN.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/PRESENTATION-INTEGRATION.json",
+      "bytes": 550,
+      "sha256": "fe846567ffa576709ee5430f940fd94c3bc803a1832c6e2cda9fc83f3b2ff4c1",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-taskworkspace-root-integration01/SOURCE-INTEGRATION.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/AUDIT-CONTROLLER-BINDING.json",
+      "bytes": 1017,
+      "sha256": "c7eb346d8a0d633f4d08286f0043a5c62f8bb7d20463926686df8fff09772c38",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-taskworkspace-root-integration01/AUDIT-CONTROLLER-BINDING.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/READER-COMMIT-JOIN.json",
+      "bytes": 15971,
+      "sha256": "fbe90018c4cfc6486371e1796b883d92c9750110f00dec8fa7b0088331b79de1",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/result-reader-cancellation-root-integration01/COMMIT-JOIN.json",
+      "originMode": 420
+    },
+    {
+      "path": "Integration/READER-INTEGRATION.json",
+      "bytes": 461,
+      "sha256": "02ba4b8d4910d465656d7ccd306cabeed98c17c21786ca3ae7ab44daa8e8ec65",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/result-reader-cancellation-root-integration01/SOURCE-INTEGRATION.json",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/ROOT-DECISION.json",
+      "bytes": 2167,
+      "sha256": "469ebb9240f07391df45fa5b13cd46faf50ba309f7782e17051a97fbd23542ed",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/WCI-ISOLATION-DECISION.json",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/ORIGINAL-FAILED-SCRIPT.py",
+      "bytes": 9469,
+      "sha256": "72cd2123826ebd5f14d1c926392bceb88db050697aff902a4771990ff3087a85",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication01/PREPARE-AND-COMMIT.py",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/PROVIDER-FAILED.json",
+      "bytes": 2663,
+      "sha256": "944c5749bd969d468e63d9acab77144e4527b934c3c6cb32f2098c94b2bb4746",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication-preflight-diagnostic01/PROVIDER-FAILED.json",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/INITIAL-DIAGNOSTIC.json",
+      "bytes": 7899,
+      "sha256": "ff7fda67a73d1ead41a8842266adc99bbed8bc167660d68876e4aa9e16f1f2df",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/openui-expo-root-integration02/publication-preflight-diagnostic01/INITIAL-DIAGNOSTIC.json",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/STATUS-DELTA.json",
+      "bytes": 30988,
+      "sha256": "9021c003ae71b68736f50090942555f7a98ea04aed83d12d496cfb2382b2c8a2",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/STATUS-DELTA.json",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/WORKTREE-SEPARATION.json",
+      "bytes": 7299,
+      "sha256": "03d7e2f74d0762eef7921b03065d3b8bac8e8cfa9583d931135d1275e87168b9",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/WORKTREE-SEPARATION.json",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/HISTORICAL-13-RECONSTRUCTED.z",
+      "bytes": 2359,
+      "sha256": "52829d46a323ea33e736d5039c115cbedae0dd359a5b400710e27d3062aabf94",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/HISTORICAL-13-RECONSTRUCTED.z",
+      "originMode": 420
+    },
+    {
+      "path": "WorktreeIncident/WCI-STATUS.z",
+      "bytes": 6639,
+      "sha256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+      "mode": 436,
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/wci-status-drift-readonly01/WCI-STATUS.z",
+      "originMode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 2692,
+      "sha256": "af89435fcf1b092b66705eac469efe9dd3de457209ab9e9b89685ef4ce3dbe4e",
+      "mode": 436,
+      "origin": null
+    }
+  ],
+  "nativeAcceptance": false
+}

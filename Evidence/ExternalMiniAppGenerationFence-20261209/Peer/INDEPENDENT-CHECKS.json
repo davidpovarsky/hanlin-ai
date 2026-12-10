@@ -1,0 +1,965 @@
+{
+  "status": "PASS_STATIC_IDENTITY_ONLY",
+  "manifestSHA256": "227186fb1c0240c749cc6ea8861d6a6c85c683d923c55a2d278fa7437e349064",
+  "all23Rows": [
+    {
+      "path": "A2UI-INPUT-CHANGE.json",
+      "bytes": 1628,
+      "sha256": "e37c8a6d6380b3116a35066f6a1dbcc12855a8b29fa0bde79dc807464228945e",
+      "mode": 420
+    },
+    {
+      "path": "API-AND-OWNER-DELTA.json",
+      "bytes": 1383,
+      "sha256": "6def7220240375b4c47680c35da228855d68dcd7ebfa6796c43d4f934ef67f32",
+      "mode": 420
+    },
+    {
+      "path": "AUTHORING-OPERATIONS.json",
+      "bytes": 25936,
+      "sha256": "c14eab935ad980674e67dcdb6a7bfef6b66f67cfd9e454428e231ae20f64d3d0",
+      "mode": 420
+    },
+    {
+      "path": "AUTHORING-RESULT.json",
+      "bytes": 2113,
+      "sha256": "9145233dfb960a9ad955a81f180e82c1f762d5b927819d2ee4dd596e9a3b8876",
+      "mode": 420
+    },
+    {
+      "path": "Authority/AUDIT-MANIFEST.json",
+      "bytes": 7338,
+      "sha256": "ba1f1ee462e60cbf01c5fcf727dd2aa845443dc100b5eb950945a13535187787",
+      "mode": 420
+    },
+    {
+      "path": "Authority/AUDIT-READBACK.json",
+      "bytes": 765,
+      "sha256": "3cb3835ba33fcb6d51f0c680fe5484ff4193f70325367941c47ef10183a26191",
+      "mode": 420
+    },
+    {
+      "path": "Authority/AUDIT-REPORT.json",
+      "bytes": 9607,
+      "sha256": "5ba68db79983629ea52e6a2c42592f16a72d23ef48f7268fa4d3fd30b5835b38",
+      "mode": 420
+    },
+    {
+      "path": "Authority/PROPOSAL-PEER.json",
+      "bytes": 10316,
+      "sha256": "7b3a91121c07b6989a2427b3c772b5d32becaa5ef2bce9fc0cc738f661353e9d",
+      "mode": 420
+    },
+    {
+      "path": "BASE-COMPARISON.json",
+      "bytes": 5880,
+      "sha256": "17a18ff0c386ec0aa79e52b10518160460940c75769c210c264951a21e176362",
+      "mode": 420
+    },
+    {
+      "path": "OWNERSHIP-ANNOUNCEMENT.json",
+      "bytes": 169,
+      "sha256": "29a0d1f8c62bfeadd4f3e81e6e3cec08bfc7de7843c45037b760382f9ce8de6b",
+      "mode": 420
+    },
+    {
+      "path": "Original/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 19617,
+      "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+      "mode": 420
+    },
+    {
+      "path": "Original/HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+      "mode": 420
+    },
+    {
+      "path": "PREPARATION-DIAGNOSTIC-REFERENCE.json",
+      "bytes": 577,
+      "sha256": "c3255556ebcf2f40d99ab6a3199816eea977059f0a02b6f37bebe51ee5f58567",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT-DIFF-CHECK.json",
+      "bytes": 385,
+      "sha256": "21562dc95a3ea78979dac52edab0fe19cd8719409d8a186c34d7286825a72a38",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 26420,
+      "sha256": "f05a97a4449d859cd9e036cb2110ddaad0ae3f78c0e9e67acf220b3a379239a1",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 3322,
+      "sha256": "a17f693917f853e5f17cb51d9ae6b80b677402b7a9b3e949ae6533cf6ad3f4b4",
+      "mode": 420
+    },
+    {
+      "path": "READSET-EXTRA.json",
+      "bytes": 1158,
+      "sha256": "71e632a9ce2af806b756882ad674f27f1d87ece91d34b0378bee115b904cb8a8",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-PRESERVATION.json",
+      "bytes": 3573,
+      "sha256": "286fcf48cf9581b3afb7499dca7fc5e5fb89c06edf716b41cc70919793f56bce",
+      "mode": 420
+    },
+    {
+      "path": "Source/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "mode": 420
+    },
+    {
+      "path": "Source/HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 34945,
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "mode": 420
+    },
+    {
+      "path": "TEST-LEDGER.json",
+      "bytes": 4553,
+      "sha256": "2676afbf33d01f5b70a1ff1a8415b329790f120c2755bd89fa23434221501b49",
+      "mode": 420
+    },
+    {
+      "path": "WORKTREE-CREATION.json",
+      "bytes": 1512,
+      "sha256": "7aab5c844a9d7e2ae184236eb9d493d1d84cab2186a109ab4c3d1f4891d23220",
+      "mode": 420
+    },
+    {
+      "path": "WORKTREE-SETUP-INITIAL-DIAGNOSTIC.json",
+      "bytes": 2479,
+      "sha256": "3d9585cf194e7f7421c998573518f51f1ee7beb28848d13cd376bc4ae6cde755",
+      "mode": 420
+    }
+  ],
+  "forwardOperations": [
+    {
+      "id": "extract-original-load-lifecycle-and-production-callbacks",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "use-production-operation-factory",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "use-production-native-completion-factory",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "use-original-cancelled-load-retirement",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "preserve-direct-perform-and-check-origin",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "carry-origin-to-json-completion",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "carry-origin-to-cancellation-write-without-rotation",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "guard-standalone-return-admission",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "preserve-nonthrowing-direct-return",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "preserve-direct-native-completion-and-carry-origin",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "guard-json-completion-entry",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "carry-origin-to-final-result-write",
+      "beforeOccurrences": 1
+    },
+    {
+      "id": "guard-final-original-transaction",
+      "beforeOccurrences": 1
+    }
+  ],
+  "reverseOperations": [
+    {
+      "id": "guard-final-original-transaction",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "carry-origin-to-final-result-write",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "guard-json-completion-entry",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "preserve-direct-native-completion-and-carry-origin",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "preserve-nonthrowing-direct-return",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "guard-standalone-return-admission",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "carry-origin-to-cancellation-write-without-rotation",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "carry-origin-to-json-completion",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "preserve-direct-perform-and-check-origin",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "use-original-cancelled-load-retirement",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "use-production-native-completion-factory",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "use-production-operation-factory",
+      "afterOccurrences": 1
+    },
+    {
+      "id": "extract-original-load-lifecycle-and-production-callbacks",
+      "afterOccurrences": 1
+    }
+  ],
+  "testInsertionBytes": 17283,
+  "oldTestPrefixBytes": 17660,
+  "oldMethods": [
+    "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+    "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+    "testCancelAndDisplayDoneReturnNoDocumentMutation",
+    "testActualProducerAttachmentOperationsPreserveBytes",
+    "testUnavailableCallbackRetainsResultForSourceRecovery",
+    "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+    "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+    "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+    "testTextStudioWindowsRestoreTheirOwnDrafts",
+    "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+    "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+    "testActualIncomingRequestsCreateDistinctIPadScenes"
+  ],
+  "newMethods": [
+    "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+    "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+    "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+    "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+    "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+    "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+    "testAwaitedSourceOpenAfterClosePreservesCommittedWinner"
+  ],
+  "totalAuthoredMethods": 19,
+  "allSwiftNotRun": true,
+  "unchanged11Routines": [
+    {
+      "signature": "private func mailbox() throws -> MiniAppBridgeStore {",
+      "bytes": 153,
+      "sha256": "5922fd1f4f6ee59007c65efc5752bbaed9d0e80b87304737ded4878afa9079ff",
+      "byteExact": true
+    },
+    {
+      "signature": "func restoreRequest() throws -> MiniAppInvocation {",
+      "bytes": 319,
+      "sha256": "94ac49876bd3e93f3e65130700373fd077f32743be129adcfd5871d2a8a3b30e",
+      "byteExact": true
+    },
+    {
+      "signature": "private static func openSourceApplication(_ url: URL) async -> Bool {",
+      "bytes": 237,
+      "sha256": "a2cc30f498f3261b0ea96c6125a3103ebd6c29b46e184349b26867e16c8a919c",
+      "byteExact": true
+    },
+    {
+      "signature": "func done() async {",
+      "bytes": 309,
+      "sha256": "40a9737fe4621dc7e8027caf506bf991d4b115eeb2e3a26ebc07842c18206536",
+      "byteExact": true
+    },
+    {
+      "signature": "func close() {",
+      "bytes": 420,
+      "sha256": "abb320f60c3113930f5d6bf3c07e74675cb100350f069cedd66243c4bc1c97eb",
+      "byteExact": true
+    },
+    {
+      "signature": "private func releaseEngine() {",
+      "bytes": 413,
+      "sha256": "b42f2f0b6bd4e456c4c0bf87cc37af50c8476eab75087d82a4343e331a56a090",
+      "byteExact": true
+    },
+    {
+      "signature": "func cancel() async {",
+      "bytes": 394,
+      "sha256": "6a9d6af8a11432d8aff9acdc36c80a592ae9a2b1eedbb909a5bd49370cd4e7af",
+      "byteExact": true
+    },
+    {
+      "signature": "func complete(_ value: HanlinValue) async throws {",
+      "bytes": 126,
+      "sha256": "e3f3e7beafe08df5b703a29699abc1e1b35adaa09817d0f1dc22dd059a868618",
+      "byteExact": true
+    },
+    {
+      "signature": "static func inputValue(_ request: MiniAppInvocation) -> HanlinValue {",
+      "bytes": 667,
+      "sha256": "20e0d484f67ddfc48716a99d700af859c4a347358a1f43453b9683232d944fe9",
+      "byteExact": true
+    },
+    {
+      "signature": "private func failure(_ message: String) -> NSError {",
+      "bytes": 182,
+      "sha256": "a09cd9aca5522d07aacc7e1cf8d547374a2295b0f374390acc254d99a6c541a7",
+      "byteExact": true
+    },
+    {
+      "signature": "static func localized(_ english: String, _ hebrew: String) -> String {",
+      "bytes": 160,
+      "sha256": "3566a7f2efb3f0b1bd930f6471d0dcdeacfa1bd9e5fcec4e7d21837caea12108",
+      "byteExact": true
+    }
+  ],
+  "transactionAndPostcommitSuffixSHA256": "1003e1efee493ffd122ecb2d6b5e960e3bf5c06fdadc73dfe33353eded12011f",
+  "returnBodySHA256": "c871601205fb25878c3519996bb925e71328a0f2139ce1e2d9ac2815f5c9137b",
+  "remainingFileSuffixByteExact": true,
+  "all24BaseReadsetRows": [
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs",
+      "bytes": 20204,
+      "sha256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "bytes": 8678,
+      "sha256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+      "bytes": 8946,
+      "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+      "bytes": 10334,
+      "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+      "bytes": 11073,
+      "sha256": "8595195d38affce9282daed01b017ec7053bcdf94b50e911a70450a8c73f5292",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUICommitScope.swift",
+      "bytes": 13824,
+      "sha256": "53c3be52f5de0e1d26fa37e720968a9347f348780fad02b4c52b4831543fc3a7",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIBlock.swift",
+      "bytes": 44620,
+      "sha256": "f5adca4139fea016f8c5b971aaa9f64b35977ad0adc86ec5c933ff26f05a574b",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Scripts/OpenUI/bridge.jsx",
+      "bytes": 11360,
+      "sha256": "b12b444a0792203b14dcdafdea949a47329a82b2a996179de91099f58f1ba72e",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Scripts/OpenUI/native-runtime.mjs",
+      "bytes": 15375,
+      "sha256": "ccb7ea16164d425623f466523e35b82d3d637720b7cea724cb56ce4e1af96e1e",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Scripts/OpenUI/native-input-order.test.mjs",
+      "bytes": 21550,
+      "sha256": "114099a7d6a6af8fe11ed430e5071ffe077e27f0e4724d9fbc44402bc40a65a4",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 19617,
+      "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "bytes": 10013,
+      "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "bytes": 27800,
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+      "baseAndAuditedSourceExact": true
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d",
+      "baseAndAuditedSourceExact": true
+    }
+  ],
+  "liveSources": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "bytes": 21702,
+      "physicalMode": "0664"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "bytes": 34945,
+      "physicalMode": "0664"
+    }
+  ],
+  "liveGitPatchExact": true,
+  "workingHead": "bf19614c6929aab47ded99d29e50d984379b45d6",
+  "workingStatus": " M AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift\n M HanlinMiniAppsTests/CrossAppInvocationTests.swift\n",
+  "extraSourceRanges": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+      "ranges": [
+        {
+          "from": 159,
+          "to": 190,
+          "lines": [
+            {
+              "line": 159,
+              "text": "public struct MiniAppResult: Codable, Hashable, Sendable {"
+            },
+            {
+              "line": 160,
+              "text": "    public enum Status: String, Codable, Hashable, Sendable { case success, error, cancelled }"
+            },
+            {
+              "line": 161,
+              "text": "    public let requestID: UUID"
+            },
+            {
+              "line": 162,
+              "text": "    public let status: Status"
+            },
+            {
+              "line": 163,
+              "text": "    public let operation: MiniAppOperation"
+            },
+            {
+              "line": 164,
+              "text": "    public let items: [MiniAppContent]"
+            },
+            {
+              "line": 165,
+              "text": "    public let message: String?"
+            },
+            {
+              "line": 166,
+              "text": "    public let metadata: [String: String]"
+            },
+            {
+              "line": 167,
+              "text": ""
+            },
+            {
+              "line": 168,
+              "text": "    public init(requestID: UUID, status: Status = .success, operation: MiniAppOperation = .display,"
+            },
+            {
+              "line": 169,
+              "text": "                items: [MiniAppContent] = [], message: String? = nil,"
+            },
+            {
+              "line": 170,
+              "text": "                metadata: [String: String] = [:]) {"
+            },
+            {
+              "line": 171,
+              "text": "        self.requestID = requestID; self.status = status; self.operation = operation"
+            },
+            {
+              "line": 172,
+              "text": "        self.items = items; self.message = message; self.metadata = metadata"
+            },
+            {
+              "line": 173,
+              "text": "    }"
+            },
+            {
+              "line": 174,
+              "text": ""
+            },
+            {
+              "line": 175,
+              "text": "    public var text: String { items.compactMap(\\.text).joined(separator: \"\\n\") }"
+            },
+            {
+              "line": 176,
+              "text": "}"
+            },
+            {
+              "line": 177,
+              "text": ""
+            },
+            {
+              "line": 178,
+              "text": "public enum MiniAppBridgeError: Error, LocalizedError, Equatable, Sendable {"
+            },
+            {
+              "line": 179,
+              "text": "    case appGroupUnavailable, unsupportedSchema, duplicateIdentity, missingRequest"
+            },
+            {
+              "line": 180,
+              "text": "    case conflictingResult, wrongSource, invalidSelection, selectionChanged, invalidAttachment"
+            },
+            {
+              "line": 181,
+              "text": "    case invalidURL, duplicateCatalogIdentity"
+            },
+            {
+              "line": 182,
+              "text": ""
+            },
+            {
+              "line": 183,
+              "text": "    public var errorDescription: String? {"
+            },
+            {
+              "line": 184,
+              "text": "        switch self {"
+            },
+            {
+              "line": 185,
+              "text": "        case .appGroupUnavailable: \"The shared MiniApps container is unavailable.\""
+            },
+            {
+              "line": 186,
+              "text": "        case .unsupportedSchema: \"This MiniApps request uses an unsupported format.\""
+            },
+            {
+              "line": 187,
+              "text": "        case .duplicateIdentity: \"A different MiniApps request already has this identifier.\""
+            },
+            {
+              "line": 188,
+              "text": "        case .missingRequest: \"The original MiniApps request could not be found.\""
+            },
+            {
+              "line": 189,
+              "text": "        case .conflictingResult: \"This MiniApps request already has a different completed result.\""
+            },
+            {
+              "line": 190,
+              "text": "        case .wrongSource: \"This result belongs to a different source app.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "AI_HLYTests/HanlinMiniAppDiscoveryAndCaptureTests.swift",
+      "bytes": 38617,
+      "sha256": "92eeb439bd1682a607cb45ebfbffd89e43d3b8bc70ef6dbb4d7e3d8feec35f89",
+      "ranges": [
+        {
+          "from": 1,
+          "to": 20,
+          "lines": [
+            {
+              "line": 1,
+              "text": "import CryptoKit"
+            },
+            {
+              "line": 2,
+              "text": "import Foundation"
+            },
+            {
+              "line": 3,
+              "text": "import HanlinCameraCaptureUI"
+            },
+            {
+              "line": 4,
+              "text": "import HanlinPlatformContracts"
+            },
+            {
+              "line": 5,
+              "text": "import HanlinScriptContracts"
+            },
+            {
+              "line": 6,
+              "text": "import HanlinScriptExtensions"
+            },
+            {
+              "line": 7,
+              "text": "import HanlinScriptStore"
+            },
+            {
+              "line": 8,
+              "text": "import UIKit"
+            },
+            {
+              "line": 9,
+              "text": "import XCTest"
+            },
+            {
+              "line": 10,
+              "text": "@testable import AI_Hanlin"
+            },
+            {
+              "line": 11,
+              "text": ""
+            },
+            {
+              "line": 12,
+              "text": "/// Installed-data and durable-transfer tests. These do not substitute for actual"
+            },
+            {
+              "line": 13,
+              "text": "/// Spotlight search/tap, lock-screen launch or physical Camera Control acceptance."
+            },
+            {
+              "line": 14,
+              "text": "@MainActor"
+            },
+            {
+              "line": 15,
+              "text": "final class HanlinMiniAppDiscoveryAndCaptureTests: XCTestCase {"
+            },
+            {
+              "line": 16,
+              "text": "    func testSystemEntrypointPublicationIsStandaloneMiniAppsOnly() {"
+            },
+            {
+              "line": 17,
+              "text": "        XCTAssertTrue(HanlinMiniAppSystemEntrypoints.supportsProduct(identifier: \"com.itorah.hanlinminiapps\"))"
+            },
+            {
+              "line": 18,
+              "text": "        for identifier in [\"com.itorah.chavrusachat\", \"com.itorah.hanlinminiapps.widgets\", \"\", \"foreign.app\"] {"
+            },
+            {
+              "line": 19,
+              "text": "            XCTAssertFalse(HanlinMiniAppSystemEntrypoints.supportsProduct(identifier: identifier), identifier)"
+            },
+            {
+              "line": 20,
+              "text": "        }"
+            }
+          ]
+        },
+        {
+          "from": 255,
+          "to": 288,
+          "lines": [
+            {
+              "line": 255,
+              "text": "        let firstTarget = HanlinCameraCaptureTarget(productIdentifier: \"com.itorah.hanlinminiapps\","
+            },
+            {
+              "line": 256,
+              "text": "            installedPackageID: UUID().uuidString.lowercased(), packageID: \"test.camera.first\","
+            },
+            {
+              "line": 257,
+              "text": "            generation: 1, entrypointID: \"capture\", actionID: \"consumeCapture\")"
+            },
+            {
+              "line": 258,
+              "text": "        let secondTarget = HanlinCameraCaptureTarget(productIdentifier: \"com.itorah.hanlinminiapps\","
+            },
+            {
+              "line": 259,
+              "text": "            installedPackageID: UUID().uuidString.lowercased(), packageID: \"test.camera.second\","
+            },
+            {
+              "line": 260,
+              "text": "            generation: 1, entrypointID: \"capture\", actionID: \"consumeCapture\")"
+            },
+            {
+              "line": 261,
+              "text": "        let contextStarted = expectation(description: \"Original coordinator requested camera context\")"
+            },
+            {
+              "line": 262,
+              "text": "        var pendingRequests = 1"
+            },
+            {
+              "line": 263,
+              "text": "        var contextLoads = 0"
+            },
+            {
+              "line": 264,
+              "text": "        var firstContext: CheckedContinuation<HanlinCameraCaptureTarget?, any Error>?"
+            },
+            {
+              "line": 265,
+              "text": "        let captures = HanlinMiniAppCaptureCoordinator(consumeCameraRequest: {"
+            },
+            {
+              "line": 266,
+              "text": "            guard pendingRequests > 0 else { return false }"
+            },
+            {
+              "line": 267,
+              "text": "            pendingRequests -= 1"
+            },
+            {
+              "line": 268,
+              "text": "            return true"
+            },
+            {
+              "line": 269,
+              "text": "        }, loadCameraContext: {"
+            },
+            {
+              "line": 270,
+              "text": "            contextLoads += 1"
+            },
+            {
+              "line": 271,
+              "text": "            // A second context call deliberately finishes immediately. Without"
+            },
+            {
+              "line": 272,
+              "text": "            // serialization its presentation is overwritten by the first one."
+            },
+            {
+              "line": 273,
+              "text": "            if contextLoads > 1 { return secondTarget }"
+            },
+            {
+              "line": 274,
+              "text": "            return try await withCheckedThrowingContinuation { continuation in"
+            },
+            {
+              "line": 275,
+              "text": "                firstContext = continuation"
+            },
+            {
+              "line": 276,
+              "text": "                contextStarted.fulfill()"
+            },
+            {
+              "line": 277,
+              "text": "            }"
+            },
+            {
+              "line": 278,
+              "text": "        })"
+            },
+            {
+              "line": 279,
+              "text": "        defer { firstContext?.resume(throwing: CancellationError()) }"
+            },
+            {
+              "line": 280,
+              "text": "        let firstRequest = Task { await captures.claimCameraRequest(windowID: firstWindow) }"
+            },
+            {
+              "line": 281,
+              "text": "        await fulfillment(of: [contextStarted], timeout: 3)"
+            },
+            {
+              "line": 282,
+              "text": "        guard let continuation = firstContext else {"
+            },
+            {
+              "line": 283,
+              "text": "            await firstRequest.value"
+            },
+            {
+              "line": 284,
+              "text": "            XCTFail(\"The original context loader was not reached.\")"
+            },
+            {
+              "line": 285,
+              "text": "            return"
+            },
+            {
+              "line": 286,
+              "text": "        }"
+            },
+            {
+              "line": 287,
+              "text": "        XCTAssertTrue(captures.cameraContextLoading)"
+            },
+            {
+              "line": 288,
+              "text": "        captures.releaseWindow(firstWindow)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "a2ui": {
+    "packet": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source03/SOURCE-MANIFEST.json",
+      "sha256": "db1a7ef04e5ef264f3fe3b19f8ff54c127c87cd4e497115ceacbfdded56b4338",
+      "keys": [
+        "schemaVersion",
+        "baseCommit",
+        "sourceCutManifestSHA256",
+        "originalExtraction",
+        "files",
+        "counts",
+        "outputsAllowedToChangeOnly",
+        "actualGeneration",
+        "authoringBaseCommit",
+        "integrationSnapshot"
+      ],
+      "arrayFields": [
+        {
+          "field": "files",
+          "count": 837
+        },
+        {
+          "field": "outputsAllowedToChangeOnly",
+          "count": 2
+        }
+      ],
+      "intersection": [
+        {
+          "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+          "bytes": 19617,
+          "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+          "mode": 420,
+          "gitMode": "100644",
+          "baseGitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+          "authoredOverlay": false,
+          "role": "appSwiftInventory",
+          "mutableByOriginalGenerator": false
+        }
+      ]
+    },
+    "authored": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/MANIFEST.json",
+      "sha256": "4aa3bd0db1d9879dd7691641149734e7e3e3b8538367a032eafbff2b1de6b7d2",
+      "keys": [
+        "schemaVersion",
+        "base",
+        "status",
+        "predecessorSource02ManifestSHA256",
+        "files"
+      ],
+      "arrayFields": [
+        {
+          "field": "files",
+          "count": 62
+        }
+      ],
+      "sourceFileIndexRows": [
+        {
+          "path": "SOURCE-FILES.json",
+          "bytes": 4679,
+          "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+          "mode": 420
+        },
+        {
+          "path": "predecessor-source02/SOURCE-FILES.json",
+          "bytes": 4359,
+          "sha256": "d39af07d812f6841dcd1c911361e5b51663c7e14a6991b81cadfc4743794c3d1",
+          "mode": 420
+        }
+      ]
+    }
+  },
+  "testsExecuted": 0,
+  "macCalls": 0
+}

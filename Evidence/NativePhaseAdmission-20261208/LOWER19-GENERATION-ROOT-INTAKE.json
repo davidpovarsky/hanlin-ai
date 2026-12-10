@@ -1,0 +1,69 @@
+{
+  "utc": "2026-12-08T07:47:32.160919+00:00",
+  "scope": "Independent root read of actual generation result/project and current process closure",
+  "status": "ACTUAL_GENERATION_RESULT_AND_PROJECT_VERIFIED_NO_BUILD_OR_TEST",
+  "resultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+  "resultBytes": 13914,
+  "resultFinishedAtUTC": "2026-12-08T07:45:28.535689+00:00",
+  "runUUID": "e6bf3692-e145-4ea8-8133-c6fd02b2844a",
+  "elapsedSeconds": 0.6506949999602512,
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "project": [
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+      "bytes": 37284,
+      "mode": 420,
+      "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "bytes": 135,
+      "mode": 420,
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "path": "host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+      "bytes": 4936,
+      "mode": 420,
+      "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+    }
+  ],
+  "sourceAndCacheAndUnsignedOriginalsUnchanged": true,
+  "postflightResourcePassed": true,
+  "processStates": [
+    {
+      "kind": "PID",
+      "value": 99713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "value": 99713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "value": 99747,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "value": 99747,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "value": 99748,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "value": 99748,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "configSHA256": "2658fdae9071cabc7edcfcecb3541fdcd6023f1a2dec5a8b9e6fd111852b848e",
+  "nativeTestsExecuted": 0,
+  "stageSHA256": "aaa64ef95b1f11ebba56bf115534d22b05fae229dfc75c228938de036ffe1146",
+  "recordedAtUTC": "2026-12-08T07:49:29.855961+00:00"
+}

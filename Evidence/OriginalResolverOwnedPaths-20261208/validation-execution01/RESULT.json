@@ -1,0 +1,26 @@
+{
+  "scope": "Seven source-configuration tests of actual original/candidate AST blocks, no resolver/native child",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "shortcuts_resolver_cache_optin_source02/validation",
+    "-p",
+    "test_original_resolver_optin.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "seconds": 0.10493855999811785,
+  "observedUTC": "2026-12-08T14:37:01.375680+00:00",
+  "testSourceSHA256": "7fd395c997b805a1928bba984fb08a44154f952c4fd090bb9636743410fb92ed",
+  "candidateSHA256": "160d1b468b170196b663466a34316fa8578730339b6f839bc5cb2480b9946568",
+  "sourceTestsExpected": 7,
+  "rawStderrSHA256": "42dedf52e2baa54fdfb44bca599071f2b8b6a7a792dca8ac3cac83666aabc87b",
+  "rawStdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "nativeResolution": false,
+  "MacAction": false,
+  "hookHonoredByInstalledSwiftPMClaim": false
+}

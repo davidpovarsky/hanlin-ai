@@ -1,0 +1,37 @@
+{
+  "schema": "ROOT_ORIGINAL_MEDIA_NO_OUTPUT_PLAN_ACCEPTANCE_1",
+  "atUTC": "2026-12-09T19:33:38.603439+00:00",
+  "actualExecutedCommit": "0b4a2242c7297273e3d81a4caf3677af0caa48a7",
+  "currentRootCommit": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "rootFullRead": [
+    "original producer/prerequisite source before execution",
+    "RUN.py",
+    "DRIVER-BINDING02.json",
+    "RESULT.json",
+    "KNOWN-CLOSURE-READBACK.json",
+    "HANDOFF.json",
+    "MANIFEST.json"
+  ],
+  "all31RetainedEvidenceBytesExact": true,
+  "actualOriginalCLI": [
+    "/usr/bin/python3",
+    "-B",
+    "docs/a2ui/prepare_media_replay_ui.py"
+  ],
+  "actualOriginalInvocations": 1,
+  "returncode": 0,
+  "rawSHA256": "55513e276af84b510a4cf574ab471e80413f7a693dc0217520869be0bd9ed517",
+  "resultSHA256": "6ee23bdea2d794bfdf3b878afefa5165ed53711cc8691e2d24740e93b5ce50f1",
+  "sourceVectorRows": 1554,
+  "sourceBytes": 48705123,
+  "controlAndVectorGitBlobsAndModesIdenticalAtCurrentRoot": 1556,
+  "originalTimeoutBodyExact": true,
+  "selectedMethods": 18,
+  "mediaSelected": 12,
+  "workspaceSelected": 6,
+  "producerReplayedByRoot": false,
+  "nativeMethods": "18 NOT_RUN",
+  "nativeOutputCreated": false,
+  "compilerOrResolverExecuted": false,
+  "scope": "Original Linux no-output preparation plan only; current unchanged input blobs do not confer actual Mac/SwiftUI/Shortcuts/Share/Snippet acceptance."
+}

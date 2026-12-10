@@ -1,0 +1,114 @@
+{
+  "schema": "SHARE_RUNTIME_LEGACY_WAIT_NEXT_GAP_AUDIT_1",
+  "agent": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "readOnly": true,
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "sourceCommit": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "previousAudit": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-invocation-result-next-audit01/REPORT.json",
+    "sha256": "79648114fb925919e0fcb94743f0821d7ca14733e370c2a9e7ff68e7cbde991b",
+    "coverageGapResolvedBy": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+    "limit": "The pre-cancelled Get-reader case is already committed, still NOT_RUN. Do not duplicate it."
+  },
+  "finding": {
+    "kind": "SOURCE_CONTRACT_INCONSISTENCY_NOT_OBSERVED_APPLE_FAILURE",
+    "title": "Legacy Wait maps a stored cancelled receipt to a generic failure instead of the original cancellation type",
+    "evidence": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+        "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+        "lines": "139-180,183-192",
+        "fact": "The real perform switch explicitly handles succeeded and queued/running. cancelled reaches default and throws HanlinInvocationResultError.finished(receipt.status), a LocalizedError."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+        "lines": "39-62",
+        "fact": "Existing Get maps stored.cancelled to CancellationError, while succeeded ignores cancellationRequested."
+      },
+      {
+        "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+        "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+        "lines": "218-224",
+        "fact": "Existing direct Run returns succeeded first, then maps stored.cancelled to CancellationError."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+        "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+        "lines": "178-206,230-242",
+        "fact": "Original queued cancellation creates a real cancelled receipt. Running cancellation is a request; complete publishes actual outcome. Original explicit now parameters support deterministic historical receipt fixtures."
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+        "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+        "lines": "116-152,190-227",
+        "fact": "Current tests cover Get stored cancellation and reader Task cancellation; not the legacy Wait body."
+      }
+    ],
+    "consequence": "Different Swift error classification for the same terminal receipt depending on the selected original intent. This is a source inference; no observed Shortcuts UI, device or native failure.",
+    "compatibility": "Legacy Wait was deliberately preserved previously. Root reviews the narrow cancellation classification correction while keeping its signature, winner and timeout behavior."
+  },
+  "authority": {
+    "shareTask": "1220374076182161",
+    "runtimeTask": "1220917834401761",
+    "archTask": "1221233946586333",
+    "refresh": "Latest returned comments and relevant canonical excerpts retained. ARCH latest1536 distinguishes publicb435 from local9d0; physical Share/nextShortcut acceptance stays open."
+  },
+  "owner": {
+    "canonical": "HanlinPlatform/HanlinScriptExtensions invocation lifecycle and AppIntents",
+    "proposalLane": "/root/miniapps_share",
+    "integration": "/root",
+    "asanaAssignee": null,
+    "activeOverlapFound": false,
+    "presentation": "Only three MediaReplayUI fixture/producer paths",
+    "source": "Resource review and P peer; no Runtime/Share writer",
+    "state": "Proposal review only; no edit performed."
+  },
+  "testability": {
+    "existingTarget": "HanlinScriptExtensionsTests",
+    "existingFile": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "reasonForExtraction": "Default perform resolves the real App Group. An internal static function on the same intent, used by perform, allows original temporary-root store tests without a fake reader or App Group mutation.",
+    "currentMethods": 8,
+    "currentExpandedCases": 15,
+    "currentExecution": "NOT_RUN",
+    "proposedMethods": 2,
+    "proposedFixtureOutcomes": 4,
+    "proposalExecution": "NOT_AUTHORED_NOT_RUN"
+  },
+  "preservedMechanisms": [
+    "Exact-ID Get/queue validation without latest fallback/replay",
+    "Actual executor success/failure after cancellation request; original deadline policy",
+    "Share requestID/loadGeneration/first-terminal-winner and commitACK",
+    "NativeScript/Expo explicit commitACK guards"
+  ],
+  "membership": "Both proposed paths are absent from authenticated A2UI837/source05, authored14 and SDKcurrent44 vectors. All frozen native inputs remain untouched.",
+  "actions": [
+    "Read latest original inbox before choosing scope",
+    "Refresh original Share/Runtime/ARCH task comments",
+    "Read fixed Git objects and original contracts/tests",
+    "Write bounded metadata audit only"
+  ],
+  "notRun": [
+    "No product/test edits",
+    "No tests/compiler/producer/generator",
+    "No Mac/native/UI actions",
+    "No new dependencies",
+    "No WCI/public refs/push/merge",
+    "No worktree cleanup"
+  ],
+  "diagnostics": [
+    "861 transport truncated insideJSON; raw preserved. 862 bounded hash/excerpt read succeeded; no product failure.",
+    "Metadata projection first expected absent Share notes; corrected to record only actually returned fields before any evidence write. No source change.",
+    "Root independently found olded143 CI worktree dirty; ownership attestation was not retirement clearance."
+  ],
+  "budget": {
+    "diskBytes": 16777216,
+    "ramBytes": 134217728,
+    "kind": "Forward-only metadata. Earlier64MiB forecast overage remains immutable in e89 evidence."
+  },
+  "decision": "Review PROPOSAL.json before any code edit. No additional engine, public helper/module, store, queue, clock or background runtime is proposed.",
+  "observedUTC": "2026-12-09T16:07:03.540461+00:00",
+  "readsetRows": 12,
+  "sourceBytes": 176808
+}

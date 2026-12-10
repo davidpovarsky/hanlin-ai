@@ -1,0 +1,128 @@
+{
+  "schema": "RESULT_READER_TASK_CANCELLATION_SOURCE_1",
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "branch": "test/invocation-result-reader-cancellation-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+  "owner": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "scope": [
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "newMethod": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+  "originalTask": "1220374076182161",
+  "authorizations": "Root accepted audit796481 and one original test-only method; Source/Root review required before local commit. No compiler/test/native action authorized for this cut.",
+  "purpose": "Distinguish cancellation of the read-only reader Task from cancellation of the stored invocation; protect both succeeded results and exact persisted records.",
+  "reusedOriginals": [
+    "temporaryRoot()",
+    "command()",
+    "recordBytes(in:)",
+    "HanlinScriptExtensionStore enqueueAndClaim/complete/receipt",
+    "HanlinInvocationResultFile.read",
+    "Original withUnsafeCurrentTask self-cancellation pattern from HanlinCompactAgentRunTests"
+  ],
+  "sourceMembership": [
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-generator-source05/SOURCE-MANIFEST.json",
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "keys": [
+        "schemaVersion",
+        "baseCommit",
+        "sourceCutManifestSHA256",
+        "originalExtraction",
+        "files",
+        "counts",
+        "outputsAllowedToChangeOnly",
+        "actualGeneration",
+        "authoringBaseCommit",
+        "integrationSnapshot"
+      ],
+      "rowCount": 837,
+      "target": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "membership": false,
+      "sample": [
+        {
+          "path": "AI_HLY.xcodeproj/project.pbxproj",
+          "bytes": 341932,
+          "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+          "mode": 420,
+          "gitMode": "100644",
+          "baseGitBlob": "88299c5d455a09c6e696ebed3ad8ca3865a3de36",
+          "authoredOverlay": false,
+          "role": "originalGeneratorInput",
+          "mutableByOriginalGenerator": false,
+          "sourceCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+          "integrationRefresh": true
+        }
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-a2ui-original-extraction-source03/SOURCE-FILES.json",
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "keys": [
+        "base",
+        "files"
+      ],
+      "rowCount": 14,
+      "target": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "membership": false,
+      "sample": [
+        {
+          "path": "AI_HLY/Downstream/ChatPresentation/AgentSDK/HanlinA2UIAgentPresentationAdapter.swift",
+          "baseSHA256": "ecb53dc4c64d62b1c12435f6adfba5059738cee2074d2272d46d33fda22073bc",
+          "sha256": "c9a3c3825f0a4babc4249012da70c10c75f15965c618a50ec5ca86c5ea929b1f",
+          "bytes": 225,
+          "gitMode": "100644",
+          "worktreeMode": 436
+        }
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/sdk-1f1-native-phase-a-source01/immutable02/controller/EXPECTED-CURRENT44.json",
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "keys": [
+        "schemaVersion",
+        "kind",
+        "sourceCommit",
+        "sourceTree",
+        "baselineSourceCommit",
+        "baselineSourceManifestSHA256",
+        "files",
+        "counts",
+        "sourceTransitionAccepted",
+        "actualSourceManifestPath",
+        "actualSourceManifestSHA256",
+        "actualSourceTransitionReceiptSHA256",
+        "nativeBuildAuthorized"
+      ],
+      "rowCount": 44,
+      "target": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "membership": false,
+      "sample": [
+        {
+          "path": "Examples/ActionsLab/Group.entitlements",
+          "bytes": 296,
+          "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad",
+          "mode": 420,
+          "gitMode": "100644",
+          "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+          "mutableByOriginalGenerator": false
+        }
+      ]
+    }
+  ],
+  "caseAccounting": {
+    "originalMethods": 7,
+    "newMethods": 1,
+    "currentMethods": 8,
+    "originalExpandedCases": 14,
+    "currentExpandedCases": 15,
+    "execution": "NOT_RUN"
+  },
+  "acceptanceBoundary": "Pre-cancelled Task only; no timing race or proof of cancellation during conversion. Original production reader already has both checks and is not modified.",
+  "publication": {
+    "commit": null,
+    "push": false,
+    "reviewStatus": "PENDING_SOURCE_AND_ROOT"
+  },
+  "native": "NOT_RUN",
+  "compiler": "NOT_RUN"
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "INDEPENDENT_MINIAPPS_PROVIDER_PRODUCT_PROJECTION_SOURCE_REVIEW_1",
+  "reviewer": {
+    "lane": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "role": "Independent source and retained-run evidence reviewer; no author worktree changes."
+  },
+  "decision": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "sourceScope": {
+    "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+    "productPath": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+    "authorImmutableRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/miniapps-provider-product-projection-source01/immutable01",
+    "manifestSHA256": "f16a205dfa73f43eb1c2f7452382731c9f5f368da85316d58d6d121003761a77",
+    "authorReadbackSHA256": "4f7e19f6d4686686c8a75ab61b1045a27bd12fa1c585f52ceb9288547b509c47",
+    "payloads": 61,
+    "payloadBytes": 3994440,
+    "verifiedOriginCopies": 60,
+    "originalSHA256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+    "candidateSHA256": "eaeacb1d3c3f100da1c212a21a7e3214c81037f47f545d0d02f5465299baff57",
+    "patchSHA256": "221c78ea5871e8d21a6641af9442b317e663165d3f521e2213730fa9e3a56cd5",
+    "patchBytes": 621,
+    "originalBytes": 21751,
+    "candidateBytes": 21837,
+    "onlyChange": "Append iTorahShortcutsKit, iTorahShortcutsActions and HanlinSchemaValidation to the existing products array.",
+    "preservation": "One literal inverse restores the entire original file. The old 37 product entries/order and every other JSON value are exact. All 15 original Git/readset rows are authenticated; only this JSON differs in the current 15-file vector. Original test, validator, PBX, Package, SDK pin and writer bytes remain unchanged."
+  },
+  "productOwnership": [
+    {
+      "product": "iTorahShortcutsKit",
+      "productID": "AC1E15CE77C5FBAFFC47AC67",
+      "buildID": "AC1E409F632DB8126D7CB1E2",
+      "packageID": "AC1E55973218BB779E3F09F3",
+      "owner": "Existing Scripts/SDK/update_project.py wire_miniapps_shortcuts; exact Scripts/SDK/miniapps_shortcuts.json repository and b4c9891f9f941096a31b653615ef2a66c69a4a8d consumer pin."
+    },
+    {
+      "product": "iTorahShortcutsActions",
+      "productID": "AC1EF364AE7DD5C87D78E58F",
+      "buildID": "AC1E8B7AA81067C4C11EC8B2",
+      "packageID": "AC1E55973218BB779E3F09F3",
+      "owner": "Same existing standalone SDK package and MiniApps-only writer."
+    },
+    {
+      "product": "HanlinSchemaValidation",
+      "productID": "AC1900000000000000000065",
+      "buildID": "AC1900000000000000000066",
+      "packageID": "AC1900000000000000000001",
+      "owner": "Existing local root Package.swift exported product and target; Scripts/SDK/update_project.py PRODUCTS/TARGET_PRODUCTS/EXTRA_PRODUCT_BUILDS already owns its MiniApps declaration and framework link."
+    }
+  ],
+  "graphReview": {
+    "source": "Readset/AI_HLY.xcodeproj/project.pbxproj",
+    "sourceSHA256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+    "targetID": "F80000000000000000000001",
+    "frameworkPhaseID": "F8000000000000000000000B",
+    "declaredUniqueProducts": 40,
+    "linkedUniqueProducts": 40,
+    "nonProductFrameworkRows": 2,
+    "sameOrderedDeclaredAndLinkedProductIDs": true,
+    "missingOriginalManifestProducts": 3,
+    "result": "The corrected 40-name projection equals the existing declared and linked graph. No new PBX object, source membership, package reference, target, framework or runtime capability is introduced.",
+    "method": "Independent bounded text extraction of the fixed PBX and full original writer read. Original parse_project, validate_graph, writer and tests were not invoked by the reviewer."
+  },
+  "tests": {
+    "testPath": "Scripts/CI/IntegrationValidation/test_project_graph.py",
+    "testSHA256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+    "wholeTestBytes": 16147,
+    "allOriginalMethods": 24,
+    "selected": [
+      "test_registered_graph",
+      "test_reject_declared_but_unlinked_product"
+    ],
+    "sourceOracle": "The positive method invokes the unchanged exact product-set/link/resource guards. The negative method removes exactly one existing HanlinWidgetUI framework link from its in-memory PBX dictionary and requires the original missing-link assertion. The baseline's earlier product-set mismatch prevents the negative case from reaching that intended oracle; the candidate makes both unchanged methods pass.",
+    "actualRuns": [
+      {
+        "vector": "original fd4e",
+        "resultSHA256": "0cf4aa0745e8ede5d2788f3cbd85102f56173dbfd930d3295e3dfd925c7da944",
+        "stderrSHA256": "efc321889ef59a6e24ad95730d8923472ae03b0e2be508eb3cb6d37a8aa18c15",
+        "outcome": "2 FAIL",
+        "unittestSeconds": 0.087,
+        "commandWallSeconds": 0.4165581810520962,
+        "pid": 3827572,
+        "pgid": 3827572,
+        "postCustodySHA256": "17833f08362267298866a0ceb17ffaf35458edc5c15c73901d245e65c4fbd4bc"
+      },
+      {
+        "vector": "candidate eaeacb1d",
+        "resultSHA256": "d0f403c842ff55ea4d754f76f5b31f5322937e09844ed0ad0884498001a60a7d",
+        "stderrSHA256": "1897088b51c4c493e39a5125a6ccbd56cb0126d3e967cbcc8fef965ba9a100a4",
+        "outcome": "2 PASS",
+        "unittestSeconds": 0.123,
+        "commandWallSeconds": 0.41844703897368163,
+        "pid": 3828557,
+        "pgid": 3828557,
+        "postCustodySHA256": "15e66f06afeabb9975dc049c6be0b9d3ff74918d7483c691d8bc43d6adf92d61"
+      }
+    ],
+    "limits": "Each selected pair ran once. No selected skips, changed test bytes or reused prior passes. The remaining 22 methods and all native/Apple acceptance are NOT_RUN for this cut.",
+    "closure": "Both commands ended naturally with no timeout or signals. Each original driver receipt has one post-wait ESRCH observation. Separately retained author postrun receipts have two later observations for that recorded PID and PGID, and the same 15 input hashes/index before and after. Baseline intentionally exits before the success postamble; its separate custody receipt supplies the later verification. No arbitrary descendant/global idle or fresh independent machine observation is claimed."
+  },
+  "driver": {
+    "currentSHA256": "4002156666527dcc814e7b7a4dc093d87ed0301e8e86971fb66ecde9cdbe6f8c",
+    "originalSHA256": "d204160bc63d30928434e3c04ae04f98bcd690bf4b55a894cfcfe01bb3a52c9a",
+    "reverseGroups": 2,
+    "wholeFileReverseExact": true,
+    "originalProcessControlLoopBytes": 1650,
+    "loopSHA256": "aacbfa8788f25cd20d878159a86c933945bb0199431267a27db9126a306eb5d3",
+    "sameLoopAndWriteHelper": true,
+    "scope": "Task preflight, exact unittest argv/PYTHONPATH and final custody summary surround the unchanged original process-control loop.",
+    "bounds": {
+      "childSeconds": 60,
+      "termDrainSeconds": 5,
+      "killWaitSeconds": 2,
+      "outerSeconds": 180,
+      "hostDiskMinimumBytes": 5368709120,
+      "hostMemAvailableMinimumBytes": 1073741824,
+      "incrementalDiskCapBytes": 268435456,
+      "addressSpaceCapBytes": 268435456,
+      "perOutputFileCapBytes": 8388608
+    },
+    "interpreter": "Retained /usr/bin/python3 -> /usr/bin/python3.12 SHA 6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410; no install/substitution."
+  },
+  "auditImpact": {
+    "evidence": "AUDIT-DEPENDENCY-REVIEW.json",
+    "sha256": "eec5ea39a241aa67d5d7f2377df484acf51136e23f461b5997d08bd04706458d",
+    "inventory": "The changed CI JSON is absent from the original 104-source inventory. The original producer and three local helper modules read explicit source/config maps through source()/json(); its relative TypeScript export traversal does not reach this JSON.",
+    "reachability": "The original reachability producer imports project_graph, then calls only parse_project on the unchanged PBX. parse_project has no provider-manifest or filesystem read. The project_graph and extension_inventory import-time source paths do not load the provider JSON. validate_graph is not called by reachability. Explicit sourceRefs and the tracked Swift-body scan also exclude this JSON.",
+    "directConsumers": "Original graph-validation/integration routes do consume this JSON; those are the corrected validation projection.",
+    "provenance": "Generic git ls-files/status can enumerate the name, and Git HEAD is recorded provenance. The changed path does not enter the audits' filtered uncommittedSourcePaths. A later commit's HEAD is not attributed to an older audit run.",
+    "recommendation": "For this sole content delta, no inventory or reachability producer replay is needed to establish unchanged content-dependent outputs. Retain the accepted actual audit receipts with their actual sourceCommit. Root owns integration and any later provenance decision.",
+    "doesNotCover": "Additional product/producer edits, future input-vector changes, TaskVisualization resolution, compilation, runtime, signing, device or E2E acceptance."
+  },
+  "diagnostics": {
+    "author": "Preserved initial no-checkout empty index, observed0664-vs-planned0644 modes, constrained Git-thread setup error, and connector freeze error/absence checks. No tests/product edits were repeated for those corrections. Historical PLAN/SOURCE-EDIT NOT_RUN fields retain their pre-execution time; the separate actual ledger is authoritative for the two runs.",
+    "modes": "Live sources0664, Git100644, immutable copies0644 are separately qualified; no chmod.",
+    "reviewer": "Retained initial local H-reference orchestration error, static PBX extractor failure on original inline object comments, and a final print-only variable-name error after the corrected checks had completed. The exact observed PBX cause corrects the initial speculative description. All raw diagnostics and completed checks remain separate; no source or test result is inferred from them."
+  },
+  "independentEvidence": [
+    {
+      "path": "AUTHOR-MANIFEST-CHECKS.json",
+      "sha256": "4a82408631c6dbf108c03b928101b98cc7ce2db741b47f7ed21980ea64240296",
+      "bytes": 38193
+    },
+    {
+      "path": "CURRENT-INPUT-CHECKS.json",
+      "sha256": "363951a8043b6b2c01249063c9ca6b394e84c61d6b4935d2d6b1bafafc5e24b9",
+      "bytes": 9030
+    },
+    {
+      "path": "PRODUCT-GRAPH-CHECKS.json",
+      "sha256": "b1c1038c6eab3f359c013ece0aa8b5159ef7f7a4ef78ce690f4a9f4e2ff17ad1",
+      "bytes": 16870
+    },
+    {
+      "path": "DRIVER-AND-TEST-SOURCE-CHECKS.json",
+      "sha256": "f2874f1e04d807d3087c4a309e2c7a974eb65e406240c84c8e59945b40b9c5ba",
+      "bytes": 2088
+    },
+    {
+      "path": "COPIED-ORIGINS.json",
+      "sha256": "47ab685bc89736bce491daed5f3b442fc7d8b7a9234a99ac77a818f91f6bd28b",
+      "bytes": 18372
+    },
+    {
+      "path": "ACTUAL-RUN-CHECKS.json",
+      "sha256": "b11e3793ad44d1c6d0716e4bb7413bbb02d4cd272f7adcd2e61609b193c5c08d",
+      "bytes": 4200
+    },
+    {
+      "path": "AUDIT-DEPENDENCY-REVIEW.json",
+      "sha256": "eec5ea39a241aa67d5d7f2377df484acf51136e23f461b5997d08bd04706458d",
+      "bytes": 8524
+    }
+  ],
+  "execution": {
+    "reviewerOriginalTests": 0,
+    "reviewerProducerOrValidatorInvocations": 0,
+    "reviewerMacCalls": 0,
+    "reviewerWorktreeWrites": 0,
+    "reviewerIndexOrConfigWrites": 0,
+    "commitOrPush": 0
+  },
+  "preservationBoundary": "This is source/evidence clearance for the frozen one-file cut at 7c2454. It is not a commit/publication or native execution grant. The completed prior 58-payload docs/Wait/reachability peer remains immutable.",
+  "metadataBudget": {
+    "diskBytes": 16777216,
+    "ramBytes": 134217728,
+    "measuredCheckSelfPeakBytes": 22241280,
+    "allocatedBeforeReviewAndManifestBytes": 1429504
+  },
+  "reviewedAtUTC": "2026-12-09T17:40:51.712262+00:00"
+}

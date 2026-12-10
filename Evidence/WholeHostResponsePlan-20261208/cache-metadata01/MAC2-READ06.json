@@ -1,0 +1,327 @@
+{
+  "at": "2026-12-08T09:26:56.886848+00:00",
+  "scope": "READ_ONLY paths from original prepare_ai_cache_mac_dependencies.py; no producer/clone/native called",
+  "donor": "/Users/m1/builds/hanlin-integration-unit-host-7d404929/source",
+  "inputs": [
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "exists": true,
+      "bytes": 7967,
+      "sha256": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+    },
+    {
+      "path": "Scripts/Runtime/prepare-runtime-core.sh",
+      "exists": true,
+      "bytes": 8965,
+      "sha256": "1ff99fabcbf8f40d515f3f1b944299286c1094a19520f9892a97f99cf8b64540"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "exists": true,
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56"
+    },
+    {
+      "path": "Scripts/NativeScript/package-lock.json",
+      "exists": true,
+      "bytes": 111524,
+      "sha256": "5a7823188c8ede7853f27dc30b86b34526d42d31cb7c8e1228cae19cc1c8c173"
+    },
+    {
+      "path": "Scripts/NativeScript/dependency-lock.json",
+      "exists": true,
+      "bytes": 1274,
+      "sha256": "8499976a4ea0a069ed654b09b597d8fabede4bbbfb62227451a68707b851e8e5"
+    },
+    {
+      "path": "Scripts/NativeScript/build-metadata-tool.py",
+      "exists": true,
+      "bytes": 8098,
+      "sha256": "f4318f38b1c6a9c56ba54edb0d270a6374178fa5a8e024ebfddb9790f7ae3cf5"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/dependency-lock.json",
+      "exists": true,
+      "bytes": 1645,
+      "sha256": "08657d657c1f4efa36149075b632cfc75685fc1ca9af0397fc1168fe9253b768"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/prepare-ios-dependencies.mjs",
+      "exists": true,
+      "bytes": 18096,
+      "sha256": "ffbe4a4b3cf3a146832b64b28c3b25d2003cb3a08ae6eda9326bbe3a920057b1"
+    },
+    {
+      "path": "Scripts/ExpoNativeAPI/multiscene-patch.mjs",
+      "exists": true,
+      "bytes": 9142,
+      "sha256": "cafa8348a764155789169c411eb59555c6c7a2d3ef363b870e36f8d6b52c7cbd"
+    },
+    {
+      "path": "Scripts/Runtime/generate-yarn-unicode-patch.mjs",
+      "exists": true,
+      "bytes": 4266,
+      "sha256": "fb738ab65d09f2a90ad0561994b7e7802653140f8adc38c486af2dab3a9335b7",
+      "nodeUnicodeGateLines": [
+        "if (process.versions.node !== '24.5.0' || process.versions.unicode !== '16.0') {",
+        "  generatedUnicode:{node:process.versions.node,unicode:process.versions.unicode,icu:process.versions.icu,",
+        "console.log(JSON.stringify({unicode:process.versions.unicode,patterns:replacements.length,comparedPerPattern:0x110000,"
+      ]
+    }
+  ],
+  "clonePaths": [
+    {
+      "path": "Scripts/Expo/node_modules",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 12672
+    },
+    {
+      "path": "Scripts/NativeScript/node_modules",
+      "lexists": false,
+      "exists": false,
+      "symlink": false
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/React.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 224
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 224
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 224
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 224
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 224
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 544
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 1184
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 160
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Artifacts/native-api-usage.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 848
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Artifacts/dependency-closure.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 3565
+    },
+    {
+      "path": "Vendor/NodeMobile/NodeMobile.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 160
+    },
+    {
+      "path": "Vendor/Python/Python.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 224
+    },
+    {
+      "path": "Vendor/Python/Python-VERSIONS",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 177
+    },
+    {
+      "path": "build/nativescript-metadata-tool/bin",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 128
+    },
+    {
+      "path": "build/nativescript-metadata-tool/provenance.json",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 933
+    },
+    {
+      "path": "build/SourcePackages",
+      "lexists": true,
+      "exists": false,
+      "symlink": true,
+      "symlinkTarget": "/Users/m1/caches/managed/sources/90b41f2454038356325f696d"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 256
+    },
+    {
+      "path": "AI_HLY/RuntimeHostResources.zip",
+      "lexists": true,
+      "exists": true,
+      "symlink": false,
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "bytes": 82005418
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "owner": "/root/miniapps_share",
+  "utc": "2026-12-08T14:05:53.818350+00:00",
+  "status": "REFUSED_PREPARE_CONTROLLER_AND_READBACK_OBSERVER_CLOSED",
+  "knownProcessStates": [
+    {
+      "pid": 28150,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    },
+    {
+      "pid": 29011,
+      "pidState": "ABSENT_ESRCH",
+      "groupState": "ABSENT_ESRCH"
+    }
+  ],
+  "signals": 0,
+  "noPrepareChildStarted": true,
+  "refusalClosureSHA256": "f1bc9c3ec00c4859b72524e1cdfa46592cc13b11179b67802d3b51602843bb6f"
+}

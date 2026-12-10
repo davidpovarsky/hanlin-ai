@@ -1,0 +1,13 @@
+{
+  "wholeRawEvidencePreserved": true,
+  "authoredSourceProductChanged": false,
+  "stagedPrefix": "Evidence/Lower19RuntimePackaging01-20261208",
+  "nativeFailurePreserved": true,
+  "publicationsDoNotClaimRuntimePASS": true,
+  "initialPublicationRefusal": {
+    "reason": "Strict14-file payload guard found proof ZIP omitted by original .gitignore149 *.zip",
+    "stagedAtRefusal": 13,
+    "connectorErrors": "Two MCP-32603 finish calls reconciled to unchangedHEAD/13A; no commit claimed",
+    "resolution": "Single bounded explicit artifact stage succeeded after exact187906B/afb4376f verification; no ignore-rule or configuration modification"
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "kind": "PRESERVED_INSTALLER_INTEGER_PRECISION_SUCCESSOR",
+  "repository": "davidpovarsky/hanlin-ai",
+  "storage": "Unreferenced GitHub blobs; no branch, commit, or ref update.",
+  "parentManifestGitBlob": "ebcc55c2b8b0835a78fac176d9354ba595d5669f",
+  "originalCandidateCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "sourceScope": "Only original-qualified mtimeNs integer literals and their dependent integrity bindings.",
+  "status": "SOURCE_ONLY_AWAITING_ROOT_REVIEW_AND_NEW_EXPLICIT_BASELINE_GRANT",
+  "current": {
+    "runner": {
+      "bytes": 15283,
+      "sha256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+      "gitBlob": "9c81527b694e5bbf1451001ea5da649fa4333500",
+      "rawReadbackExact": true
+    },
+    "inputs": {
+      "bytes": 23561,
+      "sha256": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+      "gitBlob": "8576071d641a615a020803c65599c321fb2229e1",
+      "rawReadbackExact": true
+    },
+    "disabledAuthority": {
+      "bytes": 1502,
+      "sha256": "1bf2043cbd2fdecb216cb4515e7e82c5e9011672dbe0ebcc30b5deb1f8ad0b08",
+      "gitBlob": "e2e39e9320aaf1e221b1531261f90eb117d624e5",
+      "rawReadbackExact": true
+    },
+    "plan": {
+      "bytes": 12623,
+      "sha256": "5e70f2bbe8baa0033ff02fa469963a456c397bcc18f5a7e82f603a24ac818d5d",
+      "gitBlob": "c99c107de93f301f1f0e13a564c2a9dd2048e834",
+      "rawReadbackExact": true
+    },
+    "patch": {
+      "bytes": 8726,
+      "sha256": "2498b27a402e0a5e1f203a90b568da123ba34948a24adaa77cfe209b41bb9824",
+      "gitBlob": "ce9239ca5db47d724d77670eec1e89f9cd7c68df",
+      "rawReadbackExact": true
+    },
+    "checks": {
+      "bytes": 13275,
+      "sha256": "20c0f56c4c900c31d58e363b3249cc94826b352069f51a4e073f857d5b9811cf",
+      "gitBlob": "307963f6319923574dc9c053637cab53af9a0765",
+      "rawReadbackExact": true
+    },
+    "inverse": {
+      "bytes": 6843,
+      "sha256": "70e592affb4c384f85a48a4d7bfacf970d990ad619e4e501bce8a56c1988e597",
+      "gitBlob": "3b4562252016b6ec0bb750da29993cd77e2b73f9",
+      "rawReadbackExact": true
+    }
+  },
+  "correction": {
+    "totalNanosecondLiteralOccurrences": 20,
+    "guardedLinks": 3,
+    "guardedProtectedRows": 16,
+    "historicalCacheObservation": 1,
+    "selection": "Every replacement is the exact integer in the originally retained provider stdout. No fresh physical identity is used as a replacement.",
+    "serialization": "Original raw JSON text is carried as text end-to-end. Python integers perform comparison and literal substitution; no JavaScript Number round-trip of operational JSON.",
+    "runner": "One vector SHA256 literal changes; the entire remainder is byte-exact to 8449e541.",
+    "authority": "Only runner/vector hashes change. approved=false; phase, notice, staged-input hash and future bindings remain null; archivePhaseComplete remains false.",
+    "plan": "Four derived runner/vector SHA256/Git identities and wholeInverseOperations20→21 only. One new digest reversal followed by the original20 restores the full cd6f controller.",
+    "cacheObservation": "One historical rootIdentity.mtimeNs literal is restored from the same07:58 raw record; it remains historical, not a new cache qualification.",
+    "unchanged": "All9 input bodies, six tool snapshots, link targets/paths/other metadata, original8 functions, exact full-equality predicates, tests,600/10/5/650 controls, defaultHOME/cache paths and resource limits remain unchanged."
+  },
+  "failure": {
+    "stage": {
+      "bytes": 295082,
+      "sha256": "bc92e1ea10519e5d622666f931073d5ecdf9575d42737c0d817f8f4bf13bc823",
+      "gitBlob": "2f352482279b2dd3875c8ba0603e5a517ee8332c",
+      "rawReadbackExact": true
+    },
+    "provider": {
+      "bytes": 1363,
+      "sha256": "29b4df3f342abef540932a388ba2d0e98bed3131810c12780ef9b52ed57adea9",
+      "gitBlob": "487624c275db7f32f800bebbc3bd0f65a5eae608",
+      "rawReadbackExact": true
+    },
+    "providerRequest": "hreq_dcefaf9f6cf6459b",
+    "providerReturncode": 1,
+    "durationSeconds": 5.24,
+    "transientSourcePath": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bbd0f78705004ecba1241a0b14bbffd4/script.py",
+    "stoppedAt": "line63 full toolLinks identity assertion; all6 regular tool checks already passed.",
+    "namespaceCreated": false,
+    "sourceFilesWritten": false,
+    "driverOrTestChildStarted": false,
+    "controllerPIDOrPGIDRecorded": false,
+    "namespaceAbsence": {
+      "bytes": 3014,
+      "sha256": "e3f9f2fd3d46f38c9ff6413499aac3f5290cbc84d4a0e80729181337c96731a8",
+      "gitBlob": "a498597722449bf37f9403bdb8c85882bbc99158",
+      "rawReadbackExact": true,
+      "atUTC": "2026-12-10T08:55:21.346980+00:00",
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3",
+      "lexists": false
+    },
+    "oldGrant": "msg-5636a846e9f94560b201a244e7a21846",
+    "retryPerformed": false,
+    "newGrantRequired": true
+  },
+  "rawQualifications": {
+    "tools": {
+      "bytes": 4133,
+      "sha256": "1f2b9c8388f25093ccfd7303ca03096e6cd5422575272384a20119e58b4cafc5",
+      "gitBlob": "a1a9fe8b83eb173ac994a184fd1b1a8d41812913",
+      "rawReadbackExact": true,
+      "atUTC": "2026-12-10T07:58:47.591574+00:00",
+      "provider": {
+        "bytes": 5100,
+        "sha256": "1d2934adf7164a056fda7e37456f0deccf8726032eb37f1e28f9530de7f34fa9",
+        "gitBlob": "4994bed8757f8852d30b920c81b567dd48fb491f",
+        "rawReadbackExact": true
+      },
+      "originalTransientScript": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_0ca744c058d743b8a2902750626cb900/script.py"
+    },
+    "protected": {
+      "bytes": 12440,
+      "sha256": "f1e80a6fd9948dc2519fe803e4e98782ffbf9b7c0204f7a4cc2c0bd3751e758a",
+      "gitBlob": "bfe101bfcd432ed3ca212b610dbdfadc2d42859b",
+      "rawReadbackExact": true,
+      "atUTC": "2026-12-10T08:01:05.813037+00:00",
+      "provider": {
+        "bytes": 13874,
+        "sha256": "517f54b18ca57b57e84315708b23e127d0f15859c6c8a0e028d8d32fae6b8fb6",
+        "gitBlob": "e370eaad742505a5ad43cf8c0ba9ea69abb7b70e",
+        "rawReadbackExact": true
+      },
+      "originalTransientScript": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4941fdcaf979469ab512bb9bf6a02f4c/script.py"
+    },
+    "locatorLimit": "Original providers report cleanup:true. No retained GCP filename for either raw stdout was recorded. These unreferenced blobs now preserve the exact provider-returned raw texts; transient script paths are provenance only.",
+    "join": "Both raw stdout strings exactly equal output in their original provider envelope. All3 links equal the original record and the08:55 actual refusal readback. Protected corrections match original08:01 only; current protected physical equality remains a future unchanged guard."
+  },
+  "diagnostics": {
+    "oldRepresentation": {
+      "bytes": 6718,
+      "sha256": "dad5f38d45a559c01967c4178ad881fd80372fac45034d5cd32dcaadb0855301",
+      "gitBlob": "9c8c9aa52a25d0405e77a118379b9c5112473c80",
+      "rawReadbackExact": true
+    },
+    "requestedPathQualification": "The diagnostic's toolRegularRowsEqualOriginal=false was a schema-wide comparison: original Python/Git rows additionally have requestedPath. All fields consumed by the original runtime snap() compare exactly, and no regular tool identity was changed.",
+    "metadataPreparationFailure": {
+      "bytes": 897,
+      "sha256": "e4812a4f92db64fc672db901b658244919c7cee9d5d1953c01e4b120ffd07fa1",
+      "gitBlob": "d9fcbef9f448da5975d9eb2a925e0b0f47934257",
+      "rawReadbackExact": true
+    },
+    "preparationFailureQualification": "A metadata-only source check compared refusal wrapper rows directly to original link rows and stopped. The correction selects actual and expected rows explicitly and proves both exact joins. This did not stage or execute the candidate."
+  },
+  "tests": {
+    "newBaseline4": "NOT_RUN",
+    "fullCandidate18": "NOT_RUN",
+    "historicalOriginal14": "Existing separate accepted result remains historical.",
+    "graph15": "Existing separate accepted result remains unchanged.",
+    "native": "NOT_RUN"
+  },
+  "actions": {
+    "gcpProjectWrites": false,
+    "indexOrSourceMutation": false,
+    "refOrCommitMutation": false,
+    "stageRetry": false,
+    "installerOrSwiftInvocation": false,
+    "mac": false
+  },
+  "nextStep": "Root direct textual/raw-record review, then a separate explicit current grant before any new staging or runtime. This packet supplies no runtime authorization."
+}

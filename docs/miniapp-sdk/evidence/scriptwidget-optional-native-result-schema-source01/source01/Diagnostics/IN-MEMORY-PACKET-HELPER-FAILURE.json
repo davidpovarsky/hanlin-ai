@@ -1,0 +1,7 @@
+{
+  "operation": "in-memory packet assembly",
+  "failure": "ReferenceError: structuredClone is not defined",
+  "toolsCalled": false,
+  "filesystemWrite": false,
+  "correction": "Use a shallow object spread over the original JSON-compatible phase plan; no operative integer vectors are parsed/reserialized."
+}

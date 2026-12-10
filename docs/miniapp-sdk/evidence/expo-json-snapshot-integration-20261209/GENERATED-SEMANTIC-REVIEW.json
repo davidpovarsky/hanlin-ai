@@ -1,0 +1,58 @@
+{
+  "utc": "2026-12-09T01:16:52.328804+00:00",
+  "reviewedAllLeafDifferences": {
+    "docs/miniapp-sdk/source-inventory.json": [
+      {
+        "path": "/expo/publicExports/174/line",
+        "before": 42,
+        "after": 46
+      },
+      {
+        "path": "/sourceCommit",
+        "before": "9cc53b984dab9f1960d3a17885eb74a18087ad07",
+        "after": "d691168fc02e2f658efde5b447ff6c8230d42bc0"
+      },
+      {
+        "path": "/sources/40/sha256",
+        "before": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f",
+        "after": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a"
+      },
+      {
+        "path": "/uncommittedSourcePaths/0",
+        "before": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift",
+        "after": "Packages/HanlinExpoUI/src/miniapp-actions.ts"
+      }
+    ],
+    "docs/miniapp-sdk/extension-reachability.json": [
+      {
+        "path": "/sdkSources/40/sha256",
+        "before": "a846e4ee89935b6ce4b66871286271ae34fc3e30b2da5b8b6f6c4465a83de40f",
+        "after": "0c0c5d4c481a2e87aa04795d41916475bf24341f1028148522e28463e109bc6a"
+      },
+      {
+        "path": "/sourceCommit",
+        "before": "9cc53b984dab9f1960d3a17885eb74a18087ad07",
+        "after": "d691168fc02e2f658efde5b447ff6c8230d42bc0"
+      },
+      {
+        "path": "/uncommittedSourcePaths",
+        "beforeCount": 1,
+        "afterCount": 0
+      }
+    ]
+  },
+  "markdownOnlyBaseCommitChanged": true,
+  "counts": {
+    "sources": 104,
+    "publicExports": 223,
+    "reachabilityCells": 100
+  },
+  "contractChangeBeyondSnapshot": "NONE",
+  "exportLineAnchorOnly": {
+    "exportIndex": 174,
+    "before": 42,
+    "after": 46
+  },
+  "allOtherParsedFieldsEqual": true,
+  "noRuntimeAcceptanceInferred": true
+}

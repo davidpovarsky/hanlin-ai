@@ -1,0 +1,351 @@
+{
+  "status": "ORIGINAL_S2_ARTIFACT_INSTALLATION_AND_VALIDATION_ACCEPTED_RESOLVE_NOT_STARTED",
+  "owner": "/root/shortcuts_source",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sourceCommit": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+  "sourceTree": "6b172faf59f1cf922cc68ddf1d0aab44dfdc97e8",
+  "runUUID": "6c5b5dff-342d-4d91-b3ac-90033294d829",
+  "resultSHA256": "190dae5147d641d159e62a4809d7a50bf046b2d5708f4b3feb1c243ac9bb6208",
+  "custodySHA256": "72ca4854148eaa0d9d747aed450de7527a36c9c8a6dcb1e2719409cdd637bfa7",
+  "closureSHA256": "46e320fa6524f05be00cb81056b9e1a30902a8ddedf8f9e3e1b42b0828443558",
+  "installerReceiptSHA256": "1d49e28e33af5fab38706ae82064e4f8a99f30eb3a45365d9b291d1b80f6c1d2",
+  "sourceAcceptanceSHA256": "8b9bb0575c84bf9c3a617436ddd7a5a4ae41ecf4b49b3eb0e5452fd18c645caf",
+  "installAdmissionSHA256": "1099f7e2c11aaafb9d3914386dbd5c771bdf765fd111034cbb3fd75b8e4f38fd",
+  "rootReadback": {
+    "observedUTC": "2026-12-08T13:58:52.478347+00:00",
+    "rootStates": [
+      {
+        "kind": "PID",
+        "id": 7960,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7971,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7972,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7974,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7975,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7976,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7977,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7978,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 7992,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8036,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8044,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8046,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8051,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8053,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8054,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PGID",
+        "id": 7960,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PGID",
+        "id": 7971,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PGID",
+        "id": 7972,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PID",
+        "id": 8528,
+        "state": "ABSENT_ESRCH"
+      },
+      {
+        "kind": "PGID",
+        "id": 8528,
+        "state": "ABSENT_ESRCH"
+      }
+    ],
+    "allKnownIncludingObserverAbsent": true,
+    "nativeReceiptSHA256": "1d49e28e33af5fab38706ae82064e4f8a99f30eb3a45365d9b291d1b80f6c1d2",
+    "receiptPaths": 15,
+    "receiptMatchesOriginalWorker": true,
+    "originalVerifySourceOutputExact": true,
+    "originalInventoryOutputExact": true,
+    "actualInstalledTargetDirectoriesPresent": 15,
+    "currentHEAD": "85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005",
+    "signals": 0,
+    "installerOrVerifierReplay": false,
+    "resourceSummary": {
+      "sourceFiles": 23846,
+      "sourceLogicalBlobBytes": 741727678,
+      "workerCommands": 11,
+      "originalCLICommands": [
+        {
+          "label": "05-install",
+          "argv": [
+            "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/Scripts/SDK/native_artifacts.py",
+            "install",
+            "--catalog",
+            "docs/native-artifacts.json",
+            "--root",
+            ".",
+            "--cache",
+            "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/native-artifact-cache",
+            "--without-host-support"
+          ],
+          "pid": 7992,
+          "returncode": 0,
+          "seconds": 13.617442042101175
+        },
+        {
+          "label": "06-verify-source",
+          "argv": [
+            "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/Scripts/SDK/native_artifacts.py",
+            "verify-source",
+            "--catalog",
+            "docs/native-artifacts.json",
+            "--root",
+            ".",
+            "--without-host-support"
+          ],
+          "pid": 8036,
+          "returncode": 0,
+          "seconds": 0.31685575004667044
+        },
+        {
+          "label": "07-inventory",
+          "argv": [
+            "/opt/homebrew/opt/python@3.12/bin/python3.12",
+            "/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/source/Scripts/SDK/native_artifacts.py",
+            "inventory",
+            "--root",
+            "."
+          ],
+          "pid": 8044,
+          "returncode": 0,
+          "seconds": 0.07067595794796944
+        }
+      ],
+      "selectedRecords": [
+        "ReactNativeHeaders",
+        "React",
+        "ReactNativeDependencies",
+        "hermesvm",
+        "ExpoModulesJSI",
+        "ExpoModulesCore",
+        "ExpoModulesWorklets",
+        "ExpoUI",
+        "ExpoAsset",
+        "ExpoBrownfield",
+        "Libffi",
+        "TNSWidgets",
+        "NSCWinterTC",
+        "NodeMobile",
+        "Python"
+      ],
+      "sourceInputs": 16,
+      "sliceIdentities": 36,
+      "cacheArchives": 15,
+      "cacheArchiveBytes": 189196813,
+      "phaseBaselineBytes": 1411977216,
+      "sampledPeakAllocatedBytes": 2322456576,
+      "sampledPeakIncrementBytes": 910479360,
+      "incrementCapBytes": 1342177280,
+      "minimumObservedAvailableRAMBytes": 6181158912,
+      "minimumObservedFreeBytes": 23914065920,
+      "pressureValues": [
+        1
+      ],
+      "swapoutsValues": [
+        51074441
+      ],
+      "peerReserveBytes": 7549747200,
+      "controllerSeconds": 20.849830999970436,
+      "guardedSeconds": 20.16364199994132
+    }
+  },
+  "originalCommandResults": [
+    {
+      "label": "01-before-head",
+      "returncode": 0,
+      "seconds": 0.011997208930552006
+    },
+    {
+      "label": "02-before-tree",
+      "returncode": 0,
+      "seconds": 0.012452083872631192
+    },
+    {
+      "label": "03-before-index",
+      "returncode": 0,
+      "seconds": 0.17746649985201657
+    },
+    {
+      "label": "04-before-status",
+      "returncode": 0,
+      "seconds": 0.2727924999780953
+    },
+    {
+      "label": "05-install",
+      "returncode": 0,
+      "seconds": 13.617442042101175
+    },
+    {
+      "label": "06-verify-source",
+      "returncode": 0,
+      "seconds": 0.31685575004667044
+    },
+    {
+      "label": "07-inventory",
+      "returncode": 0,
+      "seconds": 0.07067595794796944
+    },
+    {
+      "label": "08-after-index",
+      "returncode": 0,
+      "seconds": 0.15004495903849602
+    },
+    {
+      "label": "09-tracked-diff",
+      "returncode": 0,
+      "seconds": 0.11957566603086889
+    },
+    {
+      "label": "10-after-head",
+      "returncode": 0,
+      "seconds": 0.01068475004285574
+    },
+    {
+      "label": "11-after-status",
+      "returncode": 0,
+      "seconds": 0.2607315839268267
+    }
+  ],
+  "retainedChecks": {
+    "allKnownPIDPGIDAbsent": true,
+    "normalGuardianNoSignals": true,
+    "originalElevenCommandsExitZero": true,
+    "allOriginalCommandRawBytesExact": true,
+    "all23HistoricalSourceFencesUnchanged": true,
+    "acceptedSource02AndRootProofExact": true,
+    "trackedSourceVerifiedByOriginalWorker": true,
+    "currentHEAD85": true,
+    "exact15CacheArchives": true,
+    "actualOriginalInstallerReceiptExact": true,
+    "original15Records16Inputs36Slices": true,
+    "noHostSupportOrResolveNativeDevice": true,
+    "privateEnvironmentSpecAbsent": true,
+    "stageAndRootActivationUnchanged": true
+  },
+  "trackedSource": {
+    "files": 23846,
+    "bytes": 741727678,
+    "indexExact": true,
+    "blobOIDsModesExact": true,
+    "bytesModesUnchanged": true,
+    "allowedUntracked": [
+      ".hanlin-sdk/native-artifacts-installed.json"
+    ]
+  },
+  "artifactEvidence": {
+    "selectedRecords": [
+      "ReactNativeHeaders",
+      "React",
+      "ReactNativeDependencies",
+      "hermesvm",
+      "ExpoModulesJSI",
+      "ExpoModulesCore",
+      "ExpoModulesWorklets",
+      "ExpoUI",
+      "ExpoAsset",
+      "ExpoBrownfield",
+      "Libffi",
+      "TNSWidgets",
+      "NSCWinterTC",
+      "NodeMobile",
+      "Python"
+    ],
+    "installedPaths": {
+      "Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework": "6a50e1bc7fb52c15372278b54e721e4f22887a50ba7bdd9bf93bb6c3507795cf",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework": "c6dde7ba7e0d3432a1545d177898e87da77b3dc661e6b11310c6e99f655d0e2b",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoBrownfield.xcframework": "2316360d7e13c9a1f8f8d2ed967ebbbda5df218620a959b593c8b6f073b7b184",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework": "52846bd599ddacc6b58108cb77e8558dfe4527d8cb9a5a8bbc80ebd91b84705a",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesJSI.xcframework": "5040002c60f31431345cdad2b3efd506d1fac57e73522876c3288ca0fdaf1a2a",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoModulesWorklets.xcframework": "43f8a28dca1c974f41d54c1441486866453e391d126272d10bfa845dbd5bcd05",
+      "Packages/HanlinExpoRuntime/Artifacts/ExpoUI.xcframework": "6abbb4d1d4eecfc33eb61eddc790fcdd9be75388e5f2b3797b86751290e03f16",
+      "Packages/HanlinExpoRuntime/Artifacts/React.xcframework": "f24fac31bb99844bd5cc55399ef5eeef11f31f4113c21c230ffd5b3abc16212c",
+      "Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework": "0b82b51c5c39382929f04c6aed2b654fe413582340a6e3205d66b6a2534bb73f",
+      "Packages/HanlinExpoRuntime/Artifacts/ReactNativeHeaders.xcframework": "dfd2057562839ae20bfa0deac8efbc5b4b6d13734faebf9d84be37413791000f",
+      "Packages/HanlinExpoRuntime/Artifacts/hermesvm.xcframework": "25ae8d65ac2592fac374aa0f510c25dc5321b99d70c6f3601fad50e7ab66dce1",
+      "Packages/HanlinNativeScriptRuntime/Artifacts/NSCWinterTC.xcframework": "2399fcd150e44cf6fff99beb2d3ddc483c6c527830d176293852f44378e83190",
+      "Packages/HanlinNativeScriptRuntime/Artifacts/TNSWidgets.xcframework": "861178adca25cb37cbc9372566da3ab7bbb09ee81a552a667c78025b257f214e",
+      "Vendor/NodeMobile/NodeMobile.xcframework": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+      "Vendor/Python/Python.xcframework": "cd0978e95d2b68ac234cf2bad7d8ac83e4ed3afd6266bee402141e3ed9eb2d13"
+    },
+    "releaseTag": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+    "cacheArchives": 15,
+    "cacheBytes": 189196813,
+    "sourceInputs": 16,
+    "sliceIdentities": 36,
+    "hostSupport": false
+  },
+  "limits": [
+    "Installation and original source/framework catalog validation accepted only; no package resolution, native compilation, ABI consumer/linkage, signing, runtime or release acceptance.",
+    "Allocation ceiling is sampled, not a filesystem quota.",
+    "Full source23,846-byte/mode verification comes from the executed original worker; root read immutable raw custody and native outputs, with no replay of original installer/verifier.",
+    "Only compact proof transferred to GCP; two full index stdout files remain onMac with identicalc366 hashes. Full source02 custody remainsMac. No encrypted custody claim."
+  ],
+  "writtenAtUTC": "2026-12-08T14:00:03.901734+00:00"
+}

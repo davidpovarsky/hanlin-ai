@@ -1,0 +1,190 @@
+{
+  "acceptanceLimits": [
+    "This is source and input-custody review only. All nine portable methods and eleven UI methods remain NOT_RUN.",
+    "No installer, SDK generator, XcodeGen, compiler, native controller, simulator or Mac was invoked by this reviewer.",
+    "Pinned XcodeGen source semantics do not qualify an installed XcodeGen executable or establish actual generated target/build success.",
+    "A real preparation checkout must use an accepted committed Hanlin HEAD containing the restored QA paths; the current author base005c does not itself contain those new tracked paths. The portable tests use explicit temporary Git fixture commits and do not claim a deployable/native checkout.",
+    "The seven literal SDK test inputs are small data fixtures, distinct from the independently joined 44-file native input vector.",
+    "The later original installer/profile generation must establish the current transitive source/native artifacts; the older generated root manifest/cache seed is not accepted. Shared source-cache objects must remain available for the original shared clone.",
+    "The 837/14 comparisons are historical membership checks only. They do not relabel a frozen native packet as current.",
+    "The original observed-Shortcut diagnostic requires QA_SIGNED_SHORTCUT_UI_STEPS. Editor discovery and in-process next=20 arithmetic do not establish an actual following Shortcuts action or physical-device acceptance.",
+    "Selected tracked-source authentication does not purport to inventory arbitrary untracked files in a future reused checkout. The documented separate owned fixture and actual future input/namespace admission remain required.",
+    "No commit, push, native resource reservation, execution grant or Root acceptance is supplied by this receipt."
+  ],
+  "agentID": "agent-ba2fd4f17e2148db9585aa5634288be4",
+  "author": "/root/miniapps_share",
+  "bindings": {
+    "authorHandoffSHA256": "4dcb5977b5eb41d0df6b8a3d07d96e004c5b82c93305000054f95dfa23d3cddd",
+    "authorReadbackSHA256": "1e42fd556378c6251a00c43f2443824899b327a8a0fa75158cab684e7d359ad9",
+    "independentChecks": {
+      "bytes": 53465,
+      "path": "STATIC-CUSTODY-CHECKS.json",
+      "sha256": "a89504668786e9ad2b5a48f9d60a41574061a2e64426e23e2d977e6b4bfa992f"
+    },
+    "manifestSHA256": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+    "patchSHA256": "297693e6d3e9bc60cafb99594a5e36af33f0c936edb129e9f17c81a4349f1b9f",
+    "primarySemantics": {
+      "commit": "62a1f685b231c0cd8633a658f481059bb9ed0641",
+      "firstTenReadbackSHA256": "0492eb1d6441911c02f75928478e46307013e399eb51afbed8055317a0d78e03",
+      "path": "PRIMARY-SEMANTICS.json",
+      "remainingThreeReadbackSHA256": "9dd6966fd218ccda3d23938fa7c4fcf795802bae7065f13f9c11c161fdedfb16",
+      "sha256": "3e50bb0f41d72621d26fbab13fc5033e14f1eefe769745fcbda493f7a9d8f0be",
+      "tag": "2.48.0"
+    },
+    "reportSHA256": "948ab26a8a230ded78f517e2f88c57bb2220adac08e370e8119f44a7b57abd2a",
+    "testPlanSHA256": "2d6aee2ae775b2f333bf35432915823de6c329eeff9bf727433b4533e508630b"
+  },
+  "blockingFindings": [],
+  "conclusion": "The frozen six-path implementation is coherent with its original producer, XcodeGen and runtime contracts. No blocking scoped source finding remains; Root owns subsequent portable validation and publication decisions.",
+  "executions": {
+    "Mac": 0,
+    "candidate": 0,
+    "candidateHelpers": 0,
+    "compiler": 0,
+    "generator": 0,
+    "installer": 0,
+    "tests": 0
+  },
+  "fixedHanlinBase": "005c2e44bf64054362c5fbcfa89a1d24dfaa101d",
+  "fixedSDK": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "independentVerification": {
+    "READMEAppendWholeInverse": true,
+    "SDK44Bytes": 270543,
+    "SDK44FixedGitBlobsExact": true,
+    "allPayloadBytesModesAndRegularSingleLinkChecksExact": true,
+    "authored14MembershipIntersection": [],
+    "completeOriginalPortableTestBytes": 4161,
+    "fourAddedPathsAbsentAtBase": true,
+    "headIndexSparseAndCommonConfigPreserved": true,
+    "historical837MembershipIntersection": [],
+    "independentWholeAppReverse": true,
+    "liveIndexAndPhysicalMatchesFrozen": true,
+    "livePatchBytes": 82026,
+    "liveProductPaths": 6,
+    "originalFiveMethodsAndTwoHelpersExact": true,
+    "origins": 39,
+    "payloadBytes": 989181,
+    "payloads": 51,
+    "restoredQAFiles": 3,
+    "restoredUIBytes": 20009,
+    "restoredUIMethods": 11,
+    "sevenSDKDataLiteralsByteExact": true,
+    "standaloneSDKRepositoryDistinct": true,
+    "staticAppInsertionCount": 3,
+    "staticAugmentedAppSHA256": "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557",
+    "testInsertionWholeInverse": true,
+    "wholeCurrentNativeVectorClaim": false
+  },
+  "kind": "INDEPENDENT_OPTIONAL_ACTIONSLAB_BINDING_SOURCE_REVIEW",
+  "preservedDiagnostics": [
+    {
+      "path": "History/diagnostics/initial-base-preflight-result.json",
+      "source": "Author",
+      "summary": "Initial non-quiet ref check returned rc128 and failed its setup assertion before product authoring; corrected setup evidence is retained."
+    },
+    {
+      "path": "History/authoring-cache-overlap01/CORRECTION.json",
+      "sha256": "c3c17b91fb1f04ceb59adbd11688c5a207edd46f1b1ee99faf35c193c0099053",
+      "source": "Author",
+      "summary": "Pre-freeze generic descendant-cache overlap was narrowed to output/NativeArtifacts; prior fc334/c278 bytes and two added negative variants remain preserved. No test or producer had run."
+    },
+    {
+      "path": "Diagnostics/PRIMARY-GENERATOR-SOURCE-TRUNCATED-TOOL.json",
+      "sha256": "4811dc7a6a91d5266dac275b51b8b4187d60dfd11bb6a1f76e8b2afb2cf6ae7c",
+      "source": "Reviewer",
+      "summary": "Initial large primary-source tool display was truncated; authenticated copies and subsequent bounded source reads resolved display coverage without any generator invocation."
+    }
+  ],
+  "resource": {
+    "addressSpaceCapBytes": 134217728,
+    "diskCapBytes": 16777216,
+    "notice": "msg-2fbaa50e9109463ebd12cc7a41ff3669",
+    "reviewOnly": true
+  },
+  "reviewedAtUTC": "2026-12-09T20:14:30.066859+00:00",
+  "reviewedSource": [
+    {
+      "bytes": 14873,
+      "indexAndSourceCopyExact": true,
+      "mode": "0o644",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9"
+    },
+    {
+      "bytes": 7403,
+      "indexAndSourceCopyExact": true,
+      "mode": "0o644",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+      "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+    },
+    {
+      "bytes": 1540,
+      "indexAndSourceCopyExact": true,
+      "mode": "0o644",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+      "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c"
+    },
+    {
+      "bytes": 20009,
+      "indexAndSourceCopyExact": true,
+      "mode": "0o644",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+      "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+    },
+    {
+      "bytes": 10245,
+      "indexAndSourceCopyExact": true,
+      "mode": "0o664",
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "sha256": "92cdcae81b531000605d1d21d2ee0000caefd86ddc1c067bc35c4ae21abb8f9d"
+    },
+    {
+      "bytes": 30449,
+      "indexAndSourceCopyExact": true,
+      "mode": "0o664",
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c"
+    }
+  ],
+  "reviewer": "/root/presentation_sdk",
+  "schemaVersion": 1,
+  "sourceFindings": [
+    {
+      "id": "S1",
+      "result": "Explicit full revisions must match the actual checkout HEADs; selected tracked regular files match their Git blobs; required entrypoint/app/spec and canonical fixture hashes are checked. Separate roots, exact optional output, absent output and fixed NativeArtifacts child are validated before the five output files are created. Existing paths are refused and preparation is never silently refreshed.",
+      "scope": "Preparation admission and ownership"
+    },
+    {
+      "id": "S2",
+      "result": "Pinned source establishes include-before-root recursive merge, :REPLACE for the two ActionsLab arrays, and recognized relative-path rebasing. Arbitrary build-setting strings are not rebased. Current absolute new paths and ActionsLab INFOPLIST_FILE override, together with original ActionsLab project output, preserve that distinction. --project changes output location; it is not a project-root override.",
+      "scope": "Original XcodeGen 2.48 semantics"
+    },
+    {
+      "id": "S3",
+      "result": "Six original target declarations remain. Only ActionsLab sources/dependencies and its Info setting are overlaid; the two QA targets and HanlinShareSystemLab scheme are added. ActionsSecondHost retains its original app entrypoint/products. ComposeShare stays declared/generated but is intentionally not embedded in optional ActionsLab; ComposeAction and SpotlightPreview remain embedded. Eight is a static intended union, not an observed generated graph.",
+      "scope": "Eight-target overlay"
+    },
+    {
+      "id": "S4",
+      "result": "The unchanged seven-product Hanlin lock feeds original install.py into the owned Vendor/HanlinSDK checkout, followed by its --check, unchanged SDK generate.py and original XcodeGen overlay command. The original installer derives the selected current package/native closure, and the SDK producer owns its original templates, localization and ordinary generation. No historical generated package, cached module path, framework flags or resource-copy script is reused.",
+      "scope": "Runtime and original producers"
+    },
+    {
+      "id": "S5",
+      "result": "The exact canonical host and QA override retain original request/store/queue, extension execution, commit ACK/result and cancellation contracts. Canonical typed CancellationError discrimination remains unchanged. The three historical app-switch insertions affect only the output copy used by ActionsLab; the original SDK source is preserved.",
+      "scope": "Original Share runtime delegation"
+    },
+    {
+      "id": "S6",
+      "result": "The five original methods and helpers remain exact. Four appended methods exercise the actual prepare_actions_lab data function in temporary Git repositories: two positive scenarios and thirteen finite negative variants (five source/revision and eight output/cache cases). The seven embedded SDK files are exact pinned bytes. Default preparation is checked for unchanged tracked sources, exact augmented-app identity/reversal, five outputs only, correct target/storage/command binding and refusal before writes.",
+      "scope": "Meaningful portable contracts"
+    },
+    {
+      "id": "S7",
+      "result": "The frozen plan supplies real PBX, update_project, miniapps_extensions, project_graph and extension_inventory plus the current source data. Their import route is source-traced without execution. update_project's later generator imports occur in producer functions, not the selected original parser/writer helper call path. A bounded execution grant and actual preflight remain separate.",
+      "scope": "Original test import closure"
+    }
+  ],
+  "sourceRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/immutable01",
+  "status": "NO_BLOCKING_SCOPED_SOURCE_FINDING"
+}

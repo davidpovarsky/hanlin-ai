@@ -1,0 +1,85 @@
+{
+  "owner": "/root/miniapps_share",
+  "utc": "2026-12-08T14:00:51.944507+00:00",
+  "scope": "Actual one exact config CAS and independent closure/custody only; all native phases still NOT_RUN. Original RAM4 guard unchanged.",
+  "files": [
+    {
+      "path": "CURRENT-OWNER-LEDGER.json",
+      "bytes": 16122,
+      "sha256": "a596be127a572ba9a770ce7202936f3aabf93f9e2403fe695194bed0072339d2",
+      "mode": 420
+    },
+    {
+      "path": "Native/SOURCE-PREPARE-ACTIVATION01.json",
+      "bytes": 15290,
+      "sha256": "fa30eead1537ad7a640fad55d758cae8b2a247f99c99892c30767d5e7b6acab1",
+      "mode": 420
+    },
+    {
+      "path": "Native/TRANSFER.json",
+      "bytes": 1467,
+      "sha256": "c8616f74d025072177ae3a38e3b068d3a5c5f09ade5dee18a05d4784d35e49a1",
+      "mode": 420
+    },
+    {
+      "path": "Native/controller/RUN_CONFIG.json",
+      "bytes": 5453,
+      "sha256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+      "mode": 420
+    },
+    {
+      "path": "Native/prepare-activation-readback01/INDEPENDENT-CLOSURE-AND-READBACK.json",
+      "bytes": 52626,
+      "sha256": "b05acb82ffa11c3678f1a5b8ef3980e575287cdd6566399361ecfb6240d506b4",
+      "mode": 420
+    },
+    {
+      "path": "Native/prepare-activation-readback01/OBSERVER-CLOSURE.json",
+      "bytes": 580,
+      "sha256": "970b74c1f5cc97bf544bcecd43f5572a562a7b665e6e5b471fa42a8ab244d0b6",
+      "mode": 420
+    },
+    {
+      "path": "Native/prepare-activation01/ACTIVATED-RUN_CONFIG.json",
+      "bytes": 5453,
+      "sha256": "fbf32bf0bdb534aaf7bde327dd4192da7fd0b8360c7df6f0e372e4e84ca12f3e",
+      "mode": 420
+    },
+    {
+      "path": "Native/prepare-activation01/ORIGINAL-RUN_CONFIG.json",
+      "bytes": 5163,
+      "sha256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+      "mode": 420
+    },
+    {
+      "path": "Transport/DISPATCH.json",
+      "bytes": 790,
+      "sha256": "33530603425ce8d13fc4e7539f6361e3344945f9ca15407ddf0882ac0314d81f",
+      "mode": 420
+    },
+    {
+      "path": "Transport/INDEPENDENT-READBACK-TOOL.json",
+      "bytes": 16752,
+      "sha256": "d81c9ff10712e3b4c7e82713b552cc45ffdc4824a0d7040210f3982f7a51311f",
+      "mode": 420
+    },
+    {
+      "path": "Transport/TERMINAL.json",
+      "bytes": 1972,
+      "sha256": "1e012d4ec322004e84a8cc7f36aabd1cf167c876fb243369f57a9dd4de529fff",
+      "mode": 420
+    },
+    {
+      "path": "Transport/UPLOAD.json",
+      "bytes": 295,
+      "sha256": "efae276ddb8365a1517846555582803daf57ce068306510d7d85c5bd44d0324e",
+      "mode": 420
+    },
+    {
+      "path": "proof.tar.gz",
+      "bytes": 18049,
+      "sha256": "7dae72fcf99821ab477cdda202b18f5f4b54c91ab6c3599ccaa1b3737246e565",
+      "mode": 420
+    }
+  ]
+}

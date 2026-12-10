@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_18d3ac5d2e6f4453bad5eefb0b607c0e/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_18d3ac5d2e6f4453bad5eefb0b607c0e/script.py\", line 20, in <module>\n    assert all(r['path'].startswith('Source/') for r in m['rows'][:2])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 0.23,
+  "returncode": 1,
+  "hub_request_id": "hreq_dc6e4f4005fe4f25"
+}

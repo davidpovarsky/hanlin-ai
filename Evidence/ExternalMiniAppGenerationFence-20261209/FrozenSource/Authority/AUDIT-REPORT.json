@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "status": "SOURCE_INFERENCE_AND_NARROW_PROPOSAL_ONLY",
+  "author": "/root/miniapps_share",
+  "identity": {
+    "agentID": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+    "conversationID": "conv-3be487f363704f81bcec61339386b15f",
+    "run": "chat-2d21069b401a48239a489dcbb152a1fd"
+  },
+  "source": {
+    "publishedCommit": "724dfc83ec2b4212ee3152fe1b60621bba46fe85",
+    "integratedSourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+    "all24FrozenBlobsByteEqualBetweenTheseCommits": true,
+    "sourceReadset": "SOURCE-READSET.json",
+    "sourceReadsetSHA256": "a14e6dbab4d9a2956471a4165c635d1a6b623bfc2ad4b5ad523100b1ac58c369",
+    "priorAudit": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-interface-result-audit02/REPORT.json",
+    "priorAuditSHA256": "6a8c1417595039dc3379b12998276fd8c7c39982dfa89d234fb127ff9b01b0bd",
+    "priorErrorDisplayFinding": "Closed by actual8b352 source integrated in ed143; not reopened."
+  },
+  "authority": {
+    "taskReadset": "TASK-READSET.json",
+    "sha256": "bda21517f2042aee9baa5ed67c208de296e07b16ec3a6d3da5cdd2396f8ac0cf",
+    "taskIDs": [
+      "1220374076182161",
+      "1220917834401761",
+      "1220373923201005",
+      "1221233946586333"
+    ],
+    "scope": "Fresh current task metadata, bounded requirement prefixes and five returned comments per task. Not a full reread of large historical notes.",
+    "requirements": [
+      "INT-02 requires session-bound identity, stale-generation rejection, cancellation, retry and errors forwarded through original engines.",
+      "INT-04 requires exact executed/failed/cancelled receipts and ordinary sharing preserved.",
+      "ARCH-01 retains canonical MiniAppsBridge/ScriptExtensions/runtime ownership, with no second queue, store or execution engine."
+    ],
+    "rootDirection": "Freeze exact callsites/consumers, generation/cancellation/retry/await contract and12 original methods; propose minimal scope before any edit or native run."
+  },
+  "finding": {
+    "title": "Escaped external MiniApp callbacks do not carry their originating load generation",
+    "classification": "Concrete missing source fence; native/runtime manifestation NOT_REPRODUCED",
+    "primaryPath": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f",
+    "bytes": 19617,
+    "originalContract": "Line10: an operation belongs to one invocation and one engine session.",
+    "observed": [
+      "load creates and stores a UUID generation, and checks it in launch admission and after awaited launch work (lines57-97).",
+      "externalMiniAppOperation (lines76-79) and completeSharedRequest (lines91-94) capture weak self but forward to current session methods without the originating generation.",
+      "The Expo and NativeScript adapters copy the operation closure into private let properties. Native compiled views receive completion in their original context. Clearing the platform property cannot revoke an already-copied closure.",
+      "A cancelled load with no result clears request/provider/platform and leaves the durable invocation pending (lines98-105). A later load on the same retained session installs a new generation and restores that same exact request ID.",
+      "An escaped callback from the retired load has no local generation comparison before using the newly restored request. Inference: it can enter the current original operation/completion path while that invocation is still pending."
+    ],
+    "limits": [
+      "The immutable session requestID is not changed. This is an old-load/new-load identity gap for the same invocation, not evidence of cross-UUID routing.",
+      "No live engine, Mac, delayed native callback or exploit scenario was run. Whether upstream runtime teardown suppresses a particular scheduled callback is not established here.",
+      "Existing MiniAppBridgeStore first-terminal-winner and exact-byte idempotence already reject completion after a stored cancellation or different completion. Those controls are not claimed broken.",
+      "Existing direct Share rich-form input/ACK/mount fences and exact-ID Shortcuts result lookup were read without a new scoped defect finding. This is not a proof of global source completeness."
+    ]
+  },
+  "ownership": {
+    "currentProductWriter": null,
+    "peerCoordination": [
+      {
+        "agent": "/root/presentation_sdk",
+        "response": "No writer or newly established gap in the Share/Action/ACK route; active Radar/chart work is separate."
+      },
+      {
+        "agent": "/root/shortcuts_source",
+        "response": "No writer in Hanlin Share/Action; standalone SDK labels/local commit only."
+      }
+    ],
+    "originalOwner": "Existing Hanlin MiniApps/INT-02 application integration. Neither Asana task has an assigned user in the fresh read. This audit does not transfer canonical ownership.",
+    "proposedWriter": "/root/miniapps_share only after root explicitly accepts the narrow source scope; isolated branch from the root-supplied current published base",
+    "excludedWritersAndPaths": "No root WCI, consumed fixture, frozen A2UI packet/controller, other owner's worktree or prior source delivery is changed."
+  },
+  "proposal": {
+    "status": "AWAITING_ROOT_SOURCE_SCOPE_DECISION",
+    "productPaths": [
+      "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+    ],
+    "mechanism": "Reuse the existing loadGeneration and immutable requestID; no additional identity registry or store.",
+    "changes": [
+      "Capture the existing (generation, requestID) pair in both production escaped callback types.",
+      "Pass that captured pair to the original operation/completion path and validate it immediately before side effects or the original synchronous result transaction. Do not replace captured identity with the current generation at dispatch time.",
+      "Retain direct UI/test entry methods and their current exact result semantics; use private/internal overload plumbing, without exported API additions.",
+      "Do not blanket-reject result != nil. Current-generation exact completion retry and miniapps.return deliberately use the saved result; conflicting payloads must still throw the original MiniAppBridgeError.",
+      "For meaningful tests, minimally extract the existing load-begin/cancelled-load-retirement statements and callback creation into internal functions called by the real load method and existing XCTest fixture. These functions must reuse the existing UUID/state fields and preserve original ordering; no fake engine, provider or alternate lifecycle state.",
+      "Treat any await before a side effect conservatively: carry the originating pair to the final original write boundary. Once a result has been durably written, a later cancellation while openSource awaits must not turn that already-committed result into a failed or cancelled receipt."
+    ],
+    "explicitNonChanges": [
+      "No adapter/runtime/TS/ActionChannel/Share form/commit-scope/queue/store schema changes.",
+      "No new helper export, dependency, controller, engine, callback registry or retry scheduler.",
+      "No new Task.checkCancellation policy or broad terminal-state permission rule is proposed silently.",
+      "No proposed change to the currently separate miniapps.cancel operation's terminal-result semantics.",
+      "No generator packet relabel or fixture regeneration in this task."
+    ],
+    "regressionProposalSHA256": "fed54fd0c63111579109764d2dc50a28578f5dc9224b84fe1318ec51fccec7d8"
+  },
+  "validation": {
+    "baselineExecution": "NOT_RUN",
+    "candidateExecution": "NOT_AUTHORED / NOT_RUN",
+    "swiftAndNative": "NOT_RUN; no valid existing exact-source native result is inherited",
+    "originalMethods": 12,
+    "originalMethodLedger": "ORIGINAL-TEST-METHODS.json",
+    "proposedRegressionCases": "REGRESSION-PROPOSAL.json",
+    "portableSubstitute": false,
+    "sourcePreservation": "All twelve existing methods and their assertions must remain intact, including exact-byte conflict, two-window identity, source-open result ACK and cold restore. A source-only implementation must report Swift tests as authored NOT_RUN unless root separately admits an original native gate."
+  },
+  "readLimits": {
+    "wholePrimarySessionAnd12Tests": true,
+    "wholeSourceCustody": 24,
+    "selectedReadScopes": [
+      "ScriptingPlatform adapter creation/admission/dismissal and host/native context propagation",
+      "BridgeStore exact request/result/complete/ack transaction methods",
+      "OpenUIBlock commit and stale-input guards; bridge.jsx commit/ACK range; native-runtime form validation range",
+      "InvocationQueue claim/cancel/receipt sections and exact-result consumers"
+    ],
+    "notAnExhaustiveRepositoryAudit": true
+  },
+  "execution": {
+    "productEdits": 0,
+    "testRuns": 0,
+    "MacCalls": 0,
+    "nativeReservations": 0,
+    "worktreeChanges": 0,
+    "AsanaWrites": 0,
+    "packetOrControllerChanges": 0,
+    "readOnlyGCPAndOwnedEvidenceWrites": true
+  },
+  "atUTC": "2026-12-09T04:20:30.176012+00:00",
+  "contractFile": "CURRENT-CONTRACT.json",
+  "contractSHA256": "3955aff7a8ef96d1a2e191fb3ea0d17ddff2892b3563437c1252797adb73b5e1",
+  "integrationInputWitness": "A2UI-INPUT-INTERSECTION.json",
+  "integrationInputWitnessSHA256": "fe9b9d7b8c91f4778a940fe5b712205c8c1f766928b5656b34ff3edf8d0a9d91",
+  "reviewStatus": "Root requested this proposal; no independent source peer or product execution claim."
+}

@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_8b537c2ff2b8\",\"type\":\"job_result\",\"source\":\"script_run@host_4b47bdb65d00e49d\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_4b47bdb65d00e49d\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796735894.1877296,\"started_at\":\"2026-12-08T13:18:14.245486+00:00\",\"finished_at\":\"2026-12-08T13:18:30.107788+00:00\",\"duration_s\":15.86,\"error\":null,\"output_truncated\":false,\"timeout_s\":220,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"status\\\": \\\"DISPATCHING_ONE_REVIEWED_SOURCE_UPDATE\\\", \\\"pid\\\": 55606, \\\"pgid\\\": 55606, \\\"uid\\\": 501, \\\"at\\\": \\\"2026-12-08T13:18:14.328273+00:00\\\", \\\"argv\\\": [\\\"/opt/homebrew/bin/python3.12\\\", \\\"/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-update85-tip-source02/run_update.py\\\", \\\"--phase\\\", \\\"source-update\\\", \\\"--peer-reserve-bytes\\\", \\\"6744440832\\\", \\\"--root-admission-sha256\\\", \\\"d4c5fed27a7f9f27f904a5f014f056874d02f3875ef961cc0a520414616a62c0\\\", \\\"--peer-ledger-reference\\\", \\\"root d4c5 minimum5670699008 +1073741824 conservative unresolved-host Cherri prepare12 msg-4d5d4d; VReaderclosed7ff6 retainedfloor; GSDclosed e6ce; priorCherriStage12Mac2 4ed331; owncommit msg-50cafc989dbb4fbd9b692c2512cc7657\\\"]}\\n{\\\"phase\\\": \\\"source-update\\\", \\\"status\\\": \\\"SOURCE_CHECKOUT_COMPLETED_REQUIRES_SCOPE_REVIEW\\\", \\\"resultPath\\\": \\\"/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/RESULT.json\\\", \\\"resultSHA256\\\": \\\"525c2975421505b67ed7ecb295c18345c23227ea52de989b280df7d3829164dc\\\", \\\"guardianResult\\\": {\\\"owner\\\": \\\"/root/shortcuts_source\\\", \\\"sourceCommit\\\": \\\"85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005\\\", \\\"phase\\\": \\\"source-update\\\", \\\"runUUID\\\": \\\"1c4abed0-9ce1-43e1-9bf4-d162fd93d782\\\", \\\"guardianPID\\\": 55616, \\\"parentPID\\\": 55606, \\\"uid\\\": 501, \\\"euid\\\": 501, \\\"deadlineClock\\\": 1219885.723511, \\\"startClock\\\": 1219705.723511, \\\"signals\\\": [], \\\"closureObservations\\\": [{\\\"state\\\": \\\"PRESENT\\\", \\\"clock\\\": 1219705.749415, \\\"childReturnCode\\\": null}, {\\\"state\\\": \\\"ABSENT_ESRCH\\\", \\\"clock\\\": 1219718.41545, \\\"childReturnCode\\\": 0}], \\\"status\\\": \\\"CHILD_FINISHED_GROUP_ABSENT\\\", \\\"targetPID\\\": 55617, \\\"targetPGID\\\": 55617, \\\"childReturnCode\\\": 0, \\\"groupState\\\": \\\"ABSENT_ESRCH\\\", \\\"terminationReason\\\": null, \\\"finalGroupState\\\": \\\"ABSENT_ESRCH\\\", \\\"finishedAtUTC\\\": \\\"2026-12-08T13:18:29.578587+00:00\\\", \\\"elapsedSeconds\\\": 12.692029000027105}, \\\"errors\\\": []}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_8b537c2ff2b8",
+      "type": "job_result",
+      "source": "script_run@host_4b47bdb65d00e49d",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_4b47bdb65d00e49d",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796735894.1877296,
+      "started_at": "2026-12-08T13:18:14.245486+00:00",
+      "finished_at": "2026-12-08T13:18:30.107788+00:00",
+      "duration_s": 15.86,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 220,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"status\": \"DISPATCHING_ONE_REVIEWED_SOURCE_UPDATE\", \"pid\": 55606, \"pgid\": 55606, \"uid\": 501, \"at\": \"2026-12-08T13:18:14.328273+00:00\", \"argv\": [\"/opt/homebrew/bin/python3.12\", \"/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/controller-update85-tip-source02/run_update.py\", \"--phase\", \"source-update\", \"--peer-reserve-bytes\", \"6744440832\", \"--root-admission-sha256\", \"d4c5fed27a7f9f27f904a5f014f056874d02f3875ef961cc0a520414616a62c0\", \"--peer-ledger-reference\", \"root d4c5 minimum5670699008 +1073741824 conservative unresolved-host Cherri prepare12 msg-4d5d4d; VReaderclosed7ff6 retainedfloor; GSDclosed e6ce; priorCherriStage12Mac2 4ed331; owncommit msg-50cafc989dbb4fbd9b692c2512cc7657\"]}\n{\"phase\": \"source-update\", \"status\": \"SOURCE_CHECKOUT_COMPLETED_REQUIRES_SCOPE_REVIEW\", \"resultPath\": \"/Users/m1/builds/hanlin-response-wholehost-47b3-3be487f3/execution-source-update02/RESULT.json\", \"resultSHA256\": \"525c2975421505b67ed7ecb295c18345c23227ea52de989b280df7d3829164dc\", \"guardianResult\": {\"owner\": \"/root/shortcuts_source\", \"sourceCommit\": \"85f65dcc13da3810dc8bd59d1b9fc8ecc9afd005\", \"phase\": \"source-update\", \"runUUID\": \"1c4abed0-9ce1-43e1-9bf4-d162fd93d782\", \"guardianPID\": 55616, \"parentPID\": 55606, \"uid\": 501, \"euid\": 501, \"deadlineClock\": 1219885.723511, \"startClock\": 1219705.723511, \"signals\": [], \"closureObservations\": [{\"state\": \"PRESENT\", \"clock\": 1219705.749415, \"childReturnCode\": null}, {\"state\": \"ABSENT_ESRCH\", \"clock\": 1219718.41545, \"childReturnCode\": 0}], \"status\": \"CHILD_FINISHED_GROUP_ABSENT\", \"targetPID\": 55617, \"targetPGID\": 55617, \"childReturnCode\": 0, \"groupState\": \"ABSENT_ESRCH\", \"terminationReason\": null, \"finalGroupState\": \"ABSENT_ESRCH\", \"finishedAtUTC\": \"2026-12-08T13:18:29.578587+00:00\", \"elapsedSeconds\": 12.692029000027105}, \"errors\": []}"
+    }
+  },
+  "isError": false
+}

@@ -1,0 +1,19 @@
+--- immutable03/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift
++++ immutable04/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppActionChannelTests.swift
+@@ -157,12 +157,12 @@
+         } }
+         var iterator = events.makeAsyncIterator()
+         let firstEvent = try #require(await iterator.next())
+-        guard case let .failure(error) = firstEvent else { Issue.record("Expected duplicate invocation"); return }
+-        #expect(error as? HanlinMiniAppActionChannel.ChannelError == .duplicateInvocation)
++        guard case let .failure(duplicateError) = firstEvent else { Issue.record("Expected duplicate invocation"); return }
++        #expect(duplicateError as? HanlinMiniAppActionChannel.ChannelError == .duplicateInvocation)
+         for task in queued { task.cancel() }
+         let cancelledEvent = try #require(await iterator.next())
+-        guard case let .failure(error) = cancelledEvent else { Issue.record("Expected queued cancellation"); return }
+-        #expect(error is CancellationError)
++        guard case let .failure(cancellationError) = cancelledEvent else { Issue.record("Expected queued cancellation"); return }
++        #expect(cancellationError is CancellationError)
+         for task in queued { await task.value }
+         continuation.finish()
+         await #expect(throws: HanlinMiniAppActionChannel.ChannelError.unknownInvocation) {

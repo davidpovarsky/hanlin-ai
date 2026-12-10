@@ -1,0 +1,71 @@
+✖ generated API inventory agrees with actual installed native exports and original catalog provenance (91.102233ms)
+▶ file JSON reads preserve native undefined results
+  ✖ undefined is handled while object fields retain their original JSON type (825.634225ms)
+  ✖ unguarded object use receives the original strict compiler diagnostics (460.2551ms)
+  ✔ JSON null and arrays are not substituted for the native dictionary result (380.734923ms)
+✖ file JSON reads preserve native undefined results (1668.730133ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2383.90877
+
+✖ failing tests:
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:32:1
+✖ generated API inventory agrees with actual installed native exports and original catalog provenance (91.102233ms)
+  Error: ScriptWidget native declarations are stale: native-api.json
+      at generateScriptWidgetServiceTypes (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/generate-scriptwidget-service-types.mjs:220:70)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:33:18)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:315:11
+✖ undefined is handled while object fields retain their original JSON type (825.634225ms)
+  AssertionError [ERR_ASSERTION]: The native absent return must be handled as undefined: [{"code":2322,"message":"Type 'undefined' is not assignable to type 'ScriptWidgetJSONObject'.","file":"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Tmp/scriptwidget-native-types-B0eReH/consumer.tsx","line":1}]
+  + actual - expected
+  
+  + [
+  +   {
+  +     code: 2322,
+  +     file: '/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Tmp/scriptwidget-native-types-B0eReH/consumer.tsx',
+  +     line: 1,
+  +     message: "Type 'undefined' is not assignable to type 'ScriptWidgetJSONObject'."
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:323:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:315:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { code: 2322, message: "Type 'undefined' is not assignable to type 'ScriptWidgetJSONObject'.", file: '/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Tmp/scriptwidget-native-types-B0eReH/consumer.tsx', line: 1 } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:325:11
+✖ unguarded object use receives the original strict compiler diagnostics (460.2551ms)
+  AssertionError [ERR_ASSERTION]: []
+  
+  0 !== 2
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:331:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs:325:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,24 @@
+{
+  "status": "ACCEPTED_DIAGNOSTIC02_SOURCE_STAGE_ONLY",
+  "stageSHA256": "72e95f77645c60d15e131610df900c4713e3575a125b957af93c894d9b63327f",
+  "closureSHA256": "c46cd1208259979219f45859f9bf21d3cf7a616b2a23adf939af7c13003b4a02",
+  "rawFiles": [
+    {
+      "path": "MATERIALIZATION.json",
+      "bytes": 17545,
+      "sha256": "72e95f77645c60d15e131610df900c4713e3575a125b957af93c894d9b63327f"
+    },
+    {
+      "path": "ROOT-STAGE-CLOSURE.json",
+      "bytes": 2349,
+      "sha256": "c46cd1208259979219f45859f9bf21d3cf7a616b2a23adf939af7c13003b4a02"
+    }
+  ],
+  "jobSHA256": "bb7e7583336f1a64dd4eba978121b941ae03d4bdc77ba1da47da0321fee7ced6",
+  "all8ControlsExact": true,
+  "historical20FilesExact": true,
+  "allPhaseAuthorizationsFalse": true,
+  "knownPIDsPGIDs28304And27128AbsentTwice": true,
+  "qualifierExecuted": false,
+  "historical01FailureRemains": true
+}

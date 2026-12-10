@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "utc": "2026-12-08T10:08:16.338766+00:00",
+  "owner": "/root/presentation_sdk",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "deviceID": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+  "exactPublicDeviceObservation": {
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-2",
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+    "dataPathSize": 2427420672,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+    "lastUsedAt": "2026-12-07T15:48:24Z",
+    "isAvailable": true,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "state": "Shutdown",
+    "name": "Hanlin-Shortcuts-3be487f3-native"
+  },
+  "simctlCommand": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "list",
+    "-j",
+    "devices",
+    "1BD85C21-37D8-42FB-85A8-369C6D01FE63"
+  ],
+  "simctlExit": 0,
+  "leaseReceipts": [
+    {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/OWNED-DEVICE-SHUTDOWN.json",
+      "sha256": "4629dc152280d75738fe523915af0be844621b0c938ca88e8070dafbdeb9688a",
+      "receipt": {
+        "startedAt": 1796689683.13073,
+        "finishedAt": 1796689686.859679,
+        "device": {
+          "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/1BD85C21-37D8-42FB-85A8-369C6D01FE63/data",
+          "dataPathSize": 3413934080,
+          "logPath": "/Users/m1/Library/Logs/CoreSimulator/1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+          "udid": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+          "lastUsedAt": "2026-12-07T15:48:24Z",
+          "isAvailable": true,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+          "state": "Shutdown",
+          "name": "Hanlin-Shortcuts-3be487f3-native"
+        },
+        "shutdownCode": 0,
+        "shutdownOut": "",
+        "shutdownError": "",
+        "noEraseResetOrUninstall": true,
+        "dataPreserved": true,
+        "uidProcessCount": 2032,
+        "globalProcessCount": 2227,
+        "readinessSHA256": "1f050cd7c5980c69687172a2f769a80249eba51b224aa73b32bfc1b196ea4284"
+      }
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/DEVICE-HANDOFF-LOWER19.json",
+      "sha256": "7b78d0ad918b0d20a9ec2c78e20603d421530c5f388fe4b933ce63c235657e74",
+      "receipt": {
+        "at": 1796689766.148146,
+        "deviceID": "1BD85C21-37D8-42FB-85A8-369C6D01FE63",
+        "fromActualAgent": "/root/miniapps_share",
+        "toActualAgent": "/root/presentation_sdk",
+        "conversation": "conv-3be487f363704f81bcec61339386b15f",
+        "rootAuthorized": true,
+        "scope": "New lower19 distinct nonshipping test host, only after exact source/build/link/fresh resource admission. Existing source1900 ActionsLab and AppGroup, signedworkflow and expired8F728DCE evidence must remain unchanged. No erase/reset/uninstall.",
+        "releasedByFromAgent": true,
+        "fromAgentNoNativeReservation": true,
+        "shutdownReceipt": "/Users/m1/builds/hanlin-miniapp-share-tests-3be487f3/system-shortcuts-apple-ui-driver-0d2878a6-attempt01/shortcuts-apple-ui-allowonce02/OWNED-DEVICE-SHUTDOWN.json",
+        "shutdownReceiptSHA256": "4629dc152280d75738fe523915af0be844621b0c938ca88e8070dafbdeb9688a",
+        "originalOwnershipReceipt": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt01/execution01/OWNED-SIMULATOR.json",
+        "originalOwnershipReceiptSHA256": "ab5c87083af75734e1b9b08ab07d303b6a605b64241379676b6541d3d9f812cf",
+        "expiredInvocationID": "8F728DCE-0056-418F-931A-43131F56E7D7",
+        "productSourceRetained": "1900eb228f76fa6cb57753db1f5750c2ac55e558",
+        "notAcceptanceForNewLowerCandidate": true
+      }
+    }
+  ],
+  "allocatedBytes": 2685812736,
+  "regularAndSymlinkFileEntries": 18288,
+  "directoryEntries": 19530,
+  "symlinkEntries": 95,
+  "footprintMethod": "Read-only lstat.st_blocks*512 over exact owned device; symlinks not traversed; no dedup claim",
+  "bundleInfoInventory": [
+    {
+      "path": "data/Containers/Bundle/Application/23103693-B29F-4113-B49A-1432C1C94E70/HanlinShareSystemTests-Runner.app/Info.plist",
+      "sha256": "f11b30139e7b4e167880d178d63df757d1968853c68068bc59f86c89d919f735",
+      "bundleIdentifier": "com.itorah.shortcuts.kit.actionslab.shareuitests.xctrunner"
+    },
+    {
+      "path": "data/Containers/Bundle/Application/3C967C8E-8337-44AD-9FB2-B281B6C7C5AE/ActionsLab.app/Info.plist",
+      "sha256": "b84ad4d00608ea52c3f9a3fb4a172a23d30d52b9869d88fe4cce4a1307614bda",
+      "bundleIdentifier": "com.itorah.shortcuts.kit.actionslab"
+    }
+  ],
+  "lower19BundleMatches": [],
+  "readOnlyElapsedSeconds": 2.6321079999906942,
+  "publicBootedPreinstallCheckStillRequired": true,
+  "deviceMutations": 0,
+  "bootInstallTestActions": 0,
+  "scope": "Observed state/custody/footprint only. Does not replace original lifecycle public preinstall ownership checks or authorize boot."
+}

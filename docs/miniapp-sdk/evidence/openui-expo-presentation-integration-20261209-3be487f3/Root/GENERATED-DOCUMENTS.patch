@@ -1,0 +1,584 @@
+diff --git a/docs/miniapp-sdk/MANIFEST_REFERENCE.md b/docs/miniapp-sdk/MANIFEST_REFERENCE.md
+index ec2113cb07c..9dfd79c486e 100644
+--- a/docs/miniapp-sdk/MANIFEST_REFERENCE.md
++++ b/docs/miniapp-sdk/MANIFEST_REFERENCE.md
+@@ -147,7 +147,7 @@ Importer, native-session and build-time metadata remain distinct. Package fields
+ 
+ | Field | Type / required | Source behavior | Status / authority |
+ |---|---|---|---|
+-| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:762](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:841](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `dependencies` | `object`; optional | Module-name/string-version object; selected engine dependency checked below. | supported; [HanlinScriptAnalyzer.swift:445](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `dependencies.*` | `string`; optional | All supplied dependency values must be strings; other npm semantics belong to original tooling. | supported; [HanlinScriptAnalyzer.swift:756](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `dependencies.@nativescript/core` | `string`; optional | Released minimum compatible with installed Core, not iOS runtime; dependencies wins. | supported; [HanlinScriptAnalyzer.swift:445](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+@@ -160,7 +160,7 @@ Importer, native-session and build-time metadata remain distinct. Package fields
+ | `hanlinNativeScript.runtimeVersion` | `string`; required when parent present | Stable same-major/minor iOS runtime, no newer patch; independent from Core package version. | supported; [HanlinScriptAnalyzer.swift:394](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift), [HanlinNativeScriptSession.swift:233](../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift), [HanlinPreparedRuntimeVersion.swift:5](../../Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinPreparedRuntimeVersion.swift) |
+ | `hanlinRuntime` | `string`; required when parent present | Must equal hanlin-nativescript. | supported; [HanlinScriptAnalyzer.swift:381](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `main` | `string`; required when parent present | Must be bundle.mjs, matching sole foreground entry; direct session checks same canonical file. | supported; [HanlinScriptAnalyzer.swift:380](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+-| `type` | `string`; optional | Metadata: authoring builder emits module for original NativeScript ESM package. | partial; [miniapp-authoring.mjs:764](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `type` | `string`; optional | Metadata: authoring builder emits module for original NativeScript ESM package. | partial; [miniapp-authoring.mjs:843](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ 
+ ## expo prepared package.json
+ 
+@@ -170,7 +170,7 @@ Importer, native-session and build-time metadata remain distinct. Package fields
+ 
+ | Field | Type / required | Source behavior | Status / authority |
+ |---|---|---|---|
+-| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:876](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `* (other npm metadata)` | `JSON`; optional | Metadata: copied by builder and/or consumed by original npm/runtime tooling, not a Hanlin native-plugin grant. | partial; [miniapp-authoring.mjs:955](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `dependencies` | `object`; optional | Module-name/string-version object; selected engine dependency checked below. | supported; [HanlinScriptAnalyzer.swift:715](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `dependencies.*` | `string`; optional | All supplied dependency values must be strings; other npm semantics belong to original tooling. | supported; [HanlinScriptAnalyzer.swift:756](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `dependencies.@expo/ui` | `string`; optional | Released minimum compatible with installed Expo UI; dependencies wins. | supported; [HanlinScriptAnalyzer.swift:621](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+@@ -179,9 +179,9 @@ Importer, native-session and build-time metadata remain distinct. Package fields
+ | `devDependencies.@expo/ui` | `string`; optional | Released minimum compatible with installed Expo UI; dependencies wins. | supported; [HanlinScriptAnalyzer.swift:621](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `hanlinExpo` | `object`; optional | Optional contract object; when present runtimeVersion/plugins required. Expo widgets require the object. | supported; [HanlinScriptAnalyzer.swift:593](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `hanlinExpo.bridgeVersion` | `string`; optional | Released version at most embedded bridge; importer and direct session reject malformed values. | supported; [HanlinScriptAnalyzer.swift:625](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift), [HanlinExpoSession.swift:185](../../Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoSession.swift) |
+-| `hanlinExpo.nativeApi` | `object`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:873](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `hanlinExpo.nativeApi.abiIdentity` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:873](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `hanlinExpo.nativeApi.contractVersion` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:873](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `hanlinExpo.nativeApi` | `object`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:952](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `hanlinExpo.nativeApi.abiIdentity` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:952](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `hanlinExpo.nativeApi.contractVersion` | `string`; optional | Metadata: builder emits installed SDK host contract provenance; inspected importer/direct-session readers do not independently enforce this field. | partial; [miniapp-authoring.mjs:952](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `hanlinExpo.plugins` | `record<string, string>`; required when parent present | Native plugins must be embedded; unknown names rejected. Current individual rules below. | supported; [HanlinScriptAnalyzer.swift:600](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `hanlinExpo.plugins.@expo/ui` | `string`; optional | Minimum policy against installed Expo UI; exact pin for native widgets. | supported; [HanlinScriptAnalyzer.swift:621](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+ | `hanlinExpo.plugins.@hanlin/expo-ui` | `string`; optional | Released bridge version at most installed bridge baseline; not npm wrapper version. | supported; [HanlinScriptAnalyzer.swift:691](../../Packages/HanlinPlatform/Sources/HanlinScriptCompiler/HanlinScriptAnalyzer.swift) |
+@@ -207,12 +207,12 @@ Source TypeScript validation requires the descriptor; a supplied build report do
+ | `compiledHashes.*` | `SHA-256 string`; required for packaged sourceRoot | Recorded paths are read/hashed; missing inventories or mismatched bytes produce diagnostics. Integrity consistency, not publisher identity. | supported; [miniapp-authoring.mjs:185](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `engine` | `expo \| nativescript \| scriptwidget`; optional | Must agree with requested/inferred engine; required if inference unavailable. | supported; [miniapp-authoring.mjs:142](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `entry` | `string`; optional | Source entry, not prepared bundle; required except ScriptWidget may use script.json.entry. Must exist within sourceRoot. | supported; [miniapp-authoring.mjs:146](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `resources` | `string[]`; optional | Explicit retained source-relative files/directories; ownership and cyclic-directory checks apply. | supported; [miniapp-authoring.mjs:561](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `resources` | `string[]`; optional | Explicit retained source-relative files/directories; ownership and cyclic-directory checks apply. | supported; [miniapp-authoring.mjs:640](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `schemaVersion` | `integer`; optional | When supplied must equal 1; successful builder emits 1. | supported; [miniapp-authoring.mjs:119](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `sdk` | `object`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:994](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:951](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `sdk.compilerVersion` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:994](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:951](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `sdk.manifestSHA256` | `SHA-256 string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:994](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:951](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `sdk.packageVersions.*` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:994](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:951](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `sdk` | `object`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1076](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1030](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `sdk.compilerVersion` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1076](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1030](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `sdk.manifestSHA256` | `SHA-256 string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1076](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1030](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `sdk.packageVersions.*` | `string`; optional | Metadata: build provenance; import revalidates with current original SDK. A recorded SDK fingerprint alone is not a compatibility rejection. | partial; [miniapp-authoring.mjs:1076](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs), [miniapp-authoring.mjs:1030](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `sourceHashes` | `record<string, SHA-256 string>`; required for packaged sourceRoot | Recorded integrity inventory; entries are checked against actual source/compiled files. | supported; [miniapp-authoring.mjs:184](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `sourceHashes.*` | `SHA-256 string`; required for packaged sourceRoot | Recorded paths are read/hashed; missing inventories or mismatched bytes produce diagnostics. Integrity consistency, not publisher identity. | supported; [miniapp-authoring.mjs:184](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ | `sourceRoot` | `string`; optional | Packaged source root confined to imported project; inner descriptor overrides source-project settings. | supported; [miniapp-authoring.mjs:120](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+@@ -226,18 +226,18 @@ Dependency-package metadata, distinct from the application prepared package.json
+ 
+ | Field | Type / required | Source behavior | Status / authority |
+ |---|---|---|---|
+-| `dependencies` | `record<string, npm specifier>`; optional | Dependency names looked up in actual installed module graph, then copied recursively. | supported; [miniapp-authoring.mjs:674](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `dependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:674](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `nativescript` | `object`; optional | Original NativeScript package metadata; the nested iOS declaration below drives plugin discovery. | supported; [miniapp-authoring.mjs:667](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `nativescript.platforms` | `object`; optional | Intermediate original platform metadata, not a new Host platform entitlement. | supported; [miniapp-authoring.mjs:667](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `nativescript.platforms.ios` | `JSON value tested for truthiness`; optional | Truthy value marks this installed package as a native iOS plugin and emits its recorded pkg.version into the prepared plugin contract; no npm install or version solving happens here. | supported; [miniapp-authoring.mjs:667](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `optionalDependencies` | `record<string, npm specifier>`; optional | Optional graph names; missing installed optional modules are skipped. | supported; [miniapp-authoring.mjs:675](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `optionalDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:675](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `peerDependencies` | `record<string, npm specifier>`; optional | Merged into required graph; peer value wins when same name also occurs in dependencies. | supported; [miniapp-authoring.mjs:674](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `peerDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:674](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `peerDependenciesMeta` | `record<string, object>`; optional | Per-peer metadata; truthy optional moves a required peer into the optional graph. | supported; [miniapp-authoring.mjs:676](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `peerDependenciesMeta.*.optional` | `JSON value tested for truthiness`; optional | Truthy info.optional moves the peer from required to optional; missing optional resolution is skipped. | supported; [miniapp-authoring.mjs:677](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+-| `version` | `npm package version`; optional | Recorded installed version becomes direct dependency/native plugin version. This function does not solve npm ranges. | supported; [miniapp-authoring.mjs:666](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `dependencies` | `record<string, npm specifier>`; optional | Dependency names looked up in actual installed module graph, then copied recursively. | supported; [miniapp-authoring.mjs:753](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `dependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:753](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `nativescript` | `object`; optional | Original NativeScript package metadata; the nested iOS declaration below drives plugin discovery. | supported; [miniapp-authoring.mjs:746](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `nativescript.platforms` | `object`; optional | Intermediate original platform metadata, not a new Host platform entitlement. | supported; [miniapp-authoring.mjs:746](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `nativescript.platforms.ios` | `JSON value tested for truthiness`; optional | Truthy value marks this installed package as a native iOS plugin and emits its recorded pkg.version into the prepared plugin contract; no npm install or version solving happens here. | supported; [miniapp-authoring.mjs:746](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `optionalDependencies` | `record<string, npm specifier>`; optional | Optional graph names; missing installed optional modules are skipped. | supported; [miniapp-authoring.mjs:754](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `optionalDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:754](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `peerDependencies` | `record<string, npm specifier>`; optional | Merged into required graph; peer value wins when same name also occurs in dependencies. | supported; [miniapp-authoring.mjs:753](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `peerDependencies.*` | `npm specifier`; optional | Graph traversal uses module names and already installed source paths; it does not install packages or resolve version ranges. | supported; [miniapp-authoring.mjs:753](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `peerDependenciesMeta` | `record<string, object>`; optional | Per-peer metadata; truthy optional moves a required peer into the optional graph. | supported; [miniapp-authoring.mjs:755](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `peerDependenciesMeta.*.optional` | `JSON value tested for truthiness`; optional | Truthy info.optional moves the peer from required to optional; missing optional resolution is skipped. | supported; [miniapp-authoring.mjs:756](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
++| `version` | `npm package version`; optional | Recorded installed version becomes direct dependency/native plugin version. This function does not solve npm ranges. | supported; [miniapp-authoring.mjs:745](../../AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs) |
+ 
+ ## original ScriptWidget widget.json
+ 
+diff --git a/docs/miniapp-sdk/extension-reachability.json b/docs/miniapp-sdk/extension-reachability.json
+index 9a671320165..1417ad07471 100644
+--- a/docs/miniapp-sdk/extension-reachability.json
++++ b/docs/miniapp-sdk/extension-reachability.json
+@@ -1,6 +1,6 @@
+ {
+   "schemaVersion": 1,
+-  "sourceCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
++  "sourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
+   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
+   "uncommittedSourcePaths": [],
+   "status": "IN_PROGRESS_SOURCE_AUDIT",
+@@ -48,7 +48,7 @@
+     },
+     {
+       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-      "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a"
++      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+     },
+     {
+       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+@@ -156,7 +156,7 @@
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/host-services.ts",
+-      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86"
++      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84"
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/index.ts",
+@@ -1003,9 +1003,9 @@
+     },
+     "expoFacade": {
+       "file": "Packages/HanlinExpoUI/src/host-services.ts",
+-      "line": 195,
++      "line": 201,
+       "anchor": "executeRuntime(",
+-      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86"
++      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84"
+     },
+     "expoModule": {
+       "file": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+diff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md
+index 1b7ad50a8e4..f9f8b880ec3 100644
+--- a/docs/miniapp-sdk/extension-reachability.md
++++ b/docs/miniapp-sdk/extension-reachability.md
+@@ -2,7 +2,7 @@
+ 
+ Status: **IN_PROGRESS — source audit only**.
+ 
+-Base commit: `57d53ea69dc5ba43ea943c6e9b7006c504e76dbe`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
++Base commit: `be486ad2968add681ac046271069589c5d3cc447`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
+ Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.
+ 
+ The share, translation, widget and notification ingress categories × two native app engines × five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.
+@@ -42,7 +42,7 @@ A declared bridge, rendered snapshot, queued command or widget-local callback is
+ - **shortcuts** (HanlinApp / HanlinMiniApps / HanlinWidgetUI): Hanlin's typed installed-package action intent enqueues foreground continuation for NativeScript or Expo and wakes the existing Host after enqueue. ChavrusaChatShortcuts advertises alarm/notification phrases; the upstream ScriptWidget AppShortcutsProvider is not registered. Native Snippet confirmation, native Share preparation and exact background result lookup are recorded under originalLibrarySurfaces.nativePresentations. They do not establish a canonical Host runtime inside an extension or an OS end-to-end result; original control intents remain a separate native surface. Follow-up: INT-02/INT-03. Sources: [shortcutIntent](../../Packages/HanlinWidgetSDK/Sources/HanlinScriptingWidgets/HanlinScriptingAppIntents.swift#L68), [hostShortcuts](../../AI_HLY/Downstream/SystemIntegrations/ChavrusaSystemIntegrations.swift#L85), [extensionIntent](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptAppIntentBridge.swift#L53), [widgetHostWake](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift#L238), [extensionQueue](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift#L8), [extensionReceipts](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift#L43), [extensionExecutor](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift#L20), [resume](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2683), [resumeDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2783), [headless](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1698), [nativeActionDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L547), [expoActionDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1749).
+ - **spotlight** (HanlinMiniApps / CoreSpotlight): Only the standalone MiniApps product indexes declared enabled installed-package Spotlight entries, independently of widget instances, and reconciles metadata and removal on publication. The shared catalog remains reusable, while Hanlin does not publish these system entries. OpenIntent resolves the current installation/generation. An entry without an exported action opens its real prepared app; only a validated declared action queues a foreground continuation whose handler may call the five canonical Host runtimes. Spotlight search/tap and runtime receipt return to Spotlight are not established by source indexing. Follow-up: INT-02/INT-03. Sources: [systemProductBoundary](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift#L88), [installedSystemCatalog](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemCatalog.swift#L30), [installedEntityQuery](../../AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift#L41), [spotlightIndex](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift#L282), [spotlightRemove](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift#L274), [spotlightOpen](../../AI_HLY/Downstream/ScriptingPlatform/HanlinInstalledMiniAppEntity.swift#L178), [systemCatalogPublication](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2620), [systemEntrypointOpen](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L667), [systemEntrypointAdmission](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2858), [extensionQueue](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift#L8), [extensionReceipts](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift#L43), [resumeDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2783), [requestBroker](../../Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift#L164), [headless](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1698), [nativeActionDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L547), [expoActionDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1749).
+ - **capture** (HanlinMiniAppsCameraCapture / HanlinMiniApps foreground Host): CameraCaptureIntent and its Control use the real locked-capture extension or foreground camera. AVFoundation writes JPEGs under sessionContentURL; openApplication hands off through the system. The app verifies and retains its own copy before system-session invalidation, copies photos into the selected package Documents area, then invokes the required declared action with installation/generation checks and a stable queue identity. The locked process has no App Group, network or package runtime. Canonical Host runtime calls happen only after foreground handoff; physical capture and complete receipt return to the ingress remain separate acceptance. Follow-up: INT-02/INT-03. Sources: [systemProductBoundary](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSpotlightIndex.swift#L88), [miniAppsCapturePrincipal](../../HanlinMiniAppsExtensions/CameraCapture/HanlinMiniAppsCameraCapture.swift#L8), [cameraIntent](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureIntent.swift#L10), [cameraControl](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureIntent.swift#L42), [cameraPhoto](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraService.swift#L80), [cameraHardwareEvent](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureView.swift#L189), [cameraHandoff](../../Packages/HanlinAppExtensionsSDK/Sources/HanlinCameraCaptureUI/HanlinCameraCaptureView.swift#L242), [cameraAppContext](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift#L114), [cameraSystemReceive](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift#L197), [cameraDurableCopy](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureInbox.swift#L25), [cameraPackageCopy](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureInbox.swift#L100), [cameraActionContinuation](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppCaptureCoordinator.swift#L306), [installedSystemCatalog](../../AI_HLY/Downstream/ScriptingPlatform/HanlinMiniAppSystemCatalog.swift#L30), [systemEntrypointOpen](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L667), [systemEntrypointAdmission](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2858), [extensionQueue](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift#L8), [extensionReceipts](../../Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift#L43), [resumeDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L2783), [requestBroker](../../Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppRequestBroker.swift#L164), [headless](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1698), [nativeActionDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L547), [expoActionDispatch](../../AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift#L1749).
+-- **foreground** (HanlinApp / HanlinMiniApps): NativeScript generic async and Expo facades reach the shared canonical JSON/full RuntimeExecutionResult route. NativeScript captures its bound bridge and session-owned cancellation; legacy strings retain their historical boundary. This generator records source wiring and imports no native or physical acceptance verdict. Follow-up: INT-03/INT-06/SDK-03/SDK-04. Sources: [appBootstrap](../../AI_HLY/AI_HLY.swift#L8), [miniAppsBootstrap](../../HanlinMiniAppsApp/HanlinMiniAppsApp.swift#L15), [nativeBridge](../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h#L9), [nativeAdapter](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L121), [nativeRuntimeDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L129), [nativeSession](../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift#L103), [expoFacade](../../Packages/HanlinExpoUI/src/host-services.ts#L195), [expoModule](../../Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift#L27), [expoAdapter](../../AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift#L134), [expoRuntimeDispatch](../../AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift#L135), [runtimeWire](../../AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift#L5), [runtimeBroker](../../AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift#L18), [callerContext](../../AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift#L13).
++- **foreground** (HanlinApp / HanlinMiniApps): NativeScript generic async and Expo facades reach the shared canonical JSON/full RuntimeExecutionResult route. NativeScript captures its bound bridge and session-owned cancellation; legacy strings retain their historical boundary. This generator records source wiring and imports no native or physical acceptance verdict. Follow-up: INT-03/INT-06/SDK-03/SDK-04. Sources: [appBootstrap](../../AI_HLY/AI_HLY.swift#L8), [miniAppsBootstrap](../../HanlinMiniAppsApp/HanlinMiniAppsApp.swift#L15), [nativeBridge](../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h#L9), [nativeAdapter](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L121), [nativeRuntimeDispatch](../../AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift#L129), [nativeSession](../../Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/HanlinNativeScriptSession.swift#L103), [expoFacade](../../Packages/HanlinExpoUI/src/host-services.ts#L201), [expoModule](../../Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift#L27), [expoAdapter](../../AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift#L134), [expoRuntimeDispatch](../../AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift#L135), [runtimeWire](../../AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeWireProtocol.swift#L5), [runtimeBroker](../../AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift#L18), [callerContext](../../AI_HLY/Downstream/HostServices/Core/HanlinHostCallContext.swift#L13).
+ 
+ ## Original library surfaces outside the 100 cells
+ 
+diff --git a/docs/miniapp-sdk/source-inventory.json b/docs/miniapp-sdk/source-inventory.json
+index 2ff80c54103..d498b48b85c 100644
+--- a/docs/miniapp-sdk/source-inventory.json
++++ b/docs/miniapp-sdk/source-inventory.json
+@@ -1,5 +1,5 @@
+ {
+-  "sourceCommit": "57d53ea69dc5ba43ea943c6e9b7006c504e76dbe",
++  "sourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
+   "uncommittedSourcePaths": [],
+   "schemaVersion": 1,
+   "auditParser": {
+@@ -6227,7 +6227,7 @@
+       },
+       {
+         "source": "Packages/HanlinExpoUI/src/host-services.ts",
+-        "line": 106,
++        "line": 112,
+         "name": "ExpoWidgetPublicationRequest",
+         "kind": "InterfaceDeclaration",
+         "members": [
+@@ -6259,7 +6259,7 @@
+       },
+       {
+         "source": "Packages/HanlinExpoUI/src/host-services.ts",
+-        "line": 115,
++        "line": 121,
+         "name": "ExpoWidgetPublicationReceipt",
+         "kind": "InterfaceDeclaration",
+         "members": [
+@@ -6369,7 +6369,7 @@
+       },
+       {
+         "source": "Packages/HanlinExpoUI/src/host-services.ts",
+-        "line": 136,
++        "line": 142,
+         "name": "LegacyWidgetStorageReceipt",
+         "kind": "InterfaceDeclaration",
+         "members": [
+@@ -6401,7 +6401,7 @@
+       },
+       {
+         "source": "Packages/HanlinExpoUI/src/host-services.ts",
+-        "line": 167,
++        "line": 173,
+         "name": "hostServices",
+         "kind": "variable",
+         "members": [
+@@ -10034,8 +10034,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 762
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 841
+             }
+           ]
+         },
+@@ -10226,8 +10226,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 764
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 843
+             }
+           ]
+         }
+@@ -10268,8 +10268,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 876
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 955
+             }
+           ]
+         },
+@@ -10399,8 +10399,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 873
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 952
+             }
+           ]
+         },
+@@ -10413,8 +10413,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 873
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 952
+             }
+           ]
+         },
+@@ -10427,8 +10427,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 873
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 952
+             }
+           ]
+         },
+@@ -10649,7 +10649,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 185
+             }
+           ]
+@@ -10663,7 +10663,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 185
+             }
+           ]
+@@ -10677,7 +10677,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 142
+             }
+           ]
+@@ -10691,7 +10691,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 146
+             }
+           ]
+@@ -10705,8 +10705,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 561
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 640
+             }
+           ]
+         },
+@@ -10719,7 +10719,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 119
+             }
+           ]
+@@ -10733,13 +10733,13 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 994
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1076
+             },
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 951
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1030
+             }
+           ]
+         },
+@@ -10752,13 +10752,13 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 994
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1076
+             },
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 951
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1030
+             }
+           ]
+         },
+@@ -10771,13 +10771,13 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 994
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1076
+             },
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 951
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1030
+             }
+           ]
+         },
+@@ -10790,13 +10790,13 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 994
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1076
+             },
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 951
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 1030
+             }
+           ]
+         },
+@@ -10809,7 +10809,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 184
+             }
+           ]
+@@ -10823,7 +10823,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 184
+             }
+           ]
+@@ -10837,7 +10837,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 120
+             }
+           ]
+@@ -10851,7 +10851,7 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
+               "line": 216
+             }
+           ]
+@@ -10881,8 +10881,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 674
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 753
+             }
+           ]
+         },
+@@ -10895,8 +10895,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 674
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 753
+             }
+           ]
+         },
+@@ -10909,8 +10909,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 667
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 746
+             }
+           ]
+         },
+@@ -10923,8 +10923,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 667
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 746
+             }
+           ]
+         },
+@@ -10937,8 +10937,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 667
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 746
+             }
+           ]
+         },
+@@ -10951,8 +10951,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 675
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 754
+             }
+           ]
+         },
+@@ -10965,8 +10965,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 675
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 754
+             }
+           ]
+         },
+@@ -10979,8 +10979,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 674
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 753
+             }
+           ]
+         },
+@@ -10993,8 +10993,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 674
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 753
+             }
+           ]
+         },
+@@ -11007,8 +11007,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 676
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 755
+             }
+           ]
+         },
+@@ -11021,8 +11021,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 677
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 756
+             }
+           ]
+         },
+@@ -11035,8 +11035,8 @@
+           "sources": [
+             {
+               "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-              "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a",
+-              "line": 666
++              "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e",
++              "line": 745
+             }
+           ]
+         }
+@@ -16292,7 +16292,7 @@
+     },
+     {
+       "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/miniapp-authoring.mjs",
+-      "sha256": "aebff2cde2cc422648760d5f988ddbb0ec44b0a4a85e5b4834f32a7f775f327a"
++      "sha256": "3df2eabc8a3dfca2e422b5bed491c21482af36ede02d3cf826d7a151b790c08e"
+     },
+     {
+       "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+@@ -16400,7 +16400,7 @@
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/host-services.ts",
+-      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86"
++      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84"
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/index.ts",

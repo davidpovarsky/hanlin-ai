@@ -1,0 +1,27 @@
+{
+  "sourceRows": 43,
+  "sourceDigestMismatches": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "recordedSHA256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee",
+      "currentSHA256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
+    }
+  ],
+  "rootKeys": [
+    "schemaVersion",
+    "globals",
+    "nativeObjectCount",
+    "nativeMethodCount",
+    "bindings",
+    "sources",
+    "originalCatalog",
+    "nativeAwaitable",
+    "unavailableOriginalRendererGlobals",
+    "note"
+  ],
+  "originalFileSHA256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd",
+  "baselineResultSHA256": "906e65afbaab85902529bb915cc4e12cd6c05ea58c51ea484ef3235899b9cfdc",
+  "baselineCommandExit": 1,
+  "actualSummary": "1 PASS / 4 FAIL of 5 outcomes; new parent and two nullability cases fail, null/array case passes, existing inventory reports native-api.json stale.",
+  "noCandidateExecution": true
+}

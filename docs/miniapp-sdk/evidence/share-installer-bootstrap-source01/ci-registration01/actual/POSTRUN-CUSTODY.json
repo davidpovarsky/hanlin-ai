@@ -1,0 +1,72 @@
+{
+  "atUTC": "2026-12-10T00:52:21.971434+00:00",
+  "actualKnownIdentities": [
+    [
+      4065544,
+      4065544
+    ],
+    [
+      4065545,
+      4065545
+    ]
+  ],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T00:52:19.300249+00:00",
+      "values": [
+        {
+          "pid": 4065544,
+          "pgid": 4065544,
+          "observed": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          }
+        },
+        {
+          "pid": 4065545,
+          "pgid": 4065545,
+          "observed": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          }
+        }
+      ]
+    },
+    {
+      "atUTC": "2026-12-10T00:52:19.500455+00:00",
+      "values": [
+        {
+          "pid": 4065544,
+          "pgid": 4065544,
+          "observed": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          }
+        },
+        {
+          "pid": 4065545,
+          "pgid": 4065545,
+          "observed": {
+            "pid": "ESRCH",
+            "pgid": "ESRCH"
+          }
+        }
+      ]
+    }
+  ],
+  "all11InputsExact": true,
+  "all45ProtectedRowsExact": true,
+  "tools2Exact": true,
+  "originalIndexSHA256": "d039c1375dac1f0fd72a389e8696f14fdfd742ec7644c706d27f2d808530b205",
+  "wciStatusSHA256": "7744aa2598a1cbe6294c85a22041d4b6ec4ca1f05ddbc312915bf54d4e98aee4",
+  "wciEntries": 44,
+  "RootWNotFrozen": true,
+  "sourceCandidateSHA256": "edd4a194f813349560c57e2f7c853d43091b1533eaca26a2ef1b44509d1e64bd",
+  "providerSHA256": "6967beac7a3b63a24363fd21b1cca7ee2a27b45a99752a59ecb53cbe7bfe6284",
+  "ledger": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/CASE-LEDGER.json",
+    "bytes": 1970,
+    "sha256": "257186e62d07c3d372c0340e5c9ff8ea2dd2eb8d29e92c0260e8e9a9be426373"
+  },
+  "naturalNoSignals": true
+}

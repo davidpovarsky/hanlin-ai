@@ -1,0 +1,47 @@
+{
+  "baseCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "changedProductPaths": [
+    "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+    "Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs"
+  ],
+  "originalSourceSHA256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58",
+  "candidateSourceSHA256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+  "testSHA256": "a11c19882eb0a0c80df113bea304db46e1408cbac49cf9cc836c47af8f2da822",
+  "sourceOnlyOneExactCatchReplacement": true,
+  "wholeSourceReverseExact": true,
+  "allOriginal17366TestBytesExactPrefix": true,
+  "originalMethods": [
+    "registers handlers and returns the actual awaited result with the same invocation id",
+    "handler rejection is a failed reply and does not claim a successful value",
+    "non-JSON and cyclic results are explicit failures rather than lossy successes",
+    "a cancelled delivered invocation is acknowledged and the same service handles the next request",
+    "the original loop awaits both its one handler and its completion ACK before reading again",
+    "a token-aware completion rejects malformed, unrelated or mismatched acknowledgements",
+    "transport, authorization and native identity errors are never treated as cancellation",
+    "a token-aware handler failure remains a failed reply and the next request is serviced",
+    "an invalid delivery token fails before invoking the handler or sending completion",
+    "an unversioned request cannot accept an unsolicited cancellation acknowledgement",
+    "action result snapshot captures each getter once",
+    "action result snapshot ignores hidden serialization hooks",
+    "snapshot walk preserves null-prototype objects, shared values and own special keys",
+    "snapshot walk preserves original rejection rules for nested and non-plain values",
+    "handler-side identity mutation preserves the delivered id in a successful reply",
+    "handler-side identity mutation preserves the delivered id in a failed reply",
+    "completion ACK uses the delivered id after handler return and then services the next request"
+  ],
+  "addedMethods": [
+    "an unformattable handler rejection is a failed reply and the next request is serviced",
+    "an unreadable Error message still produces a failed completion",
+    "a non-string Error message cannot become a successful reply",
+    "ordinary Error and string rejections retain their exact display text"
+  ],
+  "exportsExact": true,
+  "originalSnapshotAndTryPrefixSHA256": "04e947c2417a77d399cd881ca5c2035c16c8d778cb6f14d010296fe8093064b8",
+  "originalDeliveryAndACKSuffixSHA256": "372d8e72d976b5b30cabc8fdbc37a2e03f50320f17ded6b5280536271d4f1943",
+  "outsideCatchExact": true,
+  "noHelperExportOrDependency": true,
+  "SwiftChannelAdapterUnchanged": true,
+  "sameBaselineTestBytes": true,
+  "rootWCIAndOtherSourceCommitsUntouched": true,
+  "peerOwnership": "P and Source explicitly reported no overlap; independent peer pending."
+}

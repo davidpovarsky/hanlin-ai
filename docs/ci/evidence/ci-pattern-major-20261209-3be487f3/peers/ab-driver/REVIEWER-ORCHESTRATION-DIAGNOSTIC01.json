@@ -1,0 +1,14 @@
+{
+  "attemptedInboxHashWasMistyped": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416adc4a16",
+  "correctOriginalInboxSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+  "freshRecoveryRead": {
+    "returncode": 0,
+    "scopeAbsent": true
+  },
+  "inference": "No source/test/runtime inference. The connector error does not establish that the attempted script ran; separate read found the owned scope absent. Original raw failure retained. Corrected only reviewer preflight literal before this own scope creation.",
+  "scope": "reviewer orchestration only",
+  "toolFailure": {
+    "isError": true,
+    "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+  }
+}

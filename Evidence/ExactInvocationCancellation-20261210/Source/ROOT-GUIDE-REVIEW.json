@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_EXISTING_GUIDE_EXTENSION",
+  "source": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+  "original": {
+    "gitBlob": "48b01762bcf386b5660844be7ee99b6302f1769c",
+    "bytes": 30658,
+    "sha256": "bf4860f656cc3c877b72102132121a5b3016d7764736cb23cd981b4d2582091d"
+  },
+  "candidate": {
+    "path": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+    "originalGit": "48b01762bcf386b5660844be7ee99b6302f1769c",
+    "gitBlob": "159555df30106f74150272381ca4cb0913ae8475",
+    "bytes": 32640,
+    "sha256": "0cd4478c12d4665de4d7eeb045dde84e0f1c3d1df01e0b349931412b7722f62d",
+    "insertedBytes": 1982,
+    "wholeInverseExact": true
+  },
+  "insertBefore": "### Declare one native program for both surfaces\n",
+  "exactInsertion": "### Request cancellation by invocation ID\n\n**Request MiniApp Cancellation** accepts the exact UUID of an invocation already\nrecorded in the current host's durable queue. It requests cancellation through\nthe existing store and returns that receipt's recorded status as a String. It\nruns as a background App Intent and does not open the containing app.\n\n| State before the request | Returned status | Meaning |\n| --- | --- | --- |\n| Queued | `cancelled` | The original store cancels the queued invocation before execution. |\n| Running | `running` | Cancellation has been requested. The existing execution owner still has to stop or finish its work and publish its actual outcome. |\n| Terminal | The unchanged terminal status, such as `succeeded` or `cancelled` | The retained result is preserved, including a success committed after an earlier cancellation request. |\n| Missing or invalid ID | The existing missing-invocation or invalid-ID error | Another invocation is never selected. |\n\nThe returned status is a snapshot; it is not a promise that running work has\nstopped. Use **Get MiniApp Result** with the same invocation ID after completion\nto read a successful result. Get continues to report pending, cancelled and\nfailed outcomes through its existing errors.\n\nFor the Share route, keep the prepared request's exact `command.id`. Prepare\nalone does not enqueue the invocation, so a cancellation request before Share\nadmits it reports a missing invocation. The request does not replace the\nextension's own Cancel control or directly dismiss its interface. A Snippet\nsession UUID is a separate presentation identity and is not a queue receipt for\nthis action. Do not substitute the latest request or another host's ID.\n\nThe action source and its isolated fixtures accompany this contract. Actual\nAppIntents discovery, background cancellation and following-Shortcut consumption\nremain native acceptance gates; publish a matching host before advertising the\naction as installed.\n\n",
+  "wholeOriginalRestoredByRemovingInsertion": true,
+  "codeExamplesUntouched": true,
+  "sourceBinding": {
+    "newIntent": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b",
+    "originalQueue": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+    "Get": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+    "sourcePeer": "2b5eb3846a26fcda94c88b9d66a86f5e4da998e1"
+  },
+  "sdkConsumer": {
+    "originalStageSource": "62e40bcb96aef78dfefe710d9d22f1a0330e3df4",
+    "existingDocsPath": "docs/miniapp-sdk/SYSTEM_SURFACE_ACTIONS.md",
+    "copy": "Existing copySDKDocumentation and engine docs arrays include this exact guide.",
+    "fingerprint": "Original inputReceipt recursively includes Packages/HanlinPlatform/Sources/HanlinScriptExtensions and docs/miniapp-sdk; the new public intent and guide are already captured without changing the original staging logic.",
+    "sdkArchiveRebuilt": false,
+    "newCatalogOrRegistry": false
+  },
+  "status": "SOURCE_DOCUMENTATION_PENDING_SAME_CANDIDATE_PUBLICATION_AND_NATIVE_ACCEPTANCE",
+  "validation": "Source review and exact whole-text inverse only; no extra test or SDK rebuild claimed."
+}

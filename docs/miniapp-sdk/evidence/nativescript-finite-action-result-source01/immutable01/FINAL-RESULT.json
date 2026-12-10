@@ -1,0 +1,75 @@
+{
+  "schema": "NATIVESCRIPT_FINITE_RESULT_FINAL_1",
+  "status": "SOURCE_IMPLEMENTED_TARGETED_PORTABLE_CHECKS_PASS",
+  "scope": {
+    "base": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "branch": "fix/nativescript-finite-action-result-20261209-3be487f3",
+    "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-finite-action-result-3be487f3",
+    "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01"
+  },
+  "sourceSHA256": "ca82969fcc7bee38aec6e1ac372989acf589204470237f40f3f871e8a100aba8",
+  "testSHA256": "6ef79c2e9d5ec40c04693ab8cfff47cc4f05f1477d2328f3d64fc228a12caa1c",
+  "generatedIndexSHA256": "67c94cdda58b9dd537458c0333e1bd72743aa6b4f27c8e92c1f7ca22d3ef7f19",
+  "productPatch": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/PRODUCT.patch",
+    "bytes": 19861,
+    "sha256": "b4b7f0c9d6e2dff90cd7a3c7166c29c1772bc7c7bb6e113691853341378cebf3",
+    "mode": 420
+  },
+  "authoredPaths": 2,
+  "generatedPaths": 9,
+  "bannerOnlyPaths": 8,
+  "inverseOperations": 12,
+  "originalSourceInputs": 31,
+  "baselineResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-baseline01/RESULT.json",
+    "bytes": 1645,
+    "sha256": "7f18b49cce79778e113c90f74b868d958da63a8f06a79f5773945139414eae57",
+    "mode": 420
+  },
+  "generatorWriteResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-generator-write01/RESULT.json",
+    "bytes": 1710,
+    "sha256": "48bd2b8fcec2e5b78d6c4bde46f70301f3899e84fc22935d43241758396e4986",
+    "mode": 420
+  },
+  "candidateResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/actual-candidate-check01/RESULT.json",
+    "bytes": 1818,
+    "sha256": "3549df23ed7cf38a72b0618921afae84b2a80244680f88fcc2c69255b22d704b",
+    "mode": 420
+  },
+  "physicalClosure": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/POST-PORTABLE-CLOSURE.json",
+    "bytes": 2168,
+    "sha256": "f00af604a89d49e4cb2a8095eef2b43d2191dc85121dd6c0f6b3dd3b1e6c760d",
+    "mode": 420
+  },
+  "compilerDrift": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/Diagnostics/COMPILER-CUSTODY-MODE-DRIFT.json",
+    "bytes": 27391,
+    "sha256": "96c4276a0db6c31be10f086a92d92d626214a8fc1a2bf2f636dbac9eefe121ff",
+    "mode": 420
+  },
+  "compilerCurrentQualification": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/Toolchain/CURRENT-READBACK.json",
+    "bytes": 64379,
+    "sha256": "61a1142bd31fada137795cf4f0429a49e1c3a4d31cd985c724005a79a06b4c69",
+    "mode": 420
+  },
+  "compilerPostCheck": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-finite-action-result-source01/Toolchain/POST-CHECK-READBACK.json",
+    "bytes": 49883,
+    "sha256": "46418d7c43daa689bdb8c32cc61175b53b520692187bc5cf05864a860dde0f17",
+    "mode": 420
+  },
+  "native": "NOT_RUN",
+  "publicPush": false,
+  "rootIntegration": "PENDING",
+  "oldPlanResultsNull": "PLAN.json is retained pre-run authority, superseded only for actual outcomes by this separate result and raw receipts.",
+  "knownLimits": [
+    "Original baseline1PASS/7FAIL preserved; candidate19PASS includes all original11 methods.",
+    "No Darwin/Swift/simulator/device/library-host acceptance inferred.",
+    "Historical compiler0644/nlink1 is not claimed current; all130 bytes/hashes exact and original driver SHA contract unchanged."
+  ]
+}

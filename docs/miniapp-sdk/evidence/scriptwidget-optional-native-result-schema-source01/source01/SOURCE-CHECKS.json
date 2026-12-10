@@ -1,0 +1,68 @@
+{
+  "at": "2026-12-10T14:13:12.960584+00:00",
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "rows": [
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "oldBytes": 16532,
+      "newBytes": 16651,
+      "oldSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "newSHA256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+      "oldGitBlob": "e919666e3be5261b962c831489acf7df70b47c5b",
+      "newGitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "oldBytes": 22232,
+      "newBytes": 24255,
+      "oldSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "newSHA256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+      "oldGitBlob": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "newGitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+      "wholeInverseExact": true
+    }
+  ],
+  "patch": {
+    "gitBlob": "a5a4e2587ce207feba20051c72b6e7a9729a7fed",
+    "bytes": 3091,
+    "sha256": "f86cb42288a06a5e4acad4141b1226ce8ef85fa286445d4398d86b7df6a587c0"
+  },
+  "priorTests": {
+    "originalPrefixBytes": 22232,
+    "allOldBytesExact": true,
+    "topLevelMethods": 15,
+    "readJSONNestedCases": 3
+  },
+  "newTests": {
+    "topLevel": 1,
+    "negativeMarkerCases": [
+      "String?",
+      "String!",
+      "[String]?",
+      "[AnyHashable: Any]!"
+    ],
+    "positiveControl": "Nonoptional String uses the unchanged primitive fallback and original strict TypeScript helper."
+  },
+  "semantics": {
+    "priority": [
+      "explicit native refinement",
+      "original catalog value",
+      "existing async missing-schema rejection",
+      "new optional synchronous missing-schema rejection",
+      "existing primitive fallback"
+    ],
+    "parameterOptionalityUnchanged": true,
+    "originalPrimitiveFunctionUnchanged": true,
+    "publicNativeSourceChanged": false,
+    "unrefinedCurrentOptionalFallbacks": [],
+    "currentOutputChangeExpected": false
+  },
+  "execution": {
+    "generator": false,
+    "test": false,
+    "compiler": false,
+    "Mac": false,
+    "filesystemWrite": false
+  }
+}

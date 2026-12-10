@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "base": "d78ad756534baa07a46c6b84e6f4c8f0922b96a2",
+  "status": "ALL_SWIFT_NOT_RUN",
+  "original": [
+    {
+      "method": "exactBundledProvenanceAndExistingMappings",
+      "cases": 2,
+      "change": "exact child-only aggregate adds Col"
+    },
+    {
+      "method": "descriptionsDoNotMutateHistoricalProfilesOrInstallCatalogs",
+      "cases": 1,
+      "change": "NONE"
+    },
+    {
+      "method": "unsupportedReferencesAndUnmappedComponentsRemainUnavailable",
+      "cases": 1,
+      "change": "NONE"
+    },
+    {
+      "method": "changedBundledInterpreterCannotReuseReviewedDescriptions",
+      "cases": 1,
+      "change": "NONE"
+    },
+    {
+      "method": "mixedReviewedResourceTuplesRemainUnavailable",
+      "cases": 1,
+      "change": "NONE"
+    },
+    {
+      "method": "tabsMetadataPreservesOriginalChildAndSelectionBoundaries",
+      "cases": 2,
+      "change": "exact mapped name set adds Table/Col only"
+    },
+    {
+      "method": "fieldAndActionMetadataPreservesOriginalProtocolBoundaries",
+      "cases": 1,
+      "change": "NONE"
+    }
+  ],
+  "added": [
+    {
+      "method": "tableMetadataPreservesOriginalColumnAndLocalStateBoundaries",
+      "cases": 2,
+      "arguments": [
+        "original",
+        "torah"
+      ],
+      "purpose": "Exact columns list topology, child-only Col, required label/data and unconstrained data, original optional enum, mapping/accessibility, absent bindings/actions/local-state descriptions."
+    },
+    {
+      "method": "columnMetadataRoundTripsUnconstrainedExampleData",
+      "cases": 5,
+      "arguments": [
+        "null",
+        "string scalar",
+        "number scalar",
+        "heterogeneous array",
+        "nested object"
+      ],
+      "purpose": "Existing definition validation/encoding and Codable roundtrip preserve example data and the .any schema. No instance/wire validator or rendering assertion."
+    }
+  ],
+  "oldMethods": 7,
+  "oldCases": 9,
+  "addedMethods": 2,
+  "addedCases": 7,
+  "totalMethods": 9,
+  "totalCases": 16,
+  "actualRuntimePasses": 0,
+  "actualSwiftInvocations": 0,
+  "priorNativeResultsReused": 0
+}

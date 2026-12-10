@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "git",
+    "--no-optional-locks",
+    "-C",
+    "/mnt/development/projects/worktrees/hanlin-ci-pattern-major-3be487f3",
+    "diff",
+    "--check",
+    "b9a1eab8e564c3c705f78f294854eb87a86df153",
+    "--",
+    "Scripts/CI/plan_affected_validation.py",
+    "Scripts/CI/Tests/test_affected_validation.py"
+  ],
+  "returncode": 128,
+  "stdout": "",
+  "stderr": "fatal: unable to create threaded lstat: Resource temporarily unavailable\n"
+}

@@ -1,0 +1,111 @@
+{
+  "owner": "/root/miniapps_share",
+  "observedAtUTC": "2026-12-08T10:39:16.320471+00:00",
+  "activationResultSHA256": "127a93ec5b44275c8ea4b7fe94ac018db58defac5d62c03c3cee405096c680d8",
+  "activationStatus": "ACTIVATION_REFUSED_OR_PARTIAL_NO_NATIVE_EXECUTION",
+  "installed": false,
+  "states": [
+    {
+      "kind": "PID",
+      "id": 91220,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 91220,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "signalsSent": [],
+  "directoryEntries": [
+    {
+      "path": "RUN_CONFIG.json",
+      "mode": 420,
+      "uid": 501,
+      "size": 11849,
+      "kind": "regular",
+      "mtime": 1796725270.0012138,
+      "ctime": 1796725270.0012927,
+      "sha256": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9"
+    },
+    {
+      "path": "__pycache__",
+      "mode": 493,
+      "uid": 501,
+      "size": 96,
+      "kind": "directory",
+      "mtime": 1796726120.5206504,
+      "ctime": 1796726120.5206504
+    },
+    {
+      "path": "__pycache__/owned_workers.cpython-312.pyc",
+      "mode": 420,
+      "uid": 501,
+      "size": 13264,
+      "kind": "regular",
+      "mtime": 1796726120.5205436,
+      "ctime": 1796726120.5206504,
+      "sha256": "28c57e28727d5b31ebd049ed409e94dcf20c443103e0d384710c49c24ae5cbdf"
+    },
+    {
+      "path": "owned_workers.py",
+      "mode": 420,
+      "uid": 501,
+      "size": 7948,
+      "kind": "regular",
+      "mtime": 1796725270.0018282,
+      "ctime": 1796725270.0018675,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "phase_guard.py",
+      "mode": 420,
+      "uid": 501,
+      "size": 7290,
+      "kind": "regular",
+      "mtime": 1796725270.0020978,
+      "ctime": 1796725270.0021307,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "prepare_native.py",
+      "mode": 420,
+      "uid": 501,
+      "size": 8579,
+      "kind": "regular",
+      "mtime": 1796725270.0023606,
+      "ctime": 1796725270.0023878,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "path": "resource_probe.py",
+      "mode": 420,
+      "uid": 501,
+      "size": 2912,
+      "kind": "regular",
+      "mtime": 1796725270.0026176,
+      "ctime": 1796725270.002645,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "run_phase.py",
+      "mode": 420,
+      "uid": 501,
+      "size": 39758,
+      "kind": "regular",
+      "mtime": 1796725270.0029044,
+      "ctime": 1796725270.0029316,
+      "sha256": "8984091c75cac6671a452d5a6a71ec1c8cdae7303226593541a81ad95c635bfe"
+    }
+  ],
+  "currentConfigSHA256": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9",
+  "admissionDirectoryExists": false,
+  "consumerBuild02Exists": false,
+  "consumerDerivedDataExists": false,
+  "originalReceiptFinalBindings": {
+    "execution-generate01/RESULT.json": "82faf5b625fa9739e9144c2a1e2e51a94bdbbaa85767ba6c48c44b3ced89257c",
+    "GENERATION01-SEMANTIC-QUALIFICATION01.json": "a24ec18b2bf752456318221500ca7209b6d045728998392cb77a20e5442dd45f",
+    "GENERATION01-SEMANTIC-QUALIFICATION01-CLOSURE.json": "3ff3679c5b34f337970c9aa84509cba9346f517d1651dc9449b16d97dfc4d60b"
+  },
+  "nativeBuildStarted": false
+}

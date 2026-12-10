@@ -1,0 +1,161 @@
+{
+  "sourcePBXSHA256": "5b2fbb94c59311691bb0724aa2121090841cdcf25cebd089595affdeaefda7c0",
+  "plutil": "original installed /usr/bin/plutil conversion only; no Xcode build-settings or manifest evaluation",
+  "targets": [
+    {
+      "id": "3D9678B9FBF49BEB09984E4D",
+      "name": "HanlinRequestFileHost",
+      "productType": "com.apple.product-type.application",
+      "buildPhases": [
+        {
+          "id": "C9613E40E184112A96BEC81A",
+          "isa": "PBXSourcesBuildPhase",
+          "files": [
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "fileRef": "F094CC3AE6F8B3C002F58D17"
+              },
+              "reference": {
+                "path": "HanlinRequestFileHost.swift",
+                "isa": "PBXFileReference",
+                "lastKnownFileType": "sourcecode.swift",
+                "sourceTree": "<group>"
+              }
+            },
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "fileRef": "00623CF99F093050D2669726"
+              },
+              "reference": {
+                "path": "NativeLinkIdentity.swift",
+                "isa": "PBXFileReference",
+                "lastKnownFileType": "sourcecode.swift",
+                "sourceTree": "<group>"
+              }
+            }
+          ]
+        },
+        {
+          "id": "BC374E7FA74478B26C93B346",
+          "isa": "PBXFrameworksBuildPhase",
+          "files": [
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "productRef": "628668DD3890E7532580F82D"
+              },
+              "reference": {
+                "isa": "XCSwiftPackageProductDependency",
+                "productName": "HanlinRequestFileNativeHost"
+              }
+            }
+          ]
+        },
+        {
+          "id": "DC3C40FDBBC37B7A6CA5EE1B",
+          "isa": "PBXCopyFilesBuildPhase",
+          "files": [
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "settings": {
+                  "ATTRIBUTES": [
+                    "CodeSignOnCopy",
+                    "RemoveHeadersOnCopy"
+                  ]
+                },
+                "productRef": "628668DD3890E7532580F82D"
+              },
+              "reference": {
+                "isa": "XCSwiftPackageProductDependency",
+                "productName": "HanlinRequestFileNativeHost"
+              }
+            }
+          ]
+        },
+        {
+          "id": "13FF4AB3B6AB702B99DD5F6D",
+          "isa": "PBXShellScriptBuildPhase",
+          "files": []
+        }
+      ],
+      "packageProductDependencies": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "productName": "HanlinRequestFileNativeHost"
+        }
+      ]
+    },
+    {
+      "id": "5D51AA95D0D53D7D1897D546",
+      "name": "HanlinScriptExtensionsTests",
+      "productType": "com.apple.product-type.bundle.unit-test",
+      "buildPhases": [
+        {
+          "id": "32417FB6D37879947A4CC3C8",
+          "isa": "PBXSourcesBuildPhase",
+          "files": [
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "fileRef": "0EE5B65D970BCA56ED7177FF"
+              },
+              "reference": {
+                "path": "HanlinSharedMiniAppRequestFileTests.swift",
+                "isa": "PBXFileReference",
+                "lastKnownFileType": "sourcecode.swift",
+                "sourceTree": "<group>"
+              }
+            },
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "fileRef": "56EB1ACA00CE9EB5FB5F510C"
+              },
+              "reference": {
+                "path": "HanlinSharedMiniAppRequestTests.swift",
+                "isa": "PBXFileReference",
+                "lastKnownFileType": "sourcecode.swift",
+                "sourceTree": "<group>"
+              }
+            }
+          ]
+        },
+        {
+          "id": "F08985642CFD0C280C576538",
+          "isa": "PBXFrameworksBuildPhase",
+          "files": [
+            {
+              "buildFile": {
+                "isa": "PBXBuildFile",
+                "productRef": "EFAE5FAB1BE14906FE9A90D8"
+              },
+              "reference": {
+                "isa": "XCSwiftPackageProductDependency",
+                "productName": "HanlinRequestFileNativeHost"
+              }
+            }
+          ]
+        }
+      ],
+      "packageProductDependencies": [
+        {
+          "isa": "XCSwiftPackageProductDependency",
+          "productName": "HanlinRequestFileNativeHost"
+        }
+      ]
+    }
+  ],
+  "localPackageReferences": [
+    {
+      "isa": "XCLocalSwiftPackageReference",
+      "relativePath": "../packages/HanlinRequestFileNativeHost"
+    }
+  ],
+  "configurationNames": [
+    "Debug",
+    "Release"
+  ]
+}

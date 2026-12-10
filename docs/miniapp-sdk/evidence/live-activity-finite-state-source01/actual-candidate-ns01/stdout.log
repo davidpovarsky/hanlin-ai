@@ -1,0 +1,32 @@
+✔ Live Activity operations stay bound to their owning native session and return its actual values (8.39145ms)
+✔ The typed facade propagates an actual native failure without a fabricated activity id (1.79468ms)
+▶ Live Activity state rejects non-finite JSON before native dispatch
+  ✔ start: NaN: direct (1.439516ms)
+  ✔ start: NaN: nested (0.901117ms)
+  ✔ start: positive infinity: direct (0.688801ms)
+  ✔ start: positive infinity: nested (0.584911ms)
+  ✔ start: negative infinity: direct (1.233559ms)
+  ✔ start: negative infinity: nested (0.868931ms)
+  ✔ update: NaN: direct (1.208498ms)
+  ✔ update: NaN: nested (0.651686ms)
+  ✔ update: positive infinity: direct (1.971039ms)
+  ✔ update: positive infinity: nested (4.565374ms)
+  ✔ update: negative infinity: direct (0.483305ms)
+  ✔ update: negative infinity: nested (1.612197ms)
+  ✔ end: NaN: direct (0.490635ms)
+  ✔ end: NaN: nested (0.341918ms)
+  ✔ end: positive infinity: direct (0.291136ms)
+  ✔ end: positive infinity: nested (0.425813ms)
+  ✔ end: negative infinity: direct (0.250996ms)
+  ✔ end: negative infinity: nested (0.295945ms)
+✔ Live Activity state rejects non-finite JSON before native dispatch (24.545971ms)
+✔ Live Activity state preserves null and finite values with complete native receipts (1.49416ms)
+✔ Live Activity state preserves native failures without retrying (1.158629ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 240.691248

@@ -1,0 +1,63 @@
+{
+  "status": "ROOT_SOURCE_REVIEW_CLEAR_NATIVE_NOT_RUN",
+  "owner": "/root",
+  "atUTC": "2026-12-10T12:34:32.811115+00:00",
+  "base": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "tree": "e8ca6f85e5fe4a27694dfe2bec2ddab2102bb776",
+  "authorManifest": "25150e087063fce6aa966311d2bbedcd55e36d74",
+  "authorReadback": "4be7c1bf30c9033f538e3b92089e76f364e60123",
+  "independentPeer": "c3e14be1d817e264c0e576f2bef6bea1cc866008",
+  "productFiles": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 761820,
+      "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+      "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+      "mode": "100644",
+      "role": "candidate_product_source",
+      "state": "UNREFERENCED_GIT_BLOB",
+      "readbackExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 6727,
+      "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd",
+      "gitBlob": "c390d19c182bfd48368023694b51515d5eab3fd2",
+      "mode": "100644",
+      "role": "candidate_product_source",
+      "state": "UNREFERENCED_GIT_BLOB",
+      "readbackExact": true
+    }
+  ],
+  "fullFileInversesVerified": 2,
+  "replacementGroups": 5,
+  "originalCatalogEntriesUnchanged": 1465,
+  "newCatalogEntries": 4,
+  "supportedLocales": [
+    "en",
+    "he",
+    "zh-Hans"
+  ],
+  "existingLocaleInvocations": 3,
+  "oldComparisons": 9,
+  "newComparisons": 12,
+  "otherMethodsUnchanged": 4,
+  "controllerUnchanged": true,
+  "runtime": "NOT_RUN",
+  "resourceCompilation": "NOT_RUN",
+  "shareUI": "NOT_RUN",
+  "e959NativeInputsChanged": false,
+  "refsChanged": false,
+  "currentHeads": {
+    "feature/sdk-canonical-test-selection-20261210-3be487f3": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+    "hanlin/miniapp-response-contract-20261208-3be487f3": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+    "hanlin/shortcuts-sdk-ingress-20261209-3be487f3": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+  },
+  "PR47": {
+    "head": "hanlin/miniapp-response-contract-20261208-3be487f3",
+    "sha": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+    "base": "hanlin/shortcuts-output-schema-20261207-3be487f3",
+    "draft": true,
+    "state": "open"
+  }
+}

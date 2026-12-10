@@ -1,0 +1,175 @@
+{
+  "status": "READINESS02_FAILURE_REVIEWED_OWN_CLEANUP_CLOSED_NOT_READY",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "resultSHA256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+  "cleanupSHA256": "be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9",
+  "closureSHA256": "9d0708b939676a41b3e24ebd879718789361bc86684571b8fe2f7ebd64defe14",
+  "rootActualReadUTC": "2026-12-08T13:46:19.555389+00:00",
+  "rootIndependentChecks": [
+    {
+      "kind": "PGID",
+      "id": 10673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10723,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10739,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10751,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10815,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 10896,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12003,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12004,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12013,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PGID",
+      "id": 12038,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10673,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10679,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10703,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10712,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10713,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10714,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10723,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10739,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10751,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10815,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10826,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10896,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10917,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 10941,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12003,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12004,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12013,
+      "state": "ABSENT_ESRCH"
+    },
+    {
+      "kind": "PID",
+      "id": 12038,
+      "state": "ABSENT_ESRCH"
+    }
+  ],
+  "rootCheckUTC": "2026-12-08T13:48:09.520923+00:00",
+  "deviceStateFromExactIndependentPublicQuery": "Shutdown",
+  "knownPIDs": 18,
+  "knownPGIDs": 12,
+  "diagnostic": {
+    "trace004SHA256": "d01970869f0bd3c87cafd76618b470c000ca89e806c588cf3981a76946ecd8c9",
+    "observedAtThreeSeconds": "Python3.9posixpath.islink / os._walk / originalresource_probe.py33 filesystem traversal",
+    "timeouts005006": "Only START recorded; blockedcomponent unknown",
+    "historicalCauseClaim": false
+  },
+  "originalFailurePreserved": true,
+  "readinessAccepted": false,
+  "runtimeTestsExecuted": 0,
+  "scope": "Recovery shutdown succeeded separately; it does not change failed readiness or authorize runtime handoff. No resource predicate or deadline relaxed.",
+  "writtenAtUTC": "2026-12-08T13:50:46.908810+00:00"
+}

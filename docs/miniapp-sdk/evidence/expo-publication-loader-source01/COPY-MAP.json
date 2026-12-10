@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "copies": [
+    {
+      "path": "SOURCE.patch",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/SOURCE.patch",
+      "sha256": "9fd18965929ece75e2382267c5e0c767d0564277bef2469c0627076697bd1524",
+      "bytes": 803,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "SOURCE-REVERSE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/SOURCE-REVERSE.json",
+      "sha256": "97848ea0a1de02e6bfc60d8d3031cdc171df5d77634625ce72b0d3c47d171ccd",
+      "bytes": 639,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "PLAN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/PLAN.json",
+      "sha256": "8caa4147761c48a57255ea4ae6d95b4e83c257e266d834b1529a7535094ef47f",
+      "bytes": 2672,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "BASELINE-SOURCE-FREEZE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/BASELINE-SOURCE-FREEZE.json",
+      "sha256": "88cf89d82d8c74b9ded5a6c6a0a869c0fd6391208dc544074f971acd550b24dd",
+      "bytes": 2583,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "CANDIDATE-SOURCE-FREEZE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/CANDIDATE-SOURCE-FREEZE.json",
+      "sha256": "05991ff1c43f4b7d4b3615a17a0411385eb7dc9aea70d5ae8fdcd9efb410a3d3",
+      "bytes": 2946,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "SETUP-AND-BASELINE-INPUTS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/SETUP-AND-BASELINE-INPUTS.json",
+      "sha256": "4e28c430c5305f36b8edfc55448b7f6ab09e10915407496178fd250c9442e7ae",
+      "bytes": 10991,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "DRIVER-BASELINE.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/DRIVER-BASELINE.py",
+      "sha256": "ec8ab7ad54c2e47d802c615e9de5d3708c5f6d45019280dff42db6e9f8ac7d65",
+      "bytes": 3242,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "DRIVER-CANDIDATE.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/DRIVER-CANDIDATE.py",
+      "sha256": "dbc357c5a1b79e81b085fb7124c9a15584d5112e1168bdc3ff7dace15db1b853",
+      "bytes": 3244,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "CLOSE.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/CLOSE.py",
+      "sha256": "207722e49067a63f46dacf4a41b4c2e93dbd3093e044e385281c201b0180769a",
+      "bytes": 4074,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "DRIVER-INVERSES.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/DRIVER-INVERSES.json",
+      "sha256": "7deea63ed0e06a61a5dfbf7485de8b47ace60b4da7e82ef70f80db2af1b63589",
+      "bytes": 18302,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "SOURCE-NOTICE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/SOURCE-NOTICE.json",
+      "sha256": "97d1f758167572b2f4cd7d4622e54626ff388201721e904efa53f7186e2c5206",
+      "bytes": 2877,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "execution-admission01/AUTHORITY.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/execution-admission01/AUTHORITY.json",
+      "sha256": "b6d3833c4f9664adf7ed207c1d90842c2135932c7acdb0d8eff431396e8e7e55",
+      "bytes": 2697,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "execution-admission01/NOTICE-RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/execution-admission01/NOTICE-RESULT.json",
+      "sha256": "8f5eac2ab20888ca21a72335b4cef77056c0a32b4ce1d663c805b09e3692d9dd",
+      "bytes": 1654,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "execution-admission01/DISPATCH-BASELINE.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/execution-admission01/DISPATCH-BASELINE.py",
+      "sha256": "857d3dacd889a5f49d73fea45f4c126da0936adfad83b2a5dba61750b33bc457",
+      "bytes": 403,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "execution-admission01/DISPATCH-CANDIDATE.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/execution-admission01/DISPATCH-CANDIDATE.py",
+      "sha256": "9e319f2f7de689fa8a330744b7c7ec6a44f9022aac283c1f7923cfe6c9d30619",
+      "bytes": 404,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "diagnostics/INITIAL-CONFIG-LOOKUP-FAILED.txt",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/diagnostics/INITIAL-CONFIG-LOOKUP-FAILED.txt",
+      "sha256": "3380f4832a91aafcf4a1b17010f01d2fb2940a336e4db50f1f7a22a5901f76ab",
+      "bytes": 1079,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "diagnostics/INITIAL-READ-DIAGNOSTICS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/diagnostics/INITIAL-READ-DIAGNOSTICS.json",
+      "sha256": "1892692deebff54cb47c401bf00a58ab41bc3c2dcd2147be579914dbe6a9a67a",
+      "bytes": 455,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "Original/host-services-publication.test.mjs",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/Original/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "bytes": 3397,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "Candidate/host-services-publication.test.mjs",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/Candidate/host-services-publication.test.mjs",
+      "sha256": "ca50823307d0a3a37de3e77cc67e9e607b364a3e5009ed2d6fd18353891b0cf5",
+      "bytes": 3484,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "peer/SOURCE-AND-OUTCOME-CHECKS.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-publication-loader-source01/SOURCE-AND-OUTCOME-CHECKS.json",
+      "sha256": "34bf7d8aae79c539cc20b2477fd21e574868b1c123e29d46524204f9c077d592",
+      "bytes": 8206,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/PRE-RUN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/PRE-RUN.json",
+      "sha256": "9eb64c24bbdc62991ca93cd8e908a80aeb58e13dc6d4532cc341ced08bef16bd",
+      "bytes": 817,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/RESULT.json",
+      "sha256": "872a671ba2c06f371d712cec53adae7e2de7a8c3ef0fd1cf8565fe57370a7b64",
+      "bytes": 1509,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/stdout.log",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/stdout.log",
+      "sha256": "1fd6fc62588ef909c963af872a2660fce7f6ed7de5c2e1ae7a9824d7ada63327",
+      "bytes": 1773,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/stderr.log",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/PROVIDER-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/PROVIDER-TERMINAL.json",
+      "sha256": "070a0f8de8a35ae00a66b110fe722eaf712638106f54401848e628e73a796088",
+      "bytes": 4060,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/PAIRED-CLOSURE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/PAIRED-CLOSURE.json",
+      "sha256": "05d6b04434d5aa05f7a873e9292fadf3d4667ac2fab1383faa01589ae7fb0932",
+      "bytes": 1284,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-baseline01/LAUNCH.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-baseline01/LAUNCH.json",
+      "sha256": "39e6796419eb976c7d8cad7b0faa0c4d408b20c3e9227f34f6afcdc5a71fe614",
+      "bytes": 752,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/PRE-RUN.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/PRE-RUN.json",
+      "sha256": "2fb93fbae0a9fa5bb07dd486a6e8cab9745adf18ae9e3456d03a1837a598dd48",
+      "bytes": 817,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/RESULT.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/RESULT.json",
+      "sha256": "d37fdfa3dc3efa7fb72c7b415384a85ecbef22e806ad26db4e7ec635712a7593",
+      "bytes": 1506,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/stdout.log",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/stdout.log",
+      "sha256": "757971f2ff964db4620c9283ad67687d090870f71820e3edee02d18036e1888d",
+      "bytes": 798,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/stderr.log",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/PROVIDER-TERMINAL.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/PROVIDER-TERMINAL.json",
+      "sha256": "76cea3a9dc511990e5cc0f79d73205bea74b9f28ebae5fafbb179c2116f955ff",
+      "bytes": 3106,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/PAIRED-CLOSURE.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/PAIRED-CLOSURE.json",
+      "sha256": "b73889a6bd0dd22f18f70072d471522e2cfe14711c76b18952c70b219cb2a218",
+      "bytes": 1352,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    },
+    {
+      "path": "actual-candidate01/LAUNCH.json",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-publication-loader-source01/actual-candidate01/LAUNCH.json",
+      "sha256": "58bae6b933431683dc55bf916654af707647ea4af054d117150e555f6a485869",
+      "bytes": 752,
+      "sourceMode": "0o644",
+      "copyMode": "0644"
+    }
+  ],
+  "generatedFiles": [
+    "REPORT.json",
+    "README.md",
+    "SOURCE-IMPACT.json",
+    "COPY-MAP.json",
+    "MANIFEST.json"
+  ],
+  "allOriginsRetained": true
+}

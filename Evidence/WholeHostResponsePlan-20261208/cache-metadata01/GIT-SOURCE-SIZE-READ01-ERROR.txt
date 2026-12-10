@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_692f2cfd7b384b079b288f9329cf8ad2/script.py", line 6, in <module>
+    product=[r for r in rows if not r['path'].startswith(('Evidence/','Docs/'))];actual=next(r for r in rows if r['path']=='AI_HLY/RuntimeHostResources.zip');p=subprocess.run(['git','-C',repo,'show',sha+':.gitattributes'],capture_output=True,timeout=3)
+                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

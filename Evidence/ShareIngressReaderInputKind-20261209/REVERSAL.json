@@ -1,0 +1,21 @@
+{
+  "base": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+  "oldLiteral": "let descriptor = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC)",
+  "newLiteral": "let descriptor = Darwin.open(url.path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK)",
+  "occurrences": 1,
+  "wholeOriginalBytesRecovered": 6477,
+  "originalSHA256": "1209d81002f10e4b4f0c143b6b9372de94a475f7f4b87d156a995115f2c7666b",
+  "candidateSHA256": "1f55096bcbf048a5741be3464c1887931ebbcc72c92f699f0059fa656fcea337",
+  "onlyOneProductPathChanged": true,
+  "allOtherSourceBytesExact": true,
+  "originalTestsBytes": 15181,
+  "originalTestsSHA256": "76fb107fb7a1561bc0d11857c284f09720f457b83dcbbe5dbb4c664c4af8479f",
+  "originalTestIndexUnchanged": true,
+  "productDiffCheck": {
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "Swift": "NOT_RUN",
+  "native": "NOT_RUN"
+}

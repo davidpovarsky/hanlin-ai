@@ -1,0 +1,101 @@
+{
+  "reviewer": "/root/presentation_sdk",
+  "utc": "2026-12-08T12:58:43.093741+00:00",
+  "scope": "Source-only Source59 producer control; full runner, verifier, config, plan; accepted preparation/generation binding and carrier exclusion. No Mac or compiler execution.",
+  "sourcePath": "/workspace/scratch/b920b214c89e/source59_producer_control_work/candidate01",
+  "inputs": [
+    {
+      "path": "controller/run_phase.py",
+      "bytes": 28084,
+      "sha256": "0e9fb6e0b1da7a1a41b762a1880edd594ec6e6b6909bf797df83afa5dda40bb7"
+    },
+    {
+      "path": "controller/verify_producer_project.py",
+      "bytes": 7476,
+      "sha256": "57cf6be4a92f813ffad232c237f49d103b26b4fe5e2eaf12297def27f6ff6574"
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "bytes": 5163,
+      "sha256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45"
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "bytes": 7277,
+      "sha256": "5b18e391f2e071e6a45d3b92cca444f945cb24a7bfeccccc9b3233ab6ce1c0c6"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 7372,
+      "sha256": "9c60e930a63b5c28c2617e120f9b8d22ef3356e8783a85d23755f859f18006ea"
+    },
+    {
+      "path": "EXACT-REPLACEMENTS.json",
+      "bytes": 10501,
+      "sha256": "252cc09b89a6289d0c8485161aa5fe7219053387ba2ea7de47951cca62c35895"
+    },
+    {
+      "path": "SOURCE-REVERSE-REVIEW.json",
+      "bytes": 817,
+      "sha256": "7e018a82d4dfa6045d5223cb07ba8584d4edcfa5e2f1a74f04fdf7fa1009f067"
+    },
+    {
+      "path": "CONTROL-DELTA.patch",
+      "bytes": 28089,
+      "sha256": "d8472a58ccd095e8ea21a4f4b6f1d477af6367840b4ba7b63e94e9fa91dd1e08"
+    },
+    {
+      "path": "ORIGINAL-GENERATED-CARRIER-REFERENCE.json",
+      "bytes": 1947,
+      "sha256": "fce253ef743f5019d84960a6165ddbb4950a6211c18bdc1900dc4e3516dfd82a"
+    }
+  ],
+  "independentChecks": {
+    "reversedOperations": 19,
+    "actualBaselineByteEquality": {
+      "phase_guard.py": "edf95e4c645a2570d663533ab75fb8977748a06410dbf06fa90ba11edbe2275a",
+      "run_phase.py": "7aa9b1ed871baa660b81de7adc17fadf1b049748bfff8039c4247865b036ca27"
+    },
+    "guardianTopLevelFunctionASTEquality": [
+      "clock",
+      "emit",
+      "group_state",
+      "now",
+      "send",
+      "stop_requested"
+    ],
+    "unchangedHelpers": [
+      {
+        "path": "prepare_native.py",
+        "sha256": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d"
+      },
+      {
+        "path": "resource_probe.py",
+        "sha256": "55333233f8ca9cb4d9699e0929f789ef6fb5fd07bf11b780fe76188e6fc00584"
+      },
+      {
+        "path": "owned_workers.py",
+        "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+      }
+    ],
+    "controllerManifestRowsVerified": 6,
+    "allSourceApprovalsFalse": true,
+    "acceptedPreparationAndGenerationAndDeviceNull": true
+  },
+  "findings": [],
+  "conclusion": "No blocking source finding in this reviewed control delta.",
+  "reasoning": [
+    "Generation consumes the actual accepted preparation SHA and requires matching owner/source/phase/runUUID, exact prepared-input hash, successful child/guardian, both groups absent, no signals/errors, postflight/source/cache equality. It cannot substitute a fabricated predecessor or reuse a partially generated project.",
+    "Build separately binds the accepted actual generation SHA and runUUID, exact original XcodeGen argv, prior preparation and prepared inputs, all three generated file bytes and freshly parsed PBX/scheme equality. It requires the exact empty original three-directory DerivedData skeleton before the first build.",
+    "The semantic reader rejects extra targets/package references/products, app-to-unit dependency, foreign local package path, scheme build scripts, and non-original action roles. The app is the only buildForRunning target; the unit bundle remains buildForTesting-only. Actual Xcode target graph and source-file exclusion still require postbuild evidence.",
+    "The producer command is original unsigned xcodebuild build/jobs1/generic arm64 Simulator, not a unit test or runtime command. Prepare90/generate30/build600 and phase growth bounds are explicit; independent guardian and existing compiler-worker cleanup remain reused.",
+    "Postflight rechecks preparation and generation hashes, three project files and semantic role identity, cached dependencies, source, measured resources and strict guardian/group/worker closure before phase success. ABI/resource/module qualification and the separate consumer remain locked."
+  ],
+  "limits": [
+    "No actual Source59 XcodeGen, target graph, compiler, ABI, framework resource or runtime acceptance is claimed.",
+    "Original inherited final source-hash and RESULT-file I/O remain capable of failing after cleanup if filesystem reads/writes fail; this is already explicit in PLAN and is not a new correction in this delta.",
+    "Project file identity covers bytes and no-symlink file set; this peer does not claim generated file mode custody beyond what the controller records.",
+    "Prospective growth bounds are sampled/postflight controls, not hard filesystem quotas or measured Source59 peak.",
+    "No prior mocked tests, native suite, observation or cleanup fault-path was replayed."
+  ]
+}

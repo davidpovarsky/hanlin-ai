@@ -1,0 +1,29 @@
+✔ workspace facade retains its native provider and does not retry an acknowledged publication (6.023397ms)
+✔ bound action handlers retain their provider across overlapping async results (1.892401ms)
+✔ malformed input and synchronous or asynchronous handler failures return one owned error (1.22581ms)
+✔ untyped invalid output is rejected at the existing native JSON boundary (0.347747ms)
+✔ non-string handler error messages fail once and retain the provider for the next request (0.998669ms)
+✔ unprintable handler rejections fail once while ordinary strings and later requests remain usable (1.82097ms)
+▶ non-finite action results fail once and the same provider services the next request
+  ✔ root NaN (0.719329ms)
+  ✔ root positive Infinity (0.569846ms)
+  ✔ root negative Infinity (0.570151ms)
+  ✔ nested object NaN (0.860601ms)
+  ✔ nested array positive Infinity (0.433518ms)
+  ✔ nested object-array negative Infinity (0.430744ms)
+✔ non-finite action results fail once and the same provider services the next request (7.799521ms)
+✔ finite numeric action results and explicit null retain their JSON value (0.99296ms)
+✔ files transport retains original wire operations, areas and missing versus empty bytes (8.011687ms)
+✔ files transport captures independent providers across reverse-order completion (0.89404ms)
+✔ files transport propagates actual native errors without retry or a fallback route (2.061018ms)
+✔ files transport rejects missing, malformed or false read/write/delete/list receipts (2.487016ms)
+✔ files transport reports a write only after the original operation acknowledges it (0.859781ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 201.174129
+PASS: TypeScript5.9.3 strict native facade, declarations and JS unchanged; native execution is a separate gate.

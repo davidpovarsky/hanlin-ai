@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original focused affected-validation test file on 289b plus exact e54d map change; four pre-existing unrelated deleted evidence files retained",
+  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_affected_validation.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "startedUTC": "2026-12-08T20:32:52.774537+00:00",
+  "finishedUTC": "2026-12-08T20:33:29.118896+00:00",
+  "elapsedSeconds": 36.34438739204779,
+  "returncode": 1,
+  "timedOut": false,
+  "pid": 3169017,
+  "pgid": 3169017,
+  "finalGroupState": "ABSENT_ESRCH",
+  "signals": [],
+  "errors": [],
+  "sourceStatusAfter": " M Scripts/CI/affected-validation-map.json\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist\n",
+  "sourceFilesUnchanged": true,
+  "historicalProofsUnchanged": true,
+  "summary": [
+    [
+      "115",
+      "35.905"
+    ]
+  ],
+  "terminalSummary": [
+    "FAILED (errors=2)"
+  ],
+  "log": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-evidence-routing-focused01/ci-router-cache-inputs.log",
+    "bytes": 22991,
+    "sha256": "261baefa811445ac174e88d68a45dbcb9aaad1bf026fae2702836454be044376"
+  },
+  "resourcesAfter": {
+    "utc": "2026-12-08T20:33:28.977056+00:00",
+    "disk": {
+      "total": 258906374144,
+      "used": 226088206336,
+      "free": 32801390592
+    },
+    "memAvailableBytes": 9877716992,
+    "rawMeminfo": "MemTotal:       16369232 kB\nMemFree:         5828580 kB\nMemAvailable:    9646208 kB\nBuffers:          174576 kB\nCached:          6622376 kB\nSwapCached:            0 kB\nActive:          3944304 kB\nInactive:        5008020 kB\nActive(anon):    3430140 kB\nInactive(anon):  2428412 kB\nActive(file):     514164 kB\nInactive(file):  2579608 kB\nUnevictable:       14760 kB\nMlocked:               4 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:              5980 kB\nWriteback:             0 kB\nAnonPages:       2170136 kB\nMapped:           117888 kB\nShmem:           3688452 kB\nKReclaimable:    1061588 kB\nSlab:            1396728 kB\nSReclaimable:    1061588 kB\nSUnreclaim:       335140 kB\nKernelStack:       10864 kB\nPageTables:        39024 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8184616 kB\nCommitted_AS:   11361992 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       20688 kB\nVmallocChunk:          0 kB\nPercpu:             3856 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     45056 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           15260 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      154372 kB\nDirectMap2M:    11376640 kB\nDirectMap1G:     7340032 kB\n"
+  },
+  "childrenMaximumRSSKiB": 31560,
+  "bounds": {
+    "currentOperationalSeconds": 180,
+    "cleanupSeconds": 5,
+    "outerSeconds": 220,
+    "originalWorkflowOuterMinutes": 60,
+    "historicalGCPWrapperBound": "NOT_RETAINED"
+  },
+  "environmentOverrides": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "PYTHONPATH": null,
+  "nativeOrMacWork": false,
+  "retry": false,
+  "status": "FAILED_OR_BLOCKED"
+}

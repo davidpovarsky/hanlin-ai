@@ -1,0 +1,125 @@
+{
+  "scope": "ROOT_INDEPENDENT_GRAPH_CANDIDATE_READ_AND_KNOWN_PROCESS_OBSERVATION",
+  "resultSHA256": "c0fae0d423761324cdd50a0457ef8a1c8b3a09d74ac2b6064f3abd9c1e14385f",
+  "providerSHA256": "f693d23ca2449618bc64936beae8096d9e84633c0d6676a18a2f79824dfbf72c",
+  "preSHA256": "cc5990d8be81c55648f70eb193cd50ed81849f1d70cce4d0c834a3ef0b336af8",
+  "resultMetadata": {
+    "argv": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_dynamic_package_boundaries"
+    ],
+    "cwd": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/candidate01/source",
+    "startedUTC": "2026-12-10T07:48:25.743299+00:00",
+    "endedUTC": "2026-12-10T07:48:26.159834+00:00",
+    "elapsedSeconds": 0.4165385130327195,
+    "pid": 121606,
+    "pgid": 121606,
+    "knownClosure": {
+      "pid": "ESRCH",
+      "pgid": "ESRCH"
+    },
+    "returncode": 0,
+    "timedOut": false,
+    "signals": [],
+    "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderrSHA256": "ce89682b3652545147e8c071c44402a9769f12b2daf286ac7ea3ebe7be224ab3"
+  },
+  "provider": {
+    "ok": true,
+    "job": {
+      "id": "job_cd10ba3670c6",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796888905.5184066,
+      "started_at": "2026-12-10T07:48:25.539387+00:00",
+      "finished_at": "2026-12-10T07:48:26.204548+00:00",
+      "duration_s": 0.67,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"kind\": \"ACTUAL_GRAPH_CONTROLLER_LAUNCH\", \"atUTC\": \"2026-12-10T07:48:25.611493+00:00\", \"phase\": \"candidate01\", \"pid\": 121604, \"pgid\": 121603, \"argv\": [\"/usr/bin/python3\", \"-B\", \"/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/RUN.py\", \"candidate01\"], \"driverSHA256\": \"80d349c652a91af62d4ddd16211c24960ca91a47f51b3bfb68245ee81d71e913\", \"resourceNotice\": \"msg-8bb60eb2621642bd8d2fa068d08b8678\"}\n{\"name\": \"graph-tests\", \"returncode\": 0, \"elapsedSeconds\": 0.4165385130327195, \"resultSHA256\": \"c0fae0d423761324cdd50a0457ef8a1c8b3a09d74ac2b6064f3abd9c1e14385f\", \"stdout\": \"\"}\n{\"summarySHA256\": \"65f60ec5c5883fea1cbe6268ed97cde3be9282d9c3c87537cae18bdc0f209872\", \"phase\": \"candidate01\", \"success\": true}"
+    }
+  },
+  "allFivePhysicalInputsAndPythonUnchanged": true,
+  "inputVectorAndAuthorityUnchanged": true,
+  "temporaryRootEmpty": true,
+  "allocatedBytes": 430080,
+  "first": {
+    "atUTC": "2026-12-10T07:53:22.634599+00:00",
+    "pids": {
+      "121604": "ESRCH",
+      "121606": "ESRCH"
+    },
+    "pgids": {
+      "121603": "ESRCH",
+      "121606": "ESRCH"
+    },
+    "knownNamespaceRows": []
+  },
+  "second": {
+    "atUTC": "2026-12-10T07:53:22.953172+00:00",
+    "pids": {
+      "121604": "ESRCH",
+      "121606": "ESRCH"
+    },
+    "pgids": {
+      "121603": "ESRCH",
+      "121606": "ESRCH"
+    },
+    "knownNamespaceRows": []
+  },
+  "stderr": "test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest) ... ok\ntest_existing_flattened_modules_still_flatten_but_retained_product_does_not (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_existing_flattened_modules_still_flatten_but_retained_product_does_not) ... ok\ntest_explicit_test_roots_reuse_existing_closure_and_renderer (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_explicit_test_roots_reuse_existing_closure_and_renderer) ... ok\ntest_generator_rejects_a_static_bypass_to_a_retained_module (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_generator_rejects_a_static_bypass_to_a_retained_module) ... ok\ntest_generator_rejects_ambiguous_package_names_and_generic_path_identities (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_generator_rejects_ambiguous_package_names_and_generic_path_identities) ... ok\ntest_installer_detects_transitive_product_cycle (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_detects_transitive_product_cycle) ... ok\ntest_installer_rejects_missing_product_and_duplicate_module_owner (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_rejects_missing_product_and_duplicate_module_owner) ... ok\ntest_installer_rejects_unavailable_transitive_manifest (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_rejects_unavailable_transitive_manifest) ... ok\ntest_installer_selects_transitive_packages_original_sources_and_binaries_once (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_selects_transitive_packages_original_sources_and_binaries_once) ... ok\ntest_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) ... ok\ntest_nativescript_dynamic_owner_keeps_original_sibling_binary_locations (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_nativescript_dynamic_owner_keeps_original_sibling_binary_locations) ... ok\ntest_path_escape_and_symlink_boundary_are_rejected_before_evaluation (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_path_escape_and_symlink_boundary_are_rejected_before_evaluation) ... ok\ntest_read_only_closure_check_detects_missing_sources_and_manifest_drift (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_read_only_closure_check_detects_missing_sources_and_manifest_drift) ... ok\ntest_selected_native_api_profile_does_not_retain_node_or_its_binary (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_selected_native_api_profile_does_not_retain_node_or_its_binary) ... ok\ntest_unreferenced_nested_product_never_materializes_its_sources (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_unreferenced_nested_product_never_materializes_its_sources) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.112s\n\nOK\n",
+  "nativeAcceptance": false,
+  "summary": {
+    "atUTC": "2026-12-10T07:48:26.190875+00:00",
+    "head": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+    "phase": "candidate01",
+    "originalCommands": 1,
+    "selectedMethods": 15,
+    "records": [
+      {
+        "name": "graph-tests",
+        "resultSHA256": "c0fae0d423761324cdd50a0457ef8a1c8b3a09d74ac2b6064f3abd9c1e14385f",
+        "returncode": 0,
+        "knownClosure": {
+          "pid": "ESRCH",
+          "pgid": "ESRCH"
+        }
+      }
+    ],
+    "success": true,
+    "all5InputsUnchangedDuringCommand": true,
+    "physicalInputsAndToolExact": true,
+    "original13MethodBodiesPreserved": true,
+    "temporaryRootEmpty": true,
+    "allocatedAfterBytes": 417792,
+    "maxChildRSSKiB": 26740,
+    "driverPeakRSSKiB": 25368,
+    "baselineFailureRequiresIndependentRootClassification": true,
+    "nativeAcceptance": "NOT_INFERRED"
+  },
+  "summarySHA256": "65f60ec5c5883fea1cbe6268ed97cde3be9282d9c3c87537cae18bdc0f209872",
+  "classification": "SOURCE_BOUND_GRAPH_SUITE_PASSED",
+  "passedMethods": 15,
+  "failedMethods": 0,
+  "rootReviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "readerSHA256": "9821a072ee049f2c4272ee4df3451551bed8fd7cfa323264ad78f436daa8a340",
+  "readerProvider": "script_job_545a95f73db944f7b53f7f9c35cb3469",
+  "baselineClosureSHA256": "ba8f387c2aa17253ef03b872c35e824213c4e84451589c8bd648659e1f3db0a3",
+  "classifiedAtUTC": "2026-12-10T07:57:39.884118+00:00"
+}

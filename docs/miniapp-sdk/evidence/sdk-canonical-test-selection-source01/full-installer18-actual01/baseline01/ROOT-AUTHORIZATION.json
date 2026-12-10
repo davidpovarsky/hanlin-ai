@@ -1,0 +1,58 @@
+{
+  "kind": "ROOT_CANONICAL_INSTALLER_TEST_AUTHORITY",
+  "approved": true,
+  "phase": "baseline01",
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3",
+  "driverSHA256": "ef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490",
+  "inputVectorSHA256": "8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3",
+  "stagedInputsSHA256": "ad33b89d10c781ac604bd11ad540bf6b5aab2be2716b90de6fa1abaac9c4d912",
+  "resourceNotice": "msg-51ada0cc81834e24bfe23ab775cdf56c",
+  "controls": {
+    "childSeconds": 600,
+    "termSeconds": 10,
+    "killSeconds": 5,
+    "providerSeconds": 650,
+    "sampledGroupRSSCeilingBytes": 536870912,
+    "observedOwnAndPositiveKnownCacheGrowthCeilingBytes": 67108864,
+    "eachLogBytes": 16777216,
+    "ASLimitImposed": false,
+    "groupSampleIntervalSeconds": 0.25,
+    "allocationSampleIntervalSeconds": 2,
+    "preflightMinimumFreeBytesPerFilesystem": 3573547008,
+    "duringMinimumFreeBytesPerFilesystem": 3506438144,
+    "preflightMinimumMemAvailableBytes": 6979321856,
+    "duringMinimumMemAvailableBytes": 1073741824,
+    "phaseAggregateMemoryForecastBytes": 671088640,
+    "phaseAggregateMemoryCompositionMiB": {
+      "observedChildGroup": 512,
+      "controllerForecast": 64,
+      "tmpfsRetained": 64
+    },
+    "originalMntSourceWriteProhibitionBytes": 5368709120,
+    "containment": "Original sampled guards, not kernel aggregate RSS, filesystem quota, or exhaustive cache containment."
+  },
+  "rootArchivePhaseComplete": true,
+  "rootArchiveClosureSHA256": "a5eba3c4d204c69fb2416da4c1642e68ef51e937aaa9e3047b24e0c8af1b1ea9",
+  "priorBaseline": null,
+  "actualRootReviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "actualGrant": {
+    "atUTC": "2026-12-10T09:20:18.981178+00:00",
+    "grant": {
+      "id": "msg-51ada0cc81834e24bfe23ab775cdf56c",
+      "created_at": 1796894306,
+      "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "iTorahShortcutsKit",
+      "kind": "update",
+      "subject": "COMMIT corrected exact-integer installer baseline4; prior5636 stage failure preserved",
+      "body": "CLOSE/SUPERSEDE only prior baseline commitment msg-5636a846e9f94560b201a244e7a21846: actual stage hreq_dcefaf9f6cf6459b / bbd0f787 failed1 before namespace creation/source write/driver launch. No PID/PG was recorded and none is inferred. Failure source2f352482, terminal487624c2 and absencea4985977 remain immutable. Root fresh09:16:48 independently sees original namespace absent and all6 tool/3link/16protected full physical identities equal original raw qualification.\n\nCOMMIT ONE corrected baseline4 only, executor agent-9c293c1cf55e4140a146da3aff2a16c1; Rootd14 sole admission/classification. Exact source successor MF a9c522bcfc181a290142b2e4cc7a7b6cd92e2e24, RUN9c81527b694e5bbf1451001ea5da649fa4333500 SHAef13bec1bade7c3be54f65bd65616860d7804b4dfcd8efcfa63d65401b4b4490; INPUTS8576071d641a615a020803c65599c321fb2229e1 SHA8c2ea805335f9b2c26b0b1404a4ba391bad6adfea84b4d9a4ddb379be8b2e4d3; disabledauthoritye2e39e9320aaf1e221b1531261f90eb117d624e5. Root independent09:15+09:16 reviews prove exact20 restored integer mtimeNs from original07:58/08:01 raw, no current-data substitution; all8 functions byte-exact, RUNonehash inverse, plan4hash/inversecount delta, authorityonly2hashes false/null. Preserve raw integer JSON through Python, never JS Number serialization.\n\nReuse unchanged original writer/snap/same-PID dispatch and stagingjoin33925c29, only current exact data/hash/actual notice binding. Exclusive /dev/shm/hanlin-sdk-canonical-test-selection-installer-3be487f3 baseline01; no project checkout/index/source writes. Original9 source vector and fixed fd3 installer/generator versus unchanged f271 test/helper/fixture. Exactly four selected original new methods. Preserve any failed guard as failure; no blind retry. A nonzero test exit requires Root independent classification, not automatic expected absence.\n\nOriginal600s/TERM10/KILL5/provider650,512MiB sampled group,64MiB namespace+positiveknown originalcachegrowth,640MiB aggregateforecast, sampling .25/2s, logs16MiB each, default HOME/cachepaths/noAS all unchanged. Exact historicalShare16MiBdisk/256MiBRAM replaced once by64/640, no additive duplicate. Conservative carried2416disk/2560RAM, Pinkha+768RAM retainingoldHome/Topic, separateHanlin64/256 andTemplate64/256, OS2048RAM/512disk =>3104MiBdisk/6272MiBRAM. Frozen initial BOTH tmpfs/root-cacheFS3408MiB + Mem6656MiB remain higher; runtimeboth3344MiB/Mem1GiB unchanged. Fresh09:16:48 tmpfs4586131456B/root3709440000B/Mem7667949568B; actual unchanged stage/Popen guards decide. Original/mnt5GiB source-write prohibition stands.\n\nActual archive jobc166 natural0, Root pairedclosurea5eba3c4 and release02007 remain accepted; bind exact ROOT-CLOSURE /dev/shm/shortcuts-share-e959-1f1-3be487f3-archive-execution01/ROOT-CLOSURE.json SHAa5eba3c4d204c69fb2416da4c1642e68ef51e937aaa9e3047b24e0c8af1b1ea9. Archive files retained, no free-byte credit. Mac1 original archive status978f also naturallyclosed and independentlypaired09:16:40; that is separate existing64MiB/.125 metadata and noPUT/GET/native scope.\n\nReturn actual staged receipt/job/PIDs/rawterminal and original closure evidence. Root independently checks paired physical closure and failure cause before separate candidate18 grant. Candidate18/Get19/Swiftbuild/Apple/native NOT_RUN and not authorized by this baseline commitment. No foreign signals/cache cleanup or false host-idle claim.",
+      "reference": "https://github.com/davidpovarsky/hanlin-ai/commit/8214c0eae5f3f82c0a78a915c2b45595b4202462",
+      "reply_to": "msg-5636a846e9f94560b201a244e7a21846",
+      "ack_at": null,
+      "ack_count": 0
+    },
+    "inboxSHA256": "139f1f97664772029925e46c0d68a6271c88c5e4918f1e8842531fb42bc0ce03",
+    "noMessageSent": true
+  }
+}

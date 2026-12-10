@@ -1,0 +1,42 @@
+{
+  "schema": "HANLIN_SDK_B4C_ORIGINAL_HOST_TEST_EXECUTION01",
+  "status": "PASS",
+  "utc": "2026-12-09T06:30:29.330540+00:00",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-b4c-alignment-3be487f3",
+  "returncode": 0,
+  "timedOut": false,
+  "durationSeconds": 0.5364231229759753,
+  "timeoutSeconds": 60,
+  "invocations": 1,
+  "preRun": {
+    "path": "PRE-RUN.json",
+    "bytes": 5976,
+    "sha256": "b11acfb223ad88b234d4a2d0cf06edb723c5c0eef5cf6fb9f746f5ee0b6474c0",
+    "mode": 420
+  },
+  "raw": [
+    {
+      "path": "stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "stderr.log",
+      "bytes": 1176,
+      "sha256": "544b69e0d065a666e997cde25d1606d3473a18d0552d1f2ada169d067cbb3ae0",
+      "mode": 420
+    }
+  ],
+  "inputsUnchanged": true,
+  "sourceTestHashUnchanged": true,
+  "nativeOrResolverOrSwift": "NOT_RUN",
+  "MacActions": 0,
+  "baselineReplayed": false
+}

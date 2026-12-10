@@ -1,0 +1,134 @@
+{
+  "schema": "INDEPENDENT_RESULT_READER_TASK_CANCELLATION_SOURCE_REVIEW_1",
+  "reviewer": "/root/shortcuts_source",
+  "agent": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Independent source/evidence review only of one appended original Swift test method. No production implementation, Swift parser/compiler, test, generator, Mac or native execution.",
+  "authorRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/result-reader-task-cancellation-source01",
+  "authorManifest": {
+    "relativePath": "immutable01/MANIFEST.json",
+    "sha256": "693d0eecd173d34d8b708ef207b965d81b8ac6e2e89419295d4e4b93b8c16c9e",
+    "payloads": 30,
+    "payloadBytes": 720192
+  },
+  "authorHandoff": {
+    "relativePath": "custody01/HANDOFF.json",
+    "sha256": "b3339dc929974ea87d10c641cb5eb30dcafeeb76ca3165321941ec99da3a1cf2"
+  },
+  "base": "9d0a2ba436fbe0bc39bb95ffee00b9746e70bef5",
+  "branch": "test/invocation-result-reader-cancellation-20261209-3be487f3",
+  "target": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+  "candidate": {
+    "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+    "bytes": 13732
+  },
+  "original": {
+    "sha256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+    "bytes": 11525
+  },
+  "patch": {
+    "sha256": "fb468a7077282963dffec633511fcd660db5fb1a93b5a5bf253be08ce1731ee5",
+    "bytes": 3019
+  },
+  "newMethod": "preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry",
+  "contractReview": [
+    {
+      "topic": "Actual task cancellation, separate from stored invocation cancellation",
+      "finding": "The original HanlinInvocationResultFile.read has Task.checkCancellation before receipt lookup and after IntentFile conversion. The new fixture creates two succeeded canonical receipts, so the existing stored-cancelled status branch cannot satisfy the new error oracle. Production reader, queue and intent are unchanged.",
+      "sources": [
+        "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift"
+      ]
+    },
+    {
+      "topic": "Deterministic child task and parent isolation",
+      "finding": "The Task<Void, Error> child cancels its own current task, asserts Task.isCancelled, then synchronously invokes the original reader. There is no intervening suspension, timer, sleep, external cancel-immediately race or scheduling hook. The parent checks that its own task remains uncancelled before ordinary reads. This reuses the original CompactAgentRun self-cancellation pattern.",
+      "sources": [
+        "TEST-METHOD-INSERTION.swift",
+        "Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinCompactAgentRunTests.swift"
+      ]
+    },
+    {
+      "topic": "Precise error oracle",
+      "finding": "The original reader is the child's only throwing call. A normal completion reaches Issue.record and fails the test. Only CancellationError is caught; other errors propagate from the async throwing test. The task returns Void, so it does not transfer an IntentFile across the task boundary. The captured store is declared Sendable in the existing source; this is a source assessment, not a Swift typecheck.",
+      "sources": [
+        "TEST-METHOD-INSERTION.swift",
+        "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift"
+      ]
+    },
+    {
+      "topic": "Persisted state and retry",
+      "finding": "The method uses original enqueueAndClaim, complete and receipt APIs. It snapshots the complete persisted receipts after canonical serialization and the existing recursive recordBytes dictionary. Both receipts and all observed record bytes are compared after cancellation and again after uncancelled reads return distinct selected/other values. The existing helper includes the completed Receipts subtree. No parallel store, fake reader or altered cancellation policy is introduced.",
+      "sources": [
+        "TEST-METHOD-INSERTION.swift",
+        "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift"
+      ]
+    },
+    {
+      "topic": "Preservation and input scope",
+      "finding": "Removing the exact 2,207-byte insertion restores the entire 11,525-byte original file. All seven old test methods, original assertions, three helpers and order are therefore exact. The live diff has only the frozen test path, with no staged/untracked files. All six original Git readset bodies match fixed9d0; the single changed path has zero membership in the frozen837,14 and standalone44 vectors.",
+      "sources": [
+        "INDEPENDENT-CHECKS.json"
+      ]
+    }
+  ],
+  "caseAccounting": {
+    "originalMethods": 7,
+    "newMethods": 1,
+    "currentMethods": 8,
+    "originalExpandedCases": 14,
+    "currentExpandedCases": 15,
+    "execution": "ALL_NOT_RUN",
+    "interpretation": "Two original argument arrays contribute4 and5 authored cases; the other five original methods contribute one each. The appended method adds one. These are source counts, not executed outcomes."
+  },
+  "readScope": {
+    "wholeCandidateAndPatch": true,
+    "wholeOriginalReconstructedAndGitVerified": true,
+    "wholeIntentResultFileQueueAndCompactTestRead": true,
+    "storeSemanticRead": "Sendable declaration, captured root/init and commandRoot ranges1–110 and1158–1202; the complete71,534-byte store was hash/Git-verified, not claimed as a new whole-module semantic review.",
+    "authority": "Root's explicit test-only assignment and accepted audit796481; canonical task remains open."
+  },
+  "resourceDisclosure": {
+    "initialAuthorRAMForecastBytes": 67108864,
+    "observedAuthorGitChildMaxRSSBytes": 76890112,
+    "observedOverageBytes": 9781248,
+    "forecastRewritten": false,
+    "meaning": "Metadata preparation exceeded its estimate. It was not a native/test admission; the observed overage is retained, and no original heavy audit or5GiB gate ran or was weakened."
+  },
+  "limits": [
+    "Swift compile, Apple framework availability, actual test discovery/execution and native behavior remain NOT_RUN.",
+    "This covers a pre-cancelled reader outcome and preservation; it does not isolate which of the two production cancellation checkpoints throws or prove cancellation timing during conversion.",
+    "No new production defect or behavioral PASS is claimed.",
+    "Frozen-vector membership is an input-boundary fact only; it is not A2UI/SDK/native acceptance.",
+    "No local commit, publication, cleanup, capacity recovery, resource-ledger change or native authorization is performed by this peer."
+  ],
+  "reviewerDiagnostic": {
+    "event": "One combined source-read display exceeded output budget.",
+    "resolution": "The full accepted audit was displayed separately from the already retained raw output; relevant complete source bodies and selected store ranges were then read in bounded output. No candidate/source/runtime operation failed or changed."
+  },
+  "recommendedDisposition": "Accept the exact test-only source scope for Root's integration decision while retaining all8methods/15authored cases as NOT_RUN until separately admitted original Apple execution.",
+  "testsExecuted": 0,
+  "compilerExecuted": 0,
+  "macCalls": 0,
+  "utc": "2026-12-09T15:37:44.142739+00:00",
+  "independentChecks": {
+    "path": "INDEPENDENT-CHECKS.json",
+    "sha256": "b33a3090a7f019013a7401fa95e9becc6561a2b8ad7117271262c5ee6a053bef",
+    "bytes": 16338
+  },
+  "liveCandidateMode": {
+    "path": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "bytes": 13732,
+    "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+    "physicalMode": 436,
+    "gitMode": "100644",
+    "uid": 0,
+    "nlink": 1
+  },
+  "reviewerMetadataRSS": {
+    "selfMaxBytes": 18763776,
+    "childrenMaxBytes": 47927296,
+    "noCompilerOrTest": true
+  }
+}

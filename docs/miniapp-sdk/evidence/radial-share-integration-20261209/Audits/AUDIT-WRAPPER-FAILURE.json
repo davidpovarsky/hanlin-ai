@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_8ab6799568d0",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796793048.9935935,
+    "started_at": "2026-12-09T05:10:49.021591+00:00",
+    "finished_at": "2026-12-09T05:11:13.551804+00:00",
+    "duration_s": 24.53,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 270,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"i\": 1, \"exit\": 0, \"seconds\": 1.2090031569823623, \"stdout\": \"Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\\n\", \"stderr\": \"\"}\n{\"i\": 2, \"exit\": 0, \"seconds\": 0.7629078539321199, \"stdout\": \"PASS: SDK source inventory matches 104 sources and 223 local public exports.\\n\", \"stderr\": \"\"}\n{\"i\": 3, \"exit\": 0, \"seconds\": 12.168246950022876, \"stdout\": \"Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\\n\", \"stderr\": \"\"}\n{\"i\": 4, \"exit\": 0, \"seconds\": 10.087747948942706, \"stdout\": \"PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\\n\", \"stderr\": \"\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d47ef654bbd4422e9a9e6da569b5d495/script.py\", line 19, in <module>\n    delta=[p for p in olds if olds[p]!=news[p]];assert delta==['AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift']\n                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError"
+  }
+}

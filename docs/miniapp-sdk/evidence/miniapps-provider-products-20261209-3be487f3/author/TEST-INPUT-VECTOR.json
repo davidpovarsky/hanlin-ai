@@ -1,0 +1,165 @@
+{
+  "schema": "ORIGINAL_PROJECT_GRAPH_TEST_INPUT_VECTOR_1",
+  "baseCommit": "7c2454c971953e31fa08090cbcec19e534f13123",
+  "files": [
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "bytes": 341932,
+      "sha256": "7c177b7ae89764018f3d78dd33e63caa6828c3ab09602cce09825c795cb6d350",
+      "gitMode": "100644",
+      "gitObject": "88299c5d455a09c6e696ebed3ad8ca3865a3de36",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json",
+      "bytes": 21751,
+      "sha256": "fd4e1ce0cc84c6d575c9e44c803f0ed531a27180e9202577128698c647fdb3d4",
+      "gitMode": "100644",
+      "gitObject": "3e69562cb171ba4d313bd72ae50a21f4af642f29",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "Scripts/SDK/update_project.py",
+      "bytes": 57398,
+      "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b",
+      "gitMode": "100644",
+      "gitObject": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Scripts/SDK/miniapps_shortcuts.json",
+      "bytes": 447,
+      "sha256": "59460017c89db899898aec4fd58bd2e155cd54c41cf6634c3c2e12ad6edab300",
+      "gitMode": "100644",
+      "gitObject": "53e187e7888054abca7dad9721c4d9c51f4e9584",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "gitMode": "100644",
+      "gitObject": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/test_project_graph.py",
+      "bytes": 16147,
+      "sha256": "fa83591696980221556f0ae86575f756a8848127752ece28e6a050d4137d5182",
+      "gitMode": "100644",
+      "gitObject": "126fe156e4c3a5ce8d4900cf0cfa3e6a70bf5dd4",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "Scripts/ProductSplit/verify_targets.py",
+      "bytes": 15726,
+      "sha256": "8aeb6df89e6a161718740e4df2b3c04e43c0361ae5c6bdfb870440785f599a99",
+      "gitMode": "100644",
+      "gitObject": "d9d7092c8fc4ffc8b606d48218b232e6070a6b26",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Package.swift",
+      "bytes": 105829,
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "gitMode": "100644",
+      "gitObject": "dc366432493d261f81fec5e35cfabc90b06b2615",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/run.sh",
+      "bytes": 6741,
+      "sha256": "3dce68c613e3dd0e9b89059148d40c77e903a06b338f44bd7dcc3b26cfd82481",
+      "gitMode": "100644",
+      "gitObject": "b2043417a07e4bdeb8b316ac985f9505b31fdf3d",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/run_provider.sh",
+      "bytes": 10655,
+      "sha256": "0791f0359d57cabd6ac93a3c40699e953c0e7578e93a39a3125973619f9d41b4",
+      "gitMode": "100644",
+      "gitObject": "e1ae0fa0ea16d2b4ba4e2f601e9634aad799f616",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/validate.py",
+      "bytes": 4902,
+      "sha256": "6201e920a34caee08eb90f1e7646857020debfb7688d93765c8f5d3f6a40f0e7",
+      "gitMode": "100644",
+      "gitObject": "afc0524ab2e74ced50d4bd8bef34f0c14046e887",
+      "physicalMode": 420,
+      "role": "unchanged-provenance-guard"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/extract_target.py",
+      "bytes": 5770,
+      "sha256": "5842d5b3004d266bd40607cfe4bd44a9a076908efae42534d385554b6eddecf3",
+      "gitMode": "100644",
+      "gitObject": "6e23e103e6ba85570e18e11bd6fb7adbabdd7636",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/verify_results.py",
+      "bytes": 2258,
+      "sha256": "db7b48737b06cd1b5857bf41f7705cc0a89262968e45e3d317576cc9e9f1a28e",
+      "gitMode": "100644",
+      "gitObject": "04f6b1363b1cd6ec890cab3c112482b0500b0f4c",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "gitMode": "100644",
+      "gitObject": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "gitMode": "100644",
+      "gitObject": "737f6b0050e24a87e35c104d39a314d722c57fc4",
+      "physicalMode": 420,
+      "role": "selected-test-input"
+    }
+  ],
+  "runtimeInputCount": 8,
+  "guardOnlyCount": 7,
+  "stdlib": "Existing /usr/bin/python3.12 standard library; no third-party imports or install",
+  "python": {
+    "path": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+  },
+  "selectors": [
+    "test_project_graph.ProjectGraphTests.test_registered_graph",
+    "test_project_graph.ProjectGraphTests.test_reject_declared_but_unlinked_product"
+  ],
+  "PYTHONPATH": "Scripts/CI/IntegrationValidation",
+  "selectedMethodReads": {
+    "setUp": [
+      "AI_HLY.xcodeproj/project.pbxproj",
+      "Scripts/CI/IntegrationValidation/miniapps_provider_sources.json"
+    ],
+    "test_registered_graph": [
+      "HanlinMiniAppsApp/HanlinMiniAppsApp.swift"
+    ],
+    "test_reject_declared_but_unlinked_product": "Changes only the in-memory PBX dictionary; no physical file write"
+  },
+  "nonSelectedFunctions": "Original extract/verify/native runners are imported as definitions only; no CLI entrypoint invocation",
+  "fabricatedInputs": 0
+}

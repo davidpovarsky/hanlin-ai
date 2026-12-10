@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "title": "Independent source peer — confirmed native Toggle original-suite extension",
+  "repository": "davidpovarsky/hanlin-ai",
+  "reviewer": "/root/miniapps_share",
+  "author": "/root/presentation_sdk",
+  "integrationAndExecutionOwner": "/root",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "One existing Swift Testing source file only. Coverage addition; no production fix or runtime result is asserted.",
+  "fixedBase": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "authorManifest": {
+    "bytes": 4964,
+    "sha256": "5d580acc52884c9abdbf163ec07c2cf6dd18cba80287164fc2af4fd5909abf22",
+    "gitBlob": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d"
+  },
+  "authorReadback": {
+    "bytes": 3885,
+    "sha256": "6fa6be13a698a03f46071a841b7fc20c384df17c4855bbcdd4d21c4d0fc054d7",
+    "gitBlob": "e2a7c2d3fc8bfa30e617dd03ca9867668768448e"
+  },
+  "candidate": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+    "role": "existing-test-source",
+    "mode": "100644",
+    "gitBlob": "cd283cb7cb7b81078cc69997f9a551963a2fb92d",
+    "bytes": 14920,
+    "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71"
+  },
+  "original": {
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+    "bytes": 8778,
+    "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+    "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+  },
+  "membership": {
+    "payloadCount": 8,
+    "payloadBytes": 50947,
+    "totalObjects": 10,
+    "totalBytes": 59796,
+    "readsetFiles": 8,
+    "readsetBytes": 170980,
+    "fullFixedPathExact": true
+  },
+  "independentlyFetchedPayloads": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "gitBlob": "cd283cb7cb7b81078cc69997f9a551963a2fb92d",
+      "bytes": 14920,
+      "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "gitBlob": "63806fe93140d5381c5d74216b9e8b2741fbd1ba",
+      "bytes": 8894,
+      "sha256": "b8eeb0df93b1f52c13d1d2bae99b7788045bfc3b12ea22e3035d9801d24a63da",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSE.json",
+      "gitBlob": "3efc729d9039bd7e75ab3b4b734902b213c1bf0e",
+      "bytes": 9666,
+      "sha256": "eaf9596a99d8917c986352aed4de3684478d4a2df25747305db1f61b2f3b70ff",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "gitBlob": "c396fc0c003aa9bdd8906cd01acf7b44f714c824",
+      "bytes": 5935,
+      "sha256": "a482e21286040e8467d783ea6b9c028065232d24d25ae467e1c5090b617c4b9e",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "gitBlob": "2fa99872e896cab7e720978d14452a404dc5715f",
+      "bytes": 4155,
+      "sha256": "52258a6b064e580fa0ec0f2db2c188fe7f255e5b513c636e64187455a33c12fb",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "READSET.json",
+      "gitBlob": "8260533ddff796264327a680f25735d7d44ef85b",
+      "bytes": 4455,
+      "sha256": "079f98eff846a52514491ff37b69f6195cec951dbb7764f599b1ea8c6a77d538",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "gitBlob": "fdd1873187037ca61c3cd558500a09f74ec3f492",
+      "bytes": 1341,
+      "sha256": "ee79ae30c5f1360a1b62e89acf8c6ee31ea5f4178dc8e88fe4d5ccd952cdbd8c",
+      "fullByteIdentityExact": true
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "6e24998aecf7ba899641996136fd9f79db431031",
+      "bytes": 1581,
+      "sha256": "ca8f1f7bf382af03909cb2f3653fb8d4de2945963cc4c8b2b3cbbe89e2d8265e",
+      "fullByteIdentityExact": true
+    }
+  ],
+  "independentlyReadOriginals": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 8778,
+        "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+        "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 30563,
+        "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+        "gitBlob": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 40848,
+        "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+        "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 21782,
+        "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40",
+        "gitBlob": "8ec59ba8adddb408840f11011771ab63aaea5ce5"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 5834,
+        "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+        "gitBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 11187,
+        "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+        "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Evidence/ShortcutsPresentation-20261207/native-runtime-current.json",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 47267,
+        "sha256": "9a901a737b571c8a61cc603477906593a8fcf7fe2c8f06e593d9d84428fd3352",
+        "gitBlob": "de4b2d8e1c85e8cfcdf3d0ea42648b0131c5e896"
+      },
+      "fullFixedPathExact": true
+    },
+    {
+      "path": "Evidence/ShortcutsPresentation-20261207/NATIVE-RUNTIME-ACCEPTANCE.md",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "identity": {
+        "bytes": 4721,
+        "sha256": "fb4b6cbf8af6cf336f0d390eaeaf76f106b17a0e305d452c7c6f85a33dd28596",
+        "gitBlob": "6ffb930ee77324fd970d3a4c69e79aa1acd67554"
+      },
+      "fullFixedPathExact": true
+    }
+  ],
+  "byteVerification": {
+    "mode": "Pure in-memory string/UTF-8/hash comparisons; no AST, compiler, product import, process or test invocation.",
+    "wholeInverseGroups": [
+      {
+        "label": "reuse the complete original confirmation fixture state-byte reader",
+        "count": 1,
+        "postSHA256": "51204a3c1e3a40b43ea17d880051d3fe77a9bace89fcc3e1c3398c3c5a6d0393"
+      },
+      {
+        "label": "keep legacy JavaScript exact when opt-in suffix is empty",
+        "count": 1,
+        "postSHA256": "b7c3e9bfb538570d6e5243fec9c206e14b410749ad617b7ab1255f72f0030146"
+      },
+      {
+        "label": "opt-in explicit Boolean result using the original native effect field",
+        "count": 1,
+        "postSHA256": "b4717d7e32a7452856aab989bf6ec57cb8a7cba173c602a67500daf93639bd4b"
+      },
+      {
+        "label": "confirmed request only for the new fixture use",
+        "count": 1,
+        "postSHA256": "cda3f64a4d2103d592361bb18d173d0a751539e5e674159fb35682b99af02b59"
+      },
+      {
+        "label": "opt-in private fixture flag; original callers keep false",
+        "count": 1,
+        "postSHA256": "d06886e1ba42fa0a97b305a34c73ec807458b99455ba7a9d8e76a8107ed3763d"
+      },
+      {
+        "label": "append one Boolean-parameterized confirmed Toggle method before the original helpers",
+        "count": 1,
+        "postSHA256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd"
+      }
+    ],
+    "entireOriginalRestored": true,
+    "strictUnifiedPatchHunks": [
+      {
+        "oldStart": 58,
+        "oldCount": 6,
+        "newStart": 58,
+        "newCount": 93
+      },
+      {
+        "oldStart": 96,
+        "oldCount": 7,
+        "newStart": 183,
+        "newCount": 7
+      },
+      {
+        "oldStart": 106,
+        "oldCount": 7,
+        "newStart": 193,
+        "newCount": 10
+      },
+      {
+        "oldStart": 115,
+        "oldCount": 7,
+        "newStart": 205,
+        "newCount": 7
+      },
+      {
+        "oldStart": 142,
+        "oldCount": 6,
+        "newStart": 232,
+        "newCount": 13
+      }
+    ],
+    "strictPatchApplicationEqualsCandidate": true,
+    "originalMethodPrefix": {
+      "bytes": 3446,
+      "sha256": "7d9cbb02577ccde250fa332c05b2387451b322e541d40b3ae324c9528e1a0efe",
+      "gitBlob": "7f7a29e03adfdf12bef345c9f20dcab10465b774",
+      "byteExact": true
+    },
+    "originalCommandAndRenderOracle": {
+      "bytes": 1825,
+      "sha256": "03e4986db42b3fe88ac0269778ed71f791d75ab439b481de96a1fbdf1c89a066",
+      "gitBlob": "2d35b7c5c34f981af77fbbb4ab03d5f58732b6b4",
+      "byteExact": true
+    },
+    "originalStateReader": {
+      "bytes": 362,
+      "sha256": "2ec7124be86522e5b5a53ad11bc18f01284e4f20ff17c3205c1a6c210ff85647",
+      "gitBlob": "723bcc17705f761e6c3cc3ba99a68af75911ddf1",
+      "byteExact": true
+    },
+    "stateReaderDonorGit": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+    "defaultJavaScriptRawSpan": {
+      "bytes": 785,
+      "sha256": "924ad2d22bd73b3584640db4f75b7ca5fa118af9a6fcef50d80f3fdd597445cf",
+      "gitBlob": "5a1c80c28395b3553288ba8c124055b78f93a87a",
+      "byteExact": true
+    },
+    "oldMethodDeclarations": [
+      "intendedValuePersistsWithoutInvertingRetries",
+      "buttonsKeepTheOriginalPressPath"
+    ],
+    "currentMethodDeclarations": [
+      "intendedValuePersistsWithoutInvertingRetries",
+      "buttonsKeepTheOriginalPressPath",
+      "confirmedTogglesPreserveExactSelectionAndSessionBoundaries"
+    ],
+    "oldKinds": [
+      "snippet",
+      "translationUI",
+      "keyboard",
+      "notificationUI"
+    ],
+    "oldDeclaredCases": 8,
+    "addedParameterValues": [
+      false,
+      true
+    ],
+    "addedDeclaredCases": 2,
+    "currentMethods": 3,
+    "currentDeclaredCases": 10,
+    "compiledDiscoveryOrSelectorsQualified": false
+  },
+  "semanticFindings": [
+    {
+      "area": "Legacy fixture and original methods",
+      "sourceGit": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1",
+      "finding": "The complete 3,446-byte prefix containing both old methods is unchanged. All eight old declared cases retain their original four-kind arguments and assertions. The existing 1,825-byte command/render oracle is unchanged.",
+      "limit": "The shared private fixture now accepts a default-false confirmation flag. Preservation of its nil request field and empty JavaScript suffix is established at source level, not by a new runtime result."
+    },
+    {
+      "area": "Opt-in confirmation and output",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationRequest.init",
+        "HanlinNativePresentationEffect.init(from:)",
+        "HanlinNativePresentationExecutor.validateConfirmed",
+        "HanlinNativePresentationExecutor.execute"
+      ],
+      "finding": "Only the new method passes confirmed:true. The request is a snippet with requiresConfirmation:true. The fixture uses the existing __hanlinPresentationEffect.output field and supplies {selected:value}; no separate result store, codec, engine, schema or renderer is introduced. Explicit false remains a supplied Boolean output, not absence."
+    },
+    {
+      "area": "Desired-value and revision semantics",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationExecutor.execute"
+      ],
+      "finding": "The original executor passes action.desiredValue as __hanlinToggleValue and acknowledges a fresh nonce by advancing the confirmed revision. The new method tests both false and true; it sends the same desired value with a second fresh nonce and expects the selected value to remain unchanged while the callback count and revision advance. This distinguishes setting the intended value from inverting it."
+    },
+    {
+      "area": "Old nonce replay and reopen",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationExecutor.execute"
+      ],
+      "finding": "Original replay lookup precedes the confirmed fresh-action revision check. A committed old nonce is allowed to render current state without executing its callback again. The test replays the first action after a second action, expects the latest count/revision, and compares persisted bytes. Reopening through a new store object also retains selection, revision, output presence and state bytes."
+    },
+    {
+      "area": "Stale current-work rejection",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationExecutor.execute",
+        "HanlinNativePresentationExecutor.confirm"
+      ],
+      "finding": "A fresh nonce with the earlier displayed revision is rejected; a confirmation using that earlier revision is also rejected. The test retains the original suite's HanlinNativePresentationError type assertion and checks exact stored bytes afterward. Later successful current confirmation prevents a blanket-failure implementation from satisfying the sequence.",
+      "limit": "These assertions do not require a specific error enum case and do not claim concurrent scheduling coverage."
+    },
+    {
+      "area": "Exact confirmed output",
+      "sourceGit": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+      "symbols": [
+        "HanlinNativeSnippetConfirmationTests.expoOutputRoundTrip",
+        "HanlinNativeSnippetConfirmationTests.ordinaryOutputCodec"
+      ],
+      "finding": "The candidate reuses the original executor confirmation and HanlinShortcutValueCodec.encodeJSON assertion pattern. It checks the exact HanlinValue object and literal {\"selected\":false} or {\"selected\":true} JSON, excluding internal changes/presses bookkeeping."
+    },
+    {
+      "area": "Completed terminal state",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationExecutor.execute",
+        "HanlinNativePresentationExecutor.confirm",
+        "HanlinNativePresentationExecutor.cancel"
+      ],
+      "finding": "execute rejects an existing terminal session before callback work. confirm returns the retained completed output without another terminal write. cancel returns immediately when a terminal state already exists. The test attempts a late opposing callback, cancels after completion, reconfirms the exact output and checks the completed file bytes."
+    },
+    {
+      "area": "Cancelled draft and same-store positive control",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationExecutor.cancel",
+        "HanlinNativePresentationExecutor.location",
+        "HanlinNativePresentationExecutor.confirm"
+      ],
+      "finding": "A second unique-root fixture first supplies an output, then cancellation persists the original cancelled terminal state. Pending callbacks and confirmation must fail without changing its file bytes. A new default-UUID sibling request uses that same cancelled fixture's store, installed identity, generation and program; it starts empty, accepts a real selection, confirms the expected output and leaves the cancelled session bytes unchanged. This directly tests session-local isolation rather than substituting a different store."
+    },
+    {
+      "area": "Original storage oracle and cleanup",
+      "sourceGit": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+      "symbols": [
+        "HanlinNativeSnippetConfirmationTests.Fixture.stateData"
+      ],
+      "finding": "The complete 362-byte stateData helper is copied exactly from the original confirmation suite. Each parameter uses two UUID-root fixtures and the existing defer/remove method. The helper selects the request's exact session UUID JSON file; the sibling shares the cancelled root but has a distinct session UUID.",
+      "limit": "Cleanup remains the existing best-effort try? removal. No filesystem crash-durability, inode preservation, complete process teardown or concurrency guarantee is inferred from byte equality."
+    },
+    {
+      "area": "Apple system boundary",
+      "sourceGit": "8ec59ba8adddb408840f11011771ab63aaea5ce5",
+      "symbols": [
+        "HanlinRunMiniAppSnippetIntent.perform",
+        "HanlinNativePresentationSnippetIntent.perform",
+        "HanlinNativePresentationToggleIntent.perform"
+      ],
+      "finding": "The original Apple route obtains the displayed revision through requestConfirmation; SetValueIntent assigns its actual Boolean to the decoded command before invoking prepare. The candidate exercises the existing Codable command and core executor only. It does not execute either Apple API, render an external system Snippet, or prove the following Shortcut action."
+    },
+    {
+      "area": "Production guard and package graph preservation",
+      "sourceGit": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "symbols": [
+        "HanlinNativePresentationExecutor.contentDescriptor"
+      ],
+      "finding": "The rich OpenUI descriptor remains guarded to the existing share path. No public prepared-tree capability, production guard or surface mapping is altered. The original HanlinScriptExtensionsTests target remains unchanged and keeps its real JavaScriptCore/resource/native dependency graph.",
+      "packageGit": "2a948c9bea501e20cce094a6d906f3baffc2f9bd"
+    }
+  ],
+  "historicalEvidence": {
+    "rawGit": "de4b2d8e1c85e8cfcdf3d0ea42648b0131c5e896",
+    "acceptanceGit": "6ffb930ee77324fd970d3a4c69e79aa1acd67554",
+    "historicalTogglePassed": 8,
+    "historicalConfirmationPassed": 19,
+    "historicalOverall": {
+      "passed": 90,
+      "failed": 1
+    },
+    "historicalFailureRetained": "Get Result persisted cancellation receipt equality assertion; the historical record remains overall FAIL.",
+    "mechanism": "Original full native source/module and resources, ordinary build-for-testing followed by test-without-building.",
+    "relevance": "Route provenance and old outcomes only. No current source/binary/device/process/cache identity or candidate execution is inferred."
+  },
+  "currentRuntime": {
+    "compiler": "NOT_RUN",
+    "oldEightCases": "NOT_RUN_FOR_THIS_CANDIDATE",
+    "newTwoCases": "NOT_RUN",
+    "entireTenCaseSuite": "NOT_RUN",
+    "AppleSetValueIntent": "NOT_RUN",
+    "AppleRequestConfirmation": "NOT_RUN",
+    "systemSnippetAndFollowingAction": "NOT_RUN",
+    "exactCurrentDispatcher": null,
+    "compiledDiscoveryAndSelectorBinding": null,
+    "sourceToolResourceDeviceClosure": null,
+    "resourceAdmission": null,
+    "executionGrant": false
+  },
+  "blockers": [],
+  "requestedAuthorCorrections": [],
+  "reviewLimitations": [
+    "The new method adds direct combined coverage; no reproduced production defect or red/green test claim exists.",
+    "The reviewed negative checks use the established error-type boundary. Positive current and sibling controls plus exact output/state checks make them meaningful within that boundary.",
+    "Synchronous core cancellation does not establish interleaved cancellation timing, in-flight callbacks, Apple UI retry, schema-failure recovery or background lifecycle behavior.",
+    "Source-only review cannot establish Swift compilation, resource availability, test discovery or actual case outcomes.",
+    "The packet's original-route plan intentionally leaves current dispatcher and physical source/tool/device/resource qualification to Root."
+  ],
+  "provenanceNotes": [
+    "All ten author objects and eight original paths were independently fetched in full at the fixed commit and hashed.",
+    "The six-group inverse and five-hunk patch were applied only as in-memory text transformations.",
+    "Two display-truncated source reads were completed using exact bounded spans retained from the already-fetched full bodies; no product execution or source mutation was used.",
+    "No code, project file, worktree, host, process, test, ref or commit was changed. This immutable review blob is the sole new artifact."
+  ]
+}

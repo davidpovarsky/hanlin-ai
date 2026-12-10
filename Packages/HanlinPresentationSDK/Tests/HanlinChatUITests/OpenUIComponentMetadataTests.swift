@@ -30,7 +30,7 @@ struct OpenUIComponentMetadataTests {
         #expect(names.count == metadata.definitions.count)
         #expect(!names.isEmpty)
         #expect(metadata.childOnlyComponentNames == [
-            "CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem"
+            "CheckBoxItem", "Col", "RadioItem", "SelectItem", "Series", "SwitchItem", "TabItem"
         ])
         #expect(Set(metadata.childOnlyComponentNames).isSubset(of: names))
         #expect(names.isSubset(of: Set(catalog.componentNames)))
@@ -131,6 +131,23 @@ struct OpenUIComponentMetadataTests {
                 prompt: promptDigest,
                 "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
             ]
+            let formCommitSuccessor = [
+                "catalog-manifest.json": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+                prompt: promptDigest,
+                "bridge.js": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510"
+            ]
+            #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(formCommitSuccessor))
+            for earlier in [original, successor, tabsSuccessor] {
+                var mixedForm = earlier
+                mixedForm["bridge.js"] = formCommitSuccessor["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedForm))
+                mixedForm = formCommitSuccessor
+                mixedForm["bridge.js"] = earlier["bridge.js"]
+                #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(mixedForm))
+            }
+            var incompleteForm = formCommitSuccessor
+            incompleteForm.removeValue(forKey: "bridge.js")
+            #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incompleteForm))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(original))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(successor))
             #expect(OpenUIComponentMetadataSource.isReviewedResourceTuple(tabsSuccessor))
@@ -157,6 +174,49 @@ struct OpenUIComponentMetadataTests {
             incompleteTabs.removeValue(forKey: "bridge.js")
             #expect(!OpenUIComponentMetadataSource.isReviewedResourceTuple(incompleteTabs))
         }
+    }
+
+    @Test(arguments: ["original", "torah"])
+    func tabsMetadataPreservesOriginalChildAndSelectionBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let names = Set(metadata.definitions.map { $0.mapping.typeName })
+        #expect(names == [
+            "Input", "TextArea", "Select", "SelectItem", "Slider", "Button", "Buttons",
+            "Form", "FormControl", "Label", "CheckBoxGroup", "CheckBoxItem",
+            "SwitchGroup", "SwitchItem", "RadioGroup", "RadioItem", "Tabs", "TabItem", "Table", "Col",
+            "RadarChart", "Series", "RadialChart"
+        ])
+        let tabs = try #require(metadata.definition(named: "Tabs"))
+        let item = try #require(metadata.definition(named: "TabItem"))
+        #expect(tabs.reference == .init("hanlin.component.tabs"))
+        #expect(item.reference == .init("hanlin.component.tab-item"))
+
+        // Child slots retain their original schema authority. They are not
+        // resolved data properties, bindings or model-writable selection state.
+        #expect(tabs.resolvedPropertySchema == .object(
+            properties: [:], required: [], additionalProperties: false
+        ))
+        #expect(tabs.childSlots == [.init(property: "items", cardinality: .list)])
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        #expect(item.resolvedPropertySchema == .object(
+            properties: ["value": string, "trigger": string],
+            required: ["value", "trigger"], additionalProperties: false
+        ))
+        #expect(item.childSlots == [.init(property: "content", cardinality: .list)])
+        #expect(item.requirements.accessibility.labelSource == .property("trigger"))
+        for definition in [tabs, item] {
+            #expect(definition.bindings.isEmpty)
+            #expect(definition.actions.isEmpty)
+            #expect(definition.requirements.accessibility.valueProperty == nil)
+            #expect(definition.mapping.catalog == catalog.reference)
+            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
+        }
+
+        // The existing gallery/Studio callback carries this parent requirement;
+        // describing TabItem does not make it a standalone rendered card.
+        #expect(metadata.childOnlyComponentNames.contains("TabItem"))
+        #expect(!metadata.childOnlyComponentNames.contains("Tabs"))
     }
 
     @Test func fieldAndActionMetadataPreservesOriginalProtocolBoundaries() async throws {
@@ -197,6 +257,201 @@ struct OpenUIComponentMetadataTests {
         #expect(torahInput.mapping.catalog != input.mapping.catalog)
         #expect(torahInput.resolvedPropertySchema == input.resolvedPropertySchema)
     }
+
+    @Test(arguments: ["original", "torah"])
+    func tableMetadataPreservesOriginalColumnAndLocalStateBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let table = try #require(metadata.definition(named: "Table"))
+        let column = try #require(metadata.definition(named: "Col"))
+        #expect(table.reference == .init("hanlin.component.table"))
+        #expect(column.reference == .init("hanlin.component.table-column"))
+
+        // The original schema owns column topology. Local paging, search and
+        // sorting are not additional model-writable properties or bindings.
+        #expect(table.resolvedPropertySchema == .object(
+            properties: [:], required: [], additionalProperties: false
+        ))
+        #expect(table.childSlots == [.init(property: "columns", cardinality: .list)])
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        #expect(column.resolvedPropertySchema == .object(
+            properties: [
+                "label": string, "data": .any,
+                "type": .oneOf([
+                    .enumeration([.string("string"), .string("number"), .string("action")]), .null
+                ])
+            ], required: ["label", "data"], additionalProperties: false
+        ))
+        #expect(column.childSlots.isEmpty)
+        #expect(column.requirements.accessibility.labelSource == .property("label"))
+        for definition in [table, column] {
+            try definition.validateMetadata()
+            #expect(definition.bindings.isEmpty)
+            #expect(definition.actions.isEmpty)
+            #expect(definition.requirements.accessibility.valueProperty == nil)
+            #expect(definition.mapping.catalog == catalog.reference)
+            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
+        }
+        // An "action" display hint does not grant an action. The original
+        // evaluator/renderer still owns nested cell actions and their context.
+        #expect(metadata.childOnlyComponentNames.contains("Col"))
+        #expect(!metadata.childOnlyComponentNames.contains("Table"))
+    }
+
+    @Test(arguments: [
+        PresentationValue.null,
+        .string("scalar"),
+        .number(3),
+        .array([.string("First"), .number(2), .null]),
+        .object(["label": .string("Continue"), "nested": .array([.object(["enabled": .bool(true)])])])
+    ])
+    func columnMetadataRoundTripsUnconstrainedExampleData(_ data: PresentationValue) async throws {
+        let metadata = try await requiredMetadata(.init("openui.original"))
+        let column = try #require(metadata.definition(named: "Col"))
+        let example = HanlinComponentDefinition(
+            reference: column.reference, mapping: column.mapping, usage: column.usage,
+            resolvedPropertySchema: column.resolvedPropertySchema,
+            exampleProperties: ["label": .string("Example"), "data": data],
+            bindings: column.bindings, actions: column.actions,
+            childSlots: column.childSlots, requirements: column.requirements
+        )
+        // Metadata validates and encodes documentation data only. It neither
+        // validates a wire program nor evaluates or renders these cell values.
+        try example.validateMetadata()
+        let restored = try JSONDecoder().decode(
+            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
+        )
+        #expect(restored == example)
+        #expect(restored.exampleProperties["data"] == data)
+        guard case let .object(properties, required, _) = restored.resolvedPropertySchema else {
+            Issue.record("Expected original column property object"); return
+        }
+        #expect(properties["data"] == .any)
+        #expect(required == ["label", "data"])
+        #expect(restored.bindings.isEmpty)
+        #expect(restored.actions.isEmpty)
+    }
+    @Test(arguments: ["original", "torah"])
+    func radarMetadataPreservesOriginalSeriesAndLocalLegendBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let radar = try #require(metadata.definition(named: "RadarChart"))
+        let series = try #require(metadata.definition(named: "Series"))
+        #expect(radar.reference == .init("hanlin.component.radar-chart"))
+        #expect(series.reference == .init("hanlin.component.chart-series"))
+
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)
+        #expect(radar.resolvedPropertySchema == .object(
+            properties: ["labels": .array(items: string, minItems: nil, maxItems: nil)],
+            required: ["labels"], additionalProperties: false
+        ))
+        #expect(radar.childSlots == [.init(property: "series", cardinality: .list)])
+        #expect(series.resolvedPropertySchema == .object(
+            properties: [
+                "category": string,
+                "values": .array(items: number, minItems: nil, maxItems: nil)
+            ], required: ["category", "values"], additionalProperties: false
+        ))
+        #expect(series.childSlots.isEmpty)
+        #expect(series.requirements.accessibility.labelSource == .property("category"))
+        for definition in [radar, series] {
+            try definition.validateMetadata()
+            #expect(definition.bindings.isEmpty)
+            #expect(definition.actions.isEmpty)
+            #expect(definition.requirements.accessibility.valueProperty == nil)
+            #expect(definition.mapping.catalog == catalog.reference)
+            #expect(!metadata.unavailableComponentNames.contains(definition.mapping.typeName))
+        }
+
+        // The gallery/Studio handoff retains the original parent requirement.
+        // Legend visibility is presentation state, never an exported field/action.
+        #expect(metadata.childOnlyComponentNames.contains("Series"))
+        #expect(!metadata.childOnlyComponentNames.contains("RadarChart"))
+    }
+
+    @Test(arguments: [
+        PresentationValue.array([]),
+        .array([.number(0)]),
+        .array([.number(-5), .number(0), .number(12.5)]),
+        .array([.number(1e20), .number(0.0001)])
+    ])
+    func seriesMetadataRoundTripsOriginalNumericData(_ values: PresentationValue) async throws {
+        let metadata = try await requiredMetadata(.init("openui.original"))
+        let series = try #require(metadata.definition(named: "Series"))
+        let example = HanlinComponentDefinition(
+            reference: series.reference, mapping: series.mapping, usage: series.usage,
+            resolvedPropertySchema: series.resolvedPropertySchema,
+            exampleProperties: ["category": .string("Example · דוגמה"), "values": values],
+            bindings: series.bindings, actions: series.actions,
+            childSlots: series.childSlots, requirements: series.requirements
+        )
+        // Preserve original numeric documentation data without inventing plot
+        // limits. The unchanged renderer owns eligibility and full-data fallback.
+        try example.validateMetadata()
+        let restored = try JSONDecoder().decode(
+            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
+        )
+        #expect(restored == example)
+        #expect(restored.exampleProperties["values"] == values)
+        guard case let .object(properties, required, additionalProperties) = restored.resolvedPropertySchema else {
+            Issue.record("Expected original series property object"); return
+        }
+        #expect(properties["values"] == .array(
+            items: .number(minimum: nil, maximum: nil), minItems: nil, maxItems: nil
+        ))
+        #expect(required == ["category", "values"])
+        #expect(!additionalProperties)
+        #expect(restored.bindings.isEmpty)
+        #expect(restored.actions.isEmpty)
+    }
+
+    @Test(arguments: ["original", "torah"])
+    func radialMetadataPreservesOriginalArraysAndLocalStateBoundaries(_ key: String) async throws {
+        let catalog = try key == "torah" ? OpenUICatalogs.torah() : OpenUICatalogs.original()
+        let metadata = try await requiredMetadata(catalog.reference)
+        let radial = try #require(metadata.definition(named: "RadialChart"))
+        #expect(radial.reference == .init("hanlin.component.radial-chart"))
+
+        let string: HanlinValueSchema = .string(minLength: nil, maxLength: nil, pattern: nil)
+        let number: HanlinValueSchema = .number(minimum: nil, maximum: nil)
+        #expect(radial.resolvedPropertySchema == .object(
+            properties: [
+                "labels": .array(items: string, minItems: nil, maxItems: nil),
+                "values": .array(items: number, minItems: nil, maxItems: nil)
+            ], required: ["labels", "values"], additionalProperties: false
+        ))
+        #expect(radial.childSlots.isEmpty)
+        #expect(radial.bindings.isEmpty)
+        #expect(radial.actions.isEmpty)
+        #expect(radial.requirements.accessibility.labelSource == .hostProvided)
+        #expect(radial.requirements.accessibility.valueProperty == nil)
+        #expect(radial.requirements.minimumHitTargetPoints == 44)
+        #expect(radial.mapping.catalog == catalog.reference)
+        #expect(!metadata.childOnlyComponentNames.contains("RadialChart"))
+        #expect(!metadata.unavailableComponentNames.contains("RadialChart"))
+
+        // Metadata preserves supplied numbers and array lengths. Plot eligibility
+        // and complete-data fallback remain with the original renderer.
+        let data: [String: PresentationValue] = [
+            "labels": .array([.string("First"), .string("Second")]),
+            "values": .array([.number(-5), .number(0), .number(1e20)])
+        ]
+        let example = HanlinComponentDefinition(
+            reference: radial.reference, mapping: radial.mapping, usage: radial.usage,
+            resolvedPropertySchema: radial.resolvedPropertySchema,
+            exampleProperties: data, bindings: radial.bindings, actions: radial.actions,
+            childSlots: radial.childSlots, requirements: radial.requirements
+        )
+        try radial.validateMetadata()
+        try example.validateMetadata()
+        let restored = try JSONDecoder().decode(
+            HanlinComponentDefinition.self, from: JSONEncoder().encode(example)
+        )
+        #expect(restored == example)
+        #expect(restored.exampleProperties == data)
+    }
+
 }
 
 private func requiredMetadata(_ reference: PresentationReference) async throws -> OpenUIComponentMetadata {

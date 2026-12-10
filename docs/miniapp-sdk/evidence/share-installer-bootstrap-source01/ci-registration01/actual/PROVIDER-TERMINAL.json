@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_97a213660fe841b2b9794ba4df1baa13/script.py"
+  ],
+  "output": "{\"name\": \"workflow-syntax\", \"returncode\": 0, \"elapsedSeconds\": 0.4665962419239804, \"resultSHA256\": \"cc4f6238c4da1b3fa5079ff825f2fbae7cadc11f3c1c9cb879dcb907c3eb0df6\", \"stdout\": \"\"}\n{\"name\": \"workflow-permissions\", \"returncode\": 0, \"elapsedSeconds\": 0.2658653639955446, \"resultSHA256\": \"95b8ab52eb406981e85f3b72ebe523ff4aab1620432b1e56120bffd30724608e\", \"stdout\": \"\"}\n{\"summarySHA256\": \"c6e96960fa19f7ed9d976f542a2c8a6de2b4c42169d3cb52ebc2d09c32134b9d\", \"phase\": \"candidate01\", \"success\": true}",
+  "duration": 1.35,
+  "returncode": 0
+}

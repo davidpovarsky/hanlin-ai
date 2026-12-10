@@ -1,0 +1,64 @@
+{
+  "data": {
+    "gid": "1221152680456641",
+    "assignee": null,
+    "completed": false,
+    "modified_at": "2026-12-07T17:57:10.925Z",
+    "name": "[MINIAPPS-UX-SHARE-03][P0] פריטים משותפים: מסך משתמש נקי, נתונים היסטוריים וניהול בטוח",
+    "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219603102275846/task/1221152680456641",
+    "comments": [
+      {
+        "gid": "1221153459924808",
+        "created_at": "2026-12-04T01:06:42.072Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[נועם | DEV] [MAIN_SESSION] HANLIN-FINAL-05 — מימוש נקודתי כעת בענף hanlin/final05-share-20261204 על0da392.\nהמסך עודכן לרשומות קצרות עם סוג/שם/תאריך, QuickLook לקובץ מאומת ושגיאת קובץ נקודתית; טקסטי ההסבר הארוכים והאזהרות האנגליות החוזרות הוסרו. מוצגים מצב אמיתי ותוצאת הפעולה ללא מזהי חבילה פנימיים.\nהוספה לתשתית Share Inbox המקורית: הסרה מאושרת של רשומה יחידה באמצעות סימון עמיד, תוך שימור המידע המקורי, הקבצים והגישה לפעולות שכבר נשלחו. JSON היסטורי אינו נכתב מחדש ואינו מנוקה. נוספה אפשרות ניסיון חוזר מפורש עם batch/invocation חדש, נעילה ו-successor עמיד למניעת יצירת פעולות כפולות בין חלונות; outcomeUnknown אינו מנוסה מחדש אוטומטית.\nנכתבו6 בדיקות חדשות לצד6 בדיקות מקוריות: שימור קבצים, הרשומות ההיסטוריות, הפעלה מחדש, retry מקביל, קלט מעורב וקלט פגום. ריצת רכיב Apple אמיתית ב־Mac1: job_98f5d4b7187d, נתיב /Users/m1/builds/hanlin-final05-share-20261204/evidence. התוצאה עדיין לא נקלטה; אין כרגע טענת PASS או קבלת ממשק/מכשיר. Native UI משולב יתואם אחרי commit;8401/SDK73ff לא הופקו מחדש.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221153819335919",
+        "created_at": "2026-12-04T01:34:56.561Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "[HANLIN-FINAL-05] השינוי פורסם במועמד db14c1fb0fca8c3a5578c9151df05e43ef070236 וב-PR38: https://github.com/davidpovarsky/hanlin-ai/pull/38 . עץ המקור אומת מול השילוב המקומי במשיכה רגילה וללא diff.\nתוצאת Mac1 נקלטה: 12/12 בדיקות native של קוד ה-Share Store/Loader המקורי עברו, ללא כישלון או skip. שש המקוריות נשמרו ושש החדשות כוללות הסרה שאינה מוחקת קבצים/מטא-דאטה, relaunch, retry מקביל וקלט פגום. לוג מלא ו-source manifest בתוך docs/product-split/evidence/final05-share-inbox-20261204.\nגם קומפילציית קטלוג המחרוזות המקורי באמצעות Xcode xcstringstool עברה עבור HE/EN/zh-Hans; זו אינה בדיקת פריסת ממשק. כעת נכתבת בדיקת UI עצמאית להסרה באישור/ביטול ופתיחה מחדש מול store אמיתי. Native App/UI, Signed Share Sheet, device ו-8401 upgrade נשארים פתוחים עד להרצה מקורית על נכסי Host/source שהבעלים הקיים הכשיר; המשימה לא נסגרת על סמך בדיקות הרכיב.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221248374833719",
+        "created_at": "2026-12-07T17:10:16.454Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "Share Sheet עכשיו מעביר חבילות ל-owned inbox ול-import preview canonical, בלי להפעיל private API לפתיחת אפליקציה. העתקות נשמרות, SHA/size checked, ordinary files נשארים QuickLook, corrupt item אינו מעכב את התור, explicit retry מתוך Shared Items. Darwin notification אחרי commit ל-active host, אחרת scan on next active. 4b0184f06db008c73f177aa484394664755b1b0f. Typecheck של ShareExtensionUI המקורי PASS; host/coordinator typecheck ממוקד PASS. צריך בדיקות OS Share Sheet בפועל.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      },
+      {
+        "gid": "1221251186992006",
+        "created_at": "2026-12-07T17:57:10.925Z",
+        "created_by": {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        },
+        "resource_type": "story",
+        "text": "המשך 7.12: Swift Testing אמיתי 4/4 לקליטת קבצים, זיהוי manifest, ZIP רגיל, שימור מקור לאחר היעלמות provider. תיקון Open In ב-33771f7. ארכיון החיפוש האמיתי 1.5.0 (4,341,266 bytes, SHA-256 4b19eb0ae069358dadde48e57acc19db6de85ab997b4e8830174be455139d526) נקלט ובדיקת מבנה הסתיימה ב-118.58ms במק. זו לא הרצת גיליון שיתוף ב-iOS או התקנה מלאה. נדרש שער iPad.",
+        "type": "comment",
+        "resource_subtype": "comment_added"
+      }
+    ]
+  }
+}

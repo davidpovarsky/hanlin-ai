@@ -1,0 +1,211 @@
+{
+  "sourceCommit": "0b6c0738c8e90d3ba3841355af2bc999d9b582ba",
+  "owner": "/root/shortcuts_source",
+  "macRoot": "/Users/m1/builds/shortcuts-root-manifest-0b6c0738-3be487f3",
+  "files": [
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "sha256": "8880d3fb36fc608760d0f3f8e30e150e4a019276e38ebecf81597b05827ab428",
+      "bytes": 7568,
+      "mode": 420
+    },
+    {
+      "path": "controller/RUN_CONFIG.json",
+      "sha256": "c4b1cb9edd5c43dd2534db8f453985bb13df21be385f618651215e061dcb2784",
+      "bytes": 730,
+      "mode": 420
+    },
+    {
+      "path": "controller/phase_guard.py",
+      "sha256": "c68aa217d2e0611a039a56fe8ab572dc691577709555a64fd302325a61da890a",
+      "bytes": 5456,
+      "mode": 420
+    },
+    {
+      "path": "controller/resource_probe.py",
+      "sha256": "d9babb39a6082a4d71c55853e5d283a4ef62450c45624d5ce377335ed675e132",
+      "bytes": 1493,
+      "mode": 420
+    },
+    {
+      "path": "controller/run_native.py",
+      "sha256": "04ecfeabd095968cfa15d7aaa34a214ead628271b18dddadaf3fd9269d62f3fe",
+      "bytes": 11207,
+      "mode": 420
+    },
+    {
+      "path": "source/AI_HLY/Downstream/RuntimeCore/Node/Package.swift",
+      "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+      "bytes": 882,
+      "mode": 420
+    },
+    {
+      "path": "source/Package.swift",
+      "sha256": "4b77a022c073fde8489340babe31bdbc502ce5df41337ac7304df291e69c0c69",
+      "bytes": 105829,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinAgentSDK/Package.swift",
+      "sha256": "ac6f005d63b884d38699b1d24ad2fa3c9265e51b639aaacef2b5fcc2d547af71",
+      "bytes": 3867,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinAgentSDK/Vendor/Swift-JSON/Package.swift",
+      "sha256": "91ce8ff3a2fdb1edc409b0cb2c2c75fec716db6af59a8508dd1dad6a080f37c9",
+      "bytes": 4335,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinAppExtensionsSDK/Package.swift",
+      "sha256": "d7673f786b99f3e135651e1a4b75c8d5f4f5907536c92f189df946a06c3d73a8",
+      "bytes": 4961,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinCoreAI/Package.swift",
+      "sha256": "4e0cc4c752aae8d7accfc17d3ea668c8abdd2244dcad97c84eff359d2980af61",
+      "bytes": 1327,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinExpoNativeAPI/Artifacts/Package.swift",
+      "sha256": "fbecda25b56a15e366ea3743fc7d59c8bf9fa52b2614735ed99e988a7fcdbca4",
+      "bytes": 316,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinExpoNativeAPI/Package.swift",
+      "sha256": "0bc33cff1bb8c3bb532926e90b718cd7655500ba4acffce125307f361dbade3c",
+      "bytes": 1018,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinExpoNativeAPI/Sources/Package.swift",
+      "sha256": "e8b1e3ffb8098f08dd99298df5c548caaef5e6e69ce92ae53d1e0f8c62370b02",
+      "bytes": 6428,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinExpoRuntime/Package.swift",
+      "sha256": "b9613156b0b047e2afede71761043e1ccfe661f557fc232abc8bc207cca40490",
+      "bytes": 10403,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinExpoWidgetSubset/Package.swift",
+      "sha256": "ed50b8b4f6ee4532ff3ed2af82d7994c7718e958387495280f9a939218323a41",
+      "bytes": 381,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinExternalBridge/Package.swift",
+      "sha256": "32b0070968a3bac9a501152401a545736f9f77e7730bbfbdb1e0a3b1be9330be",
+      "bytes": 1203,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinMiniAppsBridge/Package.swift",
+      "sha256": "579cdb6febf974d7f463aee0cd6592cdf0cfd5a4c8e53840009ff170e52b6e2e",
+      "bytes": 711,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinNativeScriptRuntime/Package.swift",
+      "sha256": "1b4a504c4388225368ce26f74525bc25d236ea605f270339cfe040a3f080ccf7",
+      "bytes": 1217,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift",
+      "sha256": "ef8c30980e8b21a6a5ec6e7a39dfb71a4a0d644c70e9a2892b6dc9d0b7038936",
+      "bytes": 1439,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinParityMiniApp/Package.swift",
+      "sha256": "66025f0b1fb7db7db9b8a24426319b651858f3454295780ee807edd335cec90b",
+      "bytes": 865,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Package.swift",
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "bytes": 11187,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Package.swift",
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "bytes": 6947,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinProductSplit/Package.swift",
+      "sha256": "31234398119e82e9895391040f281e9c9895c2cc73f962c12f1b37489e7f5e3a",
+      "bytes": 1161,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinQuickJS/Package.swift",
+      "sha256": "3b3e64732c71724b027fd28236f635073d02a3c208cbd9060fafaf802a47480e",
+      "bytes": 624,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinSefariaMiniApp/Package.swift",
+      "sha256": "7ac94c46688313d32e03c2ffa3bb74c1f1dc00fc8b0b8b7322ae1286b918d50c",
+      "bytes": 794,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinSkillFormat/Package.swift",
+      "sha256": "3878f654329884843943a463a901537c45f894b198a4bc9b9b9169410dc66741",
+      "bytes": 662,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinSwiftUIBridgeGenerator/Package.swift",
+      "sha256": "e11b7f704d956a7ef293b8ed309c3f715b2797daada2a14d4a0cdadf4dcbc378",
+      "bytes": 1163,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinTextStudioMiniApp/Package.swift",
+      "sha256": "d2049eb9401b85c9ab1734a369b818f930db964aee7ce7bb7bf865ec21af291d",
+      "bytes": 812,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinTorahTools/Package.swift",
+      "sha256": "3dbd7dc864bf80458a480742f87912385981cdd2a5136b362d7af8ca50cd113a",
+      "bytes": 1727,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinWidgetSDK/Package.swift",
+      "sha256": "e904096c9681b865223482549521137854e5da1c9a69cb0e7100760a592f1658",
+      "bytes": 1591,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/HanlinWikipediaMiniApp/Package.swift",
+      "sha256": "01b8cc014f8a5e853b644947fd6684df56b65b37feb08ef23f410fb56c902d8e",
+      "bytes": 806,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/IOSSystemLite/Package.swift",
+      "sha256": "06c6721c4b59328ba4f78997c9a8b23330357db12d3a619207dc1bac8cb76bab",
+      "bytes": 2350,
+      "mode": 420
+    },
+    {
+      "path": "source/Packages/TorahLibraryKit/Package.swift",
+      "sha256": "4423074f870fe146b8914dc275db77aedef4cc1b6c0b856dfad844b65c3a21d6",
+      "bytes": 654,
+      "mode": 420
+    }
+  ]
+}

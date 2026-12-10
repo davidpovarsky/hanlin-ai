@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "SCOPED_SOURCE_AND_FOCUSED_RUNTIME_ACCEPTED_BY_ROOT",
+  "source": {
+    "productPaths": [
+      {
+        "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "bytes": 16651,
+        "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2",
+        "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+        "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Source/Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "gitMode": "100644"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "bytes": 24255,
+        "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+        "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+        "origin": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01/immutable01/Source/Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+        "gitMode": "100644"
+      }
+    ],
+    "generatorInsertionBytes": 119,
+    "testAppendBytes": 2023,
+    "originalTestPrefixBytes": 22232,
+    "originalTopLevelMethodsPreserved": 15,
+    "originalReadJSONSubcasesPreserved": 3,
+    "currentGeneratedOutputsChanged": false,
+    "currentInventoryGlobals": 41,
+    "currentInventoryObjects": 24,
+    "currentInventoryMethods": 118,
+    "existingAuthorityOrderPreserved": [
+      "explicit resultTypes refinement",
+      "original catalog value",
+      "async missing-schema error",
+      "new optional synchronous missing-schema error",
+      "existing primitive fallback"
+    ],
+    "sourcePeerGit": "3d1f42742be8cc300e7573d03ace0f38ce8667bd"
+  },
+  "runtime": {
+    "entrypoint": [
+      "/opt/nodejs/bin/node",
+      "--test",
+      "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|unrefined optional synchronous native results require an explicit result schema)$",
+      "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+    ],
+    "sameCommand": true,
+    "sameTestSHA256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf",
+    "baseline": {
+      "job": "job_cedc5c7f78b6",
+      "wrapperExit": 0,
+      "nodeExit": 1,
+      "reportedOutcomes": 7,
+      "passed": 2,
+      "failed": 5,
+      "skipped": 0,
+      "childSeconds": 2.6362751009874046,
+      "childMaxRSSKiB": 220128,
+      "resultSHA256": "e477576c1c27c1f8ddaa763cf5993c72c3b599a949a061eaeb07690e943009d3",
+      "closureSHA256": "4cdb839862797e02853e04bd90410e3de3bd7b39d6b84d83cff43d6853cdbe59",
+      "classification": "Four intended Missing expected rejection assertions; their failed parent is counted separately. Original inventory and nonoptional primitive controls pass."
+    },
+    "candidate": {
+      "job": "job_d49879253a88",
+      "wrapperExit": 0,
+      "nodeExit": 0,
+      "reportedOutcomes": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "childSeconds": 2.3296412139898166,
+      "childMaxRSSKiB": 217268,
+      "resultSHA256": "0f7977f38f6c64172506d131644f44cad49421afa3f3e1019590ab19be0d9a3a",
+      "closureSHA256": "4368a53f6029e04852507fd3bcecc58d90bab9b2319ed5682e6c8de70f06d1c6"
+    },
+    "caseLedger": [
+      {
+        "name": "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "kind": "top-level",
+        "baseline": "PASS",
+        "candidate": "PASS"
+      },
+      {
+        "name": "unrefined optional synchronous native results require an explicit result schema",
+        "kind": "parent",
+        "baseline": "FAIL_FROM_CHILDREN",
+        "candidate": "PASS"
+      },
+      {
+        "name": "String? cannot become a non-optional result",
+        "kind": "child",
+        "baseline": "FAIL_MISSING_EXPECTED_REJECTION",
+        "candidate": "PASS"
+      },
+      {
+        "name": "String! cannot become a non-optional result",
+        "kind": "child",
+        "baseline": "FAIL_MISSING_EXPECTED_REJECTION",
+        "candidate": "PASS"
+      },
+      {
+        "name": "[String]? cannot become a non-optional result",
+        "kind": "child",
+        "baseline": "FAIL_MISSING_EXPECTED_REJECTION",
+        "candidate": "PASS"
+      },
+      {
+        "name": "[AnyHashable: Any]! cannot become a non-optional result",
+        "kind": "child",
+        "baseline": "FAIL_MISSING_EXPECTED_REJECTION",
+        "candidate": "PASS"
+      },
+      {
+        "name": "non-optional primitives retain the original fallback",
+        "kind": "child / original strict compiler helper",
+        "baseline": "PASS",
+        "candidate": "PASS"
+      }
+    ],
+    "selectedTopLevelCount": 2,
+    "selectedChildCount": 5,
+    "sourceRows": 134,
+    "dependencyRows": 112,
+    "all246PhysicalIdentitiesExactAtBothPairedClosures": true,
+    "baselineToCandidateChangedSourceCount": 1,
+    "baselineToCandidateUnchangedSourceCount": 133,
+    "noTimeoutOrSignal": true,
+    "knownChildAndControllerPIDPGIDClosureOnly": true,
+    "temporaryDirectoryEmptyAtBothClosures": true,
+    "originalGeneratedOutputIdentities": {
+      "nativeAPI": {
+        "gitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+        "sha256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b"
+      },
+      "declarations": {
+        "gitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+        "sha256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8"
+      }
+    }
+  },
+  "rootReviews": {
+    "source": "cc57339df443c25557498e9692b166941ab90574",
+    "baseline": "3de92f2e80d90087dc72c8f44e28f1cb2a48550c",
+    "candidate": "538d2f8e0f36d79f5e6c4e3d92023d0599251b41"
+  },
+  "controls": {
+    "originalRunSHA256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765",
+    "originalCloseSHA256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857",
+    "childSeconds": 60,
+    "termGraceSeconds": 5,
+    "killDrainSeconds": 2,
+    "outerSeconds": 180,
+    "perOutputBytes": 8388608,
+    "forecastDiskBytes": 268435456,
+    "forecastRAMBytes": 1073741824,
+    "newASLimit": false,
+    "baselineRuntimeNotice": "msg-9f3c41bcd09f4c33aeb36ab639e05987",
+    "baselineRelease": "msg-d9975a0acd444d3c90e06ef426ed9a73",
+    "candidateRuntimeNotice": "msg-ab3d4d38909547bb8df2d257b3a845f0",
+    "candidateRelease": "msg-473bdffe93394e14a17640c51dc96e68",
+    "currentAuthorMetadataScope": {
+      "diskBytes": 16777216,
+      "ramBytes": 134217728
+    }
+  },
+  "diagnostics": {
+    "baselineRawFailureRetained": true,
+    "recorderSyntaxErrorBeforeAnyCaptureWrite": true,
+    "recorderDestinationsIndependentlyAbsent": true,
+    "recorderCorrectionChangedOnlyMetadataLiteralBinding": true,
+    "sourcePreparationDiagnosticsRetained": true,
+    "postRunTransportErrorsRetainedSeparately": true,
+    "testsReplayed": false
+  },
+  "limitations": {
+    "fullModule": "NOT_RUN",
+    "oldReadJSONCohortReplayed": false,
+    "standaloneGeneratorCLI": "NOT_RUN",
+    "SwiftOrNative": "NOT_RUN",
+    "nativeRuntimeBehaviorClaimed": false,
+    "currentNativeImplementationChanged": false,
+    "claim": "The existing generator rejects unrefined optional synchronous source return types before writing generated outputs. This is a source-schema guard with focused parser/generator/strict-TypeScript regression coverage."
+  },
+  "publication": {
+    "authorCreatesOnlyUnreferencedGitBlobs": true,
+    "authorCreatedCommit": false,
+    "authorChangedRef": false,
+    "sourceManifestIsHistoricalSnapshot": true,
+    "rawNanosecondTextUnchanged": true,
+    "fixturePayloadNotDuplicated": true,
+    "finalPeer": "separate saved-outcome peer follows this immutable packet"
+  }
+}

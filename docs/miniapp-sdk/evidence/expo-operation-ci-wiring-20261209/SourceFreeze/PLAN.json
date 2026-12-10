@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original Ubuntu plan-affected-validation workflow wiring for one existing seven-method Node test file",
+  "baseCommit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "branch": "hanlin/expo-audit-ci-wiring-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-audit-ci-wiring-3be487f3",
+  "productPaths": [
+    ".github/workflows/build-ios26-unsigned-ipa.yml"
+  ],
+  "baseline": {
+    "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+    "bytes": 228084,
+    "gap": "Exact file and wildcard/command searches over original workflows/composite actions/CI command scopes find no invocation; existing map selects ci_router."
+  },
+  "changes": [
+    "Add conditional actions/setup-node@v7.1.0 with original phase1 node-version24.5.0",
+    "Run exact node --test Scripts/Audit/Tests/expo-operation-contract.test.mjs under the existing ci_router || full condition, set -euo pipefail and tee",
+    "Add only expo-operation-contract-tests.log to the existing always() ci-validation-plan artifact"
+  ],
+  "preservation": [
+    "All existing workflow bytes after reversing two insertions",
+    "All existing jobs, outputs, triggers, permissions, timeout15 and other original step objects",
+    "Original Python command, map, cache gates, all seven Node test bodies and actual consumer inputs",
+    "No package installation, new runner/workflow, native or broad Audit discovery"
+  ],
+  "validationPlan": [
+    {
+      "type": "source semantic comparison",
+      "scope": "Parse old/new full YAML using installed PyYAML, compare all jobs/fields after removing only two new steps/one log line; exact existing Node action/version and condition equality; bounded truth table is source interpretation only"
+    },
+    {
+      "type": "original directly affected unit",
+      "selector": "Scripts.CI.Tests.test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact",
+      "maxSeconds": 20,
+      "scope": "Execute one original YAML/job declaration method only; no Node/native/broad suite"
+    },
+    {
+      "type": "Bash syntax",
+      "scope": "bash -n on exact new run block"
+    },
+    {
+      "type": "controlled Bash pipeline fixture",
+      "maxSecondsPerCase": 5,
+      "scope": "Run exact new YAML command with a temporary recording node stub only; success, nonzero23 and failed-log-write verify argv/stdout/stderr/log and failure status. Does not execute Node tests or GitHub Actions."
+    }
+  ],
+  "statuses": {
+    "nodeSevenTests": "NOT_RERUN_UNCHANGED",
+    "githubActions": "NOT_RUN",
+    "appleNative": "NOT_RUN",
+    "newPermanentTests": "NONE",
+    "commit": "NOT_AUTHORIZED",
+    "push": "NOT_AUTHORIZED"
+  },
+  "executionClosureLimit": "Only bounded subprocess synchronous returns for local validation; no independent process-tree closure or native claim."
+}

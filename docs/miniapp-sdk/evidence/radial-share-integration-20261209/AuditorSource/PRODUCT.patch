@@ -1,0 +1,88 @@
+diff --git a/Scripts/Audit/Tests/expo-operation-contract.test.mjs b/Scripts/Audit/Tests/expo-operation-contract.test.mjs
+index ae7e47fb561..28680823578 100644
+--- a/Scripts/Audit/Tests/expo-operation-contract.test.mjs
++++ b/Scripts/Audit/Tests/expo-operation-contract.test.mjs
+@@ -138,3 +138,55 @@ test('unconnected or dead helper validation cannot qualify the Shortcuts operati
+   assert.throws(() => auditExpoOperationRoutes({...input,
+     shortcutSession: {...input.shortcutSession, text}}), /Shortcuts progress callback linkage changed/);
+ });
++
++test('external operation audit follows the actual generation-bound load callback', async () => {
++  const input = await fixture(), actual = auditExpoOperationRoutes(input);
++  const spaced = input.externalSession.text.replace(
++    'makeLoadCallbacks(for: generation)', 'makeLoadCallbacks(for:\n                generation)');
++  assert.notEqual(spaced, input.externalSession.text);
++  assert.deepEqual(auditExpoOperationRoutes({...input,
++    externalSession: {...input.externalSession, text: spaced}}).operations, actual.operations);
++  for (const [before, after] of [
++    ['guard let generation = beginLoad() else { return }', 'let generation = UUID()'],
++    ['makeLoadCallbacks(for: generation)', 'makeLoadCallbacks(for: UUID())'],
++    ['platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = nil'],
++    ['func makeLoadCallbacks(for generation: UUID)', 'func unusedLoadCallbacks(for generation: UUID)'],
++    ['let origin: LoadOrigin = (generation, requestID)', 'let origin: LoadOrigin = (UUID(), requestID)'],
++    ['let origin: LoadOrigin = (generation, requestID)', 'let origin: LoadOrigin = (generation, UUID())'],
++    ['self.perform(operation, payload: payload, origin: origin)', 'self.perform(operation, payload: payload)'],
++    ['self.perform(operation, payload: payload, origin: origin)', 'self.perform(operation, payload: payload, origin: nil)'],
++    ['private func perform(_ operation: String, payload: String, origin: LoadOrigin?)',
++      'private func unusedPerform(_ operation: String, payload: String, origin: LoadOrigin?)'],
++    ['try requireCurrentLoad(origin)\n        guard let request',
++      'guard let request'],
++    ['private func requireCurrentLoad(_ origin: LoadOrigin?)', 'private func unusedLoadValidation(_ origin: LoadOrigin?)'],
++    ['loadGeneration == origin.generation', 'true'],
++    ['requestID == origin.requestID', 'true'],
++    ['request?.id == origin.requestID', 'true'],
++  ]) {
++    const text = input.externalSession.text.replace(before, after);
++    assert.notEqual(text, input.externalSession.text, before);
++    assert.throws(() => auditExpoOperationRoutes({...input,
++      externalSession: {...input.externalSession, text}}), /callback linkage changed/, before);
++  }
++});
++
++test('unused generation validation cannot qualify an unconnected external callback', async () => {
++  const input = await fixture();
++  for (const [before, after] of [
++    ['func load() async {', 'func unusedLoad() async {'],
++    ['platform.externalMiniAppOperation = callbacks.operation', 'platform.externalMiniAppOperation = nil'],
++    ['try requireCurrentLoad(origin)\n        guard let request', 'guard let request'],
++    ['loadGeneration == origin.generation', 'true'],
++  ]) {
++    const text = input.externalSession.text.replace(before, after)
++      + '\nprivate func unusedCallbackValidation() {\n'
++      + '  let callbacks = makeLoadCallbacks(for: generation)\n'
++      + '  platform.externalMiniAppOperation = callbacks.operation\n'
++      + '  try requireCurrentLoad(origin)\n'
++      + '  guard loadGeneration == origin.generation else { throw CancellationError() }\n'
++      + '}\n';
++    assert.throws(() => auditExpoOperationRoutes({...input,
++      externalSession: {...input.externalSession, text}}), /callback linkage changed/, before);
++  }
++});
+diff --git a/Scripts/Audit/miniapp-expo-operations.mjs b/Scripts/Audit/miniapp-expo-operations.mjs
+index e80e4f80d5f..5cbb10d993b 100644
+--- a/Scripts/Audit/miniapp-expo-operations.mjs
++++ b/Scripts/Audit/miniapp-expo-operations.mjs
+@@ -12,7 +12,22 @@ export function auditExpoOperationRoutes({adapter, externalSession, shortcutSess
+   const direct = caseOperations(adapter.text.slice(0, marker));
+   const delegated = caseOperations(externalSession.text.slice(start, end)).filter(name => name.startsWith('miniapps.'));
+   const delegates = /if\s+operation\.hasPrefix\("miniapps\."\),\s*let\s+externalMiniAppOperation\s*\{\s*return\s+try\s+await\s+externalMiniAppOperation\(operation,\s*payloadJSON\)/.test(adapter.text);
+-  const callbackInstalled = /platform\.externalMiniAppOperation\s*=\s*\{\s*\[weak self\]\s+operation,\s*payload\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*return\s+try\s+await\s+self\.perform\(operation,\s*payload:\s*payload\)/.test(externalSession.text);
++  // Follow the factory used by the actual load. A matching unused helper must
++  // not establish the callback connection or authorize an unrelated generation.
++  const load = externalSession.text.match(
++    /^    func\s+load\(\)\s+async\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
++  const callbackFactory = externalSession.text.match(
++    /^    func\s+makeLoadCallbacks\(for\s+generation:\s*UUID\)\s*->\s*\(\s*operation:\s*HanlinMiniAppExternalOperation,\s*complete:\s*@MainActor\s+@Sendable\s+\(HanlinValue\)\s+async\s+throws\s*->\s*Void\s*\)\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
++  const boundPerform = externalSession.text.match(
++    /^    private\s+func\s+perform\(_\s+operation:\s*String,\s*payload:\s*String,\s*origin:\s*LoadOrigin\?\)\s+async\s+throws\s*->\s*String\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
++  const originValidation = externalSession.text.match(
++    /^    private\s+func\s+requireCurrentLoad\(_\s+origin:\s*LoadOrigin\?\)\s+throws\s*\{([\s\S]*?)^    \}/m)?.[1] ?? '';
++  const callbackInstalled = /private\s+typealias\s+LoadOrigin\s*=\s*\(generation:\s*UUID,\s*requestID:\s*UUID\)/.test(externalSession.text)
++    && /guard\s+let\s+generation\s*=\s*beginLoad\(\)\s+else\s*\{\s*return\s*\}/.test(load)
++    && /let\s+callbacks\s*=\s*makeLoadCallbacks\(for:\s*generation\)\s*platform\.externalMiniAppOperation\s*=\s*callbacks\.operation/.test(load)
++    && /let\s+origin:\s*LoadOrigin\s*=\s*\(generation,\s*requestID\)\s*return\s*\(\s*operation:\s*\{\s*\[weak self\]\s+operation,\s*payload\s+in\s*guard\s+let\s+self\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}\s*return\s+try\s+await\s+self\.perform\(operation,\s*payload:\s*payload,\s*origin:\s*origin\)\s*\},/.test(callbackFactory)
++    && /^\s*try\s+requireCurrentLoad\(origin\)\s*guard\s+let\s+request\s+else/.test(boundPerform)
++    && /^\s*guard\s+let\s+origin\s+else\s*\{\s*return\s*\}\s*guard\s+loadGeneration\s*==\s*origin\.generation,\s*requestID\s*==\s*origin\.requestID,\s*request\?\.id\s*==\s*origin\.requestID\s+else\s*\{\s*throw\s+CancellationError\(\)\s*\}/.test(originValidation);
+   // Keep every appended constructor capability explicit: the assistant factory
+   // belongs to this platform, and the prepared publisher retains its owning
+   // platform/session/installed generation. Arbitrary initializer tails do not

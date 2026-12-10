@@ -1,0 +1,63 @@
+{
+  "time": "2026-12-09T20:03:16.445366+00:00",
+  "test": {
+    "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+    "bytes": 30056,
+    "sha256": "c278e27e25e425cc3800ba91bab52be075bc33397bbd4f17de665df8809dd1c0",
+    "oldBytes": 4161,
+    "oldSHA256": "710b44213fd54b4424f7c7ee56f5de14fcd0b4a14b84ded664ed81ebcb94b6c1",
+    "inverse": true
+  },
+  "readme": {
+    "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+    "bytes": 10245,
+    "sha256": "92cdcae81b531000605d1d21d2ee0000caefd86ddc1c067bc35c4ae21abb8f9d",
+    "prefixExact": true
+  },
+  "embeddedSDKPreparationFixtures": [
+    {
+      "path": "Package.swift",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/Package.swift",
+      "bytes": 539,
+      "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"
+    },
+    {
+      "path": "HostIntegration/install.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/HostIntegration/install.py",
+      "bytes": 1994,
+      "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e"
+    },
+    {
+      "path": "Examples/ActionsLab/generate.py",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/Examples/ActionsLab/generate.py",
+      "bytes": 2381,
+      "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704"
+    },
+    {
+      "path": "Examples/ActionsLab/project.yml",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/Examples/ActionsLab/project.yml",
+      "bytes": 3646,
+      "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe"
+    },
+    {
+      "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/Examples/ActionsLab/Sources/ActionsLabApp.swift",
+      "bytes": 2051,
+      "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b"
+    },
+    {
+      "path": "Examples/ActionsLab/Info.plist",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/Examples/ActionsLab/Info.plist",
+      "bytes": 1161,
+      "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7"
+    },
+    {
+      "path": "Examples/ActionsLab/Group.entitlements",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-proposal01/immutable01/FixedGit/sdk/Examples/ActionsLab/Group.entitlements",
+      "bytes": 296,
+      "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+    }
+  ],
+  "astParseOnly": true,
+  "testsAndProducersRun": false
+}

@@ -1,0 +1,156 @@
+{
+  "files": [
+    {
+      "path": "MAP-DELTA.json",
+      "bytes": 3374,
+      "sha256": "4b05d38e9367f18bfab1b3e6ee84c3ec0d4d22ae8336cc08d19d1fea471f40ca"
+    },
+    {
+      "path": "MERGE-MATERIALIZATION-DIAGNOSTIC.json",
+      "bytes": 1291,
+      "sha256": "912cbb9c9298a18feab305634e1313264decda470c9b9c5c84f0913e7081651b"
+    },
+    {
+      "path": "MERGE-REVIEW.json",
+      "bytes": 5209,
+      "sha256": "23b4bf314cae4657401c912b48050d3343dfa10ea8090200792f22092dae46f2"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3026,
+      "sha256": "132e3e46f35ebc7bacdefe9e2a9f5bd07135ea3bf78ebb6f7ea2c4bf10d8a35d"
+    },
+    {
+      "path": "audit01/RESULT.json",
+      "bytes": 4076,
+      "sha256": "1b2ed5fe288dc5b0ba99c1e6e029069456e92129a240d5489227d7480f32c7c3"
+    },
+    {
+      "path": "audit01/generate.stderr",
+      "bytes": 760,
+      "sha256": "6034439713e19624d4dba47ac14bd6c30b9a5fd1504d494d7b4ddadc1773c8b7"
+    },
+    {
+      "path": "audit01/generate.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/RESULT.json",
+      "bytes": 2319,
+      "sha256": "e70c1de505bc2d173c282286f29135ab7ea1d93028ac56bb11dc552fc744a6b9"
+    },
+    {
+      "path": "audit02/authority-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/authority-check.stdout",
+      "bytes": 77,
+      "sha256": "9dc81676fbfdeff57806ef8a6dbcbee15ad5b43c58dbe7b989007be6d285921b"
+    },
+    {
+      "path": "audit02/authority-generate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/authority-generate.stdout",
+      "bytes": 81,
+      "sha256": "677f86528392933c3bf3d4b0dfc64c99ba6108b51df0956373b30a4ca12a8221"
+    },
+    {
+      "path": "audit02/reachability-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/reachability-check.stdout",
+      "bytes": 73,
+      "sha256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b"
+    },
+    {
+      "path": "audit02/reachability-generate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "audit02/reachability-generate.stdout",
+      "bytes": 146,
+      "sha256": "350a2abae49d9ad37ae1d680257ddfdf271665e8a370fdc5372b5f189ad80b79"
+    },
+    {
+      "path": "impact01/MAP-ADMISSION.json",
+      "bytes": 585,
+      "sha256": "de4d698682920d79dcb050bb4ddea10e27aadb1d961896ac922560bf198bf826"
+    },
+    {
+      "path": "impact01/RESULT.json",
+      "bytes": 933,
+      "sha256": "7b9659a625aba0d5423793b7b41534eb7336c902797df620fbeb063be65c774b"
+    },
+    {
+      "path": "impact01/stderr.log",
+      "bytes": 394,
+      "sha256": "e1da75a9e391f36c7ba587c4b179cbdda96143e206f4129d28ee42d7725dd439"
+    },
+    {
+      "path": "impact01/stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "impact02/PLAN.json",
+      "bytes": 29461,
+      "sha256": "b439d4e73ac91f7bbea340c635fdb6faa9bbbf83f2d7a902c3cd3546f6879f98"
+    },
+    {
+      "path": "impact02/RESULT.json",
+      "bytes": 971,
+      "sha256": "12ec1ebc1b60b3bb87519c86dc686eababef44019d56c05506d50fdb3a427aff"
+    },
+    {
+      "path": "impact02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "impact02/stdout.log",
+      "bytes": 8711,
+      "sha256": "d03ae0ce5a07deb0e52728bfc8e0281837a9dbd382343cfc359850c3336d5485"
+    },
+    {
+      "path": "routing-fix01/RESULT.json",
+      "bytes": 2389,
+      "sha256": "ddfc650976fe738f8c2e8a6830c6ae083a3ab9282a3654a3e78130df8c210be0"
+    },
+    {
+      "path": "routing-fix01/baseline.stderr",
+      "bytes": 4233,
+      "sha256": "883f0f6eb10eab76caebd1de63a106bbe196506e45ccc8efefd10c322bcf0997"
+    },
+    {
+      "path": "routing-fix01/baseline.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "routing-fix01/focused.stderr",
+      "bytes": 954,
+      "sha256": "8b1e76243f12f53009efa18daa70fd7eb5177abf428d97f8995df59263076a07"
+    },
+    {
+      "path": "routing-fix01/focused.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "routing-peer/REVIEW.json",
+      "bytes": 3857,
+      "sha256": "4d636333f9c7a8f40eaa7498f9e83a0212a978c98a86109f2fc6a7f17d5ec0ab"
+    }
+  ],
+  "count": 30,
+  "scope": "Root source integration and original CI plan evidence; no native acceptance"
+}

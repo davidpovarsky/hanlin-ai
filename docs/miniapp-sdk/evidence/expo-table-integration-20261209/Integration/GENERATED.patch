@@ -1,0 +1,63 @@
+diff --git a/docs/miniapp-sdk/extension-reachability.json b/docs/miniapp-sdk/extension-reachability.json
+index 0c4bae1a691..d691ca04e9e 100644
+--- a/docs/miniapp-sdk/extension-reachability.json
++++ b/docs/miniapp-sdk/extension-reachability.json
+@@ -1,10 +1,8 @@
+ {
+   "schemaVersion": 1,
+-  "sourceCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
++  "sourceCommit": "3717cb0f5717e52983e36635a51e740339785aa1",
+   "snapshotIdentity": "Base commit plus exact current hashes; uncommitted audit sources are listed separately",
+-  "uncommittedSourcePaths": [
+-    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppIngress.swift"
+-  ],
++  "uncommittedSourcePaths": [],
+   "status": "IN_PROGRESS_SOURCE_AUDIT",
+   "sdkAuthority": "source-inventory.json",
+   "sdkSources": [
+@@ -170,7 +168,7 @@
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+-      "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
++      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e"
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+diff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md
+index 1d6aa0c0466..6aa862ece4d 100644
+--- a/docs/miniapp-sdk/extension-reachability.md
++++ b/docs/miniapp-sdk/extension-reachability.md
+@@ -2,7 +2,7 @@
+ 
+ Status: **IN_PROGRESS — source audit only**.
+ 
+-Base commit: `2b9beac4be47617b669bf09dc64eeb73db0f9a75`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
++Base commit: `3717cb0f5717e52983e36635a51e740339785aa1`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).
+ Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.
+ 
+ The share, translation, widget and notification ingress categories × two native app engines × five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.
+diff --git a/docs/miniapp-sdk/source-inventory.json b/docs/miniapp-sdk/source-inventory.json
+index b17815c6873..f6db057e8b9 100644
+--- a/docs/miniapp-sdk/source-inventory.json
++++ b/docs/miniapp-sdk/source-inventory.json
+@@ -1,6 +1,8 @@
+ {
+-  "sourceCommit": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+-  "uncommittedSourcePaths": [],
++  "sourceCommit": "3717cb0f5717e52983e36635a51e740339785aa1",
++  "uncommittedSourcePaths": [
++    "Packages/HanlinExpoUI/src/miniapp-actions.ts"
++  ],
+   "schemaVersion": 1,
+   "auditParser": {
+     "package": "@typescript/typescript6",
+@@ -16412,7 +16414,7 @@
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+-      "sha256": "0a3dadfffffece0c851400e0d2a8cdd5fb59b0ad3211e9985fdfacbf27d6fa58"
++      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e"
+     },
+     {
+       "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",

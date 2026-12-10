@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_a5c126ed60954b63aaaf023489ae0526/script.py"
+  ],
+  "output": "{\"returncode\": 0, \"stdout\": \"{\\\"ok\\\": true, \\\"id\\\": \\\"msg-1cdb5641b94e4c7f892dbf59f6248374\\\", \\\"created_at\\\": 1796779558, \\\"target\\\": \\\"all\\\"}\\n\", \"stderr\": \"\"}",
+  "duration": 0.16,
+  "returncode": 0
+}

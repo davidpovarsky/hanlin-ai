@@ -1,0 +1,415 @@
+{
+  "scope": "Source/graph evidence; actual native declaration PASS; preserved original compile failure; actual successor371 selected17functions/25executions PASS; iOS/fullapp/UI gates remain separate",
+  "files": [
+    {
+      "path": "APP-GRAPH-PEER-REVIEW.json",
+      "bytes": 2388,
+      "sha256": "950b9042115f90a2eb44b2b89d487a31d5200f14954f36d2e04f0984a21a67f7"
+    },
+    {
+      "path": "BROKER-PEER-REVIEW.json",
+      "bytes": 5604,
+      "sha256": "cfcc9ce7eff98b11e15a0cfe9711236e15fc6f964fb5d0d885ab50edacb87eaf"
+    },
+    {
+      "path": "GRAPH-GENERATION.json",
+      "bytes": 9562,
+      "sha256": "7cd46fe3a3fbdc58ad253baa2df351b2b8fa30afd9e619f8c14bf341734fa9c9"
+    },
+    {
+      "path": "Native-1d1c0af1/MANIFEST.json",
+      "bytes": 6773,
+      "sha256": "d01e6f57c270ff829ae242aba32785446f960501b9cbd359b562358ebd20dc3a"
+    },
+    {
+      "path": "Native-1d1c0af1/ROOT-INTAKE.json",
+      "bytes": 9203,
+      "sha256": "f11bba7be7b92120a3012b4828a1f73d270685ef61d73d67f09ac9644f4b8fa2"
+    },
+    {
+      "path": "Native-1d1c0af1/TRANSFER-RECEIPT.json",
+      "bytes": 7866,
+      "sha256": "1950089111b0d02123219c05aa0d6a308af1916d9f24d62f6dca8d7f86e71351"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/DISPATCH.json",
+      "bytes": 898,
+      "sha256": "1cdb13d6bd20a37e725094cb371d9478dc0e13765eaab1ee3ce5febdb1b8cdf8"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/NATIVE01-TERMINAL-INSPECTION.json",
+      "bytes": 9052,
+      "sha256": "14d52572d85c3347ea471cf20d31e7be5b6db7fecba4bf6dedd053bfefbec1a4"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/SOURCE-MANIFEST.json",
+      "bytes": 60485,
+      "sha256": "cf3993024bd666f5628257f29fec57c8dc3adc9ca5764546bc89db98d8964608"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/STAGING-PREFLIGHT.json",
+      "bytes": 3999,
+      "sha256": "7d09f08aad7d1d977c0c9efbd638ec9875f9e535b835322475b4b1a92678db95"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/STAGING-RESULT.json",
+      "bytes": 49809,
+      "sha256": "e8adb11fa74c4f3282d6f5cb8cb1418f95b43ba54a9afc8aa318227270e5a8ff"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/START-OBSERVATION.json",
+      "bytes": 8771,
+      "sha256": "df01d19e7b6a57fb8e1629e1eec8677b835b6e56c1d37c6357e2877b2bb8e28f"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/TRANSFER-MANIFEST.json",
+      "bytes": 45037,
+      "sha256": "c32c1ee9daa392322c5e64c1ac5c7fca5752cf78d377beb54c6efb1743383a22"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/controller/RUN_CONFIG.json",
+      "bytes": 730,
+      "sha256": "0c2381693797db8a37a71a42fa2c8bcebdc8d3f1239557c33889945fc326ef9d"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/controller/phase_guard.py",
+      "bytes": 5441,
+      "sha256": "ab4f7044dc9eb91518e3878fddabcf50da71b740418ece1e6a0cd3559c626345"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/controller/resource_probe.py",
+      "bytes": 1490,
+      "sha256": "1175a9a72ccdabef5c845b42afec1394d4179145a4340043830b89b0ec080ccc"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/controller/run_native.py",
+      "bytes": 11484,
+      "sha256": "a52db2ac546830ff08c4eb7055edceb019945299699bc12d58324e393c9be3bb"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/execution-test01/PREFLIGHT-FIRST.json",
+      "bytes": 1634,
+      "sha256": "da256fade52754532eef4bd98d5857cbacb35614f14c98c4a84ed61fc710d881"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/execution-test01/PREFLIGHT-SECOND.json",
+      "bytes": 1634,
+      "sha256": "b9b8ab479d7849ef1f0294d2d5661b170a01ad36f30a2d2f8cd189cd1578ac8e"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/execution-test01/PREFLIGHT.json",
+      "bytes": 3471,
+      "sha256": "a0be7660de487c0a5b5390479b9a6ba6fd050e2f91c536b7c54ea0bde7ea2539"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/execution-test01/RESULT.json",
+      "bytes": 109125,
+      "sha256": "16b3e7c9ffb29d9fb5b26090a884d180b5a31f880762b93dbad806cf97fa6390"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/execution-test01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5"
+    },
+    {
+      "path": "Native-1d1c0af1/native25/execution-test01/native.log",
+      "bytes": 228870,
+      "sha256": "9df668c27ccd34f118ae0362d2e9970b89f826ce004cc51adcd0f731db25541b"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/DISPATCH.json",
+      "bytes": 1155,
+      "sha256": "6ca2afcd363aa6890e6f406f41aab314f1dc7934b1c7d210fddb53170c524ac7"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/NATIVE-ROOT01-TERMINAL.json",
+      "bytes": 4133,
+      "sha256": "f94e785f5acdb21d60211b948c0b0b64055978938dcbbd4a6fe4f3bc516ecc4e"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/SOURCE-MANIFEST.json",
+      "bytes": 7568,
+      "sha256": "31ee0cf82b8fb250403c89cdd85a301f0a6971913c53c98734736a9851104a3c"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/STAGING-PREFLIGHT.json",
+      "bytes": 3999,
+      "sha256": "7d09f08aad7d1d977c0c9efbd638ec9875f9e535b835322475b4b1a92678db95"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/STAGING-RESULT.json",
+      "bytes": 8313,
+      "sha256": "856a5db208672bdd3c3da07ade0c44f03ea4acad36c097111548abb11cad61f9"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/TRANSFER-MANIFEST.json",
+      "bytes": 7075,
+      "sha256": "b45880dd4f7dfe36576289717cb5e3a14d419175a44a68613fb32595130e8849"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/controller/RUN_CONFIG.json",
+      "bytes": 730,
+      "sha256": "adb79b81eb2b63ef97e3dde244396b6c041857510d7e46de08ad98cbc20659da"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/controller/phase_guard.py",
+      "bytes": 5456,
+      "sha256": "030f94d650f979dc9ebab550692516ae5f29f3cc47e7c46ac478d99c057b558e"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/controller/resource_probe.py",
+      "bytes": 1493,
+      "sha256": "3c4fc438ab445860f6d32ab373e19e4e6681e45cd775cd306e9d1a4a858df996"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/controller/run_native.py",
+      "bytes": 11207,
+      "sha256": "99e7cab351b008333bfa7452ac404adb2eed87756758352124cc3feba3a7963c"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "74e3066d3f31629cf9b563289c29ccfe4e5e3e82148ddda0afcff3764eb51d28"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "ffc273df61dbb96bb3f60d9b48fc1a8cdf64c3dfa8f362fbe69cbd5dc7bb2849"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/PREFLIGHT.json",
+      "bytes": 3466,
+      "sha256": "b1dead8971f55b4186797e15a3c786cc0066ece4ab7b7ef3ef7ef62f1ecae355"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/RESULT.json",
+      "bytes": 15508,
+      "sha256": "675ac0a99b50e04e5030b1c4114bb441d6473137685194d211fe0b5a683bccc5"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/dump-package.json",
+      "bytes": 195081,
+      "sha256": "c926f7d3a919cd47988054ad34afa5aebfddea0cc9ba05d323aeafbab065418c"
+    },
+    {
+      "path": "Native-1d1c0af1/root30/execution-root01/dump-package.stderr.log",
+      "bytes": 777,
+      "sha256": "9d12312d545e56159c9198701f95a0081900f814d28e224d0fe12ec1640460da"
+    },
+    {
+      "path": "Native-371cb45a/DELTA-TRANSFER-MANIFEST.json",
+      "bytes": 1468,
+      "sha256": "3d816e470d927166e77345f47a39fa8c089e7b0abf26c47ccd2bbf44c2edad41"
+    },
+    {
+      "path": "Native-371cb45a/DISPATCH.json",
+      "bytes": 924,
+      "sha256": "30a478336e69c6a773b7de9f41920fd10077fb42055356db5d8c02021375f1ba"
+    },
+    {
+      "path": "Native-371cb45a/MANIFEST.json",
+      "bytes": 5134,
+      "sha256": "bc6e524f82c97aac3dc3337b677ef8e3d19ead0f36de9d76f17753749647e703"
+    },
+    {
+      "path": "Native-371cb45a/NATIVE-PRODUCT-IDENTITY.json",
+      "bytes": 128,
+      "sha256": "59241ccf928dbfe2805fdb071c208e1d669f0b7ce77b3c9babb63ff901fb2137"
+    },
+    {
+      "path": "Native-371cb45a/NATIVE-PRODUCT-IDENTITY02.json",
+      "bytes": 290,
+      "sha256": "a1c007f24b4027ad5e89fca4aae6dadd7ab0570622b5887c1b1f40b9ad0b2fcf"
+    },
+    {
+      "path": "Native-371cb45a/NATIVE-PRODUCT-IDENTITY03.json",
+      "bytes": 4742,
+      "sha256": "b66aa886a2b8f6187b5c1cd4b5605dc878a62339b184921698cf2f4effe036b1"
+    },
+    {
+      "path": "Native-371cb45a/NATIVE-TERMINAL-INSPECTION.json",
+      "bytes": 17397,
+      "sha256": "befd1207405aa2b0f3e0355327cd0e7491f4c3b6763e9d0cef0fe72a585e50eb"
+    },
+    {
+      "path": "Native-371cb45a/RECONCILIATION.json",
+      "bytes": 16429,
+      "sha256": "8775dc421d53008e96971e8460f5142e14256f721d7a2e65c46bed14729c154f"
+    },
+    {
+      "path": "Native-371cb45a/ROOT-INTAKE.json",
+      "bytes": 42566,
+      "sha256": "f95ff0753e5363e59b252498e9febdecf848783302222b562ddd8b2339a50001"
+    },
+    {
+      "path": "Native-371cb45a/SOURCE-MANIFEST.json",
+      "bytes": 60952,
+      "sha256": "e5becef29a29695dc5346b27550c89e5c43848e9537f33cf90d497ff38d82362"
+    },
+    {
+      "path": "Native-371cb45a/STAGING-RESULT.json",
+      "bytes": 4109,
+      "sha256": "939d157fe768f6d9d03fad56dd04b1cc1c7e95a7f692e709b046628e283b238b"
+    },
+    {
+      "path": "Native-371cb45a/START-OBSERVATION.json",
+      "bytes": 5668,
+      "sha256": "6071257d7a543da3d9cdf45242d3433525053eda8d1598ce1d6443298e7f1a57"
+    },
+    {
+      "path": "Native-371cb45a/TRANSFER-RECEIPT.json",
+      "bytes": 1060,
+      "sha256": "a6bedbb3307a76cabcb845878fe3c85b4d1cff8cd194cc00e14b9bc6f5203593"
+    },
+    {
+      "path": "Native-371cb45a/controller/RUN_CONFIG.json",
+      "bytes": 730,
+      "sha256": "44e5ccc6241c4a764bc7901fb3aee96a7fd41295aeb40f750f42627d8b0f0d5a"
+    },
+    {
+      "path": "Native-371cb45a/controller/phase_guard.py",
+      "bytes": 5441,
+      "sha256": "a169bdc3a6ce92596012124481bd98f14b91d0a5e2fa6316c05f15d00a4e6d44"
+    },
+    {
+      "path": "Native-371cb45a/controller/resource_probe.py",
+      "bytes": 1490,
+      "sha256": "0c8e932ed92ba3f8a6f23050ec8323f51c72479463380136e8c549800d803e2b"
+    },
+    {
+      "path": "Native-371cb45a/controller/run_native.py",
+      "bytes": 11484,
+      "sha256": "91263a5c172ad13b421df76e889bc7414dabc63385b900b96a2dd181255f9334"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/PREFLIGHT-FIRST.json",
+      "bytes": 1634,
+      "sha256": "85078463d5f7ec6d3a3e93d49bfb8b905b93ad19edb2239e5bd2f074cc78ab82"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/PREFLIGHT-SECOND.json",
+      "bytes": 1634,
+      "sha256": "0f75b903d4aea8d0341116119e41bd68ecab7039754a50ea2d15415ed109f17e"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/PREFLIGHT.json",
+      "bytes": 3471,
+      "sha256": "8dfb5331aa7e98dde7653984ff1c4c6c91c0de3b83960734ea7767a86a8e3498"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/RESULT.json",
+      "bytes": 124503,
+      "sha256": "eb9bb299f78dd99dbf2361014dc34ac6daf15dc0fb7b3667984d2acccb9f8beb"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/TOOLCHAIN.json",
+      "bytes": 311,
+      "sha256": "b699a25b03324b99d908f59ac3dee0eebcb2208951d81811513b2a65b12449e5"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/native.log",
+      "bytes": 267406,
+      "sha256": "0d08a876219aca98e7daabf8b12ab8c05e71ccd17b80f8648a97c4a32b497169"
+    },
+    {
+      "path": "Native-371cb45a/execution-test01/tests-swift-testing.xml",
+      "bytes": 3128,
+      "sha256": "0b2d9bf4c44b763dc952883754e78f388c36fb3dd984981da7aa8faa23daf61f"
+    },
+    {
+      "path": "Native-371cb45a/source/Package.swift",
+      "bytes": 2576,
+      "sha256": "c7b6d0b03eb7586c158ee754faf48959d757b64ffa0827968f5f77a502357336"
+    },
+    {
+      "path": "Native-371cb45a/source/Packages/HanlinAgentSDK/Tests/HanlinSchemaValidationTests/HanlinSchemaValidationTests.swift",
+      "bytes": 2933,
+      "sha256": "218dddb0bb69c9b440d17d81e17fe6f0fee1c62631cf4d545326deb29d0f7cdf"
+    },
+    {
+      "path": "Native-371cb45a/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppRequestLifetimeTests.swift",
+      "bytes": 4540,
+      "sha256": "c45b65971304d9279edbe71212d58a79257fa1613481d07c28e2bbc4d14b6c1e"
+    },
+    {
+      "path": "Native-371cb45a/source/Packages/HanlinPlatform/Tests/HanlinMiniAppCoreTests/HanlinMiniAppResponseValidationTests.swift",
+      "bytes": 9583,
+      "sha256": "9afd8e86f1754df5b4222e6f3ac2ff4b28126112f920da9a404c1f5d931cf1f4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8586,
+      "sha256": "ff84659db1ee35e5dd9169a62fc375a22f1c9fb6941ac0fd1da881ff696403d5"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 2466,
+      "sha256": "3355986fa323bf3868bd37881d6fbc1738c1f1a73eb3526be4a49820c90a37a7"
+    },
+    {
+      "path": "TEST-CALLSITE-PEER-REVIEW.json",
+      "bytes": 1244,
+      "sha256": "48072eca4c50a4549689a0c04788ee709d0a44ae77d6061f97e8ea33ede4ea99"
+    },
+    {
+      "path": "TestCallSiteCorrection.json",
+      "bytes": 1731,
+      "sha256": "82b07401c612ac4e40954214709e88c34d86a58eaad5f26e9bda28cfcd4f40a4"
+    },
+    {
+      "path": "graph-attempt01.log",
+      "bytes": 680,
+      "sha256": "6887c99c72a2653cd68aab168128e2ced2bb984251e8d223db178311abb84e79"
+    },
+    {
+      "path": "graph-attempt02-resource-check.log",
+      "bytes": 1280,
+      "sha256": "3652e8e12505f99d5ee5d1d39802c3ac97a0ed4362261357bda954c39f6b4ca0"
+    },
+    {
+      "path": "graph-attempt03-prefix.diff",
+      "bytes": 45056,
+      "sha256": "0dbcb5cc3d69bf8a7a028a58442692d24fc5695e2e61171cf0d0f4c78d6b3bcf"
+    },
+    {
+      "path": "graph-attempt03-prefix.json",
+      "bytes": 478,
+      "sha256": "e106952a8e506ab037d2419a65e1b2dca2862a84814396afd92e3e75a04588b2"
+    },
+    {
+      "path": "graph-attempt03.log",
+      "bytes": 726,
+      "sha256": "68c7667df2b3b20e613aee4edf7613a10ddcb4b84cfec3415a63c4f554171703"
+    },
+    {
+      "path": "graph-attempt04.log",
+      "bytes": 2468,
+      "sha256": "65721ad16fb0bc83a14edcfcac88b78d9d70388049c04201c4624b12d5b3279c"
+    },
+    {
+      "path": "graph-reproducibility.log",
+      "bytes": 2468,
+      "sha256": "d8b42a1e3b72d355e07b8d69cff57db50fadde8b1447da899de69e86b31af2c3"
+    },
+    {
+      "path": "original-resource-check.log",
+      "bytes": 107,
+      "sha256": "1cc736ee5ded1f80d4afd0ac028c3fd05635ef43820339b4bfc5552ac4078899"
+    },
+    {
+      "path": "regenerate_graph.py",
+      "bytes": 6547,
+      "sha256": "c3bcb9c63b54116189478a42516876d82828ec9212356bbb38bec8a16ce95aac"
+    },
+    {
+      "path": "test-call-site-correction.patch",
+      "bytes": 954,
+      "sha256": "2b7f03de25c4f9afb4f1ae51d6179e8d4c28e7a2a21e994181c34f1bb0946c3b"
+    }
+  ]
+}

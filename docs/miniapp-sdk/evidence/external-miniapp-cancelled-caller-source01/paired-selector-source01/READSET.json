@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "origins": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "role": "original runner: ordered selectors, native command, count verifier and all finite controls",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "bytes": 19171,
+      "sha256": "3791b4178c5cc49b64c38ead6f913284f29fc990c7223953aa74f2075f3771f1",
+      "gitBlob": "adb80d2a3430d8498c1cd86aca989d382940e466",
+      "role": "original portable test entrypoint and all nine existing methods",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "Scripts/ProductSplit/simulator_entitlements.py",
+      "bytes": 3658,
+      "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+      "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0",
+      "role": "unchanged sole sibling import; definition-only at import",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "Scripts/ProductSplit/paired_extra26.py",
+      "bytes": 33979,
+      "sha256": "b3ec17758b36e12fe329ce47cb08e483d906134c4185f7a64ae4a910a393835a",
+      "gitBlob": "f86d04f5d5a37b971ed0c802b5a3d6d627ae15e6",
+      "role": "unchanged frozen original54/extra26 admission and continuation",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "role": "unchanged actual result selector validation",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "bytes": 60562,
+      "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+      "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e",
+      "role": "authentic immutable old ordered25/AI29/extra26 fixture",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": ".github/workflows/validate-app-split.yml",
+      "bytes": 39855,
+      "sha256": "e8126142f626106b9b7dc444d20cf5d36382a24df0f92e4c6614ee2f4a4e74e5",
+      "gitBlob": "2a221e4192e0f571a60a0013f7eb1ef1cd93e6ea",
+      "role": "unchanged original workflow input, job and original Python native entry",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "bytes": 156923,
+      "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0",
+      "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792",
+      "role": "read as text by unchanged original signature-test method; no Swift import",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "bytes": 23420,
+      "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7",
+      "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+      "role": "read as text by unchanged original signature-test method; no Swift import",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "bytes": 13330,
+      "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+      "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a",
+      "role": "read as text by unchanged original signature-test method; no Swift import",
+      "originCommit": "5522d91ab5dc7e5027977e97e1bd115937861859"
+    }
+  ],
+  "byteBodiesRetainedAndHashed": true,
+  "noNewCopiesOfOriginalLargeFixtures": true,
+  "sourceAnchors": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "line": 59,
+      "meaning": "AI complete plan is authoring27 plus SDK04two, expected29"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "line": 1601,
+      "meaning": "exact original ordered17 + de-duplicated SDK04 additions"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "line": 1629,
+      "meaning": "runtime expected17/25, separate from AI TEST_PLANS"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "adb80d2a3430d8498c1cd86aca989d382940e466",
+      "line": 314,
+      "meaning": "original selected unittest class, genuine Swift source signatures"
+    }
+  ],
+  "compositionReferences": [
+    {
+      "kind": "frozen callback source packet, unchanged",
+      "manifest": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+      "readback": "bbbf994d6b1fcb4503e1b61bea28dd584c5aaf11",
+      "base": "ac1f71d3f0941c2b833245877288389b8966695d"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "role": "required candidate regression text in both portable phases; same test must later be compiled in the original native target"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "role": "prior product guard belongs to unchanged callback packet, not a companion product path"
+    },
+    {
+      "kind": "P independent callback source review; peer-reported actual immutable locator",
+      "gitBlob": "ece33ecbfccc36007758c6713f97698be2e289ee",
+      "bytes": 18829,
+      "sha256": "61182e96af47d8243c2152f3852cfe152bb5d597da8219840285f0b4e2381399",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "limits": [
+    "No complete current native product or binary is qualified by these source identities.",
+    "No GCP/Mac, compiler, unittest import/run, workflow dispatch, refs or commits occurred."
+  ]
+}

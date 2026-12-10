@@ -1,0 +1,194 @@
+{
+  "atUTC": "2026-12-09T18:28:21.061330+00:00",
+  "base": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "branch": "fix/share-system-fixture-oracle-20261209-3be487f3",
+  "capacityBeforeSource": {
+    "MemAvailableBytes": 9205317632,
+    "RAMFloorBytes": 1073741824,
+    "diskFloorBytes": 5368709120,
+    "freeBytes": 22472437760
+  },
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "rev-parse",
+        "0ea778e8f98f528e87e0bb901826d1c5b2a3a496^{commit}"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "config",
+        "--local",
+        "--get",
+        "extensions.worktreeConfig"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "true\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "ls-tree",
+        "-r",
+        "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+        "--",
+        "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "show-ref",
+        "--verify",
+        "--quiet",
+        "refs/heads/fix/share-system-fixture-oracle-20261209-3be487f3"
+      ],
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "show",
+        "0ea778e8f98f528e87e0bb901826d1c5b2a3a496:Packages/HanlinAppExtensionsSDK/Package.swift"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "// swift-tools-version: 6.2\nimport PackageDescription\n\nlet package = Package(\n    name: \"HanlinAppExtensionsSDK\",\n    platforms: [.iOS(\"27.0\"), .macOS(.v26)],\n    products: [\n        .library(name: \"HanlinShareExtensionUI\", targets: [\"HanlinShareExtensionUI\"]),\n        .library(name: \"HanlinMiniAppShareUI\", targets: [\"HanlinMiniAppShareUI\"]),\n        .library(name: \"HanlinNotificationExtension\", targets: [\"HanlinNotificationExtension\"]),\n        .library(name: \"HanlinTranslationUI\", targets: [\"HanlinTranslationUI\"]),\n        .library(name: \"HanlinKeyboardUI\", targets: [\"HanlinKeyboardUI\"]),\n        .library(name: \"HanlinNotificationContentUI\", targets: [\"HanlinNotificationContentUI\"]),\n        .library(name: \"HanlinCameraCaptureUI\", targets: [\"HanlinCameraCaptureUI\"])\n    ],\n    dependencies: [\n        .package(path: \"../HanlinAgentSDK\"),\n        .package(path: \"../HanlinPlatform\"),\n        .package(path: \"../HanlinPresentationSDK\"),\n        .package(path: \"../HanlinExpoRuntime\")\n    ],\n    targets: [\n        .testTarget(name: \"HanlinNotificationExtensionTests\", dependencies: [\"HanlinNotificationExtension\"]),\n        .testTarget(name: \"HanlinMiniAppShareUITests\", dependencies: [\n            \"HanlinMiniAppShareUI\",\n            \"HanlinShareExtensionUI\",\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ]),\n        .target(name: \"HanlinCameraCaptureUI\"),\n        .target(name: \"HanlinShareExtensionUI\", dependencies: [\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\")\n        ]),\n        .target(name: \"HanlinMiniAppShareUI\", dependencies: [\n            \"HanlinShareExtensionUI\",\n            \"HanlinTranslationUI\",\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptStore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinRichUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\")\n        ]),\n        .target(name: \"HanlinNotificationExtension\", dependencies: [\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\")\n        ]),\n        .target(name: \"HanlinKeyboardUI\", dependencies: [\n            \"HanlinTranslationUI\",\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\")\n        ]),\n        .target(name: \"HanlinNotificationContentUI\", dependencies: [\n            \"HanlinTranslationUI\",\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\")\n        ]),\n        .target(name: \"HanlinTranslationUI\", dependencies: [\n            .product(name: \"HanlinSchemaValidation\", package: \"HanlinAgentSDK\"),\n            .product(name: \"HanlinExpoWidgetNative\", package: \"HanlinExpoRuntime\"),\n            .product(name: \"HanlinScriptContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinExtensionContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinPlatformContracts\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptExtensions\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinScriptUI\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinChatCore\", package: \"HanlinPlatform\"),\n            .product(name: \"HanlinChatUI\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinPresentationKit\", package: \"HanlinPresentationSDK\"),\n            .product(name: \"HanlinLocalization\", package: \"HanlinPresentationSDK\")\n        ])\n    ],\n    swiftLanguageModes: [.v6]\n)\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "fix/share-system-fixture-oracle-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "0ea778e8f98f528e87e0bb901826d1c5b2a3a496"
+      ],
+      "returncode": 0,
+      "stderr": "Preparing worktree (new branch 'fix/share-system-fixture-oracle-20261209-3be487f3')\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-c",
+        "core.packedGitWindowSize=1m",
+        "-c",
+        "core.packedGitLimit=8m",
+        "-C",
+        "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+        "config",
+        "--worktree",
+        "core.sparseCheckoutCone",
+        "false"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "commonConfigBeforeSHA256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "error": "[Errno 17] File exists: '/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-system-fixture-oracle-3be487f3/info/sparse-checkout'",
+  "errorType": "FileExistsError",
+  "status": "FAILED_PRESERVED",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3"
+}

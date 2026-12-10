@@ -1,0 +1,108 @@
+{
+  "atUTC": "2026-12-09T02:01:59.776078+00:00",
+  "head": "9a47a7754de9b527e9f9808d00d618b519bd9af3",
+  "originalPlannerSHA256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+  "mapSHA256": "c0368a4b42d2f4a376c20465123d284c1d092da1d551e8635ece93599f776f81",
+  "exactEvidencePaths": [
+    "Evidence/ShareInboxInputKind-20261209/ADDED-TESTS.swift",
+    "Evidence/ShareInboxInputKind-20261209/AUTHORING-REF-QUERY.json",
+    "Evidence/ShareInboxInputKind-20261209/MANIFEST.json",
+    "Evidence/ShareInboxInputKind-20261209/PRODUCT.patch",
+    "Evidence/ShareInboxInputKind-20261209/PUBLICATION-NOTES.md",
+    "Evidence/ShareInboxInputKind-20261209/README.md",
+    "Evidence/ShareInboxInputKind-20261209/READSET-REFERENCE.json",
+    "Evidence/ShareInboxInputKind-20261209/REVERSAL.json",
+    "Evidence/ShareInboxInputKind-20261209/TEST-STATUS.json",
+    "Evidence/ShareInboxInputKind-20261209/WORKTREE-OWNERSHIP.json",
+    "Evidence/ShareInboxInputKind-20261209/original/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+    "Evidence/ShareInboxInputKind-20261209/original/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/INDEPENDENT-CHECKS.json",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/MANIFEST.json",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/ORIGINAL-CONTEXTS.json",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/README.md",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/REVIEW-METHOD-CORRECTION.json",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/REVIEW.json",
+    "Evidence/ShareInboxInputKind-20261209/peer-review/TRANSFER.json",
+    "Evidence/ShareInboxInputKind-20261209/provenance/ADDITIONAL-SOURCE-IDENTITY.json",
+    "Evidence/ShareInboxInputKind-20261209/provenance/IMPLEMENTATION-BASE-CHECK.json",
+    "Evidence/ShareInboxInputKind-20261209/provenance/SOURCE-IDENTITY.json",
+    "Evidence/ShareInboxInputKind-20261209/provenance/SOURCE-SCOPE.json",
+    "Evidence/ShareInboxInputKind-20261209/provenance/SOURCE-SEARCHES.json",
+    "Evidence/ShareInboxInputKind-20261209/provenance/TASK-READBACK.json",
+    "Evidence/ShareInboxInputKind-20261209/source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+    "Evidence/ShareInboxInputKind-20261209/source/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+    "Evidence/PresentationProfileSelection-20261209/FINAL-HANDOFF.json",
+    "Evidence/PresentationProfileSelection-20261209/INTAKE.json",
+    "Evidence/PresentationProfileSelection-20261209/README.md",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/EDIT-RESULT.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/EDIT-SOURCE.py",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/IMPACT.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/MANIFEST.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/OWNERSHIP-INBOX.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/PRODUCT.patch",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/READ-GUIDANCE.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/README.md",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/REVERSAL.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/SCOPE.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/SOURCE-CHECKS.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/WORKTREE-INITIALIZATION-FAILURE.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/WORKTREE-INITIALIZED.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/WORKTREE-RECONCILIATION.json",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/original/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/original/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/original/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/source/Packages/HanlinPresentationSDK/Sources/HanlinPresentationKit/PresentationProfile.swift",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/HostSurfaceDescriptorTests.swift",
+    "Evidence/PresentationProfileSelection-20261209/candidate01/source/Packages/HanlinPresentationSDK/Tests/HanlinPresentationKitTests/PresentationScopeTests.swift",
+    "Evidence/PresentationProfileSelection-20261209/peer-review/GIT-PROVENANCE.json",
+    "Evidence/PresentationProfileSelection-20261209/peer-review/INDEPENDENT-CHECKS.json",
+    "Evidence/PresentationProfileSelection-20261209/peer-review/MANIFEST.json",
+    "Evidence/PresentationProfileSelection-20261209/peer-review/REVIEW.json",
+    "Evidence/PresentationProfileSelection-20261209/peer-review/TRANSFER.json"
+  ],
+  "checks": {
+    "evidenceOnly": {
+      "changed_files_count": 55,
+      "affected_components": {},
+      "selected_groups": {},
+      "selected_tests": [],
+      "required_build_type": "None (Documentation / Non-Runtime Change)",
+      "simulator_required": false,
+      "device_build_required": false,
+      "ipa_packaging_required": false
+    },
+    "docsOnly": {
+      "changed_files_count": 1,
+      "affected_components": {},
+      "selected_groups": {},
+      "selected_tests": [],
+      "required_build_type": "None (Documentation / Non-Runtime Change)",
+      "simulator_required": false,
+      "device_build_required": false,
+      "ipa_packaging_required": false
+    },
+    "mapOnly": {
+      "changed_files_count": 1,
+      "affected_components": {
+        "ci_router": [
+          "directly modified: Scripts/CI/affected-validation-map.json"
+        ]
+      },
+      "selected_groups": {
+        "ci_router": [
+          "component 'ci_router' was affected (directly modified: Scripts/CI/affected-validation-map.json)"
+        ]
+      },
+      "selected_tests": [],
+      "required_build_type": "Phase 1 Swift Package & Baseline Validation",
+      "simulator_required": false,
+      "device_build_required": false,
+      "ipa_packaging_required": false
+    }
+  },
+  "unknownSiblingRejections": [
+    "Evidence/ShareInboxInputKind-20261209/unlisted-new-proof.json",
+    "Evidence/PresentationProfileSelection-20261209/unlisted-new-proof.json"
+  ],
+  "fullCLIReplayed": false
+}

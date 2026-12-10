@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "kind": "INDEPENDENT_PEER_SEPARATE_FINAL_READBACK",
+  "atUTC": "2026-12-10T02:25:50.992108+00:00",
+  "review": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/REVIEW.json",
+    "bytes": 22372,
+    "sha256": "7807c8348104ef783c9b319e4a311c927a9366af808410b2730f84c1a5249926",
+    "mode": "0o644"
+  },
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/MANIFEST.json",
+    "bytes": 5644,
+    "sha256": "005d925508dff704037e5ca0190a4266fbd8ae665e99104b5ec7e6c14542eccf",
+    "mode": "0o644"
+  },
+  "payloadCount": 24,
+  "payloadBytes": 159467,
+  "allPayloadBytesModesExact": true,
+  "reviewEvidenceReferences": 28,
+  "allReviewReferencesExact": true,
+  "sourceVerdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "productSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+  "testSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "authorManifestSHA256": "5a5b9d96e4a3bfb7bb6a64fba68106ddfb29cf3d6c61f55016152be09a102837",
+  "newTestGeneratorCompilerMacOrGitMutationActions": 0,
+  "immutableCohort": "The manifest covers the24 declared peer payloads. This separate readback and coordination/release records are not self-included."
+}

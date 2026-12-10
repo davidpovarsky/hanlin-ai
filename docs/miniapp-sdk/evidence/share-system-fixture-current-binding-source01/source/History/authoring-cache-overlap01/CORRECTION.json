@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-09T20:04:46.038455+00:00",
+  "kind": "PRE_FREEZE_SOURCE_REVIEW_CORRECTION",
+  "finding": "A generic descendant cache path could overlap Vendor/HanlinSDK or an emitted data file. Fix the cache binding to the explicit new NativeArtifacts child already documented; append those two meaningful negative variants.",
+  "candidateExecuted": false,
+  "testsExecuted": false,
+  "changes": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "beforeSHA256": "fc334c09f67039dc93254058cdef7c0c298fcc144a89f292ef146526f888e6d6",
+      "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9",
+      "bytes": 14873
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-binding-3be487f3/Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "beforeSHA256": "c278e27e25e425cc3800ba91bab52be075bc33397bbd4f17de665df8809dd1c0",
+      "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c",
+      "bytes": 30449
+    }
+  ]
+}

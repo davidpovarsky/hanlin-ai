@@ -1,0 +1,162 @@
+{
+  "atUTC": "2026-12-09T19:40:24.188135+00:00",
+  "scope": "SEPARATE_POST_BASELINE_KNOWN_PAIR_AND_INPUT_CUSTODY",
+  "originalResultSHA256": "2424a462684f7c1623da76ee8a32aa8a245a997ab3be0b84cda921957c90f6b9",
+  "originalResultReturncode": 1,
+  "originalOnePostwaitObservation": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "separateLaterSamples": [
+    {
+      "atUTC": "2026-12-09T19:40:23.983201+00:00",
+      "pid": 3904834,
+      "pgid": 3904834,
+      "pidState": "ESRCH",
+      "pgidState": "ESRCH"
+    },
+    {
+      "atUTC": "2026-12-09T19:40:24.183420+00:00",
+      "pid": 3904834,
+      "pgid": 3904834,
+      "pidState": "ESRCH",
+      "pgidState": "ESRCH"
+    }
+  ],
+  "sourceInputRows": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308674,
+      "mtimeNS": 1796844192273260590
+    },
+    {
+      "path": "PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308682,
+      "mtimeNS": 1796844192273260590
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308685,
+      "mtimeNS": 1796844192274267671
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308686,
+      "mtimeNS": 1796844192276053702
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308688,
+      "mtimeNS": 1796844388739567471
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1,
+      "device": 2049,
+      "inode": 6308691,
+      "mtimeNS": 1796844192279261212
+    }
+  ],
+  "protectedMetadata": [
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/index",
+      "bytes": 4985546,
+      "sha256": "6fd9e8720610fde7bafada97d06a6a8e6f24381a02f6554216b6fa9d4a69b00a",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/HEAD",
+      "bytes": 69,
+      "sha256": "f0e12fb4516cf778a2cfc566611d8856628a595245961fbc6381929bf13c55a5",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-media-replay-manual-validation-3be487f3/info/sparse-checkout",
+      "bytes": 213,
+      "sha256": "b03631062db82b1063efae89b063fa0ca9cd6633992a5ead82d07cc2caea0ddf",
+      "mode": 436,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": 440,
+      "uid": 0,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/refs/heads/fix/media-replay-manual-validation-20261209-3be487f3",
+      "bytes": 41,
+      "sha256": "f3fb632477dc657a5bcd2170b07f48f1bebc1decbdd68932b2c0c1f5ac4feab3",
+      "mode": 432,
+      "uid": 0,
+      "nlink": 1
+    }
+  ],
+  "head": "f43a5753216da626774ee2b2d0b0b00b4d0852c0",
+  "statusSHA256": "3e5c8f03b5b64a1281d83418170524ff54259f579ad89a9791123c63dddcbffc",
+  "temporaryDirectoryEmpty": true,
+  "ownedAllocatedBytes": 7282688,
+  "assertionReproduction": {
+    "testMethodsRun": 9,
+    "passingMethods": [
+      "test_media_replay_manual_rule_keeps_prose_evidence_and_unlisted_siblings_no_impact",
+      "test_media_replay_manual_rule_preserves_unmapped_path_failure",
+      "test_media_replay_manual_rule_does_not_claim_shared_dependency_coverage"
+    ],
+    "failedMethodNames": [
+      "test_media_replay_dedicated_paths_require_the_existing_manual_job",
+      "test_media_replay_manual_report_combines_only_changed_dedicated_files",
+      "test_media_replay_manual_report_preserves_automatic_execution_outputs",
+      "test_media_replay_manual_requirement_preserves_mixed_app_routing",
+      "test_media_replay_manual_requirement_remains_not_run_under_full_validation",
+      "test_media_replay_manual_requirement_survives_exact_app_selection"
+    ],
+    "failedMethods": 6,
+    "failedAssertionSubcases": 9,
+    "noImportResourceOrInfrastructureErrorInRaw": true
+  },
+  "baselineRSS": "Not recorded by the original nonzero-return path; per-process original RLIMIT_AS remains 256 MiB.",
+  "limits": "Known recorded PID/PGID only; no arbitrary descendants, global idleness, physical resource reclamation or native acceptance.",
+  "sourceEditsDuringCustody": 0
+}

@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_dynamic_package_boundaries"
+  ],
+  "cwd": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/candidate01/source",
+  "startedUTC": "2026-12-10T07:48:25.743299+00:00",
+  "endedUTC": "2026-12-10T07:48:26.159834+00:00",
+  "elapsedSeconds": 0.4165385130327195,
+  "pid": 121606,
+  "pgid": 121606,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 0,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "ce89682b3652545147e8c071c44402a9769f12b2daf286ac7ea3ebe7be224ab3",
+  "stdout": "",
+  "stderr": "test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest) ... ok\ntest_existing_flattened_modules_still_flatten_but_retained_product_does_not (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_existing_flattened_modules_still_flatten_but_retained_product_does_not) ... ok\ntest_explicit_test_roots_reuse_existing_closure_and_renderer (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_explicit_test_roots_reuse_existing_closure_and_renderer) ... ok\ntest_generator_rejects_a_static_bypass_to_a_retained_module (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_generator_rejects_a_static_bypass_to_a_retained_module) ... ok\ntest_generator_rejects_ambiguous_package_names_and_generic_path_identities (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_generator_rejects_ambiguous_package_names_and_generic_path_identities) ... ok\ntest_installer_detects_transitive_product_cycle (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_detects_transitive_product_cycle) ... ok\ntest_installer_rejects_missing_product_and_duplicate_module_owner (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_rejects_missing_product_and_duplicate_module_owner) ... ok\ntest_installer_rejects_unavailable_transitive_manifest (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_rejects_unavailable_transitive_manifest) ... ok\ntest_installer_selects_transitive_packages_original_sources_and_binaries_once (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_installer_selects_transitive_packages_original_sources_and_binaries_once) ... ok\ntest_invalid_test_roots_and_profile_combinations_reject (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject) ... ok\ntest_nativescript_dynamic_owner_keeps_original_sibling_binary_locations (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_nativescript_dynamic_owner_keeps_original_sibling_binary_locations) ... ok\ntest_path_escape_and_symlink_boundary_are_rejected_before_evaluation (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_path_escape_and_symlink_boundary_are_rejected_before_evaluation) ... ok\ntest_read_only_closure_check_detects_missing_sources_and_manifest_drift (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_read_only_closure_check_detects_missing_sources_and_manifest_drift) ... ok\ntest_selected_native_api_profile_does_not_retain_node_or_its_binary (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_selected_native_api_profile_does_not_retain_node_or_its_binary) ... ok\ntest_unreferenced_nested_product_never_materializes_its_sources (test_dynamic_package_boundaries.DynamicPackageBoundaryTests.test_unreferenced_nested_product_never_materializes_its_sources) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.112s\n\nOK\n"
+}

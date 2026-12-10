@@ -1,0 +1,29 @@
+{
+  "atUTC": "2026-12-09T20:17:31.349004+00:00",
+  "sourceAndIndexUnchanged": true,
+  "wholeInverseExact": true,
+  "operations": 15,
+  "helperBodiesExact": true,
+  "helperNames": [
+    "allocation",
+    "git",
+    "write"
+  ],
+  "loopExact": true,
+  "loopBytes": 1639,
+  "loopSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603",
+  "all16CurrentInputRowsBound": true,
+  "all10ProtectedMetadataRowsBound": true,
+  "PythonGitIdentitiesExact": true,
+  "sourceManifestUnchanged": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+  "hostObservedFreeBytes": 15296864256,
+  "hostObservedAvailableRAMBytes": 6241210368,
+  "candidateExecuted": false,
+  "testsRun": false,
+  "MacCalls": 0,
+  "diagnostic": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-driver-authoring-diagnostics01/INITIAL-LOOP-BOUNDARY-RESULT.json",
+    "sha256": "b7a053145a786224ad7e153609c22ed97ac0cb426f1a1ecfda08f7129c25fca3",
+    "cause": "Initial static slice excluded final newline; exact original 1639-byte loop is now bound. No earlier driver namespace or candidate run."
+  }
+}

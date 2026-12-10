@@ -1,0 +1,1302 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-08T08:42:30.945623+00:00",
+  "reviewer": "/root",
+  "ownerCommit": "42ceb3fa7b6093db51b721fc896488c8aac1a2ed",
+  "ownerParent": "0298693aab0e04d9faecf7a6a09e8726e1cbe69a",
+  "ownerPrefix": "Evidence/Lower19RuntimePackaging02Build-20261208",
+  "manifestSHA256": "2ee98143ce01533a1b7d55811663d072be0141bdccd7f7b50f09bbd08210edda",
+  "verifiedGitPayloadCount": 27,
+  "verifiedGitPayloads": [
+    {
+      "path": "Admission/CONFIG-ACTIVATION.patch",
+      "bytes": 1759,
+      "sha256": "4378a3dcbb6d0d1c835a1af8fe0e8c534c4976810662a52ba0536f4221f6f0c1",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/CONFIG-ACTIVATION.patch",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/CONFIG-ACTIVATION.patch",
+      "gitBlobOID": "10351903a1375af6a5608f4f9058cc0dbbc052f3",
+      "verified": true
+    },
+    {
+      "path": "Admission/CONFIG-REVIEW.json",
+      "bytes": 765,
+      "sha256": "bee90109575c79bf7055fc5752330671b83e94b0126ce44844cffd10e81aee48",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/CONFIG-REVIEW.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/CONFIG-REVIEW.json",
+      "gitBlobOID": "2df211f4681178c04765d07a8715d42ad027a12b",
+      "verified": true
+    },
+    {
+      "path": "Admission/DISPATCH.py",
+      "bytes": 1614,
+      "sha256": "ab083ee37d0457c04ad39b1e57eca7aee6e38ee4722acd0ae43c3b6b7c5007f8",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/DISPATCH.py",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/DISPATCH.py",
+      "gitBlobOID": "313d2afd06684cd1051c64728790bffcd5a369cc",
+      "verified": true
+    },
+    {
+      "path": "Admission/FRESH-ORIGINAL-INBOX.json",
+      "bytes": 6266,
+      "sha256": "fe90f5f5fd61742fa3a99544fc5fc9109de3ba3e7bedea4cb3b64428a9e4c0d6",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/FRESH-ORIGINAL-INBOX.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/FRESH-ORIGINAL-INBOX.json",
+      "gitBlobOID": "d1b08493013939d5ae1d50a32bd9a1bcb437407a",
+      "verified": true
+    },
+    {
+      "path": "Admission/PEER-DISPATCH-LEDGER.json",
+      "bytes": 821,
+      "sha256": "c51bec1acec30e92bed60060577050f8ff7b56075ebd89ac99240c1b074b17af",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/PEER-DISPATCH-LEDGER.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/PEER-DISPATCH-LEDGER.json",
+      "gitBlobOID": "861a621f269aa05c27d5073ec52d46190f4e164f",
+      "verified": true
+    },
+    {
+      "path": "Admission/PRE-DISPATCH-INBOX.json",
+      "bytes": 4592,
+      "sha256": "043e2f9cdcc5a460fa72fe248aa843e2de8f4c7e5d72e1ea5c7f8a474e32f115",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/PRE-DISPATCH-INBOX.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/PRE-DISPATCH-INBOX.json",
+      "gitBlobOID": "dcdb1fe0ec1ddf7011b65a241ba0ec37abe463ce",
+      "verified": true
+    },
+    {
+      "path": "Admission/ROOT-ADMISSION.json",
+      "bytes": 12876,
+      "sha256": "762bb1728466dd68852e35ebd80c2fb56a0da938a90a8c0574f48e268dcda281",
+      "recordedSourceMode": 436,
+      "workingCopyMode": 436,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/ROOT-ADMISSION.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/ROOT-ADMISSION.json",
+      "gitBlobOID": "b9f6b1f85a8e6b930dcba2cbaf2c4d669c3c8b32",
+      "verified": true
+    },
+    {
+      "path": "Admission/RUN_CONFIG.json",
+      "bytes": 5415,
+      "sha256": "ef2ca625c06878b0aa1afb1a339b56c9e2e6266d7488220eb33072ab8a4fbf80",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/RUN_CONFIG.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/RUN_CONFIG.json",
+      "gitBlobOID": "490934af177a2672ca76adb2bbecee4d2b95ca0b",
+      "verified": true
+    },
+    {
+      "path": "Admission/STAGE-ACTUAL.py",
+      "bytes": 52052,
+      "sha256": "d6c49263006a7ca0737003ccf676ba124a0d130c187e8173d8692900580e392d",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/STAGE-ACTUAL.py",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/STAGE-ACTUAL.py",
+      "gitBlobOID": "418e57fcac5dad32a46102dbaea460fd96843ac0",
+      "verified": true
+    },
+    {
+      "path": "Admission/controller-packet.json.gz",
+      "bytes": 33964,
+      "sha256": "63719353fa8764bf520cce15ced4c31494cadda0611f9ef395eff33b6dde2a68",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/runtime-packaging02-build-admission01/controller-packet.json.gz",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Admission/controller-packet.json.gz",
+      "gitBlobOID": "1c60a3e0a4df97a3851d257c3a22d8af66929750",
+      "verified": true
+    },
+    {
+      "path": "Commands/PACK-COMPACT.py",
+      "bytes": 6904,
+      "sha256": "9fd547a72c1984c6a6e4a0418fda41183901ecbe982fd851ad730d532544c730",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Commands/PACK-COMPACT.py",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Commands/PACK-COMPACT.py",
+      "gitBlobOID": "1c58087015ba95a90ed78b3b85dafab5e875e2e9",
+      "verified": true
+    },
+    {
+      "path": "Commands/POSTFLIGHT.py",
+      "bytes": 5733,
+      "sha256": "2591c643e3e565fa3feb5a254c094896e255307d5660825e1be17c20e64c3880",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Commands/POSTFLIGHT.py",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Commands/POSTFLIGHT.py",
+      "gitBlobOID": "22cf4e3c523f79cd3b8e5385fc0a4750b9d9e944",
+      "verified": true
+    },
+    {
+      "path": "Commands/PRODUCT-REVIEW.py",
+      "bytes": 6746,
+      "sha256": "f1e523c1fd5e067ba1393bfe25d1d1b02c0c37ed73eb899c4f48d21047e06a3f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Commands/PRODUCT-REVIEW.py",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Commands/PRODUCT-REVIEW.py",
+      "gitBlobOID": "46ad712a996e2cc39ce482a12f51dfbe8344c58a",
+      "verified": true
+    },
+    {
+      "path": "INSTALLED-XCTESTRUN-MANPAGE-READ.json",
+      "bytes": 7842,
+      "sha256": "ecddf866859619b6ec3ce329b51a875adef450672a0fe03261feefa59441ec8d",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/INSTALLED-XCTESTRUN-MANPAGE-READ.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/INSTALLED-XCTESTRUN-MANPAGE-READ.json",
+      "gitBlobOID": "03988268df6924a5f96969ecedc929f2b7508e35",
+      "verified": true
+    },
+    {
+      "path": "INTAKE.json",
+      "bytes": 950,
+      "sha256": "ae3725ef21deedc14379939a7d2d4d4c2d79c387849a3f720840c26ad6ed9ada",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/INTAKE.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/INTAKE.json",
+      "gitBlobOID": "80b2763dc27a85f7da06f0bd4f33745bdd00b113",
+      "verified": true
+    },
+    {
+      "path": "NATIVE-PAYLOAD-MANIFEST.json",
+      "bytes": 13309,
+      "sha256": "f710a0ada075d0c98a916742124ed36304fea168061a6f810a238fd48bd2d05e",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/manifest.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/NATIVE-PAYLOAD-MANIFEST.json",
+      "gitBlobOID": "99d3d6b2b380e1d2d2e58d27e2c13976dd6a549c",
+      "verified": true
+    },
+    {
+      "path": "Native/PACKAGING02-BUILD-POSTFLIGHT.json",
+      "bytes": 10423,
+      "sha256": "9a48798a2cb8d0dbf1532b5871ea7c1b1ff0f9d748dead5056d29042ba5df67f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/PACKAGING02-BUILD-POSTFLIGHT.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Native/PACKAGING02-BUILD-POSTFLIGHT.json",
+      "gitBlobOID": "d117c4fa97d6b33243cf07fcd06b885d65e357c0",
+      "verified": true
+    },
+    {
+      "path": "Native/PACKAGING02-PRODUCT-REVIEW.json",
+      "bytes": 140593,
+      "sha256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/PACKAGING02-PRODUCT-REVIEW.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Native/PACKAGING02-PRODUCT-REVIEW.json",
+      "gitBlobOID": "92e5b31fda9f0c3645b2ce766a9ad41e6dd20182",
+      "verified": true
+    },
+    {
+      "path": "Native/PACKAGING02-RESOURCE-LINK-ASSESSMENT.json",
+      "bytes": 17961,
+      "sha256": "0c11b0bb4923f58029da9f73051a0aef8f7c05a91dbef9d140196770c62cc959",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/PACKAGING02-RESOURCE-LINK-ASSESSMENT.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Native/PACKAGING02-RESOURCE-LINK-ASSESSMENT.json",
+      "gitBlobOID": "9e4f8de1e89dc4e96d2047189ebac76815bf4601",
+      "verified": true
+    },
+    {
+      "path": "Native/STAGE-RUNTIME-PACKAGING02-BUILD.json",
+      "bytes": 10177,
+      "sha256": "ba4a9f18022978c7cf4123d9272ad251631b3734d1204969eee05aeeba2d47fe",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/STAGE-RUNTIME-PACKAGING02-BUILD.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Native/STAGE-RUNTIME-PACKAGING02-BUILD.json",
+      "gitBlobOID": "8ecaf711518c318b18abfa1095c7822bd762ea26",
+      "verified": true
+    },
+    {
+      "path": "Native/execution-runtime-packaging02/RESULT.json",
+      "bytes": 802422,
+      "sha256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/execution-runtime-packaging02/RESULT.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Native/execution-runtime-packaging02/RESULT.json",
+      "gitBlobOID": "00f218a64d8679a7958afbb762d28dee29e41767",
+      "verified": true
+    },
+    {
+      "path": "Native/execution-runtime-packaging02/native.log",
+      "bytes": 266748,
+      "sha256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/Native/execution-runtime-packaging02/native.log",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/Native/execution-runtime-packaging02/native.log",
+      "gitBlobOID": "b93501b35677416cd60393b6c3077f32e27ca819",
+      "verified": true
+    },
+    {
+      "path": "PUBLICATION-WHITESPACE-REVIEW.json",
+      "bytes": 3514,
+      "sha256": "6db28307d1831e4521b804b4eaf6131f9c6bc1494f589acbf28042e8c353b717",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "derived publication-only raw-byte preservation review",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/PUBLICATION-WHITESPACE-REVIEW.json",
+      "gitBlobOID": "d341f2f4938a8eaf5671cfa412b2cef09c588a65",
+      "verified": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 5406,
+      "sha256": "85394d46066772fae5328e9c83c1bbadb38014bf5663cc0147c2b0ab861fe607",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "derived publication narrative",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/README.md",
+      "gitBlobOID": "3a72c5b5b947cb149ce91b84ef540dd31e961047",
+      "verified": true
+    },
+    {
+      "path": "SENTINEL-JOB.json",
+      "bytes": 124755,
+      "sha256": "790be623b343894bd566492189f0e7bfd42c2bdf9acb9b9095e63bf163b419d9",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/SENTINEL-JOB.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/SENTINEL-JOB.json",
+      "gitBlobOID": "0fa58f310f1820fff6660820e404b87bc6fb50f9",
+      "verified": true
+    },
+    {
+      "path": "XCODE-PACKAGING-SOURCE-ASSESSMENT.json",
+      "bytes": 4561,
+      "sha256": "4c85497dd0afc86316b1a300b060e594a34384f52ef6ca4b1280d7d73c5b4d50",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/XCODE-PACKAGING-SOURCE-ASSESSMENT.json",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/XCODE-PACKAGING-SOURCE-ASSESSMENT.json",
+      "gitBlobOID": "53fea9163336f6e76f77954430a532bf14386caa",
+      "verified": true
+    },
+    {
+      "path": "compact-proof.zip",
+      "bytes": 275830,
+      "sha256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+      "recordedSourceMode": 420,
+      "workingCopyMode": 420,
+      "gitTrackedMode": "100644",
+      "sourcePath": "/mnt/development/projects/evidence/hanlin-openui-share-3be487f3/native-plan/rich-state19-7e906-reuse/actual-runtime-packaging02-build01/compact-proof.zip",
+      "gitPath": "Evidence/Lower19RuntimePackaging02Build-20261208/compact-proof.zip",
+      "gitBlobOID": "b351312e3a6fc6d36aa0fb5724b84a936f66aee0",
+      "verified": true
+    }
+  ],
+  "priorOwnerTreeEntries": 23133,
+  "priorEntriesPreserved": true,
+  "nativeArchiveIndependentIntake": {
+    "utc": "2026-12-08T08:31:20.125612+00:00",
+    "zipSHA256": "f10299a8d7ed24604cf3d2090f781e7fd048653ea58d8ff210dcdff9ef94f568",
+    "manifestSHA256": "f710a0ada075d0c98a916742124ed36304fea168061a6f810a238fd48bd2d05e",
+    "verifiedPayloads": [
+      {
+        "path": "PACKAGING02-BUILD-POSTFLIGHT.json",
+        "bytes": 10423,
+        "mode": 420,
+        "sha256": "9a48798a2cb8d0dbf1532b5871ea7c1b1ff0f9d748dead5056d29042ba5df67f"
+      },
+      {
+        "path": "PACKAGING02-PRODUCT-REVIEW.json",
+        "bytes": 140593,
+        "mode": 420,
+        "sha256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855"
+      },
+      {
+        "path": "PACKAGING02-RESOURCE-LINK-ASSESSMENT.json",
+        "bytes": 17961,
+        "mode": 420,
+        "sha256": "0c11b0bb4923f58029da9f73051a0aef8f7c05a91dbef9d140196770c62cc959"
+      },
+      {
+        "path": "PREPARED_CONSUMER_BINDING.json",
+        "bytes": 32861,
+        "mode": 420,
+        "sha256": "b2c43d7ab297b248f75d4f6ea95f8ffff9a7b3bd4ed3e9f6ab2aaf38c55fef50"
+      },
+      {
+        "path": "PREPARED_INPUTS.json",
+        "bytes": 149325,
+        "mode": 420,
+        "sha256": "936e1a7b0c5ec15e46007dddb25a99cd4ac1258b9a82167f66e44068eb9d64e5"
+      },
+      {
+        "path": "PREPARED_LOOKUP02_BINDING.json",
+        "bytes": 2320,
+        "mode": 420,
+        "sha256": "b838553f0124bc77e540de8cbf3fd38b7746c33e4e5b964a71bdb12923fc8b99"
+      },
+      {
+        "path": "PREPARED_RUNTIME_PACKAGING02_BINDING.json",
+        "bytes": 1478,
+        "mode": 420,
+        "sha256": "9bd3fe48e1e23223eeb7bcc87532d86c0bc257eb811a29f661ee199fb6e930b3"
+      },
+      {
+        "path": "STAGE-RUNTIME-PACKAGING02-BUILD.json",
+        "bytes": 10177,
+        "mode": 420,
+        "sha256": "ba4a9f18022978c7cf4123d9272ad251631b3734d1204969eee05aeeba2d47fe"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/LOOKUP_EXPECTED.json",
+        "bytes": 18886,
+        "mode": 420,
+        "sha256": "5b53e6928c77f2e31914da21972e82c93aa3f7786bd0b7a3ca5b624f013236ed"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/RUN_CONFIG.json",
+        "bytes": 5415,
+        "mode": 420,
+        "sha256": "ef2ca625c06878b0aa1afb1a339b56c9e2e6266d7488220eb33072ab8a4fbf80"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/owned_workers.py",
+        "bytes": 8541,
+        "mode": 420,
+        "sha256": "a843d1b5e57e03836ff2fb71459bb1790bbf3a2e67500c38de5c516fff8ecf40"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/phase_guard.py",
+        "bytes": 7287,
+        "mode": 420,
+        "sha256": "fe820cfbb57e54c1e53ee74b52dd42c423ad81b3e32684c5e3084b7619e09e3b"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/prepare_native.py",
+        "bytes": 3089,
+        "mode": 420,
+        "sha256": "98abb0b88386276e4ce34fcb434721c6b9e94cf572c9bd7d4f2965edd2e9bb74"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/resource_probe.py",
+        "bytes": 4643,
+        "mode": 420,
+        "sha256": "c4314253428be03f177882ed233d1e88051ac4513407da9a39994c10bf8a092a"
+      },
+      {
+        "path": "controller-runtime-packaging02-build/run_phase.py",
+        "bytes": 23917,
+        "mode": 420,
+        "sha256": "fac9c0360de86273fa1f1e3fc27dfad389fbe20b29d8db3f7dc22ee76f69656b"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Data/data.0~VYtmmd35ES1zHITefHga7QysJ-r2SLXJuHlNFinIvjurtOprqSE7hY71lXPoPwOdc_9bqQaYpszf_2PXomXuRA==",
+        "bytes": 347,
+        "mode": 420,
+        "sha256": "fad7932687058c7bacf7793b752e7112cf4d47e47a09ed1d43a22e98bc0d94a9"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Data/data.0~fgGEBBfETxfOwzowLmC-m6nDPFlHjD4-ld5-3hhiIRiR3pSVxK1QT_RRwgq6VTp5o-M2bfdk98xqBxEiVhqA0Q==",
+        "bytes": 1659,
+        "mode": 420,
+        "sha256": "a0b73e21dcb9564feaa78d7378841779a9d61b366ff5ffd50715907289382b34"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Data/data.0~u5Sfxyze7EI7O10qVb8CKBdbJvVEqiD6xc8tTSW5LgWwNWO7Trit8wsPPVapWjgSBetbJp66nZXO2k18nzSyQw==",
+        "bytes": 38450,
+        "mode": 420,
+        "sha256": "89807e59ba9f20369dbc74173b883f96883f16fd290540a795b48659ad04652e"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Data/refs.0~VYtmmd35ES1zHITefHga7QysJ-r2SLXJuHlNFinIvjurtOprqSE7hY71lXPoPwOdc_9bqQaYpszf_2PXomXuRA==",
+        "bytes": 1,
+        "mode": 420,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Data/refs.0~fgGEBBfETxfOwzowLmC-m6nDPFlHjD4-ld5-3hhiIRiR3pSVxK1QT_RRwgq6VTp5o-M2bfdk98xqBxEiVhqA0Q==",
+        "bytes": 133,
+        "mode": 420,
+        "sha256": "8eee44a4a38cdea152625ca3ff41351dde3ce859b3373a92ba13b908dd7cb827"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Data/refs.0~u5Sfxyze7EI7O10qVb8CKBdbJvVEqiD6xc8tTSW5LgWwNWO7Trit8wsPPVapWjgSBetbJp66nZXO2k18nzSyQw==",
+        "bytes": 1,
+        "mode": 420,
+        "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+      },
+      {
+        "path": "execution-runtime-packaging02/Build.xcresult/Info.plist",
+        "bytes": 776,
+        "mode": 420,
+        "sha256": "cac4edc522105d116c462fcb23ccbe46803e2c2a263326760f4afaa5f14bbb0d"
+      },
+      {
+        "path": "execution-runtime-packaging02/POSTFLIGHT-RESOURCE.json",
+        "bytes": 4025,
+        "mode": 420,
+        "sha256": "5cae90f0ca9024e19617f9f90cb4039d0499a1dfa6b1c85036added23a6a8632"
+      },
+      {
+        "path": "execution-runtime-packaging02/PREFLIGHT.json",
+        "bytes": 8328,
+        "mode": 420,
+        "sha256": "36e19ace10c49fab60b3c732d4103b4206444ebe560231293700805c76d8dccd"
+      },
+      {
+        "path": "execution-runtime-packaging02/RESOURCE-ADMISSION-FIRST.json",
+        "bytes": 4027,
+        "mode": 420,
+        "sha256": "62f4b412d2627cd02362ff4d1aa92ccce3a8053eb2f7996f23181e26826c9fb9"
+      },
+      {
+        "path": "execution-runtime-packaging02/RESOURCE-ADMISSION-SECOND.json",
+        "bytes": 4027,
+        "mode": 420,
+        "sha256": "0d34cba27ba6193c0624be30fca037e375c0cf0861b041ecefe6994522d5ee09"
+      },
+      {
+        "path": "execution-runtime-packaging02/RESULT.json",
+        "bytes": 802422,
+        "mode": 420,
+        "sha256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f"
+      },
+      {
+        "path": "execution-runtime-packaging02/native.log",
+        "bytes": 266748,
+        "mode": 420,
+        "sha256": "eb6a2c13752d120d575db28b6de84b6b3462cf55ca9cf54767b629dd69a78595"
+      },
+      {
+        "path": "fixture-runtime-packaging02/FIXTURE_COMPLETE_MANIFEST.json",
+        "bytes": 40040,
+        "mode": 420,
+        "sha256": "7421980cfc19032e71df3bf6b4f815961219bb639c053feb9b3eab51059f96cd"
+      },
+      {
+        "path": "fixture-runtime-packaging02/SOURCE_MANIFEST.json",
+        "bytes": 57261,
+        "mode": 420,
+        "sha256": "f431afe69bccfac6ac0463d15c69c26d4be30d1d830406346595eb6cf5ce1bc5"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.pbxproj",
+        "bytes": 37284,
+        "mode": 420,
+        "sha256": "3d92c29c0f0843a90deeaaa327a1bc7f472beff44e5a0b995b219ecaf35a6791"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+        "bytes": 135,
+        "mode": 420,
+        "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/HanlinRichStateLab.xcodeproj/xcshareddata/xcschemes/HanlinRichStateLab.xcscheme",
+        "bytes": 4936,
+        "mode": 420,
+        "sha256": "55eebb221723382e806d3811d669316e2a133e0145538b417206b9c5064720a1"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/OriginalResources.json",
+        "bytes": 3215,
+        "mode": 420,
+        "sha256": "d650b62b54a295c9d76fb9b53eba0b745514e308764acf2720936e52f27e3a55"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/copy_original_resources.py",
+        "bytes": 743,
+        "mode": 420,
+        "sha256": "be290f62f1ce5e3ea09fa1d01aadf976bfead1680a0e272b86827eec8e6ee2cb"
+      },
+      {
+        "path": "fixture-runtime-packaging02/host/project.yml",
+        "bytes": 10947,
+        "mode": 420,
+        "sha256": "b0275f0e65ac261f91f6fb29e7a91ecdeb3f8d1818689ff576ff275071af6ee2"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinRichStateHost.build/HanlinRichStateHost-LinkMap-normal-arm64.txt",
+        "bytes": 18518,
+        "mode": 420,
+        "sha256": "622edf521a917b5a78ddfa6af4c2065282311d23573c46fde5dc0aa634363b2b"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Intermediates.noindex/HanlinRichStateLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+        "bytes": 306263,
+        "mode": 420,
+        "sha256": "5f97c4a4fc3b1f6641261cd8b16e443d5ec4c33dadc0a2a1305a83538fab7ce7"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/Info.plist",
+        "bytes": 782,
+        "mode": 420,
+        "sha256": "caab22aa170dd3d418baf7296308718f1a0cc3e10802289efbbc21c57f8de919"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+        "bytes": 702,
+        "mode": 420,
+        "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+        "bytes": 696,
+        "mode": 420,
+        "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+        "bytes": 698,
+        "mode": 420,
+        "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+        "bytes": 700,
+        "mode": 420,
+        "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+        "bytes": 707,
+        "mode": 420,
+        "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+        "bytes": 731,
+        "mode": 420,
+        "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+        "bytes": 719,
+        "mode": 420,
+        "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Info.plist",
+        "bytes": 863,
+        "mode": 420,
+        "sha256": "b381f191fe09825946f86a5bd5022e4f52f0934ee40967d0dba4fe46b1d3a4d8"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/Info.plist",
+        "bytes": 715,
+        "mode": 420,
+        "sha256": "bfc74083c8ffa38e76dac0285c26fea6d3cdafca7dd4610417f0b98621a85856"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/_CodeSignature/CodeResources",
+        "bytes": 1798,
+        "mode": 420,
+        "sha256": "d3e0d1f8481b009f19a42afd6aa2b266d1fac7526bf5d1247ce8fa3f73513669"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+        "bytes": 711,
+        "mode": 420,
+        "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/_CodeSignature/CodeResources",
+        "bytes": 10647,
+        "mode": 420,
+        "sha256": "2d192d50a76f5953f44daabad53ed9bf8a461f9e87607142972dfbebfac6c3b4"
+      },
+      {
+        "path": "xcode-runtime-packaging02/Build/Products/HanlinRichStateLab_iphonesimulator27.2-arm64.xctestrun",
+        "bytes": 4325,
+        "mode": 420,
+        "sha256": "4f1bdd83f94619515785961dfde9c1bd9fdabbb25d482e8383b1390a42d6aa50"
+      }
+    ],
+    "payloadBytes": 2071996,
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: valid on disk\n/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: satisfies its Designated Requirement\n",
+        "elapsedSeconds": 0.04984399996465072
+      },
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "elapsedSeconds": 0.008940999978221953
+      },
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework: code has no resources but signature indicates they must be present\n",
+        "elapsedSeconds": 0.057772999978624284
+      },
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "elapsedSeconds": 0.01123199996072799
+      },
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest: valid on disk\n/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest: satisfies its Designated Requirement\n",
+        "elapsedSeconds": 0.02360199997201562
+      },
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--display",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "elapsedSeconds": 0.01019200001610443
+      },
+      {
+        "argv": [
+          "/usr/bin/codesign",
+          "--verify",
+          "--deep",
+          "--strict",
+          "--verbose=4",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: valid on disk\n/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app: satisfies its Designated Requirement\n",
+        "elapsedSeconds": 0.04808600002434105
+      },
+      {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost"
+        ],
+        "exit": 0,
+        "stdout": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost:\n\t@rpath/HanlinRichStateHost.debug.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)\n",
+        "stderr": "",
+        "elapsedSeconds": 0.015437999973073602
+      },
+      {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/HanlinRichStateHost.debug.dylib"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "elapsedSeconds": 0.008930000010877848
+      },
+      {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/HanlinRichStateNativeHost.framework/HanlinRichStateNativeHost"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "elapsedSeconds": 0.009554999996908009
+      },
+      {
+        "argv": [
+          "/usr/bin/otool",
+          "-L",
+          "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/PlugIns/HanlinScriptExtensionsTests.xctest/HanlinScriptExtensionsTests"
+        ],
+        "exit": 0,
+        "stderr": "",
+        "elapsedSeconds": 0.009824999957345426
+      }
+    ],
+    "productReview": {
+      "knownPIDs": 23,
+      "knownPGIDs": 19,
+      "expectedInjectionFile": {
+        "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/xcode-runtime-packaging02/Build/Products/Debug-iphonesimulator/HanlinRichStateHost.app/Frameworks/libXCTestBundleInject.dylib",
+        "exists": false,
+        "sha256": null
+      },
+      "retainedFrameworkSHA256": "83580ee29815f65ca646b0e7fdc0f8eb339011675aec561049ab7e943682749d",
+      "retainedFrameworkByteEqualTo8358": true,
+      "warnings": [
+        {
+          "line": 1364,
+          "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinScriptExtensionsTests' from project 'HanlinRichStateLab')"
+        },
+        {
+          "line": 1366,
+          "text": "warning: language mode was overridden by extra Swift flags and may be inconsistent with code generated during the build (in target 'HanlinRichStateHost' from project 'HanlinRichStateLab')"
+        }
+      ],
+      "runtimeTestsExecuted": 0,
+      "deviceActions": 0,
+      "status": "READ_ONLY_PRODUCT_REVIEW_REQUIRES_SCOPE_ASSESSMENT"
+    },
+    "resourceLinkAssessment": {
+      "status": "BUILD_PASS_APP_TEST_SIGNATURES_PASS_FRAMEWORK_SEAL_AND_XCTEST_SUPPORT_OPEN",
+      "resourceComparison": {
+        "all8Bundles22FilesExactAgainstUnsignedBuild06": true,
+        "bundleRoots": [
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle",
+          "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle"
+        ],
+        "files": [
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/HanlinAppManifest.schema.json",
+            "bytes": 26766,
+            "mode": 420,
+            "sha256": "52ffb442d344a4dbcf508be28aa262c01f58e12f335809a0238a1dd669b7bd01"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinPlatformContracts.bundle/Info.plist",
+            "bytes": 702,
+            "mode": 420,
+            "sha256": "e3649c6082a53a6cf85bc5931a10cf0c552d2147e3984ee6638374950c1417b6"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/Info.plist",
+            "bytes": 696,
+            "mode": 420,
+            "sha256": "79f05b3c5b3360b9608098cd924697dec7fe5fb45cbcc8c2e89d746e115ecfa0"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptCompiler.bundle/production-compiler-profile.json",
+            "bytes": 629,
+            "mode": 420,
+            "sha256": "2414111ee7934e21fae37895e81bdd955290183ec3c2da4cf3c62d6f489ab057"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinExpoWidgetInteractions.js",
+            "bytes": 3936,
+            "mode": 420,
+            "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/HanlinScriptingPackage.schema.json",
+            "bytes": 839,
+            "mode": 420,
+            "sha256": "eb88c4fa7a1708f3af0eb7a81e58b1e23fcd65a1ad61f257f21c60409c08bf23"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptContracts.bundle/Info.plist",
+            "bytes": 698,
+            "mode": 420,
+            "sha256": "9bc7a15dbd88e081d3a49da614cf02766f56fad495cc053c33862bb70a1ca25f"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/ExpoWidgets.bundle",
+            "bytes": 102063,
+            "mode": 420,
+            "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/Info.plist",
+            "bytes": 700,
+            "mode": 420,
+            "sha256": "0ec67b1b54285e26cdfb3ec1ee7e97c27264380ca884495552c2da50a6c14ce5"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/moment.min.js",
+            "bytes": 58862,
+            "mode": 420,
+            "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinPlatform_HanlinScriptExtensions.bundle/support.bundle/util.js",
+            "bytes": 1025,
+            "mode": 420,
+            "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/Info.plist",
+            "bytes": 707,
+            "mode": 420,
+            "sha256": "877edf55d4c2d7e30cee51b414aae681803c46ea2ab390f3e29a26b23496e047"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptUI.bundle/jsx-runtime.js",
+            "bytes": 1681,
+            "mode": 420,
+            "sha256": "cb6bd5c653ed4d61b388af6f4d43167cee0ff23a1cb0a50f6f7d60ca9bb0a078"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/Info.plist",
+            "bytes": 731,
+            "mode": 420,
+            "sha256": "9099e0af55ab0149e448c132e212f8771d0b01dc0a3cce6c7138365492ec4c47"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/core.js",
+            "bytes": 2805380,
+            "mode": 420,
+            "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/moment.min.js",
+            "bytes": 58862,
+            "mode": 420,
+            "sha256": "73de4254959530e4d1d9bec586379184f96b4953dacf9cd5e5e2bdd7bfeceef7"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinScriptWidgetOriginal.bundle/support.bundle/util.js",
+            "bytes": 1025,
+            "mode": 420,
+            "sha256": "08f291ad3d1ddcc0a9c7637bef13506a978b7d2f47da1a69e8adaaf1618ba642"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/Info.plist",
+            "bytes": 719,
+            "mode": 420,
+            "sha256": "39c8a8b92e9c9c98740648bc77395be28dd4ad54efa0418786182af4bf8c082a"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/core.js",
+            "bytes": 2805380,
+            "mode": 420,
+            "sha256": "01546b893cd7951ab5e3dce30009b0e684022f334e9a49d4b498b85b4c4bf163"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/HanlinSDK_HanlinWidgetCompiler.bundle/prepare-widget.js",
+            "bytes": 11782,
+            "mode": 420,
+            "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/Info.plist",
+            "bytes": 711,
+            "mode": 420,
+            "sha256": "4803962862b0749a49b990bcfa9b800e01b603d617d0f4fd7610d9962ef8fd45"
+          },
+          {
+            "path": "Debug-iphonesimulator/HanlinRichStateHost.app/ZIPFoundation_ZIPFoundation.bundle/PrivacyInfo.xcprivacy",
+            "bytes": 599,
+            "mode": 420,
+            "sha256": "4938bd760bed0e02f0757b44d938e7a3d7c828bea927c1375c65b0a88773b619"
+          }
+        ]
+      },
+      "codeSignOnCopyOccurrenceCount": 0,
+      "frameworkSigningConclusion": "YAML codeSign:false produced embedding without CodeSignOnCopy. Original Xcode signed the app and test but kept the embedded original framework's linker signature; standalone strict verification returned1. App deep verification returned0, so it is not substituted for direct framework verification.",
+      "xctestSupportConclusion": "Actual xctestrun references __TESTHOST__/Frameworks/libXCTestBundleInject.dylib; it is absent from build output. Whether original Xcode adds it during test preparation remains unproven; no missing-build-file runtime failure is claimed.",
+      "runtimeTestsExecuted": 0,
+      "deviceActions": 0
+    }
+  },
+  "actualMacIndependentRead": {
+    "utc": "2026-12-08T08:29:31.256346+00:00",
+    "scope": "Independent actual original build read; no test/device actions",
+    "result": {
+      "sha256": "e33f90f4f5323974e06f7cd1497c544031d394f3170b7efc6b2dd53b05cb945f",
+      "bytes": 802422,
+      "owner": "/root/presentation_sdk",
+      "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+      "runUUID": "fd6164c0-a49c-431c-be11-c84994c81533",
+      "phase": "build",
+      "status": "PHASE_COMPLETED_REQUIRES_SCOPE_REVIEW",
+      "finishedAtUTC": "2026-12-08T08:11:34.298438+00:00",
+      "controllerSeconds": 20.133573000028264,
+      "nativeSeconds": 19.541207000031136,
+      "childReturnCode": 0,
+      "guardianExit": 0,
+      "signals": [],
+      "errors": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "sourceUnchanged": true,
+      "cachedInputsUnchanged": true,
+      "unsignedProductsUnchanged": true,
+      "buildPostflightPassed": true,
+      "generationResultSHA256": "46c1590c45b75ad57dc8451c900253f8ec161f49ebd9672c56dde279a334505d",
+      "nativeTestsExecuted": 0,
+      "compilerWorkerCount": 16,
+      "compilerFinalStatus": "NO_OWN_COMPILER_WORKERS"
+    },
+    "states": [
+      {
+        "kind": "pid",
+        "id": 7718,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 8869,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 8939,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 8942,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9149,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9241,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9259,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9308,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9315,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9333,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9360,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9373,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9389,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9404,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9408,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9525,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9532,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9533,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9556,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pid",
+        "id": 9557,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 7718,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 8869,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 8939,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 8942,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9149,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9241,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9259,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9308,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9315,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9333,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9360,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9373,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9389,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9404,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9408,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9525,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9532,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9533,
+        "state": "ESRCH"
+      },
+      {
+        "kind": "pgid",
+        "id": 9556,
+        "state": "ESRCH"
+      }
+    ],
+    "pidCount": 20,
+    "pgidCount": 19,
+    "allKnownAbsent": true,
+    "metadata": {
+      "PACKAGING02-PRODUCT-REVIEW.json": {
+        "bytes": 140593,
+        "sha256": "034673b5208796850ca91ebf2b5a1fcb7a94d918a23ca36b7ac70f333a96c855",
+        "keys": [
+          "utc",
+          "owner",
+          "sourceCommit",
+          "resultSHA256",
+          "priorPostflightSHA256",
+          "closureSupplement",
+          "closures",
+          "allReportedProducerAndPriorReviewerIdentitiesAbsent",
+          "knownPIDs",
+          "knownPGIDs",
+          "productFiles",
+          "productLinks",
+          "productsUnchangedDuringReadOnlyReview",
+          "commands",
+          "xctestrun",
+          "expectedInjectionFile",
+          "resourceFiles",
+          "retainedFrameworkSHA256",
+          "retainedFrameworkByteEqualTo8358",
+          "warnings",
+          "swiftCommandObservations",
+          "runtimeTestsExecuted",
+          "deviceActions",
+          "status"
+        ]
+      },
+      "PACKAGING02-BUILD-POSTFLIGHT.json": {
+        "bytes": 10423,
+        "sha256": "9a48798a2cb8d0dbf1532b5871ea7c1b1ff0f9d748dead5056d29042ba5df67f",
+        "keys": [
+          "utc",
+          "owner",
+          "sourceCommit",
+          "resultSHA256",
+          "nativeLogSHA256",
+          "resultStatus",
+          "guardianExit",
+          "nativeExit",
+          "guardianGroupState",
+          "childGroupState",
+          "resultErrors",
+          "guardianSignals",
+          "guardianTerminationReason",
+          "guardianError",
+          "knownProcessIDs",
+          "knownProcessGroups",
+          "closures",
+          "allReportedProducerIdentitiesAbsent",
+          "sourceFixtureFiles",
+          "sourceFixtureUnchanged",
+          "cached57AndLookup80Unchanged",
+          "unsigned40Unchanged",
+          "generation46cAndExact3FilesUnchanged",
+          "privateSpecAbsent",
+          "freshReadOnlyResource",
+          "nativeLogHighlights",
+          "testsExecuted",
+          "deviceActions",
+          "reviewerPID",
+          "reviewerPGID",
+          "productSignatureAndRuntimeAcceptance"
+        ]
+      },
+      "PACKAGING02-RESOURCE-LINK-ASSESSMENT.json": {
+        "bytes": 17961,
+        "sha256": "0c11b0bb4923f58029da9f73051a0aef8f7c05a91dbef9d140196770c62cc959",
+        "keys": [
+          "utc",
+          "status",
+          "sourceCommit",
+          "resultSHA256",
+          "productReviewSHA256",
+          "resourceComparison",
+          "linkMaps",
+          "projectSHA256",
+          "embedPBXEntries",
+          "codeSignOnCopyOccurrenceCount",
+          "frameworkSigningConclusion",
+          "xctestSupportConclusion",
+          "runtimeTestsExecuted",
+          "deviceActions",
+          "rawProductBinaries"
+        ]
+      }
+    },
+    "signalsSent": 0
+  },
+  "scope": {
+    "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+    "build": "PASS",
+    "appStrictSignatureExit": 0,
+    "testStrictSignatureExit": 0,
+    "appDeepStrictExit": 0,
+    "embeddedFrameworkStrictExit": 1,
+    "runtimeCases": 19,
+    "runtimeCasesExecuted": 0,
+    "runtime": "NOT_RUN",
+    "deviceActions": 0,
+    "testInjectionLifecycle": "UNKNOWN at this actual build; successor source investigation is separate",
+    "separateOwnerClosure": "Owner23PID/19PGID includes3 reviewers beyond root20PID/19PGID; root does not claim independent review of those3",
+    "productBinaryCustody": "Original immutable Mac42 files/90187057 bytes; archive holds exact inventory, not all binary payloads",
+    "modeCustody": "Git mode records executable bit only; native ZIP payload mode verification is exact."
+  }
+}

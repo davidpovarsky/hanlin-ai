@@ -1,0 +1,73 @@
+{
+  "base": "5f83c6f1cc77d8d36cfe27f1d24f7572b1d5c009",
+  "files": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "bytes": 27800,
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb",
+      "gitOID": "e2e15af59b5f37e4b9f93db8bbab5ff3224f0f86"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "gitOID": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08"
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "gitOID": "b08e5574aefeacabc5f7d3180368238c69ae826b"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/include/HanlinNativeServicesBridge.h",
+      "bytes": 8837,
+      "sha256": "c2e8a138628dfd568a30dcaf0b2fd899347b6065354c86350db7d3f36f4c0b19",
+      "gitOID": "a6cb15c4f1e670a7208122b950e8408be6201b5c"
+    },
+    {
+      "path": "Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/HanlinNativeServicesBridge.m",
+      "bytes": 35889,
+      "sha256": "28909ea2c10145989c4605613f0ac6cc0185a5b34397bab70f8253291a004b3d",
+      "gitOID": "7bbc804da241fe31d6e860eaedd064a192b97e49"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "gitOID": "b79fd604c54a9214686c7fffc49f40106f2b3650"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptingApplicationRuntime/HanlinScriptingApplicationSession.swift",
+      "bytes": 208270,
+      "sha256": "bd980931d57ea8557a5bf4d54bf479367be3f9e375cffb715c20b7632447b727",
+      "gitOID": "fae3e91efd07d51cd51314bbd7275f0955a43007"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptingSDK/Resources/miniapps.d.ts",
+      "bytes": 1462,
+      "sha256": "62382db4f324a3a6791db7ebe263a93bf2cc25a44f53ef8ddea52e442988a160",
+      "gitOID": "e269317f061b0d5985eb605d6fd6a68a4f40314c"
+    },
+    {
+      "path": "Scripts/NativeScript/Tests/window-factory.test.mjs",
+      "bytes": 7945,
+      "sha256": "5ec019c1202eec695355b3eb1ec8498134af3161df485a91b6f163e2ac193cab",
+      "gitOID": "f75782080c477b2ffe297aa4539bbaca6d11f233"
+    },
+    {
+      "path": "Scripts/NativeScript/window-factory.mjs",
+      "bytes": 5423,
+      "sha256": "f21bf759c988c9ae57ce90aaa3a68a8bb5c8696bb3f11551ebca94499c343e2d",
+      "gitOID": "128d5817ed9f70831421d78125bfb2a48690007e"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "bytes": 594118,
+      "sha256": "efaa6b889459d8ba4494c511f99310309701caa2d77e7ee4a22cd2229832bf1a",
+      "gitOID": "f91a0934520f671b9b3721b7eb4c85880515cc0e"
+    }
+  ],
+  "instructions": "Same root instructions as fixedc456; no nested Scripts AGENTS.md at5f83.",
+  "unverifiedLocatorDiagnostic": "HanlinMiniAppExternalServices.swift lookup was absent; exact typealias is in HanlinExternalMiniAppSession.swift. No absence/product inference."
+}

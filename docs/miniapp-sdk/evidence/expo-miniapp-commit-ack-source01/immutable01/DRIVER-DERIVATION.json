@@ -1,0 +1,38 @@
+{
+  "original": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01/actual-baseline01/DRIVER.py",
+  "originalSHA256": "96bc607ac2ca6d8633905f0ce57c21461bf7c674cee12f5e3f9c980b9118193f",
+  "candidateSHA256": "db0dc825b280cc1b5676e6e2b19cef2d2c8daedf0182a5229b1d89e3f076d8ac",
+  "replacements": [
+    [
+      "/mnt/development/projects/worktrees/hanlin-nativescript-miniapp-commit-ack-3be487f3",
+      "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3"
+    ],
+    [
+      "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-miniapp-commit-ack-source01",
+      "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01"
+    ],
+    [
+      "'generatorSHA256':plan['generatorSHA256']",
+      "'originalHarnessSHA256':plan['originalHarnessSHA256']"
+    ],
+    [
+      "'cwd':str(W),",
+      "'cwd':str(W/'Scripts/Expo'),"
+    ],
+    [
+      "cwd=W,stdout=out",
+      "cwd=W/'Scripts/Expo',stdout=out"
+    ],
+    [
+      "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs",
+      "Scripts/Expo/Tests/host-services.test.mjs"
+    ],
+    [
+      "One unchanged original Node runner with new ACK selectors against the original5f83 generated facade. No generator/native execution in this baseline.",
+      "One unchanged original Expo host-services Node test loader with new ACK selectors against original57d53 source. No generator/native execution."
+    ]
+  ],
+  "insertedDependencySHAOnlyCheck": "for row in plan['dependencyInputs']:assert sha(pathlib.Path(row['path']))==row['sha256'],row['path']\n",
+  "wholeReverseExact": true,
+  "unchangedProcessTimeoutClosureBody": true
+}

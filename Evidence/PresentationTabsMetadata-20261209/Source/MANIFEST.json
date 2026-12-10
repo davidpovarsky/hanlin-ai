@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "base": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "payloadCount": 20,
+  "payloadBytes": 107562,
+  "payloads": [
+    {
+      "path": "CHECK_SOURCE.py",
+      "bytes": 3752,
+      "sha256": "b9f1cb8a983db67b8e7acfeaa0f68f3ca8753a93be56a17f475554b7e64f653a",
+      "mode": "0644"
+    },
+    {
+      "path": "DIFF-CHECK.json",
+      "bytes": 54,
+      "sha256": "6379c17d798191f995d43b0950ea7787779fe29c9af7354b25de37a514ff207d",
+      "mode": "0644"
+    },
+    {
+      "path": "EDIT-RECEIPT.json",
+      "bytes": 979,
+      "sha256": "6e1af98a19432b296745e05dc2237b1f6e8e0907f95c67628f2f76fcffd1a9be",
+      "mode": "0644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 3613,
+      "sha256": "7ba80476e23804a9bb7cf5c8f29e32b6da3fbbe093b40221672f70bff618f519",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 5838,
+      "sha256": "c9a6784684072035d40aa1a7451e1c298408f96e24419506cfdef7147c231080",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2949,
+      "sha256": "bd3c3dd763cba967ee0cc1a06f386c03ff21aead0616a8169a69bdc6ed4711a4",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 4645,
+      "sha256": "da67d42743ef84d2e12a8a2fa361e2f10082ac4c3b45d7797c5d8efd5af668ba",
+      "mode": "0644"
+    },
+    {
+      "path": "SETUP-RECONCILIATION.json",
+      "bytes": 2236,
+      "sha256": "6bb2b1cecb7cad4b7bb8b1bd6a40d5c62d9ce6fc9b2a3303cb2f9b9fef8e2fef",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 1411,
+      "sha256": "57a1a72eb20b2038e1994c513ad43f91db03a6a5c5764ab971fee3864cbca959",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-CHECKS.stdout",
+      "bytes": 1411,
+      "sha256": "57a1a72eb20b2038e1994c513ad43f91db03a6a5c5764ab971fee3864cbca959",
+      "mode": "0644"
+    },
+    {
+      "path": "SOURCE-IDENTITY.json",
+      "bytes": 1064,
+      "sha256": "f97fef3128d83d6e70a6151764f2bc2c2fedb14970a74f74281d496e28b2acc2",
+      "mode": "0644"
+    },
+    {
+      "path": "UPSTREAM-PROVENANCE.json",
+      "bytes": 8722,
+      "sha256": "45b3b567ebe09e69dd85d41e7bfbcfe8c8ba97c1d8a0329ef005d59eec984c55",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 18172,
+      "sha256": "448986a60cddc80a668ee25bd38094ba752dbea847fb53c2dd8c0843d50237b3",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 12747,
+      "sha256": "9b00d6349889c3d7dbf1d6e9bb1ad898798b5a136dddd90286997148cbf48b7a",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIComponentMetadata.swift",
+      "bytes": 18912,
+      "sha256": "a0fb2767562a41791a7583730b40abcaf99b3a39644fcabe5a7db7c153e5ce07",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPresentationSDK/Tests/HanlinChatUITests/OpenUIComponentMetadataTests.swift",
+      "bytes": 15237,
+      "sha256": "e472b42c673565dea2b42e6ae97604100e1cd92624f8880eeb1b8b6fa8fb01ab",
+      "mode": "0644"
+    },
+    {
+      "path": "upstream/ContentChildUnion.ts",
+      "bytes": 2796,
+      "sha256": "9b9514dd7cfad10b32a281f79bc1b98ceeed856fad3076fbe2bde7a55d2f6eed",
+      "mode": "0644"
+    },
+    {
+      "path": "upstream/Tabs-index.tsx",
+      "bytes": 2821,
+      "sha256": "8a62154aa2f291a16377c82f5cbb77cf880f22677c6686fc60fe4540a2ed62d6",
+      "mode": "0644"
+    },
+    {
+      "path": "upstream/Tabs-schema.ts",
+      "bytes": 203,
+      "sha256": "6348710b7a241e7e3a17791850d5a1474c91fc6a6f2f3a5599d934bc6c70996f",
+      "mode": "0644"
+    }
+  ]
+}

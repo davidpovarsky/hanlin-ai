@@ -1,0 +1,81 @@
+{
+  "schema": "LIVE_ACTIVITY_NATIVESCRIPT_ORIGINAL_PLAN_1",
+  "owner": "/root/shortcuts_source",
+  "base": "a27b3c930e099874c70561170d7415625a9d578c",
+  "branch": "fix/live-activity-finite-state-20261210-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3",
+  "evidence": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+  "authoredPaths": [
+    "Scripts/NativeScript/host-services.ts",
+    "Scripts/NativeScript/Tests/live-activities.test.mjs",
+    "Scripts/Expo/Tests/host-services.test.mjs",
+    "Packages/HanlinExpoUI/src/host-services.ts"
+  ],
+  "generator": "Scripts/NativeScript/build-host-services.mjs",
+  "generatorSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+  "compilerPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+  "compilerSHA256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+  "compilerVersion": "5.9.3",
+  "nodePath": "/opt/nodejs/bin/node",
+  "nodeVersion": "v24.22.0",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "baselineCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^Live Activity state",
+    "Scripts/NativeScript/Tests/live-activities.test.mjs"
+  ],
+  "writeCommand": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--write"
+  ],
+  "checkCommand": [
+    "/opt/nodejs/bin/node",
+    "Scripts/NativeScript/build-host-services.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+    "--check"
+  ],
+  "checkScope": "Unchanged original TypeScript generator strict source, positive/negative/package fixtures and exact generated drift, then its original action and file Node tests. Live Activity file runs separately once because the generator does not select it.",
+  "processDeadlineSeconds": 60,
+  "timeoutDrainSeconds": 5,
+  "resourcePlan": {
+    "minimumMemAvailableBytes": 1073741824,
+    "minimumFreeBytes": 5368709120,
+    "forecastDiskBytes": 268435456,
+    "forecastRAMBytes": 1073741824,
+    "childTimeoutSeconds": 60,
+    "termDrainSeconds": 5,
+    "killDrainSeconds": 2,
+    "outerSeconds": 180
+  },
+  "rootAuthorization": "Root approved the exact a27b Live Activity serializer correction, original test/generator/loader and sequential256MiB disk/1GiB RAM replacement runtime envelope. Original60/5/2 and5GiB/1GiB host gates remain. No Mac or remote publication.",
+  "sourceLimits": [
+    "Only the existing live-activity JSON.stringify adds the existing finite-number replacer idiom.",
+    "Original bound bridge, Promise, operation/capability, receipt parser and native error paths remain.",
+    "Generated outputs come only from unchanged TypeScript5.9.3 producer; no native execution."
+  ],
+  "results": null,
+  "sameBaselineCandidateTestSHA256": "3a53424361f3ef73460af6873718e30f161494b4ca3b69ccbeb53539a0c84c2a",
+  "originalTestSHA256": "c0e65560079b04441d94f8023a403d41a076e14d1b31437db9ee28410ad862f5",
+  "candidateCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "Scripts/NativeScript/Tests/live-activities.test.mjs"
+  ],
+  "native": "NOT_RUN",
+  "currentCompilerMetadata": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01/CURRENT-DEPENDENCY-IDENTITIES.json",
+  "caseAccounting": {
+    "originalTopLevelMethods": 2,
+    "newTopLevelMethods": 3,
+    "newInvalidStateSubtests": 18,
+    "baselineSelectedOutcomesExpected": 21,
+    "candidateOutcomesExpected": 23,
+    "validStatesPerOperation": 4,
+    "nativeFailureRequests": 3
+  }
+}

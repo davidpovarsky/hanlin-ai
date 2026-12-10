@@ -1,0 +1,602 @@
+{
+  "schemaVersion": 1,
+  "kind": "Exact fixed-tree preimages and current remote observations",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "baseTree": "fca649e08613be8810012d012b7fca147416465f",
+  "baseParent": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "baseCommitSourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/5522d91ab5dc7e5027977e97e1bd115937861859",
+  "productPreimages": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "parentTree": "299661954de69922aae5e8280a54bf9f69df7f14",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "exact": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "parentTree": "27e083d69c77ad4ea597e1cbd677bc8f9cef15db",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+      "bytes": 34945,
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+      "exact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "parentTree": "f0f2af89a492eadf05fb8b59df145623765c17de",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "exact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "parentTree": "f0f2af89a492eadf05fb8b59df145623765c17de",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "adb80d2a3430d8498c1cd86aca989d382940e466",
+      "bytes": 19171,
+      "sha256": "3791b4178c5cc49b64c38ead6f913284f29fc990c7223953aa74f2075f3771f1",
+      "exact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "parentTree": "a8437cf2bb38bb419b21dacaf704631fed3ff14f",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1",
+      "bytes": 8778,
+      "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+      "exact": true
+    }
+  ],
+  "exactPathTrees": [
+    {
+      "path": ".",
+      "gitTree": "fca649e08613be8810012d012b7fca147416465f",
+      "fullResponseUntruncated": true,
+      "entryCount": 56,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/fca649e08613be8810012d012b7fca147416465f",
+      "requiredEntries": [
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "318726b87c18a93b5a9cce7590317cf540eeae3c"
+        },
+        {
+          "path": "AI_HLY.xcodeproj",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "46e8e29a17e5b540b03c665ececbdc4417d27a55"
+        },
+        {
+          "path": "AI_HLY",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "345ec34477278b072ab2e1ca3a6065caac82f720"
+        },
+        {
+          "path": "Evidence",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "2ed206f68cb48222a0ebf8ac3d1c4f5cff8f5ed9"
+        },
+        {
+          "path": "Generated",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "6173142e9c0fae2ab8fd067747dc5d20cdf5d0c6"
+        },
+        {
+          "path": "HanlinMiniAppsApp",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "d8a7ee50e15cdd972d0e87472693b3d86b18c299"
+        },
+        {
+          "path": "HanlinMiniAppsExtensions",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "70d1dda838a2f63637bca3709931777cf98e2f15"
+        },
+        {
+          "path": "HanlinMiniAppsTests",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "27e083d69c77ad4ea597e1cbd677bc8f9cef15db"
+        },
+        {
+          "path": "Package.swift",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "dc366432493d261f81fec5e35cfabc90b06b2615",
+          "bytes": 105829
+        },
+        {
+          "path": "Packages",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "69257588b9fdade96389ae5c6f7deceb3057d84f"
+        },
+        {
+          "path": "RuntimeDependencies.lock.json",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "088982b2f1566d4825b2dffedd4cd141d25b8eea",
+          "bytes": 7967
+        },
+        {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "0fb3380092f35dafef66e3f65ec20bef3545c0ee"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "4a4e94c098eac0729f0774095454b184afbc9a2f"
+        },
+        {
+          "path": "package-lock.json",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5",
+          "bytes": 85
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY",
+      "gitTree": "345ec34477278b072ab2e1ca3a6065caac82f720",
+      "fullResponseUntruncated": true,
+      "entryCount": 23,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/345ec34477278b072ab2e1ca3a6065caac82f720",
+      "requiredEntries": [
+        {
+          "path": "Downstream",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "4a09ddb16d4517fc151fb31be745099b9de6f81b"
+        },
+        {
+          "path": "Resource",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "055ec9c46db583667d5600293cfb165bbfcb78fc"
+        }
+      ]
+    },
+    {
+      "path": "HanlinMiniAppsTests",
+      "gitTree": "27e083d69c77ad4ea597e1cbd677bc8f9cef15db",
+      "fullResponseUntruncated": true,
+      "entryCount": 18,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/27e083d69c77ad4ea597e1cbd677bc8f9cef15db",
+      "requiredEntries": [
+        {
+          "path": "CrossAppInvocationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "52c29e2833361cd3601df4e3fcf17900f494641f",
+          "bytes": 34945
+        }
+      ]
+    },
+    {
+      "path": "Scripts",
+      "gitTree": "0fb3380092f35dafef66e3f65ec20bef3545c0ee",
+      "fullResponseUntruncated": true,
+      "entryCount": 22,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0fb3380092f35dafef66e3f65ec20bef3545c0ee",
+      "requiredEntries": [
+        {
+          "path": "Expo",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "a82c7efae83548770fa1648f65660e5ce07227b0"
+        },
+        {
+          "path": "NativeScript",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "0f5fedfa24d6a7e39e8b80fe570ac60a9a80c02e"
+        },
+        {
+          "path": "OpenUI",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "82deb5f5ac6813fdde2b9cfe51f2e63dd96a6f40"
+        },
+        {
+          "path": "ProductSplit",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "f0f2af89a492eadf05fb8b59df145623765c17de"
+        },
+        {
+          "path": "SDK",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "a41bd91a74251cd53775fb6453cc95ad245edbf9"
+        }
+      ]
+    },
+    {
+      "path": "Packages",
+      "gitTree": "69257588b9fdade96389ae5c6f7deceb3057d84f",
+      "fullResponseUntruncated": true,
+      "entryCount": 25,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/69257588b9fdade96389ae5c6f7deceb3057d84f",
+      "requiredEntries": [
+        {
+          "path": "HanlinAppExtensionsSDK",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "70d23d317a416f1fe5905efdf543ec47b1264158"
+        },
+        {
+          "path": "HanlinPlatform",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "163ddedab6360ef16d9f0b8d490736bf46203743"
+        },
+        {
+          "path": "HanlinPresentationSDK",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "de6a34d5b7bca247bf083d47d7fde333429c3b78"
+        }
+      ]
+    },
+    {
+      "path": "docs",
+      "gitTree": "4a4e94c098eac0729f0774095454b184afbc9a2f",
+      "fullResponseUntruncated": true,
+      "entryCount": 59,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4a4e94c098eac0729f0774095454b184afbc9a2f",
+      "requiredEntries": [
+        {
+          "path": "miniapp-sdk",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "2df98ed6f7e428ee17e49cc8efcce46b78a61b2b"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream",
+      "gitTree": "4a09ddb16d4517fc151fb31be745099b9de6f81b",
+      "fullResponseUntruncated": true,
+      "entryCount": 25,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4a09ddb16d4517fc151fb31be745099b9de6f81b",
+      "requiredEntries": [
+        {
+          "path": "ProductSplitIntegration",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "299661954de69922aae5e8280a54bf9f69df7f14"
+        }
+      ]
+    },
+    {
+      "path": "Scripts/ProductSplit",
+      "gitTree": "f0f2af89a492eadf05fb8b59df145623765c17de",
+      "fullResponseUntruncated": true,
+      "entryCount": 66,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/f0f2af89a492eadf05fb8b59df145623765c17de",
+      "requiredEntries": [
+        {
+          "path": "run_paired_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+          "bytes": 123158
+        },
+        {
+          "path": "test_run_paired_acceptance.py",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "adb80d2a3430d8498c1cd86aca989d382940e466",
+          "bytes": 19171
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform",
+      "gitTree": "163ddedab6360ef16d9f0b8d490736bf46203743",
+      "fullResponseUntruncated": true,
+      "entryCount": 7,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/163ddedab6360ef16d9f0b8d490736bf46203743",
+      "requiredEntries": [
+        {
+          "path": "Package.resolved",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5",
+          "bytes": 1771
+        },
+        {
+          "path": "Package.swift",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+          "bytes": 11187
+        },
+        {
+          "path": "Sources",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "8c48493fa351dd7493fc13c2946b3e4c259b7e09"
+        },
+        {
+          "path": "Tests",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "43f91b9d993824b6257feff587a82826e8171c58"
+        }
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk",
+      "gitTree": "2df98ed6f7e428ee17e49cc8efcce46b78a61b2b",
+      "fullResponseUntruncated": true,
+      "entryCount": 29,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/2df98ed6f7e428ee17e49cc8efcce46b78a61b2b",
+      "requiredEntries": [
+        {
+          "path": "evidence",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "97293663c3752fff04ef69c4dc3a40067f0189fc"
+        }
+      ]
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration",
+      "gitTree": "299661954de69922aae5e8280a54bf9f69df7f14",
+      "fullResponseUntruncated": true,
+      "entryCount": 6,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/299661954de69922aae5e8280a54bf9f69df7f14",
+      "requiredEntries": [
+        {
+          "path": "HanlinExternalMiniAppSession.swift",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+          "bytes": 21702
+        }
+      ]
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests",
+      "gitTree": "43f91b9d993824b6257feff587a82826e8171c58",
+      "fullResponseUntruncated": true,
+      "entryCount": 14,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/43f91b9d993824b6257feff587a82826e8171c58",
+      "requiredEntries": [
+        {
+          "path": "HanlinScriptExtensionsTests",
+          "mode": "040000",
+          "type": "tree",
+          "gitObject": "a8437cf2bb38bb419b21dacaf704631fed3ff14f"
+        }
+      ]
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence",
+      "gitTree": "97293663c3752fff04ef69c4dc3a40067f0189fc",
+      "fullResponseUntruncated": true,
+      "entryCount": 296,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/97293663c3752fff04ef69c4dc3a40067f0189fc",
+      "requiredEntries": []
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests",
+      "gitTree": "a8437cf2bb38bb419b21dacaf704631fed3ff14f",
+      "fullResponseUntruncated": true,
+      "entryCount": 31,
+      "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/a8437cf2bb38bb419b21dacaf704631fed3ff14f",
+      "requiredEntries": [
+        {
+          "path": "HanlinExpoNativePresentationToggleTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "gitObject": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1",
+          "bytes": 8778
+        }
+      ]
+    }
+  ],
+  "evidencePrefixAbsence": [
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01",
+      "absent": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01",
+      "absent": true
+    }
+  ],
+  "protectedEntries": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "318726b87c18a93b5a9cce7590317cf540eeae3c"
+    },
+    {
+      "path": "AI_HLY.xcodeproj",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "46e8e29a17e5b540b03c665ececbdc4417d27a55"
+    },
+    {
+      "path": "Evidence",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "2ed206f68cb48222a0ebf8ac3d1c4f5cff8f5ed9"
+    },
+    {
+      "path": "Generated",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "6173142e9c0fae2ab8fd067747dc5d20cdf5d0c6"
+    },
+    {
+      "path": "HanlinMiniAppsApp",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "d8a7ee50e15cdd972d0e87472693b3d86b18c299"
+    },
+    {
+      "path": "HanlinMiniAppsExtensions",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "70d1dda838a2f63637bca3709931777cf98e2f15"
+    },
+    {
+      "path": "Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 105829,
+      "gitObject": "dc366432493d261f81fec5e35cfabc90b06b2615"
+    },
+    {
+      "path": "RuntimeDependencies.lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 7967,
+      "gitObject": "088982b2f1566d4825b2dffedd4cd141d25b8eea"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 85,
+      "gitObject": "1dd6769a862e7d436df76cbbe00e261df8a2c6c5"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.resolved",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 1771,
+      "gitObject": "09c0181f5a6df0c2d1b21237c717bfae8f60cca5"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "mode": "100644",
+      "type": "blob",
+      "bytes": 11187,
+      "gitObject": "2a948c9bea501e20cce094a6d906f3baffc2f9bd"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "8c48493fa351dd7493fc13c2946b3e4c259b7e09"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "70d23d317a416f1fe5905efdf543ec47b1264158"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "de6a34d5b7bca247bf083d47d7fde333429c3b78"
+    },
+    {
+      "path": "Scripts/Expo",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "a82c7efae83548770fa1648f65660e5ce07227b0"
+    },
+    {
+      "path": "Scripts/NativeScript",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "0f5fedfa24d6a7e39e8b80fe570ac60a9a80c02e"
+    },
+    {
+      "path": "Scripts/OpenUI",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "82deb5f5ac6813fdde2b9cfe51f2e63dd96a6f40"
+    },
+    {
+      "path": "Scripts/SDK",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "a41bd91a74251cd53775fb6453cc95ad245edbf9"
+    },
+    {
+      "path": "AI_HLY/Resource",
+      "mode": "040000",
+      "type": "tree",
+      "gitObject": "055ec9c46db583667d5600293cfb165bbfcb78fc"
+    }
+  ],
+  "preservation": {
+    "verifiedAsFixedGitTreeData": true,
+    "noProtectedEntryIntersectsAnyProductPath": true,
+    "allUnlistedBaseTreePathsMustBeInherited": true,
+    "currentPreparedFilesystemCustodyClaim": false,
+    "generatedIntegrationTreeExists": false,
+    "integrationTreeCreatedByThisAgent": false,
+    "all41MappedPathsAreEitherFiveApprovedProductsOrNewProofLeaves": true
+  },
+  "remoteObservation": {
+    "source": "Read-only GitHub connector during this packet preparation",
+    "refs": [
+      {
+        "ref": "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+        "commit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+        "type": "commit",
+        "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+        "rawAPIResponse": "{\"ref\":\"refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3\",\"node_id\":\"REF_kwDOTTRem9oAPXJlZnMvaGVhZHMvaGFubGluL21pbmlhcHAtcmVzcG9uc2UtY29udHJhY3QtMjAyNjEyMDgtM2JlNDg3ZjM\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3\",\"object\":{\"sha\":\"5522d91ab5dc7e5027977e97e1bd115937861859\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/5522d91ab5dc7e5027977e97e1bd115937861859\"}}",
+        "rawResponseSHA256": "c0551f4c14a0667d85977da69ab409551a610262fc8cdda134887592dca15b1c"
+      },
+      {
+        "ref": "refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+        "commit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+        "type": "commit",
+        "sourceURL": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3",
+        "rawAPIResponse": "{\"ref\":\"refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3\",\"node_id\":\"REF_kwDOTTRem9oAOXJlZnMvaGVhZHMvaGFubGluL3Nob3J0Y3V0cy1zZGstaW5ncmVzcy0yMDI2MTIwOS0zYmU0ODdmMw\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/refs/heads/hanlin/shortcuts-sdk-ingress-20261209-3be487f3\",\"object\":{\"sha\":\"5522d91ab5dc7e5027977e97e1bd115937861859\",\"type\":\"commit\",\"url\":\"https://api.github.com/repos/davidpovarsky/hanlin-ai/git/commits/5522d91ab5dc7e5027977e97e1bd115937861859\"}}",
+        "rawResponseSHA256": "3204883de274f4ee058f5563163ab3d93026a17d5ab7d07f5d9a2312354fc997"
+      }
+    ],
+    "pullRequest": {
+      "sourceURL": "https://github.com/davidpovarsky/hanlin-ai/pull/47",
+      "number": 47,
+      "state": "open",
+      "draft": true,
+      "headRef": "hanlin/miniapp-response-contract-20261208-3be487f3",
+      "headCommit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "baseRef": "hanlin/shortcuts-output-schema-20261207-3be487f3",
+      "baseCommit": "95c90952ba69ecacea5617266016484dbbdc0613",
+      "upstreamUpdatedAt": "2026-12-10T16:58:18Z",
+      "representation": "Connector-normalized metadata projection; upstreamUpdatedAt is not the observation time."
+    },
+    "allObservedHeadsEqualRequestedBase": true,
+    "advancementObserved": false,
+    "finalExpectedHeadCheckBeforeAnyRefChangeRequired": true
+  },
+  "limitations": [
+    "Tree and file reads are pinned to the exact immutable consumer commit. No whole-repository scan or physical checkout inspection occurred.",
+    "The listed protected entries cover original package locks, package descriptors, Xcode project, native inputs, generated roots and original producer trees. Every other unlisted existing path also remains outside the proposed write set.",
+    "This source map creates no Git tree, commit, ref update or execution authority. Root must verify the actual resulting tree and add authentic portable acceptance separately.",
+    "Only source/preimage identity is joined here; no candidate portable PASS or native acceptance is asserted."
+  ]
+}

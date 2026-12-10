@@ -1,0 +1,27 @@
+{
+  "atUTC": "2026-12-09T23:54:58.629589+00:00",
+  "head": "17449361a75d9baf9232efad31a4158041e12f04",
+  "phase": "candidate01",
+  "originalCommands": 1,
+  "selectedMethods": 1,
+  "records": [
+    {
+      "name": "installer-bootstrap",
+      "resultSHA256": "9da1ebdfac1b5bc79a2d38f3d9867d9d7b5a6c733b38e17699c33521c0cc43da",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all8InputsUnchangedDuringCommand": true,
+  "indexAndProtectedMetadataUnchanged": true,
+  "original13MethodBodiesPreserved": true,
+  "temporaryRootEmpty": true,
+  "allocatedAfterBytes": 6979584,
+  "maxChildRSSKiB": 38628,
+  "driverPeakRSSKiB": 33740,
+  "nativeAcceptance": "NOT_INFERRED"
+}

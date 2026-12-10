@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-08T20:30:46.567412+00:00",
+  "exit": 0,
+  "seconds": 0.7318195570260286,
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/CI/plan_affected_validation.py",
+    "--repository",
+    "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+    "--event-name",
+    "workflow_dispatch",
+    "--base-sha",
+    "3da0e66a167f84ffd72caf602e617022a3a50b7d",
+    "--head-sha",
+    "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+    "--json-output",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-evidence-routing01/AFTER-PLAN.json"
+  ],
+  "mapSHA256": "e54d6b0c6f53474354ec663cbbcd1da0ac59cc3ac878a7445a1bbe82d86b9150"
+}

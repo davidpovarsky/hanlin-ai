@@ -1,0 +1,83 @@
+✖ handler-side identity mutation preserves the delivered id in a successful reply (9.673044ms)
+✖ handler-side identity mutation preserves the delivered id in a failed reply (1.189123ms)
+✖ completion ACK uses the delivered id after handler return and then services the next request (0.764908ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.187772
+
+✖ failing tests:
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:341:1
+✖ handler-side identity mutation preserves the delivered id in a successful reply (9.673044ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   id: 'handler-local-note',
+  -   id: 'request-1',
+      value: {
+        received: 'שלום',
+        total: 7
+      }
+    }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:352:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'handler-local-note', value: { received: 'שלום', total: 7 } },
+    expected: { id: 'request-1', value: { received: 'שלום', total: 7 } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:356:1
+✖ handler-side identity mutation preserves the delivered id in a failed reply (1.189123ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      error: 'synthetic handler failure',
+  +   id: 'handler-local-note'
+  -   id: 'request-1'
+    }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:366:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'handler-local-note', error: 'synthetic handler failure' },
+    expected: { id: 'request-1', error: 'synthetic handler failure' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:370:1
+✖ completion ACK uses the delivered id after handler return and then services the next request (0.764908ms)
+  AssertionError [ERR_ASSERTION]: The validation function is expected to return "true". Received false
+  
+  Caught error:
+  
+  Error: Invalid action completion acknowledgement.
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:414:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: Error: Invalid action completion acknowledgement.
+        at serveMiniAppActions (file:///mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3/Packages/HanlinExpoUI/src/miniapp-actions.ts:79:15)
+        at async waitForActual (node:assert:646:5)
+        at async strict.rejects (node:assert:769:25)
+        at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-delivered-id-3be487f3/Packages/HanlinExpoUI/tests/miniapp-actions.test.mjs:414:3)
+        at async Test.run (node:internal/test_runner/test:1409:7)
+        at async Test.processPendingSubtests (node:internal/test_runner/test:974:7),
+    operator: 'rejects',
+    diff: 'simple'
+  }

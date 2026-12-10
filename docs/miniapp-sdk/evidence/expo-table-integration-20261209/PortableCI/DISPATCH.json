@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-09T03:35:56.794926+00:00",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "Scripts/CI/Tests",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-ci-router-integrated-3be487f3",
+  "sourceCommit": "ed143dd0d90e608058d33e5049e533640048fef4",
+  "pid": 3450195,
+  "pgid": 3450195,
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "historicalWrapperBound": "NOT_RETAINED",
+  "historicalRecordedElapsedSeconds": 77.74510047002696,
+  "originalWorkflowOuterMinutes": 60,
+  "controllerPID": 3450115,
+  "controllerPGID": 3450113
+}

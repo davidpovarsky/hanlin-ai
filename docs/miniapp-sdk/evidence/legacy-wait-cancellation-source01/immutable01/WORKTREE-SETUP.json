@@ -1,0 +1,192 @@
+{
+  "utc": "2026-12-09T16:13:38.812831+00:00",
+  "base": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+  "originWorktree": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+  "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01",
+  "paths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "gitDir": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+  "sparsePatterns": [
+    "/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "materializedFiles": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+  ],
+  "originals": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8677,
+      "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 13732,
+      "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a"
+    }
+  ],
+  "commonConfigSHA256Before": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "commonConfigSHA256After": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+  "commands": [
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "config",
+        "--get",
+        "extensions.worktreeConfig"
+      ],
+      "exit": 0,
+      "stdout": "true\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "rev-parse",
+        "--git-common-dir"
+      ],
+      "exit": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "rev-parse",
+        "--verify",
+        "e89f12cd52755bafe3873d4547c133de5a153f7e^{commit}"
+      ],
+      "exit": 0,
+      "stdout": "e89f12cd52755bafe3873d4547c133de5a153f7e\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "check-ref-format",
+        "refs/heads/fix/legacy-wait-cancellation-20261209-3be487f3"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-result-reader-cancellation-3be487f3",
+      "args": [
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "fix/legacy-wait-cancellation-20261209-3be487f3",
+        "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+        "e89f12cd52755bafe3873d4547c133de5a153f7e"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "Preparing worktree (new branch 'fix/legacy-wait-cancellation-20261209-3be487f3')\n"
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "read-tree",
+        "-mu",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "e89f12cd52755bafe3873d4547c133de5a153f7e\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "stdout": "fix/legacy-wait-cancellation-20261209-3be487f3\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "rev-parse",
+        "--absolute-git-dir"
+      ],
+      "exit": 0,
+      "stdout": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-legacy-wait-cancellation-3be487f3\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "show",
+        "e89f12cd52755bafe3873d4547c133de5a153f7e:Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift"
+      ],
+      "exit": 0,
+      "stdout": "import AppIntents\nimport Foundation\nimport HanlinPlatformContracts\nimport SwiftUI\n\n/// A native system snippet reads the durable invocation receipt. Re-evaluation\n/// never runs the package action again or infers success from queue admission.\npublic struct HanlinInvocationSnippetIntent: SnippetIntent {\n    public static let title = LocalizedStringResource(\"MiniApp Action Result\", table: \"HanlinAppIntents\")\n\n    @Parameter(title: LocalizedStringResource(\"Invocation\", table: \"HanlinAppIntents\")) public var invocationID: String\n\n    public init() { invocationID = \"\" }\n    public init(invocationID: UUID) { self.invocationID = invocationID.uuidString }\n\n    public func perform() async throws -> some IntentResult & ShowsSnippetView {\n        guard let id = UUID(uuidString: invocationID) else {\n            throw HanlinInvocationSnippetError.invalidInvocation\n        }\n        let receipt = try HanlinScriptExtensionStore().receipt(for: id)\n        return .result(view: HanlinInvocationReceiptView(invocationID: id, receipt: receipt))\n    }\n}\n\npublic struct HanlinRefreshInvocationSnippetIntent: AppIntent {\n    public static let title = LocalizedStringResource(\"Refresh MiniApp Result\", table: \"HanlinAppIntents\")\n\n    @Parameter(title: LocalizedStringResource(\"Invocation\", table: \"HanlinAppIntents\")) public var invocationID: String\n\n    public init() { invocationID = \"\" }\n    public init(invocationID: UUID) { self.invocationID = invocationID.uuidString }\n\n    public func perform() async throws -> some IntentResult & ShowsSnippetIntent {\n        guard let id = UUID(uuidString: invocationID) else {\n            throw HanlinInvocationSnippetError.invalidInvocation\n        }\n        return .result(snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))\n    }\n}\n\nprivate enum HanlinInvocationSnippetError: Error {\n    case invalidInvocation\n}\n\nprivate struct HanlinInvocationReceiptView: View {\n    let invocationID: UUID\n    let receipt: HanlinInvocationReceipt?\n\n    var body: some View {\n        VStack(alignment: .leading, spacing: 12) {\n            Label { Text(title, tableName: \"HanlinAppIntents\") } icon: { Image(systemName: symbol) }\n                .font(.headline)\n            if let receipt {\n                if receipt.status == .succeeded, let value = receipt.value {\n                    Text(resultText(value))\n                        .textSelection(.enabled)\n                } else if let failure = receipt.failure {\n                    Text(failureText(failure), tableName: \"HanlinAppIntents\")\n                        .foregroundStyle(.secondary)\n                }\n                Text(receipt.updatedAt, style: .relative)\n                    .font(.caption)\n                    .foregroundStyle(.secondary)\n            } else {\n                Text(\"This action receipt is no longer available in this app.\", tableName: \"HanlinAppIntents\")\n                    .foregroundStyle(.secondary)\n            }\n            if receipt?.status == .queued || receipt?.status == .running {\n                Button(intent: HanlinRefreshInvocationSnippetIntent(invocationID: invocationID)) {\n                    Label { Text(\"Refresh result\", tableName: \"HanlinAppIntents\") } icon: { Image(systemName: \"arrow.clockwise\") }\n                }\n            }\n        }\n        .padding()\n    }\n\n    private var title: LocalizedStringKey {\n        guard let receipt else { return \"Action unavailable\" }\n        switch receipt.status {\n        case .queued: return \"Waiting to run\"\n        case .running: return \"Running in MiniApps\"\n        case .succeeded: return \"Action completed\"\n        case .failed: return \"Action failed\"\n        case .cancelled: return \"Action cancelled\"\n        case .stale: return \"Package changed\"\n        case .expired: return \"Action expired\"\n        case .deferred, .needsForeground: return \"Continue in the app\"\n        case .acknowledged: return \"Action acknowledged\"\n        }\n    }\n\n    private var symbol: String {\n        switch receipt?.status {\n        case .succeeded: \"checkmark.circle\"\n        case .queued, .running: \"clock\"\n        case .cancelled: \"xmark.circle\"\n        case .deferred, .needsForeground: \"arrow.up.forward.app\"\n        default: \"exclamationmark.triangle\"\n        }\n    }\n\n    private func resultText(_ value: HanlinValue) -> String {\n        if case .string(let text) = value { return text }\n        if case .object(let values) = value, let rawSummary = values[\"summary\"],\n           case .string(let summary) = rawSummary {\n            return summary\n        }\n        if case .data(let data) = value {\n            return ByteCountFormatter.string(fromByteCount: Int64(data.count), countStyle: .file)\n        }\n        guard let json = try? value.jsonValue().canonicalJSONData() else {\n            return String(localized: \"The action returned a result that is available in the app.\", table: \"HanlinAppIntents\")\n        }\n        return String(decoding: json, as: UTF8.self)\n    }\n\n    private func failureText(_ failure: HanlinInvocationReceipt.Failure) -> LocalizedStringKey {\n        switch failure {\n        case .invalidTarget, .staleGeneration, .disabledPackage:\n            \"The installed package changed. Select its current action again.\"\n        case .unsupportedEntrypoint, .invalidEnvelope:\n            \"The package does not declare this action or input.\"\n        case .unavailableHost:\n            \"Open the app to continue this action.\"\n        case .actionFailed:\n            \"The package reported an error. Open the app for details.\"\n        case .interruptedOutcomeUnknown:\n            \"The app was interrupted before a result was recorded.\"\n        case .attemptsExhausted:\n            \"This action could not be completed.\"\n        case .deadlineExceeded:\n            \"This action expired before it completed.\"\n        }\n    }\n}\n\n/// Compose this after Run Script Action in Shortcuts. The run action returns its\n/// invocation identifier; this action returns only the recorded package result.\npublic struct HanlinAwaitInvocationResultIntent: AppIntent {\n    public static let title = LocalizedStringResource(\"Wait for MiniApp Result\", table: \"HanlinAppIntents\")\n    public static let description = IntentDescription(LocalizedStringResource(\"Waits for an existing MiniApp action and returns its text or JSON result without running it again.\", table: \"HanlinAppIntents\"))\n    public static let openAppWhenRun = true\n\n    @Parameter(title: LocalizedStringResource(\"Invocation\", table: \"HanlinAppIntents\")) public var invocationID: String\n\n    public init() { invocationID = \"\" }\n\n    public func perform() async throws -> some IntentResult & ReturnsValue<String> & ShowsSnippetIntent {\n        guard let id = UUID(uuidString: invocationID) else {\n            throw HanlinInvocationSnippetError.invalidInvocation\n        }\n        let store = try HanlinScriptExtensionStore()\n        guard let command = try store.command(for: id) else {\n            throw HanlinInvocationResultError.missing\n        }\n        let expiresAt = command.invocation.delivery?.expiresAt\n            ?? command.createdAt.addingTimeInterval(86_400)\n        while true {\n            try Task.checkCancellation()\n            guard let receipt = try store.receipt(for: id) else {\n                throw HanlinInvocationResultError.missing\n            }\n            switch receipt.status {\n            case .succeeded:\n                let value = receipt.value ?? .null\n                let result: String\n                switch value {\n                case .string(let text): result = text\n                case .data(let data): result = data.base64EncodedString()\n                default: result = String(decoding: try value.jsonValue().canonicalJSONData(), as: UTF8.self)\n                }\n                return .result(value: result, snippetIntent: HanlinInvocationSnippetIntent(invocationID: id))\n            case .queued, .running:\n                guard expiresAt > .now else { throw HanlinInvocationResultError.finished(.expired) }\n                try await Task.sleep(for: .milliseconds(100))\n            default:\n                throw HanlinInvocationResultError.finished(receipt.status)\n            }\n        }\n    }\n}\n\nprivate enum HanlinInvocationResultError: LocalizedError {\n    case missing\n    case finished(HanlinInvocationReceipt.Status)\n\n    var errorDescription: String? {\n        switch self {\n        case .missing: String(localized: \"This MiniApp invocation could not be found in this app.\", table: \"HanlinAppIntents\")\n        case .finished(let status): String(localized: \"The MiniApp action did not complete successfully (\\(status.rawValue)).\", table: \"HanlinAppIntents\")\n        }\n    }\n}\n",
+      "stderr": ""
+    },
+    {
+      "cwd": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+      "args": [
+        "show",
+        "e89f12cd52755bafe3873d4547c133de5a153f7e:Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift"
+      ],
+      "exit": 0,
+      "stdout": "import AppIntents\nimport Foundation\nimport HanlinPlatformContracts\n@testable import HanlinScriptExtensions\nimport Testing\nimport UniformTypeIdentifiers\n\n@Suite(\"Exact background MiniApp result\")\nstruct HanlinGetInvocationResultTests {\n    @Test func actionDeclaresBackgroundExecutionAndRetainsTheExactIdentifier() throws {\n        #expect(HanlinGetInvocationResultIntent.supportedModes == [.background])\n        let id = UUID()\n        let intent = HanlinGetInvocationResultIntent(invocationID: id)\n        #expect(try HanlinInvocationResultFile.invocationID(from: intent.invocationID) == id)\n        #expect(try HanlinInvocationResultFile.invocationID(from: id.uuidString.lowercased()) == id)\n        for invalid in [\"\", \"latest\", \"../ResumeQueue\", id.uuidString + \"/result\"] {\n            #expect(throws: HanlinGetInvocationResultError.invalidInvocation) {\n                try HanlinInvocationResultFile.invocationID(from: invalid)\n            }\n        }\n    }\n\n    @Test(arguments: [\n        HanlinValue.string(\"שלום MiniApps\\nשורה שנייה — exact input\"),\n        .data(Data([0, 255, 128, 10, 42])),\n        .object([\"integer\": .integer(Int64.max), \"boolean\": .bool(true),\n                 \"nothing\": .null, \"nested\": .array([.string(\"עברית\"), .integer(-42)])]),\n        .array([.integer(9_007_199_254_740_993), .bool(false), .null]),\n    ])\n    func originalReceiptReturnsNativeBytesOrLosslessJSON(value: HanlinValue) async throws {\n        let root = temporaryRoot()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root)\n        let input = try command()\n        let receipt = try #require(try await HanlinInvocationExecutor(store: store).execute(input) { _ in value })\n        #expect(receipt.status == .succeeded)\n        let reopened = HanlinScriptExtensionStore(root: root)\n        let output = try HanlinInvocationResultFile.read(input.id, from: reopened)\n        switch value {\n        case .string(let text):\n            #expect(output.data == Data(text.utf8))\n            #expect(output.type == .plainText && output.filename == \"MiniApp Result.txt\")\n        case .data(let bytes):\n            #expect(output.data == bytes)\n            #expect(output.type == .data && output.filename == \"MiniApp Result\")\n        default:\n            #expect(output.type == .json && output.filename == \"MiniApp Result.json\")\n            #expect(try HanlinShortcutValueCodec.decode(String(decoding: output.data, as: UTF8.self),\n                                                       as: .json) == value)\n        }\n        #expect(try reopened.receipt(for: input.id) == receipt)\n        #expect(try reopened.pendingCommands().isEmpty)\n    }\n\n    @Test func aSuccessfulEmptyResultIsJSONNullAndNestedBinaryIsNotSilentlyEncoded() throws {\n        let root = temporaryRoot()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root)\n        let empty = try command(), nested = try command()\n        let emptyClaim = try store.enqueueAndClaim(empty)\n        try store.complete(try #require(emptyClaim), status: .succeeded)\n        let output = try HanlinInvocationResultFile.read(empty.id, from: store)\n        #expect(output.type == .json && output.data == Data(\"null\".utf8))\n\n        let nestedClaim = try store.enqueueAndClaim(nested)\n        try store.complete(try #require(nestedClaim), status: .succeeded,\n                           value: .object([\"bytes\": .data(Data([0, 255]))]))\n        let before = try store.receipt(for: nested.id)\n        #expect(throws: (any Error).self) {\n            try HanlinInvocationResultFile.read(nested.id, from: store)\n        }\n        #expect(try store.receipt(for: nested.id) == before)\n    }\n\n    @Test func pendingAndAcknowledgedInvocationsDoNotBecomeSuccessfulResults() throws {\n        let root = temporaryRoot()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root)\n        let input = try command()\n        try store.enqueue(input)\n        for status in [HanlinInvocationReceipt.Status.queued, .running] {\n            if status == .running { _ = try #require(try store.claim(input.id)) }\n            let before = try #require(try store.receipt(for: input.id))\n            #expect(before.status == status)\n            #expect(throws: HanlinGetInvocationResultError.notFinished) {\n                try HanlinInvocationResultFile.read(input.id, from: store)\n            }\n            #expect(try store.receipt(for: input.id) == before)\n        }\n\n        let acknowledged = try command()\n        try store.enqueue(acknowledged)\n        try store.acknowledge(acknowledged.id)\n        let before = try store.receipt(for: acknowledged.id)\n        #expect(throws: HanlinGetInvocationResultError.unsuccessful(.acknowledged)) {\n            try HanlinInvocationResultFile.read(acknowledged.id, from: store)\n        }\n        #expect(try store.receipt(for: acknowledged.id) == before)\n    }\n\n    @Test(arguments: [HanlinInvocationReceipt.Status.failed, .stale, .expired, .deferred, .needsForeground])\n    func terminalFailuresNeverExposeAValue(status: HanlinInvocationReceipt.Status) throws {\n        let root = temporaryRoot()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root)\n        let input = try command()\n        let claim = try #require(try store.enqueueAndClaim(input))\n        try store.complete(claim, status: status, value: .string(\"MUST_NOT_BE_RETURNED\"), failure: .actionFailed)\n        let before = try store.receipt(for: input.id)\n        #expect(throws: HanlinGetInvocationResultError.unsuccessful(status)) {\n            try HanlinInvocationResultFile.read(input.id, from: store)\n        }\n        #expect(try store.receipt(for: input.id) == before)\n    }\n\n    @Test func realCancellationAndSuccessfulCompletionKeepTheirOriginalOutcomes() throws {\n        let root = temporaryRoot()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root)\n        let cancelled = try command()\n        try store.enqueue(cancelled)\n        let cancelledReceipt = try store.requestCancellation(cancelled.id)\n        #expect(cancelledReceipt.invocationID == cancelled.id)\n        #expect(cancelledReceipt.status == .cancelled && cancelledReceipt.cancellationRequested)\n        #expect(cancelledReceipt.value == nil && cancelledReceipt.failure == nil)\n        #expect(cancelledReceipt.attempt == 0 && cancelledReceipt.leaseID == nil)\n        let persistedCancellation = try #require(try store.receipt(for: cancelled.id))\n        // The original milliseconds-since-1970 codec can normalize a Date's\n        // binary precision. Compare its complete canonical receipt, then prove\n        // the lookup leaves both the decoded receipt and exact record bytes unchanged.\n        let canonicalCancellation = try HanlinScriptExtensionStore.decoded(\n            HanlinInvocationReceipt.self, from: HanlinScriptExtensionStore.encoded(cancelledReceipt))\n        #expect(persistedCancellation == canonicalCancellation)\n        let cancelledBytes = try recordBytes(in: store)\n        #expect(!cancelledBytes.isEmpty)\n        #expect(throws: CancellationError.self) {\n            try HanlinInvocationResultFile.read(cancelled.id, from: store)\n        }\n        #expect(try store.receipt(for: cancelled.id) == persistedCancellation)\n        #expect(try recordBytes(in: store) == cancelledBytes)\n\n        let completed = try command()\n        let claim = try #require(try store.enqueueAndClaim(completed))\n        _ = try store.requestCancellation(completed.id)\n        try store.complete(claim, status: .succeeded, value: .string(\"ACTUAL_COMPLETED_RESULT\"))\n        let before = try #require(try store.receipt(for: completed.id))\n        #expect(before.status == .succeeded && before.cancellationRequested)\n        let completedBytes = try recordBytes(in: store)\n        #expect(try HanlinInvocationResultFile.read(completed.id, from: store).data == Data(\"ACTUAL_COMPLETED_RESULT\".utf8))\n        #expect(try store.receipt(for: completed.id) == before)\n        #expect(try recordBytes(in: store) == completedBytes)\n    }\n\n    @Test func parallelReadsUseOnlyTheirOwnUUIDWithoutReplayOrNamespaceFallback() async throws {\n        let root = temporaryRoot(), otherRoot = temporaryRoot()\n        defer {\n            try? FileManager.default.removeItem(at: root)\n            try? FileManager.default.removeItem(at: otherRoot)\n        }\n        let store = HanlinScriptExtensionStore(root: root)\n        let first = try command(), second = try command()\n        let executor = HanlinInvocationExecutor(store: store)\n        async let one = executor.execute(first) { _ in .string(\"FIRST_ACTUAL_RESULT\") }\n        async let two = executor.execute(second) { _ in .string(\"SECOND_ACTUAL_RESULT\") }\n        let receipts = try await (one, two)\n        #expect(receipts.0?.attempt == 1 && receipts.1?.attempt == 1)\n        let cold = HanlinScriptExtensionStore(root: root)\n        try await withThrowingTaskGroup(of: Void.self) { group in\n            for _ in 0..<8 {\n                for (id, expected) in [(first.id, \"FIRST_ACTUAL_RESULT\"), (second.id, \"SECOND_ACTUAL_RESULT\")] {\n                    group.addTask {\n                        let output = try HanlinInvocationResultFile.read(id, from: cold)\n                        #expect(output.data == Data(expected.utf8))\n                    }\n                }\n            }\n            try await group.waitForAll()\n        }\n        #expect(try cold.receipt(for: first.id) == receipts.0)\n        #expect(try cold.receipt(for: second.id) == receipts.1)\n        #expect(try cold.pendingCommands().isEmpty)\n        #expect(throws: HanlinGetInvocationResultError.missing) {\n            try HanlinInvocationResultFile.read(UUID(), from: cold)\n        }\n        #expect(throws: HanlinGetInvocationResultError.missing) {\n            try HanlinInvocationResultFile.read(first.id, from: HanlinScriptExtensionStore(root: otherRoot))\n        }\n    }\n\n    @Test func preCancelledReaderTaskPreservesBothInvocationsAndAllowsAnExactRetry() async throws {\n        let root = temporaryRoot()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root)\n        let selected = try command(), other = try command()\n        #expect(selected.id != other.id)\n        let selectedClaim = try #require(try store.enqueueAndClaim(selected))\n        let otherClaim = try #require(try store.enqueueAndClaim(other))\n        try store.complete(selectedClaim, status: .succeeded, value: .string(\"SELECTED_RESULT\"))\n        try store.complete(otherClaim, status: .succeeded, value: .string(\"OTHER_RESULT\"))\n        let selectedBefore = try #require(try store.receipt(for: selected.id))\n        let otherBefore = try #require(try store.receipt(for: other.id))\n        #expect(selectedBefore.status == .succeeded && otherBefore.status == .succeeded)\n        let recordsBefore = try recordBytes(in: store)\n        #expect(!recordsBefore.isEmpty)\n\n        let selectedID = selected.id\n        let reader = Task<Void, Error> {\n            // Self-cancellation precedes the original synchronous read; no scheduling race.\n            withUnsafeCurrentTask { $0?.cancel() }\n            #expect(Task.isCancelled)\n            _ = try HanlinInvocationResultFile.read(selectedID, from: store)\n        }\n        do {\n            try await reader.value\n            Issue.record(\"A pre-cancelled result reader returned a file.\")\n        } catch is CancellationError {}\n\n        #expect(!Task.isCancelled)\n        #expect(try store.receipt(for: selected.id) == selectedBefore)\n        #expect(try store.receipt(for: other.id) == otherBefore)\n        #expect(try recordBytes(in: store) == recordsBefore)\n        #expect(try HanlinInvocationResultFile.read(selected.id, from: store).data == Data(\"SELECTED_RESULT\".utf8))\n        #expect(try HanlinInvocationResultFile.read(other.id, from: store).data == Data(\"OTHER_RESULT\".utf8))\n        #expect(try store.receipt(for: selected.id) == selectedBefore)\n        #expect(try store.receipt(for: other.id) == otherBefore)\n        #expect(try recordBytes(in: store) == recordsBefore)\n    }\n\n    private func recordBytes(in store: HanlinScriptExtensionStore) throws -> [String: Data] {\n        let files = try #require(FileManager.default.enumerator(\n            at: store.commandRoot, includingPropertiesForKeys: [.isRegularFileKey]))\n        var result: [String: Data] = [:]\n        for case let file as URL in files {\n            if try file.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true {\n                result[file.path] = try Data(contentsOf: file)\n            }\n        }\n        return result\n    }\n\n    private func temporaryRoot() -> URL {\n        FileManager.default.temporaryDirectory.appendingPathComponent(\n            \"hanlin-get-invocation-result-\" + UUID().uuidString, isDirectory: true)\n    }\n\n    private func command() throws -> HanlinScriptResumeCommand {\n        let now = Date.now\n        return .init(id: UUID(), createdAt: now, invocation: .init(identity: .init(\n            installedPackageID: try .init(validating: \"installed.result-test\"),\n            packageID: try .init(validating: \"package.result-test\"),\n            generation: 7, entrypointID: \"intents.main\"),\n            entityID: \"action.run\", parameters: .string(\"original input\"),\n            delivery: .init(appID: try .init(validating: \"app.result-test\"),\n                            source: .shortcuts, expiresAt: now.addingTimeInterval(600))))\n    }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "resource": {
+    "selfMaxRSSBytes": 18116608,
+    "childMaxRSSBytes": 77369344,
+    "conservativeSumBytes": 95485952,
+    "diskBudgetBytes": 16777216,
+    "ramBudgetBytes": 134217728,
+    "freeBeforeBytes": 6247247872,
+    "freeAfterBytes": 6242082816,
+    "worktreeAllocatedBytes": 61440,
+    "gitMetadataAllocatedBytes": 4919296,
+    "evidenceAllocatedBytesBeforeReceipt": 126976
+  },
+  "testsRun": 0,
+  "nativeRun": 0
+}

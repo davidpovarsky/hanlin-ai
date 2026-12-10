@@ -1,0 +1,74 @@
+{
+  "status": "ONE_SOURCE_MATERIALIZATION_ONLY_AUTHORIZED",
+  "utc": "2026-12-08T13:24:50.639444+00:00",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "owner": "/root/miniapps_share",
+  "host": "host_a7a5c99a2800101b",
+  "root": "/Users/m1/builds/hanlin-schema-quota-e16e1618-3be487f3/native-attempt01",
+  "rootSourceReviewSHA256": "22972614d7ed34be81e9bdc81a0af075e62625d8cf362fb0c571bd73a04df9e3",
+  "peerSHA256": "ae4f1137dec3d32585acff629cae6642c9de6c3cd24619b92e56d8cfc32b6d58",
+  "activatedConfigSHA256": "3044ac94fe1f1d3e790dcb84460f7882713802154a770e48b568969df611c5f8",
+  "activatedStagerSHA256": "05d4c4f1705f1966b1ad72484b35a140aa09e9c7f52a04e76de6c34e70db44ad",
+  "packetSHA256": "408e45b2c83724b4c106262b5454d33b3091ec6dafe7ded7c9eee11ae2f809ae",
+  "packetBytes": 427115,
+  "payloadFiles": 202,
+  "tarMembers": 203,
+  "uploadPath": "/Users/m1/sentinelx/uploads/shortcuts-request-file-3be487f3/schema-quota59-producer-stage01/source-payload-408e45b2.tar.gz",
+  "rootActivationChecks": [
+    "Exactly4configfields change; stageAuthorized/peerReserve/currentOwnerLedger/rootAdmissionReference.",
+    "Replacing exactlyone activatedSTAGE_CONFIG_SHA literal reconstructs originaled737 byte-for-byte; all8functionASTs identical.",
+    "Frozenpacket408e unchanged; all phasecontrols stillfalse/null."
+  ],
+  "budget": {
+    "stageBytes": 16777216,
+    "bodySeconds": 30,
+    "outerSeconds": 45,
+    "minimumAvailableBytes": 2684354560,
+    "requiredPressure": 1,
+    "maximumNewSwapoutBytes": 0,
+    "osMarginBytes": 4294967296,
+    "peerReserveBytes": 7113539584
+  },
+  "ledgerSHA256": "98462ddafb49d8b8fdd08aff424554b937f8a36cefada297de701a84aeb6f6b5",
+  "dispatchConditions": [
+    "Readfreshoriginalinbox and originalread-onlyresource/absentownershippreflight beforeupload. Addnewcurrentcommitments beforedispatch; currentCherriRAM3GiB isn't freecapacity. Originalinsidepairedpressure1/RAM2.5/zeroSwap/OS4 guards remain.",
+    "Presentationreadiness02controlstagef4a5/2f136 physicallyclosed; no activePresentationdevicephase. Rootkeepsitsdevicephasehelduntilthisstagecloses.",
+    "Useexact05d4activatedstager and3044config, exact408etar427115B/202payloads+manifest. Oneabsentuploadoverwritefalse/materialization,16MiB30body45outer.",
+    "Noautomaticretry/cleanup/phasepreparation. ReturnactualMATERIALIZATION, exact203filecustody andindependentPIDPGIDclosure forrootreadback."
+  ],
+  "authorization": {
+    "upload": true,
+    "sourceStage": true,
+    "prepare": false,
+    "generate": false,
+    "build": false,
+    "sign": false,
+    "test": false,
+    "device": false,
+    "runtime": false,
+    "release": false
+  },
+  "supersedesUnconsumedStageAuthoritySHA256": "597cf01bb021bf05a8f2b86b9d4c8bac72dec1fe8a8fe8c7c624132ec80bbb24",
+  "rootActivation02Checks": {
+    "exactChangedFields": {
+      "currentOwnerLedgerReference": {
+        "old": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/CURRENT-OWNER-LEDGER.json#sha256=8f8174b45fa469a71c37d840e5e770272e1f41a03b6fe902f86a025d66ec0763",
+        "new": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/CURRENT-OWNER-LEDGER.json#sha256=98462ddafb49d8b8fdd08aff424554b937f8a36cefada297de701a84aeb6f6b5"
+      },
+      "rootAdmissionReference": {
+        "old": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source01/ROOT-ADMISSION.json",
+        "new": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/source59-producer-stage-activation-source02/ROOT-ADMISSION.json"
+      },
+      "peerReserveBytes": {
+        "old": 4429185024,
+        "new": 7113539584
+      }
+    },
+    "materializerOnlyConfigSHALiteral": true,
+    "allEightFunctionASTsEqual": true,
+    "frozenPacketAndOriginalPathsUnchanged": true,
+    "phaseFlagsUnchangedFalse": true
+  },
+  "ledgerExplanation": "Cherri sameMac2 build12msg164c4GiB replaces priorstage1.5/prepare1; countcurrentphaseonce. Lorvexsharedrestore2.5GiB is explicitprospectiveheadroom; Today.125GiB closedretainedasplanningonly. Parent4.125GiB stageauthoritywasunconsumed; this6.625GiB supersedesit."
+}

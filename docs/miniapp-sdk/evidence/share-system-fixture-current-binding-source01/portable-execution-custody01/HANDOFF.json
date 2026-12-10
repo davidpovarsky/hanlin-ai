@@ -1,0 +1,61 @@
+{
+  "kind": "ONE_ORIGINAL_PORTABLE_VALIDATION_CLOSED",
+  "owner": "/root/miniapps_share",
+  "atUTC": "2026-12-09T20:25:42.383734+00:00",
+  "sourceRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/immutable01",
+  "sourceManifestSHA256": "2dc814c65cf586cd49addef65c71d0db12d9eceb4b0bd1fbbf803dafa1c06014",
+  "sourcePeerSHA256": "c5555aeeb8039728b707339747c0a57716f3a0c3a116e833e148500883417aad",
+  "rootSourceAcceptanceSHA256": "ff1ab6f96bca29710e448cdd44804b9e48dd022d271eb2b80af2fb0f572750e1",
+  "actual": {
+    "resultPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/candidate01/miniapp-share-adapter.json",
+    "resultSHA256": "49de757bb170d02a4b81d99b7869442744fb0488f04feffe180d9a590f11d8c0",
+    "summarySHA256": "a3b7b2356a96da96400c01f5fe4175789e936c7621105e6d2c1e9b40ff92afca",
+    "providerResultSHA256": "286ddf29fc54a71f3c4f2c0efd89385360b304d74a47493e2fba44be5ebd6a90",
+    "providerTerminalSHA256": "a016202d8d46d48478530cbc740b3b991552a292fa34fa9d350a91426f1bca51",
+    "startedUTC": "2026-12-09T20:23:02.905532+00:00",
+    "endedUTC": "2026-12-09T20:23:05.428451+00:00",
+    "elapsedSeconds": 2.5229186579817906,
+    "returncode": 0,
+    "signals": [],
+    "pid": 3936681,
+    "pgid": 3936681,
+    "counts": {
+      "PASS": 9,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stderrBytes": 1743,
+    "stdoutBytes": 0
+  },
+  "custody": {
+    "manifestPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution-custody01/MANIFEST.json",
+    "manifestSHA256": "a52184c4cda140269d9e0e8a8abbe80388a1a0dd945a0b6c6bac47795da557ec",
+    "readbackPath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-current-binding-source01/portable-execution-custody01/READBACK.json",
+    "readbackSHA256": "862e43ef3c30b0701daf55b54ee96e51cce3dee5f2c1288d7a8aa03a18478fea",
+    "closureSHA256": "14241924351a208dd82c57ccffd6bc47b3c7327d023c437a1d8089b41e50dd25",
+    "releaseSHA256": "38b668705d1fd3ccedcce21b8c0584a0327666dc53a3623e2caa1638f6ad169b",
+    "releaseNotice": {
+      "ok": true,
+      "id": "msg-4d9b1c9ce9f04553bbd01f30a2d24cf9",
+      "created_at": 1796847875,
+      "target": "conversation:conv-3be487f363704f81bcec61339386b15f"
+    }
+  },
+  "sourceState": "Exactly six staged product paths; no product mutation or commit during execution; awaiting Root local-commit review.",
+  "resources": {
+    "allocatedAfterBytes": 7475200,
+    "maxChildRSSKiB": 48040,
+    "driverPeakRSSKiB": 29356,
+    "diskForecastReleasedBytes": 67108864,
+    "RAMForecastReleasedBytes": 268435456,
+    "physicalEvidenceRetained": true
+  },
+  "limits": [
+    "Fifteen new scenario variants are source accounting within four passed methods, not fifteen extra raw method outcomes.",
+    "Portable fixtures are seven original preparation files and current Hanlin data in temporary Git checkouts; no real SDK installation or native graph was produced.",
+    "Eleven original UI methods remain NOT_RUN; no actual following Shortcut consumption or native acceptance inferred.",
+    "Frozen PLAN and INPUTS keep their historical false/null authorization fields; actual Root authorization and inbox notice are separate dispatch evidence.",
+    "No automatic rerun, commit, push, installer, SDK generator, XcodeGen, Swift or Mac action."
+  ]
+}

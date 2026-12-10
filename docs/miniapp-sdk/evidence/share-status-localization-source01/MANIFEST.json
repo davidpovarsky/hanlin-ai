@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceBase": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "proposedProofPrefix": "docs/miniapp-sdk/evidence/share-status-localization-source01",
+  "state": "SOURCE_ONLY_UNREFERENCED_BLOBS",
+  "branchUpdated": false,
+  "commitCreated": false,
+  "testsExecuted": false,
+  "products": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 761820,
+      "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+      "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+      "mode": "100644",
+      "role": "candidate_product_source",
+      "state": "UNREFERENCED_GIT_BLOB",
+      "readbackExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 6727,
+      "sha256": "31ba3c65159c1f502d96a2b132cdc268b70dcb8b167a33bf0d821c24fa2824bd",
+      "gitBlob": "c390d19c182bfd48368023694b51515d5eab3fd2",
+      "mode": "100644",
+      "role": "candidate_product_source",
+      "state": "UNREFERENCED_GIT_BLOB",
+      "readbackExact": true
+    }
+  ],
+  "proofPayloads": [
+    {
+      "path": "SOURCE.patch",
+      "bytes": 6635,
+      "sha256": "15d55b63ac9676a2a83c9a997bc0420ca524c63e140a564c3dbad58ff509037e",
+      "gitBlob": "dd5257278ab5b0ffe5a976db6555c06ae56fc5d7",
+      "repositoryPath": "docs/miniapp-sdk/evidence/share-status-localization-source01/SOURCE.patch",
+      "mode": "100644",
+      "role": "source_evidence",
+      "readbackExact": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 5070,
+      "sha256": "6df4aca3565d3f3ecb2cdcf7124e46fa52947bfb9b7a1adb164386fd8c80bc51",
+      "gitBlob": "42543ff809babb8d27b5828b30bda4dbf3ba36f3",
+      "repositoryPath": "docs/miniapp-sdk/evidence/share-status-localization-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "role": "source_evidence",
+      "readbackExact": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSE.json",
+      "bytes": 8503,
+      "sha256": "a5a672d91e7f38234bf4c8e851279faff0ea3c5b7b6337cdc28cb3a65d42db13",
+      "gitBlob": "486964642c6e8a1edb0eb293481e5be9fd780bda",
+      "repositoryPath": "docs/miniapp-sdk/evidence/share-status-localization-source01/WHOLE-SOURCE-INVERSE.json",
+      "mode": "100644",
+      "role": "source_evidence",
+      "readbackExact": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "bytes": 5020,
+      "sha256": "99ae2af5460fd26bb87bc3d560c9fbfd29a9a20f36a138658cf7ad2c2f5d3c41",
+      "gitBlob": "1d2792c81352f2db707bedf431dc744c0ea55c24",
+      "repositoryPath": "docs/miniapp-sdk/evidence/share-status-localization-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "role": "source_evidence",
+      "readbackExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2989,
+      "sha256": "c457d12d460836b62ba379cd9092e0db8495efec3f8f8eaa6ba96b93a2bae8a7",
+      "gitBlob": "26e74959c06962a185f1a63412cf22300d2eb799",
+      "repositoryPath": "docs/miniapp-sdk/evidence/share-status-localization-source01/README.md",
+      "mode": "100644",
+      "role": "source_evidence",
+      "readbackExact": true
+    }
+  ],
+  "counts": {
+    "candidateProductFiles": 2,
+    "candidateProductBytes": 768547,
+    "proofPayloadFiles": 5,
+    "proofPayloadBytes": 28217,
+    "totalPayloadFiles": 7,
+    "totalPayloadBytes": 796764
+  },
+  "originals": [
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "gitBlob": "533ba89dc1a2f547d33f2c8a587684b831bbea88",
+      "mode": "100644",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+      "bytes": 4863,
+      "sha256": "4b20056ba96ba0ed9561d32c3b8e8e93bd89d5a6aa093eb5a1a4d8a1b9f0951e",
+      "gitBlob": "99f6d1ba4968066da514a7f62f9bd6d63dc96dbd",
+      "mode": "100644",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    }
+  ],
+  "unchangedReadset": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "bytes": 10625,
+      "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+      "gitBlob": "ed9cf879dbd2cbf89eeaf8f48fa55fd35655880a",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/HanlinLocalization.swift",
+      "bytes": 829,
+      "sha256": "2112f0888e23a46d23b37371c14ee24ef91cf57ab412b1011aaaa64e1cb0541e",
+      "gitBlob": "42cd9a756ffafa173c74f54e131b670428d12e19",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Package.swift",
+      "bytes": 6947,
+      "sha256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+      "gitBlob": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    }
+  ],
+  "additionalOriginalRouteRefs": [
+    {
+      "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+      "gitBlob": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    },
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "sourceCommit": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634"
+    }
+  ],
+  "ownership": {
+    "author": "/root/miniapps_share",
+    "soleIndependentPeer": "/root/shortcuts_source",
+    "notice": "msg-abaf7e5e25ad4249bd6fc7b2d74d113c",
+    "asanaTasks": [
+      "1220374076182161",
+      "1220917834401761"
+    ]
+  },
+  "acceptance": {
+    "sourceChecks": "VERIFIED",
+    "peerReview": "PENDING",
+    "resourceCompilation": "NOT_RUN",
+    "localeRuntime": "NOT_RUN",
+    "shareUI": "NOT_RUN",
+    "endToEndShortcut": "NOT_RUN"
+  },
+  "preservedBoundaries": [
+    "All original 1,465 catalog entries and both whole-file inverses.",
+    "Exact English controller keys and ordinary Share state transitions.",
+    "Original three locale arguments, nine prior comparisons and four other test methods.",
+    "Existing e959/SDK1f1 prepared inputs and Get19/portable33 evidence.",
+    "No new table, harness, source dependency, generator or protocol."
+  ]
+}

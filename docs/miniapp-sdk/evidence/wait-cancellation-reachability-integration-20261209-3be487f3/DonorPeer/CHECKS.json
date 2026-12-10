@@ -1,0 +1,1227 @@
+{
+  "commit": "79033c4ff9715d5f3a87acd93fe598d46668a525",
+  "parent": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "tree": "f99834a17875c6b336efd03d0fcc92907e58939c",
+  "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+  "authorWorktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+  "cleanBeforeAndAfter": true,
+  "indexLockAbsent": true,
+  "exactChangedPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/READBACK.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PLAN.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/README.md",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-root/REVIEW.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK-RESULT.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK.py",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.py",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECK.py",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECKS.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/MANIFEST.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/READBACK.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/REVIEW.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-HANDOFF.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-READBACK.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/FIXTURE-CONTRACT-RANGES.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/Package.swift",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/COPY-MAP.json",
+    "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/SCOPE.json"
+  ],
+  "counts": {
+    "allPaths": 67,
+    "products": 2,
+    "copiedProof": 63,
+    "publicationMetadata": 2,
+    "acceptedManifestPayloads": 43
+  },
+  "rows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "gitMode": "100644",
+      "physicalMode": "0o664",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17672,
+      "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "gitBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+      "gitMode": "100644",
+      "physicalMode": "0o664",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "gitBlob": "0bba0d3b7e4f2178013f75e9248f9cb3719a6986",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json",
+      "bytes": 1562,
+      "sha256": "1bf291e5f5c7dda91808e5fe763e60fa631d85130dde894a11109f41d6a2e060",
+      "gitBlob": "04ef08b0568ac0f7eaf185863a1b1696910a8f74",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "gitBlob": "d6377dbc73bb22050d720026982be05dd006bf04",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json",
+      "bytes": 1754,
+      "sha256": "4096b053b467e67144a8544feccc28c414de66c15fa30a54fb8c3f28ccf6ca4c",
+      "gitBlob": "cec524ff95d4a467552cb15fd2cf68c9e20dc156",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json",
+      "bytes": 6603,
+      "sha256": "7d9eb3c5a27fd47099969b928d532bed1911eeb0c02ca20a6b5ab53e69f87775",
+      "gitBlob": "7c0a92b7f938476b3831d6cfbb6d6dc92d33b328",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json",
+      "bytes": 4168,
+      "sha256": "e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148",
+      "gitBlob": "5f1cc2b5963a5cda84f395c9d5c0b1ef87585669",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json",
+      "bytes": 986,
+      "sha256": "ce218cd16b90aa698f64f93c4501ed7314e86cf499f2499445897afa914a76a2",
+      "gitBlob": "29cea12260724f3e83fae806fb3a28f5259aff8c",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json",
+      "bytes": 6499,
+      "sha256": "34ff256cddac7ee822577204991726d8eceff748168e7672b1135a65b4848b3a",
+      "gitBlob": "f3d7522c9105fdca243e032553bf10ebae91e633",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json",
+      "bytes": 67530,
+      "sha256": "8136bdaa9167754339ac89c5b21389ad89f8773192f51bbaed2cb1bde0825933",
+      "gitBlob": "6cbb32185329f6b093d24526e311fb2b00e75a59",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json",
+      "bytes": 43556,
+      "sha256": "ccb444998ea5593cc5ac0fc6ce3615de49c77f41220e9eb34502bf410587dfde",
+      "gitBlob": "776f9768bb1a33964c7d7f37dd14c5520a863c06",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json",
+      "bytes": 14538,
+      "sha256": "184143798336671c5866a6e24c4da7aedb4fa915fa0b2f6354f55a9316fecba6",
+      "gitBlob": "58cf0a8bfb6aee13d4416fa295757514624b7441",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json",
+      "bytes": 2540,
+      "sha256": "7a435ca2e12e256dea95cc72e226e702960d6beab3885fd3a4554e7caacbe8a5",
+      "gitBlob": "9896c9c62deb8a1c02f094a0d4cb7d1fd37af6a8",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json",
+      "bytes": 14185,
+      "sha256": "2007430ea26e1dab787701d9acd97cbd6fa781b516c635441eb00e1faf8e3adf",
+      "gitBlob": "263db21de96202ce71357ac03bd73a23278115f4",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json",
+      "bytes": 703,
+      "sha256": "14c653b37110bba175dc7fe4f290bcd55fd2116a2f45127397b72f97cf724422",
+      "gitBlob": "46bb3f10fb6e20fece3d10b06ad95a3ec0e27841",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json",
+      "bytes": 1617,
+      "sha256": "209fb93668a7d49a910ac7aa74e6ab70aa5baca4dd2564b18da1d4d38f0be02e",
+      "gitBlob": "8cf0111b32ec2ed24c5b24f5e494c259f0b0bc7e",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json",
+      "bytes": 1637,
+      "sha256": "9195a4eef9c3d0ee670912ba8f030c9696407b00b065f54ebcd13fffdc73d455",
+      "gitBlob": "677b7c1e2c2809768e75b03ce4bdd8a1a04f9822",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "bytes": 10252,
+      "sha256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+      "gitBlob": "72c9b831140d9bc1d40b6ef6123a45d061c99241",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json",
+      "bytes": 353575,
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "gitBlob": "4088415c26522027ee9cb10b3ae1f8914adb0768",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+      "bytes": 4679,
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "gitBlob": "4b276e0a27b49e595850218ae7524f26f77f4d29",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json",
+      "bytes": 2182,
+      "sha256": "56a1963dfaa9b319ada89cf3e65fff818c7ffb5f9ca5d659e7642295e10f4015",
+      "gitBlob": "80f4bcd82b09dd930aba9ed087b58bded4a6d2af",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+      "bytes": 15338,
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "gitBlob": "41981772bfee62edcbfe07c2de1f7f5a61e359b2",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8677,
+      "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "gitBlob": "3d72f3c82250aabc2084a5d3d431157721a39c22",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 13732,
+      "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "gitBlob": "fbf496565efac8fd81e8ab779f36ade595a947b9",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PLAN.json",
+      "bytes": 3322,
+      "sha256": "cdc60bf72e5bf3ee90d08e689ecc7f80e783af951a1624fc7722a8623054be45",
+      "gitBlob": "948962a2f107d8df8d28b5b097a1f63bcc73435b",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json",
+      "bytes": 63839,
+      "sha256": "e6babcc60afc33faff8556ef63478b23dfc4105f9886152adb76ff5f5ae59439",
+      "gitBlob": "d105ae9195ff7ec23d02c8b6967312d34c83b66b",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+      "bytes": 6682,
+      "sha256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+      "gitBlob": "a5634bc390b38f602203b2cbafdf35aa0340dbf7",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/README.md",
+      "bytes": 2378,
+      "sha256": "5c857c14a4cda669c1cc94838fd6ea56d9a3e4e76bac89069f97c975f0785830",
+      "gitBlob": "cc48074e204dffa7c32f8f74ab489f6a65daa717",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json",
+      "bytes": 539,
+      "sha256": "50229a95fe2ab977ba6e4e711db935737cc0c4f5a148812cb0952296abb66787",
+      "gitBlob": "b5ea13ffc8076bbd64a88fe1f66d45b5b4b6e201",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "gitBlob": "bde661c558fe445576949bf6773b7b3e1f39a4da",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "bytes": 11575,
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "gitBlob": "2ea78322384c6c69ba86613b4043d4d58d17a106",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "gitBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "bytes": 4806,
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+      "gitBlob": "f527f2e080b4a2369d6d7b238bd373dac48944ba",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "gitBlob": "fc268006f04d290a82287d65bdaa98b8e9eeb4ae",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "gitBlob": "2cc62f5c94175f3a74156096557ebd325dbbda2d",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "bytes": 31860,
+      "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+      "gitBlob": "2b2de911a9885fa425a789a51a4f224c0c44eb9c",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+      "gitBlob": "49de70dad6ea7f76c096a690abfedca1fc48aca2",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+      "gitBlob": "814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+      "bytes": 2241,
+      "sha256": "21c5413147016cc96b4f107f87c583b6d37492957b071060746712ddbafbce48",
+      "gitBlob": "2a9d17c1e486c9369e3003a2b8e7c2bcad755957",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "gitBlob": "f516861e34fcbb97124d83fde4e811df006c8113",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17672,
+      "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "gitBlob": "2594b75fab67404abdb6df4e24edb5bd6ba7fd39",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift",
+      "bytes": 3940,
+      "sha256": "41772d34473fc07190c0bc6804738e52285c41590517d05da8abf86235bb3601",
+      "gitBlob": "b2c66b44cd1267cd2c4319010f2f58e0d7a26664",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json",
+      "bytes": 4431,
+      "sha256": "e916a548d391cd86ff27a54564f00ee46bdb5568d89ed9d931e092dcd55bb4d1",
+      "gitBlob": "189b020cab0606170f4abb95f2820b3a19b1db83",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json",
+      "bytes": 29461,
+      "sha256": "b739cbaace8e6a91ca29b803f94e3ebd59f52aa5f2f8594e22c8957828b273aa",
+      "gitBlob": "322d59d6bfe1526337bbb5cd65800748ca1c32f0",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-root/REVIEW.json",
+      "bytes": 2205,
+      "sha256": "f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9",
+      "gitBlob": "77fcc17b08e1b0fd2e9c82b99b1923efc0e7295c",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+      "bytes": 631,
+      "sha256": "2fc05dc2279a07b3bf38f194f3433b5fa30cb6822d6f0b6754f1fa101f6ee6d0",
+      "gitBlob": "f9a9c1863aac756fca5969bfa26a4133878fb89e",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+      "bytes": 1312,
+      "sha256": "c66934fde66878217bf9967b0416ee36eae3d281dee5c54bb9c006e40bc19fd3",
+      "gitBlob": "cef2bcfe232f3585d3b5f913199f796f6846c6b9",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK-RESULT.json",
+      "bytes": 943,
+      "sha256": "6129b3cf5666d5b32369a321fb2d36670f5a423b691c13fef58e968d066278e6",
+      "gitBlob": "0432b581ed6ab24c77c043830abf31b72e97bd7c",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK.py",
+      "bytes": 7513,
+      "sha256": "8912a0e9171159620e3e5f64d2ea2681159f593d6f05dd72273ccdbd7481c9a3",
+      "gitBlob": "6009eaf2788aaeeefe16044ffc877fadde6cc617",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.json",
+      "bytes": 1562,
+      "sha256": "fbe8a534cd9edf3f759064fa46cd5e2713ddf3471331222dc6cf58cb412b0dcc",
+      "gitBlob": "f021da77c62cffe83333bc01cdf799ff0f8f436f",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.py",
+      "bytes": 1080,
+      "sha256": "6660b6ee90a23499ed6e541bcc4e6b35cdd85d01add7366b015986f53170b396",
+      "gitBlob": "579dc5bbbd8c6e23f420194b74bb6b83da00e8e1",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECK.py",
+      "bytes": 7513,
+      "sha256": "a259c981507d7c765c334cb93a41bd36c644931a8ca25b6cd4f61bcd861b4f12",
+      "gitBlob": "68c91e3369722aad3037927a103c6023ef604b3f",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECKS.json",
+      "bytes": 39496,
+      "sha256": "ddef6f35ebb351305c1b7da6075d16574259927864b918d6be3dcae9a1880218",
+      "gitBlob": "8d0e4df4a67d289716dc308d5b300c47cbf8620a",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/MANIFEST.json",
+      "bytes": 2824,
+      "sha256": "659352f1c45a788afb0e9530b6908766edde3fbdf1804ef390faf04367121445",
+      "gitBlob": "27c059008a86e4d1b5011ea556b355ef49d02b91",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/READBACK.json",
+      "bytes": 3072,
+      "sha256": "03209492b742acf85f631365f168eeaf3a5a10763ea9682f4d1cbc6724763ca1",
+      "gitBlob": "75afd053ade54e1d6ddf4032589117ced8438dc6",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/REVIEW.json",
+      "bytes": 18729,
+      "sha256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+      "gitBlob": "a203a61027505dfa98ec2a4b9a9909921ff75408",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "gitBlob": "0bba0d3b7e4f2178013f75e9248f9cb3719a6986",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "gitBlob": "d6377dbc73bb22050d720026982be05dd006bf04",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/FIXTURE-CONTRACT-RANGES.json",
+      "bytes": 6623,
+      "sha256": "18e57d98c7ea874c5dfc8922cb4614070c1fe5c7cd14457b370ca9d55d269a13",
+      "gitBlob": "812af8dd569df14171510d44051842852745f620",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/COPY-MAP.json",
+      "bytes": 53120,
+      "sha256": "caa0f606f82efb23826ddd2c65417b63a94797c52c11f5c2a1a828d7f63a97ff",
+      "gitBlob": "6d3b38c6ac4b8fbcfd14c97dd0e26c8d89dcf47d",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/SCOPE.json",
+      "bytes": 1498,
+      "sha256": "a99eee54cdf90d7ebd576914fb87ff8a811ccabe311d37825d05e53d3c6322da",
+      "gitBlob": "b6315d816023e263d1e81e659afdb33073b53c73",
+      "gitMode": "100644",
+      "physicalMode": "0o644",
+      "gitIndexPhysicalBytesExact": true,
+      "allRecordedPhysicalIdentityFieldsExact": true
+    }
+  ],
+  "originJoins": [
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json",
+      "bytes": 1754,
+      "sha256": "4096b053b467e67144a8544feccc28c414de66c15fa30a54fb8c3f28ccf6ca4c",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json",
+      "bytes": 6603,
+      "sha256": "7d9eb3c5a27fd47099969b928d532bed1911eeb0c02ca20a6b5ab53e69f87775",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json",
+      "bytes": 4168,
+      "sha256": "e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json",
+      "bytes": 986,
+      "sha256": "ce218cd16b90aa698f64f93c4501ed7314e86cf499f2499445897afa914a76a2",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json",
+      "bytes": 6499,
+      "sha256": "34ff256cddac7ee822577204991726d8eceff748168e7672b1135a65b4848b3a",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json",
+      "bytes": 67530,
+      "sha256": "8136bdaa9167754339ac89c5b21389ad89f8773192f51bbaed2cb1bde0825933",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json",
+      "bytes": 43556,
+      "sha256": "ccb444998ea5593cc5ac0fc6ce3615de49c77f41220e9eb34502bf410587dfde",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json",
+      "bytes": 14538,
+      "sha256": "184143798336671c5866a6e24c4da7aedb4fa915fa0b2f6354f55a9316fecba6",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json",
+      "bytes": 2540,
+      "sha256": "7a435ca2e12e256dea95cc72e226e702960d6beab3885fd3a4554e7caacbe8a5",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json",
+      "bytes": 14185,
+      "sha256": "2007430ea26e1dab787701d9acd97cbd6fa781b516c635441eb00e1faf8e3adf",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json",
+      "bytes": 703,
+      "sha256": "14c653b37110bba175dc7fe4f290bcd55fd2116a2f45127397b72f97cf724422",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json",
+      "bytes": 1617,
+      "sha256": "209fb93668a7d49a910ac7aa74e6ab70aa5baca4dd2564b18da1d4d38f0be02e",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json",
+      "bytes": 1637,
+      "sha256": "9195a4eef9c3d0ee670912ba8f030c9696407b00b065f54ebcd13fffdc73d455",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json",
+      "bytes": 353575,
+      "sha256": "5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json",
+      "bytes": 4679,
+      "sha256": "818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json",
+      "bytes": 2182,
+      "sha256": "56a1963dfaa9b319ada89cf3e65fff818c7ffb5f9ca5d659e7642295e10f4015",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json",
+      "bytes": 15338,
+      "sha256": "e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8677,
+      "sha256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 13732,
+      "sha256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PLAN.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PLAN.json",
+      "bytes": 3322,
+      "sha256": "cdc60bf72e5bf3ee90d08e689ecc7f80e783af951a1624fc7722a8623054be45",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json",
+      "bytes": 63839,
+      "sha256": "e6babcc60afc33faff8556ef63478b23dfc4105f9886152adb76ff5f5ae59439",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch",
+      "bytes": 6682,
+      "sha256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/README.md",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/README.md",
+      "bytes": 2378,
+      "sha256": "5c857c14a4cda669c1cc94838fd6ea56d9a3e4e76bac89069f97c975f0785830",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json",
+      "bytes": 539,
+      "sha256": "50229a95fe2ab977ba6e4e711db935737cc0c4f5a148812cb0952296abb66787",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift",
+      "bytes": 11575,
+      "sha256": "f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+      "bytes": 1461,
+      "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift",
+      "bytes": 4806,
+      "sha256": "1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift",
+      "bytes": 6454,
+      "sha256": "f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift",
+      "bytes": 18267,
+      "sha256": "a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+      "bytes": 3619,
+      "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift",
+      "bytes": 31860,
+      "sha256": "a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift",
+      "bytes": 71534,
+      "sha256": "274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift",
+      "bytes": 14103,
+      "sha256": "e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json",
+      "bytes": 2241,
+      "sha256": "21c5413147016cc96b4f107f87c583b6d37492957b071060746712ddbafbce48",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "bytes": 8951,
+      "sha256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "bytes": 17672,
+      "sha256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift",
+      "bytes": 3940,
+      "sha256": "41772d34473fc07190c0bc6804738e52285c41590517d05da8abf86235bb3601",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json",
+      "bytes": 4431,
+      "sha256": "e916a548d391cd86ff27a54564f00ee46bdb5568d89ed9d931e092dcd55bb4d1",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json",
+      "bytes": 29461,
+      "sha256": "b739cbaace8e6a91ca29b803f94e3ebd59f52aa5f2f8594e22c8957828b273aa",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/MANIFEST.json",
+      "bytes": 10252,
+      "sha256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/READBACK.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json",
+      "bytes": 1562,
+      "sha256": "1bf291e5f5c7dda91808e5fe763e60fa631d85130dde894a11109f41d6a2e060",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json",
+      "bytes": 631,
+      "sha256": "2fc05dc2279a07b3bf38f194f3433b5fa30cb6822d6f0b6754f1fa101f6ee6d0",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py",
+      "bytes": 1312,
+      "sha256": "c66934fde66878217bf9967b0416ee36eae3d281dee5c54bb9c006e40bc19fd3",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/INITIAL-CHECK-RESULT.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK-RESULT.json",
+      "bytes": 943,
+      "sha256": "6129b3cf5666d5b32369a321fb2d36670f5a423b691c13fef58e968d066278e6",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/INITIAL-CHECK.py",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK.py",
+      "bytes": 7513,
+      "sha256": "8912a0e9171159620e3e5f64d2ea2681159f593d6f05dd72273ccdbd7481c9a3",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/SELECTION-READ.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.json",
+      "bytes": 1562,
+      "sha256": "fbe8a534cd9edf3f759064fa46cd5e2713ddf3471331222dc6cf58cb412b0dcc",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/SELECTION-READ.py",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.py",
+      "bytes": 1080,
+      "sha256": "6660b6ee90a23499ed6e541bcc4e6b35cdd85d01add7366b015986f53170b396",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/INDEPENDENT-CHECK.py",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECK.py",
+      "bytes": 7513,
+      "sha256": "a259c981507d7c765c334cb93a41bd36c644931a8ca25b6cd4f61bcd861b4f12",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/INDEPENDENT-CHECKS.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECKS.json",
+      "bytes": 39496,
+      "sha256": "ddef6f35ebb351305c1b7da6075d16574259927864b918d6be3dcae9a1880218",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/REVIEW.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/REVIEW.json",
+      "bytes": 18729,
+      "sha256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/AUTHOR-HANDOFF.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-HANDOFF.json",
+      "bytes": 2318,
+      "sha256": "1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/AUTHOR-READBACK.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-READBACK.json",
+      "bytes": 861,
+      "sha256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/FIXTURE-CONTRACT-RANGES.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/FIXTURE-CONTRACT-RANGES.json",
+      "bytes": 6623,
+      "sha256": "18e57d98c7ea874c5dfc8922cb4614070c1fe5c7cd14457b370ca9d55d269a13",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/Package.swift",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/Package.swift",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/MANIFEST.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/MANIFEST.json",
+      "bytes": 2824,
+      "sha256": "659352f1c45a788afb0e9530b6908766edde3fbdf1804ef390faf04367121445",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/READBACK.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/READBACK.json",
+      "bytes": 3072,
+      "sha256": "03209492b742acf85f631365f168eeaf3a5a10763ea9682f4d1cbc6724763ca1",
+      "originGitIndexPhysicalExact": true
+    },
+    {
+      "source": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-review01/REVIEW.json",
+      "destination": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-root/REVIEW.json",
+      "bytes": 2205,
+      "sha256": "f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9",
+      "originGitIndexPhysicalExact": true
+    }
+  ],
+  "acceptedManifestSHA256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+  "productPatchSHA256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+  "acceptedSourcePeerSHA256": "939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c",
+  "metadata": [
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/COPY-MAP.json",
+      "bytes": 53120,
+      "sha256": "caa0f606f82efb23826ddd2c65417b63a94797c52c11f5c2a1a828d7f63a97ff",
+      "text": "{\n  \"count\": 63,\n  \"productRows\": [\n    {\n      \"bytes\": 8951,\n      \"gitBlobSHA1\": \"f516861e34fcbb97124d83fde4e811df006c8113\",\n      \"nlink\": 1,\n      \"path\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"physicalMode\": \"0o664\",\n      \"sha256\": \"6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097\"\n    },\n    {\n      \"bytes\": 17672,\n      \"gitBlobSHA1\": \"2594b75fab67404abdb6df4e24edb5bd6ba7fd39\",\n      \"nlink\": 1,\n      \"path\": \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"physicalMode\": \"0o664\",\n      \"sha256\": \"6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce\"\n    }\n  ],\n  \"rows\": [\n    {\n      \"bytes\": 1754,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json\",\n      \"gitBlobSHA1\": \"cec524ff95d4a467552cb15fd2cf68c9e20dc156\",\n      \"relativeEvidencePath\": \"immutable01/AUTHORING-RESULT.json\",\n      \"sha256\": \"4096b053b467e67144a8544feccc28c414de66c15fa30a54fb8c3f28ccf6ca4c\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/AUTHORING-RESULT.json\",\n      \"sourceCtimeNS\": 1796833186968966120,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528538,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186968966120,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 6603,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json\",\n      \"gitBlobSHA1\": \"7c0a92b7f938476b3831d6cfbb6d6dc92d33b328\",\n      \"relativeEvidencePath\": \"immutable01/Authority/Approved-Audit/MANIFEST.json\",\n      \"sha256\": \"7d9eb3c5a27fd47099969b928d532bed1911eeb0c02ca20a6b5ab53e69f87775\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/MANIFEST.json\",\n      \"sourceCtimeNS\": 1796833186988571123,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528590,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186988571123,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 4168,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json\",\n      \"gitBlobSHA1\": \"5f1cc2b5963a5cda84f395c9d5c0b1ef87585669\",\n      \"relativeEvidencePath\": \"immutable01/Authority/Approved-Audit/PROPOSAL.json\",\n      \"sha256\": \"e6ed12df9dbe59081415db31184ad048a93d18e102f27d1afbf4a29c436e0148\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/PROPOSAL.json\",\n      \"sourceCtimeNS\": 1796833186988274843,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528589,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186988274843,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 986,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json\",\n      \"gitBlobSHA1\": \"29cea12260724f3e83fae806fb3a28f5259aff8c\",\n      \"relativeEvidencePath\": \"immutable01/Authority/Approved-Audit/READBACK.json\",\n      \"sha256\": \"ce218cd16b90aa698f64f93c4501ed7314e86cf499f2499445897afa914a76a2\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/READBACK.json\",\n      \"sourceCtimeNS\": 1796833186989537154,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528591,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186989537154,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 6499,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json\",\n      \"gitBlobSHA1\": \"f3d7522c9105fdca243e032553bf10ebae91e633\",\n      \"relativeEvidencePath\": \"immutable01/Authority/Approved-Audit/REPORT.json\",\n      \"sha256\": \"34ff256cddac7ee822577204991726d8eceff748168e7672b1135a65b4848b3a\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/Approved-Audit/REPORT.json\",\n      \"sourceCtimeNS\": 1796833186987988833,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528588,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186987988833,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 67530,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json\",\n      \"gitBlobSHA1\": \"6cbb32185329f6b093d24526e311fb2b00e75a59\",\n      \"relativeEvidencePath\": \"immutable01/Authority/CURRENT-GUIDANCE.json\",\n      \"sha256\": \"8136bdaa9167754339ac89c5b21389ad89f8773192f51bbaed2cb1bde0825933\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/CURRENT-GUIDANCE.json\",\n      \"sourceCtimeNS\": 1796833187055525643,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528600,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187055525643,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 43556,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json\",\n      \"gitBlobSHA1\": \"776f9768bb1a33964c7d7f37dd14c5520a863c06\",\n      \"relativeEvidencePath\": \"immutable01/Authority/INBOX-CHECK.json\",\n      \"sha256\": \"ccb444998ea5593cc5ac0fc6ce3615de49c77f41220e9eb34502bf410587dfde\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/INBOX-CHECK.json\",\n      \"sourceCtimeNS\": 1796833187053145113,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528599,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187053145113,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 14538,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json\",\n      \"gitBlobSHA1\": \"58cf0a8bfb6aee13d4416fa295757514624b7441\",\n      \"relativeEvidencePath\": \"immutable01/Authority/OWNERSHIP.json\",\n      \"sha256\": \"184143798336671c5866a6e24c4da7aedb4fa915fa0b2f6354f55a9316fecba6\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Authority/OWNERSHIP.json\",\n      \"sourceCtimeNS\": 1796833187050417010,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528598,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187050417010,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2540,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json\",\n      \"gitBlobSHA1\": \"9896c9c62deb8a1c02f094a0d4cb7d1fd37af6a8\",\n      \"relativeEvidencePath\": \"immutable01/CASE-LEDGER.json\",\n      \"sha256\": \"7a435ca2e12e256dea95cc72e226e702960d6beab3885fd3a4554e7caacbe8a5\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/CASE-LEDGER.json\",\n      \"sourceCtimeNS\": 1796833186970005223,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528543,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186970005223,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 14185,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json\",\n      \"gitBlobSHA1\": \"263db21de96202ce71357ac03bd73a23278115f4\",\n      \"relativeEvidencePath\": \"immutable01/COPY-MAP.json\",\n      \"sha256\": \"2007430ea26e1dab787701d9acd97cbd6fa781b516c635441eb00e1faf8e3adf\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/COPY-MAP.json\",\n      \"sourceCtimeNS\": 1796833187592074228,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528605,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187592074228,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 703,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json\",\n      \"gitBlobSHA1\": \"46bb3f10fb6e20fece3d10b06ad95a3ec0e27841\",\n      \"relativeEvidencePath\": \"immutable01/EXTRACTION-PROOF.json\",\n      \"sha256\": \"14c653b37110bba175dc7fe4f290bcd55fd2116a2f45127397b72f97cf724422\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/EXTRACTION-PROOF.json\",\n      \"sourceCtimeNS\": 1796833186969842423,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528542,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186969842423,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1617,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json\",\n      \"gitBlobSHA1\": \"8cf0111b32ec2ed24c5b24f5e494c259f0b0bc7e\",\n      \"relativeEvidencePath\": \"immutable01/INTEGRATION-IMPACT.json\",\n      \"sha256\": \"209fb93668a7d49a910ac7aa74e6ab70aa5baca4dd2564b18da1d4d38f0be02e\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/INTEGRATION-IMPACT.json\",\n      \"sourceCtimeNS\": 1796833187590862494,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528603,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187590862494,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1637,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json\",\n      \"gitBlobSHA1\": \"677b7c1e2c2809768e75b03ce4bdd8a1a04f9822\",\n      \"relativeEvidencePath\": \"immutable01/LIVE-SOURCE-CHECKS.json\",\n      \"sha256\": \"9195a4eef9c3d0ee670912ba8f030c9696407b00b065f54ebcd13fffdc73d455\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/LIVE-SOURCE-CHECKS.json\",\n      \"sourceCtimeNS\": 1796833187591265019,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528604,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187591265019,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 353575,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json\",\n      \"gitBlobSHA1\": \"4088415c26522027ee9cb10b3ae1f8914adb0768\",\n      \"relativeEvidencePath\": \"immutable01/Membership/A2UI-837.json\",\n      \"sha256\": \"5ee48eaa35c325a789e1205d887468d282265b7e1bf9632c1b82b20921a2e08b\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-837.json\",\n      \"sourceCtimeNS\": 1796833186993663204,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528593,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186993663204,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 4679,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json\",\n      \"gitBlobSHA1\": \"4b276e0a27b49e595850218ae7524f26f77f4d29\",\n      \"relativeEvidencePath\": \"immutable01/Membership/A2UI-AUTHORED14.json\",\n      \"sha256\": \"818268e6f1db7757d9e0bfb5329bf89894be8245f910901c145951d3cca237a4\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/A2UI-AUTHORED14.json\",\n      \"sourceCtimeNS\": 1796833186997637600,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528594,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186997637600,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2182,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json\",\n      \"gitBlobSHA1\": \"80f4bcd82b09dd930aba9ed087b58bded4a6d2af\",\n      \"relativeEvidencePath\": \"immutable01/Membership/CHECK.json\",\n      \"sha256\": \"56a1963dfaa9b319ada89cf3e65fff818c7ffb5f9ca5d659e7642295e10f4015\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/CHECK.json\",\n      \"sourceCtimeNS\": 1796833186998068016,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528595,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186998068016,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 15338,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json\",\n      \"gitBlobSHA1\": \"41981772bfee62edcbfe07c2de1f7f5a61e359b2\",\n      \"relativeEvidencePath\": \"immutable01/Membership/SDK-CURRENT44.json\",\n      \"sha256\": \"e8917a48f7abba35b5e25c5210b64563f14873a8f2c4126a50e6070e9c132bae\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Membership/SDK-CURRENT44.json\",\n      \"sourceCtimeNS\": 1796833186999776191,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528596,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186999776191,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 8677,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"gitBlobSHA1\": \"3d72f3c82250aabc2084a5d3d431157721a39c22\",\n      \"relativeEvidencePath\": \"immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"sha256\": \"93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"sourceCtimeNS\": 1796833186971115271,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528552,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186971115271,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 13732,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"gitBlobSHA1\": \"fbf496565efac8fd81e8ab779f36ade595a947b9\",\n      \"relativeEvidencePath\": \"immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"sha256\": \"54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Original/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"sourceCtimeNS\": 1796833186972314978,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528561,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186972314978,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 3322,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PLAN.json\",\n      \"gitBlobSHA1\": \"948962a2f107d8df8d28b5b097a1f63bcc73435b\",\n      \"relativeEvidencePath\": \"immutable01/PLAN.json\",\n      \"sha256\": \"cdc60bf72e5bf3ee90d08e689ecc7f80e783af951a1624fc7722a8623054be45\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PLAN.json\",\n      \"sourceCtimeNS\": 1796833187056547312,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528601,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187056547312,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 63839,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json\",\n      \"gitBlobSHA1\": \"d105ae9195ff7ec23d02c8b6967312d34c83b66b\",\n      \"relativeEvidencePath\": \"immutable01/PRE-EDIT-SCOPE.json\",\n      \"sha256\": \"e6babcc60afc33faff8556ef63478b23dfc4105f9886152adb76ff5f5ae59439\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRE-EDIT-SCOPE.json\",\n      \"sourceCtimeNS\": 1796833186966915192,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528536,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186966915192,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 0,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr\",\n      \"gitBlobSHA1\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\",\n      \"relativeEvidencePath\": \"immutable01/PRODUCT-DIFF-CHECK.stderr\",\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stderr\",\n      \"sourceCtimeNS\": 1796833186970241639,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528546,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186970241639,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 0,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout\",\n      \"gitBlobSHA1\": \"e69de29bb2d1d6434b8b29ae775ad8c2e48c5391\",\n      \"relativeEvidencePath\": \"immutable01/PRODUCT-DIFF-CHECK.stdout\",\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT-DIFF-CHECK.stdout\",\n      \"sourceCtimeNS\": 1796833186970241639,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528545,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186970241639,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 6682,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch\",\n      \"gitBlobSHA1\": \"a5634bc390b38f602203b2cbafdf35aa0340dbf7\",\n      \"relativeEvidencePath\": \"immutable01/PRODUCT.patch\",\n      \"sha256\": \"ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/PRODUCT.patch\",\n      \"sourceCtimeNS\": 1796833186970241639,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528544,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186970241639,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2378,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/README.md\",\n      \"gitBlobSHA1\": \"cc48074e204dffa7c32f8f74ab489f6a65daa717\",\n      \"relativeEvidencePath\": \"immutable01/README.md\",\n      \"sha256\": \"5c857c14a4cda669c1cc94838fd6ea56d9a3e4e76bac89069f97c975f0785830\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/README.md\",\n      \"sourceCtimeNS\": 1796833187056859030,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528602,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187056859030,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 539,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json\",\n      \"gitBlobSHA1\": \"b5ea13ffc8076bbd64a88fe1f66d45b5b4b6e201\",\n      \"relativeEvidencePath\": \"immutable01/RESOURCE-FOOTPRINT.json\",\n      \"sha256\": \"50229a95fe2ab977ba6e4e711db935737cc0c4f5a148812cb0952296abb66787\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/RESOURCE-FOOTPRINT.json\",\n      \"sourceCtimeNS\": 1796833187601949619,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528606,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187601949619,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 15888,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift\",\n      \"gitBlobSHA1\": \"bde661c558fe445576949bf6773b7b3e1f39a4da\",\n      \"relativeEvidencePath\": \"immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift\",\n      \"sha256\": \"ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsApp/MiniAppsShortcutIntent.swift\",\n      \"sourceCtimeNS\": 1796833186975028519,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528567,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186975028519,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 11575,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift\",\n      \"gitBlobSHA1\": \"2ea78322384c6c69ba86613b4043d4d58d17a106\",\n      \"relativeEvidencePath\": \"immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift\",\n      \"sha256\": \"f5d10d9cfe428a1be99f9c9314820de9484100ea3ab752c82134f562e74f46dd\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/HanlinMiniAppsTests/MiniAppsShortcutIntentTests.swift\",\n      \"sourceCtimeNS\": 1796833186976753323,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528569,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186976753323,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 6692,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts\",\n      \"gitBlobSHA1\": \"9759c84d462c473bf72f092db98b4d4cab7dc672\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts\",\n      \"sha256\": \"2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinExpoUI/src/miniapp-assistant.ts\",\n      \"sourceCtimeNS\": 1796833186978327045,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528573,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186978327045,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1461,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift\",\n      \"gitBlobSHA1\": \"d2206718f08267023b95dc0ddebfc6acd56bda2d\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift\",\n      \"sha256\": \"8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift\",\n      \"sourceCtimeNS\": 1796833186979379376,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528577,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186979379376,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 4806,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift\",\n      \"gitBlobSHA1\": \"f527f2e080b4a2369d6d7b238bd373dac48944ba\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift\",\n      \"sha256\": \"1556c903faaa930c34b657e494763f726f210dab39a7026ae77136b843e146be\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationDelivery.swift\",\n      \"sourceCtimeNS\": 1796833186980470714,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528578,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186980470714,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 6454,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift\",\n      \"gitBlobSHA1\": \"fc268006f04d290a82287d65bdaa98b8e9eeb4ae\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift\",\n      \"sha256\": \"f58fe8f46fbb8e0b1bb18625952f486bc6219a1cb1fcc256f99a499bf7db5f57\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationExecutor.swift\",\n      \"sourceCtimeNS\": 1796833186981810720,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528579,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186981810720,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 18267,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift\",\n      \"gitBlobSHA1\": \"2cc62f5c94175f3a74156096557ebd325dbbda2d\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift\",\n      \"sha256\": \"a39e7d674cd4ecba7c95a0162dfd97f4aba7ce9f05af64f194ec2002277e922c\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationQueue.swift\",\n      \"sourceCtimeNS\": 1796833186982960908,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528580,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186982960908,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 3619,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift\",\n      \"gitBlobSHA1\": \"96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift\",\n      \"sha256\": \"1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift\",\n      \"sourceCtimeNS\": 1796833186984311530,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528581,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186984311530,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 31860,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift\",\n      \"gitBlobSHA1\": \"2b2de911a9885fa425a789a51a4f224c0c44eb9c\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift\",\n      \"sha256\": \"a3e52795996881112c2936773d1880581e091d4591a5d560a5b61d3e19e18bb2\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionContracts.swift\",\n      \"sourceCtimeNS\": 1796833187049676172,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528597,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187049676172,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 71534,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\",\n      \"gitBlobSHA1\": \"49de70dad6ea7f76c096a690abfedca1fc48aca2\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\",\n      \"sha256\": \"274faf160f86410a5c321eb5e26e32f849d84653671ea66698a52916b9aa280d\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinScriptExtensionStore.swift\",\n      \"sourceCtimeNS\": 1796833186985997264,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528582,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186985997264,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 14103,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift\",\n      \"gitBlobSHA1\": \"814ec0f05cfe59eb46a1dd9dc35be7b8bf77f5a1\",\n      \"relativeEvidencePath\": \"immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift\",\n      \"sha256\": \"e4acf2a9cd912da798de1c4c8b884fe67c23c07c23bde973f0a090416a54f730\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Readset/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationOutcomeTests.swift\",\n      \"sourceCtimeNS\": 1796833186987594349,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528585,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186987594349,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2241,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json\",\n      \"gitBlobSHA1\": \"2a9d17c1e486c9369e3003a2b8e7c2bcad755957\",\n      \"relativeEvidencePath\": \"immutable01/SOURCE-REVERSE-OPERATIONS.json\",\n      \"sha256\": \"21c5413147016cc96b4f107f87c583b6d37492957b071060746712ddbafbce48\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/SOURCE-REVERSE-OPERATIONS.json\",\n      \"sourceCtimeNS\": 1796833186969426171,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528540,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186969426171,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 8951,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"gitBlobSHA1\": \"f516861e34fcbb97124d83fde4e811df006c8113\",\n      \"relativeEvidencePath\": \"immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"sha256\": \"6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n      \"sourceCtimeNS\": 1796833186971631914,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528558,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186971631914,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 17672,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"gitBlobSHA1\": \"2594b75fab67404abdb6df4e24edb5bd6ba7fd39\",\n      \"relativeEvidencePath\": \"immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"sha256\": \"6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/Source/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\",\n      \"sourceCtimeNS\": 1796833186972697257,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528564,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186972697257,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 3940,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift\",\n      \"gitBlobSHA1\": \"b2c66b44cd1267cd2c4319010f2f58e0d7a26664\",\n      \"relativeEvidencePath\": \"immutable01/TEST-INSERTION.swift\",\n      \"sha256\": \"41772d34473fc07190c0bc6804738e52285c41590517d05da8abf86235bb3601\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/TEST-INSERTION.swift\",\n      \"sourceCtimeNS\": 1796833186969173246,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528539,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186969173246,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 4431,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json\",\n      \"gitBlobSHA1\": \"189b020cab0606170f4abb95f2820b3a19b1db83\",\n      \"relativeEvidencePath\": \"immutable01/TEST-REVERSE-OPERATIONS.json\",\n      \"sha256\": \"e916a548d391cd86ff27a54564f00ee46bdb5568d89ed9d931e092dcd55bb4d1\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/TEST-REVERSE-OPERATIONS.json\",\n      \"sourceCtimeNS\": 1796833186969649226,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528541,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186969649226,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 29461,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json\",\n      \"gitBlobSHA1\": \"322d59d6bfe1526337bbb5cd65800748ca1c32f0\",\n      \"relativeEvidencePath\": \"immutable01/WORKTREE-SETUP.json\",\n      \"sha256\": \"b739cbaace8e6a91ca29b803f94e3ebd59f52aa5f2f8594e22c8957828b273aa\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/WORKTREE-SETUP.json\",\n      \"sourceCtimeNS\": 1796833186968396967,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528537,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833186968396967,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 10252,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/immutable01/MANIFEST.json\",\n      \"gitBlobSHA1\": \"72c9b831140d9bc1d40b6ef6123a45d061c99241\",\n      \"relativeEvidencePath\": \"immutable01/MANIFEST.json\",\n      \"sha256\": \"2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01/MANIFEST.json\",\n      \"sourceCtimeNS\": 1796833187616167305,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528607,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833187616167305,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2318,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HANDOFF.json\",\n      \"gitBlobSHA1\": \"0bba0d3b7e4f2178013f75e9248f9cb3719a6986\",\n      \"relativeEvidencePath\": \"custody01/HANDOFF.json\",\n      \"sha256\": \"1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/HANDOFF.json\",\n      \"sourceCtimeNS\": 1796833271987654433,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528617,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833271987654433,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 861,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/READBACK.json\",\n      \"gitBlobSHA1\": \"d6377dbc73bb22050d720026982be05dd006bf04\",\n      \"relativeEvidencePath\": \"custody01/READBACK.json\",\n      \"sha256\": \"0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/READBACK.json\",\n      \"sourceCtimeNS\": 1796833271987316450,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528616,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833271987316450,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1562,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json\",\n      \"gitBlobSHA1\": \"04ef08b0568ac0f7eaf185863a1b1696910a8f74\",\n      \"relativeEvidencePath\": \"custody01/HEARTBEAT.json\",\n      \"sha256\": \"1bf291e5f5c7dda91808e5fe763e60fa631d85130dde894a11109f41d6a2e060\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/custody01/HEARTBEAT.json\",\n      \"sourceCtimeNS\": 1796833331939211395,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 3528618,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833331939211395,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 631,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json\",\n      \"gitBlobSHA1\": \"f9a9c1863aac756fca5969bfa26a4133878fb89e\",\n      \"relativeEvidencePath\": \"peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json\",\n      \"sha256\": \"2fc05dc2279a07b3bf38f194f3433b5fa30cb6822d6f0b6754f1fa101f6ee6d0\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.json\",\n      \"sourceCtimeNS\": 1796833726993452408,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672377,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833726993452408,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1312,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py\",\n      \"gitBlobSHA1\": \"cef2bcfe232f3585d3b5f913199f796f6846c6b9\",\n      \"relativeEvidencePath\": \"peer-source/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py\",\n      \"sha256\": \"c66934fde66878217bf9967b0416ee36eae3d281dee5c54bb9c006e40bc19fd3\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/AUTHOR-SELECTION-RECONCILIATION.py\",\n      \"sourceCtimeNS\": 1796833726999365821,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672378,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833726999365821,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 943,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK-RESULT.json\",\n      \"gitBlobSHA1\": \"0432b581ed6ab24c77c043830abf31b72e97bd7c\",\n      \"relativeEvidencePath\": \"peer-source/Diagnostics/INITIAL-CHECK-RESULT.json\",\n      \"sha256\": \"6129b3cf5666d5b32369a321fb2d36670f5a423b691c13fef58e968d066278e6\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/INITIAL-CHECK-RESULT.json\",\n      \"sourceCtimeNS\": 1796833727002133904,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672379,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727002133904,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 7513,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/INITIAL-CHECK.py\",\n      \"gitBlobSHA1\": \"6009eaf2788aaeeefe16044ffc877fadde6cc617\",\n      \"relativeEvidencePath\": \"peer-source/Diagnostics/INITIAL-CHECK.py\",\n      \"sha256\": \"8912a0e9171159620e3e5f64d2ea2681159f593d6f05dd72273ccdbd7481c9a3\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/INITIAL-CHECK.py\",\n      \"sourceCtimeNS\": 1796833727004816370,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672380,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727004816370,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1562,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.json\",\n      \"gitBlobSHA1\": \"f021da77c62cffe83333bc01cdf799ff0f8f436f\",\n      \"relativeEvidencePath\": \"peer-source/Diagnostics/SELECTION-READ.json\",\n      \"sha256\": \"fbe8a534cd9edf3f759064fa46cd5e2713ddf3471331222dc6cf58cb412b0dcc\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/SELECTION-READ.json\",\n      \"sourceCtimeNS\": 1796833727007543607,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672381,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727007543607,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 1080,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Diagnostics/SELECTION-READ.py\",\n      \"gitBlobSHA1\": \"579dc5bbbd8c6e23f420194b74bb6b83da00e8e1\",\n      \"relativeEvidencePath\": \"peer-source/Diagnostics/SELECTION-READ.py\",\n      \"sha256\": \"6660b6ee90a23499ed6e541bcc4e6b35cdd85d01add7366b015986f53170b396\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Diagnostics/SELECTION-READ.py\",\n      \"sourceCtimeNS\": 1796833727009747261,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672382,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727009747261,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 7513,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECK.py\",\n      \"gitBlobSHA1\": \"68c91e3369722aad3037927a103c6023ef604b3f\",\n      \"relativeEvidencePath\": \"peer-source/INDEPENDENT-CHECK.py\",\n      \"sha256\": \"a259c981507d7c765c334cb93a41bd36c644931a8ca25b6cd4f61bcd861b4f12\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/INDEPENDENT-CHECK.py\",\n      \"sourceCtimeNS\": 1796833727012380695,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672383,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727012380695,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 39496,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/INDEPENDENT-CHECKS.json\",\n      \"gitBlobSHA1\": \"8d0e4df4a67d289716dc308d5b300c47cbf8620a\",\n      \"relativeEvidencePath\": \"peer-source/INDEPENDENT-CHECKS.json\",\n      \"sha256\": \"ddef6f35ebb351305c1b7da6075d16574259927864b918d6be3dcae9a1880218\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/INDEPENDENT-CHECKS.json\",\n      \"sourceCtimeNS\": 1796833727014749226,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672384,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727014749226,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 18729,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/REVIEW.json\",\n      \"gitBlobSHA1\": \"a203a61027505dfa98ec2a4b9a9909921ff75408\",\n      \"relativeEvidencePath\": \"peer-source/REVIEW.json\",\n      \"sha256\": \"939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/REVIEW.json\",\n      \"sourceCtimeNS\": 1796833727017721244,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672385,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727017721244,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2318,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-HANDOFF.json\",\n      \"gitBlobSHA1\": \"0bba0d3b7e4f2178013f75e9248f9cb3719a6986\",\n      \"relativeEvidencePath\": \"peer-source/Reference/AUTHOR-HANDOFF.json\",\n      \"sha256\": \"1a36eb1e03f63a966852325ce1a1d18740a32752e68d88af46eeb8e2eda62306\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/AUTHOR-HANDOFF.json\",\n      \"sourceCtimeNS\": 1796833727021131941,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672387,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727021131941,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 861,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/AUTHOR-READBACK.json\",\n      \"gitBlobSHA1\": \"d6377dbc73bb22050d720026982be05dd006bf04\",\n      \"relativeEvidencePath\": \"peer-source/Reference/AUTHOR-READBACK.json\",\n      \"sha256\": \"0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/AUTHOR-READBACK.json\",\n      \"sourceCtimeNS\": 1796833727024129052,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672388,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727024129052,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 6623,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/FIXTURE-CONTRACT-RANGES.json\",\n      \"gitBlobSHA1\": \"812af8dd569df14171510d44051842852745f620\",\n      \"relativeEvidencePath\": \"peer-source/Reference/FIXTURE-CONTRACT-RANGES.json\",\n      \"sha256\": \"18e57d98c7ea874c5dfc8922cb4614070c1fe5c7cd14457b370ca9d55d269a13\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/FIXTURE-CONTRACT-RANGES.json\",\n      \"sourceCtimeNS\": 1796833727027155760,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672389,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727027155760,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 11187,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/Reference/Package.swift\",\n      \"gitBlobSHA1\": \"2a948c9bea501e20cce094a6d906f3baffc2f9bd\",\n      \"relativeEvidencePath\": \"peer-source/Reference/Package.swift\",\n      \"sha256\": \"b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/Reference/Package.swift\",\n      \"sourceCtimeNS\": 1796833727030985203,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672390,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727030985203,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2824,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/MANIFEST.json\",\n      \"gitBlobSHA1\": \"27c059008a86e4d1b5011ea556b355ef49d02b91\",\n      \"relativeEvidencePath\": \"peer-source/MANIFEST.json\",\n      \"sha256\": \"659352f1c45a788afb0e9530b6908766edde3fbdf1804ef390faf04367121445\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/MANIFEST.json\",\n      \"sourceCtimeNS\": 1796833727034201091,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672391,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727034201091,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 3072,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-source/READBACK.json\",\n      \"gitBlobSHA1\": \"75afd053ade54e1d6ddf4032589117ced8438dc6\",\n      \"relativeEvidencePath\": \"peer-source/READBACK.json\",\n      \"sha256\": \"03209492b742acf85f631365f168eeaf3a5a10763ea9682f4d1cbc6724763ca1\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-legacy-wait-cancellation-source01/READBACK.json\",\n      \"sourceCtimeNS\": 1796833727038401137,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672392,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833727038401137,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    },\n    {\n      \"bytes\": 2205,\n      \"copyMode\": \"0o644\",\n      \"destination\": \"docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/peer-root/REVIEW.json\",\n      \"gitBlobSHA1\": \"77fcc17b08e1b0fd2e9c82b99b1923efc0e7295c\",\n      \"relativeEvidencePath\": \"peer-root/REVIEW.json\",\n      \"sha256\": \"f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9\",\n      \"source\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/legacy-wait-cancellation-root-review01/REVIEW.json\",\n      \"sourceCtimeNS\": 1796833830604078043,\n      \"sourceDevice\": 2049,\n      \"sourceInode\": 1672423,\n      \"sourceMode\": \"0o644\",\n      \"sourceMtimeNS\": 1796833830604078043,\n      \"sourceNlink\": 1,\n      \"sourceUID\": 0\n    }\n  ],\n  \"schema\": \"LEGACY_WAIT_PUBLICATION_EXACT_COPY_MAP_1\",\n  \"sourceBytesPreserved\": true,\n  \"sourcePhysicalModeNotRewritten\": true\n}\n"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/legacy-wait-cancellation-source01/publication/SCOPE.json",
+      "bytes": 1498,
+      "sha256": "a99eee54cdf90d7ebd576914fb87ff8a811ccabe311d37825d05e53d3c6322da",
+      "text": "{\n  \"WCIOrOtherOwnedPathsMutated\": false,\n  \"authorManifestSHA256\": \"2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5\",\n  \"authorization\": \"Root f92a permits only this local source/proof commit after resource04 handoff; no tests/native/public push.\",\n  \"base\": \"e89f12cd52755bafe3873d4547c133de5a153f7e\",\n  \"boundedPublicationFiles\": 2,\n  \"branch\": \"fix/legacy-wait-cancellation-20261209-3be487f3\",\n  \"budgets\": {\n    \"diskBytes\": 16777216,\n    \"ramBytes\": 134217728\n  },\n  \"exactProofCopies\": 63,\n  \"expectedChangedPaths\": 67,\n  \"historicalDiagnosticsPreserved\": true,\n  \"membership\": \"837/14/44 disjoint; fixed9d0 P1551 includes both paths and is not relabeled current. Original inventory/reachability impact remains Root integration work, not qualified by disjoint packet membership.\",\n  \"native\": \"NOT_RUN\",\n  \"producer\": \"NOT_RUN\",\n  \"productPaths\": [\n    \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift\",\n    \"Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift\"\n  ],\n  \"push\": false,\n  \"rootReviewSHA256\": \"f92a2fb33935060abd7ea2deb6a4fa35e5f53aaffbb06017c13705277f70f5f9\",\n  \"schema\": \"LEGACY_WAIT_LOCAL_PUBLICATION_SCOPE_1\",\n  \"sourcePeerSHA256\": \"939ea235a611d0a3bf8a03d28d5f731ff800935604bf2c434137f09aa0342c9c\",\n  \"tests\": {\n    \"cases\": 19,\n    \"methods\": 10,\n    \"status\": \"ALL_NOT_RUN\"\n  },\n  \"worktree\": \"/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3\"\n}\n"
+    }
+  ],
+  "tests": {
+    "cases": 19,
+    "methods": 10,
+    "status": "ALL_NOT_RUN"
+  },
+  "noReplay": true,
+  "resources": {
+    "selfMaxRSSBytes": 19959808,
+    "childMaxRSSBytes": 70914048
+  }
+}

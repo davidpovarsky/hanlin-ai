@@ -1,0 +1,211 @@
+{
+  "actualExecutionSource": {
+    "base": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "inputVector": {
+      "bytes": 17067,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/INPUTS.json",
+      "sha256": "f979179d8892a30ee9224df184a2006cfe503000b7f60770e84cc85e345f3bd4"
+    },
+    "state": "base plus the single reviewed workflow insertion, before the normal local commit",
+    "workflowSHA256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+  },
+  "actualTests": {
+    "failed": 0,
+    "invocations": 2,
+    "ledger": {
+      "bytes": 1970,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/candidate01/CASE-LEDGER.json",
+      "sha256": "257186e62d07c3d372c0340e5c9ff8ea2dd2eb8d29e92c0260e8e9a9be426373"
+    },
+    "passed": 2,
+    "replayed": false,
+    "selectors": [
+      "test_cache_and_ci_optimization.CICacheAndOptimizationTests.test_scenario_v_workflow_yaml_syntax_and_structure_intact",
+      "test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+    ],
+    "skipped": 0
+  },
+  "carryForwardCondition": "Root must join the exact eleven Git path/byte/hash/mode identities above at integration; this packet supplies no new execution at a later commit.",
+  "custodyNote": "run/INPUTS.json contains historical precommit own metadata. Normal own index/ref/log changes are recorded by publication/LOCAL-COMMIT.json; external guarded rows and test input bytes remain separately qualified.",
+  "equivalentCommittedSource": {
+    "commit": "47406eef24ddd939c6b2c276c5ab125080c6ca55",
+    "files": [
+      {
+        "bytes": 229248,
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "gitMode": "100644",
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "physicalMode": 436,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+      },
+      {
+        "bytes": 14136,
+        "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+        "gitMode": "100644",
+        "path": "AGENTS.md",
+        "physicalMode": 436,
+        "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+      },
+      {
+        "bytes": 21181,
+        "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+        "gitMode": "100644",
+        "path": "PROJECT_AGENT_GUIDANCE.md",
+        "physicalMode": 436,
+        "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+      },
+      {
+        "bytes": 113337,
+        "gitBlob": "d41a465759da26b7b07c0fd4da12caadc43d21d7",
+        "gitMode": "100644",
+        "path": "Scripts/CI/Tests/test_affected_validation.py",
+        "physicalMode": 436,
+        "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9"
+      },
+      {
+        "bytes": 34223,
+        "gitBlob": "2e566b7024a85b440635d6b327eded2100049410",
+        "gitMode": "100644",
+        "path": "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+        "physicalMode": 436,
+        "sha256": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5"
+      },
+      {
+        "bytes": 192084,
+        "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+        "gitMode": "100644",
+        "path": "Scripts/CI/affected-validation-map.json",
+        "physicalMode": 436,
+        "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+      },
+      {
+        "bytes": 22940,
+        "gitBlob": "8d740a17a5f86e4be30eb977c29c1508307513cc",
+        "gitMode": "100644",
+        "path": "Scripts/CI/generate_performance_report.py",
+        "physicalMode": 436,
+        "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598"
+      },
+      {
+        "bytes": 87769,
+        "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+        "gitMode": "100644",
+        "path": "Scripts/CI/plan_affected_validation.py",
+        "physicalMode": 436,
+        "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+      },
+      {
+        "bytes": 25886,
+        "gitBlob": "0118739a36e5fc0c97486a9cd7fd2440f0ad18cc",
+        "gitMode": "100644",
+        "path": "Scripts/CI/stage_modular_headers.py",
+        "physicalMode": 436,
+        "sha256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273"
+      },
+      {
+        "bytes": 12458,
+        "gitBlob": "6a4f020b96b76e73cdb250278ecf569d52f5815e",
+        "gitMode": "100644",
+        "path": "Scripts/CI/stage_simulator_fixtures.py",
+        "physicalMode": 436,
+        "sha256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72"
+      },
+      {
+        "bytes": 10059,
+        "gitBlob": "ede9452251e82eab7cbd3b98951b4f1dd6472c55",
+        "gitMode": "100644",
+        "path": "Scripts/CI/xcode_cache_inputs.py",
+        "physicalMode": 436,
+        "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4"
+      }
+    ],
+    "parents": [
+      "e959c3d227f2e078b1d9618e76f80221d9eac81f"
+    ],
+    "readback": {
+      "bytes": 4201,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/local-publication02/READBACK.json",
+      "sha256": "0b79424e443de570016bb19491938d9beae2f81cb3e8396a7b48d1dc024c19df"
+    },
+    "tree": "65bf230882337d0fa28d529806af4dfbb5410ba1"
+  },
+  "historicalRefs": {
+    "originalAuthority": {
+      "bytes": 822,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/ROOT-AUTHORIZATION.json",
+      "sha256": "57bef3a6a9b3d26073e8239a3a469c0f6133e3b07e6b869cad58140ff7236aa5"
+    },
+    "originalDriver": {
+      "bytes": 8791,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/driver-source01/ORIGINAL-RUN.py",
+      "sha256": "7a06295257474d829dfbc1c9c740afdb9799d2188b3972ce5cc1c401c4d2c0a5"
+    },
+    "proposalInverse": {
+      "bytes": 1060,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-gap-proposal01/REVERSE-OPERATIONS.json",
+      "sha256": "ae2177ad9aeab8449c206db171bfa7d92074353c193f1e49c639fe3cfb483224"
+    },
+    "sourceCandidate": {
+      "bytes": 31209,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/SOURCE-CANDIDATE.json",
+      "sha256": "edd4a194f813349560c57e2f7c853d43091b1533eaca26a2ef1b44509d1e64bd"
+    }
+  },
+  "limits": {
+    "KILLSeconds": 2,
+    "TERMSeconds": 5,
+    "childAddressSpaceBytes": 268435456,
+    "childSeconds": 60,
+    "perFileOutputBytes": 8388608,
+    "providerSeconds": 180,
+    "scopeDiskBytes": 67108864
+  },
+  "schema": "CI_REGISTRATION_VALIDATED_SOURCE_JOIN_1",
+  "scopeLimits": {
+    "installerFull14Replayed": false,
+    "mapChanged": false,
+    "movingRootWorktreeClaimedUnchanged": false,
+    "nativeExecuted": false,
+    "newTestsAuthored": false,
+    "workflowDispatched": false
+  },
+  "toolIdentities": [
+    {
+      "bytes": 8025024,
+      "mode": 493,
+      "nlink": 1,
+      "requestedPath": "/usr/bin/python3",
+      "resolvedPath": "/usr/bin/python3.12",
+      "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+      "uid": 0
+    },
+    {
+      "bytes": 4066232,
+      "mode": 493,
+      "nlink": 1,
+      "requestedPath": "/usr/bin/git",
+      "resolvedPath": "/usr/bin/git",
+      "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+      "uid": 0
+    }
+  ],
+  "yaml": {
+    "available": true,
+    "branch": "original yaml.safe_load",
+    "qualifiedFiles": 18,
+    "receipt": {
+      "bytes": 4563,
+      "mode": 420,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/installer-ci-registration-source01/PYYAML-QUALIFICATION.json",
+      "sha256": "7790c544887db8903c6df826760a6d772ed49978d6951355a5a93cc5a846b467"
+    },
+    "version": "6.0.1"
+  }
+}

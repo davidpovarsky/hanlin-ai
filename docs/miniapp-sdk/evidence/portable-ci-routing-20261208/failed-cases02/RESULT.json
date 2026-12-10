@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exactly two existing cases previously blocked by missing sparse workflow; original113 passing cases are not replayed or relabeled",
+  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+    "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-miniapp-response-contract-3be487f3",
+  "startedUTC": "2026-12-08T20:44:54.352833+00:00",
+  "finishedUTC": "2026-12-08T20:44:54.864564+00:00",
+  "elapsedSeconds": 0.5117608200525865,
+  "returncode": 0,
+  "timedOut": false,
+  "pid": 3178571,
+  "pgid": 3178571,
+  "finalGroupState": "ABSENT_ESRCH",
+  "signals": [],
+  "errors": [],
+  "sourceStatusAfter": " M Scripts/CI/affected-validation-map.json\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/AIBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-live-activity-mainactor-observation-attempt19-20261125/raw/build/primary-control/focused19-v1/native-result/paired-prefix/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-notification-delegate-build-attempt14-20261125/raw/raw/build/primary-control/paired52-continuation-v1/evidence/paired-product/MiniBuild.xcresult/Info.plist\n D docs/miniapp-sdk/evidence/primary-repair-import-lifetime-attempt19-20261125/raw-case/native-result/paired-prefix/FocusedRepair1.xcresult/Info.plist\n",
+  "sourceFilesUnchanged": true,
+  "historicalProofsUnchanged": true,
+  "summary": [
+    [
+      "2",
+      "0.006"
+    ]
+  ],
+  "terminalSummary": [
+    "OK"
+  ],
+  "log": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-evidence-routing-failed-cases02/ci-router-cache-inputs.log",
+    "bytes": 434,
+    "sha256": "7976bf4a7c0716c64519fc807eed2321763e2c79d3dee91f357c928c1d2f1f32"
+  },
+  "resourcesAfter": {
+    "utc": "2026-12-08T20:44:54.670937+00:00",
+    "disk": {
+      "total": 258906374144,
+      "used": 226493304832,
+      "free": 32396292096
+    },
+    "memAvailableBytes": 8530153472,
+    "rawMeminfo": "MemTotal:       16369232 kB\nMemFree:         4271968 kB\nMemAvailable:    8330228 kB\nBuffers:          432812 kB\nCached:          6607396 kB\nSwapCached:            0 kB\nActive:          5824068 kB\nInactive:        4624496 kB\nActive(anon):    4718000 kB\nInactive(anon):  2403844 kB\nActive(file):    1106068 kB\nInactive(file):  2220652 kB\nUnevictable:       14792 kB\nMlocked:              36 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nZswap:                 0 kB\nZswapped:              0 kB\nDirty:             16208 kB\nWriteback:             0 kB\nAnonPages:       3423316 kB\nMapped:           396156 kB\nShmem:           3698748 kB\nKReclaimable:    1069272 kB\nSlab:            1405268 kB\nSReclaimable:    1069272 kB\nSUnreclaim:       335996 kB\nKernelStack:       12976 kB\nPageTables:        60576 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     8184616 kB\nCommitted_AS:   13671504 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       22800 kB\nVmallocChunk:          0 kB\nPercpu:             3856 kB\nHardwareCorrupted:     0 kB\nAnonHugePages:      2048 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     43008 kB\nFilePmdMapped:         0 kB\nCmaTotal:              0 kB\nCmaFree:           14708 kB\nUnaccepted:            0 kB\nBalloon:               0 kB\nGPUActive:             0 kB\nGPUReclaim:            0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      154372 kB\nDirectMap2M:    11376640 kB\nDirectMap1G:     7340032 kB\n"
+  },
+  "childrenMaximumRSSKiB": 31620,
+  "bounds": {
+    "currentOperationalSeconds": 180,
+    "cleanupSeconds": 5,
+    "outerSeconds": 220,
+    "originalWorkflowOuterMinutes": 60,
+    "historicalGCPWrapperBound": "NOT_RETAINED"
+  },
+  "environmentOverrides": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "PYTHONPATH": null,
+  "nativeOrMacWork": false,
+  "retry": false,
+  "status": "PASSED_CURRENT_PORTABLE_COMMAND"
+}

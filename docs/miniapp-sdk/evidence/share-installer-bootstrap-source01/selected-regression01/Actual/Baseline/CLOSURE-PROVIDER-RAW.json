@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_329f3addc4c2\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796860369.0195427,\"started_at\":\"2026-12-09T23:52:49.095127+00:00\",\"finished_at\":\"2026-12-09T23:52:50.594095+00:00\",\"duration_s\":1.5,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"providerRawSHA256\\\": \\\"748bb9456d6b2d13b6504e9f92e66a3beb074fca304e3de18198fe4d9c1b3b8f\\\", \\\"providerTerminalSHA256\\\": \\\"201142844cb747702eb552e8199c5c04894e98023d4782c9c822559e025a7efa\\\", \\\"actualStatus\\\": \\\"failed\\\", \\\"actualExit\\\": 1}\\n{\\\"phase\\\": \\\"baseline01\\\", \\\"closureSHA256\\\": \\\"c69fa4f3e727dd9699b3fa98dd7863723e825133e4ee65138845be38f8ff6a71\\\", \\\"pairedKnownClosureAbsent\\\": true, \\\"selectedCommandStatus\\\": \\\"FAILED\\\", \\\"selectedCommandReturnCode\\\": 1, \\\"allocatedBytes\\\": 6631424, \\\"testAcceptance\\\": null}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_329f3addc4c2",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796860369.0195427,
+      "started_at": "2026-12-09T23:52:49.095127+00:00",
+      "finished_at": "2026-12-09T23:52:50.594095+00:00",
+      "duration_s": 1.5,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"providerRawSHA256\": \"748bb9456d6b2d13b6504e9f92e66a3beb074fca304e3de18198fe4d9c1b3b8f\", \"providerTerminalSHA256\": \"201142844cb747702eb552e8199c5c04894e98023d4782c9c822559e025a7efa\", \"actualStatus\": \"failed\", \"actualExit\": 1}\n{\"phase\": \"baseline01\", \"closureSHA256\": \"c69fa4f3e727dd9699b3fa98dd7863723e825133e4ee65138845be38f8ff6a71\", \"pairedKnownClosureAbsent\": true, \"selectedCommandStatus\": \"FAILED\", \"selectedCommandReturnCode\": 1, \"allocatedBytes\": 6631424, \"testAcceptance\": null}"
+    }
+  },
+  "isError": false
+}

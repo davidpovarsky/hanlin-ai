@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_5dbd23fdb6114323b1670f92dce7ff41/script.py"
+  ],
+  "output": "{\"result\": {\"scope\": \"Revised source affected-call verification: the unchanged original ScriptWidget source-retention method and existing OpenUI positive build/revalidation method. Prior-source PASS is not transferred. Original Node file harness and120s limit.\", \"argv\": [\"/opt/nodejs/bin/node\", \"--test\", \"--test-name-pattern=^(?:ScriptWidget keeps original source and its explicit ABI declaration|OpenUI native presentations preserve original source and exact profile through authoring)$\", \"/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3/AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/miniapp-authoring.test.mjs\"], \"cwd\": \"/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3\", \"environmentBindings\": {\"HANLIN_AUTHORING_TYPESCRIPT\": \"file:///mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js\", \"HANLIN_AUTHORING_TMP\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-openui-authoring-source01/successor02-affected01/tmp\", \"HANLIN_MINIAPP_REPOSITORY_ROOT\": \"/mnt/development/projects/worktrees/hanlin-openui-authoring-contract-3be487f3\"}, \"beganAt\": \"2026-12-09T14:25:02.368270+00:00\", \"endedAt\": \"2026-12-09T14:25:13.387016+00:00\", \"durationSeconds\": 11.018783597042784, \"timeoutSeconds\": 120, \"returncode\": 0, \"timedOut\": false, \"pid\": 3702059, \"pgid\": 3702059, \"signals\": [], \"knownScopeObservations\": [{\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}], \"fixtureResidue\": [], \"productSHA256\": \"93d6387902dc06e4eeca420588f6b5d8a0da5196d7de9797e7867857be81b533\", \"testSHA256\": \"3f3af981b709a496a02ee9d7e598c19ec40310bce5e33f85850fe0591a787937\", \"logs\": [{\"path\": \"stdout.log\", \"bytes\": 314, \"sha256\": \"af3113033e03296244b856fe4b4b1517813a859de7fbd594b3eab22f951005b8\"}, {\"path\": \"stderr.log\", \"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}], \"nativeTests\": \"NOT_RUN\"}, \"resultSHA256\": \"d904ec50bbd136638d57d1c84c0fae0d048d0151e13f0171f4e79c829832e308\", \"stdout\": \"✔ ScriptWidget keeps original source and its explicit ABI declaration (2569.065905ms)\\n✔ OpenUI native presentations preserve original source and exact profile through authoring (7326.682853ms)\\nℹ tests 2\\nℹ suites 0\\nℹ pass 2\\nℹ fail 0\\nℹ cancelled 0\\nℹ skipped 0\\nℹ todo 0\\nℹ duration_ms 10632.713917\\n\", \"stderr\": \"\"}",
+  "duration": 11.12,
+  "returncode": 0
+}

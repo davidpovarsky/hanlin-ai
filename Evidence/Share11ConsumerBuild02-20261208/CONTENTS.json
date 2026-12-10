@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "owner": "/root",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "runtimeTestsExecuted": 0,
+  "files": [
+    {
+      "path": "MANIFEST.json",
+      "bytes": 10718,
+      "mode": 420,
+      "sha256": "ff4cd5f2d5b664213a7c0e0eb49599608d0632d78ff0ede1abc279d061d55d93"
+    },
+    {
+      "path": "Native/BUILD02-INDEPENDENT-CLOSURE01.json",
+      "bytes": 9139,
+      "mode": 420,
+      "sha256": "dffec341c61319624573a9ab5dfdddd8c0cd7dd75dab3a0553b94f7bd61f6136"
+    },
+    {
+      "path": "Native/CONSUMER-BUILD-ACTIVATION01-CLOSURE.json",
+      "bytes": 3334,
+      "mode": 420,
+      "sha256": "1f3b7590be61855c7616ca754ee1855dacd11c0c4447bf8fab0526391fb425f6"
+    },
+    {
+      "path": "Native/CONSUMER-BUILD-ACTIVATION01.json",
+      "bytes": 2047,
+      "mode": 420,
+      "sha256": "127a93ec5b44275c8ea4b7fe94ac018db58defac5d62c03c3cee405096c680d8"
+    },
+    {
+      "path": "Native/CONSUMER-BUILD-ACTIVATION02-CLOSURE.json",
+      "bytes": 2692,
+      "mode": 420,
+      "sha256": "3300b33e0292f8391f04ab3828e6830abc1f20036994bd6e3e646f59824f7416"
+    },
+    {
+      "path": "Native/CONSUMER-BUILD-ACTIVATION02.json",
+      "bytes": 15340,
+      "mode": 420,
+      "sha256": "6734ee5aeb7145f601266128e955938e85ab889eb45c7d835caa1da18f583690"
+    },
+    {
+      "path": "Native/CONSUMER-BUILD-BINDING-STAGE01-CLOSURE.json",
+      "bytes": 2665,
+      "mode": 420,
+      "sha256": "5e66d40a7ae7c9d28e1d8133df9c778e296752857b32c5f4358dfe56d056acdd"
+    },
+    {
+      "path": "Native/CONSUMER-BUILD-BINDING-STAGE01.json",
+      "bytes": 19281,
+      "mode": 420,
+      "sha256": "66bb1008c23b3e883f55872aab43e3e26a2bebdc01889b8bf2a14cbeee2dfe32"
+    },
+    {
+      "path": "Native/build-activation02/ACTIVATED-RUN_CONFIG.json",
+      "bytes": 11845,
+      "mode": 420,
+      "sha256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7"
+    },
+    {
+      "path": "Native/build-activation02/ORIGINAL-RUN_CONFIG.json",
+      "bytes": 11849,
+      "mode": 420,
+      "sha256": "7d793f15538f6949606143072e6166614c926c9ede54303ebdde76639d3011b9"
+    },
+    {
+      "path": "Native/build02-product-review/APPLE-SUPPORT-COPY-PROVENANCE.json",
+      "bytes": 56767,
+      "mode": 420,
+      "sha256": "d325fcf9587404e566fa9a6c7ecd928fa0a01e3b1970a86484cfc407de28da31"
+    },
+    {
+      "path": "Native/build02-product-review/LOADER-LINK-RESOURCE-REVIEW.json",
+      "bytes": 159884,
+      "mode": 420,
+      "sha256": "957bbc79c0e299a599e6d107871f08b76676b98f4bbb428d4c243584273b4310"
+    },
+    {
+      "path": "Native/build02-product-review/PRODUCT-SIGNATURE-SUPPORT-REVIEW.json",
+      "bytes": 140710,
+      "mode": 420,
+      "sha256": "221edb2346120e3d15c3760c4b9b0e8a16e63b7a032be05a5054a6e71b4304ba"
+    },
+    {
+      "path": "Native/build02-product-review/RUNTIME-APP-MANIFEST.json",
+      "bytes": 14360,
+      "mode": 420,
+      "sha256": "67eacf3b0c2ad4863b4cddb16f6431cdd1e0d1d47ad71a946df324f5dc9fcded"
+    },
+    {
+      "path": "Native/build02-product-review/SOURCE-COMPILE-LINK-REVIEW.json",
+      "bytes": 25442,
+      "mode": 420,
+      "sha256": "1cbf2320ef2e1e31bb135634aab3539025ef8223256ca5f70cdf3944a9155714"
+    },
+    {
+      "path": "Native/controller-consumer03/RUN_CONFIG.json",
+      "bytes": 11845,
+      "mode": 420,
+      "sha256": "a7a5c5a08909cde6d3e18473defe7593a268fcf1f52fdeec8412f37f1ab290e7"
+    },
+    {
+      "path": "Native/controller-consumer03/owned_workers.py",
+      "bytes": 7948,
+      "mode": 420,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73"
+    },
+    {
+      "path": "Native/controller-consumer03/phase_guard.py",
+      "bytes": 7290,
+      "mode": 420,
+      "sha256": "bbc47f91352d98b8c007072806763dce07eca313b021afba015f4921657884ca"
+    },
+    {
+      "path": "Native/controller-consumer03/prepare_native.py",
+      "bytes": 8579,
+      "mode": 420,
+      "sha256": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+    },
+    {
+      "path": "Native/controller-consumer03/resource_probe.py",
+      "bytes": 2912,
+      "mode": 420,
+      "sha256": "cadd20f053592e4b1ab717e29e211e438cdc56deaa0aef1aa55bf9e02ee3a194"
+    },
+    {
+      "path": "Native/controller-consumer03/run_phase.py",
+      "bytes": 39758,
+      "mode": 420,
+      "sha256": "8984091c75cac6671a452d5a6a71ec1c8cdae7303226593541a81ad95c635bfe"
+    },
+    {
+      "path": "Native/execution-build02/ADMISSION-FIRST.json",
+      "bytes": 2502,
+      "mode": 420,
+      "sha256": "7f88c8f6c1c85ff96e4bce6eddd71a1d6eac9f23e73dfbe25139258a1c7808af"
+    },
+    {
+      "path": "Native/execution-build02/ADMISSION-SECOND.json",
+      "bytes": 2502,
+      "mode": 420,
+      "sha256": "268b420b4a2689d36580deddaff53d9c0acb6026a0946f651676a3792a629cee"
+    },
+    {
+      "path": "Native/execution-build02/PREFLIGHT.json",
+      "bytes": 5222,
+      "mode": 420,
+      "sha256": "765b8a5a8aa2178f40d8830c63822a397a528c0e617cec0438bb3940b10186bc"
+    },
+    {
+      "path": "Native/execution-build02/RESULT.json",
+      "bytes": 935680,
+      "mode": 420,
+      "sha256": "598533cdf5b97229d0dde7b5d26d5973a870259bdae4d8c56cf541df944f2d8f"
+    },
+    {
+      "path": "Native/execution-build02/native.log",
+      "bytes": 292178,
+      "mode": 420,
+      "sha256": "aa2cddcfd1e45778074291381ac67ccf79230c30b70768f97a87cb3bb799f6b3"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost-ExecutorLinkFileList-normal-arm64.txt",
+      "bytes": 130,
+      "mode": 420,
+      "sha256": "d9626460d01602ea91716c7aa44acba90555bc94fcbe8e11a53eb6c12eaa82b0"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/HanlinRequestFileHost-LinkMap-normal-arm64.txt",
+      "bytes": 18614,
+      "mode": 420,
+      "sha256": "d808dfa7d7196768243731ec3fa444b1480451dfc9ce65b6aa35df1ec487ada3"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.LinkFileList",
+      "bytes": 523,
+      "mode": 420,
+      "sha256": "a6d116b6c0ad131d1a5142d54d1b4fcea010bc7c97f9904447e605161e9c9d3c"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinRequestFileHost.build/Objects-normal/arm64/HanlinRequestFileHost.SwiftFileList",
+      "bytes": 293,
+      "mode": 420,
+      "sha256": "30d99d8a49de1e2f377cfb11d629e6782a43a28b9ed56abf1a4f5d2da42c508f"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/HanlinScriptExtensionsTests-LinkMap-normal-arm64.txt",
+      "bytes": 602953,
+      "mode": 420,
+      "sha256": "6a8727943271362d002dd99b5097e151b29224e14142ec7c4a98de606bd1c08c"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.LinkFileList",
+      "bytes": 772,
+      "mode": 420,
+      "sha256": "dcc31443a6c02d619f9f9e2baabfc2acd56519aefe53e5dab2f4c77bdf23cbd1"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Intermediates.noindex/HanlinRequestFileLab.build/Debug-iphonesimulator/HanlinScriptExtensionsTests.build/Objects-normal/arm64/HanlinScriptExtensionsTests.SwiftFileList",
+      "bytes": 362,
+      "mode": 420,
+      "sha256": "cfc311a2189c4b9137c04d9fc2d8ece9c4dd8d39f2507a80d32852443aa3e94e"
+    },
+    {
+      "path": "Native/xcode-derived/Build/Products/HanlinRequestFileLab_iphonesimulator27.2-arm64.xctestrun",
+      "bytes": 4355,
+      "mode": 420,
+      "sha256": "0a99f60980bf9aa84e1dda33ebf30cc86b0b4aaa91c417d1fcfb8e4ced92e86b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3282,
+      "mode": 420,
+      "sha256": "8f8cca24a136ac3f68ae0fa40976516ca2cc66f3530aaa62c2d821da0cc0c2fe"
+    },
+    {
+      "path": "ROOT-REVIEW.json",
+      "bytes": 18204,
+      "mode": 420,
+      "sha256": "c134790d130ec2c4b72ffe6004bdb1b35456f26f77dbd30d691fc6b0f03b10f4"
+    },
+    {
+      "path": "Source/COLLECTOR-ACTUAL-LINK-FILELISTS.json",
+      "bytes": 2686,
+      "mode": 420,
+      "sha256": "69073be0c6a42af3342bac6b9dccbb7989e2123383093812c68dc89d5447eb31"
+    },
+    {
+      "path": "Source/COLLECTOR-LINK-PATH-DIAGNOSTIC.json",
+      "bytes": 18940,
+      "mode": 420,
+      "sha256": "3cdabe2a9eab67ff925e6aff90f8d03e7696e9c873e6d5d5bccd15385f6b6b47"
+    },
+    {
+      "path": "Source/COLLECTOR01-FAILED.json",
+      "bytes": 585,
+      "mode": 420,
+      "sha256": "09feea7705f9a78c87f8247aa273c4e03490347b7a8d4e51e8ebf44743c25e48"
+    },
+    {
+      "path": "Source/COLLECTOR01-TO02.patch",
+      "bytes": 3682,
+      "mode": 420,
+      "sha256": "9c60b6384c7c6e856b2cc8c5d3a24b954d6925d837d974b553141485b3dddbf3"
+    },
+    {
+      "path": "Source/COLLECTOR02-RESULT.json",
+      "bytes": 1406,
+      "mode": 420,
+      "sha256": "7d3a8d2f6a8ceb6cf68ca5b672a4689b956b4f3eb43cfd64bad38681db683daa"
+    },
+    {
+      "path": "Source/PRODUCT-REVIEW-ADAPTATION.patch",
+      "bytes": 9282,
+      "mode": 420,
+      "sha256": "0f717c830787710e6df1e0f425c9d191f562edee185de5661364ee6c5b423b5c"
+    },
+    {
+      "path": "Source/README.md",
+      "bytes": 1839,
+      "mode": 420,
+      "sha256": "b48ee2dd337927e3a9ef54182ac62911ded10854d9d0ae8bf0ac82dd23eadd15"
+    },
+    {
+      "path": "Source/SOURCE-MANIFEST.json",
+      "bytes": 3406,
+      "mode": 420,
+      "sha256": "cf9822030c75998fb0927d4ff279793e787211062cbda94dc3992bd10c178582"
+    },
+    {
+      "path": "Source/collect_build02_text_proof01.py",
+      "bytes": 6292,
+      "mode": 420,
+      "sha256": "c623d0c8eb2545e3a198ea3256a429b1332310918348f51c38e94222f75f9b45"
+    },
+    {
+      "path": "Source/collect_build02_text_proof02.py",
+      "bytes": 6857,
+      "mode": 420,
+      "sha256": "31e1891c92a1a42ca878a33375e83690b194bf1c1e46e204ff683d95b723e98f"
+    },
+    {
+      "path": "Source/review_apple_support_copy.py",
+      "bytes": 5145,
+      "mode": 420,
+      "sha256": "fb61364424e81b939ca5cf3595bf46fdb7c58c80bfdbbe4f79794dcb680fea32"
+    },
+    {
+      "path": "Source/review_apple_support_copy.py.patch",
+      "bytes": 2530,
+      "mode": 420,
+      "sha256": "28bf7b866a9f8209435430ce9f075e2166c8dfd6ec4aa41c90ff1d2aa8055dca"
+    },
+    {
+      "path": "Source/review_loader_link_resource.py",
+      "bytes": 6442,
+      "mode": 420,
+      "sha256": "52af063fc3e4b10a2d6f7d54aa5e1c9fcd2947202ca91c9b695b77c75842f5d4"
+    },
+    {
+      "path": "Source/review_loader_link_resource.py.patch",
+      "bytes": 6749,
+      "mode": 420,
+      "sha256": "54265e2f09aff7576bd8c6a44de192dbf78ef2290aee38fcb845a6023bd88299"
+    },
+    {
+      "path": "Source/review_product_signature_support.py",
+      "bytes": 8195,
+      "mode": 420,
+      "sha256": "5af4f17844bc464d9feeedee546f367aaa84607feb3f7fdbcf135c2ad68b87d2"
+    },
+    {
+      "path": "TRANSFER.json",
+      "bytes": 1312,
+      "mode": 420,
+      "sha256": "c47294b51bacfd83e39f46f480f80e3687e2e58b09b66caa289068a39d647421"
+    }
+  ],
+  "fileCountExcludingThisIndex": 52,
+  "bytesExcludingThisIndex": 2537325
+}

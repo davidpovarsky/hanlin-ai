@@ -1,0 +1,18 @@
+test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes) ... ERROR
+
+======================================================================
+ERROR: test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3/Scripts/SDK/tests/test_native_artifacts.py", line 434, in test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes
+    self.install(fixture)
+  File "/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3/Scripts/SDK/tests/test_native_artifacts.py", line 419, in install
+    native.install(fixture.catalog, fixture.sdk, fixture.cache, ["Libffi"], False)
+  File "/mnt/development/projects/worktrees/hanlin-native-artifact-libffi-3be487f3/Scripts/SDK/native_artifacts.py", line 776, in install
+    raise ValueError(f"Refusing to replace unmanaged prepared input: {destination}")
+ValueError: Refusing to replace unmanaged prepared input: /tmp/hanlin-libffi-install-3esdmai9/host/Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Artifacts/Libffi.xcframework
+
+----------------------------------------------------------------------
+Ran 1 test in 0.303s
+
+FAILED (errors=1)

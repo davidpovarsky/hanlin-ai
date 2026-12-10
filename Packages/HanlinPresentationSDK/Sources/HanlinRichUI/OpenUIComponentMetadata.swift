@@ -87,6 +87,12 @@ enum OpenUIComponentMetadataSource {
             "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
             "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
             "bridge.js": "f1bc06127ba28fca8d9800a70635b0edc0716ad62b1f9786849818d3d1cdb4c9"
+        ],
+        [
+            "catalog-manifest.json": "5885a97a3f91d88b9b5047b5662f1108103597885ab10ea9475f6f7b1033940c",
+            "original-prompt.txt": "8cf6090c981376a29530f10cc27c6d53173887bccb2320b384ec8b48841be678",
+            "torah-prompt.txt": "f3bfca8a3b749d706860574eafdf5eb967b72d012078d98d33fb71937ba96781",
+            "bridge.js": "9622f65f3a02e63780fd8bf17758a194d12d1ac33d94cce5005f4fda7f413510"
         ]
     ]
 
@@ -135,7 +141,7 @@ enum OpenUIComponentMetadataSource {
             schemaVersion: 1, catalog: reference,
             sourcePackages: manifest.packages, resourceSHA256: hashes,
             definitions: definitions,
-            childOnlyComponentNames: ["CheckBoxItem", "RadioItem", "SelectItem", "SwitchItem"]
+            childOnlyComponentNames: ["CheckBoxItem", "Col", "RadioItem", "SelectItem", "Series", "SwitchItem", "TabItem"]
                 .filter { name in definitions.contains { $0.mapping.typeName == name } }.sorted(),
             unavailableComponentNames: catalog.components.filter { name in
                 !definitions.contains { $0.mapping.typeName == name }
@@ -221,6 +227,49 @@ enum OpenUIComponentMetadataSource {
         }
 
         return [
+            // Original 0.18.9 radial data uses two arrays, without child nodes.
+            // Legend and data visibility remain local to the renderer.
+            definition("RadialChart", semanticID: "hanlin.component.radial-chart",
+                properties: ["labels": array(string), "values": array(number)],
+                required: ["labels", "values"],
+                examples: ["labels": .array([.string("First"), .string("Second"), .string("Third")]),
+                    "values": .array([.number(25), .number(50), .number(0)])],
+                interactive: true),
+            // Original 0.18.9 chart data uses a child-only Series list.
+            // Legend choices and data fallback remain local to the renderer.
+            definition("RadarChart", semanticID: "hanlin.component.radar-chart",
+                properties: ["labels": array(string)], required: ["labels"],
+                examples: ["labels": .array([.string("First"), .string("Second"), .string("Third")])],
+                children: [.init(property: "series", cardinality: .list)],
+                interactive: true),
+            definition("Series", semanticID: "hanlin.component.chart-series",
+                properties: ["category": string, "values": array(number)],
+                required: ["category", "values"],
+                examples: ["category": .string("Example"),
+                    "values": .array([.number(10), .number(0), .number(5)])],
+                label: .property("category")),
+            // Original react-ui 0.18.9 owns column topology and cell contents.
+            // Paging/search/sort are renderer-local; Col.type is a display hint.
+            definition("Table", semanticID: "hanlin.component.table",
+                properties: [:], children: [.init(property: "columns", cardinality: .list)],
+                interactive: true),
+            definition("Col", semanticID: "hanlin.component.table-column",
+                properties: ["label": string, "data": .any,
+                    "type": optional(values(["string", "number", "action"]))],
+                required: ["label", "data"],
+                examples: ["label": .string("Example"),
+                    "data": .array([.string("First"), .string("Second")])],
+                label: .property("label")),
+            // Original react-ui 0.18.9 owns the item/content schemas and
+            // selection lifecycle. A TabItem value is identity, not a $binding.
+            definition("Tabs", semanticID: "hanlin.component.tabs",
+                properties: [:], children: [.init(property: "items", cardinality: .list)],
+                interactive: true),
+            definition("TabItem", semanticID: "hanlin.component.tab-item",
+                properties: ["value": string, "trigger": string], required: ["value", "trigger"],
+                examples: ["value": .string("first"), "trigger": .string("First")],
+                children: [.init(property: "content", cardinality: .list)],
+                label: .property("trigger")),
             definition("Input", semanticID: "hanlin.component.text-input",
                 properties: fieldProperties([
                     "placeholder": optional(string),

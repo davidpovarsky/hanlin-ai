@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/usr/local/bin/node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--write"
+  ],
+  "started": "2026-12-09T02:07:35.808933+00:00",
+  "returncode": 0,
+  "stdout": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+  "stderr": ""
+}

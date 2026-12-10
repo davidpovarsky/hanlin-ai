@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "kind": "independent-source-peer-review",
+  "reviewer": {
+    "task": "/root/shortcuts_source",
+    "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "conversationID": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "sourceCommit": "5f03fa404908d4408411e4ec2083225566a95f76",
+  "baseCommit": "371cb45a261322384ec7c17b16f6cfa47ddbcb08",
+  "laterEvidenceOnlyHEAD": "22259d4256f6ef13af1b36ed79c2a3694fc187fa",
+  "conclusion": "SOURCE_REVIEW_PASS_WITH_SCOPED_LIMITS",
+  "blockingFindings": [],
+  "productChangesByReviewer": 0,
+  "nativeExecutionsByReviewer": 0,
+  "testRerunsByReviewer": 0,
+  "scope": "Complete four-file source/test diff and both complete test files; original producer helpers and all new route records; original registration, declaration union, OpenUI renderer/state/profile/result adapters, original publisher binding and shared executor confirmation sources. This is not a review of every unchanged line in the two large producers.",
+  "files": {
+    "Scripts/Audit/miniapp-manifest-contracts.mjs": "6dd467a7821014982957f9d60460c45b2afca383194d4543acd9e8149e297ba5",
+    "Scripts/Audit/Tests/manifest-contracts.test.mjs": "6b6973b45cc646639e23747c96b5de5d18289065e71608313fcdf77ae82bfd6e",
+    "Scripts/Audit/audit_miniapp_reachability.py": "4c8e8381b8fe52ab34268cf62bec5d02548a6a2355d17fb3b98551dfede886a4",
+    "Scripts/Audit/Tests/test_native_presentation_reachability.py": "6d5b3371de60a52a4f8f988dc71b93e1923589aa7ed08fbb245f43c8b0b11234"
+  },
+  "observations": [
+    "Both optional action schemas are mapped to the original actionSchema helper. Omitted input retains a draft2020-12 empty-object schema; omitted output is nil. The original helper throws on malformed declared schema rather than try?-falling back. Invalid action IDs are omitted before this schema-reader branch as in the original registration contract.",
+    "nativePresentations now describes the original widget/openUI declaration union. Legacy/default widget rows are explicitly qualified; this adds no second parser/catalog/renderer.",
+    "The new openUI content variant exists only under interactiveShare. It requires allowedKinds == [.share], original host catalog/profile resolution and SwiftUI render target; original RunSnippet/legacyShow/resultLookup are not relabelled OpenUI.",
+    "Original renderer validateState calls stageRich before accepting an input ACK. Done ends native input, commits pending input, validates mount/renderer/current session and then stages/confirm exact revision. Original store content binding, input/artifact identity and CAS remain the authority.",
+    "Exact UTF-8 result key selection preserves missing-versus-present-null semantics. The rich conversion applies canonical limits and JavaScriptBinary64 policy; native lossless output is not being described as rich JavaScript-capable.",
+    "Shared original confirm handles both widget and openUI; for declared schema, it requires a validator and invokes it before terminal write. The original publisher binds the exact action authority, and the thin shared original schema adapter retains rich JavaScriptBinary64 semantics.",
+    "Host actions including ToAssistant, tools and URLs are rejected by the original Share callback; local Set/Reset remain local. Docs explicitly disclaim automatic Form validation and whole-action-plan atomicity.",
+    "All 22 new source references matched source SHA256 and exact recorded anchor line. The original canonical 100-row matrix is JSON-semantically unchanged.",
+    "Owner raw execution evidence was inspected: manifest source tests 2/2 and reachability source tests 6/6, with separate original generated-output checks. These are existing source-only runs, not rerun or native qualification."
+  ],
+  "sourceProof": {
+    "newRefs": [
+      {
+        "key": "nativeShareRequestFile",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinSharedMiniAppRequestFile.swift",
+        "expectedSHA256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0",
+        "actualSHA256": "4f0cfd63d673ceaf85e24e6c8b8dddeadff4fcd0f045d35fe654dee0b2b9aeb0",
+        "line": 36,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIDeclaration",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+        "expectedSHA256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11",
+        "actualSHA256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11",
+        "line": 65,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIProgram",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinOpenUIPresentationMetadata.swift",
+        "expectedSHA256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11",
+        "actualSHA256": "592ce6d2ac86fdd17f6d5667963c0b2e403414e52081bffb9e809b776162be11",
+        "line": 36,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIShareOnly",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+        "expectedSHA256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+        "actualSHA256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+        "line": 58,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIPublication",
+        "file": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "expectedSHA256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "actualSHA256": "9f596a71dc58b365b66499120da55f80c74e45a80d8f474fd38c6c1b4729eaf1",
+        "line": 2121,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIPrepare",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "expectedSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "actualSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "line": 313,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIStage",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "expectedSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "actualSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "line": 354,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIValidate",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "expectedSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "actualSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "line": 395,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUICatalog",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 60,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIProfile",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 68,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIRenderTarget",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 72,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIRenderer",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 217,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIDurableDraft",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 147,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIInputACK",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 179,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIResultKey",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIValues.swift",
+        "expectedSHA256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874",
+        "actualSHA256": "5aeaad8bb75f898484a8d89c183680cbfd0e8226fddf757418c7f7edf5000874",
+        "line": 56,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIFinalConfirmation",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+        "expectedSHA256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+        "actualSHA256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531",
+        "line": 124,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIActionPolicy",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 150,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIRetirement",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppOpenUIPresentation.swift",
+        "expectedSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "actualSHA256": "f18df5bfd41b2f1657629ed0fc4b94418d969c2bdb7c8062e86ed6a0e450a3f5",
+        "line": 100,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOutputSchemaAuthority",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinRichPresentation.swift",
+        "expectedSHA256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+        "actualSHA256": "7e3d345adfbf7db985412cbd8d320de18be6d25dd9eab2ab40f8fd67e09e0b50",
+        "line": 95,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOutputSchemaBeforeTerminal",
+        "file": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "expectedSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "actualSHA256": "339db3530139c87bea2b6cecece718418e57cee2e9eccb56225d0249f7feb7d8",
+        "line": 493,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOutputSchemaValidation",
+        "file": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationOutputSchemaValidation.swift",
+        "expectedSHA256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c",
+        "actualSHA256": "f2169d22d36c2f1f56b6bc0b2c322a61329d543ef23208d564d7a2074891b60c",
+        "line": 10,
+        "exactAnchorAtRecordedLine": true
+      },
+      {
+        "key": "nativeOpenUIAuthoring",
+        "file": "Docs/SDK/MiniAppOpenUIShare.md",
+        "expectedSHA256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362",
+        "actualSHA256": "f1096e41b3edfecf4df9d106c910e32e30ca2af7161bfd6d6ad6b9f153743362",
+        "line": 25,
+        "exactAnchorAtRecordedLine": true
+      }
+    ],
+    "matrixCount": 100,
+    "matrixByteSemanticEquality": true,
+    "originalLibrarySurfaceKeys": [
+      "scriptWidgetControls",
+      "widgets",
+      "nativePresentations",
+      "liveActivities"
+    ],
+    "laterProductionDiff": ""
+  },
+  "ownerEvidence": {
+    "manifestTestsReceipt": "1c050e2a8f16aa52f12b1b20b00a86e387ec7f99769d4d013dd65e2f65589464",
+    "manifestRaw": "67b89ee008c02322c14afb97db8a3922b11c590fe0ec136bde4e8cc6d64b93df",
+    "reachabilityTestsReceipt": "fee874e9196c726d1ef15df66d3562f6d8625e5e8ed24f84bdb97aa5a3f5bf0d",
+    "reachabilityRaw": "2b9e2e22959174f8cbaf8b9710db69f6257afba294f81a147336d523da57c4d9",
+    "authorityCheck": "1427a759798b93a40db7dac37c51c8ac8089972074f327df8c2f39288330464b",
+    "reachabilityCheck": "292a3883fb387d0b85e77f75cb138b90754a8e940e5f9c16c922cefe0fca0d99"
+  },
+  "limits": [
+    "No build, simulator, installed-system or physical-device action was performed for this review.",
+    "Source anchors and source tests detect catalog drift; they do not prove every behavior of the underlying runtime.",
+    "Bounded OpenUI program/value contracts do not imply the original whole declaration parser is bounded before allocation; its original .unbounded declaration projection was not changed or newly qualified.",
+    "realSurfaceE2E=false, onDeviceProof=null and canonicalHostRuntimePassthroughEstablished=false remain explicit. Mounted input, Share propagation, next Shortcut action and physical acceptance remain separate executed gates.",
+    "No new claim is made about original cold notification20PASS/8FAIL or SDK05 runtime UNKNOWN."
+  ],
+  "atUTC": "2026-12-08T05:15:01.516049+00:00"
+}

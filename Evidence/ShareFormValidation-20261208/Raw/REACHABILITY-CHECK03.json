@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "Scripts/Audit/audit_miniapp_reachability.py",
+    "--check"
+  ],
+  "exitCode": 0,
+  "pid": 3211272,
+  "timedOut": false,
+  "duration": 10.349282615003176,
+  "logSHA256": "231e3ea5da8cd01dfdc112d6cb7466ce2b2e6f38070dd193d6bbea0e17f7f39b",
+  "sourceSHA256": "369cd37035660fdd4e0bd3088741c882bb13615f1d7d2ca95c9711eb5fe8f5a7",
+  "authoringDocSHA256": "ee08b723b2cb006840c49b7eb1319ec8d24efebf72df983a31e2e7046ec94f7f",
+  "reason": "Correct only historical cohort wording and refresh its original source-hash reference; no tests/product/asset changes",
+  "nativeExecution": false
+}

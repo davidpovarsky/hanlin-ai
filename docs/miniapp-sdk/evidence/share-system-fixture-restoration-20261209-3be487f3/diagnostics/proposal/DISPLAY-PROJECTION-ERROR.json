@@ -1,0 +1,5 @@
+{
+  "error": "SyntaxError: \"[object Object]\" is not valid JSON",
+  "scope": "A display-only JavaScript projection attempted JSON.parse on an already parsed stored object; corrected with typeof test using the same retained data. No remote read, candidate mutation, test or original producer execution occurred.",
+  "status": "PRESERVED_AUTHORING_DIAGNOSTIC"
+}

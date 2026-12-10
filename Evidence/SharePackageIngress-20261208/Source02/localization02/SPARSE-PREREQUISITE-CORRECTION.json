@@ -1,0 +1,10 @@
+{
+  "scope": "ORIGINAL_SPARSE_TEST_INPUT_COMPLETION_NO_TEST_RETRY",
+  "path": "Scripts/SDK/native_artifacts.py",
+  "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+  "base": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "readOnlyOriginalSource": true,
+  "productEdit": false,
+  "testExecuted": false,
+  "reason": "Original installer rollback imports this file; test attempt01 lacked it. Swift prerequisite remains separately unresolved."
+}

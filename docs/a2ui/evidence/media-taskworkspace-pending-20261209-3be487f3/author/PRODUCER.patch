@@ -1,0 +1,11 @@
+--- a/docs/a2ui/prepare_media_replay_ui.py
++++ b/docs/a2ui/prepare_media_replay_ui.py
+@@ -39,6 +39,8 @@
+     'testTaskWorkspaceWaitsForTypedAcknowledgmentAndReportsFailure',
+     'testTaskWorkspaceDisableUnmountAndRetirementKeepOriginalAuthority',
+     'testTaskWorkspaceRejectsUnknownSourcesInvalidModesAndHistoryActions',
++    'testTaskWorkspacePendingHideCancelsAndRemountKeepsTheOwner',
++    'testTaskWorkspacePendingDisableCancelsAndReenableAcceptsANewAction',
+ )
+ 
+ 

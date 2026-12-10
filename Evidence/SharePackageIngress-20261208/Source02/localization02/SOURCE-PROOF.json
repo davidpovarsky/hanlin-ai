@@ -1,0 +1,69 @@
+{
+  "kind": "THREE_CANONICAL_ALERT_KEYS_AND_ORIGINAL_BUNDLE_ROUTING",
+  "originalCatalog": {
+    "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+    "sha256": "9acf72e2de8764fe1214c4b36a0fdc450e81dc914072becd896339cf3a2e3a65",
+    "keys": 1462,
+    "sourceLanguage": "zh-Hans"
+  },
+  "newCatalog": {
+    "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+    "keys": 1465
+  },
+  "all1462EntriesPreserved": true,
+  "removeThreeKeysRestoresOriginalBytes": true,
+  "translations": {
+    "Package import unavailable": {
+      "en": "Package import unavailable",
+      "he": "לא ניתן לייבא את החבילה",
+      "zh-Hans": "无法导入软件包"
+    },
+    "The package is saved. Open Hanlin MiniApps to review it.": {
+      "en": "The package is saved. Open Hanlin MiniApps to review it.",
+      "he": "החבילה נשמרה. פתח את Hanlin MiniApps כדי לעיין בה.",
+      "zh-Hans": "软件包已保存。请打开 Hanlin MiniApps 进行查看。"
+    },
+    "Some shared packages could not be read. Their files were kept in Shared Items for retry.": {
+      "en": "Some shared packages could not be read. Their files were kept in Shared Items for retry.",
+      "he": "לא ניתן לקרוא חלק מהחבילות ששותפו. הקבצים שלהן נשמרו בפריטים המשותפים לניסיון נוסף.",
+      "zh-Hans": "部分共享软件包无法读取。其文件已保留在“共享项目”中，以便重试。"
+    }
+  },
+  "sourceOperations": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "old": ".alert(\"Package import unavailable\", isPresented: Binding(",
+      "new": ".alert(Text(\"Package import unavailable\", bundle: HanlinLocalization.bundle), isPresented: Binding("
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "old": "Button(\"OK\") { packageIngressError = nil }",
+      "new": "Button(hanlin: \"OK\") { packageIngressError = nil }"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "old": "packageIngressError = \"The package is saved. Open Hanlin MiniApps to review it.\"",
+      "new": "packageIngressError = String(localized: \"The package is saved. Open Hanlin MiniApps to review it.\", bundle: HanlinLocalization.bundle)"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "old": ".alert(\"Package import unavailable\", isPresented: Binding(",
+      "new": ".alert(Text(\"Package import unavailable\", bundle: HanlinLocalization.bundle), isPresented: Binding("
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "old": "Button(\"OK\") { packageIngressError = nil }",
+      "new": "Button(hanlin: \"OK\") { packageIngressError = nil }"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "old": "packageIngressError = \"Some shared packages could not be read. Their files were kept in Shared Items for retry.\"",
+      "new": "packageIngressError = String(localized: \"Some shared packages could not be read. Their files were kept in Shared Items for retry.\", bundle: HanlinLocalization.bundle)"
+    }
+  ],
+  "twoSourcesReverseToImmutable01": true,
+  "generatorSHA256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+  "installerSHA256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+  "hostProjectionDoesNotAddNonIntentUIKeys": true,
+  "native": false
+}

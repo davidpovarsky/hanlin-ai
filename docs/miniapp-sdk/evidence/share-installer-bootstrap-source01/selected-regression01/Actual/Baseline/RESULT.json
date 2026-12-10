@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-installer-bootstrap-manifest-3be487f3",
+  "startedUTC": "2026-12-09T23:49:58.408001+00:00",
+  "endedUTC": "2026-12-09T23:49:58.773987+00:00",
+  "elapsedSeconds": 0.3659857149468735,
+  "pid": 4035820,
+  "pgid": 4035820,
+  "knownClosure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "returncode": 1,
+  "timedOut": false,
+  "signals": [],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "d4e8ae80e3f48ac0a7e4939ccda78c517008849a64ac0ab7eb006ea5aefc19a8",
+  "stdout": "",
+  "stderr": "test_sparse_bootstrap_keeps_nativescript_manifest_without_payload (test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload) ... FAIL\n\n======================================================================\nFAIL: test_sparse_bootstrap_keeps_nativescript_manifest_without_payload (test_install.SDKInstallTests.test_sparse_bootstrap_keeps_nativescript_manifest_without_payload)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-installer-bootstrap-source01/baseline-source01/Scripts/SDK/tests/test_install.py\", line 376, in test_sparse_bootstrap_keeps_nativescript_manifest_without_payload\n    self.assertTrue((sdk / relative).is_file(), relative)\nAssertionError: False is not true : Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptCoreSupport/Package.swift\n\n----------------------------------------------------------------------\nRan 1 test in 0.140s\n\nFAILED (failures=1)\n"
+}

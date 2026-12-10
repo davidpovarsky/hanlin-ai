@@ -1,0 +1,19 @@
+{
+  "oneRunAuthorized": true,
+  "argv": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_i_bounded_diagnostics_timeout",
+    "Scripts.CI.Tests.test_affected_validation.ComprehensiveValidationInfrastructureTests.test_n_workflow_safety_and_permissions"
+  ],
+  "operationalSeconds": 180,
+  "cleanupSeconds": 5,
+  "outerSeconds": 220,
+  "previousFocusedResult": "7bdc2d841ad8faa53fb982613b5362514b5a10846dd8340fe6a8ec67ab9dfde4",
+  "materialChange": "Original sparse-omitted workflow453e4/765215 now present, all assertions unchanged",
+  "previous113PassesNotReplayed": true,
+  "sourceCommit": "289b78e94283d254d5403b5d3ed9c2db8f4f4010",
+  "mapSHA256": "e54d6b0c6f53474354ec663cbbcd1da0ac59cc3ac878a7445a1bbe82d86b9150"
+}

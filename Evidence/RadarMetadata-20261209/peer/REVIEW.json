@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "reviewer": {
+    "lane": "/root/shortcuts_source",
+    "agent": "agent-14daa35ad629433db81cee0c1ee427f6",
+    "run": "chat-c93670e47e7c45239f4e302f4c335d38"
+  },
+  "conclusion": "No blocking source finding in the reviewed RadarChart / child-only Series metadata delta.",
+  "acceptanceScope": "Independent source and immutable-evidence review only. This is not compilation, unit-test, native, UI, profile admission, or publication acceptance.",
+  "subject": {
+    "directory": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/presentation-radar-metadata-source01/immutable01",
+    "base": "e7d5be93f07e7e0942ea6f071313d190d8651f91",
+    "manifestSHA256": "3b405be20f319db6caea1e11f49e326d098096829724c3a61654d09cb1be883e",
+    "manifestBytes": 7503,
+    "payloadCount": 33,
+    "payloadBytes": 565713,
+    "patchSHA256": "622dd25e9c1d5215d9a675e1b7c8dfe11a286126327a7315b1d114741a37be19",
+    "candidateMetadataSHA256": "0084331b033dbbefb4dd73943f92ee5bf27efc34222bfc0e8033a7a54155d649",
+    "candidateTestSHA256": "6d485f552364a6b77ad5bd5cea6858c1ea9b36b8b10f550d8fc439429e3dede9"
+  },
+  "independentChecks": {
+    "manifest": "All 33 regular payload bytes, sizes and recorded filesystem modes match locally and in the bounded GCP readback.",
+    "originalGit": "Both Original files match exact e7d5 Git objects; live two-path product diff equals frozen PRODUCT.patch; product diff-check exits 0.",
+    "liveModeBoundary": "Original Git modes are 100644; current product filesystem modes are 0664; frozen copies are 0644 as recorded. No chmod or claim that these distinct representations are equal.",
+    "reversal": "Five exact substitutions independently restore the two complete original files. All unrelated metadata helpers and original test assertions survive except the two explicitly extended membership lists.",
+    "previousDefinitions": "All 20 existing definition bodies and their relative order are exact; only RadarChart and Series precede them.",
+    "resources": "All four complete reviewed resource tuples are byte-identical, including the original manifest/prompt/bridge matching predicate.",
+    "tests": {
+      "oldMethods": 9,
+      "oldAuthoredCases": 16,
+      "newMethods": 2,
+      "newAuthoredCases": 6,
+      "totalMethods": 11,
+      "totalAuthoredCases": 22,
+      "status": "NOT_RUN",
+      "requiredMetadataHelperExact": true
+    },
+    "checksFile": "INDEPENDENT-CHECKS.json",
+    "checksSHA256": "76acbf620b4b47673f5cce2410e2289e4937d7663ff3a1670c09dc422fe73987"
+  },
+  "findings": [
+    {
+      "topic": "Original schema mapping",
+      "assessment": "Consistent",
+      "basis": "Pinned @openuidev/react-ui 0.18.9 RadarChart.ts declares labels as string[] and series as SeriesSchema[]. Series.ts declares category:string and values:number[]. The new metadata retains required scalar labels/category/values and unbounded array/number descriptions. The existing HanlinComponentChildSlotDefinition represents series as a list; its documented contract leaves requiredness, allowed types, limits and topology with the original schema."
+    },
+    {
+      "topic": "Child context and consumer reachability",
+      "assessment": "Consistent",
+      "basis": "Both catalog component sets and the native inventory already contain RadarChart and Series. The existing gallery already has their chart example, but its design-reference action requires metadata.definition(named:). The new childOnly Series entry feeds the unchanged gallery parent-context text and Studio requiresParent field. Studio carries the exact loaded definition and catalog/resource identity; it grants no adapter or execution authority."
+    },
+    {
+      "topic": "State and plotting boundary",
+      "assessment": "Consistent",
+      "basis": "NativeOpenUIPolarChart owns hidden legend/disclosure choices locally and never dispatches OpenUI actions for them. The candidate exposes no legend state, binding, action or valueProperty. Original plot eligibility remains finite nonnegative data, equal lengths, at least three radar axes and unique series names; unsupported plotting data retains the existing full data-table fallback. Unbounded descriptive numeric metadata therefore does not claim every accepted documentation value plots."
+    },
+    {
+      "topic": "Existing metadata contract",
+      "assessment": "Consistent",
+      "basis": "HanlinComponentDefinition.validateMetadata checks metadata structure, disjoint scalar/action/child names and JSON encoding; it does not validate runtime instances against the descriptive schema. The candidate uses that original boundary without a new validator, registration path, parser, profile or resource tuple. Interactive metadata uses the existing requirement factory and reflects existing local controls; no tested accessibility claim is inferred."
+    },
+    {
+      "topic": "Authored tests",
+      "assessment": "Source-valid in reviewed scope; execution pending",
+      "basis": "The two-catalog method checks exact mapping, schemas, child list, label source, child-only membership and empty binding/action/value boundaries. Four original-target numeric documentation cases cover empty, zero, signed/fractional, and large/small finite arrays through original metadata/Codable. These are documentation round-trips, not wire validation or plot tests. Existing nine methods/16 authored cases remain with two necessary exact membership additions."
+    },
+    {
+      "topic": "Version and compatibility",
+      "assessment": "No new source incompatibility found in the delta",
+      "basis": "The candidate uses existing constructors, schema cases, aliases, Testing style and helper paths already used by the original target. The cache stays restricted to original@1/torah@1 and the resource guard remains exact. No new dependency, platform API, default profile, catalog registration or public runtime state is introduced. Swift compilation remains unperformed."
+    }
+  ],
+  "readScope": {
+    "full": [
+      "PRODUCT.patch",
+      "Source/.../OpenUIComponentMetadata.swift",
+      "Source/.../OpenUIComponentMetadataTests.swift",
+      "Readset/Upstream/react-ui/src/genui-lib/Charts/RadarChart.ts",
+      "Readset/Upstream/react-ui/src/genui-lib/Charts/Series.ts",
+      "Readset/Upstream/react-ui/src/genui-lib/helpers.ts",
+      "Readset/Git/.../HanlinComponentDefinition.swift",
+      "Readset/Git/.../NativeOpenUIPolarChart.swift",
+      "Readset/Git/.../OpenUICatalogs.swift",
+      "README.md",
+      "PLAN.json",
+      "REVERSAL.json",
+      "SOURCE-CHECKS.json",
+      "TEST-LEDGER.json",
+      "Readset/FINDING.json",
+      "Readset/Git/AGENTS.md"
+    ],
+    "focused": [
+      {
+        "file": "Readset/Git/.../HanlinComponentPreviewCatalog.swift",
+        "lines": [
+          "1-110",
+          "154-200",
+          "276-333"
+        ]
+      },
+      {
+        "file": "Readset/Git/HanlinMiniAppsApp/MiniAppsDeveloperStudio.swift",
+        "lines": [
+          "1-119",
+          "188-222",
+          "408-433"
+        ]
+      },
+      {
+        "file": "Readset/Git/.../NativeOpenUINode.swift",
+        "lines": [
+          "125-153",
+          "595-622"
+        ]
+      }
+    ],
+    "authority": "Read the frozen ownership/root scope and bounded task identity/selected component-accessor authority, including story 1221154717263094; not an exhaustive read of all task histories. The frozen readset explicitly limits retrieval to 50 comments.",
+    "structured": "Parsed pinned package name/version and catalog original/torah/native membership; verified all retained readset bytes without executing any code from them.",
+    "notClaimed": "Other retained TaskWorkspace source bodies were hash-bound only for this peer, not re-reviewed or re-qualified. No new A2UI packet membership or generated-source equivalence assertion is made."
+  },
+  "limitations": [
+    "All 11 Swift methods / 22 authored cases remain NOT_RUN. No Swift parse, compiler, helper, unit-test, generator, probe or Mac execution occurred.",
+    "No mounted native/React parity, UI behavior, RTL, accessibility or renderer acceptance follows from this source review.",
+    "Original TaskWorkspace mounted-consumer gates and other undeclared components remain open; this cut makes no source change in those areas.",
+    "No root worktree, public branch, source candidate, archive, Mac namespace or admission flag was changed by the reviewer.",
+    "Initial reviewer manifest-position assumption failed before Git comparisons; the corrected explicit Source/ selection and exact failure are retained. This did not change any candidate source or test."
+  ],
+  "performed": {
+    "ownStaticComparison": true,
+    "readOnlyGit": true,
+    "sourceMutations": 0,
+    "tests": 0,
+    "Swift": 0,
+    "Mac": 0,
+    "nativeAllocations": 0
+  },
+  "handoff": "Source owner remains /root/presentation_sdk. Root owns any integration/publication and actual original-target validation."
+}

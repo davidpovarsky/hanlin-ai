@@ -1,0 +1,42 @@
+{
+  "utc": "2026-12-09T03:42:24.615375+00:00",
+  "cause": "Reviewer expected-source metadata used read_text().encode(), normalizing54 CRLF pairs in this one source. Original source bytes, actual pre/post hashes and raw outcomes are unchanged.",
+  "diagnosticSHA256": "8e0086c0d40a26bd567e6b1e19349dd87bc7078fff28d3f74396be13ff54dc35",
+  "changedSourcePath": "Scripts/CI/Tests/test_diagnostic_stage_comparison.py",
+  "exactSixIDs": [
+    "test_diagnostic_stage_comparison.StageComparisonTests.test_actual_correlation_identifies_the_first_changed_layer_without_leaking_text",
+    "test_diagnostic_stage_comparison.StageComparisonTests.test_empty_pair_matches_without_inventing_an_answer",
+    "test_diagnostic_stage_comparison.StageComparisonTests.test_manifest_path_traversal_is_rejected",
+    "test_diagnostic_stage_comparison.StageComparisonTests.test_prefix_loss_is_not_a_match",
+    "test_diagnostic_stage_comparison.StageComparisonTests.test_truncation_is_not_misreported_as_provider_corruption",
+    "test_diagnostic_stage_comparison.StageComparisonTests.test_unicode_first_divergence_uses_both_scalar_and_byte_offsets"
+  ],
+  "priorDefinitionsSHA256": "e535de43f2ed07b2889babcc003da984aa0c4dddac7ff817d631637ab4f359d3",
+  "currentDefinitions": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/CURRENT-CASE-DEFINITIONS02.json",
+    "bytes": 480866,
+    "sha256": "cff4ba32daa0f1a297c64d06eab30b2ce98e7c2b2c56f3747cb886a527e93f48"
+  },
+  "sixSourceSHAFieldsOnly": true,
+  "exactJSONReverse": true,
+  "parser": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-router-broad-integrated-candidate01/reconcile_broad_cases02.py",
+    "bytes": 4681,
+    "sha256": "dee101bb2221fb42a15ebeb654f4efd8f9c1224686a3388691ae4a459c9f7dc7"
+  },
+  "parserOnlyPathBindings": [
+    [
+      "CURRENT-CASE-DEFINITIONS.json",
+      "CURRENT-CASE-DEFINITIONS02.json",
+      2
+    ],
+    [
+      "UNIQUE-CASE-LEDGER.json",
+      "UNIQUE-CASE-LEDGER02.json",
+      3
+    ]
+  ],
+  "parserBodyExactReverse": true,
+  "originalFailedLedgerPreserved": "6404bc2754f1535ce348083aa5730629f4230e628f49ebd1805a6e26cabc1f43",
+  "actualTestsReplayed": 0
+}

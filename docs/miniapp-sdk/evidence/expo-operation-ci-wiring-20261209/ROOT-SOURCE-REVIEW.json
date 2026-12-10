@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "status": "INDEPENDENT_SOURCE_REVIEW_CLEAR_LOCAL_VALIDATION_SCOPE_ONLY",
+  "reviewer": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "utc": "2026-12-09T06:10:26.941742+00:00",
+  "base": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "productPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+  "workflowSHA256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+  "authorManifestSHA256": "e75fe7b8d917fd130d73cc5522ca8560338ddf65bca9fcbb5cf85a873aefd5d8",
+  "verifiedPayloads": [
+    {
+      "path": "AUTHOR-EDITS.json",
+      "bytes": 1285,
+      "sha256": "0f8c55d085388cb3140394e699e533c0038eb108f866f20342b1e6e0cdda310e",
+      "mode": "0644"
+    },
+    {
+      "path": "CASE-LEDGER.json",
+      "bytes": 2104,
+      "sha256": "c0c56dfc7975c6bcd7a8970c1679edd15a96f9fd4432ab71fcac6eef3397e588",
+      "mode": "0644"
+    },
+    {
+      "path": "INDEX-PRESERVATION.json",
+      "bytes": 394,
+      "sha256": "637b82da9fb0b58753fa384ff68d2a7e523adfc819d51dec2bc18fbc5600c391",
+      "mode": "0644"
+    },
+    {
+      "path": "Original/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228084,
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+      "mode": "0644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 2913,
+      "sha256": "5aa84e826e1547cfe5722a05e348b42cdf7c3e8bef8684b3a23fc7c57488605e",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 1361,
+      "sha256": "c7024612299834d074ee87fa7857aa719d6217bca5f06153f79fa97d15744920",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3517,
+      "sha256": "2b6c06fde1145fb322dba4fb3592bb99c1471efa3b242de6643299c1c3974b35",
+      "mode": "0644"
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 363403,
+      "sha256": "9d4d9a35eebeed27a5c07a98e71c7cc4ccadae932fbc80564c80b866abf927c0",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 1206,
+      "sha256": "ea188163eccc0fd63be81c7844f886c278e61030c5b2e947ceaa9c7d76b50bf4",
+      "mode": "0644"
+    },
+    {
+      "path": "Source/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATE-WORKFLOW.py",
+      "bytes": 10907,
+      "sha256": "bd1d606b8c94afd0774460692e881f2c817f6ed787833f056afc3793d04c7864",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATION-EXEC.json",
+      "bytes": 2911,
+      "sha256": "e1ba7218d948e50387a41486a0732d70baebbccac9b6c8a7956cd717e96b84d5",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATION-EXEC.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATION-EXEC.stdout",
+      "bytes": 1752,
+      "sha256": "92f59de0040a44382f1605fb7f153caad5d0f234631ecd25bd8299cd62f828a0",
+      "mode": "0644"
+    },
+    {
+      "path": "VALIDATOR-AUTHORING-DIAGNOSTIC.json",
+      "bytes": 410,
+      "sha256": "ecc5da532f43ba6285514a336224a948b32d2d55b79accc788cff974f3e33fde",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-PREPARATION.json",
+      "bytes": 6394,
+      "sha256": "a21e3c7c4d15a74ea0051bf51c078f8ff8dd80745658323c7e0d6ffe18dbdf95",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/ORIGINAL-YAML-METHOD.json",
+      "bytes": 1577,
+      "sha256": "5841bff2762c3f629ac4114e4f1249076c1f48c5901cd3ad81fb0ba54d88395c",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/PIPELINE-RESULT.json",
+      "bytes": 6160,
+      "sha256": "c873deb8c37ca49d2ebe8bdeec491ecaa3d925b66cef4cabc5c3062f8431984a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/RESULT.json",
+      "bytes": 1607,
+      "sha256": "73eb6b9028bd72f02ad634b679d6c5ab4084501ad8d2eee429b0e9294181fcfc",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/SOURCE-SEMANTICS.json",
+      "bytes": 8001,
+      "sha256": "6fcbea3abbf8f55d443887d3d6d35ab5a729d8378c44600bc536fb0c68c7b48e",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/bash-syntax.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/bash-syntax.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/node-stub.fixture",
+      "bytes": 141,
+      "sha256": "644229d513afe0b2b32763ce6105e948d72aed23324a9399ea5f207b28ee9733",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/original-yaml-method.stderr",
+      "bytes": 388,
+      "sha256": "2f06bf8ab2039ed3cf32e19a9e9a7e00cc9ca722eb8bc403d831d95bb57e332d",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/original-yaml-method.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/argv.raw",
+      "bytes": 60,
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/expo-operation-contract-tests.log",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-failure/stdout.raw",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/argv.raw",
+      "bytes": 60,
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/expo-operation-contract-tests.log",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/stderr.raw",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/command-success/stdout.raw",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/log-write-failure/argv.raw",
+      "bytes": 60,
+      "sha256": "5515c23b678e82fa99110d8f6b67073fd7a82423e3e94cb3a1e5d0aff91d0b84",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/log-write-failure/stderr.raw",
+      "bytes": 55,
+      "sha256": "61574cab2d45b9f79966ce20be51b662a7aa0036e39f1b8fab98efa168d64be8",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/pipeline/log-write-failure/stdout.raw",
+      "bytes": 36,
+      "sha256": "d338e50e973fa67a834848dd7c5f63ec7cb2ff366c1c154fcc54f2a21941129a",
+      "mode": "0644"
+    },
+    {
+      "path": "validation/workflow-run-block.sh",
+      "bytes": 132,
+      "sha256": "5683f7106e37330577b49d903f47bf67082449216be28ab11b834e85a6057ead",
+      "mode": "0644"
+    }
+  ],
+  "exactIndexTuples": 25169,
+  "indexRawSHA256": "6ee23afcbe3157d6376eec3a2c040b6252aa81a483a8546a94ca31ebfd9ddb20",
+  "fullWorkingTreeByteClaim": false,
+  "normalizedOriginalWorkflowExact": true,
+  "exactReversalOperations": 2,
+  "originalJobs": 29,
+  "oldPlanSteps": 7,
+  "newPlanSteps": 9,
+  "nodeAfterOriginalPythonStep": true,
+  "allOtherJobAndCacheStepObjectsUnchanged": true,
+  "preservedInputVector": [
+    {
+      "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "bytes": 14180,
+      "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4",
+      "gitRow": "100644 28680823578dfe2119a280edc836953e72457240 0\tScripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/Audit/miniapp-expo-operations.mjs",
+      "bytes": 12339,
+      "sha256": "decaa3bce63ec4dacf0b784741ec0a66e799156bd4ac7c6381a3a6837aa534ec",
+      "gitRow": "100644 5cbb10d993b364554fdfaf3b3de38482083afc8a 0\tScripts/Audit/miniapp-expo-operations.mjs",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "gitRow": "100644 f763b284faaf69fa521ab1db869feba628cd52e7 0\tPackages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10449,
+      "sha256": "29c582bb987514a3040ab80bd26d6391ee52bfda79597f3998cd29c25f1cdf86",
+      "gitRow": "100644 b79fd604c54a9214686c7fffc49f40106f2b3650 0\tPackages/HanlinExpoUI/src/host-services.ts",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "gitRow": "100644 6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08 0\tAI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+      "gitRow": "100644 b08e5574aefeacabc5f7d3180368238c69ae826b 0\tAI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "HanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "bytes": 15888,
+      "sha256": "ebc3c904d7af55086a8454974308be30926fedf94b3121b477a96d2913a0a4ca",
+      "gitRow": "100644 bde661c558fe445576949bf6773b7b3e1f39a4da 0\tHanlinMiniAppsApp/MiniAppsShortcutIntent.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "gitRow": "100644 524b03a0e61a7a887a7c2a9d086de36352e0dfd1 0\tAI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "bytes": 191690,
+      "sha256": "617f3019afc98ddf32c8c65f4cfb3d0bdc6d8b8e8fd5e7148e5c14789abb5133",
+      "gitRow": "100644 a32d1efe360c225352d1a9a3b9d8acaf5fddda0d 0\tScripts/CI/affected-validation-map.json",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "bytes": 34223,
+      "sha256": "255a25886af9a2344575364ce197aa8c8a8a27ae4abe602e8ac4a938b9ebada5",
+      "gitRow": "100644 2e566b7024a85b440635d6b327eded2100049410 0\tScripts/CI/Tests/test_cache_and_ci_optimization.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "bytes": 84434,
+      "sha256": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "gitRow": "100644 f9363862414865316ae83288da3eb53fb64ca6cd 0\tScripts/CI/plan_affected_validation.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/stage_modular_headers.py",
+      "bytes": 25886,
+      "sha256": "8fd290b0c1970f36394e6bf8e598241c1f2179c253a251d73852ae9ddc870273",
+      "gitRow": "100644 0118739a36e5fc0c97486a9cd7fd2440f0ad18cc 0\tScripts/CI/stage_modular_headers.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/stage_simulator_fixtures.py",
+      "bytes": 12458,
+      "sha256": "7b34752357bc8ad0f1d3cf5f64de3140967a15159748c9046bc11aac3c6ebb72",
+      "gitRow": "100644 6a4f020b96b76e73cdb250278ecf569d52f5815e 0\tScripts/CI/stage_simulator_fixtures.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/generate_performance_report.py",
+      "bytes": 22940,
+      "sha256": "26d4fadecb5afee8e86c8fbaf1c7581639001433f6b48e9d29fab24b16bde598",
+      "gitRow": "100644 8d740a17a5f86e4be30eb977c29c1508307513cc 0\tScripts/CI/generate_performance_report.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    },
+    {
+      "path": "Scripts/CI/xcode_cache_inputs.py",
+      "bytes": 10059,
+      "sha256": "defda7c6b7ca28011f71405cea40ba02d30b3ed6e1c1aa483a8556ea04f793f4",
+      "gitRow": "100644 ede9452251e82eab7cbd3b98951b4f1dd6472c55 0\tScripts/CI/xcode_cache_inputs.py",
+      "physicalMode": "0664",
+      "matchesExactBase": true
+    }
+  ],
+  "actualAuthorValidation": {
+    "originalYAMLMethods": 1,
+    "methodStatus": "PASS",
+    "unittestSeconds": 0.263,
+    "invocationSeconds": 0.5338421700289473,
+    "controlledShellCases": 3,
+    "expectedExitCodes": [
+      0,
+      23,
+      1
+    ],
+    "rawSourceExecutionSHA256": "e1ba7218d948e50387a41486a0732d70baebbccac9b6c8a7956cd717e96b84d5",
+    "nodeSevenNotExecuted": true
+  },
+  "findings": [],
+  "qualification": [
+    "This wires the original seven-case test file under the existing ci_router/full output predicate in the original Ubuntu job.",
+    "Same original pinned Node action/version; existing Python steps occur before Node setup, avoiding an ambient PATH change to those earlier steps.",
+    "Existing always artifact captures the log even when the test fails; set -euo pipefail preserves command and log-write failures.",
+    "The three pipeline receipts use a recording node stub and real Bash/tee only; their argv field retains node-argument byte identity, while exact Bash launch is fixed in the reviewed validator.",
+    "Condition truth table is a source interpretation, not actual GitHub expression evaluation.",
+    "One original YAML method passed; neither all22 cache tests nor the broader CI suite were rerun or claimed."
+  ],
+  "githubActions": "NOT_RUN",
+  "native": "NOT_RUN",
+  "rootTestsReplayed": 0,
+  "MacCalls": 0,
+  "currentWCIUnrelatedDiffSHA256": "27e19fad1a9fcd63184a78d58b9778d47ed480f81ccf53e5efb1bbd95894c0bf",
+  "next": "Integrate one original workflow plus exact no-impact evidence map under root ownership, preserve foreign modes, validate changed map through original focused planner gates."
+}

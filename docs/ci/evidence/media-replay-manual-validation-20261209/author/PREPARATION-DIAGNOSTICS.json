@@ -1,0 +1,25 @@
+{
+  "scope": "Source preparation/orchestration only, no product or test result.",
+  "retainedExact": [
+    "preparation01/INITIAL-PROVIDER-FAILURE.json",
+    "preparation01/INITIAL-SCRIPT.py",
+    "preparation01/INITIAL-SPARSE-STATUS-DIAGNOSTIC.json"
+  ],
+  "historicalConversationDiagnostics": [
+    {
+      "kind": "bounded Git grep memory mapping refusal",
+      "record": "Prior source-discovery call failed under 256 MiB address-space bound; thread-one bounded read succeeded. No product execution or change.",
+      "rawRetention": "Prior transient tool response is not reproduced here; later exec runtime replacement discarded its store."
+    },
+    {
+      "kind": "source display truncation",
+      "record": "An oversized source-read response was not valid JSON; bounded sections were read afterwards. No product change.",
+      "rawRetention": "Prior transient tool response not reproduced."
+    },
+    {
+      "kind": "exec runtime replacement",
+      "record": "First continuation functions.exec reported that its runtime was replaced and stored values were lost. Subsequent work reread durable files; no test/execution call had been pending."
+    }
+  ],
+  "noTestFailureReclassification": true
+}

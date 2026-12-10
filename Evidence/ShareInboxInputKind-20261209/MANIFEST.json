@@ -1,0 +1,124 @@
+{
+  "schema": "HANLIN_SHARE_INBOX_INPUT_KIND_SOURCE_01",
+  "base": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+  "branch": "hanlin/share-inbox-input-kind-20261209-3be487f3",
+  "owner": "/root/miniapps_share",
+  "files": [
+    {
+      "path": "ADDED-TESTS.swift",
+      "bytes": 5384,
+      "sha256": "6a236352d63f79a4aa1d3bddce306db50390ead9c6f5c0e1bc300e1d1aa58fc6",
+      "mode": "0644"
+    },
+    {
+      "path": "AUTHORING-REF-QUERY.json",
+      "bytes": 1121,
+      "sha256": "d91195e0e090158dae28af514f2df1b834801a48f5f36bff4c84b7126d0d0241",
+      "mode": "0644"
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 8371,
+      "sha256": "af0ae227553f966c53633d96f0f8c5c22fa87247bba7b2dae1eaa83362af91f0",
+      "mode": "0644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5063,
+      "sha256": "876899d6413cb747ab701cc7608899bff0ac9eeb0c15e2874cb0176cd3020179",
+      "mode": "0644"
+    },
+    {
+      "path": "READSET-REFERENCE.json",
+      "bytes": 1599,
+      "sha256": "93c011fb01ca82ae36f7a9dfd60b9a8d9e6099dceb7f60bfe51538d64a8ddebc",
+      "mode": "0644"
+    },
+    {
+      "path": "REVERSAL.json",
+      "bytes": 2543,
+      "sha256": "00b13b5b45c85cceb58af250dcc4cd66195362b26d0889810cc0fd2722b0f23b",
+      "mode": "0644"
+    },
+    {
+      "path": "TEST-STATUS.json",
+      "bytes": 1984,
+      "sha256": "48281530070d2bd87d4b482668c2e3683a4c315d7cc35475009d3ff9461229de",
+      "mode": "0644"
+    },
+    {
+      "path": "WORKTREE-OWNERSHIP.json",
+      "bytes": 4142,
+      "sha256": "bcb5bf0da44f7e2ba92bb5515603a43782f2ece2e603bd3f8ef39b7efd191051",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "bytes": 19904,
+      "sha256": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "mode": "0644"
+    },
+    {
+      "path": "original/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "bytes": 17808,
+      "sha256": "ef8e5d32329e00a040a307d2c31a372d439657a83f61356134158d5f1cadfd12",
+      "mode": "0644"
+    },
+    {
+      "path": "provenance/ADDITIONAL-SOURCE-IDENTITY.json",
+      "bytes": 1029,
+      "sha256": "73ff2799eea4c48b7c93e2931f9e37f156dabc48248d4fb70e261373fd028ae3",
+      "mode": "0644"
+    },
+    {
+      "path": "provenance/IMPLEMENTATION-BASE-CHECK.json",
+      "bytes": 721,
+      "sha256": "6eb6517996e40c470b950ae657f698a072ebea857dcd1dbf86c32ec5a5aa8129",
+      "mode": "0644"
+    },
+    {
+      "path": "provenance/SOURCE-IDENTITY.json",
+      "bytes": 2359,
+      "sha256": "7780eb25838c7b9e47b098e38a0383e421a2e1f5344e6290146fcb6f71ca9a82",
+      "mode": "0644"
+    },
+    {
+      "path": "provenance/SOURCE-SCOPE.json",
+      "bytes": 8175,
+      "sha256": "fa0e817a8d8d8f20d5f64426c89fc230aab5ebc5b9f913ec6a12b184016549fb",
+      "mode": "0644"
+    },
+    {
+      "path": "provenance/SOURCE-SEARCHES.json",
+      "bytes": 11583,
+      "sha256": "1dde53c92b0c27ab57de5c2991d5537b02dab794fdce70f1231eaf93b5a475b9",
+      "mode": "0644"
+    },
+    {
+      "path": "provenance/TASK-READBACK.json",
+      "bytes": 31919,
+      "sha256": "4204486b065898e7f6ac2ee0db83fcdf09338ecac2c7f133255df26fafa76c5b",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+      "bytes": 19943,
+      "sha256": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176",
+      "mode": "0644"
+    },
+    {
+      "path": "source/Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift",
+      "bytes": 23192,
+      "sha256": "d286a54914b2ee71b0af0ba9bb15d2c2340a43d84df48487e3e75ab7d806681e",
+      "mode": "0644"
+    }
+  ],
+  "payloadCount": 18,
+  "payloadBytes": 166840,
+  "productPaths": [
+    "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinShareInboxStore.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptStoreTests/HanlinShareInboxStoreTests.swift"
+  ],
+  "swiftBaseline": "NOT_RUN",
+  "swiftCandidate": "NOT_RUN"
+}

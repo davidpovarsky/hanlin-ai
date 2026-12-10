@@ -1,0 +1,105 @@
+{
+  "atUTC": "2026-12-10T02:09:10.913870+00:00",
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "rows": [
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 11054,
+      "sha256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741505,
+      "device": 2049,
+      "mtimeNs": 1796868550905565978
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 15217,
+      "sha256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741511,
+      "device": 2049,
+      "mtimeNs": 1796868255106256803
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741513,
+      "device": 2049,
+      "mtimeNs": 1796868064009867822
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741512,
+      "device": 2049,
+      "mtimeNs": 1796868064009867822
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741504,
+      "device": 2049,
+      "mtimeNs": 1796868064007502094
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741506,
+      "device": 2049,
+      "mtimeNs": 1796868064007867614
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741507,
+      "device": 2049,
+      "mtimeNs": 1796868064007867614
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2741502,
+      "device": 2049,
+      "mtimeNs": 1796868064007395600
+    }
+  ],
+  "authoredSourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+  "testSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "originalTestBytes": 10796,
+  "originalTestSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+  "original9MethodsAnd12SubcasesByteExact": true,
+  "newTopLevelMethods": 3,
+  "newNestedFiniteCases": 6,
+  "expectedFullOutcomes": 30,
+  "status": "CANDIDATE_AUTHORED_NOT_RUN",
+  "baselineResultSHA256": "0d63161b2331666302b6722a4087136ab6d391ff234a816ba1d3aff2d1ae1908",
+  "baselinePairedClosureSHA256": "bc74b61f54db288c49f6e73e3de473ab3c37f236045c4cb73b2aa2b6534fe8f2"
+}

@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "status": "NOT_RUN",
+  "dispatchAuthorized": false,
+  "base": "4bc52fb5f7bdf1cae92bfd5493f05ceb7b979634",
+  "affectedMethod": {
+    "path": "Packages/HanlinPresentationSDK/Tests/HanlinLocalizationTests/HanlinLocalizationTests.swift",
+    "suite": "HanlinLocalizationTests",
+    "method": "originalTranslationTablesRemainAvailable(locale:)",
+    "arguments": [
+      "en",
+      "he",
+      "zh-Hans"
+    ],
+    "originalLookupsPerArgument": 3,
+    "candidateLookupsPerArgument": 7,
+    "addedComparisons": 12,
+    "allComparisons": 21,
+    "otherFourOriginalMethodsChanged": false
+  },
+  "realDependencyBoundary": {
+    "package": "Packages/HanlinPresentationSDK",
+    "testTarget": "HanlinLocalizationTests",
+    "dependency": "HanlinLocalization",
+    "resourceRule": ".process(\"Resources\")",
+    "bundle": "HanlinLocalization.bundle = .module",
+    "lookup": "language.localizedString(forKey: entry.1, value: nil, table: entry.0)",
+    "platformGuard": "#if canImport(Darwin)",
+    "compiledLprojResourcesRequired": true
+  },
+  "exactAddedExpectations": [
+    {
+      "key": "Saving shared items…",
+      "table": "Localizable",
+      "callerLine": 90,
+      "expected": {
+        "en": "Saving shared items…",
+        "he": "שומר פריטים משותפים…",
+        "zh-Hans": "正在保存共享项目…"
+      }
+    },
+    {
+      "key": "Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.",
+      "table": "Localizable",
+      "callerLine": 158,
+      "expected": {
+        "en": "Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.",
+        "he": "נשמר עבור Hanlin עם שגיאות בפריטים. פתחו את האפליקציה כדי לבדוק את הקבוצה הזו; עדיין לא הופעלה פעולה.",
+        "zh-Hans": "已为 Hanlin 保存，但部分项目出现错误。请打开应用查看这批内容；尚未执行任何操作。"
+      }
+    },
+    {
+      "key": "Saved for Hanlin. Open the app to review these items; no action has run yet.",
+      "table": "Localizable",
+      "callerLine": 159,
+      "expected": {
+        "en": "Saved for Hanlin. Open the app to review these items; no action has run yet.",
+        "he": "נשמר עבור Hanlin. פתחו את האפליקציה כדי לבדוק את הפריטים האלה; עדיין לא הופעלה פעולה.",
+        "zh-Hans": "已为 Hanlin 保存。请打开应用查看这些项目；尚未执行任何操作。"
+      }
+    },
+    {
+      "key": "The shared items could not be saved. Cancel and try again.",
+      "table": "Localizable",
+      "callerLine": 175,
+      "expected": {
+        "en": "The shared items could not be saved. Cancel and try again.",
+        "he": "לא ניתן היה לשמור את הפריטים המשותפים. בטלו ונסו שוב.",
+        "zh-Hans": "无法保存共享项目。请取消后重试。"
+      }
+    }
+  ],
+  "existingEntryPoint": {
+    "path": "Scripts/CI/IntegrationValidation/run_presentation_sdk.sh",
+    "gitBlob": "970ffb54ef92cada32ac8350e8e2197ffb0127ff",
+    "filterEnvironment": {
+      "HANLIN_PRESENTATION_TEST_FILTER": "HanlinLocalizationTests"
+    },
+    "sourceCommand": "xcrun swift test \"${swift_test_args[@]}\"",
+    "filterConstruction": "swift_test_args+=(--filter \"$test_filter\")",
+    "alsoRuns": "Unconditional original HanlinChatUI generic iOS Simulator xcodebuild build",
+    "sourceArchive": "git archive HEAD Packages/HanlinPresentationSDK Packages/HanlinPlatform Packages/HanlinAgentSDK",
+    "warning": "This is the existing route, not an admitted lightweight run. No runner identity, current dependency closure, native budget or execution is qualified by this packet."
+  },
+  "workflowLocator": {
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+    "job": "presentation-sdk-proof",
+    "filterInput": "scripting_package_test_filter",
+    "runnerLabel": "xcode-27",
+    "runnerPhysicalIdentity": "UNQUALIFIED_FOR_THIS_TASK",
+    "dispatched": false
+  },
+  "baselineInterpretation": {
+    "originalCatalogMissingKeys": 4,
+    "sourceObservationOnly": true,
+    "expectedNewNonEnglishMismatches": 8,
+    "englishFallbackCanEqualKey": true,
+    "qualification": "A genuine runtime baseline must first qualify the original locale bundles and nine old lookups; their absence/failure must not be relabeled as this four-key regression."
+  },
+  "acceptanceBoundary": {
+    "native": "NOT_RUN",
+    "resourceCompilation": "NOT_RUN",
+    "localeMethod": "NOT_RUN",
+    "shareUI": "NOT_RUN",
+    "endToEndShortcut": "NOT_RUN",
+    "getResult19": "UNCHANGED_NOT_RUN",
+    "portable33": "UNCHANGED_NO_REPLAY"
+  },
+  "action": "Root and sole source peer review the exact two-file cut. Any later native selection must use the original admitted route and authentic compiled resource bundle; no new harness or test count inflation."
+}

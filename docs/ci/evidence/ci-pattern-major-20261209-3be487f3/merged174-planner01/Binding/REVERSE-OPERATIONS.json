@@ -1,0 +1,64 @@
+{
+  "original": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/Original/RUN.py",
+    "bytes": 3833,
+    "sha256": "76aa3c9afb8d7d1b2a135169b29d769877bafba8708afcbd331cab4b2a5173cc",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954770
+  },
+  "bound": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/ORIGINAL-PLANNER-BOUND.py",
+    "bytes": 3832,
+    "sha256": "d0f73c9bee73655fac43bba1691ef6003edfb9bbab212f3cfd580d56c30de666",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954812
+  },
+  "operations": [
+    {
+      "before": "D=H/\"miniapps-provider-root-integration01/ci-plan01\"",
+      "after": "D=H/\"ci-pattern-major-root-integration01/ci-plan01\""
+    },
+    {
+      "before": "head=\"0ea778e8f98f528e87e0bb901826d1c5b2a3a496\"",
+      "after": "head=\"17449361a75d9baf9232efad31a4158041e12f04\""
+    },
+    {
+      "before": "267df1696402e912c330b726aa9c73b2a1b371d18b39a2717b77a8a2b310f021",
+      "after": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+    }
+  ],
+  "literalGroups": 3,
+  "occurrences": 3,
+  "wholeInverseByteExact": true,
+  "priorBinding": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-merged-planner-binding-source01/Previous/ORIGINAL-PLANNER-BOUND.py",
+    "bytes": 3839,
+    "sha256": "d3546cbdd6a2cf4dc18dd9145888b88358bbe99c6637e82c94ca9ed547a66f61",
+    "mode": 420,
+    "uid": 0,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1954772
+  },
+  "priorOperations": [
+    {
+      "before": "D=H/\"media-manual-validation-root-integration01/ci-plan01\"",
+      "after": "D=H/\"ci-pattern-major-root-integration01/ci-plan01\""
+    },
+    {
+      "before": "head=\"b9a1eab8e564c3c705f78f294854eb87a86df153\"",
+      "after": "head=\"17449361a75d9baf9232efad31a4158041e12f04\""
+    },
+    {
+      "before": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "after": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+    }
+  ],
+  "wholeInverseToPriorD354Exact": true
+}

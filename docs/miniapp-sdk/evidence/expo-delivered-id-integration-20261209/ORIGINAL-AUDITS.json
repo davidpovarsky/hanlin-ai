@@ -1,0 +1,56 @@
+{
+  "rootReviewSHA256": "605c8edc012481a785bdd7dd27bdcd257754657c4efc4a2531bacf3ad4c96502",
+  "base": "ca1db73d3f93da56edf1f110700d39958755c902",
+  "merge": "5873b83d4cb82981514c596e974ea1395e58a577",
+  "results": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--write"
+      ],
+      "started": "2026-12-09T02:07:35.808933+00:00",
+      "returncode": 0,
+      "stdout": "Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Audit/audit-miniapp-sdk.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+        "--check"
+      ],
+      "started": "2026-12-09T02:07:37.169478+00:00",
+      "returncode": 0,
+      "stdout": "PASS: SDK source inventory matches 104 sources and 223 local public exports.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py"
+      ],
+      "started": "2026-12-09T02:07:37.976765+00:00",
+      "returncode": 0,
+      "stdout": "Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "Scripts/Audit/audit_miniapp_reachability.py",
+        "--check"
+      ],
+      "started": "2026-12-09T02:07:51.860468+00:00",
+      "returncode": 0,
+      "stdout": "PASS: 100 unique source-backed reachability cells; no E2E pass inferred.\n",
+      "stderr": ""
+    }
+  ]
+}

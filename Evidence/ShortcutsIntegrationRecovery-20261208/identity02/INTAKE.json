@@ -1,0 +1,95 @@
+{
+  "status": "FAILED_Q02_SELF_CONTROL_COMPONENT_UNDETERMINED",
+  "acceptance": false,
+  "rawFiles": [
+    {
+      "path": "execution-owned-identity02/HOST-PROVENANCE.json",
+      "bytes": 560,
+      "sha256": "9b7c777271b8f9dfc710a22853775edd93abb33e0fcf0cdcca138985108a69cc",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/IDENTITY-CUSTODY.json",
+      "bytes": 3637,
+      "sha256": "6ed785fdaf289438cd470a159f0295b881a52d05ef407266d732628bc17f9153",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/PREFLIGHT-FIRST.json",
+      "bytes": 1632,
+      "sha256": "498cff13b7058eb0d7436c48ec0400fdd7f9d3b3288bfd9713963d8f05bd24a2",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/PREFLIGHT-SECOND.json",
+      "bytes": 1632,
+      "sha256": "39dde484cf68c00a6dafd99ed4f27d74f5f7b41480ecaa460bd7920148584044",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/PREFLIGHT.json",
+      "bytes": 3738,
+      "sha256": "3e87da3b8c6e58cd5b1cadd844491ebabb62f76eec08b321513b6a36908d7882",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/RESULT.json",
+      "bytes": 7605,
+      "sha256": "fae75a51a2e41a4f629edd0aed34ca7bdde27008e2bd1148582031afda3508a1",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/child.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/source.stderr.log",
+      "bytes": 777,
+      "sha256": "372d26ea18139d55643f79e52765c784aae447c58f1e1d8bdb84fbe604dfab5e",
+      "mode": 420
+    },
+    {
+      "path": "execution-owned-identity02/source.stdout.log",
+      "bytes": 293,
+      "sha256": "e6b3072fed1d1682b8de2519f65827f1866143f065868ac7293b37e52e8a5757",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/activation-identity02/ACTIVATION.json",
+      "bytes": 571,
+      "sha256": "2a1e887097cdfe0628d3a6aeb9a3c71b9812b8c12878ded786f7ee4f4d7f6d71",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/activation-identity02/RUN_CONFIG.inert6a5.json",
+      "bytes": 3706,
+      "sha256": "6a5cc8052cbe252e6270f7dfe8a9ef779dbb9fd79297562268ff18e39b42bac5",
+      "mode": 420
+    },
+    {
+      "path": "controller-identity02/RUN_CONFIG.json",
+      "bytes": 3705,
+      "sha256": "603f2afe65b6b83207856b1364242a1ced7828ff8a651c60295a0be250fa1c42",
+      "mode": 420
+    },
+    {
+      "path": "INDEPENDENT-CLOSURE02.json",
+      "bytes": 2498,
+      "sha256": "eb0eb3db96401889cf833de27755807cb8f55816619469a50eeba045a1e4646e",
+      "mode": 420
+    }
+  ],
+  "rawBytes": 30354,
+  "jobSHA256": "f98aba958ba0d4fd8cbbbf28e3c01aedce3db60d195490bc8c8c2322306de96e",
+  "safeDiagnosticStage": "HELPER_EXIT_NONZERO/SELF_CONTROL/PRIVATE_API_SELF_CONTROL_FAILED",
+  "apiNumericGuardsReached": true,
+  "privateReadElapsedSeconds": 0.1316039999946952,
+  "childReturnCode": 0,
+  "knownProcessesClosedTwice": true,
+  "closureSHA256": "eb0eb3db96401889cf833de27755807cb8f55816619469a50eeba045a1e4646e",
+  "prior01Cause": "UNKNOWN",
+  "currentSelfControlFailingComponent": "UNKNOWN",
+  "historicalOrCurrentSuccessInferred": false
+}

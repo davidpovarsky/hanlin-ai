@@ -1,0 +1,10 @@
+{
+  "kind": "REVIEWER_ONLY_MESSAGE_DIGEST_PARSE",
+  "expectedLiteral": "c3a7ea7b57a88c6aa38b0ed77f1b82535e523928b878a10a0479339326f8defc7",
+  "expectedLiteralLength": 65,
+  "actualSHA256": "c3a7ea7b57a88c6aa38b0ed77f1b82535e523928b878a10a0479339326f8defc",
+  "actualBytes": 79595,
+  "rawReturnCode": 1,
+  "rawOutput": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d7c620d1a27d40e397c392b5d9cdb734/script.py\", line 9, in <module>\n    raw=(D/\"POSTMERGE-SPARSE-DIAGNOSTIC.json\").read_bytes();assert sha(raw)==\"c3a7ea7b57a88c6aa38b0ed77f1b82535e523928b878a10a0479339326f8defc7\";diag=json.loads(raw)\n                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "conclusion": "Reviewer copied the first byte-count digit into a 65-character expected hash from the compact handoff. The primary file is exactly the 64-character c3a7...defc hash plus 79,595-byte size reported by Root. Initial check stopped at that hash assertion before any copy, Git query, or source mutation. Correct only reviewer parsing; retain original primary."
+}

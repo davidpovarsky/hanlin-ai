@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "kind": "static source/data join; no Python execution",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "callbackManifest": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+  "legacyBaseOrderedSelectors": [
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes",
+    "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner",
+    "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions",
+    "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation",
+    "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal"
+  ],
+  "legacySDK04OrderedSelectors": [
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedGroupBoxSlotsAndInstalledMetadata",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedEditButtonEditsOriginalList",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedEmptyViewReportsNativeLayout",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedModifierAccessibilityAndGeometry",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedModifierHitTestingAndSubmitScope",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedModifierNativeContainerContexts",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoHostServicesUseRealStorageRuntimeAndWidgetPublication",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testUnavailableCallbackRetainsResultForSourceRecovery"
+  ],
+  "legacyCompleteOrderedSelectors": [
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes",
+    "HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner",
+    "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions",
+    "HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation",
+    "HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedGroupBoxSlotsAndInstalledMetadata",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedEditButtonEditsOriginalList",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedEmptyViewReportsNativeLayout",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedModifierAccessibilityAndGeometry",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedModifierHitTestingAndSubmitScope",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoGeneratedModifierNativeContainerContexts",
+    "HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoHostServicesUseRealStorageRuntimeAndWidgetPublication",
+    "HanlinMiniAppsTests/CrossAppInvocationTests/testUnavailableCallbackRetainsResultForSourceRecovery"
+  ],
+  "frozenInventory": {
+    "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+    "bytes": 60562,
+    "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+    "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e"
+  },
+  "legacyCompleteEqualsFrozenFixture": true,
+  "legacyBaseListMovedWithoutReorder": true,
+  "sdk04ConstantBytesPreserved": true,
+  "addedSelector": "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+  "scopeTable": [
+    {
+      "scope": "miniapp_authoring",
+      "runExtra26": false,
+      "oldRuntimeCount": 17,
+      "newRuntimeCount": 18,
+      "aiPlanCount": 27,
+      "combinedPlanCount": 45,
+      "orderedSelectorDefinition": "legacyBaseOrderedSelectors + addedSelector",
+      "orderedSelectorsSHA256": "18f03b4d12449cf25fe5b888b198747327aeb3835bf746d0678ba8283439fa18"
+    },
+    {
+      "scope": "miniapp_complete",
+      "runExtra26": false,
+      "oldRuntimeCount": 25,
+      "newRuntimeCount": 26,
+      "aiPlanCount": 29,
+      "combinedPlanCount": 55,
+      "orderedSelectorDefinition": "legacyCompleteOrderedSelectors + addedSelector",
+      "orderedSelectorsSHA256": "e6bd3143ee47ce2f0124a27d1c15e3e8e9b4f8d92aff5658d1e196e317818c92"
+    },
+    {
+      "scope": "miniapp_complete_with_extra26",
+      "normalizedScope": "miniapp_complete",
+      "runExtra26": true,
+      "oldRuntimeCount": 25,
+      "newRuntimeCount": 25,
+      "aiPlanCount": 29,
+      "originalPairedTotal": 54,
+      "unchangedContinuationCount": 26,
+      "combinedPlanCount": 80,
+      "newCallerCaseStatus": "NOT_SELECTED / NOT_RUN",
+      "orderedSelectorDefinition": "legacyCompleteOrderedSelectors (exact original)",
+      "orderedSelectorsSHA256": "e8e45764a5b44d98a2bc2b6ff7aa87a051b4b0f212745a1d12a52211330513f2"
+    },
+    {
+      "scope": "miniapp_sdk04",
+      "oldRuntimeCount": 9,
+      "newRuntimeCount": 9,
+      "aiPlanCount": 2,
+      "combinedPlanCount": 11,
+      "status": "unchanged separate phase"
+    }
+  ],
+  "countMeaning": "MiniApps runtime counts are separate from AI_HLY TEST_PLANS counts. The seven Swift loop variants add exactly one XCTest method, not seven native cases.",
+  "originalNonMainFunctions": [
+    {
+      "name": "select_paired_runtime",
+      "bytes": 664,
+      "sha256": "df50061ba71db5fddcd2b659dad15a8325c2e9aef739ea75e1eef3225d76f774",
+      "exact": true
+    },
+    {
+      "name": "command",
+      "bytes": 5091,
+      "sha256": "508567be378582a9a04b129575e46dc992d80f2f6e561a4fe46ad1a3f2a2ae15",
+      "exact": true
+    },
+    {
+      "name": "command_phase_status",
+      "bytes": 423,
+      "sha256": "2de532190791528630a0a92092d6f90af7ee49f07df81c27769e9275da6d7191",
+      "exact": true
+    },
+    {
+      "name": "record_build_phases",
+      "bytes": 1294,
+      "sha256": "e3645a4a2c776ba1a89e1f2715562c1a366edd1c0929093c01b4214a123defc0",
+      "exact": true
+    },
+    {
+      "name": "capture_app_intents_metadata",
+      "bytes": 2061,
+      "sha256": "18fecddf30b53e41e64a5e7f415683bb34b4d1a095127677e1406f4c0faeef9d",
+      "exact": true
+    },
+    {
+      "name": "fixture_archive",
+      "bytes": 1224,
+      "sha256": "8d1fe8991a3f9b80e1d06c533b329c20e01162ddd299aed4a5f5a38686aec00d",
+      "exact": true
+    },
+    {
+      "name": "authoring_fixtures",
+      "bytes": 6064,
+      "sha256": "1334ff869060885afa99207013bb5fe5ff5dd670cb3704bb42395ea970e2a36a",
+      "exact": true
+    },
+    {
+      "name": "verify_native_result",
+      "bytes": 820,
+      "sha256": "04904096de2f171489f25a3a296973ef5969c5cd05a13f83f1a1e1847283f51b",
+      "exact": true
+    },
+    {
+      "name": "start_native_adapter_assets",
+      "bytes": 4230,
+      "sha256": "c55d5d76d0cea577a3162a75bbe28e43152032b4d97e5acee18de66d3bef8297",
+      "exact": true
+    },
+    {
+      "name": "widget_recovery_fixture",
+      "bytes": 1673,
+      "sha256": "803532a8d44263f8eca0333c74f79089df88850fb04495677df1091f4c5e9f13",
+      "exact": true
+    },
+    {
+      "name": "shortcut_surface_fixtures",
+      "bytes": 3926,
+      "sha256": "9c3986785ae938bcd3abdcdafb8a3c8c7be719a7fb927dc44a143a1bfd0796eb",
+      "exact": true
+    },
+    {
+      "name": "native_list_shortcut_fixture",
+      "bytes": 4523,
+      "sha256": "e0c3d91031e72ffdf247d1a2ce1749172f8216d15c38a035aa7af5ee129f5291",
+      "exact": true
+    },
+    {
+      "name": "long_running_shortcut_fixtures",
+      "bytes": 3616,
+      "sha256": "7959bb7086ef2c1021e45121ae4b8ca20ce5609e4bf35e831bc1c93f9d6a7547",
+      "exact": true
+    },
+    {
+      "name": "system_surface_inputs",
+      "bytes": 2914,
+      "sha256": "ed699bddfd5fca29df44faf528d6631ce5f4442586ca66f8e3faece02761bab2",
+      "exact": true
+    },
+    {
+      "name": "system_surface_share_installed_record",
+      "bytes": 2139,
+      "sha256": "6bd150bcfa60d04aa54f73ad9a07d210366c9d5f6b12e523e789ba0ff59ff8ce",
+      "exact": true
+    },
+    {
+      "name": "stage_system_surface_share_input",
+      "bytes": 7124,
+      "sha256": "c5ebf936e3e6c6831475e356955e6c8182f5c2888dfecfb246b96fd770c487fa",
+      "exact": true
+    },
+    {
+      "name": "start_system_surface_input_producer",
+      "bytes": 2406,
+      "sha256": "3a3ec4a8fb775768a0f1d56a4816aa311290c000759c08329a117fe02d8a89d5",
+      "exact": true
+    },
+    {
+      "name": "finish_system_surface_input_producer",
+      "bytes": 693,
+      "sha256": "12863def0e643c64b5427738b93403624e181a282c7f5c0779f635708d112c68",
+      "exact": true
+    },
+    {
+      "name": "liveactivity_lifecycle_fixture",
+      "bytes": 4802,
+      "sha256": "3cbeca966715440bba8fbf0b93360842c18246800f285a7d825c0e75131196c6",
+      "exact": true
+    },
+    {
+      "name": "start_shortcut_observer",
+      "bytes": 5735,
+      "sha256": "f9ac5296d6be29ba48f9c588ed940dd069e5afe58a8f8aa53970741551a02501",
+      "exact": true
+    },
+    {
+      "name": "finish_shortcut_observer",
+      "bytes": 585,
+      "sha256": "a07e72def49e273122f4c23df69ee72075d6bb1b745c25c51382d3f903070542",
+      "exact": true
+    }
+  ],
+  "onlyAddedFunction": "select_original_runtime_tests",
+  "originalCommandBodyExact": true,
+  "originalVerifierBodyExact": true,
+  "commandCountChange": 0,
+  "newWorkflowInputs": 0,
+  "newNativePhases": 0,
+  "originalRuntimeCommandUnchanged": true,
+  "original54AndExtra26ConsumerUnchanged": true,
+  "originalFreezeSourceAndPhysicalDistinctionsPreserved": true,
+  "testDelta": {
+    "originalMethods": 9,
+    "candidateMethods": 10,
+    "newMethod": "test_current_runtime_selection_preserves_order_and_frozen_extra26",
+    "newRouteSubtests": 3,
+    "separatePreexistingCorrection": {
+      "status": "SOURCE_OBSERVED_MISMATCH_NOT_EXECUTED",
+      "old": 27,
+      "currentProductionAndFrozenHanlinPlan": 29,
+      "patch": "a42eb478c74f87943302df85c86e62337cf1e78e",
+      "intermediateGitBlob": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+      "allOtherOldTestBytesExact": true
+    }
+  },
+  "noCompilerOrNativeEvidence": true,
+  "byteOnlyPatchAndReversalVerification": {
+    "wholeInverses": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "from": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "to": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+        "spans": 3,
+        "exact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "from": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+        "to": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+        "spans": 1,
+        "exact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "from": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+        "to": "adb80d2a3430d8498c1cd86aca989d382940e466",
+        "spans": 1,
+        "exact": true
+      }
+    ],
+    "strictPatches": [
+      {
+        "patch": "PRODUCT.patch",
+        "gitBlob": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9",
+        "strictApplyExact": true,
+        "paths": [
+          "Scripts/ProductSplit/run_paired_acceptance.py",
+          "Scripts/ProductSplit/test_run_paired_acceptance.py"
+        ]
+      },
+      {
+        "patch": "SELECTION-AND-REGRESSION.patch",
+        "gitBlob": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49",
+        "strictApplyExact": true,
+        "paths": [
+          "Scripts/ProductSplit/run_paired_acceptance.py",
+          "Scripts/ProductSplit/test_run_paired_acceptance.py"
+        ]
+      },
+      {
+        "patch": "PREEXISTING-ASSERTION.patch",
+        "gitBlob": "a42eb478c74f87943302df85c86e62337cf1e78e",
+        "strictApplyExact": true,
+        "paths": [
+          "Scripts/ProductSplit/test_run_paired_acceptance.py"
+        ]
+      }
+    ],
+    "execution": "none; in-memory byte-only comparison"
+  }
+}

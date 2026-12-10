@@ -1,0 +1,58 @@
+{
+  "atUTC": "2026-12-09T01:50:53.962651+00:00",
+  "jsonDifferences": [
+    {
+      "path": [
+        "source-inventory.json",
+        "sourceCommit"
+      ],
+      "before": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+      "after": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959"
+    },
+    {
+      "path": [
+        "source-inventory.json",
+        "uncommittedSourcePaths"
+      ],
+      "beforeLength": 1,
+      "afterLength": 0
+    },
+    {
+      "path": [
+        "extension-reachability.json",
+        "sourceCommit"
+      ],
+      "before": "d691168fc02e2f658efde5b447ff6c8230d42bc0",
+      "after": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959"
+    },
+    {
+      "path": [
+        "extension-reachability.json",
+        "uncommittedSourcePaths"
+      ],
+      "beforeLength": 0,
+      "afterLength": 1
+    },
+    {
+      "path": [
+        "extension-reachability.json",
+        "sourceRefs",
+        "shareOwnedStore",
+        "sha256"
+      ],
+      "before": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "after": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176"
+    },
+    {
+      "path": [
+        "extension-reachability.json",
+        "sourceRefs",
+        "shareScan",
+        "sha256"
+      ],
+      "before": "36b6a5d9217f3dad964afaf8c83c8fdd03fd0773789f2e8e91e8c99baf941c2d",
+      "after": "014323f8ca30d56d27646fa9300534ef2127792bab1608d14043d9d111880176"
+    }
+  ],
+  "markdownDiff": "diff --git a/docs/miniapp-sdk/extension-reachability.md b/docs/miniapp-sdk/extension-reachability.md\nindex 9c622afe093..b3b46fa9b64 100644\n--- a/docs/miniapp-sdk/extension-reachability.md\n+++ b/docs/miniapp-sdk/extension-reachability.md\n@@ -2,7 +2,7 @@\n \n Status: **IN_PROGRESS \u2014 source audit only**.\n \n-Base commit: `d691168fc02e2f658efde5b447ff6c8230d42bc0`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n+Base commit: `82b6bdcf6409d5d0fe02392e15fc3fe54c810959`. Exact current file hashes and line anchors are in [the JSON matrix](extension-reachability.json).\n Runtime/API/version authority is [source-inventory.json](source-inventory.json); this matrix consumes it rather than maintaining a second SDK contract.\n \n The share, translation, widget and notification ingress categories \u00d7 two native app engines \u00d7 five canonical Host runtimes form 40 cells. Live Activity, Host AppIntent, Shortcuts, Spotlight, camera capture and foreground add 60 more. These 100 cells describe conditional Host-runtime passthrough, not all original widget, control or presentation capabilities. Spotlight without a declared action only opens its prepared app; camera capture reaches a Host handler after the system handoff.\n"
+}

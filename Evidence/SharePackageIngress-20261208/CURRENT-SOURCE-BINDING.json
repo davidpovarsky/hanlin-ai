@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "status": "FINAL_SEVEN_SOURCE_FILES_INDEPENDENTLY_REVIEWED",
+  "owner": "/root/miniapps_share",
+  "base": "039c6292befba4dfcc2abd75f43dbca4bae4ce30",
+  "branch": "hanlin/share-package-ingress-reuse-20261208-3be487f3",
+  "currentManifestSHA256": "a94fba42f51f4e52c074e8befa136a8d2d4f4114b576cd557a8cf476ed074b1f",
+  "fullPatchSHA256": "44212b9c9b04f3358041a8062de79617fecf208207fb7fc79d0cb8f35067ab9a",
+  "currentSourceFiles": [
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationScene.swift",
+      "bytes": 6714,
+      "sha256": "1177ced9d64163ba85bfcdc679f9f6904b9e516bb929452cc4d85d4a22be7a69",
+      "gitMode": "100644"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInbox.swift",
+      "bytes": 24677,
+      "sha256": "5d19f5ade6947811127b6e9b91bae2af62743ab5b9f2ff0f1d180dae7ba6570d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "AI_HLY/Downstream/SystemIntegrations/ChavrusaShareInboxView.swift",
+      "bytes": 21625,
+      "sha256": "de2ec54c55bad2233cf5e43150069f962641fe979e67545b14440f42c79148b2",
+      "gitMode": "100644"
+    },
+    {
+      "path": "AI_HLYTests/ShareInboxHostIntegrationTests.swift",
+      "bytes": 11911,
+      "sha256": "3c1e4401cac14481d48aac021f25114cff9d8eb46ba1aec4496d1c1d30c62f08",
+      "gitMode": "100644"
+    },
+    {
+      "path": "HanlinMiniAppsApp/HanlinMiniAppsApp.swift",
+      "bytes": 16160,
+      "sha256": "d3a80f8e6634cbb581b3a701cedf297ffc27f6a6e83f277c790340c586c34a57",
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinShareExtensionUI/HanlinShareViewController.swift",
+      "bytes": 10625,
+      "sha256": "29c065341b1063c17b24904c08423dc63eef6847e2967616c7546b5075e10e4d",
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "bytes": 758886,
+      "sha256": "e697abbdb94b7d2c4391643eb3a4c35d0bf2a617a33c609c4b66477d25f90b04",
+      "gitMode": "100644"
+    }
+  ],
+  "sourceProofScopes": {
+    "Source02/SOURCE-PROOF.json": "Historical six-file immutable01 original reuse/guard proof; not current localized host postimages.",
+    "Source02/localization02/SOURCE-PROOF.json": "Historical02 six call-site reverse and three-key canonical catalog preservation.",
+    "Successor03/IMPORT-FIX.json": "One explicit existing-product import; removing it restores02 MiniApps app exactly.",
+    "SUCCESSOR03-CUSTODY.json": "All48 final frozen logical rows resolve to42 exact Source02 payloads plus6 actual successor payloads; predecessor02 remains complete."
+  },
+  "currentChecks": {
+    "allSevenLiveSourceBytesEqualFrozen03": true,
+    "sole03ImportReversesTo02": true,
+    "sixLocalizationReversalsThenRestore01": true,
+    "all1462PriorCatalogEntriesRemainByteExact": true,
+    "currentFullPatchReversesToBase039c": true,
+    "sourceInventoryProducerInputsUnaffected": true,
+    "fourExistingReachabilityReferencesNeedOriginalIntegrationRefresh": true
+  },
+  "validation": {
+    "originalLocalizationGeneratorWrite": "PASS",
+    "originalLocalizationGeneratorCheck": "PASS",
+    "originalInstallerClass": "Two methods attempted;4ERROR events, no PASS. Missing GCP Swift and initially sparse rollback prerequisite; raw preserved.",
+    "eightOriginalShareAndIngressSwiftMethods": "NOT_RUN",
+    "OSShareSheetOpenInAppGroup": "NOT_RUN",
+    "localeRTLRuntime": "NOT_RUN",
+    "historicalMacInstallerAcceptance": "Not current-source acceptance"
+  },
+  "reviewStatus": "NO_OPEN_BLOCKING_SOURCE_FINDING; compilation/runtime acceptance remains separate",
+  "Mac1Growth": 0,
+  "Mac2Growth": 0,
+  "createdUTC": "2026-12-08T23:49:16.026322+00:00",
+  "peerReview": {
+    "path": "Peer/REVIEW.json",
+    "sha256": "43598033beaf426fbec55fdb97c2729b709c3acefc1e7efb87fc42dc9b9811c3",
+    "predecessorImportFindingPreservedAndClosed": true
+  },
+  "priorSourceBindingSHA256": "c5de6fb04f0f769edc6d208f9a973ff4359788ab4756ff5d78ea9d7d7d6f5483",
+  "finalizedUTC": "2026-12-09T00:09:18.316527+00:00"
+}

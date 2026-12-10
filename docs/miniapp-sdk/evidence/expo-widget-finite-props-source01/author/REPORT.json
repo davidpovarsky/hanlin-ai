@@ -1,0 +1,114 @@
+{
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "branch": "fix/expo-widget-finite-props-20261210-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+  "scope": [
+    "Packages/HanlinExpoUI/src/host-services.ts",
+    "Scripts/Expo/Tests/host-services.test.mjs"
+  ],
+  "finding": "In the original Expo facade JSON.stringify silently serializes NaN and positive/negative Infinity to null before the session-bound native widgets.publishPrepared handler. Genuine null is valid native widget props, so the original finite values cannot be recovered downstream.",
+  "fix": "A single existing invoke serialization span reuses the existing finite-number replacer idiom, enabled only for widgets.publishPrepared. It throws through the original async Promise before NativeHostServices.invoke. Every other operation uses the original JSON.stringify behavior with undefined replacer.",
+  "preserved": [
+    "Entire source outside one replacement, including positional widgets.publish date conversion/storage receipt and MiniApps ACK/return/cancel behavior.",
+    "Original10,796-byte test prefix, nine top-level methods,12 ACK subcases and all original loader/helper bytes.",
+    "All eight selected runtime/test/package inputs except the two intended files; no lock/package change.",
+    "All37 source/dependency/own-metadata/retained identities and two own dependency links verified separately after each run.",
+    "OldA2UI837/14 and standaloneSDK44 membership untouched; no native namespace action."
+  ],
+  "baseline": {
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-baseline01/RESULT.json",
+      "bytes": 1595,
+      "sha256": "0d63161b2331666302b6722a4087136ab6d391ff234a816ba1d3aff2d1ae1908"
+    },
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-baseline01/stdout.log",
+      "bytes": 8418,
+      "sha256": "e9d8291222c4812f8624996311fe58dc64f86d59539c460241cb481a9eae0abf"
+    },
+    "provider": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-baseline01/PROVIDER-TERMINAL.json",
+      "bytes": 11290,
+      "sha256": "7c9d17c0d3001e4b6ac28989bdb7808749b739c225c729919d2e64a69dc60adb"
+    },
+    "closure": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-baseline01/PAIRED-CLOSURE.json",
+      "bytes": 1271,
+      "sha256": "bc74b61f54db288c49f6e73e3de473ab3c37f236045c4cb73b2aa2b6534fe8f2"
+    },
+    "nodeExit": 1,
+    "counts": {
+      "total": 9,
+      "pass": 2,
+      "fail": 7,
+      "skip": 0
+    },
+    "meaning": "Six concrete invalid-value cases reached native publication with null; the failed parent contributes the seventh reported failure. Two preservation methods passed. This is the intentional unchanged-source baseline, retained as failure.",
+    "elapsedSeconds": 1.6295870530884713,
+    "knownPID": 4123431,
+    "knownPGID": 4123431
+  },
+  "candidate": {
+    "result": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-candidate01/RESULT.json",
+      "bytes": 1619,
+      "sha256": "4ab3d1484197c70084bc5b10ed0d9ae3bcdcc6c5a9d35df09e35e841b3d9f52c"
+    },
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-candidate01/stdout.log",
+      "bytes": 2118,
+      "sha256": "ff1e20a65fa3b79454259e68869340f944542fd9696dae24f94596d7269ac525"
+    },
+    "provider": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-candidate01/PROVIDER-TERMINAL.json",
+      "bytes": 4731,
+      "sha256": "171f83caa862d0887c30a53c28f4671504f35127639c6b6e55cc8cdd35fd6118"
+    },
+    "closure": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/actual-candidate01/PAIRED-CLOSURE.json",
+      "bytes": 1319,
+      "sha256": "6724d14ef275d3e8df3a865c5962c28ccdcfaf70f62473bec79ae930bccd1020"
+    },
+    "nodeExit": 0,
+    "counts": {
+      "total": 30,
+      "pass": 30,
+      "fail": 0,
+      "skip": 0
+    },
+    "accounting": "12 top-level methods +18 nested cases, including all historical21 outcomes; this is one new full affected-file invocation, not a renamed historical run.",
+    "elapsedSeconds": 2.5348101219860837,
+    "knownPID": 4125712,
+    "knownPGID": 4125712
+  },
+  "dependencies": "Original locked TypeScript alias6.0.2→actual6.0.3 and retained base64-js1.5.1; no downloads, npm install or substitutions. Current underlying typescript.js metadata is0664/differentmtime with byte/inode/nlink identity retained; historical0644 record is unchanged. The original loader accepts its verified bytes.",
+  "modeBoundary": "Tracked Git100644; two physical working files0664; immutable evidence copies0644. No shared chmod or mode repair.",
+  "generatedAndPackageBoundary": {
+    "packageMainAndTypes": "Packages/HanlinExpoUI/package.json main/types=src/index.ts; index exports ./host-services directly. This TS source is canonical.",
+    "originalProducer": "Scripts/NativeScript/build-host-services.mjs",
+    "originalProducerSHA256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+    "inputs": "Its own Scripts/NativeScript/host-services.ts plus system-surfaces.ts, miniapp-assistant.ts and apple-services.ts; the modified Expo host-services.ts is not an input.",
+    "run": "NOT_RUN; no generated artifact is affected."
+  },
+  "limits": [
+    "Node facade behavior only; no Swift/Apple/widget rendering, system UI, native persistence, catalog rendering or device assertion is claimed.",
+    "Dedicated original publication test is read/preserved but not executed through its independent registerHooks route.",
+    "No unrelated suite, generator, installer, Mac, deployment or public push.",
+    "Number validation is the narrow existing finite JSON serialization rule, not a new general-purpose validator or API."
+  ],
+  "diagnostics": "Prior read-only pack-map/rg/status-threaded-lstat failures remain under diagnostics. Four setup phases each ran once/natural0; interrupted first output was read back before continuing, never repeated.",
+  "metadataAndScope": {
+    "notice": "msg-d56ab2ee7b064d779c97ea30e606ec60",
+    "originalDiskForecastBytes": 268435456,
+    "originalRAMForecastBytes": 1073741824,
+    "hostMinDiskBytes": 5368709120,
+    "hostMinRAMBytes": 1073741824,
+    "nodeDeadlineSeconds": 60,
+    "termDrainSeconds": 5,
+    "killDrainSeconds": 2,
+    "providerTimeoutSeconds": 180
+  },
+  "native": "NOT_RUN",
+  "generator": "NOT_RUN",
+  "publicPush": false
+}

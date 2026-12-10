@@ -1,0 +1,273 @@
+{
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/ci-pattern-major-source01",
+  "base": "b9a1eab8e564c3c705f78f294854eb87a86df153",
+  "scope": "Frozen source-only candidate; future validation source and actual receipts must remain separate",
+  "files": [
+    {
+      "path": "DIFF-CHECK-CORRECTED.json",
+      "bytes": 503,
+      "sha256": "fe919b7035c6710135f8a8f6cc18842e25d21401795975f1e849e7af53272216",
+      "mode": 420
+    },
+    {
+      "path": "DIFF-CHECK.json",
+      "bytes": 453,
+      "sha256": "5dd9365c643f7c1ff3184b4e0e4209b063fd7b5c5d75a4721f2c367bdfdd9e47",
+      "mode": 420
+    },
+    {
+      "path": "FROZEN-CUSTODY.json",
+      "bytes": 2036,
+      "sha256": "30187092b296dbe6608cbd094788a050c57e5a3b8c690b962b5be7970cf6883d",
+      "mode": 420
+    },
+    {
+      "path": "History/REPOSITORY-GUIDANCE-READ.json",
+      "bytes": 26774,
+      "sha256": "763e54f742179561a93a7f905069105a1fa5308f01225283d960aba7e5ffdb00",
+      "mode": 420
+    },
+    {
+      "path": "History/authoring01/AUTHOR.py",
+      "bytes": 15004,
+      "sha256": "aa702dc6466d7c9ae13944a5dac1a657cd3b121c3349b55ddab0f03e0a885710",
+      "mode": 420
+    },
+    {
+      "path": "History/authoring01/TOOL-RESULT.json",
+      "bytes": 1483,
+      "sha256": "fd5a3fd1a408f40296c825078e70e8ebb9995db729ab4a4fcad548128413d1c3",
+      "mode": 420
+    },
+    {
+      "path": "History/freeze-attempt01/DIAGNOSTIC.json",
+      "bytes": 803,
+      "sha256": "40e67b434dccb51b5811df45fc10b41600f82b2e641b6d47034cca01f27ef96c",
+      "mode": 420
+    },
+    {
+      "path": "History/freeze-attempt01/FREEZE.py",
+      "bytes": 142447,
+      "sha256": "795effdbd0d9047b97f1dbf1df0a2fe6b0023ba41a2b90e5bfdd769c58e46404",
+      "mode": 420
+    },
+    {
+      "path": "History/freeze-attempt01/TEST-PLAN.original.json",
+      "bytes": 5791,
+      "sha256": "322371262b49431d84aecebedd1f9c8b544d740efae2e9a2e1f3cc47fc240c27",
+      "mode": 420
+    },
+    {
+      "path": "History/freeze-attempt01/TOOL-RESULT.json",
+      "bytes": 597,
+      "sha256": "83a1e923bdb2584bfd32818243568200d5f4e2116aa4e73661f18b7bc9af46db",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/FORECAST.json",
+      "bytes": 404,
+      "sha256": "d1877f3a419330dbce6c1241cf6c1a388e165e7685bcdd9bc1e20ee6d0e1d149",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/INBOX.json",
+      "bytes": 51517,
+      "sha256": "8f9ec0897f0e553d6312d4368fa46bf45dfcb0306d36f339104ef4a4d76f04dc",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/NOTICE.json",
+      "bytes": 102,
+      "sha256": "b40553ac06c529957ebf647ed949888d2bed0ebdb79789d447863d3cdf2ec244",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/ORIGINAL-SETUP-STEPS.json",
+      "bytes": 6948,
+      "sha256": "d4562ba7a3251e2acb40c9b99734f7660ad6b605d86651ad8f13af186842e348",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/PREFLIGHT.json",
+      "bytes": 523,
+      "sha256": "7ceedf705a4f5f6520fd8d52378c661dc4096be4b6bffc840436370cd800fa95",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/PROTECTED-BEFORE.json",
+      "bytes": 1379,
+      "sha256": "fb279571e819d1986b1926ac583d39dd3617671d040f895cb1eda6e679a6cd59",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/RESULT.json",
+      "bytes": 2282,
+      "sha256": "c21689472dfcb6b1bc5c4192d1b500b45c9f666f965fad03552c67a625de18b3",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/SETUP.py",
+      "bytes": 59803,
+      "sha256": "dedc8645a5e610156e3557cc6fc90ba7cff9ee62ea2bff4db3d079d013b8a233",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/STEPS.json",
+      "bytes": 7260,
+      "sha256": "57590252f0cd10925f884129bf6c06817699b183d76f827b11ba675b76eaabbb",
+      "mode": 420
+    },
+    {
+      "path": "History/setup01/TOOL-RESULT.json",
+      "bytes": 2480,
+      "sha256": "33e308173f2b54fae75d24d156a62895613c6540d75a5c5ded3624de254c582f",
+      "mode": 420
+    },
+    {
+      "path": "METHOD-LEDGER.json",
+      "bytes": 12639,
+      "sha256": "9df850a6dff1351c398ada290d00d497b3fee7e643b4e9e7d0373fc0869bd4e2",
+      "mode": 420
+    },
+    {
+      "path": "Original/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 106256,
+      "sha256": "aca08dda3bdf64d071e573bcc83710a4a214dafd91222e9604bece941c0e9eb1",
+      "mode": 436
+    },
+    {
+      "path": "Original/Scripts/CI/plan_affected_validation.py",
+      "bytes": 86963,
+      "sha256": "7df3dceeed65bb0fef4b70d4072dc9fcc0cdd33e275a0f740fe03d065181ca37",
+      "mode": 436
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 4521,
+      "sha256": "c76b3b68804d15fd123f0934b235ae5d73cad8f1af9a8d2c109e269f367cda66",
+      "mode": 420
+    },
+    {
+      "path": "PRODUCT.patch",
+      "bytes": 10008,
+      "sha256": "3cb8db09fd7fd76a7e870f5fc8cd4b31cf787ae00d46ac5cb9790118069dc59e",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "bytes": 1554,
+      "sha256": "6a528ef676ec0ccdb0da0e1668df801a98402b8d4f39baa22399dbda1405a9cb",
+      "mode": 420
+    },
+    {
+      "path": "REVERSE-OPERATIONS.json",
+      "bytes": 9905,
+      "sha256": "019962053e2da1c57972615b9e94cdaccedf3e012b655f9bd6dc24c993f5b215",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 25051,
+      "sha256": "5623f8ff96a17ddad7265d2aabc842a99ac69fa3568c730d65daeeee2fb83d69",
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-COPY-MAP.json",
+      "bytes": 5994,
+      "sha256": "945adaefaa93c3e8b0ea79cf636e96dfb2c86d7d122335ac4197208a6b4e389a",
+      "mode": 420
+    },
+    {
+      "path": "STATIC-PERFORMANCE-FINDING.json",
+      "bytes": 1035,
+      "sha256": "8c3a74c83890ae24c8fbd20732f86fcf8cb4352bbcbcafcba8c62dc12b3f3f1d",
+      "mode": 420
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "bytes": 34110,
+      "sha256": "4234930caaf7446a8c251e338a52fedef1e2c144dbb1b4f10ab5483004fef31e",
+      "mode": 420
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/Tests/test_affected_validation.py",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "mode": 436
+    },
+    {
+      "path": "candidate-source01/Scripts/CI/plan_affected_validation.py",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "mode": 436
+    },
+    {
+      "path": "readset/Git/.github/workflows/build-ios26-unsigned-ipa.yml",
+      "bytes": 228739,
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96",
+      "mode": 420
+    },
+    {
+      "path": "readset/Git/AGENTS.md",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013",
+      "mode": 420
+    },
+    {
+      "path": "readset/Git/PROJECT_AGENT_GUIDANCE.md",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e",
+      "mode": 420
+    },
+    {
+      "path": "readset/Git/Scripts/CI/affected-validation-map.json",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba",
+      "mode": 420
+    },
+    {
+      "path": "readset/actual-timeout01/POSTRUN-CUSTODY.json",
+      "bytes": 827,
+      "sha256": "13e0134d94c0f79fb3bcfe89f3dad84b6620fb0f088b580abfacd219c8139c54",
+      "mode": 420
+    },
+    {
+      "path": "readset/actual-timeout01/RESULT.json",
+      "bytes": 1611,
+      "sha256": "d3dae9862124bfe2c0795f87c2863e7a7cc194911ddde9c1ae5a3697a3a0af56",
+      "mode": 420
+    },
+    {
+      "path": "readset/original-portable-driver/FULL-MODULE-CLOSURE-PLAN.json",
+      "bytes": 5119,
+      "sha256": "c36f61a95310fbe1135ecc2cabb92d9a435b05616b6dfda455dcfec885973e71",
+      "mode": 420
+    },
+    {
+      "path": "readset/original-portable-driver/RUN.py",
+      "bytes": 8051,
+      "sha256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+      "mode": 420
+    },
+    {
+      "path": "readset/stdlib/fnmatch.py",
+      "bytes": 5999,
+      "sha256": "6683da36e47af523f3f41e18ad244d837783e19e98911cc0b7415dea81494ebc",
+      "mode": 420
+    },
+    {
+      "path": "readset/stdlib/functools.py",
+      "bytes": 38126,
+      "sha256": "cca971c456e1bec8b751aecdf41466f34dbf72321ee0840627280ba2ccf9d033",
+      "mode": 420
+    },
+    {
+      "path": "readset/stdlib/pathlib.py",
+      "bytes": 51153,
+      "sha256": "b43e134bf7479759838b4ecec3d78e0e67fdfde2d671c5c2d7886a47da93885d",
+      "mode": 420
+    }
+  ],
+  "payloadCount": 44,
+  "payloadBytes": 1394757
+}

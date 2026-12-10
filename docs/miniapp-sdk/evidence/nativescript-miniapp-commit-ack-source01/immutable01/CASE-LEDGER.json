@@ -1,0 +1,359 @@
+{
+  "schema": "NATIVESCRIPT_MINIAPP_ACK_CASE_LEDGER_1",
+  "cohorts": [
+    {
+      "cohort": "actual-baseline01",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern=MiniApps commit acknowledgments|MiniApps waits for|MiniApps native commit errors",
+        "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs"
+      ],
+      "resultSHA256": "c23daa7e6ceed0b1608abaf19b2f682074965193f7250a19c471af5e4f6c22b0",
+      "stdoutSHA256": "c869fd6b7cf31ceef3e707cccca9684d0d21af87f436beb78e17a7b7e37a4bd7",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": {
+        "tests": 15,
+        "pass": 2,
+        "fail": 13,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "topLevel": 3,
+      "nested": 12,
+      "cases": [
+        {
+          "name": "complete: false acknowledgment",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "complete: missing acknowledgment",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "complete: JSON null",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "complete: string acknowledgment",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "complete: array receipt",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "complete: scalar receipt",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "cancel: false acknowledgment",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "cancel: missing acknowledgment",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "cancel: JSON null",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "cancel: string acknowledgment",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "cancel: array receipt",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "cancel: scalar receipt",
+          "status": "FAIL",
+          "nested": true
+        },
+        {
+          "name": "MiniApps commit acknowledgments reject invalid JSON receipts without returning",
+          "status": "FAIL",
+          "nested": false
+        },
+        {
+          "name": "MiniApps waits for its captured session acknowledgment before returning",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "MiniApps native commit errors preserve failure and never request return",
+          "status": "PASS",
+          "nested": false
+        }
+      ],
+      "claim": "One unchanged original Node runner with new ACK selectors against the original5f83 generated facade. No generator/native execution in this baseline."
+    },
+    {
+      "cohort": "actual-generator-write01",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+        "--write"
+      ],
+      "resultSHA256": "7aa6f9737efcb55f00b871d5882995b33d67f757d00b5efb6f94744215cdbeb2",
+      "stdoutSHA256": "7f655f532fc99ed42bc980f3062eea39147697d1bf6d6a3cfd8aeaeabf55e6d3",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": {},
+      "topLevel": 0,
+      "nested": 0,
+      "cases": [],
+      "claim": "One unchanged original producer --write invocation; no Node action/file test methods or native execution in this command."
+    },
+    {
+      "cohort": "actual-candidate-sharing01",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "Scripts/NativeScript/Tests/miniapps-sharing.test.mjs"
+      ],
+      "resultSHA256": "e650aaa7fe93c1e08ac789eb35d0546d193388f2ad131c3c9e30b4541a68d5db",
+      "stdoutSHA256": "191d8780fd8aa954bfb5bf34b306c691ca235d1227d4f419e9299aa2a10a9e3e",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": {
+        "tests": 17,
+        "pass": 17,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "topLevel": 5,
+      "nested": 12,
+      "cases": [
+        {
+          "name": "cross-app facade keeps each captured native session and all payload bytes",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "native errors and invalid replies reject without inventing completion",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "complete: false acknowledgment",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "complete: missing acknowledgment",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "complete: JSON null",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "complete: string acknowledgment",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "complete: array receipt",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "complete: scalar receipt",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "cancel: false acknowledgment",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "cancel: missing acknowledgment",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "cancel: JSON null",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "cancel: string acknowledgment",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "cancel: array receipt",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "cancel: scalar receipt",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "MiniApps commit acknowledgments reject invalid JSON receipts without returning",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "MiniApps waits for its captured session acknowledgment before returning",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "MiniApps native commit errors preserve failure and never request return",
+          "status": "PASS",
+          "nested": false
+        }
+      ],
+      "claim": "One unchanged original Node runner owns the complete existing sharing test file on current generated inputs. Original2 methods plus new3 methods/12 nested ACK cases; no native execution."
+    },
+    {
+      "cohort": "actual-candidate-check01",
+      "command": [
+        "/opt/nodejs/bin/node",
+        "Scripts/NativeScript/build-host-services.mjs",
+        "--typescript-module",
+        "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/nativescript-action-error-display-tooling01/typescript-5.9.3/lib/typescript.js",
+        "--check"
+      ],
+      "resultSHA256": "a9ccb5bee2c81c4108697d6ef39504ac0df8934e81afaf381dad62ca9b65f816",
+      "stdoutSHA256": "37b43a96bd247e7d06b28719a710e27a92e5778f3a293d8d589e5eb6802d69a9",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": {
+        "tests": 19,
+        "pass": 19,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "topLevel": 13,
+      "nested": 6,
+      "cases": [
+        {
+          "name": "workspace facade retains its native provider and does not retry an acknowledged publication",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "bound action handlers retain their provider across overlapping async results",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "malformed input and synchronous or asynchronous handler failures return one owned error",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "untyped invalid output is rejected at the existing native JSON boundary",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "non-string handler error messages fail once and retain the provider for the next request",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "unprintable handler rejections fail once while ordinary strings and later requests remain usable",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "root NaN",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "root positive Infinity",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "root negative Infinity",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "nested object NaN",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "nested array positive Infinity",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "nested object-array negative Infinity",
+          "status": "PASS",
+          "nested": true
+        },
+        {
+          "name": "non-finite action results fail once and the same provider services the next request",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "finite numeric action results and explicit null retain their JSON value",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "files transport retains original wire operations, areas and missing versus empty bytes",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "files transport captures independent providers across reverse-order completion",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "files transport propagates actual native errors without retry or a fallback route",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "files transport rejects missing, malformed or false read/write/delete/list receipts",
+          "status": "PASS",
+          "nested": false
+        },
+        {
+          "name": "files transport reports a write only after the original operation acknowledges it",
+          "status": "PASS",
+          "nested": false
+        }
+      ],
+      "claim": "One unchanged original producer --check invocation owns original type fixtures, generated drift and both existing Node test files. Native execution is separate and NOT_RUN."
+    }
+  ],
+  "sameTestSHA256": "c52d3b6b442e83d09eae351b5871bba896e6214a0dc6b4af1210f41d50b43044",
+  "accounting": "Baseline executes three new top-level methods plus twelve child cases; two old methods are retained and executed by candidate full sharing file. Candidate sharing17 and original producer check19 are distinct commands, not one36-case suite. Generator write does not execute those Node test files.",
+  "swift": "NOT_RUN",
+  "ui": "NOT_RUN",
+  "native": "NOT_RUN",
+  "replays": 0
+}

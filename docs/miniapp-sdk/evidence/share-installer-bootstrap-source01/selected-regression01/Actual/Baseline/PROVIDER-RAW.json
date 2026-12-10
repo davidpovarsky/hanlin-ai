@@ -1,0 +1,36 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":true,\"job\":{\"id\":\"job_336f378f4b48\",\"type\":\"job_result\",\"source\":\"script_run@host_d9371d7904a92eba\",\"severity\":\"warning\",\"tool\":\"script_run\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"failed\",\"exit_code\":1,\"created_at\":1796860197.5811338,\"started_at\":\"2026-12-09T23:49:57.655869+00:00\",\"finished_at\":\"2026-12-09T23:49:58.789479+00:00\",\"duration_s\":1.13,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":true,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\"name\\\": \\\"installer-bootstrap\\\", \\\"returncode\\\": 1, \\\"elapsedSeconds\\\": 0.3659857149468735, \\\"resultSHA256\\\": \\\"696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741\\\", \\\"stdout\\\": \\\"\\\"}\"}}"
+    }
+  ],
+  "structuredContent": {
+    "ok": true,
+    "job": {
+      "id": "job_336f378f4b48",
+      "type": "job_result",
+      "source": "script_run@host_d9371d7904a92eba",
+      "severity": "warning",
+      "tool": "script_run",
+      "host": "host_d9371d7904a92eba",
+      "status": "failed",
+      "exit_code": 1,
+      "created_at": 1796860197.5811338,
+      "started_at": "2026-12-09T23:49:57.655869+00:00",
+      "finished_at": "2026-12-09T23:49:58.789479+00:00",
+      "duration_s": 1.13,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 180,
+      "read": true,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"name\": \"installer-bootstrap\", \"returncode\": 1, \"elapsedSeconds\": 0.3659857149468735, \"resultSHA256\": \"696eae037cf6a1d9453a3eb2d96b4d1ce23348affb157347583a6623d8e2f741\", \"stdout\": \"\"}"
+    }
+  },
+  "isError": false
+}

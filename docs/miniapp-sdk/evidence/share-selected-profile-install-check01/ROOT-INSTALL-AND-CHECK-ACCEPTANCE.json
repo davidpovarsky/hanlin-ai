@@ -1,0 +1,56 @@
+{
+  "schema": "ROOT_REAL_SHARE_INSTALLER_CHECK_ACCEPTANCE_1",
+  "atUTC": "2026-12-10T02:24:05.919772+00:00",
+  "owner": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "sdkRevision": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "hanlinRevision": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "acceptedInstall": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/ROOT-INSTALL-ACCEPTANCE.json",
+    "bytes": 4942,
+    "sha256": "0df36506e923f676ba6f1bfca9fc803925f54266c96e37c5d5dd25871b4d9125"
+  },
+  "actualCheckResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/RESULT.json",
+    "bytes": 1886,
+    "sha256": "55a8bf754a03ab7e87dc88c2351fe3d98dcdef45e23605a50c8577f5358f1bb9"
+  },
+  "actualCheckProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/PROVIDER-RESULT.json",
+    "bytes": 993,
+    "sha256": "c503f681e8a790ea95711fcd198ad8b4c1440652635e29adf52277ae5676a56f"
+  },
+  "actualCheckStdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/stdout.log",
+    "bytes": 8095,
+    "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed"
+  },
+  "independentObservation": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/root-independent-custody01/OBSERVATION.json",
+    "bytes": 130274,
+    "sha256": "b69edc1ceff6f292bc52bd022ff52a886a71ede0e4716d7c578be0fc937f1daa"
+  },
+  "observerProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/root-independent-custody01/PROVIDER-RESULT.json",
+    "bytes": 1150,
+    "sha256": "d07c2b87889bc52930a6a5f1c76a21c18e9bf74f4b0da43226f00ed3a732f967"
+  },
+  "checkJob": "job_ad97d1b634e1",
+  "observerJob": "job_41d67c014392",
+  "pid": 4131500,
+  "pgid": 4131500,
+  "elapsedSeconds": 1.3687040690565482,
+  "pairedObservedIdentities": 2,
+  "sourceRows": 53,
+  "protectedRows": 205,
+  "toolRows": 6,
+  "sameThreeInstalledLeafIdentities": true,
+  "originalInstallerAndSeparateCheckPassed": true,
+  "installedReceiptAndGeneratedProfileAccepted": true,
+  "status": "ACCEPTED_ORIGINAL_INSTALL_AND_CHECK",
+  "noRuntimeReplay": true,
+  "nativeGeneration": "NOT_RUN",
+  "XcodeGen": "NOT_RUN",
+  "nativeBuild": "NOT_RUN",
+  "elevenNativeUIMethods": "NOT_RUN",
+  "physicalDevice": "NOT_RUN"
+}

@@ -1,0 +1,240 @@
+{
+  "owner": "/root/presentation_sdk",
+  "utc": "2026-12-08T13:56:23.862232+00:00",
+  "scope": "READINESS02_FAILED_CLEANUP_RECOVERY_PASSED",
+  "macPayloads": 21,
+  "macPayloadBytes": 409574,
+  "files": [
+    {
+      "path": "CAUSAL-SCOPE-REVIEW.json",
+      "bytes": 1497,
+      "mode": 420,
+      "sha256": "67b09b0c3bef1dbdc4b8efe0d637c32d9ecafb5b1b07a3fee402868a691ff236"
+    },
+    {
+      "path": "Cleanup/RESULT.json",
+      "bytes": 8096,
+      "mode": 420,
+      "sha256": "be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02-cleanup01/RESULT.json"
+    },
+    {
+      "path": "Cleanup/cleanup.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02-cleanup01/cleanup.log"
+    },
+    {
+      "path": "Controller/RUN_CONFIG.json",
+      "bytes": 5218,
+      "mode": 420,
+      "sha256": "021aa366776467487268931c7ef4def369f51b511824ca57342db0e0f71b05e7",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/RUN_CONFIG.json"
+    },
+    {
+      "path": "Controller/owned_workers.py",
+      "bytes": 7948,
+      "mode": 420,
+      "sha256": "4004d7845ef7843e49508d8286088bb6633852a55c35be1fa720df2f59574b73",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/owned_workers.py"
+    },
+    {
+      "path": "Controller/phase_guard.py",
+      "bytes": 17070,
+      "mode": 420,
+      "sha256": "53d30a5f5f9d205140383023cabcd5ff97225020f93251a90820ce9ef3fc0966",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/phase_guard.py"
+    },
+    {
+      "path": "Controller/resource_probe.py",
+      "bytes": 4269,
+      "mode": 420,
+      "sha256": "5e2c0d410c285ce18b481a9bbc5ec8d85421cd746d655ea192e6dc87c10d4cd7",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py"
+    },
+    {
+      "path": "Controller/run_phase.py",
+      "bytes": 20716,
+      "mode": 420,
+      "sha256": "2e37b0b9128a4b1ee37e53ac997f855b2591d1e2bcd6bb367c3293123fc3b118",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/run_phase.py"
+    },
+    {
+      "path": "EXISTING-DEVICE-READINESS02-COMPACT-PROJECTION.json",
+      "bytes": 13819,
+      "mode": 420,
+      "sha256": "cb92381d59caabd6d5339c98c3e230310fe933972f789d0066342d99601d3857",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/EXISTING-DEVICE-READINESS02-COMPACT-PROJECTION.json"
+    },
+    {
+      "path": "EXISTING-DEVICE-READINESS02-INDEPENDENT-CLOSURE.json",
+      "bytes": 5171,
+      "mode": 420,
+      "sha256": "9d0708b939676a41b3e24ebd879718789361bc86684571b8fe2f7ebd64defe14",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/EXISTING-DEVICE-READINESS02-INDEPENDENT-CLOSURE.json"
+    },
+    {
+      "path": "EXISTING-DEVICE-READINESS02-PRE-CLEANUP-CLOSURE.json",
+      "bytes": 9468,
+      "mode": 420,
+      "sha256": "3f3aba7998da76f340ab39908620259ff558b502cda5b5a04e42038f372496ea",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/EXISTING-DEVICE-READINESS02-PRE-CLEANUP-CLOSURE.json"
+    },
+    {
+      "path": "MAC-RAW-PACKET.json.gz",
+      "bytes": 76980,
+      "mode": 420,
+      "sha256": "017285b81ecc27a5c70fdebf1584dca645425da1bed906c38081aac8f262da0c"
+    },
+    {
+      "path": "Phase/PREFLIGHT.json",
+      "bytes": 4819,
+      "mode": 420,
+      "sha256": "8655d146e53db9b9659800893232dacb5cff489eef90f8278741a93783e1f18b",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PREFLIGHT.json"
+    },
+    {
+      "path": "Phase/PROBE-DIAGNOSTIC-001.json",
+      "bytes": 4638,
+      "mode": 420,
+      "sha256": "bc5034a6a4afad4beacf438b912c998bacacaf7feb99b2fcfd1b0de50cb2165c",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-001.json"
+    },
+    {
+      "path": "Phase/PROBE-DIAGNOSTIC-002.json",
+      "bytes": 4637,
+      "mode": 420,
+      "sha256": "e857ce4fc85c5f37b340068f43ac9596c7d974b6d814c7212002d81a0eea499b",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-002.json"
+    },
+    {
+      "path": "Phase/PROBE-DIAGNOSTIC-003.json",
+      "bytes": 4635,
+      "mode": 420,
+      "sha256": "3cba675d6621ff48e4ff25a1b35352ad78694f02df45844427c4701fcae3015a",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-003.json"
+    },
+    {
+      "path": "Phase/PROBE-DIAGNOSTIC-004.json",
+      "bytes": 6196,
+      "mode": 420,
+      "sha256": "d01970869f0bd3c87cafd76618b470c000ca89e806c588cf3981a76946ecd8c9",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-004.json"
+    },
+    {
+      "path": "Phase/PROBE-DIAGNOSTIC-005.json",
+      "bytes": 3534,
+      "mode": 420,
+      "sha256": "706ba93fcc874651eebdc5a14c60bf353ba899a8bf9e6a82d4a3b28996edcb53",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-005.json"
+    },
+    {
+      "path": "Phase/PROBE-DIAGNOSTIC-006.json",
+      "bytes": 3535,
+      "mode": 420,
+      "sha256": "354c8be24c29c753d37f188fd942bcda85ddb9a55b66b91e4b56531dd26136c6",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-006.json"
+    },
+    {
+      "path": "Phase/RESOURCE-ADMISSION-FIRST.json",
+      "bytes": 2185,
+      "mode": 420,
+      "sha256": "1af96c045d2bbc70a617e7839b86043ca8d851eb9e4f983e41e3fadab7c06bd7",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/RESOURCE-ADMISSION-FIRST.json"
+    },
+    {
+      "path": "Phase/RESOURCE-ADMISSION-SECOND.json",
+      "bytes": 2185,
+      "mode": 420,
+      "sha256": "66d0e293b268650dc2343b3a30a651b1d637e2b81bbd32d0f3215257edfacfbd",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/RESOURCE-ADMISSION-SECOND.json"
+    },
+    {
+      "path": "Phase/RESULT.json",
+      "bytes": 281435,
+      "mode": 420,
+      "sha256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/RESULT.json"
+    },
+    {
+      "path": "Phase/device-preparation.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourcePath": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/device-preparation.log"
+    },
+    {
+      "path": "Transport/truncatedTerminalReadSource.py",
+      "bytes": 1652,
+      "mode": 420,
+      "sha256": "8db8da7ab8cdd25ba00f1cdedcaecda407c60a7a6b069a11d961eb31e69f896d"
+    },
+    {
+      "path": "Transport/truncatedTerminalReadTool.json",
+      "bytes": 275330,
+      "mode": 420,
+      "sha256": "25bd406d849b842de0d50df47ec27c293016e74b101595d33b6236a18310d27e"
+    },
+    {
+      "path": "admissionAndInbox.json",
+      "bytes": 10864,
+      "mode": 420,
+      "sha256": "cc438d7ee5fa6fd4f53509eac17bf09d3eb714ff1301c1d7697ab49f1af5e967"
+    },
+    {
+      "path": "cleanupRecoverySource.py",
+      "bytes": 7498,
+      "mode": 420,
+      "sha256": "db9e044104889ea3834e9a197e5208914a56e5c45943e090c807e76a1e2d60ac"
+    },
+    {
+      "path": "cleanupTool.json",
+      "bytes": 4755,
+      "mode": 420,
+      "sha256": "8e36215d943051797fb8a5cf7b79a384f44042c8710caa0b0fc916ea66974280"
+    },
+    {
+      "path": "dispatchSource.py",
+      "bytes": 2162,
+      "mode": 420,
+      "sha256": "f8114f85867e0ea20dc43a591768176d59b5e884a91e65cce3a891b6c9dda398"
+    },
+    {
+      "path": "inboxRelease.json",
+      "bytes": 1736,
+      "mode": 420,
+      "sha256": "0be850518178f7f3d1b2fc252bd443267a60f697735219620d7954bd7ac2d17a"
+    },
+    {
+      "path": "independentClosureSource.py",
+      "bytes": 3960,
+      "mode": 420,
+      "sha256": "cc15c691faee9aa0f3252ee3e757ec5eddcf4ee14bfec36118979957d6047097"
+    },
+    {
+      "path": "macRawReadSource.py",
+      "bytes": 2370,
+      "mode": 420,
+      "sha256": "f2a88750fc850226f9fa51506afa41f2ad86529b3eb3c9ea0f09fdc6370fd37b"
+    },
+    {
+      "path": "nativeTool.json",
+      "bytes": 10351,
+      "mode": 420,
+      "sha256": "17660515b5ee055df8fe6fb6cc2231797175d47fe37eeed3951062ceaabe96de"
+    },
+    {
+      "path": "preCleanupClosureSource.py",
+      "bytes": 4394,
+      "mode": 420,
+      "sha256": "49b216ab98a349f12220c7be8ae60fc992869e18f08ad6d1a5a1f80065bf42ee"
+    },
+    {
+      "path": "projectionSource.py",
+      "bytes": 3323,
+      "mode": 420,
+      "sha256": "b205b3a585691247a281ac86fd7b9562465316c4880506d3c7ca74f5dd612d04"
+    }
+  ]
+}

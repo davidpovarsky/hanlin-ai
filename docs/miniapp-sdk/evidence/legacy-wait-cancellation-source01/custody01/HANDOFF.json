@@ -1,0 +1,43 @@
+{
+  "schema": "LEGACY_WAIT_CANCELLATION_HANDOFF_1",
+  "author": "/root/miniapps_share",
+  "sourceBase": "e89f12cd52755bafe3873d4547c133de5a153f7e",
+  "branch": "fix/legacy-wait-cancellation-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-legacy-wait-cancellation-3be487f3",
+  "immutableRoot": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/legacy-wait-cancellation-source01/immutable01",
+  "manifestSHA256": "2ee990d9b4722ca3b9fe5c5f1e890316e82b23ac1b878f3c95f827d2e08803d5",
+  "readbackSHA256": "0a0658c8a0d5cd8b355266a4829ba5e275588ed9c6750c0b81b78b9989863748",
+  "patchSHA256": "ab9e48df2451e6e7865308220a76b38461e9ad23c55f9f631acd7ec9c50db386",
+  "candidateRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationSnippet.swift",
+      "baseSHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "candidateSHA256": "6f073fe924489354fd541b0f653aea220bcdeedc3c9d98494a0a4c5447a63097",
+      "candidateBytes": 8951,
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "gitMode": "100644",
+      "fixed9d0SHA256": "93b2d3061d90c413c1119a711d01a07dcc095df579a0eb14aa561c95bc753b10",
+      "fixed9d0Bytes": 8677
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinGetInvocationResultTests.swift",
+      "baseSHA256": "54c009ab043250e514fb38b178ad0ac480d1a5bad1b160f5bad58146d41a1f2a",
+      "candidateSHA256": "6fedf53f4bb85fb2cf21fc93d7e25cc09ae663e4263cbc0208be18c8f5e073ce",
+      "candidateBytes": 17672,
+      "physicalMode": 436,
+      "physicalNlink": 1,
+      "gitMode": "100644",
+      "fixed9d0SHA256": "cfa49ffd9f28597e00e90cd05cc3a3097dedb69ac32f090101cb3e204667407d",
+      "fixed9d0Bytes": 11525
+    }
+  ],
+  "reviewer": "/root/shortcuts_source",
+  "rootReview": "PENDING",
+  "commit": null,
+  "push": false,
+  "cases": "10methods/19authoredcases ALL NOT_RUN",
+  "keyBoundary": "Existing intent internal helper; only stored.cancelled classification changes. Original8methods/helpers and complete wait body inverse retained.",
+  "vectors": "0 in837/14/44. P1551 remains historical9d0 and includes both paths; no relabeling.",
+  "limits": "No compiler/Swift/product test/producer/native execution. No WCI or public ref changes."
+}

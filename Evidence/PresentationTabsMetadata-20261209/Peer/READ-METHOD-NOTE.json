@@ -1,0 +1,8 @@
+{
+  "scope": "Review-side metadata display only; candidate and evidence bytes unchanged.",
+  "notes": [
+    "One local metadata inventory display treated the already-retained READSET02 list as a dictionary and raised AttributeError after the selected audit snapshots had been saved. The read was corrected by handling the actual list schema. No source checker, test or candidate code was run for this correction.",
+    "An early batched text display exceeded the tool output budget. The complete affected Swift test file was then read separately; no file mutation or execution resulted.",
+    "Session interruption occurred after all substantive static/Git checks and before this review publication. No review mutation or Mac command was pending."
+  ]
+}

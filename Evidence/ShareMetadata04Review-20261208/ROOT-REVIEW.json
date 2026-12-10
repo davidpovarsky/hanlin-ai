@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_REVIEW_PASS_PREPARE04_ONLY",
+  "atUTC": "2026-12-08T06:07:53.336516+00:00",
+  "reviewer": "/root",
+  "sourceCommit": "af437518b474f38bacec7325d0fc888d1b79483c",
+  "hashes": {
+    "run_phase.py": "1853108a406111b37e6d1489e151f4c8caabd2f4f11db28e034f132d825e98aa",
+    "RUN_CONFIG.json": "1ddeac92095eee974b62bb3ce1aec9b195108bb99ab092a974fd1b64b15e8f0d",
+    "prepare_native.py": "5137b41ea33bc54e444afdf2c6970a23dff9e9f63514f78d3c7299311233b237"
+  },
+  "successorPatchSHA256": "a714516a353bab3157a36b72cd7e76e23c1565867f44d3c63b56c5d118a2b3fe",
+  "reverseByteExact": true,
+  "originalPreparePath": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/native-plan/af437518-reuse-attempt01/prepare02-source-proposal/controller/prepare_native.py",
+  "originalHelpersExact": true,
+  "peerReviewSHA256": "2a231c7feb543693467d277439db77d58712146b8abbc0285851985cff77a735",
+  "allowedNext": "Fresh admission, six exact controller files into new immutable directory, then prepare04 once. All353 byte/mode-bound copies REUSED, zero new input copies. Generation requires separate root review of actual prepare04 RESULT.",
+  "unchangedLimits": {
+    "phaseIncrementBytes": 16777216,
+    "absoluteOwnBytes": 4294967296,
+    "OSBytes": 4294967296,
+    "peerMinimumBytes": 7516192768,
+    "RAMBytes": 2684354560,
+    "prepareSeconds": 90
+  },
+  "peerForecast": "Retain conservative7GiB. GSD4 actually released by msg-93b6556ec88742a2a840e5b2a8bbe853; Cherri3 released e105, next1.5 proposed; Today2 proposed bfded. Refresh inbox before admission and raise if needed.",
+  "priorOwnClosure": {
+    "result": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+    "postflight": "80a1f3b142411a4a765908ab3a1ed04b9b6d9b6c9c2142830bce282095b98021",
+    "rootIndependentPIDPGIDClosureUTC": "2026-12-08T06:05:40.402808+00:00",
+    "all39Closed": true
+  },
+  "scope": "Original source/test/generator and installed03 retained. No compile/test/simulator/signing/release/global hold."
+}

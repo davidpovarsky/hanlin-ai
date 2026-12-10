@@ -1,0 +1,35 @@
+{
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "recordedAtUTC": "2026-12-08T13:07:58.933144+00:00",
+  "status": "SOURCE_REVIEW_CLEAR_NO_MAC_ADMISSION",
+  "scope": "Source59 producer control, immutable202-payload staging packet and original source-only materializer",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "fixtureCommit": "bf98702798c9cd139ef27b46dbb096325e269ad9",
+  "reviewed": {
+    "runner": "0e9fb6e0b1da7a1a41b762a1880edd594ec6e6b6909bf797df83afa5dda40bb7",
+    "config": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+    "guardian": "5b18e391f2e071e6a45d3b92cca444f945cb24a7bfeccccc9b3233ab6ce1c0c6",
+    "verifier": "57cf6be4a92f813ffad232c237f49d103b26b4fe5e2eaf12297def27f6ff6574",
+    "originalPrepare": "a766d52ff6257086a1659ba168281ee207cf2228ae587ff84a8cfe0ed3250d1d",
+    "packet": "408e45b2c83724b4c106262b5454d33b3091ec6dafe7ded7c9eee11ae2f809ae",
+    "stager": "ed73795364bf8d1e8cc7085503345609cbfa79659a063be20b2f691d6d1e0a54",
+    "peer": "ae4f1137dec3d32585acff629cae6642c9de6c3cd24619b92e56d8cfc32b6d58"
+  },
+  "rootChecks": [
+    "Full runner, guardian, verifier, original prepare, config, PLAN and exact delta read.",
+    "Independent19 literal reversals reproduced actual7aa9b1ed/edf95e4c originals; original function ASTs preserved.",
+    "Prepare113-to112 derived archive,27 reused objects,80 headers and104 fresh source files remain original guarded operations; no prepared artifact created by source review.",
+    "Generation consumes actual accepted preparation; build consumes actual accepted generation and all three exact generated PBX/scheme file hashes and semantic roles before/after.",
+    "App-only BuildForRunning, original testing-only unit target, no app-to-unit dependency or extra packages/scripts verified by source; actual compile graph remains a future check.",
+    "Independently verified all202 tar payloads2,102,310B plus manifest (203regular0644members) against original sourcePath bytes; no product binary.",
+    "Stager19 reversals reproduce actuald9eec0bb; all8 functions AST-equal. Future activation restricted to4 explicit config fields and one pinned configSHA literal.",
+    "All phase/sign/device/runtime authorizations remainfalse and accepted prepare/generation/product/ABI fieldsnull."
+  ],
+  "limits": [
+    "Source review does not qualify actual XcodeGen output, framework ABI/resources, compiled source graph,59case runtime or release.",
+    "Original600s/jobs1 producer uses xcodebuild build, not runtime or build-for-testing acceptance.",
+    "Inherited post-cleanup final file I/O can fail; no new per-file deadline or hard disk quota is claimed.",
+    "Raw packet prose count201 correction is separate; actual manifest202/tar203 and immutable packet unchanged."
+  ]
+}

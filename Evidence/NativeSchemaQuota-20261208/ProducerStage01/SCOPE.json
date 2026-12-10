@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_STAGE_ACCEPTED_NATIVE_PREPARATION_NOT_ADMITTED",
+  "owner": "/root/miniapps_share",
+  "sourceCommit": "e16e1618d059975aafb97f210b173d04c41d9c43",
+  "canonicalRelativeRoot": "Evidence/NativeSchemaQuota-20261208/ProducerStage01",
+  "actualStage": {
+    "jobID": "job_9b3ea4bec692",
+    "bodySeconds": 14.3876105,
+    "outerSeconds": 20.23,
+    "verifiedFiles": 203,
+    "verifiedSourceBytes": 2224550,
+    "allocatedIncludingUploadBytes": 3121152,
+    "materializationSHA256": "3b92a7efd01462cd5528207c0fbd8444aad2a4a9d4e26c82f431def66c7c750a",
+    "custodySHA256": "a3eaac266a5d5de877cec5723f93b6c50ee9778a230e24ee7eccf26bfdeeb0b2",
+    "independentClosureSHA256": "adb286ef38759cb4c85e762d21ef462d930683be2149e1bba8a6af0ac8596a9a",
+    "rootAcceptanceSHA256": "77695ce4b4303a64c2ace0868811dc2e9a762fbe6f332cb018ebf6d5435857b9"
+  },
+  "frozenControllerSHA256": "0e9fb6e0b1da7a1a41b762a1880edd594ec6e6b6909bf797df83afa5dda40bb7",
+  "frozenConfigSHA256": "67aeb7d431dbac0bf3bf308ee0b8d8a7c286db95678df24275e6ec9682f32d45",
+  "phaseCounts": {
+    "prepare": 0,
+    "generate": 0,
+    "build": 0,
+    "sign": 0,
+    "tests": 0,
+    "device": 0
+  },
+  "nativeTestSelection": {
+    "methods": 34,
+    "expandedCases": 59,
+    "status": "NOT_RUN"
+  },
+  "ABIQualification": null,
+  "authorities": {
+    "supersededStage01Consumed": false,
+    "actualStage02ConsumedOnce": true,
+    "remainingPreparationAuthorization": false,
+    "remainingGenerationAuthorization": false,
+    "remainingBuildAuthorization": false
+  },
+  "provenanceLimits": [
+    "Snapshot of source-only materialization evidence. No original113 archive copied or owned112 archive created, no reused module copied or compiled ABI accepted.",
+    "The accepted203 source files include202 manifest rows plus their manifest. Fixture191 files include190 payload rows plus its own manifest. Whole104 fresh production Swift retained;34methods/59cases untouched and unexecuted.",
+    "Inherited original filename/path and old source topology remain in the frozen payload. A future producer uses separately reviewed actual generated carrier exclusions before build. Any later consumer waits actual new framework/module/resource qualification.",
+    "All phase flags were observed false after staging. This publication packet is evidence only and grants no phase authority.",
+    "Exact raw files and modes copied; source tree, controller or prior proof were not mutated. No root Git or Mac changes performed by assembly."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "status": "OWNED_WORKTREE_READY_SOURCE_ONLY",
+  "revision": "41f0a8c45c9256f29550197670ad12e991b9827d",
+  "branch": "hanlin/expo-audit-ci-wiring-20261209-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-audit-ci-wiring-3be487f3",
+  "gcpDiskFreeBefore": 19249430528,
+  "gitBlobBytesSum": 759402841,
+  "created": {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3",
+      "worktree",
+      "add",
+      "-b",
+      "hanlin/expo-audit-ci-wiring-20261209-3be487f3",
+      "/mnt/development/projects/worktrees/hanlin-expo-audit-ci-wiring-3be487f3",
+      "41f0a8c45c9256f29550197670ad12e991b9827d"
+    ],
+    "returncode": 0,
+    "stdout": "HEAD is now at 41f0a8c45c9 Record exact source reviews and retained integration outcomes\n",
+    "stderr": "Preparing worktree (new branch 'hanlin/expo-audit-ci-wiring-20261209-3be487f3')\nUpdating files:   8% (2030/25169)\rUpdating files:   9% (2266/25169)\rUpdating files:  10% (2517/25169)\rUpdating files:  11% (2769/25169)\rUpdating files:  12% (3021/25169)\rUpdating files:  13% (3272/25169)\rUpdating files:  14% (3524/25169)\rUpdating files:  15% (3776/25169)\rUpdating files:  15% (3898/25169)\rUpdating files:  16% (4028/25169)\rUpdating files:  17% (4279/25169)\rUpdating files:  18% (4531/25169)\rUpdating files:  19% (4783/25169)\rUpdating files:  20% (5034/25169)\rUpdating files:  21% (5286/25169)\rUpdating files:  22% (5538/25169)\rUpdating files:  23% (5789/25169)\rUpdating files:  24% (6041/25169)\rUpdating files:  25% (6293/25169)\rUpdating files:  26% (6544/25169)\rUpdating files:  26% (6753/25169)\rUpdating files:  27% (6796/25169)\rUpdating files:  28% (7048/25169)\rUpdating files:  29% (7300/25169)\rUpdating files:  30% (7551/25169)\rUpdating files:  31% (7803/25169)\rUpdating files:  32% (8055/25169)\rUpdating files:  33% (8306/25169)\rUpdating files:  34% (8558/25169)\rUpdating files:  35% (8810/25169)\rUpdating files:  36% (9061/25169)\rUpdating files:  37% (9313/25169)\rUpdating files:  38% (9565/25169)\rUpdating files:  39% (9816/25169)\rUpdating files:  40% (10068/25169)\rUpdating files:  40% (10206/25169)\rUpdating files:  41% (10320/25169)\rUpdating files:  42% (10571/25169)\rUpdating files:  43% (10823/25169)\rUpdating files:  44% (11075/25169)\rUpdating files:  45% (11327/25169)\rUpdating files:  46% (11578/25169)\rUpdating files:  47% (11830/25169)\rUpdating files:  48% (12082/25169)\rUpdating files:  49% (12333/25169)\rUpdating files:  50% (12585/25169)\rUpdating files:  51% (12837/25169)\rUpdating files:  51% (12995/25169)\rUpdating files:  52% (13088/25169)\rUpdating files:  53% (13340/25169)\rUpdating files:  54% (13592/25169)\rUpdating files:  55% (13843/25169)\rUpdating files:  56% (14095/25169)\rUpdating files:  57% (14347/25169)\rUpdating files:  58% (14599/25169)\rUpdating files:  59% (14850/25169)\rUpdating files:  60% (15102/25169)\rUpdating files:  61% (15354/25169)\rUpdating files:  62% (15605/25169)\rUpdating files:  63% (15857/25169)\rUpdating files:  64% (16109/25169)\rUpdating files:  65% (16360/25169)\rUpdating files:  65% (16528/25169)\rUpdating files:  66% (16612/25169)\rUpdating files:  67% (16864/25169)\rUpdating files:  68% (17115/25169)\rUpdating files:  69% (17367/25169)\rUpdating files:  70% (17619/25169)\rUpdating files:  71% (17870/25169)\rUpdating files:  72% (18122/25169)\rUpdating files:  73% (18374/25169)\rUpdating files:  74% (18626/25169)\rUpdating files:  75% (18877/25169)\rUpdating files:  75% (19096/25169)\rUpdating files:  76% (19129/25169)\rUpdating files:  77% (19381/25169)\rUpdating files:  78% (19632/25169)\rUpdating files:  79% (19884/25169)\rUpdating files:  80% (20136/25169)\rUpdating files:  81% (20387/25169)\rUpdating files:  82% (20639/25169)\rUpdating files:  82% (20690/25169)\rUpdating files:  83% (20891/25169)\rUpdating files:  84% (21142/25169)\rUpdating files:  85% (21394/25169)\rUpdating files:  86% (21646/25169)\rUpdating files:  87% (21898/25169)\rUpdating files:  88% (22149/25169)\rUpdating files:  89% (22401/25169)\rUpdating files:  90% (22653/25169)\rUpdating files:  90% (22794/25169)\rUpdating files:  91% (22904/25169)\rUpdating files:  92% (23156/25169)\rUpdating files:  93% (23408/25169)\rUpdating files:  94% (23659/25169)\rUpdating files:  95% (23911/25169)\rUpdating files:  96% (24163/25169)\rUpdating files:  97% (24414/25169)\rUpdating files:  98% (24666/25169)\rUpdating files:  99% (24918/25169)\rUpdating files:  99% (25083/25169)\rUpdating files: 100% (25169/25169)\rUpdating files: 100% (25169/25169), done.\n"
+  },
+  "head": {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-expo-audit-ci-wiring-3be487f3",
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0,
+    "stdout": "41f0a8c45c9256f29550197670ad12e991b9827d\n",
+    "stderr": ""
+  },
+  "statusRead": {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-expo-audit-ci-wiring-3be487f3",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=all"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "workflowPhysicalMode": "0o664",
+  "workflowGitRow": {
+    "argv": [
+      "git",
+      "-C",
+      "/mnt/development/projects/worktrees/hanlin-expo-audit-ci-wiring-3be487f3",
+      "ls-files",
+      "-s",
+      "--",
+      ".github/workflows/build-ios26-unsigned-ipa.yml"
+    ],
+    "returncode": 0,
+    "stdout": "100644 453e4c5fd3e18342ec1f1061c4f6244111fe2038 0\t.github/workflows/build-ios26-unsigned-ipa.yml\n",
+    "stderr": ""
+  },
+  "elapsedSeconds": 10.90247144503519,
+  "readset": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/READSET.json",
+    "bytes": 363403,
+    "sha256": "9d4d9a35eebeed27a5c07a98e71c7cc4ccadae932fbc80564c80b866abf927c0",
+    "mode": "0644"
+  },
+  "original": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/expo-operation-audit-ci-wiring-source01/Original/.github/workflows/build-ios26-unsigned-ipa.yml",
+    "bytes": 228084,
+    "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56",
+    "mode": "0644"
+  },
+  "nativeAllocationBytes": 0,
+  "testsExecuted": false,
+  "githubActionsExecuted": false,
+  "committed": false,
+  "pushed": false
+}

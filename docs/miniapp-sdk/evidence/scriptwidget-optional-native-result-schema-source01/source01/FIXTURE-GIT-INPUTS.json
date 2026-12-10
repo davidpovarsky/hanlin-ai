@@ -1,0 +1,2461 @@
+{
+  "schemaVersion": 1,
+  "base": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "trees": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal",
+      "sha": "aa94c38256185ffbfd89b475b0843fda4f204177",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/aa94c38256185ffbfd89b475b0843fda4f204177"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget",
+      "sha": "4a317943775a6907dab4cb1714f5e991fa7bd820",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/4a317943775a6907dab4cb1714f5e991fa7bd820"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget",
+      "sha": "0a9ba20c13cbb953445d41176b16a7583ea0849d",
+      "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/git/trees/0a9ba20c13cbb953445d41176b16a7583ea0849d"
+    }
+  ],
+  "originalRows": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "gitMode": "100644",
+      "bytes": 40848
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetDynamicView.swift",
+      "gitBlob": "c40293f260de5eeffd8796497a514b0268a0d165",
+      "bytes": 665,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+      "gitBlob": "c4d85040c8160179a36116bb474996bd486e2b63",
+      "bytes": 2635,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetResources.swift",
+      "gitBlob": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+      "bytes": 4670,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+      "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+      "bytes": 30192,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetServicesView.swift",
+      "gitBlob": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+      "bytes": 2477,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt",
+      "gitBlob": "73782177100c7d539d6f0abae99539491276c56b",
+      "bytes": 1060,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift",
+      "gitBlob": "eb762a30deb895a0f8705e05b86e123e79f785cd",
+      "bytes": 6165,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ScriptWidgetAttributeAnimationModifier.swift",
+      "gitBlob": "1d1e62977066eb81fea8192278ed3783b6e2931d",
+      "bytes": 9276,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/SwingAnimationModifier.swift",
+      "gitBlob": "ebb6bffe2fbc69720d6bb3632ff688d1e4a10cc4",
+      "bytes": 4650,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Debug/ScriptWidgetAttributeDebugModeModifier.swift",
+      "gitBlob": "69899b03515a4c6c5d1add936be0d7b534db0903",
+      "bytes": 652,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotation3DEffectModifier.swift",
+      "gitBlob": "816a9ad1d9138e88059c92438e1b660bbde081fd",
+      "bytes": 1771,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotationEffectModifier.swift",
+      "gitBlob": "693e4a1b0ecc0adb0442e9568e4848d94298d4f2",
+      "bytes": 725,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeShadowModifier.swift",
+      "gitBlob": "b7128dd024b04b60733e029ea429159d7beaab8d",
+      "bytes": 1517,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeBackgroundModifier.swift",
+      "gitBlob": "bd312d48c9a5870c361e9de059bc248e12837453",
+      "bytes": 5711,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeClippedModifier.swift",
+      "gitBlob": "e7113c6f891a13e89e9935a303ecd3e19bc168d7",
+      "bytes": 1119,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeCornerRadiusModifier.swift",
+      "gitBlob": "528a7e610f465a7777e92e4fb0cae73677af43c3",
+      "bytes": 704,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeFrameModifier.swift",
+      "gitBlob": "d2ec4581515d902ee84379e8b9442b6d5305e5e7",
+      "bytes": 7037,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeOpacityModifier.swift",
+      "gitBlob": "ca9a0f8eb6545c4c1496590fbc759c6dd0387171",
+      "bytes": 654,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributePaddingModifier.swift",
+      "gitBlob": "00c1a269b90a3f552704aeb80223d10294b8e9be",
+      "bytes": 3306,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Image/ScriptWidgetAttributeImageModifier.swift",
+      "gitBlob": "b52980894322169dc8b8390beec8a7c223e4747a",
+      "bytes": 1137,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeGeneral.swift",
+      "gitBlob": "01d880c6c74332e086ee21bd7f956cfa00c123b8",
+      "bytes": 1687,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeText.swift",
+      "gitBlob": "5cb4750244a96ea1075606d60010be98eaa7da4a",
+      "bytes": 612,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeFontModifier.swift",
+      "gitBlob": "51c637ce6e36ed7afda219003bf2fe4b4eea083a",
+      "bytes": 5719,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeForegroundModifier.swift",
+      "gitBlob": "03e6d3c8d0740ace5a8fba59fad45bc5174cafee",
+      "bytes": 1458,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeTextAlignmentModifier.swift",
+      "gitBlob": "a570a54cb4a87c05695757d542e7bd9ed3642f51",
+      "bytes": 1212,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+      "gitBlob": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+      "bytes": 4099,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagChart.swift",
+      "gitBlob": "1a3e4d93c0109edfa616f8af8ae95541efb0802e",
+      "bytes": 27457,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagDate.swift",
+      "gitBlob": "6987ae324f4074437aac50d12599d3516b7ccc2b",
+      "bytes": 3121,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagExtras.swift",
+      "gitBlob": "71c0f4227fbf7dd1db1f3eeff6e52044e4fe069c",
+      "bytes": 12023,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "gitBlob": "0b68e0188ca44b06863f7898c443efb9cd777949",
+      "bytes": 8351,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGif.swift",
+      "gitBlob": "c5767f4d4a560a33eb5bd1d4182bfeb1c596bee8",
+      "bytes": 7963,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGrid.swift",
+      "gitBlob": "02512b47c72aa302d26d913e897508d99f7698a0",
+      "bytes": 5123,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagImage.swift",
+      "gitBlob": "4f713dccc0c298f47041bbbfec7e6e361d7c899b",
+      "bytes": 13572,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagLink.swift",
+      "gitBlob": "f361530b810fbd207a124b11f8f74f59ee6c7c7e",
+      "bytes": 2119,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagShape.swift",
+      "gitBlob": "750f87d9204718bcacc986c99074afc346bf210c",
+      "bytes": 8640,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagSpacer.swift",
+      "gitBlob": "de79daa92ff75adaf5ba272758afcc0894301406",
+      "bytes": 438,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagStack.swift",
+      "gitBlob": "5468218d9245858c4e4d380fba27135d315b6758",
+      "bytes": 8483,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagText.swift",
+      "gitBlob": "ea184dcddcc6cf0f7b3264fe4d2bb2c783f67ea1",
+      "bytes": 1007,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
+      "gitBlob": "2f9c2fc03ebb998b62d52eff62be44611c00c659",
+      "bytes": 3194,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagZStack.swift",
+      "gitBlob": "f35009725a6c415fef4f25b0a7321478629c2fd3",
+      "bytes": 827,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+      "gitBlob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+      "bytes": 6916,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
+      "gitBlob": "2575d8fc0f23f7d0d5e2ac9ceeb28a56b893da16",
+      "bytes": 7415,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/LICENSE.txt",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/MIT-previous.txt",
+      "gitBlob": "503a8252bcbec9a230424b39473ddb920e49b645",
+      "bytes": 1071,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/NOTICE.txt",
+      "gitBlob": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+      "bytes": 621,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineGaugeView.swift",
+      "gitBlob": "e65fce1a3a75ee6123ce50a62ee2da1fbb211674",
+      "bytes": 5804,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineRingView.swift",
+      "gitBlob": "65547b2b907496559ce7d79fb93d9b9f48f8836e",
+      "bytes": 356,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementColor.swift",
+      "gitBlob": "e2411a719c4dd7d08efe5ddd1a204e91d14afb99",
+      "bytes": 7577,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementGradient.swift",
+      "gitBlob": "79e50f5dbc0da20da99247cabaed612b7856f7a4",
+      "bytes": 5346,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementPoint.swift",
+      "gitBlob": "304a82ec6ca796cc7badd99b97fd5d8e2ec90aa0",
+      "bytes": 1206,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetArchive.swift",
+      "gitBlob": "f2e5a840a755f05118490dbedd85df013dff0ae3",
+      "bytes": 1065,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetConfiguration.swift",
+      "gitBlob": "8c31406d427f86caf4de6e8e3b615e1a1fc77117",
+      "bytes": 6328,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
+      "gitBlob": "6500ef152e863d5ab9a191cce73567251703ab9e",
+      "bytes": 3638,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetEnvironment.swift",
+      "gitBlob": "afbb3e30924292e3c041398f76b8294a506c0d86",
+      "bytes": 2105,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+      "gitBlob": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb",
+      "bytes": 16998,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+      "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+      "bytes": 86253,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "gitBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+      "bytes": 24769,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptModel.swift",
+      "gitBlob": "206dbbd25db2b0d1cbb3676b2ddb947387b83792",
+      "bytes": 1650,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSON.swift",
+      "gitBlob": "6f8399143da777fc590c293c5931699b870a72d9",
+      "bytes": 21585,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSONView.swift",
+      "gitBlob": "5e93b7222c899d3a35d1f7f189e418a9a398d898",
+      "bytes": 5976,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
+      "gitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+      "bytes": 13423,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "gitBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+      "bytes": 102335,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
+      "gitBlob": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+      "bytes": 63611,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageUpgrade.swift",
+      "gitBlob": "720c5becfecf0c1d4dc5a5a0f55175e127961d47",
+      "bytes": 7336,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetSystemAccessView.swift",
+      "gitBlob": "028ebe5a65292c145ac788d7d8a632cd6a92ff65",
+      "bytes": 11461,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/LICENSE.txt",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/NOTICE.txt",
+      "gitBlob": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+      "bytes": 621,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Plugin/ScriptWidgetDataSources.swift",
+      "gitBlob": "ff1afdb5e226d3ba25b186f60690cb8351fc7b7b",
+      "bytes": 27485,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift",
+      "gitBlob": "ab3b623117797db22fe7fa0e2f1988823259a0d5",
+      "bytes": 9939,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift",
+      "gitBlob": "622b8fad1c880e8c55dd95221c0fdbdc778deebe",
+      "bytes": 42526,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendarWrites.swift",
+      "gitBlob": "69cd9347e42e00ca98da1f2ea49f9f9c47eef3ff",
+      "bytes": 5768,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCloudJSON.swift",
+      "gitBlob": "4c3f4241fc67576d9c306fadf7f2219069909403",
+      "bytes": 5588,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeConsole.swift",
+      "gitBlob": "185b2406f4500c6961a422ab542fdb8324656563",
+      "bytes": 730,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeContacts.swift",
+      "gitBlob": "982e4feed5b0af402b868f33fe74c7c6570ec0ca",
+      "bytes": 2880,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDevice.swift",
+      "gitBlob": "5c2178970baaa24f2acdd757c542c8f5202a624f",
+      "bytes": 5349,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDocuments.swift",
+      "gitBlob": "2f33c258d5a1541044388f6456effa5ab0626927",
+      "bytes": 5838,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+      "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+      "bytes": 17233,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFile.swift",
+      "gitBlob": "664fa4797f60f67a6e390c888ea33d9b21cbab7d",
+      "bytes": 2193,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift",
+      "gitBlob": "8be5e3cd0c800fab90ca07107ca32eae8c18a62c",
+      "bytes": 40800,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealthHistory.swift",
+      "gitBlob": "888a36837e1f25995e21b7de94150d22c07ae4aa",
+      "bytes": 4253,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHome.swift",
+      "gitBlob": "e85e066dfd0d711f98670dd5ed2cee8c57cc587a",
+      "bytes": 8926,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeLocation.swift",
+      "gitBlob": "3275596e038a6b0534b2783258f68ed87ca096ca",
+      "bytes": 34378,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift",
+      "gitBlob": "665cee8d57485fbc2d3af7d3c3361ddcd20128e8",
+      "bytes": 9376,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMusic.swift",
+      "gitBlob": "1f6bca2ff37664feed862069df1d8d4c79425073",
+      "bytes": 13658,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeNotifications.swift",
+      "gitBlob": "a52f95aae8cd03a35f769e4fcd38f7d0653445e5",
+      "bytes": 9324,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePhotos.swift",
+      "gitBlob": "9cf02f215bdc6d0cb314326c811e13a5b86bbe8b",
+      "bytes": 28055,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePromise.swift",
+      "gitBlob": "bc003400aae0f91c7c4eda87073d7120be855ffd",
+      "bytes": 3999,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeReminders.swift",
+      "gitBlob": "53b1854097eccac1bd4e8800a2eb84e8e405785a",
+      "bytes": 45814,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeServices.swift",
+      "gitBlob": "723b315ff73225e8438a24d102a049a680c6ab58",
+      "bytes": 8988,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeStorage.swift",
+      "gitBlob": "4b765a67b00404d09c13678a70a4b99ab622ef4d",
+      "bytes": 10014,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+      "gitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+      "bytes": 4696,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystemServices.swift",
+      "gitBlob": "4825eeaef06796213432dd52e042b4828783e122",
+      "bytes": 13779,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift",
+      "gitBlob": "e9ec972d03c0b6422a7facbb6fd9144a41a9145c",
+      "bytes": 6136,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccessPolicy.swift",
+      "gitBlob": "da26513e192361018cd0c002c7fd0a2550fc5805",
+      "bytes": 6786,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccountsView.swift",
+      "gitBlob": "4ec8dad2e75fd595da47b8a9dcda896e1888477a",
+      "bytes": 9754,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAuthorization.swift",
+      "gitBlob": "f35bf6bc4ac94f7983985985a454b7eb46d8ade8",
+      "bytes": 5128,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceConnections.swift",
+      "gitBlob": "da62ddbf44046b6f170c9eb5f48bc94c82a65a14",
+      "bytes": 8745,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceCredentialVault.swift",
+      "gitBlob": "a688ef8b4be7ca549ea72e3400305f10423968fb",
+      "bytes": 5373,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceTransport.swift",
+      "gitBlob": "88f3ae57d570fc7e4515c5a9e77b337b98fd57f1",
+      "bytes": 14712,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageFiles.swift",
+      "gitBlob": "18fae0d23ad289190f87832c1a0c90139a136be7",
+      "bytes": 39980,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageLock.swift",
+      "gitBlob": "1d7a790ca6659c2329c20d7c52770f947fb3500c",
+      "bytes": 10245,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+      "gitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+      "bytes": 83982,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift",
+      "gitBlob": "4f7fd743146565f1f0bd24451d293fa8f992419d",
+      "bytes": 7381,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/DeepLinkDefine.swift",
+      "gitBlob": "308504e9057c774c4ab806c2c45619414a81f007",
+      "bytes": 241,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetAppState.swift",
+      "gitBlob": "c0bb4277bcf8aa9bfd164ebc7199b8e7567fb95b",
+      "bytes": 380,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+      "gitBlob": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+      "bytes": 18308,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+      "bytes": 76687,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDelivery.swift",
+      "gitBlob": "2e22a3be073b9d932ca3acd2003419bfc83140bb",
+      "bytes": 5491,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDiagnostics.swift",
+      "gitBlob": "35c7d6abc0d4e1b1096fa3f21d2c2430f01c230b",
+      "bytes": 4442,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/core.js",
+      "gitBlob": "dc20f84735ca553e83d606ab06807593151a907a",
+      "bytes": 2805380,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/moment.min.js",
+      "gitBlob": "57cd2d4f3d3d8b64a34577593a9be3be50503e1b",
+      "bytes": 58862,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/util.js",
+      "gitBlob": "7b31855c353f2884c9a909da6695989ab5820952",
+      "bytes": 1025,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+      "gitBlob": "e919666e3be5261b962c831489acf7df70b47c5b",
+      "gitMode": "100644",
+      "bytes": 16532
+    },
+    {
+      "path": "Scripts/MiniApps/native-presentations.d.ts",
+      "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+      "gitMode": "100644",
+      "bytes": 8757
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+      "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+      "bytes": 5240,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+      "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+      "bytes": 2528,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+      "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+      "bytes": 13048,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "gitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+      "bytes": 74136,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "gitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+      "bytes": 21547,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "gitBlob": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+      "bytes": 4000,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+      "gitBlob": "5841a4481b5d75ba3c3541ab82062b6c7dace915",
+      "bytes": 6854,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/tsconfig.json",
+      "gitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+      "bytes": 362,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+      "gitBlob": "79c5d104b91db1c0e4cffc3f9b6eb03a0db0a4a7",
+      "bytes": 45974,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "bytes": 11358,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+      "gitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54",
+      "bytes": 592,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/package.json",
+      "gitBlob": "089153bcb5adf57dc25f206a9dad3114c9cff80d",
+      "bytes": 18,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+      "gitBlob": "33f2ac24d746a4fb5e68e4d8ecc7edefbff76967",
+      "bytes": 1868,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+      "gitBlob": "7794d373aa243eab3637bc860e6a8f4abaefb6b0",
+      "bytes": 15914,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+      "gitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58",
+      "bytes": 2067,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+      "gitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae",
+      "bytes": 23085,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+      "gitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6",
+      "bytes": 2052,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+      "gitBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae",
+      "bytes": 13230,
+      "gitMode": "100644"
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "gitBlob": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "gitMode": "100644",
+      "bytes": 22232
+    }
+  ],
+  "originalRowCount": 134,
+  "originalLogicalBytes": 4494279,
+  "copiedFixtureRows": 132,
+  "copiedFixtureBytes": 4455515,
+  "phases": {
+    "baseline": {
+      "rows": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+          "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+          "gitMode": "100644",
+          "bytes": 40848
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetDynamicView.swift",
+          "gitBlob": "c40293f260de5eeffd8796497a514b0268a0d165",
+          "bytes": 665,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+          "gitBlob": "c4d85040c8160179a36116bb474996bd486e2b63",
+          "bytes": 2635,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetResources.swift",
+          "gitBlob": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+          "bytes": 4670,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+          "bytes": 30192,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetServicesView.swift",
+          "gitBlob": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+          "bytes": 2477,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt",
+          "gitBlob": "73782177100c7d539d6f0abae99539491276c56b",
+          "bytes": 1060,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift",
+          "gitBlob": "eb762a30deb895a0f8705e05b86e123e79f785cd",
+          "bytes": 6165,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ScriptWidgetAttributeAnimationModifier.swift",
+          "gitBlob": "1d1e62977066eb81fea8192278ed3783b6e2931d",
+          "bytes": 9276,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/SwingAnimationModifier.swift",
+          "gitBlob": "ebb6bffe2fbc69720d6bb3632ff688d1e4a10cc4",
+          "bytes": 4650,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Debug/ScriptWidgetAttributeDebugModeModifier.swift",
+          "gitBlob": "69899b03515a4c6c5d1add936be0d7b534db0903",
+          "bytes": 652,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotation3DEffectModifier.swift",
+          "gitBlob": "816a9ad1d9138e88059c92438e1b660bbde081fd",
+          "bytes": 1771,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotationEffectModifier.swift",
+          "gitBlob": "693e4a1b0ecc0adb0442e9568e4848d94298d4f2",
+          "bytes": 725,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeShadowModifier.swift",
+          "gitBlob": "b7128dd024b04b60733e029ea429159d7beaab8d",
+          "bytes": 1517,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeBackgroundModifier.swift",
+          "gitBlob": "bd312d48c9a5870c361e9de059bc248e12837453",
+          "bytes": 5711,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeClippedModifier.swift",
+          "gitBlob": "e7113c6f891a13e89e9935a303ecd3e19bc168d7",
+          "bytes": 1119,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeCornerRadiusModifier.swift",
+          "gitBlob": "528a7e610f465a7777e92e4fb0cae73677af43c3",
+          "bytes": 704,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeFrameModifier.swift",
+          "gitBlob": "d2ec4581515d902ee84379e8b9442b6d5305e5e7",
+          "bytes": 7037,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeOpacityModifier.swift",
+          "gitBlob": "ca9a0f8eb6545c4c1496590fbc759c6dd0387171",
+          "bytes": 654,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributePaddingModifier.swift",
+          "gitBlob": "00c1a269b90a3f552704aeb80223d10294b8e9be",
+          "bytes": 3306,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Image/ScriptWidgetAttributeImageModifier.swift",
+          "gitBlob": "b52980894322169dc8b8390beec8a7c223e4747a",
+          "bytes": 1137,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeGeneral.swift",
+          "gitBlob": "01d880c6c74332e086ee21bd7f956cfa00c123b8",
+          "bytes": 1687,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeText.swift",
+          "gitBlob": "5cb4750244a96ea1075606d60010be98eaa7da4a",
+          "bytes": 612,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeFontModifier.swift",
+          "gitBlob": "51c637ce6e36ed7afda219003bf2fe4b4eea083a",
+          "bytes": 5719,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeForegroundModifier.swift",
+          "gitBlob": "03e6d3c8d0740ace5a8fba59fad45bc5174cafee",
+          "bytes": 1458,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeTextAlignmentModifier.swift",
+          "gitBlob": "a570a54cb4a87c05695757d542e7bd9ed3642f51",
+          "bytes": 1212,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+          "gitBlob": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+          "bytes": 4099,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagChart.swift",
+          "gitBlob": "1a3e4d93c0109edfa616f8af8ae95541efb0802e",
+          "bytes": 27457,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagDate.swift",
+          "gitBlob": "6987ae324f4074437aac50d12599d3516b7ccc2b",
+          "bytes": 3121,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagExtras.swift",
+          "gitBlob": "71c0f4227fbf7dd1db1f3eeff6e52044e4fe069c",
+          "bytes": 12023,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+          "gitBlob": "0b68e0188ca44b06863f7898c443efb9cd777949",
+          "bytes": 8351,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGif.swift",
+          "gitBlob": "c5767f4d4a560a33eb5bd1d4182bfeb1c596bee8",
+          "bytes": 7963,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGrid.swift",
+          "gitBlob": "02512b47c72aa302d26d913e897508d99f7698a0",
+          "bytes": 5123,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagImage.swift",
+          "gitBlob": "4f713dccc0c298f47041bbbfec7e6e361d7c899b",
+          "bytes": 13572,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagLink.swift",
+          "gitBlob": "f361530b810fbd207a124b11f8f74f59ee6c7c7e",
+          "bytes": 2119,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagShape.swift",
+          "gitBlob": "750f87d9204718bcacc986c99074afc346bf210c",
+          "bytes": 8640,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagSpacer.swift",
+          "gitBlob": "de79daa92ff75adaf5ba272758afcc0894301406",
+          "bytes": 438,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagStack.swift",
+          "gitBlob": "5468218d9245858c4e4d380fba27135d315b6758",
+          "bytes": 8483,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagText.swift",
+          "gitBlob": "ea184dcddcc6cf0f7b3264fe4d2bb2c783f67ea1",
+          "bytes": 1007,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
+          "gitBlob": "2f9c2fc03ebb998b62d52eff62be44611c00c659",
+          "bytes": 3194,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagZStack.swift",
+          "gitBlob": "f35009725a6c415fef4f25b0a7321478629c2fd3",
+          "bytes": 827,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+          "gitBlob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+          "bytes": 6916,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
+          "gitBlob": "2575d8fc0f23f7d0d5e2ac9ceeb28a56b893da16",
+          "bytes": 7415,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/LICENSE.txt",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/MIT-previous.txt",
+          "gitBlob": "503a8252bcbec9a230424b39473ddb920e49b645",
+          "bytes": 1071,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/NOTICE.txt",
+          "gitBlob": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+          "bytes": 621,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineGaugeView.swift",
+          "gitBlob": "e65fce1a3a75ee6123ce50a62ee2da1fbb211674",
+          "bytes": 5804,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineRingView.swift",
+          "gitBlob": "65547b2b907496559ce7d79fb93d9b9f48f8836e",
+          "bytes": 356,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementColor.swift",
+          "gitBlob": "e2411a719c4dd7d08efe5ddd1a204e91d14afb99",
+          "bytes": 7577,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementGradient.swift",
+          "gitBlob": "79e50f5dbc0da20da99247cabaed612b7856f7a4",
+          "bytes": 5346,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementPoint.swift",
+          "gitBlob": "304a82ec6ca796cc7badd99b97fd5d8e2ec90aa0",
+          "bytes": 1206,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetArchive.swift",
+          "gitBlob": "f2e5a840a755f05118490dbedd85df013dff0ae3",
+          "bytes": 1065,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetConfiguration.swift",
+          "gitBlob": "8c31406d427f86caf4de6e8e3b615e1a1fc77117",
+          "bytes": 6328,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
+          "gitBlob": "6500ef152e863d5ab9a191cce73567251703ab9e",
+          "bytes": 3638,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetEnvironment.swift",
+          "gitBlob": "afbb3e30924292e3c041398f76b8294a506c0d86",
+          "bytes": 2105,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+          "gitBlob": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb",
+          "bytes": 16998,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+          "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+          "bytes": 86253,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+          "gitBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+          "bytes": 24769,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptModel.swift",
+          "gitBlob": "206dbbd25db2b0d1cbb3676b2ddb947387b83792",
+          "bytes": 1650,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSON.swift",
+          "gitBlob": "6f8399143da777fc590c293c5931699b870a72d9",
+          "bytes": 21585,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSONView.swift",
+          "gitBlob": "5e93b7222c899d3a35d1f7f189e418a9a398d898",
+          "bytes": 5976,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
+          "gitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+          "bytes": 13423,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+          "gitBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+          "bytes": 102335,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
+          "gitBlob": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+          "bytes": 63611,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageUpgrade.swift",
+          "gitBlob": "720c5becfecf0c1d4dc5a5a0f55175e127961d47",
+          "bytes": 7336,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetSystemAccessView.swift",
+          "gitBlob": "028ebe5a65292c145ac788d7d8a632cd6a92ff65",
+          "bytes": 11461,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/LICENSE.txt",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/NOTICE.txt",
+          "gitBlob": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+          "bytes": 621,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Plugin/ScriptWidgetDataSources.swift",
+          "gitBlob": "ff1afdb5e226d3ba25b186f60690cb8351fc7b7b",
+          "bytes": 27485,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift",
+          "gitBlob": "ab3b623117797db22fe7fa0e2f1988823259a0d5",
+          "bytes": 9939,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift",
+          "gitBlob": "622b8fad1c880e8c55dd95221c0fdbdc778deebe",
+          "bytes": 42526,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendarWrites.swift",
+          "gitBlob": "69cd9347e42e00ca98da1f2ea49f9f9c47eef3ff",
+          "bytes": 5768,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCloudJSON.swift",
+          "gitBlob": "4c3f4241fc67576d9c306fadf7f2219069909403",
+          "bytes": 5588,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeConsole.swift",
+          "gitBlob": "185b2406f4500c6961a422ab542fdb8324656563",
+          "bytes": 730,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeContacts.swift",
+          "gitBlob": "982e4feed5b0af402b868f33fe74c7c6570ec0ca",
+          "bytes": 2880,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDevice.swift",
+          "gitBlob": "5c2178970baaa24f2acdd757c542c8f5202a624f",
+          "bytes": 5349,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDocuments.swift",
+          "gitBlob": "2f33c258d5a1541044388f6456effa5ab0626927",
+          "bytes": 5838,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+          "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+          "bytes": 17233,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFile.swift",
+          "gitBlob": "664fa4797f60f67a6e390c888ea33d9b21cbab7d",
+          "bytes": 2193,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift",
+          "gitBlob": "8be5e3cd0c800fab90ca07107ca32eae8c18a62c",
+          "bytes": 40800,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealthHistory.swift",
+          "gitBlob": "888a36837e1f25995e21b7de94150d22c07ae4aa",
+          "bytes": 4253,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHome.swift",
+          "gitBlob": "e85e066dfd0d711f98670dd5ed2cee8c57cc587a",
+          "bytes": 8926,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeLocation.swift",
+          "gitBlob": "3275596e038a6b0534b2783258f68ed87ca096ca",
+          "bytes": 34378,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift",
+          "gitBlob": "665cee8d57485fbc2d3af7d3c3361ddcd20128e8",
+          "bytes": 9376,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMusic.swift",
+          "gitBlob": "1f6bca2ff37664feed862069df1d8d4c79425073",
+          "bytes": 13658,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeNotifications.swift",
+          "gitBlob": "a52f95aae8cd03a35f769e4fcd38f7d0653445e5",
+          "bytes": 9324,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePhotos.swift",
+          "gitBlob": "9cf02f215bdc6d0cb314326c811e13a5b86bbe8b",
+          "bytes": 28055,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePromise.swift",
+          "gitBlob": "bc003400aae0f91c7c4eda87073d7120be855ffd",
+          "bytes": 3999,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeReminders.swift",
+          "gitBlob": "53b1854097eccac1bd4e8800a2eb84e8e405785a",
+          "bytes": 45814,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeServices.swift",
+          "gitBlob": "723b315ff73225e8438a24d102a049a680c6ab58",
+          "bytes": 8988,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeStorage.swift",
+          "gitBlob": "4b765a67b00404d09c13678a70a4b99ab622ef4d",
+          "bytes": 10014,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+          "gitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+          "bytes": 4696,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystemServices.swift",
+          "gitBlob": "4825eeaef06796213432dd52e042b4828783e122",
+          "bytes": 13779,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift",
+          "gitBlob": "e9ec972d03c0b6422a7facbb6fd9144a41a9145c",
+          "bytes": 6136,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccessPolicy.swift",
+          "gitBlob": "da26513e192361018cd0c002c7fd0a2550fc5805",
+          "bytes": 6786,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccountsView.swift",
+          "gitBlob": "4ec8dad2e75fd595da47b8a9dcda896e1888477a",
+          "bytes": 9754,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAuthorization.swift",
+          "gitBlob": "f35bf6bc4ac94f7983985985a454b7eb46d8ade8",
+          "bytes": 5128,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceConnections.swift",
+          "gitBlob": "da62ddbf44046b6f170c9eb5f48bc94c82a65a14",
+          "bytes": 8745,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceCredentialVault.swift",
+          "gitBlob": "a688ef8b4be7ca549ea72e3400305f10423968fb",
+          "bytes": 5373,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceTransport.swift",
+          "gitBlob": "88f3ae57d570fc7e4515c5a9e77b337b98fd57f1",
+          "bytes": 14712,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageFiles.swift",
+          "gitBlob": "18fae0d23ad289190f87832c1a0c90139a136be7",
+          "bytes": 39980,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageLock.swift",
+          "gitBlob": "1d7a790ca6659c2329c20d7c52770f947fb3500c",
+          "bytes": 10245,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+          "gitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+          "bytes": 83982,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift",
+          "gitBlob": "4f7fd743146565f1f0bd24451d293fa8f992419d",
+          "bytes": 7381,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/DeepLinkDefine.swift",
+          "gitBlob": "308504e9057c774c4ab806c2c45619414a81f007",
+          "bytes": 241,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetAppState.swift",
+          "gitBlob": "c0bb4277bcf8aa9bfd164ebc7199b8e7567fb95b",
+          "bytes": 380,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+          "gitBlob": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+          "bytes": 18308,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+          "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+          "bytes": 76687,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDelivery.swift",
+          "gitBlob": "2e22a3be073b9d932ca3acd2003419bfc83140bb",
+          "bytes": 5491,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDiagnostics.swift",
+          "gitBlob": "35c7d6abc0d4e1b1096fa3f21d2c2430f01c230b",
+          "bytes": 4442,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/core.js",
+          "gitBlob": "dc20f84735ca553e83d606ab06807593151a907a",
+          "bytes": 2805380,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/moment.min.js",
+          "gitBlob": "57cd2d4f3d3d8b64a34577593a9be3be50503e1b",
+          "bytes": 58862,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/util.js",
+          "gitBlob": "7b31855c353f2884c9a909da6695989ab5820952",
+          "bytes": 1025,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "gitBlob": "e919666e3be5261b962c831489acf7df70b47c5b",
+          "gitMode": "100644",
+          "bytes": 16532,
+          "sha256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a"
+        },
+        {
+          "path": "Scripts/MiniApps/native-presentations.d.ts",
+          "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+          "gitMode": "100644",
+          "bytes": 8757
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+          "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+          "bytes": 5240,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+          "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+          "bytes": 2528,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+          "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+          "bytes": 13048,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+          "gitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+          "bytes": 74136,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+          "gitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+          "bytes": 21547,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+          "gitBlob": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+          "bytes": 4000,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+          "gitBlob": "5841a4481b5d75ba3c3541ab82062b6c7dace915",
+          "bytes": 6854,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/tsconfig.json",
+          "gitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+          "bytes": 362,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+          "gitBlob": "79c5d104b91db1c0e4cffc3f9b6eb03a0db0a4a7",
+          "bytes": 45974,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+          "gitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54",
+          "bytes": 592,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/package.json",
+          "gitBlob": "089153bcb5adf57dc25f206a9dad3114c9cff80d",
+          "bytes": 18,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+          "gitBlob": "33f2ac24d746a4fb5e68e4d8ecc7edefbff76967",
+          "bytes": 1868,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+          "gitBlob": "7794d373aa243eab3637bc860e6a8f4abaefb6b0",
+          "bytes": 15914,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+          "gitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58",
+          "bytes": 2067,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+          "gitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae",
+          "bytes": 23085,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+          "gitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6",
+          "bytes": 2052,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+          "gitBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae",
+          "bytes": 13230,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+          "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+          "gitMode": "100644",
+          "bytes": 24255,
+          "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf"
+        }
+      ],
+      "rowCount": 134,
+      "logicalBytes": 4496302,
+      "physical": null
+    },
+    "candidate": {
+      "rows": [
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+          "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+          "gitMode": "100644",
+          "bytes": 40848
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetDynamicView.swift",
+          "gitBlob": "c40293f260de5eeffd8796497a514b0268a0d165",
+          "bytes": 665,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetElementView.swift",
+          "gitBlob": "c4d85040c8160179a36116bb474996bd486e2b63",
+          "bytes": 2635,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetResources.swift",
+          "gitBlob": "d384c2dcb7ba27e280957e264d3c7763a9d2baf5",
+          "bytes": 4670,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
+          "gitBlob": "10bc7ca3d33efee95b462963bd49c5f3fabda5f1",
+          "bytes": 30192,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetServicesView.swift",
+          "gitBlob": "65ddbb4a54b2fba4921e6ff315cbbf2e81031530",
+          "bytes": 2477,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandKit-LICENSE.txt",
+          "gitBlob": "73782177100c7d539d6f0abae99539491276c56b",
+          "bytes": 1060,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift",
+          "gitBlob": "eb762a30deb895a0f8705e05b86e123e79f785cd",
+          "bytes": 6165,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ScriptWidgetAttributeAnimationModifier.swift",
+          "gitBlob": "1d1e62977066eb81fea8192278ed3783b6e2931d",
+          "bytes": 9276,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/SwingAnimationModifier.swift",
+          "gitBlob": "ebb6bffe2fbc69720d6bb3632ff688d1e4a10cc4",
+          "bytes": 4650,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Debug/ScriptWidgetAttributeDebugModeModifier.swift",
+          "gitBlob": "69899b03515a4c6c5d1add936be0d7b534db0903",
+          "bytes": 652,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotation3DEffectModifier.swift",
+          "gitBlob": "816a9ad1d9138e88059c92438e1b660bbde081fd",
+          "bytes": 1771,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeRotationEffectModifier.swift",
+          "gitBlob": "693e4a1b0ecc0adb0442e9568e4848d94298d4f2",
+          "bytes": 725,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Effect/ScriptWidgetAttributeShadowModifier.swift",
+          "gitBlob": "b7128dd024b04b60733e029ea429159d7beaab8d",
+          "bytes": 1517,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeBackgroundModifier.swift",
+          "gitBlob": "bd312d48c9a5870c361e9de059bc248e12837453",
+          "bytes": 5711,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeClippedModifier.swift",
+          "gitBlob": "e7113c6f891a13e89e9935a303ecd3e19bc168d7",
+          "bytes": 1119,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeCornerRadiusModifier.swift",
+          "gitBlob": "528a7e610f465a7777e92e4fb0cae73677af43c3",
+          "bytes": 704,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeFrameModifier.swift",
+          "gitBlob": "d2ec4581515d902ee84379e8b9442b6d5305e5e7",
+          "bytes": 7037,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributeOpacityModifier.swift",
+          "gitBlob": "ca9a0f8eb6545c4c1496590fbc759c6dd0387171",
+          "bytes": 654,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/General/ScriptWidgetAttributePaddingModifier.swift",
+          "gitBlob": "00c1a269b90a3f552704aeb80223d10294b8e9be",
+          "bytes": 3306,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Image/ScriptWidgetAttributeImageModifier.swift",
+          "gitBlob": "b52980894322169dc8b8390beec8a7c223e4747a",
+          "bytes": 1137,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeGeneral.swift",
+          "gitBlob": "01d880c6c74332e086ee21bd7f956cfa00c123b8",
+          "bytes": 1687,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/ScriptWidgetAttributeText.swift",
+          "gitBlob": "5cb4750244a96ea1075606d60010be98eaa7da4a",
+          "bytes": 612,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeFontModifier.swift",
+          "gitBlob": "51c637ce6e36ed7afda219003bf2fe4b4eea083a",
+          "bytes": 5719,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeForegroundModifier.swift",
+          "gitBlob": "03e6d3c8d0740ace5a8fba59fad45bc5174cafee",
+          "bytes": 1458,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Text/ScriptWidgetAttributeTextAlignmentModifier.swift",
+          "gitBlob": "a570a54cb4a87c05695757d542e7bd9ed3642f51",
+          "bytes": 1212,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagButton.swift",
+          "gitBlob": "030f8f198653e986a4dfb4ab5f913cea7cc8d0bf",
+          "bytes": 4099,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagChart.swift",
+          "gitBlob": "1a3e4d93c0109edfa616f8af8ae95541efb0802e",
+          "bytes": 27457,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagDate.swift",
+          "gitBlob": "6987ae324f4074437aac50d12599d3516b7ccc2b",
+          "bytes": 3121,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagExtras.swift",
+          "gitBlob": "71c0f4227fbf7dd1db1f3eeff6e52044e4fe069c",
+          "bytes": 12023,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+          "gitBlob": "0b68e0188ca44b06863f7898c443efb9cd777949",
+          "bytes": 8351,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGif.swift",
+          "gitBlob": "c5767f4d4a560a33eb5bd1d4182bfeb1c596bee8",
+          "bytes": 7963,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGrid.swift",
+          "gitBlob": "02512b47c72aa302d26d913e897508d99f7698a0",
+          "bytes": 5123,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagImage.swift",
+          "gitBlob": "4f713dccc0c298f47041bbbfec7e6e361d7c899b",
+          "bytes": 13572,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagLink.swift",
+          "gitBlob": "f361530b810fbd207a124b11f8f74f59ee6c7c7e",
+          "bytes": 2119,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagShape.swift",
+          "gitBlob": "750f87d9204718bcacc986c99074afc346bf210c",
+          "bytes": 8640,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagSpacer.swift",
+          "gitBlob": "de79daa92ff75adaf5ba272758afcc0894301406",
+          "bytes": 438,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagStack.swift",
+          "gitBlob": "5468218d9245858c4e4d380fba27135d315b6758",
+          "bytes": 8483,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagText.swift",
+          "gitBlob": "ea184dcddcc6cf0f7b3264fe4d2bb2c783f67ea1",
+          "bytes": 1007,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagToggle.swift",
+          "gitBlob": "2f9c2fc03ebb998b62d52eff62be44611c00c659",
+          "bytes": 3194,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagZStack.swift",
+          "gitBlob": "f35009725a6c415fef4f25b0a7321478629c2fd3",
+          "bytes": 827,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetElementView.swift",
+          "gitBlob": "b8a7db9444e2ff3a05b229359e69b33699ed592e",
+          "bytes": 6916,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
+          "gitBlob": "2575d8fc0f23f7d0d5e2ac9ceeb28a56b893da16",
+          "bytes": 7415,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/LICENSE.txt",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/MIT-previous.txt",
+          "gitBlob": "503a8252bcbec9a230424b39473ddb920e49b645",
+          "bytes": 1071,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/NOTICE.txt",
+          "gitBlob": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+          "bytes": 621,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineGaugeView.swift",
+          "gitBlob": "e65fce1a3a75ee6123ce50a62ee2da1fbb211674",
+          "bytes": 5804,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/MineRingView.swift",
+          "gitBlob": "65547b2b907496559ce7d79fb93d9b9f48f8836e",
+          "bytes": 356,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementColor.swift",
+          "gitBlob": "e2411a719c4dd7d08efe5ddd1a204e91d14afb99",
+          "bytes": 7577,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementGradient.swift",
+          "gitBlob": "79e50f5dbc0da20da99247cabaed612b7856f7a4",
+          "bytes": 5346,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Util/ScriptWidgetElementPoint.swift",
+          "gitBlob": "304a82ec6ca796cc7badd99b97fd5d8e2ec90aa0",
+          "bytes": 1206,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetArchive.swift",
+          "gitBlob": "f2e5a840a755f05118490dbedd85df013dff0ae3",
+          "bytes": 1065,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetConfiguration.swift",
+          "gitBlob": "8c31406d427f86caf4de6e8e3b615e1a1fc77117",
+          "bytes": 6328,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetControls.swift",
+          "gitBlob": "6500ef152e863d5ab9a191cce73567251703ab9e",
+          "bytes": 3638,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetEnvironment.swift",
+          "gitBlob": "afbb3e30924292e3c041398f76b8294a506c0d86",
+          "bytes": 2105,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+          "gitBlob": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb",
+          "bytes": 16998,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptManager.swift",
+          "gitBlob": "41199ec3b7740b3dff50afe82ce0c89314e2b1ef",
+          "bytes": 86253,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+          "gitBlob": "15f63ae5fc77f48bed625c07964edd2aca9c68ea",
+          "bytes": 24769,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptModel.swift",
+          "gitBlob": "206dbbd25db2b0d1cbb3676b2ddb947387b83792",
+          "bytes": 1650,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSON.swift",
+          "gitBlob": "6f8399143da777fc590c293c5931699b870a72d9",
+          "bytes": 21585,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSONView.swift",
+          "gitBlob": "5e93b7222c899d3a35d1f7f189e418a9a398d898",
+          "bytes": 5976,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetDiagnosticLog.swift",
+          "gitBlob": "b9557fa416d6e2c793912125413ee166de86921c",
+          "bytes": 13423,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+          "gitBlob": "bdd5972d280698d1d75ae5af4d35ba72aad6d063",
+          "bytes": 102335,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageProfiles.swift",
+          "gitBlob": "f9c887773b3200df67a322718047b1ac03fbc7e5",
+          "bytes": 63611,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetStorageUpgrade.swift",
+          "gitBlob": "720c5becfecf0c1d4dc5a5a0f55175e127961d47",
+          "bytes": 7336,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetSystemAccessView.swift",
+          "gitBlob": "028ebe5a65292c145ac788d7d8a632cd6a92ff65",
+          "bytes": 11461,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/LICENSE.txt",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/NOTICE.txt",
+          "gitBlob": "f7cc5d243badda230e6afacde0b31907d2548fa2",
+          "bytes": 621,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Plugin/ScriptWidgetDataSources.swift",
+          "gitBlob": "ff1afdb5e226d3ba25b186f60690cb8351fc7b7b",
+          "bytes": 27485,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift",
+          "gitBlob": "ab3b623117797db22fe7fa0e2f1988823259a0d5",
+          "bytes": 9939,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift",
+          "gitBlob": "622b8fad1c880e8c55dd95221c0fdbdc778deebe",
+          "bytes": 42526,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendarWrites.swift",
+          "gitBlob": "69cd9347e42e00ca98da1f2ea49f9f9c47eef3ff",
+          "bytes": 5768,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCloudJSON.swift",
+          "gitBlob": "4c3f4241fc67576d9c306fadf7f2219069909403",
+          "bytes": 5588,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeConsole.swift",
+          "gitBlob": "185b2406f4500c6961a422ab542fdb8324656563",
+          "bytes": 730,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeContacts.swift",
+          "gitBlob": "982e4feed5b0af402b868f33fe74c7c6570ec0ca",
+          "bytes": 2880,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDevice.swift",
+          "gitBlob": "5c2178970baaa24f2acdd757c542c8f5202a624f",
+          "bytes": 5349,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDocuments.swift",
+          "gitBlob": "2f33c258d5a1541044388f6456effa5ab0626927",
+          "bytes": 5838,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift",
+          "gitBlob": "6d8be6a21c1a3d35472825464eb1c3f0426d56fc",
+          "bytes": 17233,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFile.swift",
+          "gitBlob": "664fa4797f60f67a6e390c888ea33d9b21cbab7d",
+          "bytes": 2193,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift",
+          "gitBlob": "8be5e3cd0c800fab90ca07107ca32eae8c18a62c",
+          "bytes": 40800,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealthHistory.swift",
+          "gitBlob": "888a36837e1f25995e21b7de94150d22c07ae4aa",
+          "bytes": 4253,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHome.swift",
+          "gitBlob": "e85e066dfd0d711f98670dd5ed2cee8c57cc587a",
+          "bytes": 8926,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeLocation.swift",
+          "gitBlob": "3275596e038a6b0534b2783258f68ed87ca096ca",
+          "bytes": 34378,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift",
+          "gitBlob": "665cee8d57485fbc2d3af7d3c3361ddcd20128e8",
+          "bytes": 9376,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMusic.swift",
+          "gitBlob": "1f6bca2ff37664feed862069df1d8d4c79425073",
+          "bytes": 13658,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeNotifications.swift",
+          "gitBlob": "a52f95aae8cd03a35f769e4fcd38f7d0653445e5",
+          "bytes": 9324,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePhotos.swift",
+          "gitBlob": "9cf02f215bdc6d0cb314326c811e13a5b86bbe8b",
+          "bytes": 28055,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePromise.swift",
+          "gitBlob": "bc003400aae0f91c7c4eda87073d7120be855ffd",
+          "bytes": 3999,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeReminders.swift",
+          "gitBlob": "53b1854097eccac1bd4e8800a2eb84e8e405785a",
+          "bytes": 45814,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeServices.swift",
+          "gitBlob": "723b315ff73225e8438a24d102a049a680c6ab58",
+          "bytes": 8988,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeStorage.swift",
+          "gitBlob": "4b765a67b00404d09c13678a70a4b99ab622ef4d",
+          "bytes": 10014,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
+          "gitBlob": "5a1792bff2cf24c7d999f514daf939abb4afbcbc",
+          "bytes": 4696,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystemServices.swift",
+          "gitBlob": "4825eeaef06796213432dd52e042b4828783e122",
+          "bytes": 13779,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift",
+          "gitBlob": "e9ec972d03c0b6422a7facbb6fd9144a41a9145c",
+          "bytes": 6136,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccessPolicy.swift",
+          "gitBlob": "da26513e192361018cd0c002c7fd0a2550fc5805",
+          "bytes": 6786,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAccountsView.swift",
+          "gitBlob": "4ec8dad2e75fd595da47b8a9dcda896e1888477a",
+          "bytes": 9754,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceAuthorization.swift",
+          "gitBlob": "f35bf6bc4ac94f7983985985a454b7eb46d8ade8",
+          "bytes": 5128,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceConnections.swift",
+          "gitBlob": "da62ddbf44046b6f170c9eb5f48bc94c82a65a14",
+          "bytes": 8745,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceCredentialVault.swift",
+          "gitBlob": "a688ef8b4be7ca549ea72e3400305f10423968fb",
+          "bytes": 5373,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetServiceTransport.swift",
+          "gitBlob": "88f3ae57d570fc7e4515c5a9e77b337b98fd57f1",
+          "bytes": 14712,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageFiles.swift",
+          "gitBlob": "18fae0d23ad289190f87832c1a0c90139a136be7",
+          "bytes": 39980,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageLock.swift",
+          "gitBlob": "1d7a790ca6659c2329c20d7c52770f947fb3500c",
+          "bytes": 10245,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+          "gitBlob": "f56fad2b848c939bd2dd02d0e72223b077499464",
+          "bytes": 83982,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift",
+          "gitBlob": "4f7fd743146565f1f0bd24451d293fa8f992419d",
+          "bytes": 7381,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/DeepLinkDefine.swift",
+          "gitBlob": "308504e9057c774c4ab806c2c45619414a81f007",
+          "bytes": 241,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetAppState.swift",
+          "gitBlob": "c0bb4277bcf8aa9bfd164ebc7199b8e7567fb95b",
+          "bytes": 380,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+          "gitBlob": "d6921e53de504bd20fc146b9757f2e1daa969df9",
+          "bytes": 18308,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+          "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+          "bytes": 76687,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDelivery.swift",
+          "gitBlob": "2e22a3be073b9d932ca3acd2003419bfc83140bb",
+          "bytes": 5491,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntimeDiagnostics.swift",
+          "gitBlob": "35c7d6abc0d4e1b1096fa3f21d2c2430f01c230b",
+          "bytes": 4442,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/core.js",
+          "gitBlob": "dc20f84735ca553e83d606ab06807593151a907a",
+          "bytes": 2805380,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/moment.min.js",
+          "gitBlob": "57cd2d4f3d3d8b64a34577593a9be3be50503e1b",
+          "bytes": 58862,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/util.js",
+          "gitBlob": "7b31855c353f2884c9a909da6695989ab5820952",
+          "bytes": 1025,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "gitBlob": "1654aee4c0d32d0b4bf6964420b1a4eac19c9c6e",
+          "gitMode": "100644",
+          "bytes": 16651,
+          "sha256": "799cdec2b936be3084478484e0096499646f32563bd61d370b85b06598434ab2"
+        },
+        {
+          "path": "Scripts/MiniApps/native-presentations.d.ts",
+          "gitBlob": "93fb15d06c84b39fbd73a98a46863b2c12dd939d",
+          "gitMode": "100644",
+          "bytes": 8757
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/components.d.ts",
+          "gitBlob": "da341551b8e60ff9e8bbcc42c6f277e7c64ad595",
+          "bytes": 5240,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/host-globals.d.ts",
+          "gitBlob": "357e2a8801701cd7a9673c147c16f4b451075bed",
+          "bytes": 2528,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/manifest-validation.mjs",
+          "gitBlob": "91f4bef37a7d66ddc1247a7a81199d97e72ef321",
+          "bytes": 13048,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+          "gitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+          "bytes": 74136,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+          "gitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+          "bytes": 21547,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+          "gitBlob": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+          "bytes": 4000,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/service-types.d.ts",
+          "gitBlob": "5841a4481b5d75ba3c3541ab82062b6c7dace915",
+          "bytes": 6854,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/tsconfig.json",
+          "gitBlob": "8c971f725492ff7ec6f5134b3755df18abb8af27",
+          "bytes": 362,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+          "gitBlob": "79c5d104b91db1c0e4cffc3f9b6eb03a0db0a4a7",
+          "bytes": 45974,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/LICENSE",
+          "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+          "bytes": 11358,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/NOTICE",
+          "gitBlob": "885cae4bc3587ea750e8f15e543d2358d4306c54",
+          "bytes": 592,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/package.json",
+          "gitBlob": "089153bcb5adf57dc25f206a9dad3114c9cff80d",
+          "bytes": 18,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/provenance.json",
+          "gitBlob": "33f2ac24d746a4fb5e68e4d8ecc7edefbff76967",
+          "bytes": 1868,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+          "gitBlob": "7794d373aa243eab3637bc860e6a8f4abaefb6b0",
+          "bytes": 15914,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/storageAPICatalog.js",
+          "gitBlob": "00cc0440463e0d9f88f61325a6fe7f78f0c99c58",
+          "bytes": 2067,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/upstream/systemAPICatalog.js",
+          "gitBlob": "73a003e7444444f2278e4398499c1cfbf8abb0ae",
+          "bytes": 23085,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+          "gitBlob": "8059edc4a9617fb8e4177954e66b4aac02efb3f6",
+          "bytes": 2052,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+          "gitBlob": "31fafcc6cc8758a73bd8b9dc244672d0e8a925ae",
+          "bytes": 13230,
+          "gitMode": "100644"
+        },
+        {
+          "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+          "gitBlob": "960c90c91f9cded2be9812ae0cd1d13eb1fd3cf2",
+          "gitMode": "100644",
+          "bytes": 24255,
+          "sha256": "dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf"
+        }
+      ],
+      "rowCount": 134,
+      "logicalBytes": 4496421,
+      "physical": null
+    }
+  },
+  "actualMaterialized": false,
+  "allRuntimeOutcomes": "NOT_RUN"
+}

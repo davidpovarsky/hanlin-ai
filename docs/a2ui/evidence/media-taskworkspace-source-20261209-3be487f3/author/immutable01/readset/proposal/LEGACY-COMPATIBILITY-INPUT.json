@@ -1,0 +1,7 @@
+{
+  "path": "AI_HLY/Downstream/ChatPresentation/A2UI/HanlinA2UIResultOwner.swift",
+  "bytes": 548,
+  "sha256": "e7d70d5efa07ba7811638e3b32df2f68b26ce9c596d8a5ce4d9f8a0ca631d2b7",
+  "head": "1: // The shared SDK owns the original implementation.\n2: #if HANLIN_A2UI_POC\n3: import HanlinA2UI\n4: \n5: typealias HanlinA2UIResultKey = HanlinA2UI.HanlinA2UIResultKey\n6: typealias HanlinA2UIResultEventSink = HanlinA2UI.HanlinA2UIResultEventSink\n7: typealias HanlinA2UIResultAdmissionError = HanlinA2UI.HanlinA2UIResultAdmissionError\n8: typealias HanlinA2UIResultProjection = HanlinA2UI.HanlinA2UIResultProjection\n9: typealias HanlinA2UIProjectedResultView = HanlinA2UI.HanlinA2UIProjectedResultView\n10: typealias HanlinA2UIResultStore = HanlinA2UI.HanlinA2UIResultStore\n11: #endif",
+  "selected": []
+}

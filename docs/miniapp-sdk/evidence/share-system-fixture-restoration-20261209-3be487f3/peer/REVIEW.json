@@ -1,0 +1,195 @@
+{
+  "schemaVersion": 1,
+  "kind": "INDEPENDENT_SOURCE_REVIEW",
+  "reviewer": "/root/shortcuts_source",
+  "agentID": "agent-14daa35ad629433db81cee0c1ee427f6",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "verdict": "NO_BLOCKING_SOURCE_FINDING_FOR_EXACT_OPTIONAL_FIXTURE_RESTORATION",
+  "scope": "Three-file source restoration and frozen provenance. This does not qualify a current host materializer, build, UI run, following Shortcut action, or native admission.",
+  "base": "0ea778e8f98f528e87e0bb901826d1c5b2a3a496",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-share-system-fixture-oracle-3be487f3",
+  "branch": "fix/share-system-fixture-oracle-20261209-3be487f3",
+  "commitAtReview": null,
+  "authorDirectory": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/immutable01",
+  "authorManifest": {
+    "sha256": "14ab3ede2d0b8e4256c69fd8bbb9157925b0f7cdcb64d01570303586b66a4171",
+    "bytes": 17364,
+    "payloadCount": 83,
+    "payloadBytes": 740506
+  },
+  "authorHandoff": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/custody01/HANDOFF.json",
+    "sha256": "1757c40cd75b1e10a6c68c6e1d88d5aafc85241a0c9386d6e100bd7c5b0fb6e3",
+    "bytes": 4261
+  },
+  "authorReadback": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-restoration-source01/custody01/READBACK.json",
+    "sha256": "e6a69436a453bcb515285b79a762ba44b6d95e6f430774bd9b57eeac0a525b7b",
+    "bytes": 51496
+  },
+  "approvedProposal": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/share-system-fixture-source-restoration-proposal01/immutable01/MANIFEST.json",
+    "sha256": "a6ac0a4140ba48940b9a109f7e19b86fb8d6b635fd62c98a04556b344543c8ea",
+    "payloadCount": 54,
+    "payloadBytes": 500630,
+    "patchSHA256": "fa1cafa3a3a4cb26f0a66fd2bd130e647e7cdec3fba2ca76c06e586cd0f69069"
+  },
+  "actualPatch": {
+    "path": "PRODUCT.patch",
+    "bytes": 26247,
+    "sha256": "01e0603b46a6517785c58c0634c4dd2e6974037072a471c4fa80207ec4fba7f3",
+    "exactCurrentStagedGitDiff": true
+  },
+  "products": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+      "bytes": 4990,
+      "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd",
+      "GitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+      "GitMode": "100644",
+      "physicalMode": "0664",
+      "evidenceMode": "0644",
+      "change": "Add only the 29-byte SystemFixtures exclusion to the existing HanlinMiniAppShareUITests target."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+      "bytes": 20612,
+      "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5",
+      "GitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+      "GitMode": "100644",
+      "physicalMode": "0644",
+      "evidenceMode": "0644",
+      "change": "Restore the complete archived 20,538-byte optional host plus one 74-byte typed CancellationError guard."
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md",
+      "bytes": 3474,
+      "sha256": "8ad848d4f85e89b9a1b42283fad6b5da708b55fcded5732aa04a9ddb1b9d170f",
+      "GitBlob": "7d73f8f545fd19cd80c174edfbc411b8ad2d6dac",
+      "GitMode": "100644",
+      "physicalMode": "0644",
+      "evidenceMode": "0644",
+      "change": "Retain the approved historical provenance, optional host boundary and outstanding acceptance limitations."
+    }
+  ],
+  "independentChecks": [
+    {
+      "path": "PROPOSAL-CHECKS.json",
+      "sha256": "01348201aaf668666c2260c316a529e777623ec6fc6aae9ed484ad85744c53b4",
+      "bytes": 15708,
+      "summary": "All54 proposal payloads and27 origins; selected10 original readset files; two authenticated Git archives; exact whole-file reversals; historical app's three-insertion inverse; original11 method whole-file identity; 837/14/44 membership."
+    },
+    {
+      "path": "ACTUAL-CHECKS.json",
+      "sha256": "2809099b9e547de64187058b1dcbbd8bee1bfbbc1e0c21af730319063ba76917",
+      "bytes": 10467,
+      "summary": "All83 payload bytes/modes/names,68 origin copies,55 proposal copies including manifest; live3/index/proposal joins; exact staged patch; current5 consumers and original4 target Git/index files; head/branch/index/config/sparse/physical identities unchanged by review."
+    }
+  ],
+  "contractReview": [
+    {
+      "topic": "Typed cancellation oracle",
+      "finding": "The new guard is inside the original cancelled-result verification catch. Only CancellationError reaches cancelledGetError. Any other error is rethrown to the unchanged outer failure path, so it cannot create the exact cancellation-success label. The original refusal of a normally returned result and exact-ID receipt.status == .cancelled check remain. This improves the fixture oracle without changing terminal winner, cancellation or persistence policy.",
+      "sources": [
+        "Source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+        "Proposal/OriginalAudit/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "Proposal/OriginalAudit/Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift"
+      ]
+    },
+    {
+      "topic": "Whole original host preservation",
+      "finding": "One literal reversal removes exactly74 bytes and reconstructs SHA8768ff469b0652ebe7ae416e45e026647d74eec1330e76aad3ec59d4682855ed. Ordinary JSON sharing, successful exact-ID output, host arithmetic next20, terminal probes, persistence-failure verification, original UI identifiers and all remaining host code are unchanged.",
+      "sources": [
+        "Proposal/REVERSE-OPERATIONS.json",
+        "WHOLE-REVERSALS.json",
+        "Proposal/OriginalAudit/OriginalFixture/HanlinSystemShareLab.swift"
+      ]
+    },
+    {
+      "topic": "Correct optional target and SDK boundary",
+      "finding": "SystemFixtures is relative to the existing HanlinMiniAppShareUITests default target directory. The one Package insertion excludes the restored UIKit app-host and README from ordinary SwiftPM test-source discovery. Whole reversal restores the current0ea package exactly. No product, dependency, target, SDK app, SDK package, template or generator changes occur. The four existing target files match fixed Git and the index; they are sparse-absent in this worktree and were not represented as physically present.",
+      "sources": [
+        "Source/Packages/HanlinAppExtensionsSDK/Package.swift",
+        "CURRENT-BASE-AND-TEST-TARGET.json",
+        "Proposal/FixedGit/sdk/Package.swift",
+        "Proposal/FixedGit/sdk/Examples/ActionsLab/Sources/ActionsLabApp.swift"
+      ]
+    },
+    {
+      "topic": "Authenticated historical integration",
+      "finding": "Both selected compressed archives match fixed79033 Git blobs and SHA256, with132 and78 members. Selected original host/spec/build runner/receipt/app/package/QA source bytes were read from those archives without extraction writes. Removing the three historical app-switch insertions reconstructs current standalone1f1 ActionsLabApp SHA413773b8 exactly. This supports the optional --share-system-lab lineage; it does not recover the missing authoring writer or qualify historical cached dependency/module paths for a new run.",
+      "sources": [
+        "Proposal/ARCHIVE-LINEAGE.json",
+        "Proposal/APP-AUGMENTATION-REVERSAL.json",
+        "Proposal/OriginalAudit/ORIGINAL-PRODUCER-BOUNDARY.json",
+        "Proposal/OriginalAudit/OriginalFixture/project.yml"
+      ]
+    },
+    {
+      "topic": "Original acceptance and honest current limits",
+      "finding": "The complete20,009-byte original HanlinShareSystemTests file matches Git at79033 and0ea, preserving all11 methods. The exact-cancel and cancellation-winner UI cases consume the existing cancellation label and receipt checks. Historical HOST-COMPLETIONS already records CancellationError(), but this is not execution of the new candidate. Current compilation, UI11, physical device and following Apple Shortcut action are NOT_RUN; next20 remains host arithmetic. The original augmentation writer and a current optional host binding remain separate work, as the README states.",
+      "sources": [
+        "Proposal/OriginalAudit/Readset/Evidence/ShortcutsExecutionTargets-20261207/cold-window01/itorah-source/Examples/ActionsLab/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+        "Proposal/OriginalAudit/HistoricalActual/HOST-COMPLETIONS.json",
+        "Source/Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/README.md"
+      ]
+    },
+    {
+      "topic": "Historical input-manifest impact",
+      "finding": "Exact membership finds Package.swift in the original837 inputs, with old d7673f78 and new d2ce9ce9 hashes; the two new fixture paths are absent. Intersections with authored14 and standaloneSDK44 are both zero. These are fixed historical membership checks, not whole-tree equality, a regenerated packet, or native reuse acceptance. The fixed9d0 1551-row snapshot is not relabeled as current.",
+      "sources": [
+        "SOURCE-VECTOR-IMPACT.json",
+        "PROPOSAL-CHECKS.json"
+      ]
+    }
+  ],
+  "preservedDiagnostics": [
+    {
+      "scope": "Author",
+      "finding": "Initial new-worktree sparse-pattern O_EXCL refusal is retained. The source operation continued only in its new owned sparse metadata; the natural source-operation record is not a compiler/test result.",
+      "sources": [
+        "Actual/FAILED-OPERATION-TERMINAL.json",
+        "Actual/SPARSE-QUALIFICATION.json",
+        "Actual/SOURCE-OPERATION-TERMINAL.json"
+      ]
+    },
+    {
+      "scope": "Author",
+      "finding": "Raw git diff --check return2 is retained for the archived host's original whitespace-only line60. The line is byte-identical in old and restored host; it was not modified to force a clean diff check. Package physical0664 is distinct from Git100644 and evidence0644.",
+      "sources": [
+        "WHITESPACE-AND-MODE-NOTE.json",
+        "ACTUAL-CHECKS.json"
+      ]
+    },
+    {
+      "scope": "Reviewer",
+      "finding": "Two initial metadata display errors (syntax and list-versus-object), a later origin-row display grouping assumption, and omission of full-index diff formatting are preserved. Corrected read-only checks completed. No diagnostic ran product code, altered author bytes, or changed the review's source oracle.",
+      "sources": [
+        "REVIEWER-INSPECTION-DIAGNOSTICS.json",
+        "REVIEWER-ACTUAL-DIAGNOSTICS.json"
+      ]
+    }
+  ],
+  "reviewerActions": {
+    "authorWorktreeWrites": 0,
+    "rootOrWCIWrites": 0,
+    "indexRefConfigWrites": 0,
+    "tests": 0,
+    "compiler": 0,
+    "projectGenerator": 0,
+    "originalHelperExecution": 0,
+    "MacCalls": 0,
+    "commitOrPush": 0,
+    "archiveCopies": 0,
+    "wholePriorCohortCopies": 0,
+    "ownEvidenceOnly": true
+  },
+  "resourceScope": {
+    "authorizedDiskBytes": 16777216,
+    "perProcessAddressSpaceLimitBytes": 134217728,
+    "proposalCheckerSelfMaxRSSKiB": 21720,
+    "actualCheckerSelfMaxRSSKiB": 22224,
+    "measurementLimit": "Recorded metadata check measurements; no native or aggregate fleet capacity claim."
+  },
+  "conclusion": "The exact three-file restoration is suitable for Root's source integration decision. The optional fixture still needs a separately reviewed current host binding and admitted Apple acceptance; none is implied by this source peer."
+}

@@ -96,8 +96,26 @@ export interface RuntimeExecutionResult {
 }
 
 async function invoke<T>(operation: string, payload: unknown): Promise<T> {
-  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload));
-  return JSON.parse(response) as T;
+  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload,
+    operation === 'widgets.publishPrepared' ? (_key, value: unknown) => {
+      if (typeof value === 'number' && !Number.isFinite(value)) {
+        throw new Error('Prepared widget props contain a non-finite number.');
+      }
+      return value;
+    } : (operation === 'liveActivities.start' || operation === 'liveActivities.update'
+      || operation === 'liveActivities.end') ? (_key, value: unknown) => {
+      if (typeof value === 'number' && !Number.isFinite(value)) {
+        throw new Error('Live Activity payload contains a non-finite number.');
+      }
+      return value;
+    } : undefined));
+  const value: unknown = JSON.parse(response);
+  if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&
+      (value === null || typeof value !== 'object' || Array.isArray(value) ||
+       !Object.hasOwn(value, 'ok') || (value as {ok?: unknown}).ok !== true)) {
+    throw new Error('MiniApps operation was not acknowledged.');
+  }
+  return value as T;
 }
 
 /** Replace the props of an existing, explicitly declared prepared Expo widget.

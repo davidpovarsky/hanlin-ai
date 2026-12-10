@@ -1,0 +1,36 @@
+{
+  "status": "BUILD06_EVIDENCE_ACCEPTED_RUNTIME_NOT_RUN",
+  "atUTC": "2026-12-08T06:37:40.594441+00:00",
+  "reviewer": "/root",
+  "ownerCommit": "2eeea1ede0e0c993153350bfe8ff9014b6adadd5",
+  "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+  "ownerPublicationSHA256": "14ff71814a6cf9a060f3e318bc5e2c44073d8cd460f535b6b1993707c5d50486",
+  "ownerFilesByteIdentical": 17,
+  "rawProof": {
+    "zipSHA256": "89392810b8c59a396a8beeed17e97b7e90cf465f13c95ecb783188cd1f92230e",
+    "manifestSHA256": "0da1e1a7ed8ef8343f223f624f5f60f0ec5e46d1651da674d05d5ec25a2258da",
+    "payloadFiles": 221,
+    "payloadBytes": 10845643,
+    "rootEveryPayloadByteModeVerifiedUTC": "2026-12-08T06:24:03.764126+00:00",
+    "rootOriginalGitFilesVerified": 159
+  },
+  "buildResultSHA256": "87e69cc8b020e20faa9fb30be7110133e89268333684dfff94e61caf85c526e4",
+  "rootIndependent39PIDAndPGIDClosureUTC": "2026-12-08T06:05:40.402808+00:00",
+  "warnings": {
+    "count": 2,
+    "detail": "Two original extra Swift flag override warnings retained. Both YAML/PBX targets set Swift6.0; all six actual captured driver commands select6.",
+    "runtimeSemanticsProven": false
+  },
+  "buildScope": "Two original diagnostic host Swift files and one whole original test file compiled and linked against six whole original modules in the original8358 framework. This is build-for-testing only.",
+  "runtime": {
+    "expectedMethods": 15,
+    "expectedExpandedCases": 19,
+    "executed": 0,
+    "result": "NOT_RUN",
+    "next": "Review original local runtime copy/signatures, FormatVersion1 xctestrun with unique marker, XCTest injection provenance, exact owned-device lifecycle and separately bounded teardown."
+  },
+  "metadataScope": "Original ZIP payload bytes and Unix modes independently verified. Git preserves file blobs and executable bits; the publication manifest mode0o664 records the author worktree, not a claim that Git stores group-write permissions.",
+  "existingRootEntriesUnchangedBeforeAdding": 23506,
+  "sourceProductEdits": 0,
+  "mergeOrRelease": false
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "kind": "WHOLE_FILE_SOURCE_REVERSALS_ONLY",
+  "run": {
+    "parent": {
+      "gitBlob": "1661381a523755efc993560579ea69f4c39ac49f",
+      "bytes": 4854,
+      "sha256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765"
+    },
+    "candidate": {
+      "bytes": 6118,
+      "sha256": "467fab4519a842b4781f42c68284f90a0916e30a7d93d26f842354f729d0f134",
+      "gitBlob": "86af895f658da7a259eed2d0d5130c6aeee4c1b0"
+    },
+    "groups": [
+      {
+        "label": "owned root",
+        "before": "E=pathlib.Path('/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01')",
+        "after": "E=pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01\")",
+        "count": 1
+      },
+      {
+        "label": "two original producer phases",
+        "before": "assert phase in ('baseline','generator','candidate'),phase",
+        "after": "assert phase in ('generator','check'),phase",
+        "count": 1
+      },
+      {
+        "label": "disabled runtime notice",
+        "before": "assert authority['runtimeNotice']=='msg-f4471b799e234ab38d517fca6fd6d239'",
+        "after": "assert authority['runtimeNotice']=='PENDING_CANONICAL_RUNTIME_NOTICE_NOT_AUTHORIZED'",
+        "count": 1
+      },
+      {
+        "label": "exact Python and symlink inputs; generator closure prerequisite",
+        "before": "assert sha(pathlib.Path(plan['nodePath']))==plan['nodeSHA256']\nassert sha(pathlib.Path(plan['compilerPath']))==plan['compilerSHA256']\n",
+        "after": "for row in deps['toolLinks']:\n p=pathlib.Path(row['path']);s=p.lstat();assert stat.S_ISLNK(s.st_mode)\n now={'path':str(p),'target':os.readlink(p),'resolvedPath':str(p.resolve()),'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'nlink':s.st_nlink,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\n assert now==row,(str(p),now,row)\nassert len(freeze['rows'])==plan['expectedSourceRows'] and len(deps['rows'])==plan['expectedDependencyRows'] and len(deps['toolLinks'])==plan['expectedToolLinks']\nassert sha(pathlib.Path(plan['pythonPath']))==plan['pythonSHA256']\nassert str(pathlib.Path(plan['pythonPath']).resolve())==plan['pythonRealPath']\nassert sha(W/plan['producerPath'])==plan['producerSHA256']\nassert sha(W/plan['catalogPath'])==plan['catalogSHA256']\nif phase=='check':\n prior=json.loads((E/'actual-generator01/RESULT.json').read_bytes())\n closed=json.loads((E/'actual-generator01/PAIRED-CLOSURE.json').read_bytes())\n assert prior['exit']==0 and not prior['timedOut'] and not prior['signals']\n assert closed['resultSHA256']==sha(E/'actual-generator01/RESULT.json')\n assert closed['commandExit']==0 and closed['sourceRows']==3 and closed['dependencyRows']==plan['expectedDependencyRows']\n assert len(closed['observations'])==2\n assert all(all(v=='ESRCH' for v in observation['closure'].values()) for observation in closed['observations'])\n assert sha(E/'GENERATED-SOURCE-FREEZE.json')==authority['freezeSHA256']\n",
+        "count": 1
+      },
+      {
+        "label": "Python import environment boundary",
+        "before": "assert not os.environ.get('NODE_OPTIONS') and not os.environ.get('NODE_PATH')",
+        "after": "assert not os.environ.get('PYTHONPATH') and not os.environ.get('PYTHONHOME')",
+        "count": 1
+      },
+      {
+        "label": "no TypeScript environment in Python-only producer",
+        "before": "os.environ['HANLIN_AUTHORING_TYPESCRIPT']=plan['compilerPath']\n",
+        "after": "",
+        "count": 1
+      },
+      {
+        "label": "phase-specific PRE data",
+        "before": "pre={'phase':phase,'command':plan['baselineCommand'],'cwd':str(W),'authoredFreezeSHA256':sha(E/plan['freeze']),'sourceSHA256':sha(W/'Scripts/MiniApps/scriptwidget/service-shapes.mjs'),'testSHA256':plan['sameBaselineCandidateTestSHA256'],'generatorSHA256':plan['generatorSHA256'],'nodeSHA256':plan['nodeSHA256'],'compilerSHA256':plan['compilerSHA256'],'authoritySHA256':sha(E/('AUTHORITY-'+phase+'.json')),'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'freeBytes':free,'memAvailableBytes':mem,'allocatedBytesBefore':allocated,'deadlineSeconds':60,'drainSeconds':5,'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),'tmpdir':str(E/'Tmp'),'sourceRows':len(freeze['rows']),'dependencyRows':len(deps['rows'])}",
+        "after": "pre={'phase':phase,'command':plan['baselineCommand'],'cwd':str(W),'authoredFreezeSHA256':sha(E/plan['freeze']),'producerSHA256':sha(W/plan['producerPath']),'catalogSHA256':sha(W/plan['catalogPath']),'priorOutputSHA256':sha(W/plan['outputPath']),'pythonSHA256':plan['pythonSHA256'],'authoritySHA256':sha(E/('AUTHORITY-'+phase+'.json')),'at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'freeBytes':free,'memAvailableBytes':mem,'allocatedBytesBefore':allocated,'deadlineSeconds':60,'drainSeconds':5,'controllerPID':os.getpid(),'controllerPGID':os.getpgrp(),'tmpdir':str(E/'Tmp'),'sourceRows':len(freeze['rows']),'dependencyRows':len(deps['rows']),'toolLinks':len(deps['toolLinks'])}",
+        "count": 1
+      },
+      {
+        "label": "actual producer output fingerprints",
+        "before": "'postTestSHA256':sha(W/'Scripts/MiniApps/Tests/scriptwidget-services.test.mjs')",
+        "after": "'postProducerSHA256':sha(W/plan['producerPath']),'postCatalogSHA256':sha(W/plan['catalogPath']),'postOutputSHA256':sha(W/plan['outputPath'])",
+        "count": 1
+      }
+    ],
+    "emptyDeletionInverseAnchor": "os.environ['TMPDIR']=str(E/'Tmp')",
+    "wholeInverseExact": true
+  },
+  "close": {
+    "parent": {
+      "gitBlob": "45fc5cbdcd2dc369179f927855f3fe33ad7a04b2",
+      "bytes": 3540,
+      "sha256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857"
+    },
+    "candidate": {
+      "bytes": 4149,
+      "sha256": "f36c85c07f194958d062579f4bd571f9eb74aa3db961093c8b8f912d043152e0",
+      "gitBlob": "6e96c41e4371682877e5f7df3633b82e252562a2"
+    },
+    "groups": [
+      {
+        "label": "owned root",
+        "before": "E=pathlib.Path('/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01')",
+        "after": "E=pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01\")",
+        "count": 1
+      },
+      {
+        "label": "two original producer phases",
+        "before": "assert phase in ('baseline','generator','candidate')",
+        "after": "assert phase in ('generator','check')",
+        "count": 1
+      },
+      {
+        "label": "paired full symlink identities",
+        "before": " observations.append(",
+        "after": " linkIdentities=[]\n for row in setup['toolLinks']:\n  p=pathlib.Path(row['path']);s=p.lstat();assert stat.S_ISLNK(s.st_mode)\n  now={'path':str(p),'target':os.readlink(p),'resolvedPath':str(p.resolve()),'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'nlink':s.st_nlink,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\n  assert now==row,(str(p),now,row);linkIdentities.append(now)\n observations.append(",
+        "count": 1
+      },
+      {
+        "label": "separate regular-file and symlink counts",
+        "before": "'identityCount':len(identities),",
+        "after": "'identityCount':len(identities),'toolLinkCount':len(linkIdentities),'toolLinksSHA256':hashlib.sha256(json.dumps(linkIdentities,sort_keys=True,separators=(',',':')).encode()).hexdigest(),",
+        "count": 1
+      },
+      {
+        "label": "owned disk profile cap",
+        "before": "assert allocated<=256*1024*1024,allocated",
+        "after": "assert allocated<=plan['resourcePlan']['forecastDiskBytes'],allocated",
+        "count": 1
+      },
+      {
+        "label": "closure link count",
+        "before": "'dependencyRows':len(setup['rows']),'knownProcessClosureOnly'",
+        "after": "'dependencyRows':len(setup['rows']),'toolLinks':len(setup['toolLinks']),'knownProcessClosureOnly'",
+        "count": 1
+      }
+    ],
+    "wholeInverseExact": true
+  },
+  "stage": {
+    "parent": {
+      "gitBlob": "9347e5d019a8b99977dec7c6ac0804ea204a186e",
+      "bytes": 10769,
+      "sha256": "f4d268406ca35d85be05aa0f9f84582459c7f994d5ec209618881c0f7995b548"
+    },
+    "candidate": {
+      "bytes": 14652,
+      "sha256": "56c60ad4c1f5e804c1d3bb29c9b1a7398b35f34b0602676ad6be53762b089338",
+      "gitBlob": "57769cc282339f94634aa26c6322838821a402b5"
+    },
+    "prefix": {
+      "before": "import os,json,pathlib,hashlib,stat,subprocess,shutil,datetime,ast\nE=pathlib.Path('/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01')\nI=E/'immutable01';W=E/'Repository';T=E/'Tmp'\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\ngitblob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()\ndef gate():\n mem=int(next(x for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')).split()[1])*1024\n free=shutil.disk_usage(str(E)).free\n allocated=sum(p.stat().st_blocks*512 for p in E.rglob('*') if p.is_file())\n assert free>=5*1024**3 and mem>=1024**3\n assert allocated<=256*1024**2\n return {'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'freeBytes':free,'memAvailableBytes':mem,'allocatedBytes':allocated}\n",
+      "after": "import os,json,pathlib,hashlib,stat,subprocess,shutil,datetime,ast,base64\nE=pathlib.Path(\"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01\")\nW=E/'Repository';T=E/'Tmp'\nassert len(__import__('sys').argv)==4\nmode,authority_path,notice_path=__import__('sys').argv[1:]\nassert mode in ('stage','capture-generated')\nBUNDLE_GIT=\"e181455c96f57430a09f0f0c2eea11313147be72\"\nBUNDLE_SHA256=\"5d0193ea9db5baa5631afe9b999c27a9583b9016935e88544f6b9b39871633a1\"\nBUNDLE_BYTES=81661\nQUALIFIED_TOOLS_JSON=\"{\\n\\\"rows\\\": [\\n{\\n      \\\"path\\\": \\\"/usr/bin/python3.12\\\",\\n      \\\"bytes\\\": 8025024,\\n      \\\"sha256\\\": \\\"6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410\\\",\\n      \\\"mode\\\": \\\"0o755\\\",\\n      \\\"uid\\\": 0,\\n      \\\"nlink\\\": 1,\\n      \\\"inode\\\": 4291,\\n      \\\"device\\\": 2049,\\n      \\\"mtimeNs\\\": 1795630396000000000\\n    },\\n{\\n      \\\"path\\\": \\\"/usr/bin/sudo\\\",\\n      \\\"bytes\\\": 282032,\\n      \\\"sha256\\\": \\\"6ae6665cc51295ea8aaba94a3377dafa563f950aafc6296c0704fb33401a31ff\\\",\\n      \\\"mode\\\": \\\"0o4755\\\",\\n      \\\"uid\\\": 0,\\n      \\\"nlink\\\": 1,\\n      \\\"inode\\\": 1577,\\n      \\\"device\\\": 2049,\\n      \\\"mtimeNs\\\": 1791294693000000000\\n    },\\n{\\n      \\\"path\\\": \\\"/usr/bin/gh\\\",\\n      \\\"bytes\\\": 41373856,\\n      \\\"sha256\\\": \\\"8b9e0e460b7373a42296b83d2683b12af7f2c6e0c7007d01252fc066acbf83cb\\\",\\n      \\\"mode\\\": \\\"0o755\\\",\\n      \\\"uid\\\": 0,\\n      \\\"nlink\\\": 1,\\n      \\\"inode\\\": 60807,\\n      \\\"device\\\": 2049,\\n      \\\"mtimeNs\\\": 1795646527000000000\\n    }\\n],\\n\\\"toolLinks\\\": [\\n{\\n      \\\"path\\\": \\\"/usr/bin/python3\\\",\\n      \\\"target\\\": \\\"python3.12\\\",\\n      \\\"resolvedPath\\\": \\\"/usr/bin/python3.12\\\",\\n      \\\"mode\\\": \\\"0o777\\\",\\n      \\\"uid\\\": 0,\\n      \\\"nlink\\\": 1,\\n      \\\"inode\\\": 1393,\\n      \\\"device\\\": 2049,\\n      \\\"mtimeNs\\\": 1762949744000000000\\n    }\\n]\\n}\\n\"\nsha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()\ngitblob=lambda b:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()\ndef gate():\n mem=int(next(x for x in pathlib.Path('/proc/meminfo').read_text().splitlines() if x.startswith('MemAvailable:')).split()[1])*1024\n free=shutil.disk_usage(str(E.parent)).free\n allocated=sum(p.stat().st_blocks*512 for p in E.rglob('*') if p.is_file())\n assert free>=5*1024**3 and mem>=1024**3\n assert allocated<=16*1024**2\n return {'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'freeBytes':free,'memAvailableBytes':mem,'allocatedBytes':allocated}\n"
+    },
+    "unchangedHelpers": "def write_new(p,b):\n assert p.is_absolute() and E in p.parents\n p.parent.mkdir(parents=True,exist_ok=True)\n fd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o644)\n with os.fdopen(fd,'wb') as f:f.write(b)\n assert p.read_bytes()==b\ndef doc(p,x):write_new(p,(json.dumps(x,indent=2,ensure_ascii=False)+'\\n').encode())\ndef snap(p,rel):\n s=p.lstat();assert stat.S_ISREG(s.st_mode)\n return {'path':rel,'bytes':s.st_size,'sha256':sha(p),'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'nlink':s.st_nlink,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\n",
+    "suffix": {
+      "before": "assert sha(E/'root-review01/ROOT-SOURCE-CONTROL-REVIEW.json')=='41adb57650e22daf9a077aeb4663d0286a1e1be99110e0a39fdd83adc9d1f1cd'\nassert sha(I/'MANIFEST.json')=='98e79ddb9a70aa6d4110484b9480f161c7031fd15e59c0c379866271e534a491'\nassert sha(I/'FIXTURE-GIT-INPUTS.json')=='56f59b82837ce5ca4a488beed54d4c9da70cdd65b27c89309afe4083ed434f11'\nassert sha(E/'STAGING-SOURCE-READBACK.json')=='dc9d4338f55ecdb9be11526cf3d75932ed5c7a3e433f6206fa3eb63cbbf6ba79'\nassert sha(I/'DEPENDENCIES.json')=='d6c63886066ebe5ead77e2fe7f985c88e54b05e0aa3df63d12728adb0edd228e'\nassert sha(I/'PLAN.json')=='224e73e914c89173935b07fac2ca154d9122b2dc6fd6d173feae4b0a716b2bec'\nassert sha(I/'RUN.py')=='91bdad3560ba90d5ec5311654be8c056d05a389968852d6c4f0d34e52c1f621f'\nassert sha(I/'CLOSE.py')=='e93773760466eabf90bf7dbb72e222129648637e1aea6eba16f9c88dee8fc03c'\nfor n in ['Repository','Tmp','stage-baseline01','runtime-admission01','actual-baseline01','actual-candidate01','PLAN.json','DEPENDENCIES.json','RUN.py','CLOSE.py','BASELINE-SOURCE-FREEZE.json','AUTHORITY-baseline.json']:\n p=E/n;assert not p.exists() and not p.is_symlink(),str(p)\npre=gate()\nfixture=json.loads((I/'FIXTURE-GIT-INPUTS.json').read_bytes());rows=fixture['originalRows']\nassert len(rows)==134 and len({r['path'] for r in rows})==134\ndeps=json.loads((I/'DEPENDENCIES.json').read_bytes());assert len(deps['rows'])==112\nfor r in deps['rows']:assert snap(pathlib.Path(r['path']),r['path'])==r,r['path']\nstaging=json.loads((E/'STAGING-SOURCE-READBACK.json').read_bytes())\nphysical=json.loads(staging['sourceLocatorRawOutput']);gitq=json.loads(staging['gitBlobQualificationRawOutput'])\ndata={};origins=[]\nfor r in physical['rows']:\n m=r['matches'][0];p=pathlib.Path(m['path']);s=p.lstat();assert stat.S_ISREG(s.st_mode)\n now={'path':str(p),'sha256':sha(p),'bytes':s.st_size,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns,'mode':oct(stat.S_IMODE(s.st_mode))}\n assert now==m,(r['path'],now,m)\n b=p.read_bytes();assert gitblob(b)==r['gitBlob']\n data[r['path']]=b;origins.append({'path':r['path'],'originPath':str(p),'gitBlob':r['gitBlob'],'sha256':hashlib.sha256(b).hexdigest()})\nassert len(data)==64\ntool=pathlib.Path(gitq['tool']['path']);s=tool.lstat()\nnow={'path':str(tool),'bytes':s.st_size,'sha256':sha(tool),'mode':oct(stat.S_IMODE(s.st_mode)),'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\nassert now==gitq['tool']\nmissing=physical['missingRows'];unique={r['gitBlob']:r for r in missing}\nassert len(missing)==70 and len(unique)==68\nr=subprocess.run(gitq['argv'],input=(''.join(k+'\\n' for k in unique)).encode(),capture_output=True,timeout=20,check=False)\nassert r.returncode==0,(r.returncode,r.stderr.decode())\noffset=0;blobs={}\nfor oid,row in unique.items():\n j=r.stdout.index(b'\\n',offset);header=r.stdout[offset:j].decode().split();offset=j+1\n assert len(header)==3 and header[0]==oid and header[1]=='blob',header\n n=int(header[2]);b=r.stdout[offset:offset+n];offset+=n\n assert r.stdout[offset:offset+1]==b'\\n';offset+=1\n assert n==row['bytes'] and gitblob(b)==oid\n blobs[oid]=b\nassert offset==len(r.stdout)\nfor row in missing:\n b=blobs[row['gitBlob']];data[row['path']]=b\n origins.append({'path':row['path'],'originGitArgv':gitq['argv'],'gitBlob':row['gitBlob'],'sha256':hashlib.sha256(b).hexdigest()})\nassert len(data)==134\nfor row in rows:\n rel=pathlib.PurePosixPath(row['path']);assert not rel.is_absolute() and '..' not in rel.parts and row['gitMode']=='100644'\n b=data[row['path']];assert len(b)==row['bytes'] and gitblob(b)==row['gitBlob']\ntest='Scripts/MiniApps/Tests/scriptwidget-services.test.mjs'\ngenerator='Scripts/MiniApps/generate-scriptwidget-service-types.mjs'\ncandidate_test=(I/'Source'/test).read_bytes()\nassert hashlib.sha256(candidate_test).hexdigest()=='dcf2f912b06df84ed2194d27b066f813551065c3173ad7f9bbae83dd87908caf'\nassert candidate_test.startswith(data[test]);data[test]=candidate_test\nassert hashlib.sha256(data[generator]).hexdigest()=='43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a'\nfor rel,expected in [('Scripts/MiniApps/scriptwidget/native-api.json','ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b'),('Scripts/MiniApps/scriptwidget/original-api.d.ts','5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8')]:\n assert hashlib.sha256(data[rel]).hexdigest()==expected\nnotice_raw=\"{\\\"at\\\": \\\"2026-12-10T14:43:04.035162+00:00\\\", \\\"returncode\\\": 0, \\\"stdout\\\": \\\"{\\\\\\\"ok\\\\\\\": true, \\\\\\\"id\\\\\\\": \\\\\\\"msg-9f3c41bcd09f4c33aeb36ab639e05987\\\\\\\", \\\\\\\"created_at\\\\\\\": 1796913784, \\\\\\\"target\\\\\\\": \\\\\\\"all\\\\\\\"}\\\\n\\\", \\\"stderr\\\": \\\"\\\", \\\"body\\\": \\\"Root authorizes exactly ONE original optional-native-result BASELINE at fixed Hanlin ea02c10eac5ea3dbf374be573404c968febe2771, under E=/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-optional-native-result-schema-source01. Root source/control review41adb576 and sourceMF98e79 are exact. This finite inclusive GCP256MiB disk/1GiB RAM envelope REPLACES my sole16MiB/128MiB metadata allowance once; it is not additive. It covers absent-only134-source staging, existing112 compiler/tool inputs, one original Node focused baseline command, retained raw provider/results, and original paired known-process/input closure. Original60s/TERM5/KILL2, outer180,8MiB per output, host5GiB/1GiB checks remain; no new AS cap. Original generator43a35a50 plus identical new testdcf2f912; inventory plus optional-return parent/five cases, no full15 replay. Candidate remains UNAUTHORIZED pending independent Root baseline classification. No installer/generator CLI/Mac/native/ref/index/config changes. Old source notice9747 stays historical; preserve every failure; exact finite handback will follow closure.\\\", \\\"rootReviewSHA256\\\": \\\"41adb57650e22daf9a077aeb4663d0286a1e1be99110e0a39fdd83adc9d1f1cd\\\", \\\"freeBytes\\\": 18097512448, \\\"memAvailableBytes\\\": 7024525312, \\\"coordinationNoRLIMITFSIZEApplied\\\": true}\"\nnotice_envelope=json.loads(notice_raw);notice=json.loads(notice_envelope['stdout'])\nassert notice_envelope['returncode']==0 and notice['ok'] and notice['id']==\"msg-9f3c41bcd09f4c33aeb36ab639e05987\"\ntemplate=(I/'RUN.py').read_text()\nold='PENDING_CANONICAL_RUNTIME_NOTICE_NOT_AUTHORIZED';new=notice['id']\nassert template.count(old)==1\nrun=template.replace(old,new);assert run.replace(new,old)==template\nast.parse(run)\nprewrite=gate()\nW.mkdir(exist_ok=False);T.mkdir(exist_ok=False)\nfor rel,b in sorted(data.items()):write_new(W/rel,b)\nwrite_new(E/'PLAN.json',(I/'PLAN.json').read_bytes())\nwrite_new(E/'DEPENDENCIES.json',(I/'DEPENDENCIES.json').read_bytes())\nwrite_new(E/'RUN.py',run.encode())\nwrite_new(E/'CLOSE.py',(I/'CLOSE.py').read_bytes())\nfreeze={'schemaVersion':1,'base':fixture['base'],'phase':'baseline','sourceManifestSHA256':sha(I/'MANIFEST.json'),'generatorSHA256':sha(W/generator),'testSHA256':sha(W/test),'rows':[snap(W/rel,rel) for rel in sorted(data)],'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat()}\ndoc(E/'BASELINE-SOURCE-FREEZE.json',freeze)\nA=E/'runtime-admission01';A.mkdir(exist_ok=False)\nwrite_new(A/'NOTICE.original.json',notice_raw.encode())\ndoc(A/'RUN-NOTICE-BINDING.json',{'sourceTemplateSHA256':sha(I/'RUN.py'),'actualDriverSHA256':sha(E/'RUN.py'),'oldLiteral':old,'newLiteral':new,'wholeInverseExact':run.replace(new,old)==template,'groups':1})\nauthority={'execute':True,'phase':'baseline','executionsAuthorized':1,'candidateExecutionsAuthorized':0,'driverSHA256':sha(E/'RUN.py'),'planSHA256':sha(E/'PLAN.json'),'freezeSHA256':sha(E/'BASELINE-SOURCE-FREEZE.json'),'dependencySHA256':sha(E/'DEPENDENCIES.json'),'runtimeNotice':notice['id'],'rootReviewPath':str(E/'root-review01/ROOT-SOURCE-CONTROL-REVIEW.json'),'rootReviewSHA256':sha(E/'root-review01/ROOT-SOURCE-CONTROL-REVIEW.json'),'sourceManifestSHA256':sha(I/'MANIFEST.json'),'scope':'one original focused baseline; original generator plus new test; no candidate/native/ref authorization'}\ndoc(E/'AUTHORITY-baseline.json',authority)\nS=E/'stage-baseline01';S.mkdir(exist_ok=False)\nwrite_new(S/'STAGE.py',pathlib.Path(__file__).read_bytes())\ndoc(S/'SOURCE-ORIGINS.json',{'base':fixture['base'],'originalRows':origins,'testOverride':{'path':test,'origin':str(I/'Source'/test),'sha256':sha(W/test)},'originalReadOnlyGitReturncode':r.returncode,'originalReadOnlyGitStderr':r.stderr.decode()})\nassert len([p for p in W.rglob('*') if p.is_file()])==134\nassert not any(T.iterdir()) and not(E/'actual-baseline01').exists() and not(E/'actual-candidate01').exists()\npost=gate()\nresult={'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'STAGED_ONLY','runtimeNotice':notice['id'],'sourceRows':len(freeze['rows']),'dependencyRows':len(deps['rows']),'physicalSources':64,'gitObjectPaths':70,'uniqueGitObjects':68,'generatorSHA256':sha(W/generator),'testSHA256':sha(W/test),'freezeSHA256':sha(E/'BASELINE-SOURCE-FREEZE.json'),'planSHA256':sha(E/'PLAN.json'),'dependencySHA256':sha(E/'DEPENDENCIES.json'),'driverSHA256':sha(E/'RUN.py'),'closureSHA256':sha(E/'CLOSE.py'),'authoritySHA256':sha(E/'AUTHORITY-baseline.json'),'stageSourceSHA256':sha(S/'STAGE.py'),'pre':pre,'prewrite':prewrite,'post':post,'testsExecuted':False,'candidateAuthorized':False,'originalSourceAndGitUntouched':True}\ndoc(S/'RESULT.json',result)\nprint(json.dumps({'result':result,'resultPath':str(S/'RESULT.json'),'resultSHA256':sha(S/'RESULT.json')}))\n",
+      "after": "\ndef qualify(rows,links):\n for row in rows:assert snap(pathlib.Path(row['path']),row['path'])==row,row['path']\n for row in links:\n  p=pathlib.Path(row['path']);s=p.lstat();assert stat.S_ISLNK(s.st_mode)\n  now={'path':str(p),'target':os.readlink(p),'resolvedPath':str(p.resolve()),'mode':oct(stat.S_IMODE(s.st_mode)),'uid':s.st_uid,'nlink':s.st_nlink,'inode':s.st_ino,'device':s.st_dev,'mtimeNs':s.st_mtime_ns}\n  assert now==row,(str(p),now,row)\ndef fetch_blob(oid):\n r=subprocess.run(['/usr/bin/sudo','-n','-u','ubuntu','/usr/bin/gh','api','repos/davidpovarsky/hanlin-ai/git/blobs/'+oid],capture_output=True,timeout=20,check=False)\n assert r.returncode==0,(r.returncode,r.stderr.decode())\n value=json.loads(r.stdout);assert value['sha']==oid and value['encoding']=='base64'\n b=base64.b64decode(value['content']);assert len(b)==value['size'] and gitblob(b)==oid\n return b,{'gitBlob':oid,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'returncode':r.returncode,'stderr':r.stderr.decode()}\nassert E.parent.resolve()==E.parent and E.parent.is_dir()\nassert not os.environ.get('PYTHONPATH') and not os.environ.get('PYTHONHOME')\nroot_raw=pathlib.Path(authority_path).read_bytes();root_authority=json.loads(root_raw)\nnotice_raw=pathlib.Path(notice_path).read_bytes();notice_envelope=json.loads(notice_raw);notice=json.loads(notice_envelope['stdout'])\nassert root_authority['execute'] is True and root_authority['phases']=={'generator':1,'check':1}\nassert root_authority['root']==str(E) and root_authority['stageTemplateSHA256']==sha(pathlib.Path(__file__))\nassert root_authority['controlBundleSHA256']==BUNDLE_SHA256 and root_authority['sourceManifestGit']=='ee27ff85866309ff14d03c3019ff5ab91839e6c5'\nassert root_authority['rootSourceReviewGit']=='3f604369d57b3ba1b373a7f43de92693787210bc' and root_authority['sourcePeerGit']=='2b5eb3846a26fcda94c88b9d66a86f5e4da998e1'\nassert root_authority['forecastDiskBytes']==16*1024**2 and root_authority['forecastRAMBytes']==128*1024**2\nassert root_authority['minimumFreeBytes']==5*1024**3 and root_authority['minimumMemAvailableBytes']==1024**3\nassert notice_envelope['returncode']==0 and notice['ok'] and notice['id']==root_authority['runtimeNotice']\ntools=json.loads(QUALIFIED_TOOLS_JSON);qualify(tools['rows'],tools['toolLinks'])\npre=gate()\nif mode=='stage':\n assert not E.exists() and not E.is_symlink(),str(E)\n bundle_bytes,bundle_origin=fetch_blob(BUNDLE_GIT)\nelse:\n assert E.is_dir() and not E.is_symlink()\n bundle_bytes=(E/'CONTROL-BUNDLE.json').read_bytes();bundle_origin=None\n assert (E/'ROOT-AUTHORITY.original.json').read_bytes()==root_raw\n assert (E/'NOTICE.original.json').read_bytes()==notice_raw\nassert len(bundle_bytes)==BUNDLE_BYTES and hashlib.sha256(bundle_bytes).hexdigest()==BUNDLE_SHA256\nbundle=json.loads(bundle_bytes);assert bundle['root']==str(E) and bundle['rootRuntimeAuthority'] is None\ncontrols={}\nfor row in bundle['files']:\n b=row['content'].encode()\n assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256'] and gitblob(b)==row['gitBlob']\n controls[row['path']]=b\nassert set(controls)=={'RUN.py','CLOSE.py','INPUTS.json','PLAN.json','DEPENDENCIES.json'}\ninputs=json.loads(controls['INPUTS.json']);plan=json.loads(controls['PLAN.json']);deps=json.loads(controls['DEPENDENCIES.json'])\nassert inputs['root']==str(E) and inputs['sourceCount']==3 and len(inputs['files'])==3\nassert plan['inputVectorSHA256']==hashlib.sha256(controls['INPUTS.json']).hexdigest()\nassert plan['dependencySHA256']==hashlib.sha256(controls['DEPENDENCIES.json']).hexdigest()\nassert len(deps['rows'])==127 and len(deps['toolLinks'])==1\nqualify(deps['rows'],deps['toolLinks'])\nfor phase in ('generator','check'):\n p=plan['phases'][phase]\n assert p['resourcePlan']['forecastDiskBytes']==16*1024**2 and p['resourcePlan']['forecastRAMBytes']==128*1024**2\n assert p['resourcePlan']['minimumFreeBytes']==5*1024**3 and p['resourcePlan']['minimumMemAvailableBytes']==1024**3\n assert p['baselineCommand']==['/usr/bin/python3',inputs['producerPath']]+(['--check'] if phase=='check' else [])\ntemplate=controls['RUN.py'].decode()\nold='PENDING_CANONICAL_RUNTIME_NOTICE_NOT_AUTHORIZED';new=notice['id'];assert template.count(old)==1\nrun=template.replace(old,new);assert run.replace(new,old)==template\nast.parse(run);ast.parse(controls['CLOSE.py'].decode())\ndef authority(phase,freeze_path):\n return {'execute':True,'phase':phase,'executionsAuthorized':1,'driverSHA256':sha(E/'RUN.py'),'planSHA256':sha(E/'PLAN.json'),'freezeSHA256':sha(E/freeze_path),'dependencySHA256':sha(E/'DEPENDENCIES.json'),'runtimeNotice':notice['id'],'rootAuthoritySHA256':sha(E/'ROOT-AUTHORITY.original.json'),'sourceManifestGit':inputs['sourceManifestGit'],'scope':'One original '+phase+' invocation only; no installer/Swift/native/ref authorization.'}\nif mode=='stage':\n data={};origins=[]\n for row in inputs['files']:\n  rel=pathlib.PurePosixPath(row['path']);assert not rel.is_absolute() and '..' not in rel.parts and row['mode']=='100644'\n  b,origin=fetch_blob(row['gitBlob'])\n  assert len(b)==row['bytes'] and hashlib.sha256(b).hexdigest()==row['sha256']\n  data[row['path']]=b;origins.append({'path':row['path'],**origin})\n assert len(data)==3 and sum(map(len,data.values()))==830789\n qualify(deps['rows'],deps['toolLinks']);prewrite=gate()\n assert not E.exists() and not E.is_symlink()\n E.mkdir(mode=0o700,exist_ok=False);W.mkdir(exist_ok=False);T.mkdir(exist_ok=False)\n for rel,b in sorted(data.items()):write_new(W/rel,b)\n for name,b in controls.items():write_new(E/name,run.encode() if name=='RUN.py' else b)\n write_new(E/'CONTROL-BUNDLE.json',bundle_bytes)\n write_new(E/'ROOT-AUTHORITY.original.json',root_raw);write_new(E/'NOTICE.original.json',notice_raw)\n write_new(E/'Original/HanlinAppIntents.xcstrings',data[inputs['outputPath']])\n freeze={'schemaVersion':1,'base':inputs['base'],'phase':'initial','sourceManifestGit':inputs['sourceManifestGit'],'rows':[snap(W/rel,rel) for rel in sorted(data)],'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat()}\n doc(E/'INITIAL-SOURCE-FREEZE.json',freeze)\n doc(E/'AUTHORITY-generator.json',authority('generator','INITIAL-SOURCE-FREEZE.json'))\n doc(E/'RUN-NOTICE-BINDING.json',{'templateSHA256':hashlib.sha256(controls['RUN.py']).hexdigest(),'actualDriverSHA256':sha(E/'RUN.py'),'oldLiteral':old,'newLiteral':new,'wholeInverseExact':run.replace(new,old)==template,'groups':1})\n S=E/'stage01';S.mkdir(exist_ok=False);write_new(S/'STAGE.py',pathlib.Path(__file__).read_bytes())\n doc(S/'SOURCE-ORIGINS.json',{'sourceManifestGit':inputs['sourceManifestGit'],'bundle':bundle_origin,'sources':origins})\n assert len([p for p in W.rglob('*') if p.is_file()])==3 and not any(T.iterdir())\n assert not(E/'actual-generator01').exists() and not(E/'actual-check01').exists() and not(E/'GENERATED-SOURCE-FREEZE.json').exists() and not(E/'AUTHORITY-check.json').exists()\n post=gate()\n result={'status':'STAGED_ONLY','sourceRows':3,'dependencyRows':127,'toolLinks':1,'inputVectorSHA256':sha(E/'INPUTS.json'),'freezeSHA256':sha(E/'INITIAL-SOURCE-FREEZE.json'),'driverSHA256':sha(E/'RUN.py'),'closureSHA256':sha(E/'CLOSE.py'),'authoritySHA256':sha(E/'AUTHORITY-generator.json'),'runtimeNotice':notice['id'],'pre':pre,'prewrite':prewrite,'post':post,'producerExecuted':False,'native':'NOT_RUN'}\n doc(S/'RESULT.json',result)\n print(json.dumps({'result':result,'resultSHA256':sha(S/'RESULT.json')}))\nelse:\n assert not(E/'GENERATED-SOURCE-FREEZE.json').exists() and not(E/'AUTHORITY-check.json').exists()\n assert not(E/'capture-generated01').exists() and not(E/'actual-check01').exists()\n assert (E/'RUN.py').read_bytes()==run.encode()\n for name in ('CLOSE.py','INPUTS.json','PLAN.json','DEPENDENCIES.json'):assert (E/name).read_bytes()==controls[name]\n D=E/'actual-generator01';raw=json.loads((D/'RESULT.json').read_bytes());provider=json.loads((D/'PROVIDER-TERMINAL.json').read_bytes())\n assert provider['ok'] and provider['job']['status']=='succeeded' and provider['job']['exit_code']==0\n assert json.loads(provider['job']['output'])['result']==raw and json.loads(provider['job']['output'])['resultSHA256']==sha(D/'RESULT.json')\n assert sha(D/'stdout.log')==raw['stdoutSHA256'] and sha(D/'stderr.log')==raw['stderrSHA256']\n assert raw['phase']=='generator'\n successful=raw['exit']==0 and not raw['timedOut'] and not raw['signals']\n before=json.loads((E/'INITIAL-SOURCE-FREEZE.json').read_bytes());after=[]\n for row in before['rows']:\n  current=snap(W/row['path'],row['path'])\n  if row['path']!=inputs['outputPath']:assert current==row,(row['path'],current,row)\n  else:\n   for key in ('path','mode','uid','nlink','inode','device'):assert current[key]==row[key],(key,current,row)\n   assert current['bytes']<=1024**2\n  after.append(current)\n assert len(after)==3 and len([p for p in W.rglob('*') if p.is_file()])==3\n old_row=next(r for r in inputs['files'] if r['path']==inputs['outputPath'])\n assert sha(E/'Original/HanlinAppIntents.xcstrings')==old_row['sha256']\n if successful:\n  original=json.loads((E/'Original/HanlinAppIntents.xcstrings').read_bytes())\n  catalog=json.loads((W/inputs['catalogPath']).read_bytes());generated=json.loads((W/inputs['outputPath']).read_bytes())\n  assert set(generated)=={'sourceLanguage','strings','version'}\n  assert generated['sourceLanguage']==catalog['sourceLanguage']==original['sourceLanguage']\n  assert generated['version']==catalog['version']==original['version']\n  assert len(original['strings'])==101 and len(generated['strings'])==103\n  assert set(generated['strings'])==set(original['strings'])|set(inputs['newKeys'])\n  assert all(generated['strings'][key]==value for key,value in original['strings'].items())\n  assert all(value==catalog['strings'][key] for key,value in generated['strings'].items())\n  for key in inputs['newKeys']:\n   for language in ('en','he','zh-Hans'):\n    unit=generated['strings'][key]['localizations'][language]['stringUnit']\n    assert unit['state']=='translated' and unit['value']\n qualify(deps['rows'],deps['toolLinks']);prewrite=gate()\n freeze={'schemaVersion':1,'base':inputs['base'],'phase':'generated','sourceManifestGit':inputs['sourceManifestGit'],'originalFreezeSHA256':sha(E/'INITIAL-SOURCE-FREEZE.json'),'generatorResultSHA256':sha(D/'RESULT.json'),'generatorProviderSHA256':sha(D/'PROVIDER-TERMINAL.json'),'rows':after,'atUTC':datetime.datetime.now(datetime.timezone.utc).isoformat(),'status':'ACTUAL_PRODUCER_OUTPUT_DATA_JOIN' if successful else 'FAILED_GENERATOR_OUTPUT_OBSERVED; no acceptance or check authorization'}\n doc(E/'GENERATED-SOURCE-FREEZE.json',freeze)\n if successful:doc(E/'AUTHORITY-check.json',authority('check','GENERATED-SOURCE-FREEZE.json'))\n C=E/'capture-generated01';C.mkdir(exist_ok=False);write_new(C/'CAPTURE.py',pathlib.Path(__file__).read_bytes())\n post=gate()\n result={'status':'CAPTURED_ACTUAL_OUTPUT_ONLY' if successful else 'FAILED_GENERATOR_OUTPUT_CAPTURED','newOutputSHA256':sha(W/inputs['outputPath']),'originalOutputSHA256':old_row['sha256'],'sourceRows':3,'unchangedInputs':2,'oldEntriesPreserved':101 if successful else None,'generatedEntries':103 if successful else None,'freezeSHA256':sha(E/'GENERATED-SOURCE-FREEZE.json'),'generatorResultSHA256':sha(D/'RESULT.json'),'generatorProviderSHA256':sha(D/'PROVIDER-TERMINAL.json'),'checkAuthoritySHA256':sha(E/'AUTHORITY-check.json') if successful else None,'generatorExit':raw['exit'],'generatorTimedOut':raw['timedOut'],'generatorSignals':raw['signals'],'pairedGeneratorClosureStillRequiredBeforeCheck':True,'pre':pre,'prewrite':prewrite,'post':post,'native':'NOT_RUN'}\n doc(C/'RESULT.json',result)\n print(json.dumps({'result':result,'resultSHA256':sha(C/'RESULT.json')}))\n"
+    },
+    "wholeInverseExact": true
+  },
+  "control": {
+    "processControl": {
+      "original": {
+        "bytes": 878,
+        "sha256": "bf72d5463be4a11d9aa3b993c022f483d84d08b6725ef3d3e37925f2f71a38b1",
+        "gitBlob": "4eb2633393ce461be0ff0aa65bb7d731f2ba3c9b"
+      },
+      "candidate": {
+        "bytes": 878,
+        "sha256": "bf72d5463be4a11d9aa3b993c022f483d84d08b6725ef3d3e37925f2f71a38b1",
+        "gitBlob": "4eb2633393ce461be0ff0aa65bb7d731f2ba3c9b"
+      },
+      "byteExact": true
+    },
+    "pairedProbe": {
+      "bytes": 389,
+      "sha256": "b90f5e1411ceddf0c8dae611f3920dae76418c909d1d3efefbe5d180317cab9c",
+      "gitBlob": "566a09b82870894035f022f0bd81a672b6dc0c3e"
+    },
+    "pairedProbeExact": true,
+    "child60Term5Kill2": true,
+    "perFile8MiB": true,
+    "providerOuter180": true,
+    "newASLimit": false,
+    "rawDependencyIntegerTextRetained": true,
+    "originalStageHelpers": {
+      "names": [
+        "write_new",
+        "doc",
+        "snap"
+      ],
+      "bytes": 557,
+      "sha256": "95ad3097a790d25d6d60bf490100d5bd18b138c7adf2a665de07d3d76ded6aab",
+      "byteExact": true
+    },
+    "stageTransport": {
+      "route": "Existing authenticated ubuntu gh api Git blob reads",
+      "calls": 4,
+      "perCallSeconds": 20,
+      "sourceBlobCount": 3,
+      "controlBundleCount": 1,
+      "totalTimeoutSumSeconds": 80,
+      "stageOuterProviderSeconds": 180,
+      "noGitWorktree": true
+    }
+  },
+  "failureSemantics": {
+    "successfulProducerOnlyCreatesCheckAuthority": true,
+    "failedGeneratorRetainedAndCapturedForPairedClosure": true,
+    "postGeneratorFreezeUsesActualOutput": true,
+    "noAutomaticRerun": true
+  },
+  "productOrControllerExecuted": false
+}

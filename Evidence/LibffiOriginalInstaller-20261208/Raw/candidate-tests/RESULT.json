@@ -1,0 +1,159 @@
+{
+  "atUTC": "2026-12-08T11:40:36.522212+00:00",
+  "scope": "FOCUSED_ORIGINAL_INSTALLER_GIT_ZIP_PROTOCOL_NOT_NATIVE",
+  "argv": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-candidate01/tests01/test_runner.py",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/libffi-candidate01/tests01/TEST-RESULTS.json"
+  ],
+  "before": {
+    "Scripts/SDK/native_artifacts.py": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+    "Scripts/SDK/tests/test_native_artifacts.py": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43"
+  },
+  "after": {
+    "Scripts/SDK/native_artifacts.py": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570",
+    "Scripts/SDK/tests/test_native_artifacts.py": "84dc98db8430e8eea280c76fabcdb7f031e5cb30ddf2bde01c561d44dc4b9f43"
+  },
+  "sourceUnchanged": true,
+  "exit": 0,
+  "pid": 2869073,
+  "pgid": 2869073,
+  "group": "ESRCH",
+  "signals": [],
+  "seconds": 6.5332181920530275,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "b7d23d1181db484b45c6a40bff80722759173c79cee492d1fd61209a24a54f26",
+  "stdout": "",
+  "stderr": "test_archive_cannot_change_tracked_source_bytes_or_modes (test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes) ... ok\ntest_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) ... ok\ntest_failed_staged_rename_restores_pristine_tree_and_omits_receipt (test_native_artifacts.NativeLibffiInstallTests.test_failed_staged_rename_restores_pristine_tree_and_omits_receipt) ... ok\ntest_missing_or_changed_published_binary_rejects_before_replacement (test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement) ... ok\ntest_other_unmanaged_frameworks_are_still_refused (test_native_artifacts.NativeLibffiInstallTests.test_other_unmanaged_frameworks_are_still_refused) ... ok\ntest_pristine_tracked_libffi_gains_slices_preserving_source_and_modes (test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes) ... ok\ntest_symlinked_tracked_files_directories_and_root_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused) ... ok\ntest_untracked_or_already_completed_libffi_without_receipt_is_not_adopted (test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted) ... ok\ntest_selected_install_does_not_download_unrelated_runtime_or_host_support (test_native_artifacts.NativeArtifactsTests.test_selected_install_does_not_download_unrelated_runtime_or_host_support) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 6.304s\n\nOK\n",
+  "tests": {
+    "methodsRun": 9,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "methodEvents": [
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_failed_staged_rename_restores_pristine_tree_and_omits_receipt",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_other_unmanaged_frameworks_are_still_refused",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_pristine_tracked_libffi_gains_slices_preserving_source_and_modes",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted",
+        "status": "PASS"
+      },
+      {
+        "id": "test_native_artifacts.NativeArtifactsTests.test_selected_install_does_not_download_unrelated_runtime_or_host_support",
+        "status": "PASS"
+      }
+    ],
+    "subtestEvents": [
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes",
+        "case": "test_archive_cannot_change_tracked_source_bytes_or_modes (test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes) (mutation='header_bytes')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes",
+        "case": "test_archive_cannot_change_tracked_source_bytes_or_modes (test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes) (mutation='header_mode')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes",
+        "case": "test_archive_cannot_change_tracked_source_bytes_or_modes (test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes) (mutation='missing_header')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes",
+        "case": "test_archive_cannot_change_tracked_source_bytes_or_modes (test_native_artifacts.NativeLibffiInstallTests.test_archive_cannot_change_tracked_source_bytes_or_modes) (mutation='directory_mode')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "case": "test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) (mutation='dirty')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "case": "test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) (mutation='staged_dirty')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "case": "test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) (mutation='missing')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "case": "test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) (mutation='extra_file')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "case": "test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) (mutation='extra_directory')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused",
+        "case": "test_dirty_missing_extra_and_mode_changed_source_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_dirty_missing_extra_and_mode_changed_source_are_refused) (mutation='mode')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement",
+        "case": "test_missing_or_changed_published_binary_rejects_before_replacement (test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement) (mutation='missing_binary')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement",
+        "case": "test_missing_or_changed_published_binary_rejects_before_replacement (test_native_artifacts.NativeLibffiInstallTests.test_missing_or_changed_published_binary_rejects_before_replacement) (mutation='changed_binary')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused",
+        "case": "test_symlinked_tracked_files_directories_and_root_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused) (mutation='file')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused",
+        "case": "test_symlinked_tracked_files_directories_and_root_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused) (mutation='directory')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused",
+        "case": "test_symlinked_tracked_files_directories_and_root_are_refused (test_native_artifacts.NativeLibffiInstallTests.test_symlinked_tracked_files_directories_and_root_are_refused) (mutation='root')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted",
+        "case": "test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted (test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted) (mutation='untracked_scaffold')",
+        "status": "PASS"
+      },
+      {
+        "method": "test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted",
+        "case": "test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted (test_native_artifacts.NativeLibffiInstallTests.test_untracked_or_already_completed_libffi_without_receipt_is_not_adopted) (mutation='unmanaged_binaries')",
+        "status": "PASS"
+      }
+    ]
+  }
+}

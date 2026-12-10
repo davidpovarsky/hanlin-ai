@@ -1,0 +1,307 @@
+{
+  "recordedUTC": "2026-12-08T13:49:08.085500+00:00",
+  "scope": "Compact read-only projection of actual failed readiness02 plus separate cleanup; no rerun",
+  "result": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/RESULT.json",
+    "bytes": 281435,
+    "sha256": "5c1786eb3ac7e8516801d6d2ff5aa772d183ee554a9bf22b28fbc07fee4f74f9",
+    "owner": "/root/presentation_sdk",
+    "sourceCommit": "7e906e280cf60ff4ddb4121aca8b480706fa3727",
+    "phase": "device-readiness",
+    "runUUID": "e90ba73a-b516-42d5-97df-b6b6ea9ab3a7",
+    "guardianTerminalObserved": true,
+    "guardianProcessGroupState": "ABSENT_ESRCH",
+    "privateSpecRetained": false,
+    "guardianExit": 125,
+    "ownGroupObserved": "ABSENT_ESRCH",
+    "originalSourceCacheProductsUnchanged": true,
+    "historicalEvidenceUnchanged": true,
+    "existingOwnershipReceiptVerified": true,
+    "createAttempted": false,
+    "finishedAtUTC": "2026-12-08T13:41:26.536597+00:00",
+    "elapsedSeconds": 30.419386000023223,
+    "runtimeTestsExecuted": 0,
+    "appInstalls": 0,
+    "oldDeviceAcceptanceInherited": false,
+    "status": "EXISTING_DEVICE_READINESS_FAILED_OR_BLOCKED",
+    "postflightResourceChecksPassed": false
+  },
+  "guardian": {
+    "guardianPID": 10712,
+    "parentPID": 10673,
+    "startClock": 424044.024828,
+    "deadlineClock": 424224.024828,
+    "workflowBudgetSeconds": 180,
+    "cleanupBudgetSeconds": 52,
+    "status": "CONTROL_OR_DEVICE_READINESS_FAILURE",
+    "terminationReason": "CONTROLLER_ABORT_OR_EOF",
+    "signals": [
+      {
+        "label": "SIGTERM_OWN_GROUP",
+        "stateBefore": "PRESENT",
+        "clock": 424051.274251
+      },
+      {
+        "label": "SIGTERM_OWN_GROUP",
+        "stateBefore": "PRESENT",
+        "clock": 424054.796081
+      }
+    ],
+    "errors": [
+      "RuntimeError: OWN_STAGE_CONTROL_FAILURE_readiness",
+      "Owned device cleanup: OWN_STAGE_CONTROL_FAILURE_pre-shutdown-created-identity",
+      "Exact created device Shutdown not established"
+    ],
+    "bootAttempted": true,
+    "deviceShutdown": null,
+    "actualDeviceFinal": null,
+    "elapsedSeconds": 10.933944999997038
+  },
+  "stages": [
+    {
+      "stage": "installed-device-type",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devicetypes"
+      ],
+      "pid": 10713,
+      "pgid": 10713,
+      "startedClock": 424044.056136,
+      "hardDeadlineClock": 424048.056136,
+      "budgetSeconds": 4,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424044.657925,
+      "elapsedSeconds": 0.6017889999784529,
+      "terminationReason": null
+    },
+    {
+      "stage": "installed-runtime",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "runtimes"
+      ],
+      "pid": 10723,
+      "pgid": 10723,
+      "startedClock": 424044.658211,
+      "hardDeadlineClock": 424048.658211,
+      "budgetSeconds": 4,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424044.917315,
+      "elapsedSeconds": 0.25910400005523115,
+      "terminationReason": null
+    },
+    {
+      "stage": "existing-device-identity",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devices",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 10739,
+      "pgid": 10739,
+      "startedClock": 424044.91755,
+      "hardDeadlineClock": 424048.91755,
+      "budgetSeconds": 4,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424045.123577,
+      "elapsedSeconds": 0.2060269999783486,
+      "terminationReason": null
+    },
+    {
+      "stage": "boot",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 10751,
+      "pgid": 10751,
+      "startedClock": 424045.123745,
+      "hardDeadlineClock": 424065.123745,
+      "budgetSeconds": 20,
+      "signals": [],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": 0,
+      "finishedClock": 424046.433581,
+      "elapsedSeconds": 1.3098360000294633,
+      "terminationReason": null
+    },
+    {
+      "stage": "readiness",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B",
+        "-b"
+      ],
+      "pid": 10815,
+      "pgid": 10815,
+      "startedClock": 424046.433639,
+      "hardDeadlineClock": 424106.433639,
+      "budgetSeconds": 60,
+      "signals": [
+        {
+          "label": "SIGTERM_OWN_GROUP",
+          "stateBefore": "PRESENT",
+          "clock": 424051.274251
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": -15,
+      "finishedClock": 424051.47073,
+      "elapsedSeconds": 5.037091000005603,
+      "terminationReason": "CONTROLLER_ABORT_OR_EOF"
+    },
+    {
+      "stage": "pre-shutdown-created-identity",
+      "argv": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "-j",
+        "devices",
+        "F240BF28-7B1A-45F1-9388-4D3065E2E15B"
+      ],
+      "pid": 10896,
+      "pgid": 10896,
+      "startedClock": 424051.471377,
+      "hardDeadlineClock": 424055.471377,
+      "budgetSeconds": 4,
+      "signals": [
+        {
+          "label": "SIGTERM_OWN_GROUP",
+          "stateBefore": "PRESENT",
+          "clock": 424054.796081
+        }
+      ],
+      "finalGroupState": "ABSENT_ESRCH",
+      "childReturnCode": -15,
+      "finishedClock": 424054.958336,
+      "elapsedSeconds": 3.4869590000016615,
+      "terminationReason": "INDEPENDENT_STAGE_DEADLINE"
+    }
+  ],
+  "readinessOutput": [
+    {
+      "stage": "readiness",
+      "stdout": "Monitoring boot status for Hanlin-Lower19-7e906-3be487f3-20261208-01 (F240BF28-7B1A-45F1-9388-4D3065E2E15B).\n[2026-12-08 13:41:01 +0000] Status=2, isTerminal=NO, Elapsed=00:03.\n\tWaiting on Data Migration\n\t\tReason:(null)\n\t\tMigration Elapsed:00:01 seconds\n\n[2026-12-08 13:41:01 +0000] Status=4, isTerminal=NO, Elapsed=00:04.\n\tWaiting on System App\n\n[2026-12-08 13:41:02 +0000] Status=4, isTerminal=NO, Elapsed=00:04.\n\tWaiting on System App\n\n[2026-12-08 13:41:02 +0000] Status=4, isTerminal=NO, Elapsed=00:05.\n\tWaiting on System App\n\n",
+      "stderr": null
+    }
+  ],
+  "diagnostics": [
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-001.json",
+      "bytes": 4638,
+      "sha256": "bc5034a6a4afad4beacf438b912c998bacacaf7feb99b2fcfd1b0de50cb2165c",
+      "status": "COMPLETED",
+      "startedAtUTC": "2026-12-08T13:40:52.680436+00:00",
+      "startedClock": 424040.588015,
+      "elapsedSeconds": 1.3440840000403114,
+      "observedTargetGroup": null,
+      "stderrOriginalType": "str",
+      "stderrDecoded": "{\"diagnostic\": \"START\", \"pid\": 10679, \"pgid\": 10673, \"clock\": 424040.616662}\n{\"diagnostic\": \"END\", \"clock\": 424041.928179}\n",
+      "stdoutOriginalType": "str",
+      "partialOutputIsAdmissionSample": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-002.json",
+      "bytes": 4637,
+      "sha256": "e857ce4fc85c5f37b340068f43ac9596c7d974b6d814c7212002d81a0eea499b",
+      "status": "COMPLETED",
+      "startedAtUTC": "2026-12-08T13:40:55.171563+00:00",
+      "startedClock": 424043.07915,
+      "elapsedSeconds": 0.9450179999694228,
+      "observedTargetGroup": null,
+      "stderrOriginalType": "str",
+      "stderrDecoded": "{\"diagnostic\": \"START\", \"pid\": 10703, \"pgid\": 10673, \"clock\": 424043.123464}\n{\"diagnostic\": \"END\", \"clock\": 424044.020762}\n",
+      "stdoutOriginalType": "str",
+      "partialOutputIsAdmissionSample": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-003.json",
+      "bytes": 4635,
+      "sha256": "3cba675d6621ff48e4ff25a1b35352ad78694f02df45844427c4701fcae3015a",
+      "status": "COMPLETED",
+      "startedAtUTC": "2026-12-08T13:40:56.148727+00:00",
+      "startedClock": 424044.056312,
+      "elapsedSeconds": 0.760824000055436,
+      "observedTargetGroup": null,
+      "stderrOriginalType": "str",
+      "stderrDecoded": "{\"diagnostic\": \"START\", \"pid\": 10714, \"pgid\": 10673, \"clock\": 424044.07924}\n{\"diagnostic\": \"END\", \"clock\": 424044.81287}\n",
+      "stdoutOriginalType": "str",
+      "partialOutputIsAdmissionSample": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-004.json",
+      "bytes": 6196,
+      "sha256": "d01970869f0bd3c87cafd76618b470c000ca89e806c588cf3981a76946ecd8c9",
+      "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+      "startedAtUTC": "2026-12-08T13:40:58.944373+00:00",
+      "startedClock": 424046.851959,
+      "elapsedSeconds": 4.150408999994397,
+      "observedTargetGroup": 10815,
+      "stderrOriginalType": "bytes",
+      "stderrDecoded": "{\"diagnostic\": \"START\", \"pid\": 10826, \"pgid\": 10673, \"clock\": 424046.968392}\nTimeout (0:00:03)!\nThread 0x00000001e8babf80 (most recent call first):\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/posixpath.py\", line 167 in islink\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 417 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py\", line 418 in _walk\n  File \"/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/controller-existing-device-readiness02/resource_probe.py\", line 33 in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87 in _run_code\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97 in _run_module_code\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268 in run_path\n  File \"<string>\", line 7 in <module>\n",
+      "stdoutOriginalType": "NoneType",
+      "partialOutputIsAdmissionSample": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-005.json",
+      "bytes": 3534,
+      "sha256": "706ba93fcc874651eebdc5a14c60bf353ba899a8bf9e6a82d4a3b28996edcb53",
+      "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+      "startedAtUTC": "2026-12-08T13:41:05.322184+00:00",
+      "startedClock": 424053.22977,
+      "elapsedSeconds": 4.2014880000497214,
+      "observedTargetGroup": 10896,
+      "stderrOriginalType": "bytes",
+      "stderrDecoded": "{\"diagnostic\": \"START\", \"pid\": 10917, \"pgid\": 10673, \"clock\": 424055.056539}\n",
+      "stdoutOriginalType": "NoneType",
+      "partialOutputIsAdmissionSample": false
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02/PROBE-DIAGNOSTIC-006.json",
+      "bytes": 3535,
+      "sha256": "354c8be24c29c753d37f188fd942bcda85ddb9a55b66b91e4b56531dd26136c6",
+      "status": "ORIGINAL_PROBE_OUTER_TIMEOUT",
+      "startedAtUTC": "2026-12-08T13:41:10.237547+00:00",
+      "startedClock": 424058.145134,
+      "elapsedSeconds": 4.0384590000030585,
+      "observedTargetGroup": 10896,
+      "stderrOriginalType": "bytes",
+      "stderrDecoded": "{\"diagnostic\": \"START\", \"pid\": 10941, \"pgid\": 10673, \"clock\": 424060.662211}\n",
+      "stdoutOriginalType": "NoneType",
+      "partialOutputIsAdmissionSample": false
+    }
+  ],
+  "postflightResourceSamplePresent": false,
+  "partialSamplesAreAdmission": false,
+  "historicalCauseExtrapolated": false,
+  "observedCauseScope": "Only diagnostic004 captured stack at3s: posixpath.islink -> os._walk -> original resource_probe.py line33, the owned device filesystem traversal.005/006 include START only; component unknown. Earlier94dfa/e455 inner causes remain unknown.",
+  "rootCleanupReceipt": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/dedicated-device-readiness02-cleanup01/RESULT.json",
+    "sha256": "be756c93bed023c796cb59afacef3e69663c31e144c8c65a797c45f2edc5ecd9"
+  },
+  "independentClosure": {
+    "path": "/Users/m1/builds/hanlin-rich-state-7e906-3be487f3/native-reuse-attempt01/EXISTING-DEVICE-READINESS02-INDEPENDENT-CLOSURE.json",
+    "sha256": "9d0708b939676a41b3e24ebd879718789361bc86684571b8fe2f7ebd64defe14"
+  },
+  "nativeTests": 0
+}

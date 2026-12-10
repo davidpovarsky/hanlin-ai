@@ -1,3 +1,4 @@
+import AppIntents
 import Foundation
 import HanlinPlatformContracts
 @testable import HanlinScriptExtensions
@@ -387,6 +388,102 @@ struct HanlinInvocationQueueTests {
         _ = try store.requestCancellation(input.id)
         let result = try await execution.value
         #expect(result?.status == .cancelled && result?.value == nil && result?.cancellationRequested == true)
+    }
+
+    @Test(arguments: ["", "latest", "../ResumeQueue"])
+    func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
+        var intent = HanlinCancelInvocationIntent()
+        intent.invocationID = value
+        do {
+            _ = try await intent.perform()
+            Issue.record("An invalid exact invocation identifier was accepted.")
+        } catch {
+            #expect(error as? HanlinGetInvocationResultError == .invalidInvocation)
+        }
+    }
+
+    @Test func cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), other = try command()
+        try store.enqueue(other)
+        let missing = UUID()
+        #expect(missing != other.id)
+        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
+        let original = try Data(contentsOf: otherFile)
+        #expect(throws: HanlinGetInvocationResultError.missing) {
+            try HanlinCancelInvocationIntent.requestCancellation(missing, from: store)
+        }
+        #expect(try store.receipt(for: missing) == nil)
+        #expect(try Data(contentsOf: otherFile) == original)
+    }
+
+    @Test(arguments: [false, true])
+    func cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running: Bool) throws {
+        let root = temporaryRoot(), separateRoot = temporaryRoot()
+        defer {
+            try? FileManager.default.removeItem(at: root)
+            try? FileManager.default.removeItem(at: separateRoot)
+        }
+        let store = HanlinScriptExtensionStore(root: root)
+        let separate = HanlinScriptExtensionStore(root: separateRoot)
+        let selected = try command(), other = try command(app: "demo.two")
+        try store.enqueue(selected); try store.enqueue(other)
+        try separate.enqueue(selected)
+        if running { _ = try #require(try store.claim(selected.id)) }
+        let before = try #require(try store.receipt(for: selected.id))
+        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
+        let separateFile = separateRoot.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
+        let otherBytes = try Data(contentsOf: otherFile), separateBytes = try Data(contentsOf: separateFile)
+        let intent = HanlinCancelInvocationIntent(invocationID: selected.id)
+        #expect(intent.invocationID == selected.id.uuidString)
+        #expect(HanlinCancelInvocationIntent.supportedModes == [.background])
+        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
+                == (running ? "running" : "cancelled"))
+        let recorded = try #require(try HanlinScriptExtensionStore(root: root).receipt(for: selected.id))
+        #expect(recorded.invocationID == selected.id && recorded.cancellationRequested)
+        #expect(recorded.status == (running ? .running : .cancelled))
+        #expect(recorded.leaseID == before.leaseID && recorded.leaseExpiresAt == before.leaseExpiresAt)
+        #expect(recorded.attempt == before.attempt && recorded.value == before.value && recorded.failure == before.failure)
+        #expect(try Data(contentsOf: otherFile) == otherBytes)
+        #expect(try Data(contentsOf: separateFile) == separateBytes)
+    }
+
+    @Test func cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), selected = try command()
+        let claim = try #require(try store.enqueueAndClaim(selected))
+        _ = try store.requestCancellation(selected.id)
+        let value = HanlinValue.string("Original owner result after a cancellation request")
+        try store.complete(claim, status: .succeeded, value: value)
+        let receipt = try #require(try store.receipt(for: selected.id))
+        #expect(receipt.status == .succeeded && receipt.cancellationRequested && receipt.value == value)
+        let record = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
+        let bytes = try Data(contentsOf: record)
+        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store) == "succeeded")
+        #expect(try store.receipt(for: selected.id) == receipt)
+        #expect(try Data(contentsOf: record) == bytes)
+    }
+
+    @Test func cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() async throws {
+        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
+        let store = HanlinScriptExtensionStore(root: root), selected = try command()
+        try store.enqueue(selected)
+        let record = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
+        let bytes = try Data(contentsOf: record)
+        let receipt = try #require(try store.receipt(for: selected.id))
+        let request = Task<Void, Error> {
+            // The existing reader test uses the same deterministic self-cancellation.
+            withUnsafeCurrentTask { $0?.cancel() }
+            #expect(Task.isCancelled)
+            _ = try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
+        }
+        do {
+            try await request.value
+            Issue.record("A pre-cancelled task requested invocation cancellation.")
+        } catch is CancellationError {}
+        #expect(!Task.isCancelled)
+        #expect(try store.receipt(for: selected.id) == receipt)
+        #expect(try Data(contentsOf: record) == bytes)
     }
 }
 

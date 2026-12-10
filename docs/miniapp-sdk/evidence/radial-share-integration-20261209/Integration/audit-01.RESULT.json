@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/usr/local/bin/node",
+    "Scripts/Audit/audit-miniapp-sdk.mjs",
+    "--typescript-module",
+    "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+    "--write"
+  ],
+  "base": "202e9c2564e0398e97dbdc21a86bfde7d4babda1",
+  "mergeHeads": [
+    "e1430f9063827a3e27f0382f2b7ad7008aceaf76",
+    "7c7c9dfd67f838625e998c13dbc74ece23ccdbda"
+  ],
+  "startedAtUTC": "2026-12-09T05:02:35.120164+00:00",
+  "elapsedSeconds": 1.5115497760707512,
+  "exit": 1,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "f655ac9173cdd6efcc04cce16aec6211edd0c83b17127d1d04ef040f6be19058",
+  "stdout": "",
+  "stderr": "file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23\n  if (!delegates || !callbackInstalled || !callbackPassed) throw new Error('Expo external-operation callback linkage changed; delegated source cases are not sufficient.');\n                                                                 ^\n\nError: Expo external-operation callback linkage changed; delegated source cases are not sufficient.\n    at auditExpoOperationRoutes (file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/miniapp-expo-operations.mjs:23:66)\n    at file:///mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/Scripts/Audit/audit-miniapp-sdk.mjs:162:27\n\nNode.js v24.22.0\n",
+  "timeoutSeconds": 60,
+  "closure": "Synchronous subprocess completion only",
+  "native": "NOT_RUN"
+}
