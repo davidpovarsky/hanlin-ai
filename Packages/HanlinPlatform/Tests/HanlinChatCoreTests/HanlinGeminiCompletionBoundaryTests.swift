@@ -122,7 +122,7 @@ struct HanlinGeminiCompletionBoundaryTests {
         if apiType == "OpenAI" {
             wire = try Self.dataLine([
                 "choices": [["delta": ["content": "ordinary"], "finish_reason": "stop"]]
-            ], ending: "\n")
+            ], ending: "\n") + Data("data: [DONE]\n".utf8)
         } else {
             wire = try Self.dataLine([
                 "type": "content_block_delta", "delta": ["type": "text_delta", "text": "ordinary"]
