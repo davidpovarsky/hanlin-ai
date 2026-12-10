@@ -244,7 +244,7 @@ public actor HanlinMiniAppDataStore {
         guard let enumerator = fileManager.enumerator(
             at: directory,
             includingPropertiesForKeys: [.isRegularFileKey, .fileSizeKey, .isSymbolicLinkKey],
-            options: [.skipsHiddenFiles]
+            options: []
         ) else { return 0 }
         var total = 0
         for case let item as URL in enumerator {
