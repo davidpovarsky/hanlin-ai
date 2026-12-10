@@ -82,6 +82,12 @@ KEYS += (
     "This MiniApp action has not finished yet. Get its result after it finishes.",
 )
 
+# Exact cancellation requests use the same original host-localized table.
+KEYS += (
+    "Request MiniApp Cancellation",
+    "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.",
+)
+
 # Confirmed native snippets reuse the same original host table.
 KEYS += (
     "Run MiniApp Snippet",

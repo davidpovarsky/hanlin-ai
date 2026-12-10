@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "packet": "share-exact-invocation-cancellation-resources-source01",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "INERT_SOURCE_ONLY_NOT_STAGED_NOT_RUN",
+  "payloadCount": 18,
+  "payloadBytes": 271681,
+  "rows": [
+    {
+      "path": "RUN.py",
+      "bytes": 6118,
+      "sha256": "467fab4519a842b4781f42c68284f90a0916e30a7d93d26f842354f729d0f134",
+      "gitBlob": "86af895f658da7a259eed2d0d5130c6aeee4c1b0",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "CLOSE.py",
+      "bytes": 4149,
+      "sha256": "f36c85c07f194958d062579f4bd571f9eb74aa3db961093c8b8f912d043152e0",
+      "gitBlob": "6e96c41e4371682877e5f7df3633b82e252562a2",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "STAGE.py",
+      "bytes": 14652,
+      "sha256": "56c60ad4c1f5e804c1d3bb29c9b1a7398b35f34b0602676ad6be53762b089338",
+      "gitBlob": "57769cc282339f94634aa26c6322838821a402b5",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 1871,
+      "sha256": "dd6a84f19c983c6352503f421658c6fa36b8df6a7956a6ed7a84e944baeb0d50",
+      "gitBlob": "14df15ab168d66179e77c5373b5e22395bbc6495",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 4284,
+      "sha256": "d27631573a0a0111c8b9abd13ccbde381dca9ccb4a8b28b1d27dce0cca6ddb2c",
+      "gitBlob": "724ec2ee6da4701713fbd7a4ab6bd44a0dc12d18",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "DEPENDENCIES.json",
+      "bytes": 56900,
+      "sha256": "28211b28ed14aecdd7ed35b9b6dab37989562d793f41ce51a361ec2d6d335714",
+      "gitBlob": "f62a52576105a9775ecc8a81a55d86f4f0847418",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "CONTROL-BUNDLE.json",
+      "bytes": 81661,
+      "sha256": "5d0193ea9db5baa5631afe9b999c27a9583b9016935e88544f6b9b39871633a1",
+      "gitBlob": "e181455c96f57430a09f0f0c2eea11313147be72",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "WHOLE-INVERSES.json",
+      "bytes": 35883,
+      "sha256": "6d8ce0adb8ac4946e032339f5c8751f09233d8e5abbc8cacd45c068f30bfaee9",
+      "gitBlob": "ad86b4d0b7492ec34549e9648d9145fa8857875a",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "ROOT-AUTHORITY.PENDING.json",
+      "bytes": 988,
+      "sha256": "a26de7e0dff6e73bd5f0977a7e4a88e2789d45629870212a532e37f8f2dff30d",
+      "gitBlob": "d557f3d6a74b071e9d2c27c869cd353949302694",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "QUALIFICATION-RECEIPT.json",
+      "bytes": 2388,
+      "sha256": "e0ce65c2186d4d85c7d78c0d094f1a8fcd23d41697593ec41c25dca448aec0ba",
+      "gitBlob": "1c96977f6e63bebf916695d0a4f40c4c6b07612d",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "AST-AND-CONTROL-CHECKS.json",
+      "bytes": 31908,
+      "sha256": "f4471d7ebc88ee54d0931a855ed0c1bea8913e5244c8e376669d2ccd11da6454",
+      "gitBlob": "fa8540f79dcc5b2583d796f8b437363ef411ddec",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "DISPATCH-RECIPE.json",
+      "bytes": 3798,
+      "sha256": "95e7ccb5a50ecd552f32482bd8af0bc6f694df2d55cf6e4af7e9bf6f4251557d",
+      "gitBlob": "fa214c900af5560a4e841542f2cb95758910b220",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4319,
+      "sha256": "bde89b8db68ce274b76bc737f978ae78f72ec3eddba90ea212e1df260ae4b3ea",
+      "gitBlob": "6bb27e5f6b91c363dca6f856211b9fbc70ca3c38",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "DEPENDENCY-QUALIFIER.py",
+      "bytes": 2993,
+      "sha256": "ebe34274233b0d3abdcaddce01a601c7032fd42a8d3b5cb121c12383546f693a",
+      "gitBlob": "30bb76d285a7b71fe5eca63f0d680343a46e711a",
+      "kind": "candidate control or evidence",
+      "mode": "100644"
+    },
+    {
+      "path": "Diagnostics/ORIGINAL-BLOB-METADATA-SHAPE.json",
+      "bytes": 606,
+      "sha256": "549483a13c290ed44a9b744b5a9421037957d0f426ed5d3b600c9081a0b9f50f",
+      "gitBlob": "37810960e8b86c225b04c871d50d4468444fbd13",
+      "kind": "retained metadata diagnostic",
+      "mode": "100644"
+    },
+    {
+      "path": "Original/RUN.py",
+      "bytes": 4854,
+      "sha256": "b46b9b8757ef4b919bb0963605a48de0ef335e39649ff299da4085cb7363a765",
+      "gitBlob": "1661381a523755efc993560579ea69f4c39ac49f",
+      "kind": "retained original source",
+      "mode": "100644"
+    },
+    {
+      "path": "Original/CLOSE.py",
+      "bytes": 3540,
+      "sha256": "892df8582008ea1e4659f91832b1af69721555869c16318c08c3143dfe605857",
+      "gitBlob": "45fc5cbdcd2dc369179f927855f3fe33ad7a04b2",
+      "kind": "retained original source",
+      "mode": "100644"
+    },
+    {
+      "path": "Original/STAGE.py",
+      "bytes": 10769,
+      "sha256": "f4d268406ca35d85be05aa0f9f84582459c7f994d5ec209618881c0f7995b548",
+      "gitBlob": "9347e5d019a8b99977dec7c6ac0804ea204a186e",
+      "kind": "retained original source",
+      "mode": "100644"
+    }
+  ],
+  "sourceCandidateManifest": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+  "productSourcePeer": "2b5eb3846a26fcda94c88b9d66a86f5e4da998e1",
+  "productRootSourceReview": "3f604369d57b3ba1b373a7f43de92693787210bc",
+  "originalControl": {
+    "runParent": "1661381a523755efc993560579ea69f4c39ac49f",
+    "closeParent": "45fc5cbdcd2dc369179f927855f3fe33ad7a04b2",
+    "stageParent": "9347e5d019a8b99977dec7c6ac0804ea204a186e",
+    "processControlBytes": 878,
+    "processControlSHA256": "bf72d5463be4a11d9aa3b993c022f483d84d08b6725ef3d3e37925f2f71a38b1",
+    "pairedProbeBytes": 389,
+    "pairedProbeSHA256": "b90f5e1411ceddf0c8dae611f3920dae76418c909d1d3efefbe5d180317cab9c",
+    "stageSharedHelpersBytes": 557,
+    "stageSharedHelpersSHA256": "95ad3097a790d25d6d60bf490100d5bd18b138c7adf2a665de07d3d76ded6aab"
+  },
+  "actualMetadataOnly": {
+    "dependencyQualification": true,
+    "regularDependencyRows": 127,
+    "pythonSymlinks": 1,
+    "stageSourceASTParsed": true,
+    "runSourceASTParsed": true,
+    "closeSourceASTParsed": true,
+    "productImportedOrExecuted": false
+  },
+  "futureRuntime": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01",
+    "sourceRows": 3,
+    "sourceLogicalBytes": 830789,
+    "forecastDiskBytes": 16777216,
+    "forecastRAMBytes": 134217728,
+    "authority": false,
+    "stage": false,
+    "producer": false,
+    "check": false,
+    "outputIdentity": null,
+    "native": "NOT_RUN"
+  },
+  "guide": "Root independently owns the existing SYSTEM_SURFACE_ACTIONS.md update; no guide source is changed in this packet.",
+  "refsOrCommitsChanged": false
+}

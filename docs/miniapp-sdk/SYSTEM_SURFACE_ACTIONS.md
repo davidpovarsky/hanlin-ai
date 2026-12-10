@@ -104,6 +104,37 @@ invocations are real outcomes, not successful empty results. Direct system Share
 return behavior and the complete Shortcuts-to-extension-to-next-action flow still
 require OS acceptance evidence.
 
+### Request cancellation by invocation ID
+
+**Request MiniApp Cancellation** accepts the exact UUID of an invocation already
+recorded in the current host's durable queue. It requests cancellation through
+the existing store and returns that receipt's recorded status as a String. It
+runs as a background App Intent and does not open the containing app.
+
+| State before the request | Returned status | Meaning |
+| --- | --- | --- |
+| Queued | `cancelled` | The original store cancels the queued invocation before execution. |
+| Running | `running` | Cancellation has been requested. The existing execution owner still has to stop or finish its work and publish its actual outcome. |
+| Terminal | The unchanged terminal status, such as `succeeded` or `cancelled` | The retained result is preserved, including a success committed after an earlier cancellation request. |
+| Missing or invalid ID | The existing missing-invocation or invalid-ID error | Another invocation is never selected. |
+
+The returned status is a snapshot; it is not a promise that running work has
+stopped. Use **Get MiniApp Result** with the same invocation ID after completion
+to read a successful result. Get continues to report pending, cancelled and
+failed outcomes through its existing errors.
+
+For the Share route, keep the prepared request's exact `command.id`. Prepare
+alone does not enqueue the invocation, so a cancellation request before Share
+admits it reports a missing invocation. The request does not replace the
+extension's own Cancel control or directly dismiss its interface. A Snippet
+session UUID is a separate presentation identity and is not a queue receipt for
+this action. Do not substitute the latest request or another host's ID.
+
+The action source and its isolated fixtures accompany this contract. Actual
+AppIntents discovery, background cancellation and following-Shortcut consumption
+remain native acceptance gates; publish a matching host before advertising the
+action as installed.
+
 ### Declare one native program for both surfaces
 
 Merge this fragment into an existing Expo package whose prepared foreground

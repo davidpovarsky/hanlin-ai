@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ACTUAL_RESOURCE_AND_INTEGRATION_PACKET_READBACK",
+  "manifest": {
+    "path": "MANIFEST.json",
+    "bytes": 16835,
+    "sha256": "306a8c648649ff4ccd5dd73050a7403f60a9fe41158cf5f07c0637e2d5fd5275",
+    "gitBlob": "97911640912b5f70360900268694cf5ee0e8b7d5",
+    "mode": "100644"
+  },
+  "actualNewEvidence": [
+    {
+      "path": "Actual/INITIAL-SOURCE-FREEZE.json",
+      "bytes": 1261,
+      "sha256": "e63e75daea15923e0cbd2825c1f05b7540f53534f6379a2ca691744a8ee09401",
+      "gitBlob": "899139946a730cf0c0d59649e812f76b4eac6924",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/GENERATED-SOURCE-FREEZE.json",
+      "bytes": 1597,
+      "sha256": "8933e9b759a357adfad7c611a87dce61c828ead452af6efc4e21e929408b85a9",
+      "gitBlob": "12253d79481e7c740ada16afdd403646c180f580",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/AUTHORITY-generator.json",
+      "bytes": 739,
+      "sha256": "415107b31e7b903d57698570719c046b4ad4f9a5e2bb5fd92b3b60f834eb6080",
+      "gitBlob": "db3e14437009bdd64ddd33528b72cddc9513ff12",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/AUTHORITY-check.json",
+      "bytes": 731,
+      "sha256": "88d2c8d9bf5b4fe6b11a35df137ca5bfb0f9355a8e221abf78699ea598bd9925",
+      "gitBlob": "58591e6047c2fcd4195451f0e5e601ada39227ef",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/stage01/RESULT.json",
+      "bytes": 1122,
+      "sha256": "4beef0de9fe8c4083076acb3efda3f608715c79ccfe9f152caea7d6b28db1ca8",
+      "gitBlob": "534302d5aa7145a5697be71fb076a188161d4b07",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/capture-generated01/RESULT.json",
+      "bytes": 1352,
+      "sha256": "a7755778d84dc3a3f22664486ab0121c6e8e91d346db4be2d62a9ea25d7a4d9e",
+      "gitBlob": "807bde0d3721bb14075b844970febb3c5d1ced6c",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/actual-generator01/RESULT.json",
+      "bytes": 2082,
+      "sha256": "8b0c2f303c2dfd49a33b8f7fd2a9a9e1eda7e09f8b8309ee12fbfcae7da8e7f5",
+      "gitBlob": "820c30c8e4b4d254e1cfbb080cac82986faed7fb",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/actual-generator01/PAIRED-CLOSURE.json",
+      "bytes": 1722,
+      "sha256": "41edae623f75a0a2c31186deb8a695a0629250c3f44fe187f7f2af053017cf50",
+      "gitBlob": "45e47e2287918fb51e19429532a73d53e4380a45",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/actual-check01/RESULT.json",
+      "bytes": 2093,
+      "sha256": "30b66737c1bc830b3ccfdd2f0aa1454654ae10a4df6a1934bf03faec792b249d",
+      "gitBlob": "2eaf1cec92ce6e04f1e55e1348ef0101c2a21e01",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/actual-check01/PAIRED-CLOSURE.json",
+      "bytes": 1718,
+      "sha256": "7dd395d19048ac2c91cc34130efdfae1fffde9c0be908ea67be881ce148e057a",
+      "gitBlob": "3a0ccf4d4c69b97263ee5941c79cf61e223b9782",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/root-review01/STAGE-ACCEPTANCE.json",
+      "bytes": 1493,
+      "sha256": "5873cd67459b7671f105a007e25cecd24deedd97b853215bfd296f030efb89ca",
+      "gitBlob": "79854bccc50642d84d56c585ca3a93b90dff3e53",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/RUN.py",
+      "bytes": 6107,
+      "sha256": "eb9321dc8482bc17c0c3421e3e33f5232a8b52d6c196b6e699b1f7cd581c894a",
+      "gitBlob": "99049c6c3ca0ba2122429a9e7ef634510f0369cd",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/ROOT-AUTHORITY.json",
+      "bytes": 2217,
+      "sha256": "7edded13b24ae43703633a8e39f8e57f0ffaf326b947cb73c80fa884787e6afc",
+      "gitBlob": "c095658c987a021e30976854bd954cd81af1fdfc",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/NOTICE.json",
+      "bytes": 160,
+      "sha256": "0940d7de57fe0c81bab19be100254d5411c728564f07cb18ec1d8fc7d7c3ee5c",
+      "gitBlob": "a67ca4dd3240e5c71321d106dbc8a9f7cf7063b8",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/Providers/stage.json",
+      "bytes": 1701,
+      "sha256": "96d0b9ad9103f48c388c5149db63d548f28266ac02b4c3f676897ae5a1a0c60c",
+      "gitBlob": "d882332695f6c832de6d9f424edbefbc17fb21a2",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/Providers/generator.json",
+      "bytes": 2846,
+      "sha256": "e1b38e9d91db25563aa20272e9f6856a8c004e7f365a3aadb64d19b41c638618",
+      "gitBlob": "ca58434183dfcda4ed3e9dce58e57a9addc160c9",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/Providers/capture.json",
+      "bytes": 1934,
+      "sha256": "c8012933c2ddf824847e9abbc92d846ae238c97be24944f5366740fe9fd1e705",
+      "gitBlob": "8b641722c6505fe7864e453e3c4f185f27ce35e7",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/Providers/generator-close.json",
+      "bytes": 2128,
+      "sha256": "d949e688fc75c9eab8e5cf9ba66fa350afc1170957e336c3e53baa6cc6415916",
+      "gitBlob": "6a8030c7203d71bbbf8a4e4bdbbed476e4a90405",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/Providers/check.json",
+      "bytes": 2855,
+      "sha256": "5d32ea69ba7145389a30bbcbf162c5608d3049b46f068d407a7c74878b21cf41",
+      "gitBlob": "caa9c35413f9697873819b5e2a69626711335fae",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/Providers/check-close.json",
+      "bytes": 2120,
+      "sha256": "e34a1aa26f5703760d14182f72c025cb09be9de683edc0dc3b2f267c206ea631",
+      "gitBlob": "2ce768c91e652b13ba3853cf5480f43da078c233",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/ROOT-GENERATED-SEMANTIC-CHECK.json",
+      "bytes": 2261,
+      "sha256": "08b0b6105d6a854a5fae11a9c2d1099412153a55147a34d800e36dcfd2378560",
+      "gitBlob": "67935a806b69a02c23cdc8c61760db03f4891f7a",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "Actual/READ-DIAGNOSTIC.json",
+      "bytes": 380,
+      "sha256": "56038c954490d8325ae7931ec8bd1501064d19b00a5f0bd6b70040ccc4ae73ea",
+      "gitBlob": "21e54f11dcf4a56a8487e15bb1c7ec85af4085eb",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "ROOT-ACCEPTANCE.json",
+      "bytes": 6571,
+      "sha256": "1b8781dcb62030834e17f11eaa4bf8332b472758bb254deb76be75091600dec1",
+      "gitBlob": "975b92a177aad18cc0925bd4f07c98003afd5baf",
+      "fullByteReadbackExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2891,
+      "sha256": "0ef2bcfd04dfe84deb52933114bcf847207c4a55f4e9cc5ac7d25f8525d0480a",
+      "gitBlob": "10ccaaf51dc78e414a346ee6c3acded8df5ee375",
+      "fullByteReadbackExact": true
+    }
+  ],
+  "actualGeneratedProduct": {
+    "bytes": 62062,
+    "sha256": "f425cca6584db9dead42bc27d84d888aaedd2cc74310c7fb77d740f461121675",
+    "gitBlob": "fcd504a51da9d37c8b2734052bd58c5269963fe3",
+    "completeCreateFetchEquality": true
+  },
+  "authoredProductSourceReview": {
+    "peer": "2b5eb3846a26fcda94c88b9d66a86f5e4da998e1",
+    "root": "3f604369d57b3ba1b373a7f43de92693787210bc",
+    "guide": "549db818b28166a739836ddd754910b2fd091990",
+    "existingValidFullByteReviewsRetained": true
+  },
+  "operativeControls": {
+    "manifest": "95ce324109a1e72923c62aea27dcbb37cb60238c",
+    "readback": "46cc4e33aabf80554fd908b99f5b5504f7e9854c",
+    "existingValidFullByteReviewsRetained": true
+  },
+  "currentBaseSixPreimagesExact": true,
+  "newEvidenceFullReadbackCount": 24,
+  "manifestFullReadbackExact": true,
+  "productOrTestReplays": 0,
+  "native": "NOT_RUN"
+}

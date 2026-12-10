@@ -1,0 +1,226 @@
+diff --git a/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift
+new file mode 100644
+--- /dev/null
++++ b/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift
+@@ -0,0 +1,40 @@
++import AppIntents
++import Foundation
++
++/// Requests cancellation for one exact invocation in the current host's store.
++/// The recorded status is a snapshot, not a promise that running work has stopped.
++public struct HanlinCancelInvocationIntent: AppIntent {
++    #if compiler(>=6.4)
++    @available(iOS 27.0, macOS 27.0, macCatalyst 27.0, tvOS 27.0, watchOS 27.0, visionOS 27.0, *)
++    public static var allowedExecutionTargets: IntentExecutionTargets {
++        [.main, .appIntentsExtension]
++    }
++    #endif
++
++    public static let title = LocalizedStringResource("Request MiniApp Cancellation", table: "HanlinAppIntents")
++    public static let description = IntentDescription(LocalizedStringResource("Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.", table: "HanlinAppIntents"))
++    public static let supportedModes: IntentModes = [.background]
++
++    @Parameter(title: LocalizedStringResource("Invocation", table: "HanlinAppIntents"))
++    public var invocationID: String
++
++    public init() { invocationID = "" }
++    public init(invocationID: UUID) { self.invocationID = invocationID.uuidString }
++
++    public func perform() async throws -> some IntentResult & ReturnsValue<String> {
++        let id = try HanlinInvocationResultFile.invocationID(from: invocationID)
++        let store = try HanlinScriptExtensionStore()
++        return .result(value: try Self.requestCancellation(id, from: store))
++    }
++
++    static func requestCancellation(_ id: UUID, from store: HanlinScriptExtensionStore) throws -> String {
++        try Task.checkCancellation()
++        do {
++            // The original store cancels queued work, requests cancellation of
++            // running work, and leaves every terminal receipt unchanged.
++            return try store.requestCancellation(id).status.rawValue
++        } catch HanlinInvocationQueueError.missingCommand {
++            throw HanlinGetInvocationResultError.missing
++        }
++    }
++}
+diff --git a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift
+--- a/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift
++++ b/Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift
+@@ -1,3 +1,4 @@
++import AppIntents
+ import Foundation
+ import HanlinPlatformContracts
+ @testable import HanlinScriptExtensions
+@@ -388,6 +389,102 @@
+         let result = try await execution.value
+         #expect(result?.status == .cancelled && result?.value == nil && result?.cancellationRequested == true)
+     }
++
++    @Test(arguments: ["", "latest", "../ResumeQueue"])
++    func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {
++        var intent = HanlinCancelInvocationIntent()
++        intent.invocationID = value
++        do {
++            _ = try await intent.perform()
++            Issue.record("An invalid exact invocation identifier was accepted.")
++        } catch {
++            #expect(error as? HanlinGetInvocationResultError == .invalidInvocation)
++        }
++    }
++
++    @Test func cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), other = try command()
++        try store.enqueue(other)
++        let missing = UUID()
++        #expect(missing != other.id)
++        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
++        let original = try Data(contentsOf: otherFile)
++        #expect(throws: HanlinGetInvocationResultError.missing) {
++            try HanlinCancelInvocationIntent.requestCancellation(missing, from: store)
++        }
++        #expect(try store.receipt(for: missing) == nil)
++        #expect(try Data(contentsOf: otherFile) == original)
++    }
++
++    @Test(arguments: [false, true])
++    func cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running: Bool) throws {
++        let root = temporaryRoot(), separateRoot = temporaryRoot()
++        defer {
++            try? FileManager.default.removeItem(at: root)
++            try? FileManager.default.removeItem(at: separateRoot)
++        }
++        let store = HanlinScriptExtensionStore(root: root)
++        let separate = HanlinScriptExtensionStore(root: separateRoot)
++        let selected = try command(), other = try command(app: "demo.two")
++        try store.enqueue(selected); try store.enqueue(other)
++        try separate.enqueue(selected)
++        if running { _ = try #require(try store.claim(selected.id)) }
++        let before = try #require(try store.receipt(for: selected.id))
++        let otherFile = root.appending(path: "ResumeQueue/\(other.id.uuidString.lowercased()).json")
++        let separateFile = separateRoot.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
++        let otherBytes = try Data(contentsOf: otherFile), separateBytes = try Data(contentsOf: separateFile)
++        let intent = HanlinCancelInvocationIntent(invocationID: selected.id)
++        #expect(intent.invocationID == selected.id.uuidString)
++        #expect(HanlinCancelInvocationIntent.supportedModes == [.background])
++        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
++                == (running ? "running" : "cancelled"))
++        let recorded = try #require(try HanlinScriptExtensionStore(root: root).receipt(for: selected.id))
++        #expect(recorded.invocationID == selected.id && recorded.cancellationRequested)
++        #expect(recorded.status == (running ? .running : .cancelled))
++        #expect(recorded.leaseID == before.leaseID && recorded.leaseExpiresAt == before.leaseExpiresAt)
++        #expect(recorded.attempt == before.attempt && recorded.value == before.value && recorded.failure == before.failure)
++        #expect(try Data(contentsOf: otherFile) == otherBytes)
++        #expect(try Data(contentsOf: separateFile) == separateBytes)
++    }
++
++    @Test func cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), selected = try command()
++        let claim = try #require(try store.enqueueAndClaim(selected))
++        _ = try store.requestCancellation(selected.id)
++        let value = HanlinValue.string("Original owner result after a cancellation request")
++        try store.complete(claim, status: .succeeded, value: value)
++        let receipt = try #require(try store.receipt(for: selected.id))
++        #expect(receipt.status == .succeeded && receipt.cancellationRequested && receipt.value == value)
++        let record = root.appending(path: "ResumeQueue/Receipts/\(selected.id.uuidString.lowercased()).json")
++        let bytes = try Data(contentsOf: record)
++        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store) == "succeeded")
++        #expect(try store.receipt(for: selected.id) == receipt)
++        #expect(try Data(contentsOf: record) == bytes)
++    }
++
++    @Test func cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() async throws {
++        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }
++        let store = HanlinScriptExtensionStore(root: root), selected = try command()
++        try store.enqueue(selected)
++        let record = root.appending(path: "ResumeQueue/\(selected.id.uuidString.lowercased()).json")
++        let bytes = try Data(contentsOf: record)
++        let receipt = try #require(try store.receipt(for: selected.id))
++        let request = Task<Void, Error> {
++            // The existing reader test uses the same deterministic self-cancellation.
++            withUnsafeCurrentTask { $0?.cancel() }
++            #expect(Task.isCancelled)
++            _ = try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)
++        }
++        do {
++            try await request.value
++            Issue.record("A pre-cancelled task requested invocation cancellation.")
++        } catch is CancellationError {}
++        #expect(!Task.isCancelled)
++        #expect(try store.receipt(for: selected.id) == receipt)
++        #expect(try Data(contentsOf: record) == bytes)
++    }
+ }
+ 
+ private actor InvocationStartSignal {
+diff --git a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+--- a/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
++++ b/Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings
+@@ -29541,6 +29541,50 @@
+           }
+         }
+       }
++    },
++    "Request MiniApp Cancellation": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Request MiniApp Cancellation"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "בקשת ביטול להפעלת מיני־אפליקציה"
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "请求取消迷你应用调用"
++          }
++        }
++      }
++    },
++    "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.": {
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "מבקשת לבטל הפעלה של מיני־אפליקציה לפי המזהה המדויק, בלי לפתוח את האפליקציה. מחזירה את המצב המתועד; פעולה שכבר רצה עדיין עשויה להסתיים."
++          }
++        },
++        "zh-Hans": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "无需打开应用即可请求取消指定的迷你应用调用。返回已记录的状态；正在运行的操作仍可能完成。"
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+diff --git a/Scripts/SDK/generate_app_intents_resources.py b/Scripts/SDK/generate_app_intents_resources.py
+--- a/Scripts/SDK/generate_app_intents_resources.py
++++ b/Scripts/SDK/generate_app_intents_resources.py
+@@ -82,6 +82,12 @@
+     "This MiniApp action has not finished yet. Get its result after it finishes.",
+ )
+ 
++# Exact cancellation requests use the same original host-localized table.
++KEYS += (
++    "Request MiniApp Cancellation",
++    "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.",
++)
++
+ # Confirmed native snippets reuse the same original host table.
+ KEYS += (
+     "Run MiniApp Snippet",

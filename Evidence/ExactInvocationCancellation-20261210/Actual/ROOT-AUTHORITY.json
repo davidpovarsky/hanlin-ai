@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "execute": true,
+  "phases": {
+    "generator": 1,
+    "check": 1
+  },
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-exact-invocation-cancellation-resources-actual01",
+  "stageTemplateSHA256": "56c60ad4c1f5e804c1d3bb29c9b1a7398b35f34b0602676ad6be53762b089338",
+  "controlBundleSHA256": "5d0193ea9db5baa5631afe9b999c27a9583b9016935e88544f6b9b39871633a1",
+  "sourceManifestGit": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+  "sourcePeerGit": "2b5eb3846a26fcda94c88b9d66a86f5e4da998e1",
+  "rootSourceReviewGit": "3f604369d57b3ba1b373a7f43de92693787210bc",
+  "forecastDiskBytes": 16777216,
+  "forecastRAMBytes": 134217728,
+  "minimumFreeBytes": 5368709120,
+  "minimumMemAvailableBytes": 1073741824,
+  "runtimeNotice": "msg-3c1a8ef095484628a43e91a0029a0259",
+  "currentPeerQualification": {
+    "canonicalNotice": "msg-3c1a8ef095484628a43e91a0029a0259",
+    "accounting": "Reuse only the existing Share16MiB/128MiB inclusive scope. No new reservation, no decrease of foreign positive scopes; P's historical grep PID closure remains unknown and its metadata scope remains counted.",
+    "agents": "Source, Presentation and Share are Git/in-memory only during this phase.",
+    "lastRootInboxRead": "inbox1615_root",
+    "otherObservedGCPScopes": [
+      "VReader256MiB/1GiB inclusive",
+      "Pinkha three64MiB/.25GiB source lanes",
+      "Other retained owner scopes unchanged"
+    ]
+  },
+  "currentHostQualification": {
+    "record": "ROOT-CURRENT-QUALIFICATION.json",
+    "time": "2026-12-10T16:24:37.716793+00:00",
+    "minimumFreeObserved": 22666326016,
+    "minimumMemAvailableObserved": 6613020672,
+    "namespaceAbsentBothSamples": true,
+    "mustRecheckWithinStageAndEachPhase": true
+  },
+  "status": "ROOT_FINITE_ORIGINAL_PRODUCER_AUTHORITY; one generator then one check only with original successful-result/closure gates; no automatic retries; no Mac/native/installer/ref permission.",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "controlManifestGit": "95ce324109a1e72923c62aea27dcbb37cb60238c",
+  "controlReadbackGit": "46cc4e33aabf80554fd908b99f5b5504f7e9854c"
+}

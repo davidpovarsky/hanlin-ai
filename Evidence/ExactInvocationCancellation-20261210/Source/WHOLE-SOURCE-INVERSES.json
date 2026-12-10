@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "checks": "Exact in-memory byte reversals and forward patch application only; not Swift compilation or test execution.",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "operation": "remove newly added file",
+      "original": null,
+      "candidate": {
+        "bytes": 2003,
+        "sha256": "741f081f06f7ac255cc8edfdbddb99c2319aef1892a80153f91a672470b91fb7",
+        "gitBlob": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b"
+      }
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "operation": "remove the sole AppIntents import and exact inserted test span",
+      "insertions": [
+        "import AppIntents\n",
+        "\n\n    @Test(arguments: [\"\", \"latest\", \"../ResumeQueue\"])\n    func cancellationIntentRejectsMalformedIDsBeforeOpeningTheStore(value: String) async throws {\n        var intent = HanlinCancelInvocationIntent()\n        intent.invocationID = value\n        do {\n            _ = try await intent.perform()\n            Issue.record(\"An invalid exact invocation identifier was accepted.\")\n        } catch {\n            #expect(error as? HanlinGetInvocationResultError == .invalidInvocation)\n        }\n    }\n\n    @Test func cancellationIntentReportsAnExactMissingInvocationWithoutSelectingAnother() throws {\n        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root), other = try command()\n        try store.enqueue(other)\n        let missing = UUID()\n        #expect(missing != other.id)\n        let otherFile = root.appending(path: \"ResumeQueue/\\(other.id.uuidString.lowercased()).json\")\n        let original = try Data(contentsOf: otherFile)\n        #expect(throws: HanlinGetInvocationResultError.missing) {\n            try HanlinCancelInvocationIntent.requestCancellation(missing, from: store)\n        }\n        #expect(try store.receipt(for: missing) == nil)\n        #expect(try Data(contentsOf: otherFile) == original)\n    }\n\n    @Test(arguments: [false, true])\n    func cancellationIntentReturnsTheRecordedStatusForOnlyTheSelectedStoreAndID(running: Bool) throws {\n        let root = temporaryRoot(), separateRoot = temporaryRoot()\n        defer {\n            try? FileManager.default.removeItem(at: root)\n            try? FileManager.default.removeItem(at: separateRoot)\n        }\n        let store = HanlinScriptExtensionStore(root: root)\n        let separate = HanlinScriptExtensionStore(root: separateRoot)\n        let selected = try command(), other = try command(app: \"demo.two\")\n        try store.enqueue(selected); try store.enqueue(other)\n        try separate.enqueue(selected)\n        if running { _ = try #require(try store.claim(selected.id)) }\n        let before = try #require(try store.receipt(for: selected.id))\n        let otherFile = root.appending(path: \"ResumeQueue/\\(other.id.uuidString.lowercased()).json\")\n        let separateFile = separateRoot.appending(path: \"ResumeQueue/\\(selected.id.uuidString.lowercased()).json\")\n        let otherBytes = try Data(contentsOf: otherFile), separateBytes = try Data(contentsOf: separateFile)\n        let intent = HanlinCancelInvocationIntent(invocationID: selected.id)\n        #expect(intent.invocationID == selected.id.uuidString)\n        #expect(HanlinCancelInvocationIntent.supportedModes == [.background])\n        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)\n                == (running ? \"running\" : \"cancelled\"))\n        let recorded = try #require(try HanlinScriptExtensionStore(root: root).receipt(for: selected.id))\n        #expect(recorded.invocationID == selected.id && recorded.cancellationRequested)\n        #expect(recorded.status == (running ? .running : .cancelled))\n        #expect(recorded.leaseID == before.leaseID && recorded.leaseExpiresAt == before.leaseExpiresAt)\n        #expect(recorded.attempt == before.attempt && recorded.value == before.value && recorded.failure == before.failure)\n        #expect(try Data(contentsOf: otherFile) == otherBytes)\n        #expect(try Data(contentsOf: separateFile) == separateBytes)\n    }\n\n    @Test func cancellationIntentPreservesACompletedResultDespiteAnEarlierCancellationRequest() throws {\n        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root), selected = try command()\n        let claim = try #require(try store.enqueueAndClaim(selected))\n        _ = try store.requestCancellation(selected.id)\n        let value = HanlinValue.string(\"Original owner result after a cancellation request\")\n        try store.complete(claim, status: .succeeded, value: value)\n        let receipt = try #require(try store.receipt(for: selected.id))\n        #expect(receipt.status == .succeeded && receipt.cancellationRequested && receipt.value == value)\n        let record = root.appending(path: \"ResumeQueue/Receipts/\\(selected.id.uuidString.lowercased()).json\")\n        let bytes = try Data(contentsOf: record)\n        #expect(try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store) == \"succeeded\")\n        #expect(try store.receipt(for: selected.id) == receipt)\n        #expect(try Data(contentsOf: record) == bytes)\n    }\n\n    @Test func cancellationIntentDoesNotWriteFromAnAlreadyCancelledTask() async throws {\n        let root = temporaryRoot(); defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root), selected = try command()\n        try store.enqueue(selected)\n        let record = root.appending(path: \"ResumeQueue/\\(selected.id.uuidString.lowercased()).json\")\n        let bytes = try Data(contentsOf: record)\n        let receipt = try #require(try store.receipt(for: selected.id))\n        let request = Task<Void, Error> {\n            // The existing reader test uses the same deterministic self-cancellation.\n            withUnsafeCurrentTask { $0?.cancel() }\n            #expect(Task.isCancelled)\n            _ = try HanlinCancelInvocationIntent.requestCancellation(selected.id, from: store)\n        }\n        do {\n            try await request.value\n            Issue.record(\"A pre-cancelled task requested invocation cancellation.\")\n        } catch is CancellationError {}\n        #expect(!Task.isCancelled)\n        #expect(try store.receipt(for: selected.id) == receipt)\n        #expect(try Data(contentsOf: record) == bytes)\n    }"
+      ],
+      "restored": {
+        "bytes": 25447,
+        "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e",
+        "gitBlob": "477b432835a9dba0c0b9aa4220604845d61efba2"
+      },
+      "original": {
+        "bytes": 25447,
+        "sha256": "e6ae932f6fd5fbbd8fe6c605b26d7a3221cea4feb68999d1d1edab2c8abe638e",
+        "gitBlob": "477b432835a9dba0c0b9aa4220604845d61efba2"
+      }
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "operation": "remove only the exact appended catalog entry span",
+      "insertion": ",\n    \"Request MiniApp Cancellation\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Request MiniApp Cancellation\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"בקשת ביטול להפעלת מיני־אפליקציה\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"请求取消迷你应用调用\"\n          }\n        }\n      }\n    },\n    \"Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.\": {\n      \"localizations\": {\n        \"en\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.\"\n          }\n        },\n        \"he\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"מבקשת לבטל הפעלה של מיני־אפליקציה לפי המזהה המדויק, בלי לפתוח את האפליקציה. מחזירה את המצב המתועד; פעולה שכבר רצה עדיין עשויה להסתיים.\"\n          }\n        },\n        \"zh-Hans\": {\n          \"stringUnit\": {\n            \"state\": \"translated\",\n            \"value\": \"无需打开应用即可请求取消指定的迷你应用调用。返回已记录的状态；正在运行的操作仍可能完成。\"\n          }\n        }\n      }\n    }",
+      "restored": {
+        "bytes": 761820,
+        "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+        "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+      },
+      "original": {
+        "bytes": 761820,
+        "sha256": "89eb37bce0fdd52fe283c6cc3aa053605884388e18466ac52f9ce8f69e446691",
+        "gitBlob": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+      }
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "operation": "remove only the exact KEYS tuple insertion",
+      "insertion": "# Exact cancellation requests use the same original host-localized table.\nKEYS += (\n    \"Request MiniApp Cancellation\",\n    \"Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.\",\n)\n\n",
+      "restored": {
+        "bytes": 6638,
+        "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+        "gitBlob": "57f90f271e5f5e0fb5973bba33b7b66592696a2c"
+      },
+      "original": {
+        "bytes": 6638,
+        "sha256": "2b37a2164138973054b4bf296806a8f9dbce8db88b251232db944ad5ea004a72",
+        "gitBlob": "57f90f271e5f5e0fb5973bba33b7b66592696a2c"
+      }
+    }
+  ],
+  "forwardPatch": {
+    "kind": "in-memory metadata forward application only; no project files touched",
+    "reports": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+        "hunks": 1,
+        "exactFullCandidate": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+        "hunks": 2,
+        "exactFullCandidate": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "hunks": 1,
+        "exactFullCandidate": true
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "hunks": 1,
+        "exactFullCandidate": true
+      }
+    ],
+    "passed": true
+  }
+}

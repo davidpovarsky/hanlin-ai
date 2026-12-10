@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_CANCELLATION_SOURCE_REVIEW_BEFORE_ORIGINAL_PRODUCER",
+  "reviewer": {
+    "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+    "conversation": "conv-3be487f363704f81bcec61339386b15f"
+  },
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedAuthorBase": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "currentIntegrationBase": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "authorManifest": "ee27ff85866309ff14d03c3019ff5ab91839e6c5",
+  "authorReadback": "86a5c4c79a950308a73ba9e5a1c86a053bbf37a9",
+  "independentPeer": {
+    "gitBlob": "2b5eb3846a26fcda94c88b9d66a86f5e4da998e1",
+    "bytes": 29723,
+    "sha256": "b6f2261d1042143a037cf94335515819b03af848fb51902f52ff4b9ace5e7fc4",
+    "completeRawReadbackExact": true
+  },
+  "payloads": {
+    "count": 10,
+    "bytes": 858794,
+    "fullRawIdentitiesVerified": true
+  },
+  "rootWholeSourceReview": {
+    "kind": "IN_MEMORY_SOURCE_REVIEW_ONLY",
+    "rows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+        "candidateExact": true,
+        "operation": "remove newly added file",
+        "requiresCurrentTreeAbsence": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+        "candidateExact": true,
+        "wholePreimageExact": true,
+        "inverseSpans": 2,
+        "originalGit": "477b432835a9dba0c0b9aa4220604845d61efba2"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+        "candidateExact": true,
+        "wholePreimageExact": true,
+        "inverseSpans": 1,
+        "originalGit": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b"
+      },
+      {
+        "path": "Scripts/SDK/generate_app_intents_resources.py",
+        "candidateExact": true,
+        "wholePreimageExact": true,
+        "inverseSpans": 1,
+        "originalGit": "57f90f271e5f5e0fb5973bba33b7b66592696a2c"
+      }
+    ],
+    "oldCatalogEntries": 1469,
+    "newCatalogEntries": 1471,
+    "oldHostEntries": 101,
+    "additions": [
+      "Request MiniApp Cancellation",
+      "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish."
+    ],
+    "oldEntriesExact": true,
+    "oldHostCanonicalJoinExact": true,
+    "renderAndMainExact": true,
+    "generatorExecuted": false,
+    "nativeRun": false
+  },
+  "currentPreimages": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "absent": true,
+      "currentRoot": "ac1f71d3f0941c2b833245877288389b8966695d"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "git": "477b432835a9dba0c0b9aa4220604845d61efba2",
+      "currentExact": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "git": "6a1b2dcdcf2d5895f21d2b9bcca2d9b6d9b7770b",
+      "currentExact": true
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "git": "57f90f271e5f5e0fb5973bba33b7b66592696a2c",
+      "currentExact": true
+    }
+  ],
+  "originalHost": {
+    "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+    "gitBlob": "8d32a9fb4d8d90aab54fa38b7958cf8dad93aee0",
+    "bytes": 60414,
+    "sha256": "5e4a8e9e1677a32b42d89af8e86a0fa9f6b0cebeb9758fc02bd08e1ae70cd6af",
+    "currentAc1Exact": true,
+    "newProjection": "NOT_GENERATED"
+  },
+  "behaviorReview": [
+    "Exact original Get background execution policy and UUID parser; parser precedes default-store construction.",
+    "Original host-scoped store is created before the helper cancellation check. This certifies no request from a pre-cancelled helper call, not absence of OS container lookup.",
+    "One synchronous lock-protected requestCancellation call returns its exact status.rawValue. Queued cancellation and running cancellation request remain distinct.",
+    "Terminal records remain unchanged and the existing executor still owns cancellation, actual handler drain and terminal outcomes.",
+    "Only missingCommand maps to the original localized missing error; other store errors and CancellationError propagate.",
+    "Existing package inclusion chain and auto-discovered target are reused; no new registry, queue, runtime, namespace or fallback."
+  ],
+  "nativeTests": {
+    "originalMethods": 19,
+    "newMethods": 5,
+    "newExpandedCases": 8,
+    "totalMethods": 24,
+    "totalExpandedCases": 27,
+    "status": "NOT_RUN",
+    "meaning": "All original bytes preserved; new fixtures isolated and deterministic. Terminal store fixture does not claim an actual handler race."
+  },
+  "originalProducerPlan": "c5ec5e33fff7a35e54a346a0fc80283ca78e3575",
+  "remaining": [
+    "Review and freshly admit original producer controller/input/tool/resource bindings.",
+    "Run original generator then its --check once with actual output/source/closure verification.",
+    "Include actual generated host table and existing guide before publication.",
+    "Swift compilation, AppIntents extraction/discovery, native tests and actual background cancellation plus following-Shortcut consumption."
+  ],
+  "sourceVerdict": "CLEAR_PENDING_ORIGINAL_RESOURCE_PRODUCTION_AND_NATIVE_ACCEPTANCE",
+  "runtimeOrGeneratorExecuted": false,
+  "refsUpdated": false
+}

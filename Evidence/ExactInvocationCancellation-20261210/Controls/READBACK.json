@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "packet": "share-exact-invocation-cancellation-resources-source01",
+  "manifest": {
+    "gitBlob": "95ce324109a1e72923c62aea27dcbb37cb60238c",
+    "bytes": 7047,
+    "sha256": "c17b8b91afc02382e4e09a6bf5738ce51613490d0c120e6ea032df4b85938210",
+    "fullByteReadbackExact": true
+  },
+  "payloads": {
+    "count": 18,
+    "bytes": 271681,
+    "uniqueGitBlobs": 18,
+    "newlyCreatedAndReadBack": 15,
+    "retainedOriginalsReadBack": 3,
+    "allRawBodiesExact": true
+  },
+  "controlBundle": {
+    "gitBlob": "e181455c96f57430a09f0f0c2eea11313147be72",
+    "bytes": 81661,
+    "embeddedFiles": 5,
+    "allRawEmbeddedBodiesJoin": true
+  },
+  "wholeInverses": {
+    "runGroups": 8,
+    "closeGroups": 6,
+    "stageSurroundingSpans": 2,
+    "allExact": true
+  },
+  "sourcePreservation": {
+    "fourProductCandidateBlobsUnchanged": true,
+    "originalHostTableUnchanged": true,
+    "generatedOutput": "NOT_GENERATED",
+    "nativeSuite": "24 methods /27 source-derived cases NOT_RUN"
+  },
+  "physicalQualification": {
+    "atUTC": "2026-12-10T16:03:57.913688+00:00",
+    "rootAbsentAtThatObservation": true,
+    "rows": 127,
+    "links": 1,
+    "rawNanosecondJSONPreserved": true,
+    "notCurrentRuntimeAdmission": true
+  },
+  "diagnostic": {
+    "gitBlob": "37810960e8b86c225b04c871d50d4468444fbd13",
+    "scope": "One metadata response-shape assumption stopped before artifact publication; corrected only the expected original ID lookup."
+  },
+  "rootExecutionRole": "Root will issue actual notice/authority and own every stage/producer/check/closure. This packet executed none of them.",
+  "refsOrCommitsChanged": false
+}

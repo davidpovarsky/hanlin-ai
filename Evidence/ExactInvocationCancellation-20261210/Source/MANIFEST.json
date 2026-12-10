@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "packet": "share-exact-invocation-cancellation-source01",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "state": "UNREFERENCED_SOURCE_CANDIDATE",
+  "totalPayloads": 10,
+  "totalPayloadBytes": 858794,
+  "payloads": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinCancelInvocationIntent.swift",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 2003,
+      "sha256": "741f081f06f7ac255cc8edfdbddb99c2319aef1892a80153f91a672470b91fb7",
+      "gitBlob": "81d1129a45f03e0aeb0cbbd002b4dd770e3c130b"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinInvocationQueueTests.swift",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 31227,
+      "sha256": "6be995f40515d09bceda51fa2226960b75942386f53a5c62237cfe5646ff9d90",
+      "gitBlob": "aa0782d307e902db8df747f9fbc4828f0e2cc942"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinLocalization/Resources/Localizable.xcstrings",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 763468,
+      "sha256": "6db891d811b5ae11d43d8db4cdaf6905380d1995cc6ddc75807003bec6fd0aaf",
+      "gitBlob": "56d0735a5dfbb78de140a9e729b88f7a633663cd"
+    },
+    {
+      "path": "Scripts/SDK/generate_app_intents_resources.py",
+      "kind": "candidate source",
+      "mode": "100644",
+      "bytes": 6907,
+      "sha256": "91eb511efe9ac6769f65f2aee44c9b8058c11da06115a106c3bc12029178cc46",
+      "gitBlob": "cdc8f115f23a9711b3162443e1aa542dbdf4f937"
+    },
+    {
+      "path": "PROPOSED-SOURCE.patch",
+      "kind": "source proposal patch",
+      "mode": "100644",
+      "bytes": 11863,
+      "sha256": "928d6f484979c8ee1f1127a6933a471c3db87239c3b1908c4fc623cb2631529e",
+      "gitBlob": "3bdc27c32ba1b08a2ede113c8bbb2d44cddaed41"
+    },
+    {
+      "path": "READSET.json",
+      "kind": "source evidence",
+      "mode": "100644",
+      "bytes": 12076,
+      "sha256": "b1ff63d713a6e6546c9fc3472370e12740567ccd19dacd339e259fc2e5063f25",
+      "gitBlob": "e7af65fa71e1c7b6b7ebabb19fa4e8e66d3cd85e"
+    },
+    {
+      "path": "SOURCE-CONTRACT.json",
+      "kind": "source evidence",
+      "mode": "100644",
+      "bytes": 12033,
+      "sha256": "c2d5d89626d949646325af7bc307b6383c9c661a98fb3d91cb534f1408686731",
+      "gitBlob": "cb64488b1d7e08e8b1e487d2911a2c502d864935"
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "kind": "source evidence",
+      "mode": "100644",
+      "bytes": 11253,
+      "sha256": "cb5e0b0c95f92c587cff059ecb040c6b0f63920d5ee8b7fd0837c77a58d9d658",
+      "gitBlob": "40d58fd99895029e32b69c73c5f908bb328b2bc7"
+    },
+    {
+      "path": "OWNERSHIP-AND-LIMITS.json",
+      "kind": "source evidence",
+      "mode": "100644",
+      "bytes": 5063,
+      "sha256": "9f980d4478c7418faaf26a19c5c133de982254f9e69a591be721020c52c6018a",
+      "gitBlob": "ea6efccc7cb42454b935ea0dc7563d9ad123bde8"
+    },
+    {
+      "path": "README.md",
+      "kind": "source evidence",
+      "mode": "100644",
+      "bytes": 2901,
+      "sha256": "bbc96e5be2c817284317921f92bd4e1ff444df383e8e2d0090640341ab167cc7",
+      "gitBlob": "19430469d3a2ff1ac4d3d582b0ece839f0de11f2"
+    }
+  ],
+  "originalReadset": {
+    "fullOriginalGitBlobs": 24,
+    "partialInitializerObservation": true,
+    "originalsCopied": false
+  },
+  "generatedOutput": {
+    "path": "Packages/HanlinWidgetSDK/HostResources/HanlinAppIntents.xcstrings",
+    "status": "NOT_GENERATED",
+    "originalGitBlob": "8d32a9fb4d8d90aab54fa38b7958cf8dad93aee0",
+    "futureGitBlob": null
+  },
+  "results": {
+    "metadataWholeReversals": "PASS",
+    "metadataForwardPatch": "PASS",
+    "swiftCompilation": "NOT_RUN",
+    "newMethods": 5,
+    "newSourceDerivedCases": 8,
+    "candidateMethods": 24,
+    "candidateSourceDerivedCases": 27,
+    "nativeTests": "NOT_RUN",
+    "generator": "NOT_RUN",
+    "OSDiscovery": "NOT_RUN",
+    "OSCancellation": "NOT_RUN"
+  },
+  "refsOrCommitsUpdated": false
+}

@@ -1426,6 +1426,50 @@
         }
       }
     },
+    "Request MiniApp Cancellation": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Request MiniApp Cancellation"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בקשת ביטול להפעלת מיני־אפליקציה"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求取消迷你应用调用"
+          }
+        }
+      }
+    },
+    "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Requests cancellation for an exact MiniApp invocation without opening the app. Returns its recorded status; running work may still finish."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מבקשת לבטל הפעלה של מיני־אפליקציה לפי המזהה המדויק, בלי לפתוח את האפליקציה. מחזירה את המצב המתועד; פעולה שכבר רצה עדיין עשויה להסתיים."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需打开应用即可请求取消指定的迷你应用调用。返回已记录的状态；正在运行的操作仍可能完成。"
+          }
+        }
+      }
+    },
     "Run MiniApp Snippet": {
       "localizations": {
         "en": {
