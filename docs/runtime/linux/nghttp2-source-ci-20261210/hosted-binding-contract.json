@@ -1,0 +1,162 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/nghttp2-source-ci-20261210/collect_nghttp2_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+  ],
+  "collectorDelta": {
+    "bytes": 1380,
+    "sha256": "be6c89e7bb463bae9e95a48122dea8a14905f5f7b9fc147b1e7e24bc1c27ffab"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Keep original stdout/stderr and numeric status even on failure, with original include-hidden-files and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "curlPackSubstitutionAllowed": false,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "exactRequirements": {
+      "bytes": 6241,
+      "sha256": "d77ef3447f5a80b60d77d442242cb614571efe91246fbe17d55ce4e88fd30573"
+    },
+    "hostedObjectPresenceEstablished": false,
+    "packIdentity": null,
+    "paxPackSubstitutionAllowed": false,
+    "rootOwnsPackCreationAndImport": true,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine new hosted nghttp2 source commit S; not historical91d218, current S2/workflow context or dynamically read HEAD.",
+      "textSites": 1
+    },
+    {
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "requiredValue": "Exact SHA256 of the closed different-author nghttp2 hosted source/template peer.",
+      "textSites": 2
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "review.parent / absolute delta path remains absolute and value-preserving; no path-resolution logic changed.",
+  "originalSelfCopyPreserved": "__file__ is copied by the original supervisor; the bound dispatcher is staged outside the clean source checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerTemplate": {
+    "bytes": 4345,
+    "sha256": "7347589598c65400b8bd86135ad978996530002d109636ce021e133993434288"
+  },
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+  "rootSelectedWorkflowSequence": [
+    "Root refreshes the current canonical parent and publishes the exact nghttp2 runtime profile as genuine source commit S.",
+    "After S and the closed different-author hosted source peer exist, bind the two original outer classes and obtain focused binding review.",
+    "Publish the separately reviewed fixed same-workflow profile and bound outer as W descendant of S. No arbitrary package, ref, path or source input.",
+    "The existing checkout of W uses persist-credentials:false, fetch-depth:1 and the fixed nghttp2 prefix; materialize exact outer, peer, delta and separately qualified nghttp2 pack outside the worktree.",
+    "The existing checkout of fixed S uses the same workspace, persist-credentials:false and fetch-depth:1; import the exact genuine nghttp2 reference pack once using the original bounded offline native entry.",
+    "Invoke the original outer once with expectedHead=S and all original clean-checkout, committed-body, reference-authentication, fixed URL and finite-cap guards."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 34875,
+      "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+    },
+    "entry": {
+      "bytes": 6351,
+      "sha256": "639312379e876b9bbb724f44fcb6156fdd50c3623d21b66c9bbd8eaaabe9df79"
+    },
+    "plan": {
+      "bytes": 12124,
+      "sha256": "be99e3cc7a048980346c1381868b0fdec196233593857c9b07d4a2b1b255f629"
+    },
+    "prefix": "docs/runtime/linux/nghttp2-source-ci-20261210",
+    "referenceBindings": {
+      "bytes": 2848,
+      "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_nghttp2_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_NGHTTP2_INITIAL_HOSTED_FIXED_BINDING_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns any later same-job finite nghttp2 selector/identity binding. This cohort changes no existing workflow/tests and provides no dispatchable nghttp2 selection."
+}
