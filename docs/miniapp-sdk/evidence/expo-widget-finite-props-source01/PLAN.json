@@ -1,0 +1,211 @@
+{
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "branch": "fix/expo-widget-finite-props-20261210-3be487f3",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+  "atUTC": "2026-12-10T02:05:36.587078+00:00",
+  "scope": [
+    "Packages/HanlinExpoUI/src/host-services.ts",
+    "Scripts/Expo/Tests/host-services.test.mjs"
+  ],
+  "originalHarnessSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+  "sameBaselineCandidateTestSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "nodePath": "/opt/nodejs/bin/node",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+  "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "compilerAliasPackageVersion": "6.0.2",
+  "actualCompilerVersion": "6.0.3",
+  "dependencyQualificationSHA256": "adbcb63b012ef419354801b3b5c61e2114dcbde06bb3617659e8baf65f3f827b",
+  "dependencyInputs": [
+    {
+      "path": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "mode": "0o755",
+      "uid": 1001,
+      "nlink": 1,
+      "inode": 1572867,
+      "device": 2049,
+      "mtimeNs": 1791963171000000000
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/package.json",
+      "bytes": 841,
+      "sha256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2360000,
+      "device": 2049,
+      "mtimeNs": 499162500000000000
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "bytes": 45,
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2359998,
+      "device": 2049,
+      "mtimeNs": 499162500000000000
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/package.json",
+      "bytes": 3527,
+      "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2425109,
+      "device": 2049,
+      "mtimeNs": 1796650933172201764
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "bytes": 9144216,
+      "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "mode": "0o664",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2425080,
+      "device": 2049,
+      "mtimeNs": 1796837834244156464
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/audit-typescript-alias-provenance.json",
+      "bytes": 907,
+      "sha256": "1c83306e2a32b816fccd359b46c424c037078e43b9c3c567dc917e278aae4864",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2360013,
+      "device": 2049,
+      "mtimeNs": 1796657900783997617
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-provenance.json",
+      "bytes": 607,
+      "sha256": "9bf5c37596f238163b7f2095147a88cc4b5f25a1de970435833cf2ee5892fd6b",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2425225,
+      "device": 2049,
+      "mtimeNs": 1796650933283042518
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/LICENSE",
+      "bytes": 1081,
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527965,
+      "device": 2049,
+      "mtimeNs": 1796827330138103215
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/README.md",
+      "bytes": 1143,
+      "sha256": "057ef3ae4f4b4c9d3dcd257d3b2f38632de3c3a2ff068e5be14cb56a61d6daba",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527969,
+      "device": 2049,
+      "mtimeNs": 1796827330143013683
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/base64js.min.js",
+      "bytes": 2192,
+      "sha256": "d2e82495607abf54f16e21de04d90ba9ce1605451667d88425babece988f148b",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527966,
+      "device": 2049,
+      "mtimeNs": 1796827330140965145
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.d.ts",
+      "bytes": 161,
+      "sha256": "96da6c81cd788939a7cf6546ea1f65ab5ca38952e5bd7d8c284bfe1f3c22dce7",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527970,
+      "device": 2049,
+      "mtimeNs": 1796827330146174882
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.js",
+      "bytes": 3932,
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527967,
+      "device": 2049,
+      "mtimeNs": 1796827330141739184
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/package.json",
+      "bytes": 1115,
+      "sha256": "9758f3ab8c45e07bb9a368e32f9a8b3729623bbf47cbbb205b32d674ab2a91f0",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527968,
+      "device": 2049,
+      "mtimeNs": 1796827330142406795
+    }
+  ],
+  "currentDependencyMetadata": {
+    "historicalSource": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/PLAN.json",
+    "historicalSHA256": "80b8d7343f1e360c0676852e8fb18ef539a49f5aa09531c3f2b187a20017db9b",
+    "underlyingTypeScriptFileMode": "0o664",
+    "change": "The same typescript-6.0.3/lib/typescript.js bytes, inode and nlink now have mode0664 and a different mtime. The original driver and loader validate bytes, not0644. Historical metadata remains unchanged."
+  },
+  "baselineCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^Prepared widget props",
+    "Tests/host-services.test.mjs"
+  ],
+  "candidateCommand": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "Tests/host-services.test.mjs"
+  ],
+  "commandOrigin": "Original Scripts/Expo/package.json test:host-services and unchanged four-module facade loader. Baseline selects only the three appended Prepared widget props methods.",
+  "resourcePlan": {
+    "minimumMemAvailableBytes": 1073741824,
+    "minimumFreeBytes": 5368709120,
+    "forecastDiskBytes": 268435456,
+    "forecastRAMBytes": 1073741824,
+    "childTimeoutSeconds": 60,
+    "termDrainSeconds": 5,
+    "killDrainSeconds": 2
+  },
+  "processBoundary": "Exact original driver60s/TERM5/KILL2 loop. RAM is the original1GiB forecast, not an invented Node RLIMIT_AS. Provider outer180; separate recorded PID/PGID paired closure after each terminal.",
+  "caseAccounting": {
+    "originalTopLevelMethods": 9,
+    "originalNestedACKCases": 12,
+    "newTopLevelMethods": 3,
+    "newNestedFiniteCases": 6,
+    "candidateTotalOutcomesExpected": 30,
+    "baselineSelectedTopLevelMethods": 3,
+    "baselineNestedFiniteCases": 6,
+    "baselineSelectedOutcomesExpected": 9,
+    "historical21": "Not relabeled; these are new invocations on the current frozen file."
+  },
+  "baselineOracle": "Six direct/nested NaN/positiveInfinity/negativeInfinity values must reject before any native widget invocation; each permits a later valid retry. Original source is expected to invoke native with null instead, producing six independent case failures.",
+  "controls": "Valid null/finite JSON, instance IDs and complete persistence receipt preserved. Legacy positional JSON behavior and native error identity/no retry remain unchanged. Original MiniApps ACK tests preserved.",
+  "generatedArtifacts": "No generated output is affected: original NativeScript producer de2cb consumes its own facade and shared system-surfaces/assistant/apple modules, not Packages/HanlinExpoUI/src/host-services.ts. No generator invocation.",
+  "authorization": "Root current task explicitly authorizes focused baseline, candidate, and local commit after preservation/validation; no public push or Mac action.",
+  "status": "AUTHORED_NOT_RUN",
+  "native": "NOT_RUN",
+  "dedicatedPublicationTest": "Existing Packages/HanlinExpoUI/tests/host-services-publication.test.mjs is retained, read-only; its independent registerHooks route is not asserted executed by this plan."
+}

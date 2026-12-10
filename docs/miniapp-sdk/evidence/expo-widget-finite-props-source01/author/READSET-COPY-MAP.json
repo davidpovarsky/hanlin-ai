@@ -1,0 +1,136 @@
+{
+  "atUTC": "2026-12-10T02:12:27.418912+00:00",
+  "gitOriginals": [
+    {
+      "path": "Packages/HanlinExpoUI/src/index.ts",
+      "copy": "Readset/Packages/HanlinExpoUI/src/index.ts",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "2db68d8691a5081b61e545e02604e5d2e48f00a2",
+      "gitMode": "100644",
+      "bytes": 222,
+      "sha256": "0617eac5c3a1273f69cdc3770371f5e1918780a5af74858196dd7cb0ebe8f2cf",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "copy": "Readset/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "8508850edeba21287bbe041a702ec821db95e10b",
+      "gitMode": "100644",
+      "bytes": 3397,
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Scripts/NativeScript/build-host-services.mjs",
+      "copy": "Readset/Scripts/NativeScript/build-host-services.mjs",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+      "gitMode": "100644",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Scripts/NativeScript/host-services.ts",
+      "copy": "Readset/Scripts/NativeScript/host-services.ts",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "88583a8755a4894dc523645500274f97c2d4fb8a",
+      "gitMode": "100644",
+      "bytes": 15723,
+      "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "copy": "Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "f763b284faaf69fa521ab1db869feba628cd52e7",
+      "gitMode": "100644",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "copy": "Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "5d35da2cd358db8367606ca90811d1ad8785635f",
+      "gitMode": "100644",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "copy": "Readset/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "6a24cee7c92d87ee2ae1cda3c947ea4931e9ce08",
+      "gitMode": "100644",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "copy": "Readset/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "gitMode": "100644",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift",
+      "copy": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "c71e0c20d3f962e0ae12ed8f26bc1705dd5fd2d1",
+      "gitMode": "100644",
+      "bytes": 3434,
+      "sha256": "ce2b136f95d1eccfd27fc876e10307133602d673fd42d860816559510b5a5960",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "copy": "Readset/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+      "gitMode": "100644",
+      "bytes": 57167,
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Scripts/Audit/audit-miniapp-sdk.mjs",
+      "copy": "Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "220d656c9fa68d39a8b8cc9fe6298accc006f039",
+      "gitMode": "100644",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "Scripts/Audit/audit_miniapp_reachability.py",
+      "copy": "Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "75a095b78a420ee64cc1ebb43edc8781e12e0313",
+      "gitMode": "100644",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "evidenceMode": "0o644"
+    },
+    {
+      "path": "docs/miniapp-sdk/source-inventory.json",
+      "copy": "Readset/docs/miniapp-sdk/source-inventory.json",
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitBlob": "d498b48b85cff7df979a191a88a629a0cdb5d34e",
+      "gitMode": "100644",
+      "bytes": 593732,
+      "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+      "evidenceMode": "0o644"
+    }
+  ],
+  "purpose": "Original facade consumers, finite-number idiom, existing test, package export/generator and inventory source. No source consumer was executed."
+}

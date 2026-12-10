@@ -1,0 +1,40 @@
+✔ file bytes roundtrip without browser globals, including empty and all byte values (323.428376ms)
+✔ native rejection is preserved; absent Base64 stays distinct from empty data (193.497742ms)
+✔ Expo assistant uses the actual shared facade through the bound native module (68.468369ms)
+✔ Apple facade preserves complete native envelopes and schema revisions (57.127129ms)
+✔ Apple facade does not retry rejected mutations or suppress native failures (41.015647ms)
+✔ Apple shared Expo facade rejects lossy JSON instead of changing native intent (36.715028ms)
+▶ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry
+  ✔ complete: false (48.866672ms)
+  ✔ complete: missing (47.022022ms)
+  ✔ complete: null (39.96826ms)
+  ✔ complete: string (43.320393ms)
+  ✔ complete: array (59.203468ms)
+  ✔ complete: scalar (32.682791ms)
+  ✔ cancel: false (42.165508ms)
+  ✔ cancel: missing (40.897878ms)
+  ✔ cancel: null (38.245004ms)
+  ✔ cancel: string (91.919106ms)
+  ✔ cancel: array (34.748394ms)
+  ✔ cancel: scalar (34.140555ms)
+✔ MiniApps commit ACK rejects invalid receipts before return and permits a valid retry (557.070824ms)
+✔ MiniApps commit ACK waits for the bound native response and preserves accepted return behavior (144.59377ms)
+✔ MiniApps commit ACK preserves native rejection identity without requesting return (77.079058ms)
+▶ Prepared widget props reject non-finite JSON before native publication
+  ✔ NaN: direct (38.952565ms)
+  ✔ NaN: nested (65.312749ms)
+  ✔ positive infinity: direct (33.280045ms)
+  ✔ positive infinity: nested (38.734769ms)
+  ✔ negative infinity: direct (46.022634ms)
+  ✔ negative infinity: nested (34.1893ms)
+✔ Prepared widget props reject non-finite JSON before native publication (258.516431ms)
+✔ Prepared widget props preserve null, finite values and complete native receipts (34.538238ms)
+✔ Prepared widget props leave legacy storage and native rejection unchanged (38.063803ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2448.943915

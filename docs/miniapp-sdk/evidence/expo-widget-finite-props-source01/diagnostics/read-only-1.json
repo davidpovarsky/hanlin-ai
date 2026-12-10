@@ -1,0 +1,25 @@
+{
+  "key": "shareNextExpoWidgetLocations",
+  "record": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "sh",
+      "-c",
+      "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+      "sh",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fc46f6b084e9469491a15592695560af/sentinelx_env.sh",
+      "",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fc46f6b084e9469491a15592695560af/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fc46f6b084e9469491a15592695560af/script.py\", line 8, in <module>\n    assert r.returncode in (0,1),r.stderr\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError: b'fatal: packfile /mnt/development/projects/git-mirrors/hanlin-ai.git/objects/pack/pack-46819ab2235df59a4a0b0bde5e57c4586f0cc575.pack cannot be mapped, check sys.vm.max_map_count and/or RLIMIT_DATA: Cannot allocate memory\\n'",
+    "duration": 0.65,
+    "returncode": 1,
+    "hub_request_id": "hreq_b310fe894a554448"
+  }
+}

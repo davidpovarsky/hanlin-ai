@@ -1,0 +1,43 @@
+{
+  "phase": "candidate",
+  "atUTC": "2026-12-10T02:10:45.253861+00:00",
+  "providerJob": "job_c970e9fa833d",
+  "providerSHA256": "171f83caa862d0887c30a53c28f4671504f35127639c6b6e55cc8cdd35fd6118",
+  "resultSHA256": "4ab3d1484197c70084bc5b10ed0d9ae3bcdcc6c5a9d35df09e35e841b3d9f52c",
+  "commandExit": 0,
+  "timedOut": false,
+  "signals": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T02:10:44.339972+00:00",
+      "pid": 4125712,
+      "pgid": 4125712,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "all37IdentitiesExact": true,
+      "identitiesSHA256": "2cbb87ba84c938a67f354fedca4dd49d0924423fe46f36a0d30d0be965f60ef1",
+      "dependencyLinksExact": 2
+    },
+    {
+      "atUTC": "2026-12-10T02:10:45.164731+00:00",
+      "pid": 4125712,
+      "pgid": 4125712,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "all37IdentitiesExact": true,
+      "identitiesSHA256": "2cbb87ba84c938a67f354fedca4dd49d0924423fe46f36a0d30d0be965f60ef1",
+      "dependencyLinksExact": 2
+    }
+  ],
+  "sourceRows": 8,
+  "dependencyRows": 13,
+  "ownedMetadataRows": 5,
+  "retainedRows": 11,
+  "knownProcessClosureOnly": true,
+  "status": " M Packages/HanlinExpoUI/src/host-services.ts\n M Scripts/Expo/Tests/host-services.test.mjs\n",
+  "native": "NOT_RUN"
+}

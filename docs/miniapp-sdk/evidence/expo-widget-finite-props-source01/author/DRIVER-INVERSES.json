@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "phase": "BASELINE",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/DRIVER-BASELINE.py",
+      "originSHA256": "db0dc825b280cc1b5676e6e2b19cef2d2c8daedf0182a5229b1d89e3f076d8ac",
+      "current": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/DRIVER-BASELINE.py",
+        "bytes": 3335,
+        "sha256": "77c99094881c0b7494c9650db4133827ddc5ae304d7fec1e1a00ebfd6cd7c826"
+      },
+      "replacements": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3"
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01"
+        },
+        {
+          "before": "One unchanged original Expo host-services Node test loader with new ACK selectors against original57d53 source. No generator/native execution.",
+          "after": "Original Expo host-services loader with three Prepared widget props selectors against unchanged9826 source384c. No generator/native execution."
+        }
+      ],
+      "wholeInverseExact": true,
+      "processLoopBytes": 587,
+      "processLoopSHA256": "db4d02177f25b4f178932377c14832c4b5538daebfaf440d2c8996492fced0e3"
+    },
+    {
+      "phase": "CANDIDATE",
+      "origin": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/immutable01/DRIVER-CANDIDATE.py",
+      "originSHA256": "b80c822028cbb8ba10a2f53b86a048e4bf1ff9fa79ae7d3128af0668d6ae5d1a",
+      "current": {
+        "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/DRIVER-CANDIDATE.py",
+        "bytes": 3421,
+        "sha256": "b161f5834c705d048abce6bb9c0c7518068215b88ebfdfc074c7b8f4f9b3f20e"
+      },
+      "replacements": [
+        {
+          "before": "/mnt/development/projects/worktrees/hanlin-expo-miniapp-commit-ack-3be487f3",
+          "after": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3"
+        },
+        {
+          "before": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01",
+          "after": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01"
+        },
+        {
+          "before": "One complete unchanged original Expo host-services Node test file, original six methods plus three new ACK methods, against the minimal invoke guard. No generator/native execution.",
+          "after": "One original Expo host-services test file: preserved nine methods and12 ACK subcases plus three Prepared widget props methods and6 finite subcases, against the operation-specific finite guard. No generator/native execution."
+        }
+      ],
+      "wholeInverseExact": true,
+      "processLoopBytes": 588,
+      "processLoopSHA256": "d9ad143f883a945ecca8dd62349159f6ae742ca4b9fc743c40bb2875806d5834"
+    }
+  ],
+  "native": "NOT_RUN",
+  "tests": "NOT_RUN"
+}

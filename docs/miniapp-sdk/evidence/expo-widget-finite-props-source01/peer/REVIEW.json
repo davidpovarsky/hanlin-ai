@@ -1,0 +1,379 @@
+{
+  "schema": 1,
+  "kind": "INDEPENDENT_EXPO_PREPARED_WIDGET_FINITE_PROPS_SOURCE_AND_EVIDENCE_REVIEW",
+  "reviewer": {
+    "task": "/root/shortcuts_source",
+    "agent": "agent-14daa35ad629433db81cee0c1ee427f6"
+  },
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "recommendation": "The exact reviewed two-path cut is suitable for Root's source integration decision. Author may complete the already authorized local publication without rerunning the portable suite. This review grants no native or public publication action.",
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "authorWorktree": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+  "branch": "fix/expo-widget-finite-props-20261210-3be487f3",
+  "products": [
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "originalBytes": 10788,
+      "originalSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "candidateBytes": 11054,
+      "candidateSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d"
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "originalBytes": 10796,
+      "originalSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "candidateBytes": 15217,
+      "candidateSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3"
+    }
+  ],
+  "sourceFindings": [
+    {
+      "subject": "Original defect and operation-specific prevention",
+      "finding": "JSON.stringify previously converted direct and nested primitive NaN/+Infinity/-Infinity values into legitimate JSON null before the native prepared publisher could distinguish them. One replacement in the existing async invoke function supplies a finite-number replacer only for widgets.publishPrepared. It throws the precise authored Error during argument serialization, before NativeHostServices.invoke is called.",
+      "evidence": [
+        "sourceChecks",
+        "candidateSource",
+        "productPatch",
+        "nativeAdapter"
+      ]
+    },
+    {
+      "subject": "Promise and valid-value behavior",
+      "finding": "The containing original function remains async and the original publishWidget overload still returns that Promise. Serialization rejection is therefore an asynchronous rejection to the caller. The new regression captures the rejection with then(success,error), so a synchronous throw would fail the test. Legitimate JSON null, booleans, strings, finite values and nested structures retain original transport semantics. Valid native rejections preserve the original Error identity.",
+      "evidence": [
+        "sourceChecks",
+        "candidateTests",
+        "actualOutcomeJoin"
+      ]
+    },
+    {
+      "subject": "Legacy, ACK and return preservation",
+      "finding": "The whole-file inverse restores the original source exactly. All source outside the single serialization replacement is byte-exact, including legacy widgets.publish overload/Date handling, native response parsing, MiniApp own-ok ACK validation, complete/cancel and return behavior. Non-prepared operations receive undefined as the JSON.stringify replacer, which preserves the existing serialization behavior. The new legacy regression retains NaN-to-null on the legacy path rather than changing that contract.",
+      "evidence": [
+        "sourceChecks",
+        "productInverse",
+        "candidateTests"
+      ]
+    },
+    {
+      "subject": "Mutation boundary",
+      "finding": "Each of the six rejected prepared inputs asserts zero calls to the native test double, no returned receipt, and unchanged input identity/value, followed by a valid retry on the same facade. Reading the real ExpoHostServicesAdapter shows the prepared publisher is reached only through that native invocation after canonical object decoding. Absence of real native/widget state mutation on this rejected path is a source-level inference from that call boundary, not a native observation.",
+      "evidence": [
+        "candidateTests",
+        "nativeAdapter",
+        "actualOutcomeJoin"
+      ]
+    },
+    {
+      "subject": "Original test loader and preserved regressions",
+      "finding": "All 10,796 original test bytes, nine original top-level methods and twelve nested ACK cases are exact. Three appended methods add six direct/nested non-finite cases, a full valid-value/receipt check, and legacy/native-error controls. Current full output is twelve top-level plus eighteen nested outcomes, totaling thirty. The same appended test bytes were used in baseline and candidate.",
+      "evidence": [
+        "sourceChecks",
+        "actualOutcomeJoin"
+      ]
+    },
+    {
+      "subject": "Generator and public source reachability",
+      "finding": "HanlinExpoUI package main/types point to src/index.ts, which exports ./host-services. The original NativeScript build-host-services producer reads its own NativeScript facade plus the shared Expo system-surfaces, miniapp-assistant and apple-services sources; it does not consume this Expo host-services.ts. The original Expo export synchronizer concerns modifier exports. No generated host-services artifact is affected by this exact cut and no generator replay is needed.",
+      "evidence": [
+        "expoPackage",
+        "expoIndex",
+        "nativeScriptGenerator",
+        "expoExportSync"
+      ]
+    },
+    {
+      "subject": "Original native consumer boundary",
+      "finding": "The original native prepared publication branch requires an Expo engine, entrypoint and object props, converts the parsed values to HanlinValue, then calls the session-bound prepared publisher. Its separate legacy branch is unchanged. It cannot recover the original non-finite intent once JavaScript has serialized it as null, which supports placing this narrow check in the existing JS serialization path.",
+      "evidence": [
+        "nativeAdapter",
+        "nativeBridge"
+      ]
+    }
+  ],
+  "actualEvidence": {
+    "baseline": {
+      "providerJob": "job_b5a7d805f8bf",
+      "providerEvidenceWrapperExit": 0,
+      "nodeExit": 1,
+      "nodeWallSeconds": 1.629587,
+      "pid": 4123431,
+      "pgid": 4123431,
+      "sourceSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "testSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "selection": "Three Prepared widget props top-level methods through the original name-pattern route",
+      "reportedOutcomes": 9,
+      "passed": 2,
+      "failed": 7,
+      "failureAccounting": "Six assertion failures show the invalid input reached the native double carrying null; their containing test also fails. Two positive controls pass. The failed baseline remains FAILED.",
+      "knownPidAndPgidAbsentTwice": true
+    },
+    "candidate": {
+      "providerJob": "job_c970e9fa833d",
+      "providerEvidenceWrapperExit": 0,
+      "nodeExit": 0,
+      "nodeWallSeconds": 2.53481,
+      "pid": 4125712,
+      "pgid": 4125712,
+      "sourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "testSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "selection": "One complete existing Scripts/Expo/Tests/host-services.test.mjs invocation",
+      "reportedOutcomes": 30,
+      "passed": 30,
+      "failed": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "knownPidAndPgidAbsentTwice": true
+    },
+    "validation": "Independently reparsed unmodified raw output and joined each saved provider payload, result, stdout/stderr hashes and paired closure. The provider wrapper's natural zero is distinguished from the baseline Node exit one. Both post-run closures preserve all 37 declared identities and two dependency-link identities; no global owner/process closure is claimed.",
+    "originalControls": {
+      "childSeconds": 60,
+      "termGraceSeconds": 5,
+      "killGraceSeconds": 2,
+      "outerSeconds": 180,
+      "authorForecastDiskBytes": 268435456,
+      "authorForecastRAMBytes": 1073741824,
+      "hostDiskFloorBytes": 5368709120,
+      "hostRAMFloorBytes": 1073741824,
+      "note": "Recorded author runtime forecast and original controls; not a claim that Node used a new RLIMIT_AS cap. Reviewer metadata scope is separate."
+    }
+  },
+  "dependencyReview": {
+    "compiler": "The retained locked TypeScript alias and actual underlying 6.0.3 module remain the original dependency chain, not a substitute. Actual underlying typescript.js SHA256 is 569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39. Its current physical mode/mtime difference from older evidence is explicitly disclosed; current identities remain stable through both runs.",
+    "base64": "Existing base64-js 1.5.1 is the previously qualified exact locked six-file recovery. This cut performs no dependency download or installation.",
+    "loader": "The original Expo loader transpiles the real facade and its original helper modules and uses the declared native Expo double. This is a portable facade contract test, not an Apple/native widget execution."
+  },
+  "finalCustody": {
+    "frozenPayloads": 79,
+    "frozenBytes": 1810133,
+    "originCopies": 77,
+    "allManifestBytesModesAndMembershipExact": true,
+    "all77OriginBytesModesAndRecordedIntegerIdentitiesExact": true,
+    "fixedGitReadsetRows": 13,
+    "fixedGitOriginalRows": 8,
+    "fixedGitInventoryRows": 104,
+    "distinctFixedGitPaths": 109,
+    "allDeclaredGitBlobAndBodyHashesExact": true,
+    "originalDriverWholeInverses": 2,
+    "driverBindingChanges": "Only three declared literal groups in each retained baseline/candidate driver; each whole inverse restores the original driver.",
+    "currentAuthorHEAD": "9826e2040421b638be306217111fd7c9381225ed",
+    "emptyStagedIndex": true,
+    "liveIndexSHA256": "ba5a1d41d8441f32e78ae4349782517a0078ed5fa2024d909109ddb00d8cc8ce",
+    "exactDirtyProductPaths": 2,
+    "note": "Observed pre-publication state. Subsequent authorized author commit is a separate receipt, not covered as an already-completed action."
+  },
+  "impact": {
+    "recordedInventorySourceCommit": "be486ad2968add681ac046271069589c5d3cc447",
+    "independentlyJoinedBaseRows": 104,
+    "incrementalChangedRows": 1,
+    "changedInventoryPath": "Packages/HanlinExpoUI/src/host-services.ts",
+    "testPathIsNotInventoried": true,
+    "cohortFinding": "Author records zero product-path membership in the original/successor A2UI 837 cohorts, authored A2UI 14 and standalone SDK 44. Their exact primary manifest bytes were authenticated. This is path membership, not a refreshed whole-cohort or native acceptance.",
+    "producerStatus": "No inventory/reachability producer was executed by the peer. Recorded inventory provenance is preserved; Root can refresh the existing affected reporting after integration without repeating the portable suite."
+  },
+  "limitations": [
+    "This check covers primitive non-finite numbers exposed by ordinary JSON serialization of the prepared request. It does not establish a new generic JSON schema, proxy/getter/boxed-value or arbitrary toJSON validation contract.",
+    "The existing dedicated package publication test was read as a contract reference but not executed. Its distinct loader route was not promoted to a current runnable or passing claim.",
+    "No native widget publication, storage mutation, OS rendering, Swift compilation or Mac execution occurred in this review or the recorded portable candidate suite.",
+    "No source-owner worktree, index, common Git configuration or product file was modified by the reviewer."
+  ],
+  "reviewerDiagnostics": [
+    {
+      "receipt": "diagnostics01/RG-UNAVAILABLE.json",
+      "meaning": "A reviewer metadata lookup found rg absent from the GCP PATH. The diagnostic was preserved and only bounded known-path/fixed-Git reads were used afterward."
+    },
+    {
+      "receipt": "diagnostics01/OUTCOME-LINK-COUNT01/DIAGNOSTIC.json",
+      "meaning": "An initial reviewer assertion treated dependencyLinksExact as Boolean. The authentic field is integer count 2. Only the reader assertion was corrected, with old/new reader and failed provider evidence retained. Author evidence and test execution were unchanged."
+    }
+  ],
+  "reviewerOperations": {
+    "productEdits": 0,
+    "testInvocations": 0,
+    "importsOfCandidate": 0,
+    "generatorInvocations": 0,
+    "compilerInvocations": 0,
+    "MacCalls": 0,
+    "checkouts": 0,
+    "commits": 0,
+    "pushes": 0
+  },
+  "resourceScope": {
+    "notice": "msg-63308412caa54c719e1a1e80ad4c13f4",
+    "diskBytes": 16777216,
+    "ramBytes": 134217728,
+    "scope": "Independent read-only GCP source/evidence review; own compact peer writes only."
+  },
+  "publication": "The three compact REVIEW/MANIFEST/READBACK files may be copied unchanged into the authorized donor. Larger source/readsets and raw evidence remain at the authenticated durable paths; this is not a claim that every referenced artifact is embedded in that three-file subset.",
+  "evidence": {
+    "authorManifest": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/MANIFEST.json",
+      "bytes": 15953,
+      "sha256": "5a5b9d96e4a3bfb7bb6a64fba68106ddfb29cf3d6c61f55016152be09a102837",
+      "mode": "0o644"
+    },
+    "authorReport": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/REPORT.json",
+      "bytes": 6968,
+      "sha256": "3087481819c7b21c9e58ae6ce9bfd6761d407636b58d0e0af4bfe9b850fbd0d5",
+      "mode": "0o644"
+    },
+    "authorReadback": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/IMMUTABLE-READBACK.json",
+      "bytes": 786,
+      "sha256": "69187a68f149fb22d68c920e0501b802e2cfc86bc6272c1a53440da7c33c3a2c",
+      "mode": "0o644"
+    },
+    "authorHandoff": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/HANDOFF.json",
+      "bytes": 3706,
+      "sha256": "57b17964b1740fcecf56b9a3d7c00ba0effe7fcc27147af4401856183c298fe9",
+      "mode": "0o644"
+    },
+    "sourceChecks": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/SOURCE-CHECKS.json",
+      "bytes": 2838,
+      "sha256": "6944cd6297f7f905ed6ef9b3eec5b080efa004a5c9191d4e22d3823e59f8b43e",
+      "mode": "0o644"
+    },
+    "actualOutcomeJoin": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/ACTUAL-OUTCOME-JOIN.json",
+      "bytes": 6980,
+      "sha256": "db4f38c97d01ebf13907f0bf5fe1eba5a3bcec6fdaae1d255f0c51877f3aec95",
+      "mode": "0o644"
+    },
+    "authorCutJoin": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/AUTHOR-CUT-JOIN.json",
+      "bytes": 8075,
+      "sha256": "3514b5cf70e087ff56c7dc281dbff4ca4d7790f9400d169c271bfe1bd6843c3e",
+      "mode": "0o644"
+    },
+    "candidateSource": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/Source/Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 11054,
+      "sha256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "mode": "0o644"
+    },
+    "candidateTests": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/Source/Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 15217,
+      "sha256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "mode": "0o644"
+    },
+    "productPatch": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/SOURCE.patch",
+      "bytes": 5972,
+      "sha256": "d8b327f5e1dac33c2ca1d4b7303c79b619a239742308e624af636c1daf6220bf",
+      "mode": "0o644"
+    },
+    "productInverse": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/PRODUCT-INVERSES.json",
+      "bytes": 1389,
+      "sha256": "322d50cb0bafb941de9c00f85eb311c172e1f5b99bde8825bd12d1892db0a532",
+      "mode": "0o644"
+    },
+    "baselineResult": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-baseline01/RESULT.json",
+      "bytes": 1595,
+      "sha256": "0d63161b2331666302b6722a4087136ab6d391ff234a816ba1d3aff2d1ae1908",
+      "mode": "0o644"
+    },
+    "baselineStdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-baseline01/stdout.log",
+      "bytes": 8418,
+      "sha256": "e9d8291222c4812f8624996311fe58dc64f86d59539c460241cb481a9eae0abf",
+      "mode": "0o644"
+    },
+    "baselineProvider": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-baseline01/PROVIDER-TERMINAL.json",
+      "bytes": 11290,
+      "sha256": "7c9d17c0d3001e4b6ac28989bdb7808749b739c225c729919d2e64a69dc60adb",
+      "mode": "0o644"
+    },
+    "baselineClosure": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-baseline01/PAIRED-CLOSURE.json",
+      "bytes": 1271,
+      "sha256": "bc74b61f54db288c49f6e73e3de473ab3c37f236045c4cb73b2aa2b6534fe8f2",
+      "mode": "0o644"
+    },
+    "candidateResult": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-candidate01/RESULT.json",
+      "bytes": 1619,
+      "sha256": "4ab3d1484197c70084bc5b10ed0d9ae3bcdcc6c5a9d35df09e35e841b3d9f52c",
+      "mode": "0o644"
+    },
+    "candidateStdout": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-candidate01/stdout.log",
+      "bytes": 2118,
+      "sha256": "ff1e20a65fa3b79454259e68869340f944542fd9696dae24f94596d7269ac525",
+      "mode": "0o644"
+    },
+    "candidateProvider": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-candidate01/PROVIDER-TERMINAL.json",
+      "bytes": 4731,
+      "sha256": "171f83caa862d0887c30a53c28f4671504f35127639c6b6e55cc8cdd35fd6118",
+      "mode": "0o644"
+    },
+    "candidateClosure": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/actual-candidate01/PAIRED-CLOSURE.json",
+      "bytes": 1319,
+      "sha256": "6724d14ef275d3e8df3a865c5962c28ccdcfaf70f62473bec79ae930bccd1020",
+      "mode": "0o644"
+    },
+    "sourceImpact": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/SOURCE-IMPACT.json",
+      "bytes": 57661,
+      "sha256": "0a2498f16a22da983a0a622089f7cbe6fe479a5798f242f03d4f90601b63607c",
+      "mode": "0o644"
+    },
+    "driverInverses": {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/immutable01/DRIVER-INVERSES.json",
+      "bytes": 3402,
+      "sha256": "5fcead8f949d040fe34486974f31fb95a43eb488690e9196d1717bd06472a88a",
+      "mode": "0o644"
+    },
+    "nativeAdapter": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "mode": "0o644"
+    },
+    "nativeBridge": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "mode": "0o644"
+    },
+    "expoPackage": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "mode": "0o644"
+    },
+    "expoIndex": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/Packages/HanlinExpoUI/src/index.ts",
+      "bytes": 222,
+      "sha256": "0617eac5c3a1273f69cdc3770371f5e1918780a5af74858196dd7cb0ebe8f2cf",
+      "mode": "0o644"
+    },
+    "nativeScriptGenerator": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/Scripts/NativeScript/build-host-services.mjs",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "mode": "0o644"
+    },
+    "expoExportSync": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/Scripts/Expo/sync-original-ui-exports.mjs",
+      "bytes": 3511,
+      "sha256": "0991e011951d7469e29111ae742c1b9479978a6aa5a039c6992762c559504455",
+      "mode": "0o644"
+    },
+    "dedicatedPublicationContract": {
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-expo-prepared-widget-finite-props-source01/readset01/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "bytes": 3397,
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "mode": "0o644"
+    }
+  },
+  "atUTC": "2026-12-10T02:25:28.228573+00:00"
+}

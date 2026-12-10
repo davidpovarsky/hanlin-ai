@@ -1,0 +1,107 @@
+diff --git a/Packages/HanlinExpoUI/src/host-services.ts b/Packages/HanlinExpoUI/src/host-services.ts
+index ca1c201ffba..a709a652e6f 100644
+--- a/Packages/HanlinExpoUI/src/host-services.ts
++++ b/Packages/HanlinExpoUI/src/host-services.ts
+@@ -96,7 +96,13 @@ export interface RuntimeExecutionResult {
+ }
+ 
+ async function invoke<T>(operation: string, payload: unknown): Promise<T> {
+-  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload));
++  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload,
++    operation === 'widgets.publishPrepared' ? (_key, value: unknown) => {
++      if (typeof value === 'number' && !Number.isFinite(value)) {
++        throw new Error('Prepared widget props contain a non-finite number.');
++      }
++      return value;
++    } : undefined));
+   const value: unknown = JSON.parse(response);
+   if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&
+       (value === null || typeof value !== 'object' || Array.isArray(value) ||
+diff --git a/Scripts/Expo/Tests/host-services.test.mjs b/Scripts/Expo/Tests/host-services.test.mjs
+index e3d7dee8280..d12e59a3b91 100644
+--- a/Scripts/Expo/Tests/host-services.test.mjs
++++ b/Scripts/Expo/Tests/host-services.test.mjs
+@@ -208,3 +208,83 @@ test('MiniApps commit ACK preserves native rejection identity without requesting
+     assert.deepEqual(calls[0].payload, operation === 'complete' ? 'preserve me' : {});
+   }
+ });
++
++
++const preparedWidgetReceipt = {
++  ok: true, published: true, publication: 'prepared-expo-state', engine: 'expo',
++  stateCommitted: true, catalogVisible: true, reloadRequested: true, osRendered: null,
++  installedPackageID: 'installed-fixture', packageID: 'fixture.package', generation: 7,
++  entrypointID: 'weather', variantID: 'school', entityID: 'fixture-entity',
++  artifactSHA256: 'a'.repeat(64), revision: 2,
++  supportedFamilies: ['systemSmall', 'systemMedium'],
++};
++
++test('Prepared widget props reject non-finite JSON before native publication', async t => {
++  for (const [label, value] of [['NaN', NaN], ['positive infinity', Infinity], ['negative infinity', -Infinity]]) {
++    for (const [location, props] of [['direct', {count: value}], ['nested', {items: [{metrics: {count: value}}]}]]) {
++      await t.test(label + ': ' + location, async () => {
++        const calls = [];
++        const host = facade({async invoke(operation, json) {
++          calls.push({operation, payload: JSON.parse(json)});
++          return JSON.stringify(preparedWidgetReceipt);
++        }});
++        const request = {engine: 'expo', entrypointID: 'weather', variantID: 'school', props};
++        const attempted = await host.publishWidget(request).then(value => ({value}), error => ({error}));
++        assert.deepEqual(calls, [], 'Invalid props must not reach native widget publication');
++        assert.equal(attempted.error?.message, 'Prepared widget props contain a non-finite number.');
++        assert.equal(Object.hasOwn(attempted, 'value'), false);
++        assert.equal(Object.is(location === 'direct' ? props.count : props.items[0].metrics.count, value), true);
++
++        const retry = {...request, props: {count: 3, items: [null, {enabled: true}]}};
++        const accepted = await host.publishWidget(retry);
++        assert.deepEqual(calls, [{operation: 'widgets.publishPrepared', payload: retry}]);
++        assert.deepEqual(JSON.parse(JSON.stringify(accepted)), preparedWidgetReceipt);
++      });
++    }
++  }
++});
++
++test('Prepared widget props preserve null, finite values and complete native receipts', async () => {
++  const calls = [];
++  const host = facade({async invoke(operation, json) {
++    calls.push({operation, payload: JSON.parse(json)});
++    return JSON.stringify(preparedWidgetReceipt);
++  }});
++  const request = {
++    engine: 'expo', entrypointID: 'weather', variantID: 'school',
++    props: {
++      absentValue: null, enabled: true, disabled: false, text: 'שלום 🙂', empty: '',
++      zero: 0, negative: -3.5, largest: Number.MAX_VALUE, smallest: Number.MIN_VALUE,
++      items: [null, 42, {score: 0.125, children: []}],
++    },
++  };
++  const accepted = await host.publishWidget(request);
++  assert.deepEqual(calls, [{operation: 'widgets.publishPrepared', payload: request}]);
++  assert.deepEqual(JSON.parse(JSON.stringify(accepted)), preparedWidgetReceipt);
++  assert.equal(accepted.osRendered, null, 'Persistence must not be promoted to an OS rendering claim');
++});
++
++test('Prepared widget props leave legacy storage and native rejection unchanged', async () => {
++  const calls = [];
++  const expected = new Error('native widget publication fixture rejection');
++  const legacyReceipt = {ok: true, published: false, storage: 'legacy-widget-exposure',
++    remediation: 'Use prepared Expo state'};
++  const host = facade({async invoke(operation, json) {
++    calls.push({operation, payload: JSON.parse(json)});
++    if (operation === 'widgets.publishPrepared') throw expected;
++    assert.equal(operation, 'widgets.publish');
++    return JSON.stringify(legacyReceipt);
++  }});
++  const validUntil = new Date('2030-01-02T03:04:05.000Z');
++  const stored = await host.publishWidget('legacy-weather', 'systemSmall', {count: NaN}, validUntil);
++  assert.deepEqual(JSON.parse(JSON.stringify(stored)), legacyReceipt);
++  assert.deepEqual(calls, [{operation: 'widgets.publish', payload: {
++    entrypointID: 'legacy-weather', family: 'systemSmall', root: {count: null},
++    validUntil: validUntil.toISOString(), validUntilEpochMilliseconds: validUntil.getTime(),
++  }}]);
++
++  const request = {engine: 'expo', entrypointID: 'weather', variantID: 'school', props: {count: 1}};
++  await assert.rejects(host.publishWidget(request), error => error === expected);
++  assert.deepEqual(calls[1], {operation: 'widgets.publishPrepared', payload: request});
++  assert.equal(calls.length, 2, 'Native rejection must not trigger another publication or fallback');
++});
