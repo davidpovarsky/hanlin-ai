@@ -48,11 +48,6 @@ on:
         required: true
         default: false
         type: boolean
-      testflight_hold_before_upload:
-        description: With testflight_upload, retain the signed candidate after all release gates without uploading
-        required: false
-        default: false
-        type: boolean
       testflight_existing_build_number:
         description: Existing uploaded build to distribute without rebuilding (requires testflight_upload)
         required: false
@@ -124,7 +119,7 @@ on:
         default: ''
         type: string
       target_validation_group:
-        description: Targeted group; scaleway_release_ingest with testflight_upload=true verifies existing native proof without hosted Apple work; testflight_device_upload is unvalidated device preview
+        description: Targeted group; testflight_candidate with testflight_upload=true retains a signed candidate after all gates without upload; scaleway_release_ingest verifies native proof; testflight_device_upload is unvalidated preview
         required: false
         default: ''
         type: string
@@ -688,7 +683,7 @@ jobs:
           retention-days: 14
 
   plan-affected-validation:
-    if: ${{ inputs.target_validation_group != 'chat_regression_native' && inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && !inputs.testflight_hold_before_upload && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) ) }}
+    if: ${{ inputs.target_validation_group != 'chat_regression_native' && inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && inputs.target_validation_group != 'testflight_candidate' && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) ) }}
     name: Plan affected validation and tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -3920,11 +3915,11 @@ jobs:
     secrets: inherit
 
   upload-chavrusachat-to-testflight:
-    if: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && (inputs.testflight_upload || inputs.testflight_hold_before_upload)))) ) }}
+    if: ${{ inputs.target_validation_group != 'scaleway_release_ingest' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && (inputs.testflight_upload || inputs.target_validation_group == 'testflight_candidate')))) ) }}
     uses: ./.github/workflows/testflight.yml
     with:
       upload_to_testflight: ${{ inputs.testflight_upload }}
-      hold_before_upload: ${{ inputs.testflight_hold_before_upload }}
+      hold_before_upload: ${{ inputs.target_validation_group == 'testflight_candidate' }}
       skip_simulator_tests: ${{ inputs.target_validation_group == 'testflight_device_upload' }}
       existing_build_number: ${{ inputs.testflight_existing_build_number }}
       audience_source_build: ${{ inputs.testflight_audience_source_build }}
