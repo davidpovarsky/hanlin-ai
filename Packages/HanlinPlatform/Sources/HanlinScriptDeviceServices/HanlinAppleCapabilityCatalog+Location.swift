@@ -20,7 +20,7 @@ extension HanlinAppleCapabilityCatalog {
             "placemarks": ["type": "array", "items": placemark], "distanceMeters": number
         ], required: ["operation", "placemarks"])
         let properties: [String: Any] = [
-            "address": ["type": "string", "minLength": 1], "localeIdentifier": string,
+            "address": ["type": "string", "minLength": 1], "localeIdentifier": ["type": "string", "minLength": 1],
             "coordinate": coordinateSchema, "destination": coordinateSchema,
             "forceRequest": ["type": "boolean", "default": false],
             "maximumAgeSeconds": ["type": "number", "minimum": 0, "default": 30,
