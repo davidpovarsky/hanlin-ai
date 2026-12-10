@@ -1,0 +1,327 @@
+{
+  "schema": 1,
+  "state": "CLOSED_INDEPENDENT_SAVED_RESULT_PEER",
+  "decision": "NO_BLOCKING_SAVED_RESULT_FINDINGS_FOR_ORIGINAL_PAX_ARCHIVE_CUSTODY_REVIEW",
+  "reviewer": "Different author from the hosted profile/outer and workflow authors; no original collector or workflow execution by this reviewer.",
+  "reviewScope": "Read-only review of exact retained artifact bytes, saved JSON/JSONL/text records, one retained notice and the opaque compressed source archive. Existing source and transport peers reused; no target re-execution or nested archive decode.",
+  "actualAssociation": {
+    "runID": 48605572226,
+    "attempt": 1,
+    "artifactID": 16433877005,
+    "workflowCommitW": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+    "runtimeSourceCommitS": "95811db52a2503d2eceee2c5980fa4ee904ee1ea",
+    "workflowID": 423297153,
+    "jobID": 149363444196,
+    "jobStartedUTC": "2026-12-10T17:33:20Z",
+    "jobFinishedUTC": "2026-12-10T17:33:38Z",
+    "jobConclusion": "SUCCESS",
+    "unrelatedJobsSkipped": 7,
+    "providerAttribution": "Run/job status and seven skips are root-supplied official readback. Saved binding-stage, runtime/workflow-head records and transfer receipt independently agree on the run/W/S association; this reviewer made no API call.",
+    "sourceAndWorkflowCommitsDistinct": true
+  },
+  "artifactIdentity": {
+    "name": "linux-source-archive-48605572226-1",
+    "bytes": 327446,
+    "sha256": "3fa8b71313195b57857fc90428ca8428249d31fb0239fb4b82572d701ab48a24",
+    "matchesRootSuppliedProviderDigest": true,
+    "tenContiguousRetainedChunkIdentitiesMatch": true,
+    "savedMemberCount": 35,
+    "savedMemberBytes": 319712,
+    "allSavedMemberIdentitiesMatchManifest": true,
+    "envelopeQualification": "Root performed the safe artifact ZIP-envelope read. The reviewer rehashed the raw ZIP and all 35 saved member files, without invoking a ZIP parser or decoding the nested source archive.",
+    "memberManifest": {
+      "bytes": 8641,
+      "sha256": "df466dbc68620012fe12e3babecf64e1b83c4db5e0f0f702d372fac4b9d48c66"
+    },
+    "transferReceipt": {
+      "bytes": 2390,
+      "sha256": "132e04ddfbea70fc8c69bee6adbe5811462e4c22f84bf2db64c987feff04f5e4"
+    }
+  },
+  "sourceBindings": {
+    "collectorSHA256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4",
+    "planSHA256": "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6",
+    "referencesSHA256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c",
+    "boundOuterSHA256": "cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6",
+    "closedHostedSourcePeerSHA256": "716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a",
+    "collectorDeltaSHA256": "5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d",
+    "beforeAfterSourceAndPlanUnchangedRecorded": true,
+    "exactOriginalCommandAndNineEnvironmentBindingsAgree": true,
+    "historicalPreparationLabelsPreserved": "The frozen source-only plan retains its null commits, pending/NOT_RUN and false authorization fields. Runtime S and actual observations are distinct later records; no historical document was rewritten."
+  },
+  "originalAuthentication": {
+    "status": "Successful original receipt; unchanged authenticator was not rerun by reviewer.",
+    "referenceDocuments": 7,
+    "referenceBytes": 627015,
+    "fixedGitObjects": 25,
+    "nativeImportRecordedExitCode": 0,
+    "nativeImportRecordedRetries": 0,
+    "genuinePack": {
+      "bytes": 93543,
+      "sha256": "63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3"
+    },
+    "fullHistoricalAncestryClaimed": false,
+    "recipe": {
+      "bytes": 1571,
+      "sha256": "8731be0854ad4a44a34ceeb48adc769b3fa7c7cde001bc240601c5263367affa",
+      "gitBlob": "c06e49c648056caf964a15fdd4a1d3bbbdb3480f"
+    },
+    "aportsRevision": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+    "installedPackage": {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "scanelf",
+      "version": "1.3.11-r0"
+    },
+    "completeRecipeChecksumRows": 1,
+    "otherDeclaredInputCount": 0,
+    "staticLocalInputCount": 0,
+    "singleFixedPkgverSubstitutionAgrees": true,
+    "archiveRootPolicy": "pax-utils-1.3.11; UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "originalArchiveRootObservedAnnotation": false,
+    "recipeBuilddirDeclared": false,
+    "signatureVerificationPerformed": false,
+    "buildInputCompletenessEstablished": false,
+    "sourceGitRevisionAsserted": false
+  },
+  "receivedArchive": {
+    "filename": "pax-utils-1.3.11.tar.xz",
+    "version": "1.3.11",
+    "originalURL": "https://distfiles.gentoo.org/pub/proj/toolchain/pax-utils/pax-utils-1.3.11.tar.xz",
+    "bytes": 123608,
+    "sha256": "0ca000bca244e22589e38f1db0daaeaf4cc8b2960381fc7cf673cc3296b8d6f5",
+    "sha512": "c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754",
+    "independentOpaqueHashMatchesOriginalRecipe": true,
+    "requestCount": 1,
+    "HTTPStatus": 200,
+    "redirectsFollowed": 0,
+    "retries": 0,
+    "responseBodyComplete": true,
+    "receivedQualifiedAndRetainedIdentitiesAgree": true
+  },
+  "originalInspectionResult": {
+    "receiptStatus": "ORIGINAL_PAX_UTILS_SOURCE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "sourceCustodyQualifiedFlag": true,
+    "failureFieldPresent": false,
+    "collectorExitCodeFromOriginalOuter": 0,
+    "xzStage": "COMPLETE",
+    "integrityCheck": "CRC64",
+    "integrityCheckSupported": true,
+    "singleStreamEOFAndTrailingChecksRecordedComplete": true,
+    "expandedBytesIncludingHeadersAndPadding": 768000,
+    "physicalHeaderCountIncludingExtensions": 162,
+    "extensionHeaderCount": 81,
+    "logicalMemberCount": 81,
+    "regularFilesWithRecordedHashes": 71,
+    "directories": 10,
+    "linksRecordedWithoutFollowing": 0,
+    "inventoryBytes": 15874,
+    "qualification": "These are original completed-inspection records. All 81 saved inventory rows were reviewed for count/identity/selection consistency; nested source payloads and tar framing were not decoded or walked again.",
+    "allObservedCountsSizesWithinOriginalCaps": true,
+    "originalCaps": {
+      "compressedBytes": 8388608,
+      "expandedBytes": 67108864,
+      "ownedStorageBytes": 100663296,
+      "inventoryBytes": 8388608,
+      "noticeFiles": 32,
+      "perNoticeBytes": 262144,
+      "aggregateNoticeBytes": 4194304
+    }
+  },
+  "retainedNotice": {
+    "selectedCount": 1,
+    "totalBytes": 18011,
+    "files": [
+      {
+        "archivePath": "pax-utils-1.3.11/COPYING",
+        "bytes": 18011,
+        "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4",
+        "strictUTF8": true
+      }
+    ],
+    "strictUTF8ConfirmedFromRetainedBytes": true,
+    "receiptInventoryAndRetainedHashAgree": true,
+    "contentTitle": "GNU GENERAL PUBLIC LICENSE; Version 2, June 1991",
+    "selectionQualification": "Matches the unchanged filename selector. Its special README branch is bare root README only; the inventory's README.md is outside that branch. No selector expansion or read of the unretained README.md payload occurred.",
+    "noticeInventoryComplete": false,
+    "licenseDeclarationOrCandidateTextIsLegalClearance": false
+  },
+  "completionAndClosure": {
+    "collectorStartedUTC": "2026-12-10T17:33:31.197278+00:00",
+    "collectorFinishedUTC": "2026-12-10T17:33:31.575806+00:00",
+    "outerStartedUTC": "2026-12-10T17:33:31.155316+00:00",
+    "outerFinishedUTC": "2026-12-10T17:33:31.620697+00:00",
+    "originalDurationJSONTokens": {
+      "collectorElapsedSeconds": "0.3785356879999995",
+      "collectorWorkElapsedSeconds": "0.3782611139999972",
+      "outerElapsedSeconds": "0.465382175000002"
+    },
+    "outerExitCode": 0,
+    "externalExitCode": 0,
+    "outerTimeoutFieldPresent": false,
+    "outerActionsCount": 0,
+    "retryCount": 0,
+    "ownedLeaderExitedRecorded": true,
+    "originalOuterWaitSeconds": 600,
+    "originalTermGraceSeconds": 10,
+    "originalKillGraceSeconds": 5,
+    "knownLeaderEqualsKnownGroup": true,
+    "knownLeaderAndGroupAbsentSamples": [
+      {
+        "UTC": "2026-12-10T17:33:31.651667+00:00",
+        "leader": "ABSENT",
+        "group": "ABSENT"
+      },
+      {
+        "UTC": "2026-12-10T17:33:32.651841+00:00",
+        "leader": "ABSENT",
+        "group": "ABSENT"
+      }
+    ],
+    "sampleSeparationMicrosecondsDerived": 1000174,
+    "signalsDeliveredByClosure": 0,
+    "limitation": "Two snapshots of the saved direct leader and equal process group. No full-descendant, continuous-absence, unrelated-process or host-idle claim."
+  },
+  "hostedPrerequisiteRecord": {
+    "scope": "Saved point-in-time hosted observation, not a new resource probe or shared-host admission.",
+    "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "requiredDiskBytes": 167772160,
+    "recordedDiskBytes": 94433095680,
+    "requiredAvailableMemoryBytes": 1073741824,
+    "recordedAvailableMemoryBytes": 15500070912,
+    "hardQuota": false,
+    "sharedHostAdmissionInferred": false,
+    "codecQualification": "This original archive operation completed with CRC64 on the recorded interpreter. No 16-case control replay or broader runtime/engine qualification is claimed."
+  },
+  "exactSerialization": {
+    "originalFilesReserialized": false,
+    "collectorStdoutHasOnlyAdditionalReceiptIdentity": true,
+    "collectorReceiptAndStdoutTypedLeavesMatched": 131,
+    "collectorReceiptAndStdoutNumericTokensMatched": 35,
+    "dispatchAndExternalStdoutTypedLeavesMatched": 43,
+    "dispatchAndExternalStdoutNumericTokensMatched": 11,
+    "totalOriginalNumericTokensIndexed": 685,
+    "numericIndexScope": "Retained artifact JSON, JSONL and two JSON stdout serializations, including unchanged historical plan/peer documents. Durations above are exact original tokens represented as strings."
+  },
+  "custodyAndOpenGates": {
+    "currentAccepted": 240,
+    "total": 266,
+    "remaining": 26,
+    "peerCustodyDelta": 0,
+    "rootDecision": null,
+    "limitedExistingRule": "Evidence supports root consideration of exactly the original pax-utils archive row after this closed independent review. No intake was executed and no accepted vector was changed.",
+    "exactRow": [
+      "pax-utils",
+      "pax-utils-1.3.11.tar.xz",
+      "c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754"
+    ],
+    "rootMayConsiderAfterSeparateDecision": {
+      "accepted": 241,
+      "remaining": 25,
+      "delta": 1
+    },
+    "noticeInventoryComplete": false,
+    "completeCorrespondingSourceEstablished": false,
+    "signatureVerified": false,
+    "sourceGitRevision": null,
+    "productAcceptance": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  },
+  "separateConsumer": {
+    "rootReportedRunID": 48605668757,
+    "rootReportedStatus": "SUCCESS",
+    "applicability": "UNVERIFIED_BY_THIS_PRODUCER_RESULT_REVIEW",
+    "priorProtection403ClearedByThisReview": false
+  },
+  "reviewExecution": {
+    "savedResultCheckCount": 35,
+    "allPassed": true,
+    "reviewerStops": 0,
+    "newNetworkOrGitOperations": 0,
+    "targetImportsOrExecutions": 0,
+    "archiveCodecOrAuthenticatorReplays": 0,
+    "resourceOrProcessProbes": 0,
+    "originalOrCanonicalMutations": 0
+  },
+  "evidence": {
+    "collectorReceipt": {
+      "file": "receipt.json",
+      "bytes": 6246,
+      "sha256": "3c81c2392908df06b7d06068e2b4b73632a52e3d871d0ccc0c1adbab68e59f00"
+    },
+    "collectorStdout": {
+      "file": "collector.stdout",
+      "bytes": 5628,
+      "sha256": "fd8326b5f108f6235f9fd9ea3d3a62d3db735378346410744b3804e7ea3ac511"
+    },
+    "dispatchResult": {
+      "file": "dispatch-result.json",
+      "bytes": 1905,
+      "sha256": "93eddc872d34ba4a476784962d00dfb1c80d1d32caeeb381a574b9ee87c44cd6"
+    },
+    "dispatchStart": {
+      "file": "dispatch-start.json",
+      "bytes": 1419,
+      "sha256": "d798ad724ad51f843105e2ca236daef172ff4ee704667d9077cbecde658be970"
+    },
+    "externalStdout": {
+      "file": "external.stdout",
+      "bytes": 1745,
+      "sha256": "d7122b85cdd79d05f2b85c8702c290fc0de64406d3fad1fcacf4f5babb7491e3"
+    },
+    "externalExit": {
+      "file": "external-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "closure": {
+      "file": "known-scope-closure.json",
+      "bytes": 1172,
+      "sha256": "048d12e749a599bc2c417111fd5ebc10a63fd1f7803c780a4b888d14b9a0485b"
+    },
+    "bindingStage": {
+      "file": "binding-stage.json",
+      "bytes": 1450,
+      "sha256": "23bfd4386c99de5430070673176d9da9305987081ebe852387ff2d7633391e2b"
+    },
+    "referenceImport": {
+      "file": "reference-import.json",
+      "bytes": 468,
+      "sha256": "6e4190b93405fa388feab8d9be73c84f1c882ddd77167fb47117ef047834f970"
+    },
+    "hostedPreflight": {
+      "file": "hosted-preflight.json",
+      "bytes": 834,
+      "sha256": "5aa41ab5027c028db86e0a48711eb28cbcded5a14c4f3f8ebd96edfa4fef00d3"
+    },
+    "inventory": {
+      "file": "members.jsonl",
+      "bytes": 15874,
+      "sha256": "2c9cf23f22e604056933a2d40a46927b87c0cfb51b0b8e563af3b3ed36c509cf"
+    },
+    "notice": {
+      "file": "0000.txt",
+      "bytes": 18011,
+      "sha256": "e6d6a009505e345fe949e1310334fcb0747f28dae2856759de102ab66b722cb4"
+    },
+    "opaqueSourceArchive": {
+      "file": "pax-utils-1.3.11.tar.xz",
+      "bytes": 123608,
+      "sha256": "0ca000bca244e22589e38f1db0daaeaf4cc8b2960381fc7cf673cc3296b8d6f5"
+    },
+    "frozenPlan": {
+      "file": "frozen-plan.json",
+      "bytes": 10833,
+      "sha256": "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6"
+    },
+    "referenceBindings": {
+      "file": "reference-bindings.json",
+      "bytes": 2759,
+      "sha256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c"
+    }
+  }
+}
