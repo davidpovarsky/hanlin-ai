@@ -406,18 +406,23 @@ struct HanlinQuoteAndClipboardTests {
         #expect(board.string == payload.plainText)
         #expect(board.data(forPasteboardType: UTType.rtf.identifier) != nil)
         #expect(board.data(forPasteboardType: UTType.html.identifier) == Data(payload.html.utf8))
+        let publishedRTF = try #require(board.data(forPasteboardType: UTType.rtf.identifier))
+        let restored = try NSAttributedString(data: publishedRTF,
+            options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
+        #expect(restored.string == payload.plainText || restored.string == payload.plainText + "\n")
         let large = HanlinRenderedMessageClipboard.selection(String(repeating: "x", count: 256 * 1024 + 1))
         #expect(HanlinRenderedMessageClipboard.copy(large, to: board))
         #expect(board.string == large.plainText)
         #expect(large.rtfData() == nil)
         #expect(board.data(forPasteboardType: UTType.html.identifier) != nil)
-        // UIKit may synthesize RTF from the supplied HTML on read. Check the
-        // new contents, not the absence of an OS-generated representation.
-        if let data = board.data(forPasteboardType: UTType.rtf.identifier) {
-            let restored = try NSAttributedString(data: data,
-                options: [.documentType: NSAttributedString.DocumentType.rtf], documentAttributes: nil)
-            #expect(restored.string == large.plainText || restored.string == large.plainText + "\n")
-        }
+        // Query type metadata, then read only representations supplied by copy.
+        // UIKit can coerce HTML when reading all items or requesting absent RTF.
+        let publishedTypes = board.types
+        #expect(board.numberOfItems == 1)
+        #expect(publishedTypes.contains(UTType.utf8PlainText.identifier))
+        #expect(publishedTypes.contains(UTType.html.identifier))
+        #expect(board.data(forPasteboardType: UTType.utf8PlainText.identifier) == Data(large.plainText.utf8))
+        #expect(board.data(forPasteboardType: UTType.html.identifier) == Data(large.html.utf8))
     }
 
     @Test func quoteOnlyAppearsInAssistantMenu() {
