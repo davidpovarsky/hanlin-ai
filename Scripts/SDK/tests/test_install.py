@@ -384,5 +384,165 @@ class SDKInstallTests(unittest.TestCase):
         self.assertFalse((sdk / ".hanlin-sdk/native-attempted").exists())
 
 
+    def prepare_test_target_fixture(self, behavior="include"):
+        """Extend only the existing small Git fixture; this is not Hanlin generation."""
+        fixture_files = {
+            "Tests/CanonicalTests/Selected.swift": (
+                b"import Testing\n@testable import CanonicalCore\nimport FixtureSupport\n"
+                b"@Test func originalValue() { #expect(canonicalValue() == 42) }\n"),
+            "Tests/Fixtures/Support/Support.swift": b'public let fixtureText = "original"\n',
+            "Tests/Fixtures/Support/Resources/value.json": b'{"value":42}\n',
+            "Tests/Fixtures/Support/PROVENANCE.txt": b"Original fixture data; not a public SDK product.\n",
+            "Tests/UnselectedTests/Other.swift": b"// unrelated test source must remain sparse\n",
+        }
+        for relative, original in fixture_files.items():
+            path = self.repository / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(original)
+        extra = (
+            ', .target(name: "FixtureSupport", path: "Tests/Fixtures/Support", '
+            'exclude: ["PROVENANCE.txt"], resources: [.copy("Resources")])'
+            ', .testTarget(name: "CanonicalTests", dependencies: ["CanonicalCore", "FixtureSupport"], '
+            'path: "Tests/CanonicalTests")')
+        if behavior == "omit":
+            extra = ""
+        elif behavior == "wrong-kind":
+            extra = extra.replace(".testTarget(", ".target(")
+        generated = GENERATOR
+        if behavior != "unsupported":
+            generated = generated.replace(
+                "a=p.parse_args()",
+                'p.add_argument("--include-test-target",action="append",default=[]);a=p.parse_args()')
+            generated = generated.replace(
+                '(root/"Package.swift").write_text(',
+                "extra=" + repr(extra) + ' if a.include_test_target else ""\n'
+                '(root/"Package.swift").write_text(')
+            generated = generated.replace("+binary+", "+binary+extra+")
+            if behavior != "omit-provenance":
+                generated = generated.replace(
+                    'json.dumps({"products":a.products})',
+                    'json.dumps({"products":a.products,'
+                    '**({"includeTestTargets":a.include_test_target} if a.include_test_target else {})})')
+        (self.repository / "Scripts/SDK/generate_manifest.py").write_text(generated)
+        self.git("add", ".")
+        self.git("commit", "-m", "Pinned optional test-target fixture: " + behavior)
+        self.revision = self.git("rev-parse", "HEAD")
+        self.lock_products(["HanlinAgentCore"])
+        return fixture_files
+
+    def test_explicit_test_target_selection_materializes_only_original_test_closure(self):
+        original = self.prepare_test_target_fixture()
+        value = json.loads(self.lock.read_text())
+        value["includeTestTargets"] = ["CanonicalTests"]
+        self.lock.write_text(json.dumps(value))
+        receipt = self.install()
+        sdk = self.host / "Vendor/HanlinSDK"
+        self.assertTrue((sdk / "Tests/CanonicalTests/Selected.swift").is_file())
+        self.assertEqual(receipt["includeTestTargets"], ["CanonicalTests"])
+        self.assertEqual(receipt["products"], ["HanlinAgentCore"])
+        self.assertEqual(receipt["targetOwners"]["CanonicalTests"],
+                         {"packagePath": ".", "targetPath": "Tests/CanonicalTests"})
+        self.assertEqual(receipt["targetOwners"]["FixtureSupport"],
+                         {"packagePath": ".", "targetPath": "Tests/Fixtures/Support"})
+        for relative, expected in original.items():
+            with self.subTest(path=relative):
+                if relative.startswith("Tests/UnselectedTests/"):
+                    self.assertFalse((sdk / relative).exists())
+                    self.assertEqual(installer.git(sdk, "ls-files", "-t", "--", relative), "S " + relative)
+                else:
+                    self.assertEqual((sdk / relative).read_bytes(), expected)
+        self.assertEqual((sdk / "Sources/CanonicalCore/Value.swift").read_bytes(),
+                         (self.repository / "Sources/CanonicalCore/Value.swift").read_bytes())
+        text = (sdk / "Package.swift").read_text()
+        self.assertIn('.testTarget(name: "CanonicalTests"', text)
+        self.assertIn('exclude: ["PROVENANCE.txt"]', text)
+        self.assertNotIn('.library(name: "CanonicalTests"', text)
+        self.assertNotIn('.library(name: "FixtureSupport"', text)
+        self.assertNotIn("UnselectedTests", text)
+        profile = json.loads((sdk / "docs/agent-sdk/unified-package-manifest.json").read_text())
+        self.assertEqual(profile["includeTestTargets"], ["CanonicalTests"])
+        self.assertEqual(receipt["managedNativeTargets"], [])
+        self.assertFalse((sdk / ".hanlin-sdk/native-attempted").exists())
+        self.assertEqual(installer.check(self.host, self.lock, "Vendor/HanlinSDK"), receipt)
+
+    def test_test_target_selection_changes_require_reinstall(self):
+        self.prepare_test_target_fixture()
+        initial = self.install()
+        sdk = self.host / "Vendor/HanlinSDK"
+        generated = {name: (sdk / name).read_bytes() for name in installer.GENERATED}
+        original = (sdk / "Sources/CanonicalCore/Value.swift").read_bytes()
+        self.assertNotIn("includeTestTargets", initial)
+        self.assertNotIn("includeTestTargets",
+                         json.loads((sdk / "docs/agent-sdk/unified-package-manifest.json").read_text()))
+        value = json.loads(self.lock.read_text())
+        value["includeTestTargets"] = []
+        self.lock.write_text(json.dumps(value))
+        self.assertEqual(installer.check(self.host, self.lock, "Vendor/HanlinSDK"), initial)
+        self.assertEqual({name: (sdk / name).read_bytes() for name in installer.GENERATED}, generated)
+        value["includeTestTargets"] = ["CanonicalTests"]
+        self.lock.write_text(json.dumps(value))
+        with self.assertRaisesRegex(ValueError, "does not match the host lock"):
+            installer.check(self.host, self.lock, "Vendor/HanlinSDK")
+        included = self.install()
+        self.assertEqual(included["includeTestTargets"], ["CanonicalTests"])
+        self.assertEqual(installer.check(self.host, self.lock, "Vendor/HanlinSDK"), included)
+        self.lock_products(["HanlinAgentCore"])
+        with self.assertRaisesRegex(ValueError, "does not match the host lock"):
+            installer.check(self.host, self.lock, "Vendor/HanlinSDK")
+        restored = self.install()
+        self.assertNotIn("includeTestTargets", restored)
+        self.assertEqual({name: (sdk / name).read_bytes() for name in installer.GENERATED}, generated)
+        self.assertEqual((sdk / "Sources/CanonicalCore/Value.swift").read_bytes(), original)
+        self.assertFalse((sdk / "Tests/CanonicalTests/Selected.swift").exists())
+        self.assertNotIn("CanonicalTests", restored["targetOwners"])
+        self.assertEqual(installer.check(self.host, self.lock, "Vendor/HanlinSDK"), restored)
+
+    def test_invalid_test_target_lock_values_reject_before_checkout(self):
+        invalid = [None, "CanonicalTests", True, [True], [7], [[]], [""],
+                   ["../CanonicalTests"], ["1CanonicalTests"], ["Canonical-Tests"],
+                   ["CanonicalTests", "CanonicalTests"]]
+        for selection in invalid:
+            with self.subTest(selection=selection):
+                self.lock.write_text(json.dumps({
+                    "revision": self.revision, "products": ["HanlinAgentCore"],
+                    "includeTestTargets": selection}))
+                with mock.patch.object(installer, "prepare_checkout") as prepare:
+                    with self.assertRaisesRegex(ValueError, "SDK test target"):
+                        self.install()
+                    prepare.assert_not_called()
+                self.assertFalse((self.host / "Vendor").exists())
+        expected = {"revision": self.revision, "products": ["HanlinAgentCore"]}
+        for value in (expected, {**expected, "includeTestTargets": []}):
+            with self.subTest(valid=value):
+                self.lock.write_text(json.dumps(value))
+                self.assertEqual(installer.read_lock(self.lock), expected)
+
+    def test_pinned_generator_cannot_silently_omit_requested_tests(self):
+        for behavior, error, message in (
+                ("unsupported", RuntimeError, "unrecognized arguments"),
+                ("omit", ValueError, "omitted a requested canonical test target"),
+                ("wrong-kind", ValueError, "omitted a requested canonical test target"),
+                ("omit-provenance", ValueError, "test target provenance differs")):
+            with self.subTest(behavior=behavior):
+                self.prepare_test_target_fixture(behavior)
+                host = self.host / behavior
+                host.mkdir()
+                lock = host / "HanlinSDK.lock.json"
+                lock.write_text(json.dumps({
+                    "revision": self.revision, "products": ["HanlinAgentCore"],
+                    "includeTestTargets": ["CanonicalTests"]}))
+                with self.assertRaisesRegex(error, message):
+                    installer.install(host, lock, "Vendor/HanlinSDK", self.root / "cache",
+                                      repository=str(self.repository))
+                sdk = host / "Vendor/HanlinSDK"
+                receipt = json.loads((sdk / installer.RECEIPT).read_text())
+                self.assertEqual(receipt["state"], "source-ready")
+                self.assertEqual(receipt["includeTestTargets"], ["CanonicalTests"])
+                for name in installer.GENERATED:
+                    self.assertEqual((sdk / name).read_bytes(), (self.repository / name).read_bytes())
+                self.assertFalse((sdk / "Tests/CanonicalTests/Selected.swift").exists())
+                self.assertFalse((sdk / ".hanlin-sdk/native-attempted").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

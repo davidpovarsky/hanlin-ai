@@ -109,7 +109,7 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
         (self.root / NODE / "Native/NodeRuntimeBridge.swift").write_text("// original Swift bridge fixture\n")
         return root_manifest, definition
 
-    def generate(self, products=None, duplicate=False):
+    def generate(self, products=None, duplicate=False, *, include_test_targets=None):
         manifest, definition = self.generator_inputs()
         if duplicate:
             manifest["targets"].append(target("HanlinExpoWorklets"))
@@ -118,7 +118,9 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
              patch.object(generator, "get_manifests", return_value=[("Packages/HanlinExpoNativeAPI", manifest)]), \
              patch.object(generator, "parse_project", return_value={"objects": {}}), \
              patch.object(generator, "read_manifest", side_effect=self.describe):
-            return generator.generate(products)
+            if include_test_targets is None:
+                return generator.generate(products)
+            return generator.generate(products, include_test_targets=include_test_targets)
 
     def test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest(self):
         text, receipt = self.generate()
@@ -285,6 +287,93 @@ class DynamicPackageBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Ambiguous filesystem package identity"):
             generator.add_filesystem_dependency(packages, {"name": "Other", "identity": "sources", "path": "Other/Sources"})
 
+
+    def test_explicit_test_roots_reuse_existing_closure_and_renderer(self):
+        def canonical_inputs():
+            manifest, definition = DynamicPackageBoundaryTests.generator_inputs(self)
+            fixture = target("CanonicalFixture", "Tests/Fixtures/Support",
+                             [edge("HanlinNodeBridge", "HanlinNodeBridge")])
+            fixture["exclude"] = ["PROVENANCE.txt"]
+            fixture["resources"] = [{"rule": {"copy": {}}, "path": "Resources"}]
+            fixture["settings"] = [{"tool": "swift",
+                                    "kind": {"define": {"_0": "ORIGINAL_FIXTURE"}}}]
+            selected = target("CanonicalTests", "Tests/CanonicalTests",
+                              [{"byName": ["HanlinExpoNativeAPI", None]},
+                               {"byName": ["CanonicalFixture", None]}], kind="test")
+            selected["sources"] = ["Selected.swift"]
+            selected["settings"] = [{"tool": "swift",
+                                     "kind": {"define": {"_0": "EXPLICIT_TEST_TARGET"}}}]
+            manifest["targets"].extend([
+                fixture, selected, target("UnselectedTests", "Tests/UnselectedTests", kind="test")])
+            return manifest, definition
+
+        with patch.object(self, "generator_inputs", side_effect=canonical_inputs):
+            original_text, original_receipt = self.generate(["HanlinExpoNativeAPI"])
+            empty_text, empty_receipt = self.generate(["HanlinExpoNativeAPI"], include_test_targets=[])
+            self.assertEqual((empty_text, empty_receipt), (original_text, original_receipt))
+            self.assertNotIn("includeTestTargets", original_receipt)
+            self.assertNotIn("CanonicalTests", original_text)
+            self.assertNotIn("CanonicalFixture", original_text)
+            self.assertEqual({item["path"] for item in original_receipt["retainedPackages"]},
+                             {CORE, LIBFFI})
+            text, receipt = self.generate(["HanlinExpoNativeAPI"],
+                                          include_test_targets=["CanonicalTests"])
+
+        self.assertEqual(receipt["products"], original_receipt["products"])
+        self.assertEqual(receipt["selectedProducts"], ["HanlinExpoNativeAPI"])
+        self.assertEqual(receipt["includeTestTargets"], ["CanonicalTests"])
+        self.assertEqual(receipt["targets"], 3)
+        self.assertEqual(receipt["applicationSourceCount"], 0)
+        self.assertIsNone(receipt["applicationModule"])
+        self.assertRegex(text, r'\.testTarget\(\s*name: "CanonicalTests"')
+        self.assertIn('path: "Packages/HanlinExpoNativeAPI/Tests/CanonicalTests"', text)
+        self.assertIn('sources: ["Selected.swift"]', text)
+        self.assertIn('.target(name: "CanonicalFixture")', text)
+        self.assertIn('path: "Packages/HanlinExpoNativeAPI/Tests/Fixtures/Support"', text)
+        self.assertIn('exclude: ["PROVENANCE.txt"]', text)
+        self.assertIn('resources: [.copy("Resources")]', text)
+        self.assertIn('.define("ORIGINAL_FIXTURE")', text)
+        self.assertIn('.define("EXPLICIT_TEST_TARGET")', text)
+        self.assertNotIn('.library(name: "CanonicalTests"', text)
+        self.assertNotIn('.library(name: "CanonicalFixture"', text)
+        self.assertNotIn("UnselectedTests", text)
+        self.assertEqual(receipt["localPackageEdgesRemaining"], 2)
+        self.assertEqual(receipt["localPackageEdgesInClosure"], 4)
+        self.assertEqual({item["path"] for item in receipt["retainedPackages"]}, set(self.manifests))
+        self.assertIn('.product(name: "HanlinNodeBridge", package: "HanlinNodeBridge")', text)
+        for name in ("HanlinExpoNativeAPICore", "HanlinExpoWorklets", "HanlinNodeBridge", "NodeMobile", "Libffi"):
+            self.assertNotRegex(text, r'\.(?:target|binaryTarget)\(\s*name: "' + name + '"')
+
+    def test_invalid_test_roots_and_profile_combinations_reject(self):
+        for selection in (["MissingTests"], ["HanlinExpoNativeAPI"]):
+            with self.subTest(selection=selection):
+                with self.assertRaisesRegex(ValueError, "Unknown or non-test canonical targets"):
+                    self.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+        invalid = ["CanonicalTests", True, [False], [7], [""], ["../CanonicalTests"],
+                   ["1CanonicalTests"], ["Canonical-Tests"], ["CanonicalTests", "CanonicalTests"]]
+        with patch.object(generator, "get_manifests") as manifests:
+            for selection in invalid:
+                with self.subTest(invalid=selection):
+                    with self.assertRaisesRegex(ValueError, "SDK test target"):
+                        generator.generate(["HanlinExpoNativeAPI"], include_test_targets=selection)
+                    manifests.assert_not_called()
+            for products in (None, []):
+                with self.subTest(products=products):
+                    with self.assertRaisesRegex(ValueError, "default selected-product profile"):
+                        generator.generate(products, include_test_targets=["CanonicalTests"])
+                    manifests.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "default selected-product profile"):
+                generator.generate(profile=generator.COREAI_APPLICATION_PROFILE,
+                                   include_test_targets=["CanonicalTests"])
+            manifests.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "requires the complete original graph"):
+                generator.generate(["HanlinExpoNativeAPI"], profile=generator.COREAI_APPLICATION_PROFILE,
+                                   include_test_targets=["CanonicalTests"])
+            manifests.assert_not_called()
+            with self.assertRaisesRegex(ValueError, "Unknown application build profile"):
+                generator.generate(["HanlinExpoNativeAPI"], profile="unknown",
+                                   include_test_targets=["CanonicalTests"])
+            manifests.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()

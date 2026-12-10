@@ -215,3 +215,90 @@ public products, immutable revision updates, source-only exclusion, stale
 projection rejection and deleted-source rejection. It is not an Apple build,
 metadata extraction or translation-rendering result; those are verified by
 the original native app gate.
+
+
+## Explicit canonical test targets in a selected profile
+
+A consumer that needs an original Hanlin test target can opt in through the
+same SDK installer and manifest generator. Keep the public product selection
+in `products` and add `includeTestTargets` to `HanlinSDK.lock.json`:
+
+```json
+{
+  "revision": "<reviewed immutable 40-character commit containing this feature>",
+  "products": ["HanlinScriptExtensions"],
+  "includeTestTargets": ["HanlinScriptExtensionsTests"]
+}
+```
+
+Replace the example revision with the actual reviewed commit. Run the existing
+`Scripts/SDK/install.py --host-root HOST` command and its existing
+`--check` operation. The installer reads the optional selection from the
+lock; it does not add a separate test-selection command-line interface.
+
+Each entry must be a unique exact canonical target name, and the original
+manifest must declare that target as a test target. Null, malformed, duplicate,
+unknown, and non-test entries are rejected. An explicit test selection requires
+a nonempty public-product selection and the default profile. It does not
+extend the separate `application-coreai27` full-application profile.
+
+The canonical generator exposes the corresponding repeatable option:
+
+```sh
+python3 Scripts/SDK/generate_manifest.py \
+  --products HanlinScriptExtensions \
+  --include-test-target HanlinScriptExtensionsTests
+```
+
+This invokes the existing generator in its source checkout and writes its two
+managed outputs there; use the installer for a consumer checkout. Multiple
+test roots use repeated `--include-test-target` flags. The existing
+`--check` verifies those same generated outputs and provenance.
+
+Requested test roots enter the same dependency traversal as the public
+products. The original renderer keeps each target's type, source path,
+excludes, resources, settings, and dependencies. The existing installer then
+materializes that exact canonical source closure and applies its existing
+retained-package and native-artifact checks. Test targets and their private
+fixtures are not added to the package's public products. This selection does
+not create another test harness, runtime, result store, or package copy.
+
+Omitting `includeTestTargets` or setting it to an empty array keeps the
+original product-only output and receipts. A nonempty selection is recorded in
+both the existing installation receipt and
+`docs/agent-sdk/unified-package-manifest.json`. Adding, removing, or
+changing the selection makes the existing read-only installation check reject
+the stale profile until the original installer runs again. Revision, source
+ownership, generated-file hashes, native assets, and dependency checks remain
+required.
+
+Opt-in requires both an installer that recognizes this field and a pinned
+generator that implements the option. Older installers ignored unknown lock
+fields and therefore cannot establish this contract. A pinned generator that
+rejects the option, omits a requested test target, emits a regular target with
+that name, or omits the matching provenance fails installation through the
+existing failure/reset path; there is no product-only fallback.
+
+### Test selection and acceptance
+
+The installer regressions use the existing temporary Git repositories and
+small fixture generator. The graph regressions use the existing canonical
+manifest fixtures and the original generator/renderer. They distinguish source
+selection, exact retained resources, public-product boundaries, stale locks,
+and failed generation. Those fixture results do not establish an actual
+Hanlin or Apple build.
+
+The existing full-package validation route remains
+`.github/workflows/validate-scripting-runtime.yml`, invoked by the
+existing `focused-scripting-package-tests` job. It runs the original
+`swift test --package-path "$PACKAGE_PATH" --filter "$TEST_FILTER"`
+command against `Packages/HanlinPlatform`. A filter controls test
+execution, not the package's compile closure. Selecting a test target in an SDK
+profile does not itself schedule that route or qualify a host, toolchain,
+source pin, generated graph, test discovery, or result.
+
+The current `HanlinGetInvocationResultTests` source has ten methods and
+nineteen authored cases. Their current native execution remains **NOT_RUN**.
+The separately accepted e959 Share installation and standalone SDK 1f1 inputs
+remain historical fixed profiles; this optional selection does not change
+them in place or transfer their acceptance to a new profile.
