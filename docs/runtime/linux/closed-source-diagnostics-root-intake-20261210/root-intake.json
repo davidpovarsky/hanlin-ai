@@ -1,0 +1,176 @@
+{
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "denominator": 266,
+    "newRows": 0,
+    "qualifiedRows": 239,
+    "remainingRows": 27,
+    "remainingVector": {
+      "bytes": 5061,
+      "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/remaining27-identities.json",
+      "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050"
+    },
+    "source": {
+      "bytes": 13058,
+      "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+      "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e"
+    }
+  },
+  "canonicalBase": "0cb5442d12f70cbff0f66f53c07bd863a73c8d5f",
+  "cohorts": [
+    {
+      "files": [
+        {
+          "bytes": 11347,
+          "path": "simdjson-original-gcp-path-failure/author/outcome.json",
+          "sha256": "6f3776e0ca3ca0630c02ba8c9e31e8dc949bde83e688c7c5b12f6bff6c65d2b1"
+        },
+        {
+          "bytes": 53118,
+          "path": "simdjson-original-gcp-path-failure/author/provenance.json",
+          "sha256": "66c859057227725dfa1df906837e4d0a0d296f5b4c21fa4b604548744c24975e"
+        },
+        {
+          "bytes": 3584,
+          "path": "simdjson-original-gcp-path-failure/author/simdjson-original-gcp-path-failure-author-review.json",
+          "sha256": "9d0d1bd4582c180d1e0e933d59785809f241fb9da78931925a9aea19a4a76981"
+        },
+        {
+          "bytes": 614,
+          "path": "simdjson-original-gcp-path-failure/author/manifest.json",
+          "sha256": "7ef10dbc7adb5584efc07c23a1f01ba680be38c2b6fca201d2a606627fcf2a7a"
+        },
+        {
+          "bytes": 10105,
+          "path": "simdjson-original-gcp-path-failure/peer/simdjson-original-gcp-path-failure-independent-review.json",
+          "sha256": "d06828fce257aa100d42b6bfedd524e85ed077f21c7b3b74533fa9b89c264390"
+        },
+        {
+          "bytes": 236,
+          "path": "simdjson-original-gcp-path-failure/peer/manifest.json",
+          "sha256": "633fbca06f5dd7ed77a6b1a3dd4fffe136951c12a6035bf45b1754a077e98b38"
+        }
+      ],
+      "frozenAuthor": {
+        "bytes": 2281,
+        "sha256": "94206c989c1c82e14b690b7cac4b07cd78f97fe5948d34d1d42e1419d49d2b11"
+      },
+      "frozenPeer": {
+        "bytes": 940,
+        "sha256": "72887b177ff599d66d6b1260f4923a6bcd3205f7576c9cdfaf5b0b0fddd769a6"
+      },
+      "id": "simdjson-original-gcp-path-failure",
+      "rootDisposition": "CLOSED_SAVED_DATA_INTAKE_NONACCEPTING"
+    },
+    {
+      "files": [
+        {
+          "bytes": 8273,
+          "path": "c-ares-location-diagnostic/author/outcome.json",
+          "sha256": "73734c61932d814a72adea9196c1bd079f64afb42387486eb4578ffb5e7135a7"
+        },
+        {
+          "bytes": 59851,
+          "path": "c-ares-location-diagnostic/author/provenance.json",
+          "sha256": "cf03558c8f091b0bcf79519ada4f447f70614ceff6da57e5998dd72435ddd2c7"
+        },
+        {
+          "bytes": 5556,
+          "path": "c-ares-location-diagnostic/author/c-ares-location-diagnostic-author-review.json",
+          "sha256": "5dcf61a9ce01ab083196601491d8303917d718ce14fb6d3bb777149c9686b871"
+        },
+        {
+          "bytes": 661,
+          "path": "c-ares-location-diagnostic/author/manifest.json",
+          "sha256": "14aa86a10aed8b9684a716b95402fc078f8bc2620b246f9d7ecbfdc0077529cf"
+        },
+        {
+          "bytes": 10192,
+          "path": "c-ares-location-diagnostic/peer/c-ares-location-diagnostic-independent-review.json",
+          "sha256": "131cfc274a0ea1d6dfa2f1b8503ad23543e67601a0f817fe25b40b1a13c94d58"
+        },
+        {
+          "bytes": 228,
+          "path": "c-ares-location-diagnostic/peer/manifest.json",
+          "sha256": "36906ec72d892ced77bd14f0fae6a72fce7762864dec07d5a9f4ed28cb68aebe"
+        }
+      ],
+      "frozenAuthor": {
+        "bytes": 3679,
+        "sha256": "2ca71ec0b7d241c4978511d7b9eb8bd5a78e51e70899aaf529ee2acd43c96ae8"
+      },
+      "frozenPeer": {
+        "bytes": 1042,
+        "sha256": "810d5cd61304c90a805d996480eb89ec490ed83ffea26a04d15204d662af6d98"
+      },
+      "id": "c-ares-location-diagnostic",
+      "rootDisposition": "CLOSED_SAVED_DATA_INTAKE_NONACCEPTING"
+    },
+    {
+      "files": [
+        {
+          "bytes": 20747,
+          "path": "pip-opaque-zip-empty-module-failure/author/outcome.json",
+          "sha256": "c491f5fff0b1b0a5724326d63f1e29e91cadbaf8ca095e73893bb60397e380ae"
+        },
+        {
+          "bytes": 156969,
+          "path": "pip-opaque-zip-empty-module-failure/author/provenance.json",
+          "sha256": "c73b9a30813336c963096f2e47abc17323f0a0bea2e137645bf7e1827cf599d1"
+        },
+        {
+          "bytes": 4447,
+          "path": "pip-opaque-zip-empty-module-failure/author/pip-empty-module-failure-author-review.json",
+          "sha256": "6f20d2a9a092daa39ded02b6e1d7a47df4115acaff62e4d9cf71041b256585ce"
+        },
+        {
+          "bytes": 606,
+          "path": "pip-opaque-zip-empty-module-failure/author/manifest.json",
+          "sha256": "9eab31c6fd33e539b7de9573c97344ffaacabb697633f99912da84d56220a2c0"
+        },
+        {
+          "bytes": 7942,
+          "path": "pip-opaque-zip-empty-module-failure/peer/pip-empty-module-failure-independent-review.json",
+          "sha256": "5d21374c84b8eecf6bd3f6817f980d735c9803641aab905cd0a1ba21844a3c5c"
+        },
+        {
+          "bytes": 305,
+          "path": "pip-opaque-zip-empty-module-failure/peer/manifest.json",
+          "sha256": "ae1d2cd7b9ad4f74302b8387ffe539a10d6bed593b385006232c7966eb57da54"
+        }
+      ],
+      "frozenAuthor": {
+        "bytes": 2279,
+        "sha256": "2e5b744eec5a578ceac6c1cca6b89f0c868e63069a9cac7e2802c025cab15eb7"
+      },
+      "frozenPeer": {
+        "bytes": 1084,
+        "sha256": "214a3104018b58bfd5f6eb136ba97a54b03c12107ae2ddb31d55377517365a77"
+      },
+      "id": "pip-opaque-zip-empty-module-failure",
+      "rootDisposition": "CLOSED_SAVED_DATA_INTAKE_NONACCEPTING"
+    }
+  ],
+  "limits": [
+    "The simdjson original partial body remains incomplete and its actual remains FAILED.",
+    "The C-ares completed no-body header diagnostic is nonaccepting and does not populate the earlier unknown Location. Raw signed Location values remain private and are not requested by this intake.",
+    "The Pip overall actual remains FAILED despite two completed ZIP member inventories and two empty EOF identities. METADATA and other unread member contents are not inferred from names.",
+    "Closure evidence concerns the recorded known leader/group observations only; no complete descendant absence, cleanup, reclaimed capacity or future admission is claimed.",
+    "No preserved timings or storage observations constitute comparative engine performance benchmarks.",
+    "Source custody, complete licensing, product integration, native/device acceptance and distribution remain distinct gates."
+  ],
+  "preservation": "All eighteen delivered author and peer files retain exact original bytes, including 19-digit integers and decimal spellings. Frozen historical pending labels and older custody contexts remain historical.",
+  "recordedAtUTC": "2026-12-10T06:56:38.385659+00:00",
+  "rootReview": {
+    "newCustodyOrLegalAcceptance": false,
+    "newProductDeviceOrDistributionAcceptance": false,
+    "newTargetExecutions": 0,
+    "outcomesAndIndependentPeerConclusionsRead": true,
+    "provenanceCorrespondenceBasis": "Closed different-author reviews: simdjson152 typed/49 numeric mappings; C-ares125 typed/40 numeric; Pip344 typed/190 numeric including exact large-nanosecond spellings. This intake did not replay target operations or author projectors.",
+    "publicCohortIdentitiesVerified": true
+  },
+  "schemaVersion": 1,
+  "state": "ROOT_METADATA_INTAKE_CLOSED_NONACCEPTING"
+}

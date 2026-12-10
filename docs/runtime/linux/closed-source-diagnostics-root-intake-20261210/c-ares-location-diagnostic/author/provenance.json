@@ -1,0 +1,2092 @@
+{
+  "classification": "DERIVED_SAVED_DATA_ONLY",
+  "correspondence": {
+    "additionalNumericTokens": {
+      "rootSuppliedCustodyContext": 4,
+      "schemaVersion": 1
+    },
+    "allCopiedOutcomeLeavesMappedExactlyOnce": true,
+    "allMappedTypedValuesAndRawScalarTokensEqual": true,
+    "mappedNumericTokens": 40,
+    "nestedProviderOutput": {
+      "allNestedNumericEnvelopeSpansVerified": true,
+      "decodedIdentity": {
+        "bytes": 1860,
+        "sha256": "6a0d0b05fd73bc87745c3ea065745e26835c08ca3f919f1a5c5677ee28ece3c9"
+      },
+      "numericPairsToPersistedOuter": 11,
+      "originalStringTokenIdentity": {
+        "bytes": 1996,
+        "sha256": "1d10356427acf33d341d3c93dd99d1aba7d8fc333f971fbfcee9394027e76688"
+      },
+      "publicNestedNumericMappings": 2,
+      "scalarPairsToPersistedOuter": 43
+    },
+    "originalNativeJSONNumericTokens": 75,
+    "originalNumericCountsByRecord": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 25,
+      "stdout": 26
+    },
+    "outerStdoutAndEmptyStderrIdentitiesAgree": true,
+    "publicOutcomeNumericTokens": 45,
+    "receiptAndStdout": {
+      "exactValuesAndLexemesEqual": true,
+      "numericPairs": 25,
+      "originalSerializationsRemainDistinct": true,
+      "scalarPairs": 104,
+      "stdoutAddsOnlyExactReceiptIdentity": true
+    },
+    "rootCloseoutBindsAllFiveOtherExecutionRecords": true,
+    "typedMappingTypes": {
+      "boolean": 31,
+      "empty-array": 3,
+      "null": 3,
+      "number": 40,
+      "string": 48
+    },
+    "typedMappings": 125
+  },
+  "kind": "SAFE_TYPED_AND_RAW_NUMERIC_CORRESPONDENCE",
+  "limits": [
+    "Exact original numeric spellings are copied by source and target byte spans; derived counts and the root-supplied custody context are separately identified.",
+    "Receipt, collector stdout, outer result, nested provider output and provider envelope remain distinct original serializations.",
+    "No source authenticator, collector, target validator, process probe or resource query was replayed.",
+    "No Location follow, response body, archive, inventory, notice or binary payload was read by this authoring task.",
+    "The authorized private saved-header anatomy establishes no cryptographic, time-validity, target or future-follow policy.",
+    "The earlier original FAILED302 and its unknown Location remain historical and unchanged."
+  ],
+  "mappings": [
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/status",
+      "sourceSpan": {
+        "endByteExclusive": 195,
+        "rawToken": "\"succeeded\"",
+        "startByte": 184
+      },
+      "targetPath": "/recorded/provider/status",
+      "targetSpan": {
+        "endByteExclusive": 4085,
+        "rawToken": "\"succeeded\"",
+        "startByte": 4074
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/exit_code",
+      "sourceSpan": {
+        "endByteExclusive": 209,
+        "rawToken": "0",
+        "startByte": 208
+      },
+      "targetPath": "/recorded/provider/exit_code",
+      "targetSpan": {
+        "endByteExclusive": 3910,
+        "rawToken": "0",
+        "startByte": 3909
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/created_at",
+      "sourceSpan": {
+        "endByteExclusive": 241,
+        "rawToken": "1796882053.8907142",
+        "startByte": 223
+      },
+      "targetPath": "/recorded/provider/created_at",
+      "targetSpan": {
+        "endByteExclusive": 3841,
+        "rawToken": "1796882053.8907142",
+        "startByte": 3823
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/started_at",
+      "sourceSpan": {
+        "endByteExclusive": 289,
+        "rawToken": "\"2026-12-10T05:54:13.914519+00:00\"",
+        "startByte": 255
+      },
+      "targetPath": "/recorded/provider/started_at",
+      "targetSpan": {
+        "endByteExclusive": 4056,
+        "rawToken": "\"2026-12-10T05:54:13.914519+00:00\"",
+        "startByte": 4022
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/finished_at",
+      "sourceSpan": {
+        "endByteExclusive": 338,
+        "rawToken": "\"2026-12-10T05:54:14.561953+00:00\"",
+        "startByte": 304
+      },
+      "targetPath": "/recorded/provider/finished_at",
+      "targetSpan": {
+        "endByteExclusive": 3967,
+        "rawToken": "\"2026-12-10T05:54:14.561953+00:00\"",
+        "startByte": 3933
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/duration_s",
+      "sourceSpan": {
+        "endByteExclusive": 356,
+        "rawToken": "0.65",
+        "startByte": 352
+      },
+      "targetPath": "/recorded/provider/duration_s",
+      "targetSpan": {
+        "endByteExclusive": 3867,
+        "rawToken": "0.65",
+        "startByte": 3863
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/error",
+      "sourceSpan": {
+        "endByteExclusive": 369,
+        "rawToken": "null",
+        "startByte": 365
+      },
+      "targetPath": "/recorded/provider/error",
+      "targetSpan": {
+        "endByteExclusive": 3888,
+        "rawToken": "null",
+        "startByte": 3884
+      },
+      "type": "null"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/output_truncated",
+      "sourceSpan": {
+        "endByteExclusive": 394,
+        "rawToken": "false",
+        "startByte": 389
+      },
+      "targetPath": "/recorded/provider/output_truncated",
+      "targetSpan": {
+        "endByteExclusive": 4000,
+        "rawToken": "false",
+        "startByte": 3995
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "provider",
+      "sourcePath": "/job/timeout_s",
+      "sourceSpan": {
+        "endByteExclusive": 410,
+        "rawToken": "660",
+        "startByte": 407
+      },
+      "targetPath": "/recorded/provider/timeout_s",
+      "targetSpan": {
+        "endByteExclusive": 4109,
+        "rawToken": "660",
+        "startByte": 4106
+      },
+      "type": "number"
+    },
+    {
+      "originalProviderEnvelopeSpan": {
+        "endByteExclusive": 1420,
+        "rawToken": "0.5176483399700373",
+        "startByte": 1402
+      },
+      "sourceID": "provider-output",
+      "sourcePath": "/elapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 877,
+        "rawToken": "0.5176483399700373",
+        "startByte": 859
+      },
+      "targetPath": "/recorded/providerEmbeddedOuter/elapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 4190,
+        "rawToken": "0.5176483399700373",
+        "startByte": 4172
+      },
+      "type": "number"
+    },
+    {
+      "originalProviderEnvelopeSpan": {
+        "endByteExclusive": 1816,
+        "rawToken": "0",
+        "startByte": 1815
+      },
+      "sourceID": "provider-output",
+      "sourcePath": "/exitCode",
+      "sourceSpan": {
+        "endByteExclusive": 1233,
+        "rawToken": "0",
+        "startByte": 1232
+      },
+      "targetPath": "/recorded/providerEmbeddedOuter/exitCode",
+      "targetSpan": {
+        "endByteExclusive": 4211,
+        "rawToken": "0",
+        "startByte": 4210
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/collectorSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 826,
+        "rawToken": "\"8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e\"",
+        "startByte": 760
+      },
+      "targetPath": "/recorded/outer/collectorSHA256",
+      "targetSpan": {
+        "endByteExclusive": 3050,
+        "rawToken": "\"8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e\"",
+        "startByte": 2984
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/planSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 1686,
+        "rawToken": "\"9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da\"",
+        "startByte": 1620
+      },
+      "targetPath": "/recorded/outer/planSHA256",
+      "targetSpan": {
+        "endByteExclusive": 3432,
+        "rawToken": "\"9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da\"",
+        "startByte": 3366
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/expectedCommit",
+      "sourceSpan": {
+        "endByteExclusive": 1424,
+        "rawToken": "\"61653a8a79e4accf910b8de4224bcee1c5a27bd5\"",
+        "startByte": 1382
+      },
+      "targetPath": "/recorded/outer/expectedCommit",
+      "targetSpan": {
+        "endByteExclusive": 3183,
+        "rawToken": "\"61653a8a79e4accf910b8de4224bcee1c5a27bd5\"",
+        "startByte": 3141
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/rootReviewSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 1825,
+        "rawToken": "\"13a80511c937beb7f4db62f72f9a72895a723f9ad99b89af5374134517952f77\"",
+        "startByte": 1759
+      },
+      "targetPath": "/recorded/outer/rootReviewSHA256",
+      "targetSpan": {
+        "endByteExclusive": 3583,
+        "rawToken": "\"13a80511c937beb7f4db62f72f9a72895a723f9ad99b89af5374134517952f77\"",
+        "startByte": 3517
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/unit",
+      "sourceSpan": {
+        "endByteExclusive": 2018,
+        "rawToken": "\"UNIT7_C_ARES_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1\"",
+        "startByte": 1969
+      },
+      "targetPath": "/recorded/outer/unit",
+      "targetSpan": {
+        "endByteExclusive": 3777,
+        "rawToken": "\"UNIT7_C_ARES_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1\"",
+        "startByte": 3728
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/startedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 1924,
+        "rawToken": "\"2026-12-10T05:54:14.029713+00:00\"",
+        "startByte": 1890
+      },
+      "targetPath": "/recorded/outer/startedUTC",
+      "targetSpan": {
+        "endByteExclusive": 3675,
+        "rawToken": "\"2026-12-10T05:54:14.029713+00:00\"",
+        "startByte": 3641
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/finishedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 1477,
+        "rawToken": "\"2026-12-10T05:54:14.547358+00:00\"",
+        "startByte": 1443
+      },
+      "targetPath": "/recorded/outer/finishedUTC",
+      "targetSpan": {
+        "endByteExclusive": 3240,
+        "rawToken": "\"2026-12-10T05:54:14.547358+00:00\"",
+        "startByte": 3206
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/elapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 960,
+        "rawToken": "0.5176483399700373",
+        "startByte": 942
+      },
+      "targetPath": "/recorded/outer/elapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 3094,
+        "rawToken": "0.5176483399700373",
+        "startByte": 3076
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/exitCode",
+      "sourceSpan": {
+        "endByteExclusive": 1360,
+        "rawToken": "0",
+        "startByte": 1359
+      },
+      "targetPath": "/recorded/outer/exitCode",
+      "targetSpan": {
+        "endByteExclusive": 3115,
+        "rawToken": "0",
+        "startByte": 3114
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/outerProcessDeadlineSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 1540,
+        "rawToken": "600",
+        "startByte": 1537
+      },
+      "targetPath": "/recorded/outer/outerProcessDeadlineSeconds",
+      "targetSpan": {
+        "endByteExclusive": 3311,
+        "rawToken": "600",
+        "startByte": 3308
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/terminationGraceSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 1957,
+        "rawToken": "10",
+        "startByte": 1955
+      },
+      "targetPath": "/recorded/outer/terminationGraceSeconds",
+      "targetSpan": {
+        "endByteExclusive": 3712,
+        "rawToken": "10",
+        "startByte": 3710
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/killGraceSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 1502,
+        "rawToken": "5",
+        "startByte": 1501
+      },
+      "targetPath": "/recorded/outer/killGraceSeconds",
+      "targetSpan": {
+        "endByteExclusive": 3269,
+        "rawToken": "5",
+        "startByte": 3268
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/ownedLeaderExited",
+      "sourceSpan": {
+        "endByteExclusive": 1569,
+        "rawToken": "true",
+        "startByte": 1565
+      },
+      "targetPath": "/recorded/outer/ownedLeaderExited",
+      "targetSpan": {
+        "endByteExclusive": 3344,
+        "rawToken": "true",
+        "startByte": 3340
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/sourceUnchangedAfter",
+      "sourceSpan": {
+        "endByteExclusive": 1872,
+        "rawToken": "true",
+        "startByte": 1868
+      },
+      "targetPath": "/recorded/outer/sourceUnchangedAfter",
+      "targetSpan": {
+        "endByteExclusive": 3619,
+        "rawToken": "true",
+        "startByte": 3615
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/planUnchangedAfter",
+      "sourceSpan": {
+        "endByteExclusive": 1716,
+        "rawToken": "true",
+        "startByte": 1712
+      },
+      "targetPath": "/recorded/outer/planUnchangedAfter",
+      "targetSpan": {
+        "endByteExclusive": 3466,
+        "rawToken": "true",
+        "startByte": 3462
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/retryCount",
+      "sourceSpan": {
+        "endByteExclusive": 1735,
+        "rawToken": "0",
+        "startByte": 1734
+      },
+      "targetPath": "/recorded/outer/retryCount",
+      "targetSpan": {
+        "endByteExclusive": 3489,
+        "rawToken": "0",
+        "startByte": 3488
+      },
+      "type": "number"
+    },
+    {
+      "emptyContainerExact": true,
+      "sourceID": "outer",
+      "sourcePath": "/actions",
+      "targetPath": "/recorded/outer/actions",
+      "type": "empty-array"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/collector.stdout/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 651,
+        "rawToken": "4391",
+        "startByte": 647
+      },
+      "targetPath": "/recorded/outer/collector.stdout/bytes",
+      "targetSpan": {
+        "endByteExclusive": 2863,
+        "rawToken": "4391",
+        "startByte": 2859
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/collector.stdout/sha256",
+      "sourceSpan": {
+        "endByteExclusive": 733,
+        "rawToken": "\"6b5bb2cd4d29a57b43287712448d2b2e31c3548306352cc898b57a646fa97494\"",
+        "startByte": 667
+      },
+      "targetPath": "/recorded/outer/collector.stdout/sha256",
+      "targetSpan": {
+        "endByteExclusive": 2949,
+        "rawToken": "\"6b5bb2cd4d29a57b43287712448d2b2e31c3548306352cc898b57a646fa97494\"",
+        "startByte": 2883
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/collector.stderr/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 522,
+        "rawToken": "0",
+        "startByte": 521
+      },
+      "targetPath": "/recorded/outer/collector.stderr/bytes",
+      "targetSpan": {
+        "endByteExclusive": 2718,
+        "rawToken": "0",
+        "startByte": 2717
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "outer",
+      "sourcePath": "/collector.stderr/sha256",
+      "sourceSpan": {
+        "endByteExclusive": 604,
+        "rawToken": "\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"",
+        "startByte": 538
+      },
+      "targetPath": "/recorded/outer/collector.stderr/sha256",
+      "targetSpan": {
+        "endByteExclusive": 2804,
+        "rawToken": "\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"",
+        "startByte": 2738
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/unit",
+      "sourceSpan": {
+        "endByteExclusive": 4669,
+        "rawToken": "\"UNIT7_C_ARES_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1\"",
+        "startByte": 4620
+      },
+      "targetPath": "/recorded/receipt/unit",
+      "targetSpan": {
+        "endByteExclusive": 7903,
+        "rawToken": "\"UNIT7_C_ARES_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1\"",
+        "startByte": 7854
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/controllerCommit",
+      "sourceSpan": {
+        "endByteExclusive": 176,
+        "rawToken": "\"61653a8a79e4accf910b8de4224bcee1c5a27bd5\"",
+        "startByte": 134
+      },
+      "targetPath": "/recorded/receipt/controllerCommit",
+      "targetSpan": {
+        "endByteExclusive": 4426,
+        "rawToken": "\"61653a8a79e4accf910b8de4224bcee1c5a27bd5\"",
+        "startByte": 4384
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/controllerSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 266,
+        "rawToken": "\"8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e\"",
+        "startByte": 200
+      },
+      "targetPath": "/recorded/receipt/controllerSHA256",
+      "targetSpan": {
+        "endByteExclusive": 4520,
+        "rawToken": "\"8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e\"",
+        "startByte": 4454
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/planSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 2234,
+        "rawToken": "\"9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da\"",
+        "startByte": 2168
+      },
+      "targetPath": "/recorded/receipt/planSHA256",
+      "targetSpan": {
+        "endByteExclusive": 5867,
+        "rawToken": "\"9fed0cb47303bd120e84d7e314abdb25154e79cbb85e15f45babf76dc7ef15da\"",
+        "startByte": 5801
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/sourceVersion",
+      "sourceSpan": {
+        "endByteExclusive": 4470,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 4462
+      },
+      "targetPath": "/recorded/receipt/sourceVersion",
+      "targetSpan": {
+        "endByteExclusive": 7688,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 7680
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/startedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 4522,
+        "rawToken": "\"2026-12-10T05:54:14.121856+00:00\"",
+        "startByte": 4488
+      },
+      "targetPath": "/recorded/receipt/startedUTC",
+      "targetSpan": {
+        "endByteExclusive": 7744,
+        "rawToken": "\"2026-12-10T05:54:14.121856+00:00\"",
+        "startByte": 7710
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/finishedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 553,
+        "rawToken": "\"2026-12-10T05:54:14.507647+00:00\"",
+        "startByte": 519
+      },
+      "targetPath": "/recorded/receipt/finishedUTC",
+      "targetSpan": {
+        "endByteExclusive": 4839,
+        "rawToken": "\"2026-12-10T05:54:14.507647+00:00\"",
+        "startByte": 4805
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/elapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 409,
+        "rawToken": "0.38581999903544784",
+        "startByte": 390
+      },
+      "targetPath": "/recorded/receipt/elapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 4675,
+        "rawToken": "0.38581999903544784",
+        "startByte": 4656
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/workFinishedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 4862,
+        "rawToken": "\"2026-12-10T05:54:14.506800+00:00\"",
+        "startByte": 4828
+      },
+      "targetPath": "/recorded/receipt/workFinishedUTC",
+      "targetSpan": {
+        "endByteExclusive": 8012,
+        "rawToken": "\"2026-12-10T05:54:14.506800+00:00\"",
+        "startByte": 7978
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/workElapsedSeconds",
+      "sourceSpan": {
+        "endByteExclusive": 4805,
+        "rawToken": "0.3849755810806528",
+        "startByte": 4787
+      },
+      "targetPath": "/recorded/receipt/workElapsedSeconds",
+      "targetSpan": {
+        "endByteExclusive": 7951,
+        "rawToken": "0.3849755810806528",
+        "startByte": 7933
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/requestStartedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 4286,
+        "rawToken": "\"2026-12-10T05:54:14.281938+00:00\"",
+        "startByte": 4252
+      },
+      "targetPath": "/recorded/receipt/requestStartedUTC",
+      "targetSpan": {
+        "endByteExclusive": 7495,
+        "rawToken": "\"2026-12-10T05:54:14.281938+00:00\"",
+        "startByte": 7461
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/requestFinishedUTC",
+      "sourceSpan": {
+        "endByteExclusive": 4227,
+        "rawToken": "\"2026-12-10T05:54:14.505796+00:00\"",
+        "startByte": 4193
+      },
+      "targetPath": "/recorded/receipt/requestFinishedUTC",
+      "targetSpan": {
+        "endByteExclusive": 7432,
+        "rawToken": "\"2026-12-10T05:54:14.505796+00:00\"",
+        "startByte": 7398
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/status",
+      "sourceSpan": {
+        "endByteExclusive": 4586,
+        "rawToken": "\"LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING\"",
+        "startByte": 4536
+      },
+      "targetPath": "/recorded/receipt/status",
+      "targetSpan": {
+        "endByteExclusive": 7812,
+        "rawToken": "\"LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING\"",
+        "startByte": 7762
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/diagnosticScope",
+      "sourceSpan": {
+        "endByteExclusive": 336,
+        "rawToken": "\"ORIGINAL_C_ARES_PRIMARY_RESPONSE_HEADERS_ONLY\"",
+        "startByte": 289
+      },
+      "targetPath": "/recorded/receipt/diagnosticScope",
+      "targetSpan": {
+        "endByteExclusive": 4594,
+        "rawToken": "\"ORIGINAL_C_ARES_PRIMARY_RESPONSE_HEADERS_ONLY\"",
+        "startByte": 4547
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationDiagnosticComplete",
+      "sourceSpan": {
+        "endByteExclusive": 1386,
+        "rawToken": "true",
+        "startByte": 1382
+      },
+      "targetPath": "/recorded/receipt/locationDiagnosticComplete",
+      "targetSpan": {
+        "endByteExclusive": 5034,
+        "rawToken": "true",
+        "startByte": 5030
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/maximumRequests",
+      "sourceSpan": {
+        "endByteExclusive": 2005,
+        "rawToken": "1",
+        "startByte": 2004
+      },
+      "targetPath": "/recorded/receipt/maximumRequests",
+      "targetSpan": {
+        "endByteExclusive": 5672,
+        "rawToken": "1",
+        "startByte": 5671
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/requestCount",
+      "sourceSpan": {
+        "endByteExclusive": 4054,
+        "rawToken": "1",
+        "startByte": 4053
+      },
+      "targetPath": "/recorded/receipt/requestCount",
+      "targetSpan": {
+        "endByteExclusive": 7251,
+        "rawToken": "1",
+        "startByte": 7250
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/requestCountSemantics",
+      "sourceSpan": {
+        "endByteExclusive": 4167,
+        "rawToken": "\"One connection/request attempt; server receipt is known only if a response arrives\"",
+        "startByte": 4083
+      },
+      "targetPath": "/recorded/receipt/requestCountSemantics",
+      "targetSpan": {
+        "endByteExclusive": 7368,
+        "rawToken": "\"One connection/request attempt; server receipt is known only if a response arrives\"",
+        "startByte": 7284
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/responseBodyReadCalls",
+      "sourceSpan": {
+        "endByteExclusive": 4316,
+        "rawToken": "0",
+        "startByte": 4315
+      },
+      "targetPath": "/recorded/receipt/responseBodyReadCalls",
+      "targetSpan": {
+        "endByteExclusive": 7529,
+        "rawToken": "0",
+        "startByte": 7528
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/retries",
+      "sourceSpan": {
+        "endByteExclusive": 4332,
+        "rawToken": "0",
+        "startByte": 4331
+      },
+      "targetPath": "/recorded/receipt/retries",
+      "targetSpan": {
+        "endByteExclusive": 7549,
+        "rawToken": "0",
+        "startByte": 7548
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/archiveCollectionAttempted",
+      "sourceSpan": {
+        "endByteExclusive": 39,
+        "rawToken": "false",
+        "startByte": 34
+      },
+      "targetPath": "/recorded/receipt/archiveCollectionAttempted",
+      "targetSpan": {
+        "endByteExclusive": 4277,
+        "rawToken": "false",
+        "startByte": 4272
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/archiveGitRevisionAsserted",
+      "sourceSpan": {
+        "endByteExclusive": 78,
+        "rawToken": "false",
+        "startByte": 73
+      },
+      "targetPath": "/recorded/receipt/archiveGitRevisionAsserted",
+      "targetSpan": {
+        "endByteExclusive": 4320,
+        "rawToken": "false",
+        "startByte": 4315
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/archiveMembersExtracted",
+      "sourceSpan": {
+        "endByteExclusive": 110,
+        "rawToken": "0",
+        "startByte": 109
+      },
+      "targetPath": "/recorded/receipt/archiveMembersExtracted",
+      "targetSpan": {
+        "endByteExclusive": 4356,
+        "rawToken": "0",
+        "startByte": 4355
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/nativeExecutions",
+      "sourceSpan": {
+        "endByteExclusive": 2030,
+        "rawToken": "0",
+        "startByte": 2029
+      },
+      "targetPath": "/recorded/receipt/nativeExecutions",
+      "targetSpan": {
+        "endByteExclusive": 5701,
+        "rawToken": "0",
+        "startByte": 5700
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/packageInstallations",
+      "sourceSpan": {
+        "endByteExclusive": 2150,
+        "rawToken": "0",
+        "startByte": 2149
+      },
+      "targetPath": "/recorded/receipt/packageInstallations",
+      "targetSpan": {
+        "endByteExclusive": 5779,
+        "rawToken": "0",
+        "startByte": 5778
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/outputCreatedByThisInvocation",
+      "sourceSpan": {
+        "endByteExclusive": 2121,
+        "rawToken": "true",
+        "startByte": 2117
+      },
+      "targetPath": "/recorded/receipt/outputCreatedByThisInvocation",
+      "targetSpan": {
+        "endByteExclusive": 5746,
+        "rawToken": "true",
+        "startByte": 5742
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/productAcceptance",
+      "sourceSpan": {
+        "endByteExclusive": 2264,
+        "rawToken": "false",
+        "startByte": 2259
+      },
+      "targetPath": "/recorded/receipt/productAcceptance",
+      "targetSpan": {
+        "endByteExclusive": 5901,
+        "rawToken": "false",
+        "startByte": 5896
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/distributionAllowed",
+      "sourceSpan": {
+        "endByteExclusive": 368,
+        "rawToken": "false",
+        "startByte": 363
+      },
+      "targetPath": "/recorded/receipt/distributionAllowed",
+      "targetSpan": {
+        "endByteExclusive": 4630,
+        "rawToken": "false",
+        "startByte": 4625
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/sourceCustodyQualified",
+      "sourceSpan": {
+        "endByteExclusive": 4412,
+        "rawToken": "false",
+        "startByte": 4407
+      },
+      "targetPath": "/recorded/receipt/sourceCustodyQualified",
+      "targetSpan": {
+        "endByteExclusive": 7622,
+        "rawToken": "false",
+        "startByte": 7617
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/sourceGitRevision",
+      "sourceSpan": {
+        "endByteExclusive": 4441,
+        "rawToken": "null",
+        "startByte": 4437
+      },
+      "targetPath": "/recorded/receipt/sourceGitRevision",
+      "targetSpan": {
+        "endByteExclusive": 7655,
+        "rawToken": "null",
+        "startByte": 7651
+      },
+      "type": "null"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/signatureVerified",
+      "sourceSpan": {
+        "endByteExclusive": 4377,
+        "rawToken": "false",
+        "startByte": 4372
+      },
+      "targetPath": "/recorded/receipt/signatureVerified",
+      "targetSpan": {
+        "endByteExclusive": 7583,
+        "rawToken": "false",
+        "startByte": 7578
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/substitutions",
+      "sourceSpan": {
+        "endByteExclusive": 4608,
+        "rawToken": "0",
+        "startByte": 4607
+      },
+      "targetPath": "/recorded/receipt/substitutions",
+      "targetSpan": {
+        "endByteExclusive": 7838,
+        "rawToken": "0",
+        "startByte": 7837
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/finalStorageObservation/allocatedBytes",
+      "sourceSpan": {
+        "endByteExclusive": 469,
+        "rawToken": "28672",
+        "startByte": 464
+      },
+      "targetPath": "/recorded/receipt/finalStorageObservation/allocatedBytes",
+      "targetSpan": {
+        "endByteExclusive": 4743,
+        "rawToken": "28672",
+        "startByte": 4738
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/finalStorageObservation/logicalBytes",
+      "sourceSpan": {
+        "endByteExclusive": 496,
+        "rawToken": "18649",
+        "startByte": 491
+      },
+      "targetPath": "/recorded/receipt/finalStorageObservation/logicalBytes",
+      "targetSpan": {
+        "endByteExclusive": 4774,
+        "rawToken": "18649",
+        "startByte": 4769
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/completeValueRetained",
+      "sourceSpan": {
+        "endByteExclusive": 1667,
+        "rawToken": "true",
+        "startByte": 1663
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/completeValueRetained",
+      "targetSpan": {
+        "endByteExclusive": 5290,
+        "rawToken": "true",
+        "startByte": 5286
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/locationFieldCount",
+      "sourceSpan": {
+        "endByteExclusive": 1696,
+        "rawToken": "1",
+        "startByte": 1695
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/locationFieldCount",
+      "targetSpan": {
+        "endByteExclusive": 5323,
+        "rawToken": "1",
+        "startByte": 5322
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/maximumLocationValueBytes",
+      "sourceSpan": {
+        "endByteExclusive": 1735,
+        "rawToken": "8192",
+        "startByte": 1731
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/maximumLocationValueBytes",
+      "targetSpan": {
+        "endByteExclusive": 5366,
+        "rawToken": "8192",
+        "startByte": 5362
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/outcome",
+      "sourceSpan": {
+        "endByteExclusive": 1793,
+        "rawToken": "\"SINGLE_COMPLETE_LOCATION_VALUE_RETAINED\"",
+        "startByte": 1752
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/outcome",
+      "targetSpan": {
+        "endByteExclusive": 5428,
+        "rawToken": "\"SINGLE_COMPLETE_LOCATION_VALUE_RETAINED\"",
+        "startByte": 5387
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/responseStatus",
+      "sourceSpan": {
+        "endByteExclusive": 1820,
+        "rawToken": "302",
+        "startByte": 1817
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/responseStatus",
+      "targetSpan": {
+        "endByteExclusive": 5459,
+        "rawToken": "302",
+        "startByte": 5456
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/singleFieldIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 1869,
+        "rawToken": "919",
+        "startByte": 1866
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/singleFieldIdentity/bytes",
+      "targetSpan": {
+        "endByteExclusive": 5516,
+        "rawToken": "919",
+        "startByte": 5513
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/singleFieldIdentity/index",
+      "sourceSpan": {
+        "endByteExclusive": 1887,
+        "rawToken": "0",
+        "startByte": 1886
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/singleFieldIdentity/index",
+      "targetSpan": {
+        "endByteExclusive": 5538,
+        "rawToken": "0",
+        "startByte": 5537
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceSummary/singleFieldIdentity/sha256",
+      "sourceSpan": {
+        "endByteExclusive": 1971,
+        "rawToken": "\"5cb8f19ebec9f634fb51a9f0d3b853f8f9384afe2202e413ac3665180d59a64d\"",
+        "startByte": 1905
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceSummary/singleFieldIdentity/sha256",
+      "targetSpan": {
+        "endByteExclusive": 5626,
+        "rawToken": "\"5cb8f19ebec9f634fb51a9f0d3b853f8f9384afe2202e413ac3665180d59a64d\"",
+        "startByte": 5560
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourceSpan": {
+        "endByteExclusive": 645,
+        "rawToken": "true",
+        "startByte": 641
+      },
+      "targetPath": "/recorded/receipt/http/entityBytesOnlyNotHTTPFraming",
+      "targetSpan": {
+        "endByteExclusive": 4902,
+        "rawToken": "true",
+        "startByte": 4898
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/http/reason",
+      "sourceSpan": {
+        "endByteExclusive": 1005,
+        "rawToken": "\"Found\"",
+        "startByte": 998
+      },
+      "targetPath": "/recorded/receipt/http/reason",
+      "targetSpan": {
+        "endByteExclusive": 4929,
+        "rawToken": "\"Found\"",
+        "startByte": 4922
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/http/redirectsFollowed",
+      "sourceSpan": {
+        "endByteExclusive": 1033,
+        "rawToken": "0",
+        "startByte": 1032
+      },
+      "targetPath": "/recorded/receipt/http/redirectsFollowed",
+      "targetSpan": {
+        "endByteExclusive": 4961,
+        "rawToken": "0",
+        "startByte": 4960
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/http/status",
+      "sourceSpan": {
+        "endByteExclusive": 1344,
+        "rawToken": "302",
+        "startByte": 1341
+      },
+      "targetPath": "/recorded/receipt/http/status",
+      "targetSpan": {
+        "endByteExclusive": 4984,
+        "rawToken": "302",
+        "startByte": 4981
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceIdentity/bytes",
+      "sourceSpan": {
+        "endByteExclusive": 1437,
+        "rawToken": "1544",
+        "startByte": 1433
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceIdentity/bytes",
+      "targetSpan": {
+        "endByteExclusive": 5093,
+        "rawToken": "1544",
+        "startByte": 5089
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceIdentity/sha256",
+      "sourceSpan": {
+        "endByteExclusive": 1597,
+        "rawToken": "\"983b31f1ebbf5a392ead2f713ea9940684a25b60f8e62b1cd501fb9161b743a6\"",
+        "startByte": 1531
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceIdentity/sha256",
+      "targetSpan": {
+        "endByteExclusive": 5208,
+        "rawToken": "\"983b31f1ebbf5a392ead2f713ea9940684a25b60f8e62b1cd501fb9161b743a6\"",
+        "startByte": 5142
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/locationEvidenceIdentity/privateOnly",
+      "sourceSpan": {
+        "endByteExclusive": 1515,
+        "rawToken": "true",
+        "startByte": 1511
+      },
+      "targetPath": "/recorded/receipt/locationEvidenceIdentity/privateOnly",
+      "targetSpan": {
+        "endByteExclusive": 5122,
+        "rawToken": "true",
+        "startByte": 5118
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/aportsRevision",
+      "sourceSpan": {
+        "endByteExclusive": 2433,
+        "rawToken": "\"863067b6a03960f8a8c52f4b8f668f71601ea706\"",
+        "startByte": 2391
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/aportsRevision",
+      "targetSpan": {
+        "endByteExclusive": 6006,
+        "rawToken": "\"863067b6a03960f8a8c52f4b8f668f71601ea706\"",
+        "startByte": 5964
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/archiveRootObserved",
+      "sourceSpan": {
+        "endByteExclusive": 2467,
+        "rawToken": "false",
+        "startByte": 2462
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/archiveRootObserved",
+      "targetSpan": {
+        "endByteExclusive": 6044,
+        "rawToken": "false",
+        "startByte": 6039
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/buildInputCompletenessEstablished",
+      "sourceSpan": {
+        "endByteExclusive": 2515,
+        "rawToken": "false",
+        "startByte": 2510
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/buildInputCompletenessEstablished",
+      "targetSpan": {
+        "endByteExclusive": 6096,
+        "rawToken": "false",
+        "startByte": 6091
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "sourceSpan": {
+        "endByteExclusive": 2561,
+        "rawToken": "false",
+        "startByte": 2556
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/conditionalRecipeScopeEvaluated",
+      "targetSpan": {
+        "endByteExclusive": 6146,
+        "rawToken": "false",
+        "startByte": 6141
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/exactRecipeSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 2654,
+        "rawToken": "\"c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40\"",
+        "startByte": 2588
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/exactRecipeSHA256",
+      "targetSpan": {
+        "endByteExclusive": 6243,
+        "rawToken": "\"c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40\"",
+        "startByte": 6177
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/expectedArchiveRoot",
+      "sourceSpan": {
+        "endByteExclusive": 2698,
+        "rawToken": "\"c-ares-1.34.9\"",
+        "startByte": 2683
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/expectedArchiveRoot",
+      "targetSpan": {
+        "endByteExclusive": 6291,
+        "rawToken": "\"c-ares-1.34.9\"",
+        "startByte": 6276
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/expectedRootPolicyBasis",
+      "sourceSpan": {
+        "endByteExclusive": 2773,
+        "rawToken": "\"UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY\"",
+        "startByte": 2731
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/expectedRootPolicyBasis",
+      "targetSpan": {
+        "endByteExclusive": 6370,
+        "rawToken": "\"UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY\"",
+        "startByte": 6328
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/fixedBuilddirDeclaration",
+      "sourceSpan": {
+        "endByteExclusive": 2811,
+        "rawToken": "null",
+        "startByte": 2807
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/fixedBuilddirDeclaration",
+      "targetSpan": {
+        "endByteExclusive": 6412,
+        "rawToken": "null",
+        "startByte": 6408
+      },
+      "type": "null"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "sourceSpan": {
+        "endByteExclusive": 2895,
+        "rawToken": "\"aarch64\"",
+        "startByte": 2886
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/installedPackagesInClosedLedger/0/architecture",
+      "targetSpan": {
+        "endByteExclusive": 6508,
+        "rawToken": "\"aarch64\"",
+        "startByte": 6499
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "sourceSpan": {
+        "endByteExclusive": 2939,
+        "rawToken": "\"MIT\"",
+        "startByte": 2934
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/installedPackagesInClosedLedger/0/declaredLicenseExpression",
+      "targetSpan": {
+        "endByteExclusive": 6556,
+        "rawToken": "\"MIT\"",
+        "startByte": 6551
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "sourceSpan": {
+        "endByteExclusive": 2965,
+        "rawToken": "\"c-ares\"",
+        "startByte": 2957
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/installedPackagesInClosedLedger/0/name",
+      "targetSpan": {
+        "endByteExclusive": 6586,
+        "rawToken": "\"c-ares\"",
+        "startByte": 6578
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "sourceSpan": {
+        "endByteExclusive": 2997,
+        "rawToken": "\"1.34.9-r0\"",
+        "startByte": 2986
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/installedPackagesInClosedLedger/0/version",
+      "targetSpan": {
+        "endByteExclusive": 6622,
+        "rawToken": "\"1.34.9-r0\"",
+        "startByte": 6611
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/officialRecipeResponseSHA256",
+      "sourceSpan": {
+        "endByteExclusive": 3607,
+        "rawToken": "\"02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050\"",
+        "startByte": 3541
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/officialRecipeResponseSHA256",
+      "targetSpan": {
+        "endByteExclusive": 6752,
+        "rawToken": "\"02f9ea6a4aeed247442def6543e9f0834a76a3980ff8de262c36add8bc813050\"",
+        "startByte": 6686
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/otherDeclaredInputCount",
+      "sourceSpan": {
+        "endByteExclusive": 3641,
+        "rawToken": "0",
+        "startByte": 3640
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/otherDeclaredInputCount",
+      "targetSpan": {
+        "endByteExclusive": 6790,
+        "rawToken": "0",
+        "startByte": 6789
+      },
+      "type": "number"
+    },
+    {
+      "emptyContainerExact": true,
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/otherDeclaredInputsNotCollected",
+      "targetPath": "/recorded/receipt/referenceAuthentication/otherDeclaredInputsNotCollected",
+      "type": "empty-array"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/recipeBuilddirDeclared",
+      "sourceSpan": {
+        "endByteExclusive": 3721,
+        "rawToken": "false",
+        "startByte": 3716
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/recipeBuilddirDeclared",
+      "targetSpan": {
+        "endByteExclusive": 6878,
+        "rawToken": "false",
+        "startByte": 6873
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/recipeGitBlobID",
+      "sourceSpan": {
+        "endByteExclusive": 3788,
+        "rawToken": "\"f3effc25ea65407d517e69bcf6fd835722691425\"",
+        "startByte": 3746
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/recipeGitBlobID",
+      "targetSpan": {
+        "endByteExclusive": 6949,
+        "rawToken": "\"f3effc25ea65407d517e69bcf6fd835722691425\"",
+        "startByte": 6907
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/referenceDocuments",
+      "sourceSpan": {
+        "endByteExclusive": 3817,
+        "rawToken": "7",
+        "startByte": 3816
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/referenceDocuments",
+      "targetSpan": {
+        "endByteExclusive": 6982,
+        "rawToken": "7",
+        "startByte": 6981
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/shellEvaluated",
+      "sourceSpan": {
+        "endByteExclusive": 3846,
+        "rawToken": "false",
+        "startByte": 3841
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/shellEvaluated",
+      "targetSpan": {
+        "endByteExclusive": 7015,
+        "rawToken": "false",
+        "startByte": 7010
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/signatureVerificationPerformed",
+      "sourceSpan": {
+        "endByteExclusive": 3891,
+        "rawToken": "false",
+        "startByte": 3886
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/signatureVerificationPerformed",
+      "targetSpan": {
+        "endByteExclusive": 7064,
+        "rawToken": "false",
+        "startByte": 7059
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/sourceGitRevisionAsserted",
+      "sourceSpan": {
+        "endByteExclusive": 3931,
+        "rawToken": "false",
+        "startByte": 3926
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/sourceGitRevisionAsserted",
+      "targetSpan": {
+        "endByteExclusive": 7108,
+        "rawToken": "false",
+        "startByte": 7103
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/sourceVersion",
+      "sourceSpan": {
+        "endByteExclusive": 3962,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 3954
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/sourceVersion",
+      "targetSpan": {
+        "endByteExclusive": 7143,
+        "rawToken": "\"1.34.9\"",
+        "startByte": 7135
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/staticLocalInputCount",
+      "sourceSpan": {
+        "endByteExclusive": 3994,
+        "rawToken": "0",
+        "startByte": 3993
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/staticLocalInputCount",
+      "targetSpan": {
+        "endByteExclusive": 7179,
+        "rawToken": "0",
+        "startByte": 7178
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "receipt",
+      "sourcePath": "/referenceAuthentication/vendorPatchesApplied",
+      "sourceSpan": {
+        "endByteExclusive": 4029,
+        "rawToken": "false",
+        "startByte": 4024
+      },
+      "targetPath": "/recorded/receipt/referenceAuthentication/vendorPatchesApplied",
+      "targetSpan": {
+        "endByteExclusive": 7218,
+        "rawToken": "false",
+        "startByte": 7213
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/status",
+      "sourceSpan": {
+        "endByteExclusive": 2207,
+        "rawToken": "\"CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT\"",
+        "startByte": 2159
+      },
+      "targetPath": "/recorded/closure/status",
+      "targetSpan": {
+        "endByteExclusive": 2628,
+        "rawToken": "\"CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT\"",
+        "startByte": 2580
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/sourceCommit",
+      "sourceSpan": {
+        "endByteExclusive": 2145,
+        "rawToken": "\"61653a8a79e4accf910b8de4224bcee1c5a27bd5\"",
+        "startByte": 2103
+      },
+      "targetPath": "/recorded/closure/sourceCommit",
+      "targetSpan": {
+        "endByteExclusive": 2562,
+        "rawToken": "\"61653a8a79e4accf910b8de4224bcee1c5a27bd5\"",
+        "startByte": 2520
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/sourceAndPlanUnchanged",
+      "sourceSpan": {
+        "endByteExclusive": 2083,
+        "rawToken": "true",
+        "startByte": 2079
+      },
+      "targetPath": "/recorded/closure/sourceAndPlanUnchanged",
+      "targetSpan": {
+        "endByteExclusive": 2496,
+        "rawToken": "true",
+        "startByte": 2492
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/originalFailurePreserved",
+      "sourceSpan": {
+        "endByteExclusive": 591,
+        "rawToken": "true",
+        "startByte": 587
+      },
+      "targetPath": "/recorded/closure/originalFailurePreserved",
+      "targetSpan": {
+        "endByteExclusive": 2244,
+        "rawToken": "true",
+        "startByte": 2240
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/knownProcessScopeSamples/0/atUTC",
+      "sourceSpan": {
+        "endByteExclusive": 166,
+        "rawToken": "\"2026-12-10T05:56:29.136064+00:00\"",
+        "startByte": 132
+      },
+      "targetPath": "/recorded/closure/knownProcessScopeSamples/0/atUTC",
+      "targetSpan": {
+        "endByteExclusive": 1868,
+        "rawToken": "\"2026-12-10T05:56:29.136064+00:00\"",
+        "startByte": 1834
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/knownProcessScopeSamples/0/knownLeaderPresent",
+      "sourceSpan": {
+        "endByteExclusive": 201,
+        "rawToken": "false",
+        "startByte": 196
+      },
+      "targetPath": "/recorded/closure/knownProcessScopeSamples/0/knownLeaderPresent",
+      "targetSpan": {
+        "endByteExclusive": 1907,
+        "rawToken": "false",
+        "startByte": 1902
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/knownProcessScopeSamples/0/knownProcessGroupPresent",
+      "sourceSpan": {
+        "endByteExclusive": 242,
+        "rawToken": "false",
+        "startByte": 237
+      },
+      "targetPath": "/recorded/closure/knownProcessScopeSamples/0/knownProcessGroupPresent",
+      "targetSpan": {
+        "endByteExclusive": 1952,
+        "rawToken": "false",
+        "startByte": 1947
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/knownProcessScopeSamples/1/atUTC",
+      "sourceSpan": {
+        "endByteExclusive": 305,
+        "rawToken": "\"2026-12-10T05:56:30.136374+00:00\"",
+        "startByte": 271
+      },
+      "targetPath": "/recorded/closure/knownProcessScopeSamples/1/atUTC",
+      "targetSpan": {
+        "endByteExclusive": 2027,
+        "rawToken": "\"2026-12-10T05:56:30.136374+00:00\"",
+        "startByte": 1993
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/knownProcessScopeSamples/1/knownLeaderPresent",
+      "sourceSpan": {
+        "endByteExclusive": 340,
+        "rawToken": "false",
+        "startByte": 335
+      },
+      "targetPath": "/recorded/closure/knownProcessScopeSamples/1/knownLeaderPresent",
+      "targetSpan": {
+        "endByteExclusive": 2066,
+        "rawToken": "false",
+        "startByte": 2061
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/knownProcessScopeSamples/1/knownProcessGroupPresent",
+      "sourceSpan": {
+        "endByteExclusive": 381,
+        "rawToken": "false",
+        "startByte": 376
+      },
+      "targetPath": "/recorded/closure/knownProcessScopeSamples/1/knownProcessGroupPresent",
+      "targetSpan": {
+        "endByteExclusive": 2111,
+        "rawToken": "false",
+        "startByte": 2106
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/signalsDeliveredByRoot",
+      "sourceSpan": {
+        "endByteExclusive": 2049,
+        "rawToken": "0",
+        "startByte": 2048
+      },
+      "targetPath": "/recorded/closure/signalsDeliveredByRoot",
+      "targetSpan": {
+        "endByteExclusive": 2458,
+        "rawToken": "0",
+        "startByte": 2457
+      },
+      "type": "number"
+    },
+    {
+      "emptyContainerExact": true,
+      "sourceID": "closeout",
+      "sourcePath": "/originalOuterActions",
+      "targetPath": "/recorded/closure/originalOuterActions",
+      "type": "empty-array"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/nextActualRequiresFreshAdmission",
+      "sourceSpan": {
+        "endByteExclusive": 555,
+        "rawToken": "true",
+        "startByte": 551
+      },
+      "targetPath": "/recorded/closure/nextActualRequiresFreshAdmission",
+      "targetSpan": {
+        "endByteExclusive": 2204,
+        "rawToken": "true",
+        "startByte": 2200
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/providerStatus",
+      "sourceSpan": {
+        "endByteExclusive": 754,
+        "rawToken": "\"succeeded\"",
+        "startByte": 743
+      },
+      "targetPath": "/recorded/closure/providerStatus",
+      "targetSpan": {
+        "endByteExclusive": 2423,
+        "rawToken": "\"succeeded\"",
+        "startByte": 2412
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/providerExitCode",
+      "sourceSpan": {
+        "endByteExclusive": 721,
+        "rawToken": "0",
+        "startByte": 720
+      },
+      "targetPath": "/recorded/closure/providerExitCode",
+      "targetSpan": {
+        "endByteExclusive": 2386,
+        "rawToken": "0",
+        "startByte": 2385
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/originalProviderDurationSecondsLexemePreservedInPrivateProvider",
+      "sourceSpan": {
+        "endByteExclusive": 696,
+        "rawToken": "true",
+        "startByte": 692
+      },
+      "targetPath": "/recorded/closure/originalProviderDurationSecondsLexemePreservedInPrivateProvider",
+      "targetSpan": {
+        "endByteExclusive": 2357,
+        "rawToken": "true",
+        "startByte": 2353
+      },
+      "type": "boolean"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/newCustodyRows",
+      "sourceSpan": {
+        "endByteExclusive": 511,
+        "rawToken": "0",
+        "startByte": 510
+      },
+      "targetPath": "/recorded/closure/newCustodyRows",
+      "targetSpan": {
+        "endByteExclusive": 2156,
+        "rawToken": "0",
+        "startByte": 2155
+      },
+      "type": "number"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/G0",
+      "sourceSpan": {
+        "endByteExclusive": 16,
+        "rawToken": "\"OPEN\"",
+        "startByte": 10
+      },
+      "targetPath": "/recorded/closure/G0",
+      "targetSpan": {
+        "endByteExclusive": 1727,
+        "rawToken": "\"OPEN\"",
+        "startByte": 1721
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/G1",
+      "sourceSpan": {
+        "endByteExclusive": 32,
+        "rawToken": "\"OPEN\"",
+        "startByte": 26
+      },
+      "targetPath": "/recorded/closure/G1",
+      "targetSpan": {
+        "endByteExclusive": 1747,
+        "rawToken": "\"OPEN\"",
+        "startByte": 1741
+      },
+      "type": "string"
+    },
+    {
+      "sourceID": "closeout",
+      "sourcePath": "/G6",
+      "sourceSpan": {
+        "endByteExclusive": 48,
+        "rawToken": "\"OPEN\"",
+        "startByte": 42
+      },
+      "targetPath": "/recorded/closure/G6",
+      "targetSpan": {
+        "endByteExclusive": 1767,
+        "rawToken": "\"OPEN\"",
+        "startByte": 1761
+      },
+      "type": "string"
+    }
+  ],
+  "outcomeIdentity": {
+    "bytes": 8273,
+    "sha256": "73734c61932d814a72adea9196c1bd079f64afb42387486eb4578ffb5e7135a7"
+  },
+  "privacy": {
+    "LocationProjectionContainsIdentityAndBoundedSummaryOnly": true,
+    "allOriginalSerializationsPrivate": true,
+    "authorizedPrivateHeaderAnatomySeparateFromPublicProjection": true,
+    "completePrivateCoverageLedgerRetained": true,
+    "freeDiskOrWholeHostResourceObservationPublished": false,
+    "operationalPathsArgvEnvironmentPIDsJobHostReleaseIdentifiersPublished": false,
+    "rawLocationURLQueryJWTOrHeaderValuesPublished": false
+  },
+  "schemaVersion": 1,
+  "sixOriginalExecutionRecords": [
+    {
+      "bytes": 2490,
+      "id": "provider",
+      "sha256": "84f284e1d2bbad978f318b31469ab5d1eb57b1771c88252873d9930160ddc750"
+    },
+    {
+      "bytes": 2210,
+      "id": "closeout",
+      "sha256": "3ce1dc7df2aef7db2da682dad6beb9f39a00b142e5d2ce561aeeabe2380fd82b"
+    },
+    {
+      "bytes": 2021,
+      "id": "outer",
+      "sha256": "d23c0e4e39798c466f492cd02f422ac5b2408764a74452f9a5f49adbd9c74001"
+    },
+    {
+      "bytes": 4391,
+      "id": "stdout",
+      "sha256": "6b5bb2cd4d29a57b43287712448d2b2e31c3548306352cc898b57a646fa97494"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4865,
+      "id": "receipt",
+      "sha256": "e9440830f68d375187027658ae01e3729c6472dfc1f92ad84825d88bc079068f"
+    }
+  ]
+}
