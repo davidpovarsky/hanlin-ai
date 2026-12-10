@@ -136,6 +136,35 @@ class ReactModuleMapStagingTests(unittest.TestCase):
                 self.assertFalse((lower / "Modules/module.modulemap").exists())
                 self.assertEqual((upper / "Modules/module.modulemap").read_bytes(), self.original_map)
 
+    def assert_signing_failure_is_retryable(self, target):
+        target.mkdir(parents=True, exist_ok=True)
+        stamps = [self.packages / ".modular_headers_staged",
+                  self.derived / "CacheMetadata/.modular_headers_staged"]
+        for previous_success in (False, True):
+            with self.subTest(previous_success=previous_success):
+                if previous_success:
+                    self.assertTrue(all(stamp.is_file() for stamp in stamps))
+                    # A missing output requires real staging even with matching stamps.
+                    self.destinations()[1].unlink()
+                with mock.patch.object(STAGE, "resign_xcframework",
+                                       side_effect=lambda path: path != target) as signing:
+                    with self.assertRaises(RuntimeError) as failure:
+                        self.stage()
+                    self.assertIn(str(target), str(failure.exception))
+                    self.assertIn(mock.call(target), signing.call_args_list)
+                self.assertTrue(all(not stamp.exists() for stamp in stamps))
+                # Headers are complete again, but a failed signature still needs retry.
+                self.assertTrue(all(path.is_file() for path in self.destinations()))
+                self.assertEqual(self.stage()["status"], "SUCCESS")
+                self.assertTrue(all(stamp.is_file() for stamp in stamps))
+
+    def test_root_signing_failure_blocks_stamps_and_retries(self):
+        self.assert_signing_failure_is_retryable(self.artifacts / "ExpoUI.xcframework")
+
+    def test_checkout_signing_failure_blocks_stamps_and_retries(self):
+        self.assert_signing_failure_is_retryable(
+            self.packages / "checkouts/native/Artifacts/ExpoUI.xcframework")
+
 
 if __name__ == "__main__":
     unittest.main()
