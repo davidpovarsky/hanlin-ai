@@ -68,6 +68,15 @@ function swiftBlockEnd(text,opening) {
   if(depth)throw new Error('Unbalanced original Swift declaration');return index;
 }
 export function originalInHostTarget(bytes,local) {
+  if(local==='Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetWeatherCity.swift') {
+    // Settings and the original record browser share this value type. Retain
+    // its exact upstream declaration without importing the separate app screen.
+    // Project all merge sides so subsequent upstream edits still merge normally.
+    const text=bytes.toString(),declarations=[...text.matchAll(/^struct ScriptWidgetWeatherCity\s*:\s*Identifiable\s*\{/gm)];
+    if(declarations.length!==1)throw new Error('Original ScriptWidgetWeatherCity declaration is missing or ambiguous');
+    const declaration=declarations[0],opening=declaration.index+declaration[0].length-1;
+    return Buffer.from('import Foundation\n\n'+text.slice(declaration.index,swiftBlockEnd(text,opening))+'\n');
+  }
   if(local==='Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Attributes/Animation/ClockHandRotationEffect.swift') {
     // These original immutable closures capture no state. Preserve every original
     // body while giving the Swift 6 host the closure's actual Sendable contract.
@@ -369,6 +378,18 @@ export async function refreshOriginalSources({root,cache,publications,archives})
       const bytes=await source(raw('everettjf/scriptwidget',commit,item.path),cache);files.set(local,bytes);
       manifest.files.push({repository:'everettjf/scriptwidget',commit,upstream:item.path,upstreamBlob:blob(bytes),local,localSHA256:sha(bytes),byteIdentical:true,adaptation:'Original service/core dependency in the dedicated original ScriptWidget module.'});
       changes.push({path:local,originalAfterSHA256:sha(bytes),added:true});
+    }
+    const settingsLocal=serviceRoot+'Common/ScriptWidgetSettingsView.swift';
+    const settings=files.get(settingsLocal)??(existsSync(path.join(root,settingsLocal))?await readFile(path.join(root,settingsLocal)):null);
+    const cityLocal=serviceRoot+'Common/ScriptWidgetWeatherCity.swift';
+    if(settings?.toString().includes('ScriptWidgetWeatherCity')&&!manifest.files.some(entry=>entry.local===cityLocal)) {
+      if(existsSync(path.join(root,cityLocal)))throw new Error('Original weather city source collides with a host file: '+cityLocal);
+      const upstream=originalRoot+'Common/ScriptWidgetRecordsView.swift';
+      const original=await source(raw('everettjf/scriptwidget',commit,upstream),cache);
+      const adapted=originalInHostTarget(original,cityLocal);files.set(cityLocal,adapted);
+      manifest.files.push({repository:'everettjf/scriptwidget',commit,upstream,upstreamBlob:blob(original),local:cityLocal,localSHA256:sha(adapted),byteIdentical:false,
+        adaptation:'Exact original ScriptWidgetWeatherCity value declaration shared by original Settings and Records; the separate application record-browser screen remains in its original app target.'});
+      changes.push({path:cityLocal,originalAfterSHA256:sha(original),added:true,requiredType:'ScriptWidgetWeatherCity'});
     }
   }
   // Original native controls share the existing Hanlin WidgetKit target.

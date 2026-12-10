@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "mode": "HanlinScriptWidgetGaugeNative",
-  "reviewedSource": "0f75b6e62a55ddef9a7ec8a0f77de4534d2a6ed9",
+  "reviewedSource": "ce542c7707476077af2d67e2fb95fd9673617f3f",
   "provenance": {
     "scope": "One original Gauge method and one native iOS invocation; no old87 or full-package acceptance.",
     "originalRunnerSHA256": "51e3cacc16dd3186199095e3c7fd864f697c4c31c3ebba5eed699b90d6b0ed60",
@@ -342,9 +342,9 @@
     "resolver": "Scripts/MiniApps/resolve-upstreams.mjs",
     "resolverSHA256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
     "refresh": "Scripts/MiniApps/refresh-original-sources.mjs",
-    "refreshSHA256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+    "refreshSHA256": "ef61ad47e6c34717470d0e3483b4ecfc45615300800f53534a7b76bda1b19e74",
     "inputTrees": {
-      "Scripts/MiniApps": "29d36d75bcd8001f35c993221a2b18bbb57bf821",
+      "Scripts/MiniApps": "95af14a380417915c083e0bd498089f2528c3d3a",
       "Scripts/SDK": "f8f7fad514ac8c3dbe03c531b6bc2f433e0c56ff"
     },
     "postApplyOutputs": [
