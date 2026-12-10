@@ -96,7 +96,13 @@ export interface RuntimeExecutionResult {
 }
 
 async function invoke<T>(operation: string, payload: unknown): Promise<T> {
-  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload));
+  const response = await NativeHostServices.invoke(operation, JSON.stringify(payload,
+    operation === 'widgets.publishPrepared' ? (_key, value: unknown) => {
+      if (typeof value === 'number' && !Number.isFinite(value)) {
+        throw new Error('Prepared widget props contain a non-finite number.');
+      }
+      return value;
+    } : undefined));
   const value: unknown = JSON.parse(response);
   if ((operation === 'miniapps.complete' || operation === 'miniapps.cancel') &&
       (value === null || typeof value !== 'object' || Array.isArray(value) ||

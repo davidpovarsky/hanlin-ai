@@ -1,0 +1,422 @@
+{
+  "atUTC": "2026-12-10T02:04:15.126501+00:00",
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "branch": "fix/expo-widget-finite-props-20261210-3be487f3",
+  "status": " M Scripts/Expo/Tests/host-services.test.mjs\n",
+  "originalInputs": [
+    {
+      "path": "Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10788,
+      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Packages/HanlinExpoUI/src/host-services.ts",
+      "gitBlob": "ca1c201ffba9deceb671934754f41345a9dc5714"
+    },
+    {
+      "path": "Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 10796,
+      "sha256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Scripts/Expo/Tests/host-services.test.mjs",
+      "gitBlob": "e3d7dee8280708223625ea1b1246cb66b4c5ad96"
+    },
+    {
+      "path": "Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Scripts/Expo/package.json",
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f"
+    },
+    {
+      "path": "Scripts/Expo/package-lock.json",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Scripts/Expo/package-lock.json",
+      "gitBlob": "88d328637a04350a00f9c955290057e5d0888659"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Packages/HanlinExpoUI/src/apple-services.ts",
+      "gitBlob": "e5b04ed14cd4947b9d8c094d85e935060d565bec"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "gitBlob": "68a05347caefdadf1aebf5cf9018ae050074cdbf"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "gitBlob": "9759c84d462c473bf72f092db98b4d4cab7dc672"
+    },
+    {
+      "path": "Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "copy": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Original/Packages/HanlinExpoUI/package.json",
+      "gitBlob": "ebb835c8b080e4769db7640768d62b8acf84225d"
+    }
+  ],
+  "dependencyInputs": [
+    {
+      "path": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "mode": "0o755",
+      "uid": 1001,
+      "nlink": 1,
+      "inode": 1572867,
+      "device": 2049,
+      "mtimeNs": 1791963171000000000
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/package.json",
+      "bytes": 841,
+      "sha256": "d9b8fb53c67c947fece83bcb73fa8512227ea6a12b110e096fdab8ecdc02b655",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2360000,
+      "device": 2049,
+      "mtimeNs": 499162500000000000
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package/lib/typescript.js",
+      "bytes": 45,
+      "sha256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2359998,
+      "device": 2049,
+      "mtimeNs": 499162500000000000
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/package.json",
+      "bytes": 3527,
+      "sha256": "9332e97c30d3e53ed54910b89207ed657fb444066484df6e5b6965bf130865e9",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2425109,
+      "device": 2049,
+      "mtimeNs": 1796650933172201764
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "bytes": 9144216,
+      "sha256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "mode": "0o664",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2425080,
+      "device": 2049,
+      "mtimeNs": 1796837834244156464
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/audit-typescript-alias-provenance.json",
+      "bytes": 907,
+      "sha256": "1c83306e2a32b816fccd359b46c424c037078e43b9c3c567dc917e278aae4864",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2360013,
+      "device": 2049,
+      "mtimeNs": 1796657900783997617
+    },
+    {
+      "path": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-provenance.json",
+      "bytes": 607,
+      "sha256": "9bf5c37596f238163b7f2095147a88cc4b5f25a1de970435833cf2ee5892fd6b",
+      "mode": "0o644",
+      "uid": 999,
+      "nlink": 1,
+      "inode": 2425225,
+      "device": 2049,
+      "mtimeNs": 1796650933283042518
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/LICENSE",
+      "bytes": 1081,
+      "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527965,
+      "device": 2049,
+      "mtimeNs": 1796827330138103215
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/README.md",
+      "bytes": 1143,
+      "sha256": "057ef3ae4f4b4c9d3dcd257d3b2f38632de3c3a2ff068e5be14cb56a61d6daba",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527969,
+      "device": 2049,
+      "mtimeNs": 1796827330143013683
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/base64js.min.js",
+      "bytes": 2192,
+      "sha256": "d2e82495607abf54f16e21de04d90ba9ce1605451667d88425babece988f148b",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527966,
+      "device": 2049,
+      "mtimeNs": 1796827330140965145
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.d.ts",
+      "bytes": 161,
+      "sha256": "96da6c81cd788939a7cf6546ea1f65ab5ca38952e5bd7d8c284bfe1f3c22dce7",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527970,
+      "device": 2049,
+      "mtimeNs": 1796827330146174882
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/index.js",
+      "bytes": 3932,
+      "sha256": "829eadd8a1a441d25be0cb93b00e16a0d0c20fd294db95d8f2ed87e6954b7182",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527967,
+      "device": 2049,
+      "mtimeNs": 1796827330141739184
+    },
+    {
+      "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package/package.json",
+      "bytes": 1115,
+      "sha256": "9758f3ab8c45e07bb9a368e32f9a8b3729623bbf47cbbb205b32d674ab2a91f0",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3527968,
+      "device": 2049,
+      "mtimeNs": 1796827330142406795
+    }
+  ],
+  "dependencyLinks": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/node_modules/typescript",
+      "target": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package",
+      "canonical": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-alias-6.0.2/package",
+      "mode": "0o777",
+      "inode": 2966396,
+      "device": 2049,
+      "mtimeNs": 1796868255005696340
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/node_modules/base64-js",
+      "target": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package",
+      "canonical": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-miniapp-commit-ack-source01/Tooling/base64-js-1.5.1-recovery01/extracted/package",
+      "mode": "0o777",
+      "inode": 2966401,
+      "device": 2049,
+      "mtimeNs": 1796868255055671989
+    }
+  ],
+  "ownMetadata": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/.git",
+      "bytes": 111,
+      "sha256": "1900d1c0200cf4b29bfa7fc02efaae2282225eddf7390395744c0f162109a7a5",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2738381,
+      "device": 2049,
+      "mtimeNs": 1796867845634230593
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-expo-widget-finite-props-3be487f3/HEAD",
+      "bytes": 63,
+      "sha256": "a7e6bac0e6b8779291927027f50797144438ccd7309f9148c9730a4099fb3c5b",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4722661,
+      "device": 2049,
+      "mtimeNs": 1796867845641810065
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-expo-widget-finite-props-3be487f3/index",
+      "bytes": 5070390,
+      "sha256": "ba5a1d41d8441f32e78ae4349782517a0078ed5fa2024d909109ddb00d8cc8ce",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4722659,
+      "device": 2049,
+      "mtimeNs": 1796868064210888660
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-expo-widget-finite-props-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4722660,
+      "device": 2049,
+      "mtimeNs": 1796868055524375914
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-expo-widget-finite-props-3be487f3/info/sparse-checkout",
+      "bytes": 483,
+      "sha256": "9a9b2293abb7d302adb1c3070d27cf2933a61dc43a1b7a6dc23cc35f0cc042d2",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 4722656,
+      "device": 2049,
+      "mtimeNs": 1796868055525092211
+    }
+  ],
+  "protected": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-finite-openui-integration-3be487f3/.git",
+      "bytes": 112,
+      "sha256": "079570944f2bbb1436beae97acfd876c1ffc829ac356af82b04ab092c1577cf9",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 6149375,
+      "device": 2049,
+      "mtimeNs": 1796824514527361149
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/HEAD",
+      "bytes": 67,
+      "sha256": "07b9ebc45b71bfb9e737cfd1bd0d36b89c47e6a061a027552651b49c9c6882fb",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5621160,
+      "device": 2049,
+      "mtimeNs": 1796824514562172617
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/index",
+      "bytes": 5067334,
+      "sha256": "24aff52ce97b94a7a4846e35a0d903c3680b783288a17855fda3e759b8b95f0c",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5505086,
+      "device": 2049,
+      "mtimeNs": 1796865012153506252
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/config.worktree",
+      "bytes": 58,
+      "sha256": "97997ba84fd1c44263deb6f412fc3bef4b05e0103d00c5a97a97ca928299aa13",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5620547,
+      "device": 2049,
+      "mtimeNs": 1796824514589882537
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-finite-openui-integration-3be487f3/info/sparse-checkout",
+      "bytes": 136589,
+      "sha256": "ae1858bf118d01517f5d5449cfe21dbf6a4aebfd28e6dcb733c41f56bc04896d",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5505087,
+      "device": 2049,
+      "mtimeNs": 1796864364115330722
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/.git",
+      "bytes": 108,
+      "sha256": "ed5e37800e85685f0480b6356dbadd7b3a997a3a120f23984e125096fdd50c92",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 2213884,
+      "device": 2049,
+      "mtimeNs": 1796775292876058004
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/HEAD",
+      "bytes": 63,
+      "sha256": "7830ac9beedcfbba1b3b3224a9eaff4f46477ac32f51290c6f7b2505d869daa8",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5094790,
+      "device": 2049,
+      "mtimeNs": 1796775292886187070
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/index",
+      "bytes": 4687249,
+      "sha256": "166a46e3c70c8e8b67e43090c3a5a31d7b043e9dc84d1e4c794ffdd7ad6206b0",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5102460,
+      "device": 2049,
+      "mtimeNs": 1796833190231730499
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/config.worktree",
+      "bytes": 59,
+      "sha256": "124d889a43022079df5ec1f8bc305edd702b2d925d823ff4622705b664d37c7a",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5094783,
+      "device": 2049,
+      "mtimeNs": 1796775292909676621
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-shortcuts-sdk-ingress-3be487f3/info/sparse-checkout",
+      "bytes": 425,
+      "sha256": "60f1af004c10dba39877542bc39d60b8363518c2b5a32a7de271e648180099ff",
+      "mode": "0o664",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 5094788,
+      "device": 2049,
+      "mtimeNs": 1796775292877115500
+    },
+    {
+      "path": "/mnt/development/projects/git-mirrors/hanlin-ai.git/config",
+      "bytes": 11593,
+      "sha256": "0304a9e39d9103589a6c2f77456e991092bc6c485dbd248d4ff366a2e2f49a35",
+      "mode": "0o670",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 1314440,
+      "device": 2049,
+      "mtimeNs": 1796782796972975669
+    }
+  ],
+  "generator": {
+    "path": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/expo-widget-finite-props-source01/Readset/Scripts/NativeScript/build-host-services.mjs",
+    "bytes": 7189,
+    "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+    "mode": "0o644",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 1693311,
+    "device": 2049,
+    "mtimeNs": 1796868255005696340
+  },
+  "sourceTestsExecuted": false,
+  "dependencyInstalledOrDownloaded": false
+}

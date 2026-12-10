@@ -1,0 +1,491 @@
+{
+  "schema": "EXPO_PREPARED_WIDGET_FINITE_PROPS_1",
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "worktree": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3",
+  "branch": "fix/expo-widget-finite-props-20261210-3be487f3",
+  "payloadCount": 79,
+  "payloadBytes": 1810133,
+  "files": [
+    {
+      "path": "BASELINE-SOURCE-FREEZE.json",
+      "bytes": 3113,
+      "sha256": "d954b0170d16ea5d1258e50da3224c0da13374bda90f6681d156c7cda2a7ef13",
+      "mode": "0o644"
+    },
+    {
+      "path": "CANDIDATE-SOURCE-FREEZE.json",
+      "bytes": 3309,
+      "sha256": "b50e97a09a960cd4d52b3029d7869b0dfe4b745f812713d8e7d5875214012665",
+      "mode": "0o644"
+    },
+    {
+      "path": "CLOSE.py",
+      "bytes": 3994,
+      "sha256": "4971f00af3b8af2efa9f301063ddbf3deadcb49c582ae714ed53b121ca14d8fa",
+      "mode": "0o644"
+    },
+    {
+      "path": "COPY-MAP.json",
+      "bytes": 66823,
+      "sha256": "0d609395dbfb928305d9bfdab86f54894e529731ed6cdefea90baad396b2bce5",
+      "mode": "0o644"
+    },
+    {
+      "path": "DIFF-CHECK.json",
+      "bytes": 54,
+      "sha256": "6379c17d798191f995d43b0950ea7787779fe29c9af7354b25de37a514ff207d",
+      "mode": "0o644"
+    },
+    {
+      "path": "DRIVER-BASELINE.py",
+      "bytes": 3335,
+      "sha256": "77c99094881c0b7494c9650db4133827ddc5ae304d7fec1e1a00ebfd6cd7c826",
+      "mode": "0o644"
+    },
+    {
+      "path": "DRIVER-CANDIDATE.py",
+      "bytes": 3421,
+      "sha256": "b161f5834c705d048abce6bb9c0c7518068215b88ebfdfc074c7b8f4f9b3f20e",
+      "mode": "0o644"
+    },
+    {
+      "path": "DRIVER-INVERSES.json",
+      "bytes": 3402,
+      "sha256": "5fcead8f949d040fe34486974f31fb95a43eb488690e9196d1717bd06472a88a",
+      "mode": "0o644"
+    },
+    {
+      "path": "INITIAL-QUALIFICATION.json",
+      "bytes": 84651,
+      "sha256": "b3d3724290193c996d394bd7ad1cf21f90709b6b4d98e5c697d3ab75f7423a7a",
+      "mode": "0o644"
+    },
+    {
+      "path": "NOTICE.json",
+      "bytes": 826,
+      "sha256": "3a2226a42737a0588e5ed7b724167acb6719528abf94d5351e8c4a6cb09b19dc",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/package.json",
+      "bytes": 457,
+      "sha256": "18dbddebb3c641742ca5f83d0492cec1cbbc7bb1affbefe641477b7481110568",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/apple-services.ts",
+      "bytes": 8503,
+      "sha256": "18136082255e0f14aea33fafebe0f3f58946cba15e91442ad2704ed22b4bfc1b",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 10788,
+      "sha256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/miniapp-actions.ts",
+      "bytes": 5153,
+      "sha256": "e8175466a6bc88e02e08ef392f1bd7e0f3a97e91eadb877450afe6fb3422da3e",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Packages/HanlinExpoUI/src/miniapp-assistant.ts",
+      "bytes": 6692,
+      "sha256": "2e0e25875906f15876b8035d0863482510163ae4a82865eb376b788ff95e3c2c",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 10796,
+      "sha256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Scripts/Expo/package-lock.json",
+      "bytes": 336325,
+      "sha256": "1f9d4c6446a2b532987b373320a0bfb929980d88d216797f0f0a19e9177beb56",
+      "mode": "0o644"
+    },
+    {
+      "path": "Original/Scripts/Expo/package.json",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "mode": "0o644"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 9563,
+      "sha256": "1e8874b7436ae1871b318e3655fe101d65280f59d98ec05957148a7a97d5ef69",
+      "mode": "0o644"
+    },
+    {
+      "path": "PRESETUP-QUALIFICATION.json",
+      "bytes": 17086,
+      "sha256": "b1017f55f301227b9d4d98d3ba37192889a48460c9ec4109ffa5514a6c8354d6",
+      "mode": "0o644"
+    },
+    {
+      "path": "PRODUCT-INVERSES.json",
+      "bytes": 1389,
+      "sha256": "322d50cb0bafb941de9c00f85eb311c172e1f5b99bde8825bd12d1892db0a532",
+      "mode": "0o644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4427,
+      "sha256": "19ab7ff82610b05a75679d4ab69b8c184deb894ff269e6b725aa2b95db328f0e",
+      "mode": "0o644"
+    },
+    {
+      "path": "READSET-COPY-MAP.json",
+      "bytes": 6216,
+      "sha256": "28d18884b7f9f7cab98bfc8a85e01d9d4aeec701f49bd4d1a8f21758e5fd38b7",
+      "mode": "0o644"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 6968,
+      "sha256": "3087481819c7b21c9e58ae6ce9bfd6761d407636b58d0e0af4bfe9b850fbd0d5",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/AI_HLY/Downstream/HostServices/Adapters/ExpoHostServicesAdapter.swift",
+      "bytes": 23115,
+      "sha256": "d6d82d4a631db90ebaf85f9388d183e5cd1186300917bb864c32c3a237d8d3c7",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinExpoHostServicesBridge.swift",
+      "bytes": 3426,
+      "sha256": "0127d340d0c0a18c2c83e25d558f1ecaa74a473ce47f27de61397cb29ea8c6ab",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Packages/HanlinExpoRuntime/Sources/HanlinExpoRuntime/HanlinHostServicesModule.swift",
+      "bytes": 7588,
+      "sha256": "eefae45be2782fc2b0cde311c664a774dcd351ebf1e8fbea66ae0f390ff1f588",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Packages/HanlinExpoUI/src/index.ts",
+      "bytes": 222,
+      "sha256": "0617eac5c3a1273f69cdc3770371f5e1918780a5af74858196dd7cb0ebe8f2cf",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Packages/HanlinExpoUI/tests/host-services-publication.test.mjs",
+      "bytes": 3397,
+      "sha256": "6a3afe9ee3704d052d7337828763c80eea5c765d50bd217574836df5124b4a57",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinPlatformContracts/HanlinValue.swift",
+      "bytes": 57167,
+      "sha256": "cd266a8b820ae8673fd576697bc30d77ba5dd563feaa670f7e5b2f18319ff3d8",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinExpoWidgetPublication.swift",
+      "bytes": 3434,
+      "sha256": "ce2b136f95d1eccfd27fc876e10307133602d673fd42d860816559510b5a5960",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Scripts/Audit/audit-miniapp-sdk.mjs",
+      "bytes": 22009,
+      "sha256": "8c52aa054a2993e0ae93685cc2031eb769c63ca217ee1c709da2a1b499a1b404",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Scripts/Audit/audit_miniapp_reachability.py",
+      "bytes": 78914,
+      "sha256": "fab81b0899d2fe13cf5130c8ed26130ebca4621d02aa6d83c6b69877098f2892",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Scripts/NativeScript/build-host-services.mjs",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/Scripts/NativeScript/host-services.ts",
+      "bytes": 15723,
+      "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44",
+      "mode": "0o644"
+    },
+    {
+      "path": "Readset/docs/miniapp-sdk/source-inventory.json",
+      "bytes": 593732,
+      "sha256": "588bf08e2b57826e38d080f6e77e999facd1e3516ce2be245a5b05d091accbb8",
+      "mode": "0o644"
+    },
+    {
+      "path": "SETUP-AND-BASELINE-INPUTS.json",
+      "bytes": 16668,
+      "sha256": "5dd35dd603fd2ab33aac0a762c35a423da36801c8f8848bc1ca7817d08a0453f",
+      "mode": "0o644"
+    },
+    {
+      "path": "SOURCE-IMPACT.json",
+      "bytes": 57661,
+      "sha256": "0a2498f16a22da983a0a622089f7cbe6fe479a5798f242f03d4f90601b63607c",
+      "mode": "0o644"
+    },
+    {
+      "path": "SOURCE.patch",
+      "bytes": 5972,
+      "sha256": "d8b327f5e1dac33c2ca1d4b7303c79b619a239742308e624af636c1daf6220bf",
+      "mode": "0o644"
+    },
+    {
+      "path": "Source/Packages/HanlinExpoUI/src/host-services.ts",
+      "bytes": 11054,
+      "sha256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+      "mode": "0o644"
+    },
+    {
+      "path": "Source/Scripts/Expo/Tests/host-services.test.mjs",
+      "bytes": 15217,
+      "sha256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+      "mode": "0o644"
+    },
+    {
+      "path": "TEST-ADDITION.mjs",
+      "bytes": 4421,
+      "sha256": "b6056ade024ee6788fc339b07af556d5c941f09281c62b4d800154a13a18c6a2",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/DRIVER.py",
+      "bytes": 3335,
+      "sha256": "77c99094881c0b7494c9650db4133827ddc5ae304d7fec1e1a00ebfd6cd7c826",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/PAIRED-CLOSURE.json",
+      "bytes": 1271,
+      "sha256": "bc74b61f54db288c49f6e73e3de473ab3c37f236045c4cb73b2aa2b6534fe8f2",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/PRE-RUN.json",
+      "bytes": 943,
+      "sha256": "be7b206d82a31924b43907fa1c926597b9aa83a80a98f34504c1e4638dcf9acf",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/PROVIDER-LAUNCH.json",
+      "bytes": 751,
+      "sha256": "611a8563e814f4ea41890f71c1bf366ea1583b926d4532973b29e2a17d4bc782",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/PROVIDER-TERMINAL.json",
+      "bytes": 11290,
+      "sha256": "7c9d17c0d3001e4b6ac28989bdb7808749b739c225c729919d2e64a69dc60adb",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/RESULT.json",
+      "bytes": 1595,
+      "sha256": "0d63161b2331666302b6722a4087136ab6d391ff234a816ba1d3aff2d1ae1908",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-baseline01/stdout.log",
+      "bytes": 8418,
+      "sha256": "e9d8291222c4812f8624996311fe58dc64f86d59539c460241cb481a9eae0abf",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/DRIVER.py",
+      "bytes": 3421,
+      "sha256": "b161f5834c705d048abce6bb9c0c7518068215b88ebfdfc074c7b8f4f9b3f20e",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/PAIRED-CLOSURE.json",
+      "bytes": 1319,
+      "sha256": "6724d14ef275d3e8df3a865c5962c28ccdcfaf70f62473bec79ae930bccd1020",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/PRE-RUN.json",
+      "bytes": 886,
+      "sha256": "3ebe9b87870ec4e5a4c4fbc2d2a682f9927b3acc73793c9c36da92a9dc8ebd1a",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/PROVIDER-LAUNCH.json",
+      "bytes": 751,
+      "sha256": "0d3004aa0dd921bfa811b2bd58835355e39acca3837f755cd4629cdd4ba1493b",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/PROVIDER-TERMINAL.json",
+      "bytes": 4731,
+      "sha256": "171f83caa862d0887c30a53c28f4671504f35127639c6b6e55cc8cdd35fd6118",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/RESULT.json",
+      "bytes": 1619,
+      "sha256": "4ab3d1484197c70084bc5b10ed0d9ae3bcdcc6c5a9d35df09e35e841b3d9f52c",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644"
+    },
+    {
+      "path": "actual-candidate01/stdout.log",
+      "bytes": 2118,
+      "sha256": "ff1e20a65fa3b79454259e68869340f944542fd9696dae24f94596d7269ac525",
+      "mode": "0o644"
+    },
+    {
+      "path": "coordination01/HEARTBEAT.json",
+      "bytes": 715,
+      "sha256": "3ceff684cece8b473751b18cafc54c8ac11bf981f87dca5d7626758035d68cbc",
+      "mode": "0o644"
+    },
+    {
+      "path": "coordination01/NOTICE-RESULT.json",
+      "bytes": 216,
+      "sha256": "6237692d76efe0ff7b8d446b4ac018bc5461c3832cce166ce09e6be63671c75c",
+      "mode": "0o644"
+    },
+    {
+      "path": "coordination01/REQUEST.json",
+      "bytes": 1629,
+      "sha256": "26daf069e53c73b7eb4af85363dccbb603533e17753fb7f78465c168080141cd",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics/read-only-1.json",
+      "bytes": 1293,
+      "sha256": "7193e9ab89b509bd4589c84b01ceaab678a46d886d804be34122fbfaf6b6c2b4",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics/read-only-2.json",
+      "bytes": 18663,
+      "sha256": "d153fce2cc9fdc0cb43094025cf8cc240f9916a08b53afc5c5807bb04322f755",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics/read-only-3.json",
+      "bytes": 4819,
+      "sha256": "603b613ab335fbee6906c684940c5835d0a2c2a5906fbeb25e43ccfdfc8b7e0f",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics/read-only-4.json",
+      "bytes": 1622,
+      "sha256": "4ed070779734894b8076c25dd10962cf8cc1baa6cd312b059d669181ec754b7d",
+      "mode": "0o644"
+    },
+    {
+      "path": "diagnostics/read-only-5.json",
+      "bytes": 2045,
+      "sha256": "9485d1989bfba249300a6c3aaf824443859c83138dd27ad6bafd5dc039adae2f",
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-admission01/CANDIDATE-PREFLIGHT.json",
+      "bytes": 528,
+      "sha256": "9674017f5f3f2458fd377275519b71bf0046f1fa5fdf5220a8d7c3041d200d6d",
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-admission01/NOTICE-REQUEST.json",
+      "bytes": 1042,
+      "sha256": "704f7d9224c3f4a1b1ed3d55c5fed5369cce51a3d31d988b873ae018248b84c9",
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-admission01/NOTICE-RESULT.json",
+      "bytes": 1514,
+      "sha256": "649928a0e1aa7160357422bb0327cb983f605fe2d85878cd9d3dd5b96223c62a",
+      "mode": "0o644"
+    },
+    {
+      "path": "execution-admission01/PREFLIGHT.json",
+      "bytes": 1087,
+      "sha256": "f5a501414d5efab2cb887c414f23768fabc77c90a86adb35598424f09b4b1019",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/1-REQUEST.json",
+      "bytes": 802,
+      "sha256": "1aea947be4165c8b54dd82fa8d7948c40c0fe566c95bb75b0668aefa8d81b55f",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/1-RESULT.json",
+      "bytes": 258,
+      "sha256": "ce4f774872348d3001693e38d5c702d4f4f5c1545a7e95a14befe4b55960f8f4",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/2-REQUEST.json",
+      "bytes": 609,
+      "sha256": "532c2ccab8532fa6d7530156282f408fd7f4375dd80f28abe8606b9eac280a7a",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/2-RESULT.json",
+      "bytes": 177,
+      "sha256": "e086becb83747e98b321e8f064f5ccdc9004a10e9e054e96c1e4a9e3dbc1808d",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/3-REQUEST.json",
+      "bytes": 1119,
+      "sha256": "4fad6ae8bba52be70d6b4f8f104c7372552511bbe7c5354f23760336d742d9a0",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/3-RESULT.json",
+      "bytes": 178,
+      "sha256": "eca6450b12b7cfc5d756de07d238238e61b96bd78c2c033534dec7c4f3d2562c",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/4-REQUEST.json",
+      "bytes": 597,
+      "sha256": "07d4e4eda85a92047b4b7e4d604b973c23e773125277f39e0a4e11fa6cc010fc",
+      "mode": "0o644"
+    },
+    {
+      "path": "setup01/4-RESULT.json",
+      "bytes": 175,
+      "sha256": "b6ee71e0f9e9ee733d4eff69335072722031964783bd23d31bbc3936119c0f2c",
+      "mode": "0o644"
+    }
+  ],
+  "sourceSHA256": "f3a0b1137f675bf857baaddf3b3dd20b867d0e09cd1c3145cf229b70c81a6a3d",
+  "testSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "sourceStatus": "FROZEN_FOR_INDEPENDENT_PEER_AND_LOCAL_COMMIT",
+  "baseline": "2PASS_7FAIL_9_OUTCOMES",
+  "candidate": "30PASS_0FAIL_0SKIP",
+  "native": "NOT_RUN",
+  "generator": "NOT_RUN"
+}

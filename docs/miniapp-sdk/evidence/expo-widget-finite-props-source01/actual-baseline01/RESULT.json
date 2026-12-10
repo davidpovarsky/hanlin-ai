@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern",
+    "^Prepared widget props",
+    "Tests/host-services.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo",
+  "authoredFreezeSHA256": "d954b0170d16ea5d1258e50da3224c0da13374bda90f6681d156c7cda2a7ef13",
+  "sourceSHA256": "384c72febe807ab05ae0911e211b06651541e899c53c103bd20526216b244e84",
+  "testSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "originalHarnessSHA256": "f673409a2d012ef3287566922aa2d82677ba168239b3b983dcf97b4cf39f86f1",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerSHA256": "d3f3cd2b04b7f466f4484df921b744223f7bd1f3e353ec9110bdf52695b983d5",
+  "at": "2026-12-10T02:06:48.255399+00:00",
+  "freeBytes": 10913271808,
+  "memAvailableBytes": 7542095872,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5,
+  "pid": 4123431,
+  "pgid": 4123431,
+  "exit": 1,
+  "elapsedSeconds": 1.6295870530884713,
+  "timedOut": false,
+  "signals": [],
+  "closure": {
+    "pid": "ESRCH",
+    "pgid": "ESRCH"
+  },
+  "postTestSHA256": "76128d2e0d1d6b1d5ebaf2785b19f9c395c659de2759a52c607ae67a76f611a3",
+  "stdoutSHA256": "e9d8291222c4812f8624996311fe58dc64f86d59539c460241cb481a9eae0abf",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "atEnd": "2026-12-10T02:06:49.885837+00:00",
+  "claim": "Original Expo host-services loader with three Prepared widget props selectors against unchanged9826 source384c. No generator/native execution."
+}

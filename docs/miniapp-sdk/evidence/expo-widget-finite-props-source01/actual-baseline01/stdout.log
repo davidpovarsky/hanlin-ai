@@ -1,0 +1,236 @@
+▶ Prepared widget props reject non-finite JSON before native publication
+  ✖ NaN: direct (264.223852ms)
+  ✖ NaN: nested (96.291468ms)
+  ✖ positive infinity: direct (83.552459ms)
+  ✖ positive infinity: nested (65.702243ms)
+  ✖ negative infinity: direct (67.392007ms)
+  ✖ negative infinity: nested (68.108742ms)
+✖ Prepared widget props reject non-finite JSON before native publication (648.458857ms)
+✔ Prepared widget props preserve null, finite values and complete native receipts (106.177879ms)
+✔ Prepared widget props leave legacy storage and native rejection unchanged (68.428654ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 2
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1520.899203
+
+✖ failing tests:
+
+test at Tests/host-services.test.mjs:225:15
+✖ NaN: direct (264.223852ms)
+  AssertionError [ERR_ASSERTION]: Invalid props must not reach native widget publication
+  + actual - expected
+  
+  + [
+  +   {
+  +     operation: 'widgets.publishPrepared',
+  +     payload: {
+  +       engine: 'expo',
+  +       entrypointID: 'weather',
+  +       props: {
+  +         count: null
+  +       },
+  +       variantID: 'school'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:225:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { operation: 'widgets.publishPrepared', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:225:15
+✖ NaN: nested (96.291468ms)
+  AssertionError [ERR_ASSERTION]: Invalid props must not reach native widget publication
+  + actual - expected
+  
+  + [
+  +   {
+  +     operation: 'widgets.publishPrepared',
+  +     payload: {
+  +       engine: 'expo',
+  +       entrypointID: 'weather',
+  +       props: {
+  +         items: [
+  +           {
+  +             metrics: {
+  +               count: null
+  +             }
+  +           }
+  +         ]
+  +       },
+  +       variantID: 'school'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:225:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { operation: 'widgets.publishPrepared', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:225:15
+✖ positive infinity: direct (83.552459ms)
+  AssertionError [ERR_ASSERTION]: Invalid props must not reach native widget publication
+  + actual - expected
+  
+  + [
+  +   {
+  +     operation: 'widgets.publishPrepared',
+  +     payload: {
+  +       engine: 'expo',
+  +       entrypointID: 'weather',
+  +       props: {
+  +         count: null
+  +       },
+  +       variantID: 'school'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:225:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { operation: 'widgets.publishPrepared', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:225:15
+✖ positive infinity: nested (65.702243ms)
+  AssertionError [ERR_ASSERTION]: Invalid props must not reach native widget publication
+  + actual - expected
+  
+  + [
+  +   {
+  +     operation: 'widgets.publishPrepared',
+  +     payload: {
+  +       engine: 'expo',
+  +       entrypointID: 'weather',
+  +       props: {
+  +         items: [
+  +           {
+  +             metrics: {
+  +               count: null
+  +             }
+  +           }
+  +         ]
+  +       },
+  +       variantID: 'school'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:225:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { operation: 'widgets.publishPrepared', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:225:15
+✖ negative infinity: direct (67.392007ms)
+  AssertionError [ERR_ASSERTION]: Invalid props must not reach native widget publication
+  + actual - expected
+  
+  + [
+  +   {
+  +     operation: 'widgets.publishPrepared',
+  +     payload: {
+  +       engine: 'expo',
+  +       entrypointID: 'weather',
+  +       props: {
+  +         count: null
+  +       },
+  +       variantID: 'school'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:225:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { operation: 'widgets.publishPrepared', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/host-services.test.mjs:225:15
+✖ negative infinity: nested (68.108742ms)
+  AssertionError [ERR_ASSERTION]: Invalid props must not reach native widget publication
+  + actual - expected
+  
+  + [
+  +   {
+  +     operation: 'widgets.publishPrepared',
+  +     payload: {
+  +       engine: 'expo',
+  +       entrypointID: 'weather',
+  +       props: {
+  +         items: [
+  +           {
+  +             metrics: {
+  +               count: null
+  +             }
+  +           }
+  +         ]
+  +       },
+  +       variantID: 'school'
+  +     }
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:233:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-expo-widget-finite-props-3be487f3/Scripts/Expo/Tests/host-services.test.mjs:225:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { operation: 'widgets.publishPrepared', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
