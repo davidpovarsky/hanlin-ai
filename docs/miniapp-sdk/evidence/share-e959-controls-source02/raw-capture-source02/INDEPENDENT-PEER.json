@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUTC": "2026-12-10T07:28:30.228126+00:00",
+  "reviewer": "/root/shortcuts_source",
+  "reviewerScope": "msg-078bce736c884ac2adaf8700445ebb12",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING_RUNTIME_ADMISSION_REMAINS_SEPARATE",
+  "scope": "Independent source and complete retained-object review of the corrected thin local SSH raw-capture adapter; no invocation or remote validation",
+  "references": {
+    "original": {
+      "gitBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10",
+      "bytes": 5801,
+      "sha256": "2a0069f031389c08d69b2c0a9fca5bdcf67437a4e583f180a880944a5642acd4"
+    },
+    "candidate": {
+      "path": "Source/SSH-CAPTURE.py",
+      "bytes": 13830,
+      "sha256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+      "gitBlob": "4c38509f8865e0e5153cae381d6a58921d7a70cf"
+    },
+    "manifest": {
+      "bytes": 2285,
+      "sha256": "c22f60760174ef7a1cc34620eeef45b4370b0004d251efb3d0f1aead782385b2",
+      "gitBlob": "f4cd0e8c1c81152f50335d2e6c727daec6d0a1a4"
+    },
+    "authorReadback": {
+      "bytes": 4458,
+      "sha256": "126242989965306df4bf9c70ea69e0367d1a8b94edef19ba289d86cac318907c",
+      "gitBlob": "33e5bc1fd7f0f0f5946dcce22721f46f4e599596"
+    },
+    "contract": {
+      "gitBlob": "a34f4f0fb9d2cb4a0755db6e160a6f548e6b5dbc",
+      "bytes": 12612,
+      "sha256": "3937d6312bca895fbd2e80c43bdef3902225389fdd52c2aac8f677c961ec7590"
+    },
+    "unchangedObserverPacket": "94c2d8584c8bd40212d3e0e2be015695f90fe502",
+    "separateObserverPeer": "1621eb81a4981d5fcc05072c7a2b462d5c417aa4"
+  },
+  "independentChecks": {
+    "payloads": 7,
+    "payloadBytes": 83551,
+    "objectsIncludingManifest": 8,
+    "objectBytesIncludingManifest": 85836,
+    "allDeclaredBytesSHA256AndGitBlobIDsExact": true,
+    "authorReadbackSeparatelyJoined": true,
+    "wholeInverse": {
+      "spans": 205,
+      "restoredBytes": 5801,
+      "sha256": "2a0069f031389c08d69b2c0a9fca5bdcf67437a4e583f180a880944a5642acd4",
+      "gitBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10",
+      "exact": true
+    },
+    "completeCandidateRead": true,
+    "completeOriginalAndContractRead": true,
+    "candidateASTParsedOnly": true,
+    "candidateImported": false,
+    "candidateExecuted": false,
+    "unchangedFunctions": [
+      {
+        "name": "utc",
+        "bytes": 73,
+        "sha256": "9f680e20ae07796a69479c21d1e311a0aa5004f745a875be2756f9c7dbbed535"
+      },
+      {
+        "name": "h",
+        "bytes": 45,
+        "sha256": "a941d565f9772a80acba2c77ab37383d2469242b621750640d3ba108479d771e"
+      },
+      {
+        "name": "directory",
+        "bytes": 140,
+        "sha256": "1a44ebe613065f1726be243ee0018153278b9cb6c8c3c16e6947a056792f2ba5"
+      },
+      {
+        "name": "create_file",
+        "bytes": 119,
+        "sha256": "307fba4ac1f879515a3cc49aa4bac89f6456801de4793cf2abe3c6ebf8821c79"
+      }
+    ],
+    "sourceSegmentConvention": "AST source segments exclude one terminating newline; author full-line hashes include it. Whole original/candidate bodies and inverse were independently compared.",
+    "phaseSeconds": {
+      "upload01": 45,
+      "stage01": 45,
+      "poststage01": 45,
+      "manual01": 45,
+      "postmanual01": 45,
+      "activation-generate01": 45,
+      "generate01": 100,
+      "postgeneration01": 45,
+      "activation-overlay01": 45,
+      "overlay01": 100,
+      "postoverlay01": 45
+    },
+    "sshArgv": [
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "ubuntu",
+      "/usr/bin/ssh",
+      "-T",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "scaleway-mac-2",
+      "bash",
+      "-s"
+    ],
+    "PopenKeywords": {
+      "stdin": "subprocess.PIPE",
+      "stdout": "subprocess.PIPE",
+      "stderr": "subprocess.PIPE",
+      "bufsize": "0",
+      "close_fds": "True",
+      "start_new_session": "True"
+    },
+    "communicateCalls": 0,
+    "groupSignalCalls": 0
+  },
+  "resolvedFindings": [
+    {
+      "id": "F1",
+      "original": "The declared raw-output limit was only a preflight/post-capture assertion, and identity read the whole file.",
+      "current": "The collector reads at most min(65536, remaining shared allowance + 1), writes only the retained allowance, records one observed overflow byte and disqualifies the attempt. Identity hashes at most the declared bounded file size in 64 KiB chunks.",
+      "limitBytes": 2097152
+    },
+    {
+      "id": "F2",
+      "original": "A descendant could inherit the retained stdout/stderr file descriptors after direct sudo termination.",
+      "current": "Only the collector owns noninheritable retained-file descriptors. Popen uses separate pipes with close_fds=True; closing local pipe readers does not wait for descendant EOF and cannot leave a descendant writing the retained files."
+    },
+    {
+      "id": "F3",
+      "original": "kill followed by communicate could deliver pending stdin and wait without a bound after the phase timeout.",
+      "current": "No communicate call remains. Unbuffered stdin closes before cleanup, only the directly owned Popen PID may be killed, and direct-child wait is bounded separately to two seconds. The original failed transport outcome cannot become successful through cleanup."
+    },
+    {
+      "id": "F4",
+      "original": "Capture finalization failure could lose a small terminal or be confused with successful retained evidence.",
+      "current": "Bounded finalization errors preserve raw paths and available identities. A failed terminal save emits a bounded fallback, returns failure and supplies no trusted terminal identity; a partial terminal file is retained and cannot be promoted."
+    },
+    {
+      "id": "F5",
+      "original": "The initial adapter lacked original post-CAS/generation terminal field names.",
+      "current": "Actual returncode, transportTimeout, dispatchSHA256 and files[] retain the original parser names. files[] is populated only for complete stable capture; on timeout, overflow, I/O failure, partial stdin or missing EOF it is empty even if the direct process returned zero."
+    }
+  ],
+  "behaviorReview": {
+    "success": "Requires all dispatch bytes sent, actual EOF on both pipes, known direct-child returncode, no timeout/overflow/error, stable raw identities, saved terminal and direct-child returncode zero.",
+    "failure": "Complete nonzero child output retains full actual stdout/stderr and the nonzero returncode. Incomplete output retains its exact prefix and diagnostic state without pretending unseen bytes were captured.",
+    "atLimit": "Reaching the shared cap is not EOF. Both pipes must still return EOF; any additional byte makes the capture incomplete.",
+    "ordering": "Monotonic phase deadline begins before Popen and covers stdin delivery, both output streams and natural direct-child completion. The two-second reap is cleanup only.",
+    "retainedFileCustody": "All declared output paths are new and exclusive with O_NOFOLLOW. File identity requires regular type, UID0, mode0600, nlink1, device26 and stable dev/inode/mode/UID/link/size/mtime across open/read/close.",
+    "relay": "The finite census is restricted to the owned relay and 256 entries, without symlinks. All previously retained allocation contributes to the unchanged 4 MiB cap; no cleanup or overwrite is introduced.",
+    "spaceAccounting": {
+      "relayCapBytes": 4194304,
+      "rawMaximumBytes": 2097152,
+      "reservedMetadataAndAlignmentBytes": 65536,
+      "metadataRoleMaximumBytes": 53248,
+      "rawRoundingAndPhaseDirectoryAllowanceBytes": 12288,
+      "currentlyDocumentedRetainedAllocationBytes": 114688,
+      "projectedOneAttemptAllocationBytes": 2277376,
+      "documentedRemainingHeadroomBytes": 1916928,
+      "allocationUnitPrerequisiteMaximumBytes": 4096,
+      "interpretation": "These are source arithmetic and historical retained-archive figures; live preflight must remeasure retained allocation, free tmpfs and MemAvailable. They are not a current capacity grant."
+    },
+    "terminalParser": "The unchanged original post-CAS and generation consumers require integer zero returncode, transportTimeout False, exact dispatch SHA and exactly one files[] row matching supplied stdout length/hash. The adapter's failure aliases fail that join. The poststage observer has no terminal argument, so Root must separately verify its natural transport and known closure."
+  },
+  "limitsAndPrerequisites": [
+    "Source-only approval does not qualify actual wrapper wall time, RSS, kernel/process-creation latency, overflow behavior or Mac execution.",
+    "Keep original 45/100-second phase limits, the cleanup-only two-second direct-child reap, original SSH argv, observer source bytes and their original deadlines.",
+    "Root must freshly bind phase, dispatch bytes/hash, authentic relay scope and actual resource admission before a single authorized attempt.",
+    "Use the phase-specific declared raw bound within the unchanged 2 MiB maximum and 4 MiB accumulated relay limit; incomplete transport is a stop, not an automatic retry.",
+    "After actual terminal, independently close the known local/remote process scope as required by the original protocol. Neither direct-child reaping nor pipe EOF asserts remote owner-wide closure.",
+    "Require natural wrapper completion, the returned complete terminal identity and full stable raw artifacts. Anchor complete raw evidence through bounded chunk reads/GitData before the next acceptance step.",
+    "The original observers still validate their own receipts/physical vectors. This transport adapter neither validates product success nor supplies native acceptance.",
+    "No /mnt project, worktree, Git index, source, public reference, Mac output or remote program was changed by this review."
+  ],
+  "retainedDiagnostics": {
+    "authorChecker": "Original arithmetic AST-literal check failure is retained in d65201a; the correction changed only the checker, not source.",
+    "authorPublication": "Late results.push JavaScript bookkeeping failure is retained in author readback 33e5bc1; successful contract blob was reused and all eight objects were fetched exactly.",
+    "reviewerOutput": "A prior display of combined contract/inverse/readback exceeded response display size. Required contract/readback portions were subsequently read in bounded pieces; hashes and all inverse spans use the complete retained strings."
+  },
+  "primaryStdlibReference": {
+    "path": "/usr/lib/python3.12/subprocess.py",
+    "bytes": 88725,
+    "sha256": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9",
+    "python": "3.12.3",
+    "runFunctionSHA256": "1655b4f416d29a0c6038a909f4247cbe1d1980cc2ab47f1a1680a9a9e7edd5f0",
+    "meaning": "Read-only primary source confirms POSIX subprocess.run timeout uses kill then wait. The new selector collector is explicitly an adaptation, not a byte-copy claim."
+  },
+  "execution": {
+    "capture": 0,
+    "SSH": 0,
+    "Mac": 0,
+    "observers": 0,
+    "tests": 0,
+    "generators": 0,
+    "productImports": 0,
+    "GCPProjectWrites": 0,
+    "GitWorktreeOrIndexWrites": 0,
+    "GitRefsOrCommits": 0,
+    "onlyAuthorizedPersistence": "One unreferenced immutable GitHub review blob with exact readback"
+  }
+}

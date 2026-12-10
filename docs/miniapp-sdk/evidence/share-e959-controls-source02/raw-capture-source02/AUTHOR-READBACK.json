@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "status": "ALL_EIGHT_UNREFERENCED_SOURCE_OBJECTS_READ_BACK_EXACT",
+  "repository": "davidpovarsky/hanlin-ai",
+  "scope": "Author custody for the bounded SSH raw-capture source proposal; not runtime acceptance",
+  "manifest": "f4cd0e8c1c81152f50335d2e6c727daec6d0a1a4",
+  "manifestSHA256": "c22f60760174ef7a1cc34620eeef45b4370b0004d251efb3d0f1aead782385b2",
+  "objects": [
+    {
+      "path": "Source/SSH-CAPTURE.py",
+      "bytes": 13830,
+      "sha256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+      "gitBlob": "4c38509f8865e0e5153cae381d6a58921d7a70cf",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Patches/SSH-CAPTURE.patch",
+      "bytes": 17502,
+      "sha256": "37fb41dfb5c84b5a699f02b3af2e31635bf6d746408dc8d290277b8a92706433",
+      "gitBlob": "d95c75384267360828bad3346863557630d847de",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/REVERSE-OPERATIONS.json",
+      "bytes": 33882,
+      "sha256": "770e4ca3d4b6e4358b851ba5bbd1dae192fe3d14526c5cb8fdb8562cfc72d2ab",
+      "gitBlob": "de6f723de17498b218eba6bd4227ac5fc0ea94f8",
+      "fullFetchExact": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 12612,
+      "sha256": "3937d6312bca895fbd2e80c43bdef3902225389fdd52c2aac8f677c961ec7590",
+      "gitBlob": "a34f4f0fb9d2cb4a0755db6e160a6f548e6b5dbc",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/SOURCE-CHECKS.json",
+      "bytes": 2033,
+      "sha256": "3fdca4456541335a88966153bdccdf029aa38c9be1dc6b40991700efd8ec9007",
+      "gitBlob": "351196b33dddba28448dd3042703067ef44787b8",
+      "fullFetchExact": true
+    },
+    {
+      "path": "Proof/CHECKER-DIAGNOSTIC.json",
+      "bytes": 1536,
+      "sha256": "390578961925385cdcf8bfed3bc55c7495c0b12bcc7be071a240c72229f45115",
+      "gitBlob": "d65201a001dc1f06a957d5fc2e7aef0d720475b7",
+      "fullFetchExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2156,
+      "sha256": "1b0dfcc6c548af696aa7e8099525a54f4cc43bef41c206862e0392863115122c",
+      "gitBlob": "d5c590540718217b048f59f15e818e627431e9ab",
+      "fullFetchExact": true
+    },
+    {
+      "path": "MANIFEST.json",
+      "bytes": 2285,
+      "sha256": "c22f60760174ef7a1cc34620eeef45b4370b0004d251efb3d0f1aead782385b2",
+      "gitBlob": "f4cd0e8c1c81152f50335d2e6c727daec6d0a1a4",
+      "fullFetchExact": true
+    }
+  ],
+  "objectCount": 8,
+  "totalObjectBytes": 85836,
+  "sourceBlob": "4c38509f8865e0e5153cae381d6a58921d7a70cf",
+  "sourceSHA256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+  "originalBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10",
+  "wholeInverse": {
+    "blob": "de6f723de17498b218eba6bd4227ac5fc0ea94f8",
+    "spanCount": 205,
+    "reconstructedWholeOriginalExact": true
+  },
+  "semanticBoundaries": {
+    "observerPacket": "94c2d8584c8bd40212d3e0e2be015695f90fe502",
+    "observerPacketUnchanged": true,
+    "originalRemoteProgramsUnchanged": true,
+    "originalOperationDeadlinesUnchanged": true,
+    "cleanupOnlyDirectChildReapSeconds": 2,
+    "originalRelayCapBytes": 4194304,
+    "groupSignals": false,
+    "remoteClosureClaim": false,
+    "failedCaptureAcceptance": false,
+    "retry": false
+  },
+  "verification": {
+    "createdBlobGitSHAEqualsPythonExpected": true,
+    "fullGitFetchTextEqualsExactOriginalSubmittedText": true,
+    "sourceParsedAsASTOnly": true,
+    "candidateImported": false,
+    "candidateExecuted": false,
+    "testsExecuted": 0,
+    "MacCalls": 0,
+    "GCPProjectWrites": 0,
+    "GitWorktreeWrites": 0,
+    "GitRefsOrCommitsChanged": 0
+  },
+  "diagnostics": [
+    {
+      "kind": "static checker literal-evaluation bookkeeping",
+      "retainedInPacket": "Proof/CHECKER-DIAGNOSTIC.json",
+      "sourceChangedByCorrection": false
+    },
+    {
+      "stage": "Git blob metadata bookkeeping",
+      "type": "TypeError",
+      "message": "results.push(...) is not a function",
+      "effect": "CONTRACT.json blob creation and expected SHA check completed; subsequent loop rows were not called. No source/observer/runtime/refs affected.",
+      "recovery": "Resume remaining absent create calls; reuse stored successful CONTRACT result, then fetch every object."
+    }
+  ],
+  "independentSourcePeer": "Requested with exact source/patch/inverse and full manifest; verdict remains separate",
+  "rootRuntimeAuthorization": null,
+  "noCurrentHostResourceClaim": true,
+  "readbackRecordedAtUTC": "2026-12-10T07:23:52.804592+00:00"
+}

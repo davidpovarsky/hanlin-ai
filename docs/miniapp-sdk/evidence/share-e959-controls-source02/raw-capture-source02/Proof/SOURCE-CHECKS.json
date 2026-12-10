@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "scope": "Static source parsing and literal/whole-byte preservation only",
+  "original": {
+    "bytes": 5801,
+    "sha256": "2a0069f031389c08d69b2c0a9fca5bdcf67437a4e583f180a880944a5642acd4",
+    "gitBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10"
+  },
+  "candidate": {
+    "bytes": 13830,
+    "sha256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+    "gitBlob": "4c38509f8865e0e5153cae381d6a58921d7a70cf"
+  },
+  "candidateParsedOnly": true,
+  "candidateImported": false,
+  "candidateExecuted": false,
+  "originalPhaseSecondsExact": true,
+  "originalSSHArgvExact": true,
+  "unchangedFunctions": [
+    {
+      "name": "utc",
+      "bytes": 74,
+      "sha256": "a93dab467ca7cedf214a9f97d40db42ca329a02bc5bddbbee2bab587cdc20106",
+      "gitBlob": "26bbf0089a89e0e54d8cf32ec5df550af2e3f0ac"
+    },
+    {
+      "name": "h",
+      "bytes": 46,
+      "sha256": "36a4ca0f4629b4ff93c2d2367075ab41ec6e4f9135c276b2b7475d97f99e903a",
+      "gitBlob": "d5ced2bfdc58cf55ed8df773c0c02ec6b8b6a8e2"
+    },
+    {
+      "name": "directory",
+      "bytes": 141,
+      "sha256": "d8c192043674da25f32a7ed5644ddf644d11e45ca5ad82b27459195048e7bf96",
+      "gitBlob": "2984a8b4079796617cc2f648a17244e6ed4c44be"
+    },
+    {
+      "name": "create_file",
+      "bytes": 120,
+      "sha256": "90eaad1580c4d206b2231f198685a3a49acc2b363d6e8efdd33920ef386a2333",
+      "gitBlob": "3ea0c1bac109252c08089e18ae4390e94ff61037"
+    }
+  ],
+  "popenCount": 1,
+  "popenKeywords": {
+    "stdin": "subprocess.PIPE",
+    "stdout": "subprocess.PIPE",
+    "stderr": "subprocess.PIPE",
+    "bufsize": "0",
+    "close_fds": "True",
+    "start_new_session": "True"
+  },
+  "communicateCalls": 0,
+  "inverseSpanCount": 205,
+  "wholeInverseExact": true,
+  "rawLimit": 2097152,
+  "metadataReserve": 65536,
+  "metadataRoles": 53248,
+  "rawAlignmentAndDirectoryAllowance": 12288,
+  "originalRetainedAllocated": 114688,
+  "maximumProjectedAllocation": 2277376,
+  "fourMiBHeadroom": 1916928,
+  "runtimeOrDeadlineQualification": false
+}

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "scope": "Bounded local raw SSH capture/storage adapter; original remote observer and generator programs are unchanged",
+  "source": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "original": {
+      "bytes": 5801,
+      "sha256": "2a0069f031389c08d69b2c0a9fca5bdcf67437a4e583f180a880944a5642acd4",
+      "gitBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10"
+    },
+    "candidate": {
+      "bytes": 13830,
+      "sha256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+      "gitBlob": "4c38509f8865e0e5153cae381d6a58921d7a70cf"
+    },
+    "patch": "d95c75384267360828bad3346863557630d847de",
+    "wholeInverse": "de6f723de17498b218eba6bd4227ac5fc0ea94f8"
+  },
+  "authority": {
+    "sourceOwner": "/root/presentation_sdk",
+    "runtimeOwner": "/root",
+    "runtimeGranted": false,
+    "macCalls": 0,
+    "sshCalls": 0,
+    "sourceOrGitWorktreeWrites": 0,
+    "gitRefOrCommitWrites": 0,
+    "allowedPersistence": "Unreferenced immutable GitHub blobs only",
+    "existingRelayScope": "msg-8a2605a89f7049f5a632c0deab1336fa",
+    "authorSourceScope": "msg-993bf0cee4fc4f3eae70184dc1695f76"
+  },
+  "preserved": {
+    "phaseSeconds": {
+      "upload01": 45,
+      "stage01": 45,
+      "poststage01": 45,
+      "manual01": 45,
+      "postmanual01": 45,
+      "activation-generate01": 45,
+      "generate01": 100,
+      "postgeneration01": 45,
+      "activation-overlay01": 45,
+      "overlay01": 100,
+      "postoverlay01": 45
+    },
+    "sshArgv": [
+      "/usr/bin/sudo",
+      "-n",
+      "-u",
+      "ubuntu",
+      "/usr/bin/ssh",
+      "-T",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "scaleway-mac-2",
+      "bash",
+      "-s"
+    ],
+    "originalCompleteFunctionBodies": [
+      {
+        "name": "utc",
+        "bytes": 74,
+        "sha256": "a93dab467ca7cedf214a9f97d40db42ca329a02bc5bddbbee2bab587cdc20106",
+        "gitBlob": "26bbf0089a89e0e54d8cf32ec5df550af2e3f0ac"
+      },
+      {
+        "name": "h",
+        "bytes": 46,
+        "sha256": "36a4ca0f4629b4ff93c2d2367075ab41ec6e4f9135c276b2b7475d97f99e903a",
+        "gitBlob": "d5ced2bfdc58cf55ed8df773c0c02ec6b8b6a8e2"
+      },
+      {
+        "name": "directory",
+        "bytes": 141,
+        "sha256": "d8c192043674da25f32a7ed5644ddf644d11e45ca5ad82b27459195048e7bf96",
+        "gitBlob": "2984a8b4079796617cc2f648a17244e6ed4c44be"
+      },
+      {
+        "name": "create_file",
+        "bytes": 120,
+        "sha256": "90eaad1580c4d206b2231f198685a3a49acc2b363d6e8efdd33920ef386a2333",
+        "gitBlob": "3ea0c1bac109252c08089e18ae4390e94ff61037"
+      }
+    ],
+    "relay": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-relay01",
+    "tmpfsDevice": 26,
+    "rootUID": 0,
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "fileLinkCount": 1,
+    "unchangedBindingChecks": [
+      "phase membership and original outerSeconds",
+      "exact dispatch byte length and SHA256",
+      "target and ORIGINAL_SSH_TRANSPORT_RAW_CAPTURE_ONLY scope",
+      "authentic existing relayScope",
+      "0 < maximumExpectedCaptureBytes <= 2 MiB",
+      "relay device differs from /mnt/development",
+      "MemAvailable >= 1 GiB",
+      "tmpfs free >= declared raw cap + 64 KiB",
+      "retained allocation + raw cap + 64 KiB <= 4 MiB",
+      "new phase output path absent",
+      "O_EXCL and O_NOFOLLOW file creation"
+    ],
+    "remoteProgramBytesChanged": false,
+    "remoteProgramDeadlineChanged": false,
+    "observerAssertionsChanged": false,
+    "observerTerminalParsersChanged": false,
+    "homeOrCacheOverrides": false,
+    "processGroupSignals": false,
+    "retries": false,
+    "remoteClosureClaim": false
+  },
+  "defectsRepaired": [
+    {
+      "finding": "Original raw stdout/stderr file descriptors could grow without enforcement and identity read the entire file at once",
+      "change": "Only the collector opens retained raw files. Unbuffered child pipes are read through a selector, with one shared enforced byte budget. identity reads at most the bounded file size in 64 KiB chunks."
+    },
+    {
+      "finding": "A descendant could retain raw-file FDs past direct sudo termination",
+      "change": "close_fds=True and noninheritable retained file descriptors keep raw-file writers collector-only. Child stdout/stderr are separate pipes. Their unread ends can be closed without waiting for descendants."
+    },
+    {
+      "finding": "p.kill();p.communicate() after timeout could continue pending stdin and wait without a bound",
+      "change": "No communicate call remains. Closing unbuffered stdin stops further delivery. Only the directly owned Popen PID is killed if still live, followed by at most 2 seconds of wait."
+    },
+    {
+      "finding": "fsync or stable-identity failure could prevent a small terminal from being produced",
+      "change": "Each finalization operation records a bounded error. Raw paths and any stable stream identities remain in a failure terminal. A terminal-retention error emits a bounded fallback summary and never supplies a trusted terminal identity."
+    },
+    {
+      "finding": "Draft800d lacked the existing observers' terminal field names",
+      "change": "Actual returncode, transportTimeout, dispatchSHA256 and files[] aliases preserve the unchanged original parsers. files[] contains stable stdout/stderr identities only when captureComplete is true."
+    }
+  ],
+  "operationAndCleanup": {
+    "deadlineBasis": "Monotonic deadline starts before Popen and covers stdin delivery, stdout/stderr collection, EOF and natural direct-child completion",
+    "stdin": "Nonblocking writes of at most 64 KiB; memoryview avoids a second full dispatch copy; unbuffered stdin is closed on completion or before cleanup",
+    "output": "Nonblocking reads of at most min(64 KiB, remaining shared capacity + 1); no callback or observer JSON parsing",
+    "timeout": "Original timedOut outcome is retained. No further stdin is sent after the timeout path begins.",
+    "localReapSeconds": 2,
+    "localReapMeaning": "Cleanup-only direct-PID wait after closing stdin; never a remote execution allowance and never converts timeout, overflow, error or incomplete capture into success",
+    "reapFailure": "returncode may remain null; directChildReapTimedOut records it; independent known-process closure remains mandatory",
+    "descendantPipeHandling": "The collector closes its local read ends without waiting for descendants; no remote or process-group absence is inferred",
+    "finalization": "Only bounded local tmpfs fsync, close, <=2 MiB streaming identity, finite allocation census and small metadata writes follow. No additional remote command is sent.",
+    "remainingLimit": "OS process creation and kernel filesystem calls cannot be given a hard scheduling guarantee by this source read. Root retains the provider deadline and independent process-closure requirement; no runtime timing measurement is claimed."
+  },
+  "outputBound": {
+    "sharedRawLimitMaximum": 2097152,
+    "configuredRawLimitField": "maximumExpectedCaptureBytes",
+    "exactAtLimit": "EOF on both pipes is required. Reaching the cap alone is not treated as EOF.",
+    "overflow": "One further observed byte is retained as overflowProbe.base64 with its stream and byte offset. The exact raw prefix remains in the two raw files. No unseen remainder is claimed captured.",
+    "observedVersusWritten": "Separate per-stream counters expose any read/write difference. A partial write or file error disqualifies the capture.",
+    "incompleteFailureCases": [
+      "deadline",
+      "more than the shared raw cap",
+      "partial stdin or early closed stdin",
+      "missing pipe EOF",
+      "unreaped direct child",
+      "capture I/O error",
+      "stable raw identity mismatch",
+      "metadata or terminal retention error"
+    ],
+    "failedCaptureMayFeedObserverAcceptance": false,
+    "replayOnFailure": false
+  },
+  "storage": {
+    "relayCapBytes": 4194304,
+    "retainedArchiveAllocatedBytes": 114688,
+    "retainedArchiveReference": {
+      "gitBlob": "a6d3c99e7f13f7ad0e1c8589c438f84059e1c995",
+      "bytes": 109476,
+      "sha256": "6526fd70c1bdd603f29925c40ccf0dcfe4ff9bb8595e9f185871263fe62c7a2b",
+      "receiptBlob": "8ad77ba8909fddae0fee35fdba0d42781000ec20"
+    },
+    "rawMaximumBytes": 2097152,
+    "metadataAndAlignmentReserveBytes": 65536,
+    "metadataRoleCaps": {
+      "BINDING": 16384,
+      "LAUNCHED": 4096,
+      "TERMINAL": 32768
+    },
+    "metadataMaximumTotalBytes": 53248,
+    "rawFileRoundingAndPhaseDirectoryAllowanceBytes": 12288,
+    "requiredAllocationUnitMaximumBytes": 4096,
+    "phaseDirectoryAllocatedMaximumBytes": 4096,
+    "maximumProjectedWholeRelayAllocatedBytes": 2277376,
+    "remainingHeadroomBytes": 1916928,
+    "finiteCensusMaximumEntries": 256,
+    "censusScope": "Owned relay only, no symlinks or foreign UID/device; regular files mode0600/nlink1 and directories mode0700",
+    "futurePhases": "Each attempt includes all previously retained relay files in its preflight. No eviction, cleanup, overwrite or retention waiver is performed.",
+    "ram": "Root's existing 0.25 GiB envelope is unchanged. Source uses one retained dispatch buffer, memoryview slices, bounded 64 KiB stream/hash chunks and bounded metadata. No candidate RSS or runtime memory qualification is claimed.",
+    "sourceFloor": "This proposal writes no /mnt/development or other GCP project/source file. It does not lower the existing GCP source-write floor."
+  },
+  "terminalCompatibility": {
+    "originalConsumers": [
+      "Original post-CAS08925 bind_cas_result",
+      "Original generation39c775/current714811 bind_generation_terminal"
+    ],
+    "exactRequiredFields": [
+      "type(returncode) is int and returncode == 0",
+      "transportTimeout is False",
+      "dispatchSHA256 matches actual supplied dispatch SHA",
+      "exactly one files[] row matches supplied stdout bytes and SHA256"
+    ],
+    "aliases": "returncode is the actual direct-child result; transportTimeout aliases timedOut; dispatchSHA256 is the verified dispatch digest; complete files[] rows retain actual tmpfs paths and full physical identities",
+    "partialFiles": "files=[] on incomplete/error/overflow capture even if the child happened to exit0; preserved partial raw identities remain in stdout/stderr/rawPaths",
+    "stage": "Original poststage has no terminal argument. Root must independently accept natural transport, exact raw bytes and known-process closure before invoking it.",
+    "terminalRetentionFailure": "If TERMINAL.json write/fsync/identity fails, the wrapper exits1 and emits a bounded fallback with terminal=null. A partially written TERMINAL.json is retained, never overwritten and must not be promoted by a later independent hash.",
+    "admission": "A natural wrapper exit0, exact returned terminal identity, complete stable raw streams and independent known-process closure are required before any raw result can be supplied to unchanged observer logic. This is necessary transport custody, not observer or native acceptance.",
+    "summaryMaximumBytes": 32768,
+    "rawArtifactFollowup": "Root retains the existing stable bounded raw chunk reads and GitData anchoring route. No compression-only assumption, stream compaction, parser replacement or rerun is introduced."
+  },
+  "primarySemanticsReference": {
+    "provider": "Source peer read-only local Python stdlib observation; P does not claim executing or importing the capture candidate",
+    "path": "/usr/lib/python3.12/subprocess.py",
+    "bytes": 88725,
+    "sha256": "baa9f9138d8d20df6284f67e7d2e790f847f65e2c5370de322d54cccd737f2d9",
+    "python": "3.12.3",
+    "runFunctionSHA256": "1655b4f416d29a0c6038a909f4247cbe1d1980cc2ab47f1a1680a9a9e7edd5f0",
+    "behavior": "POSIX subprocess.run kills then waits on timeout; its second communicate call is Windows-only. This source uses an explicitly bounded local wait rather than claiming a verbatim copy of run()."
+  },
+  "notRun": [
+    "SSH",
+    "Mac commands",
+    "capture wrapper",
+    "observer",
+    "generator",
+    "native tests",
+    "transport overflow/timeout experiment"
+  ],
+  "remainingRootActions": [
+    "Independent Source peer and Root source review",
+    "Fresh actual relay/memory and host/resource admission",
+    "Exact phase-specific BINDING and complete DISPATCH_BYTES/hash binding",
+    "Single authorized dispatch with provider output retained",
+    "Independent known-process closure and exact raw artifact anchoring",
+    "Original observer/product admission, separately"
+  ]
+}

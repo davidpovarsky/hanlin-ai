@@ -1,0 +1,1247 @@
+{
+  "schemaVersion": 1,
+  "original": {
+    "bytes": 5801,
+    "sha256": "2a0069f031389c08d69b2c0a9fca5bdcf67437a4e583f180a880944a5642acd4",
+    "gitBlob": "800d2c17262cc186aeff1a63e7821c7fd03a4f10"
+  },
+  "candidate": {
+    "bytes": 13830,
+    "sha256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+    "gitBlob": "4c38509f8865e0e5153cae381d6a58921d7a70cf"
+  },
+  "operation": "Apply spans in descending candidateStart order; expected bytes must match exactly",
+  "spans": [
+    {
+      "candidateStart": 13,
+      "candidateEnd": 17,
+      "expected": "SSH ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 27,
+      "candidateEnd": 35,
+      "expected": "storage ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 42,
+      "candidateEnd": 80,
+      "expected": "; no observer validation or Mac writes",
+      "restore": ""
+    },
+    {
+      "candidateStart": 81,
+      "candidateEnd": 82,
+      "expected": "\n",
+      "restore": " "
+    },
+    {
+      "candidateStart": 109,
+      "candidateEnd": 109,
+      "expected": "",
+      "restore": "a"
+    },
+    {
+      "candidateStart": 111,
+      "candidateEnd": 115,
+      "expected": "main",
+      "restore": ""
+    },
+    {
+      "candidateStart": 141,
+      "candidateEnd": 161,
+      "expected": " Only this collector",
+      "restore": ""
+    },
+    {
+      "candidateStart": 162,
+      "candidateEnd": 166,
+      "expected": "owns",
+      "restore": "Capture"
+    },
+    {
+      "candidateStart": 171,
+      "candidateEnd": 197,
+      "expected": "retained raw-file descript",
+      "restore": ""
+    },
+    {
+      "candidateStart": 198,
+      "candidateEnd": 245,
+      "expected": "rs; the SSH child receives nonblocking pipes.\nO",
+      "restore": ""
+    },
+    {
+      "candidateStart": 253,
+      "candidateEnd": 253,
+      "expected": "",
+      "restore": "SSH c"
+    },
+    {
+      "candidateStart": 254,
+      "candidateEnd": 255,
+      "expected": "p",
+      "restore": "mmand's exact stdout/std"
+    },
+    {
+      "candidateStart": 257,
+      "candidateEnd": 257,
+      "expected": "",
+      "restore": "r to an owned tmpfs relay.\nNo observer valid"
+    },
+    {
+      "candidateStart": 262,
+      "candidateEnd": 262,
+      "expected": "",
+      "restore": ","
+    },
+    {
+      "candidateStart": 263,
+      "candidateEnd": 263,
+      "expected": "",
+      "restore": "pro"
+    },
+    {
+      "candidateStart": 264,
+      "candidateEnd": 265,
+      "expected": "e",
+      "restore": "uct "
+    },
+    {
+      "candidateStart": 266,
+      "candidateEnd": 269,
+      "expected": "dli",
+      "restore": "ccepta"
+    },
+    {
+      "candidateStart": 270,
+      "candidateEnd": 270,
+      "expected": "",
+      "restore": "ce, Mac output fil"
+    },
+    {
+      "candidateStart": 273,
+      "candidateEnd": 278,
+      "expected": "are f",
+      "restore": ""
+    },
+    {
+      "candidateStart": 279,
+      "candidateEnd": 360,
+      "expected": "llowed by at most two seconds of direct-child\nreaping. An incomplete capture neve",
+      "restore": ""
+    },
+    {
+      "candidateStart": 362,
+      "candidateEnd": 382,
+      "expected": "supplies complete-st",
+      "restore": ""
+    },
+    {
+      "candidateStart": 384,
+      "candidateEnd": 387,
+      "expected": "am ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 388,
+      "candidateEnd": 388,
+      "expected": "",
+      "restore": "ry occur h"
+    },
+    {
+      "candidateStart": 390,
+      "candidateEnd": 401,
+      "expected": "minal alias",
+      "restore": ""
+    },
+    {
+      "candidateStart": 402,
+      "candidateEnd": 403,
+      "expected": "s",
+      "restore": ""
+    },
+    {
+      "candidateStart": 458,
+      "candidateEnd": 468,
+      "expected": ",selectors",
+      "restore": ""
+    },
+    {
+      "candidateStart": 782,
+      "candidateEnd": 913,
+      "expected": "RELAY_LIMIT=4*1024**2\nMETADATA_RESERVE=65536\nBINDING_LIMIT=16384\nLAUNCH_LIMIT=4096\nTERMINAL_LIMIT=32768\nCHUNK=65536\nREAP_SECONDS=2\n",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1188,
+      "candidateEnd": 1194,
+      "expected": ",limit",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1329,
+      "candidateEnd": 1380,
+      "expected": "assert type(limit) is int and 0<=s.st_size<=limit\n ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1421,
+      "candidateEnd": 1509,
+      "expected": "sha=hashlib.sha256();blob=hashlib.sha1(b'blob '+str(s.st_size).encode()+b'\\0');count=0\n ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1531,
+      "candidateEnd": 1543,
+      "expected": ",buffering=0",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1553,
+      "candidateEnd": 1614,
+      "expected": "opened=os.fstat(f.fileno())\n  while count<s.st_size:\n   chunk",
+      "restore": "b"
+    },
+    {
+      "candidateStart": 1622,
+      "candidateEnd": 1732,
+      "expected": "min(CHUNK,s.st_size-count))\n   assert chunk,\"retained file shortened during identity read\"\n   sha.update(chunk",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1734,
+      "candidateEnd": 1773,
+      "expected": "blob.update(chunk);count+=len(chunk)\n  ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1922,
+      "candidateEnd": 1935,
+      "expected": "opened)==key(",
+      "restore": ""
+    },
+    {
+      "candidateStart": 1950,
+      "candidateEnd": 1971,
+      "expected": " and count==s.st_size",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2003,
+      "candidateEnd": 2006,
+      "expected": "cou",
+      "restore": "le"
+    },
+    {
+      "candidateStart": 2007,
+      "candidateEnd": 2008,
+      "expected": "t",
+      "restore": "(b)"
+    },
+    {
+      "candidateStart": 2018,
+      "candidateEnd": 2019,
+      "expected": "s",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2020,
+      "candidateEnd": 2031,
+      "expected": "a.hexdigest",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2032,
+      "candidateEnd": 2032,
+      "expected": "",
+      "restore": "b"
+    },
+    {
+      "candidateStart": 2044,
+      "candidateEnd": 2044,
+      "expected": "",
+      "restore": "hashlib.sha1(b'"
+    },
+    {
+      "candidateStart": 2048,
+      "candidateEnd": 2048,
+      "expected": "",
+      "restore": " '+str(len(b)).encode()+b'\\0'+b)"
+    },
+    {
+      "candidateStart": 2310,
+      "candidateEnd": 2481,
+      "expected": "write_all(fd,raw):\n view=memoryview(raw);written=0\n while written<len(view):\n  n=os.write(fd,view[written:])\n  if n<=0:raise OSError(\"zero-length write\")\n  written+=n\ndef ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2491,
+      "candidateEnd": 2497,
+      "expected": ",limit",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2562,
+      "candidateEnd": 2624,
+      "expected": "assert len(raw)<=limit,\"metadata exceeds its reserved bound\"\n ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2649,
+      "candidateEnd": 2652,
+      "expected": "\n  ",
+      "restore": "f."
+    },
+    {
+      "candidateStart": 2657,
+      "candidateEnd": 2661,
+      "expected": "_all",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2662,
+      "candidateEnd": 2673,
+      "expected": "f.fileno(),",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2717,
+      "candidateEnd": 2723,
+      "expected": ",limit",
+      "restore": ""
+    },
+    {
+      "candidateStart": 2724,
+      "candidateEnd": 3450,
+      "expected": "\ndef relay_allocation():\n total=0;count=0;pending=[RELAY]\n while pending:\n  item=pending.pop();s=item.lstat();count+=1\n  assert count<=256,\"relay metadata census exceeds its finite bound\"\n  assert s.st_dev==26 and s.st_uid==0 and not stat.S_ISLNK(s.st_mode)\n  total+=s.st_blocks*512\n  assert total<=RELAY_LIMIT,\"relay already exceeds its allocation cap\"\n  if stat.S_ISDIR(s.st_mode):\n   assert stat.S_IMODE(s.st_mode)==0o700\n   with os.scandir(item) as entries:\n    for entry in entries:\n     assert count+len(pending)<256,\"relay metadata census exceeds its finite bound\"\n     pending.append(pathlib.Path(entry.path))\n  else:\n   assert stat.S_ISREG(s.st_mode) and s.st_nlink==1 and stat.S_IMODE(s.st_mode)==0o600\n return total",
+      "restore": ""
+    },
+    {
+      "candidateStart": 4022,
+      "candidateEnd": 4168,
+      "expected": "assert type(BINDING['maximumExpectedCaptureBytes']) is int\nassert len((json.dumps(BINDING,indent=2,sort_keys=True)+'\\n').encode())<=BINDING_LIMIT\n",
+      "restore": ""
+    },
+    {
+      "candidateStart": 4412,
+      "candidateEnd": 4502,
+      "expected": "assert 0<sv.f_frsize<=4096,\"64 KiB reserve assumes allocation units no larger than 4 KiB\"\n",
+      "restore": ""
+    },
+    {
+      "candidateStart": 4511,
+      "candidateEnd": 4513,
+      "expected": "re",
+      "restore": "sum(p."
+    },
+    {
+      "candidateStart": 4514,
+      "candidateEnd": 4514,
+      "expected": "",
+      "restore": "st"
+    },
+    {
+      "candidateStart": 4515,
+      "candidateEnd": 4516,
+      "expected": "y",
+      "restore": "t().st"
+    },
+    {
+      "candidateStart": 4517,
+      "candidateEnd": 4519,
+      "expected": "al",
+      "restore": "b"
+    },
+    {
+      "candidateStart": 4522,
+      "candidateEnd": 4525,
+      "expected": "ati",
+      "restore": "ks*512 f"
+    },
+    {
+      "candidateStart": 4526,
+      "candidateEnd": 4526,
+      "expected": "",
+      "restore": "r p i"
+    },
+    {
+      "candidateStart": 4527,
+      "candidateEnd": 4527,
+      "expected": "",
+      "restore": " [RELAY,*RELAY.rglob"
+    },
+    {
+      "candidateStart": 4528,
+      "candidateEnd": 4528,
+      "expected": "",
+      "restore": "'*')]"
+    },
+    {
+      "candidateStart": 4782,
+      "candidateEnd": 4789,
+      "expected": "assert ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 4803,
+      "candidateEnd": 4807,
+      "expected": ".st_",
+      "restore": "\n"
+    },
+    {
+      "candidateStart": 4808,
+      "candidateEnd": 4818,
+      "expected": "locks*512<",
+      "restore": "inding_identity"
+    },
+    {
+      "candidateStart": 4819,
+      "candidateEnd": 4823,
+      "expected": "4096",
+      "restore": "save(out/'BINDING.json',BINDING)"
+    },
+    {
+      "candidateStart": 5205,
+      "candidateEnd": 5207,
+      "expected": "No",
+      "restore": "bi"
+    },
+    {
+      "candidateStart": 5208,
+      "candidateEnd": 5208,
+      "expected": "",
+      "restore": "ding_id"
+    },
+    {
+      "candidateStart": 5209,
+      "candidateEnd": 5209,
+      "expected": "",
+      "restore": "ntity"
+    },
+    {
+      "candidateStart": 5414,
+      "candidateEnd": 5725,
+      "expected": ",'dispatchSHA256':BINDING['dispatchSHA256'],'localReapLimitSeconds':REAP_SECONDS,'captureLimitBytes':BINDING['maximumExpectedCaptureBytes'],'captureLimitExceeded':False,'captureErrors':[],'additionalCaptureErrors':0,'signalsToDirectChild':[],'knownProcessPhysicalClosureRequired':True,'remoteClosureClaim':False",
+      "restore": ""
+    },
+    {
+      "candidateStart": 5746,
+      "candidateEnd": 5781,
+      "expected": "deadline=t+BINDING['outerSeconds'];",
+      "restore": ""
+    },
+    {
+      "candidateStart": 5787,
+      "candidateEnd": 5801,
+      "expected": ";selector=None",
+      "restore": ""
+    },
+    {
+      "candidateStart": 5802,
+      "candidateEnd": 5811,
+      "expected": "pipes={};",
+      "restore": ""
+    },
+    {
+      "candidateStart": 5812,
+      "candidateEnd": 5813,
+      "expected": "r",
+      "restore": ""
+    },
+    {
+      "candidateStart": 5814,
+      "candidateEnd": 6735,
+      "expected": "ters={};written={'stdout':0,'stderr':0};observed={'stdout':0,'stderr':0};eof={'stdout':False,'stderr':False};sent=0\nraw_paths={name:out/(name+'.raw') for name in ('stdout','stderr')}\ndef error(where,exc):\n row={'where':where,'type':type(exc).__name__,'message':str(exc)[:256]}\n if 'captureError' not in terminal:terminal['captureError']=row\n if len(terminal['captureErrors'])<8:terminal['captureErrors'].append(row)\n else:terminal['additionalCaptureErrors']+=1\ndef close_pipe(name):\n pipe=pipes.pop(name,None)\n if pipe is None:return\n if selector is not None:\n  try:selector.unregister(pipe)\n  except KeyError:pass\n  except BaseException as exc:error('unregister '+name,exc)\n try:pipe.close()\n except BaseException as exc:error('close pipe '+name,exc)\ndef append_raw(name,data):\n view=memoryview(data);offset=0\n while offset<len(view):\n  n=os.write(writers[name].fileno(),view[offset:])\n  if n<=0:raise OSError(\"zero-leng",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6738,
+      "candidateEnd": 6902,
+      "expected": "raw write\")\n  written[name]+=n;offset+=n\ntry:\n terminal['binding']=save(out/'BINDING.json',BINDING,BINDING_LIMIT)\n for name in ('stdout','stderr'):\n  writers[name]=",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6914,
+      "candidateEnd": 6914,
+      "expected": "",
+      "restore": "out/'stdout."
+    },
+    {
+      "candidateStart": 6917,
+      "candidateEnd": 6929,
+      "expected": "_paths[name]",
+      "restore": "'"
+    },
+    {
+      "candidateStart": 6930,
+      "candidateEnd": 6932,
+      "expected": "\n ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6935,
+      "candidateEnd": 6939,
+      "expected": "sert",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6940,
+      "candidateEnd": 6945,
+      "expected": "not o",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6946,
+      "candidateEnd": 6949,
+      "expected": ".ge",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6950,
+      "candidateEnd": 6957,
+      "expected": "_inheri",
+      "restore": "dou"
+    },
+    {
+      "candidateStart": 6958,
+      "candidateEnd": 6964,
+      "expected": "able(w",
+      "restore": ",c"
+    },
+    {
+      "candidateStart": 6965,
+      "candidateEnd": 6966,
+      "expected": "i",
+      "restore": "ea"
+    },
+    {
+      "candidateStart": 6968,
+      "candidateEnd": 6977,
+      "expected": "rs[name].",
+      "restore": "_"
+    },
+    {
+      "candidateStart": 6981,
+      "candidateEnd": 6983,
+      "expected": "no",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6984,
+      "candidateEnd": 6984,
+      "expected": "",
+      "restore": "out/'stderr.raw'"
+    },
+    {
+      "candidateStart": 6985,
+      "candidateEnd": 6987,
+      "expected": ")\n",
+      "restore": " as"
+    },
+    {
+      "candidateStart": 6989,
+      "candidateEnd": 6993,
+      "expected": "elec",
+      "restore": ""
+    },
+    {
+      "candidateStart": 6994,
+      "candidateEnd": 6998,
+      "expected": "or=s",
+      "restore": "d"
+    },
+    {
+      "candidateStart": 6999,
+      "candidateEnd": 7004,
+      "expected": "lecto",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7005,
+      "candidateEnd": 7021,
+      "expected": "s.DefaultSelecto",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7022,
+      "candidateEnd": 7024,
+      "expected": "()",
+      "restore": ":"
+    },
+    {
+      "candidateStart": 7025,
+      "candidateEnd": 7025,
+      "expected": "",
+      "restore": " try:\n "
+    },
+    {
+      "candidateStart": 7080,
+      "candidateEnd": 7084,
+      "expected": "ubpr",
+      "restore": "td"
+    },
+    {
+      "candidateStart": 7085,
+      "candidateEnd": 7094,
+      "expected": "cess.PIPE",
+      "restore": "ut"
+    },
+    {
+      "candidateStart": 7103,
+      "candidateEnd": 7135,
+      "expected": "ubprocess.PIPE,bufsize=0,close_f",
+      "restore": "t"
+    },
+    {
+      "candidateStart": 7136,
+      "candidateEnd": 7141,
+      "expected": "s=Tru",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7142,
+      "candidateEnd": 7142,
+      "expected": "",
+      "restore": "rr"
+    },
+    {
+      "candidateStart": 7167,
+      "candidateEnd": 7167,
+      "expected": "",
+      "restore": " "
+    },
+    {
+      "candidateStart": 7198,
+      "candidateEnd": 7261,
+      "expected": "\n pipes={'stdin':p.stdin,'stdout':p.stdout,'stderr':p.stderr}\n ",
+      "restore": ";"
+    },
+    {
+      "candidateStart": 7306,
+      "candidateEnd": 7485,
+      "expected": "for name,pipe in pipes.items():\n  event=selectors.EVENT_WRITE if name=='stdin' else selectors.EVENT_READ\n  os.set_blocking(pipe.fileno(),False);selector.register(pipe,event,name)\n",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7659,
+      "candidateEnd": 7672,
+      "expected": ",LAUNCH_LIMIT",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7675,
+      "candidateEnd": 7680,
+      "expected": "dispa",
+      "restore": " "
+    },
+    {
+      "candidateStart": 7681,
+      "candidateEnd": 7688,
+      "expected": "ch=memo",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7690,
+      "candidateEnd": 7691,
+      "expected": "v",
+      "restore": ":\n   p.commun"
+    },
+    {
+      "candidateStart": 7692,
+      "candidateEnd": 7692,
+      "expected": "",
+      "restore": "cat"
+    },
+    {
+      "candidateStart": 7693,
+      "candidateEnd": 7694,
+      "expected": "w",
+      "restore": ""
+    },
+    {
+      "candidateStart": 7695,
+      "candidateEnd": 7695,
+      "expected": "",
+      "restore": "input="
+    },
+    {
+      "candidateStart": 7709,
+      "candidateEnd": 7985,
+      "expected": ")\n while True:\n  if 'stdin' in pipes and sent==len(DISPATCH_BYTES):close_pipe('stdin')\n  remaining=deadline-time.monotonic()\n  if remaining<=0:terminal['timedOut']=True;break\n  if 'captureError' in terminal:break\n  if not pipes:\n   if p.poll() is not None:break\n   try:p.wait(",
+      "restore": ","
+    },
+    {
+      "candidateStart": 7992,
+      "candidateEnd": 8583,
+      "expected": "=remaining)\n   except subprocess.TimeoutExpired:terminal['timedOut']=True\n   break\n  for key,_ in selector.select(remaining):\n   if 'captureError' in terminal:break\n   if time.monotonic()>=deadline:terminal['timedOut']=True;break\n   name=key.data\n   if name not in pipes:continue\n   if name=='stdin':\n    try:n=os.write(key.fd,dispatch[sent:sent+CHUNK])\n    except (BlockingIOError,InterruptedError):continue\n    except BrokenPipeError:\n     terminal['stdinClosedEarly']=True;close_pipe('stdin');continue\n    if n<=0:raise OSError(\"zero-length stdin write\")\n    sent+=n\n   else:\n    capacity",
+      "restore": ""
+    },
+    {
+      "candidateStart": 8593,
+      "candidateEnd": 8682,
+      "expected": "maximumExpectedCaptureBytes']-sum(written.values())\n    assert capacity>=0\n    try:chunk=",
+      "restore": ""
+    },
+    {
+      "candidateStart": 8683,
+      "candidateEnd": 8750,
+      "expected": "s.read(key.fd,min(CHUNK,capacity+1))\n    except (BlockingIOError,In",
+      "restore": "u"
+    },
+    {
+      "candidateStart": 8753,
+      "candidateEnd": 9394,
+      "expected": "ruptedError):continue\n    if not chunk:eof[name]=True;close_pipe(name);continue\n    observed[name]+=len(chunk)\n    keep=min(capacity,len(chunk))\n    append_raw(name,chunk[:keep])\n    if len(chunk)>keep:\n     terminal['captureLimitExceeded']=True\n     terminal['overflowProbe']={'stream':name,'streamOffset':written[name],'base64':base64.b64encode(chunk[keep:]).decode(),'bytes':len(chunk)-keep}\n     assert terminal['overflowProbe']['bytes']==1\n     break\n  if terminal['timedOut'] or terminal['captureLimitExceeded'] or 'captureError' in terminal:break\nexcept BaseException as exc:\n error('capture',exc)\nfinally:\n terminal['operationElapsed",
+      "restore": ""
+    },
+    {
+      "candidateStart": 9403,
+      "candidateEnd": 9813,
+      "expected": "=time.monotonic()-t\n # Closing an unbuffered stdin pipe cannot send any remaining dispatch bytes.\n close_pipe('stdin')\n reap_started=time.monotonic()\n if p is not None:\n  try:\n   if p.poll() is None:\n    try:p.kill();terminal['signalsToDirectChild'].append({'pid':p.pid,'signal':'SIGKILL','atUTC':utc()})\n    except ProcessLookupError:pass\n    p.wait(timeout=max(0,REAP_SECONDS-(time.monotonic()-reap_started))",
+      "restore": ""
+    },
+    {
+      "candidateStart": 9864,
+      "candidateEnd": 9869,
+      "expected": "direc",
+      "restore": ""
+    },
+    {
+      "candidateStart": 9870,
+      "candidateEnd": 9880,
+      "expected": "ChildReapT",
+      "restore": ""
+    },
+    {
+      "candidateStart": 9897,
+      "candidateEnd": 9903,
+      "expected": "except",
+      "restore": ""
+    },
+    {
+      "candidateStart": 9904,
+      "candidateEnd": 9917,
+      "expected": "BaseException",
+      "restore": "#"
+    },
+    {
+      "candidateStart": 9918,
+      "candidateEnd": 9918,
+      "expected": "",
+      "restore": "S"
+    },
+    {
+      "candidateStart": 9919,
+      "candidateEnd": 9921,
+      "expected": "s ",
+      "restore": "m"
+    },
+    {
+      "candidateStart": 9922,
+      "candidateEnd": 9927,
+      "expected": "xc:er",
+      "restore": " subp"
+    },
+    {
+      "candidateStart": 9929,
+      "candidateEnd": 9929,
+      "expected": "",
+      "restore": "cess."
+    },
+    {
+      "candidateStart": 9930,
+      "candidateEnd": 9932,
+      "expected": "('",
+      "restore": "un timeout semantics: kill only this "
+    },
+    {
+      "candidateStart": 9938,
+      "candidateEnd": 9942,
+      "expected": " chi",
+      "restore": ""
+    },
+    {
+      "candidateStart": 9943,
+      "candidateEnd": 9943,
+      "expected": "",
+      "restore": "y owne"
+    },
+    {
+      "candidateStart": 9944,
+      "candidateEnd": 9944,
+      "expected": "",
+      "restore": " Popen,\n   # then"
+    },
+    {
+      "candidateStart": 9949,
+      "candidateEnd": 9951,
+      "expected": "',",
+      "restore": " it. Do not signal for"
+    },
+    {
+      "candidateStart": 9952,
+      "candidateEnd": 9953,
+      "expected": "x",
+      "restore": "ign groups or "
+    },
+    {
+      "candidateStart": 9954,
+      "candidateEnd": 9954,
+      "expected": "",
+      "restore": "laim remote closure.\n   p.kill();p.communicate("
+    },
+    {
+      "candidateStart": 9993,
+      "candidateEnd": 11035,
+      "expected": "\n  terminal['directChildReaped']=p.returncode is not None\n terminal['localReapElapsedSeconds']=time.monotonic()-reap_started\n # A descendant may still hold its pipe end. It never received the raw-file FDs.\n for name in tuple(pipes):close_pipe(name)\n if selector is not None:\n  try:selector.close()\n  except BaseException as exc:error('selector close',exc)\n for name,writer in writers.items():\n  try:os.fsync(writer.fileno())\n  except BaseException as exc:error('fsync '+name,exc)\n  try:writer.close()\n  except BaseException as exc:error('close raw '+name,exc)\nterminal['dispatchBytesSent']=sent\nterminal['dispatchCompletelySent']=sent==len(DISPATCH_BYTES)\nterminal['observedStreamBytes']=observed\nterminal['writtenStreamBytes']=written\nterminal['streamEOF']=eof\nterminal['rawPaths']={name:str(path) for name,path in raw_paths.items()}\nfor name,path in raw_paths.items():\n try:\n  row=identity(path,BINDING['maximumExpectedCaptureBytes'])\n  assert row['bytes']==written[name],\"retained bytes disagree with collector writes\"\n  terminal[name]=row",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11077,
+      "candidateEnd": 11078,
+      "expected": "n",
+      "restore": "'c"
+    },
+    {
+      "candidateStart": 11079,
+      "candidateEnd": 11080,
+      "expected": "m",
+      "restore": "ptur"
+    },
+    {
+      "candidateStart": 11081,
+      "candidateEnd": 11089,
+      "expected": "]=None;e",
+      "restore": "E"
+    },
+    {
+      "candidateStart": 11093,
+      "candidateEnd": 11094,
+      "expected": "(",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11095,
+      "candidateEnd": 11107,
+      "expected": "final identi",
+      "restore": "]={'"
+    },
+    {
+      "candidateStart": 11109,
+      "candidateEnd": 11115,
+      "expected": " '+nam",
+      "restore": "p"
+    },
+    {
+      "candidateStart": 11116,
+      "candidateEnd": 11117,
+      "expected": ",",
+      "restore": "':type("
+    },
+    {
+      "candidateStart": 11121,
+      "candidateEnd": 11122,
+      "expected": "\n",
+      "restore": ".__name__,'message':s"
+    },
+    {
+      "candidateStart": 11124,
+      "candidateEnd": 11125,
+      "expected": "y",
+      "restore": "(exc)}\n  if p is not None and p.poll() is None"
+    },
+    {
+      "candidateStart": 11128,
+      "candidateEnd": 11129,
+      "expected": "d",
+      "restore": "  p.k"
+    },
+    {
+      "candidateStart": 11130,
+      "candidateEnd": 11137,
+      "expected": "rectory",
+      "restore": "ll"
+    },
+    {
+      "candidateStart": 11138,
+      "candidateEnd": 11143,
+      "expected": "RELAY",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11145,
+      "candidateEnd": 11149,
+      "expected": "dire",
+      "restore": "p."
+    },
+    {
+      "candidateStart": 11150,
+      "candidateEnd": 11151,
+      "expected": "t",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11152,
+      "candidateEnd": 11156,
+      "expected": "ry(o",
+      "restore": "mm"
+    },
+    {
+      "candidateStart": 11157,
+      "candidateEnd": 11157,
+      "expected": "",
+      "restore": "nica"
+    },
+    {
+      "candidateStart": 11158,
+      "candidateEnd": 11158,
+      "expected": "",
+      "restore": "e("
+    },
+    {
+      "candidateStart": 11159,
+      "candidateEnd": 11161,
+      "expected": "\n ",
+      "restore": ";"
+    },
+    {
+      "candidateStart": 11174,
+      "candidateEnd": 11197,
+      "expected": "ainedRelayAllocatedBefo",
+      "restore": "u"
+    },
+    {
+      "candidateStart": 11198,
+      "candidateEnd": 11204,
+      "expected": "eTermi",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11205,
+      "candidateEnd": 11207,
+      "expected": "al",
+      "restore": "code"
+    },
+    {
+      "candidateStart": 11210,
+      "candidateEnd": 11247,
+      "expected": "relay_allocation()\n assert terminal['",
+      "restore": "p."
+    },
+    {
+      "candidateStart": 11250,
+      "candidateEnd": 11273,
+      "expected": "ainedRelayAllocatedBefo",
+      "restore": "u"
+    },
+    {
+      "candidateStart": 11274,
+      "candidateEnd": 11280,
+      "expected": "eTermi",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11281,
+      "candidateEnd": 11316,
+      "expected": "al']+TERMINAL_LIMIT<=RELAY_LIMIT\nex",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11317,
+      "candidateEnd": 11332,
+      "expected": "ept BaseExcepti",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11333,
+      "candidateEnd": 11338,
+      "expected": "n as ",
+      "restore": "d"
+    },
+    {
+      "candidateStart": 11339,
+      "candidateEnd": 11354,
+      "expected": "xc:error('relay",
+      "restore": "\n"
+    },
+    {
+      "candidateStart": 11360,
+      "candidateEnd": 11362,
+      "expected": " a",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11363,
+      "candidateEnd": 11364,
+      "expected": "l",
+      "restore": "y:\n  "
+    },
+    {
+      "candidateStart": 11365,
+      "candidateEnd": 11370,
+      "expected": "catio",
+      "restore": "s.fsy"
+    },
+    {
+      "candidateStart": 11371,
+      "candidateEnd": 11375,
+      "expected": "',ex",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11376,
+      "candidateEnd": 11376,
+      "expected": "",
+      "restore": "(stdout.fileno());os.fsync(stderr.fileno()"
+    },
+    {
+      "candidateStart": 11466,
+      "candidateEnd": 11466,
+      "expected": "",
+      "restore": "stdout']=identity(out/'stdout.raw');terminal['stderr']=identity(out/'stderr.raw')\nterminal['"
+    },
+    {
+      "candidateStart": 11485,
+      "candidateEnd": 11514,
+      "expected": "sum(row['bytes'] for row in (",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11532,
+      "candidateEnd": 11533,
+      "expected": ",",
+      "restore": "['bytes']+"
+    },
+    {
+      "candidateStart": 11551,
+      "candidateEnd": 11565,
+      "expected": ") if row is no",
+      "restore": "['by"
+    },
+    {
+      "candidateStart": 11566,
+      "candidateEnd": 11570,
+      "expected": " Non",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11571,
+      "candidateEnd": 11572,
+      "expected": ")",
+      "restore": "s']"
+    },
+    {
+      "candidateStart": 11607,
+      "candidateEnd": 11648,
+      "expected": "not terminal['captureLimitExceeded'] and ",
+      "restore": ""
+    },
+    {
+      "candidateStart": 11716,
+      "candidateEnd": 12343,
+      "expected": "\nterminal['captureComplete']=bool(p is not None and terminal['returncode'] is not None and terminal['dispatchCompletelySent'] and all(eof.values()) and not terminal['timedOut'] and not terminal['captureLimitExceeded'] and 'captureError' not in terminal)\nterminal['transportTimeout']=terminal['timedOut']\n# Original observer aliases name only complete, stable streams. Partial raw files\n# remain preserved in stdout/stderr/rawPaths but cannot pass the old files[] join.\nterminal['files']=[terminal['stdout'],terminal['stderr']] if terminal['captureComplete'] else []\nterminal['filesScope']='COMPLETE_STABLE_CAPTURE_STREAMS_ONLY'",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12423,
+      "candidateEnd": 12521,
+      "expected": " if terminal['captureComplete'] else 'TRANSPORT_CAPTURE_INCOMPLETE_REMOTE_ACCEPTANCE_NOT_ASSESSED'",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12532,
+      "candidateEnd": 12535,
+      "expected": "tra",
+      "restore": "k"
+    },
+    {
+      "candidateStart": 12536,
+      "candidateEnd": 12538,
+      "expected": "sp",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12539,
+      "candidateEnd": 12539,
+      "expected": "",
+      "restore": "wnP"
+    },
+    {
+      "candidateStart": 12540,
+      "candidateEnd": 12544,
+      "expected": "tSuc",
+      "restore": "o"
+    },
+    {
+      "candidateStart": 12546,
+      "candidateEnd": 12546,
+      "expected": "",
+      "restore": "ssPhysicalClosur"
+    },
+    {
+      "candidateStart": 12547,
+      "candidateEnd": 12548,
+      "expected": "d",
+      "restore": "Requir"
+    },
+    {
+      "candidateStart": 12553,
+      "candidateEnd": 12555,
+      "expected": "te",
+      "restore": "T"
+    },
+    {
+      "candidateStart": 12556,
+      "candidateEnd": 12567,
+      "expected": "minal['capt",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12568,
+      "candidateEnd": 12632,
+      "expected": "reComplete'] and terminal['returncode']==0\nterminal_identity=Non",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12634,
+      "candidateEnd": 12638,
+      "expected": "try:",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12689,
+      "candidateEnd": 12704,
+      "expected": ",TERMINAL_LIMIT",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12706,
+      "candidateEnd": 12710,
+      "expected": "exce",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12711,
+      "candidateEnd": 12737,
+      "expected": "t BaseException as exc:\n e",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12738,
+      "candidateEnd": 12747,
+      "expected": "ror('term",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12749,
+      "candidateEnd": 12754,
+      "expected": "al re",
+      "restore": ""
+    },
+    {
+      "candidateStart": 12755,
+      "candidateEnd": 12972,
+      "expected": "ention',exc)\n terminal['captureComplete']=False;terminal['transportSucceeded']=False;terminal['files']=[]\n terminal['status']='TRANSPORT_TERMINAL_RETENTION_FAILED_REMOTE_ACCEPTANCE_NOT_ASSESSED'\n # A partial TERMINAL.",
+      "restore": "("
+    },
+    {
+      "candidateStart": 12976,
+      "candidateEnd": 13029,
+      "expected": " is never overwritten or promoted as an exact receipt",
+      "restore": ""
+    },
+    {
+      "candidateStart": 13030,
+      "candidateEnd": 13083,
+      "expected": "\n terminal['terminalPath']=str(out/'TERMINAL.json')\ns",
+      "restore": "d"
+    },
+    {
+      "candidateStart": 13085,
+      "candidateEnd": 13090,
+      "expected": "mary=",
+      "restore": "ps("
+    },
+    {
+      "candidateStart": 13419,
+      "candidateEnd": 13533,
+      "expected": ",'captureComplete':terminal['captureComplete'],'knownProcessPhysicalClosureRequired':True,'remoteAcceptance':False",
+      "restore": ""
+    },
+    {
+      "candidateStart": 13534,
+      "candidateEnd": 13639,
+      "expected": "\nif terminal_identity is None:summary['retentionFailureTerminal']=terminal\nsummary_raw=json.dumps(summary",
+      "restore": ""
+    },
+    {
+      "candidateStart": 13655,
+      "candidateEnd": 13722,
+      "expected": "\nassert len(summary_raw.encode())<=TERMINAL_LIMIT\nprint(summary_raw",
+      "restore": ""
+    },
+    {
+      "candidateStart": 13765,
+      "candidateEnd": 13767,
+      "expected": "_i",
+      "restore": "['returnco"
+    },
+    {
+      "candidateStart": 13769,
+      "candidateEnd": 13774,
+      "expected": "ntity",
+      "restore": "']==0"
+    },
+    {
+      "candidateStart": 13775,
+      "candidateEnd": 13777,
+      "expected": "is",
+      "restore": "and"
+    },
+    {
+      "candidateStart": 13782,
+      "candidateEnd": 13785,
+      "expected": "Non",
+      "restore": "t"
+    },
+    {
+      "candidateStart": 13786,
+      "candidateEnd": 13786,
+      "expected": "",
+      "restore": "rminal['timedOut'] and 'captureError' not in terminal"
+    },
+    {
+      "candidateStart": 13801,
+      "candidateEnd": 13803,
+      "expected": "tr",
+      "restore": "c"
+    },
+    {
+      "candidateStart": 13804,
+      "candidateEnd": 13806,
+      "expected": "ns",
+      "restore": ""
+    },
+    {
+      "candidateStart": 13807,
+      "candidateEnd": 13807,
+      "expected": "",
+      "restore": "tureWithinF"
+    },
+    {
+      "candidateStart": 13809,
+      "candidateEnd": 13814,
+      "expected": "tSucc",
+      "restore": ""
+    },
+    {
+      "candidateStart": 13815,
+      "candidateEnd": 13819,
+      "expected": "eded",
+      "restore": "cast"
+    }
+  ],
+  "wholeOriginalRestored": true
+}

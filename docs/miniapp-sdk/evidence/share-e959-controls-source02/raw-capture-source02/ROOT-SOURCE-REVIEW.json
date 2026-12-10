@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "scope": "Root source acceptance for bounded raw SSH transport capture; runtime and original observer acceptance remain separate",
+  "candidate": "4c38509f8865e0e5153cae381d6a58921d7a70cf",
+  "manifest": "f4cd0e8c1c81152f50335d2e6c727daec6d0a1a4",
+  "authorReadback": "33e5bc1fd7f0f0f5946dcce22721f46f4e599596",
+  "independentPeer": "501eaa2a4a2dcda7f1d6fd649e47a0676aa102e0",
+  "rootRead": [
+    "full 13830-byte source",
+    "full manifest",
+    "full contract",
+    "full author readback",
+    "full independent peer"
+  ],
+  "finding": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "preserved": [
+    "original 45/100-second operation deadlines and SSH arguments",
+    "original remote programs and observer parsers",
+    "4 MiB accumulated relay cap and exclusive physical custody",
+    "no retries, evidence retirement, foreign signals or remote closure claim"
+  ],
+  "repaired": [
+    "collector-only retained file descriptors",
+    "enforced 2 MiB shared raw cap with explicit overflow prefix/probe",
+    "closed stdin before bounded two-second direct-child cleanup",
+    "bounded stable raw identities and failure terminal",
+    "files[] only exposes complete capture to original parsers"
+  ],
+  "runtimeGranted": false,
+  "tests": "NOT_RUN",
+  "postCASObserver": "Separate original source adaptation still pending",
+  "currentHostObservations": {
+    "mac1": "07:10 read preserved separately; no admission or native action",
+    "mac2": "07:01 original RAM gate blocked; later readonly SSH channel exec refusal255 did not yield a new resource sample"
+  }
+}

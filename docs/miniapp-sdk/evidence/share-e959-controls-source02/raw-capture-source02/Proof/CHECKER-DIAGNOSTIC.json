@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "scope": "Author source-check bookkeeping only",
+  "candidateImported": false,
+  "candidateExecuted": false,
+  "remoteSourceWrites": false,
+  "diagnostic": "The first static checker passed the RELAY_LIMIT arithmetic AST to ast.literal_eval, which rejects BinOp. It stopped before any blob write. The checker was corrected to require the exact constant source line; candidate bytes were unchanged.",
+  "rawProvider": {
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 27, in <module>\n  File \"<string>\", line 14, in assign\n  File \"/usr/lib/python3.12/ast.py\", line 112, in literal_eval\n    return _convert(node_or_string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 111, in _convert\n    return _convert_signed_num(node)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 85, in _convert_signed_num\n    return _convert_num(node)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 76, in _convert_num\n    _raise_malformed_node(node)\n  File \"/usr/lib/python3.12/ast.py\", line 73, in _raise_malformed_node\n    raise ValueError(msg + f': {node!r}')\nValueError: malformed node or string on line 10: <ast.BinOp object at 0x78212ed62690>",
+    "duration": 0.29,
+    "returncode": 1
+  },
+  "resolution": {
+    "wholeInverseExact": true,
+    "sourceSHA256": "8e0964e0566b2d3509038e89a54f9c881dd4e30261a97c78fb0feb4447ea1abc",
+    "checkerCandidateImport": false
+  }
+}
