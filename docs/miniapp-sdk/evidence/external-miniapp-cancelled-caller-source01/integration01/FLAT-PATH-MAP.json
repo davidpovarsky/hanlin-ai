@@ -1,0 +1,943 @@
+{
+  "schemaVersion": 1,
+  "kind": "Flat source and original-proof integration data; no tree created",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "baseTree": "fca649e08613be8810012d012b7fca147416465f",
+  "status": "SOURCE_INTEGRATION_READY_FOR_ROOT_REVIEW_RUNTIME_ACCEPTANCE_SEPARATE",
+  "creator": "/root/miniapps_share",
+  "treeCommitAndRefOwner": "/root",
+  "productCount": 5,
+  "originalProofCount": 36,
+  "totalMappedPaths": 41,
+  "productBytes": 221953,
+  "originalProofBytes": 277632,
+  "totalMappedBytes": 499585,
+  "canonicalProductDuplicationInProof": false,
+  "pairwiseDisjointProductGroups": true,
+  "evidencePrefixes": {
+    "callback": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01",
+    "selector": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01",
+    "toggle": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01"
+  },
+  "pathChanges": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+      "role": "product",
+      "sourceGroup": "callback",
+      "preimage": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+        "bytes": 21702,
+        "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+        "parentTree": "299661954de69922aae5e8280a54bf9f69df7f14"
+      },
+      "originalManifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "role": "product",
+      "sourceGroup": "callback",
+      "preimage": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+        "bytes": 34945,
+        "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+        "parentTree": "27e083d69c77ad4ea597e1cbd677bc8f9cef15db"
+      },
+      "originalManifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+      "role": "product",
+      "sourceGroup": "selector",
+      "preimage": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+        "parentTree": "f0f2af89a492eadf05fb8b59df145623765c17de"
+      },
+      "originalManifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+      "role": "product",
+      "sourceGroup": "selector",
+      "preimage": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "adb80d2a3430d8498c1cd86aca989d382940e466",
+        "bytes": 19171,
+        "sha256": "3791b4178c5cc49b64c38ead6f913284f29fc990c7223953aa74f2075f3771f1",
+        "parentTree": "f0f2af89a492eadf05fb8b59df145623765c17de"
+      },
+      "originalManifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd283cb7cb7b81078cc69997f9a551963a2fb92d",
+      "bytes": 14920,
+      "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71",
+      "role": "product",
+      "sourceGroup": "toggle",
+      "preimage": {
+        "mode": "100644",
+        "type": "blob",
+        "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1",
+        "bytes": 8778,
+        "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+        "parentTree": "a8437cf2bb38bb419b21dacaf704631fed3ff14f"
+      },
+      "originalManifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/PRODUCT.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69f114e231f7e7d9acd04a2626c5706763ccfac",
+      "bytes": 6850,
+      "sha256": "d1737f5170df9d9771beb067fd52a983528621cea2deca512ab15d81b6c8735f",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "PRODUCT.patch"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/WHOLE-SOURCE-INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb5830935a1f8c4b7d8dd335f9c9ec237406ce53",
+      "bytes": 7934,
+      "sha256": "40163c492333325f299cb0f5a94b427a42887189bdf153dc87711ee6609f7e5f",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "WHOLE-SOURCE-INVERSES.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea18dcad6a9b144827408484e352bfda5f232647",
+      "bytes": 3967,
+      "sha256": "ec534387bdf797deb416115fa81f07d387c17ac5a54fe1a7e6758bf2785c19c0",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "SOURCE-CHECKS.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/SOURCE-READSET.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aab7e2bce1dba6e40693efe10afa7fcceaa1ae72",
+      "bytes": 6506,
+      "sha256": "f88d1878c8af48b9b8db959afbf767f09a5ad15cafeb54acb67985c0fa079082",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "SOURCE-READSET.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "857ce34612e4148af4b4b3d707500fcb25a09132",
+      "bytes": 4622,
+      "sha256": "d41d73c69c2dd2ca370600b1d402643707b0b0c0b56cd21319d9e5f8b417e06b",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "CONTRACT.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8ee39b189f31fa8a9149c22b33038e356e9979a",
+      "bytes": 6601,
+      "sha256": "9bb838dd780811469dbf70eeb217d1c73644b911e564c7edbc0675f4ed4fa43c",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "TEST-PLAN.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/OWNERSHIP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b81aae8bd6644f4589ee541d5302ed2c6dbf839",
+      "bytes": 3321,
+      "sha256": "ac5a3bb9e94decf0b98d635c3f3908fc3f67d4adae124841d13a3b7b3d66c2e8",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "OWNERSHIP.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b91e6edfd48d7a767ff99c2384ae0982ac5a7fe",
+      "bytes": 2294,
+      "sha256": "4f9f495a8a3d69d479f43cc5a2deda51a8253774c65fd97a7cf632617f19d613",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+        "path": "README.md"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/Intermediate/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+      "bytes": 19171,
+      "sha256": "865853144cb589d093b53eb9477e41838dac9b934d2db8774a5939b0674166af",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "Intermediate/test_run_paired_acceptance.py"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/PREEXISTING-ASSERTION.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a42eb478c74f87943302df85c86e62337cf1e78e",
+      "bytes": 797,
+      "sha256": "371c31c966f6bff9a765f13173e941825ec2ca0fdbc9d200e9d958de90a6b0ce",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "PREEXISTING-ASSERTION.patch"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/SELECTION-AND-REGRESSION.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49",
+      "bytes": 9424,
+      "sha256": "8e092bb1a35c538cf959d5403c3ad2796c794919023028b0053e9d31a54a0126",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "SELECTION-AND-REGRESSION.patch"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/PRODUCT.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9",
+      "bytes": 9894,
+      "sha256": "94407456d0911649633152030981a1176cbc465f5e3632e15384603b34dd8bed",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "PRODUCT.patch"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d47a2d2168aa0c72609b71fa2de3c8869a970117",
+      "bytes": 15132,
+      "sha256": "d4668dd2e6704ab04a9b0cfee7f3e7c37d3ae1fa0c617886f6f252ce6039b9f5",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "SOURCE-CHECKS.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/WHOLE-SOURCE-INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c9c5ec24f7476e19da9abc7ebd5910f7d9bc6d3",
+      "bytes": 10073,
+      "sha256": "2874513a1bb4f4d69faaabdff2928ab722e03459aa85aa2f6293988c14462d6f",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "WHOLE-SOURCE-INVERSES.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b45e1f74413ff393a6b0c28b24a1fb1b59186083",
+      "bytes": 8940,
+      "sha256": "cec1d05c12a592ab7ead912ab6e26d54e345d55f09cc3ea3b921fce8eef40d47",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "TEST-PLAN.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/READSET.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94236655bd6442a32b1a104afa8eee12bd4804a6",
+      "bytes": 6569,
+      "sha256": "e53847ad2c13fe469d327f6f732537223118ad7ed52fc5fc2e00a3db1487d2ff",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "READSET.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/OWNERSHIP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d5d0340d052b0e62522e378122c1897d5615a50",
+      "bytes": 2925,
+      "sha256": "9db3db917831fb4c77e6754f0798c9709722bdf9a84ac1b55a1249606f8f9c22",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "OWNERSHIP.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64111c3507703e221c25db3608dbacc5a441414c",
+      "bytes": 4476,
+      "sha256": "b52e8f2c101b4e96bc4d042f364366d3d4f8d94f1d4e2d2feec786ec2e6ff718",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "CONTRACT.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4936005b019d0eb8aeaf98e909652902e2054015",
+      "bytes": 2800,
+      "sha256": "f7d468633cb360d9200d7872281174bf09046192a9871b5e45bd9ead113a0a41",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+        "path": "README.md"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/PRODUCT.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63806fe93140d5381c5d74216b9e8b2741fbd1ba",
+      "bytes": 8894,
+      "sha256": "b8eeb0df93b1f52c13d1d2bae99b7788045bfc3b12ea22e3035d9801d24a63da",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "PRODUCT.patch"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/WHOLE-SOURCE-INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3efc729d9039bd7e75ab3b4b734902b213c1bf0e",
+      "bytes": 9666,
+      "sha256": "eaf9596a99d8917c986352aed4de3684478d4a2df25747305db1f61b2f3b70ff",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "WHOLE-SOURCE-INVERSE.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c396fc0c003aa9bdd8906cd01acf7b44f714c824",
+      "bytes": 5935,
+      "sha256": "a482e21286040e8467d783ea6b9c028065232d24d25ae467e1c5090b617c4b9e",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "CONTRACT.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fa99872e896cab7e720978d14452a404dc5715f",
+      "bytes": 4155,
+      "sha256": "52258a6b064e580fa0ec0f2db2c188fe7f255e5b513c636e64187455a33c12fb",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "TEST-PLAN.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/READSET.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8260533ddff796264327a680f25735d7d44ef85b",
+      "bytes": 4455,
+      "sha256": "079f98eff846a52514491ff37b69f6195cec951dbb7764f599b1ea8c6a77d538",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "READSET.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdd1873187037ca61c3cd558500a09f74ec3f492",
+      "bytes": 1341,
+      "sha256": "ee79ae30c5f1360a1b62e89acf8c6ee31ea5f4178dc8e88fe4d5ccd952cdbd8c",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "SOURCE-CHECKS.json"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e24998aecf7ba899641996136fd9f79db431031",
+      "bytes": 1581,
+      "sha256": "ca8f1f7bf382af03909cb2f3653fb8d4de2945963cc4c8b2b3cbbe89e2d8265e",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "manifestGit": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+        "path": "README.md"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+      "bytes": 5505,
+      "sha256": "81945947642034aec7e51000f49dd1b71b9a1b01a0839d1efcaaf8b7f19ec368",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "kind": "original-source-manifest",
+        "gitBlob": "dda37d7454ab50e66c4587071f20b842869d7c1b"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbbf994d6b1fcb4503e1b61bea28dd584c5aaf11",
+      "bytes": 3656,
+      "sha256": "802fa27c2308b7400304f5cc7a43e26eb86aa73c2e7a6dcc379ff30806313960",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "kind": "original-author-readback",
+        "gitBlob": "bbbf994d6b1fcb4503e1b61bea28dd584c5aaf11"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/peer-source01/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ece33ecbfccc36007758c6713f97698be2e289ee",
+      "bytes": 18829,
+      "sha256": "61182e96af47d8243c2152f3852cfe152bb5d597da8219840285f0b4e2381399",
+      "role": "original-proof",
+      "sourceGroup": "callback",
+      "preimage": null,
+      "origin": {
+        "kind": "sole-independent-source-peer",
+        "gitBlob": "ece33ecbfccc36007758c6713f97698be2e289ee"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea90a11fbc38d423b37fcc749fab019214419df8",
+      "bytes": 5619,
+      "sha256": "500a7c18e8fcf4cd45477dd694085b7d1419cb20d0fe190fc6f643d25f2127ea",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "kind": "original-source-manifest",
+        "gitBlob": "ea90a11fbc38d423b37fcc749fab019214419df8"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b5b6cdb8a6738e017a7486148ac03d779ebe6cc",
+      "bytes": 6729,
+      "sha256": "42fef18f55fc3d44ea3f6fbce23b807d91c261f877a979290103e9cf82e79828",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "kind": "original-author-readback",
+        "gitBlob": "4b5b6cdb8a6738e017a7486148ac03d779ebe6cc"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/peer-source01/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b1311897545915eb2cade949659f1c4ecff6463",
+      "bytes": 20720,
+      "sha256": "a42f4f2d343936b06593301e16b2c7f106b0d126742bcd82e6c3cdf0425b105b",
+      "role": "original-proof",
+      "sourceGroup": "selector",
+      "preimage": null,
+      "origin": {
+        "kind": "sole-independent-source-peer",
+        "gitBlob": "7b1311897545915eb2cade949659f1c4ecff6463"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+      "bytes": 4964,
+      "sha256": "5d580acc52884c9abdbf163ec07c2cf6dd18cba80287164fc2af4fd5909abf22",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "kind": "original-source-manifest",
+        "gitBlob": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2a7c2d3fc8bfa30e617dd03ca9867668768448e",
+      "bytes": 3885,
+      "sha256": "6fa6be13a698a03f46071a841b7fc20c384df17c4855bbcdd4d21c4d0fc054d7",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "kind": "original-author-readback",
+        "gitBlob": "e2a7c2d3fc8bfa30e617dd03ca9867668768448e"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/peer-source01/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ec23c34e0bd550768864d6789f8fa0ddd5e20b8",
+      "bytes": 21011,
+      "sha256": "e57f0e6b0acc3febd3fb36afe362c84025975a3e59ea479122c5e48ec32d605f",
+      "role": "original-proof",
+      "sourceGroup": "toggle",
+      "preimage": null,
+      "origin": {
+        "kind": "sole-independent-source-peer",
+        "gitBlob": "2ec23c34e0bd550768864d6789f8fa0ddd5e20b8"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/ROOT-SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf111e8d93d1792c1705cf512fb0f00541503f0d",
+      "bytes": 18391,
+      "sha256": "85384b87d6a7af799b77c7d10018ff96fd107f1f393f26c01d1b5197fea0bf19",
+      "role": "original-proof",
+      "sourceGroup": "combined",
+      "preimage": null,
+      "origin": {
+        "kind": "Root-combined-callback-selector-control-source-review",
+        "gitBlob": "bf111e8d93d1792c1705cf512fb0f00541503f0d"
+      }
+    }
+  ],
+  "rootTreeElements": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+    },
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b9164ecf344d817ec1745d92be766ce9754e460"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "834ef26a45f9de18c9a275c6114f9769937b0bae"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd283cb7cb7b81078cc69997f9a551963a2fb92d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/PRODUCT.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b69f114e231f7e7d9acd04a2626c5706763ccfac"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/WHOLE-SOURCE-INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb5830935a1f8c4b7d8dd335f9c9ec237406ce53"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea18dcad6a9b144827408484e352bfda5f232647"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/SOURCE-READSET.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aab7e2bce1dba6e40693efe10afa7fcceaa1ae72"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "857ce34612e4148af4b4b3d707500fcb25a09132"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8ee39b189f31fa8a9149c22b33038e356e9979a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/OWNERSHIP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b81aae8bd6644f4589ee541d5302ed2c6dbf839"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b91e6edfd48d7a767ff99c2384ae0982ac5a7fe"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/Intermediate/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e6992871041aea70874711e8c0a4c7eb076aa3d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/PREEXISTING-ASSERTION.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a42eb478c74f87943302df85c86e62337cf1e78e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/SELECTION-AND-REGRESSION.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/PRODUCT.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d47a2d2168aa0c72609b71fa2de3c8869a970117"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/WHOLE-SOURCE-INVERSES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c9c5ec24f7476e19da9abc7ebd5910f7d9bc6d3"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b45e1f74413ff393a6b0c28b24a1fb1b59186083"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/READSET.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94236655bd6442a32b1a104afa8eee12bd4804a6"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/OWNERSHIP.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d5d0340d052b0e62522e378122c1897d5615a50"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64111c3507703e221c25db3608dbacc5a441414c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4936005b019d0eb8aeaf98e909652902e2054015"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/PRODUCT.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63806fe93140d5381c5d74216b9e8b2741fbd1ba"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/WHOLE-SOURCE-INVERSE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3efc729d9039bd7e75ab3b4b734902b213c1bf0e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/CONTRACT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c396fc0c003aa9bdd8906cd01acf7b44f714c824"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/TEST-PLAN.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fa99872e896cab7e720978d14452a404dc5715f"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/READSET.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8260533ddff796264327a680f25735d7d44ef85b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/SOURCE-CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdd1873187037ca61c3cd558500a09f74ec3f492"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e24998aecf7ba899641996136fd9f79db431031"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dda37d7454ab50e66c4587071f20b842869d7c1b"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbbf994d6b1fcb4503e1b61bea28dd584c5aaf11"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/peer-source01/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ece33ecbfccc36007758c6713f97698be2e289ee"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea90a11fbc38d423b37fcc749fab019214419df8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b5b6cdb8a6738e017a7486148ac03d779ebe6cc"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/paired-selector-source01/peer-source01/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b1311897545915eb2cade949659f1c4ecff6463"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/AUTHOR-READBACK.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2a7c2d3fc8bfa30e617dd03ca9867668768448e"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/confirmed-native-toggle-source01/peer-source01/REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ec23c34e0bd550768864d6789f8fa0ddd5e20b8"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/ROOT-SOURCE-REVIEW.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf111e8d93d1792c1705cf512fb0f00541503f0d"
+    }
+  ],
+  "assertionAttribution": {
+    "originalTestGit": "adb80d2a3430d8498c1cd86aca989d382940e466",
+    "assertionOnlyIntermediateGit": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+    "assertionOnlyPatchGit": "a42eb478c74f87943302df85c86e62337cf1e78e",
+    "selectionAndRegressionPatchGit": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49",
+    "combinedPatchGit": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9",
+    "explanation": "The pre-existing expected27-to29 correction is retained as its own exact intermediate and patch, distinct from the selector/helper and new regression."
+  },
+  "preservation": {
+    "baseTreeInheritanceRequired": true,
+    "allUnlistedExistingPathsMustRemainExact": true,
+    "productPathsAreModificationsOnly": true,
+    "proofRootsAbsentAtBase": true,
+    "noPackageLockProjectOrGeneratedInputPathInWriteSet": true,
+    "originalSourcePacketsPreservedUnchanged": true,
+    "preparedAppleInputsOrPhysicalMetadataTouched": false,
+    "sourceProofStatusesRemainHistorical": true
+  },
+  "execution": {
+    "portableAcceptance": "NOT_INCLUDED_ROOT_WILL_APPEND_AUTHENTIC_RESULT_AND_CLASSIFICATION",
+    "candidatePortablePASSClaim": false,
+    "callbackNative": "NOT_RUN",
+    "ToggleThreeMethodsTenCases": "NOT_RUN",
+    "AppleSystemAndPhysicalAcceptance": "NOT_RUN",
+    "controlsOrAuthoritiesModified": false
+  },
+  "excluded": [
+    "DataChart/Pie packet",
+    "Owner CRLF packet",
+    "Owner URL-input packet",
+    "Actual portable runtime receipts",
+    "New controls or workflow dispatch",
+    "Any ref, commit or tree mutation"
+  ],
+  "integrationMetadataIsSeparate": true
+}

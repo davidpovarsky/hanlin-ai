@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "status": "INERT_CONTENT_VECTOR_NOT_PHYSICAL_STAGING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01",
+  "sourceManifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+  "sourcePeerGit": "7b1311897545915eb2cade949659f1c4ecff6463",
+  "callbackManifestGit": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+  "sourceCount": 8,
+  "sourceRoots": {
+    "baseline": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-baseline",
+    "candidate": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-candidate"
+  },
+  "sharedTmp": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Tmp",
+  "files": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 123158,
+          "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+          "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+        },
+        "candidate": {
+          "bytes": 123586,
+          "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+          "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460"
+        }
+      },
+      "role": "original selection source imported by the existing test module"
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 21142,
+          "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+          "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae"
+        },
+        "candidate": {
+          "bytes": 21142,
+          "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+          "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae"
+        }
+      },
+      "role": "same candidate original test module for both selected phases; normalization has separate attributable parent"
+    },
+    {
+      "path": "Scripts/ProductSplit/simulator_entitlements.py",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 3658,
+          "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+          "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0"
+        },
+        "candidate": {
+          "bytes": 3658,
+          "sha256": "aa1cfcd4f371dd25a637bc56ab281ef94f8bcdcc2bb415b9125dd0b0aa0b27a8",
+          "gitBlob": "252ad38403dbd7fe5bcf9c3d30c5e8ab63a3b9d0"
+        }
+      },
+      "role": "sole non-stdlib import; definition-only module"
+    },
+    {
+      "path": "AI_HLYTests/HanlinOrganizerDockParityTests.swift",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 156923,
+          "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0",
+          "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+        },
+        "candidate": {
+          "bytes": 156923,
+          "sha256": "6eee4ba8974fba0a306a65a6179f05a36d8f112cba2e911d66b13f43f61908c0",
+          "gitBlob": "92bd68f34e56381a10c38db7689b69cb57ce1792"
+        }
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 23420,
+          "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7",
+          "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+        },
+        "candidate": {
+          "bytes": 23420,
+          "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7",
+          "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521"
+        }
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "AI_HLYTests/MiniAppAuthoringToolTests.swift",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 13330,
+          "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+          "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+        },
+        "candidate": {
+          "bytes": 13330,
+          "sha256": "296e98dea0bee39e7c802a685a136a26f1f7e9262ef078860ad1e66ea3a7f8f9",
+          "gitBlob": "6caba4e4c79d8bf35575d3052e00b0f410f2844a"
+        }
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "docs/two-wave-integration/20261127/native-union-16b4af44.json",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 60562,
+          "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+          "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e"
+        },
+        "candidate": {
+          "bytes": 60562,
+          "sha256": "f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e",
+          "gitBlob": "e51005071347c574ecf487d91fac6a479a9eb02e"
+        }
+      },
+      "role": "read-only original source/contract fixture"
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "mode": "100644",
+      "phases": {
+        "baseline": {
+          "bytes": 40566,
+          "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+          "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+        },
+        "candidate": {
+          "bytes": 40566,
+          "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+          "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+        }
+      },
+      "role": "already frozen callback regression source read as text; not compiled by Python"
+    }
+  ],
+  "logicalBytes": {
+    "baseline": 442759,
+    "candidate": 443187,
+    "bothRepositories": 885946
+  },
+  "onlyPhaseContentDifference": "Scripts/ProductSplit/run_paired_acceptance.py",
+  "physicalFreezes": {
+    "baseline": null,
+    "candidate": null
+  },
+  "actualStaging": null,
+  "rootExecutionAuthority": null,
+  "notes": [
+    "Both phases retain the same complete original test file and seven other source/text inputs.",
+    "Every listed body is an actual immutable Git object; no checkout or physical identity is claimed.",
+    "Root supplies exact integer-preserving physical freeze rows after its original bounded staging protocol."
+  ],
+  "uniqueBodyCount": 9,
+  "uniqueBodyBytes": 566345,
+  "proposedPhysicalSourceFilesAcrossBothPhases": 16
+}

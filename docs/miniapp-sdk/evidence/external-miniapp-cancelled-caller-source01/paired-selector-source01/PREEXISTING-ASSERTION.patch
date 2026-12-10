@@ -1,0 +1,13 @@
+diff --git a/Scripts/ProductSplit/test_run_paired_acceptance.py b/Scripts/ProductSplit/test_run_paired_acceptance.py
+index adb80d2a3430d8498c1cd86aca989d382940e466..3e6992871041aea70874711e8c0a4c7eb076aa3d 100644
+--- a/Scripts/ProductSplit/test_run_paired_acceptance.py
++++ b/Scripts/ProductSplit/test_run_paired_acceptance.py
+@@ -323,7 +323,7 @@
+         selectors, expected = runner.TEST_PLANS["miniapp_complete"]
+         methods = [value.split("/") for value in selectors
+                    if len(value.split("/")) == 3 and value.split("/")[1] in source_files]
+-        self.assertEqual(expected, 27)
++        self.assertEqual(expected, 29)
+         self.assertEqual(len(methods), 6)
+         for target, suite, method in methods:
+             with self.subTest(suite=suite, method=method):

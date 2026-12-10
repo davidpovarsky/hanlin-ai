@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_009c7e72260b",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796928475.195374,
+    "started_at": "2026-12-10T18:47:55.240247+00:00",
+    "finished_at": "2026-12-10T18:47:56.332418+00:00",
+    "duration_s": 1.09,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"result\": {\"phase\": \"candidate\", \"command\": [\"/usr/bin/python3\", \"Scripts/ProductSplit/test_run_paired_acceptance.py\", \"PairedSwiftTestingSelectorTests\", \"-v\"], \"cwd\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Repository-candidate\", \"authoredFreezeSHA256\": \"d0b12c20fd229c1461c868a3cdbbe34e6eaeeeb99af82a5806c4b5cebce05d7d\", \"runnerSHA256\": \"faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb\", \"testSHA256\": \"48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72\", \"fixedInventorySHA256\": \"f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e\", \"pythonSHA256\": \"6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410\", \"authoritySHA256\": \"62b0ab9c1f8968ae69ccb45cf0b00084ec7449e5e29682146bf982094be02ecb\", \"at\": \"2026-12-10T18:47:55.998369+00:00\", \"freeBytes\": 15330627584, \"memAvailableBytes\": 7036268544, \"allocatedBytesBefore\": 2080768, \"deadlineSeconds\": 60, \"drainSeconds\": 5, \"controllerPID\": 475376, \"controllerPGID\": 475375, \"tmpdir\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01/Tmp\", \"sourceRows\": 8, \"dependencyRows\": 336, \"toolLinks\": 1, \"pid\": 475380, \"pgid\": 475380, \"exit\": 0, \"elapsedSeconds\": 0.31577936303801835, \"timedOut\": false, \"signals\": [], \"closure\": {\"pid\": \"ESRCH\", \"pgid\": \"ESRCH\"}, \"postRunnerSHA256\": \"faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb\", \"postTestSHA256\": \"48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72\", \"postFixedInventorySHA256\": \"f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e\", \"stdoutSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"stderrSHA256\": \"413cab6be3d2e2723865cd00b8f1cc0c15e4369d8874a9fa9b94bd968842cc6d\", \"atEnd\": \"2026-12-10T18:47:56.316292+00:00\", \"childMaxRSSKiB\": 58252, \"claim\": \"Two selected original unittest selector methods only; portable source-selection evidence, no native acceptance.\"}, \"resultSHA256\": \"e33d51a3555461f92006b5e4bf3177570f2c1fe11c964d285abde7b080882a80\", \"stdout\": \"\", \"stderr\": \"test_current_runtime_selection_preserves_order_and_frozen_extra26 (__main__.PairedSwiftTestingSelectorTests.test_current_runtime_selection_preserves_order_and_frozen_extra26) ... ok\\ntest_method_filters_match_the_original_swift_testing_signatures (__main__.PairedSwiftTestingSelectorTests.test_method_filters_match_the_original_swift_testing_signatures) ... ok\\n\\n----------------------------------------------------------------------\\nRan 2 tests in 0.007s\\n\\nOK\\n\"}"
+  }
+}

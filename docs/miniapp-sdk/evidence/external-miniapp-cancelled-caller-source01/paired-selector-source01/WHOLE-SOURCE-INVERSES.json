@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "kind": "Whole-source reversals; original packet unchanged",
+  "groups": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "original": {
+        "bytes": 123158,
+        "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+        "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+      },
+      "candidate": {
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+        "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460"
+      },
+      "reversalOrder": [
+        {
+          "find": "                runtime_selectors, runtime_expected, code)\n",
+          "replace": "                runtime_selectors, 17 if TEST_SCOPE == \"miniapp_authoring\" else 25, code)\n"
+        },
+        {
+          "find": "            runtime_selectors, runtime_expected = select_original_runtime_tests(\n                TEST_SCOPE, run_extra26=RUN_EXTRA26)\n",
+          "replace": "            runtime_selectors = [\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents\",\n                \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents\",\n                \"HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation\",\n                \"HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent\",\n                \"HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained\",\n                \"HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes\",\n                \"HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner\",\n                \"HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions\",\n                \"HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation\",\n                \"HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal\"]\n            if TEST_SCOPE == \"miniapp_complete\":\n                runtime_selectors += [selector for selector in SDK04_MINIAPPS_SELECTORS if selector not in runtime_selectors]\n"
+        },
+        {
+          "find": "def select_original_runtime_tests(test_scope, run_extra26=False):\n    \"\"\"Keep the original ordered scope; extend only the current non-extra26 routes.\"\"\"\n    runtime_selectors = [\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneNativeScriptUsesRealRuntimesAndSurvivesRelaunch\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoRendersNativeControlsAndRunsReactEvents\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualInputLayoutAndDataAdapters\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoManualPresentationAdaptersAndDismissalEvents\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoNativeAPIUsesActualUIKitAndWorklets\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneExpoWidgetsUsesOriginalTimelinesAndLiveActivities\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneModularSearchLoadsActualSefariaText\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyExpoPackageImportsRendersAndHandlesEvents\",\n        \"HanlinMiniAppsUITests/MiniAppsProductionRuntimeUITests/testStandaloneSDKOnlyNativeScriptPackageImportsRendersAndHandlesEvents\",\n        \"HanlinMiniAppsTests/CrossAppInvocationTests/testCancelAndDisplayDoneReturnNoDocumentMutation\",\n        \"HanlinMiniAppsTests/CrossAppInvocationTests/testReusingValueWindowKeepsItsInvocationBindingCurrent\",\n        \"HanlinMiniAppsTests/CrossAppInvocationTests/testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained\",\n        \"HanlinMiniAppsTests/CrossAppInvocationTests/testActualIncomingRequestsCreateDistinctIPadScenes\",\n        \"HanlinMiniAppsTests/NativeScriptWindowOwnershipTests/testUnrelatedAndLateWindowCleanupPreservesNativeScriptOwner\",\n        \"HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testInvalidationReleasesHandlersAndRejectsLateActions\",\n        \"HanlinMiniAppsTests/NativeScriptHostServicesLifetimeTests/testBridgeInvalidationReleasesPendingCallbacksBeforeProviderCancellation\",\n        \"HanlinMiniAppsUITests/MiniAppsExternalModalLifetimeUITests/testExternalInvocationSurvivesNestedFullScreenModal\"]\n    if test_scope == \"miniapp_complete\":\n        runtime_selectors += [selector for selector in SDK04_MINIAPPS_SELECTORS if selector not in runtime_selectors]\n    runtime_expected = 17 if test_scope == \"miniapp_authoring\" else 25\n    if not run_extra26:\n        runtime_selectors.append(\n            \"HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry\")\n        runtime_expected += 1\n    return runtime_selectors, runtime_expected\n\n\n",
+          "replace": ""
+        }
+      ],
+      "wholeOriginalRecovered": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "kind": "new regression only",
+      "original": {
+        "bytes": 19171,
+        "sha256": "865853144cb589d093b53eb9477e41838dac9b934d2db8774a5939b0674166af",
+        "gitBlob": "3e6992871041aea70874711e8c0a4c7eb076aa3d"
+      },
+      "candidate": {
+        "bytes": 21142,
+        "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+        "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae"
+      },
+      "reversalOrder": [
+        {
+          "find": "\n    def test_current_runtime_selection_preserves_order_and_frozen_extra26(self):\n        inventory_path = runner.ROOT / \"docs/two-wave-integration/20261127/native-union-16b4af44.json\"\n        raw = inventory_path.read_bytes()\n        self.assertEqual(hashlib.sha256(raw).hexdigest(),\n                         \"f6ab65b8a897238f52cecefa2cdfe43f38bf359bbd82bbf0251fc7a7f34d3f5e\")\n        original = json.loads(raw)[\"paired\"]\n        old_runtime = original[\"miniapps\"][\"selectors\"]\n        self.assertEqual(len(old_runtime), 25)\n        self.assertEqual(original[\"miniapps\"][\"expectedInvocations\"], 25)\n        self.assertEqual(runner.TEST_PLANS[\"miniapp_complete\"],\n                         (original[\"hanlin\"][\"selectors\"], 29))\n        added = (\"HanlinMiniAppsTests/CrossAppInvocationTests/\"\n                 \"testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry\")\n        self.assertNotIn(added, old_runtime)\n        test_source = (runner.ROOT / \"HanlinMiniAppsTests/CrossAppInvocationTests.swift\").read_text()\n        method = added.rsplit(\"/\", 1)[1]\n        self.assertRegex(test_source, r\"func\\s+\" + re.escape(method) + r\"\\(\\)\\s+async\\s+throws\")\n        for scope, extra26, previous_count, expected_count in (\n            (\"miniapp_authoring\", False, 17, 18),\n            (\"miniapp_complete\", False, 25, 26),\n            (\"miniapp_complete\", True, 25, 25),\n        ):\n            with self.subTest(scope=scope, extra26=extra26):\n                selectors, expected = runner.select_original_runtime_tests(scope, run_extra26=extra26)\n                unchanged = old_runtime[:previous_count]\n                self.assertEqual(selectors, unchanged if extra26 else unchanged + [added])\n                self.assertEqual(expected, expected_count)\n                self.assertEqual(len(selectors), expected_count)\n                self.assertEqual(selectors.count(added), 0 if extra26 else 1)\n        self.assertEqual(runner.TEST_PLANS[\"miniapp_authoring\"][1], 27)\n\n",
+          "replace": ""
+        }
+      ],
+      "wholeIntermediateRecovered": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "kind": "separate pre-existing assertion correction",
+      "original": {
+        "bytes": 19171,
+        "sha256": "3791b4178c5cc49b64c38ead6f913284f29fc990c7223953aa74f2075f3771f1",
+        "gitBlob": "adb80d2a3430d8498c1cd86aca989d382940e466"
+      },
+      "candidate": {
+        "bytes": 19171,
+        "sha256": "865853144cb589d093b53eb9477e41838dac9b934d2db8774a5939b0674166af",
+        "gitBlob": "3e6992871041aea70874711e8c0a4c7eb076aa3d"
+      },
+      "reversalOrder": [
+        {
+          "find": "        self.assertEqual(expected, 29)\n",
+          "replace": "        self.assertEqual(expected, 27)\n"
+        }
+      ],
+      "wholeOriginalRecovered": true
+    }
+  ],
+  "combinedOriginalRecovered": true,
+  "allOtherFilesUnmodified": true,
+  "execution": "NOT_RUN"
+}

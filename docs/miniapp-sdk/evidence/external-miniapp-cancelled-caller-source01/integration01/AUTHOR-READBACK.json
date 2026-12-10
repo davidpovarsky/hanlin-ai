@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "kind": "Actual source-integration metadata full-byte Git readback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "status": "FULL_READBACK_EXACT_NO_RUNTIME_OR_TREE_CLAIM",
+  "manifest": {
+    "bytes": 3349,
+    "sha256": "a7168c31309a2b2ea34a3b5367ba64ddae42ed6711bb6a280c75f4e5b02deac1",
+    "gitBlob": "95c58b7e03731dca14301102a9e76f4bca062e18"
+  },
+  "files": [
+    {
+      "path": "FLAT-CHANGED-PATHS.json",
+      "bytes": 35429,
+      "sha256": "021a53ff6374f015de545e234bdcf0419c9a1951b396da3e7427eace149978d7",
+      "gitBlob": "8e84f38bd4163e94ab4e70f7613340680146cf6b",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "SOURCE-PREIMAGE-READSET.json",
+      "bytes": 21319,
+      "sha256": "82824004c193cdc2c91fd11e834d07ef2874c9ac579b048793f48382d8f2a227",
+      "gitBlob": "7235b2ff81a6fdb2c3f3f048b13c61b36870d292",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 3264,
+      "sha256": "ad04b1f6d92d58c0731d25fdc15074866735e62e0990914f84bd5f702872a844",
+      "gitBlob": "ed04b5543af77281d9ec37a8f0ff0b62c158488f",
+      "fullReadbackExact": true
+    }
+  ],
+  "checks": {
+    "fixedConsumer": "5522d91ab5dc7e5027977e97e1bd115937861859",
+    "fixedTree": "fca649e08613be8810012d012b7fca147416465f",
+    "exactProductPreimages": 5,
+    "unchangedProductModes": "100644",
+    "pairwiseDisjointProductGroups": true,
+    "immutableOriginalSourceAndProofRows": 41,
+    "originalProofRows": 36,
+    "sourceAndProofBytes": 499585,
+    "redundantCanonicalProductCopies": 0,
+    "boundedUntruncatedTreeReads": 14,
+    "protectedEntriesOutsideWriteSet": 19,
+    "originalEvidenceRootsAbsent": 2,
+    "currentOwnedRefsAtBase": 2,
+    "PR47": {
+      "head": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "base": "95c90952ba69ecacea5617266016484dbbdc0613",
+      "state": "open",
+      "draft": true
+    },
+    "sourcePacketsAndPeerBodiesPreserved": true,
+    "selectorAssertionIntermediateAndPatchesRetained": true,
+    "RootSourceReviewRetainedOnce": true,
+    "actualRuntimeAcceptance": "NOT_INCLUDED_ROOT_WILL_APPEND",
+    "compilerOrNativeExecution": "NOT_RUN",
+    "importOrAST": false,
+    "checkoutOrHost": false,
+    "treeOrCommitOrRefMutation": false
+  },
+  "accounting": {
+    "immutableMetadataPayloads": 3,
+    "metadataPayloadBytes": 60012,
+    "metadataObjectsWithManifestAndThisReceipt": 5,
+    "mappedPathsWithThisMetadataBeforeRootActualAddendum": 46
+  },
+  "sourceOnlyBoundaries": [
+    "The original source-only statuses are retained in their raw packets. Actual baseline/candidate evidence and classification belong to Root's separate append.",
+    "Base-tree inheritance and unchanged nonmapped paths are requirements for Root's actual integration, not a claim that a new integration tree already exists.",
+    "The remote observation is a read-only snapshot. Root must perform its final expected-head check.",
+    "Pie/DataChart and owner CRLF/URL files are not included."
+  ]
+}

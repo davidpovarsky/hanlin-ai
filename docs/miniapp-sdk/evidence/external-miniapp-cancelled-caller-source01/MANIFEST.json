@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "artifactKind": "UNREFERENCED_GIT_BLOB_SOURCE_PACKET",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "proposedEvidencePrefix": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01",
+  "sourceTask": "1220374076182161",
+  "ownershipComment": "1221384681743836",
+  "payloadCount": 10,
+  "productCount": 2,
+  "evidencePayloadCount": 8,
+  "totalPayloadBytes": 104400,
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "proposedRepositoryPath": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "proposedRepositoryPath": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/PRODUCT.patch",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "b69f114e231f7e7d9acd04a2626c5706763ccfac",
+      "bytes": 6850,
+      "sha256": "d1737f5170df9d9771beb067fd52a983528621cea2deca512ab15d81b6c8735f",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/WHOLE-SOURCE-INVERSES.json",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "eb5830935a1f8c4b7d8dd335f9c9ec237406ce53",
+      "bytes": 7934,
+      "sha256": "40163c492333325f299cb0f5a94b427a42887189bdf153dc87711ee6609f7e5f",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/SOURCE-CHECKS.json",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "ea18dcad6a9b144827408484e352bfda5f232647",
+      "bytes": 3967,
+      "sha256": "ec534387bdf797deb416115fa81f07d387c17ac5a54fe1a7e6758bf2785c19c0",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "SOURCE-READSET.json",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/SOURCE-READSET.json",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "aab7e2bce1dba6e40693efe10afa7fcceaa1ae72",
+      "bytes": 6506,
+      "sha256": "f88d1878c8af48b9b8db959afbf767f09a5ad15cafeb54acb67985c0fa079082",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/CONTRACT.json",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "857ce34612e4148af4b4b3d707500fcb25a09132",
+      "bytes": 4622,
+      "sha256": "d41d73c69c2dd2ca370600b1d402643707b0b0c0b56cd21319d9e5f8b417e06b",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/TEST-PLAN.json",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "c8ee39b189f31fa8a9149c22b33038e356e9979a",
+      "bytes": 6601,
+      "sha256": "9bb838dd780811469dbf70eeb217d1c73644b911e564c7edbc0675f4ed4fa43c",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/OWNERSHIP.json",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "7b81aae8bd6644f4589ee541d5302ed2c6dbf839",
+      "bytes": 3321,
+      "sha256": "ac5a3bb9e94decf0b98d635c3f3908fc3f67d4adae124841d13a3b7b3d66c2e8",
+      "createdAndFullReadbackVerified": true
+    },
+    {
+      "path": "README.md",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/README.md",
+      "kind": "source-evidence",
+      "mode": "100644",
+      "gitBlob": "0b91e6edfd48d7a767ff99c2384ae0982ac5a7fe",
+      "bytes": 2294,
+      "sha256": "4f9f495a8a3d69d479f43cc5a2deda51a8253774c65fd97a7cf632617f19d613",
+      "createdAndFullReadbackVerified": true
+    }
+  ],
+  "manifestAndReadbackAreSeparate": true,
+  "status": {
+    "source": "FROZEN_FOR_INDEPENDENT_REVIEW",
+    "compiler": "NOT_RUN",
+    "original19XCTestMethods": "NOT_RUN for this source cut",
+    "new1Method7Variants": "NOT_RUN",
+    "physicalShareGetFollowingShortcut": "NOT_RUN"
+  },
+  "noRefsCommitsBranchesOrFilesystemWrites": true,
+  "parentBoundaries": [
+    "Fixed ac1 source originals remain referenced by their authentic Git IDs.",
+    "Root's pending cancellation resources/guide and P DataChart sources are disjoint.",
+    "Existing native scheme/target is retained; selected runtime command and admission remain unbound."
+  ]
+}

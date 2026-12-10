@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "ORIGINAL_ROUTE_PLAN_NOT_EXECUTION_AUTHORITY",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "sourceFile": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+  "candidate": {
+    "bytes": 14920,
+    "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71",
+    "gitBlob": "cd283cb7cb7b81078cc69997f9a551963a2fb92d"
+  },
+  "scope": "Run the complete original Toggle suite including both unchanged old methods and the one new Boolean-parameterized method; three methods/ten declared cases.",
+  "suite": "HanlinExpoNativePresentationToggleTests",
+  "originalPackage": "Packages/HanlinPlatform/Package.swift",
+  "originalTarget": "HanlinScriptExtensionsTests",
+  "sourcePairing": {
+    "production": "Exact current5522 original production closure remains unchanged.",
+    "test": "Use actual candidatecd283 in the source snapshot compiled by the original route; source-ref staging is Root's separate operation.",
+    "baseline": "No red/green baseline is claimed or required by this source-only coverage addition. The prior eight cases remain in the same candidate suite; do not recount their historical results as a current execution."
+  },
+  "existingRoute": {
+    "historicalArtifact": "Evidence/ShortcutsPresentation-20261207/native-runtime-current.json",
+    "historicalGit": "de4b2d8e1c85e8cfcdf3d0ea42648b0131c5e896",
+    "historicalSHA256": "9a901a737b571c8a61cc603477906593a8fcf7fe2c8f06e593d9d84428fd3352",
+    "historicalRoot": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt03/execution01",
+    "historicalHarness": "/Users/m1/builds/hanlin-shortcuts-presentation-3be487f3/native-runtime-attempt03",
+    "historicalMechanism": "Original full HanlinScriptExtensions source/module and resources; ordinary Xcode build-for-testing then test-without-building.",
+    "historicalCounts": {
+      "toggleCasesPassed": 8,
+      "confirmationCasesPassed": 19,
+      "overallPassed": 90,
+      "overallFailed": 1
+    },
+    "currentQualification": "NOT_CLAIMED; historical source/binary/UDID/descriptor/closure rows are not current admission or reusable physical identity.",
+    "exactNewDispatch": null,
+    "sourceAndToolClosure": null,
+    "resourceAndOwnerAdmission": null,
+    "reason": "The retrieved historical report records the original mechanism and artifacts, not a complete current dispatcher body or current namespace/device qualification. Root must use its retained original controls and authentic current bindings; this packet invents no runner."
+  },
+  "dependencies": {
+    "usesRealOriginalExpoRuntime": true,
+    "usesOriginalResourceBundles": true,
+    "packageTargetDependencies": [
+      "HanlinScriptExtensions",
+      "HanlinChatCore",
+      "HanlinScriptCompiler",
+      "HanlinScriptStore",
+      "HanlinLegacyWidgetStoreFixture"
+    ],
+    "frameworkBoundary": "The original graph links JavaScriptCore and imports the Apple native rendering graph. No Linux equivalent or stripped module is qualified.",
+    "GCPExecutionProposed": false,
+    "MockOrShimAdded": false
+  },
+  "acceptance": [
+    "Current source/compiled closure must include exact candidate test and original current production/resources; all expected tests must be discovered.",
+    "Actual report must show the original eight cases and both Boolean cases, no skips or filtered-away rows; preserve raw failures and per-case records.",
+    "Only actual success of the full ten cases closes this focused core test gate.",
+    "System Snippet confirmation/Toggle/next-action/cancellation, app-background behavior and physical-device/UI/RTL/accessibility remain separate original acceptance."
+  ],
+  "commandsAuthorized": 0,
+  "nativeStatus": "NOT_RUN",
+  "compilerStatus": "NOT_RUN",
+  "sourceImports": "NOT_RUN",
+  "reservation": null,
+  "authoredMethodDeclarations": [
+    "intendedValuePersistsWithoutInvertingRetries(kind:)",
+    "buttonsKeepTheOriginalPressPath(kind:)",
+    "confirmedTogglesPreserveExactSelectionAndSessionBoundaries(desiredValue:)"
+  ],
+  "compiledDiscoveryAndExactSelectorBinding": null
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "title": "Confirmed native Toggle core fixture",
+  "status": "SOURCE_ONLY_ALL_10_DECLARED_CASES_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "productPaths": [
+    "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift"
+  ],
+  "original": {
+    "bytes": 8778,
+    "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+    "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+  },
+  "candidate": {
+    "bytes": 14920,
+    "sha256": "887a6609747d6058917855ef538b8ddeafa307a7958bedefd051432b1c56fb71",
+    "gitBlob": "cd283cb7cb7b81078cc69997f9a551963a2fb92d"
+  },
+  "problem": "The existing Toggle suite covers desired Boolean values and replay in unconfirmed requests; the original confirmation suite separately covers explicit results/revision/cancellation. The combined confirmed Toggle path lacked a direct original-suite fixture.",
+  "change": {
+    "testOnly": true,
+    "newMethod": "confirmedTogglesPreserveExactSelectionAndSessionBoundaries(desiredValue:)",
+    "parameters": [
+      false,
+      true
+    ],
+    "oldMethodsPreserved": 2,
+    "oldDeclaredCasesPreserved": 8,
+    "newMethods": 1,
+    "newDeclaredCases": 2,
+    "totalMethods": 3,
+    "totalDeclaredCases": 10,
+    "fixture": "Existing private Fixture gets confirmed:Bool=false; only the new method opts in. Original request nil default and original JavaScript bytes are preserved for the legacy path.",
+    "output": "A confirmed Toggle callback adds only the existing __hanlinPresentationEffect.output={selected:value}. It remains the original Expo widget program/executor; no new engine, catalog, schema, state store or renderer.",
+    "byteOracle": "The complete original 362-byte stateData helper is copied from the native confirmation fixture. It reads this isolated fixture's exact session JSON bytes.",
+    "preservation": {
+      "originalTwoMethodPrefix": {
+        "bytes": 3446,
+        "sha256": "7d9cbb02577ccde250fa332c05b2387451b322e541d40b3ae324c9528e1a0efe",
+        "gitBlob": "7f7a29e03adfdf12bef345c9f20dcab10465b774"
+      },
+      "originalPrefixExact": true,
+      "stateReaderDonor": {
+        "bytes": 362,
+        "sha256": "2ec7124be86522e5b5a53ad11bc18f01284e4f20ff17c3205c1a6c210ff85647",
+        "gitBlob": "723bcc17705f761e6c3cc3ba99a68af75911ddf1"
+      },
+      "stateReaderCopiedFrom": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362",
+      "defaultJavaScriptExact": true,
+      "originalJavaScript": {
+        "bytes": 785,
+        "sha256": "924ad2d22bd73b3584640db4f75b7ca5fa118af9a6fcef50d80f3fdd597445cf",
+        "gitBlob": "5a1c80c28395b3553288ba8c124055b78f93a87a"
+      },
+      "groups": 6,
+      "methodsBefore": 2,
+      "declaredCasesBefore": 8,
+      "methodsAfter": 3,
+      "declaredCasesAfter": 10,
+      "sourceParsed": false,
+      "testsExecuted": false,
+      "patch": {
+        "bytes": 8894,
+        "sha256": "b8eeb0df93b1f52c13d1d2bae99b7788045bfc3b12ea22e3035d9801d24a63da",
+        "gitBlob": "63806fe93140d5381c5d74216b9e8b2741fbd1ba",
+        "hunks": 5,
+        "strictApplicationRestoresCandidate": true
+      },
+      "originalCommandAndRenderOracle": {
+        "bytes": 1825,
+        "sha256": "03e4986db42b3fe88ac0269778ed71f791d75ab439b481de96a1fbdf1c89a066",
+        "gitBlob": "2d35b7c5c34f981af77fbbb4ab03d5f58732b6b4",
+        "byteExact": true
+      }
+    },
+    "productionPathsChanged": 0
+  },
+  "oracles": [
+    "Both desired false and true remain exact Boolean selections; a second fresh event sets the same value without inversion and advances the acknowledged revision.",
+    "An acknowledged old nonce neither repeats the callback nor rolls current state back; rendered counts/revision and persisted bytes remain exact.",
+    "A new store reopens the same selection, revision and explicit output without mutation.",
+    "A fresh nonce with an old displayed revision and a stale confirmation both fail without changing current state bytes.",
+    "Current confirmation returns exactly {selected:Bool}; canonical JSON is asserted byte-for-byte and excludes changes/presses bookkeeping.",
+    "A completed session rejects a late callback; cancellation after completion cannot replace the committed result or persisted bytes.",
+    "A separately cancelled draft rejects pending callbacks and confirmation and keeps its tombstone bytes exact.",
+    "A sibling confirmed session in that same cancelled fixture's store remains fresh and usable; its successful confirmation leaves the cancelled session bytes unchanged."
+  ],
+  "limits": [
+    "This is a combined coverage addition, not a claim of a newly reproduced production defect or red-to-green result.",
+    "The test calls the original core plus existing Codable command boundary. It does not invoke Apple's actual SetValueIntent, requestConfirmation, external Snippet UI or following Shortcuts action.",
+    "Error assertions retain the original suite's HanlinNativePresentationError type boundary; positive current/sibling controls and exact state/result assertions prevent a blanket-failure implementation from satisfying the test.",
+    "The synchronous sequence does not establish concurrent cancellation scheduling, process teardown, filesystem crash durability or an atomic guarantee for cancellation after the final guard.",
+    "Two UUID-root fixtures per parameter keep isolation; the existing best-effort defer cleanup remains unchanged.",
+    "No declared output schema is added. Same-session Apple UI correction after schema failure remains a separate existing limitation.",
+    "No rich OpenUI snippet admission or public prepared-tree contract is introduced."
+  ],
+  "authority": {
+    "authorSourceOnly": true,
+    "rootIntegrationOwner": "/root",
+    "nativeGrant": false,
+    "compilerGrant": false,
+    "refGrant": false,
+    "activeRuntime": null
+  }
+}

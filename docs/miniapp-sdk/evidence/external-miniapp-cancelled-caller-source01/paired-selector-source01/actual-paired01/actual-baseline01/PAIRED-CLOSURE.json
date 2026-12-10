@@ -1,0 +1,55 @@
+{
+  "phase": "baseline",
+  "atUTC": "2026-12-10T18:41:13.881871+00:00",
+  "providerJob": "job_d948b44fb875",
+  "providerSHA256": "a94e8608cd4aeb542c96fb8275f00d6ce56d882de7a9aab40c2f496502b7a114",
+  "resultSHA256": "3b643314091ac2f6e41b736986829216b3e28d471d94c83847a8150dba91e7f4",
+  "commandExit": 1,
+  "timedOut": false,
+  "signals": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T18:41:13.357087+00:00",
+      "pid": 469907,
+      "pgid": 469907,
+      "controllerPID": 469905,
+      "controllerPGID": 469904,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH",
+        "controllerPID": "ESRCH",
+        "controllerPGID": "ESRCH"
+      },
+      "allIdentitiesExact": true,
+      "identityCount": 344,
+      "toolLinkCount": 1,
+      "toolLinksSHA256": "a537c8fce654fed129e0a620f9cc4c17dc00e79b64b9078d2fbeb00d9844b16d",
+      "identitiesSHA256": "a8f5e58c679250a544c3fea1fca1370d55a70820a7911e0d5692d6ce9555ed2c"
+    },
+    {
+      "atUTC": "2026-12-10T18:41:13.878413+00:00",
+      "pid": 469907,
+      "pgid": 469907,
+      "controllerPID": 469905,
+      "controllerPGID": 469904,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH",
+        "controllerPID": "ESRCH",
+        "controllerPGID": "ESRCH"
+      },
+      "allIdentitiesExact": true,
+      "identityCount": 344,
+      "toolLinkCount": 1,
+      "toolLinksSHA256": "a537c8fce654fed129e0a620f9cc4c17dc00e79b64b9078d2fbeb00d9844b16d",
+      "identitiesSHA256": "a8f5e58c679250a544c3fea1fca1370d55a70820a7911e0d5692d6ce9555ed2c"
+    }
+  ],
+  "sourceRows": 8,
+  "dependencyRows": 336,
+  "toolLinks": 1,
+  "knownProcessClosureOnly": true,
+  "ownedTemporaryRows": [],
+  "allocatedBytes": 2060288,
+  "native": "NOT_RUN"
+}

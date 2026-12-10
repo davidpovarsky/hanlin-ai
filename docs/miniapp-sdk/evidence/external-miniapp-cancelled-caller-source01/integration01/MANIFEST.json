@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "kind": "Callback-selector-Toggle immutable source-integration manifest",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "integrationOwner": "/root",
+  "baseCommit": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "baseTree": "fca649e08613be8810012d012b7fca147416465f",
+  "status": "SOURCE_AND_PROOF_MAP_ONLY_ACTUAL_ACCEPTANCE_SEPARATE",
+  "proposedEvidencePrefix": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/integration-source01",
+  "files": [
+    {
+      "path": "FLAT-CHANGED-PATHS.json",
+      "bytes": 35429,
+      "sha256": "021a53ff6374f015de545e234bdcf0419c9a1951b396da3e7427eace149978d7",
+      "gitBlob": "8e84f38bd4163e94ab4e70f7613340680146cf6b",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/integration-source01/FLAT-CHANGED-PATHS.json",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "SOURCE-PREIMAGE-READSET.json",
+      "bytes": 21319,
+      "sha256": "82824004c193cdc2c91fd11e834d07ef2874c9ac579b048793f48382d8f2a227",
+      "gitBlob": "7235b2ff81a6fdb2c3f3f048b13c61b36870d292",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/integration-source01/SOURCE-PREIMAGE-READSET.json",
+      "mode": "100644",
+      "fullReadbackExact": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 3264,
+      "sha256": "ad04b1f6d92d58c0731d25fdc15074866735e62e0990914f84bd5f702872a844",
+      "gitBlob": "ed04b5543af77281d9ec37a8f0ff0b62c158488f",
+      "proposedRepositoryPath": "docs/miniapp-sdk/evidence/external-miniapp-cancelled-caller-source01/integration-source01/README.md",
+      "mode": "100644",
+      "fullReadbackExact": true
+    }
+  ],
+  "payloadCount": 3,
+  "payloadBytes": 60012,
+  "sourceAndOriginalProofMap": {
+    "products": 5,
+    "productBytes": 221953,
+    "proofs": 36,
+    "proofBytes": 277632,
+    "totalPaths": 41,
+    "totalBytes": 499585,
+    "flatMapGit": "8e84f38bd4163e94ab4e70f7613340680146cf6b",
+    "allOriginalBodiesFullHashExact": true
+  },
+  "integrationMetadata": {
+    "payloads": 3,
+    "manifestAndReadbackSeparate": true,
+    "totalObjectsWhenReadbackComplete": 5
+  },
+  "totalProposedPathsBeforeActualRuntimeAddendum": 46,
+  "requiredSourceComposition": {
+    "callbackManifest": "dda37d7454ab50e66c4587071f20b842869d7c1b",
+    "selectorManifest": "ea90a11fbc38d423b37fcc749fab019214419df8",
+    "ToggleManifest": "9c816a6c9890ea38eb6d4058a7b45fb351a78b2d",
+    "selectorReferencesIncludedCallbackTest": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+    "productGroupsPairwiseDisjoint": true,
+    "preimagesAllExactAtBase": true
+  },
+  "sourceReviews": {
+    "callbackPeer": "ece33ecbfccc36007758c6713f97698be2e289ee",
+    "selectorPeer": "7b1311897545915eb2cade949659f1c4ecff6463",
+    "TogglePeer": "2ec23c34e0bd550768864d6789f8fa0ddd5e20b8",
+    "RootCallbackSelectorControlReview": "bf111e8d93d1792c1705cf512fb0f00541503f0d"
+  },
+  "limits": {
+    "actualPortableAcceptanceIncluded": false,
+    "candidatePASSClaim": false,
+    "allNativeClaims": "NOT_RUN",
+    "actualIntegrationTree": null,
+    "actualIntegrationCommit": null,
+    "refsChanged": false,
+    "sourceImportsOrASTOrTest": false,
+    "hostCalls": false
+  },
+  "authorReadbackIsSeparate": true
+}

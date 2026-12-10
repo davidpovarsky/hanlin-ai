@@ -1,0 +1,36 @@
+{
+  "status": "STAGED_BOTH_ARMS_BASELINE_AUTHORITY_ONLY",
+  "sourceRowsPerPhase": 8,
+  "physicalSourceFiles": 16,
+  "uniqueSourceBodies": 9,
+  "dependencyRows": 336,
+  "toolLinks": 1,
+  "inputVectorSHA256": "1b2cf1dca7082283afe25ca7be3997b09f172e8b2dae5b0388d04ca968b3d4e3",
+  "baselineFreezeSHA256": "b0e71194ad6f620bc83e2b67f8d2dcfb1b9e0bf10093902a05de5f84d2915347",
+  "candidateFreezeSHA256": "d0b12c20fd229c1461c868a3cdbbe34e6eaeeeb99af82a5806c4b5cebce05d7d",
+  "driverSHA256": "d61336fd4676293c3f725b2540f233ceceb6e52a53bcee838f84a492a5eb509c",
+  "closureSHA256": "0282e07838cdf648b26bc9e291edcb68f6b7d64b885db7f7e9221d67348162f3",
+  "authoritySHA256": "5f61b5c9c457e08fae2a885593ed7aa911bd381eb297a8a771e95d4b90451b05",
+  "runtimeNotice": "msg-bf16c51ce23144e59c3e69d208cc44ae",
+  "pre": {
+    "atUTC": "2026-12-10T18:31:59.097719+00:00",
+    "freeBytes": 10715480064,
+    "memAvailableBytes": 6902616064,
+    "allocatedBytes": 0
+  },
+  "prewrite": {
+    "atUTC": "2026-12-10T18:32:00.543033+00:00",
+    "freeBytes": 10715484160,
+    "memAvailableBytes": 6881947648,
+    "allocatedBytes": 0
+  },
+  "post": {
+    "atUTC": "2026-12-10T18:32:00.563190+00:00",
+    "freeBytes": 10713387008,
+    "memAvailableBytes": 6882721792,
+    "allocatedBytes": 2019328
+  },
+  "testsExecuted": false,
+  "candidateAuthorityCreated": false,
+  "native": "NOT_RUN"
+}

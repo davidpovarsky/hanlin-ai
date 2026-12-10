@@ -96,6 +96,7 @@ final class HanlinExternalMiniAppSession {
         guard let origin else { return }
         guard loadGeneration == origin.generation, requestID == origin.requestID,
               request?.id == origin.requestID else { throw CancellationError() }
+        try Task.checkCancellation()
     }
 
     func load() async {

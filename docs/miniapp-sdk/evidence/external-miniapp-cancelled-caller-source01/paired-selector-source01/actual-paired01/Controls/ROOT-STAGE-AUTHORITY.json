@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ORIGINAL_SELECTOR_STAGE_AND_BASELINE_AUTHORITY",
+  "owner": "/root",
+  "agent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "execute": true,
+  "phases": {
+    "baseline": 1,
+    "candidate": 0
+  },
+  "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-caller-paired-selector-tests-actual01",
+  "stageTemplateSHA256": "190a57bc48eaad3492d4b2b5294168c6056b3270ea3180501b5077918f9ca129",
+  "stageGit": "e4db7bb11108b140e61bd5394edb1075bbb59215",
+  "stageSourcePeerGit": "babd816e57781d9d1493e098cdbf4dce36216251",
+  "controlBundleSHA256": "438e419c7247e99838ef552785f2768da2c5108577143c6066b1c439f6fa9638",
+  "sourceBundleSHA256": "8beea25547d52d2e6c7087375f827d4960d293b96610b1c99f82fd0731679527",
+  "sourceManifestGit": "ea90a11fbc38d423b37fcc749fab019214419df8",
+  "rootSourceReviewGit": "bf111e8d93d1792c1705cf512fb0f00541503f0d",
+  "sourcePeerGit": "7b1311897545915eb2cade949659f1c4ecff6463",
+  "forecastDiskBytes": 67108864,
+  "forecastRAMBytes": 268435456,
+  "minimumFreeBytes": 5368709120,
+  "minimumMemAvailableBytes": 1073741824,
+  "dependencySHA256": "fef1ee6cb3fa6f6c049c1bd4fe92420518e822636a1f58d352a7fb3de4290f9d",
+  "runtimeNotice": "msg-bf16c51ce23144e59c3e69d208cc44ae",
+  "stageStartBeforeUTC": "2026-12-10T18:40:00Z",
+  "currentPeerJoin": {
+    "rootOwnIncluded": {
+      "authority": "Actual coordinator msg-b61124d84fad45a6becc4047d24ac801 explicitly replaces Root GCP128MiB/256MiB with128MiB/512MiB only for payload construction and original4MiB relay. Current three16MiB/128MiB agent rows remain separate and unchanged. Mac1 scope is distinct. No exact release yet. Exact msg-da57c9ee296645f5ba97164b9afc8053 physically releases that archive scope and replaces GCP128MiB/512MiB with128MiB/256MiB once; later exact upload80dec is closed and does not change this GCP standing.",
+      "diskBytes": 134217728,
+      "hostID": "host_d9371d7904a92eba",
+      "owner": "Shortcuts Root current GCP standing metadata",
+      "ramBytes": 268435456
+    },
+    "rootSequentialPhase": {
+      "diskBytes": 67108864,
+      "ramBytes": 268435456
+    },
+    "knownAggregateDiskBytes": 7660476826,
+    "knownAggregateRAMBytes": 6710886400,
+    "originalMinimumFreeBytes": 5368709120,
+    "originalMinimumMemAvailableBytes": 1073741824,
+    "sourcePeerProjectionSHA256": "19ac9f28382a210dd0c3cb1db4edbb0bece6c4390b0afafc9d72c1febadd05ab",
+    "rootCountedOnce": true,
+    "allThreeSourcePeerRowsRetained": true,
+    "forecastIsNotHardCap": true,
+    "phaseGrant": false,
+    "observation": "2026-12-10T18:23:32.098757+00:00"
+  },
+  "knownAggregateMinimumDiskBytes": 7660476826,
+  "knownAggregateMinimumRAMBytes": 6710886400,
+  "minimumAndAggregateChecks": "Both original minimum-free floors and full current known aggregate forecast must independently fit. Root128MiB/.25 standing already includes this sequential64MiB/.25 phase once; all three source-peer rows and Lorvex5.25/2.25 remain retained.",
+  "wrapper": "Original same-PID os.execv launch; small exclusive launcher custody record before exec, no new process engine or inherited AS cap on gh.",
+  "stageAcceptanceRequiredBeforeBaseline": true,
+  "candidateExecutionAuthorized": false,
+  "nativeExecutionAuthorized": false,
+  "noAutomaticReplay": true
+}

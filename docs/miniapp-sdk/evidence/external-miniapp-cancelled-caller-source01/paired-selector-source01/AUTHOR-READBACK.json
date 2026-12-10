@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "status": "ACTUAL_IMMUTABLE_GIT_READBACK_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "manifest": {
+    "bytes": 5619,
+    "sha256": "500a7c18e8fcf4cd45477dd694085b7d1419cb20d0fe190fc6f643d25f2127ea",
+    "gitBlob": "ea90a11fbc38d423b37fcc749fab019214419df8"
+  },
+  "payloadCount": 13,
+  "payloadBytes": 234929,
+  "allPayloadBodiesEqualFullFetch": true,
+  "rows": [
+    {
+      "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+      "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+      "bytes": 123586,
+      "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+      "exact": true
+    },
+    {
+      "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+      "gitBlob": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+      "bytes": 21142,
+      "sha256": "48ae766a40eff2e58987c12e9d3372c020e2bb15f7dd5c7110e4d7b5bf529d72",
+      "exact": true
+    },
+    {
+      "path": "Intermediate/test_run_paired_acceptance.py",
+      "gitBlob": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+      "bytes": 19171,
+      "sha256": "865853144cb589d093b53eb9477e41838dac9b934d2db8774a5939b0674166af",
+      "exact": true
+    },
+    {
+      "path": "PREEXISTING-ASSERTION.patch",
+      "gitBlob": "a42eb478c74f87943302df85c86e62337cf1e78e",
+      "bytes": 797,
+      "sha256": "371c31c966f6bff9a765f13173e941825ec2ca0fdbc9d200e9d958de90a6b0ce",
+      "exact": true
+    },
+    {
+      "path": "SELECTION-AND-REGRESSION.patch",
+      "gitBlob": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49",
+      "bytes": 9424,
+      "sha256": "8e092bb1a35c538cf959d5403c3ad2796c794919023028b0053e9d31a54a0126",
+      "exact": true
+    },
+    {
+      "path": "PRODUCT.patch",
+      "gitBlob": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9",
+      "bytes": 9894,
+      "sha256": "94407456d0911649633152030981a1176cbc465f5e3632e15384603b34dd8bed",
+      "exact": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "gitBlob": "d47a2d2168aa0c72609b71fa2de3c8869a970117",
+      "bytes": 15132,
+      "sha256": "d4668dd2e6704ab04a9b0cfee7f3e7c37d3ae1fa0c617886f6f252ce6039b9f5",
+      "exact": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "gitBlob": "6c9c5ec24f7476e19da9abc7ebd5910f7d9bc6d3",
+      "bytes": 10073,
+      "sha256": "2874513a1bb4f4d69faaabdff2928ab722e03459aa85aa2f6293988c14462d6f",
+      "exact": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "gitBlob": "b45e1f74413ff393a6b0c28b24a1fb1b59186083",
+      "bytes": 8940,
+      "sha256": "cec1d05c12a592ab7ead912ab6e26d54e345d55f09cc3ea3b921fce8eef40d47",
+      "exact": true
+    },
+    {
+      "path": "READSET.json",
+      "gitBlob": "94236655bd6442a32b1a104afa8eee12bd4804a6",
+      "bytes": 6569,
+      "sha256": "e53847ad2c13fe469d327f6f732537223118ad7ed52fc5fc2e00a3db1487d2ff",
+      "exact": true
+    },
+    {
+      "path": "OWNERSHIP.json",
+      "gitBlob": "1d5d0340d052b0e62522e378122c1897d5615a50",
+      "bytes": 2925,
+      "sha256": "9db3db917831fb4c77e6754f0798c9709722bdf9a84ac1b55a1249606f8f9c22",
+      "exact": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "gitBlob": "64111c3507703e221c25db3608dbacc5a441414c",
+      "bytes": 4476,
+      "sha256": "b52e8f2c101b4e96bc4d042f364366d3d4f8d94f1d4e2d2feec786ec2e6ff718",
+      "exact": true
+    },
+    {
+      "path": "README.md",
+      "gitBlob": "4936005b019d0eb8aeaf98e909652902e2054015",
+      "bytes": 2800,
+      "sha256": "f7d468633cb360d9200d7872281174bf09046192a9871b5e45bd9ead113a0a41",
+      "exact": true
+    }
+  ],
+  "inMemoryByteProof": {
+    "wholeInverses": [
+      {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "from": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "to": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2",
+        "spans": 3,
+        "exact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "from": "834ef26a45f9de18c9a275c6114f9769937b0bae",
+        "to": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+        "spans": 1,
+        "exact": true
+      },
+      {
+        "path": "Scripts/ProductSplit/test_run_paired_acceptance.py",
+        "from": "3e6992871041aea70874711e8c0a4c7eb076aa3d",
+        "to": "adb80d2a3430d8498c1cd86aca989d382940e466",
+        "spans": 1,
+        "exact": true
+      }
+    ],
+    "strictPatches": [
+      {
+        "patch": "PRODUCT.patch",
+        "gitBlob": "3bd31ea8bc263b71bc93bebfb4e5cc59c36d72a9",
+        "strictApplyExact": true,
+        "paths": [
+          "Scripts/ProductSplit/run_paired_acceptance.py",
+          "Scripts/ProductSplit/test_run_paired_acceptance.py"
+        ]
+      },
+      {
+        "patch": "SELECTION-AND-REGRESSION.patch",
+        "gitBlob": "2d2ed0616b0342df5abc30aa43bbe0ab386ead49",
+        "strictApplyExact": true,
+        "paths": [
+          "Scripts/ProductSplit/run_paired_acceptance.py",
+          "Scripts/ProductSplit/test_run_paired_acceptance.py"
+        ]
+      },
+      {
+        "patch": "PREEXISTING-ASSERTION.patch",
+        "gitBlob": "a42eb478c74f87943302df85c86e62337cf1e78e",
+        "strictApplyExact": true,
+        "paths": [
+          "Scripts/ProductSplit/test_run_paired_acceptance.py"
+        ]
+      }
+    ],
+    "execution": "none; in-memory byte-only comparison"
+  },
+  "currentOriginalPreimages": {
+    "runner": {
+      "bytes": 123158,
+      "sha256": "d13dd6305374a9bfa585d5eaabdbee6ab48c64a4dee708d1b233a83b70dded95",
+      "gitBlob": "cc704a7cee2302a15ef3b0b00824dddceec9fdf2"
+    },
+    "test": {
+      "bytes": 19171,
+      "sha256": "3791b4178c5cc49b64c38ead6f913284f29fc990c7223953aa74f2075f3771f1",
+      "gitBlob": "adb80d2a3430d8498c1cd86aca989d382940e466"
+    },
+    "current5522DirectoryModeBoth100644": true
+  },
+  "ownership": {
+    "claim": "1221385767578869",
+    "latestRetrievedShareCommentSameClaim": true,
+    "noConflictingOwnerReplyObservedInRetrievedComments": true
+  },
+  "nativeScope": {
+    "authoring": {
+      "runtime": 18,
+      "ai": 27,
+      "total": 45
+    },
+    "complete": {
+      "runtime": 26,
+      "ai": 29,
+      "total": 55
+    },
+    "frozenExtra26": {
+      "runtime": 25,
+      "ai": 29,
+      "originalTotal": 54,
+      "continuation": 26,
+      "total": 80,
+      "newCase": "NOT_SELECTED / NOT_RUN"
+    }
+  },
+  "limits": {
+    "portableTests": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "actualFixtureToolOrControllerBinding": false,
+    "futureExecutionAuthority": false,
+    "refOrCommitMutation": false,
+    "GCPOrMacOperation": false
+  },
+  "packetComposition": "13 payload objects + manifest + this readback; earlier callback source packet unchanged and referenced, not duplicated."
+}

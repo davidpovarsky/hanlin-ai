@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "rows": [
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinExpoNativePresentationToggleTests.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Complete original source; both methods and all private helpers read.",
+      "bytes": 8778,
+      "sha256": "d6d8a756045896e0c61ac427adfafe8dbc66a79482630ec3b3e1443817cf8cdd",
+      "gitBlob": "0c86d35c430b062c0f9d7e3e5ed1677c31e1b8a1"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinNativeSnippetConfirmationTests.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Original confirmation/revision/cancel/result oracles and complete 362-byte stateData helper reused; unchanged.",
+      "bytes": 30563,
+      "sha256": "f2d2a9be9ebd739d189ca24f7dfcf1966bd31fd3d199c2fc7e9675c3600d407a",
+      "gitBlob": "9a710f36a59a0e5d76384b2794ddf37c2a5f1362"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Original request initializer, prepare/replay/revision/output, canonical encoder, confirm/cancel and persistence boundary. No production change.",
+      "bytes": 40848,
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+      "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7"
+    },
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Original real RunMiniAppSnippet/requestConfirmation and SetValueIntent consumer; not executed by this core fixture.",
+      "bytes": 21782,
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40",
+      "gitBlob": "8ec59ba8adddb408840f11011771ab63aaea5ce5"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Original program/declared action representation; unchanged.",
+      "bytes": 5834,
+      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+      "gitBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Package.swift",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Original HanlinScriptExtensionsTests target, dependencies and original JavaScriptCore/resource declarations.",
+      "bytes": 11187,
+      "sha256": "b9a0f78cdd43aab5af95e5fb2923fad23b6876e94c71b714e5493a394d002b82",
+      "gitBlob": "2a948c9bea501e20cce094a6d906f3baffc2f9bd"
+    },
+    {
+      "path": "Evidence/ShortcutsPresentation-20261207/native-runtime-current.json",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Historical original iOS native route and suite counts only; not acceptance of this new source.",
+      "bytes": 47267,
+      "sha256": "9a901a737b571c8a61cc603477906593a8fcf7fe2c8f06e593d9d84428fd3352",
+      "gitBlob": "de4b2d8e1c85e8cfcdf3d0ea42648b0131c5e896"
+    },
+    {
+      "path": "Evidence/ShortcutsPresentation-20261207/NATIVE-RUNTIME-ACCEPTANCE.md",
+      "ref": "5522d91ab5dc7e5027977e97e1bd115937861859",
+      "scope": "Historical route/source/closure boundaries; no cached binary reuse claim.",
+      "bytes": 4721,
+      "sha256": "fb4b6cbf8af6cf336f0d390eaeaf76f106b17a0e305d452c7c6f85a33dd28596",
+      "gitBlob": "6ffb930ee77324fd970d3a4c69e79aa1acd67554"
+    }
+  ],
+  "priorReadOnlyW2Audit": "551a424065413beb345e7954f8e5fd16246a1b6f",
+  "task": {
+    "parent": "1221079871767235",
+    "workItem": "W2 native Snippet adapter, native confirm/result and checklist/choice/cancellation fixtures",
+    "architecture": "1221233946586333"
+  },
+  "authority": "Root explicitly approved the confirmed Toggle original-suite extension after the independent execution-source review; this one existing test path is the entire product scope.",
+  "preparedRichTreeOwnerStatus": "UNRESOLVED; no full acdd body is adopted and no OpenUI/ComponentKit production path changes.",
+  "reviewMode": "Git/full byte and string inspection only; no source import, AST, compiler, native/GCP execution or filesystem/ref edits."
+}

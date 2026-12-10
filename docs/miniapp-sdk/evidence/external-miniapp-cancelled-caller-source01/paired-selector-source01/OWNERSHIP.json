@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "owner": "/root/miniapps_share",
+  "base": "5522d91ab5dc7e5027977e97e1bd115937861859",
+  "scope": "two-path source-only selector companion",
+  "paths": [
+    "Scripts/ProductSplit/run_paired_acceptance.py",
+    "Scripts/ProductSplit/test_run_paired_acceptance.py"
+  ],
+  "claim": {
+    "task": "1220374076182161",
+    "story": "1221385767578869",
+    "createdAt": "2026-12-10T17:14:01.615Z",
+    "text": "[נועם | DEV] [SUBAGENT /root/miniapps_share] IN_PROGRESS — separate source-only companion to the frozen bound-caller packet dda37d74 (unchanged).\n\nRoot-authorized exact paths at current fixed 5522d91ab5dc7e5027977e97e1bd115937861859:\n• Scripts/ProductSplit/run_paired_acceptance.py (original cc704a7cee2302a15ef3b0b00824dddceec9fdf2)\n• Scripts/ProductSplit/test_run_paired_acceptance.py (original adb80d2a3430d8498c1cd86aca989d382940e466)\n\nThe current native selector source does not include the new cancellation-caller method. I will retain the original ordered selector calculation in one pure helper used by the same existing phase and append exactly that method for the non-extra26 authoring/complete routes. Exact MiniApps runtime counts become 18/26; the separate AI counts stay 27/29. The frozen original54 plus extra26 selector arrays, inventory and continuation remain unchanged, and do not acquire a new-caller PASS claim.\n\nThe original portable selector-test class will verify the preserved ordered lists plus the one method and unchanged extra26 scope. A pre-existing assertion expects complete=27 although current TEST_PLANS is29; its objective 27→29 correction will be separately attributable, not silently included or relaxed. No native command, fixture, timeout/resource limit or workflow input is added or changed. Source and P report no exact-path writer; please flag a conflicting claim.\n\nGit/in-memory only: no GCP/Mac/compiler/test/controller execution or ref/commit changes. All actual results remain NOT_RUN; Root decides composition and later admission."
+  },
+  "latestRefresh": {
+    "share": {
+      "task": "1220374076182161",
+      "completed": false,
+      "assignee": null,
+      "latestVisibleStory": "1221385767578869",
+      "noConflictingResponseInRetrievedComments": true
+    },
+    "shortcuts": {
+      "task": "1220917834401761",
+      "completed": false,
+      "assignee": null,
+      "latestVisibleStory": "1221385028049428"
+    }
+  },
+  "peerStatements": [
+    {
+      "owner": "/root/presentation_sdk",
+      "scope": "no active writer in runner/expected-results; callback peer source-only complete"
+    },
+    {
+      "owner": "/root/shortcuts_source",
+      "scope": "no active writer in runner/validators; standalone SDK paths separate"
+    }
+  ],
+  "rootAuthority": "Source proposal authorized; composition, later test admission and all native execution remain Root-owned.",
+  "newAllocation": false,
+  "newGCPAction": false
+}

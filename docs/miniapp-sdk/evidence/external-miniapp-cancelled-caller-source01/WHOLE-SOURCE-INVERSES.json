@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "kind": "whole-file exact insertion reversals; source-only",
+  "rows": [
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "mode": "100644",
+      "original": {
+        "bytes": 21702,
+        "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213",
+        "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b"
+      },
+      "candidate": {
+        "bytes": 21739,
+        "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+        "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b"
+      },
+      "operation": "remove exact inserted UTF-8 bytes at candidate byte offset",
+      "candidateByteOffset": 3537,
+      "insertedUTF8": "        try Task.checkCancellation()\n",
+      "inserted": {
+        "bytes": 37,
+        "sha256": "76fda0f752081671d7237d0e844845f020fc33df879379644764cf2cc67c6beb",
+        "gitBlob": "f78c03f10f8597bdc341736933d1258fe9b2013d"
+      },
+      "originalRecoveredExactly": true
+    },
+    {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "mode": "100644",
+      "original": {
+        "bytes": 34945,
+        "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb",
+        "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f"
+      },
+      "candidate": {
+        "bytes": 40566,
+        "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+        "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3"
+      },
+      "operation": "remove exact inserted UTF-8 bytes at candidate byte offset",
+      "candidateByteOffset": 34943,
+      "insertedUTF8": "\n    func testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry() async throws {\n        for operation in [\n            \"miniapps.context\", \"miniapps.readAttachment\", \"miniapps.writeAttachment\",\n            \"miniapps.complete\", \"miniapps.cancel\", \"miniapps.return\", \"native.complete\"\n        ] {\n            let (root, store) = try fixture()\n            defer { try? FileManager.default.removeItem(at: root) }\n            let original = request(\"pending input\")\n            try store.enqueue(original)\n            let seedBytes = Data([1, 2, 3])\n            let seed = try store.writeAttachment(seedBytes, name: \"original.bin\")\n            let seedID = try XCTUnwrap(seed.attachmentID)\n            let seedURL = try store.attachmentURL(id: seedID)\n            let attachmentDirectory = seedURL.deletingLastPathComponent()\n            let originalFiles = try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted()\n            var openCalls = 0\n            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n                openCalls += 1\n                return true\n            }\n            let generation = try XCTUnwrap(session.beginLoad())\n            try session.restoreRequest()\n            let callbacks = session.makeLoadCallbacks(for: generation)\n            session.endLoad(generation)\n            let attachmentPayload = String(decoding: try JSONEncoder().encode(\n                [\"base64\": Data([4, 5, 6]).base64EncodedString(), \"name\": \"new.bin\"]), as: UTF8.self)\n            let payload = switch operation {\n            case \"miniapps.readAttachment\": \"{\\\"id\\\":\\\"\\(seedID.uuidString)\\\"}\"\n            case \"miniapps.writeAttachment\": attachmentPayload\n            case \"miniapps.complete\": #\"\"current output\"\"#\n            default: \"{}\"\n            }\n            // Both tasks use MainActor: cancel before yielding to the child,\n            // without changing the invocation's still-current load generation.\n            let cancelledCaller = Task { @MainActor in\n                XCTAssertTrue(Task.isCancelled)\n                if operation == \"native.complete\" {\n                    try await callbacks.complete(.string(\"current output\"))\n                } else {\n                    _ = try await callbacks.operation(operation, payload)\n                }\n            }\n            cancelledCaller.cancel()\n            do {\n                try await cancelledCaller.value\n                XCTFail(\"A cancelled bound caller must not dispatch \\(operation).\")\n            } catch is CancellationError {}\n            XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted(),\n                           originalFiles)\n            XCTAssertEqual(try Data(contentsOf: seedURL), seedBytes)\n            XCTAssertNil(try store.result(id: original.id))\n            XCTAssertNil(session.result)\n            XCTAssertEqual(try store.pendingRequests(), [original])\n            XCTAssertEqual(session.request, original)\n            XCTAssertFalse(session.loading)\n            XCTAssertFalse(session.returning)\n            XCTAssertNil(session.error)\n            XCTAssertEqual(openCalls, 0)\n\n            XCTAssertFalse(Task.isCancelled, \"Cancelling one caller must not cancel its owner.\")\n            let context = try await callbacks.operation(\"miniapps.context\", \"{}\")\n            XCTAssertEqual(try JSONDecoder().decode(MiniAppInvocation.self, from: Data(context.utf8)), original)\n            let read = try await callbacks.operation(\"miniapps.readAttachment\", \"{\\\"id\\\":\\\"\\(seedID.uuidString)\\\"}\")\n            let decoded = try JSONDecoder().decode([String: String].self, from: Data(read.utf8))\n            XCTAssertEqual(Data(base64Encoded: try XCTUnwrap(decoded[\"base64\"])), seedBytes)\n            let written = try await callbacks.operation(\"miniapps.writeAttachment\", attachmentPayload)\n            let item = try JSONDecoder().decode(MiniAppContent.self, from: Data(written.utf8))\n            XCTAssertEqual(try Data(contentsOf: store.attachmentURL(id: XCTUnwrap(item.attachmentID))), Data([4, 5, 6]))\n            if operation == \"native.complete\" {\n                try await callbacks.complete(.string(\"current output\"))\n            } else {\n                let acknowledgement = try await callbacks.operation(\n                    operation == \"miniapps.cancel\" ? \"miniapps.cancel\" : \"miniapps.complete\",\n                    operation == \"miniapps.cancel\" ? \"{}\" : #\"\"current output\"\"#)\n                XCTAssertEqual(acknowledgement, #\"{\"ok\":true}\"#)\n            }\n            let saved = try XCTUnwrap(store.result(id: original.id))\n            XCTAssertEqual(saved.requestID, original.id)\n            XCTAssertEqual(saved.status, operation == \"miniapps.cancel\" ? .cancelled : .success)\n            if operation != \"miniapps.cancel\" { XCTAssertEqual(saved.text, \"current output\") }\n            XCTAssertEqual(session.result, saved)\n            XCTAssertEqual(openCalls, operation == \"native.complete\" ? 1 : 0)\n            if operation == \"miniapps.return\" {\n                let returned = try await callbacks.operation(\"miniapps.return\", \"{}\")\n                let acknowledgement = try XCTUnwrap(\n                    try JSONSerialization.jsonObject(with: Data(returned.utf8)) as? [String: Any])\n                XCTAssertEqual(acknowledgement[\"opened\"] as? Bool, true)\n                XCTAssertEqual(acknowledgement[\"status\"] as? String, \"opened\")\n                XCTAssertEqual(openCalls, 1)\n            }\n            XCTAssertEqual(try store.result(id: original.id), saved)\n        }\n    }\n",
+      "inserted": {
+        "bytes": 5621,
+        "sha256": "8778fb4d9aa1eb561e673a824210ad00fdd8c5cfabe1c046fee8dfeefee27f96",
+        "gitBlob": "8aa1350066741c5ea278669e30adb2212f2922b0"
+      },
+      "originalRecoveredExactly": true
+    }
+  ],
+  "runtimeExecution": false,
+  "compilerExecution": false
+}

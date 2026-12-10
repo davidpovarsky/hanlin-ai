@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "actor": {
+    "mode": "SUBAGENT",
+    "canonicalTask": "/root/miniapps_share",
+    "role": "noam / scoped engineering"
+  },
+  "rootAuthorization": {
+    "task": "Git/Asana-only next Share/Runtime source gap, narrow original-source fix and original regression",
+    "followup": "Proceed with that narrow two-path scope under current source authorization, after the canonical claim. Preserve original stale generation/UUID rejection precedence; explicit UI cancel/direct API and committed completion acknowledgment retain existing behavior. All execution remains NOT_RUN."
+  },
+  "exactPaths": [
+    "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+    "HanlinMiniAppsTests/CrossAppInvocationTests.swift"
+  ],
+  "asana": {
+    "parentTask": "1220374076182161",
+    "relatedTask": "1220917834401761",
+    "claimCommentID": "1221384681743836",
+    "claimCreatedAt": "2026-12-10T16:49:13.623Z",
+    "claimText": "[נועם | DEV] [SUBAGENT /root/miniapps_share] IN_PROGRESS — narrow source claim at davidpovarsky/hanlin-ai ac1f71d3f0941c2b833245877288389b8966695d, coordinated with Root and the Source/Presentation lanes (no overlapping writer reported).\n\nExact paths:\n• AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift\n• HanlinMiniAppsTests/CrossAppInvocationTests.swift\n\nThe current bound callback guard checks load generation and exact request UUID, but not the calling Task's cancellation. I will add Task.checkCancellation after the complete existing identity guard and before callback side effects, and extend the original regression suite with a pre-cancelled bound-caller case plus a valid same-generation retry. Direct APIs/UI cancel, exact terminal receipts and committed completion acknowledgments remain unchanged. The original 19 methods/helpers will be preserved byte-for-byte.\n\nThis is source-only/in-memory and unreferenced Git evidence under Root's existing authorization. No GCP/Mac/compiler/test/controller/ref/commit execution; no new queue, engine or harness. All native results remain NOT_RUN. Root's pending cancellation AppIntent/resource/guide paths and Presentation's chart paths are excluded. Please flag an exact conflicting owner claim before integration.",
+    "checkpointModifiedAt": "2026-12-10T16:49:13.624Z",
+    "observedConflictingExactFileClaim": false
+  },
+  "peerCoordination": [
+    {
+      "actor": "/root/shortcuts_source",
+      "statement": "No writer overlap or new established Hanlin session/inbox/runtime finding. Current Source work is standalone SDK source transition/observer; no Hanlin session edit."
+    },
+    {
+      "actor": "/root/presentation_sdk",
+      "statement": "No active writer in ShareInbox, Share controllers, HanlinExternalMiniAppSession or result consumers. P audit is separate native rendering/state/catalog."
+    }
+  ],
+  "reservedByRoot": "This lane's inclusive GCP 16 MiB / 128 MiB remained held by Root's separate original cancellation resource producer/check. This source task used Git/Asana/in-memory only and allocated no additional GCP runtime.",
+  "integrationOwner": "/root only",
+  "noRefsOrCommitsCreated": true,
+  "noActualNativeResults": true
+}
