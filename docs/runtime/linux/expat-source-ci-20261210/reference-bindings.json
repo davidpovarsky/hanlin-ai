@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 2750,
+      "gitBlobID": "26e072120af3cc5bade88ce27ff73d9d07bd0511",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/11-expat-main/APKBUILD",
+      "sha256": "639f1221c09ac2f3598cd8b4497c78be21a9e20ce671b298becf8531473ddf57"
+    },
+    {
+      "bytes": 4097,
+      "gitBlobID": "827a9ef2b2aacc8b7863a41111707ae84fde7eee",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/11-expat-main/response.body",
+      "sha256": "6868197ae9571bee2f59cb17e297df30898d1724cd39f037c19e2ee406ae504b"
+    },
+    {
+      "bytes": 1916,
+      "gitBlobID": "995a1cc2cfee6eced802700fb547e094a32faad5",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/11-expat-main/response-receipt.json",
+      "sha256": "824711d3a6c06420ea9820444f947460097c851c56b382dce24ab649a764aba3"
+    },
+    {
+      "bytes": 699,
+      "gitBlobID": "d384a38e569c5fcb837ab5372812c6d958d2721e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/11-expat-main/request.json",
+      "sha256": "bc06647aee623e8744dbb52c0a7604c5286eedc8abceebea4df3724ac59c3e0c"
+    },
+    {
+      "bytes": 1334,
+      "gitBlobID": "f8367e914c7eba62e4df73c86c75438fb5308f7b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/11-expat-main/authenticated-source.json",
+      "sha256": "aa81bde5a7012975fd7db5885a5cfabbc395260043d528c3035d30df49ccf7ee"
+    },
+    {
+      "bytes": 5341,
+      "gitBlobID": "a7ec480c1ffb8c4828c456ec9968ddef997ee4ad",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/11-expat-main/lexical-declarations.json",
+      "sha256": "581a19bcd3f89c81341b641d247131e2aa42e142859721c7a68be6b119b45acd"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact original Expat recipe/API and installed-ledger blobs. Reuses the closed exact offline metadata export; no target authenticator was executed and no Git read was repeated for this successor."
+}

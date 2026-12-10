@@ -1,0 +1,215 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/expat-source-ci-20261210/collect_expat_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357"
+  ],
+  "collectorDelta": {
+    "bytes": 1436,
+    "sha256": "cefbb12ca930117902a8f2824a1cb2dfe11bfacd8b5fc2436088601253cfc02d"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Preserve raw stdout/stderr and numeric external status even on failure. Existing upload includes hidden evidence and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "allSevenSavedOriginalBodiesExact": true,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "hostedObjectPresenceEstablished": false,
+    "nativeExporterAuthored": false,
+    "otherPackagePackSubstitutionAllowed": false,
+    "packIdentity": null,
+    "referenceBindings": {
+      "bytes": 2773,
+      "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7"
+    },
+    "rootOwnsPackCreationAndImport": true,
+    "savedReferenceBytes": 629198,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndAttemptsQualification": "Original GCP profile, fixed-tag blocker, r3 offline controls and all source/NOT_RUN labels remain immutable. This is a separately selected hosted source binding. Wider historical live archive attempts remain UNKNOWN; no first-ever attempt, automatic retry or fallback is asserted.",
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "historicalSavedAuthenticationControls": {
+    "acceptedScope": "ACCEPTED_EXACT_LOCAL_R3_SAVED_AUTHENTICATION_AND_NINE_GUARD_CONTROL_RESULT_ONLY",
+    "actualGitProcesses": 0,
+    "archivePayloadsRead": false,
+    "codecInvoked": false,
+    "collectorMainInvoked": false,
+    "collectorTransportInvoked": false,
+    "controlReplayAuthorized": false,
+    "controlsReplayedHere": false,
+    "driverResult": {
+      "bytes": 15985,
+      "sha256": "d0b1eef0209ea2b853b89ff4aa3cf270391fffa35269fbeccd391ece258b5212"
+    },
+    "historicalCollector": {
+      "bytes": 35193,
+      "sha256": "a110bb0d10cf9ecd54079e34a51eb775f527c51bfd1d8fb240da262e36fe6c98"
+    },
+    "isolatedGuardCases": 9,
+    "networkAttempts": 0,
+    "newCustodyRows": 0,
+    "originalGroups": 6,
+    "outerResult": {
+      "bytes": 13537,
+      "sha256": "8fa8d46bb48e127dd8f9b5a108b8dc5ee7107783586f1ab619486d46b0a2668e"
+    },
+    "qualification": "Historical exact saved-reference and isolated-guard result only. It does not establish any live archive response, present native Git objects, hosted execution or source custody.",
+    "rootIntake": {
+      "bytes": 4440,
+      "sha256": "e0101016610390d824364a7a62cb49cc7da49ce2f8439f8bef245b5eb153d3be"
+    },
+    "savedAuthenticationCalls": 1,
+    "tarInspectorInvoked": false,
+    "unchangedAuthenticatorInThisCandidate": true
+  },
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "currentEntryTextSites": 1,
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine new Expat hosted runtime source commit; not a historical context, caller-selected branch or dynamically read HEAD."
+    },
+    {
+      "currentOuterTextSites": null,
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "qualification": "No outer template exists in this cohort; future binding must be separately counted and reviewed.",
+      "requiredValue": "Exact digest of the future closed different-author Expat hosted-source peer for the separately prepared original outer."
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "The existing original absolute-path/delta join remains a future binding prerequisite; no outer source is changed or authored here.",
+  "originalSelfCopyPreserved": "The existing original supervisor self-copy remains a future binding prerequisite. Future dispatcher staging is outside the clean new Expat source checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerMechanismLineage": {
+    "closedHostedFreeze": {
+      "bytes": 5023,
+      "sha256": "42f49d2f37a7fbe4f783890ba02ca8f17bca61bc80e469e40dee9bf34fd8e05e"
+    },
+    "closedHostedPeer": {
+      "bytes": 16968,
+      "sha256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37"
+    },
+    "originalBindingContract": {
+      "bytes": 8648,
+      "sha256": "f4ff89feac6e24349cf27e0b2cf6d14b3c9e9e5e32c0ed813681811f18cdf075"
+    },
+    "thisCohortDoesNotClaimAnOuterExists": true
+  },
+  "outerPreparationState": "NOT_AUTHORED; root must separately bind the existing original UNIT7 hosted mechanism.",
+  "outerTemplate": null,
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "e07382232a75c55cbb11399795e4e63be7996b27",
+  "rootSelectedParentQualification": "Root-supplied S5/custody assignment snapshot only. Root must freshly verify the actual publication parent and current custody authority. This source-only preparation adds zero rows; the snapshot may become historical.",
+  "rootSelectedWorkflowSequence": [
+    "Root freshly verifies the canonical parent and genuinely publishes the exact Expat runtime profile at a new source commit S.",
+    "After S and this different-author source peer exist, root separately binds and reviews the existing original UNIT7 hosted supervisor.",
+    "Root separately publishes a reviewed fixed mapping in the existing workflow with the exact outer and genuine reference pack at a later commit W.",
+    "The existing W checkout stages exact outer, peer, delta and genuine pack in the fixed sibling binding directory outside the source checkout.",
+    "The existing fixed-S checkout stays clean and receives only separately qualified original offline native object import.",
+    "Root may select one original outer invocation with exact expectedHead=S only after all original fresh prerequisites. This cohort does not dispatch or authorize that operation."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 35173,
+      "sha256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228"
+    },
+    "entry": {
+      "bytes": 8906,
+      "sha256": "32e002c6f1b11b974a8ed4a05635b81b30e7ee4eda91c459ae8a7ca6683fd552"
+    },
+    "plan": {
+      "bytes": 15278,
+      "sha256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357"
+    },
+    "prefix": "docs/runtime/linux/expat-source-ci-20261210",
+    "referenceBindings": {
+      "bytes": 2773,
+      "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_expat_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitLabel": "S_EXPAT",
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_EXPAT_INITIAL_HOSTED_PROFILE_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns any separately selected original-workflow binding and actual. This cohort changes no workflow, test, native exporter or dispatcher and replays no controls."
+}
