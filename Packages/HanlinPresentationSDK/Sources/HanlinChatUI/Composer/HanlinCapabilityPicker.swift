@@ -26,8 +26,9 @@ public struct HanlinCapabilityPicker: View {
 
     /// Search the original parent and its existing actions, returning the same
     /// descriptors so selection, configuration and action identity stay intact.
-    static func matchingCapabilities(_ capabilities: [HanlinComposerCapabilityDescriptor],
-                                     query: String) -> [HanlinComposerCapabilityDescriptor] {
+    /// Hosts use the same search for inline mentions and command suggestions.
+    public static func matchingCapabilities(_ capabilities: [HanlinComposerCapabilityDescriptor],
+                                            query: String) -> [HanlinComposerCapabilityDescriptor] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !term.isEmpty else { return capabilities }
         return capabilities.filter { capability in

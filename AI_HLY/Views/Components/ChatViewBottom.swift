@@ -1971,10 +1971,9 @@ struct ChatViewBottom: View {
     private var filteredCapabilitySuggestions: [HanlinComposerCapabilityDescriptor] {
         guard capabilityDraft != nil, let query = capabilityQuery,
               query.replacingToken(in: message) != nil else { return [] }
-        return Array(composerCapabilities.filter {
-            query.query.isEmpty || $0.title.localizedStandardContains(query.query)
-                || $0.reference.capabilityID.localizedStandardContains(query.query)
-        }.prefix(10))
+        return Array(HanlinCapabilityPicker.matchingCapabilities(
+            composerCapabilities, query: query.query
+        ).prefix(10))
     }
 
     private func attachCapability(_ capability: HanlinComposerCapabilityDescriptor,

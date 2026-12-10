@@ -144,6 +144,83 @@ final class HanlinComposerCapabilitiesUITests: XCTestCase {
                        "Reopening and removing the selected action must not execute it")
     }
 
+    func testMentionChildActionSearchPreservesDraftAndCaret() throws {
+        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "@", evidenceName: "mention")
+    }
+
+    func testSlashChildActionSearchPreservesDraftAndCaret() throws {
+        try assertChildActionSuggestionPreservesDraftAndCaret(trigger: "/", evidenceName: "slash")
+    }
+
+    private func assertChildActionSuggestionPreservesDraftAndCaret(trigger: String,
+                                                                   evidenceName: String) throws {
+        let input = launch()
+        clear(input)
+        let prefix = "Prefix שלום 🌍 "
+        let suffix = " suffix"
+        let reference = "7:miniApp17:nativeapp.sefaria14:assistantTools"
+        let activityCount = toolActivities.count
+        input.typeText(prefix + trigger + "sefaria_search" + suffix)
+        for _ in suffix { input.typeKey(XCUIKeyboardKey.leftArrow.rawValue, modifierFlags: []) }
+        let suggestion = app.buttons["hanlin-capability-suggestion-" + reference].firstMatch
+        XCTAssertTrue(suggestion.waitForExistence(timeout: 5),
+                      "A child-action query at the actual caret must expose its original MiniApp parent")
+        XCTAssertTrue(suggestion.isHittable)
+        suggestion.tap()
+        expectValue(prefix + suffix, in: input)
+        XCTAssertTrue(configurationDone.waitForExistence(timeout: 5))
+
+        // Suggestions retain the parent's original automatic-action semantics.
+        // Select the real child explicitly in the existing native configuration.
+        let actionPicker = app.buttons["hanlin-capability-action"].firstMatch
+        tapInBubble(actionPicker)
+        let action = app.buttons["Search Texts"].firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 5))
+        action.tap()
+        let limit = app.textFields["hanlin-capability-input-limit"].firstMatch
+        revealInBubble(limit)
+        expectValue("5", in: limit)
+        XCTAssertFalse(app.navigationBars["Sefaria"].exists,
+                       "Selecting a child action must not open the foreground MiniApp")
+        tapInBubble(configurationDone)
+        closeBubble()
+        expectValue(prefix + suffix, in: input)
+        let chip = editChip(reference: reference)
+        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        let selectedIdentifier = chip.identifier
+        let editPrefix = "hanlin-capability-edit-"
+        let editSuffix = "-" + reference
+        let attachmentID = try XCTUnwrap(UUID(uuidString: String(
+            selectedIdentifier.dropFirst(editPrefix.count).dropLast(editSuffix.count))))
+
+        // Do not tap the editor: the original caret must return after the
+        // configuration closes, including the emoji's UTF-16 offset.
+        input.typeText("כאן")
+        expectValue(prefix + "כאן" + suffix, in: input)
+        XCTAssertEqual(chip.identifier, selectedIdentifier,
+                       "Continuing the draft must keep the same provider-scoped attachment")
+        XCTAssertTrue(chip.label.contains("Search Texts"), chip.label)
+        let remove = app.buttons["hanlin-capability-remove-" + attachmentID.uuidString].firstMatch
+        XCTAssertTrue(remove.waitForExistence(timeout: 5))
+        let removeButtons = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'hanlin-capability-remove-'"))
+        XCTAssertEqual(removeButtons.count, 1)
+        XCTAssertEqual(toolActivities.count, activityCount,
+                       "Query selection and configuration must not add assistant tool activity")
+        let screenshot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        screenshot.name = "production-sefaria-" + evidenceName + "-child-action-retained"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        XCTAssertTrue(remove.isHittable)
+        remove.tap()
+        XCTAssertTrue(remove.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(editChip(reference: reference).exists)
+        expectValue(prefix + "כאן" + suffix, in: input)
+        XCTAssertEqual(toolActivities.count, activityCount,
+                       "Removing the attachment must not execute the action or send the draft")
+    }
+
     func testMentionAndSlashPreserveHebrewTextAtTheRealCaretAndInsertTheSameIdentity() throws {
         let input = launch(language: "he", locale: "he_IL")
         clear(input)
