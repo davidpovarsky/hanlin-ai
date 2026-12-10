@@ -21,7 +21,7 @@ MODE = "HanlinScriptWidgetGaugeNative"
 SELECTOR = ("HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests/"
             "originalGaugeRejectsUnsafeNumbersAndPreservesValidNeedle()")
 CONTRACT_PATH = Path(__file__).with_name("gauge_contract.json")
-CONTRACT_SHA256 = "c4dbd75a7fba86bdc9faf9e93493e5b0ab2910af507f99a38e8c7eb0be67aac7"
+CONTRACT_SHA256 = "4e1caf7162bab80ca43a090851f71992355fa5550bfe1694373fb09e47bdb9aa"
 INPUT_ROOTS = ("Packages/HanlinPlatform", "Fixtures/Widgets", "Packages/HanlinWidgetSDK")
 EMPTY_SHA256 = native.sha_bytes(b"")
 
