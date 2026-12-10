@@ -24,7 +24,13 @@ struct MyApp: App {
     }
 
     var body: some Scene {
-        HanlinApplicationScene(context: context)
+        HanlinApplicationScene(context: context,
+            thinkingLevelControl: .init { options, selection, accent, labels in
+                AnyView(LevelPicker(options: options, selection: selection,
+                    showsLabels: false, style: .init(accent: accent)) {
+                        labels[$0] ?? String($0)
+                    })
+            })
     }
 }
 #endif

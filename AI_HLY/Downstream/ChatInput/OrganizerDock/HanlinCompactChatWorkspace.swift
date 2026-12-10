@@ -281,7 +281,12 @@ struct HanlinCompactChatWorkspace: View {
     }
 
     private func workspaceSurface(insets: EdgeInsets) -> some View {
-        Group {
+        let endpoint = mountedEndpointForActiveRoute
+        let models = (endpoint?.modelTemp.isEmpty == false) ? (endpoint?.modelTemp ?? allModels) : allModels
+        let index = (endpoint?.selectedModelIndex ?? $sessionBridge.homeSelectedModelIndex).wrappedValue
+        let busy = (endpoint?.isResponding ?? $homeIsResponding).wrappedValue
+        let multiSelect = (endpoint?.isMultiSelectMode ?? $homeIsMultiSelectMode).wrappedValue
+        return Group {
             if UIDevice.current.userInterfaceIdiom == .phone {
                 VStack(spacing: 0) {
                     navigationRoot(availableHeight: max(0, workspaceSize.height - (composerVisible ? dockHeight : 0)))
@@ -300,6 +305,13 @@ struct HanlinCompactChatWorkspace: View {
             }
         }
         .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
+        .modifier(HanlinOriginalThinkingOverlayHost(
+            conversationKey: activeComposerKey,
+            model: composerVisible && models.indices.contains(index) ? models[index] : nil,
+            ifThink: endpoint?.ifThink ?? $sessionBridge.homeIfThink,
+            thinkingLength: endpoint?.thinkingLength ?? $sessionBridge.homeThinkingLength,
+            allowsInteraction: composerVisible && (activeChatID == nil || endpoint != nil)
+                && !(isCompact && showsHistory) && !busy && !multiSelect))
         .coordinateSpace(name: workspaceCoordinates)
         // Both flexible slots accept the same keyboard-time proposal. The
         // outer effect keeps this exact subtree mounted while revealing History.

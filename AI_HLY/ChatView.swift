@@ -816,6 +816,13 @@ struct ChatView: View {
                 .id(effectiveChatSessionID)
             }
         }
+            .modifier(HanlinOriginalThinkingOverlayHost(
+                conversationKey: effectiveChatSessionID.uuidString,
+                model: !isExternalCompactComposerHost && surface == .full
+                    && modelTemp.indices.contains(selectedModelIndex) ? modelTemp[selectedModelIndex] : nil,
+                ifThink: $ifThink, thinkingLength: $thinkingLength,
+                allowsInteraction: !isExternalCompactComposerHost && surface == .full
+                    && !agentBusyBinding.wrappedValue && !isMultiSelectMode))
             .onGeometryChange(for: CGSize.self) { proxy in
                 proxy.size
             } action: { newSize in

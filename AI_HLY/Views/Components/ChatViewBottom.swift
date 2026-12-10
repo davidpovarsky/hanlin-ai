@@ -333,6 +333,10 @@ struct ChatViewBottom: View {
 
     @Environment(\.hanlinHostSurface) private var hostSurface
     @Environment(\.hanlinChatAppearance) private var composerAppearance
+    @Environment(\.hanlinOriginalThinkingOverlayController) private var thinkingOverlay
+    @Environment(\.hanlinOriginalThinkingControlEnabled) private var quickThinkingEnabled
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+    @Environment(\.locale) private var thinkingLocale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.modelContext) private var context
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -655,6 +659,7 @@ struct ChatViewBottom: View {
             isSourceOptionsVisible = isGeneral
             // Keep the model button anchored while its popover zooms. Resigning
             // the editor here also animates the keyboard and moves that source.
+            if newPopup == .model { thinkingOverlay?.dismiss(reduceMotion: reduceMotion) }
             if newPopup == .general || newPopup == .tools {
                 isInputActive.wrappedValue = false
             }
@@ -1641,9 +1646,25 @@ struct ChatViewBottom: View {
     private var composerActionSize: CGFloat { HanlinMorphStyle.sendButtonSize }
 
     private func composerInputControls(spacingScale: CGFloat) -> some View {
-        HanlinComposerControlLayout {
+        HanlinComposerControlLayout(adjacentToModel: showsQuickThinking ? 1 : 0) {
             composerModelControl
                 .frame(height: HanlinMorphStyle.inputControlHitSize)
+            if let thinkingOverlay, showsQuickThinking {
+                HanlinThinkingDepthButton(
+                    fraction: HanlinQuickThinkingSelection.fraction(
+                        .init(enabled: ifThink, length: thinkingLength),
+                        canDisable: currentModelSnapshot.supportReasoningChange),
+                    label: String(localized: "Thinking Depth", bundle: HanlinLocalization.bundle, locale: thinkingLocale),
+                    value: quickThinkingLabel,
+                    controller: thinkingOverlay
+                ) {
+                    guard quickThinkingEnabled, !isResponding, !isWorkspaceObscured else { return }
+                    popupCoordinator.close(.model)
+                    thinkingOverlay.toggle(reduceMotion: reduceMotion, reduceTransparency: reduceTransparency)
+                }
+                .disabled(!quickThinkingEnabled || isResponding || isWorkspaceObscured)
+                .accessibilityIdentifier("hanlin-composer-thinking-shortcut")
+            }
             composerToolsControl
             composerMicrophoneControl
             composerPrimaryControl
@@ -1656,6 +1677,24 @@ struct ChatViewBottom: View {
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("hanlin-composer-quick-bar")
         .accessibilityHidden(isWorkspaceObscured)
+    }
+
+    private var showsQuickThinking: Bool {
+        thinkingOverlay != nil && currentModelSnapshot.supportsReasoning
+            && currentModelSnapshot.supportsThinkingLengthMenu
+    }
+
+    private var quickThinkingLabel: String {
+        let key: String.LocalizationValue
+        switch HanlinQuickThinkingSelection.display(.init(enabled: ifThink, length: thinkingLength),
+            canDisable: currentModelSnapshot.supportReasoningChange) {
+        case -1: key = "Off"
+        case 1: key = "Brief"
+        case 2: key = "Medium"
+        case 3: key = "Deep"
+        default: key = "Default"
+        }
+        return String(localized: key, bundle: HanlinLocalization.bundle, locale: thinkingLocale)
     }
 
     private var composerExpandEditorControl: some View {

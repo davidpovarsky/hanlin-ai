@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		CA901104521AF00000000002 /* Original LevelPicker.swift in HanlinApp Sources */ = {isa = PBXBuildFile; fileRef = CA901104521AF00000000001 /* Original LevelPicker.swift */; };
 		AC1800000000000000000012 /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = AC1800000000000000000002; };
 		AC1800000000000000000022 /* HanlinPresentationKit in Frameworks */ = {isa = PBXBuildFile; productRef = AC1800000000000000000002; };
 		AC1800000000000000000013 /* HanlinRichUI in Frameworks */ = {isa = PBXBuildFile; productRef = AC1800000000000000000003; };
@@ -1123,6 +1124,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		CA901104521AF00000000001 /* Original LevelPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LevelPicker.swift; path = Examples/HanlinLauncherLab/Sources/EmbeddedSwiftPieces/LevelPicker.swift; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000020 /* NodeMobile.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Vendor/NodeMobile/NodeMobile.xcframework; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000021 /* Python.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = Vendor/Python/Python.xcframework; sourceTree = SOURCE_ROOT; };
 		A10000000000000000000022 /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
@@ -3146,6 +3148,7 @@
 		D7B6C3B82D50A55D004E3AD6 = {
 			"isa" = "PBXGroup";
 			children = (
+				CA901104521AF00000000001 /* Original LevelPicker.swift */,
 				"F80000000000000000000003" ,
 				"D7B6C3C32D50A55D004E3AD6" ,
 				"B10000000000000000000003" ,
@@ -4204,6 +4207,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CA901104521AF00000000002 /* Original LevelPicker.swift in HanlinApp Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

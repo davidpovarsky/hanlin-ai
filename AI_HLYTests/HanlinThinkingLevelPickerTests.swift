@@ -258,3 +258,39 @@ struct HanlinThinkingLevelPickerTests {
         try await operation(host, window)
     }
 }
+
+/// Covers the exact selection policy used by both the product ring and the
+/// injected original horizontal picker. These do not qualify physical gestures.
+@MainActor
+@Suite("Product quick thinking selection")
+struct HanlinQuickThinkingSelectionTests {
+    @Test func allFiveOptionalStopsAndMandatoryEfforts() {
+        typealias Policy = HanlinQuickThinkingSelection
+        #expect(Policy.options(canDisable: true) == [-1, 0, 1, 2, 3])
+        #expect(Policy.options(canDisable: false) == [0, 1, 2, 3])
+        for enabled in [true, false] {
+            for restored in -2...5 {
+                let original = Policy.Value(enabled: enabled, length: restored)
+                let normalized = (0...3).contains(restored) ? restored : 0
+                #expect(Policy.display(original, canDisable: true) == (enabled ? normalized : -1))
+                #expect(Policy.display(original, canDisable: false) == normalized)
+                #expect(Policy.fraction(original, canDisable: false) == Double(normalized + 1) / 4)
+                for selected in -2...4 {
+                    for canDisable in [true, false] {
+                        #expect(Policy.selecting(selected, current: original,
+                            canDisable: canDisable, permitsInput: false) == nil)
+                        let value = Policy.selecting(selected, current: original,
+                            canDisable: canDisable, permitsInput: true)
+                        if !Policy.options(canDisable: canDisable).contains(selected) {
+                            #expect(value == nil)
+                        } else if selected == -1 {
+                            #expect(value == Policy.Value(enabled: false, length: restored))
+                        } else {
+                            #expect(value == Policy.Value(enabled: canDisable ? true : enabled, length: selected))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
