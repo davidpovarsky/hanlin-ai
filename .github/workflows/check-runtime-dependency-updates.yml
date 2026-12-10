@@ -50,6 +50,11 @@ on:
         description: Existing verified RuntimeCore artifact origin for unchanged native inputs
         type: string
         default: '42926628418'
+      archive_profile:
+        description: Fixed original archive profile (linux-source-archive only)
+        type: choice
+        options: [pax-utils, curl]
+        default: pax-utils
       source_profile:
         description: Immutable original SwiptermKit producer and published comparison target (linux-source-poc only)
         type: choice
@@ -998,36 +1003,143 @@ jobs:
           compression-level: 0
 
   linux-source-archive:
-    name: Original Pax source archive
+    name: Original source archive (${{ inputs.archive_profile || 'pax-utils' }})
     if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-archive' && github.run_attempt == '1'
     permissions:
       contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - name: Select the fixed original archive profile
+        id: archive-profile
+        env:
+          ARCHIVE_PROFILE: ${{ inputs.archive_profile || 'pax-utils' }}
+        shell: /usr/bin/python3 {0}
+        run: |
+          import json, os, re
+          PROFILES = {'pax-utils': {'bindingStatus': 'BOUND',
+                         'prefix': 'docs/runtime/linux/pax-utils-source-ci-20261210',
+                         'sourceCommit': '95811db52a2503d2eceee2c5980fa4ee904ee1ea',
+                         'bound': '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1',
+                         'outer': '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1',
+                         'output': '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1',
+                         'unit': 'UNIT7_PAX_UTILS_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+                         'files': [['docs/runtime/linux/pax-utils-source-ci-20261210/dispatch.bound.py',
+                                    'dispatch.py',
+                                    4434,
+                                    'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6'],
+                                   ['docs/runtime/linux/pax-utils-source-ci-20261210/hosted-source-peer.json',
+                                    'hosted-source-peer.json',
+                                    10016,
+                                    '716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a'],
+                                   ['docs/runtime/linux/pax-utils-source-ci-20261210/collector-delta.patch',
+                                    'collector-delta.patch',
+                                    1446,
+                                    '5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d'],
+                                   ['docs/runtime/linux/pax-utils-source-ci-20261210/pax-utils-source-objects.pack',
+                                    'pax-utils-source-objects.pack',
+                                    93543,
+                                    '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3']],
+                         'outerSHA256': 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6',
+                         'packName': 'pax-utils-source-objects.pack',
+                         'packBytes': 93543,
+                         'packSHA256': '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3',
+                         'packNativeID': '4e5a6e802e744a950832fee6b04e1ffa74b6e091',
+                         'fixedObjects': 25,
+                         'fixedReferenceDocuments': 7,
+                         'fixedReferenceBytes': 627015},
+           'curl': {'bindingStatus': 'BOUND',
+                    'prefix': 'docs/runtime/linux/curl-source-ci-20261210',
+                    'sourceCommit': '59aceaddf36c11e2dec575253ce01d8ec6f8d7f2',
+                    'bound': '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1',
+                    'outer': '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1',
+                    'output': '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-execution-ff770f81-r1',
+                    'unit': 'UNIT7_CURL_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+                    'files': [['docs/runtime/linux/curl-source-ci-20261210/dispatch.bound.py',
+                               'dispatch.py',
+                               4399,
+                               '34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee'],
+                              ['docs/runtime/linux/curl-source-ci-20261210/hosted-source-peer.json',
+                               'hosted-source-peer.json',
+                               18452,
+                               '2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa'],
+                              ['docs/runtime/linux/curl-source-ci-20261210/collector-delta.patch',
+                               'collector-delta.patch',
+                               1350,
+                               '79678316f1aabd25c56c31966ddcb53c72ef782df474e7942e2960f84ca92be8'],
+                              ['docs/runtime/linux/curl-source-ci-20261210/curl-source-objects.pack',
+                               'curl-source-objects.pack',
+                               96994,
+                               '2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334']],
+                    'outerSHA256': '34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee',
+                    'packName': 'curl-source-objects.pack',
+                    'packBytes': 96994,
+                    'packSHA256': '2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334',
+                    'packNativeID': 'abcba7e668689f084a90dbc53203537b40b5b213',
+                    'fixedObjects': 25,
+                    'fixedReferenceDocuments': 7,
+                    'fixedReferenceBytes': 642466}}
+
+          def select_fixed_profile(selected):
+              selected = selected or 'pax-utils'
+              if selected not in PROFILES:
+                  raise RuntimeError('Unknown fixed archive profile')
+              cfg = PROFILES[selected]
+              if cfg['bindingStatus'] != 'BOUND':
+                  raise RuntimeError('Selected fixed archive profile remains UNBOUND')
+              if not isinstance(cfg['sourceCommit'], str) or not re.fullmatch('[0-9a-f]{40}', cfg['sourceCommit']):
+                  raise RuntimeError('Fixed source commit is unbound')
+              if not isinstance(cfg['packNativeID'], str) or not re.fullmatch('[0-9a-f]{40}', cfg['packNativeID']):
+                  raise RuntimeError('Fixed native pack identity is unbound')
+              for key in ('packBytes', 'fixedObjects', 'fixedReferenceDocuments', 'fixedReferenceBytes'):
+                  if type(cfg[key]) is not int or cfg[key] <= 0:
+                      raise RuntimeError('Fixed reference quantity is unbound')
+              for key in ('outerSHA256', 'packSHA256'):
+                  if not isinstance(cfg[key], str) or not re.fullmatch('[0-9a-f]{64}', cfg[key]):
+                      raise RuntimeError('Fixed source identity is unbound')
+              if len(cfg['files']) != 4:
+                  raise RuntimeError('Fixed binding file vector differs')
+              for relative, name, size, digest in cfg['files']:
+                  if not relative.startswith(cfg['prefix'] + '/') or '/' in name or name in ('', '.', '..'):
+                      raise RuntimeError('Fixed binding path differs')
+                  if type(size) is not int or size <= 0 or not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+                      raise RuntimeError('Fixed binding file identity is unbound')
+              if cfg['files'][0][1:] != ['dispatch.py', cfg['files'][0][2], cfg['outerSHA256']]:
+                  raise RuntimeError('Fixed outer identity differs')
+              if cfg['files'][1][1] != 'hosted-source-peer.json' or cfg['files'][2][1] != 'collector-delta.patch':
+                  raise RuntimeError('Fixed peer or delta name differs')
+              if cfg['files'][3][1:] != [cfg['packName'], cfg['packBytes'], cfg['packSHA256']]:
+                  raise RuntimeError('Fixed pack identity differs')
+              return selected, cfg
+
+          selected, cfg = select_fixed_profile(os.environ.get('ARCHIVE_PROFILE', ''))
+          values = {'profile': selected, 'prefix': cfg['prefix'], 'source_commit': cfg['sourceCommit'],
+                    'bound': cfg['bound'], 'outer': cfg['outer'], 'output': cfg['output'],
+                    'profile_json': json.dumps(cfg, sort_keys=True, separators=(',', ':'))}
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              for key, value in values.items():
+                  if '\n' in value or '\r' in value:
+                      raise RuntimeError('Fixed profile output must be one line')
+                  stream.write(key + '=' + value + '\n')
       - name: Checkout exact workflow and fixed binding inputs
         uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.sha }}
           fetch-depth: 1
           sparse-checkout: |
-            docs/runtime/linux/pax-utils-source-ci-20261210
+            ${{ steps.archive-profile.outputs.prefix }}
           persist-credentials: false
       - name: Stage reviewed fixed inputs outside the clean checkout
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
         shell: /usr/bin/python3 {0}
         run: |
           import datetime, hashlib, json, os, pathlib, re, stat, subprocess
           ROOT = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-ai')
-          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
-          SOURCE_COMMIT = '95811db52a2503d2eceee2c5980fa4ee904ee1ea'
-          FILES = (
-              ('docs/runtime/linux/pax-utils-source-ci-20261210/dispatch.bound.py', 'dispatch.py', 4434, 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6'),
-              ('docs/runtime/linux/pax-utils-source-ci-20261210/hosted-source-peer.json', 'hosted-source-peer.json', 10016, '716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a'),
-              ('docs/runtime/linux/pax-utils-source-ci-20261210/collector-delta.patch', 'collector-delta.patch',
-               1446, '5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d'),
-              ('docs/runtime/linux/pax-utils-source-ci-20261210/pax-utils-source-objects.pack', 'pax-utils-source-objects.pack',
-               93543, '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3'),
-          )
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          SOURCE_COMMIT = CFG['sourceCommit']
+          FILES = tuple(tuple(row) for row in CFG['files'])
           assert pathlib.Path.cwd() == ROOT and os.environ.get('GITHUB_WORKSPACE') == str(ROOT)
           assert os.environ.get('GITHUB_REPOSITORY') == 'davidpovarsky/hanlin-ai'
           assert os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
@@ -1071,28 +1183,32 @@ jobs:
       - name: Checkout the fixed reviewed runtime source
         uses: actions/checkout@v7.0.1
         with:
-          ref: 95811db52a2503d2eceee2c5980fa4ee904ee1ea
+          ref: ${{ steps.archive-profile.outputs.source_commit }}
           fetch-depth: 1
           sparse-checkout: |
-            docs/runtime/linux/pax-utils-source-ci-20261210
+            ${{ steps.archive-profile.outputs.prefix }}
           persist-credentials: false
       - name: Import the exact original reference Git objects once
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
         shell: /usr/bin/python3 {0}
         run: |
-          import datetime, hashlib, json, pathlib, subprocess
+          import datetime, hashlib, json, os, pathlib, subprocess
           ROOT = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-ai')
-          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
-          SOURCE_COMMIT = '95811db52a2503d2eceee2c5980fa4ee904ee1ea'
-          pack = BOUND / 'pax-utils-source-objects.pack'
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          SOURCE_COMMIT = CFG['sourceCommit']
+          pack = BOUND / CFG['packName']
           raw = pack.read_bytes()
-          assert len(raw) == 93543 and hashlib.sha256(raw).hexdigest() == '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3'
+          assert len(raw) == CFG['packBytes'] and hashlib.sha256(raw).hexdigest() == CFG['packSHA256']
           env = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C',
                  'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0',
                  'GIT_ALLOW_PROTOCOL': '', 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1',
                  'GIT_OPTIONAL_LOCKS': '0'}
           report = {'schema': 1, 'status': 'RUNNING', 'runtimeSourceCommitS': SOURCE_COMMIT,
-                    'packBytes': 93543, 'packSHA256': '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3',
-                    'fixedObjects': 25, 'fixedReferenceDocuments': 7, 'fixedReferenceBytes': 627015,
+                    'packBytes': CFG['packBytes'], 'packSHA256': CFG['packSHA256'],
+                    'fixedObjects': CFG['fixedObjects'], 'fixedReferenceDocuments': CFG['fixedReferenceDocuments'],
+                    'fixedReferenceBytes': CFG['fixedReferenceBytes'],
                     'fullHistoricalAncestryClaimed': False, 'retryCount': 0, 'nativeCallTimeoutSeconds': 10}
           try:
               head = subprocess.run(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=ROOT, env=env,
@@ -1105,7 +1221,7 @@ jobs:
                                              stdin=source, stdout=stdout, stderr=stderr, timeout=10, check=False)
               report['exitCode'] = completed.returncode
               assert completed.returncode == 0
-              assert (BOUND / 'index-pack.stdout').read_bytes() == b'pack\t4e5a6e802e744a950832fee6b04e1ffa74b6e091\n'
+              assert (BOUND / 'index-pack.stdout').read_bytes() == ('pack\t' + CFG['packNativeID'] + '\n').encode('ascii')
               assert pack.read_bytes() == raw
               report['status'] = 'PASS'
           except BaseException as error:
@@ -1115,12 +1231,15 @@ jobs:
               report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
               (BOUND / 'reference-import.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
       - name: Observe fixed hosted prerequisites and the original forecast
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
         shell: /usr/bin/python3 {0}
         run: |
           import datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys
-          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
           report = {'schema': 1, 'status': 'RUNNING', 'workflowCommitW': os.environ.get('GITHUB_SHA'),
-                    'runtimeSourceCommitS': '95811db52a2503d2eceee2c5980fa4ee904ee1ea',
+                    'runtimeSourceCommitS': CFG['sourceCommit'],
                     'pythonExecutable': sys.executable, 'pythonVersion': sys.version,
                     'requiredDiskFreeBytes': 167772160, 'requiredMemAvailableBytes': 1073741824,
                     'hardQuota': False, 'sharedHostAdmissionInferred': False,
@@ -1149,7 +1268,7 @@ jobs:
               assert len(available) == 1
               report['memAvailableBytes'] = int(available[0]) * 1024
               assert report['diskFreeBytes'] >= 167772160 and report['memAvailableBytes'] >= 1073741824
-              assert hashlib.sha256((BOUND / 'dispatch.py').read_bytes()).hexdigest() == 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6'
+              assert hashlib.sha256((BOUND / 'dispatch.py').read_bytes()).hexdigest() == CFG['outerSHA256']
               report['status'] = 'PASS'
           except BaseException as error:
               report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
@@ -1158,6 +1277,9 @@ jobs:
               report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
               (BOUND / 'hosted-preflight.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
       - name: Invoke the original bounded outer once
+        env:
+          ARCHIVE_BOUND: ${{ steps.archive-profile.outputs.bound }}
+          ARCHIVE_OUTER: ${{ steps.archive-profile.outputs.outer }}
         shell: bash
         run: |
           set +e
@@ -1165,23 +1287,26 @@ jobs:
             PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG=C LC_ALL=C \
             PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 \
             GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
-            TMPDIR=/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1/tmp \
+            TMPDIR="$ARCHIVE_OUTER/tmp" \
             /usr/bin/timeout --signal=TERM --kill-after=5s 655s \
-            /usr/bin/python3 /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/dispatch.py \
-            > /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/external.stdout \
-            2> /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/external.stderr
+            /usr/bin/python3 "$ARCHIVE_BOUND/dispatch.py" \
+            > "$ARCHIVE_BOUND/external.stdout" \
+            2> "$ARCHIVE_BOUND/external.stderr"
           external_status=$?
           set -e
-          printf '%s\n' "$external_status" > /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/external-exit-code.txt
+          printf '%s\n' "$external_status" > "$ARCHIVE_BOUND/external-exit-code.txt"
           exit "$external_status"
       - name: Record only the saved leader and group closure
         if: always()
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
         shell: /usr/bin/python3 {0}
         run: |
           import datetime, hashlib, json, os, pathlib, time
-          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
-          OUTER = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1')
-          SOURCE_COMMIT = '95811db52a2503d2eceee2c5980fa4ee904ee1ea'
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          OUTER = pathlib.Path(CFG['outer'])
+          SOURCE_COMMIT = CFG['sourceCommit']
           report = {'schema': 1, 'status': 'UNKNOWN', 'workflowCommitW': os.environ.get('GITHUB_SHA'),
                     'runtimeSourceCommitS': SOURCE_COMMIT, 'samples': [], 'signalsDeliveredByClosure': 0,
                     'newCustodyRows': 0, 'distributionAllowed': False,
@@ -1208,7 +1333,7 @@ jobs:
               assert type(pid) is int and type(pgid) is int and pid > 1 and pid == pgid
               assert result.get('ownedLeaderExited') is True
               assert result.get('expectedCommit') == SOURCE_COMMIT
-              assert result.get('unit') == 'UNIT7_PAX_UTILS_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1'
+              assert result.get('unit') == CFG['unit']
               report['pid'], report['pgid'] = pid, pgid
               for index in range(2):
                   if index:
@@ -1239,9 +1364,9 @@ jobs:
         with:
           name: linux-source-archive-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
-            /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1
-            /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1
-            /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1
+            ${{ steps.archive-profile.outputs.bound }}
+            ${{ steps.archive-profile.outputs.outer }}
+            ${{ steps.archive-profile.outputs.output }}
           if-no-files-found: error
           include-hidden-files: true
           compression-level: 0

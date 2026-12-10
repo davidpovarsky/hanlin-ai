@@ -341,6 +341,144 @@ class WorkflowRoutingTests(unittest.TestCase):
         self.assertNotIn('gomobile init', native)
 
 
+class ArchiveProfileRoutingTests(unittest.TestCase):
+    def selector(self):
+        import ast
+        import textwrap
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        selector = job.split('      - name: Select the fixed original archive profile\n', 1)[1]
+        selector = selector.split('      - name: Checkout exact workflow and fixed binding inputs\n', 1)[0]
+        code = textwrap.dedent(selector.split('        run: |\n', 1)[1])
+        tree = ast.parse(code)
+        nodes = [node for node in tree.body if
+                 (isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'PROFILES' for t in node.targets)) or
+                 (isinstance(node, ast.FunctionDef) and node.name == 'select_fixed_profile')]
+        self.assertEqual(len(nodes), 2)
+        namespace = {'re': re}
+        exec(compile(ast.Module(body=nodes, type_ignores=[]), '<fixed-archive-profile-selector>', 'exec'), namespace)
+        return namespace['PROFILES'], namespace['select_fixed_profile']
+
+    def test_archive_profile_input_preserves_pax_default_and_original_poc_input(self):
+        source = WORKFLOW.read_text()
+        declaration = source.split('      archive_profile:\n', 1)[1].split('      source_profile:\n', 1)[0]
+        self.assertIn('type: choice', declaration)
+        self.assertIn('options: [pax-utils, curl]', declaration)
+        self.assertIn('default: pax-utils', declaration)
+        self.assertIn('options: [original-0801, original-0804]', source)
+        self.assertIn('default: original-0801', source)
+        self.assertEqual(source.count('      archive_profile:\n'), 1)
+
+    def test_empty_and_explicit_pax_select_the_exact_original_binding(self):
+        profiles, select = self.selector()
+        empty_name, empty = select('')
+        name, cfg = select('pax-utils')
+        self.assertEqual((empty_name, empty), (name, cfg))
+        self.assertEqual(name, 'pax-utils')
+        self.assertEqual(cfg['sourceCommit'], '95811db52a2503d2eceee2c5980fa4ee904ee1ea')
+        self.assertEqual(cfg['outerSHA256'], 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6')
+        self.assertEqual(cfg['files'][1][2:], [10016, '716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a'])
+        self.assertEqual(cfg['files'][2][2:], [1446, '5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d'])
+        self.assertEqual((cfg['packBytes'], cfg['packSHA256'], cfg['packNativeID']),
+                         (93543, '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3', '4e5a6e802e744a950832fee6b04e1ffa74b6e091'))
+        self.assertEqual((cfg['fixedObjects'], cfg['fixedReferenceDocuments'], cfg['fixedReferenceBytes']), (25, 7, 627015))
+        self.assertEqual(cfg['prefix'], 'docs/runtime/linux/pax-utils-source-ci-20261210')
+        self.assertEqual(cfg['bound'], '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
+        self.assertEqual(cfg['outer'], '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1')
+        self.assertEqual(cfg['output'], '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1')
+
+    def test_curl_selects_the_exact_closed_source_outer_and_native_pack_binding(self):
+        profiles, select = self.selector()
+        name, cfg = select('curl')
+        self.assertEqual(name, 'curl')
+        self.assertIs(cfg, profiles['curl'])
+        self.assertEqual(cfg['bindingStatus'], 'BOUND')
+        self.assertEqual(cfg['sourceCommit'], '59aceaddf36c11e2dec575253ce01d8ec6f8d7f2')
+        self.assertEqual(cfg['prefix'], 'docs/runtime/linux/curl-source-ci-20261210')
+        self.assertEqual(cfg['bound'], '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1')
+        self.assertEqual(cfg['outer'], '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1')
+        self.assertEqual(cfg['output'], '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-execution-ff770f81-r1')
+        self.assertEqual(cfg['unit'], 'UNIT7_CURL_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1')
+        self.assertEqual(cfg['outerSHA256'], '34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee')
+        self.assertEqual(cfg['files'][0], [cfg['prefix'] + '/dispatch.bound.py', 'dispatch.py',
+                                         4399, '34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee'])
+        self.assertEqual(cfg['files'][1], [cfg['prefix'] + '/hosted-source-peer.json', 'hosted-source-peer.json',
+                                         18452, '2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa'])
+        self.assertEqual(cfg['files'][2], [cfg['prefix'] + '/collector-delta.patch', 'collector-delta.patch',
+                                         1350, '79678316f1aabd25c56c31966ddcb53c72ef782df474e7942e2960f84ca92be8'])
+        self.assertEqual(cfg['files'][3], [cfg['prefix'] + '/curl-source-objects.pack', 'curl-source-objects.pack',
+                                         96994, '2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334'])
+        self.assertEqual((cfg['packName'], cfg['packBytes'], cfg['packSHA256'], cfg['packNativeID']),
+                         ('curl-source-objects.pack', 96994, '2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334',
+                          'abcba7e668689f084a90dbc53203537b40b5b213'))
+        self.assertEqual((cfg['fixedObjects'], cfg['fixedReferenceDocuments'], cfg['fixedReferenceBytes']), (25, 7, 642466))
+
+    def test_bound_curl_still_refuses_partial_or_inconsistent_fixed_bindings(self):
+        for key in ('sourceCommit', 'packNativeID', 'packBytes', 'fixedObjects', 'outerSHA256', 'packSHA256'):
+            with self.subTest(key=key):
+                profiles, select = self.selector()
+                profiles['curl'][key] = None
+                with self.assertRaisesRegex(RuntimeError, 'unbound'):
+                    select('curl')
+        for index in range(4):
+            with self.subTest(file=index):
+                profiles, select = self.selector()
+                profiles['curl']['files'][index][3] = None
+                with self.assertRaisesRegex(RuntimeError, 'unbound'):
+                    select('curl')
+        profiles, select = self.selector()
+        profiles['curl']['files'][0][3] = profiles['pax-utils']['outerSHA256']
+        with self.assertRaisesRegex(RuntimeError, 'Fixed outer identity differs'):
+            select('curl')
+        profiles, select = self.selector()
+        profiles['curl']['files'][3][2] += 1
+        with self.assertRaisesRegex(RuntimeError, 'Fixed pack identity differs'):
+            select('curl')
+        profiles, select = self.selector()
+        profiles['curl']['bindingStatus'] = 'UNBOUND'
+        with self.assertRaisesRegex(RuntimeError, 'UNBOUND'):
+            select('curl')
+
+    def test_unknown_profiles_never_fall_back_to_pax(self):
+        profiles, select = self.selector()
+        self.assertEqual(set(profiles), {'pax-utils', 'curl'})
+        for value in ('Curl', 'unknown', '../curl', 'curl\npax-utils', 'pax-utils; curl'):
+            with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, 'Unknown fixed archive profile'):
+                select(value)
+
+    def test_partial_fixed_identities_cannot_enable_an_operation(self):
+        for key in ('sourceCommit', 'packNativeID', 'packBytes', 'fixedObjects', 'fixedReferenceDocuments', 'fixedReferenceBytes', 'outerSHA256', 'packSHA256'):
+            with self.subTest(key=key):
+                profiles, select = self.selector()
+                profiles['pax-utils'][key] = None
+                with self.assertRaisesRegex(RuntimeError, 'unbound'):
+                    select('pax-utils')
+        for index in range(4):
+            with self.subTest(file=index):
+                profiles, select = self.selector()
+                profiles['pax-utils']['files'][index][3] = None
+                with self.assertRaisesRegex(RuntimeError, 'unbound'):
+                    select('pax-utils')
+
+    def test_same_existing_job_uses_selected_constants_without_another_runner(self):
+        source = WORKFLOW.read_text()
+        job = job_body(source, 'linux-source-archive')
+        self.assertEqual(source.count('  linux-source-archive:\n'), 1)
+        self.assertEqual(job.count('uses: actions/checkout@v7.0.1'), 2)
+        self.assertEqual(job.count('persist-credentials: false'), 2)
+        self.assertLess(job.index('Select the fixed original archive profile'), job.index('uses: actions/checkout@v7.0.1'))
+        self.assertIn('ref: ${{ steps.archive-profile.outputs.source_commit }}', job)
+        self.assertEqual(job.count('${{ steps.archive-profile.outputs.prefix }}'), 2)
+        self.assertIn("['/usr/bin/git', 'index-pack', '--stdin']", job)
+        self.assertIn('/usr/bin/timeout --signal=TERM --kill-after=5s 655s', job)
+        self.assertIn('/usr/bin/python3 "$ARCHIVE_BOUND/dispatch.py"', job)
+        self.assertIn('TMPDIR="$ARCHIVE_OUTER/tmp"', job)
+        self.assertNotIn('inputs.source_profile', job)
+        self.assertNotIn('inputs.package_name', job)
+        self.assertNotIn('secrets.', job)
+        self.assertNotIn('contents: write', job)
+        self.assertNotIn('actions: write', job)
+
+
 class AarchmrsInputTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory(prefix='hanlin-aarchmrs-test-')
