@@ -436,7 +436,7 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
         }
         if targetID == "hanlin.cross-app", let externalMiniAppOperation {
             let requestID = UUID().uuidString.lowercased()
-            _ = lock.withLock {
+            let accepted = lock.withLock {
                 guard !runtimeRequestsInvalidated else { return false }
                 runtimeRequests[requestID] = Task { @MainActor [weak self] in
                     guard let self else { return }
@@ -454,6 +454,7 @@ public final class NativeScriptHostServicesAdapter: NSObject, @unchecked Sendabl
                 }
                 return true
             }
+            if !accepted { safeCompletion(nil, "NativeScript Host Services session is no longer active.") }
             return
         }
         guard let caller = context.appID else {

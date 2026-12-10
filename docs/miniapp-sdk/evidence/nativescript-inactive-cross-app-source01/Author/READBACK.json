@@ -1,0 +1,153 @@
+{
+  "atUTC": "2026-12-10T02:57:40.903583+00:00",
+  "status": "FROZEN_SOURCE_READBACK_EXACT_NATIVE_NOT_RUN",
+  "manifest": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/immutable01/MANIFEST.json",
+    "bytes": 8736,
+    "sha256": "19e01d64f16b51f3e755195f63563a2f4bb771dea070ef858c76d39887e37bdf"
+  },
+  "payloadCount": 43,
+  "payloadBytes": 741054,
+  "exactOriginCopies": 36,
+  "fixedGitOriginalsAndReadset": [
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "gitBlob": "e2e15af59b5f37e4b9f93db8bbab5ff3224f0f86",
+      "bytes": 27800,
+      "sha256": "9dc4445df16428faa2e8316077481bc353960edceeb20686a571d87ae9d658eb"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+      "gitBlob": "8f5fa35087e1dbe1b37e88b5cf9146b86debc971",
+      "bytes": 31652,
+      "sha256": "d35febfd253ceeeb60bfed893b5123901e3cb306f6194e9de25b072f52c866d3"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "AGENTS.md",
+      "gitBlob": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+      "bytes": 14136,
+      "sha256": "d2b790224ff36becf566f5b21bc0a5ed31b12ccb1122ba2adcb80c4cf335a013"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "AI_HLYTests/NativeScriptShareDeliveryTests.swift",
+      "gitBlob": "cfca501b082f5e590aa90d166ff2e8b45a3e18ef",
+      "bytes": 15905,
+      "sha256": "4bc4971edd359e462edc8c7a3675422d7cc94c3e545094053f603d73ea4c0fdf"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "PROJECT_AGENT_GUIDANCE.md",
+      "gitBlob": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4",
+      "bytes": 21181,
+      "sha256": "18ec5f5a4159563922cbd68ac04b3f8f1a8e17af3eca1178a5df720371cb196e"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+      "bytes": 192084,
+      "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/CI/current_unit_xctestrun.py",
+      "gitBlob": "21af208a965ea8081019289a640eff488ec104c0",
+      "bytes": 21135,
+      "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/CI/simulator_test_allowance.py",
+      "gitBlob": "44f2b71c0befe0e954af6461a1c7ad1a647cebc3",
+      "bytes": 670,
+      "sha256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/CI/verify_selected_tests.py",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/NativeScript/build-host-services.mjs",
+      "gitBlob": "822b58b2917d385c1bb42d5a877928d5b01d4df9",
+      "bytes": 7189,
+      "sha256": "de2cb001a56ac7d261e7eff533c6c6d1e8a23d869d0f4f1e1af07e541a677d08"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/NativeScript/host-services.ts",
+      "gitBlob": "88583a8755a4894dc523645500274f97c2d4fb8a",
+      "bytes": 15723,
+      "sha256": "e64c0e329a07c8fc6ba14bcb3de0c52b9c574d54eb9e80069b1f49c8e8690b44"
+    },
+    {
+      "gitCommit": "9826e2040421b638be306217111fd7c9381225ed",
+      "gitPath": "Scripts/NativeScript/package.json",
+      "gitBlob": "aba15c8760c59aa95e438620612d36df11f267dc",
+      "bytes": 851,
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b"
+    }
+  ],
+  "liveSource": [
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3/AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "bytes": 27919,
+      "sha256": "d0bcc2251f5ad020a5f295a1df5290588526a49c3013e6eb87077ba4721f71a6",
+      "mode": "0o664",
+      "device": 2049,
+      "inode": 4025013,
+      "mtimeNS": 1796870985295763087,
+      "nlink": 1
+    },
+    {
+      "path": "/mnt/development/projects/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3/AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+      "bytes": 34817,
+      "sha256": "08b6675936b3fe5b3ffd5b7bfff8bdc184852888d508bb1630e9409d91707999",
+      "mode": "0o664",
+      "device": 2049,
+      "inode": 4025015,
+      "mtimeNS": 1796870985295763087,
+      "nlink": 1
+    }
+  ],
+  "worktree": "/mnt/development/projects/worktrees/hanlin-nativescript-inactive-cross-app-3be487f3",
+  "base": "9826e2040421b638be306217111fd7c9381225ed",
+  "branch": "fix/nativescript-inactive-cross-app-20261210-3be487f3",
+  "exactTwoModifiedPaths": [
+    "AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+    "AI_HLYTests/HanlinUnifiedHostServicesTests.swift"
+  ],
+  "stagedPaths": [],
+  "actualGitPatchSHA256": "68065364aa6243a04b0e2ec231b4f6e2840fe65709abaf7df4ca70d5c1c9364e",
+  "ownFiveMetadataExact": true,
+  "commonConfigWCIProtectedSixMetadataExact": true,
+  "foreignWholeStatusNotRequeried": true,
+  "rootMovingMetadataExcluded": true,
+  "tests": "31 methods NOT_RUN",
+  "newAuthoredScenarios": 5,
+  "SwiftCompile": "NOT_RUN",
+  "generatorRuns": 0,
+  "localCommit": null,
+  "noNativeOrMacAction": true
+}

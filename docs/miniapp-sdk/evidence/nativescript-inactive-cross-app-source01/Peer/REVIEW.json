@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-10T03:34:30.222649+00:00",
+  "verdict": "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+  "scope": "Independent read-only review of the two-path NativeScript inactive cross-app admission callback correction. No source/helper/test/compiler/generator/Mac execution.",
+  "candidate": {
+    "root": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/nativescript-prepared-widget-finite-props-source01/immutable01",
+    "manifestSHA256": "19e01d64f16b51f3e755195f63563a2f4bb771dea070ef858c76d39887e37bdf",
+    "base": "9826e2040421b638be306217111fd7c9381225ed",
+    "productionSHA256": "d0bcc2251f5ad020a5f295a1df5290588526a49c3013e6eb87077ba4721f71a6",
+    "testSHA256": "08b6675936b3fe5b3ffd5b7bfff8bdc184852888d508bb1630e9409d91707999",
+    "gitPatchSHA256": "68065364aa6243a04b0e2ec231b4f6e2840fe65709abaf7df4ca70d5c1c9364e"
+  },
+  "independentChecks": {
+    "receipt": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/peer-nativescript-inactive-cross-app-source01/STATIC-CHECKS.json",
+    "sha256": "a68de4035edb40421006dfe793c557c503c2052706d6ce656910eaa415c61a86",
+    "payloads": 43,
+    "bytes": 741054,
+    "originCopies": 36,
+    "fixedGitCopies": 14,
+    "wholeFileInverses": 2,
+    "originalMethods": 30,
+    "currentMethods": 31,
+    "newAuthoredScenarios": 5,
+    "liveTwoPathsAndEmptyIndexExact": true
+  },
+  "sourceFindings": [
+    {
+      "topic": "Rejected admission completion",
+      "finding": "The original cross-app branch discarded the false lock admission result, then returned without invoking the existing callback. The candidate retains accepted and invokes safeCompletion(nil, the existing inactive-session error) only when false. The immediately following return prevents the generic request path from also completing.",
+      "implication": "A request made after prior invalidation gets one synchronous error callback and schedules no Task or external operation. This is source reasoning, not observed native execution."
+    },
+    {
+      "topic": "Lock/reentrancy",
+      "finding": "The new completion call is after lock.withLock returns, so NSLock is released first. A callback that re-enters adapter methods does not run while this admission lock is held. No lock body, dictionary mutation, invalidation function or callback-release lifetime was changed.",
+      "actorBoundary": "The rejection callback executes synchronously on the caller executor, matching existing sibling rejection branches. It is not newly dispatched to MainActor. The admitted task retains its existing MainActor behavior."
+    },
+    {
+      "topic": "Admitted and cancelled work",
+      "finding": "The full admitted Task is858 bytes and independently SHA-equal d69238544545728f3160828328bb0e939184d5686be9928da4cd1c15cc857ded. Weak-self handling, defer removal, operation await, Task.isCancelled/runtimeRequestsInvalidated checks and success/error completion calls are exact.",
+      "limit": "An invalidation racing after admission retains the original late-callback drop semantics. The fix/test does not claim a new in-flight cancellation guarantee or winner-rule change."
+    },
+    {
+      "topic": "Existing TS and session contract",
+      "finding": "The unchanged original NativeScript share() rejects a nonnull error before receipt/JSON/ACK parsing. complete/cancel await share before issuing return. The new inactive error therefore rejects through that same path without a fabricated ACK or return. HanlinExternalMiniAppSession generation/requestID checks, stored result and return/lifetime handling are unchanged.",
+      "scopeBoundary": "No widgets.publishPrepared API exists in the bounded NativeScript facade/adapter readset, and none is introduced. No runtime, renderer, store, generator or catalog addition."
+    },
+    {
+      "topic": "Meaningful authored regression",
+      "finding": "The new MainActor test calls prior invalidation, checks immediate exactly-one nil-receipt/error callbacks for context/complete/cancel/return and zero external-operation calls. It does not await a callback on the retired provider, so original behavior would fail assertions rather than depending on a missing-callback timeout. A separate provider for the same app must have a new session, dispatch once and preserve the entire nested JSON receipt; retired counts are checked again after that actor work.",
+      "limits": "The injected operation is the existing test hook. This does not prove a real store commit, actual MiniApp VM behavior, OS UI, or in-flight/late-generation cancellation. All31 methods/five new scenarios remain NOT_RUN."
+    },
+    {
+      "topic": "Original Apple route",
+      "finding": "The existing affected-validation mapping includes both paths and retains unified_host_services class selectors. The new method name matches the focused class/method selector, with optional () normalized by the unchanged result verifier. The original workflow uses app-hosted build-for-testing, prepare/seal/admit of current xctestrun, test-without-building, no parallel testing, enabled test timeouts and the ordinary300s allowance for this class. The existing verifier requires actual xcresult Test Case nodes.",
+      "limit": "Only source compatibility is established. Actual compiler/dependency/host/simulator/current-manifest admission and selected xcresult evidence remain required. No standalone Linux compile or exit-code-only acceptance is substituted."
+    }
+  ],
+  "readCoverage": {
+    "fullFiles": [
+      "Source/AI_HLY/Downstream/HostServices/Adapters/NativeScriptHostServicesAdapter.swift",
+      "Source/AI_HLYTests/HanlinUnifiedHostServicesTests.swift",
+      "Readset/AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "Author/PRODUCT.patch",
+      "Author/PRODUCT-REVERSALS.json",
+      "CONTRACT.json",
+      "PLAN.json",
+      "TEST-PLAN.json",
+      "ORIGINAL-NATIVE-ROUTE.json",
+      "Readset/Scripts/CI/verify_selected_tests.py",
+      "Readset/Scripts/CI/simulator_test_allowance.py"
+    ],
+    "selectedBodies": [
+      "Original NativeScript facade share/complete/cancel and runtime imports",
+      "Workflow unit prepare/seal/admit/execution/result sections",
+      "Affected-validation component and group mapping"
+    ],
+    "hashedFixedCopies": 14,
+    "fullWorkflowSemanticReadClaim": false
+  },
+  "preservedDiagnostics": [
+    "Author preparation preflight failure, initial empty-index expectation correction, and truncated-read diagnostic remain part of the frozen43-row cut.",
+    "One reviewer Sentinel read returned -32603 for the test file; a subsequent read-only Python file read retrieved and SHA-joined all34,817 bytes. No write or test execution occurred."
+  ],
+  "requests": [],
+  "testStatus": "NOT_RUN",
+  "nativeStatus": "NOT_RUN",
+  "commitOrPushByReviewer": false
+}
