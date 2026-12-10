@@ -2422,6 +2422,13 @@ final class MiniAppsProductionRuntimeUITests: XCTestCase {
 
         let initial = sdkOnlyText("55 minutes reserved before the target")
         XCTAssertTrue(initial.waitForExistence(timeout: 30), "SDK-authored Expo root did not render")
+        let nativeContent = app.descendants(matching: .any)["hanlin-native-app-content"].firstMatch
+        XCTAssertTrue(nativeContent.waitForExistence(timeout: 10), "Original native content must own its frame.")
+        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-script-app-close").count, 1)
+        XCTAssertTrue(app.buttons["hanlin-script-app-close"].isHittable)
+        XCTAssertGreaterThan(nativeContent.frame.height, app.frame.height * 0.8,
+                             "Native content must not be reduced by duplicate host navigation bands.")
+        capture(name: "Native Expo presentation without host navigation")
         revealSDKOnlyElement(initial, scrollTowardEnd: false)
         let city = app.buttons["City"].firstMatch
         revealSDKOnlyElement(city, scrollTowardEnd: true)

@@ -665,6 +665,7 @@ struct ScriptingApplicationContainerView: View {
     let ownsApplicationLifetime: Bool
     private let onClose: (@MainActor () -> Void)?
     @Environment(\.dismiss) private var dismiss
+    @State private var didClose = false
 
     init(platform: HanlinScriptingPlatform, ownsApplicationLifetime: Bool = true,
          onClose: (@MainActor () -> Void)? = nil) {
@@ -674,31 +675,32 @@ struct ScriptingApplicationContainerView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if let model = platform.activeApplicationModel {
-                    HanlinScriptUIView(model: model)
-                } else if let controller = platform.activeNativeScriptController {
-                    HanlinHostedViewController(controller: controller)
-                } else if let controller = platform.activeExpoController {
-                    HanlinHostedViewController(controller: controller)
-                } else {
-                    ContentUnavailableView(hanlin: "Script App Unavailable", systemImage: "exclamationmark.triangle")
-                }
-            }
-            .toolbar {
-                if ownsApplicationLifetime {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button(hanlin: "Close") {
-                            if let onClose { onClose() }
-                            else { platform.dismissActiveApplication() }
-                            dismiss()
+        Group {
+            if let controller = platform.activeNativeScriptController {
+                nativeApplication(controller)
+            } else if let controller = platform.activeExpoController {
+                nativeApplication(controller)
+            } else {
+                NavigationStack {
+                    Group {
+                        if let model = platform.activeApplicationModel {
+                            HanlinScriptUIView(model: model)
+                        } else {
+                            ContentUnavailableView(hanlin: "Script App Unavailable", systemImage: "exclamationmark.triangle")
                         }
-                        .accessibilityIdentifier("hanlin-script-app-close")
+                    }
+                    .toolbar {
+                        if ownsApplicationLifetime {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Button(hanlin: "Close", action: close)
+                                    .accessibilityIdentifier("hanlin-script-app-close")
+                            }
+                        }
                     }
                 }
             }
         }
+        .accessibilityIdentifier("hanlin-script-app-presentation")
         .sheet(item: Binding(
             get: { platform.systemUIPresentation },
             set: { value in if value == nil { platform.cancelSystemUI() } }
@@ -711,11 +713,48 @@ struct ScriptingApplicationContainerView: View {
         .onDisappear {
             // An external invocation supplies its own close/return controls and
             // owns the runtime across this container's nested presentations.
-            if ownsApplicationLifetime {
-                if let onClose { onClose() }
-                else { platform.dismissActiveApplication() }
-            }
+            if ownsApplicationLifetime { closeRuntimeOnce() }
         }
+    }
+
+    // Native Expo and NativeScript own their original navigation hierarchy.
+    // Do not wrap a native NavigationStack in a second host NavigationStack.
+    // Expand only the container safe area; the native view controller's own
+    // safeAreaLayoutGuide remains authoritative for text, controls and keyboard.
+    private func nativeApplication(_ controller: UIViewController) -> some View {
+        HanlinHostedViewController(controller: controller)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .ignoresSafeArea(.container, edges: [.top, .bottom])
+            .background(Color(uiColor: .systemGroupedBackground).ignoresSafeArea(.container))
+            .accessibilityIdentifier("hanlin-native-app-content")
+            .overlay(alignment: .bottomTrailing) {
+                if ownsApplicationLifetime {
+                    // A compact independent close control takes no layout space
+                    // and does not consume an additional navigation/safe-area bar.
+                    Button(action: close) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 15, weight: .semibold))
+                            .frame(width: 44, height: 44)
+                    }
+                    .buttonStyle(.glass)
+                    .buttonBorderShape(.circle)
+                    .padding(12)
+                    .accessibilityLabel(Text("Close", bundle: HanlinLocalization.bundle))
+                    .accessibilityIdentifier("hanlin-script-app-close")
+                }
+            }
+    }
+
+    private func closeRuntimeOnce() {
+        guard !didClose else { return }
+        didClose = true
+        if let onClose { onClose() }
+        else { platform.dismissActiveApplication() }
+    }
+
+    private func close() {
+        closeRuntimeOnce()
+        dismiss()
     }
 }
 
