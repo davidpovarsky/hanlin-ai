@@ -42,6 +42,62 @@ package protocol OpenUICommitParticipant: AnyObject {
     func discardPendingInput()
 }
 
+#if DEBUG
+/// Read-only scalar observations for the original native component tests.
+/// These values contain no program, document state, asset or participant owner.
+struct OpenUIInputDiagnosticSnapshot: Codable, Sendable {
+    let commitID: UUID
+    let partID: String?
+    let commitGeneration: Int
+    let hasPendingInput: Bool
+    let hostActionCount: Int
+    let isReadyForCommit: Bool
+    let commitReadinessError: String?
+    let latestEditSequence: Int?
+    let acknowledgedEditSequence: Int?
+    let rendererGeneration: Int?
+    let runtimeError: String?
+    let runtimeIsReady: Bool?
+    let hasDocumentFailure: Bool?
+
+    @MainActor init(_ participant: any OpenUICommitParticipant) {
+        commitID = participant.commitID
+        partID = participant.commitPart?.partID
+        commitGeneration = participant.commitGeneration
+        hasPendingInput = participant.hasPendingInput
+        hostActionCount = participant.hostActionCount
+        isReadyForCommit = participant.isReadyForCommit
+        commitReadinessError = participant.commitReadinessError
+        let runtime = participant as? OpenUIBridgeModel
+        latestEditSequence = runtime?.nativeInput.latestEditSequence
+        acknowledgedEditSequence = runtime?.nativeInput.acknowledgedEditSequence
+        rendererGeneration = runtime?.rendererGeneration?.generation
+        runtimeError = runtime?.error
+        runtimeIsReady = runtime?.isReady
+        hasDocumentFailure = runtime?.hasDocumentFailure
+    }
+}
+
+struct OpenUIRuntimeDiagnosticSnapshot: Codable, Sendable {
+    let input: OpenUIInputDiagnosticSnapshot
+    let coordinatorReady: Bool
+    let coordinatorInvalidated: Bool
+    let hasCurrentNavigation: Bool
+    let awaitingDocumentReady: Bool
+    let updateSequence: Int
+    let target: String
+    let policy: String
+    let mediaPolicy: String
+}
+
+/// The existing WK delegate returns a value immediately; no runtime reference
+/// or control capability is exposed to a diagnostic caller.
+@MainActor
+protocol OpenUIRuntimeDiagnosticProviding: AnyObject {
+    var openUIRuntimeDiagnosticSnapshot: OpenUIRuntimeDiagnosticSnapshot { get }
+}
+#endif
+
 /// Transport coordination for the original mounted interpreters. It never
 /// derives field values, creates a snapshot, or performs a host action.
 @MainActor @Observable
@@ -71,6 +127,16 @@ public final class OpenUICommitScope {
     public private(set) var isCommitting = false
 
     public init() {}
+
+    #if DEBUG
+    /// Samples weak members synchronously without refreshing, committing,
+    /// retaining participants in the result, or changing any original guard.
+    func inputDiagnosticSnapshot() -> [OpenUIInputDiagnosticSnapshot] {
+        entries.keys.sorted { $0.uuidString < $1.uuidString }.compactMap { id in
+            entries[id]?.participant.map { OpenUIInputDiagnosticSnapshot($0) }
+        }
+    }
+    #endif
 
     /// Waits for the original mounted OpenUI parts and their current input ACKs.
     /// Pass the exact parts displayed with this scope and the same state owner.

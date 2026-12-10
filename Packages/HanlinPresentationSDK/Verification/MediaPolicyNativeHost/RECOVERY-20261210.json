@@ -1,0 +1,28 @@
+{
+  "status": "SOURCE_RECOVERED_NATIVE_VERIFICATION_PENDING",
+  "conversation_id": "conv-010da43911c748439d4d1c5e92a92114",
+  "owner": "agent-59c1a58904ab4494a660a555d22a11c7",
+  "original_source_sha": "4c82825f28eb539fa2ce22885dc9ac5c72aa935d",
+  "recovered_patch_sha256": "6cb3c6873b35da5268eeddf4d69b018fb62326f0a127bd62d6f7d2d356fb505c",
+  "original_result": {
+    "invocations": 59,
+    "passed": 38,
+    "failed": 21,
+    "skipped": 0,
+    "issues": 37,
+    "raw_native_log_sha256": "f51932974e28b706e7c104fe2f6a24eaf5213e1c039a07de75d874c70ee95aaf",
+    "issue_receipt_sha256": "d3e1c4bd49fb3a59efd8e109ad8c2814ecb325d7d8c98ba89f1192bf60b83b3f"
+  },
+  "repair": "Restore the original bounded poll/nonblocking listener cleanup; join accepted-client work before descriptor closure. Original three-second close requirement retained.",
+  "diagnostics": "DEBUG-only read-only scalar runtime/input snapshots and bounded AX observations after failure. No commit, readiness, generation, action or media guard removed.",
+  "test_assertions": "Existing original behavioral assertions and parameterized case identities preserved; helper close implementation and failure diagnostics changed.",
+  "independent_review": "/root/ui_upstream checked diagnostic getters/call sites and unchanged guards. Full native acceptance remains pending.",
+  "known_unresolved": [
+    "React action completion initial lifecycle",
+    "gallery preview accessibility/lifecycle",
+    "actual bundled media refresh",
+    "Notebook mounted14",
+    "original shared Session/Host/store/drain contract"
+  ],
+  "publication_scope": "Isolated recovery branch only. No Notebook product pin or release ref movement."
+}

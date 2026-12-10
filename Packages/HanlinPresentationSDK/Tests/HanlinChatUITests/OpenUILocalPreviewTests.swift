@@ -897,10 +897,18 @@ struct OpenUILocalPreviewTests {
         try #require(observed, "The actual WK page did not observe the expected source update")
     }
 
-    private func eventually(_ condition: @MainActor () -> Bool) async throws {
+    private func eventually(file: StaticString = #fileID, function: StaticString = #function,
+                            line: UInt = #line, _ condition: @MainActor () -> Bool) async throws {
         let clock = ContinuousClock(), deadline = ContinuousClock.now.advanced(by: .seconds(10))
         while !condition(), clock.now < deadline { try await Task.sleep(for: .milliseconds(20)) }
-        try #require(condition(), "The actual mounted original renderer did not reach its expected state")
+        do {
+            try #require(condition(), "The actual mounted original renderer did not reach its expected state")
+        } catch {
+            #if DEBUG
+            print("HANLIN_MEDIA_EXPECTATION file=\(file) function=\(function) line=\(line)")
+            #endif
+            throw error
+        }
     }
 
     private func findWebView(in view: UIView) -> WKWebView? {
@@ -928,8 +936,84 @@ struct OpenUILocalPreviewTests {
             window.rootViewController = nil
             previousKeyWindow?.makeKey()
         }
-        try await operation(host)
+        do { try await operation(host) }
+        catch {
+            #if DEBUG
+            recordHostDiagnostics(in: host)
+            #endif
+            throw error
+        }
     }
+
+    #if DEBUG
+    /// Read the original synthetic host only after its original operation fails.
+    /// Public AX inspection is bounded and never activates a control or waits.
+    private func recordHostDiagnostics(in host: UIViewController) {
+        struct Element: Encodable {
+            let type: String
+            let label: String?
+            let identifier: String?
+            let traits: UInt64
+        }
+        struct Record: Encodable {
+            let observedAt: TimeInterval
+            let presentedController: String?
+            let viewAttachedToWindow: Bool
+            let viewBounds: String
+            let keyWindow: Bool?
+            let windowHidden: Bool?
+            let sceneActivation: String?
+            let beingPresented: Bool
+            let beingDismissed: Bool
+            let transitionInProgress: Bool
+            let mountedRuntime: OpenUIRuntimeDiagnosticSnapshot?
+            let elements: [Element]
+            let elementLimit: Int
+        }
+        var elements: [Element] = []
+        var visited: Set<ObjectIdentifier> = []
+        func visit(_ object: NSObject, depth: Int) {
+            guard depth <= 12, elements.count < 128,
+                  visited.insert(ObjectIdentifier(object)).inserted else { return }
+            elements.append(.init(type: String(describing: type(of: object)),
+                label: object.accessibilityLabel.map { String($0.prefix(256)) },
+                identifier: (object as? any UIAccessibilityIdentification)?
+                    .accessibilityIdentifier.map { String($0.prefix(256)) },
+                traits: object.accessibilityTraits.rawValue))
+            if let view = object as? UIView {
+                for child in view.subviews { visit(child, depth: depth + 1) }
+            }
+            let explicit = Array((object.accessibilityElements ?? []).prefix(128))
+            let automated = Array((object.automationElements ?? []).prefix(128))
+            for child in explicit + automated {
+                if let child = child as? NSObject { visit(child, depth: depth + 1) }
+            }
+            let count = object.accessibilityElementCount()
+            if count != NSNotFound, count > 0 {
+                for index in 0..<min(count, 128) {
+                    if let child = object.accessibilityElement(at: index) as? NSObject {
+                        visit(child, depth: depth + 1)
+                    }
+                }
+            }
+        }
+        visit(host.view, depth: 0)
+        if let presented = host.presentedViewController { visit(presented.view, depth: 0) }
+        let web = findWebView(in: host.view)
+        let record = Record(observedAt: Date().timeIntervalSince1970,
+            presentedController: host.presentedViewController.map { String(describing: type(of: $0)) },
+            viewAttachedToWindow: host.view.window != nil, viewBounds: String(describing: host.view.bounds),
+            keyWindow: host.view.window?.isKeyWindow, windowHidden: host.view.window?.isHidden,
+            sceneActivation: host.view.window?.windowScene.map { String(describing: $0.activationState) },
+            beingPresented: host.isBeingPresented, beingDismissed: host.isBeingDismissed,
+            transitionInProgress: host.transitionCoordinator != nil,
+            mountedRuntime: (web?.navigationDelegate as? any OpenUIRuntimeDiagnosticProviding)?
+                .openUIRuntimeDiagnosticSnapshot, elements: elements, elementLimit: 128)
+        if let data = try? JSONEncoder().encode(record), let text = String(data: data, encoding: .utf8) {
+            print("HANLIN_MEDIA_DIAGNOSTIC " + text)
+        }
+    }
+    #endif
 }
 
 /// Actual loopback HTTP fixture, using the original Darwin listener mechanism
@@ -975,6 +1059,10 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         }
         guard bound == 0 else { throw Self.error("bind", errno) }
         guard Darwin.listen(fd, 8) == 0 else { throw Self.error("listen", errno) }
+        let flags = Darwin.fcntl(fd, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(fd, F_SETFL, flags | O_NONBLOCK) == 0 else {
+            throw Self.error("nonblocking listener", errno)
+        }
         var length = socklen_t(MemoryLayout<sockaddr_in>.size)
         let named = withUnsafeMutablePointer(to: &address) {
             $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
@@ -989,11 +1077,34 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
         Thread.detachNewThread {
             defer { completion.leave() }
             while !storage.values.withLock({ $0.stopped }) {
+                // Darwin shutdown on a listening socket returns ENOTCONN and
+                // does not wake a blocked accept. Polling keeps cancellation
+                // bounded without closing a descriptor the worker still owns.
+                var readiness = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
+                let ready = Darwin.poll(&readiness, 1, 100)
+                if ready < 0 {
+                    let code = errno
+                    if code == EINTR { continue }
+                    if !storage.values.withLock({ $0.stopped }) {
+                        storage.values.withLock { $0.failures.append("listener poll: \(code)") }
+                    }
+                    break
+                }
+                if storage.values.withLock({ $0.stopped }) { break }
+                if ready == 0 { continue }
+                guard readiness.revents & Int16(POLLIN) != 0 else {
+                    let events = readiness.revents
+                    storage.values.withLock {
+                        $0.failures.append("listener poll events: \(events)")
+                    }
+                    break
+                }
                 let client = Darwin.accept(fd, nil, nil)
                 if client < 0 {
-                    if errno == EINTR { continue }
+                    let code = errno
+                    if code == EINTR || code == EAGAIN || code == EWOULDBLOCK { continue }
                     if !storage.values.withLock({ $0.stopped }) {
-                        storage.values.withLock { $0.failures.append("accept: \(errno)") }
+                        storage.values.withLock { $0.failures.append("accept: \(code)") }
                     }
                     break
                 }
@@ -1024,33 +1135,63 @@ private final class OpenUIPreviewImageServer: @unchecked Sendable {
     var failures: [String] { shared.values.withLock { $0.failures } }
     var connections: Int { shared.values.withLock { $0.connections } }
 
-    /// Wake accept without releasing its descriptor for reuse until the worker
-    /// exits. Each accepted socket has bounded I/O, so cleanup also joins it.
+    /// Join the bounded listener/client worker before releasing its descriptor
+    /// for reuse. The original three-second cleanup requirement is unchanged.
     @discardableResult
     func stop() -> Bool {
-        let shouldStop = shared.values.withLock {
-            if $0.stopped { return false }
-            $0.stopped = true
-            return true
-        }
-        if shouldStop { Darwin.shutdown(listenFD, SHUT_RDWR) }
+        #if DEBUG
+        defer { recordDiagnostics() }
+        #endif
+        shared.values.withLock { $0.stopped = true }
         guard finished.wait(timeout: .now() + 3) == .success else { return false }
         let shouldClose = shared.values.withLock {
             if $0.closed { return false }
             $0.closed = true
             return true
         }
-        if shouldClose { Darwin.close(listenFD) }
+        if shouldClose, Darwin.close(listenFD) != 0 {
+            let code = errno
+            shared.values.withLock { $0.failures.append("close listener: \(code)") }
+            return false
+        }
         return true
     }
 
     deinit { stop() }
 
+    #if DEBUG
+    /// Synthetic listener metadata only; no response bytes or source state.
+    private func recordDiagnostics() {
+        struct Record: Encodable {
+            let observedAt: TimeInterval
+            let port: UInt16
+            let namespace: String
+            let connections: Int
+            let requests: [String: Int]
+            let failures: [String]
+            let stopped: Bool
+            let closed: Bool
+        }
+        let record = shared.values.withLock { values in
+            Record(observedAt: Date().timeIntervalSince1970, port: port, namespace: namespace,
+                connections: values.connections, requests: values.requests.mapValues(\.count),
+                failures: values.failures, stopped: values.stopped, closed: values.closed)
+        }
+        if let data = try? JSONEncoder().encode(record), let text = String(data: data, encoding: .utf8) {
+            print("HANLIN_LISTENER_DIAGNOSTIC " + text)
+        }
+    }
+    #endif
+
     private static func respond(to client: Int32, storage: Shared) {
         let deadline = ContinuousClock.now.advanced(by: .seconds(2))
         var timeout = timeval(tv_sec: 0, tv_usec: 250_000)
         var noSignal: Int32 = 1
-        guard Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
+        // Accepted-socket flag inheritance differs across platforms. Preserve
+        // the original bounded blocking HTTP I/O after nonblocking accept.
+        let flags = Darwin.fcntl(client, F_GETFL)
+        guard flags >= 0, Darwin.fcntl(client, F_SETFL, flags & ~O_NONBLOCK) == 0,
+              Darwin.setsockopt(client, SOL_SOCKET, SO_RCVTIMEO, &timeout,
                                 socklen_t(MemoryLayout<timeval>.size)) == 0,
               Darwin.setsockopt(client, SOL_SOCKET, SO_SNDTIMEO, &timeout,
                                 socklen_t(MemoryLayout<timeval>.size)) == 0,

@@ -914,6 +914,19 @@ private struct OpenUIWebRuntime {
     }
 }
 
+#if DEBUG
+extension OpenUIWebRuntime.Coordinator: OpenUIRuntimeDiagnosticProviding {
+    var openUIRuntimeDiagnosticSnapshot: OpenUIRuntimeDiagnosticSnapshot {
+        .init(input: .init(parent.runtime), coordinatorReady: ready,
+              coordinatorInvalidated: invalidated, hasCurrentNavigation: hasCurrentNavigation,
+              awaitingDocumentReady: awaitingDocumentReady, updateSequence: updateSequence,
+              target: String(describing: parent.target),
+              policy: String(describing: parent.configuration.policy),
+              mediaPolicy: String(describing: parent.configuration.mediaPolicy))
+    }
+}
+#endif
+
 #if canImport(UIKit)
 extension OpenUIWebRuntime: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView { makeWebView(coordinator: context.coordinator) }

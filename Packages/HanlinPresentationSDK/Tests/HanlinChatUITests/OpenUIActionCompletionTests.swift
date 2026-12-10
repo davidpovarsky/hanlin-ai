@@ -68,7 +68,7 @@ struct OpenUIActionCompletionTests {
             recorder.web = web
             try await eventually { recorder.current != nil }
             let renderer = try #require(recorder.current)
-            let response = try await postAction(in: web, renderer: renderer)
+            let response = try await postAction(in: web, renderer: renderer, scope: fixture.scope)
             #expect(response["ok"] as? Bool == false)
             #expect((response["error"] as? String)?.contains(OpenUICommitError.replaced.localizedDescription) == true,
                     "The existing post-callback generation guard must still reject this already-retired Host")
@@ -104,7 +104,7 @@ struct OpenUIActionCompletionTests {
             recorder.web = web
             try await eventually { recorder.current != nil }
             let renderer = try #require(recorder.current)
-            let response = try await postAction(in: web, renderer: renderer)
+            let response = try await postAction(in: web, renderer: renderer, scope: fixture.scope)
             #expect(response["ok"] as? Bool == true,
                     "The actual WK promise must receive the successful original reply despite completion retiring the Host")
             #expect((response["value"] as? [String: Any])?["accepted"] as? Bool == true)
@@ -115,7 +115,7 @@ struct OpenUIActionCompletionTests {
             #expect(!fixture.scope.hasHostActions)
             try await eventually { recorder.current == nil }
 
-            let rejected = try await postAction(in: web, renderer: renderer)
+            let rejected = try await postAction(in: web, renderer: renderer, scope: fixture.scope)
             #expect(rejected["ok"] as? Bool == false)
             #expect(recorder.actions.count == 1, "Retired wire input cannot send again")
             #expect(recorder.completions.count == 1, "Rejected wire input cannot repeat completion")
@@ -144,7 +144,7 @@ struct OpenUIActionCompletionTests {
             recorder.web = web
             try await eventually { recorder.current != nil }
             let renderer = try #require(recorder.current)
-            let response = try await postAction(in: web, renderer: renderer)
+            let response = try await postAction(in: web, renderer: renderer, scope: fixture.scope)
             #expect(response["ok"] as? Bool == false)
             let error = try #require(response["error"] as? String)
             let expected = failure == .rejected ? HostError.denied.localizedDescription : CancellationError().localizedDescription
@@ -168,7 +168,16 @@ struct OpenUIActionCompletionTests {
         return Fixture(part: part, state: state)
     }
 
-    private func postAction(in web: WKWebView, renderer: PresentationRendererGeneration) async throws -> [String: Any] {
+    private func postAction(in web: WKWebView, renderer: PresentationRendererGeneration,
+                            scope: OpenUICommitScope) async throws -> [String: Any] {
+        #if DEBUG
+        var diagnosticReplyError: String?
+        recordInputDiagnostics("before-original-action", in: web, scope: scope, renderer: renderer)
+        defer {
+            recordInputDiagnostics("after-original-action", in: web, scope: scope,
+                                   renderer: renderer, replyError: diagnosticReplyError)
+        }
+        #endif
         let value = try await web.callAsyncJavaScript("""
             try {
                 const value = await window.webkit.messageHandlers.hanlinOpenUI.postMessage({
@@ -177,8 +186,33 @@ struct OpenUIActionCompletionTests {
                 return {ok: true, value};
             } catch (error) { return {ok: false, error: String(error)}; }
             """, arguments: ["generation": renderer.generation], in: nil, contentWorld: .page)
+        #if DEBUG
+        diagnosticReplyError = (value as? [String: Any])?["error"] as? String
+        #endif
         return try #require(value as? [String: Any], "The actual original WK reply was not observed")
     }
+
+    #if DEBUG
+    private func recordInputDiagnostics(_ event: String, in web: WKWebView,
+        scope: OpenUICommitScope, renderer: PresentationRendererGeneration, replyError: String? = nil) {
+        struct Record: Encodable {
+            let event: String
+            let observedAt: TimeInterval
+            let expectedGeneration: Int
+            let replyError: String?
+            let participants: [OpenUIInputDiagnosticSnapshot]
+            let mountedRuntime: OpenUIRuntimeDiagnosticSnapshot?
+        }
+        let record = Record(event: event, observedAt: Date().timeIntervalSince1970,
+            expectedGeneration: renderer.generation, replyError: replyError,
+            participants: scope.inputDiagnosticSnapshot(),
+            mountedRuntime: (web.navigationDelegate as? any OpenUIRuntimeDiagnosticProviding)?
+                .openUIRuntimeDiagnosticSnapshot)
+        if let data = try? JSONEncoder().encode(record), let text = String(data: data, encoding: .utf8) {
+            print("HANLIN_INPUT_DIAGNOSTIC " + text)
+        }
+    }
+    #endif
 
     private func readyWebView(in view: UIView) async throws -> WKWebView {
         try await eventually { findWebView(in: view) != nil }
