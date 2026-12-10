@@ -1,0 +1,65 @@
+{
+  "startedUTC": "2026-12-10T02:18:56.274675+00:00",
+  "finishedUTC": "2026-12-10T02:18:57.643374+00:00",
+  "pid": 4131500,
+  "pgid": 4131500,
+  "returncode": 0,
+  "elapsedSeconds": 1.3687040690565482,
+  "terminationReason": null,
+  "timedOut": false,
+  "signals": [],
+  "maxObservedAggregateRSSBytes": 32641024,
+  "peakObservedOwnAndKnownCacheGrowthBytes": 55406592,
+  "observedProcesses": [
+    {
+      "pid": 4131500,
+      "ppid": 4131497,
+      "pgid": 4131500,
+      "startTicks": 80862303,
+      "rssBytes": 19636224
+    },
+    {
+      "pid": 4131501,
+      "ppid": 4131500,
+      "pgid": 4131500,
+      "startTicks": 80862312,
+      "rssBytes": 12742656
+    }
+  ],
+  "resourceSamples": [
+    {
+      "elapsedSeconds": 0.0040330440970137715,
+      "aggregateRSSBytes": 9379840,
+      "ownAndKnownCacheGrowthBytes": 55406592,
+      "memAvailableBytes": 7648083968,
+      "diskFreeBytes": 10759020544
+    }
+  ],
+  "stdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/stdout.log",
+    "bytes": 8095,
+    "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed",
+    "mode": 420,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1955438,
+    "mtimeNs": 1796869137553153662
+  },
+  "stderr": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1955439,
+    "mtimeNs": 1796869136274212553
+  },
+  "stageStatus": "EXIT_ZERO_PENDING_INSTALLATION_RECEIPT_REVIEW",
+  "nativeAcceptance": false,
+  "originalInstallerLogicUnchanged": true
+}

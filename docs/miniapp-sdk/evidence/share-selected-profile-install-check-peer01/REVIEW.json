@@ -1,0 +1,136 @@
+{
+  "schema": "INDEPENDENT_SELECTED_PROFILE_PUBLICATION_REVIEW_1",
+  "reviewer": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+  "role": "/root/miniapps_share",
+  "conversation": "conv-3be487f363704f81bcec61339386b15f",
+  "run": "chat-2d21069b401a48239a489dcbb152a1fd",
+  "status": "NO_BLOCKING_SCOPED_PUBLICATION_FINDING",
+  "scope": "Independent read-only review of the already executed selected Hanlin Share profile installation/check evidence packet; no product or operational source change.",
+  "sourceNotice": {
+    "id": "msg-06d798e4546f4d3e9f3903f27eb309e0",
+    "diskBytes": 16777216,
+    "ramBytes": 134217728
+  },
+  "packet": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-selected-profile-root-publication01/packet01",
+    "manifest": {
+      "path": "MANIFEST.json",
+      "bytes": 2684,
+      "sha256": "d3e4809acaba9dd6580a85332a1835c69df937da3eeb8a848a59cfd8337c1e56"
+    },
+    "copyMap": {
+      "path": "COPY-MAP.json",
+      "bytes": 4735,
+      "sha256": "77aa56e65fd44c3ac012817281f81427ea0d6576d7699ca9651aa84f58d3345f"
+    },
+    "readme": {
+      "path": "README.md",
+      "bytes": 1910,
+      "sha256": "ecd053d090cfaf171bb580413491907aefd0ae757d0db3d7d8141f3d76d404b0"
+    },
+    "publicFiles": 16,
+    "payloads": 15,
+    "originalCopies": 13,
+    "payloadBytes": 325134,
+    "totalPublicBytes": 327818
+  },
+  "sourceRevisions": {
+    "hanlin": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "sdk": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8"
+  },
+  "fullReads": [
+    "README.md",
+    "MANIFEST.json",
+    "COPY-MAP.json",
+    "ROOT-INSTALL-AND-CHECK-ACCEPTANCE.json",
+    "install/ROOT-INSTALL-ACCEPTANCE.json",
+    "install/RESULT.json",
+    "install/POSTRUN.json",
+    "install/PROVIDER-RESULT.json",
+    "check/RESULT.json",
+    "check/POSTRUN.json",
+    "check/PROVIDER-RESULT.json",
+    "profile/installation.json",
+    "profile/Package.swift",
+    "profile/unified-package-manifest.json"
+  ],
+  "independentObservationReview": "Both complete observation JSON files were read and structurally joined to their original result/postrun/installation objects. Both recorded paired closures and all source/protected/tool/profile vectors were compared. The large vector rows were not duplicated into this compact peer.",
+  "originalAcceptance": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/ROOT-INSTALL-AND-CHECK-ACCEPTANCE.json",
+    "bytes": 2719,
+    "sha256": "6810db308c9b9452716e722271b20b5773f1d6af750834ce70b36d85dea8f2b3"
+  },
+  "findings": [],
+  "verified": [
+    "Exact membership of 16 public files, all 15 payload lengths/SHA256 values and 0644 modes, and all 13 original byte copies.",
+    "Combined acceptance joins accepted install 0df365, check result 55a8bf, provider c503f6 and independent observation b69edc without relabeling source e959 or SDK1f1.",
+    "Original install and separate check both ended naturally with exit zero, no signals or timeout. Provider terminal output matches the command result. These are two historical operations, not new executions.",
+    "Both original stdout files are byte-identical to the included 8,095-byte installation receipt; both stderr files are empty and match their recorded SHA256. No extra raw stdout copy is needed to preserve those bytes.",
+    "Both original observation providers also match the accepted hashes and reported successful terminal jobs. Embedded result and postrun objects match the included raw files exactly.",
+    "The full recorded 53 source, 205 protected, 6 tool and 3 installed identity vectors are equal across installation and check observations; both pairs record the known scope closed. This is retained historical custody, not a new live process observation or host-wide closure claim.",
+    "Installation receipt generatedSHA256 joins the included Package.swift and the actual docs/agent-sdk/unified-package-manifest.json. The copy map uses the correct original path.",
+    "Static reads agree on seven selected products, 24 local targets, five directly declared remote packages, 22 manifest/catalog inputs, zero application sources and no selected binary or managed native target.",
+    "The initial incorrect manifest lookup/copy interruption remains explicitly disclosed. The preserved installation acceptance still says separateCheck NOT_RUN at its original historical cut; the later combined acceptance supplies the actual separate check result without altering that history.",
+    "README and manifest keep XcodeGen, native build, eleven native UI methods, real system Share/interactive Snippet/following Shortcut output and physical-device/release acceptance NOT_RUN."
+  ],
+  "outcomes": [
+    {
+      "elapsedSeconds": 18.467843970982358,
+      "embeddedResultAndPostrunExact": true,
+      "finishedUTC": "2026-12-10T02:01:47.151478+00:00",
+      "job": "job_1812c7230159",
+      "naturalTerminal": true,
+      "observedProcesses": 29,
+      "pairedObservationTimes": [
+        "2026-12-10T02:15:42.507834+00:00",
+        "2026-12-10T02:15:42.770786+00:00"
+      ],
+      "pgid": 4117836,
+      "phase": "install",
+      "pid": 4117836,
+      "returncode": 0,
+      "startedUTC": "2026-12-10T02:01:28.683640+00:00",
+      "stderrEmpty": true,
+      "stdoutByteExactInstallationReceipt": true
+    },
+    {
+      "elapsedSeconds": 1.3687040690565482,
+      "embeddedResultAndPostrunExact": true,
+      "finishedUTC": "2026-12-10T02:18:57.643374+00:00",
+      "job": "job_ad97d1b634e1",
+      "naturalTerminal": true,
+      "observedProcesses": 2,
+      "pairedObservationTimes": [
+        "2026-12-10T02:21:25.292054+00:00",
+        "2026-12-10T02:21:25.556717+00:00"
+      ],
+      "pgid": 4131500,
+      "phase": "check",
+      "pid": 4131500,
+      "returncode": 0,
+      "startedUTC": "2026-12-10T02:18:56.274675+00:00",
+      "stderrEmpty": true,
+      "stdoutByteExactInstallationReceipt": true
+    }
+  ],
+  "publicationAssessment": {
+    "sufficientForScopedGitEvidencePublication": true,
+    "rationale": "The compact packet retains byte-exact combined/installation acceptances, command/provider/postrun records, complete independent observations and actual selected-profile metadata. Hash-linked original command/launch/source provenance remains available through the observations and copy map, without duplicating unrelated source trees or historic archives.",
+    "requiresPacketChange": false,
+    "noPublicationActionByReviewer": true,
+    "rootOwnsIntegrationAndPublication": true
+  },
+  "limits": [
+    "This review does not execute or requalify installation, --check, tests, Swift, XcodeGen, Apple tools, runtime controls or Mac work.",
+    "No Apple graph, remote dependency resolution, native compilation, UI execution, actual following Shortcut action, device acceptance or release was established here.",
+    "Five direct remote declarations are a static generated-profile count, not a resolved transitive dependency result.",
+    "The selected Hanlin profile is separate from the standalone SDK default source44/two-host boundary; this evidence does not add a Hanlin dependency to that package.",
+    "No current live process or resource admission is inferred from the historic observations. Their exact known PID/group and sampled-identity scope is preserved.",
+    "The later missing native-cache failure and recovery proposal are separate from these accepted installation/check outcomes."
+  ],
+  "newOperationalExecutions": 0,
+  "productMutations": 0,
+  "gitMutations": 0,
+  "nativeStatus": "NOT_RUN",
+  "assemblyDisplayDiagnostic": "Earlier tool display truncation affected presentation of saved read results only. Focused saved-body reads completed the review; no operational command was replayed."
+}

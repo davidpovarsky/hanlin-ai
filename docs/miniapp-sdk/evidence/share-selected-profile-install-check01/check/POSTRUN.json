@@ -1,0 +1,72 @@
+{
+  "atUTC": "2026-12-10T02:18:59.948403+00:00",
+  "all53SourceFilesAndPhysicalIdentitiesExact": true,
+  "allProtectedRowsExact": true,
+  "protectedRows": 205,
+  "all6ToolIdentitiesExact": true,
+  "knownCachesAfter": {
+    "/root/.cache/org.swift.swiftpm": {
+      "exists": true,
+      "bytes": 192512,
+      "files": 1
+    },
+    "/root/.cache/clang": {
+      "exists": true,
+      "bytes": 17567744,
+      "files": 11
+    },
+    "/root/.swiftpm": {
+      "exists": true,
+      "bytes": 28672,
+      "files": 3
+    }
+  },
+  "ownAllocationAfter": {
+    "bytes": 55418880,
+    "files": 1500,
+    "roots": {
+      "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01": {
+        "exists": true,
+        "bytes": 970752,
+        "files": 81
+      },
+      "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3": {
+        "exists": true,
+        "bytes": 48959488,
+        "files": 1396
+      },
+      "/mnt/development/projects/shortcuts-compose-3be487f3/.git/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3": {
+        "exists": true,
+        "bytes": 151552,
+        "files": 7
+      },
+      "/mnt/development/projects/worktrees/hanlin-share-fixture-e959-inputs-3be487f3": {
+        "exists": true,
+        "bytes": 237568,
+        "files": 9
+      },
+      "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-share-fixture-e959-inputs-3be487f3": {
+        "exists": true,
+        "bytes": 5099520,
+        "files": 7
+      }
+    }
+  },
+  "installationReceiptObserved": {
+    "path": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/.hanlin-sdk/installation.json",
+    "bytes": 8095,
+    "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed",
+    "mode": 436,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 2741589,
+    "mtimeNs": 1796868107023375182
+  },
+  "remainingOwnedCloneTemporaryDirectories": [],
+  "remainingObservedGroupMembers": [],
+  "globalCacheContainmentClaim": false,
+  "nativeAcceptance": false,
+  "priorPreparedStatusPreserved": true
+}

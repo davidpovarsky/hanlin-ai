@@ -1,0 +1,310 @@
+{
+  "startedUTC": "2026-12-10T02:01:28.683640+00:00",
+  "finishedUTC": "2026-12-10T02:01:47.151478+00:00",
+  "pid": 4117836,
+  "pgid": 4117836,
+  "returncode": 0,
+  "elapsedSeconds": 18.467843970982358,
+  "terminationReason": null,
+  "timedOut": false,
+  "signals": [],
+  "maxObservedAggregateRSSBytes": 157302784,
+  "peakObservedOwnAndKnownCacheGrowthBytes": 15671296,
+  "observedProcesses": [
+    {
+      "pid": 4117836,
+      "ppid": 4117751,
+      "pgid": 4117836,
+      "startTicks": 80757544,
+      "rssBytes": 19771392
+    },
+    {
+      "pid": 4117838,
+      "ppid": 4117836,
+      "pgid": 4117836,
+      "startTicks": 80757553,
+      "rssBytes": 0
+    },
+    {
+      "pid": 4117839,
+      "ppid": 4117838,
+      "pgid": 4117836,
+      "startTicks": 80757555,
+      "rssBytes": 1789952
+    },
+    {
+      "pid": 4117840,
+      "ppid": 4117839,
+      "pgid": 4117836,
+      "startTicks": 80757555,
+      "rssBytes": 63156224
+    },
+    {
+      "pid": 4117849,
+      "ppid": 4117836,
+      "pgid": 4117836,
+      "startTicks": 80757685,
+      "rssBytes": 76750848
+    },
+    {
+      "pid": 4117857,
+      "ppid": 4117836,
+      "pgid": 4117836,
+      "startTicks": 80757900,
+      "rssBytes": 23134208
+    },
+    {
+      "pid": 4117860,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80757912,
+      "rssBytes": 56487936
+    },
+    {
+      "pid": 4117861,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80757912,
+      "rssBytes": 56033280
+    },
+    {
+      "pid": 4118020,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758214,
+      "rssBytes": 56266752
+    },
+    {
+      "pid": 4118021,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758214,
+      "rssBytes": 56217600
+    },
+    {
+      "pid": 4118142,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758292,
+      "rssBytes": 58019840
+    },
+    {
+      "pid": 4118150,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758301,
+      "rssBytes": 56901632
+    },
+    {
+      "pid": 4118279,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758358,
+      "rssBytes": 57200640
+    },
+    {
+      "pid": 4118312,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758371,
+      "rssBytes": 57753600
+    },
+    {
+      "pid": 4118395,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758425,
+      "rssBytes": 56918016
+    },
+    {
+      "pid": 4118434,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758441,
+      "rssBytes": 56795136
+    },
+    {
+      "pid": 4118504,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758490,
+      "rssBytes": 57163776
+    },
+    {
+      "pid": 4118563,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758519,
+      "rssBytes": 56938496
+    },
+    {
+      "pid": 4118632,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758562,
+      "rssBytes": 56754176
+    },
+    {
+      "pid": 4118678,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758584,
+      "rssBytes": 56721408
+    },
+    {
+      "pid": 4118752,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758624,
+      "rssBytes": 56750080
+    },
+    {
+      "pid": 4118794,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758646,
+      "rssBytes": 57188352
+    },
+    {
+      "pid": 4118872,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758690,
+      "rssBytes": 57880576
+    },
+    {
+      "pid": 4118914,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758711,
+      "rssBytes": 56844288
+    },
+    {
+      "pid": 4118985,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758775,
+      "rssBytes": 0
+    },
+    {
+      "pid": 4119074,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758846,
+      "rssBytes": 57008128
+    },
+    {
+      "pid": 4119134,
+      "ppid": 4117857,
+      "pgid": 4117836,
+      "startTicks": 80758912,
+      "rssBytes": 57008128
+    },
+    {
+      "pid": 4119238,
+      "ppid": 4117836,
+      "pgid": 4117836,
+      "startTicks": 80759071,
+      "rssBytes": 56991744
+    },
+    {
+      "pid": 4119298,
+      "ppid": 4117836,
+      "pgid": 4117836,
+      "startTicks": 80759150,
+      "rssBytes": 84709376
+    }
+  ],
+  "resourceSamples": [
+    {
+      "elapsedSeconds": 0.004422444035299122,
+      "aggregateRSSBytes": 10035200,
+      "ownAndKnownCacheGrowthBytes": 6324224,
+      "memAvailableBytes": 7217377280,
+      "diskFreeBytes": 11115716608
+    },
+    {
+      "elapsedSeconds": 2.1558934720233083,
+      "aggregateRSSBytes": 94949376,
+      "ownAndKnownCacheGrowthBytes": 8155136,
+      "memAvailableBytes": 7073964032,
+      "diskFreeBytes": 11113807872
+    },
+    {
+      "elapsedSeconds": 4.329262846033089,
+      "aggregateRSSBytes": 136716288,
+      "ownAndKnownCacheGrowthBytes": 13225984,
+      "memAvailableBytes": 6994329600,
+      "diskFreeBytes": 11108343808
+    },
+    {
+      "elapsedSeconds": 6.48005326394923,
+      "aggregateRSSBytes": 154771456,
+      "ownAndKnownCacheGrowthBytes": 13389824,
+      "memAvailableBytes": 7569530880,
+      "diskFreeBytes": 11105951744
+    },
+    {
+      "elapsedSeconds": 8.647087694029324,
+      "aggregateRSSBytes": 156778496,
+      "ownAndKnownCacheGrowthBytes": 13492224,
+      "memAvailableBytes": 7542366208,
+      "diskFreeBytes": 11105824768
+    },
+    {
+      "elapsedSeconds": 10.814663361990824,
+      "aggregateRSSBytes": 109182976,
+      "ownAndKnownCacheGrowthBytes": 13672448,
+      "memAvailableBytes": 7575363584,
+      "diskFreeBytes": 11105640448
+    },
+    {
+      "elapsedSeconds": 13.000426025944762,
+      "aggregateRSSBytes": 99827712,
+      "ownAndKnownCacheGrowthBytes": 13733888,
+      "memAvailableBytes": 7550898176,
+      "diskFreeBytes": 11101179904
+    },
+    {
+      "elapsedSeconds": 15.161870431038551,
+      "aggregateRSSBytes": 100655104,
+      "ownAndKnownCacheGrowthBytes": 13709312,
+      "memAvailableBytes": 7608135680,
+      "diskFreeBytes": 11105189888
+    },
+    {
+      "elapsedSeconds": 17.33563804102596,
+      "aggregateRSSBytes": 73330688,
+      "ownAndKnownCacheGrowthBytes": 15671296,
+      "memAvailableBytes": 7622041600,
+      "diskFreeBytes": 11102838784
+    }
+  ],
+  "stdout": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/stdout.log",
+    "bytes": 8095,
+    "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed",
+    "mode": 420,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1693204,
+    "mtimeNs": 1796868107023375182
+  },
+  "stderr": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420,
+    "uid": 0,
+    "gid": 1003,
+    "nlink": 1,
+    "device": 2049,
+    "inode": 1693205,
+    "mtimeNs": 1796868088682425425
+  },
+  "stageStatus": "EXIT_ZERO_PENDING_INSTALLATION_RECEIPT_REVIEW",
+  "nativeAcceptance": false,
+  "originalInstallerLogicUnchanged": true
+}

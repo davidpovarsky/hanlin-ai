@@ -1,0 +1,45 @@
+{
+  "schema": "COMPACT_INDEPENDENT_REVIEW_MANIFEST_1",
+  "reviewedPacketManifestSHA256": "d3e4809acaba9dd6580a85332a1835c69df937da3eeb8a848a59cfd8337c1e56",
+  "payloadCount": 6,
+  "payloadBytes": 32003,
+  "files": [
+    {
+      "path": "CHECKS.json",
+      "bytes": 5725,
+      "sha256": "635971fdc15c968d4af164ce0ced0cb3cb041285be46216dd0f4aa87445d6734",
+      "mode": 420
+    },
+    {
+      "path": "NOTICE.json",
+      "bytes": 1029,
+      "sha256": "1cc11ef101e67725112611c3660832dc3bd61eaf06314a87b882662638df352e",
+      "mode": 420
+    },
+    {
+      "path": "PACKET-AND-ORIGIN-JOINS.json",
+      "bytes": 7644,
+      "sha256": "69973c02c3f59bb0c53eec51213d7aea980e702d1300fe65480e7af35501701a",
+      "mode": 420
+    },
+    {
+      "path": "PREFLIGHT.json",
+      "bytes": 444,
+      "sha256": "71b28384453df6599d47b35f93c2d75b2cfd2d4ccb57b7840b7976656f9e44a3",
+      "mode": 420
+    },
+    {
+      "path": "READ-ONLY-CHECK.py",
+      "bytes": 9366,
+      "sha256": "ce7da24a8565d03e27b7419c123ab61c8ae82a80bdec11a1881c685e2cbc0bc8",
+      "mode": 420
+    },
+    {
+      "path": "REVIEW.json",
+      "bytes": 7795,
+      "sha256": "ba038c5dc06ac9de29daeb4f85e6846f89927b54bfed04ca2ec169adaa86a516",
+      "mode": 420
+    }
+  ],
+  "newOperationalExecutions": 0
+}

@@ -1,0 +1,115 @@
+{
+  "schema": "ROOT_REAL_SELECTED_SHARE_INSTALLER_ACCEPTANCE_1",
+  "atUTC": "2026-12-10T02:18:38.000868+00:00",
+  "sourceRevision": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+  "sdkRevision": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+  "installerJob": "job_1812c7230159",
+  "observerJob": "job_1bbaf3453046",
+  "runtimeResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/RESULT.json",
+    "bytes": 7320,
+    "sha256": "03e5141603a7b47ed8c77856d81b7c5a7517e1162cedeb3bcd76b3ddfc61ed26"
+  },
+  "providerResult": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/PROVIDER-RESULT.json",
+    "bytes": 998,
+    "sha256": "3f792b77686b9c1dd52b38d659340bc0e8d597b0805fec8104c1a0842b9bb1d6"
+  },
+  "independentObservation": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/root-independent-custody01/OBSERVATION.json",
+    "bytes": 142984,
+    "sha256": "fa8bd89657b0794350bf923c9d2f4cfd2ebe4cafdc787972e748fd935fbabdbe"
+  },
+  "observerProvider": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/root-independent-custody01/PROVIDER-RESULT.json",
+    "bytes": 1153,
+    "sha256": "8be6fea54ea5541615d914b4a7f7f6df87ef06305b6e61985ae2dde3fcc4315b"
+  },
+  "rootDataAcceptance": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-root-data-acceptance01.json",
+    "bytes": 5727,
+    "sha256": "3b9cc53f78ee0b02bc0789fce6fe14050271865317355e054e9b87382791ebe8"
+  },
+  "installationReceipt": {
+    "path": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/.hanlin-sdk/installation.json",
+    "bytes": 8095,
+    "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed"
+  },
+  "installedLeafInventory": [
+    {
+      "relativePath": ".hanlin-sdk/installation.json",
+      "identity": {
+        "path": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/.hanlin-sdk/installation.json",
+        "bytes": 8095,
+        "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed",
+        "mode": 436,
+        "uid": 0,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 2741589,
+        "mtimeNs": 1796868107023375182
+      }
+    },
+    {
+      "relativePath": "Package.swift",
+      "identity": {
+        "path": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/Package.swift",
+        "bytes": 10503,
+        "sha256": "ee6f3d280606a96678b2f3342b2e17920e4c05fa5eaada28160024c5a569be8b",
+        "mode": 436,
+        "uid": 0,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 2741604,
+        "mtimeNs": 1796868103931144306
+      }
+    },
+    {
+      "relativePath": "docs/agent-sdk/unified-package-manifest.json",
+      "identity": {
+        "path": "/mnt/development/projects/worktrees/shortcuts-hanlin-share-fixture-e959-3be487f3/Examples/ActionsLab/Generated/HanlinShareSystemLab/Vendor/HanlinSDK/docs/agent-sdk/unified-package-manifest.json",
+        "bytes": 3305,
+        "sha256": "432d7215e52a8f5d9b2d2e9c44fbf85bca32344ab9ff74859ac6fddb34966fd3",
+        "mode": 436,
+        "uid": 0,
+        "gid": 1003,
+        "nlink": 1,
+        "device": 2049,
+        "inode": 2741714,
+        "mtimeNs": 1796868103931540975
+      }
+    }
+  ],
+  "sourceRows": 53,
+  "protectionRows": 205,
+  "toolRows": 6,
+  "pairedKnownIdentities": 29,
+  "products": [
+    "HanlinExtensionContracts",
+    "HanlinPlatformContracts",
+    "HanlinScriptContracts",
+    "HanlinScriptExtensions",
+    "HanlinScriptStore",
+    "HanlinTranslationUI",
+    "HanlinMiniAppShareUI"
+  ],
+  "localTargets": 24,
+  "directRemotePackages": [
+    "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+    "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+    "https://github.com/davidpovarsky/swift-ai-sdk.git",
+    "https://github.com/SwiftyJSON/SwiftyJSON.git",
+    "https://github.com/weichsel/ZIPFoundation.git"
+  ],
+  "originalInputManifestHashesVerified": 22,
+  "applicationSourceCount": 0,
+  "binaryTargets": [],
+  "managedNativeTargets": [],
+  "noSignals": true,
+  "status": "ACCEPTED_REAL_INSTALLATION_AND_EXACT_CUSTODY",
+  "separateCheck": "NOT_RUN",
+  "nativeAcceptance": false,
+  "scope": "Original installer receipt and profile/source custody; no generation/XcodeGen/UI/device/build claim."
+}

@@ -1,0 +1,150 @@
+{
+  "acceptedCombinedReceiptSHA256": "6810db308c9b9452716e722271b20b5773f1d6af750834ce70b36d85dea8f2b3",
+  "additionalRawReferences": [
+    {
+      "bytes": 8095,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/stdout.log",
+      "role": "install/stdout",
+      "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/stderr.log",
+      "role": "install/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1153,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/install01/root-independent-custody01/PROVIDER-RESULT.json",
+      "role": "install/observerProvider",
+      "sha256": "8be6fea54ea5541615d914b4a7f7f6df87ef06305b6e61985ae2dde3fcc4315b"
+    },
+    {
+      "bytes": 8095,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/stdout.log",
+      "role": "check/stdout",
+      "sha256": "ce8413584a8233a332af47e01a31c864b1ddbeaecd12d3dd90ea5c2bdb4869ed"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/stderr.log",
+      "role": "check/stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1150,
+      "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-system-fixture-e959-installer-actual01/check01/root-independent-custody01/PROVIDER-RESULT.json",
+      "role": "check/observerProvider",
+      "sha256": "d07c2b87889bc52930a6a5f1c76a21c18e9bf74f4b0da43226f00ed3a732f967"
+    }
+  ],
+  "allOriginalCopiesByteExact": true,
+  "allPayloadHashesAndModesExact": true,
+  "atUTC": "2026-12-10T04:31:55.584106+00:00",
+  "copyCount": 13,
+  "manifestSHA256": "d3e4809acaba9dd6580a85332a1835c69df937da3eeb8a848a59cfd8337c1e56",
+  "membershipExact": true,
+  "nativeStatus": "NOT_RUN",
+  "newOperationalExecutions": 0,
+  "outcomes": [
+    {
+      "elapsedSeconds": 18.467843970982358,
+      "embeddedResultAndPostrunExact": true,
+      "finishedUTC": "2026-12-10T02:01:47.151478+00:00",
+      "job": "job_1812c7230159",
+      "naturalTerminal": true,
+      "observedProcesses": 29,
+      "pairedObservationTimes": [
+        "2026-12-10T02:15:42.507834+00:00",
+        "2026-12-10T02:15:42.770786+00:00"
+      ],
+      "pgid": 4117836,
+      "phase": "install",
+      "pid": 4117836,
+      "returncode": 0,
+      "startedUTC": "2026-12-10T02:01:28.683640+00:00",
+      "stderrEmpty": true,
+      "stdoutByteExactInstallationReceipt": true
+    },
+    {
+      "elapsedSeconds": 1.3687040690565482,
+      "embeddedResultAndPostrunExact": true,
+      "finishedUTC": "2026-12-10T02:18:57.643374+00:00",
+      "job": "job_ad97d1b634e1",
+      "naturalTerminal": true,
+      "observedProcesses": 2,
+      "pairedObservationTimes": [
+        "2026-12-10T02:21:25.292054+00:00",
+        "2026-12-10T02:21:25.556717+00:00"
+      ],
+      "pgid": 4131500,
+      "phase": "check",
+      "pid": 4131500,
+      "returncode": 0,
+      "startedUTC": "2026-12-10T02:18:56.274675+00:00",
+      "stderrEmpty": true,
+      "stdoutByteExactInstallationReceipt": true
+    }
+  ],
+  "packetFiles": 16,
+  "packetPath": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/share-selected-profile-root-publication01/packet01",
+  "payloadBytes": 325134,
+  "payloadCount": 15,
+  "profile": {
+    "actualGeneratedManifestPath": "docs/agent-sdk/unified-package-manifest.json",
+    "applicationSources": 0,
+    "binaryTargets": [],
+    "directRemotePackages": [
+      "https://github.com/davidpovarsky/hanlin-streaming-markdown",
+      "https://github.com/open-telemetry/opentelemetry-swift-core.git",
+      "https://github.com/davidpovarsky/swift-ai-sdk.git",
+      "https://github.com/SwiftyJSON/SwiftyJSON.git",
+      "https://github.com/weichsel/ZIPFoundation.git"
+    ],
+    "inputManifests": 22,
+    "localTargets": [
+      "JSON",
+      "JSONRegexRuntime",
+      "HanlinExactJSONSchema",
+      "HanlinSchemaValidation",
+      "HanlinShareExtensionUI",
+      "HanlinMiniAppShareUI",
+      "HanlinTranslationUI",
+      "HanlinExpoWidgetNative",
+      "HanlinExpoWidgetSubset",
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinMiniAppCore",
+      "HanlinScriptContracts",
+      "HanlinScriptStore",
+      "HanlinScriptUI",
+      "HanlinScriptServices",
+      "HanlinScriptDeviceServices",
+      "HanlinChatCore",
+      "HanlinScriptWidgetOriginal",
+      "HanlinScriptExtensions",
+      "HanlinLocalization",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI"
+    ],
+    "managedNativeTargets": [],
+    "products": [
+      "HanlinMiniAppShareUI",
+      "HanlinTranslationUI",
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptStore",
+      "HanlinScriptExtensions"
+    ]
+  },
+  "sameSource53Protected205Tool6AndInstalled3AcrossBothObservations": true,
+  "schema": "INDEPENDENT_SELECTED_PROFILE_PUBLICATION_CHECKS_1",
+  "sourceRevisions": {
+    "hanlin": "e959c3d227f2e078b1d9618e76f80221d9eac81f",
+    "sdk": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8"
+  },
+  "status": "NO_BLOCKING_SCOPED_PUBLICATION_FINDING",
+  "totalPublicBytes": 327818
+}
