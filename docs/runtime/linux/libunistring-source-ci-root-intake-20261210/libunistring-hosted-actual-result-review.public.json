@@ -1,0 +1,342 @@
+{
+  "acquisition": {
+    "ContentLengthMatchesRecordedBody": true,
+    "HTTPStatus": 200,
+    "archive": {
+      "bytes": 2786084,
+      "filename": "libunistring-1.4.2.tar.xz",
+      "sha256": "5b46e74377ed7409c5b75e7a96f95377b095623b689d8522620927964a41499c",
+      "sha512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f"
+    },
+    "archiveGitRevisionAsserted": false,
+    "archiveMembersExtracted": 0,
+    "digestReviewQualification": "Compared original recorded collector identities, exact frozen plan and root's outer-member readback identity. The reviewer did not reopen or rehash the source archive.",
+    "entityBytesNotHTTPFraming": true,
+    "installedTuple": {
+      "architecture": "aarch64",
+      "name": "libunistring",
+      "version": "1.4.2-r0"
+    },
+    "maximumRequests": 1,
+    "packageInstallations": 0,
+    "recordedSHA512MatchesExactFrozenRecipe": true,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "responseBodyComplete": true,
+    "retries": 0,
+    "rootRetainedOpaqueMemberSHA256AndBytesAgree": true,
+    "signatureVerified": false,
+    "soleOriginalURLAndRequestMarkerAgreeWithFrozenPlan": true,
+    "sourceCustodyAcceptedByThisPeer": false,
+    "sourceCustodyQualifiedOriginalField": true,
+    "sourceGitRevision": null,
+    "sourceVersion": "1.4.2",
+    "status": "ORIGINAL_LIBUNISTRING_SOURCE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+    "targetNativeExecutions": 0
+  },
+  "authorBoundary": {
+    "actualResultReviewRepeated": false,
+    "consumerStatus": "UNKNOWN_NOT_REVIEWED",
+    "newCustodyCredit": false,
+    "originalRawPeerChanged": false
+  },
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied context; no new accepted-set reconstruction.",
+    "completeCorrespondingSource": false,
+    "denominator": 266,
+    "distributionAllowed": false,
+    "installedBinaryOrMacCompatibilityAcceptance": false,
+    "legalClearance": false,
+    "newRows": 0,
+    "productAcceptance": false,
+    "qualifiedRows": 242,
+    "remainingRows": 24,
+    "signatureAcceptance": false,
+    "sourceCustodyDecisionByPeer": false
+  },
+  "codecAndInventory": {
+    "MacCompatibilityClaimed": false,
+    "allInventoryPathsWithinExpectedRoot": true,
+    "codec": "FORMAT_XZ",
+    "compressedBytesRead": 2786084,
+    "declaredPayloadBytes": 35505912,
+    "decoderMemoryLimitBytes": 67108864,
+    "directories": 40,
+    "emptyRegularFiles": 0,
+    "expandedBytesIncludingHeadersAndPadding": 37324800,
+    "expandedRemainderBytes": 4608,
+    "expectedRoot": "libunistring-1.4.2",
+    "extensionHeadersRecorded": 0,
+    "fixedRootObservationBasis": "The retained completed inventory contains only the fixed root and its descendants; the preinspection authentication field is not rewritten.",
+    "integrityCheck": "CRC64",
+    "integrityCheckID": 4,
+    "integrityCheckSupported": true,
+    "inventory": {
+      "bytes": 543261,
+      "sha256": "c9f3d85601815d0701971d186633f5f4621b5ca08daf0ece591ed3f8892fa573"
+    },
+    "inventoryOffsetsContinuous": true,
+    "lastPaddedMemberEnd": 37320192,
+    "links": 0,
+    "logicalMembers": 2396,
+    "oldSixteenXZControlsRepeated": false,
+    "originalPreinspectionArchiveRootObservedFalsePreserved": true,
+    "originalRootPolicy": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "physicalHeadersRecorded": 2396,
+    "regularFiles": 2356,
+    "regularType": "NUL",
+    "remainderQualification": "Length arithmetic over saved metadata only; the reviewer did not read the tar remainder or rewalk the archive.",
+    "singleStreamVerified": true,
+    "stage": "COMPLETE",
+    "streamEOF": true,
+    "trailingDataCheckCompleted": true,
+    "uniquePaths": 2396
+  },
+  "kind": "SafeProjectionOfClosedHostedLibunistringActualResultReview",
+  "lifecycle": {
+    "KILLGraceSeconds": 5,
+    "TERMGraceSeconds": 10,
+    "continuousAbsence": false,
+    "derivedSampleSeparationSeconds": "1.000124",
+    "externalExitCode": 0,
+    "externalSourceContract": "Previously closed workflow: GNU timeout TERM655 seconds/KILL5 seconds; natural0 did not exercise signal delivery.",
+    "fullDescendantAbsence": false,
+    "hostIdleForeignReleaseCleanupOrReclaimedCapacityClaim": false,
+    "originalWaitSeconds": 600,
+    "outerActions": [],
+    "outerExitCode": 0,
+    "ownedLeaderExited": true,
+    "recordedKnownLeaderAndEqualProcessGroupAbsentTwice": true,
+    "retryCount": 0,
+    "rootEvidenceCopyPIDRecorded": false,
+    "rootEvidenceCopyPairedAbsence": "NOT_ESTABLISHED",
+    "rootEvidenceCopyWrapperNaturalExit": 0,
+    "samplesUTC": [
+      "2026-12-10T21:42:35.428966+00:00",
+      "2026-12-10T21:42:36.429090+00:00"
+    ],
+    "signalsDeliveredByClosure": 0,
+    "sourceAndPlanUnchanged": true
+  },
+  "nativeReferenceSetup": {
+    "exitCode": 0,
+    "fixedObjects": 25,
+    "fixedReferenceBytes": 625161,
+    "fixedReferenceDocuments": 7,
+    "fixedReferencesJoinExactOriginalRevisions": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "fullHistoricalGitAncestryClaimed": false,
+    "importedNativeIDMatchesSavedOriginalExport": true,
+    "nativeExportPIDOrGroupPairedAbsence": "NOT_ESTABLISHED",
+    "originalExportMetadata": {
+      "allReturncodesZero": true,
+      "nativeCalls": 51,
+      "objectPayloadBytes": 650260,
+      "objects": 25,
+      "referenceBytes": 625161
+    },
+    "pack": {
+      "bytes": 92692,
+      "nativeTrailerSHA1": "035d07310e4c11913cecc4768f6de2894598cb2c",
+      "sha256": "4ef98f6a61bc1949f126c77fa792344928d395aa865f7e8864fe2629d4cc4a9a"
+    },
+    "perCommandTimeoutSeconds": 10,
+    "recordedHostedImport": "PASS",
+    "retryCount": 0,
+    "reviewerNativeOrImportOperations": 0,
+    "unchangedFourteenReferenceReadProtocol": "Established by the closed source and successful recorded authenticator; no new per-call trace or authenticator replay is claimed."
+  },
+  "noticeEvidence": {
+    "allRetainedNoticeBytesHashesAndStrictUTF8Agree": true,
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSource": false,
+    "declaredRecipeExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+    "distributionAllowed": false,
+    "documentationLicensingCompletelyInventoried": false,
+    "expressionAndLibraryHeaderREADMEStatementConsistent": true,
+    "legalClearance": false,
+    "noLicenseAbsenceOrExemptionInferred": true,
+    "noticeInventoryComplete": false,
+    "notices": [
+      {
+        "archivePath": "libunistring-1.4.2/COPYING.LIB",
+        "bytes": 7639,
+        "observedText": "GNU Lesser General Public License version 3 text",
+        "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+      },
+      {
+        "archivePath": "libunistring-1.4.2/README",
+        "bytes": 2979,
+        "observedText": "Library/header files state LGPLv3+ or GPLv2+; documentation has another license.",
+        "sha256": "10fd3440be369dfd4cff4ebc3da4e45c87014091a57cc279ab3ed9fbfe5fac6f"
+      },
+      {
+        "archivePath": "libunistring-1.4.2/COPYING",
+        "bytes": 35149,
+        "observedText": "GNU General Public License version 3 text",
+        "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      }
+    ],
+    "originalSelection": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README",
+    "selectedBytes": 45767,
+    "selectedCount": 3,
+    "selectionCorrespondenceExact": true
+  },
+  "originalLimits": {
+    "continuousOrSharedHostAdmissionClaimed": false,
+    "decoderLimitIsProcessRSSLimit": false,
+    "forecastsAreHardQuotas": false,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "originalDiskForecastBytes": 167772160,
+    "originalRAMForecastBytes": 1073741824
+  },
+  "originalNumericLexemes": {
+    "collectorElapsedSeconds": "1.0373166130000016",
+    "collectorWorkElapsedSeconds": "1.037055954000003",
+    "largeStatNanosecondTokensPreservedInPrivateRawFilesAndCatalogue": true,
+    "meaning": "Exact original JSON token spellings retained as strings. These timings do not constitute engine benchmarks.",
+    "originalSerializationsReserialized": false,
+    "outerCompactStdoutTypedAndNumericCorrespondence": true,
+    "outerElapsedSeconds": "1.121208769999999",
+    "privateCatalogue": {
+      "JSONSerializations": 29,
+      "bytes": 260906,
+      "nonJSONOriginals": 27,
+      "numericTokens": 13493,
+      "sha256": "61b308e51f96d04568fdc4f5536f3a653009e849a3e993f3946eb9a6b1db3d09"
+    },
+    "receiptCompactStdoutCorrespondenceQualification": "Receipt fields and original numeric spellings agree exactly with compact collector stdout after excluding its additional receipt identity; that identity independently matches the exact receipt bytes and hash.",
+    "receiptCompactStdoutTypedAndNumericCorrespondence": true,
+    "rootCopyWrapperElapsedSeconds": "0.4114587660005782"
+  },
+  "originalReview": {
+    "blockingFindings": [],
+    "conclusion": "The retained records consistently describe one successful bounded original-URL acquisition, exact recipe SHA-512 verification, completed single-stream XZ/tar inspection, and three retained notice texts. The original collector's sourceCustodyQualified=true is supported as a recorded source-evidence result. This peer creates no custody decision and grants no legal, product, signature, installed-binary, native-device or distribution acceptance.",
+    "decision": "NO_BLOCKING_SAVED_RESULT_FINDINGS_FOR_LIBUNISTRING_HOSTED_ORIGINAL_SOURCE_ARCHIVE",
+    "reviewer": "quality_upstream",
+    "state": "CLOSED_DIFFERENT_AUTHOR_SAVED_RESULT_PEER"
+  },
+  "originalReviewIdentity": {
+    "bytes": 15709,
+    "sha256": "036217838bff549c74567d3cf3bf041e4df168b995c42560cab981c50e6ecedf"
+  },
+  "projectionScope": "Selected safe fields from the closed original Libunistring actual-result peer. Host storage observations and private proof locators are omitted. All selected types and original numeric spellings map to the exact original report.",
+  "providerAndRetention": {
+    "artifact": {
+      "bytes": 3560359,
+      "id": 16459930374,
+      "memberBytes": 3551937,
+      "memberCount": 37,
+      "name": "linux-source-archive-48654356761-1",
+      "sha256": "7e41c46878fed8617b6c3e736dc4637e4b18560b040e64a974aef32f89676271"
+    },
+    "consumerApplicabilityOrProtectionGateResolutionClaimed": false,
+    "freshCompletedRunMetadata": {
+      "artifacts": {
+        "bytes": 777,
+        "sha256": "521da5765dbf5a77028f603778146e60c8231da84fad77a6afd05799caf16116"
+      },
+      "bytes": 25544,
+      "files": 7,
+      "jobs": {
+        "bytes": 10457,
+        "sha256": "0eb88dcfd008746c90bcced7b3fd48c948b14193ae56bc775d8df6b78af935a7"
+      },
+      "run": {
+        "bytes": 13619,
+        "sha256": "6b70e40ace0f3018b5e2f3a2421521d5476bb834e8d528e68f1b4c1d54237b69"
+      }
+    },
+    "helperLineage": "Root copy helper is explicitly new; this peer does not relabel it as a recovered original mechanism.",
+    "individualPartsAndAllProviderReadEnvelopesReauditedByPeer": false,
+    "lost2143ProviderResponsesReconstructed": false,
+    "originalAPIAndRootOuterRetentionDigestSizeAgree": true,
+    "otherJobsSkipped": 7,
+    "possibleEarlierReadonlyPart40Through43Outcome": "UNKNOWN; original qualification preserved",
+    "providerMetadataIsFreshRecoveryAfterCacheLoss": true,
+    "retainedRawInputsUnchangedAfterReview": true,
+    "reviewerInnerArchiveOrPackDecodes": 0,
+    "reviewerZIPOpens": 0,
+    "rootAll109SourceStatAndBeforeAfterComparisonsRecorded": true,
+    "rootNewEvidenceCopyHelperInvocationsRecorded": 1,
+    "rootNewHelperOuterZIPOpensRecorded": 1,
+    "rootTransferIndexRows": 327,
+    "rootTransferParts": 109,
+    "runConclusion": "success",
+    "sourceJobSuccessfulSteps": 13,
+    "totalHistoricalReaderInvocations": "NOT_ESTABLISHED_BY_THIS_HELPER"
+  },
+  "reviewHistory": {
+    "numericComparisonStops": 0,
+    "originalHelperRegion": {
+      "bytes": 776,
+      "sha256": "0496594fc79713c2aeaa4f7cb5b5c5315dd59359f9b4592829da28094a6a9c4f"
+    },
+    "originalMetadataHelpersReused": 6,
+    "originalStringSkippingNumericRegexRetained": true,
+    "reviewerMetadataStops": 1,
+    "savedResultComparisonStops": 0,
+    "sourceOrOriginalCorrections": 0,
+    "stopScope": "Initial original-copy helper passed a string to a Path-only reader during the final unchanged check, after all selected copies. A separate metadata continuation verified every existing copy without overwrite and completed the index.",
+    "targetOrCollectorFailuresInvented": false
+  },
+  "schemaVersion": 1,
+  "scope": {
+    "actualFinishedUTC": "2026-12-10T21:42:35.360659+00:00",
+    "actualStartedUTC": "2026-12-10T21:42:34.323354+00:00",
+    "currentCanonicalBasis": "Root-supplied context only; no live canonical query.",
+    "currentRootCanonicalS5AtReview": "e07382232a75c55cbb11399795e4e63be7996b27",
+    "jobID": 149537998514,
+    "operation": "Saved-result review of the original bounded Libunistring hosted source operation",
+    "producerRunID": 48654356761,
+    "runAttempt": 1,
+    "runtimeSourceCommitS4": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "workflowCommitW4": "5bd42a8d6e10c648c8b9af9f8ed194cbc684c7f0",
+    "workflowID": 423297153
+  },
+  "sourceBindings": {
+    "allSavedSourcePlanDeltaAndPeerJoinsAgree": true,
+    "collector": {
+      "bytes": 34838,
+      "sha256": "d9a6c66f45e71de34aa2413434768e2dd75637a8af438eca124117527bb06532"
+    },
+    "collectorDelta": {
+      "bytes": 1510,
+      "sha256": "c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897"
+    },
+    "expectedCommitAndExpectedPlanSeparateOptionsAgree": true,
+    "historicalNullUnknownNotRun239And241LabelsPreserved": true,
+    "hostedSourcePeer": {
+      "bytes": 16968,
+      "sha256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37"
+    },
+    "originalBoundOuter": {
+      "bytes": 4455,
+      "sha256": "7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e"
+    },
+    "originalNineEnvironmentFieldsAgree": true,
+    "plan": {
+      "bytes": 11516,
+      "sha256": "d054316f935e3833465dc7ea02f5f3b81d110756e3fb6488a03abd5bb6d63ebf"
+    },
+    "referenceBindings": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "sourceAndPlanUnchangedAfterRecorded": true,
+    "stalePreparationLabelsAreNotNewActualFailures": true
+  },
+  "status": "FROZEN_SAFE_PROJECTION_PENDING_ROOT_REVIEW"
+}
