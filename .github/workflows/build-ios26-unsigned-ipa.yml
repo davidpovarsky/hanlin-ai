@@ -63,11 +63,6 @@ on:
         required: true
         default: false
         type: boolean
-      runtime_retain_verified_release:
-        description: Retain the exact verified RuntimeCore release as Actions evidence through the runtime-only route, without native or app rebuilds
-        required: false
-        default: false
-        type: boolean
       runtime_bundle_artifact_run_id:
         description: Existing same-repository artifact run for Runtime validation or native_result_inspection
         required: false
@@ -148,7 +143,7 @@ concurrency:
 
 jobs:
   simulator-environment-probe:
-    if: ${{ !inputs.runtime_retain_verified_release && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'simulator_environment_probe' && !inputs.testflight_upload) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'simulator_environment_probe' && !inputs.testflight_upload) }}
     name: Read installed stable simulator environment only
     runs-on: xcode-27
     timeout-minutes: 5
@@ -167,7 +162,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   chat-motion-product:
-    if: ${{ !inputs.runtime_retain_verified_release && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_motion_product' && !inputs.testflight_upload) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'chat_motion_product' && !inputs.testflight_upload) }}
     name: Exact original Motion UI with full header hit region
     runs-on: xcode-27
     timeout-minutes: 25
@@ -186,7 +181,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   a2ui-media-replay-ui:
-    if: ${{ !inputs.runtime_retain_verified_release && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'a2ui_media_replay_ui' && !inputs.testflight_upload) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'a2ui_media_replay_ui' && !inputs.testflight_upload) }}
     name: Verify original media lifecycle controls on current native sources
     runs-on: xcode-27
     timeout-minutes: 35
@@ -204,7 +199,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   inspect-existing-native-result:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group == 'native_result_inspection') }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group == 'native_result_inspection') }}
     name: Inspect existing native failure evidence only
     runs-on: xcode-27
     timeout-minutes: 10
@@ -226,7 +221,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
   skill-format-app-resolution:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group == 'skill_format_app_resolve' && !inputs.testflight_upload) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group == 'skill_format_app_resolve' && !inputs.testflight_upload) }}
     name: Resolve original Yams in the actual app graph only
     runs-on: xcode-27
     timeout-minutes: 50
@@ -281,7 +276,7 @@ jobs:
           retention-days: 30
 
   composer-native-host-diagnostic:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'composer_native_host_diagnostic' && !inputs.testflight_upload )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (github.event_name == 'workflow_dispatch' && inputs.target_validation_group == 'composer_native_host_diagnostic' && !inputs.testflight_upload )) }}
     name: One guarded native hosted Composer component diagnostic
     runs-on: xcode-27
     timeout-minutes: 40
@@ -303,7 +298,7 @@ jobs:
           retention-days: 14
 
   composer-sdk-eligibility-diagnostic:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' && !inputs.testflight_upload) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group == 'composer_sdk_eligibility_diagnostic' && !inputs.testflight_upload) )) }}
     name: One SDK-explicit eligibility-gated frozen Composer diagnostic
     runs-on: xcode-27
     timeout-minutes: 40
@@ -324,7 +319,7 @@ jobs:
           retention-days: 14
 
   composer-metadata-only:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group == 'composer_metadata_only' && !inputs.testflight_upload)) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group == 'composer_metadata_only' && !inputs.testflight_upload)) )) }}
     name: Two frozen Composer metadata queries only
     runs-on: xcode-27
     timeout-minutes: 15
@@ -344,7 +339,7 @@ jobs:
           retention-days: 14
 
   agent-sdk-proof:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.exact_test_selector != 'HanlinPresentationSDK' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_session_only_proof') && !inputs.testflight_upload))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.exact_test_selector != 'HanlinPresentationSDK' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_session_only_proof') && !inputs.testflight_upload))) )) }}
     name: Exact-source Agent SDK Apple tests
     env:
       HANLIN_SDK_SESSION_ONLY: ${{ inputs.target_validation_group == 'agent_sdk_session_only_proof' && '1' || '0' }}
@@ -375,7 +370,7 @@ jobs:
           retention-days: 30
 
   presentation-sdk-proof:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group == 'agent_sdk_session_only_proof' && inputs.exact_test_selector != 'HanlinAgentCoreTests,HanlinChatCoreTests' && !inputs.testflight_upload) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group == 'agent_sdk_session_only_proof' && inputs.exact_test_selector != 'HanlinAgentCoreTests,HanlinChatCoreTests' && !inputs.testflight_upload) }}
     name: Compile reusable presentation on iOS 27 and test isolated state
     runs-on: xcode-27
     timeout-minutes: 15
@@ -393,7 +388,7 @@ jobs:
           retention-days: 30
 
   agent-sdk-lock-resolution:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (inputs.target_validation_group == 'agent_sdk_resolve_locks' && !inputs.testflight_upload))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (inputs.target_validation_group == 'agent_sdk_resolve_locks' && !inputs.testflight_upload))) )) }}
     name: Resolve exact SDK producer in all six existing Apple package graphs
     runs-on: xcode-27
     timeout-minutes: 20
@@ -411,7 +406,7 @@ jobs:
           retention-days: 30
 
   simulator-parity-ui:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload))) )) }}
     name: Actual compiled Swift Mini App UI on iPhone and iPad 27
     env:
       HANLIN_PARITY_FROZEN_SOURCE: ${{ inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he' && '2427aac90154834eb5f31c746d47f6dcd3129e8e' || '' }}
@@ -432,7 +427,7 @@ jobs:
           retention-days: 30
 
   focused-integration-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((((inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof') && !inputs.composer_validation_only) || (inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.composer_validation_only)) && !inputs.testflight_upload && !inputs.runtime_bundle_only && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((((inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof') && !inputs.composer_validation_only) || (inputs.target_validation_group == 'agent_sdk_exact_source_proof' && inputs.composer_validation_only)) && !inputs.testflight_upload && !inputs.runtime_bundle_only && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) )) }}
     name: ${{ inputs.target_validation_group != 'product_split_integration' && 'Verify exact-pin A2UI on macOS 27' || 'Verify MiniApps provider and focused tests on iOS 27' }}
     runs-on: xcode-27
     timeout-minutes: ${{ inputs.target_validation_group == 'product_split_integration' && 60 || 30 }}
@@ -469,7 +464,7 @@ jobs:
           retention-days: 14
 
   focused-composer-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || !(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') ) && inputs.composer_validation_only && !inputs.testflight_upload && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && ((inputs.target_validation_group == 'agent_sdk_exact_source_proof' || !(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') ) && inputs.composer_validation_only && !inputs.testflight_upload && !inputs.nativescript_metadata_validation_only && !inputs.runtime_job_foundation_only && !inputs.markdown_renderer_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.diagnostics_capture_validation_only && inputs.scripting_package_test_filter == ''))) )) }}
     name: Verify whole Composer and UIKit components on iOS 27
     runs-on: xcode-27
     timeout-minutes: 35
@@ -489,7 +484,7 @@ jobs:
           retention-days: 14
 
   focused-nativescript-metadata-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.nativescript_metadata_validation_only && !inputs.testflight_upload))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.nativescript_metadata_validation_only && !inputs.testflight_upload))) )) }}
     name: Probe pinned NativeScript SDK metadata
     runs-on: xcode-27
     timeout-minutes: 12
@@ -527,7 +522,7 @@ jobs:
           retention-days: 14
 
   plan-affected-validation:
-    if: ${{ inputs.runtime_retain_verified_release || (inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) )) }}
+    if: ${{ (inputs.target_validation_group == 'runtimecore_verified_release_retention') || (inputs.target_validation_group != 'simulator_environment_probe' && inputs.target_validation_group != 'chat_motion_product' && inputs.target_validation_group != 'a2ui_media_replay_ui' && inputs.target_validation_group != 'native_result_inspection' && inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.composer_validation_only && !inputs.nativescript_metadata_validation_only && !inputs.diagnostics_capture_validation_only && !inputs.code_fence_webkit_validation_only && !inputs.markdown_renderer_validation_only && !inputs.runtime_job_foundation_only && !inputs.testflight_upload && (inputs.scripting_package_test_filter == '' || inputs.exact_test_selector != '')))) )) }}
     name: Plan affected validation and tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -565,7 +560,7 @@ jobs:
       exact_test_selector: ${{ steps.plan.outputs.exact_test_selector }}
     steps:
       - name: Validate exclusive verified-release retention request
-        if: ${{ inputs.runtime_retain_verified_release }}
+        if: ${{ (inputs.target_validation_group == 'runtimecore_verified_release_retention') }}
         shell: bash
         env:
           RETENTION_INPUT_RUNTIME_BUNDLE_ONLY: ${{ inputs.runtime_bundle_only }}
@@ -600,7 +595,7 @@ jobs:
             exit 1
           fi
           case "$RETENTION_INPUT_TARGET_VALIDATION_GROUP" in
-            ''|runtimecore_bundle) ;;
+            runtimecore_verified_release_retention) ;;
             *) printf '%s\n' 'Verified-release retention rejects another target_validation_group.' >&2; exit 1 ;;
           esac
           for name in \
@@ -675,7 +670,7 @@ jobs:
             args+=(--full-validation)
           fi
           if [ -n "${{ inputs.target_validation_group }}" ]; then
-            args+=(--target-group "${{ inputs.target_validation_group }}")
+            args+=(--target-group "${{ inputs.target_validation_group == 'runtimecore_verified_release_retention' && 'runtimecore_bundle' || inputs.target_validation_group }}")
           fi
           if [ "${{ inputs.runtime_bundle_only }}" = "true" ]; then
             args+=(--runtime-bundle-only)
@@ -1169,7 +1164,7 @@ jobs:
     with:
       publish_release: ${{ inputs.runtime_publish_release }}
       force_rebuild: false
-      retain_verified_release: ${{ inputs.runtime_retain_verified_release || false }}
+      retain_verified_release: ${{ (inputs.target_validation_group == 'runtimecore_verified_release_retention') || false }}
       reuse_artifacts_run_id: ${{ inputs.runtime_reuse_artifacts_run_id }}
     permissions:
       actions: read
@@ -3493,21 +3488,21 @@ jobs:
 
 
   focused-markdown-renderer-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.markdown_renderer_validation_only))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.markdown_renderer_validation_only))) )) }}
     uses: ./.github/workflows/validate-chat-markdown.yml
 
   focused-code-fence-webkit-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.code_fence_webkit_validation_only))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.code_fence_webkit_validation_only))) )) }}
     uses: ./.github/workflows/validate-chat-code-fences.yml
 
   focused-diagnostics-capture-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.diagnostics_capture_validation_only))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && inputs.diagnostics_capture_validation_only))) )) }}
     uses: ./.github/workflows/validate-chat-diagnostics.yml
     with:
       test_suite: ${{ inputs.exact_test_selector }}
 
   focused-scripting-package-tests:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && (inputs.runtime_job_foundation_only || inputs.scripting_package_test_filter != '')))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && !inputs.testflight_upload && (inputs.runtime_job_foundation_only || inputs.scripting_package_test_filter != '')))) )) }}
     uses: ./.github/workflows/validate-scripting-runtime.yml
     with:
       test_filter: ${{ inputs.scripting_package_test_filter }}
@@ -3516,7 +3511,7 @@ jobs:
     secrets: inherit
 
   upload-chavrusachat-to-testflight:
-    if: ${{ !inputs.runtime_retain_verified_release && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.testflight_upload))) )) }}
+    if: ${{ !(inputs.target_validation_group == 'runtimecore_verified_release_retention') && (inputs.target_validation_group != 'skill_format_app_resolve' && (inputs.target_validation_group != 'composer_native_host_diagnostic' && (inputs.target_validation_group != 'composer_sdk_eligibility_diagnostic' && (inputs.target_validation_group != 'composer_metadata_only' && (!(inputs.target_validation_group == 'product_split_integration' || inputs.target_validation_group == 'a2ui_exact_pin_proof' || inputs.target_validation_group == 'simulator_acceptance_parity' || inputs.target_validation_group == 'agent_sdk_exact_source_proof' || inputs.target_validation_group == 'agent_sdk_resolve_locks' || inputs.target_validation_group == 'agent_sdk_session_only_proof' || inputs.target_validation_group == 'simulator_acceptance_parity_ipad_he') && inputs.testflight_upload))) )) }}
     uses: ./.github/workflows/testflight.yml
     with:
       upload_to_testflight: true
