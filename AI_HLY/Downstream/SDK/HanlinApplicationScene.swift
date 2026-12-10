@@ -11,11 +11,13 @@ public struct HanlinApplicationScene: Scene {
     private let context: HanlinApplicationContext
     private let sharedConversations: HanlinSharedHistoryInstallationFactory?
     private let externalBridge: HanlinApplicationBridgeConfiguration?
+    private let thinkingLevelControl: HanlinApplicationThinkingLevelControl?
 
     public init(context: HanlinApplicationContext) {
         self.context = context
         self.sharedConversations = nil
         self.externalBridge = nil
+        self.thinkingLevelControl = nil
     }
 
     /// Mount authenticated shared history in each actual receiving window.
@@ -25,6 +27,7 @@ public struct HanlinApplicationScene: Scene {
         self.context = context
         self.sharedConversations = sharedConversations
         self.externalBridge = nil
+        self.thinkingLevelControl = nil
     }
 
     /// Supplies verified external bridge setup independently of private storage.
@@ -34,6 +37,7 @@ public struct HanlinApplicationScene: Scene {
         self.context = context
         self.sharedConversations = nil
         self.externalBridge = externalBridge
+        self.thinkingLevelControl = nil
     }
 
     public init(context: HanlinApplicationContext,
@@ -42,6 +46,18 @@ public struct HanlinApplicationScene: Scene {
         self.context = context
         self.sharedConversations = sharedConversations
         self.externalBridge = externalBridge
+        self.thinkingLevelControl = nil
+    }
+
+    /// Installs the licensed original control only in the enclosing application.
+    public init(context: HanlinApplicationContext,
+                thinkingLevelControl: HanlinApplicationThinkingLevelControl,
+                sharedConversations: HanlinSharedHistoryInstallationFactory? = nil,
+                externalBridge: HanlinApplicationBridgeConfiguration? = nil) {
+        self.context = context
+        self.sharedConversations = sharedConversations
+        self.externalBridge = externalBridge
+        self.thinkingLevelControl = thinkingLevelControl
     }
 
     @State private var deepLinkTarget: String? = nil
@@ -54,6 +70,7 @@ public struct HanlinApplicationScene: Scene {
                 MiniAppRepairCoordinator.shared.release(window: windowID)
             }) { receivingWindowID in
             MainTabView(deepLinkTarget: $deepLinkTarget)
+                .environment(\.hanlinApplicationThinkingLevelControl, thinkingLevelControl)
                 .modifier(HanlinSharedHistoryInstallationModifier(application: context,
                     sceneID: receivingWindowID, factory: sharedConversations))
                 .hanlinApplicationBridge(application: context, receivingWindowID: receivingWindowID,

@@ -320,3 +320,170 @@ struct HanlinThinkingStop: Equatable {
         return stops.min { abs($0.center - position) < abs($1.center - position) }?.value
     }
 }
+
+#if !HANLIN_UI_LAB
+/// The product supplies the original, application-only slider. No licensed
+/// component source or second model/settings owner is exported by the SDK.
+public struct HanlinApplicationThinkingLevelControl: Sendable {
+    private let make: @MainActor @Sendable ([Int], Binding<Int>, Color, [Int: String]) -> AnyView
+
+    public init(make: @escaping @MainActor @Sendable ([Int], Binding<Int>, Color, [Int: String]) -> AnyView) {
+        self.make = make
+    }
+
+    @MainActor func content(options: [Int], selection: Binding<Int>, accent: Color,
+                            labels: [Int: String]) -> AnyView {
+        make(options, selection, accent, labels)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var hanlinApplicationThinkingLevelControl: HanlinApplicationThinkingLevelControl? = nil
+    @Entry var hanlinOriginalThinkingOverlayController: HanlinThinkingOverlayController? = nil
+    @Entry var hanlinOriginalThinkingControlEnabled = false
+}
+
+public extension View {
+    /// Optional host-internal control provider for embedded full workspaces.
+    /// The shared SDK never embeds or redistributes the slider implementation.
+    @MainActor
+    func hanlinApplicationThinkingLevelControl(_ provider: HanlinApplicationThinkingLevelControl?) -> some View {
+        environment(\.hanlinApplicationThinkingLevelControl, provider)
+    }
+}
+
+/// The same admitted values drive the SDK ring and the original picker.
+enum HanlinQuickThinkingSelection {
+    struct Value: Equatable {
+        let enabled: Bool
+        let length: Int
+    }
+
+    static func options(canDisable: Bool) -> [Int] {
+        canDisable ? Array(-1...3) : Array(0...3)
+    }
+
+    static func display(_ value: Value, canDisable: Bool) -> Int {
+        if canDisable && !value.enabled { return -1 }
+        return (0...3).contains(value.length) ? value.length : 0
+    }
+
+    static func fraction(_ value: Value, canDisable: Bool) -> Double {
+        let level = display(value, canDisable: canDisable)
+        return level < 0 ? 0 : Double(level + 1) / 4
+    }
+
+    static func selecting(_ level: Int, current: Value,
+                          canDisable: Bool, permitsInput: Bool) -> Value? {
+        guard permitsInput, options(canDisable: canDisable).contains(level) else { return nil }
+        if level == -1 { return .init(enabled: false, length: current.length) }
+        // Do not change the reasoning switch for models that own it.
+        return .init(enabled: canDisable ? true : current.enabled, length: level)
+    }
+}
+
+/// Only the original app bindings own the selected effort and reasoning switch.
+/// All window geometry, source tracking, blur and transition remain SDK-owned.
+@MainActor
+struct HanlinOriginalThinkingOverlayHost: ViewModifier {
+    let conversationKey: String
+    let model: AllModels?
+    @Binding var ifThink: Bool
+    @Binding var thinkingLength: Int
+    let allowsInteraction: Bool
+
+    @Environment(\.hanlinApplicationThinkingLevelControl) private var provider
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.locale) private var locale
+    @State private var controller = HanlinThinkingOverlayController()
+    @State private var currentScope: Scope?
+    @State private var presentationGeneration = UUID()
+
+    private struct Scope: Equatable {
+        let conversationKey: String
+        let modelID: UUID?
+        let capability: HanlinComposerActionBridge.ModelCapabilitySnapshot
+        let permitsInput: Bool
+    }
+
+    private var capability: HanlinComposerActionBridge.ModelCapabilitySnapshot {
+        HanlinComposerActionBridge.capabilitySnapshot(for: model)
+    }
+
+    private var supportsControl: Bool {
+        provider != nil && capability.supportsReasoning && capability.supportsThinkingLengthMenu
+    }
+
+    private var scope: Scope {
+        .init(conversationKey: conversationKey, modelID: model?.id, capability: capability,
+              permitsInput: supportsControl && allowsInteraction && phase == .active)
+    }
+
+    private var options: [Int] { HanlinQuickThinkingSelection.options(canDisable: capability.supportReasoningChange) }
+
+    private func localized(_ key: String.LocalizationValue) -> String {
+        String(localized: key, bundle: HanlinLocalization.bundle, locale: locale)
+    }
+
+    private var labels: [Int: String] {
+        [-1: localized("Off"), 0: localized("Default"), 1: localized("Brief"),
+         2: localized("Medium"), 3: localized("Deep")]
+    }
+
+    private var displayedLevel: Int {
+        HanlinQuickThinkingSelection.display(.init(enabled: ifThink, length: thinkingLength),
+                                             canDisable: capability.supportReasoningChange)
+    }
+
+    private func selection(snapshot: Scope, generation: UUID) -> Binding<Int> {
+        Binding(get: { displayedLevel }, set: { level in
+            guard currentScope == snapshot, snapshot.permitsInput,
+                  controller.isPresented, presentationGeneration == generation,
+                  let selected = HanlinQuickThinkingSelection.selecting(level,
+                    current: .init(enabled: ifThink, length: thinkingLength),
+                    canDisable: snapshot.capability.supportReasoningChange,
+                    permitsInput: snapshot.permitsInput) else { return }
+            if ifThink != selected.enabled { ifThink = selected.enabled }
+            if thinkingLength != selected.length { thinkingLength = selected.length }
+        })
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .environment(\.hanlinOriginalThinkingOverlayController,
+                         supportsControl ? controller : nil)
+            .environment(\.hanlinOriginalThinkingControlEnabled, scope.permitsInput)
+            .hanlinThinkingOverlay(controller, enabled: scope.permitsInput) {
+                if let provider {
+                    let snapshot = scope
+                    let generation = presentationGeneration
+                    HanlinThinkingDepthContent(
+                        title: capability.displayName + " · " + (labels[displayedLevel] ?? ""),
+                        closeLabel: localized("Close"), controller: controller
+                    ) { accent in
+                        provider.content(options: options,
+                            selection: selection(snapshot: snapshot, generation: generation),
+                            accent: accent, labels: labels)
+                            .accessibilityLabel(localized("Thinking Depth"))
+                            .accessibilityIdentifier("hanlin-quick-thinking-length-picker")
+                    }
+                }
+            }
+            .onChange(of: scope, initial: true) { _, next in
+                if currentScope != next {
+                    presentationGeneration = UUID()
+                    controller.dismiss(reduceMotion: true)
+                    currentScope = next
+                }
+            }
+            .onChange(of: controller.isPresented) { _, _ in
+                presentationGeneration = UUID()
+            }
+            .onDisappear {
+                currentScope = nil
+                presentationGeneration = UUID()
+                controller.dismiss(reduceMotion: true)
+            }
+    }
+}
+#endif
