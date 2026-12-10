@@ -517,7 +517,7 @@
               "type": "string"
             }
           ],
-          "returnType": "ScriptWidgetJSONObject",
+          "returnType": "ScriptWidgetJSONObject | undefined",
           "nativeSignature": "static func readJSON(_ relativePath: String) -> [AnyHashable: Any]!",
           "asynchronous": false,
           "resultAuthority": "native semantic refinement"
@@ -1681,7 +1681,7 @@
   "sources": [
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
-      "sha256": "97d6f74cd263b688b04cae2d7a6ce36042ad7e35d1fc9ff5d48022e03917a7ee"
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",

@@ -1,0 +1,109 @@
+{
+  "phases": [
+    {
+      "phase": "baseline",
+      "providerJob": "job_0d50f8f3d3d6",
+      "providerExit": 0,
+      "nodeExit": 1,
+      "elapsedSeconds": 2.4789793060626835,
+      "childMaxRSSKiB": 235696,
+      "counts": {
+        "tests": 5,
+        "pass": 1,
+        "fail": 4,
+        "skipped": 0
+      },
+      "resultSHA256": "906e65afbaab85902529bb915cc4e12cd6c05ea58c51ea484ef3235899b9cfdc",
+      "stdoutSHA256": "f0f24e942ebc5533b0a74d77b827fb02ab30b46201341520ad00fc1b70585a3a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerSHA256": "bfae6b62eae4940300cb42cdad07d1876f5b86c2fb434e626203059b5780f276",
+      "pairedClosureSHA256": "67ed09827e7998dadf4cb2dcd3c131d7ea192f7fd89a2466dc487b9e6b1a227d",
+      "knownChildPID": 248597,
+      "knownControllerPID": 248595,
+      "knownGroups": [
+        248597,
+        248594
+      ],
+      "pairedIdentityCount": 171,
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "generator",
+      "providerJob": "job_96d494fbedd9",
+      "providerExit": 0,
+      "nodeExit": 0,
+      "elapsedSeconds": 0.21613340999465436,
+      "childMaxRSSKiB": 143144,
+      "counts": null,
+      "resultSHA256": "1538dca121e23de494f3539955f1a805a80a49700f60c9a7307e6e00d6f16356",
+      "stdoutSHA256": "7a01cc7124f377283274759c863830e0dc891f2b8dabdd6e8841de787ce696c3",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerSHA256": "5bd5f2ae8a733370005a9380a49ec0e7b1fdbeac1ab7b99e60fbf054ff96218b",
+      "pairedClosureSHA256": "28e9671ce2db465b3a70ee59edfa78ce2c95e689e012aa0fcfa818dcb4e707a6",
+      "knownChildPID": 249732,
+      "knownControllerPID": 249728,
+      "knownGroups": [
+        249732,
+        249727
+      ],
+      "pairedIdentityCount": 171,
+      "native": "NOT_RUN"
+    },
+    {
+      "phase": "candidate",
+      "providerJob": "job_e4279459dedd",
+      "providerExit": 0,
+      "nodeExit": 0,
+      "elapsedSeconds": 3.186772543936968,
+      "childMaxRSSKiB": 273808,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0,
+        "skipped": 0
+      },
+      "resultSHA256": "e8b9f3dfe261a8599997b2cfbfb7cfd6fb53cb8a5ca66aa6c32d17802a6e4bf8",
+      "stdoutSHA256": "afe29cd18d61de091620ed660a5e22fd12ab71633eac1c5f86b9348db21b5979",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "providerSHA256": "56ce5bd0ca20920ab8cc22dffc2955fe2a4d85b9af80727097f7b9f78244b595",
+      "pairedClosureSHA256": "e6556ae906b261f977a267d3f406807030191bfa64135cde882e1b8d824223c2",
+      "knownChildPID": 250179,
+      "knownControllerPID": 250173,
+      "knownGroups": [
+        250179,
+        250172
+      ],
+      "pairedIdentityCount": 171,
+      "native": "NOT_RUN"
+    }
+  ],
+  "countMeaning": "Five reported outcomes = one existing inventory test + one new aggregate parent + three nested compiler cases. These are not five independent new contracts.",
+  "baselineMeaning": "Two new nullability oracles plus their parent fail; the existing inventory independently fails on an old HanlinNativePresentation digest. Null/array rejection control passes.",
+  "candidateCompilerOracles": {
+    "guardedObjectAndUndefined": [],
+    "unguardedAssignment": {
+      "code": 2322,
+      "line": 1
+    },
+    "unguardedAccess": {
+      "code": 18048,
+      "line": 3
+    },
+    "nullAndArrayAssignments": {
+      "code": 2322,
+      "lines": [
+        1,
+        2
+      ]
+    },
+    "diagnosticEmission": "The unchanged helper returns real diagnostics. Failed baseline prints them; candidate PASS confirms exact code/line assertions without printing full successful diagnostic objects."
+  },
+  "originalMethods": {
+    "total": 14,
+    "byteExactPreserved": 14,
+    "selectedAndExecuted": 1,
+    "other13NotRunInThisCut": true
+  },
+  "full15MethodSuite": "NOT_RUN",
+  "native": "NOT_RUN"
+}

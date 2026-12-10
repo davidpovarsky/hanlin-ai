@@ -1,0 +1,88 @@
+{
+  "base": "dc0afd47c4641608f21442a960f4e349e5f3cfd0",
+  "phases": {
+    "baseline": {
+      "baselineCommand": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|file JSON reads preserve native undefined results)$",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "freeze": "BASELINE-SOURCE-FREEZE.json",
+      "nodePath": "/opt/nodejs/bin/node",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "sameBaselineCandidateTestSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "generatorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "resourcePlan": {
+        "minimumMemAvailableBytes": 1073741824,
+        "minimumFreeBytes": 5368709120,
+        "forecastDiskBytes": 268435456,
+        "forecastRAMBytes": 1073741824,
+        "childTimeoutSeconds": 60,
+        "termGraceSeconds": 5,
+        "killDrainSeconds": 2,
+        "outerTimeoutSeconds": 180,
+        "perFileBytes": 8388608,
+        "newNodeASLimit": false
+      },
+      "claim": "Focused original service test on unchanged declarations; expected two new compiler-oracle failures. Native NOT_RUN."
+    },
+    "generator": {
+      "baselineCommand": [
+        "/opt/nodejs/bin/node",
+        "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+        "--repository=/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository"
+      ],
+      "freeze": "GENERATOR-INPUT-FREEZE.json",
+      "nodePath": "/opt/nodejs/bin/node",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "sameBaselineCandidateTestSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "generatorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "resourcePlan": {
+        "minimumMemAvailableBytes": 1073741824,
+        "minimumFreeBytes": 5368709120,
+        "forecastDiskBytes": 268435456,
+        "forecastRAMBytes": 1073741824,
+        "childTimeoutSeconds": 60,
+        "termGraceSeconds": 5,
+        "killDrainSeconds": 2,
+        "outerTimeoutSeconds": 180,
+        "perFileBytes": 8388608,
+        "newNodeASLimit": false
+      },
+      "claim": "Original ScriptWidget generator writes only its two original owned output files. Native NOT_RUN."
+    },
+    "candidate": {
+      "baselineCommand": [
+        "/opt/nodejs/bin/node",
+        "--test",
+        "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|file JSON reads preserve native undefined results)$",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "freeze": "GENERATED-SOURCE-FREEZE.json",
+      "nodePath": "/opt/nodejs/bin/node",
+      "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+      "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+      "sameBaselineCandidateTestSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "generatorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+      "resourcePlan": {
+        "minimumMemAvailableBytes": 1073741824,
+        "minimumFreeBytes": 5368709120,
+        "forecastDiskBytes": 268435456,
+        "forecastRAMBytes": 1073741824,
+        "childTimeoutSeconds": 60,
+        "termGraceSeconds": 5,
+        "killDrainSeconds": 2,
+        "outerTimeoutSeconds": 180,
+        "perFileBytes": 8388608,
+        "newNodeASLimit": false
+      },
+      "claim": "Same focused original service-test selection after generated optional dictionary correction. Native NOT_RUN."
+    }
+  }
+}

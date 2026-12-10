@@ -1,0 +1,28 @@
+{
+  "phase": "candidate",
+  "command": [
+    "/opt/nodejs/bin/node",
+    "--test",
+    "--test-name-pattern=^(generated API inventory agrees with actual installed native exports and original catalog provenance|file JSON reads preserve native undefined results)$",
+    "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+  ],
+  "cwd": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Repository",
+  "authoredFreezeSHA256": "18936666ee6be237906be89fe0ab059a0fd549fbe897328949cdf9b7318ecf71",
+  "sourceSHA256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427",
+  "testSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+  "generatorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+  "nodeSHA256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+  "compilerSHA256": "569177652966bd528c319171c7dd22860dbf72bde116cbc4f644f1d02bb12e39",
+  "authoritySHA256": "d325de0c1810bc467a89b78d7a57b56d22af94e286aa54b089a54ab852ed1e91",
+  "at": "2026-12-10T13:09:08.794124+00:00",
+  "freeBytes": 5881430016,
+  "memAvailableBytes": 7338151936,
+  "allocatedBytesBefore": 2772992,
+  "deadlineSeconds": 60,
+  "drainSeconds": 5,
+  "controllerPID": 250173,
+  "controllerPGID": 250172,
+  "tmpdir": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/Tmp",
+  "sourceRows": 59,
+  "dependencyRows": 112
+}

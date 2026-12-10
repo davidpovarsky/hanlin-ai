@@ -1,0 +1,60 @@
+{
+  "at": "2026-12-10T13:00:53.677742+00:00",
+  "namespace": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01",
+  "freeBytesBefore": 6024445952,
+  "memAvailableBytesBefore": 7480741888,
+  "allocatedBytes": 2424832,
+  "logicalBytes": 2133826,
+  "sourceRows": 59,
+  "dependencyRows": 112,
+  "authoredSources": [
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "bytes": 4000,
+      "sha256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3970222,
+      "device": 2049,
+      "mtimeNs": 1796907653653065483
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "bytes": 22232,
+      "sha256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "mode": "0o644",
+      "uid": 0,
+      "nlink": 1,
+      "inode": 3970266,
+      "device": 2049,
+      "mtimeNs": 1796907653653437206
+    }
+  ],
+  "baselineFreeze": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/BASELINE-SOURCE-FREEZE.json",
+    "bytes": 22013,
+    "sha256": "78622bf4f1005f5c71b64b1316faf00e5eea984237d4a4c01d231077297e302c",
+    "mode": "0o644",
+    "uid": 0,
+    "nlink": 1,
+    "inode": 3970987,
+    "device": 2049,
+    "mtimeNs": 1796907653666765191
+  },
+  "sourceChecks": {
+    "originalTestsPrefixBytes": 20394,
+    "appendedBytes": 1838,
+    "originalTopLevelMethods": 14,
+    "candidateTopLevelMethods": 15,
+    "newNestedCases": 3,
+    "testFullInverse": true,
+    "shapeOneReplacementInverse": true,
+    "sourceRows": 59,
+    "dependencyRows": 112,
+    "native": "NOT_RUN",
+    "newTests": "NOT_RUN",
+    "generator": "NOT_RUN"
+  },
+  "noExecution": true
+}

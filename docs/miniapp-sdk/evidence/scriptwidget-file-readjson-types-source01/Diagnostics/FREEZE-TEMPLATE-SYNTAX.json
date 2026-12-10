@@ -1,0 +1,6 @@
+{
+  "stage": "functions.exec compilation before tool invocation",
+  "error": "SyntaxError: Unexpected identifier '$file'",
+  "cause": "An unescaped Markdown backtick inside the Python source template; no tool invocation or file write occurred.",
+  "correction": "Use plain text in evidence README; product, tests and runtime results unchanged."
+}

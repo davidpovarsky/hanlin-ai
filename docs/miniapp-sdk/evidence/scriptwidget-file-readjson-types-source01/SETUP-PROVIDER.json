@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": true,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "sudo",
+    "sh",
+    "-c",
+    "if [ -n \"$1\" ]; then set -a; . \"$1\" || exit 126; set +a; rm -f -- \"$1\"; fi; if [ -n \"$2\" ]; then cd \"$2\" || { echo \"sentinelx: cannot enter $2\" >&2; exit 126; }; fi; shift 2; exec \"$@\"",
+    "sh",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_dbc42d22e74f4fb485139aad389fbc33/sentinelx_env.sh",
+    "",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_dbc42d22e74f4fb485139aad389fbc33/script.py"
+  ],
+  "output": "{\"namespace\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01\", \"allocatedBytes\": 2424832, \"logicalBytes\": 2133826, \"sourceRows\": 59, \"dependencyRows\": 112, \"sourceChecks\": {\"originalTestsPrefixBytes\": 20394, \"appendedBytes\": 1838, \"originalTopLevelMethods\": 14, \"candidateTopLevelMethods\": 15, \"newNestedCases\": 3, \"testFullInverse\": true, \"shapeOneReplacementInverse\": true, \"sourceRows\": 59, \"dependencyRows\": 112, \"native\": \"NOT_RUN\", \"newTests\": \"NOT_RUN\", \"generator\": \"NOT_RUN\"}, \"authoredSources\": [{\"path\": \"Scripts/MiniApps/scriptwidget/service-shapes.mjs\", \"bytes\": 4000, \"sha256\": \"447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427\", \"mode\": \"0o644\", \"uid\": 0, \"nlink\": 1, \"inode\": 3970222, \"device\": 2049, \"mtimeNs\": 1796907653653065483}, {\"path\": \"Scripts/MiniApps/Tests/scriptwidget-services.test.mjs\", \"bytes\": 22232, \"sha256\": \"c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5\", \"mode\": \"0o644\", \"uid\": 0, \"nlink\": 1, \"inode\": 3970266, \"device\": 2049, \"mtimeNs\": 1796907653653437206}], \"setupResult\": {\"path\": \"/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/scriptwidget-file-readjson-types-source01/SETUP-RESULT.json\", \"bytes\": 1864, \"sha256\": \"a968566bf46c1bd53f9dfc2ae24eb474aea4620f03b3e4d420b6f2931c8e836a\", \"mode\": \"0o644\", \"uid\": 0, \"nlink\": 1, \"inode\": 3971653, \"device\": 2049, \"mtimeNs\": 1796907653683377147}}",
+  "duration": 1.85,
+  "returncode": 0
+}

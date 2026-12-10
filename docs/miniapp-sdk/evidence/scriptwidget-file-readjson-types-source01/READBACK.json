@@ -1,0 +1,54 @@
+{
+  "atUTC": "2026-12-10T13:22:55.133202+00:00",
+  "manifestSHA256": "bdf07dbc4e26a45c31bd91f2c1827e4c06b3d43bc523f14b11f454e24bc18f92",
+  "payloadCount": 74,
+  "allPayloadsExact": true,
+  "copiedOrigins": 73,
+  "allCopiedOriginsExact": true,
+  "sourcePhysicalRows": 59,
+  "dependencyPhysicalRows": 112,
+  "all171CurrentIdentitiesExact": true,
+  "productRows": [
+    {
+      "path": "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs",
+      "oldBytes": 20394,
+      "oldSHA256": "01b4d33e8b73e3811382e0485e315f9d3bec49ce9a7ad053755d154244ba75c1",
+      "newBytes": 22232,
+      "newSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+      "newGitBlob": "bf8163e09a12f6722d9860baa0004a21327fd3aa",
+      "mode": "100644",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "oldBytes": 74124,
+      "oldSHA256": "89c0bb10bc1ce51ddfa4e62cb5c7c63410f1dffb812bfd81a2ff831297789cdd",
+      "newBytes": 74136,
+      "newSHA256": "ddfb2187e1a4c4525855c02ecfa71b05517911162c9eb689a89e974ca336c34b",
+      "newGitBlob": "435f915f298373364480f36b9f23f8ed6c052fcd",
+      "mode": "100644",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "oldBytes": 21535,
+      "oldSHA256": "83de4813d9cae927d86292fa4c30ad26946c26d9078295cf5fe9368439d1e358",
+      "newBytes": 21547,
+      "newSHA256": "5de58350873214f2e345bddff6689cba1aa24021063327b6747f789ff11a40b8",
+      "newGitBlob": "e95f12b2d9cd939c22dcaf78c4a283ebe3ebf480",
+      "mode": "100644",
+      "wholeInverseExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/service-shapes.mjs",
+      "oldBytes": 3988,
+      "oldSHA256": "eed9da2be6229161f5781c29ee47c2535383b36bfa1c09556a67008ea073a57d",
+      "newBytes": 4000,
+      "newSHA256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427",
+      "newGitBlob": "a757b3d455ac3f45c002fcdb46dde12a240856dc",
+      "mode": "100644",
+      "wholeInverseExact": true
+    }
+  ],
+  "native": "NOT_RUN"
+}

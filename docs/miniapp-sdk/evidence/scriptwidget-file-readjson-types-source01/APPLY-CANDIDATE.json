@@ -1,0 +1,16 @@
+{
+  "atUTC": "2026-12-10T13:06:47.544539+00:00",
+  "baselineResultSHA256": "906e65afbaab85902529bb915cc4e12cd6c05ea58c51ea484ef3235899b9cfdc",
+  "baselineClosureSHA256": "67ed09827e7998dadf4cb2dcd3c131d7ea192f7fd89a2466dc487b9e6b1a227d",
+  "baselineClassification": "Type mismatch reproduced; independent pre-existing manifest digest staleness also preserved.",
+  "changedPaths": [
+    "Scripts/MiniApps/scriptwidget/service-shapes.mjs"
+  ],
+  "readsetAllOthersExact": true,
+  "sourceSHA256": "447915c7602e466578791d9203fbebfe8af8f334482662f88227e191452a1427",
+  "testSHA256": "c3fcbc9c70c510f81c598b865cc86ae5cab9d631b568b3f6432605ef09e086c5",
+  "originalGeneratorSHA256": "43a35a5015598ff7bce2fdd773f34c178bb341981c47fddfc5dad447f6a4856a",
+  "freeBytes": 5884534784,
+  "memAvailableBytes": 7252246528,
+  "native": "NOT_RUN"
+}
