@@ -98,7 +98,14 @@ public enum HanlinAppleJSONValueTransport {
             guard !path.isEmpty else { throw Error.emptyOrOverlappingPath }
             for other in valuePaths.prefix(index) {
                 let common = min(path.count, other.count)
-                guard !path.prefix(common).elementsEqual(other.prefix(common)) else {
+                // Object lookup below uses exact UTF-8 keys. Canonically
+                // equivalent spellings can identify distinct JSON members.
+                guard !path.prefix(common).elementsEqual(other.prefix(common), by: { left, right in
+                    if case .key(let leftKey) = left, case .key(let rightKey) = right {
+                        return leftKey.utf8.elementsEqual(rightKey.utf8)
+                    }
+                    return left == right
+                }) else {
                     throw Error.emptyOrOverlappingPath
                 }
             }
