@@ -353,7 +353,6 @@ public struct HanlinChatRequestBuilder: Sendable {
     ) throws -> URLRequest {
         let baseName = configuration.baseModelID.isEmpty ? restoreBaseModelName(from: configuration.modelID) : configuration.baseModelID
         var endpointURL = configuration.endpoint
-        let urlStr = endpointURL.absoluteString
 
         if !stream {
             guard var components = URLComponents(url: endpointURL, resolvingAgainstBaseURL: true) else {
@@ -378,7 +377,8 @@ public struct HanlinChatRequestBuilder: Sendable {
                 throw HanlinChatError.invalidRequest("Invalid Gemini endpoint.")
             }
             endpointURL = url
-        } else if urlStr.contains(":streamGenerateContent") {
+        } else if URLComponents(url: endpointURL, resolvingAgainstBaseURL: true)?.percentEncodedPath
+            .hasSuffix(":streamGenerateContent") == true {
             var components = URLComponents(url: endpointURL, resolvingAgainstBaseURL: true)
             var items = components?.queryItems ?? []
             if !items.contains(where: { $0.name == "alt" }) {
