@@ -225,7 +225,10 @@ class LocalGaugeRunner(gauge.GaugeRunner):
         path = Path(self.execution_binding["phaseAdmissionReferences"][phase])
         native.require(path.is_relative_to(self.execution_binding["sessionRoot"])
                        and path.resolve() == path, "Phase reference must be in this owned session")
-        until = time.monotonic() + min(self.limit(120), self.remaining() - 20)
+        # Resource coordination can cross several remote calls. Keep that wait
+        # finite inside the original execution envelope and cleanup reserve;
+        # the admission must still be fresh when the next native phase starts.
+        until = time.monotonic() + min(self.limit(600), self.remaining() - 20)
         self.data["status"] = "AWAITING_LOCAL_PHASE_ADMISSION"
         self.data["awaitingPhase"] = phase
         self.save()
@@ -234,7 +237,7 @@ class LocalGaugeRunner(gauge.GaugeRunner):
             native.require(self.free() >= budget["peerGrowthBytes"] + budget["osMarginBytes"],
                            "Capacity deteriorated during finite phase handoff")
             time.sleep(min(1, max(0, until - time.monotonic())))
-        native.require(path.exists(), "Fresh " + phase + " admission did not arrive within120s")
+        native.require(path.exists(), "Fresh " + phase + " admission did not arrive within600s")
         native.require(regular(path).stat().st_uid == os.getuid(), "Phase reference has another owner")
         reference = json.loads(path.read_bytes())
         admitted = document(reference)
@@ -426,8 +429,8 @@ class LocalGaugeRunner(gauge.GaugeRunner):
             completed = self.allocation(closed=True)
             native.require(completed["chargedNewBytes"] <= OWN_BYTES["build"], "Final build/preparation allocation exceeded")
             self.data["completedBuildAllocation"] = completed
-            self.stage_baseline = {row["path"]: row["allocatedBytes"] for row in completed["roots"]}
             self.require_phase_admission("test")
+            self.stage_baseline = {row["path"]: row["allocatedBytes"] for row in completed["roots"]}
             self.stage = "test"
             self.disk_admission("test", "before-owned-boot")
         return super().original_phase(spec, interval=interval, allow_failure=allow_failure)
