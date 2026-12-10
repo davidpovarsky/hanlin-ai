@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-10T07:48:26.190875+00:00",
+  "head": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "phase": "candidate01",
+  "originalCommands": 1,
+  "selectedMethods": 15,
+  "records": [
+    {
+      "name": "graph-tests",
+      "resultSHA256": "c0fae0d423761324cdd50a0457ef8a1c8b3a09d74ac2b6064f3abd9c1e14385f",
+      "returncode": 0,
+      "knownClosure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      }
+    }
+  ],
+  "success": true,
+  "all5InputsUnchangedDuringCommand": true,
+  "physicalInputsAndToolExact": true,
+  "original13MethodBodiesPreserved": true,
+  "temporaryRootEmpty": true,
+  "allocatedAfterBytes": 417792,
+  "maxChildRSSKiB": 26740,
+  "driverPeakRSSKiB": 25368,
+  "baselineFailureRequiresIndependentRootClassification": true,
+  "nativeAcceptance": "NOT_INFERRED"
+}

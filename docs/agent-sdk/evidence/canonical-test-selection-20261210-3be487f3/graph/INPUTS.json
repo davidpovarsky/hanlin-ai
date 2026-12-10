@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "scope": "CANONICAL_TEST_SELECTION_GRAPH_ONLY",
+  "baseCommit": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887",
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3",
+  "files": [
+    {
+      "path": "Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "baseline01": {
+        "bytes": 24324,
+        "sha256": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee",
+        "gitBlob": "adb6626effc0bf6f3c7f6c1648eaba34a8824808"
+      },
+      "candidate01": {
+        "bytes": 24324,
+        "sha256": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee",
+        "gitBlob": "adb6626effc0bf6f3c7f6c1648eaba34a8824808"
+      }
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "gitMode": "100755",
+      "physicalMode": 493,
+      "baseline01": {
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+        "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934"
+      },
+      "candidate01": {
+        "bytes": 29635,
+        "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+        "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934"
+      }
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "baseline01": {
+        "bytes": 30015,
+        "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+        "gitBlob": "503fef2271b52deb9ae98139673f6604c7a6c935"
+      },
+      "candidate01": {
+        "bytes": 31443,
+        "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be",
+        "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd"
+      }
+    },
+    {
+      "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "baseline01": {
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+        "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53"
+      },
+      "candidate01": {
+        "bytes": 27514,
+        "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+        "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53"
+      }
+    },
+    {
+      "path": "Scripts/ProductSplit/extension_inventory.py",
+      "gitMode": "100644",
+      "physicalMode": 420,
+      "baseline01": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+      },
+      "candidate01": {
+        "bytes": 4427,
+        "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+        "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0"
+      }
+    }
+  ],
+  "expectedMethods": [
+    "DynamicPackageBoundaryTests.test_actual_generator_retains_two_dynamic_product_edges_and_excludes_only_new_app_manifest",
+    "DynamicPackageBoundaryTests.test_selected_native_api_profile_does_not_retain_node_or_its_binary",
+    "DynamicPackageBoundaryTests.test_generator_rejects_a_static_bypass_to_a_retained_module",
+    "DynamicPackageBoundaryTests.test_existing_flattened_modules_still_flatten_but_retained_product_does_not",
+    "DynamicPackageBoundaryTests.test_installer_selects_transitive_packages_original_sources_and_binaries_once",
+    "DynamicPackageBoundaryTests.test_nativescript_dynamic_owner_keeps_original_sibling_binary_locations",
+    "DynamicPackageBoundaryTests.test_unreferenced_nested_product_never_materializes_its_sources",
+    "DynamicPackageBoundaryTests.test_installer_rejects_missing_product_and_duplicate_module_owner",
+    "DynamicPackageBoundaryTests.test_installer_rejects_unavailable_transitive_manifest",
+    "DynamicPackageBoundaryTests.test_path_escape_and_symlink_boundary_are_rejected_before_evaluation",
+    "DynamicPackageBoundaryTests.test_installer_detects_transitive_product_cycle",
+    "DynamicPackageBoundaryTests.test_read_only_closure_check_detects_missing_sources_and_manifest_drift",
+    "DynamicPackageBoundaryTests.test_generator_rejects_ambiguous_package_names_and_generic_path_identities",
+    "DynamicPackageBoundaryTests.test_explicit_test_roots_reuse_existing_closure_and_renderer",
+    "DynamicPackageBoundaryTests.test_invalid_test_roots_and_profile_combinations_reject"
+  ],
+  "oldMethodCount": 13,
+  "newMethodCount": 2,
+  "baselineDifference": [
+    "Scripts/SDK/generate_manifest.py"
+  ],
+  "runtime": "NOT_RUN",
+  "originalControl": {
+    "path": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/media-replay-manual-validation-source01/driver-source01/RUN.py",
+    "sha256": "dcf5e9c8996599a647886a3d4716c45bb89a3ab60ae42380d4c5bd2c8bb551a2",
+    "loopSHA256": "e8fa95d34ec6ac56ff2a95ae735cadd04d0e02f667b62f5e5b5838ee29a31603"
+  },
+  "testSource": "adb6626effc0bf6f3c7f6c1648eaba34a8824808",
+  "tool": {
+    "requestedPath": "/usr/bin/python3",
+    "resolvedPath": "/usr/bin/python3.12",
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "bytes": 8025024,
+    "mode": 493,
+    "uid": 0,
+    "nlink": 1
+  },
+  "admission": {
+    "tmpfsMinimumFreeBytes": 3573547008,
+    "minimumMemAvailableBytes": 6845104128,
+    "retainedScopeCapBytes": 67108864,
+    "addressSpacePerProcessBytes": 268435456,
+    "perFileBytes": 8388608,
+    "childSeconds": 60,
+    "termSeconds": 5,
+    "killSeconds": 2,
+    "providerSeconds": 180,
+    "yourMemoryScopeMiB": 512,
+    "originalMntWriteProhibitionBelowBytes": 5368709120
+  },
+  "futureActual": {
+    "notice": null,
+    "authority": null,
+    "sourcePhysicalIdentity": null,
+    "provider": null,
+    "pid": null,
+    "pgid": null,
+    "baselineResult": null,
+    "candidateResult": null
+  },
+  "candidateCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "candidateTree": "7da19bc02c4b952d0fb22e641504cdd6eb694d9c"
+}

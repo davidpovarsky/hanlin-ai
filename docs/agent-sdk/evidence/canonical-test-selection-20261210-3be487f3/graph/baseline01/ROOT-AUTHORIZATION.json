@@ -1,0 +1,43 @@
+{
+  "kind": "ROOT_CANONICAL_GRAPH_TEST_AUTHORITY",
+  "approved": true,
+  "phase": "baseline01",
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3",
+  "driverSHA256": "80d349c652a91af62d4ddd16211c24960ca91a47f51b3bfb68245ee81d71e913",
+  "inputVectorSHA256": "d07ca02e45ca853f91f9eae215b18717529188259c71eca05ff49da62c5b9cfc",
+  "resourceNotice": "msg-592054391b874a05925a5455319bd0e8",
+  "resourceComparison": {
+    "tmpfsMinimumFreeBytes": 3573547008,
+    "minimumMemAvailableBytes": 6845104128,
+    "retainedScopeCapBytes": 67108864,
+    "addressSpacePerProcessBytes": 268435456,
+    "perFileBytes": 8388608,
+    "childSeconds": 60,
+    "termSeconds": 5,
+    "killSeconds": 2,
+    "providerSeconds": 180,
+    "yourMemoryScopeMiB": 512,
+    "originalMntWriteProhibitionBelowBytes": 5368709120
+  },
+  "priorBaseline": null,
+  "actualGrant": {
+    "atUTC": "2026-12-10T07:36:03.049846+00:00",
+    "grant": {
+      "ack_at": null,
+      "ack_count": 0,
+      "body": "Root authorizes Share9c293 ONE baseline with reviewed driver3741fdf/80d349 and vector91eb969/d07ca; full15 original unittest methods, candidate test/installer with oldfd3 generator. Exclusive /dev/shm/hanlin-sdk-canonical-test-selection-3be487f3; max64MiB retained/.5GiB RAM including tmpfs, replacing only current Share16MiB/.125 metadata. OldopaqueShare5d7d64/.25 retained. Explicit reviewed tmpfs3408MiB/MemAvailable6528MiB comparison carries opaque and named future growth with OS margins; original /mnt5GiB source-write prohibition unchanged. Stage and Popen require fresh guards. Original60/5/2 control, AS256MiB per process, log8MiB, outer180 unchanged. Preserve natural failed baseline/full logs; candidate remains ungranted pending independent Root classification and physical closure. No Mac, Git checkout/index, shared config, cleanup or native action. Scope finite through actual baseline closure.",
+      "created_at": 1796888065,
+      "id": "msg-592054391b874a05925a5455319bd0e8",
+      "kind": "update",
+      "principal": "sentinelx",
+      "project": "iTorahShortcutsKit",
+      "reference": "https://github.com/davidpovarsky/hanlin-ai/commit/f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+      "reply_to": null,
+      "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "subject": "COMMIT one canonical SDK graph baseline64MiB/.5GiB in exclusive tmpfs",
+      "target": "all"
+    },
+    "inboxSHA256": "8c95de2a699a2b04053867fa7cc6bdecb33ca4244dce5a105ab63863d604fa59",
+    "noMessageSent": true
+  }
+}

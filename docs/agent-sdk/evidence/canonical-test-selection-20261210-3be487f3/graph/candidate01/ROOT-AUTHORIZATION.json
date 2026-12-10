@@ -1,0 +1,48 @@
+{
+  "kind": "ROOT_CANONICAL_GRAPH_TEST_AUTHORITY",
+  "approved": true,
+  "phase": "candidate01",
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3",
+  "driverSHA256": "80d349c652a91af62d4ddd16211c24960ca91a47f51b3bfb68245ee81d71e913",
+  "inputVectorSHA256": "d07ca02e45ca853f91f9eae215b18717529188259c71eca05ff49da62c5b9cfc",
+  "resourceNotice": "msg-8bb60eb2621642bd8d2fa068d08b8678",
+  "resourceComparison": {
+    "tmpfsMinimumFreeBytes": 3573547008,
+    "minimumMemAvailableBytes": 6845104128,
+    "retainedScopeCapBytes": 67108864,
+    "addressSpacePerProcessBytes": 268435456,
+    "perFileBytes": 8388608,
+    "childSeconds": 60,
+    "termSeconds": 5,
+    "killSeconds": 2,
+    "providerSeconds": 180,
+    "yourMemoryScopeMiB": 512,
+    "originalMntWriteProhibitionBelowBytes": 5368709120
+  },
+  "priorBaseline": {
+    "classification": "EXPECTED_FEATURE_ABSENCE",
+    "resultSHA256": "745f78502dc835e684bd74e433835f71e7ea904f874ed9cd1417b862980f2f87",
+    "providerTerminalSHA256": "eeb18474f8e02b9abaa164333e17ce12abf77571d91ee8182a90ef02b6137998",
+    "rootClosureSHA256": "ba8f387c2aa17253ef03b872c35e824213c4e84451589c8bd648659e1f3db0a3"
+  },
+  "actualGrant": {
+    "atUTC": "2026-12-10T07:47:39.485671+00:00",
+    "grant": {
+      "id": "msg-8bb60eb2621642bd8d2fa068d08b8678",
+      "created_at": 1796888835,
+      "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "principal": "sentinelx",
+      "target": "all",
+      "project": "iTorahShortcutsKit",
+      "kind": "update",
+      "subject": "RELEASE graph baseline592; COMMIT one exact candidate64MiB/.5GiB",
+      "body": "Original graph baseline job3df3a14fdb64 ended natural1 at07:41:01; Root independent c7eeffc0 at07:45 proves controller118483/PG118482 and child118485/PG118485 absent twice, namespace rows empty, exact five physical inputs/Python/authority unchanged and tempempty. All13 original methods PASS; two new methods give15 exact unsupported include_test_targets error records. Genuine baseline FAILED remains preserved/classified EXPECTED_FEATURE_ABSENCE. Release only baseline592 phase; retained233472B+Rootclosure remain. Root now authorizes ONE candidate01 of frozen driver80d349/vector d07ca, samefull15 methods and f271 production hashes; replaces baseline64MiB/.5GiB scope, not additive. Fresh tmpfs3408MiB/Mem6528MiB guards mandatory at stage and Popen; original60/5/2/AS256/log8/provider180 unchanged. No oldopaque5d7d release, no Mac/Swift/fullinstaller or source edits. Candidate result and independent Root closure required before acceptance.",
+      "reference": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/ROOT-CLOSURE.json",
+      "reply_to": null,
+      "ack_at": null,
+      "ack_count": 0
+    },
+    "inboxSHA256": "58ab59cfed9d6ac81266dbb3e959ff6cb0cbc740f020dd8e3f06c57b88048773",
+    "noMessageSent": true
+  }
+}

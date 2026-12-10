@@ -1,0 +1,122 @@
+{
+  "kind": "EXACT_GRAPH_BASELINE_STAGE",
+  "atUTC": "2026-12-10T07:40:35.254942+00:00",
+  "before": {
+    "atUTC": "2026-12-10T07:40:35.251447+00:00",
+    "tmpfsFreeBytes": 4605198336,
+    "memAvailableBytes": 7589027840,
+    "namespaceAbsent": true,
+    "pythonSHA256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "stagePID": 118367,
+    "stagePGID": 118366
+  },
+  "namespace": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3",
+  "phase": "baseline01",
+  "sourceFileCount": 5,
+  "rows": [
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/tests/test_dynamic_package_boundaries.py",
+      "bytes": 24324,
+      "sha256": "8784d5e7ae088ea03e4ed38db48e8de8e1a846566b074d25077e055ea04824ee",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41277,
+      "mtimeNs": 1796888435251851508
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/install.py",
+      "bytes": 29635,
+      "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5",
+      "mode": 493,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41278,
+      "mtimeNs": 1796888435252114386
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/SDK/generate_manifest.py",
+      "bytes": 30015,
+      "sha256": "2fe5defc14d3b2c803ca5408e2fd9052f9910464efcfbeb7029df0b606652303",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41279,
+      "mtimeNs": 1796888435252429094
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/CI/IntegrationValidation/project_graph.py",
+      "bytes": 27514,
+      "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41282,
+      "mtimeNs": 1796888435252675091
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/source/Scripts/ProductSplit/extension_inventory.py",
+      "bytes": 4427,
+      "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41284,
+      "mtimeNs": 1796888435252879145
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/RUN.py",
+      "bytes": 9355,
+      "sha256": "80d349c652a91af62d4ddd16211c24960ca91a47f51b3bfb68245ee81d71e913",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41285,
+      "mtimeNs": 1796888435252976211
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/INPUTS.json",
+      "bytes": 5988,
+      "sha256": "d07ca02e45ca853f91f9eae215b18717529188259c71eca05ff49da62c5b9cfc",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41286,
+      "mtimeNs": 1796888435253083965
+    },
+    {
+      "path": "/dev/shm/hanlin-sdk-canonical-test-selection-3be487f3/baseline01/ROOT-AUTHORIZATION.json",
+      "bytes": 2509,
+      "sha256": "efb29d57eb4e56a5c876dd5b771d7ee1d31823bb4029f0902d684c2ba27001e6",
+      "mode": 420,
+      "uid": 0,
+      "gid": 0,
+      "nlink": 1,
+      "device": 26,
+      "inode": 41287,
+      "mtimeNs": 1796888435253177877
+    }
+  ],
+  "allocatedBeforeReceiptBytes": 151552,
+  "rootNotice": "msg-592054391b874a05925a5455319bd0e8",
+  "candidateCommit": "f271a27f702837f5e2f0f3ea831f8c7431495fd2",
+  "baselineGeneratorCommit": "fd3a1b5c74f81c6425b6f4eeae989dcfef67c887",
+  "driverNotYetInvoked": true,
+  "candidateNotStaged": true,
+  "nativeAcceptance": "NOT_RUN",
+  "mntProjectWrites": 0
+}
