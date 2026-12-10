@@ -197,7 +197,12 @@ export function createHostServicesForBridge(bridge: NativeRuntimeBridge) {
   function surface<T>(operation: string, payload: unknown = {}): Promise<T> {
     return new Promise((resolve, reject) => {
       boundBridge.sendRequestActionCapabilityPayloadJSONCompletion(
-        'hanlin.host-services', operation, 'live-activity', JSON.stringify(payload), (receipt, error) => {
+        'hanlin.host-services', operation, 'live-activity', JSON.stringify(payload, (_key, value: unknown) => {
+          if (typeof value === 'number' && !Number.isFinite(value)) {
+            throw new Error('Live Activity payload contains a non-finite number.');
+          }
+          return value;
+        }), (receipt, error) => {
           if (error !== null) { reject(new Error(error)); return; }
           if (receipt === null) { reject(new Error('Live Activity operation returned no result.')); return; }
           try { resolve(JSON.parse(receipt) as T); } catch { reject(new Error('Live Activity operation returned invalid JSON.')); }

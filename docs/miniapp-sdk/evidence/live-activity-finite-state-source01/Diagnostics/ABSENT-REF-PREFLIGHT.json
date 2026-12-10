@@ -1,0 +1,35 @@
+{
+  "failedProvider": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cb47ef19acd44914b0b8ccd92f3552ea/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cb47ef19acd44914b0b8ccd92f3552ea/script.py\", line 31, in <module>\n    r=subprocess.run(GC+['--git-dir='+str(G),'show-ref','--verify','refs/heads/'+BR],env=env,capture_output=True,timeout=15);assert r.returncode==1 and not r.stdout\n                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.25,
+    "returncode": 1,
+    "hub_request_id": "hreq_231dc8b44b734140"
+  },
+  "readback": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c0e973cab43b4d88a1ce74852de5aa83/script.py"
+    ],
+    "output": "{\"command\": [\"/usr/bin/git\", \"--no-optional-locks\", \"-c\", \"core.packedGitWindowSize=8m\", \"-c\", \"core.packedGitLimit=16m\", \"-c\", \"core.preloadIndex=false\", \"-c\", \"index.threads=1\", \"--git-dir=/mnt/development/projects/git-mirrors/hanlin-ai.git\", \"show-ref\", \"--verify\", \"refs/heads/fix/live-activity-finite-state-20261210-3be487f3\"], \"returncode\": 128, \"stdout\": \"\", \"stderr\": \"fatal: 'refs/heads/fix/live-activity-finite-state-20261210-3be487f3' - not a valid ref\\n\", \"evidenceExists\": false, \"worktreeExists\": false, \"adminExists\": false, \"branchLooseExists\": false}",
+    "duration": 0.09,
+    "returncode": 0
+  },
+  "correction": "Only absent-ref probe adds original Git --quiet; first assertion failed before evidence mkdir/worktree/ref/index mutation. No product execution.",
+  "originalSourceSHA": "stored LiveActivitySetupSource073"
+}

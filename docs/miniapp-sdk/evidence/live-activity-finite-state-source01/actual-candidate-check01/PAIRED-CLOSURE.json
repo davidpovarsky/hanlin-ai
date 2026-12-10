@@ -1,0 +1,43 @@
+{
+  "phase": "candidate-check",
+  "atUTC": "2026-12-10T05:23:40.437738+00:00",
+  "providerJob": "job_0c810511cdd5",
+  "providerSHA256": "c3892dad59afb97d578a3a11a3444b436e71313a8f2a52a8b3d33ea397527e23",
+  "resultSHA256": "f9b30eb4a6b830c9f8425066b604c65102d52bbd8433a3cdd83adcfe28131204",
+  "commandExit": 0,
+  "timedOut": false,
+  "signals": [],
+  "observations": [
+    {
+      "atUTC": "2026-12-10T05:23:39.213965+00:00",
+      "pid": 51103,
+      "pgid": 51103,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "all196IdentitiesExact": true,
+      "identitiesSHA256": "9d395aa92d9f62b2f4eeab35bd2cddba01a2393b2e823c1973a4ed26d53f4352",
+      "dependencyLinksExact": 2
+    },
+    {
+      "atUTC": "2026-12-10T05:23:40.329407+00:00",
+      "pid": 51103,
+      "pgid": 51103,
+      "closure": {
+        "pid": "ESRCH",
+        "pgid": "ESRCH"
+      },
+      "all196IdentitiesExact": true,
+      "identitiesSHA256": "9d395aa92d9f62b2f4eeab35bd2cddba01a2393b2e823c1973a4ed26d53f4352",
+      "dependencyLinksExact": 2
+    }
+  ],
+  "sourceRows": 40,
+  "dependencyRows": 144,
+  "ownedMetadataRows": 6,
+  "retainedRows": 6,
+  "knownProcessClosureOnly": true,
+  "status": " M AI_HLY/Downstream/RuntimeCore/Node/Host/workspace-types.mjs\n M Packages/HanlinExpoUI/src/host-services.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/apple-services.mjs\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/index.mjs\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/miniapp-assistant.mjs\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.d.ts\n M Packages/HanlinNativeScriptRuntime/Sources/HanlinNativeScriptRuntime/Resources/NativeScriptSharedRuntime/@hanlin/host-services/system-surfaces.mjs\n M Scripts/Expo/Tests/host-services.test.mjs\n M Scripts/NativeScript/Tests/live-activities.test.mjs\n M Scripts/NativeScript/host-services.ts\n",
+  "native": "NOT_RUN"
+}

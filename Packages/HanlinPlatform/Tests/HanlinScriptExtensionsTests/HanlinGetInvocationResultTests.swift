@@ -66,7 +66,7 @@ struct HanlinGetInvocationResultTests {
         try store.complete(try #require(nestedClaim), status: .succeeded,
                            value: .object(["bytes": .data(Data([0, 255]))]))
         let before = try store.receipt(for: nested.id)
-        #expect(throws: (any Error).self) {
+        #expect(throws: HanlinContractError.binaryNotRepresentable(destination: "json", path: "/bytes")) {
             try HanlinInvocationResultFile.read(nested.id, from: store)
         }
         #expect(try store.receipt(for: nested.id) == before)

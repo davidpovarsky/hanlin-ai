@@ -1,0 +1,674 @@
+▶ Live Activity state rejects non-finite JSON before native dispatch
+  ✖ start: NaN: direct (5.946839ms)
+  ✖ start: NaN: nested (0.866846ms)
+  ✖ start: positive infinity: direct (0.78521ms)
+  ✖ start: positive infinity: nested (0.804394ms)
+  ✖ start: negative infinity: direct (0.643054ms)
+  ✖ start: negative infinity: nested (0.59566ms)
+  ✖ update: NaN: direct (0.695422ms)
+  ✖ update: NaN: nested (1.299785ms)
+  ✖ update: positive infinity: direct (0.798148ms)
+  ✖ update: positive infinity: nested (0.842794ms)
+  ✖ update: negative infinity: direct (0.427582ms)
+  ✖ update: negative infinity: nested (0.498766ms)
+  ✖ end: NaN: direct (0.582655ms)
+  ✖ end: NaN: nested (0.342564ms)
+  ✖ end: positive infinity: direct (0.605447ms)
+  ✖ end: positive infinity: nested (0.332264ms)
+  ✖ end: negative infinity: direct (0.576338ms)
+  ✖ end: negative infinity: nested (0.612207ms)
+✖ Live Activity state rejects non-finite JSON before native dispatch (27.274586ms)
+✔ Live Activity state preserves null and finite values with complete native receipts (1.813406ms)
+✔ Live Activity state preserves native failures without retrying (1.1395ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 2
+ℹ fail 19
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 184.586209
+
+✖ failing tests:
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ start: NaN: direct (5.946839ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.start',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       root: {
+  +         kind: 'text',
+  +         properties: {
+  +           text: 'state'
+  +         }
+  +       },
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.start', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ start: NaN: nested (0.866846ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.start',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       root: {
+  +         kind: 'text',
+  +         properties: {
+  +           text: 'state'
+  +         }
+  +       },
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.start', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ start: positive infinity: direct (0.78521ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.start',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       root: {
+  +         kind: 'text',
+  +         properties: {
+  +           text: 'state'
+  +         }
+  +       },
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.start', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ start: positive infinity: nested (0.804394ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.start',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       root: {
+  +         kind: 'text',
+  +         properties: {
+  +           text: 'state'
+  +         }
+  +       },
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.start', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ start: negative infinity: direct (0.643054ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.start',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       root: {
+  +         kind: 'text',
+  +         properties: {
+  +           text: 'state'
+  +         }
+  +       },
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.start', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ start: negative infinity: nested (0.59566ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.start',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       root: {
+  +         kind: 'text',
+  +         properties: {
+  +           text: 'state'
+  +         }
+  +       },
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.start', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ update: NaN: direct (0.695422ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.update',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.update', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ update: NaN: nested (1.299785ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.update',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.update', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ update: positive infinity: direct (0.798148ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.update',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.update', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ update: positive infinity: nested (0.842794ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.update',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.update', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ update: negative infinity: direct (0.427582ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.update',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.update', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ update: negative infinity: nested (0.498766ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.update',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.update', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ end: NaN: direct (0.582655ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.end',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.end', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ end: NaN: nested (0.342564ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.end',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.end', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ end: positive infinity: direct (0.605447ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.end',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.end', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ end: positive infinity: nested (0.332264ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.end',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.end', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ end: negative infinity: direct (0.576338ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.end',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: null
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.end', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Scripts/NativeScript/Tests/live-activities.test.mjs:52:17
+✖ end: negative infinity: nested (0.612207ms)
+  AssertionError [ERR_ASSERTION]: Invalid state must not reach the native Live Activity provider
+  + actual - expected
+  
+  + [
+  +   {
+  +     action: 'liveActivities.end',
+  +     capability: 'live-activity',
+  +     payload: {
+  +       activityID: 'native-state-fixture',
+  +       state: {
+  +         items: [
+  +           {
+  +             value: null
+  +           }
+  +         ]
+  +       }
+  +     },
+  +     target: 'hanlin.host-services'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:71:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3/Scripts/NativeScript/Tests/live-activities.test.mjs:52:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { target: 'hanlin.host-services', action: 'liveActivities.end', capability: 'live-activity', payload: [Object] } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

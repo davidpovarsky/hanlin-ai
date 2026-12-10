@@ -1,0 +1,86 @@
+{
+  "atUTC": "2026-12-10T05:26:45.732307+00:00",
+  "runtimeNoticeClosed": "msg-b1562b4817c64a12bd49e6702e2e2c0c",
+  "sourceNoticeResumed": "msg-078bce736c884ac2adaf8700445ebb12",
+  "sourceEnvelope": {
+    "diskBytes": 16777216,
+    "ramBytes": 134217728,
+    "sequentialNotAdditional": true
+  },
+  "allocations": {
+    "/mnt/development/projects/worktrees/hanlin-live-activity-finite-state-3be487f3": 851968,
+    "/mnt/development/projects/git-mirrors/hanlin-ai.git/worktrees/hanlin-live-activity-finite-state-3be487f3": 5132288,
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01": 1949696
+  },
+  "totalOwnedAllocatedBytes": 7933952,
+  "transientIndexBytes": 5087687,
+  "totalPlusTransient": 13021639,
+  "gates": {
+    "freeBytes": 5870194688,
+    "memAvailableBytes": 7475924992
+  },
+  "results": [
+    {
+      "phase": "baseline-ns",
+      "resultSHA256": "510411f6a1a4418870d4cf1c93af5a4eccf7f36dd7ca0f567763d8582432d53e",
+      "pairedClosureSHA256": "ed66b076a041b377ec9b6ab916217066e493b6ed2c9df9bb48652638a18552d9",
+      "nodeExit": 1
+    },
+    {
+      "phase": "baseline-expo",
+      "resultSHA256": "9f113072a6bb7960efdfc5065dc19dd5515f526bd98935966a6c362ba79c57c6",
+      "pairedClosureSHA256": "2edaa5e4b9424f91442007a1d4a0c8a3ebe7e785f16d6c03ca5ff09459c41e8a",
+      "nodeExit": 1
+    },
+    {
+      "phase": "generator-write",
+      "resultSHA256": "2d386e8d4c12065dc37f79732ef7f1f8a6983f251e94371df42bf1efa5be7020",
+      "pairedClosureSHA256": "6f5fcf6b3776a73194b1a9d9c090b9d604ffee573dc29f6a393eb3703a4e1a84",
+      "nodeExit": 0
+    },
+    {
+      "phase": "candidate-check",
+      "resultSHA256": "f9b30eb4a6b830c9f8425066b604c65102d52bbd8433a3cdd83adcfe28131204",
+      "pairedClosureSHA256": "66c60443242fd2b2b736e6fb1a12ce3bab95cb9f9aa1c859dd2dd228501cf9fa",
+      "nodeExit": 0
+    },
+    {
+      "phase": "candidate-ns",
+      "resultSHA256": "9a0c0ce4095c93749331e08316813cff71dc790db60bc40868ed5fbebffd103e",
+      "pairedClosureSHA256": "9e5e5752d6149d7cc2922f58d63d0a71160aa8c0bb56087a8466c349af366f21",
+      "nodeExit": 0
+    },
+    {
+      "phase": "candidate-expo",
+      "resultSHA256": "4c5e5871c2e1bd5683ae02237bf3f25ecfb41f7aa153b3da35d8f1dad28ab7fe",
+      "pairedClosureSHA256": "0352c3b8bf4c7cb2d805571a5455e79efe24b653f46ab0948799a15316920f85",
+      "nodeExit": 0
+    }
+  ],
+  "noticeArgv": [
+    "/usr/bin/python3",
+    "/opt/project-heartbeat/agent_inbox.py",
+    "send",
+    "--agent",
+    "agent-14daa35ad629433db81cee0c1ee427f6",
+    "--to",
+    "all",
+    "--project",
+    "iTorahShortcutsKit",
+    "--kind",
+    "update",
+    "--subject",
+    "Source Live Activity runtime closed; original metadata scope resumed",
+    "--body",
+    "RELEASE/SEQUENTIAL REPLACEMENT: Source runtime notice msg-b1562b4817c64a12bd49e6702e2e2c0c (256 MiB disk / 1 GiB RAM) is closed after exactly two genuine failed baseline children, one original generator --write, one original --check, and one full affected file for each engine; all six actual known PID/PGID pairs are absent twice in saved scope closures. Candidate NS23 PASS, Expo51 PASS, generator-owned actions/files19 PASS. No native/Swift/Mac execution. Resume only original Source metadata scope msg-078bce736c884ac2adaf8700445ebb12 (16 MiB disk / 128 MiB RAM), within the existing per-agent general forecast and NOT additive. Own retained allocation 7933952 B, with possible transient existing index 5087687 B remains below16 MiB. No physical free-space credit or foreign owner release. Current own-index incident8022 and exact successor263deb remain explicit; old vector/failures preserved. E=/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+    "--ref",
+    "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/live-activity-finite-state-source01",
+    "--reply-to",
+    "msg-b1562b4817c64a12bd49e6702e2e2c0c"
+  ],
+  "noticeReturncode": 0,
+  "noticeStdout": "{\"ok\": true, \"id\": \"msg-9ccde9e225f14dda8e2a2a27eb9f4ea7\", \"created_at\": 1796880405, \"target\": \"all\"}\n",
+  "noticeStderr": "",
+  "native": "NOT_RUN",
+  "physicalReclaimedBytesClaimed": 0
+}
