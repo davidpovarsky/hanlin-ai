@@ -1394,7 +1394,8 @@ public indirect enum HanlinValueSchema: Hashable, Sendable {
             try Self.validateBounds(minimum: minimum, maximum: maximum, label: "array item count")
             try items.validateDefinition()
         case let .object(properties, required, _):
-            let unknownRequired = required.subtracting(Set(properties.keys))
+            let propertyKeyBytes = Set(properties.keys.map { Array($0.utf8) })
+            let unknownRequired = required.filter { !propertyKeyBytes.contains(Array($0.utf8)) }
             guard unknownRequired.isEmpty else {
                 throw HanlinContractError.invalidSchema(
                     reason: "required object properties are undeclared: \(unknownRequired.sorted())"
