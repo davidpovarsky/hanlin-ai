@@ -30,7 +30,10 @@ struct HanlinOriginalScriptWidgetRenderingTests {
             (["thickness": "-1"], "Invalid gauge thickness"),
             (["sections": #"[{"color":"red","value":"-0.5"}]"#], "Invalid gauge sections"),
             (["sections": #"[{"color":"red","value":"nan"}]"#], "Invalid gauge sections"),
-            (["sections": #"[{"color":"red","value":"1e300"}]"#], "Invalid gauge sections")
+            (["sections": #"[{"color":"red","value":"1e300"}]"#], "Invalid gauge sections"),
+            (["type": "system", "value": "inf"], "Invalid gauge value"),
+            (["type": "system", "value": "-1"], "Invalid gauge value"),
+            (["type": "system", "value": -1], "Invalid gauge value")
         ]
         for (index, entry) in cases.enumerated() {
             let element = ScriptWidgetRuntimeElement(tagString: "gauge", props: entry.0, children: [])
@@ -45,6 +48,24 @@ struct HanlinOriginalScriptWidgetRenderingTests {
         #expect(first != second, "Valid original Gauge ignored its native needle value")
         try save(first, name: "gauge-original-valid-a.png")
         try save(second, name: "gauge-original-valid-b.png")
+
+        @MainActor func systemGaugeRaster(_ value: Any) throws -> Data {
+            let element = ScriptWidgetRuntimeElement(tagString: "gauge", props: [
+                "type": "system", "style": "linear", "value": value
+            ], children: [])
+            return try raster(element: frozenElement(element).nativeElement(), context: context)
+        }
+        let numericLow = try systemGaugeRaster(0.2)
+        let stringLow = try systemGaugeRaster("0.2")
+        let numericHigh = try systemGaugeRaster(0.8)
+        let stringHigh = try systemGaugeRaster("0.8")
+        #expect(numericLow == stringLow, "System Gauge changed the numeric 0.2 value when decoded from JSON")
+        #expect(numericHigh == stringHigh, "System Gauge changed the numeric 0.8 value when decoded from JSON")
+        #expect(numericLow != numericHigh, "System Gauge ignored distinct numeric JSON values")
+        try save(numericLow, name: "gauge-system-numeric-low.png")
+        try save(stringLow, name: "gauge-system-string-low.png")
+        try save(numericHigh, name: "gauge-system-numeric-high.png")
+        try save(stringHigh, name: "gauge-system-string-high.png")
     }
 
     @Test(arguments: ["hstack", "vstack", "zstack", "hgrid", "vgrid", "text", "date", "image", "gif", "spacer", "rect", "capsule", "ellipse", "circle", "gauge", "chart", "link", "divider", "line", "roundedrect", "icon", "label", "progress", "ring", "badge", "chip", "stat", "button", "toggle"])
