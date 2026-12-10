@@ -131,7 +131,7 @@ public struct HanlinChatRequestBuilder: Sendable {
         if configuration.temperature >= 0 {
             requestBody["temperature"] = configuration.temperature
         }
-        if configuration.topP > 0 {
+        if configuration.topP >= 0 {
             requestBody["top_p"] = configuration.topP
         }
 
@@ -314,7 +314,7 @@ public struct HanlinChatRequestBuilder: Sendable {
         if configuration.temperature >= 0 {
             body["temperature"] = configuration.temperature
         }
-        if configuration.topP > 0 {
+        if configuration.topP >= 0 {
             body["top_p"] = configuration.topP
         }
         if configuration.supportsReasoning {
@@ -431,7 +431,7 @@ public struct HanlinChatRequestBuilder: Sendable {
         if configuration.temperature >= 0 {
             genConfig["temperature"] = configuration.temperature
         }
-        if configuration.topP > 0 {
+        if configuration.topP >= 0 {
             genConfig["topP"] = configuration.topP
         }
         if configuration.supportsReasoning {
