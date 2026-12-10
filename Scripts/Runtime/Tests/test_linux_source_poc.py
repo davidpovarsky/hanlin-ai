@@ -362,7 +362,7 @@ class ArchiveProfileRoutingTests(unittest.TestCase):
         source = WORKFLOW.read_text()
         declaration = source.split('      archive_profile:\n', 1)[1].split('      source_profile:\n', 1)[0]
         self.assertIn('type: choice', declaration)
-        self.assertIn('options: [pax-utils, curl]', declaration)
+        self.assertIn('options: [pax-utils, curl, nghttp2]', declaration)
         self.assertIn('default: pax-utils', declaration)
         self.assertIn('options: [original-0801, original-0804]', source)
         self.assertIn('default: original-0801', source)
@@ -438,10 +438,69 @@ class ArchiveProfileRoutingTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'UNBOUND'):
             select('curl')
 
+    def test_nghttp2_bound_profile_uses_exact_original_source_vector(self):
+        profiles, select = self.selector()
+        cfg = profiles['nghttp2']
+        selected, selected_cfg = select('nghttp2')
+        self.assertEqual(selected, 'nghttp2')
+        self.assertIs(selected_cfg, cfg)
+        self.assertEqual(cfg['bindingStatus'], 'BOUND')
+        self.assertEqual(cfg['sourceCommit'], 'df9a2a6a334ae3ccbfd4cac6aae3d607a1312109')
+        self.assertEqual(cfg['prefix'], 'docs/runtime/linux/nghttp2-source-ci-20261210')
+        self.assertEqual(cfg['bound'], '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1')
+        self.assertEqual(cfg['outer'], '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1')
+        self.assertEqual(cfg['output'], '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-execution-ff770f81-r1')
+        self.assertEqual(cfg['unit'], 'UNIT7_NGHTTP2_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1')
+        self.assertEqual(cfg['outerSHA256'], 'a563471955fee53fbdd245a12730ed983b4ed7d0c17b730bb24c62648adab9dd')
+        self.assertEqual(cfg['packSHA256'], '8a3f3fcdcc82703def6d6220f60f115409b7c2810ce5b13e175456f7ec17802f')
+        self.assertEqual(cfg['packNativeID'], '6f925f5543d6e9328825ba0378683f238d926a7c')
+        self.assertEqual((cfg['packBytes'], cfg['fixedObjects']), (93719, 25))
+        self.assertEqual(cfg['files'], [
+            [cfg['prefix'] + '/dispatch.bound.py', 'dispatch.py', 4420,
+             'a563471955fee53fbdd245a12730ed983b4ed7d0c17b730bb24c62648adab9dd'],
+            [cfg['prefix'] + '/hosted-source-peer.json', 'hosted-source-peer.json', 15842,
+             'e8df6c1f26068770758f9da7f8b64c97f7737070e6a17ef4aa38a0a4b09065de'],
+            [cfg['prefix'] + '/collector-delta.patch', 'collector-delta.patch', 1380,
+             'be6c89e7bb463bae9e95a48122dea8a14905f5f7b9fc147b1e7e24bc1c27ffab'],
+            [cfg['prefix'] + '/nghttp2-source-objects.pack', 'nghttp2-source-objects.pack', 93719,
+             '8a3f3fcdcc82703def6d6220f60f115409b7c2810ce5b13e175456f7ec17802f'],
+        ])
+        self.assertEqual((cfg['packName'], cfg['fixedReferenceDocuments'], cfg['fixedReferenceBytes']),
+                         ('nghttp2-source-objects.pack', 7, 627256))
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        selector = job.split('      - name: Checkout exact workflow and fixed binding inputs\n', 1)[0]
+        self.assertLess(selector.index("if cfg['bindingStatus'] != 'BOUND':"),
+                        selector.index("with open(os.environ['GITHUB_OUTPUT']"))
+        self.assertLess(job.index('Select the fixed original archive profile'),
+                        job.index('uses: actions/checkout@v7.0.1'))
+
+    def test_nghttp2_incomplete_binding_is_refused_without_changing_existing_profiles(self):
+        fields = ('bindingStatus', 'sourceCommit', 'packNativeID', 'packBytes', 'fixedObjects',
+                  'fixedReferenceDocuments', 'fixedReferenceBytes', 'outerSHA256', 'packSHA256')
+        for key in fields:
+            with self.subTest(key=key):
+                profiles, select = self.selector()
+                existing = {name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl')}
+                profiles['nghttp2'][key] = None
+                with self.assertRaisesRegex(RuntimeError, 'UNBOUND|unbound'):
+                    select('nghttp2')
+                self.assertEqual({name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl')},
+                                 existing)
+        for index in range(4):
+            with self.subTest(file=index):
+                profiles, select = self.selector()
+                existing = {name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl')}
+                profiles['nghttp2']['files'][index][3] = None
+                with self.assertRaisesRegex(RuntimeError, 'unbound'):
+                    select('nghttp2')
+                self.assertEqual({name: json.dumps(profiles[name], sort_keys=True) for name in ('pax-utils', 'curl')},
+                                 existing)
+
     def test_unknown_profiles_never_fall_back_to_pax(self):
         profiles, select = self.selector()
-        self.assertEqual(set(profiles), {'pax-utils', 'curl'})
-        for value in ('Curl', 'unknown', '../curl', 'curl\npax-utils', 'pax-utils; curl'):
+        self.assertEqual(set(profiles), {'pax-utils', 'curl', 'nghttp2'})
+        for value in ('Curl', 'unknown', '../curl', 'curl\npax-utils', 'pax-utils; curl',
+                      'Nghttp2', '../nghttp2', 'nghttp2\ncurl', 'nghttp2; curl'):
             with self.subTest(value=value), self.assertRaisesRegex(RuntimeError, 'Unknown fixed archive profile'):
                 select(value)
 

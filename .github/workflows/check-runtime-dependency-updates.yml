@@ -53,7 +53,7 @@ on:
       archive_profile:
         description: Fixed original archive profile (linux-source-archive only)
         type: choice
-        options: [pax-utils, curl]
+        options: [pax-utils, curl, nghttp2]
         default: pax-utils
       source_profile:
         description: Immutable original SwiptermKit producer and published comparison target (linux-source-poc only)
@@ -1078,7 +1078,35 @@ jobs:
                     'packNativeID': 'abcba7e668689f084a90dbc53203537b40b5b213',
                     'fixedObjects': 25,
                     'fixedReferenceDocuments': 7,
-                    'fixedReferenceBytes': 642466}}
+                    'fixedReferenceBytes': 642466},
+           'nghttp2': {'bindingStatus': 'BOUND',
+            'prefix': 'docs/runtime/linux/nghttp2-source-ci-20261210',
+            'sourceCommit': 'df9a2a6a334ae3ccbfd4cac6aae3d607a1312109',
+            'bound': '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1',
+            'outer': '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1',
+            'output': '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-execution-ff770f81-r1',
+            'unit': 'UNIT7_NGHTTP2_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+            'files': [['docs/runtime/linux/nghttp2-source-ci-20261210/dispatch.bound.py', 'dispatch.py', 4420, 'a563471955fee53fbdd245a12730ed983b4ed7d0c17b730bb24c62648adab9dd'],
+                      ['docs/runtime/linux/nghttp2-source-ci-20261210/hosted-source-peer.json',
+                       'hosted-source-peer.json',
+                       15842,
+                       'e8df6c1f26068770758f9da7f8b64c97f7737070e6a17ef4aa38a0a4b09065de'],
+                      ['docs/runtime/linux/nghttp2-source-ci-20261210/collector-delta.patch',
+                       'collector-delta.patch',
+                       1380,
+                       'be6c89e7bb463bae9e95a48122dea8a14905f5f7b9fc147b1e7e24bc1c27ffab'],
+                      ['docs/runtime/linux/nghttp2-source-ci-20261210/nghttp2-source-objects.pack',
+                       'nghttp2-source-objects.pack',
+                       93719,
+                       '8a3f3fcdcc82703def6d6220f60f115409b7c2810ce5b13e175456f7ec17802f']],
+            'outerSHA256': 'a563471955fee53fbdd245a12730ed983b4ed7d0c17b730bb24c62648adab9dd',
+            'packName': 'nghttp2-source-objects.pack',
+            'packBytes': 93719,
+            'packSHA256': '8a3f3fcdcc82703def6d6220f60f115409b7c2810ce5b13e175456f7ec17802f',
+            'packNativeID': '6f925f5543d6e9328825ba0378683f238d926a7c',
+            'fixedObjects': 25,
+            'fixedReferenceDocuments': 7,
+            'fixedReferenceBytes': 627256}}
 
           def select_fixed_profile(selected):
               selected = selected or 'pax-utils'
