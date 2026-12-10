@@ -44,7 +44,116 @@ def versioned_fixture(root):
     return source, libraries
 
 
+def same_xcode_swift_fixture(root, target):
+    """Original published layout; bytes exercise validation, never native import."""
+    source = root / f"{target}.xcframework"
+    source.mkdir(parents=True)
+    libraries, members = [], []
+    for identifier, variant, triples in (
+        ("ios-arm64", None, ("arm64-apple-ios",)),
+        ("ios-arm64_x86_64-simulator", "simulator",
+         ("arm64-apple-ios-simulator", "x86_64-apple-ios-simulator")),
+    ):
+        framework = source / identifier / f"{target}.framework"
+        modules = framework / "Modules" / f"{target}.swiftmodule"
+        (modules / "Project").mkdir(parents=True)
+        (framework / "Info.plist").write_bytes(plistlib.dumps({"CFBundleExecutable": target}))
+        (framework / target).write_bytes(b"!<arch>\npackaging-only-swift-metadata-fixture")
+        (framework / "Modules/module.modulemap").write_text(f"framework module {target} {{}}\n")
+        for triple in triples:
+            (modules / f"{triple}.abi.json").write_text("{}\n")
+            for member in (f"{triple}.swiftmodule", f"{triple}.swiftdoc",
+                           f"Project/{triple}.swiftsourceinfo"):
+                path = modules / member
+                path.write_bytes(b"packaging-only-metadata: " + member.encode())
+                members.append(path)
+        libraries.append({"LibraryIdentifier": identifier, "LibraryPath": f"{target}.framework",
+                          "SupportedPlatform": "ios",
+                          "SupportedArchitectures": ["arm64", "x86_64"] if variant else ["arm64"],
+                          **({"SupportedPlatformVariant": variant} if variant else {})})
+    (source / "Info.plist").write_bytes(plistlib.dumps({"AvailableLibraries": libraries}))
+    return source, members
+
+
 class NativeArtifactsTests(unittest.TestCase):
+    def test_same_xcode_swift_metadata_roundtrip_preserves_catalog_slice_schema(self):
+        for target in ("ExpoUI", "ExpoAsset"):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source, members = same_xcode_swift_fixture(root, target)
+                libraries = native.framework_libraries(source, target)
+                self.assertFalse(list(source.rglob("*.swiftinterface")))
+                self.assertTrue(all(set(item) == {"identifier", "platform", "variant",
+                    "architectures", "binary", "binarySHA256"} for item in libraries))
+                archive = root / f"{target}.zip"
+                native.archive_paths(archive, [(source, native.PurePosixPath(source.name))])
+                output = root / "installed"
+                output.mkdir()
+                native.extract_verified(archive, native.digest(archive), output, source.name)
+                restored = output / source.name
+                self.assertEqual(native.framework_libraries(restored, target), libraries)
+                for member in members:
+                    self.assertEqual((restored / member.relative_to(source)).read_bytes(), member.read_bytes())
+
+    def test_same_xcode_swift_metadata_requires_each_architecture_and_original_kind(self):
+        for target in ("ExpoUI", "ExpoAsset"):
+            for member_index in range(9):
+                for mutation in ("missing", "empty"):
+                    with self.subTest(target=target, member=member_index, mutation=mutation):
+                        with tempfile.TemporaryDirectory() as directory:
+                            source, members = same_xcode_swift_fixture(Path(directory), target)
+                            libraries = native.framework_libraries(source, target)
+                            member = members[member_index]
+                            member.unlink() if mutation == "missing" else member.write_bytes(b"")
+                            with self.assertRaisesRegex(ValueError, "same-Xcode Swift metadata"):
+                                native.verify_framework_identity(source, {"target": target, "libraries": libraries})
+                            for library in libraries:
+                                self.assertEqual(native.digest(source / library["binary"]), library["binarySHA256"])
+
+    def test_same_xcode_swift_metadata_rejects_abi_only_missing_tree_and_foreign_link(self):
+        for mutation in ("abi-only", "missing-tree", "foreign-link"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source, members = same_xcode_swift_fixture(root, "ExpoUI")
+                libraries = native.framework_libraries(source, "ExpoUI")
+                if mutation == "abi-only":
+                    for member in members:
+                        member.unlink()
+                    self.assertEqual(len(list(source.rglob("*.abi.json"))), 3)
+                elif mutation == "missing-tree":
+                    shutil.rmtree(members[0].parent)
+                else:
+                    foreign = root / "foreign.swiftmodule"
+                    foreign.write_bytes(members[0].read_bytes())
+                    members[0].unlink()
+                    members[0].symlink_to(foreign)
+                with self.assertRaises(ValueError):
+                    native.verify_framework_identity(source, {"target": "ExpoUI", "libraries": libraries})
+
+    def test_check_and_cached_install_reject_missing_swift_module_without_io(self):
+        for operation in ("check", "install"):
+            with self.subTest(operation=operation), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                source, members = same_xcode_swift_fixture(root / "Packages/HanlinExpoRuntime/Artifacts", "ExpoUI")
+                item = {"target": "ExpoUI", "kind": "xcframework", "installPath": native.TARGETS["ExpoUI"],
+                        "checksum": "a" * 64, "libraries": native.framework_libraries(source, "ExpoUI")}
+                catalog = {"state": "published", "releaseTag": "fixture-release",
+                           "artifacts": [item], "supportArtifacts": []}
+                receipt = root / ".hanlin-sdk/native-artifacts-installed.json"
+                native.json_write(receipt, {"paths": {item["installPath"]: item["checksum"]}})
+                before = receipt.read_bytes()
+                members[3].unlink()  # Actual arm64 Simulator import is absent; native bytes still match.
+                with patch.object(native, "verify_source_inputs", return_value="source-fixture"), \
+                        patch.object(native, "source_commit", return_value="source-fixture"), \
+                        patch.object(native, "download", side_effect=AssertionError("Must not download")):
+                    with self.assertRaisesRegex(ValueError, "same-Xcode Swift metadata"):
+                        if operation == "check":
+                            native.verify_installed_source(catalog, root, ["ExpoUI"], False)
+                        else:
+                            native.install(catalog, root, root / "cache", ["ExpoUI"], False)
+                self.assertEqual(receipt.read_bytes(), before)
+                self.assertFalse((root / "cache").exists())
+
     def test_archive_roundtrip_preserves_bytes_permissions_and_internal_symlinks(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
