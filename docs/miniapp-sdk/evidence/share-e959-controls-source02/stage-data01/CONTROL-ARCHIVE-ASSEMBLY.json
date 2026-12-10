@@ -1,0 +1,42 @@
+{
+  "GCPProjectFilesWritten": 0,
+  "MacCalls": 0,
+  "MemAvailableBefore": 7657189376,
+  "atUTC": "2026-12-10T06:47:24.916476+00:00",
+  "bytes": 109476,
+  "controlMemberMapSHA256": "9ff4297c41129ed930fbec2d15738a91dc5a93a83d07bb74f381734a3bd1e5ce",
+  "controllerManifestSHA256": "959eecc9abcf90a31942ccae188c3aee016d3b24929065d74cac6ad71253a85e",
+  "expandedBytes": 652858,
+  "gitBlob": "a6d3c99e7f13f7ad0e1c8589c438f84059e1c995",
+  "memberCount": 8,
+  "memberOrder": [
+    ".storage-pin",
+    "CONTROLLER-MANIFEST.json",
+    "SOURCE-MANIFEST.json",
+    "controller/RUN_CONFIG.json",
+    "controller/phase_guard.py",
+    "controller/qualification_contract.py",
+    "controller/resource_probe.py",
+    "controller/run_native.py"
+  ],
+  "originalFunction": "archive_packet",
+  "originalProducerSHA256": "97bc39c80da07d0766d448d11dc5ea3b3a184be5bbc0eb5e1f0415e70176b326",
+  "peakProcessRSSKiB": 21000,
+  "priorOversizedReturn": "source-only prior in-memory assembly output truncated before JSON intake; no Mac or remote Git mutation; no prior file or archive was written",
+  "relayArchive": {
+    "bytes": 109476,
+    "device": 26,
+    "inode": 41269,
+    "mode": 384,
+    "mtimeNS": 1796885244917407220,
+    "nlink": 1,
+    "path": "/dev/shm/shortcuts-share-e959-1f1-3be487f3-relay01/CONTROLLER-PACKET.tar.gz",
+    "sha256": "6526fd70c1bdd603f29925c40ccf0dcfe4ff9bb8595e9f185871263fe62c7a2b",
+    "uid": 0
+  },
+  "rootFiniteScope": "msg-8a2605a89f7049f5a632c0deab1336fa",
+  "sha256": "6526fd70c1bdd603f29925c40ccf0dcfe4ff9bb8595e9f185871263fe62c7a2b",
+  "status": "ORIGINAL_CONTROL_ARCHIVE_ASSEMBLED_AND_READ_BACK_IN_MEMORY",
+  "tmpfsDevice": 26,
+  "tmpfsFreeBefore": 4605313024
+}
