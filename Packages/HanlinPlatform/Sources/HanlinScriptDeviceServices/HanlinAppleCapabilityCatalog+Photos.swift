@@ -168,7 +168,14 @@ extension HanlinAppleCapabilityCatalog {
             default: break
             }
             var request = object(properties.filter { operation.requestKeys.contains($0.key) }, required: required)
-            request["$defs"] = definitions
+            var requestDefinitions = definitions
+            if operation == .imageData {
+                requestDefinitions["HanlinPhotosImageOptions"] = object([
+                    "version": enumeration(HanlinPhotosImageVersion.allCases.map(\.rawValue)),
+                    "networkAccessAllowed": ["type": "boolean", "default": false], "preferHDR": boolean
+                ])
+            }
+            request["$defs"] = requestDefinitions
             let label = labels[operation]!
             let example = photosExample(operation)
             let swift: String

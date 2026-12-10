@@ -133,6 +133,12 @@ extension HanlinAppleCapabilityCatalog {
                 inputSchema["maxItems"] = 1; requestProperties["inputsBase64"] = inputSchema
             }
             var requestSchema = object(requestProperties, required: ["operation", "inputsBase64"] + required)
+            if requestProperties["outputOwnerPassword"] != nil {
+                requestSchema["dependentRequired"] = [
+                    "outputUserPassword": ["outputOwnerPassword"],
+                    "outputPermissions": ["outputOwnerPassword"]
+                ]
+            }
             var requestDefinitions = definitions
             if operation == .setBookmarks {
                 var bookmarkInput = bookmarkProperties
