@@ -25,14 +25,42 @@ struct HanlinLocalizationTests {
         let languageURL = try #require(HanlinLocalization.bundle.url(forResource: locale, withExtension: "lproj"))
         let language = try #require(Bundle(url: languageURL))
         let expected: [String: [String]] = [
-            "en": ["Thinking & tools", "MCP Servers", "Response stopped"],
-            "he": ["חשיבה וכלים", "שרתי MCP", "התגובה נעצרה"],
-            "zh-Hans": ["思考与工具", "MCP 服务器", "回复已停止"]
+            "en": [
+                "Thinking & tools",
+                "MCP Servers",
+                "Response stopped",
+                "Saving shared items…",
+                "Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet.",
+                "Saved for Hanlin. Open the app to review these items; no action has run yet.",
+                "The shared items could not be saved. Cancel and try again."
+            ],
+            "he": [
+                "חשיבה וכלים",
+                "שרתי MCP",
+                "התגובה נעצרה",
+                "שומר פריטים משותפים…",
+                "נשמר עבור Hanlin עם שגיאות בפריטים. פתחו את האפליקציה כדי לבדוק את הקבוצה הזו; עדיין לא הופעלה פעולה.",
+                "נשמר עבור Hanlin. פתחו את האפליקציה כדי לבדוק את הפריטים האלה; עדיין לא הופעלה פעולה.",
+                "לא ניתן היה לשמור את הפריטים המשותפים. בטלו ונסו שוב."
+            ],
+            "zh-Hans": [
+                "思考与工具",
+                "MCP 服务器",
+                "回复已停止",
+                "正在保存共享项目…",
+                "已为 Hanlin 保存，但部分项目出现错误。请打开应用查看这批内容；尚未执行任何操作。",
+                "已为 Hanlin 保存。请打开应用查看这些项目；尚未执行任何操作。",
+                "无法保存共享项目。请取消后重试。"
+            ]
         ]
         let values = try #require(expected[locale])
         for (index, entry) in [("Localizable", "Thinking & tools"),
                                ("MCPLocalizable", "MCP Servers"),
-                               ("RuntimeLocalizable", "Response stopped")].enumerated() {
+                               ("RuntimeLocalizable", "Response stopped"),
+                               ("Localizable", "Saving shared items…"),
+                               ("Localizable", "Saved for Hanlin with item errors. Open the app to review this batch; no action has run yet."),
+                               ("Localizable", "Saved for Hanlin. Open the app to review these items; no action has run yet."),
+                               ("Localizable", "The shared items could not be saved. Cancel and try again.")].enumerated() {
             #expect(language.localizedString(forKey: entry.1, value: nil, table: entry.0) == values[index])
         }
     }
