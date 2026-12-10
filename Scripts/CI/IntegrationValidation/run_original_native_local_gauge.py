@@ -470,7 +470,8 @@ class LocalGaugeRunner(gauge.GaugeRunner):
                 self.known_groups.add(process.pid)
                 self.active_groups.add(process.pid)
                 row.update(pid=process.pid, pgid=os.getpgid(process.pid), status="RUNNING")
-                self.data["status"] = "RUNNING"
+                if not cleanup:
+                    self.data["status"] = "RUNNING"
                 self.data["commandsStarted"] += 1
                 self.data["buildCommandsStarted"] += int(name == "original-package-build-for-testing")
                 self.data["testCommandsStarted"] += int(name == "original-native-test-without-building")

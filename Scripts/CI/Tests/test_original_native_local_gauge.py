@@ -4,6 +4,7 @@ import datetime
 import importlib.util
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
@@ -90,6 +91,42 @@ class LocalAdmission(unittest.TestCase):
 
 
 class LocalClosure(unittest.TestCase):
+    def test_cleanup_phase_preserves_terminal_result_while_work_marks_running(self):
+        for cleanup, prior, expected in ((True, "PASSED", "PASSED"),
+                                         (True, "FAILED", "FAILED"),
+                                         (False, "AWAITING_LOCAL_PHASE_ADMISSION", "RUNNING")):
+            with self.subTest(cleanup=cleanup, prior=prior), tempfile.TemporaryDirectory() as directory:
+                runner = local.LocalGaugeRunner.__new__(local.LocalGaugeRunner)
+                runner.proof = runner.package = Path(directory)
+                runner.env = {}
+                runner.closed, runner.current_process = True, None
+                runner.known_groups, runner.active_groups = set(), set()
+                runner.cleanup_seconds = 0
+                runner.current_budget = {"peerGrowthBytes": 0, "osMarginBytes": local.GIB}
+                runner.remaining = Mock(return_value=120)
+                runner.free = Mock(return_value=20 * local.GIB)
+                runner.save = Mock()
+                runner.data = {"status": prior, "phases": [], "commandsStarted": 0,
+                               "buildCommandsStarted": 0, "testCommandsStarted": 0}
+                if prior == "FAILED":
+                    runner.data["error"] = "Fresh build admission did not arrive within120s"
+                runner.execution = Mock()
+                runner.execution.finish_owned.return_value = {"owned_process_group_empty": True,
+                    "owned_group_status": "CONFIRMED_EMPTY"}
+                process = Mock(pid=4242, returncode=0)
+                process.poll.return_value = 0
+                with patch.object(local.subprocess, "Popen", return_value=process), \
+                        patch.object(local.os, "getpgid", return_value=4242):
+                    row = runner.phase("cleanup-status-regression", ["simulated-phase"], 10, cleanup=cleanup)
+                self.assertEqual(row["status"], "PASSED")
+                self.assertEqual(row["exitCode"], 0)
+                self.assertEqual(runner.data["status"], expected)
+                self.assertEqual(runner.data["commandsStarted"], 1)
+                runner.execution.finish_owned.assert_called_once_with(process)
+                self.assertFalse(runner.active_groups)
+                if prior == "FAILED":
+                    self.assertEqual(runner.data["error"], "Fresh build admission did not arrive within120s")
+
     def test_later_admission_clamps_work_and_cleanup_without_extending_global_bound(self):
         runner = local.LocalGaugeRunner.__new__(local.LocalGaugeRunner)
         runner.overall_deadline, runner.active_phase_deadline = 2000, 1300
