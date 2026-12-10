@@ -222,16 +222,64 @@ def job_body(source, name):
 
 
 class WorkflowRoutingTests(unittest.TestCase):
-    def selected(self, ref, operation, event='workflow_dispatch', native_executor='hosted'):
+    def selected(self, ref, operation, event='workflow_dispatch', native_executor='hosted', attempt='1'):
         source = WORKFLOW.read_text()
-        context = {'github': SimpleNamespace(repository='davidpovarsky/hanlin-ai', ref_name=ref, event_name=event),
+        context = {'github': SimpleNamespace(repository='davidpovarsky/hanlin-ai', ref_name=ref, event_name=event,
+                                             run_attempt=attempt),
                    'inputs': SimpleNamespace(operation=operation, source_native_executor=native_executor)}
         selected = []
-        for name in ('dispatch', 'update-and-verify', 'upstream', 'swiftpm', 'linux-source', 'linux-source-native'):
+        for name in ('dispatch', 'update-and-verify', 'upstream', 'swiftpm', 'linux-source', 'linux-source-native',
+                     'linux-source-archive'):
             guard = re.search(r'^    if: (.+)$', job_body(source, name), re.MULTILINE).group(1)
             if eval(guard.replace('&&', ' and ').replace('||', ' or '), {'__builtins__': {}}, context):
                 selected.append(name)
         return selected
+
+    def test_archive_operation_is_separate_from_original_source_and_native_jobs(self):
+        for executor in ('hosted', 'local'):
+            with self.subTest(executor=executor):
+                self.assertEqual(self.selected('hanlin/linux-admission-20261208-ff770f81',
+                                               'linux-source-archive', native_executor=executor),
+                                 ['linux-source-archive'])
+        self.assertEqual(self.selected('main', 'linux-source-archive'), [])
+        self.assertEqual(self.selected('hanlin/source-poc', 'linux-source-archive', attempt='2'), [])
+        for event in ('schedule', 'workflow_call', 'push', 'workflow_run'):
+            with self.subTest(event=event):
+                self.assertEqual(self.selected('hanlin/source-poc', 'linux-source-archive', event), [])
+
+    def test_archive_job_keeps_forecast_closure_and_failure_evidence_explicit(self):
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        self.assertIn("'requiredDiskFreeBytes': 167772160", job)
+        self.assertIn("'requiredMemAvailableBytes': 1073741824", job)
+        self.assertIn("'hardQuota': False", job)
+        self.assertIn("assert sys.executable == '/usr/bin/python3'", job)
+        self.assertIn("['/usr/bin/timeout', '--version']", job)
+        self.assertIn("b'timeout (GNU coreutils)'", job)
+        self.assertNotIn('lzma.LZMADecompressor(', job)
+        self.assertNotIn('lzma.compress(', job)
+        self.assertIn("'workflowCommitW':", job)
+        self.assertIn("'runtimeSourceCommitS':", job)
+        closure = job.split('      - name: Record only the saved leader and group closure\n', 1)[1]
+        closure, artifact = closure.split('      - name: Retain bounded source evidence on success or failure\n', 1)
+        self.assertIn('if: always()', closure)
+        self.assertIn("pid > 1 and pid == pgid", closure)
+        self.assertIn("result.get('ownedLeaderExited') is True", closure)
+        self.assertIn("except ProcessLookupError:", closure)
+        self.assertIn("except (PermissionError, OSError)", closure)
+        self.assertIn("call(identifier, 0)", closure)
+        self.assertIn("for index in range(2):", closure)
+        self.assertIn("time.sleep(1)", closure)
+        self.assertIn("observe(os.kill, pid)", closure)
+        self.assertIn("observe(os.killpg, pgid)", closure)
+        self.assertIn("'signalsDeliveredByClosure': 0", closure)
+        self.assertIn("raise SystemExit(1)", closure)
+        self.assertIn('if: always()', artifact)
+        self.assertIn('uses: actions/upload-artifact@v7.0.2', artifact)
+        self.assertIn('if-no-files-found: error', artifact)
+        self.assertIn('retention-days: 14', artifact)
+        self.assertEqual(re.findall(r'^          compression-level: (.+)$', artifact, re.MULTILINE), ['0'])
+        self.assertNotIn('continue-on-error:', job)
+        self.assertNotIn('distributionAllowed\': True', job)
 
     def test_new_operation_cannot_enter_any_existing_mutating_or_shared_mac_path(self):
         self.assertEqual(self.selected('hanlin/source-poc', 'linux-source-poc'), ['linux-source', 'linux-source-native'])

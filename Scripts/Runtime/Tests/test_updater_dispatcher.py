@@ -119,20 +119,100 @@ class DispatchHarness:
 
 
 class RoutingTests(unittest.TestCase):
-    def selected_jobs(self, ref, operation, event='workflow_dispatch', executor='hosted', repository='davidpovarsky/hanlin-ai'):
+    def selected_jobs(self, ref, operation, event='workflow_dispatch', executor='hosted', repository='davidpovarsky/hanlin-ai', attempt='1'):
         source = WORKFLOW.read_text()
         context = {'github': SimpleNamespace(repository=repository,
-                                            ref_name=ref, event_name=event),
+                                            ref_name=ref, event_name=event, run_attempt=attempt),
                    'inputs': SimpleNamespace(operation=operation, source_native_executor=executor)}
         selected = []
         for name in ('dispatch', 'update-and-verify', 'upstream', 'swiftpm', 'linux-source',
-                     'linux-source-native', 'linux-poc-controls'):
+                     'linux-source-native', 'linux-poc-controls', 'linux-source-archive'):
             guard = re.search(r'^    if: (.+)$', job_body(source, name), re.MULTILINE).group(1)
             # These job predicates use only boolean operators and string comparisons.
             expression = guard.replace('&&', ' and ').replace('||', ' or ')
             if eval(expression, {'__builtins__': {}}, context):
                 selected.append(name)
         return selected
+
+    def test_archive_operation_selects_only_fixed_branch_job(self):
+        for ref in (BASES[0], 'hanlin/linux-admission-20261208-ff770f81'):
+            for executor in ('hosted', 'local'):
+                with self.subTest(ref=ref, executor=executor):
+                    self.assertEqual(self.selected_jobs(ref, 'linux-source-archive', executor=executor),
+                                     ['linux-source-archive'])
+
+    def test_archive_operation_refuses_main_foreign_repository_and_nonmanual_events(self):
+        for ref in ('main', BASES[0]):
+            with self.subTest(ref=ref, repository='fork/hanlin-ai'):
+                self.assertEqual(self.selected_jobs(ref, 'linux-source-archive',
+                                                    repository='fork/hanlin-ai'), [])
+        self.assertEqual(self.selected_jobs('main', 'linux-source-archive'), [])
+        for event in ('schedule', 'workflow_call', 'push', 'workflow_run'):
+            for ref in ('main', BASES[0]):
+                with self.subTest(ref=ref, event=event):
+                    self.assertEqual(self.selected_jobs(ref, 'linux-source-archive', event=event), [])
+
+    def test_archive_rerun_cannot_repeat_collector_and_other_operations_are_unchanged(self):
+        for attempt in ('2', '3', '10'):
+            with self.subTest(attempt=attempt):
+                self.assertEqual(self.selected_jobs(BASES[0], 'linux-source-archive', attempt=attempt), [])
+        for operation in OPERATIONS:
+            expected = ('update-and-verify' if operation == 'native-candidate' else
+                        'swiftpm' if operation.startswith('swiftpm-') else 'upstream')
+            with self.subTest(operation=operation):
+                self.assertEqual(self.selected_jobs(BASES[0], operation, attempt='2'), [expected])
+                self.assertEqual(self.selected_jobs('main', operation, attempt='2'), ['dispatch'])
+        self.assertEqual(self.selected_jobs(BASES[0], 'linux-poc-controls', attempt='2'),
+                         ['linux-poc-controls'])
+        self.assertEqual(self.selected_jobs(BASES[0], 'linux-source-poc', attempt='2'),
+                         ['linux-source', 'linux-source-native'])
+
+    def test_archive_job_preserves_fixed_read_only_two_commit_setup(self):
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        self.assertIn('permissions:\n      contents: read', job)
+        self.assertIn('runs-on: ubuntu-24.04', job)
+        self.assertIn('timeout-minutes: 15', job)
+        self.assertEqual(job.count('uses: actions/checkout@v7.0.1'), 2)
+        self.assertEqual(job.count('persist-credentials: false'), 2)
+        self.assertEqual(job.count('fetch-depth: 1'), 2)
+        refs = re.findall(r'^          ref: (.+)$', job, re.MULTILINE)
+        self.assertEqual(refs[0], '${{ github.sha }}')
+        self.assertEqual(len(refs), 2)
+        self.assertRegex(refs[1], r'^[0-9a-f]{40}$')
+        source_literals = re.findall(r"SOURCE_COMMIT = '([0-9a-f]{40})'", job)
+        self.assertTrue(source_literals)
+        self.assertEqual(set(source_literals), {refs[1]})
+        self.assertEqual(job.count('            docs/runtime/linux/pax-utils-source-ci-20261210'), 2)
+        self.assertNotIn('${{ inputs.', job)
+        self.assertNotRegex(job, r'secrets\.|contents: write|actions: write|GH_TOKEN:|GITHUB_TOKEN:')
+        self.assertNotRegex(job, r'actions/cache@|git push|gh release|apt-get|pip install|setup-go|setup-python')
+        self.assertEqual(job.count("['/usr/bin/git', 'index-pack', '--stdin']"), 1)
+        self.assertIn("timeout=10, check=False", job)
+        self.assertIn("'GIT_ALLOW_PROTOCOL': ''", job)
+        self.assertIn("'GIT_NO_LAZY_FETCH': '1'", job)
+        self.assertIn("'GIT_NO_REPLACE_OBJECTS': '1'", job)
+        self.assertIn("'GIT_OPTIONAL_LOCKS': '0'", job)
+        invocation = job.split('      - name: Invoke the original bounded outer once\n', 1)[1]
+        invocation = invocation.split('      - name:', 1)[0]
+        for name in ('GIT_ALLOW_PROTOCOL', 'GIT_NO_LAZY_FETCH', 'GIT_NO_REPLACE_OBJECTS', 'GIT_OPTIONAL_LOCKS'):
+            self.assertNotIn(name, invocation)
+        self.assertEqual(invocation.count('/usr/bin/timeout --signal=TERM --kill-after=5s 655s'), 1)
+        self.assertNotIn('--preserve-status', invocation)
+        self.assertIn('exit "$external_status"', invocation)
+        self.assertNotIn('--execute-authorized-once', job)
+
+    def test_archive_metadata_steps_parse_without_executing_their_commands(self):
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        blocks = job.split('        shell: /usr/bin/python3 {0}\n        run: |\n')[1:]
+        self.assertEqual(len(blocks), 4)
+        for number, block in enumerate(blocks):
+            lines = []
+            for line in block.splitlines():
+                if line and not line.startswith('          '):
+                    break
+                lines.append(line[10:] if line.startswith('          ') else line)
+            with self.subTest(block=number):
+                self.assertIsInstance(ast.parse('\n'.join(lines)), ast.Module)
 
     def test_main_schedule_runs_only_dispatch(self):
         self.assertEqual(self.selected_jobs('main', '', 'schedule'), ['dispatch'])
@@ -177,6 +257,7 @@ class RoutingTests(unittest.TestCase):
                        'format': lambda template, value: template.format(value)}
             return eval(expression, {'__builtins__': {}}, context)
         for ref in ('main', BASES[0]):
+            self.assertEqual(group(ref, 'linux-source-archive'), 'linux-source-archive-refs/heads/' + ref)
             self.assertEqual(group(ref, 'linux-poc-controls'), 'linux-poc-controls-refs/heads/' + ref)
             self.assertEqual(group(ref, 'linux-source-poc'), 'linux-source-poc-refs/heads/' + ref)
             for operation in ('',) + OPERATIONS:

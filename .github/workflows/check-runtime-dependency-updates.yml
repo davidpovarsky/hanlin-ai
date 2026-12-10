@@ -35,7 +35,7 @@ on:
       operation:
         description: Scoped upstream operation; no merge or distribution
         type: choice
-        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc, linux-poc-controls]
+        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc, linux-poc-controls, linux-source-archive]
         default: audit
       base_branch:
         description: Original maintained branch or isolated acceptance base
@@ -66,12 +66,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ inputs.operation == 'linux-poc-controls' && format('linux-poc-controls-{0}', github.ref) || (inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref))) }}
+  group: ${{ inputs.operation == 'linux-source-archive' && format('linux-source-archive-{0}', github.ref) || (inputs.operation == 'linux-poc-controls' && format('linux-poc-controls-{0}', github.ref) || (inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref)))) }}
   cancel-in-progress: false
 
 jobs:
   dispatch:
-    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls'
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls' && inputs.operation != 'linux-source-archive'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -574,7 +574,7 @@ jobs:
       contents: write
       pull-requests: write
     name: Hanlin upstream acceptance
-    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls')
+    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls' && inputs.operation != 'linux-source-archive')
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -996,3 +996,253 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           compression-level: 0
+
+  linux-source-archive:
+    name: Original Pax source archive
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-archive' && github.run_attempt == '1'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact workflow and fixed binding inputs
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            docs/runtime/linux/pax-utils-source-ci-20261210
+          persist-credentials: false
+      - name: Stage reviewed fixed inputs outside the clean checkout
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, re, stat, subprocess
+          ROOT = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-ai')
+          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
+          SOURCE_COMMIT = '95811db52a2503d2eceee2c5980fa4ee904ee1ea'
+          FILES = (
+              ('docs/runtime/linux/pax-utils-source-ci-20261210/dispatch.bound.py', 'dispatch.py', 4434, 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6'),
+              ('docs/runtime/linux/pax-utils-source-ci-20261210/hosted-source-peer.json', 'hosted-source-peer.json', 10016, '716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a'),
+              ('docs/runtime/linux/pax-utils-source-ci-20261210/collector-delta.patch', 'collector-delta.patch',
+               1446, '5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d'),
+              ('docs/runtime/linux/pax-utils-source-ci-20261210/pax-utils-source-objects.pack', 'pax-utils-source-objects.pack',
+               93543, '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3'),
+          )
+          assert pathlib.Path.cwd() == ROOT and os.environ.get('GITHUB_WORKSPACE') == str(ROOT)
+          assert os.environ.get('GITHUB_REPOSITORY') == 'davidpovarsky/hanlin-ai'
+          assert os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
+          workflow_commit = os.environ.get('GITHUB_SHA', '')
+          assert re.fullmatch('[0-9a-f]{40}', workflow_commit)
+          os.umask(0o077)
+          BOUND.mkdir(mode=0o700)
+          report = {'schema': 1, 'operation': 'linux-source-archive', 'status': 'RUNNING',
+                    'workflowCommitW': workflow_commit, 'runtimeSourceCommitS': SOURCE_COMMIT,
+                    'runID': os.environ.get('GITHUB_RUN_ID'), 'runAttempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+                    'ancestryAuthority': 'Root reviewed S/W publication receipts; hosted full ancestry is not claimed',
+                    'copiedFiles': [], 'newCustodyRows': 0}
+          git_env = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C',
+                     'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0',
+                     'GIT_ALLOW_PROTOCOL': '', 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1',
+                     'GIT_OPTIONAL_LOCKS': '0'}
+          try:
+              check = subprocess.run(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=ROOT, env=git_env,
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
+              (BOUND / 'workflow-head.stdout').write_bytes(check.stdout)
+              (BOUND / 'workflow-head.stderr').write_bytes(check.stderr)
+              assert check.returncode == 0 and check.stdout.decode().strip() == workflow_commit
+              for relative, name, size, digest in FILES:
+                  source = ROOT / relative
+                  before = source.lstat()
+                  assert stat.S_ISREG(before.st_mode) and before.st_size == size
+                  raw = source.read_bytes()
+                  assert len(raw) == size and hashlib.sha256(raw).hexdigest() == digest
+                  target = BOUND / name
+                  with target.open('xb') as stream:
+                      stream.write(raw)
+                  assert target.read_bytes() == raw
+                  report['copiedFiles'].append({'source': relative, 'name': name, 'bytes': size, 'sha256': digest})
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              raise
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              (BOUND / 'binding-stage.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+      - name: Checkout the fixed reviewed runtime source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: 95811db52a2503d2eceee2c5980fa4ee904ee1ea
+          fetch-depth: 1
+          sparse-checkout: |
+            docs/runtime/linux/pax-utils-source-ci-20261210
+          persist-credentials: false
+      - name: Import the exact original reference Git objects once
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, pathlib, subprocess
+          ROOT = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-ai')
+          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
+          SOURCE_COMMIT = '95811db52a2503d2eceee2c5980fa4ee904ee1ea'
+          pack = BOUND / 'pax-utils-source-objects.pack'
+          raw = pack.read_bytes()
+          assert len(raw) == 93543 and hashlib.sha256(raw).hexdigest() == '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3'
+          env = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C',
+                 'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0',
+                 'GIT_ALLOW_PROTOCOL': '', 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1',
+                 'GIT_OPTIONAL_LOCKS': '0'}
+          report = {'schema': 1, 'status': 'RUNNING', 'runtimeSourceCommitS': SOURCE_COMMIT,
+                    'packBytes': 93543, 'packSHA256': '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3',
+                    'fixedObjects': 25, 'fixedReferenceDocuments': 7, 'fixedReferenceBytes': 627015,
+                    'fullHistoricalAncestryClaimed': False, 'retryCount': 0, 'nativeCallTimeoutSeconds': 10}
+          try:
+              head = subprocess.run(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=ROOT, env=env,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
+              (BOUND / 'runtime-head.stdout').write_bytes(head.stdout)
+              (BOUND / 'runtime-head.stderr').write_bytes(head.stderr)
+              assert head.returncode == 0 and head.stdout.decode().strip() == SOURCE_COMMIT
+              with pack.open('rb') as source, (BOUND / 'index-pack.stdout').open('xb') as stdout, (BOUND / 'index-pack.stderr').open('xb') as stderr:
+                  completed = subprocess.run(['/usr/bin/git', 'index-pack', '--stdin'], cwd=ROOT, env=env,
+                                             stdin=source, stdout=stdout, stderr=stderr, timeout=10, check=False)
+              report['exitCode'] = completed.returncode
+              assert completed.returncode == 0
+              assert (BOUND / 'index-pack.stdout').read_bytes() == b'pack\t4e5a6e802e744a950832fee6b04e1ffa74b6e091\n'
+              assert pack.read_bytes() == raw
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              raise
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              (BOUND / 'reference-import.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+      - name: Observe fixed hosted prerequisites and the original forecast
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys
+          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
+          report = {'schema': 1, 'status': 'RUNNING', 'workflowCommitW': os.environ.get('GITHUB_SHA'),
+                    'runtimeSourceCommitS': '95811db52a2503d2eceee2c5980fa4ee904ee1ea',
+                    'pythonExecutable': sys.executable, 'pythonVersion': sys.version,
+                    'requiredDiskFreeBytes': 167772160, 'requiredMemAvailableBytes': 1073741824,
+                    'hardQuota': False, 'sharedHostAdmissionInferred': False,
+                    'scope': 'Point-in-time hosted prerequisite and original forecast observation'}
+          try:
+              assert sys.executable == '/usr/bin/python3'
+              import lzma
+              report['lzma'] = {'module': lzma.__file__, 'FORMAT_XZ': lzma.FORMAT_XZ,
+                               'CRC32': lzma.is_check_supported(lzma.CHECK_CRC32),
+                               'CRC64': lzma.is_check_supported(lzma.CHECK_CRC64),
+                               'SHA256': lzma.is_check_supported(lzma.CHECK_SHA256)}
+              assert callable(lzma.LZMADecompressor)
+              version = subprocess.run(['/usr/bin/timeout', '--version'], stdout=subprocess.PIPE,
+                                       stderr=subprocess.PIPE, timeout=10, check=False,
+                                       env={'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C'})
+              (BOUND / 'timeout-version.stdout').write_bytes(version.stdout)
+              (BOUND / 'timeout-version.stderr').write_bytes(version.stderr)
+              assert version.returncode == 0 and version.stdout.startswith(b'timeout (GNU coreutils)')
+              report['timeoutVersionFirstLine'] = version.stdout.decode('utf-8').splitlines()[0]
+              report['diskFreeBytes'] = shutil.disk_usage(BOUND.parent).free
+              with pathlib.Path('/proc/meminfo').open('rb') as stream:
+                  meminfo = stream.read(65537)
+              assert len(meminfo) <= 65536
+              (BOUND / 'meminfo.original.txt').write_bytes(meminfo)
+              available = re.findall(rb'^MemAvailable:\s+([0-9]+)\s+kB$', meminfo, re.MULTILINE)
+              assert len(available) == 1
+              report['memAvailableBytes'] = int(available[0]) * 1024
+              assert report['diskFreeBytes'] >= 167772160 and report['memAvailableBytes'] >= 1073741824
+              assert hashlib.sha256((BOUND / 'dispatch.py').read_bytes()).hexdigest() == 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6'
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              raise
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              (BOUND / 'hosted-preflight.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+      - name: Invoke the original bounded outer once
+        shell: bash
+        run: |
+          set +e
+          /usr/bin/env -i \
+            PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG=C LC_ALL=C \
+            PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 \
+            GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
+            TMPDIR=/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1/tmp \
+            /usr/bin/timeout --signal=TERM --kill-after=5s 655s \
+            /usr/bin/python3 /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/dispatch.py \
+            > /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/external.stdout \
+            2> /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/external.stderr
+          external_status=$?
+          set -e
+          printf '%s\n' "$external_status" > /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/external-exit-code.txt
+          exit "$external_status"
+      - name: Record only the saved leader and group closure
+        if: always()
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, time
+          BOUND = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1')
+          OUTER = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1')
+          SOURCE_COMMIT = '95811db52a2503d2eceee2c5980fa4ee904ee1ea'
+          report = {'schema': 1, 'status': 'UNKNOWN', 'workflowCommitW': os.environ.get('GITHUB_SHA'),
+                    'runtimeSourceCommitS': SOURCE_COMMIT, 'samples': [], 'signalsDeliveredByClosure': 0,
+                    'newCustodyRows': 0, 'distributionAllowed': False,
+                    'scope': 'Two snapshots of only the saved direct leader and equal process group',
+                    'limitation': 'No full-descendant or continuous-absence claim; GNU timeout does not prove detached descendants absent'}
+          def observe(call, identifier):
+              try:
+                  call(identifier, 0)
+              except ProcessLookupError:
+                  return {'state': 'ABSENT'}
+              except (PermissionError, OSError) as error:
+                  return {'state': 'UNKNOWN', 'error': type(error).__name__ + ': ' + str(error)}
+              return {'state': 'ALIVE'}
+          try:
+              assert BOUND.is_dir() and not BOUND.is_symlink()
+              external_raw = (BOUND / 'external-exit-code.txt').read_bytes()
+              external_status = int(external_raw.strip())
+              report['externalExitCode'] = external_status
+              raw = (OUTER / 'dispatch-result.json').read_bytes()
+              assert len(raw) <= 1048576
+              report['dispatchResult'] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+              result = json.loads(raw)
+              pid, pgid = result.get('pid'), result.get('pgid')
+              assert type(pid) is int and type(pgid) is int and pid > 1 and pid == pgid
+              assert result.get('ownedLeaderExited') is True
+              assert result.get('expectedCommit') == SOURCE_COMMIT
+              assert result.get('unit') == 'UNIT7_PAX_UTILS_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1'
+              report['pid'], report['pgid'] = pid, pgid
+              for index in range(2):
+                  if index:
+                      time.sleep(1)
+                  report['samples'].append({'recordedAtUTC': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                                            'leader': observe(os.kill, pid), 'group': observe(os.killpg, pgid)})
+              qualified = all(sample[kind]['state'] == 'ABSENT'
+                              for sample in report['samples'] for kind in ('leader', 'group'))
+              report['knownScopeAbsentTwice'] = qualified
+              report['outerSourceUnchanged'] = result.get('sourceUnchangedAfter') is True
+              report['outerPlanUnchanged'] = result.get('planUnchangedAfter') is True
+              report['status'] = 'PASS' if (qualified and external_status == 0 and result.get('exitCode') == 0
+                                           and report['outerSourceUnchanged'] and report['outerPlanUnchanged']) else 'FAILED'
+          except BaseException as error:
+              report.update(status='UNKNOWN', error=type(error).__name__ + ': ' + str(error))
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              if not BOUND.exists() and not BOUND.is_symlink():
+                  BOUND.mkdir(mode=0o700)
+              assert BOUND.is_dir() and not BOUND.is_symlink()
+              (BOUND / 'known-scope-closure.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          print(json.dumps({'status': report['status'], 'newCustodyRows': 0}))
+          if report['status'] != 'PASS':
+              raise SystemExit(1)
+      - name: Retain bounded source evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1
+            /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1
+            /home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
+          retention-days: 14
