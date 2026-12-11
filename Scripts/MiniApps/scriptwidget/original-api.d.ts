@@ -5,37 +5,64 @@
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift */
 declare const $alarms: {
-  /** Original catalog: $alarms.status; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   status(): ScriptWidgetNativePromise<{"authorization": string}>;
-  /** Original catalog: $alarms.pending; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   pending(): ScriptWidgetNativePromise<{key: string; state: string}[]>;
-  /** Original catalog: $alarms.schedule; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   schedule(options: ScriptWidgetAlarmOptions): ScriptWidgetNativePromise<{"key": string; "status": string; "replayed": boolean}>;
-  /** Original catalog: $alarms.cancel; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   cancel(key: string): ScriptWidgetNativePromise<{"key": string; "status": string}>;
-  /** Original catalog: $alarms.stop; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   stop(key: string): ScriptWidgetNativePromise<{"key": string; "status": string}>;
-  /** Original catalog: $alarms.pause; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   pause(key: string): ScriptWidgetNativePromise<{"key": string; "status": string}>;
-  /** Original catalog: $alarms.resume; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   resume(key: string): ScriptWidgetNativePromise<{"key": string; "status": string}>;
+};
+
+/** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift */
+declare const $bluetooth: {
+  /** Original catalog platforms: macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.9. Read-only battery levels of connected accessories. Requires bluetooth in widget.json (with minimumRuntimeVersion 1.9); without it isAvailable() is false, authorizationStatus() is undeclared and devices() rejects [permission_denied]. devices() resolves {status, items}: status is ok, or off when the platform reports the Bluetooth radio switched off; at most 16 items sorted by name, each exactly {name, kind, battery, charging}. name is at most 64 characters; kind is headphones, mouse, keyboard, trackpad or other; battery holds level, or left/right/case for headphones that report them, each 0 to 1; charging is true, false or null when unknown. Addresses, serial numbers and other identifiers are never returned. The Mac reads Apple keyboards, mice and trackpads from the I/O Registry (AirPods are not readable there); Android reads external input devices; Linux reads /sys/class/power_supply. iPhone, iPad and Windows reject [unsupported_platform]. Counts against the eight system-data queries and cannot run in future timeline entries or Live Activities. Web Studio returns editable samples, never this computer's accessories. */
+  isAvailable(): boolean;
+  /** Original catalog platforms: macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.9. Read-only battery levels of connected accessories. Requires bluetooth in widget.json (with minimumRuntimeVersion 1.9); without it isAvailable() is false, authorizationStatus() is undeclared and devices() rejects [permission_denied]. devices() resolves {status, items}: status is ok, or off when the platform reports the Bluetooth radio switched off; at most 16 items sorted by name, each exactly {name, kind, battery, charging}. name is at most 64 characters; kind is headphones, mouse, keyboard, trackpad or other; battery holds level, or left/right/case for headphones that report them, each 0 to 1; charging is true, false or null when unknown. Addresses, serial numbers and other identifiers are never returned. The Mac reads Apple keyboards, mice and trackpads from the I/O Registry (AirPods are not readable there); Android reads external input devices; Linux reads /sys/class/power_supply. iPhone, iPad and Windows reject [unsupported_platform]. Counts against the eight system-data queries and cannot run in future timeline entries or Live Activities. Web Studio returns editable samples, never this computer's accessories. */
+  authorizationStatus(): string;
+  /** Original catalog platforms: macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.9. Read-only battery levels of connected accessories. Requires bluetooth in widget.json (with minimumRuntimeVersion 1.9); without it isAvailable() is false, authorizationStatus() is undeclared and devices() rejects [permission_denied]. devices() resolves {status, items}: status is ok, or off when the platform reports the Bluetooth radio switched off; at most 16 items sorted by name, each exactly {name, kind, battery, charging}. name is at most 64 characters; kind is headphones, mouse, keyboard, trackpad or other; battery holds level, or left/right/case for headphones that report them, each 0 to 1; charging is true, false or null when unknown. Addresses, serial numbers and other identifiers are never returned. The Mac reads Apple keyboards, mice and trackpads from the I/O Registry (AirPods are not readable there); Android reads external input devices; Linux reads /sys/class/power_supply. iPhone, iPad and Windows reject [unsupported_platform]. Counts against the eight system-data queries and cannot run in future timeline entries or Live Activities. Web Studio returns editable samples, never this computer's accessories. */
+  devices(): ScriptWidgetNativePromise<ScriptWidgetBluetoothDevices>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift */
 declare const $calendar: {
-  /** Original catalog: $calendar.isAvailable; runtime 1.3. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires calendar in widget.json and full system Calendar access. The user's native Settings source selection limits metadata, events and cached snapshots; scripts cannot enlarge it. Use calendars() for permitted IDs and show setup when no sources are selected. Queries are read-only, limited to 31 days and 50 items. Preview calendarSelection simulates this scope without granting package permission. */
   isAvailable(): boolean;
-  /** Original catalog: $calendar.authorizationStatus; runtime 1.3. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires calendar in widget.json and full system Calendar access. The user's native Settings source selection limits metadata, events and cached snapshots; scripts cannot enlarge it. Use calendars() for permitted IDs and show setup when no sources are selected. Queries are read-only, limited to 31 days and 50 items. Preview calendarSelection simulates this scope without granting package permission. */
   authorizationStatus(): string;
-  /** Original catalog: $calendar.requestAuthorization; runtime 1.3. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires calendar in widget.json and full system Calendar access. The user's native Settings source selection limits metadata, events and cached snapshots; scripts cannot enlarge it. Use calendars() for permitted IDs and show setup when no sources are selected. Queries are read-only, limited to 31 days and 50 items. Preview calendarSelection simulates this scope without granting package permission. */
   requestAuthorization(): ScriptWidgetNativePromise<boolean>;
-  /** Original catalog: $calendar.calendars; runtime 1.3. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires calendar in widget.json and full system Calendar access. The user's native Settings source selection limits metadata, events and cached snapshots; scripts cannot enlarge it. Use calendars() for permitted IDs and show setup when no sources are selected. Queries are read-only, limited to 31 days and 50 items. Preview calendarSelection simulates this scope without granting package permission. */
   calendars(): ScriptWidgetNativePromise<({"id": string; "title": string})[]>;
-  /** Original catalog: $calendar.create; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. Calendar writes need calendar and calendarWrite; updates are limited to events this installation created. */
   create(options: ScriptWidgetCalendarMutation): ScriptWidgetNativePromise<{"id": string; "calendarID": string; "status": string; "replayed": boolean}>;
-  /** Original catalog: $calendar.update; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. Calendar writes need calendar and calendarWrite; updates are limited to events this installation created. */
   update(options: ScriptWidgetCalendarUpdate): ScriptWidgetNativePromise<{"id": string; "calendarID": string; "status": string; "replayed": boolean}>;
-  /** Original catalog: $calendar.events; runtime 1.3. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires calendar in widget.json and full system Calendar access. The user's native Settings source selection limits metadata, events and cached snapshots; scripts cannot enlarge it. Use calendars() for permitted IDs and show setup when no sources are selected. Queries are read-only, limited to 31 days and 50 items. Preview calendarSelection simulates this scope without granting package permission. */
   events(options?: ScriptWidgetCalendarQuery): ScriptWidgetNativePromise<ScriptWidgetNativeList<ScriptWidgetCalendarEvent> & {truncated: boolean}>;
 };
 
@@ -47,7 +74,8 @@ declare const $console: {
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeContacts.swift */
 declare const $contacts: {
-  /** Original catalog: $contacts.selected; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   selected(): ScriptWidgetNativePromise<({"id": string; "name": string; "organization": string; "phones": (string)[]; "emails": (string)[]})[]>;
 };
 
@@ -58,33 +86,45 @@ declare const $dataSource: {
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDevice.swift */
 declare const $device: {
-  /** Original catalog: $device.screen; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   screen(): {"width": number; "height": number; "scale": number};
-  /** Original catalog: $device.language; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   language(): string;
-  /** Original catalog: $device.model; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   model(): string;
-  /** Original catalog: $device.name; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   name(): string;
-  /** Original catalog: $device.battery; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   battery(): {"level": number; "state": string};
-  /** Original catalog: $device.systemVersion; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   systemVersion(): string;
-  /** Original catalog: $device.isdarkmode; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   isdarkmode(): boolean;
-  /** Original catalog: $device.totalDiskSpace; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   totalDiskSpace(): number;
-  /** Original catalog: $device.freeDiskSpace; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Device values depend on hardware. Some legacy Mac values are placeholders; inspect the API documentation before using them as measurements. */
   freeDiskSpace(): number;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeDocuments.swift */
 declare const $documents: {
-  /** Original catalog: $documents.list; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   list(): ScriptWidgetNativePromise<({"id": string; "name": string; "type": string; "bytes": number})[]>;
-  /** Original catalog: $documents.readJSON; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   readJSON(id: string): ScriptWidgetNativePromise<ScriptWidgetJSONObject | ScriptWidgetJSON[]>;
-  /** Original catalog: $documents.readCSV; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   readCSV(id: string): ScriptWidgetNativePromise<{"headers": (string)[]; "rows": ((string)[])[]; "truncated": boolean}>;
 };
 
@@ -102,35 +142,48 @@ declare const $file: {
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHealth.swift */
 declare const $health: {
-  /** Original catalog: $health.isAvailable; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   isAvailable(): boolean;
-  /** Original catalog: $health.authorizationStatus; runtime 1.3. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   authorizationStatus(): string;
-  /** Original catalog: $health.requestAuthorization; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   requestAuthorization(): ScriptWidgetNativePromise<boolean>;
-  /** Original catalog: $health.stepCountToday; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   stepCountToday(): ScriptWidgetNativePromise<ScriptWidgetHealthMeasurement>;
-  /** Original catalog: $health.activeEnergyToday; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   activeEnergyToday(): ScriptWidgetNativePromise<ScriptWidgetHealthMeasurement>;
-  /** Original catalog: $health.heartRateLatest; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   heartRateLatest(): ScriptWidgetNativePromise<ScriptWidgetHealthMeasurement>;
-  /** Original catalog: $health.sleepSummary; runtime 1.4. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   sleepSummary(options?: ScriptWidgetHealthWindow): ScriptWidgetNativePromise<{"start": string; "end": string; "timeZone": string; "hasSamples": boolean; "totalSleepSeconds": number; "inBedSeconds": number; "awakeSeconds": number; "stages": {"unspecified": number; "core": number; "deep": number; "rem": number}; "sourceCount": number; "truncated": boolean; "conflictSeconds": number; "aggregation": string}>;
-  /** Original catalog: $health.activitySummary; runtime 1.4. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   activitySummary(options?: {date?: string}): ScriptWidgetNativePromise<ScriptWidgetHealthActivity>;
-  /** Original catalog: $health.workouts; runtime 1.4. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Read-only HealthKit. Request access in the app. Runtime 1.4 adds sleepSummary (up to 7 days / 256 samples, union with explicit stage-conflict precedence), activitySummary (one local Gregorian day including active-energy or move-time mode and optional goals), and workouts (up to 31 days / 50 fully-contained summaries, optional kcal/meters). These require an explicit health manifest; all share the query budget and cannot run in future/Live Activity presentations. No Health readings are persisted by the API. Authorization completion does not reveal whether individual read types were granted; empty results must not be labelled permission denied. API 1.3 readings add hasSamples: false means no readable samples, never a read-denial verdict. Existing value/unit/start/end fields remain. */
   workouts(options?: ScriptWidgetHealthWorkoutsQuery): ScriptWidgetNativePromise<ScriptWidgetHealthWorkouts>;
-  /** Original catalog: $health.dailyStatistics; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Read-only daily HealthKit statistics on installed iPhone/iPad widgets. Declare health and minimumRuntimeVersion 1.6, review Health access in native Settings. No separate System Access toggle. Missing readings are null/hasSamples false and cannot establish read denial. No raw samples, persistence or queries in future/Live Activity presentations. Preview fixtures never access real Health data. */
   dailyStatistics(options: ScriptWidgetHealthDailyQuery): ScriptWidgetNativePromise<ScriptWidgetHealthDailyStatistics>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeHome.swift */
 declare const $home: {
-  /** Original catalog: $home.items; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   items(): ScriptWidgetNativePromise<{id: string; name: string; kind: string; value: ScriptWidgetJSON; isCached: boolean; metric: string; unit: string}[]>;
-  /** Original catalog: $home.setPower; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   setPower(options: {id: string; on: boolean}): ScriptWidgetNativePromise<{"id": string; "value": boolean; "status": string}>;
-  /** Original catalog: $home.runScene; runtime 1.6. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   runScene(options: {id: string; requestID: string}): ScriptWidgetNativePromise<{"id": string; "status": string; "replayed": boolean}>;
 };
 
@@ -155,89 +208,119 @@ declare const $icloud: {
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeLocation.swift */
 declare const $location: {
-  /** Original catalog: $location.isAvailable; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Package 2.0 requires location permission. Request system access in the app. Widgets also require isAuthorizedForWidgetUpdates. Cache is rechecked against authorization and precision, discarded after 24 hours or revocation, and reports age/isStale. */
   isAvailable(): boolean;
-  /** Original catalog: $location.authorizationStatus; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Package 2.0 requires location permission. Request system access in the app. Widgets also require isAuthorizedForWidgetUpdates. Cache is rechecked against authorization and precision, discarded after 24 hours or revocation, and reports age/isStale. */
   authorizationStatus(): string;
-  /** Original catalog: $location.isAuthorizedForWidgetUpdates; runtime 1.3. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Package 2.0 requires location permission. Request system access in the app. Widgets also require isAuthorizedForWidgetUpdates. Cache is rechecked against authorization and precision, discarded after 24 hours or revocation, and reports age/isStale. */
   isAuthorizedForWidgetUpdates(): boolean;
-  /** Original catalog: $location.requestAuthorization; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Package 2.0 requires location permission. Request system access in the app. Widgets also require isAuthorizedForWidgetUpdates. Cache is rechecked against authorization and precision, discarded after 24 hours or revocation, and reports age/isStale. */
   requestAuthorization(options?: ScriptWidgetLocationOptions): ScriptWidgetNativePromise<boolean>;
-  /** Original catalog: $location.current; runtime 1.0. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Package 2.0 requires location permission. Request system access in the app. Widgets also require isAuthorizedForWidgetUpdates. Cache is rechecked against authorization and precision, discarded after 24 hours or revocation, and reports age/isStale. */
   current(options?: ScriptWidgetLocationOptions): ScriptWidgetNativePromise<{"latitude": number; "longitude": number; "altitude": number; "accuracy": number; "verticalAccuracy": number; "speed": number; "course": number; "timestamp": string; "accuracyAuthorization": string; "age": number; "isStale": boolean}>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMaps.swift */
 declare const $maps: {
-  /** Original catalog: $maps.search; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   search(options: ScriptWidgetMapSearch): ScriptWidgetNativePromise<({"name": string; "address": string; "latitude": number; "longitude": number})[]>;
-  /** Original catalog: $maps.geocode; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   geocode(address: string): ScriptWidgetNativePromise<({"name": string; "address": string; "latitude": number; "longitude": number})[]>;
-  /** Original catalog: $maps.reverseGeocode; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   reverseGeocode(options: ScriptWidgetMapRegion): ScriptWidgetNativePromise<({"name": string; "address": string; "latitude": number; "longitude": number})[]>;
-  /** Original catalog: $maps.snapshot; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   snapshot(options: ScriptWidgetMapSnapshot): ScriptWidgetNativePromise<{"image": string; "width": number; "height": number; "provider": string}>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeMusic.swift */
 declare const $music: {
-  /** Original catalog: $music.isAvailable; runtime 1.4. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.4. Read-only Music app playback, not every audio player. Requires an installed owner, music permission and Music library approval in native Settings. current() is asynchronous and returns provider, state, hasItem, nullable title/artist/album/duration/position and capturedAt. State may be playing while details are absent (Home Sharing). Native player access is main-thread-only: synchronous hosts prepare one snapshot before JSC waits; background previews capture on the main queue. No playback/queue mutation, scans, artwork, credential or subscription inference. No live queries in future entries/Live Activities. Main system-player API is unavailable on macOS; Web supplies editable samples, never actual device access. */
   isAvailable(): boolean;
-  /** Original catalog: $music.authorizationStatus; runtime 1.4. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.4. Read-only Music app playback, not every audio player. Requires an installed owner, music permission and Music library approval in native Settings. current() is asynchronous and returns provider, state, hasItem, nullable title/artist/album/duration/position and capturedAt. State may be playing while details are absent (Home Sharing). Native player access is main-thread-only: synchronous hosts prepare one snapshot before JSC waits; background previews capture on the main queue. No playback/queue mutation, scans, artwork, credential or subscription inference. No live queries in future entries/Live Activities. Main system-player API is unavailable on macOS; Web supplies editable samples, never actual device access. */
   authorizationStatus(): string;
-  /** Original catalog: $music.current; runtime 1.4. */
+  /** Original catalog platforms: ios; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.4. Read-only Music app playback, not every audio player. Requires an installed owner, music permission and Music library approval in native Settings. current() is asynchronous and returns provider, state, hasItem, nullable title/artist/album/duration/position and capturedAt. State may be playing while details are absent (Home Sharing). Native player access is main-thread-only: synchronous hosts prepare one snapshot before JSC waits; background previews capture on the main queue. No playback/queue mutation, scans, artwork, credential or subscription inference. No live queries in future entries/Live Activities. Main system-player API is unavailable on macOS; Web supplies editable samples, never actual device access. */
   current(): ScriptWidgetNativePromise<ScriptWidgetMusicSnapshot>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeNotifications.swift */
 declare const $notifications: {
-  /** Original catalog: $notifications.status; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   status(): ScriptWidgetNativePromise<{"authorization": string}>;
-  /** Original catalog: $notifications.pending; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   pending(): ScriptWidgetNativePromise<{key: string; title: string; body: string; repeats: boolean; date: string | null}[]>;
-  /** Original catalog: $notifications.schedule; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   schedule(options: ScriptWidgetNotificationOptions): ScriptWidgetNativePromise<{"key": string; "status": string}>;
-  /** Original catalog: $notifications.cancel; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   cancel(key: string): ScriptWidgetNativePromise<{"key": string; "status": string}>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimePhotos.swift */
 declare const $photos: {
-  /** Original catalog: $photos.isAvailable; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires photos permission and explicit native photo/album selection (none by default). Limited Photos authorization is supported. items({limit:1..4,offset:0..63,maxAgeSeconds:0..86400}) returns bounded, metadata-stripped JPEG thumbnails as image data URLs. Four 768px / 128KiB thumbnails at most; private snapshots expire after 24h and are rechecked against current access, selected sources and asset revisions. Cloud-only items report unavailableCount; download them in Photos first. Future timeline/Live Activity presentations read matching snapshots only. Web uses editable sample data and photosSelection IDs; no actual library access. */
   isAvailable(): boolean;
-  /** Original catalog: $photos.authorizationStatus; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires photos permission and explicit native photo/album selection (none by default). Limited Photos authorization is supported. items({limit:1..4,offset:0..63,maxAgeSeconds:0..86400}) returns bounded, metadata-stripped JPEG thumbnails as image data URLs. Four 768px / 128KiB thumbnails at most; private snapshots expire after 24h and are rechecked against current access, selected sources and asset revisions. Cloud-only items report unavailableCount; download them in Photos first. Future timeline/Live Activity presentations read matching snapshots only. Web uses editable sample data and photosSelection IDs; no actual library access. */
   authorizationStatus(): string;
-  /** Original catalog: $photos.requestAuthorization; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires photos permission and explicit native photo/album selection (none by default). Limited Photos authorization is supported. items({limit:1..4,offset:0..63,maxAgeSeconds:0..86400}) returns bounded, metadata-stripped JPEG thumbnails as image data URLs. Four 768px / 128KiB thumbnails at most; private snapshots expire after 24h and are rechecked against current access, selected sources and asset revisions. Cloud-only items report unavailableCount; download them in Photos first. Future timeline/Live Activity presentations read matching snapshots only. Web uses editable sample data and photosSelection IDs; no actual library access. */
   requestAuthorization(): ScriptWidgetNativePromise<boolean>;
-  /** Original catalog: $photos.items; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires photos permission and explicit native photo/album selection (none by default). Limited Photos authorization is supported. items({limit:1..4,offset:0..63,maxAgeSeconds:0..86400}) returns bounded, metadata-stripped JPEG thumbnails as image data URLs. Four 768px / 128KiB thumbnails at most; private snapshots expire after 24h and are rechecked against current access, selected sources and asset revisions. Cloud-only items report unavailableCount; download them in Photos first. Future timeline/Live Activity presentations read matching snapshots only. Web uses editable sample data and photosSelection IDs; no actual library access. */
   items(options?: ScriptWidgetPhotoQuery): ScriptWidgetNativePromise<ScriptWidgetNativeList<ScriptWidgetPhoto> & {unavailableCount: number}>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeReminders.swift */
 declare const $reminders: {
-  /** Original catalog: $reminders.isAvailable; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   isAvailable(): boolean;
-  /** Original catalog: $reminders.authorizationStatus; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   authorizationStatus(): string;
-  /** Original catalog: $reminders.requestAuthorization; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   requestAuthorization(): ScriptWidgetNativePromise<boolean>;
-  /** Original catalog: $reminders.lists; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   lists(): ScriptWidgetNativePromise<({"id": string; "title": string})[]>;
-  /** Original catalog: $reminders.items; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   items(options?: ScriptWidgetRemindersQuery): ScriptWidgetNativePromise<ScriptWidgetNativeList<ScriptWidgetReminder> & {truncated: boolean}>;
-  /** Original catalog: $reminders.create; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   create(options: ScriptWidgetReminderCreate): ScriptWidgetNativePromise<{"id": string; "listID": string; "status": string; "replayed": boolean}>;
-  /** Original catalog: $reminders.update; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   update(options: ScriptWidgetReminderUpdate): ScriptWidgetNativePromise<{"id": string; "listID": string; "status": string; "replayed": boolean}>;
-  /** Original catalog: $reminders.setCompleted; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Requires reminders in widget.json and full system Reminders access. Reads require native Settings selected lists. create/update/setCompleted additionally require remindersWrite and a native declared action, stable requestID, durable replay receipts and an unchanged selected list. Web writes update preview-only items/receipts; receipt identities are derived from that state, with configurable API errors. Use lists() for IDs. items() selects pending due dates or completed completion dates in a positive window of at most 31 days, up to 50 items. Undated pending reminders are excluded. remindersSelection mocks the user scope without granting permission. */
   setCompleted(options: ScriptWidgetReminderCompleted): ScriptWidgetNativePromise<{"id": string; "listID": string; "status": string; "replayed": boolean}>;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeServices.swift */
 declare const $services: {
-  /** Original catalog: $services.status; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.4: status(service) and profile(service) are asynchronous. Only provider: github. Unknown providers reject with service_operation. Requires an installed owner and services permission. profile additionally requires network and api.github.com in networkDomains, a native connected GitHub account and explicit owner grant. Native Settings handles credentials; scripts cannot log in or obtain tokens. profile returns service, subject, username, displayName, publicRepositories, privateRepositories, followers and following (missing values are null). No live queries in future entries or Live Activities. Eight shared data queries; native requests also share the eight concurrent/32 total network budget, while Web uses its existing preview network budget. Web uses editable best-state samples only; it never authenticates or sends these requests. */
   status(service: "github"): ScriptWidgetNativePromise<string>;
-  /** Original catalog: $services.profile; runtime 1.4. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.4: status(service) and profile(service) are asynchronous. Only provider: github. Unknown providers reject with service_operation. Requires an installed owner and services permission. profile additionally requires network and api.github.com in networkDomains, a native connected GitHub account and explicit owner grant. Native Settings handles credentials; scripts cannot log in or obtain tokens. profile returns service, subject, username, displayName, publicRepositories, privateRepositories, followers and following (missing values are null). No live queries in future entries or Live Activities. Eight shared data queries; native requests also share the eight concurrent/32 total network budget, while Web uses its existing preview network budget. Web uses editable best-state samples only; it never authenticates or sends these requests. */
   profile(service: "github"): ScriptWidgetNativePromise<ScriptWidgetConnectedProfile>;
 };
 
@@ -268,47 +351,78 @@ declare const $storage: {
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift */
 declare const $system: {
-  /** Original catalog: $system.appInfo; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   appInfo(): {"name": string; "bundleId": string; "version": string; "build": string};
-  /** Original catalog: $system.locale; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   locale(): string;
-  /** Original catalog: $system.preferredLanguages; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   preferredLanguages(): (string)[];
-  /** Original catalog: $system.timeZone; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   timeZone(): {"identifier": string; "abbreviation": string; "offsetSeconds": number};
-  /** Original catalog: $system.is24HourClock; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   is24HourClock(): boolean;
-  /** Original catalog: $system.calendarInfo; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   calendarInfo(): {"identifier": string; "firstWeekday": number; "minimumDaysInFirstWeek": number};
-  /** Original catalog: $system.systemUptime; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   systemUptime(): number;
-  /** Original catalog: $system.memory; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   memory(): {"physical": number};
-  /** Original catalog: $system.thermalState; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   thermalState(): string;
-  /** Original catalog: $system.lowPowerMode; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   lowPowerMode(): boolean;
-  /** Original catalog: $system.brightness; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   brightness(): number;
-  /** Original catalog: $system.reduceMotionEnabled; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   reduceMotionEnabled(): boolean;
-  /** Original catalog: $system.platform; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   platform(): string;
-  /** Original catalog: $system.hostName; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   hostName(): string;
-  /** Original catalog: $system.processName; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   processName(): string;
-  /** Original catalog: $system.osVersionString; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   osVersionString(): string;
-  /** Original catalog: $system.processorCount; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   processorCount(): number;
-  /** Original catalog: $system.activeProcessorCount; runtime 1.0. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** System metadata. Hardware-specific values may be unavailable. Runtime 1.8 cpuUsage() and networkThroughput() measure the whole machine on the Mac, Windows and Linux only. Runtime 1.10 audioOutput() reads the current output device and its volume. */
   activeProcessorCount(): number;
+  /** Original catalog platforms: macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.8. Whole-machine CPU busy share, a number from 0 to 1. Read-only, no permission. Two samples of the machine's cumulative counters about 200 ms apart, taken when the script asks; a second call within a second reuses the result. iPhone, iPad and Android throw [unsupported_platform]: check $system.supports("cpuUsage") first. */
+  cpuUsage(): number;
+  /** Original catalog platforms: macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.8. {receivedBytesPerSecond, sentBytesPerSecond} summed over every network interface except the loopback (a VPN's traffic also counts on the interface it runs over). Read-only, no permission. Two samples of the machine's cumulative counters about 200 ms apart, taken when the script asks; a second call within a second reuses the result. iPhone, iPad and Android throw [unsupported_platform]: check $system.supports("networkThroughput") first. */
+  networkThroughput(): {"receivedBytesPerSecond": number; "sentBytesPerSecond": number};
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.10. The current audio output device, read-only, no permission: {name, kind, volume, muted}, or null when there is no output device. name is at most 64 characters; kind is speaker, headphones, bluetooth, usb, hdmi, airplay or other; volume is 0 to 1, or null when the device has no volume the system reports; muted is true, false or null when unknown (always null on iPhone and iPad). Device identifiers and addresses are never returned. The Mac reads the default output device (CoreAudio); iPhone and iPad the current audio route without activating a session; Android the device media plays on and the media volume; Linux PipeWire's default sink through wpctl; Windows the default output device (Core Audio). Where it cannot be read it throws [unsupported_platform]: check $system.supports("audioOutput") first. To switch the device or mute, link to the system's own controls; a widget cannot change them. Values are read when the entry is built, also for future timeline entries. */
+  audioOutput(): ScriptWidgetAudioOutput | null;
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.8. Whether this system can answer $system.cpuUsage() ("cpuUsage"), $system.networkThroughput() ("networkThroughput") or, from runtime 1.10, $system.audioOutput() ("audioOutput"). Any other name is false, and so is "audioOutput" on runtime 1.8 and 1.9. Use it instead of try/catch to choose a fallback display. */
+  supports(name: string): boolean;
 };
 
 /** Original native implementation: Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeWeather.swift */
 declare const $weather: {
-  /** Original catalog: $weather.forecast; runtime 1.6. */
+  /** Original catalog platforms: ios, macos; availability and package permissions must still be checked at runtime. */
+  /** Runtime 1.6. Installed widgets require manifest permission, explicit native System Access, system authorization where applicable, an active installation and bounded queries. Writes require a user action; future timelines and Live Activities cannot call this API. Web and CLI fixtures never access real device data. */
   forecast(options: ScriptWidgetWeatherOptions): ScriptWidgetNativePromise<ScriptWidgetWeatherForecast>;
 };
 
@@ -317,6 +431,9 @@ declare const console: {
   log(string: string): void;
   error(string: string): void;
 };
+
+/** Read-only object with the values the user chose in the widget's settings form, one property per key declared in widget.json settings. A value that is missing or no longer fits its declaration reads as the declared default. Declaring settings requires minimumRuntimeVersion 1.7. */
+declare const $settings: ScriptWidgetSettings;
 
 /** Original registration diagnostic; function JSX components resolve their own builder. */
 declare function $component<P>(name: string, builder: (props: P) => JSX.Element): void;

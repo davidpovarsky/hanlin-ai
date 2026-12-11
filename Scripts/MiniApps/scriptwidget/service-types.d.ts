@@ -2,6 +2,21 @@
 // Callable names and argument arity are generated separately from installed Swift.
 type ScriptWidgetJSON = null | boolean | number | string | ScriptWidgetJSON[] | ScriptWidgetJSONObject;
 interface ScriptWidgetJSONObject { [key: string]: ScriptWidgetJSON; }
+/** Original Settings 1.0 values are resolved once, then frozen; undeclared keys are absent. */
+type ScriptWidgetSettingValue = boolean | number | string | null |
+  Readonly<{name: string; latitude: number; longitude: number}>;
+type ScriptWidgetSettings = Readonly<Record<string, ScriptWidgetSettingValue | undefined>>;
+/** Native macOS provider: read-only battery levels, with no device identifiers. */
+interface ScriptWidgetBluetoothDevices {
+  status: "ok";
+  items: {name: string; kind: "headphones" | "mouse" | "keyboard" | "trackpad" | "other";
+    battery: {level: number}; charging: boolean | null}[];
+}
+/** Original read-only output snapshot; iOS does not report mute state. */
+interface ScriptWidgetAudioOutput {
+  name: string; kind: "speaker" | "headphones" | "bluetooth" | "usb" | "hdmi" | "airplay" | "other";
+  volume: number | null; muted: boolean | null;
+}
 /** Original native awaitable. Await it; its native then returns void and has no catch/finally. */
 interface ScriptWidgetNativePromise<T> {
   then(resolve: (value: T) => unknown, reject: (reason: unknown) => unknown): void;

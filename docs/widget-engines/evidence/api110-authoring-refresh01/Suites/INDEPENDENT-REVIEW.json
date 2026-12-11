@@ -1,0 +1,262 @@
+{
+  "scope": "Independent actual original ScriptWidget service/manifest test result join",
+  "verdict": "PASS_ACTUAL_ORIGINAL_31_TOP_LEVEL_77_NODE_CASES",
+  "reviewer": "/root/presentation_sdk",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "suiteClosureGit": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+  "actualGeneratedReceipt": "168bec9aff2880251f640caf45dfc044e5661bc0",
+  "sourcePeer": "672d1f5e0c6e08a227d9fb0add1ac2b5c7f333d4",
+  "generatedOutputPeer": "cefb21a5bd9aa8bcd5c8b6a11b59d4fc965a7685",
+  "guidePeer": "87a3cd8d266762de99d11aad054e9ff58b5ee936",
+  "evidence": {
+    "publication": {
+      "gitBlob": "c24d9f26b3c683a4d6078e0228e3de116df11edc",
+      "bytes": 3000,
+      "sha256": "a83a1fd0eb53959f9be98b235f2e8aeb9aaa035a69b358d782ed288a3194e1f1"
+    },
+    "finalResult": {
+      "gitBlob": "a798a577a819bc86785cc4127c7c6eb6bd7b7289",
+      "bytes": 6046,
+      "sha256": "61927f2660f28dabe8b051158bc138ec0aa0f5f7ef11ae3d36c567c93b50e840"
+    },
+    "publishedPathRows": 10,
+    "uniquePublishedBodies": 9,
+    "independentlyFullyFetchedAndHashVerified": [
+      {
+        "gitBlob": "a798a577a819bc86785cc4127c7c6eb6bd7b7289",
+        "bytes": 6046,
+        "sha256": "61927f2660f28dabe8b051158bc138ec0aa0f5f7ef11ae3d36c567c93b50e840",
+        "paths": [
+          "Completion02/RESULT.json"
+        ]
+      },
+      {
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "paths": [
+          "Completion02/manifest-stderr.log",
+          "suite1-stderr.log"
+        ]
+      },
+      {
+        "gitBlob": "fae5b9093de4af80b7d287e034c448ee2eda335f",
+        "bytes": 2620,
+        "sha256": "59cdac4a925b32ee1fc9844797647c890e205c4472d635be9ce214e7be31186a",
+        "paths": [
+          "Completion02/manifest-stdout.log"
+        ]
+      },
+      {
+        "gitBlob": "3070a775073c2dc40a666ff39bae480caccd10e6",
+        "bytes": 5428,
+        "sha256": "3cf23204d7a7a357a8b418824b0e9f2891ad23316e77b4cc61e53f23b565ec1c",
+        "paths": [
+          "Completion02/runner.py"
+        ]
+      },
+      {
+        "gitBlob": "9335938188f5f94ba591c3626c12434bcff6c3fd",
+        "bytes": 42414,
+        "sha256": "c8edea55058e182a617eb0a43ef90860b10a54d93d7ae3dd4438daea642ac71b",
+        "paths": [
+          "DEPENDENCIES-BEFORE.json"
+        ]
+      },
+      {
+        "gitBlob": "5aca1e3ec9a6a29bc7aeb11699155a88314d8b67",
+        "bytes": 23910,
+        "sha256": "1f8028df34bb755f0900f53818467c21bbf4da6f8bd19e37e67b3795fb66375a",
+        "paths": [
+          "EFFECTIVE-INPUTS.json"
+        ]
+      },
+      {
+        "gitBlob": "d13f5bd697a44550da3a6a856b35e73fcd824d75",
+        "bytes": 1958,
+        "sha256": "3571f5037ad58c8f08a81734d5faacc8ecd3d54b89da567273c09c7123885aed",
+        "paths": [
+          "RESULT.json"
+        ]
+      },
+      {
+        "gitBlob": "52d18c57dc094abeac6c9078bf3d670049288d9b",
+        "bytes": 67515,
+        "sha256": "5d69af839edfdf2568e1647e22e1915401c3a0de465e1aedd6d758741048d40c",
+        "paths": [
+          "runner.py"
+        ]
+      },
+      {
+        "gitBlob": "a8b2e6a506bf0253b67394fad81931687b3e1d3e",
+        "bytes": 3194,
+        "sha256": "da4e69ee60eb7ef1217c2658d0f74cfd05b2b2d277d1ed51dee9003820bc1b2d",
+        "paths": [
+          "suite1-stdout.tap"
+        ]
+      }
+    ]
+  },
+  "actualSuites": [
+    {
+      "suite": "service",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "sourceTestGit": "7618b42c0be2a8d68e94ad74f891b0cde0ddbc01",
+      "topLevel": 19,
+      "actualNodeCases": 33,
+      "topLevelNames": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift",
+        "the original compiler checks explicit snippet results in both original engine surfaces",
+        "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+        "new native surface kinds cannot silently leave exported authoring declarations stale",
+        "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+        "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+        "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+        "OpenUI documentation metadata is accepted by the original strict TypeScript compiler",
+        "file JSON reads preserve native undefined results",
+        "unrefined optional synchronous native results require an explicit result schema",
+        "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+        "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+        "settings declarations reject drift in the original lazy readonly resolver"
+      ],
+      "nestedAdditionalCases": 14,
+      "summary": {
+        "tests": "33",
+        "suites": "0",
+        "pass": "33",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "8665.207503"
+      },
+      "naturalExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "recordedPID": 1056305,
+      "recordedPGID": 1056305,
+      "recordedProcessGroupAbsent": true,
+      "stderrBytes": 0,
+      "stdout": {
+        "gitBlob": "a8b2e6a506bf0253b67394fad81931687b3e1d3e",
+        "bytes": 3194,
+        "sha256": "da4e69ee60eb7ef1217c2658d0f74cfd05b2b2d277d1ed51dee9003820bc1b2d"
+      }
+    },
+    {
+      "suite": "manifest",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs"
+      ],
+      "sourceTestGit": "9ceb5eae6c10207009d49c8ed9fc3b9f15416ea6",
+      "topLevel": 12,
+      "actualNodeCases": 44,
+      "topLevelNames": [
+        "manifest declarations/schema match the installed original source and provenance",
+        "genuine action references, legacy controls and nullable optional fields validate",
+        "installed network declarations preserve the generated wildcard and reject malformed hosts",
+        "deep original package paths preserve traversal and NAME_MAX boundaries",
+        "original semantic and JSON shape errors include precise manifest locations",
+        "build keeps exact root widget.json, original JSX, declared assets and preview in a real archive",
+        "original JSX semantic errors use the actual TypeScript compiler even with checkJs disabled in project config",
+        "manifest declarations reject incorrect control shapes in the authoring type environment",
+        "changed original semantic rules cannot silently publish a stale authoring validator",
+        "original Settings 1.0 and Bluetooth manifests work through the existing authoring route",
+        "original settings validation rejects invalid defaults, bounds, fields and permission versions",
+        "new original Settings semantic changes still stop manifest generation"
+      ],
+      "nestedAdditionalCases": 32,
+      "summary": {
+        "tests": "44",
+        "suites": "0",
+        "pass": "44",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "4507.43329"
+      },
+      "naturalExit": 0,
+      "timedOut": false,
+      "signals": [],
+      "recordedPID": 1057749,
+      "recordedPGID": 1057749,
+      "recordedProcessGroupAbsent": true,
+      "stderrBytes": 0,
+      "stdout": {
+        "gitBlob": "fae5b9093de4af80b7d287e034c448ee2eda335f",
+        "bytes": 2620,
+        "sha256": "59cdac4a925b32ee1fc9844797647c890e205c4472d635be9ce214e7be31186a"
+      }
+    }
+  ],
+  "countInterpretation": "19 service top-level declarations plus14 nested cases produce33 Node cases;12 manifest top-level declarations plus32 nested cases produce44. All31 top-level pass names match the full reviewed source, in order. Independently counted77 checked pass records agree with actual spec summaries; fail, cancelled, skipped and todo are all zero.",
+  "retainedCollectorFailure": {
+    "originalResult": {
+      "gitBlob": "d13f5bd697a44550da3a6a856b35e73fcd824d75",
+      "bytes": 1958,
+      "sha256": "3571f5037ad58c8f08a81734d5faacc8ecd3d54b89da567273c09c7123885aed"
+    },
+    "originalStatus": "FAIL",
+    "actualServiceStatus": "Original service child natural0/33pass/empty stderr; no timeout or signal.",
+    "cause": "Initial outer parser expected # TAP summary lines. Actual Node24 used the spec reporter and emitted ℹ summary lines, leaving that collector's parsed summary empty.",
+    "exactServiceRecordReuse": "All original service execution fields, PID/PGID, duration, returncode, raw stdout/stderr identity and recorded group absence equal the final result; only the parsed summary and exact test names were added.",
+    "completionSource": {
+      "gitBlob": "3070a775073c2dc40a666ff39bae480caccd10e6",
+      "bytes": 5428,
+      "sha256": "3cf23204d7a7a357a8b418824b0e9f2891ad23316e77b4cc61e53f23b565ec1c"
+    },
+    "completionBehavior": "Reads original service bytes, checks33pass/19names, rechecks authenticated inputs/dependencies, and invokes only the pending original manifest command. Original failed RESULT remains unmodified.",
+    "testOrSourceRerun": false
+  },
+  "inputAndDependencyJoin": {
+    "effectiveSourceInputs": 82,
+    "effectiveSourceBytes": 1861917,
+    "sevenReviewedCandidateSourcesExact": true,
+    "fourActualGeneratedOutputsExact": true,
+    "allOtherClosureIdentitiesExact": true,
+    "dependencyRows": 112,
+    "dependencyRawBodyGit": "9335938188f5f94ba591c3626c12434bcff6c3fd",
+    "dependencyPhysicalComparison": "Raw integers retained in immutable body; no JavaScript reserialization or independent host assertion.",
+    "completionOnlyPendingManifest": true,
+    "retainedOriginalServiceExecution": true,
+    "recordedSourceAndDependencyUnchanged": true,
+    "effectiveInputManifest": {
+      "gitBlob": "5aca1e3ec9a6a29bc7aeb11699155a88314d8b67",
+      "bytes": 23910,
+      "sha256": "1f8028df34bb755f0900f53818467c21bbf4da6f8bd19e37e67b3795fb66375a"
+    },
+    "dependencySnapshot": {
+      "gitBlob": "9335938188f5f94ba591c3626c12434bcff6c3fd",
+      "bytes": 42414,
+      "sha256": "c8edea55058e182a617eb0a43ef90860b10a54d93d7ae3dd4438daea642ac71b"
+    },
+    "toolchain": {
+      "node": "v24.22.0",
+      "python": "Python 3.12.3",
+      "typescript": "6.0.3"
+    },
+    "beforeAndAfterMeaning": "Root's saved completion source compares all112 complete dependency snapshots and all82 exact source Git identities before and after the pending manifest run. Its actual final result records both checks passed and no temporary files remain. This reviewer joins that source/result evidence; it does not claim an independent host observation.",
+    "numericIdentityPreservation": "Raw dependency bytes were hash-checked in full. Nanosecond and other physical integer tokens were not copied through JavaScript JSON serialization into a replacement record."
+  },
+  "meaningfulCoverage": {
+    "services": "Original TypeScript positive/negative authoring, native awaitable/context/JSON/null behavior and stale native-binding rejection remain present. New actual tests cover readonly Settings, exact native Bluetooth payload, nullable Audio and six lazy/freeze/resolver mutation cases.",
+    "manifests": "Original schema/source provenance, network/path bounds, archive contents and real TypeScript checks remain present. New actual tests cover all eight Settings kinds/Bluetooth versioning,32 semantic negatives including canonical-equivalent choices, raw returned manifest preservation, and stale native Settings semantics.",
+    "explicitLimits": "These are original portable authoring/service/manifest tests with the real recorded TypeScript6.0.3 dependency. They do not establish Apple native APIs, iOS host/UI, full application audit, installer stage or device acceptance."
+  },
+  "correctionRequired": false,
+  "reviewerActions": "Full Git evidence retrieval and in-memory source/name/count/byte/hash comparisons only. No host call, source import, compiler/test rerun, refs or product change."
+}

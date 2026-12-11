@@ -1,0 +1,74 @@
+{
+  "status": "PASS_ORIGINAL_TYPES_COMPONENT_CHECK_AND_TOOLING_VERIFY",
+  "startedAt": "2026-12-11T08:32:13.647415+00:00",
+  "head": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "originalPreparationGit": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+  "recovery": "Original install+verify RecoveryInstall03; exact original8d652 receipt restored",
+  "steps": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/Expo/prepare-types.mjs"
+      ],
+      "pid": 1089436,
+      "pgid": 1089436,
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 40.492556535988115,
+      "processGroupAbsent": true,
+      "stdout": "PASS: five exact pinned declaration-file corrections; no skipLibCheck or runtime changes.\n",
+      "stderr": "",
+      "freeAfter": 1153986560
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/generate-scriptwidget-types.mjs",
+        "--check"
+      ],
+      "pid": 1089831,
+      "pgid": 1089831,
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 0.40240508399438113,
+      "processGroupAbsent": true,
+      "stdout": "ScriptWidget catalog: 29 component declarations generated from original source.\n",
+      "stderr": "",
+      "freeAfter": 1153982464
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "Scripts/MiniApps/install-tooling.mjs",
+        "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+        "--engine=expo",
+        "--verify"
+      ],
+      "pid": 1089842,
+      "pgid": 1089842,
+      "exitCode": 0,
+      "timedOut": false,
+      "seconds": 22.685157250030898,
+      "processGroupAbsent": true,
+      "stdout": "{\"status\":\"verified\",\"packages\":645,\"files\":19598}\n",
+      "stderr": "",
+      "freeAfter": 1153912832
+    }
+  ],
+  "changedTrackedPaths": [],
+  "receiptBytes": 3296932,
+  "receiptSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+  "correctionsBytes": 3600,
+  "correctionsSHA256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+  "fixtureLargestDeclarations": [
+    {
+      "path": "node_modules/@nativescript/react-native/types/ios/Runtime.d.ts",
+      "bytes": 1268130
+    },
+    {
+      "path": "node_modules/@nativescript/react-native/types/ios/UIKit.d.ts",
+      "bytes": 831181
+    }
+  ],
+  "finishedAt": "2026-12-11T08:33:17.677078+00:00"
+}

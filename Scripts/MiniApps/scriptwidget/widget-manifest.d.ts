@@ -2,8 +2,9 @@
 // Semantic rules and source identities: widget-manifest.schema.json.
 
 type WidgetPackageFamily = "systemSmall" | "systemMedium" | "systemLarge" | "systemExtraLarge" | "systemExtraLargePortrait" | "accessoryCircular" | "accessoryRectangular" | "accessoryInline";
-type WidgetPackagePermission = "network" | "location" | "health" | "calendar" | "reminders" | "remindersWrite" | "photos" | "services" | "music" | "storage" | "icloud" | "notifications" | "calendarWrite" | "maps" | "weather" | "alarms" | "documents" | "contacts" | "home" | "files";
+type WidgetPackagePermission = "network" | "location" | "health" | "calendar" | "reminders" | "remindersWrite" | "photos" | "services" | "music" | "storage" | "icloud" | "notifications" | "calendarWrite" | "maps" | "weather" | "alarms" | "documents" | "contacts" | "home" | "files" | "bluetooth";
 type WidgetPackageControlType = "button" | "toggle";
+type WidgetSettingValue = boolean | number | string;
 
 interface WidgetPackageAuthor {
   name: string;
@@ -28,6 +29,24 @@ interface WidgetPackageTimeline {
   timeZone?: string | null;
 }
 
+interface WidgetPackageSettingOption {
+  value: string;
+  title: string;
+}
+
+interface WidgetPackageSetting {
+  key: string;
+  type: "toggle" | "choice" | "text" | "number" | "date" | "color" | "place" | "calendar";
+  title: string;
+  default?: WidgetSettingValue | null;
+  options?: WidgetPackageSettingOption[] | null;
+  min?: number | null;
+  max?: number | null;
+  step?: number | null;
+  maxLength?: number | null;
+  placeholder?: string | null;
+}
+
 interface WidgetPackageManifest {
   formatVersion: 2;
   id: string;
@@ -44,6 +63,7 @@ interface WidgetPackageManifest {
   actions?: WidgetPackageAction[] | null;
   controls?: WidgetPackageControl[] | null;
   pushUpdates?: WidgetPackagePushUpdates | null;
+  settings?: WidgetPackageSetting[] | null;
   description?: string | null;
   category?: string | null;
   tags?: string[] | null;

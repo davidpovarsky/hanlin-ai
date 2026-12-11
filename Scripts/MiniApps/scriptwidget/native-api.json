@@ -3,6 +3,7 @@
   "globals": [
     "$alarms",
     "$animation",
+    "$bluetooth",
     "$calendar",
     "$component",
     "$console",
@@ -33,6 +34,7 @@
     "$render",
     "$runtime",
     "$services",
+    "$settings",
     "$storage",
     "$system",
     "$type_of_object",
@@ -43,8 +45,8 @@
     "console",
     "fetch"
   ],
-  "nativeObjectCount": 24,
-  "nativeMethodCount": 118,
+  "nativeObjectCount": 25,
+  "nativeMethodCount": 125,
   "bindings": [
     {
       "global": "$alarms",
@@ -57,7 +59,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"authorization\": string}>",
           "nativeSignature": "static func status() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "pending",
@@ -65,7 +75,15 @@
           "returnType": "ScriptWidgetNativePromise<{key: string; state: string}[]>",
           "nativeSignature": "static func pending() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "schedule",
@@ -80,7 +98,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func schedule(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "cancel",
@@ -95,7 +121,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func cancel(_ key: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "stop",
@@ -110,7 +144,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func stop(_ key: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "pause",
@@ -125,7 +167,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func pause(_ key: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "resume",
@@ -140,7 +190,70 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func resume(_ key: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
+        }
+      ]
+    },
+    {
+      "global": "$bluetooth",
+      "nativeClass": "ScriptWidgetRuntimeBluetooth",
+      "source": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "methods": [
+        {
+          "name": "isAvailable",
+          "parameters": [],
+          "returnType": "boolean",
+          "nativeSignature": "static func isAvailable() -> Bool",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.9",
+            "authorization": "bluetoothRead",
+            "operation": "availability"
+          }
+        },
+        {
+          "name": "authorizationStatus",
+          "parameters": [],
+          "returnType": "string",
+          "nativeSignature": "static func authorizationStatus() -> String",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.9",
+            "authorization": "bluetoothRead",
+            "operation": "availability"
+          }
+        },
+        {
+          "name": "devices",
+          "parameters": [],
+          "returnType": "ScriptWidgetNativePromise<ScriptWidgetBluetoothDevices>",
+          "nativeSignature": "static func devices() -> ScriptWidgetRuntimePromise",
+          "asynchronous": true,
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.9",
+            "authorization": "bluetoothRead",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -155,7 +268,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAvailable() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "calendarRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "authorizationStatus",
@@ -163,7 +285,16 @@
           "returnType": "string",
           "nativeSignature": "static func authorizationStatus() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "calendarRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "requestAuthorization",
@@ -171,7 +302,16 @@
           "returnType": "ScriptWidgetNativePromise<boolean>",
           "nativeSignature": "static func requestAuthorization() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "calendarRead",
+            "operation": "authorization"
+          }
         },
         {
           "name": "calendars",
@@ -179,7 +319,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"id\": string; \"title\": string})[]>",
           "nativeSignature": "static func calendars() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "calendarRead",
+            "operation": "read"
+          }
         },
         {
           "name": "create",
@@ -194,7 +343,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"calendarID\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func create(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "update",
@@ -209,7 +367,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"calendarID\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func update(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "events",
@@ -224,7 +391,16 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetNativeList<ScriptWidgetCalendarEvent> & {truncated: boolean}>",
           "nativeSignature": "static func events(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "calendarRead",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -276,7 +452,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"id\": string; \"name\": string; \"organization\": string; \"phones\": (string)[]; \"emails\": (string)[]})[]>",
           "nativeSignature": "static func selected() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -325,7 +510,16 @@
           "returnType": "{\"width\": number; \"height\": number; \"scale\": number}",
           "nativeSignature": "static func screen() -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "language",
@@ -333,7 +527,16 @@
           "returnType": "string",
           "nativeSignature": "static func language() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "model",
@@ -341,7 +544,16 @@
           "returnType": "string",
           "nativeSignature": "static func model() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "name",
@@ -349,7 +561,16 @@
           "returnType": "string",
           "nativeSignature": "static func name() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "battery",
@@ -357,7 +578,16 @@
           "returnType": "{\"level\": number; \"state\": string}",
           "nativeSignature": "static func battery() -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "systemVersion",
@@ -365,7 +595,16 @@
           "returnType": "string",
           "nativeSignature": "static func systemVersion() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "isdarkmode",
@@ -373,7 +612,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func isdarkmode() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "totalDiskSpace",
@@ -381,7 +629,16 @@
           "returnType": "number",
           "nativeSignature": "static func totalDiskSpace() -> Int64",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "freeDiskSpace",
@@ -389,7 +646,16 @@
           "returnType": "number",
           "nativeSignature": "static func freeDiskSpace() -> Int64",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -404,7 +670,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"id\": string; \"name\": string; \"type\": string; \"bytes\": number})[]>",
           "nativeSignature": "static func list() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "readJSON",
@@ -419,7 +694,16 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetJSONObject | ScriptWidgetJSON[]>",
           "nativeSignature": "static func readJSON(_ id: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "readCSV",
@@ -434,7 +718,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"headers\": (string)[]; \"rows\": ((string)[])[]; \"truncated\": boolean}>",
           "nativeSignature": "static func readCSV(_ id: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -535,7 +828,15 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAvailable() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "healthRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "authorizationStatus",
@@ -543,7 +844,15 @@
           "returnType": "string",
           "nativeSignature": "static func authorizationStatus() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "healthRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "requestAuthorization",
@@ -551,7 +860,15 @@
           "returnType": "ScriptWidgetNativePromise<boolean>",
           "nativeSignature": "static func requestAuthorization() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "healthRead",
+            "operation": "authorization"
+          }
         },
         {
           "name": "stepCountToday",
@@ -559,7 +876,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetHealthMeasurement>",
           "nativeSignature": "static func stepCountToday() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         },
         {
           "name": "activeEnergyToday",
@@ -567,7 +892,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetHealthMeasurement>",
           "nativeSignature": "static func activeEnergyToday() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         },
         {
           "name": "heartRateLatest",
@@ -575,7 +908,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetHealthMeasurement>",
           "nativeSignature": "static func heartRateLatest() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         },
         {
           "name": "sleepSummary",
@@ -590,7 +931,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"start\": string; \"end\": string; \"timeZone\": string; \"hasSamples\": boolean; \"totalSleepSeconds\": number; \"inBedSeconds\": number; \"awakeSeconds\": number; \"stages\": {\"unspecified\": number; \"core\": number; \"deep\": number; \"rem\": number}; \"sourceCount\": number; \"truncated\": boolean; \"conflictSeconds\": number; \"aggregation\": string}>",
           "nativeSignature": "static func sleepSummary(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         },
         {
           "name": "activitySummary",
@@ -605,7 +954,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetHealthActivity>",
           "nativeSignature": "static func activitySummary(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         },
         {
           "name": "workouts",
@@ -620,7 +977,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetHealthWorkouts>",
           "nativeSignature": "static func workouts(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         },
         {
           "name": "dailyStatistics",
@@ -635,7 +1000,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetHealthDailyStatistics>",
           "nativeSignature": "static func dailyStatistics(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "healthRead",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -650,7 +1023,15 @@
           "returnType": "ScriptWidgetNativePromise<{id: string; name: string; kind: string; value: ScriptWidgetJSON; isCached: boolean; metric: string; unit: string}[]>",
           "nativeSignature": "static func items() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "setPower",
@@ -665,7 +1046,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"value\": boolean; \"status\": string}>",
           "nativeSignature": "static func setPower(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "runScene",
@@ -680,7 +1069,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func runScene(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         }
       ]
     },
@@ -920,7 +1317,15 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAvailable() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "locationWhenInUse",
+            "operation": "availability"
+          }
         },
         {
           "name": "authorizationStatus",
@@ -928,7 +1333,15 @@
           "returnType": "string",
           "nativeSignature": "static func authorizationStatus() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "locationWhenInUse",
+            "operation": "availability"
+          }
         },
         {
           "name": "isAuthorizedForWidgetUpdates",
@@ -936,7 +1349,15 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAuthorizedForWidgetUpdates() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.3",
+            "authorization": "locationWhenInUse",
+            "operation": "availability"
+          }
         },
         {
           "name": "requestAuthorization",
@@ -951,7 +1372,15 @@
           "returnType": "ScriptWidgetNativePromise<boolean>",
           "nativeSignature": "static func requestAuthorization(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "locationWhenInUse",
+            "operation": "authorization"
+          }
         },
         {
           "name": "current",
@@ -966,7 +1395,15 @@
           "returnType": "ScriptWidgetNativePromise<{\"latitude\": number; \"longitude\": number; \"altitude\": number; \"accuracy\": number; \"verticalAccuracy\": number; \"speed\": number; \"course\": number; \"timestamp\": string; \"accuracyAuthorization\": string; \"age\": number; \"isStale\": boolean}>",
           "nativeSignature": "static func current(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "locationWhenInUse",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -988,7 +1425,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"name\": string; \"address\": string; \"latitude\": number; \"longitude\": number})[]>",
           "nativeSignature": "static func search(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "geocode",
@@ -1003,7 +1449,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"name\": string; \"address\": string; \"latitude\": number; \"longitude\": number})[]>",
           "nativeSignature": "static func geocode(_ address: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "reverseGeocode",
@@ -1018,7 +1473,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"name\": string; \"address\": string; \"latitude\": number; \"longitude\": number})[]>",
           "nativeSignature": "static func reverseGeocode(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "snapshot",
@@ -1033,7 +1497,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"image\": string; \"width\": number; \"height\": number; \"provider\": string}>",
           "nativeSignature": "static func snapshot(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -1048,7 +1521,15 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAvailable() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "musicRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "authorizationStatus",
@@ -1056,7 +1537,15 @@
           "returnType": "string",
           "nativeSignature": "static func authorizationStatus() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "musicRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "current",
@@ -1064,7 +1553,15 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetMusicSnapshot>",
           "nativeSignature": "static func current() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "musicRead",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -1079,7 +1576,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"authorization\": string}>",
           "nativeSignature": "static func status() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "pending",
@@ -1087,7 +1593,16 @@
           "returnType": "ScriptWidgetNativePromise<{key: string; title: string; body: string; repeats: boolean; date: string | null}[]>",
           "nativeSignature": "static func pending() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         },
         {
           "name": "schedule",
@@ -1102,7 +1617,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func schedule(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         },
         {
           "name": "cancel",
@@ -1117,7 +1641,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"key\": string; \"status\": string}>",
           "nativeSignature": "static func cancel(_ key: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "write"
+          }
         }
       ]
     },
@@ -1132,7 +1665,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAvailable() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "photosRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "authorizationStatus",
@@ -1140,7 +1682,16 @@
           "returnType": "string",
           "nativeSignature": "static func authorizationStatus() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "photosRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "requestAuthorization",
@@ -1148,7 +1699,16 @@
           "returnType": "ScriptWidgetNativePromise<boolean>",
           "nativeSignature": "static func requestAuthorization() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "photosRead",
+            "operation": "authorization"
+          }
         },
         {
           "name": "items",
@@ -1163,7 +1723,16 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetNativeList<ScriptWidgetPhoto> & {unavailableCount: number}>",
           "nativeSignature": "static func items(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "photosRead",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -1178,7 +1747,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func isAvailable() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "authorizationStatus",
@@ -1186,7 +1764,16 @@
           "returnType": "string",
           "nativeSignature": "static func authorizationStatus() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersRead",
+            "operation": "availability"
+          }
         },
         {
           "name": "requestAuthorization",
@@ -1194,7 +1781,16 @@
           "returnType": "ScriptWidgetNativePromise<boolean>",
           "nativeSignature": "static func requestAuthorization() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersRead",
+            "operation": "authorization"
+          }
         },
         {
           "name": "lists",
@@ -1202,7 +1798,16 @@
           "returnType": "ScriptWidgetNativePromise<({\"id\": string; \"title\": string})[]>",
           "nativeSignature": "static func lists() -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersRead",
+            "operation": "read"
+          }
         },
         {
           "name": "items",
@@ -1217,7 +1822,16 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetNativeList<ScriptWidgetReminder> & {truncated: boolean}>",
           "nativeSignature": "static func items(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersRead",
+            "operation": "read"
+          }
         },
         {
           "name": "create",
@@ -1232,7 +1846,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"listID\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func create(_ options: [String: Any]) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersWrite",
+            "operation": "write"
+          }
         },
         {
           "name": "update",
@@ -1247,7 +1870,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"listID\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func update(_ options: [String: Any]) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersWrite",
+            "operation": "write"
+          }
         },
         {
           "name": "setCompleted",
@@ -1262,7 +1894,16 @@
           "returnType": "ScriptWidgetNativePromise<{\"id\": string; \"listID\": string; \"status\": string; \"replayed\": boolean}>",
           "nativeSignature": "static func setCompleted(_ options: [String: Any]) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "remindersWrite",
+            "operation": "write"
+          }
         }
       ]
     },
@@ -1284,7 +1925,16 @@
           "returnType": "ScriptWidgetNativePromise<string>",
           "nativeSignature": "static func status(_ service: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "serviceAccount",
+            "operation": "read"
+          }
         },
         {
           "name": "profile",
@@ -1299,7 +1949,16 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetConnectedProfile>",
           "nativeSignature": "static func profile(_ service: String) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.4",
+            "authorization": "serviceAccount",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -1321,7 +1980,10 @@
           "returnType": "string",
           "nativeSignature": "static func getString(_ key: String) -> String",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         },
         {
           "name": "setString",
@@ -1342,7 +2004,10 @@
           "returnType": "boolean",
           "nativeSignature": "static func setString(_ key: String, _ value: String) -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         },
         {
           "name": "getJSON",
@@ -1357,7 +2022,10 @@
           "returnType": "ScriptWidgetJSONObject",
           "nativeSignature": "static func getJSON(_ key: String) -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         },
         {
           "name": "setJSON",
@@ -1378,7 +2046,10 @@
           "returnType": "boolean",
           "nativeSignature": "static func setJSON(_ key: String, _ value: [AnyHashable: Any]) -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         },
         {
           "name": "compareAndSetString",
@@ -1405,7 +2076,10 @@
           "returnType": "boolean",
           "nativeSignature": "static func compareAndSetString(_ key: String, _ expected: String, _ value: String) -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.3"
+          }
         },
         {
           "name": "compareAndSetJSON",
@@ -1432,7 +2106,10 @@
           "returnType": "boolean",
           "nativeSignature": "static func compareAndSetJSON(_ key: String, _ expected: [AnyHashable: Any], _ value: [AnyHashable: Any]) -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.3"
+          }
         },
         {
           "name": "remove",
@@ -1447,7 +2124,10 @@
           "returnType": "boolean",
           "nativeSignature": "static func remove(_ key: String) -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         },
         {
           "name": "keys",
@@ -1455,7 +2135,10 @@
           "returnType": "string[]",
           "nativeSignature": "static func keys() -> [String]",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         },
         {
           "name": "clear",
@@ -1463,7 +2146,10 @@
           "returnType": "boolean",
           "nativeSignature": "static func clear() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original native Swift type"
+          "resultAuthority": "original native Swift type",
+          "availability": {
+            "minimumRuntimeVersion": "1.0"
+          }
         }
       ]
     },
@@ -1478,7 +2164,16 @@
           "returnType": "{\"name\": string; \"bundleId\": string; \"version\": string; \"build\": string}",
           "nativeSignature": "static func appInfo() -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "locale",
@@ -1486,7 +2181,16 @@
           "returnType": "string",
           "nativeSignature": "static func locale() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "preferredLanguages",
@@ -1494,7 +2198,16 @@
           "returnType": "(string)[]",
           "nativeSignature": "static func preferredLanguages() -> [String]",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "timeZone",
@@ -1502,7 +2215,16 @@
           "returnType": "{\"identifier\": string; \"abbreviation\": string; \"offsetSeconds\": number}",
           "nativeSignature": "static func timeZone() -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "is24HourClock",
@@ -1510,7 +2232,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func is24HourClock() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "calendarInfo",
@@ -1518,7 +2249,16 @@
           "returnType": "{\"identifier\": string; \"firstWeekday\": number; \"minimumDaysInFirstWeek\": number}",
           "nativeSignature": "static func calendarInfo() -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "systemUptime",
@@ -1526,7 +2266,16 @@
           "returnType": "number",
           "nativeSignature": "static func systemUptime() -> Double",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "memory",
@@ -1534,7 +2283,16 @@
           "returnType": "{\"physical\": number}",
           "nativeSignature": "static func memory() -> [AnyHashable: Any]!",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "thermalState",
@@ -1542,7 +2300,16 @@
           "returnType": "string",
           "nativeSignature": "static func thermalState() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "lowPowerMode",
@@ -1550,7 +2317,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func lowPowerMode() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "brightness",
@@ -1558,7 +2334,16 @@
           "returnType": "number",
           "nativeSignature": "static func brightness() -> Double",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "reduceMotionEnabled",
@@ -1566,7 +2351,16 @@
           "returnType": "boolean",
           "nativeSignature": "static func reduceMotionEnabled() -> Bool",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "platform",
@@ -1574,7 +2368,16 @@
           "returnType": "string",
           "nativeSignature": "static func platform() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "hostName",
@@ -1582,7 +2385,16 @@
           "returnType": "string",
           "nativeSignature": "static func hostName() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "processName",
@@ -1590,7 +2402,16 @@
           "returnType": "string",
           "nativeSignature": "static func processName() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "osVersionString",
@@ -1598,7 +2419,16 @@
           "returnType": "string",
           "nativeSignature": "static func osVersionString() -> String",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "processorCount",
@@ -1606,7 +2436,16 @@
           "returnType": "number",
           "nativeSignature": "static func processorCount() -> Int",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
         },
         {
           "name": "activeProcessorCount",
@@ -1614,7 +2453,89 @@
           "returnType": "number",
           "nativeSignature": "static func activeProcessorCount() -> Int",
           "asynchronous": false,
-          "resultAuthority": "original editor catalog, primitive values widened"
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.0",
+            "authorization": "none",
+            "operation": "read"
+          }
+        },
+        {
+          "name": "cpuUsage",
+          "parameters": [],
+          "returnType": "number",
+          "nativeSignature": "static func cpuUsage() -> Double",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.8",
+            "authorization": "none",
+            "operation": "read"
+          }
+        },
+        {
+          "name": "networkThroughput",
+          "parameters": [],
+          "returnType": "{\"receivedBytesPerSecond\": number; \"sentBytesPerSecond\": number}",
+          "nativeSignature": "static func networkThroughput() -> [AnyHashable: Any]!",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.8",
+            "authorization": "none",
+            "operation": "read"
+          }
+        },
+        {
+          "name": "audioOutput",
+          "parameters": [],
+          "returnType": "ScriptWidgetAudioOutput | null",
+          "nativeSignature": "static func audioOutput() -> Any!",
+          "asynchronous": false,
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.10",
+            "authorization": "none",
+            "operation": "read"
+          }
+        },
+        {
+          "name": "supports",
+          "parameters": [
+            {
+              "name": "name",
+              "swiftType": "String",
+              "optional": false,
+              "type": "string"
+            }
+          ],
+          "returnType": "boolean",
+          "nativeSignature": "static func supports(_ name: String) -> Bool",
+          "asynchronous": false,
+          "resultAuthority": "original editor catalog, primitive values widened",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.8",
+            "authorization": "none",
+            "operation": "availability"
+          }
         }
       ]
     },
@@ -1636,7 +2557,16 @@
           "returnType": "ScriptWidgetNativePromise<ScriptWidgetWeatherForecast>",
           "nativeSignature": "static func forecast(_ options: [String: Any]?) -> ScriptWidgetRuntimePromise",
           "asynchronous": true,
-          "resultAuthority": "native semantic refinement"
+          "resultAuthority": "native semantic refinement",
+          "availability": {
+            "platforms": [
+              "ios",
+              "macos"
+            ],
+            "minimumRuntimeVersion": "1.6",
+            "authorization": "systemAccess",
+            "operation": "read"
+          }
         }
       ]
     },
@@ -1678,6 +2608,17 @@
       ]
     }
   ],
+  "valueBindings": [
+    {
+      "global": "$settings",
+      "source": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "semanticSource": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "returnType": "ScriptWidgetSettings",
+      "readOnly": true,
+      "lazy": true,
+      "minimumRuntimeVersion": "1.7"
+    }
+  ],
   "sources": [
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
@@ -1686,6 +2627,10 @@
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/HanlinScriptWidgetRuntime.swift",
       "sha256": "0164e284ac0389b7d56dc4799ba743faebc02e32f1967ee000cac0ec2fb696e4"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetCloudJSON.swift",
@@ -1698,6 +2643,10 @@
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeAlarms.swift",
       "sha256": "9cec76b2b03a9baeab08098b958e4929b70a38bb6c016acb7c6ce788f21e3a5f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeCalendar.swift",
@@ -1785,7 +2734,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystem.swift",
-      "sha256": "9881cb0bab5bb255eb78d0fdce46ad79014a112af25f953d92850da7532aff35"
+      "sha256": "e860b4d54bbc1cd653a83b917155dfeb8bc37dfe7469b70475ca4d01ccdc31e6"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeSystemServices.swift",
@@ -1829,7 +2778,11 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
-      "sha256": "54833459d4600b6500d3cbb5a54966ec411ad8f0d7307e0ff27d865635564397"
+      "sha256": "bd359b4ec67d5f1d0c560970afb957b36962dcaf3e85eae3b5c72039539cf7ee"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Component/ScriptWidgetRuntimeElement.swift",
@@ -1837,7 +2790,7 @@
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
-      "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f"
+      "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86"
     },
     {
       "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Resources/support.bundle/util.js",
@@ -1857,42 +2810,42 @@
     "files": [
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
         "upstream": "Editor/editorfe/src/scriptWidgetAPI.js",
         "local": "scriptWidgetAPI.js",
-        "sha256": "d021101c46f554cd9ba77a83c088295ff2523e011424982facec8d1c9462ec9e"
+        "sha256": "11651690dce50b4f1505be5f4a90f228fac00fe2cf22b27efebd1645edcd4e61"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
         "upstream": "Editor/editorfe/src/storageAPICatalog.js",
         "local": "storageAPICatalog.js",
         "sha256": "9b9cb5e46575b38697d56d0263fa147d50cd9bef6685f82ddd175ebe561b9f45"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
         "upstream": "Editor/editorfe/src/dataAPICatalog.js",
         "local": "dataAPICatalog.js",
-        "sha256": "71958adac054862f6fe41100c6709bdbbdae7ed59a07f322f934ad2f73d70e88"
+        "sha256": "8d65401a39d233916bf91ee3ab8872cbfc6e4b4277d3a8694fa790f57f475a50"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
         "upstream": "LICENSE",
         "local": "LICENSE",
         "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
         "upstream": "NOTICE",
         "local": "NOTICE",
         "sha256": "39d8aedeb5890cc1a1cda786d80b0133faf27f72df1158beacd1406ed275c249"
       },
       {
         "repository": "https://github.com/everettjf/scriptwidget",
-        "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "commit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
         "upstream": "Editor/editorfe/src/systemAPICatalog.js",
         "local": "systemAPICatalog.js",
         "sha256": "78f83702de1766718ebfde97151a373094fe38f2e480d0b915d99e968b862c90"

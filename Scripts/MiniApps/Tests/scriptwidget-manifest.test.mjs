@@ -81,7 +81,7 @@ async function fixture(t) {
 test('manifest declarations/schema match the installed original source and provenance', async () => {
   const result = await generateScriptWidgetManifest({root, check: true});
   assert.equal(result.runtimeVersion, '1.0');
-  assert.equal(result.nativeRuntimeVersion, '1.6');
+  assert.equal(result.nativeRuntimeVersion, '1.10');
   assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('storage'));
   assert.equal(schema.$defs.WidgetPackageManifest.additionalProperties, false);
   assert.deepEqual(schema.$defs.WidgetPackageControlType.enum, ['button', 'toggle']);
@@ -230,4 +230,117 @@ test('changed original semantic rules cannot silently publish a stale authoring 
   assert.ok(policy.includes('if value == "*" { return true }'));
   await fs.writeFile(path.join(temporary, network), policy.replace('if value == "*" { return true }', 'if value == "*" { return false }'));
   await assert.rejects(generateScriptWidgetManifest({root: temporary}), /manifest validation changed/);
+});
+
+const settingsManifest = () => ({
+  ...original(), minimumRuntimeVersion: '1.10', permissions: ['storage', 'calendar', 'bluetooth'],
+  settings: [
+    {key: 'enabled', type: 'toggle', title: 'Enabled', default: true},
+    {key: 'layout', type: 'choice', title: 'Layout', options: [{value: 'small', title: 'Small'}, {value: 'large', title: 'Large'}], default: 'large'},
+    {key: 'message', type: 'text', title: 'Message', default: 'שלום', maxLength: 4, placeholder: 'Text'},
+    {key: 'amount', type: 'number', title: 'Amount', min: 0, max: 2, step: 0.5, default: 1.5},
+    {key: 'day', type: 'date', title: 'Date', default: '2000-02-29'},
+    {key: 'tint', type: 'color', title: 'Color', default: '#AABBCC'},
+    {key: 'place', type: 'place', title: 'Place'},
+    {key: 'calendar', type: 'calendar', title: 'Calendar'}
+  ]
+});
+
+test('original Settings 1.0 and Bluetooth manifests work through the existing authoring route', async t => {
+  const manifest = settingsManifest();
+  assert.deepEqual((await validate(manifest)).diagnostics, []);
+  assert.deepEqual((await validate({...manifest, settings: null})).diagnostics, []);
+  const canonicalChoice = settingsManifest();
+  canonicalChoice.settings[1].options = [{value: '\u00E9', title: 'Lowercase'}, {value: '\u00C9', title: 'Uppercase'}];
+  canonicalChoice.settings[1].default = 'e\u0301';
+  const originalChoiceBytes = JSON.stringify(canonicalChoice);
+  const canonicalResult = await validate(canonicalChoice);
+  assert.deepEqual(canonicalResult.diagnostics, []);
+  assert.equal(JSON.stringify(canonicalResult.manifest), originalChoiceBytes);
+  const boundary = {...manifest, settings: Array.from({length: 24}, (_, index) => ({
+    key: 'setting' + index, type: 'text', title: 'T'.repeat(40), maxLength: 500,
+    placeholder: 'P'.repeat(80), default: 'ש'.repeat(500)
+  }))};
+  assert.deepEqual((await validate(boundary)).diagnostics, []);
+  const f = await fixture(t);
+  await fs.writeFile(path.join(f.project, 'widget.json'), JSON.stringify(manifest));
+  await fs.writeFile(path.join(f.project, 'settings.ts'), [
+    'const manifest: WidgetPackageManifest = ' + JSON.stringify(manifest) + ';',
+    'const absentDefault: WidgetPackageSetting = {key: "optional", type: "toggle", title: "Optional", default: null};',
+    'const value: ScriptWidgetSettingValue | undefined = $settings.message;',
+    'void [manifest, absentDefault, value];',
+    ''
+  ].join('\n'));
+  const result = await f.run('validate');
+  assert.equal(result.succeeded, true, JSON.stringify(result));
+  assert.ok(schema.$defs.WidgetPackagePermission.enum.includes('bluetooth'));
+  assert.deepEqual(schema.$defs.WidgetPackageSetting.type, 'object');
+  assert.deepEqual(schema.$defs.WidgetSettingValue.type, ['boolean', 'number', 'string']);
+});
+
+test('original settings validation rejects invalid defaults, bounds, fields and permission versions', async t => {
+  const cases = [
+    ['settings version', m => { m.minimumRuntimeVersion = '1.6'; m.permissions = ['storage', 'calendar']; }, 'settings_runtime'],
+    ['Bluetooth version', m => { m.minimumRuntimeVersion = '1.8'; }, 'bluetooth_runtime'],
+    ['empty settings', m => { m.settings = []; }, 'empty_settings'],
+    ['too many settings', m => { m.settings = Array.from({length: 25}, (_, i) => ({key: 'setting' + i, type: 'toggle', title: 'Enabled'})); }, 'too_many_settings'],
+    ['invalid key', m => { m.settings[0].key = '_enabled'; }, 'invalid_setting_key'],
+    ['case-insensitive keys', m => { m.settings[0].key = 'fooBar'; m.settings[1].key = 'foobar'; }, 'duplicate_settings'],
+    ['unknown kind', m => { m.settings[0].type = 'secret'; }, 'invalid_setting_type'],
+    ['blank title', m => { m.settings[0].title = '\t \u00A0'; }, 'invalid_setting_title'],
+    ['long title', m => { m.settings[0].title = 'T'.repeat(41); }, 'invalid_setting_title'],
+    ['toggle default', m => { m.settings[0].default = 'true'; }, 'invalid_setting_default'],
+    ['kind-specific fields', m => { m.settings[0].max = 1; }, 'invalid_setting_field'],
+    ['empty options', m => { m.settings[1].options = []; }, 'invalid_setting_options'],
+    ['too many options', m => { m.settings[1].options = Array.from({length: 17}, (_, i) => ({value: String(i), title: String(i)})); delete m.settings[1].default; }, 'invalid_setting_options'],
+    ['duplicate option', m => { m.settings[1].options[1].value = 'small'; }, 'invalid_setting_options'],
+    ['canonically equivalent options', m => { m.settings[1].options = [{value: '\u00E9', title: 'First'}, {value: 'e\u0301', title: 'Second'}]; delete m.settings[1].default; }, 'invalid_setting_options'],
+    ['control character option', m => { m.settings[1].options[0].value = 'bad\u007F'; }, 'invalid_setting_options'],
+    ['unknown choice default', m => { m.settings[1].default = 'missing'; }, 'invalid_setting_default'],
+    ['fractional text bound', m => { m.settings[2].maxLength = 4.5; }, 'invalid_setting_length'],
+    ['large text bound', m => { m.settings[2].maxLength = 501; }, 'invalid_setting_length'],
+    ['long text default', m => { m.settings[2].default += '!'; }, 'invalid_setting_default'],
+    ['long placeholder', m => { m.settings[2].placeholder = 'P'.repeat(81); }, 'invalid_setting_placeholder'],
+    ['number range', m => { m.settings[3].max = 0; }, 'invalid_setting_range'],
+    ['number step', m => { m.settings[3].step = 0; }, 'invalid_setting_range'],
+    ['number default', m => { m.settings[3].default = false; }, 'invalid_setting_default'],
+    ['invalid date', m => { m.settings[4].default = '2001-02-29'; }, 'invalid_setting_default'],
+    ['out-of-range date', m => { m.settings[4].default = '1800-01-01'; }, 'invalid_setting_default'],
+    ['lowercase color', m => { m.settings[5].default = '#aabbcc'; }, 'invalid_setting_default'],
+    ['place default', m => { m.settings[6].default = 'Home'; }, 'invalid_setting_field'],
+    ['calendar permission', m => { m.permissions = ['storage', 'bluetooth']; }, 'setting_calendar_permission'],
+    ['unknown setting field', m => { m.settings[0].unknown = true; }, 'unknown_manifest_field'],
+    ['non-scalar default', m => { m.settings[0].default = {}; }, 'invalid_manifest_field'],
+    ['unknown option field', m => { m.settings[1].options[0].unknown = true; }, 'unknown_manifest_field']
+  ];
+  for (const [name, mutate, code] of cases) await t.test(name, async () => {
+    const manifest = settingsManifest();
+    mutate(manifest);
+    const result = await validate(manifest);
+    const issue = result.diagnostics.find(item => item.originalCode === code);
+    assert.ok(issue, name + ': ' + JSON.stringify(result));
+    assert.ok(issue.line > 0 && issue.column > 0 && issue.jsonPath.startsWith('/'), name);
+  });
+});
+
+test('new original Settings semantic changes still stop manifest generation', async t => {
+  const temporary = await fs.mkdtemp(path.join(process.env.HANLIN_AUTHORING_TMP ?? os.tmpdir(), 'scriptwidget-settings-contract-'));
+  t.after(() => fs.rm(temporary, {recursive: true, force: true}));
+  const common = 'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common';
+  const paths = [common + '/ScriptMetadata.swift', common + '/ScriptWidgetPackage.swift',
+    'Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeFetch.swift'];
+  for (const name of paths) {
+    await fs.mkdir(path.dirname(path.join(temporary, name)), {recursive: true});
+    await fs.copyFile(path.join(root, name), path.join(temporary, name));
+  }
+  const file = path.join(temporary, paths[0]), source = await fs.readFile(file, 'utf8');
+  for (const [before, after] of [
+    ['static let maximumSettings = 24', 'static let maximumSettings = 25'],
+    ['case number(Double)', 'case number(Int)'],
+    ['static let runtimeVersion = "1.7"', 'static let runtimeVersion = "1.8"']
+  ]) {
+    assert.ok(source.includes(before));
+    await fs.writeFile(file, source.replace(before, after));
+    await assert.rejects(generateScriptWidgetManifest({root: temporary}), /manifest validation changed/);
+  }
 });

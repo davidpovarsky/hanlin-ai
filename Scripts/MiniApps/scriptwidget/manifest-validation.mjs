@@ -1,6 +1,6 @@
 // Authoring translation of the installed original ScriptWidget Package 2.0
 // validator. Generation verifies the source digest before publishing this mapping.
-export const originalManifestValidationSHA256 = '034d6940bfaf2a7fac8f5de034e03f33c0525caea0b3d333f3b59b4f78a187ed';
+export const originalManifestValidationSHA256 = '4bf4507a5ddfd9769b5cf58eae68e0537d611eeb91900646d518c211d71cfb9f';
 const byteCount = value => new TextEncoder().encode(value).length;
 const graphemes = new Intl.Segmenter(undefined, {granularity: 'grapheme'});
 const characterCount = value => [...graphemes.segment(value)].length;
@@ -74,9 +74,10 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
     const code = rule['x-original-code'] ?? 'invalid_manifest_field';
     const fail = message => issue(code, (location || 'widget.json') + ': ' + message, location);
     const actual = value === null ? 'null' : Array.isArray(value) ? 'array' : typeof value;
-    if ((rule.type === 'integer' && !Number.isInteger(value)) ||
-      (rule.type !== 'integer' && rule.type && actual !== rule.type)) {
-      fail('expected ' + rule.type + ', received ' + actual + '.'); return;
+    const types = Array.isArray(rule.type) ? rule.type : [rule.type];
+    if (rule.type && !types.some(type => type === 'integer' ? Number.isInteger(value)
+      : actual === type && (type !== 'number' || Number.isFinite(value)))) {
+      fail('expected ' + types.join(' or ') + ', received ' + actual + '.'); return;
     }
     if (rule.const !== undefined && value !== rule.const) fail('expected ' + JSON.stringify(rule.const) + '.');
     if (rule.enum && !rule.enum.includes(value)) fail('expected one of ' + rule.enum.join(', ') + '.');
@@ -116,6 +117,8 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
     issue('system_runtime', 'System service capabilities require minimumRuntimeVersion 1.6 or later.', '/minimumRuntimeVersion');
   if (permissions.has('calendarWrite') && !permissions.has('calendar'))
     issue('calendar_write_permission', 'calendarWrite also requires calendar.', '/permissions');
+  if (permissions.has('bluetooth') && !supports('1.9', m.minimumRuntimeVersion ?? '0.0'))
+    issue('bluetooth_runtime', 'Bluetooth battery levels require minimumRuntimeVersion 1.9 or later.', '/minimumRuntimeVersion');
   if (permissions.has('icloud') && !supports('1.5', m.minimumRuntimeVersion ?? '0.0'))
     issue('icloud_runtime', 'iCloud JSON requires minimumRuntimeVersion 1.5 or later.', '/minimumRuntimeVersion');
   if (!components(m.entry)) issue('invalid_entry', 'entry must be a package-relative POSIX path within the original package.', '/entry');
@@ -177,5 +180,90 @@ export async function validateScriptWidgetManifest({text, entry, compiler: ts, s
   if (m.tags && !sameIDs(m.tags)) issue('duplicate_tags', 'Duplicate tags should be removed.', '/tags', 'warning');
   if (m.author?.url != null && !/^https:/i.test(m.author.url))
     issue('invalid_author_url', 'author.url must use HTTPS.', '/author/url');
+  if (m.settings != null) {
+    // WidgetPackageSettings.validate; Codable has already checked the field shapes.
+    const whitespaceOnly = value => value.replace(/^[\t\p{Zs}]+|[\t\p{Zs}]+$/gu, '') === '';
+    const validDate = value => {
+      if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value)) return false;
+      const [year, month, day] = value.split('-').map(Number);
+      if (year < 1900 || year > 2200) return false;
+      const date = new Date(Date.UTC(year, month - 1, day));
+      return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+    };
+    if (!supports('1.7', m.minimumRuntimeVersion ?? '0.0'))
+      issue('settings_runtime', 'settings require minimumRuntimeVersion 1.7 or later.', '/minimumRuntimeVersion');
+    if (!m.settings.length) issue('empty_settings', 'settings must declare at least one setting, or be left out.', '/settings');
+    if (m.settings.length > 24) issue('too_many_settings', 'A package may declare at most 24 settings.', '/settings');
+    const seen = new Set();
+    for (const [index, setting] of m.settings.entries()) {
+      const base = '/settings/' + index;
+      if (seen.has(setting.key.toLowerCase())) issue('duplicate_settings', 'Setting keys must be unique, ignoring case.', base + '/key');
+      seen.add(setting.key.toLowerCase());
+      if (whitespaceOnly(setting.title) || characterCount(setting.title) > 40)
+        issue('invalid_setting_title', 'Setting titles require 1–40 characters.', base + '/title');
+      const allowed = {
+        toggle: ['default'], choice: ['default', 'options'], text: ['default', 'maxLength', 'placeholder'],
+        number: ['default', 'min', 'max', 'step'], date: ['default'], color: ['default'], place: [], calendar: []
+      };
+      for (const field of ['default', 'options', 'min', 'max', 'step', 'maxLength', 'placeholder'])
+        if (setting[field] != null && !allowed[setting.type].includes(field))
+          issue('invalid_setting_field', 'This setting type cannot declare ' + field + '.', base + '/' + field);
+      const value = setting.default;
+      switch (setting.type) {
+        case 'toggle':
+          if (value != null && typeof value !== 'boolean')
+            issue('invalid_setting_default', 'Toggle settings require a true or false default.', base + '/default');
+          break;
+        case 'choice': {
+          const options = setting.options ?? [];
+          if (!options.length || options.length > 16)
+            issue('invalid_setting_options', 'Choice settings require 1–16 options.', base + '/options');
+          const values = new Set();
+          for (const [optionIndex, option] of options.entries()) {
+            const optionPath = base + '/options/' + optionIndex;
+            if (!option.value || characterCount(option.value) > 64 || /[\u0000-\u001F\u007F]/.test(option.value))
+              issue('invalid_setting_options', 'Option values require 1–64 characters without control characters.', optionPath + '/value');
+            if (whitespaceOnly(option.title) || characterCount(option.title) > 40)
+              issue('invalid_setting_options', 'Option titles require 1–40 characters.', optionPath + '/title');
+            if (values.has(option.value.normalize('NFC'))) issue('invalid_setting_options', 'Option values must be unique.', optionPath + '/value');
+            values.add(option.value.normalize('NFC'));
+          }
+          if (value != null && (typeof value !== 'string' || !values.has(value.normalize('NFC'))))
+            issue('invalid_setting_default', 'Choice defaults must match an option value.', base + '/default');
+          break;
+        }
+        case 'text': {
+          const maximum = setting.maxLength ?? 100;
+          if (!Number.isInteger(maximum) || maximum < 1 || maximum > 500)
+            issue('invalid_setting_length', 'Text maxLength must be an integer from 1 to 500.', base + '/maxLength');
+          if (value != null && (typeof value !== 'string' || characterCount(value) > maximum))
+            issue('invalid_setting_default', 'Text defaults must fit maxLength.', base + '/default');
+          if (setting.placeholder != null && characterCount(setting.placeholder) > 80)
+            issue('invalid_setting_placeholder', 'Placeholders may contain at most 80 characters.', base + '/placeholder');
+          break;
+        }
+        case 'number':
+          if (setting.min == null || setting.max == null || !(setting.min < setting.max))
+            issue('invalid_setting_range', 'Number settings require min below max.', base);
+          if (setting.step != null && !(setting.step > 0))
+            issue('invalid_setting_range', 'Number step must be above zero.', base + '/step');
+          if (value != null && (typeof value !== 'number' || setting.min == null || setting.max == null || value < setting.min || value > setting.max))
+            issue('invalid_setting_default', 'Number defaults must lie between min and max.', base + '/default');
+          break;
+        case 'date':
+          if (value != null && (typeof value !== 'string' || !validDate(value)))
+            issue('invalid_setting_default', 'Date defaults must be Gregorian YYYY-MM-DD dates from 1900 through 2200.', base + '/default');
+          break;
+        case 'color':
+          if (value != null && (typeof value !== 'string' || !/^#[0-9A-F]{6}$/.test(value)))
+            issue('invalid_setting_default', 'Color defaults must use uppercase #RRGGBB.', base + '/default');
+          break;
+        case 'calendar':
+          if (!permissions.has('calendar'))
+            issue('setting_calendar_permission', 'Calendar settings require the calendar permission.', '/permissions');
+          break;
+      }
+    }
+  }
   return {manifest, diagnostics};
 }
