@@ -178,7 +178,7 @@ struct ChatMarkdownViewLifetimeTests {
     }
 
     @MainActor @Observable
-    private final class LiveAnswerControl {
+    fileprivate final class LiveAnswerControl {
         var text: String
         var isStreaming = false
         var reduceMotion = false
