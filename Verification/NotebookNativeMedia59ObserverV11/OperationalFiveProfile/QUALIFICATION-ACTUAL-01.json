@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "scope": "Explicit operational five-second transport and unchanged default-three deadline, metadata, ownership and diagnostics controls. Linux subprocess controls, not macOS or native59 acceptance.",
+  "startedAt": "2026-12-11T22:32:19.002695+00:00",
+  "finishedAt": "2026-12-11T22:32:39.330788+00:00",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_operational_snapshot_profile",
+    "test_warm_snapshot_worker",
+    "test_snapshot_timeout",
+    "test_terminal_reap_retry",
+    "test_snapshot_retry_trace",
+    "test_socket_deadline_classification",
+    "test_request_deadline_drain"
+  ],
+  "returncode": 0,
+  "elapsedSeconds": 20.32813077105675,
+  "log": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-operational-five-profile-01/QUALIFICATION-ACTUAL-01.log",
+  "logSHA256": "8c3388d305ec8b3a425ec93a0e0cf1f16441b6dd6e43427d54982834bab97e10",
+  "sources": {
+    "owned_rss_observer.py": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c",
+    "warm_snapshot_worker.py": "af0b667c44be079874d830089f9d913a6114818208dc9f1cefbcc238857a6553",
+    "test_operational_snapshot_profile.py": "d1fb623e09f3d29a3db27a7b6206160ecfe6a0fd3ca5e91b12619804bbb473fc"
+  }
+}

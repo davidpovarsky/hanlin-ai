@@ -332,7 +332,9 @@ def sanitized_parent_request_diagnostics(value):
     if not isinstance(value, dict):
         return {}
     stage_names = {"prior_drain", "worker_start", "send", "receive", "validate", "cleanup"}
-    if (value.get("schema") != 1 or value.get("requestDeadlineSeconds") != 3
+    if (value.get("schema") != 1
+            or type(value.get("requestDeadlineSeconds")) is not int
+            or value.get("requestDeadlineSeconds") not in (3, 5)
             or value.get("failureStage") not in stage_names
             or value.get("custody") not in {"CLOSED", "UNCLOSED"}
             or value.get("outcome") not in {"DEADLINE", "ERROR"}
@@ -1550,8 +1552,10 @@ def require_sample_deadline(deadline):
     return current
 
 
-def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
+def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch, request_seconds=3):
     """One timeout retry may use a remaining original metadata attempt, never a new budget."""
+    if type(request_seconds) is not int or request_seconds not in (3, 5):
+        raise ObservationError("snapshot request profile must be explicit 3 or 5 seconds")
     timeout_retries = 0
     first_timeout_trace = []
     first_timeout_child_stages = []
@@ -1566,7 +1570,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             if any(phase["name"] == observer_phase["name"] for phase in phases):
                 raise ObservationError("original observer phase name is ambiguous")
             phases.append(observer_phase)
-            snapshot = public_snapshot_request(dict(
+            request = dict(
                 mode="snapshot", ownerPID=scope.owner_pid,
                 deviceUUID=scope.device_uuid, deviceRoot=scope.device_root,
                 minimumBirth=minimum_birth, phases=phases,
@@ -1575,7 +1579,12 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
                     comm=identity[1], birthIdentity=identity[2][0],
                     resourceStartAbsoluteTime=identity[2][1])
                     for pid, identity in sorted(scope.previous.items())
-                    if identity[2] is not None]))
+                    if identity[2] is not None])
+            # The separately selected operational profile cannot begin a whole
+            # request unless it fits inside this unchanged absolute LIVE deadline.
+            if request_seconds == 5 and time.monotonic() + request_seconds > deadline:
+                raise ObservationError("no complete operational 5s child budget remains before dispatch")
+            snapshot = public_snapshot_request(request)
             attempt_snapshot = snapshot
             require_sample_deadline(deadline)
             rows, births, arguments = snapshot["rows"], snapshot["births"], snapshot["arguments"]
@@ -1598,8 +1607,12 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             error.snapshot_metadata_transitions = metadata_transitions
             if timeout_retries or metadata_attempt == 3:
                 raise
-            if time.monotonic() + 3 > deadline:
-                failure = ObservationError("no complete original 3s child budget remains for snapshot retry")
+            if time.monotonic() + request_seconds > deadline:
+                label = "original 3s" if request_seconds == 3 else "operational 5s"
+                failure = ObservationError("no complete %s child budget remains for snapshot retry" % label)
+                failure.first_snapshot_timeout_api_trace_tail = first_timeout_trace
+                failure.first_snapshot_timeout_child_stages = first_timeout_child_stages
+                failure.first_snapshot_timeout_parent_request_diagnostics = first_timeout_parent_diagnostics
                 failure.snapshot_metadata_transitions = metadata_transitions
                 raise failure
             timeout_retries = 1
@@ -1621,8 +1634,8 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
                 remainingOriginalMetadataSeconds=remaining))
             # Same bounded parent-reap opportunity as the accepted b482 app
             # observer. Preserve four attempts and the original 8s freshness
-            # deadline; reserve the next complete 3s public request.
-            if metadata_attempt == 3 or remaining < 4:
+            # deadline; reserve the next complete explicitly selected request.
+            if metadata_attempt == 3 or remaining < 1 + request_seconds:
                 raise
             time.sleep(1)
         except BaseException as error:
@@ -1693,7 +1706,11 @@ def main():
     parser.add_argument("--max-seconds", required=True, type=float)
     parser.add_argument("--snapshot-transport", choices=("oneshot", "warm-serial"),
                         default="oneshot")
+    parser.add_argument("--snapshot-request-seconds", type=int, choices=(3, 5), default=3,
+                        help="explicit warm request profile; absolute LIVE freshness remains 8s")
     args = parser.parse_args()
+    if args.snapshot_request_seconds == 5 and args.snapshot_transport != "warm-serial":
+        parser.error("the operational 5s profile requires warm-serial transport")
     args.device_uuid = str(uuid.UUID(args.device_uuid)).upper()
     if (args.rss_cap_gib is None) == (args.footprint_cap_gib is None):
         parser.error("choose exactly one explicit RSS or physical-footprint ceiling")
@@ -1734,6 +1751,13 @@ def main():
             creationReceiptSHA256=hashlib.sha256((phase_dir / "RESULT-create-simulator.json").read_bytes()).hexdigest()))
         scope = OwnedScope(args.owner_pid, owner_birth, args.device_uuid, args.device_root)
         dispatch = ObserverDispatch(args.owner_pid, os.getpid(), os.getpgrp())
+        if args.snapshot_request_seconds == 5:
+            # Bootstrap births retain the original 3s worker. Its complete close
+            # and this replacement are still inside the original first-LIVE10s
+            # runner gate; no bootstrap/first-sample clock is renewed here.
+            worker.close()
+            worker = WarmSnapshotWorker(request_seconds=5)
+            _WARM_SNAPSHOT_WORKER = worker
         while True:
             tick_snapshot = None
             tick = time.monotonic()
@@ -1744,7 +1768,8 @@ def main():
             last_started = tick
             deadline = min(tick + 8, last_good + 8) if last_good is not None else tick + 8
             snapshot, owned, timeout_retries = snapshot_for_tick(
-                phase_dir, scope, minimum_birth, deadline, dispatch)
+                phase_dir, scope, minimum_birth, deadline, dispatch,
+                request_seconds=args.snapshot_request_seconds)
             tick_snapshot = snapshot
             machine = machine_sample()
             policy = evaluate(owned, machine, int(cap_gib * GIB),

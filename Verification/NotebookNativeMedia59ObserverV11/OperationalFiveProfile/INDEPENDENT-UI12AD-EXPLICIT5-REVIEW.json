@@ -1,0 +1,131 @@
+{
+  "atUTC": "2026-12-11T22:39:12.768785+00:00",
+  "schema": "NotebookExplicitFiveSecondObserverIndependentReview.v1",
+  "disposition": "SOURCE_CLEAR_EXPLICIT_OPERATIONAL5_PROFILE",
+  "reviewer": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "sourceRoot": "/mnt/development/projects/hanlin-native59-deadline-recovery-5d1c1ec6",
+  "base": "87810fe3ba10832d9aac512361ad660fc23ccdf1",
+  "sourceSHA256": {
+    "owned_rss_observer.py": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c",
+    "warm_snapshot_worker.py": "bef859e4f80558bfa30ce38f7cc72a1512ecf616c561ad942118c674cd681feb",
+    "test_operational_snapshot_profile.py": "06b924145d8a9205529b9b483328f40b6e669597854f54fb62d2ebd9a6a3c42c"
+  },
+  "sourceScope": {
+    "observerChangedFunctions": [
+      "sanitized_parent_request_diagnostics",
+      "snapshot_for_tick",
+      "main"
+    ],
+    "observerUnchangedDefinitions": 54,
+    "workerChangedDefinitions": [
+      "WarmSnapshotWorker",
+      "serve"
+    ],
+    "workerUnchangedDefinitions": 7,
+    "allSixOriginalAffectedTestModulesByteIdentical": true,
+    "nativeProductSourceOrAssertionsChanged": false
+  },
+  "qualifiedControls": {
+    "distinctPASS": 45,
+    "FAIL": 0,
+    "SKIP": 0,
+    "successfulInvocations": 47,
+    "newOperationalDistinct": 13,
+    "originalAffectedDistinct": 32,
+    "labelOnlyRetests": 2,
+    "runs": [
+      {
+        "receipt": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-operational-five-profile-01/QUALIFICATION-ACTUAL-01.json",
+        "receiptSHA256": "4ce6483c9373db6402fe86a7d2eb3e341b45b7ba51beceaa6f02b4464e7deacd",
+        "logSHA256": "8c3388d305ec8b3a425ec93a0e0cf1f16441b6dd6e43427d54982834bab97e10",
+        "successfulInvocations": 42,
+        "testIDs": [
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_actual_reap_wait_cost_is_rechecked_before_next_dispatch",
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_late_complete_snapshot_still_fails_before_scope_selection",
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_metadata_transition_wait_requires_full_one_plus_five_budget",
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_original_four_metadata_attempts_are_never_extended",
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_original_one_typed_timeout_retry_is_never_extended",
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_phase_read_cost_is_charged_before_first_whole_request",
+          "test_operational_snapshot_profile.OperationalBudgetTests.test_real_budget_sized_timeout_cannot_start_second_five_second_request",
+          "test_operational_snapshot_profile.OperationalTransportTests.test_only_explicit_supported_profiles_and_production_child_arguments",
+          "test_operational_snapshot_profile.OperationalTransportTests.test_real_five_second_timeout_reaps_only_owned_child_and_preserves_declared_diagnostics",
+          "test_operational_snapshot_profile.OperationalTransportTests.test_real_large_frame_completes_after_three_seconds_with_same_five_second_child",
+          "test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry",
+          "test_warm_snapshot_worker.WarmSnapshotTests.test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout",
+          "test_warm_snapshot_worker.WarmSnapshotTests.test_same_real_worker_recollects_changed_graph_and_owned_memory",
+          "test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts",
+          "test_snapshot_timeout.RealBoundedCommandTest.test_real_three_second_child_timeout_is_typed_and_direct_child_is_reaped",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_group_must_match_actual_public_process_identity",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_is_exact_aware_and_raw_digest_pinned",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_late_complete_snapshot_is_rejected_before_scope_selection",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_later_observer_pid_reuse_cannot_inherit_group_custody",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_main_initial_birth_timeout_never_reaches_snapshot_retry",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_main_machine_timeout_is_fatal_without_retry_or_live",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_main_publishes_only_complete_fresh_retry_sample_then_original_stop",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_missing_or_incomplete_dispatch_exhausts_existing_metadata_budget_without_launch",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_no_retry_without_remaining_full_three_second_budget",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_observer_must_already_have_its_original_dedicated_process_group",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_budget_is_shared_across_metadata_retries",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_rereads_phases_and_recollects_full_owned_group_without_scope_mutation",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_only_actual_full_snapshot_timeout_is_typed_and_both_children_keep_three_seconds",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_oserror_and_command_nonzero_are_never_typed_as_snapshot_timeout",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_ownership_failure_does_not_retry_or_mutate_previous",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_protocol_abort_and_malformed_response_do_not_retry",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_second_timeout_aborts_with_no_third_child_or_scope_history",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_timeout_on_fourth_original_attempt_does_not_add_a_fifth",
+          "test_snapshot_timeout.SnapshotTimeoutTests.test_wrong_dispatch_owner_pid_group_or_timestamp_fails_closed_before_snapshot",
+          "test_terminal_reap_retry.TerminalReapRetryTests.test_no_reap_wait_without_full_next_three_second_budget",
+          "test_terminal_reap_retry.TerminalReapRetryTests.test_persistent_transition_keeps_four_attempts_and_fails_without_live",
+          "test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census",
+          "test_snapshot_retry_trace.SnapshotRetryDiagnosticTest.test_first_timeout_tail_survives_original_retry_and_terminal_failure",
+          "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_distinct_socket_timeout_is_deadline_and_exact_child_is_closed",
+          "test_socket_deadline_classification.SocketDeadlineClassificationTests.test_nontimeout_os_errors_remain_fatal_with_closed_custody",
+          "test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap"
+        ]
+      },
+      {
+        "receipt": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-operational-five-profile-01/BOOTSTRAP-AND-LIVE-ACTUAL-02.json",
+        "receiptSHA256": "d7652c677adb44aa66020275780e6c067cf3e727da3520b0da21fcf83deb6129",
+        "logSHA256": "146a380d2257874209e1c1a8eac39cc9d0b107eb0b997c7ecf3cceaf6f2a7510",
+        "successfulInvocations": 3,
+        "testIDs": [
+          "test_operational_snapshot_profile.OperationalMainTests.test_birth_bootstrap_remains_three_then_closed_before_first_five_second_sample",
+          "test_operational_snapshot_profile.OperationalMainTests.test_birth_failure_never_promotes_five_second_profile_or_publishes_live",
+          "test_operational_snapshot_profile.OperationalMainTests.test_five_second_profile_does_not_renew_live_after_original_last_good_eight_seconds"
+        ]
+      },
+      {
+        "receipt": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-operational-five-profile-01/TIMEOUT-LABEL-ACTUAL-03.json",
+        "receiptSHA256": "031d0ffb2891a2c1e4595d5e1227b6495f13285db78fa6c3d1fe0abf286abf00",
+        "logSHA256": "f3f1f5c48aff230da26ba21c8299c138f5cead69831576206e0c9ac7ae0aa779",
+        "successfulInvocations": 2,
+        "testIDs": [
+          "test_operational_snapshot_profile.OperationalTransportTests.test_real_five_second_timeout_reaps_only_owned_child_and_preserves_declared_diagnostics",
+          "test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry"
+        ]
+      }
+    ]
+  },
+  "reviewedInvariants": [
+    "Default parent and child request budget remains3; only explicit5 warm-serial profile is accepted.",
+    "Main uses original3 worker for birth binding, closes/reaps that exact worker, then instantiates parent+child5. No first-LIVE clock renewal is introduced.",
+    "Full5 is reserved after phase reads and complete request construction before each dispatch, including after wait/retry.",
+    "One timeout retry and four metadata attempts remain maximum; retry needs full selected request budget, metadata wait needs1+5 and next dispatch rechecks.",
+    "Same original absolute sample deadline min(tick+8,last_good+8); complete resource/machine/policy selection checked before publication.",
+    "Fresh token/sequence/PID/direct-child custody, full public census/owned detail, exact birth/resource-start, no cached snapshot, request1MiB/response16MiB and finite close remain unchanged.",
+    "Actual real26KB/>3s success, actual5s owned timeout and foreign-child survival are qualified by original transport mechanism.",
+    "Exact inherited3s timeout label changes only for explicitly selected5; exception type/cause and original3 text/behavior remain intact.",
+    "Original retained runner first-LIVE10, age8, own3.5GiB physical cap, OS/machine guards, native900/case300, all original59 invocations remain the required subsequent binding."
+  ],
+  "retainedRunnerSHA256": "ecde0bf0ec7a73c8b8f7c40887c5bf198ac8f08c591c7bcbb15a46efccc59a24",
+  "limitations": [
+    "This explicitly changes the inner operational sampling allocation and is not original3s qualification.",
+    "Linux transport and controlled-clock acceptance does not qualify macOS native59 or establish historical09 cause.",
+    "First-LIVE10 remains an outer fail-closed guard, not a guarantee that every3s bootstrap+close+5s request will succeed within10.",
+    "New native10 controller/immutable publication/current real peer fit still require exact binding; this receipt itself grants no execution or capacity reservation."
+  ],
+  "reviewerTestsRun": 0,
+  "reviewerMacActions": 0,
+  "remainingSourceBlockers": []
+}

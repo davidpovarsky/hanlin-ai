@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T22:39:35.404797+00:00",
+  "baseline": "87810fe3ba10832d9aac512361ad660fc23ccdf1",
+  "productionFunctionImpact": {
+    "owned_rss_observer.py": {
+      "unchangedFunctions": [
+        "ObserverDispatch.__init__",
+        "ObserverDispatch.read",
+        "OwnedScope.__init__",
+        "OwnedScope.select",
+        "ProcessDisappeared.__init__",
+        "PublicLibproc.__init__",
+        "PublicLibproc.arguments",
+        "PublicLibproc.bsd",
+        "PublicLibproc.detail",
+        "PublicLibproc.info",
+        "PublicLibproc.pids",
+        "PublicLibproc.row",
+        "PublicLibproc.short",
+        "PublicLibproc.terminal_census_metadata",
+        "PublicLibproc.with_birth",
+        "PublicRetainedTerminalLibproc.terminal_graph_metadata",
+        "PublicTerminalLibproc.__init__",
+        "PublicTerminalLibproc.terminal_census_metadata",
+        "TracedPublicLibproc.__init__",
+        "TracedPublicLibproc.arguments",
+        "TracedPublicLibproc.call",
+        "TracedPublicLibproc.detail",
+        "TracedPublicLibproc.info",
+        "TracedPublicLibproc.pids",
+        "TracedPublicLibproc.terminal_census_metadata",
+        "TracedPublicLibproc.terminal_graph_metadata",
+        "api_trace_from_error",
+        "api_trace_from_stderr",
+        "api_trace_transport_from_error",
+        "api_trace_transport_status",
+        "atomic_json",
+        "births_for",
+        "checked_public_detail",
+        "child_stages_from_error",
+        "child_stages_from_stderr",
+        "collect_public_snapshot",
+        "command",
+        "completed_snapshot_transport_from_error",
+        "descendants",
+        "emit_api_trace",
+        "emit_child_stage",
+        "evaluate",
+        "exact_launchers",
+        "machine_sample",
+        "new_device_birth_floor",
+        "parent_request_diagnostics_from_error",
+        "parse_old_zombie_metadata",
+        "parse_processes",
+        "parse_public_argv",
+        "parse_public_terminal_kinfo",
+        "parse_retained_terminal_kinfo",
+        "precise_process_lifetime",
+        "public_metadata_failure_from_error",
+        "public_snapshot_candidates",
+        "public_snapshot_child",
+        "public_snapshot_request",
+        "read_phases",
+        "refresh_coherent_public_detail",
+        "require_public_terminal_edges",
+        "require_sample_deadline",
+        "reset_api_trace",
+        "same_process_metadata",
+        "sanitized_api_trace",
+        "sanitized_child_stages",
+        "sanitized_public_metadata_failure",
+        "utc",
+        "verify_absent_remembered_child",
+        "verify_exited_census_pid",
+        "verify_old_zombie_census_pid",
+        "verify_retained_terminal_census_pid"
+      ],
+      "changedFunctions": [
+        "main",
+        "sanitized_parent_request_diagnostics",
+        "snapshot_for_tick"
+      ],
+      "newFunctions": [],
+      "sourceSHA256": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c"
+    },
+    "warm_snapshot_worker.py": {
+      "unchangedFunctions": [
+        "WarmSnapshotWorker.capture_stderr",
+        "WarmSnapshotWorker.close",
+        "WarmSnapshotWorker.receive",
+        "WarmSnapshotWorker.start",
+        "original_result",
+        "receive_exact",
+        "receive_frame",
+        "remaining",
+        "send_frame"
+      ],
+      "changedFunctions": [
+        "WarmSnapshotWorker.__init__",
+        "WarmSnapshotWorker.launch_argv",
+        "WarmSnapshotWorker.request",
+        "serve"
+      ],
+      "newFunctions": [],
+      "sourceSHA256": "bef859e4f80558bfa30ce38f7cc72a1512ecf616c561ad942118c674cd681feb"
+    }
+  },
+  "existingControlModulesUnmodified": {
+    "test_warm_snapshot_worker.py": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259",
+    "test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+    "test_terminal_reap_retry.py": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+    "test_snapshot_retry_trace.py": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+    "test_socket_deadline_classification.py": "d55f64dd547d4fe222f36188185dd8adce009070e5ff075e26d6b54521117f94",
+    "test_request_deadline_drain.py": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8"
+  },
+  "testHistory": {
+    "run01ChangedMethodRerunIn03": [
+      "OperationalTransportTests.test_real_five_second_timeout_reaps_only_owned_child_and_preserves_declared_diagnostics"
+    ],
+    "run02ChangedMethodRerunIn03": [
+      "OperationalTransportTests.test_real_five_second_timeout_reaps_only_owned_child_and_preserves_declared_diagnostics"
+    ],
+    "newMainMethodsRun02": [
+      "OperationalMainTests.test_birth_bootstrap_remains_three_then_closed_before_first_five_second_sample",
+      "OperationalMainTests.test_birth_failure_never_promotes_five_second_profile_or_publishes_live",
+      "OperationalMainTests.test_five_second_profile_does_not_renew_live_after_original_last_good_eight_seconds"
+    ]
+  },
+  "distinctPassingControls": 45,
+  "actualTestExecutions": 47,
+  "nativeAcceptance": false
+}

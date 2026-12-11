@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-11T22:36:28.536939+00:00",
+  "returncode": 0,
+  "elapsedSeconds": 0.2779399669962004,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_operational_snapshot_profile.OperationalMainTests"
+  ],
+  "logSHA256": "146a380d2257874209e1c1a8eac39cc9d0b107eb0b997c7ecf3cceaf6f2a7510",
+  "testSHA256": "6d04473f75694c10eb847b2e2c2da7b6a1d739b467b948ce2a7994e78905f82f",
+  "scope": "Three new main-loop controlled-clock cases only; first42 actual tests not repeated, production source unchanged. Outer native first-LIVE10 remains unchanged source gate, not a real-time guarantee."
+}

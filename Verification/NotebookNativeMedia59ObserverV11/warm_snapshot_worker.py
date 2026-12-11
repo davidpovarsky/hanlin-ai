@@ -83,7 +83,10 @@ def send_frame(connection, value, limit, deadline, send_facts=None):
 
 
 class WarmSnapshotWorker:
-    def __init__(self):
+    def __init__(self, request_seconds=REQUEST_SECONDS):
+        if type(request_seconds) is not int or request_seconds not in (3, 5):
+            raise WorkerError("snapshot request budget must be explicit 3 or 5 seconds")
+        self.request_seconds = request_seconds
         self.owner_pid = os.getpid()
         self.process = None
         self.connection = None
@@ -101,8 +104,9 @@ class WarmSnapshotWorker:
         self.send_facts = {}
 
     def launch_argv(self, descriptor):
-        return [sys.executable, str(Path(__file__).resolve()), "--serve",
+        argv = [sys.executable, str(Path(__file__).resolve()), "--serve",
                 str(descriptor), str(self.owner_pid), self.token]
+        return argv + ([str(self.request_seconds)] if self.request_seconds != REQUEST_SECONDS else [])
 
     def start(self):
         if self.process is not None:
@@ -215,7 +219,7 @@ class WarmSnapshotWorker:
             raise WorkerError("snapshot worker requires its original serial caller")
         started = time.monotonic()
         started_epoch = time.time()
-        deadline = started + REQUEST_SECONDS
+        deadline = started + self.request_seconds
         child_pid = None
         stages = []
         stage_name = "prior_drain"
@@ -274,7 +278,7 @@ class WarmSnapshotWorker:
             result["snapshotTransport"] = dict(
                 mode="warm-serial", workerPID=child_pid, requestSequence=sequence,
                 requestSeconds=time.monotonic() - started,
-                deadlineSeconds=REQUEST_SECONDS, reusedSnapshot=False,
+                deadlineSeconds=self.request_seconds, reusedSnapshot=False,
                 receiveFacts=dict(self.receive_facts), sendFacts=dict(self.send_facts),
                 diagnosticDrainSeconds=self.diagnostic_drain_seconds,
                 diagnosticReadCalls=self.diagnostic_read_calls,
@@ -284,6 +288,11 @@ class WarmSnapshotWorker:
             failed = time.monotonic()
             failure_stage = stage_name
             timed_out = isinstance(error, (TimeoutError, socket.timeout))
+            if (timed_out and self.request_seconds == 5
+                    and str(error) == "original three-second snapshot request expired"):
+                # Preserve the typed cause and original 3s diagnostics while
+                # describing the explicitly selected operational budget honestly.
+                error.args = ("operational five-second snapshot request expired",)
             stage("cleanup")
             custody_closed = False
             try:
@@ -301,7 +310,7 @@ class WarmSnapshotWorker:
             failure.worker_pid = child_pid
             failure.sequence = self.sequence
             diagnostics = dict(
-                schema=1, requestDeadlineSeconds=REQUEST_SECONDS,
+                schema=1, requestDeadlineSeconds=self.request_seconds,
                 requestStartedEpoch=started_epoch, requestSequence=self.sequence,
                 failureStage=failure_stage,
                 failureAfterSeconds=failed - started,
@@ -366,7 +375,9 @@ def original_result(request):
                 childStageTransport=observer.api_trace_transport_status(observer._CHILD_STAGE_COUNTS))
 
 
-def serve(descriptor, parent_pid, token, compute=original_result):
+def serve(descriptor, parent_pid, token, compute=original_result, request_seconds=REQUEST_SECONDS):
+    if type(request_seconds) is not int or request_seconds not in (3, 5):
+        raise WorkerError("snapshot server budget must be explicit 3 or 5 seconds")
     if parent_pid <= 1 or len(token) != 32 or os.getppid() != parent_pid:
         raise WorkerError("snapshot server is not bound to its direct parent")
     sequence = 0
@@ -381,9 +392,9 @@ def serve(descriptor, parent_pid, token, compute=original_result):
                     or not isinstance(message["request"], dict)):
                 raise WorkerError("stale, foreign, or malformed snapshot request")
             sequence += 1
-            # The parent starts the same three-second clock before dispatch;
+            # The parent starts the explicitly selected clock before dispatch;
             # this local bound cannot extend that stricter outer deadline.
-            deadline = time.monotonic() + REQUEST_SECONDS
+            deadline = time.monotonic() + request_seconds
             result = compute(message["request"])
             send_frame(connection, dict(token=token, sequence=sequence,
                                        pid=os.getpid(), result=result),
@@ -391,6 +402,8 @@ def serve(descriptor, parent_pid, token, compute=original_result):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5 or sys.argv[1] != "--serve":
+    if (len(sys.argv) not in (5, 6) or sys.argv[1] != "--serve"
+            or (len(sys.argv) == 6 and sys.argv[5] != "5")):
         raise SystemExit("exact owned snapshot server invocation required")
-    serve(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4])
+    serve(int(sys.argv[2]), int(sys.argv[3]), sys.argv[4],
+          request_seconds=5 if len(sys.argv) == 6 else REQUEST_SECONDS)

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-11T22:37:45.662660+00:00",
+  "returncode": 0,
+  "elapsedSeconds": 8.675524706020951,
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_operational_snapshot_profile.OperationalTransportTests.test_real_five_second_timeout_reaps_only_owned_child_and_preserves_declared_diagnostics",
+    "test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry"
+  ],
+  "logSHA256": "f3f1f5c48aff230da26ba21c8299c138f5cead69831576206e0c9ac7ae0aa779",
+  "sources": {
+    "owned_rss_observer.py": "8fe591d436749c4193f74654163e71f3ffb55bd32cc7e28bbed438c6da65bd2c",
+    "warm_snapshot_worker.py": "bef859e4f80558bfa30ce38f7cc72a1512ecf616c561ad942118c674cd681feb",
+    "test_operational_snapshot_profile.py": "06b924145d8a9205529b9b483328f40b6e669597854f54fb62d2ebd9a6a3c42c"
+  },
+  "scope": "Exact operational5 timeout message correction only; original3 message/behavior preserved. Two previously counted controls rerun after message-only change; no new distinct case count or native acceptance."
+}
