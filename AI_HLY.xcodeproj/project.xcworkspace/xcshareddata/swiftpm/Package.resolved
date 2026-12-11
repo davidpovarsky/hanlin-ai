@@ -1,5 +1,5 @@
 {
-  "originHash" : "5ed3fa13c65a954a841001023ae8d324add8a4813dd2211095d80ad3c28fbaf3",
+  "originHash" : "14f8f2117ea914a17e97cc034e1410f53b42c3ea3529077ddbca4b70cf6ddb25",
   "pins" : [
     {
       "identity" : "a2ui",
@@ -7,6 +7,14 @@
       "location" : "https://github.com/a2ui-project/a2ui",
       "state" : {
         "revision" : "3ed9601862ecc78027e20ac80ad8b1b98a5d9079"
+      }
+    },
+    {
+      "identity" : "advancedkanban",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/NerdSnipe-Inc/AdvancedKanban.git",
+      "state" : {
+        "revision" : "17c093670ca6198c9b86ed22cf9c7b0d5f527df9"
       }
     },
     {
@@ -45,6 +53,14 @@
       }
     },
     {
+      "identity" : "forcegraph",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ianleon/ForceGraph.git",
+      "state" : {
+        "revision" : "55354c76d179a3ebbe58199544442d5f5f10765c"
+      }
+    },
+    {
       "identity" : "hanlin-streaming-markdown",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/davidpovarsky/hanlin-streaming-markdown",
@@ -75,6 +91,14 @@
       "location" : "https://github.com/junyan72/iosMath",
       "state" : {
         "revision" : "ba9ab7729b151329c54fd895a7c1859981d9484c"
+      }
+    },
+    {
+      "identity" : "itorahshortcutskit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/iTorahShortcutsKit",
+      "state" : {
+        "revision" : "b4c9891f9f941096a31b653615ef2a66c69a4a8d"
       }
     },
     {
@@ -294,6 +318,14 @@
       }
     },
     {
+      "identity" : "swiftflow",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/SwiftFlow.git",
+      "state" : {
+        "revision" : "b8d018fbe8a7e154bbdc4aaab0dbacfae97ec280"
+      }
+    },
+    {
       "identity" : "swiftsoup",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/scinfu/SwiftSoup",
@@ -317,6 +349,14 @@
       "state" : {
         "revision" : "b3dcd7dbd0d488e1a7077cb33b00f2083e382f07",
         "version" : "5.0.1"
+      }
+    },
+    {
+      "identity" : "task-visualization-kit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/davidpovarsky/task-visualization-kit",
+      "state" : {
+        "revision" : "c26ea9b07345e0950d2849830bb6e8883016d626"
       }
     },
     {
