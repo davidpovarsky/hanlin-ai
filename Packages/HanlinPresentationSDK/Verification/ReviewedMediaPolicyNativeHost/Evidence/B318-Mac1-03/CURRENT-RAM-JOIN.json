@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-11T13:38:05.498579+00:00",
+  "baseRunnerSHA256": "d9a6a035c7551f002ffc987f363b9f19da1272567d33b1bbbdfe391a92a92d53",
+  "candidateRunnerSHA256": "ad70079802e6cae1677d91d8dadebecbbc0b55eeb1acb9f28f9cbb479db9a008",
+  "diffSHA256": "ca97c4453a8039be0d42ee9460e557725f488205d100cd19cf6ca7bf091718e5",
+  "reverseByteExact": true,
+  "provenance": {
+    "PRO02Handoff": "msg-4e49d62988294625afeddf166ec720b6",
+    "Recovery06FullPhysical": "0c1036745ca8635778e4102983b8296ad0cbd11c1cbfe6737cd994caff805f07",
+    "subsequentTinyStage": "msg-ec4e5a9247ad4decaf4e31cd3e8f0697 must be physically returned or explicitly rejoined before entry",
+    "handoffReconciliationRequest": "msg-b071b2c142b9450c923c2e9c8872a7f0",
+    "rootAuthorization": "Explicit current forecast rebind after zero actual heavy/GUI allocations, ordinary0.5 RAM and increasedOS2.5; no permanent stale-peer allocation"
+  },
+  "RAMGiB": {
+    "ownPhysicalCeiling": 3.5,
+    "remainingPeer": 0.5,
+    "OSMargin": 2.5,
+    "entrySum": 6.5
+  },
+  "diskGiB": {
+    "ownNEW": 3,
+    "remainingPeer": 0.875,
+    "OSMargin": 2,
+    "outerBeforeBoot": 8,
+    "originalPostbootTotalAdmission": 6
+  },
+  "unchanged": [
+    "sourceb318/BFT65728/originaldescriptor294e/testbodies59",
+    "helper1e659/warmb361",
+    "3srequest/8sfreshness/fourattempts/onetypedtimeoutretry",
+    "physicalmetric/ownedcap3.5/pressure/originaldeadlines/signature/ownership/cleanup",
+    "all disk quantities and native commands"
+  ],
+  "newTests": 0,
+  "native": "NOT_DISPATCHED",
+  "status": "SOURCE_REBIND_ONLY_REQUIRES_CURRENT_JOIN"
+}

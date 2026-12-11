@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T13:39:28.225588+00:00",
+  "reviewerAgentID": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "result": "CURRENT_ACTUAL_PEER_RAM_FORECAST_ACCEPTED_FRESH_ENTRY_REQUIRED",
+  "oldStagedUnrunRunnerSHA256": "d9a6a035c7551f002ffc987f363b9f19da1272567d33b1bbbdfe391a92a92d53",
+  "currentRunnerSHA256": "ad70079802e6cae1677d91d8dadebecbbc0b55eeb1acb9f28f9cbb479db9a008",
+  "exactReviewedDiffSHA256": "ca97c4453a8039be0d42ee9460e557725f488205d100cd19cf6ca7bf091718e5",
+  "RAMGiB": {
+    "ownedPhysicalFootprintCeiling": 3.5,
+    "ordinaryPeerRemaining": 0.5,
+    "OSMargin": 2.5,
+    "joinedEntry": 6.5
+  },
+  "diskGiBUnchanged": {
+    "ownNEW": 3,
+    "peerRemaining": 0.875,
+    "OSMargin": 2,
+    "outerBootHeadroom": 8,
+    "postbootTotal": 6
+  },
+  "basis": [
+    "Authentic PRO02 GUI handoff4e49/e24a and independently consumed Recovery06 full0c103",
+    "UI/Inspector/root own0 and no duplicate native scope",
+    "Tiny actual file stage must have exact bf6c0ded physical consumed before entry; HE177 unentered/noautomatic chain",
+    "Hybrid build routing requires actual concurrent growth and measured fit, not reservation for already closed work"
+  ],
+  "reviewedDelta": "Only current RAM peer/OS forecast and matching dispatch/preflight records; same native product tests, owned cap, fresh original snapshot sampling, 3s/8s, timeout policy, signatures, locks, disk guards and closure. OS available-memory refusal increased2 to2.5GiB.",
+  "entryRequired": "Fresh same-script current peer/pressure/memory/disk/source/device/lock admission, refuse any unjoined new producer. One actual run only; no automatic retry.",
+  "nativeCasesExecutedByReview": 0
+}

@@ -128,3 +128,36 @@ The next selected route reuses the original Mac1 BFT65728, all761 source inputs 
 The actual Mac1 attempt02 stopped before any native case (RESULT0834628; full physical825d). Its source, raw logs and original294e descriptor remain unchanged. Published operational helperc547f7a fixes the demonstrated optional diagnostic-drain deadline gap and adds bounded parent timing. One real GCP baseline regression failed at8.452s; the candidate and four affected original warm controls passed (new regression3.0067s). This does not prove a unique actual Mac cause or native acceptance.
 
 `run_b318_native59_mac1.py` now binds only fresh attempt03 identities and helper1e659/warmb361. All142 numeric constants, original59 assertions, accepted BFT65728, original source761/app267 and unrelocated descriptor294e are retained. Independent binding review3a0bbc5d. The successor is NOT_RUN and requires one genuine current GUI/resource handoff; no BFT or resolver repeat is required.
+
+
+## Actual Mac1 attempt03: complete physical return, native cases not run
+
+The immutable `B318_MAC1_ATTEMPT03.json` is the earlier d9a6 source-only binding;
+that staged runner was not executed. After all named peers physically returned,
+root independently reviewed the factual RAM join: own physical ceiling3.5GiB,
+ordinary remaining peer0.5GiB and increased OS RAM margin2.5GiB, total6.5GiB.
+`run_b318_native59_mac1.py` now records the exact executed ad700 leaf. Its original
+disk floors, resource predicates, three-second request/eight-second freshness,
+59 cases, signatures, BFT and descriptor are unchanged. The current join and
+independent root review0184 are retained in `Evidence/B318-Mac1-03`.
+
+Actual Aqua execution at13:41:49UTC on11December2026 produced four complete
+resource samples. It then refused PID80029 after three typed metadata transitions:
+the public terminal birth was later than the fixed owned-run boundary. The
+remaining3.787s could not admit another complete one-second reap opportunity
+plus three-second request. The parser rejected age before proving task absence
+or a second terminal identity, so this evidence cannot identify that process
+as benign, owned, foreign or taskless. No native product case ran.
+
+RESULTea18, observer9d4 and independent physical84dcbc are preserved byte-for-byte
+in the70-file raw packet13853bcda. At13:45:52UTC all65 known owned PIDs and54
+recorded groups were absent twice, all five normal locks were free, the owned
+simulator was Shutdown, and761 source files,267 signed app members,20 pins and
+original descriptor294e were unchanged. All3.5GiB RAM/3GiB future disk allocation
+was returned. There is no standing native reservation or automatic retry.
+
+The first raw transfer failed at the owned GCP destination permission boundary;
+its failure is retained. The same authorized SSH read then copied the already
+sealed packet and fresh hash-verified every file. No ACL, archive contents,
+native result or historical attempt02 evidence was changed. No encrypted
+remote-archive restore is claimed.

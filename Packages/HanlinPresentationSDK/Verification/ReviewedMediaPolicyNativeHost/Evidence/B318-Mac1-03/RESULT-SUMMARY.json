@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T13:56:27.596089+00:00",
+  "status": "FAILED_RESOURCE_OBSERVER_BEFORE_NATIVE",
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "actualRunnerSHA256": "ad70079802e6cae1677d91d8dadebecbbc0b55eeb1acb9f28f9cbb479db9a008",
+  "historicalUnexecutedRunnerSHA256": "d9a6a035c7551f002ffc987f363b9f19da1272567d33b1bbbdfe391a92a92d53",
+  "historicalBindingReceipt": "B318_MAC1_ATTEMPT03.json preserved unchanged",
+  "actualHelperCommit": "c547f7a86f2418e4607c92f545781ecbeeb87448",
+  "actualHelperSHA256": "1e659b203b7a58f727e751dccb32864e2b0a7efbf6de60dfc9473daf45c09363",
+  "actualWarmSHA256": "b361454904717c771f95c80feb405b230e8cb062cd4436f6b84cabb3cf47c8a4",
+  "startedAt": "2026-12-11T13:41:49.604119+00:00",
+  "finishedAt": "2026-12-11T13:42:11.293043+00:00",
+  "nativeCasesExecuted": 0,
+  "nativeStatus": "NOT_RUN",
+  "resultSHA256": "ea18e271eeaf565710bf1a0df2e2e1ee4758449107844b889e304ec107d99219",
+  "observerResultSHA256": "9d4bb2598634e8199de781c39c89cd6e0c151934f68380f32058f35bf6d14b11",
+  "independentPhysicalSHA256": "84dcbc0f4f72c9bd3332dad9d19b00412aec7e7e08cb1f62912f355a07f7a366",
+  "rawPacketSHA256": "13853bcda420bc0bd038bc4c9d3f5b7f1f90a09094da8d404bf27230702a453c",
+  "rawBytes": 95326,
+  "rawFiles": 70,
+  "rawIndexSHA256": "227850ee03f82642df0dd4cf97abad7dc2d2d88131596a494eaf157c99494d3d",
+  "rawRestoredAndComparedByteForByte": true,
+  "sourceFilesUnchanged": 761,
+  "signedAppMembersUnchanged": 267,
+  "pinsUnchanged": 20,
+  "ownedPIDsClosed": 65,
+  "recordedPGsClosed": 54,
+  "normalLocksFree": 5,
+  "ownedDeviceShutdown": {
+    "uuid": "4CD21C92-045A-4511-8E62-75F8CCB15A61",
+    "state": "Shutdown",
+    "name": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac1-03"
+  },
+  "resourcesReturned": {
+    "physical": 3.5,
+    "NEW": 3
+  },
+  "actualResourceSamples": 4,
+  "actualMetadataTransitions": [
+    {
+      "at": "2026-12-11T13:42:00.429283+00:00",
+      "attempt": 1,
+      "error": "terminal census PID does not predate the owned run: pid=80029 birth=1796996518.531783 minimumBirth=1796996511.000000",
+      "remainingOriginalMetadataSeconds": 7.371070624999999
+    },
+    {
+      "at": "2026-12-11T13:42:02.641987+00:00",
+      "attempt": 2,
+      "error": "terminal census PID does not predate the owned run: pid=80029 birth=1796996518.531783 minimumBirth=1796996511.000000",
+      "remainingOriginalMetadataSeconds": 5.1583229159999995
+    },
+    {
+      "at": "2026-12-11T13:42:04.012940+00:00",
+      "attempt": 3,
+      "error": "terminal census PID does not predate the owned run: pid=80029 birth=1796996518.531783 minimumBirth=1796996511.000000",
+      "remainingOriginalMetadataSeconds": 3.787364791
+    }
+  ],
+  "peakPhysicalFootprintBytes": 364019608,
+  "requestTimeoutEstablishedInFailingTick": false,
+  "diagnosis": "Three fresh complete-snapshot attempts refused the same terminal birth after the fixed owned-run boundary. A full 1s reap opportunity plus 3s request no longer fit the original deadline. The fixed birth condition cannot become true by waiting. The parser rejected age before TASKINFO absence or a second terminal identity; no task-absence or ownership classification for PID80029 is established. No new native attempt is scheduled.",
+  "knownUnattributedFailurePID": 80029,
+  "noSignalsToUnattributedPID": true,
+  "currentRAMGiB": {
+    "ownPhysicalCeiling": 3.5,
+    "ordinaryPeerRemaining": 0.5,
+    "OSMargin": 2.5,
+    "entryTotal": 6.5
+  },
+  "diskGiBUnchanged": {
+    "ownNEW": 3,
+    "peerNEW": 0.875,
+    "OSMargin": 2,
+    "outerPrebootFloor": 8,
+    "nativePostbootTotalFloor": 6
+  },
+  "rootCurrentRAMJoinReviewSHA256": "0184bba0acd8cf7dda42742453be026f0193af6ac20357c3aa19615222e41f65",
+  "preservedBFT": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+  "preservedDescriptor": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "prior02Evidence": "Evidence/B318-Mac1-02 remains unchanged",
+  "encryptedArchiveFreshRestore": "NOT_CLAIMED; exact raw packet is retained in GCP and this Git source history"
+}

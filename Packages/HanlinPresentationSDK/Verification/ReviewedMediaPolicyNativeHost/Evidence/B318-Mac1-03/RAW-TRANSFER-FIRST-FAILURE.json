@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-11T13:49:10.224483+00:00",
+  "operation": "SCP original closed packet into new GCP evidence directory",
+  "error": "Destination was root-created0755, authenticated d_povarsky SCP could not create its output",
+  "nativeOrPacketGenerationRepeated": false,
+  "correction": "Read the exact already-sealed packet over the same authenticated SSH connection and let the authorized parent write its owned evidence file; no ACL or user permissions changed"
+}
