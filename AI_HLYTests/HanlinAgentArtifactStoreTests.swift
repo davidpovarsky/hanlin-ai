@@ -152,6 +152,60 @@ struct HanlinAgentArtifactStoreTests {
         #expect(reopened.fullPayload(for: durable.referenceID) == nil)
     }
 
+    @Test func cleanupRetriesRetainedPayloadsOfExpiredCacheTombstonesAfterReopen() throws {
+        let context = try self.context(), owner = try #require(context.agentWorkspace)
+        let store = ToolResultStore(workspace: owner)
+        defer { try? FileManager.default.removeItem(at: store.directory) }
+        let now = Date(timeIntervalSince1970: 2_000_000_000)
+        let payload = Data("retained original payload".utf8)
+        let expired = try store.storeArtifact(payload, title: "Expired", mimeType: "text/plain",
+            retention: .init(kind: .cache, expiresAt: now.addingTimeInterval(-1)))
+        let future = try store.storeArtifact(payload, title: "Future", mimeType: "text/plain",
+            retention: .init(kind: .cache, expiresAt: now.addingTimeInterval(1)))
+        let undated = try store.storeArtifact(payload, title: "Manual cache", mimeType: "text/plain",
+            retention: .init(kind: .cache))
+        let durable = try store.storeArtifact(payload, title: "Durable", mimeType: "text/plain")
+        let interrupted = [expired, future, undated, durable]
+        var tombstoneBytes: [String: Data] = [:]
+        for artifact in interrupted {
+            try store.removeArtifact(reference: artifact.referenceID, expectedMetadataRevision: artifact.metadataRevision)
+            let metadataURL = store.directory.appending(path: artifact.referenceID + ".json")
+            tombstoneBytes[artifact.referenceID] = try Data(contentsOf: metadataURL)
+            // Model interruption after the original tombstone was persisted but before
+            // its owned payload was removed; do not add a production failure hook.
+            try payload.write(to: store.directory.appending(path: artifact.referenceID + ".payload"), options: .atomic)
+        }
+
+        let reopened = ToolResultStore(workspace: owner)
+        #expect(reopened.lastStorageError == nil)
+        let retained = try reopened.artifact(reference: expired.referenceID)
+        let tombstone = try #require(retained)
+        #expect(tombstone.removedAt != nil)
+        let expiredPayload = reopened.directory.appending(path: expired.referenceID + ".payload")
+        #expect(try Data(contentsOf: expiredPayload) == payload)
+        #expect(reopened.fullPayload(for: expired.referenceID) == nil)
+        let newlyExpired = try reopened.storeArtifact(Data("ordinary cleanup".utf8),
+            title: "Newly expired", mimeType: "text/plain",
+            retention: .init(kind: .cache, expiresAt: now.addingTimeInterval(-1)))
+
+        #expect(try reopened.cleanUpExpiredCache(at: now) == [newlyExpired.referenceID])
+        #expect(!FileManager.default.fileExists(atPath: expiredPayload.path))
+        #expect(!FileManager.default.fileExists(
+            atPath: reopened.directory.appending(path: newlyExpired.referenceID + ".payload").path))
+        for artifact in [future, undated, durable] {
+            let payloadURL = reopened.directory.appending(path: artifact.referenceID + ".payload")
+            #expect(try Data(contentsOf: payloadURL) == payload)
+        }
+        for artifact in interrupted {
+            let expectedBytes = try #require(tombstoneBytes[artifact.referenceID])
+            let metadataURL = reopened.directory.appending(path: artifact.referenceID + ".json")
+            #expect(try Data(contentsOf: metadataURL) == expectedBytes)
+        }
+        #expect(try reopened.artifact(reference: expired.referenceID) == tombstone)
+        #expect(reopened.currentTotalBytes == 0)
+        #expect(try reopened.cleanUpExpiredCache(at: now).isEmpty)
+    }
+
     @Test func copiedForeignIndexRecordIsRejectedBeforeReadingPayload() throws {
         let firstContext = try self.context(), secondContext = try self.context()
         let firstOwner = try #require(firstContext.agentWorkspace), secondOwner = try #require(secondContext.agentWorkspace)
