@@ -1,0 +1,64 @@
+{
+  "files": [
+    {
+      "bytes": 35357,
+      "path": "collect_git_package_source.py",
+      "sha256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119"
+    },
+    {
+      "bytes": 13559,
+      "path": "plan.json",
+      "sha256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+    },
+    {
+      "bytes": 2802,
+      "path": "reference-bindings.json",
+      "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+    },
+    {
+      "bytes": 3717,
+      "path": "fixed-source-policy.json",
+      "sha256": "cb6988611c172ba5265d34e24943453a46ec67e294763f3759642ce15cccdb32"
+    },
+    {
+      "bytes": 853,
+      "path": "xz-codec-policy.json",
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+    },
+    {
+      "bytes": 7552,
+      "path": "root-entry-contract.json",
+      "sha256": "df0af6c020fc59d0ebae108f72dd9ef9a96b7463c7e310f249578c37ab17483b"
+    },
+    {
+      "bytes": 1500,
+      "path": "collector-delta.patch",
+      "sha256": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842"
+    },
+    {
+      "bytes": 8855,
+      "path": "hosted-binding-contract.json",
+      "sha256": "7052790d4758ec86fad278151a8b4db690f5932c4419e1708ba1b7f7797cb34b"
+    },
+    {
+      "bytes": 13336,
+      "path": "source-reuse-proof.json",
+      "sha256": "d098299f0b07ff625f72e6fccc751fc5b4ddd8c8e500156d36dc1c4f5e8c68c9"
+    },
+    {
+      "bytes": 2405,
+      "path": "README.md",
+      "sha256": "4e88e9c6deeb9291f61dd5e95a3d95f4e71dc07f5db1f8cf9ed7fdcae794a597"
+    }
+  ],
+  "payloadBytes": 89936,
+  "payloadFileCount": 10,
+  "runtimeFiles": [
+    "collect_git_package_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "schema": 1,
+  "sourceCommit": null,
+  "state": "SOURCE_ONLY_NOT_RUN"
+}

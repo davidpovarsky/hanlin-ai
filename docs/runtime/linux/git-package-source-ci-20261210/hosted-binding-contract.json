@@ -1,0 +1,183 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/git-package-source-ci-20261210/collect_git_package_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+  ],
+  "collectorDelta": {
+    "bytes": 1500,
+    "sha256": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "existingExternalAndClosureContract": {
+    "artifactRetention": "Preserve raw stdout/stderr and numeric external status even on failure. Existing upload includes hidden evidence and compression-level0.",
+    "attempt": 1,
+    "closure": "Require the original saved result, pid==pgid and ownedLeaderExited, then read-only leader/group absence twice1s apart. Only ProcessLookupError establishes absence; missing/alive/denied/error is FAIL or UNKNOWN. No uncertain or foreign signals.",
+    "externalArgvTemplate": [
+      "/usr/bin/timeout",
+      "--signal=TERM",
+      "--kill-after=5s",
+      "655s",
+      "/usr/bin/python3",
+      "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/dispatch.py"
+    ],
+    "externalScheduleSeconds": 660,
+    "forecastsAreQuotas": false,
+    "freshDiskForecastBytes": 167772160,
+    "freshMemAvailableForecastBytes": 1073741824,
+    "notAuthoredOrExecutedHere": true
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "allSevenSavedOriginalBodiesExact": true,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "hostedObjectPresenceEstablished": false,
+    "nativeExporterAuthored": false,
+    "otherPackagePackSubstitutionAllowed": false,
+    "packIdentity": null,
+    "referenceBindings": {
+      "bytes": 2802,
+      "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+    },
+    "rootOwnsPackCreationAndImport": true,
+    "savedReferenceBytes": 647032,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "historicalProfilesAndAttemptsQualification": "The original GCP Git-package source preparation, prior compatibility blocker and historical Mac-template lineage remain immutable. Historical prior-use status stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever Git package execution claim.",
+  "historicalProfilesAndPermissionStopsPreserved": true,
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "currentEntryTextSites": 1,
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine new hosted Git package source commit GIT_HOSTED_SOURCE; not historical source/context, a caller-selected branch or a dynamically read HEAD."
+    },
+    {
+      "currentOuterTextSites": null,
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "qualification": "No outer template is authored in this cohort; future original outer binding must be separately counted and reviewed.",
+      "requiredValue": "Exact digest of the future closed different-author hosted Git package source peer, for the separately prepared original outer."
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "nativeLeafObjectID": null,
+  "nativeObjectCount": null,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "Existing original absolute-path/delta join is a future binding prerequisite; no outer source is changed or authored here.",
+  "originalSelfCopyPreserved": "Existing original supervisor self-copy is a future binding prerequisite. The future dispatcher must be staged outside the clean GIT_HOSTED_SOURCE checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerMechanismLineage": {
+    "closedHostedFreeze": {
+      "bytes": 5023,
+      "sha256": "42f49d2f37a7fbe4f783890ba02ca8f17bca61bc80e469e40dee9bf34fd8e05e"
+    },
+    "closedHostedPeer": {
+      "bytes": 16968,
+      "sha256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37"
+    },
+    "originalBindingContract": {
+      "bytes": 8648,
+      "sha256": "f4ff89feac6e24349cf27e0b2cf6d14b3c9e9e5e32c0ed813681811f18cdf075"
+    },
+    "thisCohortDoesNotClaimAnOuterExists": true
+  },
+  "outerPreparationState": "NOT_AUTHORED; root must separately bind the existing original UNIT7 hosted mechanism.",
+  "outerTemplate": null,
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+  "rootSelectedParentQualification": "Root-supplied assignment context only. Root must freshly verify the actual canonical parent before any genuine stage. This preparation changes no custody and does not imply the context remains current.",
+  "rootSelectedWorkflowSequence": [
+    "Root freshly verifies the canonical parent and genuinely publishes the exact Git package runtime profile as GIT_HOSTED_SOURCE.",
+    "After GIT_HOSTED_SOURCE and the different-author hosted source peer exist, root separately binds and reviews the existing original UNIT7 supervisor.",
+    "Root separately publishes the reviewed fixed existing-workflow mapping, outer and genuine reference pack at a later workflow commit W; no arbitrary ref or package input is authorized here.",
+    "The existing W checkout stages exact outer, peer, delta and genuine pack into the fixed sibling binding directory, outside the source checkout.",
+    "The existing fixed-GIT_HOSTED_SOURCE checkout remains clean and receives only the separately qualified original offline native object import.",
+    "After all original fresh prerequisites, root may select one original outer invocation with expectedHead=GIT_HOSTED_SOURCE. This source cohort neither dispatches nor authorizes that operation."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 35357,
+      "sha256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119"
+    },
+    "entry": {
+      "bytes": 7552,
+      "sha256": "df0af6c020fc59d0ebae108f72dd9ef9a96b7463c7e310f249578c37ab17483b"
+    },
+    "plan": {
+      "bytes": 13559,
+      "sha256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+    },
+    "prefix": "docs/runtime/linux/git-package-source-ci-20261210",
+    "referenceBindings": {
+      "bytes": 2802,
+      "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_git_package_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitLabel": "GIT_HOSTED_SOURCE",
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_GIT_PACKAGE_INITIAL_HOSTED_PROFILE_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "Root owns any separately selected existing-workflow binding and actual. This cohort changes no workflow, test, native exporter or dispatcher and replays no historical controls."
+}

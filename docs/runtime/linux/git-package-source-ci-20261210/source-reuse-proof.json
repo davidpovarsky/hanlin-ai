@@ -1,0 +1,442 @@
+{
+  "allDefinitionsOtherThanMainByteExact": true,
+  "allOtherASTExactAfterOnlyDesignatedStringInverse": true,
+  "candidate": {
+    "bytes": 35357,
+    "sha256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119"
+  },
+  "definitionSpanBoundary": "ast.get_source_segment, without a terminal newline; these span identities are distinct from any LF-inclusive historical helper identity.",
+  "definitions": [
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 34,
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      "name": "Refusal",
+      "original": {
+        "bytes": 34,
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 85,
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      "name": "require",
+      "original": {
+        "bytes": 85,
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 78,
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      "name": "utc",
+      "original": {
+        "bytes": 78,
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 58,
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      "name": "sha",
+      "original": {
+        "bytes": 58,
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 106,
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      "name": "git_blob",
+      "original": {
+        "bytes": 106,
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 283,
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      "name": "git",
+      "original": {
+        "bytes": 283,
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 479,
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      "name": "read_blob",
+      "original": {
+        "bytes": 479,
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 443,
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      "name": "digest_file",
+      "original": {
+        "bytes": 443,
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 305,
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      "name": "write_json",
+      "original": {
+        "bytes": 305,
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 809,
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      "name": "storage_observation",
+      "original": {
+        "bytes": 809,
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 520,
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      "name": "safe_name",
+      "original": {
+        "bytes": 520,
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 456,
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      "name": "safe_link",
+      "original": {
+        "bytes": 456,
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 1718,
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      "name": "physical_tar_inventory",
+      "original": {
+        "bytes": 1718,
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 3207,
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      "name": "expand_fixed_xz",
+      "original": {
+        "bytes": 3207,
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 5597,
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      },
+      "name": "inspect_archive",
+      "original": {
+        "bytes": 5597,
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 9066,
+        "sha256": "88a97e85c8175c4811a74ecbc2a620db6613a7897a7cfe8a5b89efd735f3c7a2"
+      },
+      "name": "authenticate_references",
+      "original": {
+        "bytes": 9066,
+        "sha256": "88a97e85c8175c4811a74ecbc2a620db6613a7897a7cfe8a5b89efd735f3c7a2"
+      }
+    },
+    {
+      "authorizedDifference": null,
+      "byteExact": true,
+      "candidate": {
+        "bytes": 4498,
+        "sha256": "99578fc424ffac2ee9e645bd4b347ae1f06ac8346e04de3ca486df1088b5eb04"
+      },
+      "name": "collect",
+      "original": {
+        "bytes": 4498,
+        "sha256": "99578fc424ffac2ee9e645bd4b347ae1f06ac8346e04de3ca486df1088b5eb04"
+      }
+    },
+    {
+      "authorizedDifference": "One receipt unit string only",
+      "byteExact": false,
+      "candidate": {
+        "bytes": 4645,
+        "sha256": "7b8efa4b65ead1b71c141593bc741ba8658067df86b93ea4fb9e1089f95ea69b"
+      },
+      "name": "main",
+      "original": {
+        "bytes": 4642,
+        "sha256": "1526d3cb0329f8a6ccbc97ea616d57a816dcd8bfd5cd8ba4acbf5f96c40fec68"
+      }
+    }
+  ],
+  "donor": {
+    "bytes": 35383,
+    "sha256": "16ac93621bd806a9a6b004005e83b88cf033cfe23dc846d4131693c928be5bee"
+  },
+  "eightNonTMPDIRValuesExact": true,
+  "exactLiteralClasses": 4,
+  "exactTextSites": 4,
+  "expectedCommitPlaceholderUnbound": true,
+  "fullForwardAndInverse": true,
+  "historicalDonorAuthorityUnchanged": true,
+  "importStatementCount": 18,
+  "importsExact": true,
+  "mainInverseByteExact": true,
+  "metadataFullInverses": {
+    "contract": true,
+    "entry": true,
+    "plan": true
+  },
+  "nativeExporterAuthored": false,
+  "newCustodyRows": 0,
+  "nonStringConstantCount": 236,
+  "nonStringConstantsExact": true,
+  "numericTokenCount": 140,
+  "numericTokenSpellingsExact": true,
+  "onlyChangedRuntimePlanKey": "outputDirectory",
+  "originalArgvFlagsExact": true,
+  "originalAuthenticationTransportArchiveNoticePathLinkFramingAndFirstFailureCodeUnchanged": true,
+  "originalBoundsExact": true,
+  "originalDeadlinesAndForecastsExact": true,
+  "originalMetadataRegularFileReader": {
+    "maximumFileBytes": 2097152,
+    "unchangedFunctions": [
+      {
+        "bytes": 71,
+        "exactOriginalBody": true,
+        "name": "sig",
+        "sha256": "936f90201c49e98c2722199bffea33ff4ea92a3076e7968209289f648a8c278b"
+      },
+      {
+        "bytes": 360,
+        "exactOriginalBody": true,
+        "name": "read_regular",
+        "sha256": "c0215da46be9ec23cd212e3b31ca52b031ad02a4d9ef567fa3f70204062276c6"
+      }
+    ]
+  },
+  "originalNineEnvironmentKeys": [
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_TERMINAL_PROMPT",
+    "LANG",
+    "LC_ALL",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "TMPDIR"
+  ],
+  "originalXZHelperUnchanged": {
+    "bytes": 3207,
+    "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+  },
+  "outerAuthored": false,
+  "packIdentity": null,
+  "referenceBindingsByteExact": {
+    "bytes": 2802,
+    "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+  },
+  "referenceBytes": 647032,
+  "referenceDocuments": 7,
+  "referenceIdentityProof": "Exact seven original bodies and original numeric spellings are retained privately; unchanged reference-bindings.json supplies the original identities.",
+  "remainingVector": {
+    "changed": false,
+    "chosenIndex": 5,
+    "count": 23,
+    "exactUniqueChosenTuple": [
+      "git",
+      "git-2.56.1.tar.xz",
+      "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c"
+    ],
+    "identity": {
+      "bytes": 4306,
+      "sha256": "d002dd80da8cc8c05e40386edfdf6c85ed7a5fdfb63d18e0e86e03d2598e7901"
+    }
+  },
+  "reusedMetadataMechanism": {
+    "count": 14,
+    "functionBodies": [
+      {
+        "bytes": 56,
+        "exactOriginalBody": true,
+        "name": "H",
+        "sha256": "fce0b3958f70043756aca5fe8e5340afed9a01c9bfe809fee98b651f1a891e6a"
+      },
+      {
+        "bytes": 63,
+        "exactOriginalBody": true,
+        "name": "I",
+        "sha256": "ddb321d7fd343703296d4f0f2d9a0f347677e24cf8c590e20c1c6f1c2da958ce"
+      },
+      {
+        "bytes": 86,
+        "exactOriginalBody": true,
+        "name": "J",
+        "sha256": "cd5a8d42583d99263589044c72ba9aef69f16ec591cdfd837fdd04ee6c468be0"
+      },
+      {
+        "bytes": 302,
+        "exactOriginalBody": true,
+        "name": "put",
+        "sha256": "f8a7027790461868dd4f3177245a6d1a44027046e7ee6c0ddcfc8a76757dbaef"
+      },
+      {
+        "bytes": 1034,
+        "exactOriginalBody": true,
+        "name": "literal_transform",
+        "sha256": "28d7c0638d31cc83eef54b1d0d000500a1cd6b1279dc18d4c1765d40e0751e98"
+      },
+      {
+        "bytes": 1079,
+        "exactOriginalBody": true,
+        "name": "data_transform",
+        "sha256": "c46f040926997dee905a3b20cd10ba51d8c846dadf2edb5247ae41a280146bbb"
+      },
+      {
+        "bytes": 252,
+        "exactOriginalBody": true,
+        "name": "patch",
+        "sha256": "bd841607db077668f0b222d161bebbb6aa9d9d9591af356abdcc02ff1af877d3"
+      },
+      {
+        "bytes": 57,
+        "exactOriginalBody": true,
+        "name": "inert_tree",
+        "sha256": "209f958bb9d7782bf2f00af5d4e0e34829c79596b5529c69e3c2d5c713593bed"
+      },
+      {
+        "bytes": 147,
+        "exactOriginalBody": true,
+        "name": "strings",
+        "sha256": "698ec267469a785cb6a608f2b93ae88982213e57b957a9f7f485734571120cbc"
+      },
+      {
+        "bytes": 186,
+        "exactOriginalBody": true,
+        "name": "nonstrings",
+        "sha256": "33b06ae528e98308b634692e509b22059669647b25e785b0c11999160c96aba7"
+      },
+      {
+        "bytes": 249,
+        "exactOriginalBody": true,
+        "name": "normalized_tree",
+        "sha256": "4a0b10b2d12216489b6864f1b0e7fcab6125a4525b27c6768697bcf68bf772f9"
+      },
+      {
+        "bytes": 158,
+        "exactOriginalBody": true,
+        "name": "number_tokens",
+        "sha256": "8f6a2d76ca957ce2611c5059a42961d7967e6197318ad49e9680af58d900bc45"
+      },
+      {
+        "bytes": 241,
+        "exactOriginalBody": true,
+        "name": "definition_spans",
+        "sha256": "e87ff2fbb8c83f7db5bb96c185414f2390cc7891d178ba232f760bd84c727ba6"
+      },
+      {
+        "bytes": 744,
+        "exactOriginalBody": true,
+        "name": "direct_string_inverse",
+        "sha256": "79610c1649e23064a879c98803c7eac0ca97551ca219792a7b45b3167989bc04"
+      }
+    ],
+    "source": {
+      "bytes": 59717,
+      "sha256": "fb8b5ba64c2eae400e368364086852c64389aed77f0e77ba8a1a0e6f5c97a6ad"
+    }
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schema": 1,
+  "scope": "Inert source text/AST and saved-metadata comparison only; no target import, compilation, authenticator, codec, parser, control or actual.",
+  "selectedInterpreter": "/usr/bin/python3",
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceDelta": {
+    "bytes": 1500,
+    "sha256": "ee9a6f3b69af786a7db5c5b8c953a1e1a5e873bea8baa7374dee2eebd46f9842"
+  },
+  "targetOperations": 0,
+  "topLevelClassCount": 1,
+  "topLevelFunctionCount": 17,
+  "workflowCommit": null
+}
