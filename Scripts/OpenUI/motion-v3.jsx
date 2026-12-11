@@ -1,6 +1,15 @@
 import { defineComponent, action, reactive } from '@openuidev/react-lang';
 import { z } from 'zod';
 
+// The original HoldToConfirmButton owns its temporary press/fill/checkmark.
+// Its fixed upstream default is 1.2 seconds; action() retains the existing
+// parser/action contract. The adapter separately rejects a missing action.
+export const motionHoldConfirmProps = z.object({
+  label: z.string().min(1).max(160),
+  hint: z.string().min(1).max(160),
+  action: action(),
+});
+
 // The same original Zod schema is used by registration and invalid-input tests.
 export const motionScratchProps = z.object({
   name: z.string().min(1).max(80),
@@ -170,6 +179,12 @@ export const motionV3Definitions = [
     name: 'MotionReorder',
     description: 'Original MIT VisFitness ReorderableHStack on iOS and Mac Catalyst; native macOS is explicitly unavailable. Supply stable unique item IDs with localized text labels, a complete ordered-ID defaultValue, a visible group label and localized positionLabel/moveEarlierLabel/moveLaterLabel. The ordered-ID array belongs to the existing reactive/form owner. Original grip dragging and localized public accessibility moves use the same stable-ID mapping and original move convention; Set, Reset and hydration retain that owner. Empty and single-item collections are valid. Invalid live permutations are unavailable without normalization. Actual membership changes recreate only upstream transient drag state; reordering, labels and equal hydration do not. Original drag coordinates and horizontal layout remain physically left-to-right in every locale, while card text and accessibility labels use the host language; mirrored RTL drag is unsupported. Scroll manually outside the grip; automatic edge scrolling and cross-view drops are not enabled. Disabled/streaming gestures and writes are guarded. No implicit host effect or invented drag-completion action.',
     props: motionReorderProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionHoldConfirm',
+    description: 'Original MIT MotionLibrary Hold to Confirm with the original 1.2-second hold. Supply a visible localized label, a localized accessibility hint that explains immediate accessible activation, and an explicit original action. A completed hold invokes that action once; early release is repaired to reset the original fill target without invoking it. The original accessible action is intentionally immediate and does not play the hold checkmark/haptic. The existing native action owner handles local Set/Reset and host permission/validation; holding is not authorization or proof that a host effect succeeded. Disabled and streaming gestures/callbacks are guarded. The original ephemeral progress and animations remain in the component, with Reduce Motion honored; there is no second application state store. Physical cancellation/timing/visual acceptance remains separate from portable action tests. Use outside unchanged original Form/Buttons slots.',
+    props: motionHoldConfirmProps,
     component: () => null,
   }),
 ];

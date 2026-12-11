@@ -22,7 +22,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch","MotionPullCord","MotionRange","MotionVerticalSlider","MotionPoint","MotionReorder","MotionHoldConfirm"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -274,6 +274,19 @@ import HanlinLocalization
                     MorphingText(words, color: .primary, selectedIndex: index)
                         .font(HanlinTypography.title2.weight(.medium))
                         .accessibilityLabel(words[index])
+                } else { unavailable }
+            case "MotionHoldConfirm":
+                if let label = text("label"), !label.isEmpty,
+                   let hint = text("hint"), !hint.isEmpty {
+                    HoldToConfirmButton(label, color: .accentColor) {
+                        guard element.isEnabled, p["hasAction"] == .bool(true) else { return }
+                        actions.performAction()
+                    }
+                    .accessibilityLabel(Text(verbatim: label))
+                    .accessibilityHint(Text(verbatim: hint))
+                    .accessibilityIdentifier("hanlin-motion-hold-confirm-\(element.id)")
+                    .allowsHitTesting(element.isEnabled && p["hasAction"] == .bool(true))
+                    .disabled(!element.isEnabled || p["hasAction"] != .bool(true))
                 } else { unavailable }
             case "MotionConfirm":
                 if let label = text("label"), !label.isEmpty {

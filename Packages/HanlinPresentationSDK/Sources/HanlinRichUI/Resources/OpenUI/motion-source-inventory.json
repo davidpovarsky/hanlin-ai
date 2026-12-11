@@ -6918,7 +6918,10 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": ["MotionHoldConfirm"],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original MIT HoldToConfirmButton at 541f258, with an explicit Hanlin source patch for cancelled-fill target reset, duplicate completed-hold guard and Reduce Motion in existing animations. Original public API, 1.2-second default, direct immediate accessibility action and shared runtime action owner are retained; original sourceEvidence continues to identify the unpatched upstream. Patched source SHA-256 9276fa4b5656c43cf652913b3f3db2a7d8604d08789576ad8b948a2026a73d00. Native hold/early-release cancellation, fill drain and timeline pause, disabled gestures, large text, RTL, VoiceOver and Reduce Motion remain pending. Generation and portable action tests do not prove physical gestures."
     },
     {
       "id": "ML-195",

@@ -140,8 +140,11 @@ export class NativeRuntime {
       const props = {};
       for (const [key, prop] of Object.entries(el.props)) {
         if (key === 'action') {
+          // This confirmation control requires an explicit original action.
+          // It cannot inherit Button's implicit continue-conversation default.
+          if (el.typeName === 'MotionHoldConfirm' && prop == null) continue;
           this.actions.set(id, { action: prop, formName: form, label: el.props.label ?? el.props.title ?? el.props.name ?? '',
-            primaryButton: (el.typeName === 'Button' || el.typeName === 'MotionDownload' || el.typeName === 'MotionConfirm') && (el.props.variant ?? 'primary') === 'primary' });
+            primaryButton: (el.typeName === 'Button' || el.typeName === 'MotionDownload' || el.typeName === 'MotionConfirm' || el.typeName === 'MotionHoldConfirm') && (el.props.variant ?? 'primary') === 'primary' });
           props.hasAction = true; continue;
         }
         props[key] = this.visit(prop, `${id}/${key}`, form);
