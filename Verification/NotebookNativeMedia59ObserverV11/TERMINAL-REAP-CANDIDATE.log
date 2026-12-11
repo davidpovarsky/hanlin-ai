@@ -1,0 +1,15 @@
+{"control": "real-parent-reap", "pid": 1231174, "actualAttemptMonotonic": [929733.278287575, 929734.279521642], "actualParentReapedMonotonic": [929733.528884258], "requestCount": 2, "childReturnCode": 0, "parentErrors": [], "publicCensusIsControlledFixture": true, "nativeAcceptance": false}
+{"control": "persistent-transition", "syntheticAttemptTimes": [100.0, 101.0, 102.0, 103.0], "remainingBudget": [8.0, 7.0, 6.0, 5.0], "originalDeadline": 108, "nativeAcceptance": false}
+{"control": "insufficient-budget", "syntheticAttemptTimes": [100.0], "remainingOriginalMetadataSeconds": 3.75, "sleepCalls": [], "nativeAcceptance": false}
+test_real_parent_reap_opportunity_precedes_fresh_complete_census (test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census) ... ok
+test_persistent_transition_keeps_four_attempts_and_fails_without_live (test_terminal_reap_retry.TerminalReapRetryTests.test_persistent_transition_keeps_four_attempts_and_fails_without_live) ... ok
+test_no_reap_wait_without_full_next_three_second_budget (test_terminal_reap_retry.TerminalReapRetryTests.test_no_reap_wait_without_full_next_three_second_budget) ... ok
+test_one_timeout_budget_is_shared_across_metadata_retries (test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_budget_is_shared_across_metadata_retries) ... ok
+test_timeout_on_fourth_original_attempt_does_not_add_a_fifth (test_snapshot_timeout.SnapshotTimeoutTests.test_timeout_on_fourth_original_attempt_does_not_add_a_fifth) ... ok
+test_no_retry_without_remaining_full_three_second_budget (test_snapshot_timeout.SnapshotTimeoutTests.test_no_retry_without_remaining_full_three_second_budget) ... ok
+test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline (test_snapshot_timeout.SnapshotTimeoutTests.test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.076s
+
+OK

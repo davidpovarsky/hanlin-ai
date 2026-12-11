@@ -490,7 +490,7 @@ def parse_public_terminal_kinfo(raw, expected_pid, minimum_birth):
         raise MetadataTransition("census PID is not a complete public terminal identity")
     epoch = seconds + micros / 1000000
     if not 0 < epoch < minimum_birth - 1:
-        raise MetadataTransition("terminal census PID does not predate the owned run")
+        raise MetadataTransition("terminal census PID does not predate the owned run: pid=%s birth=%.6f minimumBirth=%.6f" % (expected_pid, epoch, minimum_birth))
     return dict(pid=pid, ppid=parent, pgid=group, birthEpoch=epoch,
                 birthIdentity="%s:%06d" % (seconds, micros))
 
@@ -639,7 +639,7 @@ def parse_old_zombie_metadata(text, expected_pid, minimum_birth):
         raise MetadataTransition("census PID is not a zero-RSS terminal process")
     epoch = birth.timestamp()
     if not 0 < epoch < minimum_birth - 1:
-        raise MetadataTransition("terminal census PID does not predate the owned run")
+        raise MetadataTransition("terminal census PID does not predate the owned run: pid=%s birth=%.6f minimumBirth=%.6f" % (expected_pid, epoch, minimum_birth))
     return dict(pid=pid, ppid=parent, pgid=group, rssBytes=0, state=state,
                 birthEpoch=epoch, birthIdentity="%s:ps-second" % int(epoch))
 
@@ -1069,6 +1069,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
     timeout_retries = 0
     first_timeout_trace = []
     first_timeout_child_stages = []
+    metadata_transitions = []
     for metadata_attempt in range(4):
         try:
             require_sample_deadline(deadline)
@@ -1089,6 +1090,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             test_started = any(phase["name"] == "test-without-building" for phase in phases)
             required = (boot_complete.is_file() or test_started or scope.device_seen) and not shutdown_started
             owned = scope.select(rows, births, arguments, phases, required)
+            snapshot["metadataTransitions"] = metadata_transitions
             return snapshot, owned, timeout_retries
         except SnapshotChildTimeout as error:
             if not timeout_retries:
@@ -1096,6 +1098,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
                 first_timeout_child_stages = child_stages_from_error(error)
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             error.first_snapshot_timeout_child_stages = first_timeout_child_stages
+            error.snapshot_metadata_transitions = metadata_transitions
             if timeout_retries or metadata_attempt == 3:
                 raise
             if time.monotonic() + 3 > deadline:
@@ -1107,13 +1110,21 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
         except MetadataTransition as error:
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             error.first_snapshot_timeout_child_stages = first_timeout_child_stages
-            if metadata_attempt == 3:
+            error.snapshot_metadata_transitions = metadata_transitions
+            remaining = deadline - time.monotonic()
+            metadata_transitions.append(dict(
+                at=utc(), attempt=metadata_attempt + 1, error=str(error),
+                remainingOriginalMetadataSeconds=remaining))
+            # Same bounded parent-reap opportunity as the accepted b482 app
+            # observer. Preserve four attempts and the original 8s freshness
+            # deadline; reserve the next complete 3s public request.
+            if metadata_attempt == 3 or remaining < 4:
                 raise
-            require_sample_deadline(deadline)
-            time.sleep(0.05)
+            time.sleep(1)
         except BaseException as error:
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             error.first_snapshot_timeout_child_stages = first_timeout_child_stages
+            error.snapshot_metadata_transitions = metadata_transitions
             raise
     raise ObservationError("original bounded snapshot attempts exhausted")
 
@@ -1234,6 +1245,7 @@ def main():
             record = dict(schema=1, sequence=number, at=utc(), samplerSeconds=latency,
                           snapshotTransport=snapshot.get("snapshotTransport", {"mode": "oneshot"}),
                           fullSnapshotTimeoutRetries=timeout_retries,
+                          metadataTransitions=snapshot.get("metadataTransitions", []),
                           owned=owned, machine=machine, policy=policy,
                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
                           verifiedOldZombieCensusPIDs=snapshot.get("verifiedOldZombieCensusPIDs", []),
@@ -1271,6 +1283,7 @@ def main():
             _WARM_SNAPSHOT_WORKER = None
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
                        warmWorkerClosureError=worker_close_error,
+                       snapshotMetadataTransitions=getattr(error, "snapshot_metadata_transitions", []),
                        publicAPITraceTail=api_trace_from_error(error),
                        publicSnapshotChildStages=child_stages_from_error(error),
                        firstSnapshotTimeoutChildStages=child_stages_from_error(error, first_snapshot_timeout=True),

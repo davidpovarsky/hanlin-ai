@@ -1,0 +1,33 @@
+{"control": "real-parent-reap", "pid": 1231170, "actualAttemptMonotonic": [929732.76406603, 929732.815092075, 929732.866183658, 929732.917215166], "actualParentReapedMonotonic": [929733.014593355], "requestCount": 4, "childReturnCode": 0, "parentErrors": [], "publicCensusIsControlledFixture": true, "nativeAcceptance": false}
+test_real_parent_reap_opportunity_precedes_fresh_complete_census (test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census) ... ERROR
+
+======================================================================
+ERROR: test_real_parent_reap_opportunity_precedes_fresh_complete_census (test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py", line 110, in test_real_parent_reap_opportunity_precedes_fresh_complete_census
+    snapshot, owned, timeout_retries = self.tick(time.monotonic() + 8)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py", line 52, in tick
+    return observer.snapshot_for_tick(self.phase, self.scope, 1000, deadline, self.dispatch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-01/raw/owned_rss_observer.py", line 1080, in snapshot_for_tick
+    snapshot = public_snapshot_request(dict(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1134, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1138, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/unittest/mock.py", line 1199, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py", line 103, in collect
+    raise observer.MetadataTransition(
+owned_rss_observer.MetadataTransition: terminal census PID does not predate the owned run: controlled child unreaped
+
+----------------------------------------------------------------------
+Ran 1 test in 0.281s
+
+FAILED (errors=1)

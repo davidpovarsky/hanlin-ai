@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "name": "BASELINE-ONE",
+    "startedAt": "2026-12-11T11:57:25.679989+00:00",
+    "finishedAt": "2026-12-11T11:57:26.290841+00:00",
+    "cwd": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-01/raw",
+    "sourceSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+    "testSelections": [
+      "test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census"
+    ],
+    "exitCode": 1,
+    "expectedExitCode": 1,
+    "logSHA256": "fd61a2d1496529cb58325f208f871c6b5983dea39dfe18e9a7d7392ceeb28447",
+    "platform": "Google Cloud Linux Python3.12, no Apple/native execution"
+  },
+  "candidate": {
+    "name": "CANDIDATE-SEVEN",
+    "startedAt": "2026-12-11T11:57:26.291474+00:00",
+    "finishedAt": "2026-12-11T11:57:27.599221+00:00",
+    "cwd": "/mnt/development/projects/hanlin-native59-terminal-reap-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+    "sourceSHA256": "1af596bf2cc50d0b33eff82ac8594723b1cb8ffcc4f8ee22709d7e649b978ed9",
+    "testSelections": [
+      "test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census",
+      "test_terminal_reap_retry.TerminalReapRetryTests.test_persistent_transition_keeps_four_attempts_and_fails_without_live",
+      "test_terminal_reap_retry.TerminalReapRetryTests.test_no_reap_wait_without_full_next_three_second_budget",
+      "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_budget_is_shared_across_metadata_retries",
+      "test_snapshot_timeout.SnapshotTimeoutTests.test_timeout_on_fourth_original_attempt_does_not_add_a_fifth",
+      "test_snapshot_timeout.SnapshotTimeoutTests.test_no_retry_without_remaining_full_three_second_budget",
+      "test_snapshot_timeout.SnapshotTimeoutTests.test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline"
+    ],
+    "exitCode": 0,
+    "expectedExitCode": 0,
+    "logSHA256": "cd44f6e0bda44ffc4425f230dcf9f0e0ad7a1879ec609dadef9127ecfe795113",
+    "platform": "Google Cloud Linux Python3.12, no Apple/native execution"
+  },
+  "uniqueNewControls": 3,
+  "affectedOriginalControls": 4,
+  "originalOtherControlsNotRepeated": true,
+  "actualNativeFailure": "d7f6c7270cb84a511187774ecfdb8669edd91736b7265232c6f63165314e0a1e",
+  "actualNativePhysicalClosure": "102463a51b3e0f3fc7b7378d6232f832cb321aab32f6c7ccfb116d3d9eb0dc05",
+  "cadenceRecipe": "b48273f71569335f0c6e21a415b35eece52fd04c",
+  "collectorAndOwnershipPredicateChanged": false,
+  "nativeAcceptance": false,
+  "sourceInvariance": {
+    "base": "bfcfa4911d6315ded7fab20b81c35c757062f8dd",
+    "originalHelperSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+    "candidateHelperSHA256": "1af596bf2cc50d0b33eff82ac8594723b1cb8ffcc4f8ee22709d7e649b978ed9",
+    "definitionsCompared": 61,
+    "changedDefinitions": [
+      "parse_public_terminal_kinfo",
+      "parse_old_zombie_metadata",
+      "snapshot_for_tick",
+      "main"
+    ],
+    "otherDefinitionsASTIdentical": 57,
+    "newTestSHA256": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+    "originalTestFilesUnchanged": [
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py",
+        "sha256": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py",
+        "sha256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py",
+        "sha256": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py",
+        "sha256": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py",
+        "sha256": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py",
+        "sha256": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py",
+        "sha256": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py",
+        "sha256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py",
+        "sha256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b"
+      },
+      {
+        "path": "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py",
+        "sha256": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+      }
+    ],
+    "warmWorkerSHA256": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "diffSHA256": "5e3204c15440b0b6a1ec9bae710a5746700c28fbc7c750aabd6805d02d0ae850",
+    "nativeAcceptance": false
+  },
+  "actualNativeCaseCount": 0,
+  "actualNativeFailureMeaning": "Original guard refused a young terminal census identity during simulator boot. The later disappearance of PID9601 is not used to classify it or change the guard.",
+  "executionAccounting": {
+    "baselineInvocations": 1,
+    "candidateInvocations": 1,
+    "totalTestInvocations": 8,
+    "uniqueNewCases": 3,
+    "uniquePreviouslyExistingCases": 4,
+    "baselineResult": "Expected error in the single new real parent-reap control against the immutable original helper",
+    "candidateResult": "7/7 passed once, no skips",
+    "nativeTestsExecutedByThisQualification": 0
+  },
+  "evidenceRoot": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/native59-terminal-reap-repair-01"
+}
