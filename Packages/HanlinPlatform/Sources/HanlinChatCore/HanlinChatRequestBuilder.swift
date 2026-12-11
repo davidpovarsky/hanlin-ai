@@ -361,7 +361,10 @@ public struct HanlinChatRequestBuilder: Sendable {
             components.scheme = endpointURL.scheme ?? "https"
             components.host = endpointURL.host ?? "generativelanguage.googleapis.com"
             let streamingSuffix = ":streamGenerateContent"
-            if components.path.hasSuffix(streamingSuffix) {
+            // Keep encoded route data intact when changing the literal operation suffix.
+            if components.percentEncodedPath.hasSuffix(streamingSuffix) {
+                components.percentEncodedPath = String(components.percentEncodedPath.dropLast(streamingSuffix.count)) + ":generateContent"
+            } else if components.path.hasSuffix(streamingSuffix) {
                 components.path = String(components.path.dropLast(streamingSuffix.count)) + ":generateContent"
             } else if !components.path.hasSuffix(":generateContent") {
                 components.path = "/v1beta/models/\(baseName):generateContent"
