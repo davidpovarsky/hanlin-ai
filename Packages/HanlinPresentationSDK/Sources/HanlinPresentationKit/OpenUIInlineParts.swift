@@ -21,7 +21,7 @@ public enum OpenUIInlineParts {
         }
 
         // Keep line terminators, including the final incomplete line while streaming.
-        let lines = text.split(separator: "\n", omittingEmptySubsequences: false)
+        let lines = text.unicodeScalars.split(separator: "\n", omittingEmptySubsequences: false)
         for (index, raw) in lines.enumerated() {
             let line = String(raw)
             let terminated = index < lines.count - 1

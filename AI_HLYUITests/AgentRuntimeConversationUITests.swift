@@ -1565,6 +1565,215 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(footer.isHittable, "Closing sources must restore the same answer footer.")
     }
 
+    func testEnglishWholeAndSelectedReplyQuoteWithRenderedCopyPaste() throws {
+        try assertOriginalReplyQuoteAndRenderedCopyPaste(hebrew: false)
+    }
+
+    func testHebrewWholeAndSelectedReplyQuoteWithRenderedCopyPaste() throws {
+        try assertOriginalReplyQuoteAndRenderedCopyPaste(hebrew: true)
+    }
+
+    /// Drive the original message actions, native text selection and editor.
+    /// The fixture, clipboard writer, quote state and renderer are unchanged.
+    private func assertOriginalReplyQuoteAndRenderedCopyPaste(hebrew: Bool) throws {
+        continueAfterFailure = false
+        let app = launchAcceptanceApp(language: hebrew ? "he" : "en",
+                                      locale: hebrew ? "he_IL" : "en_US",
+                                      isolatedStore: true)
+        defer { app.terminate() }
+        let prefix = hebrew ? "QuoteCopy_HE" : "QuoteCopy_EN"
+        let quoteLabel = hebrew ? "צטט בהודעה" : "Quote"
+        let copyLabel = hebrew ? "העתק" : "Copy"
+        let copiedLabel = hebrew ? "הועתק" : "Copied"
+        let removeLabel = hebrew ? "הסר ציטוט" : "Remove quote"
+        let pasteLabel = hebrew ? "הדבק" : "Paste"
+        let transcript = app.descendants(matching: .any)["hanlin-chat-transcript"].firstMatch
+
+        // Reuse the original transcript gesture route when a long message or
+        // keyboard moves an existing action outside the visible viewport.
+        func revealInTranscript(_ control: XCUIElement) {
+            XCTAssertTrue(control.waitForExistence(timeout: 10))
+            for _ in 0..<4 where !control.isHittable {
+                if control.frame.maxY <= transcript.frame.minY { transcript.swipeDown() }
+                else { transcript.swipeUp() }
+            }
+            XCTAssertTrue(control.isHittable, "The original transcript action must be reachable")
+        }
+
+        // UIKit may expose a native edit action as a menu item or a button.
+        // Require the actual localized, hittable action; never synthesize paste
+        // or invoke a private selector in the application.
+        func nativeMenuAction(_ label: String, excluding identifier: String? = nil) throws -> XCUIElement {
+            let predicate: NSPredicate
+            if let identifier {
+                predicate = NSPredicate(format: "label == %@ AND identifier != %@", label, identifier)
+            } else {
+                predicate = NSPredicate(format: "label == %@", label)
+            }
+            let menuItem = app.menuItems.matching(predicate).firstMatch
+            let button = app.buttons.matching(predicate).firstMatch
+            let visible = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                menuItem.isHittable || button.isHittable
+            }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [visible], timeout: 10), .completed,
+                           "The actual native menu must expose \(label): \(app.debugDescription)")
+            return try XCTUnwrap(menuItem.isHittable ? menuItem : button.isHittable ? button : nil)
+        }
+
+        openChat(in: app)
+        sendPrompt("PROMPT_CHAT_PRESENTATION", in: app)
+        let completed = app.descendants(matching: .any).matching(
+            NSPredicate(format: "label CONTAINS 'CHAT_PRESENTATION_READY'")).firstMatch
+        XCTAssertTrue(completed.waitForExistence(timeout: 45))
+        XCTAssertTrue(app.buttons["hanlin-chat-stop"].firstMatch.waitForNonExistence(timeout: 30))
+        let paragraph = app.textViews.matching(
+            NSPredicate(format: "label == 'alpha beta gamma'")).firstMatch
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10))
+        XCTAssertTrue(transcript.waitForExistence(timeout: 10))
+
+        let quote = app.buttons["hanlin-action-quote"].firstMatch
+        let copy = app.buttons["hanlin-action-copy"].firstMatch
+        XCTAssertTrue(quote.waitForExistence(timeout: 10) && quote.isEnabled)
+        XCTAssertTrue(copy.waitForExistence(timeout: 10) && copy.isEnabled)
+        XCTAssertEqual(quote.label, quoteLabel)
+        XCTAssertEqual(copy.label, copyLabel)
+        let quotes = app.buttons.matching(identifier: "hanlin-quote-source")
+        let removes = app.buttons.matching(identifier: "hanlin-quote-remove")
+        XCTAssertEqual(quotes.count, 0)
+
+        revealInTranscript(quote)
+        quote.tap()
+        let wholeQuote = quotes.firstMatch
+        XCTAssertTrue(wholeQuote.waitForExistence(timeout: 10) && wholeQuote.isHittable)
+        let wholeText = wholeQuote.label
+        XCTAssertEqual(quotes.count, 1)
+        XCTAssertTrue(wholeText.hasPrefix("alpha beta gamma"))
+        XCTAssertTrue(wholeText.contains("שלום 👋🏽 bold and"))
+        XCTAssertTrue(wholeText.contains("Example") && wholeText.hasSuffix("CHAT_PRESENTATION_READY"))
+        XCTAssertFalse(wholeText.contains("**bold**") || wholeText.contains("[Example]("),
+                       "Whole-response quoting must use the rendered message, not its Markdown wire syntax")
+        XCTAssertEqual(removes.firstMatch.label, removeLabel)
+        attachScreenshot(prefix + "_WholeRenderedQuote", in: app)
+        wholeQuote.tap()
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10) && paragraph.isHittable,
+                      "The quote must navigate to the actual original response")
+        XCTAssertEqual(quotes.firstMatch.label, wholeText)
+        XCTAssertTrue(removes.firstMatch.isHittable)
+        removes.firstMatch.tap()
+        XCTAssertTrue(quotes.firstMatch.waitForNonExistence(timeout: 10))
+        XCTAssertTrue(removes.firstMatch.waitForNonExistence(timeout: 10))
+
+        // Reuse the suite's existing screenshot/OCR gesture technique. Measure
+        // the real Latin word in its native paragraph, including an RTL layout;
+        // a guessed left/right offset cannot establish the selected substring.
+        revealInTranscript(paragraph)
+        let paragraphScreenshot = paragraph.screenshot()
+        let paragraphAttachment = XCTAttachment(screenshot: paragraphScreenshot)
+        paragraphAttachment.name = prefix + "_ActualAlphaBeforeSelection"
+        paragraphAttachment.lifetime = .keepAlways
+        add(paragraphAttachment)
+        let image = try XCTUnwrap(paragraphScreenshot.image.cgImage)
+        let recognition = VNRecognizeTextRequest()
+        recognition.recognitionLevel = .accurate
+        recognition.recognitionLanguages = ["en-US"]
+        recognition.usesLanguageCorrection = false
+        try VNImageRequestHandler(cgImage: image, options: [:]).perform([recognition])
+        let boxes = try (recognition.results ?? []).compactMap { observation -> CGRect? in
+            guard let text = observation.topCandidates(1).first,
+                  let range = text.string.range(of: "alpha") else { return nil }
+            return try text.boundingBox(for: range)?.boundingBox
+        }
+        XCTAssertEqual(boxes.count, 1, "The actual paragraph image must contain one alpha selection target")
+        let box = try XCTUnwrap(boxes.first)
+        XCTAssertTrue(box.minX >= 0 && box.maxX <= 1 && box.minY >= 0 && box.maxY <= 1
+                      && box.width > 0 && box.height > 0)
+        let target = XCTAttachment(string: "Native alpha selection rectangle in paragraph coordinates: \(box)")
+        target.name = prefix + "_MeasuredAlphaSelectionTarget"
+        target.lifetime = .keepAlways
+        add(target)
+        paragraph.coordinate(withNormalizedOffset: CGVector(dx: box.midX, dy: 1 - box.midY)).doubleTap()
+        let selectedQuoteAction = try nativeMenuAction(quoteLabel, excluding: "hanlin-action-quote")
+        attachScreenshot(prefix + "_NativeSelectedQuoteMenu", in: app)
+        selectedQuoteAction.tap()
+        let selectedQuote = quotes.matching(NSPredicate(format: "label == 'alpha'")).firstMatch
+        XCTAssertTrue(selectedQuote.waitForExistence(timeout: 10))
+        XCTAssertEqual(quotes.count, 1)
+        XCTAssertEqual(selectedQuote.label, "alpha",
+                       "The real selected substring, not the full paragraph, must enter the composer")
+        XCTAssertEqual(removes.firstMatch.label, removeLabel)
+        XCTAssertTrue(selectedQuote.isHittable)
+        selectedQuote.tap()
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10) && paragraph.isHittable)
+        XCTAssertEqual(selectedQuote.label, "alpha")
+        attachScreenshot(prefix + "_SelectedQuoteSource", in: app)
+
+        // Keep both real quote attachments for the actual send below.
+        revealInTranscript(quote)
+        XCTAssertTrue(quote.isEnabled)
+        quote.tap()
+        let wholeQuoteAgain = quotes.matching(NSPredicate(format: "label == %@", wholeText)).firstMatch
+        XCTAssertTrue(wholeQuoteAgain.waitForExistence(timeout: 10))
+        XCTAssertEqual(quotes.count, 2)
+        XCTAssertTrue(selectedQuote.exists)
+        XCTAssertEqual(removes.count, 2)
+
+        revealInTranscript(copy)
+        XCTAssertTrue(copy.isEnabled)
+        XCTAssertEqual(copy.value as? String ?? "", "")
+        print("HANLIN_QUOTE_COPY_START language=\(hebrew ? "he" : "en") uptime=\(ProcessInfo.processInfo.systemUptime)")
+        copy.tap()
+        let copied = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", copiedLabel), object: copy)
+        XCTAssertEqual(XCTWaiter.wait(for: [copied], timeout: 5), .completed)
+        attachScreenshot(prefix + "_RenderedCopied", in: app)
+        let reset = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == ''"), object: copy)
+        XCTAssertEqual(XCTWaiter.wait(for: [reset], timeout: 10), .completed,
+                       "Copied feedback must return to the original neutral action")
+        XCTAssertEqual(copy.label, copyLabel)
+        attachScreenshot(prefix + "_RenderedCopyReset", in: app)
+
+        let input = chatInputElement(in: app)
+        XCTAssertTrue(input.waitForExistence(timeout: 10) && input.isHittable)
+        input.tap()
+        let focused = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "hasKeyboardFocus == YES"), object: input)
+        XCTAssertEqual(XCTWaiter.wait(for: [focused], timeout: 10), .completed)
+        XCTAssertEqual(input.value as? String, "",
+                       "The genuine editor must be empty before the native paste action")
+        input.press(forDuration: 1.0)
+        let paste = try nativeMenuAction(pasteLabel)
+        XCTAssertEqual(paste.label, pasteLabel)
+        attachScreenshot(prefix + "_NativePasteMenu", in: app)
+        paste.tap()
+        let pasted = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "value == %@", wholeText), object: input)
+        XCTAssertEqual(XCTWaiter.wait(for: [pasted], timeout: 10), .completed,
+                       "Native paste must reproduce the entire rendered quote, including Hebrew and emoji")
+        XCTAssertEqual(input.value as? String, wholeText)
+        XCTAssertTrue(selectedQuote.exists && wholeQuoteAgain.exists)
+        attachScreenshot(prefix + "_RenderedTextPastedWithBothQuotes", in: app)
+
+        let send = app.buttons["hanlin-chat-send"].firstMatch
+        XCTAssertTrue(send.waitForExistence(timeout: 10) && send.isHittable && send.isEnabled)
+        send.tap()
+        let sent = app.descendants(matching: .any).matching(identifier: "hanlin-user-bubble")
+            .matching(NSPredicate(format: "label == %@", wholeText)).firstMatch
+        XCTAssertTrue(sent.waitForExistence(timeout: 10),
+                      "The actual composer must send its pasted text through the original conversation")
+        XCTAssertTrue(removes.firstMatch.waitForNonExistence(timeout: 10),
+                      "Sending must clear the composer quote attachments")
+        XCTAssertTrue(selectedQuote.waitForExistence(timeout: 10) && wholeQuoteAgain.exists)
+        XCTAssertEqual(quotes.count, 2, "Both quotes must remain on the real sent message")
+        revealInTranscript(selectedQuote)
+        attachScreenshot(prefix + "_SentQuotesAndRenderedText", in: app)
+        XCTAssertTrue(selectedQuote.isHittable)
+        selectedQuote.tap()
+        XCTAssertTrue(paragraph.waitForExistence(timeout: 10) && paragraph.isHittable,
+                      "The sent selected quote must retain its original source navigation")
+        attachScreenshot(prefix + "_SentSelectedQuoteSource", in: app)
+    }
+
     func testNativePartialSelectionSaveAndOriginalLongPressPreview() throws {
         continueAfterFailure = false
         let app = launchAcceptanceApp(isolatedStore: true)
@@ -1784,8 +1993,22 @@ final class AgentRuntimeConversationUITests: XCTestCase {
     }
 
     func testUI05RichCodeBlockHTMLCardAndAttachments() throws {
+        assertRichContentAndImageCopyJourney(language: "en", locale: "en_US",
+                                             copyLabel: "Copy", copiedValue: "Copied",
+                                             evidenceSuffix: "")
+    }
+
+    func testHebrewUI05RichCodeBlockHTMLCardAndAttachments() throws {
+        assertRichContentAndImageCopyJourney(language: "he", locale: "he_IL",
+                                             copyLabel: "העתק", copiedValue: "הועתק",
+                                             evidenceSuffix: "_Hebrew")
+    }
+
+    private func assertRichContentAndImageCopyJourney(language: String, locale: String,
+                                                      copyLabel: String, copiedValue: String,
+                                                      evidenceSuffix: String) {
         continueAfterFailure = false
-        let app = launchAcceptanceApp(isolatedStore: true)
+        let app = launchAcceptanceApp(language: language, locale: locale, isolatedStore: true)
         openChat(in: app)
         // The original Host remembers grants across chats. Revoke prior fixture grants
         // through Settings and require a fresh, scoped review for this journey.
@@ -1832,13 +2055,13 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         let imageCopy = app.buttons["hanlin-image-copy"].firstMatch
         var imageCopyTimeline: [String] = []
         func recordImageCopy(_ event: String, value: String? = nil) {
-            let row = "HANLIN_UI05_IMAGE_COPY event=\(event) uptime=\(ProcessInfo.processInfo.systemUptime) value=\(String(reflecting: value))"
+            let row = "HANLIN_UI05_IMAGE_COPY language=\(language) locale=\(locale) event=\(event) uptime=\(ProcessInfo.processInfo.systemUptime) value=\(String(reflecting: value))"
             imageCopyTimeline.append(row)
             print(row)
         }
         defer {
             let timing = XCTAttachment(string: imageCopyTimeline.joined(separator: "\n"))
-            timing.name = "UI-05_ImageCopyActualTransitions"
+            timing.name = "UI-05_ImageCopyActualTransitions" + evidenceSuffix
             timing.lifetime = .keepAlways
             add(timing)
         }
@@ -1856,7 +2079,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             XCTAssertTrue(imageCopy.waitForExistence(timeout: 10), "The actual image viewer must expose its copy action")
             let initialValue = imageCopy.value as? String ?? ""
             recordImageCopy(stage + "-first-visible", value: initialValue)
-            XCTAssertEqual(imageCopy.label, "Copy", "The original English launch must use the localized copy label")
+            XCTAssertEqual(imageCopy.label, copyLabel, "The real \(language) launch must use its localized copy label")
             XCTAssertEqual(initialValue, "", "The image viewer must open neutral without waiting for an earlier feedback timer")
             XCTAssertTrue(imageCopy.isHittable && imageCopy.isEnabled)
         }
@@ -1876,7 +2099,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
             recordImageCopy(stage + "-tap-start")
             tapElement(imageCopy)
             recordImageCopy(stage + "-tap-returned")
-            waitForImageCopyValue("Copied", stage: stage + "-copied")
+            waitForImageCopyValue(copiedValue, stage: stage + "-copied")
         }
         func dismissOriginalImage(_ stage: String, expectedValue: String) {
             XCTAssertTrue(imageCopy.exists && imageCopy.isHittable)
@@ -1899,24 +2122,24 @@ final class AgentRuntimeConversationUITests: XCTestCase {
 
         openSentImage("initial")
         let neutralCopyFrame = imageCopy.frame
-        attachScreenshot("UI-05_ImageViewerNeutral", in: app)
+        attachScreenshot("UI-05_ImageViewerNeutral" + evidenceSuffix, in: app)
         copyOriginalImage("first")
         // Repeat immediately while the first successful feedback is observable.
         // Capture after the repeat so screenshot latency cannot spend that window.
-        XCTAssertEqual(imageCopy.value as? String, "Copied")
+        XCTAssertEqual(imageCopy.value as? String, copiedValue)
         copyOriginalImage("repeat")
         XCTAssertEqual(imageCopy.frame.width, neutralCopyFrame.width, accuracy: 1)
         XCTAssertEqual(imageCopy.frame.height, neutralCopyFrame.height, accuracy: 1)
-        attachScreenshot("UI-05_ImageViewerAfterRepeatedCopy", in: app)
+        attachScreenshot("UI-05_ImageViewerAfterRepeatedCopy" + evidenceSuffix, in: app)
         waitForImageCopyValue("", stage: "repeat-reset")
-        attachScreenshot("UI-05_ImageViewerReset", in: app)
+        attachScreenshot("UI-05_ImageViewerReset" + evidenceSuffix, in: app)
 
         copyOriginalImage("before-dismiss")
-        dismissOriginalImage("pending-copy", expectedValue: "Copied")
+        dismissOriginalImage("pending-copy", expectedValue: copiedValue)
         openSentImage("reopened")
-        attachScreenshot("UI-05_ImageViewerReopenedNeutral", in: app)
+        attachScreenshot("UI-05_ImageViewerReopenedNeutral" + evidenceSuffix, in: app)
         copyOriginalImage("after-reopen")
-        attachScreenshot("UI-05_ImageViewerAfterReopenedCopy", in: app)
+        attachScreenshot("UI-05_ImageViewerAfterReopenedCopy" + evidenceSuffix, in: app)
         waitForImageCopyValue("", stage: "reopened-reset")
         dismissOriginalImage("finished", expectedValue: "")
         XCTAssertTrue(userImage.exists, "The original attachment must survive both viewer presentations")
@@ -1929,7 +2152,7 @@ final class AgentRuntimeConversationUITests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-code-view-source"].firstMatch.exists, "View Code button was not rendered in CodeBlockRow")
         XCTAssertTrue(app.descendants(matching: .any)["hanlin-html-web-bubble"].firstMatch.exists, "HTML web card was not rendered in assistant bubble")
 
-        attachScreenshot("UI-05_RichCodeBlockHTMLCardAndAttachments", in: app)
+        attachScreenshot("UI-05_RichCodeBlockHTMLCardAndAttachments" + evidenceSuffix, in: app)
     }
 
     func testUI06ComposerMultilineAttachmentsModelSelectorNoOverlap() throws {

@@ -1,8 +1,16 @@
 name: Build RuntimeCore Bundle
 
 on:
+  push:
+    branches:
+      - integration/hanlin-ui-host-only-20261211-f0c3921f
   workflow_dispatch:
     inputs:
+      host_only:
+        description: Prepare and validate only the current Host artifact; skip native builds, bundle assembly and release
+        type: boolean
+        required: false
+        default: false
       publish_release:
         description: Publish or reuse the immutable verified RuntimeCore release
         type: boolean
@@ -20,6 +28,11 @@ on:
         default: ''
   workflow_call:
     inputs:
+      host_only:
+        description: Prepare and validate only the current Host artifact; skip native builds, bundle assembly and release
+        type: boolean
+        required: false
+        default: false
       publish_release:
         type: boolean
         required: true
@@ -178,7 +191,8 @@ jobs:
     name: build-node-${{ matrix.artifact_suffix }}
     needs: plan-runtime
     if: >-
-      ${{ (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
+      ${{ !inputs.host_only && !(github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') &&
+          (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
           inputs.reuse_artifacts_run_id == '' }}
     runs-on: macos-26
     # A cold host + target V8 build exceeded three hours while still making progress.
@@ -508,7 +522,8 @@ jobs:
     name: prepare-python-runtime
     needs: plan-runtime
     if: >-
-      ${{ (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
+      ${{ !inputs.host_only && !(github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') &&
+          (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
           inputs.reuse_artifacts_run_id == '' }}
     runs-on: macos-26
     timeout-minutes: 30
@@ -623,7 +638,7 @@ jobs:
     name: prepare-runtime-host
     needs: plan-runtime
     if: >-
-      ${{ needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild }}
+      ${{ inputs.host_only || (github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') || needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -658,9 +673,20 @@ jobs:
           token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
           github_token: ${{ github.token }}
       - name: Prepare and test shared runtime host
+        shell: bash
         run: |
+          set -euo pipefail
           mkdir -p build/runtime-host-logs
           bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee build/runtime-host-logs/prepare-host.log
+      - name: Preserve current Host source outputs
+        if: ${{ inputs.host_only || (github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD > build/runtime-host/source-commit.txt
+          git --no-optional-locks diff --binary --no-ext-diff --no-textconv HEAD -- > build/runtime-host/source-output.patch
+          git --no-optional-locks status --porcelain=v1 -z --untracked-files=all > build/runtime-host/source-status.porcelain
+          node -e 'process.stdout.write(JSON.stringify({versions:process.versions,platform:process.platform,arch:process.arch,runId:process.env.GITHUB_RUN_ID,runAttempt:process.env.GITHUB_RUN_ATTEMPT,sourceCommit:process.env.GITHUB_SHA},null,2)+"\n")' > build/runtime-host/producer-environment.json
       - name: Live Activity · refresh
         uses: davidpovarsky/github-automation/live-refresh@main
         continue-on-error: true
@@ -720,7 +746,7 @@ jobs:
       - prepare-python-runtime
       - prepare-runtime-host
     if: >-
-      ${{ always() &&
+      ${{ always() && !inputs.host_only && !(github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') &&
           needs.plan-runtime.result == 'success' &&
           (needs.plan-runtime.outputs.release_exists != 'true' || inputs.force_rebuild) &&
           needs.prepare-runtime-host.result == 'success' &&
@@ -969,7 +995,7 @@ jobs:
     needs:
       - plan-runtime
       - assemble-runtime-bundle
-    if: always()
+    if: ${{ always() && !inputs.host_only && !(github.event_name == 'push' && github.ref == 'refs/heads/integration/hanlin-ui-host-only-20261211-f0c3921f') }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
