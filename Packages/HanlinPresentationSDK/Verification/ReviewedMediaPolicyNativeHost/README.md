@@ -105,3 +105,12 @@ its generated test_status remains NOT_RUN.
 The selected installed-profile mode now requires original b3184a0beeb9af105ab4f574cb175165d9bf9e92, the direct child of58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa. Only the reviewed native image accessibility modifier changed in production. All six original host/test files remain byte-identical;36 declarations and59 argument invocations retain their assertions. Historical26c INPUTS and the failed58a resolver remain unchanged.
 
 Use the original6315 installer/check in a new owned SDK destination first, then generate a fresh separate output through this original recipe. The original ten-product/15-target profile and three linked test products are unchanged. New actual installation, generated graph/source receipt, resolver/BFT and runtime acceptance must bind b318; no6b or58a product result is carried across. This operational branch descends from b318 and records the exact reviewed617/fc997/9f4/55a fixture contributions with Git provenance.
+
+
+## Actual b318 original59 observer boundary
+
+The exact selected b318 graph resolved and built successfully; B318-RESOLVE-BUILD-RESULTS.json preserves those actual receipts. The first Mac2 native attempt entered Aqua on 11 December 2026, produced a fresh complete resource sample, then the original young-terminal identity guard refused a census PID during simulator boot. No product case ran. B318-NATIVE59-OBSERVER-RECOVERY.json binds that immutable failure, full physical return and fresh GCP restoration; it does not convert preparation or observer controls into native59 acceptance.
+
+The published observer repair4db83 uses the already reviewed app-observer cadence inside the existing native deadline: a one-second parent-reap opportunity only when at least four seconds remain. The original four attempts, three-second full request, eight-second freshness, terminal-birth and ownership predicates, physical-footprint metric and all original test bodies remain. The actual expected baseline error and seven focused GCP passes are retained separately in that observer commit.
+
+run_b318_native59_mac2.py now binds a fresh attempt02 directory and simulator name to that reviewed helper. Its original native commands,36 declarations/59 invocations, budgets, signatures and cleanup are unchanged. The accepted BFT is reused; no build or resolver repeat is required. Root independently reviewed the exact operational delta. Attempt02 is not dispatched by this publication and requires genuine current producer handoffs and fresh original resource/lock/source admission.

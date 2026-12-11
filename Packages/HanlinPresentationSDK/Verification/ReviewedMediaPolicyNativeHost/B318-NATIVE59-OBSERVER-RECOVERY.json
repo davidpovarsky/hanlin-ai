@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-11T12:19:34.009733+00:00",
+  "state": "ACTUAL_ATTEMPT01_OBSERVER_REFUSAL_REVIEWED_ATTEMPT02_NOT_DISPATCHED",
+  "productionSource": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "originalMethods": 36,
+  "originalArgumentInvocations": 59,
+  "actualAttempt01": {
+    "host": "Mac2",
+    "enteredAt": "2026-12-11T11:44:27.484+00:00",
+    "finishedAt": "2026-12-11T11:44:40.925+00:00",
+    "nativeCases": 0,
+    "nativeStatus": "NOT_RUN",
+    "resultSHA256": "d7f6c7270cb84a511187774ecfdb8669edd91736b7265232c6f63165314e0a1e",
+    "independentPhysicalClosureSHA256": "102463a51b3e0f3fc7b7378d6232f832cb321aab32f6c7ccfb116d3d9eb0dc05",
+    "firstSample": {
+      "at": "2026-12-11T11:44:29.470+00:00",
+      "seconds": 0.046840625,
+      "ownedPhysicalBytes": 136201368
+    },
+    "failure": "Typed MetadataTransition: terminal census PID does not predate the owned run; PID9601 ownership or benign status is not inferred from later absence.",
+    "allOwnedResourcesReturned": true,
+    "rawPacketSHA256": "b1e07dccc8940fcee6186137881538bb51b72f2d4e027aa692ff9e5e91bd977c",
+    "rawPacketBytes": 69902,
+    "rawFiles": 68,
+    "gcpFreshRestoreSHA256": "77094c4f55310e54035a09d4ff46c18d4afcef28a88fc1bbf596bf3a03adffbd",
+    "evidenceRoot": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac2-01/raw"
+  },
+  "cadenceRepair": {
+    "sourceCommit": "4db83a8facbd95342f8f026e1ddf914d306fc042",
+    "helperSHA256": "1af596bf2cc50d0b33eff82ac8594723b1cb8ffcc4f8ee22709d7e649b978ed9",
+    "warmWorkerSHA256": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "originalAppRecipe": "b48273f71569335f0c6e21a415b35eece52fd04c",
+    "rootReviewSHA256": "aefee55c39981ca094d4632a140aa8a72e8d3097162798192700a380c80b4801",
+    "gcpQualificationSHA256": "71c26e68bd92eb9a16c41f22e25eebaec738d9e23aec105cebfa0442f02ce36b",
+    "candidatePasses": 7,
+    "newCases": 3,
+    "affectedOriginalCases": 4,
+    "baselineExpectedErrorPreserved": true,
+    "originalAttemptLimit": 4,
+    "originalRequestSeconds": 3,
+    "originalFreshnessSeconds": 8,
+    "reapPauseSeconds": 1,
+    "requiredRemainingSecondsBeforePause": 4,
+    "terminalOwnershipMetricsPredicatesUnchanged": true,
+    "nativeAcceptance": false
+  },
+  "nextOriginalAttempt": {
+    "state": "NOT_DISPATCHED",
+    "runnerSHA256": "b8afabf3fc30224b495fe10deb55326e2f3b4cdf4392e860ea519a129bd38bb4",
+    "rootBindingReviewSHA256": "dfcecfdf1186086bd416778e9eee8cc76b83cdf09fecba915f2710345c5a2f22",
+    "originalRunnerSHA256": "85a2bd9729f0e37728b802ae7472a15013ec297ca99750472f3463634270504e",
+    "deltaSHA256": "24609d5ad456bd3aac02865bcb7f7861385a4c6d7e679bace2037747a1b29e7d",
+    "acceptedBFTReused": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+    "freshOwnerResourceAdmissionRequired": true,
+    "automaticRetry": false,
+    "originalTestBodyOrProductChange": false
+  }
+}
