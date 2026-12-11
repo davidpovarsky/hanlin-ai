@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-only-text-and-hash-checks",
+  "compileStatus": "NOT_RUN",
+  "runtimeStatus": "NOT_RUN",
+  "products": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "original": {
+        "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+        "bytes": 202638,
+        "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      },
+      "candidate": {
+        "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+        "bytes": 202675,
+        "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c"
+      },
+      "insertions": 1,
+      "addedBytes": 37
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "original": {
+        "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+        "bytes": 38004,
+        "sha256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e"
+      },
+      "candidate": {
+        "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+        "bytes": 43161,
+        "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+      },
+      "originalPrefixBytes": 38004,
+      "appendedBytes": 5157
+    }
+  ],
+  "preservation": {
+    "wholeSourceInverses": 2,
+    "inverseGroups": 2,
+    "productionPrefix": {
+      "gitBlob": "61492c852d7dd45caf259bcd65612692e8f93ce8",
+      "bytes": 40962,
+      "sha256": "cb280ee9ec9eb3ef66c929051a76c172de0a4a02824c818e51e184d08dc6d4e0",
+      "wholeExact": true
+    },
+    "productionSuffix": {
+      "gitBlob": "7605da037beca9b81e2af4943a6b59659dab4dde",
+      "bytes": 160284,
+      "sha256": "ed87bd163afc0076239f4f02db2f5df6ab2023f91e92acf6f496155ba21b4aaa",
+      "wholeExact": true
+    },
+    "originalDirectMethod": {
+      "gitBlob": "d0ecddd30e6138d3528de148c88f3bd073ed106b",
+      "bytes": 1392,
+      "sha256": "4d1e97277fc6faf9a48c464012e416ac451368d3cc8d7e22d9b99df5f1fc204b"
+    },
+    "candidateDirectMethod": {
+      "gitBlob": "ad88a7e0f69ee2de0991df63aadc242cda03a52a",
+      "bytes": 1429,
+      "sha256": "49a943266e9b500a2360396f44bca63acfce0285e40beb3675efdbdc5cb87d0c"
+    },
+    "claimedOSIntentAndPrepareByteExact": true,
+    "originalTestPrefix": {
+      "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+      "bytes": 38004,
+      "sha256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e",
+      "wholeExact": true
+    },
+    "originalTestMethodNames": [
+      "testOriginalWindowSurvivesReverseShortcutsCancellationDeadlineAndStaleGeneration",
+      "testLegacyOwnerRejectsBothFactoryAndLegacyShortcutsWithoutQueuedReplay",
+      "testForegroundShortcutUsesItsOwnedProviderAndReceiptWithoutReplacingTheOwnerHandler",
+      "testClosingRunningForegroundDrainsBeforeReleasingItsOwnedSession",
+      "testOccupiedForegroundRejectsOnlyTheNewShortcutAndPreservesLegacyIntentDrain"
+    ],
+    "originalTestMethodCount": 5,
+    "originalAssertionLines": {
+      "count": 131,
+      "gitBlob": "c06a86a0c4c45fed94e9c437755230b1d55bc775",
+      "bytes": 9625,
+      "sha256": "8bc187879972940c5618fb6a652a540a302cb8194309bc4152fff0664006fee2",
+      "wholeExact": true
+    },
+    "originalPrivateHelperSuffix": {
+      "gitBlob": "be478eae4c60fdff26afe696732915ac5a60790c",
+      "bytes": 13688,
+      "sha256": "f5902cd0cb588b0fe90bc23d23bb64d4ed5c9dbca4aa2d48f5a254500c9eb596",
+      "wholeExact": true
+    },
+    "originalFixtureAndFactorySuffix": {
+      "gitBlob": "0a9aa620163ddb6c6f483424ddc2cb486f13008d",
+      "bytes": 10010,
+      "sha256": "8e1d03078373c172e02a484085151ddcef8b586e2eeaf792555365b250b39686",
+      "wholeExact": true
+    },
+    "queueExecutorDeadlineLeaseOutcomeBodiesChanged": false
+  },
+  "newTest": {
+    "method": "testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+    "sourceMethodCount": 1,
+    "sourceArgumentCases": 1,
+    "totalDeclaredTestMethods": 6,
+    "parameterized": false,
+    "selfCancellationBeforeAdapter": true,
+    "noAddedSleep": true,
+    "originalFixtureUsed": true,
+    "originalFactoryImmediateModeUsed": true,
+    "originalHelpersUnchanged": true,
+    "newEngineOrHarness": false
+  },
+  "patch": {
+    "files": 2,
+    "hunks": 2,
+    "forwardExact": true,
+    "reverseExact": true,
+    "rows": [
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      },
+      {
+        "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+        "hunks": 1,
+        "forwardExact": true,
+        "reverseExact": true
+      }
+    ]
+  },
+  "noPackageLockProjectGeneratorChange": true,
+  "noNativeAcceptanceClaim": true
+}

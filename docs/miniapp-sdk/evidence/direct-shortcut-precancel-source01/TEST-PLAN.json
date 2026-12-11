@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "existing-app-suite-focused-source-plan",
+  "status": "NOT_RUN",
+  "method": "NativeScriptShortcutConcurrencyTests.testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+  "sourceSelector": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+  "declaredMethods": {
+    "original": 5,
+    "candidate": 6,
+    "appended": 1
+  },
+  "route": {
+    "framework": "XCTest",
+    "target": "HanlinMiniAppsTests",
+    "testHost": "HanlinMiniApps",
+    "platform": "Original iOS app-hosted test route with UIKit and real NativeScript resources.",
+    "compiledDiscovery": "NOT_RUN",
+    "focusedXcodebuildSelectionSuffix": "-only-testing:HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests/testPreCancelledDirectShortcutDoesNotQueueAndCanRetry",
+    "existingFixedSelectorAudit": {
+      "pairedRunner": {
+        "path": "Scripts/ProductSplit/run_paired_acceptance.py",
+        "gitBlob": "8b9164ecf344d817ec1745d92be766ce9754e460",
+        "bytes": 123586,
+        "sha256": "faf4d5a406fd14301229a6084ee6005df66179c4ba253bee89befd6f805249bb",
+        "role": "Existing routing inspected; no new execution or route admission."
+      },
+      "nativeRunner": {
+        "path": "Scripts/ProductSplit/run_native_acceptance.py",
+        "gitBlob": "17237f4eaaefacc353eebc9325bbb8e6c0554ccd",
+        "bytes": 84161,
+        "sha256": "f5c977a16d9025c713ddf353d389343c857570b8b42d31bc4eac3ad71699c951",
+        "role": "Existing routing inspected; no new execution or route admission."
+      },
+      "classMentionedInEither": false,
+      "newCaseAutomaticallySelectedByThoseFixedLists": false
+    },
+    "authoringChangesToRunner": 0,
+    "exactAdmittedCommand": null,
+    "actualDestination": null,
+    "actualNativeSourceClosure": null,
+    "toolchainAndRuntimeCustody": null
+  },
+  "baseline": {
+    "platform": {
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+    },
+    "tests": {
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+    },
+    "executorGitBlob": "979bc9fde3703a9813044b83195caf1ddfc08496",
+    "expectedSourceBehaviour": "The original adapter enqueues a valid selected command, then PR53 executor rejects its already-cancelled caller before claiming. A queued record remains, so selected command/receipt/file absence assertions should fail. This is an inferred red boundary, not an observed result.",
+    "actualStatus": "NOT_RUN"
+  },
+  "candidate": {
+    "platform": {
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c"
+    },
+    "tests": {
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1"
+    },
+    "expectedSourceBehaviour": "Invalid foreground envelope still fails preparation; a valid pre-cancelled direct call throws before enqueue. Original same-ID immediate action can then run once, complete attempt 1 and retain its exact result/terminal bytes on duplicate delivery.",
+    "actualStatus": "NOT_RUN"
+  },
+  "logicalChecks": [
+    "Deterministically cancel only a separate Task before entering the adapter; verify parent remains uncancelled.",
+    "Original prepareShortcutDispatch invalid background-envelope rejection still precedes the new check.",
+    "Selected command and receipt remain absent; no selected queue or terminal file and no callback/window are created by the cancelled call.",
+    "Unrelated exact-ID pending record bytes and receipt are unchanged throughout.",
+    "The same command identity and envelope execute through the original NativeScript fixture in its existing immediate mode, return actual typed result and complete attempt 1.",
+    "Exact duplicate delivery returns the existing result, preserves terminal bytes/receipt and does not produce a second result/window."
+  ],
+  "prerequisites": [
+    "Compose this isolated two-file proposal above exact PR53 or independently prove the two preimages and all dependencies at the final Root commit.",
+    "Use the original generated app host, NativeScript VM/provider/window-factory resources, current dependency locks and app-hosted XCTest discovery; the Platform99/SwiftPM queue run does not compile or execute this test.",
+    "Root must choose an existing supported app-hosted method-selection route and bind its actual argv, destination, source/runtime/tool custody, resource policy and saved-result validation. Existing paired/native fixed lists do not select this class.",
+    "Bind the same final test source on baseline and candidate, differing only by the 37-byte adapter guard. Keep PR53 executor guards present in both arms.",
+    "If fixture installation, host startup, native resources or discovery fail, retain that outcome separately; do not classify it as the intended admission regression."
+  ],
+  "limits": {
+    "newHarness": false,
+    "newController": false,
+    "sourceOnly": true,
+    "hostActions": 0,
+    "testsOrCompilerInvocations": 0,
+    "workflowDispatch": false,
+    "actualRuntimeAuthority": null,
+    "physicalShortcutsAcceptance": "NOT_RUN",
+    "atomicCancellationOrRollbackClaim": false
+  },
+  "semanticQualification": "The guard preserves preparation/availability validation before admission and the entire uncancelled path. A caller already cancelled at this boundary no longer reaches the queue's later validation/persistence. It is not an atomic fence against cancellation arriving after the check and does not roll back preparation or committed work."
+}

@@ -817,6 +817,7 @@ final class HanlinScriptingPlatform {
         guard let extensionStore, let invocationExecutor else {
             throw HanlinInvocationDispatchError(.failed, .invalidEnvelope)
         }
+        try Task.checkCancellation()
         try extensionStore.enqueue(command)
         let receipt = try await invocationExecutor.execute(command.id) { [weak self] command in
             guard let self else { throw HanlinInvocationDispatchError(.failed, .unavailableHost) }

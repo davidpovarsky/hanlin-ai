@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "kind": "direct-shortcut-precancel-source-packet",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "author": "/root/miniapps_share",
+  "independentPeer": "/root/shortcuts_source",
+  "integrationOwner": "/root",
+  "sourceStatus": "READY_FOR_ROOT_AND_INDEPENDENT_SOURCE_REVIEW",
+  "compileStatus": "NOT_RUN",
+  "baselineStatus": "NOT_RUN",
+  "candidateStatus": "NOT_RUN",
+  "nativeStatus": "NOT_RUN",
+  "proofPrefixProposal": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01",
+  "products": 2,
+  "proofPayloads": 6,
+  "payloadCount": 8,
+  "payloadBytes": 281208,
+  "payloads": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "original": {
+        "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+        "bytes": 202638,
+        "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb"
+      }
+    },
+    {
+      "path": "HanlinMiniAppsTests/NativeScriptShortcutConcurrencyTests.swift",
+      "kind": "product",
+      "mode": "100644",
+      "gitBlob": "367932a60c1796e62d5f381cc4b962b5877c8bc3",
+      "bytes": 43161,
+      "sha256": "de5f6ab09abfd59c0fbf2e8c897d9aefceb1952a80e9bc060e4a09a214aca1a1",
+      "original": {
+        "gitBlob": "642b7981687acf4c56c20fe8169f4f7aa30890ea",
+        "bytes": 38004,
+        "sha256": "9e09c2083d836ba868e5a993a248a7945b80d18c4ced2409d3df8bc24888fd4e"
+      }
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/CHANGE.patch",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "85410e6aa319d5bbc3fbadf0c043df441a176a69",
+      "bytes": 6503,
+      "sha256": "43dc6da94b32054918ea78836531742acca9237551b694f073c01bd2771ebbbd"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/INVERSE.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "017d9962d2603cf26d5bca4e08763313baf7a171",
+      "bytes": 7234,
+      "sha256": "70a3ea1babfd565e2b15c33bd1247816e375bbbd2bfb3d3f2d5bdde9a535f167"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/READSET.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "d706f530b7f7e8c7492fa0c9b4421ed51f932f36",
+      "bytes": 7850,
+      "sha256": "d602d977595c2baacd9effe90e08d07ede1121df4db7fc60e7676149a6fca8ec"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/SOURCE-CHECKS.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "f52d7da5dd1a2e6590f0f583b5699ff9890eb724",
+      "bytes": 4742,
+      "sha256": "57bc07065bcbd52e528caa0b9e19e742d0d0ddf73bfeccef2fc1b71f8bc0905a"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/TEST-PLAN.json",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "46b4e49533fe5c7d9ccfef413b5fc0200837b6ee",
+      "bytes": 5860,
+      "sha256": "30d9be3efb37e35ea03227edacef5ad7d058adf70799285b77fb6b4eb448ea9c"
+    },
+    {
+      "path": "docs/miniapp-sdk/evidence/direct-shortcut-precancel-source01/README.md",
+      "kind": "proof",
+      "mode": "100644",
+      "gitBlob": "f9a94fd637b0045934b71bced08814a19ca08c8c",
+      "bytes": 3183,
+      "sha256": "8219992cd9b9f52b2b7743809986412ff8866979dd90ac00a54d09054084fd85"
+    }
+  ],
+  "counts": {
+    "originalTestMethods": 5,
+    "candidateTestMethods": 6,
+    "newMethodCount": 1,
+    "newDeclaredCaseCount": 1,
+    "parameterized": false,
+    "originalTestPrefixBytes": 38004,
+    "productInsertionBytes": 37
+  },
+  "limits": {
+    "immutableGitBlobsOnly": true,
+    "hostActions": false,
+    "testOrCompilerInvocations": false,
+    "refTreeCommitChanges": false,
+    "workflowDispatch": false,
+    "actualRuntimeAuthority": null,
+    "existingNativeRouteSelectionPending": true,
+    "externalOwnerComposition": "Root-coordinated"
+  }
+}
