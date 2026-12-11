@@ -1,0 +1,182 @@
+{
+  "kind": "ORIGINAL_LOADER4_RUNNER_CURRENT_NODE_THREE_LEAF_BINDING",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "status": "SOURCE_DATA_BOUND_EXECUTION_NOT_RUN",
+  "parent": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "d71b269ff011d5928a38983327cb603d084ae652",
+    "bytes": 62080,
+    "sha256": "b5c8e925e68add7450b85ce8205345836696b252f84e476ad57015ec3f865112",
+    "fullReadback": true
+  },
+  "candidate": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "7b0e206296d726062d1399322317ffdfa5566ea9",
+    "bytes": 62169,
+    "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766",
+    "fullReadback": true
+  },
+  "originalRunner": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "bbfeb2566b6811fe44da6e181e687f159066096d",
+    "bytes": 30415,
+    "sha256": "3f37249271d78d9fba3cd70f15c059cca6643f07f628f799ef64e3580a6a1a6a"
+  },
+  "parentSourceReceipt": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "a3d384113e90d9e872d334470954ec3e87672e98",
+    "bytes": 122098,
+    "sha256": "ca9a13a61c3325ee8fb1f4c8341f07d6e9f0ff207bec550c43fa7d1954394633",
+    "fullReadback": true
+  },
+  "parentAuthorReadback": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "165c1a42bc516de32be16d82b848fd7e23c8a774",
+    "bytes": 1464,
+    "sha256": "975ebe5641ed37d0367b180d2cb06c310ec872bbba6bb55b3c372d2950e65094",
+    "fullReadback": true
+  },
+  "qualification": {
+    "gitBlob": "6aa1945f8e41a4f0595f8eacc21d6549355fcf52",
+    "bytes": 84578,
+    "sha256": "8ce222230dbd24ad671d893b725a00fa3c46ae8256718ce90342659906e8d83c",
+    "fullBodyReadbackExact": true,
+    "atUTC": "2026-12-11T15:43:44.551844+00:00",
+    "uid": 999,
+    "sourceAndPayloadWrites": 0,
+    "testExecutionOrResourceGrant": false,
+    "node": {
+      "path": "/opt/nodejs/bin/node",
+      "bytes": 126816376,
+      "sha256": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c",
+      "mode": 493,
+      "uid": 1001,
+      "nlink": 1,
+      "inode": 1572867,
+      "device": 2049,
+      "mtimeNS": "1791963171000000000",
+      "requestedPath": "/usr/local/bin/node",
+      "version": "v24.22.0"
+    },
+    "compiler": {
+      "files": 146,
+      "bytes": 24357235,
+      "allCurrentBytesSHAExact": true,
+      "entry": "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+      "declaredPackage": {
+        "packageName": "@typescript/typescript6",
+        "packageVersion": "6.0.2",
+        "compilerVersion": "6.0.3"
+      }
+    },
+    "proposedOwnedRoot": "/mnt/development/projects/evidence/hanlin-fullhost-response-native-3be487f3/native-loader-alias-original4-01",
+    "ownedRootAbsentAtQualification": true,
+    "freeBytesAtQualification": 935137280,
+    "memAvailableBytesAtQualification": 7025278976,
+    "physicalNanosecondValues": "Raw qualification and string tokens retained exactly; no JSON numeric rounding of mtimeNS."
+  },
+  "declaredChanges": [
+    {
+      "jsonPath": "/node/resolvedPath",
+      "before": null,
+      "after": "/opt/nodejs/bin/node"
+    },
+    {
+      "jsonPath": "/node/bytes",
+      "before": null,
+      "after": 126816376
+    },
+    {
+      "jsonPath": "/node/sha256",
+      "before": null,
+      "after": "67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c"
+    }
+  ],
+  "inverseGroups": [
+    {
+      "key": "resolvedPath",
+      "offsetUTF8": 26583,
+      "beforeText": "\\\"resolvedPath\\\":null",
+      "afterText": "\\\"resolvedPath\\\":\\\"/opt/nodejs/bin/node\\\"",
+      "prior": {
+        "computedGitObjectID": "d71b269ff011d5928a38983327cb603d084ae652",
+        "bytes": 62080,
+        "sha256": "b5c8e925e68add7450b85ce8205345836696b252f84e476ad57015ec3f865112"
+      },
+      "after": {
+        "computedGitObjectID": "83df6488d5a3fdbe8b449ee9936fc6a1185d0999",
+        "bytes": 62100,
+        "sha256": "4ddf88999f35648a6fd4ee195e8fba021b9f96a7f6c1fc028d826c418a12b73d"
+      }
+    },
+    {
+      "key": "bytes",
+      "offsetUTF8": 26625,
+      "beforeText": "\\\"bytes\\\":null",
+      "afterText": "\\\"bytes\\\":126816376",
+      "prior": {
+        "computedGitObjectID": "83df6488d5a3fdbe8b449ee9936fc6a1185d0999",
+        "bytes": 62100,
+        "sha256": "4ddf88999f35648a6fd4ee195e8fba021b9f96a7f6c1fc028d826c418a12b73d"
+      },
+      "after": {
+        "computedGitObjectID": "95e7ae6647ddf433a68aeb89189e647486b7da5f",
+        "bytes": 62105,
+        "sha256": "acc7e9cc6747d35e2d79022b3c56136e47682430498b62c250c5d7af8235a22a"
+      }
+    },
+    {
+      "key": "sha256",
+      "offsetUTF8": 26645,
+      "beforeText": "\\\"sha256\\\":null",
+      "afterText": "\\\"sha256\\\":\\\"67ca5783febb8bf85736c79fcdd92c8d6d465a0eb2a082672bcdfa76a506751c\\\"",
+      "prior": {
+        "computedGitObjectID": "95e7ae6647ddf433a68aeb89189e647486b7da5f",
+        "bytes": 62105,
+        "sha256": "acc7e9cc6747d35e2d79022b3c56136e47682430498b62c250c5d7af8235a22a"
+      },
+      "after": {
+        "computedGitObjectID": "7b0e206296d726062d1399322317ffdfa5566ea9",
+        "bytes": 62169,
+        "sha256": "b59a545a3ebe54ef47803e75cb87656cb14889f91d17f031279a558b09cec766"
+      }
+    }
+  ],
+  "wholeReverseToPendingParentExact": true,
+  "allIntermediateHashesExact": true,
+  "otherParsedDataExact": true,
+  "allOtherSourceBytesExact": true,
+  "preserved": {
+    "nodeRequestedPath": "/usr/local/bin/node",
+    "nodeVersion": "v24.22.0",
+    "compilerFileURL": "file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/staged-sdk01/scriptwidget/typescript/lib/typescript.js",
+    "inputFiles": 12,
+    "candidateInputBytes": 295127,
+    "sameFinalTestBaselineBytes": 291890,
+    "callbacks": 4,
+    "priorCallbacksUnselected": 37,
+    "sourceInverses": 2,
+    "compilerBeforeAfterRows": 146,
+    "compilerBytes": 24357235,
+    "UID": 999,
+    "strictDiskFloorBytes": 536870912,
+    "sharedRemainingSeconds": 50,
+    "childSeconds": 15,
+    "termSeconds": 2,
+    "killSeconds": 2,
+    "scope": "Original runner's actual guards and limitations are exactly those in a3d; no further code, guard, window, environment or process change is made by this binding."
+  },
+  "currentPhysicalBoundary": "Root will freshly qualify free space and runtime bytes in the actual original controller. This immutable read-only qualification supplies expected identities and recorded absence at its timestamp; it grants no test, host, ref or native action.",
+  "authorActivity": {
+    "gitBlobPublicationOnly": true,
+    "hostCommands": 0,
+    "tests": 0,
+    "refChanges": 0,
+    "downloadInstallOrCompilerWrites": 0
+  },
+  "actualResults": {
+    "baseline": null,
+    "candidate": null
+  }
+}
