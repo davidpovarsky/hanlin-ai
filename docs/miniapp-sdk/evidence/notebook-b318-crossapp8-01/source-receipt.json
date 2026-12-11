@@ -1,0 +1,768 @@
+{
+  "schemaVersion": 1,
+  "kind": "OriginalCrossAppEightMethodTestOnlyIntake",
+  "status": "SOURCE_READY_PENDING_INDEPENDENT_PEER_AND_ORIGINAL_NATIVE_ACCEPTANCE",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "soleCandidateIntegrator": "/root",
+  "authorization": {
+    "source": "Root task plus Root-reported authentic owner message msg-beb94dda1e524239b8e1ca5aa8550d09",
+    "scope": "Exactly the later eight original CrossAppInvocationTests methods in the specifically authorized fifth TEST path; preserve old twelve and all four accepted b242 composition bodies.",
+    "ownerAcceptance": "Root reports original Notebook owner and UI source-only acceptance of b242. Their abbreviated raw receipt pointers are not expanded or promoted into a native result here.",
+    "noExternalMessageSentByThisLane": true
+  },
+  "fixedBase": {
+    "commit": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+    "tree": "bdbb4567dccdb43a04e1b70150b2bdd504f05985",
+    "parents": [
+      "b3184a0beeb9af105ab4f574cb175165d9bf9e92"
+    ],
+    "commitMessage": "Compose original owner-backed MiniApp sessions on Notebook b318 source",
+    "exactCommitMetadataRead": true,
+    "rootTree": "bdbb4567dccdb43a04e1b70150b2bdd504f05985",
+    "testDirectoryTree": "b098e45dfb057bb4959e13e74224e654ef8d6b24",
+    "testTreeRow": {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "mode": "100644",
+      "gitBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+      "bytes": 17662
+    }
+  },
+  "candidateCommit": null,
+  "candidateTree": null,
+  "rootIntegrationLease": {
+    "branch": "fix/notebook-session-factory-b318-20261211-3be487f3",
+    "expectedHead": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+    "integrator": "/root",
+    "refMutationByAuthor": false
+  },
+  "onlySourceDelta": {
+    "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+    "modeBefore": "100644",
+    "modeAfter": "100644",
+    "before": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718"
+    },
+    "after": {
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "repository": "davidpovarsky/hanlin-ai"
+    },
+    "afterIsExactOriginalC67Blob": true,
+    "reusedExistingImmutableBlob": true,
+    "fullOriginalRemoteReadbackExact": true,
+    "bytesAdded": 22904,
+    "linesAdded": 433,
+    "linesRemoved": 0,
+    "strictPatchHunks": 1
+  },
+  "patch": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "1e63234432128bb4ee29fda66f61627057b7872c",
+    "bytes": 23701,
+    "sha256": "c3895304b647bf9d27af599b4012f72892d04290b55f6b1275c42fa4a5a7ad27",
+    "fullCreateAndReadbackExact": true,
+    "strictChecks": {
+      "hunks": 1,
+      "forward": true,
+      "reverse": true,
+      "addedLines": 433,
+      "removedLines": 0
+    }
+  },
+  "wholeInverse": {
+    "convention": "One insertion into the exact fixed-base full text. Remove precisely the inserted UTF-8/UTF-16 span to reconstruct every original byte. Both whole-file SHA-256 and Git blob identities are independently checked.",
+    "offsetUTF8": 17660,
+    "offsetUTF16": 17579,
+    "from": "",
+    "to": "\n    func testRetiredLoadOperationCannotAffectReloadedPendingInvocation() async throws {\n        let (root, store) = try fixture()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let original = request(\"pending input\")\n        try store.enqueue(original)\n        let seed = try store.writeAttachment(Data([1, 2, 3]), name: \"original.bin\")\n        let seedID = try XCTUnwrap(seed.attachmentID)\n        let attachmentDirectory = try store.attachmentURL(id: seedID).deletingLastPathComponent()\n        let originalFiles = try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted()\n        var openCalls = 0\n        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n            openCalls += 1\n            return true\n        }\n        let firstGeneration = try XCTUnwrap(session.beginLoad())\n        XCTAssertNil(session.beginLoad(), \"An already-loading session must not create another generation.\")\n        try session.restoreRequest()\n        let retired = session.makeLoadCallbacks(for: firstGeneration)\n        session.discardCancelledLoad(firstGeneration)\n        session.endLoad(firstGeneration)\n        XCTAssertNil(session.request)\n        XCTAssertFalse(session.loading)\n        XCTAssertNil(try store.result(id: original.id))\n        XCTAssertEqual(try store.pendingRequests(), [original])\n\n        let currentGeneration = try XCTUnwrap(session.beginLoad())\n        try session.restoreRequest()\n        let current = session.makeLoadCallbacks(for: currentGeneration)\n        session.discardCancelledLoad(firstGeneration)\n        session.endLoad(firstGeneration)\n        XCTAssertTrue(session.loading, \"A retired load's cleanup must not reset the new load.\")\n        XCTAssertEqual(session.request, original)\n        XCTAssertNil(session.beginLoad(), \"A restored request must retain its current generation.\")\n        session.endLoad(currentGeneration)\n\n        let attachmentPayload = String(decoding: try JSONEncoder().encode(\n            [\"base64\": Data([4, 5, 6]).base64EncodedString(), \"name\": \"new.bin\"]), as: UTF8.self)\n        let staleOperations = [\n            (\"miniapps.context\", \"{}\"),\n            (\"miniapps.readAttachment\", \"{\\\"id\\\":\\\"\\(seedID.uuidString)\\\"}\"),\n            (\"miniapps.writeAttachment\", attachmentPayload),\n            (\"miniapps.complete\", #\"\"retired output\"\"#),\n            (\"miniapps.cancel\", \"{}\"),\n            (\"miniapps.return\", \"{}\")\n        ]\n        for (operation, payload) in staleOperations {\n            do {\n                _ = try await retired.operation(operation, payload)\n                XCTFail(\"The retired load must not dispatch \\(operation).\")\n            } catch is CancellationError {}\n        }\n        XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted(),\n                       originalFiles)\n        XCTAssertNil(try store.result(id: original.id))\n        XCTAssertEqual(openCalls, 0)\n\n        let context = try await current.operation(\"miniapps.context\", \"{}\")\n        XCTAssertEqual(try JSONDecoder().decode(MiniAppInvocation.self, from: Data(context.utf8)), original)\n        let encoded = try await current.operation(\"miniapps.writeAttachment\", attachmentPayload)\n        let added = try JSONDecoder().decode(MiniAppContent.self, from: Data(encoded.utf8))\n        XCTAssertEqual(try Data(contentsOf: store.attachmentURL(id: XCTUnwrap(added.attachmentID))), Data([4, 5, 6]))\n        let saved = try await current.operation(\"miniapps.complete\", #\"\"current output\"\"#)\n        XCTAssertEqual(saved, #\"{\"ok\":true}\"#)\n        do {\n            _ = try await retired.operation(\"miniapps.return\", \"{}\")\n            XCTFail(\"A retired callback must not open the current generation's saved result.\")\n        } catch is CancellationError {}\n        XCTAssertEqual(openCalls, 0)\n        _ = try await current.operation(\"miniapps.return\", \"{}\")\n        XCTAssertEqual(openCalls, 1)\n        XCTAssertEqual(try store.result(id: original.id)?.text, \"current output\")\n    }\n\n    func testRetiredNativeCompletionCannotPublishForReloadedInvocation() async throws {\n        let (root, store) = try fixture()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let original = request(\"native input\")\n        try store.enqueue(original)\n        var openCalls = 0\n        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n            openCalls += 1\n            XCTAssertEqual(try? store.result(id: original.id)?.text, \"current native output\")\n            return true\n        }\n        let firstGeneration = try XCTUnwrap(session.beginLoad())\n        try session.restoreRequest()\n        let retired = session.makeLoadCallbacks(for: firstGeneration)\n        session.discardCancelledLoad(firstGeneration)\n        session.endLoad(firstGeneration)\n        let currentGeneration = try XCTUnwrap(session.beginLoad())\n        try session.restoreRequest()\n        let current = session.makeLoadCallbacks(for: currentGeneration)\n        session.endLoad(currentGeneration)\n\n        do {\n            try await retired.complete(.string(\"retired native output\"))\n            XCTFail(\"The native completion closure must retain its originating load.\")\n        } catch is CancellationError {}\n        XCTAssertNil(try store.result(id: original.id))\n        XCTAssertEqual(openCalls, 0)\n        try await current.complete(.string(\"current native output\"))\n        let saved = try XCTUnwrap(store.result(id: original.id))\n        XCTAssertEqual(saved.requestID, original.id)\n        XCTAssertEqual(saved.text, \"current native output\")\n        XCTAssertEqual(openCalls, 1)\n        do {\n            try await retired.complete(.string(\"another retired output\"))\n            XCTFail(\"A retained native callback must remain retired after the new result commits.\")\n        } catch is CancellationError {}\n        XCTAssertEqual(try store.result(id: original.id), saved)\n        XCTAssertEqual(openCalls, 1)\n    }\n\n    func testUICancelAndCloseInvalidateEscapedLoadCallbacks() async throws {\n        for closesOwner in [false, true] {\n            let (root, store) = try fixture()\n            defer { try? FileManager.default.removeItem(at: root) }\n            let original = request(\"cancelled input\")\n            try store.enqueue(original)\n            var openCalls = 0\n            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n                openCalls += 1\n                return true\n            }\n            let generation = try XCTUnwrap(session.beginLoad())\n            try session.restoreRequest()\n            let callbacks = session.makeLoadCallbacks(for: generation)\n            session.endLoad(generation)\n            if closesOwner { session.close() } else { await session.cancel() }\n            let cancelled = try XCTUnwrap(store.result(id: original.id))\n            XCTAssertEqual(cancelled.status, .cancelled)\n            let opensAfterRetirement = openCalls\n            let filesAfterRetirement = try FileManager.default.contentsOfDirectory(atPath: store.rootURL.path).sorted()\n            for (operation, payload) in [\n                (\"miniapps.writeAttachment\", #\"{\"base64\":\"AQI=\",\"name\":\"retired.bin\"}\"#),\n                (\"miniapps.complete\", #\"\"retired\"\"#),\n                (\"miniapps.return\", \"{}\")\n            ] {\n                do {\n                    _ = try await callbacks.operation(operation, payload)\n                    XCTFail(\"Retired UI ownership must reject \\(operation).\")\n                } catch is CancellationError {}\n            }\n            do {\n                try await callbacks.complete(.string(\"retired\"))\n                XCTFail(\"Retired UI ownership must reject native completion.\")\n            } catch is CancellationError {}\n            XCTAssertEqual(try store.result(id: original.id), cancelled)\n            XCTAssertEqual(openCalls, opensAfterRetirement)\n            XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: store.rootURL.path).sorted(),\n                           filesAfterRetirement)\n        }\n    }\n\n    func testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement() async throws {\n        let (root, store) = try fixture()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let original = request(\"original\")\n        try store.enqueue(original)\n        var openCalls = 0\n        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n            openCalls += 1\n            return false\n        }\n        let generation = try XCTUnwrap(session.beginLoad())\n        try session.restoreRequest()\n        let callbacks = session.makeLoadCallbacks(for: generation)\n        session.endLoad(generation)\n        let first = \"a\\u{0301}\\u{0323}\", reordered = \"a\\u{0323}\\u{0301}\"\n        XCTAssertEqual(first, reordered)\n        XCTAssertNotEqual(Data(first.utf8), Data(reordered.utf8))\n        let payload = String(decoding: try JSONEncoder().encode(first), as: UTF8.self)\n        let accepted = try await callbacks.operation(\"miniapps.complete\", payload)\n        let repeated = try await callbacks.operation(\"miniapps.complete\", payload)\n        XCTAssertEqual(accepted, #\"{\"ok\":true}\"#)\n        XCTAssertEqual(repeated, accepted)\n        do {\n            try await callbacks.complete(.string(reordered))\n            XCTFail(\"A current callback must preserve the original byte-distinct result conflict.\")\n        } catch let error as MiniAppBridgeError {\n            XCTAssertEqual(error, .conflictingResult)\n        }\n        XCTAssertEqual(Data(try XCTUnwrap(store.result(id: original.id)).text.utf8), Data(first.utf8))\n        XCTAssertEqual(openCalls, 0)\n        let encoded = try await callbacks.operation(\"miniapps.return\", \"{}\")\n        let acknowledgement = try XCTUnwrap(\n            try JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])\n        XCTAssertEqual(acknowledgement[\"ok\"] as? Bool, false)\n        XCTAssertEqual(acknowledgement[\"opened\"] as? Bool, false)\n        XCTAssertEqual(acknowledgement[\"requested\"] as? Bool, true)\n        XCTAssertEqual(acknowledgement[\"status\"] as? String, \"failed\")\n        XCTAssertEqual(openCalls, 1)\n        XCTAssertEqual(Data(try XCTUnwrap(store.result(id: original.id)).text.utf8), Data(first.utf8))\n    }\n\n    func testBoundCancelKeepsOriginalGenerationAndTerminalContract() async throws {\n        let (root, store) = try fixture()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let original = request(\"cancel operation\")\n        try store.enqueue(original)\n        var opened: [URL] = []\n        let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { url in\n            opened.append(url)\n            return true\n        }\n        let generation = try XCTUnwrap(session.beginLoad())\n        try session.restoreRequest()\n        let callbacks = session.makeLoadCallbacks(for: generation)\n        session.endLoad(generation)\n        let acknowledgement = try await callbacks.operation(\"miniapps.cancel\", \"{}\")\n        XCTAssertEqual(acknowledgement, #\"{\"ok\":true}\"#)\n        let cancelled = try XCTUnwrap(store.result(id: original.id))\n        XCTAssertEqual(cancelled.status, .cancelled)\n        XCTAssertTrue(opened.isEmpty)\n        let context = try await callbacks.operation(\"miniapps.context\", \"{}\")\n        XCTAssertEqual(try JSONDecoder().decode(MiniAppInvocation.self, from: Data(context.utf8)), original)\n        do {\n            _ = try await callbacks.operation(\"miniapps.complete\", #\"\"not the cancelled result\"\"#)\n            XCTFail(\"The original terminal result must still reject a conflicting completion.\")\n        } catch let error as MiniAppBridgeError {\n            XCTAssertEqual(error, .conflictingResult)\n        }\n        _ = try await callbacks.operation(\"miniapps.return\", \"{}\")\n        XCTAssertEqual(opened, [try XCTUnwrap(original.callbackURL(for: cancelled))])\n        XCTAssertEqual(try store.result(id: original.id), cancelled)\n    }\n\n    func testSynchronousSourceOpenReentrancyPreservesCommittedWinner() async throws {\n        for returnsThroughOperation in [false, true] {\n            let (root, store) = try fixture()\n            defer { try? FileManager.default.removeItem(at: root) }\n            let original = request(\"input\")\n            try store.enqueue(original)\n            weak var retainedSession: HanlinExternalMiniAppSession?\n            var openCalls = 0\n            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n                openCalls += 1\n                XCTAssertEqual(try? store.result(id: original.id)?.text, \"committed\")\n                retainedSession?.close()\n                return true\n            }\n            retainedSession = session\n            let generation = try XCTUnwrap(session.beginLoad())\n            try session.restoreRequest()\n            let callbacks = session.makeLoadCallbacks(for: generation)\n            session.endLoad(generation)\n            if returnsThroughOperation {\n                _ = try await callbacks.operation(\"miniapps.complete\", #\"\"committed\"\"#)\n                let encoded = try await callbacks.operation(\"miniapps.return\", \"{}\")\n                let acknowledgement = try XCTUnwrap(\n                    try JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])\n                XCTAssertEqual(acknowledgement[\"opened\"] as? Bool, true)\n                XCTAssertEqual(acknowledgement[\"status\"] as? String, \"opened\")\n            } else {\n                try await callbacks.complete(.string(\"committed\"))\n            }\n            let saved = try XCTUnwrap(store.result(id: original.id))\n            XCTAssertEqual(saved.status, .success)\n            XCTAssertEqual(saved.text, \"committed\")\n            XCTAssertEqual(session.result, saved)\n            XCTAssertNil(session.request)\n            XCTAssertEqual(openCalls, 1)\n        }\n    }\n\n    @MainActor\n    private final class DeferredSourceOpen {\n        private let started: XCTestExpectation\n        private var outcome: Bool?\n        private var continuation: CheckedContinuation<Bool, Never>?\n\n        init(started: XCTestExpectation) { self.started = started }\n\n        func open() async -> Bool {\n            started.fulfill()\n            return await withCheckedContinuation { continuation in\n                if let outcome { continuation.resume(returning: outcome) }\n                else { self.continuation = continuation }\n            }\n        }\n\n        func finish(_ opened: Bool) {\n            guard outcome == nil else { return }\n            outcome = opened\n            let pending = continuation\n            continuation = nil\n            pending?.resume(returning: opened)\n        }\n    }\n\n    func testAwaitedSourceOpenAfterClosePreservesCommittedWinner() async throws {\n        for returnsThroughOperation in [false, true] {\n            let (root, store) = try fixture()\n            defer { try? FileManager.default.removeItem(at: root) }\n            let original = request(\"input\")\n            try store.enqueue(original)\n            let started = expectation(description: \"The original source-open callback has begun.\")\n            let gate = DeferredSourceOpen(started: started)\n            var openCalls = 0\n            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n                openCalls += 1\n                XCTAssertEqual(try? store.result(id: original.id)?.text, \"committed\")\n                return await gate.open()\n            }\n            let generation = try XCTUnwrap(session.beginLoad())\n            try session.restoreRequest()\n            let callbacks = session.makeLoadCallbacks(for: generation)\n            session.endLoad(generation)\n            let completion = Task { @MainActor in\n                if returnsThroughOperation {\n                    _ = try await callbacks.operation(\"miniapps.complete\", #\"\"committed\"\"#)\n                    let encoded = try await callbacks.operation(\"miniapps.return\", \"{}\")\n                    let acknowledgement = try XCTUnwrap(\n                        try JSONSerialization.jsonObject(with: Data(encoded.utf8)) as? [String: Any])\n                    XCTAssertEqual(acknowledgement[\"opened\"] as? Bool, true)\n                    XCTAssertEqual(acknowledgement[\"status\"] as? String, \"opened\")\n                } else {\n                    try await callbacks.complete(.string(\"committed\"))\n                }\n            }\n            defer {\n                gate.finish(false)\n                completion.cancel()\n            }\n            await fulfillment(of: [started], timeout: 3)\n            let saved = try XCTUnwrap(store.result(id: original.id))\n            XCTAssertEqual(saved.status, .success)\n            XCTAssertEqual(saved.text, \"committed\")\n            session.close()\n            gate.finish(true)\n            try await completion.value\n            XCTAssertEqual(try store.result(id: original.id), saved)\n            XCTAssertEqual(session.result, saved)\n            XCTAssertNil(session.request)\n            XCTAssertFalse(session.returning)\n            XCTAssertEqual(openCalls, 1)\n        }\n    }\n\n    func testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry() async throws {\n        for operation in [\n            \"miniapps.context\", \"miniapps.readAttachment\", \"miniapps.writeAttachment\",\n            \"miniapps.complete\", \"miniapps.cancel\", \"miniapps.return\", \"native.complete\"\n        ] {\n            let (root, store) = try fixture()\n            defer { try? FileManager.default.removeItem(at: root) }\n            let original = request(\"pending input\")\n            try store.enqueue(original)\n            let seedBytes = Data([1, 2, 3])\n            let seed = try store.writeAttachment(seedBytes, name: \"original.bin\")\n            let seedID = try XCTUnwrap(seed.attachmentID)\n            let seedURL = try store.attachmentURL(id: seedID)\n            let attachmentDirectory = seedURL.deletingLastPathComponent()\n            let originalFiles = try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted()\n            var openCalls = 0\n            let session = HanlinExternalMiniAppSession(requestID: original.id, store: store) { _ in\n                openCalls += 1\n                return true\n            }\n            let generation = try XCTUnwrap(session.beginLoad())\n            try session.restoreRequest()\n            let callbacks = session.makeLoadCallbacks(for: generation)\n            session.endLoad(generation)\n            let attachmentPayload = String(decoding: try JSONEncoder().encode(\n                [\"base64\": Data([4, 5, 6]).base64EncodedString(), \"name\": \"new.bin\"]), as: UTF8.self)\n            let payload = switch operation {\n            case \"miniapps.readAttachment\": \"{\\\"id\\\":\\\"\\(seedID.uuidString)\\\"}\"\n            case \"miniapps.writeAttachment\": attachmentPayload\n            case \"miniapps.complete\": #\"\"current output\"\"#\n            default: \"{}\"\n            }\n            // Both tasks use MainActor: cancel before yielding to the child,\n            // without changing the invocation's still-current load generation.\n            let cancelledCaller = Task { @MainActor in\n                XCTAssertTrue(Task.isCancelled)\n                if operation == \"native.complete\" {\n                    try await callbacks.complete(.string(\"current output\"))\n                } else {\n                    _ = try await callbacks.operation(operation, payload)\n                }\n            }\n            cancelledCaller.cancel()\n            do {\n                try await cancelledCaller.value\n                XCTFail(\"A cancelled bound caller must not dispatch \\(operation).\")\n            } catch is CancellationError {}\n            XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: attachmentDirectory.path).sorted(),\n                           originalFiles)\n            XCTAssertEqual(try Data(contentsOf: seedURL), seedBytes)\n            XCTAssertNil(try store.result(id: original.id))\n            XCTAssertNil(session.result)\n            XCTAssertEqual(try store.pendingRequests(), [original])\n            XCTAssertEqual(session.request, original)\n            XCTAssertFalse(session.loading)\n            XCTAssertFalse(session.returning)\n            XCTAssertNil(session.error)\n            XCTAssertEqual(openCalls, 0)\n\n            XCTAssertFalse(Task.isCancelled, \"Cancelling one caller must not cancel its owner.\")\n            let context = try await callbacks.operation(\"miniapps.context\", \"{}\")\n            XCTAssertEqual(try JSONDecoder().decode(MiniAppInvocation.self, from: Data(context.utf8)), original)\n            let read = try await callbacks.operation(\"miniapps.readAttachment\", \"{\\\"id\\\":\\\"\\(seedID.uuidString)\\\"}\")\n            let decoded = try JSONDecoder().decode([String: String].self, from: Data(read.utf8))\n            XCTAssertEqual(Data(base64Encoded: try XCTUnwrap(decoded[\"base64\"])), seedBytes)\n            let written = try await callbacks.operation(\"miniapps.writeAttachment\", attachmentPayload)\n            let item = try JSONDecoder().decode(MiniAppContent.self, from: Data(written.utf8))\n            XCTAssertEqual(try Data(contentsOf: store.attachmentURL(id: XCTUnwrap(item.attachmentID))), Data([4, 5, 6]))\n            if operation == \"native.complete\" {\n                try await callbacks.complete(.string(\"current output\"))\n            } else {\n                let acknowledgement = try await callbacks.operation(\n                    operation == \"miniapps.cancel\" ? \"miniapps.cancel\" : \"miniapps.complete\",\n                    operation == \"miniapps.cancel\" ? \"{}\" : #\"\"current output\"\"#)\n                XCTAssertEqual(acknowledgement, #\"{\"ok\":true}\"#)\n            }\n            let saved = try XCTUnwrap(store.result(id: original.id))\n            XCTAssertEqual(saved.requestID, original.id)\n            XCTAssertEqual(saved.status, operation == \"miniapps.cancel\" ? .cancelled : .success)\n            if operation != \"miniapps.cancel\" { XCTAssertEqual(saved.text, \"current output\") }\n            XCTAssertEqual(session.result, saved)\n            XCTAssertEqual(openCalls, operation == \"native.complete\" ? 1 : 0)\n            if operation == \"miniapps.return\" {\n                let returned = try await callbacks.operation(\"miniapps.return\", \"{}\")\n                let acknowledgement = try XCTUnwrap(\n                    try JSONSerialization.jsonObject(with: Data(returned.utf8)) as? [String: Any])\n                XCTAssertEqual(acknowledgement[\"opened\"] as? Bool, true)\n                XCTAssertEqual(acknowledgement[\"status\"] as? String, \"opened\")\n                XCTAssertEqual(openCalls, 1)\n            }\n            XCTAssertEqual(try store.result(id: original.id), saved)\n        }\n    }\n",
+    "beforeWhole": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718"
+    },
+    "afterWhole": {
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+    },
+    "originalPrefixBytes": 17660,
+    "originalPrefixSHA256": "a1155a3b6dfbd7e8e54ce0d80648cdee1d77e6d8da620e197c0ff582d0bd8b7a",
+    "originalFooter": "}\n",
+    "originalFooterBytes": 2,
+    "originalFooterSHA256": "412ca345ccf75bf9c0806bce695be8de808b79984251a7a54d202cf6101dd451",
+    "forwardWholeExact": true,
+    "reverseWholeExact": true
+  },
+  "crossSourceLineage": {
+    "originalSeven": {
+      "commit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "ref": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+        "bytes": 34945,
+        "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb"
+      },
+      "methods": 7,
+      "originalAppendBytes": 17283,
+      "originalAppendSHA256": "24ad4135afa8b955a385c46c0d1c835d9f8ea214164d07a07cd85126db909b48",
+      "additionUTF16Start": 0,
+      "additionUTF16Length": 17283,
+      "wholeIntermediateEqualsOriginal": true,
+      "originalSession": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "ref": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+        "bytes": 21702,
+        "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213"
+      }
+    },
+    "originalEighth": {
+      "commit": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+        "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+        "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+        "bytes": 40566,
+        "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+      },
+      "methods": 1,
+      "originalAppendBytes": 5621,
+      "originalAppendSHA256": "8778fb4d9aa1eb561e673a824210ad00fdd8c5cfabe1c046fee8dfeefee27f96",
+      "additionUTF16Start": 17283,
+      "additionUTF16Length": 5621,
+      "wholeFinalEqualsOriginal": true,
+      "originalSession": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+        "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+        "bytes": 21739,
+        "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516"
+      }
+    },
+    "completeAppend": {
+      "bytes": 22904,
+      "gitBlob": "55c49cbb5915e0206c16b61ceec305afc5868a5a",
+      "sha256": "cb1a1fcf3d1ad54f9b42b5686093fc45daddfe5330993f40f15c4a2157a53435",
+      "computedFragmentIdentityOnly": true
+    },
+    "declarationExtraction": "Textual source spans, not compiled discovery. Whole-file/prefix/append equality is the primary preservation proof.",
+    "oldTwelveNames": [
+      "testCompletionIsSavedBeforeSourceOpensAndSurvivesColdRestore",
+      "testTwoWindowsKeepTheirOwnInputOutputAndCallbacks",
+      "testCancelAndDisplayDoneReturnNoDocumentMutation",
+      "testActualProducerAttachmentOperationsPreserveBytes",
+      "testUnavailableCallbackRetainsResultForSourceRecovery",
+      "testConflictingCompletionIsRejectedWhileIdenticalRetryRemainsIdempotent",
+      "testByteDistinctEquivalentCompletionIsRejectedWithoutOpeningItsCallback",
+      "testStaleSessionCannotAcknowledgeCompletionAfterAnotherSessionCancels",
+      "testTextStudioWindowsRestoreTheirOwnDrafts",
+      "testReusingValueWindowKeepsItsInvocationBindingCurrent",
+      "testRemovingInvocationOwnerCancelsWhileSessionIsStillRetained",
+      "testActualIncomingRequestsCreateDistinctIPadScenes"
+    ],
+    "newEightNames": [
+      "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+      "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+      "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+      "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+      "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+      "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+      "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+      "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry"
+    ],
+    "totalSourceMethods": 20,
+    "oldTwelveWholeMethodBytesExact": true,
+    "oldImportsAndFixtureHelpersExact": true,
+    "newMethodIdentities": [
+      {
+        "name": "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+        "bytes": 4061,
+        "sha256": "742af225adebc8953aee7523d5ff945b29cab46766a08481d091c4cbc6b0abdc",
+        "gitBlob": "f513beaa5895bd34d140ab83d65e640c29c13d87",
+        "offsetUTF8": 17661,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+        "bytes": 1966,
+        "sha256": "6de73dcd0cd39e2859a7fd680cb49938e0626602d2b4de1f08850496965d6402",
+        "gitBlob": "b3508a274a9f3e0cac7bd9ab59fb12c8fb8b3d26",
+        "offsetUTF8": 21723,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+        "bytes": 2116,
+        "sha256": "511bff796ed4e4b7180813f67646d6b3752ba436ba59795323d68cf5853cc7bb",
+        "gitBlob": "cbc8c1f5b295e74f083b4d03fd04caa123198f03",
+        "offsetUTF8": 23690,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+        "bytes": 2241,
+        "sha256": "1262d62dadec23355d49169a8b1e47cc6753fa9af108186a0ab8f3967ddd0fee",
+        "gitBlob": "a8f45f45200dd6933ba37f352226816e390053a8",
+        "offsetUTF8": 25807,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+        "bytes": 1710,
+        "sha256": "d31a4286d6f2782dfc51221414fc1ac08de98c7a34525119b83303359aa12753",
+        "gitBlob": "1186e45ef2b057c2da038862e17f48a2f3aff424",
+        "offsetUTF8": 28049,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+        "bytes": 1931,
+        "sha256": "ecc36ca1c8e22a0733b7980912f01b8cbb2aaac0c12a25b01f8fac9acd04350c",
+        "gitBlob": "48a1ca888507db4fbab537fd21ac4fe0aa516058",
+        "offsetUTF8": 29760,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+        "bytes": 2430,
+        "sha256": "8282b9ba6aa92ae422ee3b2b1956557f54a8531f1bce362ef3061660e6f280c9",
+        "gitBlob": "daaa1d7c6d4dd6ea396ab60ee84c39c0103c6029",
+        "offsetUTF8": 32513,
+        "old12Preserved": false,
+        "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+        "wholeMethodExact": true
+      },
+      {
+        "name": "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+        "selector": "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+        "bytes": 5620,
+        "sha256": "c5498f89deb3450f316f05fb9fbace36d6de27647e5b7953cf3d96b1a27ed9e6",
+        "gitBlob": "0dce71cb304b17d4c58160a473ce95e632368a78",
+        "offsetUTF8": 34944,
+        "old12Preserved": false,
+        "originCommit": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+        "wholeMethodExact": true
+      }
+    ],
+    "originalHelper": {
+      "name": "DeferredSourceOpen",
+      "bytes": 821,
+      "sha256": "398a4c3e2b24c2d352c8688940e71a15b05bde057ac7f1711bc4430e8fe8356a",
+      "gitBlob": "860a2c24e6bfcc4e6c50e36dffec3c3ce7aee7f0",
+      "wholeOriginal7c7cExact": true
+    },
+    "helperScope": "The original 821-byte DeferredSourceOpen helper travels with the seven original handoff methods. It is not a new implementation.",
+    "originalMainActorAndXCTestClassExact": true
+  },
+  "acceptedFourPathComposition": {
+    "sourceReceipt": {
+      "gitBlob": "2f239feb5eecb46174c44f9673eeccdeb55751e4",
+      "bytes": 129380,
+      "sha256": "d4cff5ded5c3fa06fb15e7c0c3679eda3b0ca33d1ea0c4b07af0662e9f4fafdc"
+    },
+    "protectedRows": [
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "mode": "100644",
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+        "bytes": 202736,
+        "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b",
+        "unchanged": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+        "mode": "100644",
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278",
+        "unchanged": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "mode": "100644",
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+        "bytes": 21778,
+        "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1",
+        "unchanged": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "mode": "100644",
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+        "bytes": 43265,
+        "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911",
+        "unchanged": true
+      }
+    ],
+    "classification": "Three production files and the existing ScriptingPlatform composition-test file; all four remain byte-exact at b242 and are outside this patch."
+  },
+  "lifetimeAndDependencyJoin": {
+    "originalSessionInterface": [
+      {
+        "anchor": "    func beginLoad()",
+        "bytes": 214,
+        "sha256": "aa4dac3cfbd3ef724422f879ad33576900b7ef64b08e2f0c5c9fdd4e529e83f1",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    func endLoad(",
+        "bytes": 105,
+        "sha256": "8021a2682d034f60d649880aa80bafdf3d1ef496c8171f6bfedc3e64477f0a9d",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    func discardCancelledLoad(",
+        "bytes": 206,
+        "sha256": "5f7ec6c89ab77e3198227cf771bb520bc7072f1fd5d5f5e98385cec5ee107815",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    func makeLoadCallbacks(",
+        "bytes": 696,
+        "sha256": "ceaf157539c67536f68a823f7b2f4855dbf51764cdf0690da32d55cddbbc717b",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    private func requireCurrentLoad(",
+        "bytes": 315,
+        "sha256": "c11f985fc91f9a119d22e5d2e762dba76f04479f395f6ca29f1e17339b8f7079",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    private func perform(",
+        "bytes": 2356,
+        "sha256": "6b5d6bac8eaf0025467620f61ba81b51c6b6b06076fdab9d783e57e3f1d9ddfb",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    func close()",
+        "bytes": 425,
+        "sha256": "8d0c301918513db0e298e0e351e7a33358855aae7703b471780c331ff94b9cda",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    func cancel()",
+        "bytes": 399,
+        "sha256": "25305b57e45d14583afa9c5091e1742b322c1660325da48ee9ea3272063df1f1",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    private func returnToSource(",
+        "bytes": 724,
+        "sha256": "c83d95aeba88eca9606e58efa052a0482d4e8e4428e9bb5bf24eb00a54211804",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    private func complete(",
+        "bytes": 214,
+        "sha256": "87eac01686bbc6719f3769f1be977881291124713c24742b73a13a585d58df36",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    private func completeJSON(",
+        "bytes": 1586,
+        "sha256": "dbbb595f3b8ce5f013b534153910b900129e8367440f8aaad16760149e4f8035",
+        "wholeCurrentVsC67Exact": true
+      },
+      {
+        "anchor": "    private func finish(",
+        "bytes": 710,
+        "sha256": "9b2e2f1c1d98eefbe9527dda957e4783c6c155abeb99cc7d7a6fd20014bd582c",
+        "wholeCurrentVsC67Exact": true
+      }
+    ],
+    "sourceLineageDiffs": {
+      "handoffToCancelledCaller": {
+        "offsetUTF16": 3541,
+        "offsetUTF8": 3541,
+        "from": "",
+        "to": "    try Task.checkCancellation()\n    ",
+        "prefixBytes": 3541,
+        "suffixBytes": 18161,
+        "wholeInverseExact": true
+      },
+      "cancelledCallerToAcceptedFactory": {
+        "offsetUTF16": 3917,
+        "offsetUTF8": 3917,
+        "from": ". The installed\n            // package registry and canonical discovery remain shared.\n            let platform = HanlinScriptingPlatform",
+        "to": " while retaining\n            // the original configured services, store and foreground queue owner.\n            let platform = HanlinScriptingPlatform.shared.makeMiniAppSession",
+        "prefixBytes": 3917,
+        "suffixBytes": 17685,
+        "wholeInverseExact": true
+      },
+      "newProtocolIdentifiersInAddedTests": [],
+      "acceptedOldActionChannel": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+        "bytes": 5359,
+        "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e"
+      }
+    },
+    "guard": "The accepted current session's requireCurrentLoad first checks origin generation and request identity, then Task.checkCancellation, before bound operations/completion/commit/return admission.",
+    "legacyDirectBoundary": "The original nil-origin public compatibility path returns from requireCurrentLoad before the bound-caller cancellation check. This test intake does not change that behavior or claim all direct calls reject pre-cancellation.",
+    "sameBridgeStoreAtCurrentAndC67": {
+      "current": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+        "bytes": 11787,
+        "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+      },
+      "original": {
+        "key": "c67:store",
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+        "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+        "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+        "bytes": 11787,
+        "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+      },
+      "wholeBodyExact": true
+    },
+    "sameBridgeContractsAtCurrentAndC67": {
+      "current": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+        "bytes": 9297,
+        "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+      },
+      "original": {
+        "key": "c67:contracts",
+        "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+        "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+        "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+        "bytes": 9297,
+        "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+      },
+      "wholeBodyExact": true
+    },
+    "oldActionChannel": {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+      "bytes": 5359,
+      "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e"
+    },
+    "actionChannelBoundary": "Existing a2aa channel remains invoke/next/complete/close with its original cancellation handling. No later deliveryID, nextForRuntime or acknowledgeCompletion source/protocol is imported or inferred.",
+    "addedTestUsesNoNewActionChannelProtocol": true,
+    "originalFactoryChange": "The current session differs from original c67 only in the already accepted factory/comment span recorded above. The twelve listed lifetime/operation/commit/return function bodies are whole-byte identical.",
+    "addedCodeDoesNotInvokeNewFactoryOrEngine": true,
+    "sourceSemantics": [
+      {
+        "method": "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+        "assertions": "Retired generation cannot read context/attachment, write attachments, complete, cancel or return; old cleanup cannot reset a new load. The current generation retains real store/attachment/complete/return behavior."
+      },
+      {
+        "method": "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+        "assertions": "Escaped native completion is tied to its origin and cannot publish before or after a later generation commits. The current completion persists the correct request ID and opens the source once."
+      },
+      {
+        "method": "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+        "assertions": "Both direct session cancel and close retire escaped operation/native callbacks; real saved cancelled receipt, files and source-open count remain unchanged."
+      },
+      {
+        "method": "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+        "assertions": "Identical raw completion is idempotent, canonically equivalent but byte-distinct text remains a conflict, and a failed source-open callback produces the original explicit requested/opened/status acknowledgment without losing saved result bytes."
+      },
+      {
+        "method": "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+        "assertions": "Bound miniapps.cancel preserves its current load and original terminal contract; context remains readable, conflicting completion rejects, and explicit return opens the original exact cancellation callback."
+      },
+      {
+        "method": "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+        "assertions": "Synchronous source-open reentrancy closes the owner for both complete/return paths while preserving the already committed winning receipt and result."
+      },
+      {
+        "method": "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+        "assertions": "The original DeferredSourceOpen expectation/continuation holds source-open at a real await. Closing the owner before completion preserves the committed winner and correct opened acknowledgment; cleanup finishes and cancels only the fixture task."
+      },
+      {
+        "method": "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry",
+        "assertions": "Seven original bound-operation variants use an already-cancelled MainActor child before admission. They preserve the real attachment files/seed bytes, pending request, session fields and source-open count. The uncancelled owner then uses the same still-current callbacks successfully, preserving exact request/result and original cancel/return contracts."
+      }
+    ]
+  },
+  "testAndProductBoundary": {
+    "testClass": "CrossAppInvocationTests",
+    "testModule": "HanlinMiniAppsTests",
+    "testableApplicationModule": "HanlinMiniApps",
+    "sourceImports": [
+      "Foundation",
+      "XCTest",
+      "UIKit",
+      "SwiftUI",
+      "HanlinTextStudioMiniApp",
+      "HanlinMiniAppsBridge",
+      "@testable HanlinMiniApps"
+    ],
+    "originalApplicationExport": {
+      "source": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "path": "Package.swift",
+        "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+        "gitBlob": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+        "bytes": 103253,
+        "sha256": "c02935d93f271f1846a67d08bac20344e25fe98b94738f48ce12add805b803d5"
+      },
+      "product": "HanlinApplication",
+      "target": "AI_Hanlin",
+      "allThreeAcceptedProductionSourceEntriesPresent": true,
+      "swiftPMHanlinMiniAppsTestsTargetPresent": false,
+      "exportOrProfileModified": false
+    },
+    "canonicalNewMethodSelectors": [
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+      "HanlinMiniAppsTests/CrossAppInvocationTests/testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry"
+    ],
+    "canonicalWholeClassSelector": "HanlinMiniAppsTests/CrossAppInvocationTests",
+    "selectorQualification": "These are the unchanged XCTest identities in source, not a new workflow input, arbitrary-selector allowance or executed discovery result. Root/owner must use the admitted original HanlinMiniApps app-host route and actual generated product/xctestrun for the eventual integrated commit.",
+    "sourceMethodCount": 20,
+    "oldMethodCount": 12,
+    "addedMethodCount": 8,
+    "innerFixtureCases": "Original loops are preserved: cancel/close variants, two sync and two awaited return paths, and seven cancelled-caller operation variants. They do not replace the count of twenty XCTest methods.",
+    "originalAwaitBoundary": "DeferredSourceOpen uses an XCTest expectation with the original 3-second wait and continuation. The cancellation method cancels the MainActor child before yielding and asserts Task.isCancelled. No sleep or polling was added.",
+    "noBaselineFailureClaim": "The original production corrections are already in accepted b242. This source-only intake adds their original regression coverage; it does not claim b242 production is defective or fabricate a red/green run.",
+    "coverageLimits": "These callbacks use original in-process store/session fixtures and controlled openSource closures. They do not prove a physical cross-application launch, OS permission, real Shortcuts result delivery or mounted UI. The retained old class also contains a real UIApplication scene test, so a portable Foundation-only substitute would not qualify the whole class.",
+    "compilation": "NOT_RUN",
+    "discovery": "NOT_RUN",
+    "newEight": "NOT_RUN",
+    "wholeTwenty": "NOT_RUN",
+    "factoryTests": "UNCHANGED_NOT_REACCEPTED",
+    "native": "NOT_RUN",
+    "actualSelectedProfile": null,
+    "actualResolvedDependencies": null,
+    "actualExportedProduct": null,
+    "actualBuiltTestProduct": null,
+    "actualXctestrun": null,
+    "actualDevice": null,
+    "actualTestReceipt": null
+  },
+  "readset": [
+    {
+      "key": "base:AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+      "bytes": 202736,
+      "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b"
+    },
+    {
+      "key": "base:AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+      "bytes": 10087,
+      "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+    },
+    {
+      "key": "base:AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "bytes": 21778,
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+    },
+    {
+      "key": "base:AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+      "bytes": 43265,
+      "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+    },
+    {
+      "key": "baseTests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718"
+    },
+    {
+      "key": "originalTests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af"
+    },
+    {
+      "key": "handoffTests",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+      "gitBlob": "52c29e2833361cd3601df4e3fcf17900f494641f",
+      "bytes": 34945,
+      "sha256": "5486ef02a8bf7f68a2f0ab306ec2318f30b5e8f08983bbd6c6be1950e4e30ceb"
+    },
+    {
+      "key": "cancelSession",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516"
+    },
+    {
+      "key": "handoffSession",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "ref": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+      "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+      "bytes": 21702,
+      "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213"
+    },
+    {
+      "key": "Notebook4_b318_bridgeStore",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+    },
+    {
+      "key": "Notebook4_b318_bridgeContracts",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+    },
+    {
+      "key": "Notebook4_b318_ActionChannel",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+      "bytes": 5359,
+      "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e"
+    },
+    {
+      "key": "basePackage",
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Package.swift",
+      "ref": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+      "gitBlob": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "bytes": 103253,
+      "sha256": "c02935d93f271f1846a67d08bac20344e25fe98b94738f48ce12add805b803d5"
+    },
+    {
+      "key": "c67:store",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d"
+    },
+    {
+      "key": "c67:contracts",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+    }
+  ],
+  "unchangedScope": {
+    "productionSource": true,
+    "compositionTests": true,
+    "package": true,
+    "selectedProductsProfile": true,
+    "installer": true,
+    "generatedProjects": true,
+    "dependencyPins": true,
+    "locks": true,
+    "runtimeBootstrap": true,
+    "mediaPolicy": true,
+    "notebookConsumerRefs": true,
+    "deliveryProtocol": true
+  },
+  "operations": {
+    "gitRead": true,
+    "unreferencedPatchAndReceiptBlobCreation": true,
+    "sourceComposition": "Pure in-memory exact original append only",
+    "host": false,
+    "filesystemCheckout": false,
+    "compiler": false,
+    "test": false,
+    "CI": false,
+    "device": false,
+    "permission": false,
+    "export": false,
+    "installer": false,
+    "gitRef": false
+  },
+  "remainingPrerequisites": [
+    "Independent P review of the exact fifth-path source/patch and original-method identity.",
+    "Root expected-ref integration of only this authorized test path plus its evidence onto the accepted isolated Notebook candidate.",
+    "Original selected product/profile and dependency preparation, build/discovery and actual app-hosted result acceptance for the exact integrated identity; no production transplant or new harness.",
+    "Notebook owner/UI determine any subsequent authorized export or consumer repin from actual qualified artifacts."
+  ],
+  "independentPeer": {
+    "agent": "/root/presentation_sdk",
+    "status": "PENDING",
+    "durableReview": null
+  }
+}

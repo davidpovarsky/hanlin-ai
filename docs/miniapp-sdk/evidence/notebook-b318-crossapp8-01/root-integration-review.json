@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_ORIGINAL_NOTEBOOK_CROSSAPP8_TEST_ONLY_INTEGRATION",
+  "status": "CLEAR_SOURCE_ONLY_NATIVE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "integrator": "/root",
+  "rootAgent": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "parent": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+  "baseTree": "bdbb4567dccdb43a04e1b70150b2bdd504f05985",
+  "authorization": "msg-beb94dda1e524239b8e1ca5aa8550d09",
+  "branch": "fix/notebook-session-factory-b318-20261211-3be487f3",
+  "onlyProductDelta": {
+    "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+    "oldBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+    "newBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+    "mode": "100644",
+    "oldBytes": 17662,
+    "newBytes": 40566,
+    "insertionBytes": 22904,
+    "addedLines": 433,
+    "removedLines": 0,
+    "wholeOriginalPrefixAndFooterExact": true,
+    "wholeInverseReconstructsBase": true,
+    "oldMethods": 12,
+    "newOriginalMethods": 8,
+    "sourceTotalMethods": 20
+  },
+  "newMethodNames": [
+    "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+    "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+    "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+    "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+    "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+    "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+    "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+    "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry"
+  ],
+  "preservation": {
+    "fourAcceptedB242Bodies": [
+      "24e405b0a4dce807d14b4e052172b1b7c029222e",
+      "c36f436651a4058454f848407c0334694e9b3796",
+      "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "e5ede47880e38693fa628ad345c7a4a63e22b513"
+    ],
+    "noActionChannelTransplant": true,
+    "noLockOrPackageOrWorkflowChanges": true,
+    "noHostOrLiveProfileMutation": true
+  },
+  "semanticScope": [
+    "Retired callbacks cannot read/write attachments, complete, cancel or return a reloaded invocation.",
+    "Native completion and UI close/cancel retain the same original generation and durable terminal result.",
+    "Exact UTF-8 retry and conflict checks retain byte-distinct source results and return acknowledgements.",
+    "Original synchronous and awaited source-open cases preserve the committed winner across close/reentrancy.",
+    "A cancelled bound Task cannot mutate the still-current invocation; independent owner/callback retry remains valid."
+  ],
+  "evidence": {
+    "source": "5a436aa9f6a21fdc3f6de07e266d2108c5121bce",
+    "patch": "1e63234432128bb4ee29fda66f61627057b7872c",
+    "authorReadback": "12bff7e8992d09dd873d23f35fe11812f26efe46",
+    "independentPeer": "4e68d015a052ded2ca4a032506d4465f39dbc1c0"
+  },
+  "notClaimed": [
+    "native discovery or20-case execution",
+    "Factory10 or native59 acceptance",
+    "Application export or original Metro preparation",
+    "consumer repin or finalmerge",
+    "signing/TestFlight"
+  ]
+}

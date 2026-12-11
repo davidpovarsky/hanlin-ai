@@ -1,0 +1,48 @@
+{
+  "kind": "OriginalCrossAppEightMethodAuthorReadback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/miniapps_share",
+  "fixedBase": "b242edaa4aaa1e8fe4ceb3809ed2602cae2ac847",
+  "candidateCommit": null,
+  "sourcePath": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+  "mode": "100644",
+  "files": [
+    {
+      "role": "Original reused candidate",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "fullRemoteReadbackExact": true,
+      "reusedExistingOriginalBlob": true
+    },
+    {
+      "role": "Strict single-hunk SOURCE.patch",
+      "gitBlob": "1e63234432128bb4ee29fda66f61627057b7872c",
+      "bytes": 23701,
+      "sha256": "c3895304b647bf9d27af599b4012f72892d04290b55f6b1275c42fa4a5a7ad27",
+      "fullCreateAndReadbackExact": true
+    },
+    {
+      "role": "SOURCE-RECEIPT.json",
+      "gitBlob": "5a436aa9f6a21fdc3f6de07e266d2108c5121bce",
+      "bytes": 60948,
+      "sha256": "ea35a06efcbf64dcd3284dbf9c72bf65e9634c6a82ff96c4f236d0a9819494eb",
+      "fullCreateAndReadbackExact": true
+    }
+  ],
+  "payloadCount": 3,
+  "payloadBytes": 125215,
+  "originalPrefixAndFooterExact": true,
+  "fullAppendForwardAndInverseExact": true,
+  "originalMethodCount": 12,
+  "addedOriginalMethods": 8,
+  "currentSourceMethodCount": 20,
+  "fourAcceptedCompositionBodiesUnchanged": true,
+  "sourceOnly": true,
+  "compilerStatus": "NOT_RUN",
+  "testsStatus": "NOT_RUN",
+  "hostAction": false,
+  "refAction": false,
+  "independentPeerAgent": "/root/presentation_sdk",
+  "peerStatusAtAuthorSnapshot": "Operative append and patch clear; final provenance/membership pending"
+}
