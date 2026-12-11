@@ -234,9 +234,9 @@ struct ChatMarkdownViewLifetimeTests {
         var rows: [String] = []
         func visit(_ object: NSObject, depth: Int) {
             guard visited.insert(ObjectIdentifier(object)).inserted else { return }
-            let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            let identifier = nativeAccessibilityIdentifier(of: object)
             let view = object as? UIView
-            rows.append("depth=\(depth) type=\(String(reflecting: type(of: object))) id=\(String(reflecting: identifier)) element=\(object.isAccessibilityElement) traits=\(object.accessibilityTraits.rawValue) label=\(String(reflecting: object.accessibilityLabel)) value=\(String(reflecting: object.accessibilityValue)) attached=\(view?.window != nil) frame=\(String(describing: view?.frame))")
+            rows.append("depth=\(depth) type=\(String(reflecting: type(of: object))) id=\(String(reflecting: identifier)) conformsIdentification=\(object is any UIAccessibilityIdentification) respondsIdentifier=\(object.responds(to: #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier))) element=\(object.isAccessibilityElement) traits=\(object.accessibilityTraits.rawValue) label=\(String(reflecting: object.accessibilityLabel)) value=\(String(reflecting: object.accessibilityValue)) attached=\(view?.window != nil) frame=\(String(describing: view?.frame))")
             if let text = object as? UITextView {
                 rows.append("nativeText=\(String(reflecting: text.textStorage.string))")
             }
@@ -259,11 +259,21 @@ struct ChatMarkdownViewLifetimeTests {
         return rows.joined(separator: "\n")
     }
 
+    /// Read the same public UIKit identifier from each actual semantic object.
+    private func nativeAccessibilityIdentifier(of object: NSObject) -> String? {
+        if let identified = object as? any UIAccessibilityIdentification {
+            return identified.accessibilityIdentifier
+        }
+        let getter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)
+        guard object.responds(to: getter) else { return nil }
+        return object.perform(getter)?.takeUnretainedValue() as? String
+    }
+
     private func liveAnswerElement(in root: NSObject) -> NSObject? {
         var visited: Set<ObjectIdentifier> = []
         func find(_ object: NSObject) -> NSObject? {
             guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
-            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            if nativeAccessibilityIdentifier(of: object)
                 == "hanlin-ml231-original-answer" { return object }
             if let view = object as? UIView {
                 for child in view.subviews { if let found = find(child) { return found } }

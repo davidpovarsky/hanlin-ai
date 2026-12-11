@@ -231,11 +231,20 @@ struct HanlinThinkingLevelPickerTests {
         }
     }
 
+    private func nativeAccessibilityIdentifier(_ object: NSObject) -> String? {
+        if let identified = object as? any UIAccessibilityIdentification {
+            return identified.accessibilityIdentifier
+        }
+        let getter = #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier)
+        guard object.responds(to: getter) else { return nil }
+        return object.perform(getter)?.takeUnretainedValue() as? String
+    }
+
     private func element(in view: UIView) -> NSObject? {
         var visited: Set<ObjectIdentifier> = []
         func find(_ object: NSObject) -> NSObject? {
             guard visited.insert(ObjectIdentifier(object)).inserted else { return nil }
-            if (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            if nativeAccessibilityIdentifier(object)
                 == "hanlin-general-thinking-length-picker" { return object }
             if let view = object as? UIView {
                 for child in view.subviews { if let found = find(child) { return found } }
@@ -298,7 +307,7 @@ struct HanlinThinkingLevelPickerTests {
         }
         visit(diagnostics.view, path: "host.view")
         let candidateIndexes = nodes.indices.filter {
-            (nodes[$0].object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            nativeAccessibilityIdentifier(nodes[$0].object)
                 == "hanlin-general-thinking-length-picker"
         }
         var report = [
@@ -313,9 +322,9 @@ struct HanlinThinkingLevelPickerTests {
         }
         for (index, node) in nodes.enumerated() {
             let object = node.object
-            let identifier = (object as? any UIAccessibilityIdentification)?.accessibilityIdentifier
+            let identifier = nativeAccessibilityIdentifier(object)
             let attached = (object as? UIView).map { "windowMatches=\($0.window === diagnostics.window) hasWindow=\($0.window != nil)" } ?? "notUIView"
-            report.append("subtree[\(index)] path=\(node.path) type=\(String(reflecting: type(of: object))) isAccessibilityElement=\(object.isAccessibilityElement) id=\(String(reflecting: identifier)) traits=\(object.accessibilityTraits.rawValue) label=\(String(reflecting: object.accessibilityLabel)) value=\(String(reflecting: object.accessibilityValue)) frame=\(object.accessibilityFrame) \(attached)")
+            report.append("subtree[\(index)] path=\(node.path) type=\(String(reflecting: type(of: object))) isAccessibilityElement=\(object.isAccessibilityElement) id=\(String(reflecting: identifier)) identificationConformance=\(object is any UIAccessibilityIdentification) respondsToIdentifier=\(object.responds(to: #selector(getter: UIAccessibilityIdentification.accessibilityIdentifier))) traits=\(object.accessibilityTraits.rawValue) label=\(String(reflecting: object.accessibilityLabel)) value=\(String(reflecting: object.accessibilityValue)) frame=\(object.accessibilityFrame) \(attached)")
         }
         return report.joined(separator: "\n")
     }
