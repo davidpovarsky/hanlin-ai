@@ -1,0 +1,7 @@
+{"realSubprocesses": [{"name": "baseline", "seconds": 0.11266056506428868, "pid": 1010656, "reaped": true, "saturatedBytes": 0, "parentOnlyImports": ["argparse", "hashlib", "tempfile", "uuid"]}, {"name": "candidate", "seconds": 0.09251788898836821, "pid": 1010657, "reaped": true, "saturatedBytes": 0, "parentOnlyImports": []}, {"name": "candidate-full-pipe", "seconds": 0.09547440300229937, "pid": 1010658, "reaped": true, "saturatedBytes": 65536, "parentOnlyImports": []}], "originalThreeSecondBound": true, "exceptionProtocolPreserved": true, "nativeAcceptanceClaim": false}
+test_exact_child_skips_parent_imports_preserves_protocol_and_full_pipe (test_child_startup.ChildStartupTest.test_exact_child_skips_parent_imports_preserves_protocol_and_full_pipe) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.318s
+
+OK

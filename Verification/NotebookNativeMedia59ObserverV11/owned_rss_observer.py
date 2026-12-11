@@ -8,22 +8,61 @@ exit) and perform its existing owned-process/device cleanup. All writes stay in
 the caller's new evidence directory. Python 3.9+, macOS command adapters.
 """
 
-import argparse
+# Only the exact existing snapshot CLI skips parent-only command/report imports.
+# This earliest marker follows only the small interpreter/core OS imports. It
+# cannot prove when exec began; missing best-effort output proves no API cause.
+import os
+import sys
+import time
+import stat
+
+_CHILD_STAGE_PREFIX = "NOTEBOOK_NATIVE59_CHILD_STAGE "
+_CHILD_STAGE_NAMES = ("python-entry", "imports-ready", "collector-entry")
+_CHILD_STAGE_MEMORY = []
+_CHILD_STAGE_COUNTS = dict(attempted=0, dropped=0)
+_IS_PUBLIC_SNAPSHOT_CHILD = (__name__ == "__main__" and len(sys.argv) == 3
+                             and sys.argv[1] == "--public-libproc-snapshot")
+
+
+def emit_child_stage(stage):
+    if stage not in _CHILD_STAGE_NAMES:
+        raise ValueError("invalid child startup stage")
+    item = dict(stage=stage, pid=os.getpid(), monotonic=time.monotonic())
+    _CHILD_STAGE_MEMORY.append(item)
+    del _CHILD_STAGE_MEMORY[:-3]
+    _CHILD_STAGE_COUNTS["attempted"] += 1
+    # Fixed enum/numeric JSON only. Do not import json/argparse/hashlib merely
+    # to announce that child Python code has started.
+    wire = ('%s{"stage":"%s","pid":%d,"monotonic":%r}\n' %
+            (_CHILD_STAGE_PREFIX, stage, item["pid"], item["monotonic"])).encode("ascii")
+    try:
+        fd = sys.stderr.fileno()
+        if not stat.S_ISFIFO(os.fstat(fd).st_mode) or len(wire) > 512:
+            _CHILD_STAGE_COUNTS["dropped"] += 1
+            return
+        os.set_blocking(fd, False)
+        if os.write(fd, wire) != len(wire):
+            _CHILD_STAGE_COUNTS["dropped"] += 1
+    except (OSError, ValueError, TypeError, OverflowError, AttributeError):
+        _CHILD_STAGE_COUNTS["dropped"] += 1
+
+
+if _IS_PUBLIC_SNAPSHOT_CHILD:
+    emit_child_stage("python-entry")
+else:
+    import argparse
+    import hashlib
+    import tempfile
+    import uuid
+
 from collections import deque
 import math
 import datetime as dt
-import hashlib
 import json
-import os
 from pathlib import Path
 import re
 import shlex
-import stat
 import subprocess
-import sys
-import tempfile
-import time
-import uuid
 
 GIB = 1024 ** 3
 
@@ -188,13 +227,69 @@ def api_trace_from_error(error, *, first_snapshot_timeout=False):
 
 
 
-def api_trace_transport_from_error(error):
+def sanitized_child_stages(records):
+    if not isinstance(records, (list, tuple)):
+        return []
+    result = []
+    for item in records:
+        if not isinstance(item, dict) or set(item) != {"stage", "pid", "monotonic"}:
+            continue
+        if item["stage"] not in _CHILD_STAGE_NAMES or type(item["pid"]) is not int or item["pid"] <= 0:
+            continue
+        moment = item["monotonic"]
+        if type(moment) not in (int, float) or moment < 0:
+            continue
+        try:
+            if not math.isfinite(moment):
+                continue
+        except OverflowError:
+            continue
+        result.append(dict(item))
+    return result[-3:]
+
+
+def child_stages_from_stderr(raw):
+    if isinstance(raw, bytes):
+        raw = raw[:8192].decode("utf-8", "replace")
+    if not isinstance(raw, str):
+        return []
+    # These are startup markers, before the potentially large global API trace.
+    # Keep its bounded head; a tail-only scan would discard all three markers.
+    records = []
+    for line in raw[:8192].splitlines():
+        if not line.startswith(_CHILD_STAGE_PREFIX) or len(line) > 512:
+            continue
+        try:
+            records.append(json.loads(line[len(_CHILD_STAGE_PREFIX):]))
+        except (ValueError, TypeError):
+            continue
+    return sanitized_child_stages(records)
+
+
+def child_stages_from_error(error, *, first_snapshot_timeout=False):
     seen = set()
     for _ in range(8):
         if error is None or id(error) in seen:
             break
         seen.add(id(error))
-        counts = getattr(error, "public_api_trace_transport", None)
+        attribute = ("first_snapshot_timeout_child_stages" if first_snapshot_timeout
+                     else "public_child_stages")
+        trace = sanitized_child_stages(getattr(error, attribute, []))
+        if not first_snapshot_timeout and not trace and isinstance(error, subprocess.TimeoutExpired):
+            trace = child_stages_from_stderr(error.stderr)
+        if trace:
+            return trace
+        error = error.__cause__ or error.__context__
+    return []
+
+
+def api_trace_transport_from_error(error, *, attribute="public_api_trace_transport"):
+    seen = set()
+    for _ in range(8):
+        if error is None or id(error) in seen:
+            break
+        seen.add(id(error))
+        counts = getattr(error, attribute, None)
         if counts is not None:
             return api_trace_transport_status(counts)
         error = error.__cause__ or error.__context__
@@ -584,11 +679,15 @@ def public_snapshot_request(request):
         failure = MetadataTransition(result["error"])
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
         failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
+        failure.public_child_stages = sanitized_child_stages(result.get("childStages", []))
+        failure.public_child_stage_transport = api_trace_transport_status(result.get("childStageTransport"))
         raise failure
     if result.get("state") != "OK":
         failure = ObservationError(result.get("error", "public snapshot has no complete result"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
         failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
+        failure.public_child_stages = sanitized_child_stages(result.get("childStages", []))
+        failure.public_child_stage_transport = api_trace_transport_status(result.get("childStageTransport"))
         raise failure
     value = result["value"]
     for key in ("rows", "births", "arguments"):
@@ -605,17 +704,25 @@ def births_for(pids):
 
 def public_snapshot_child():
     reset_api_trace()
+    emit_child_stage("imports-ready")
     try:
-        value = collect_public_snapshot(json.loads(sys.argv[2]), api=TracedPublicLibproc())
+        request = json.loads(sys.argv[2])
+        api = TracedPublicLibproc()
+        emit_child_stage("collector-entry")
+        value = collect_public_snapshot(request, api=api)
         result = dict(state="OK", value=value)
     except MetadataTransition as error:
         result = dict(state="RETRY", error=str(error),
                       apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL),
-                      apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT))
+                      apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT),
+                      childStages=sanitized_child_stages(_CHILD_STAGE_MEMORY),
+                      childStageTransport=api_trace_transport_status(_CHILD_STAGE_COUNTS))
     except BaseException as error:
         result = dict(state="ABORT", error=repr(error),
                       apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL),
-                      apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT))
+                      apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT),
+                      childStages=sanitized_child_stages(_CHILD_STAGE_MEMORY),
+                      childStageTransport=api_trace_transport_status(_CHILD_STAGE_COUNTS))
     print(json.dumps(result, sort_keys=True))
     return 0
 
@@ -871,6 +978,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
     """One timeout retry may use a remaining original metadata attempt, never a new budget."""
     timeout_retries = 0
     first_timeout_trace = []
+    first_timeout_child_stages = []
     for metadata_attempt in range(4):
         try:
             require_sample_deadline(deadline)
@@ -895,7 +1003,9 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
         except SnapshotChildTimeout as error:
             if not timeout_retries:
                 first_timeout_trace = api_trace_from_error(error)
+                first_timeout_child_stages = child_stages_from_error(error)
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
+            error.first_snapshot_timeout_child_stages = first_timeout_child_stages
             if timeout_retries or metadata_attempt == 3:
                 raise
             if time.monotonic() + 3 > deadline:
@@ -906,12 +1016,14 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             # new process group, scope update, cached sample, or LIVE publication.
         except MetadataTransition as error:
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
+            error.first_snapshot_timeout_child_stages = first_timeout_child_stages
             if metadata_attempt == 3:
                 raise
             require_sample_deadline(deadline)
             time.sleep(0.05)
         except BaseException as error:
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
+            error.first_snapshot_timeout_child_stages = first_timeout_child_stages
             raise
     raise ObservationError("original bounded snapshot attempts exhausted")
 
@@ -1050,6 +1162,11 @@ def main():
     except BaseException as error:
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
                        publicAPITraceTail=api_trace_from_error(error),
+                       publicSnapshotChildStages=child_stages_from_error(error),
+                       firstSnapshotTimeoutChildStages=child_stages_from_error(error, first_snapshot_timeout=True),
+                       publicSnapshotChildStageTransport=api_trace_transport_from_error(
+                           error, attribute="public_child_stage_transport"),
+                       firstSnapshotTimeoutChildStageTransport=api_trace_transport_status(),
                        publicAPITraceTransport=api_trace_transport_from_error(error),
                        firstSnapshotTimeoutAPITraceTransport=api_trace_transport_status(),
                        firstSnapshotTimeoutAPITraceTail=api_trace_from_error(

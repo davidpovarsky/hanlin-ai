@@ -1,0 +1,107 @@
+{
+  "actualFailureReference": {
+    "cause": "NOT_ESTABLISHED",
+    "nativeCases": 0,
+    "observerResultSHA256": "a30441360c897e13e996635b35645232b27ea1385aaa21972145eabf92c1db4a",
+    "run": "Mac1 native59 recovery05",
+    "sourceHelper": "a913c8916332296c7eaa26e10c0c21fb2085c3936523574107ff88e95518d491"
+  },
+  "at": "2026-12-11T06:14:52.977959+00:00",
+  "baseCommit": "e1ed10e89d4fe17e72fb44d7fcb6448172572043",
+  "baselineParentOnlyImports": [
+    "argparse",
+    "hashlib",
+    "tempfile",
+    "uuid"
+  ],
+  "candidateOriginalErrorAndStateSameAsFrozenBaseline": true,
+  "candidateParentOnlyImports": [],
+  "childStageSemantics": "Separate sanitized max3 records from bounded8192-byte stderr head. python-entry occurs after small core OS imports, not at exec. imports-ready precedes adapter initialization; collector-entry follows request parse and adapter construction. Missing best-effort marker proves no cause.",
+  "diffSHA256": "8ce8ad333c836ddc3664007ca50e08c96baee69eda23bb027e3d83c9f908118a",
+  "distinctTestMethods": 1,
+  "duplicateInvocationReason": "An actual remaining risk was found: tail-only parsing loses early stages behind >262KB API traces. Added bounded8192-byte-head handling and300KB-following-output assertion; repeated only this focused method.",
+  "finalActualChildSeconds": [
+    0.10361240897327662,
+    0.09660286200232804,
+    0.10186770302243531
+  ],
+  "finalAllChildrenReaped": true,
+  "finalLogSHA256": "5803a271796cc9181e8bb6d7ff650f50a16d82819790ac6cb60e61c17fe7bd54",
+  "helperSHA256": "22aa06219b71afb4c73c21544bb575aed90f26024a4293e4542a74e02d332312",
+  "methodInvocations": 2,
+  "nativeAcceptanceClaim": false,
+  "original65Rerun": false,
+  "originalChildLimitSeconds": 3,
+  "originalLiveLimitSeconds": 8,
+  "parentOnlyNameUseMap": {
+    "argparse": [
+      "main"
+    ],
+    "hashlib": [
+      "new_device_birth_floor",
+      "read_phases",
+      "ObserverDispatch",
+      "main"
+    ],
+    "tempfile": [
+      "atomic_json"
+    ],
+    "uuid": [
+      "main"
+    ]
+  },
+  "priorFocusedPassLogSHA256": "06f0ba183c9c7df8b8965cc66e2975a2f2632711d49ba2a335ce5244b4aca2af",
+  "priorRealThreeSecondTimeoutRerun": false,
+  "qualificationPlatform": "GCP Linux; actual original ABORT at unavailable Darwin libproc, not a macOS collector or native pass",
+  "realSubprocessesPerInvocation": 3,
+  "saturatedPipeBytes": 65536,
+  "snapshotRetryControlASTIdenticalAfterRemovingOnlyNewDiagnosticAssignments": true,
+  "startupTransport": "one FIFO-only nonblocking atomic <=512-byte write; no retry/fallback. Drops retained in completed-child memory JSON; timeout counters unknown.",
+  "status": "PASS_STARTUP_PROTOCOL_TRANSPORT_ONLY",
+  "testSHA256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+  "unchangedDefinitions": [
+    "ObservationError",
+    "SnapshotChildTimeout",
+    "MetadataTransition",
+    "ProcessDisappeared",
+    "utc",
+    "atomic_json",
+    "sanitized_api_trace",
+    "reset_api_trace",
+    "api_trace_transport_status",
+    "emit_api_trace",
+    "api_trace_from_stderr",
+    "api_trace_from_error",
+    "command",
+    "parse_processes",
+    "PublicLibproc",
+    "TracedPublicLibproc",
+    "parse_public_argv",
+    "same_process_metadata",
+    "checked_public_detail",
+    "parse_old_zombie_metadata",
+    "verify_old_zombie_census_pid",
+    "verify_exited_census_pid",
+    "collect_public_snapshot",
+    "births_for",
+    "new_device_birth_floor",
+    "exact_launchers",
+    "descendants",
+    "read_phases",
+    "precise_process_lifetime",
+    "OwnedScope",
+    "ObserverDispatch",
+    "require_sample_deadline",
+    "machine_sample",
+    "evaluate"
+  ],
+  "unchangedTestFileHashes": {
+    "test_api_trace.py": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+    "test_nonblocking_trace.py": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94",
+    "test_owned_rss_observer.py": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+    "test_public_census_exit.py": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+    "test_public_old_zombie.py": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+    "test_snapshot_retry_trace.py": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+    "test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b"
+  }
+}

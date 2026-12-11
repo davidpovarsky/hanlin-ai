@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-11T06:14:37.759207+00:00",
+  "changeFromPriorReview": "Only startup-stage parsing now scans bounded8192-byte/character stderr HEAD rather than262144 TAIL; API trace parsing remains untouched. Independent reverse substitution restores exact prior68649 helper hash. Removing only300KB-following-trace assertion restores exact prior17def test hash.",
+  "decision": "ACCEPTED_FINAL_SOURCE_AND_RECORDED_GCP_QUALIFICATION_NATIVE_NOT_CLAIMED",
+  "diffSHA256": "8ce8ad333c836ddc3664007ca50e08c96baee69eda23bb027e3d83c9f908118a",
+  "finalLogSHA256": "5803a271796cc9181e8bb6d7ff650f50a16d82819790ac6cb60e61c17fe7bd54",
+  "helperSHA256": "22aa06219b71afb4c73c21544bb575aed90f26024a4293e4542a74e02d332312",
+  "limits": "No Mac startup timing, API-hang root cause, native59 acceptance or complete3s retry availability is inferred. Existing runner admits only at fresh joined resource fit.",
+  "priorReviewSHA256": "71f225e90c06c4479020f48995ecfb10cd8b5780b05a496cbb3531ba5c628dbc",
+  "qualifiedInvocations": {
+    "actualInvocations": 2,
+    "distinctMethods": 1,
+    "nativeRuns": 0,
+    "reasonForSecondInvocation": "Concrete newly identified startup-marker eviction risk; final raw5803 preserved separately from original06f0.",
+    "reviewerInvocations": 0
+  },
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "schema": 1,
+  "testSHA256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+  "unchanged": "Complete fresh census, all original public adapters, command3s, original8s freshness, four snapshot attempts, one typed retry, births, scope, physical footprint, policies and ownership cleanup remain as previously reviewed.",
+  "whyRequired": "A large global API diagnostic tail could evict all initial startup stages; head parsing preserves the three bounded startup milestones without broadening output or altering sampling."
+}
