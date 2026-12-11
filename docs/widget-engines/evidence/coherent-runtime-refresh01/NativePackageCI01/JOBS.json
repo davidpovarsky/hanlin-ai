@@ -1,0 +1,180 @@
+[
+  {
+    "id": 149798167855,
+    "run_id": 48730436179,
+    "workflow_name": "Validate Expo Runtime Spike",
+    "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48730436179",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTTRem88AAAAi4KqlLw",
+    "head_sha": "457f9202488acc54f914d7513b21c25b665907d0",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/149798167855",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48730436179/job/149798167855",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-11T06:42:39Z",
+    "started_at": "2026-12-11T06:42:40Z",
+    "completed_at": "2026-12-11T06:48:46Z",
+    "name": "Compile widget source and execute package regression tests",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-11T06:42:41Z",
+        "completed_at": "2026-12-11T06:42:42Z"
+      },
+      {
+        "name": "Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-11T06:42:42Z",
+        "completed_at": "2026-12-11T06:43:02Z"
+      },
+      {
+        "name": "Run actions/setup-node@v7.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-11T06:43:02Z",
+        "completed_at": "2026-12-11T06:43:08Z"
+      },
+      {
+        "name": "Select stable SDK without changing the runner default",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-11T06:43:08Z",
+        "completed_at": "2026-12-11T06:43:11Z"
+      },
+      {
+        "name": "Run actions/cache/restore@v6.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-11T06:43:11Z",
+        "completed_at": "2026-12-11T06:43:12Z"
+      },
+      {
+        "name": "Compiler and fixture semantics",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6,
+        "started_at": "2026-12-11T06:43:12Z",
+        "completed_at": "2026-12-11T06:43:15Z"
+      },
+      {
+        "name": "Focused widget and affected importer regressions",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-11T06:43:15Z",
+        "completed_at": "2026-12-11T06:48:19Z"
+      },
+      {
+        "name": "Run actions/cache/save@v6.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-11T06:48:19Z",
+        "completed_at": "2026-12-11T06:48:40Z"
+      },
+      {
+        "name": "Run actions/upload-artifact@v7.0.2",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-11T06:48:40Z",
+        "completed_at": "2026-12-11T06:48:41Z"
+      },
+      {
+        "name": "Post Run actions/setup-node@v7.1.0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-11T06:48:41Z",
+        "completed_at": "2026-12-11T06:48:41Z"
+      },
+      {
+        "name": "Post Run actions/checkout@v7.0.1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-11T06:48:41Z",
+        "completed_at": "2026-12-11T06:48:42Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-11T06:48:42Z",
+        "completed_at": "2026-12-11T06:48:44Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/149798167855",
+    "labels": [
+      "xcode-27"
+    ],
+    "runner_id": 1000031723,
+    "runner_name": "GitHub Actions 1000031723",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  {
+    "id": 149798169386,
+    "run_id": 48730436179,
+    "workflow_name": "Validate Expo Runtime Spike",
+    "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48730436179",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTTRem88AAAAi4KqrKg",
+    "head_sha": "457f9202488acc54f914d7513b21c25b665907d0",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/149798169386",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48730436179/job/149798169386",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-11T06:42:39Z",
+    "started_at": "2026-12-11T06:42:39Z",
+    "completed_at": "2026-12-11T06:42:38Z",
+    "name": "Compile and link source-only Expo widget subset",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/149798169386",
+    "labels": [
+      "xcode-27"
+    ],
+    "runner_id": null,
+    "runner_name": null,
+    "runner_group_id": null,
+    "runner_group_name": null
+  },
+  {
+    "id": 149798170088,
+    "run_id": 48730436179,
+    "workflow_name": "Validate Expo Runtime Spike",
+    "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/runs/48730436179",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTTRem88AAAAi4Kqt6A",
+    "head_sha": "457f9202488acc54f914d7513b21c25b665907d0",
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/jobs/149798170088",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48730436179/job/149798170088",
+    "status": "completed",
+    "conclusion": "skipped",
+    "created_at": "2026-12-11T06:42:39Z",
+    "started_at": "2026-12-11T06:42:39Z",
+    "completed_at": "2026-12-11T06:42:38Z",
+    "name": "Compile and test Hanlin Expo runtime on macOS",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/check-runs/149798170088",
+    "labels": [
+      "xcode-27"
+    ],
+    "runner_id": null,
+    "runner_name": null,
+    "runner_group_id": null,
+    "runner_group_name": null
+  }
+]

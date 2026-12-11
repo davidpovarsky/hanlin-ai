@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 1,
+  "status": "READY_ORIGINAL_APPLICATION6_ROUTE_AND_CONTROLLED_RUNTIME_ONLY_BASELINE_SOURCE_REVIEW",
+  "reviewer": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "actualSource": {
+    "head": "457f9202488acc54f914d7513b21c25b665907d0",
+    "tree": "039082360999905e3b1d39ccbcc2b10d29cdbb4b",
+    "soleParent": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+    "branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+    "restCommitChangedFiles": 38,
+    "modified": 16,
+    "added": 22,
+    "sourceEvidence": "Fresh exact Git commit record plus REST commit files, current workflow/planner/map and test bodies fetched at457f. No current run result read or claimed."
+  },
+  "application6": {
+    "workflow": {
+      "id": 310046367,
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "source": {
+        "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+        "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+        "bytes": 229248,
+        "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+      },
+      "registration": "Existing registered workflow; no registration mutation or new workflow."
+    },
+    "all25ExistingInputs": {
+      "composer_validation_only": false,
+      "composer_expected_sha": "",
+      "nativescript_metadata_validation_only": false,
+      "runtime_job_foundation_only": false,
+      "markdown_renderer_validation_only": false,
+      "code_fence_webkit_validation_only": false,
+      "diagnostics_capture_validation_only": false,
+      "scripting_package_test_filter": "",
+      "testflight_upload": false,
+      "testflight_existing_build_number": "",
+      "testflight_audience_source_build": "",
+      "runtime_bundle_only": false,
+      "runtime_bundle_artifact_run_id": "",
+      "runtime_publish_release": false,
+      "runtime_reuse_artifacts_run_id": "",
+      "phase1_validation_only": false,
+      "fast_validation_only": false,
+      "nativescript_poc_only": false,
+      "force_clean_build": false,
+      "measure_warm_rebuild": false,
+      "simulator_e2e_only": false,
+      "full_validation": false,
+      "compare_base_sha": "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+      "target_validation_group": "exact_test_selector",
+      "exact_test_selector": "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+    },
+    "dispatchArgv": [
+      "gh",
+      "workflow",
+      "run",
+      "310046367",
+      "--repo",
+      "davidpovarsky/hanlin-ai",
+      "--ref",
+      "fix/coherent-widget-runtime-20261211-3be487f3",
+      "--json"
+    ],
+    "dispatchStdin": "Use the all25ExistingInputs object as the --json stdin value.",
+    "beforeDispatch": "Root must confirm this owned branch still resolves to exact457f. The workflow has no arbitrary source override; checkout uses the selected workflow_dispatch ref. Join the resulting run's actual head_sha before attributing results.",
+    "originalPlannerArgv": [
+      "python3",
+      "Scripts/CI/plan_affected_validation.py",
+      "--event-name",
+      "workflow_dispatch",
+      "--base-sha",
+      "82bb6f366f8782c6fe747dc0a677dc2fce1bdefd",
+      "--head-sha",
+      "457f9202488acc54f914d7513b21c25b665907d0",
+      "--target-group",
+      "exact_test_selector",
+      "--exact-test-selector",
+      "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+      "--json-output",
+      "ci-validation-plan.json"
+    ],
+    "truthfulChangedPathMapping": [
+      {
+        "count": 12,
+        "paths": "Eleven original native Swift outputs plus exact8d98 session fixture",
+        "component": "platform_contracts",
+        "pattern": "Packages/HanlinPlatform/**",
+        "proof": "Original match_pattern prefix branch."
+      },
+      {
+        "count": 2,
+        "paths": [
+          "Scripts/MiniApps/refresh-original-sources.mjs",
+          "Scripts/MiniApps/Tests/upstream-resolution.test.mjs"
+        ],
+        "component": "ci_router",
+        "pattern": "Scripts/*.mjs",
+        "proof": "Original fnmatch fallback. Python fnmatch '*' spans separators; these exact nested paths match without a map edit."
+      },
+      {
+        "count": 3,
+        "paths": [
+          "Scripts/MiniApps/scriptwidget/upstream/scriptWidgetAPI.js",
+          "Scripts/MiniApps/scriptwidget/upstream/dataAPICatalog.js",
+          "Scripts/MiniApps/scriptwidget/upstream/provenance.json"
+        ],
+        "component": "runtimecore_host",
+        "pattern": "Scripts/MiniApps/scriptwidget/**",
+        "proof": "Original match_pattern prefix branch."
+      },
+      {
+        "count": 21,
+        "paths": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json plus20 actual files under docs/widget-engines/evidence/coherent-runtime-refresh01/",
+        "component": null,
+        "pattern": "docs/**",
+        "classification": "existing no-impact pattern; no provider/product source path is hidden here."
+      }
+    ],
+    "unmappedPaths": [],
+    "mappingReasoningBoundary": "Source-level exact matching witnesses and unchanged original branch analysis; the planner was not executed in this lane. Its pre-selector unmapped guard remains intact.",
+    "expectedOriginalPlanner": {
+      "selectedGroups": [
+        "app_unit_tests",
+        "runtimecore_host"
+      ],
+      "runPhase1": false,
+      "runCIRouter": false,
+      "runRuntimeCoreHost": true,
+      "runSimulatorJob": true,
+      "runSimulatorUnit": true,
+      "runSimulatorTargetedUI": false,
+      "runDeviceBuild": false,
+      "runIPAPackaging": false,
+      "simulatorConfiguration": "Debug",
+      "simulatorUnitFilter": "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+      "simulatorBuildForTestingArgs": "-only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+      "allUnrelatedGroupsFalse": true,
+      "changedFileCount": 38,
+      "noImpactOnlyCount": 21
+    },
+    "selectors": [
+      "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+      "AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+    ],
+    "allSixMethodsPresentInExactCurrentFixture": true,
+    "preservedHostPrerequisite": "Catalog/provenance changes activate original run_runtimecore_host even under exact selection (planner lines775–779). Current Host resources must be prepared and original RuntimeCore preflight admitted before native application testing. No attempt is made to suppress this dependency.",
+    "acceptance": {
+      "expectedActualMethods": 6,
+      "required": "Actual six Passed nodes and natural xcodebuild0, none omitted/skipped. Original b19 verifier establishes presence, while xcodebuild retains case failures.",
+      "host": "AI_Hanlin.app / com.itorah.chavrusachat",
+      "scheme": "AI_HLY",
+      "configuration": "Debug",
+      "testTarget": "AI_HLYTests",
+      "originalJobs": {
+        "plannerMinutes": 15,
+        "nativeMinutes": 240,
+        "summaryMinutes": 15
+      },
+      "perMethodAllowanceSeconds": 300,
+      "result": null
+    },
+    "sourceRefreshBoundary": "Original app route resolves current upstreams again and saves original input patch/resolution evidence. Join the actual post-refresh source vector to package-tested457f; any changed upstream must remain a separate source fact and be reviewed, not silently attributed to457f."
+  },
+  "baseline": {
+    "status": "SOURCE_READY_NO_BASELINE_REF_CREATED_NO_EXECUTION",
+    "workflow": {
+      "id": 360824688,
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "source": {
+        "path": ".github/workflows/validate-expo-runtime-spike.yml",
+        "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+        "bytes": 34832,
+        "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+      }
+    },
+    "unchangedInputs": {
+      "validation_scope": "widget-package",
+      "simulator_suite": "all",
+      "package_test_filter": "HanlinOriginalWidgetSessionTests.*originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits",
+      "simulator_tests": ""
+    },
+    "originalNativeArgv": [
+      "swift",
+      "test",
+      "--package-path",
+      "Packages/HanlinPlatform",
+      "--filter",
+      "HanlinOriginalWidgetSessionTests.*originalSettingsAreLazyAndReadOnlyWithoutLosingXMLSessionLimits"
+    ],
+    "filterSupport": "Existing package_test_filter is a string/regex input forwarded verbatim and quoted to the original SwiftPM --filter option. The regex names the exact suite and new method. No new dispatcher, fixture, acceptance shortcut or runner is needed. Require an actual one-method Swift Testing result; zero selected tests is not acceptance.",
+    "candidateSourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+    "baselineSourceCommit": null,
+    "baselineRef": null,
+    "onlyChangedPath": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+    "candidate": {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+      "bytes": 78356,
+      "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86"
+    },
+    "baseline": {
+      "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+      "bytes": 76687,
+      "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f"
+    },
+    "sameFixture": {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift",
+      "gitBlob": "8d98d14585bd0d53cde95e2954c9f98135094786",
+      "bytes": 10209,
+      "sha256": "f6c78127f295d404256d347d81aef6c8f8ca46136cff1770db1c20b37d656a82"
+    },
+    "sharedGraph": "Retain every other exact457f source, dependency, manifest/catalog/type output, original package/Node inputs, fixture, workflow and toolchain. In particular retain actual refreshed Metadata3464/Package170b/API1.10/RunningState16d77/Bluetoothed840/Audiob912/Namespaces6716 and Manager ef17.",
+    "declarationComparison": {
+      "old64NamedDeclarations": 64,
+      "candidate64NamedDeclarations": 64,
+      "orderedDeclarationLinesEqual": true,
+      "meaning": "The source change adds global API names and installation bindings/closure; it does not remove a named Swift type/function required by the refreshed dependencies."
+    },
+    "symbols": [
+      {
+        "name": "WidgetPackageManifest.settings and WidgetPackageSettings",
+        "source": "ScriptMetadata.swift3464",
+        "facts": "settings field line199, .bluetooth enum line65, Settings declaration line613; settings requires minimum1.7."
+      },
+      {
+        "name": "ScriptWidgetBuildContract.nativeRuntimeAPIVersion/readManifest",
+        "source": "ScriptWidgetPackage.swift170b",
+        "facts": "API1.10 line437; readManifest line1301."
+      },
+      {
+        "name": "ScriptWidgetBluetoothProviding/provider seam",
+        "source": "ScriptWidgetRuntimeBluetooth.swift ed840 and ScriptWidgetRunningState.swift16d77",
+        "facts": "Protocol and class are present; RunningState provider property line313."
+      },
+      {
+        "name": "ScriptWidgetSystemAudio",
+        "source": "ScriptWidgetSystemAudio.swift b912",
+        "facts": "Native implementation present with original conditional macOS/iOS imports and branches."
+      },
+      {
+        "name": "ScriptWidgetStorageNamespaces.adoptRestoredSource",
+        "source": "ScriptWidgetStorageNamespaces.swift6716",
+        "facts": "Actual method line712 closes Manager restoration dependency."
+      },
+      {
+        "name": "HanlinOriginalScriptWidgetSession",
+        "source": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb",
+        "facts": "Original init/installAPIs/onJavaScriptQueue/setValue/finish/globalAPIs facade present. Test imports Foundation/Testing/JavaScriptCore and original module within existing canImport guard."
+      }
+    ],
+    "expectedRed": "After successful compile and valid1.7 session preparation, the original test must actually reach missing $settings/$bluetooth advertisement/installation assertions. Old9310 contains neither binding. Later #require on $settings may terminate the method. A compile/import/manifest/toolchain/zero-test failure is not the desired behavior baseline.",
+    "expectedGreen": "Same one selected method passes on23f1, exercising actual lazy saved/default/filtered/frozen/cached settings and retained64-byte XML source limit. The already dispatched full6 candidate remains the broader source acceptance run.",
+    "retainedXML": "Both old and new source preserve let xmlSession = runningState?.executionSession and the actual parser's caller-selected source/node/depth and cancellation checks.",
+    "node9": {
+      "command": [
+        "node",
+        "--test",
+        "Scripts/Widgets/Tests/compiler-and-actions.test.mjs"
+      ],
+      "source": {
+        "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+        "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+        "bytes": 8677,
+        "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+      },
+      "unchangedMethods": 9,
+      "reads": [
+        "Scripts/Widgets/samples.mjs",
+        "Scripts/Widgets/deterministic-zip.mjs",
+        "Scripts/Expo/package.json",
+        "HanlinWidgetCompiler/Resources/core.js",
+        "HanlinWidgetCompiler/Resources/prepare-widget.js",
+        "HanlinScriptExtensions/Resources/ExpoWidgets.bundle",
+        "HanlinScriptExtensions/Resources/support.bundle/util.js",
+        "Original three fixture archive locations"
+      ],
+      "doesNotRead": [
+        "ScriptWidgetRuntime.swift",
+        "UPSTREAM_SOURCE_MANIFEST.json"
+      ],
+      "proof": "Read complete original Node suite plus both local imported helpers. Its VM contexts have no filesystem/Node loader injected. No Runtime source or manifest hash verifier is called, so the intentional baseline Runtime mismatch does not itself fail Node9. All its original fixture/version/compiler assertions remain unchanged."
+    },
+    "sourceMismatchMeaning": "Baseline's deliberate old Runtime vs current canonical manifest hash is an explicit experimental divergence, never a coherent product claim. The original package workflow does not invoke the upstream resolver. Do not run the app resolver on this arm: that would repair away the intended old Runtime.",
+    "toolAndResultGates": "Original xcode-27/stable Xcode27 selection, Node24.5.0,30-minute job, pipefail, cache rules and artifact upload stay unchanged. No current runner/toolchain or result is inferred.",
+    "actualBaseline": null,
+    "actualCandidate": null
+  },
+  "sourceReadset": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a"
+    },
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+      "bytes": 192196,
+      "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48"
+    },
+    {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5"
+    },
+    {
+      "path": ".github/workflows/validate-expo-runtime-spike.yml",
+      "gitBlob": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+      "bytes": 34832,
+      "sha256": "410596b035e364b7e8b9111673b04c33ed7d1bd917179060e4a75d3538521295"
+    },
+    {
+      "path": "Scripts/Widgets/Tests/compiler-and-actions.test.mjs",
+      "gitBlob": "ad74e2ada783452522ef2a748a44f956a714deee",
+      "bytes": 8677,
+      "sha256": "85dcba7c47a30ccec0fc49618f46c03cd8bfa610b7514cb9416e9a77155a523c"
+    },
+    {
+      "path": "Scripts/Widgets/samples.mjs",
+      "gitBlob": "8b7f4881169be619db0a41804eae4d298262ba25",
+      "bytes": 13246,
+      "sha256": "17276929f27789a85f79f1d5174a67a5a088cde4f92cb0977951d57d3349250d"
+    },
+    {
+      "path": "Scripts/Widgets/deterministic-zip.mjs",
+      "gitBlob": "961bea239d697ed09fde949891f228934da9fc6f",
+      "bytes": 2215,
+      "sha256": "853b5c831fe3cc80c6c52f87991095930f5084c99d43f5999990782cdd4c1da0"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRuntime.swift",
+      "gitBlob": "23f1fac63e0d3c24e91ae1f2a35b5940ef649f98",
+      "bytes": 78356,
+      "sha256": "f2e7c7a7e230125531fd54a41afd3d8d76884ddc08280e6338fd446fbcabce86"
+    },
+    {
+      "gitBlob": "9310b79a134799558eb33c52a3a9d00e167b22b7",
+      "bytes": 76687,
+      "sha256": "d60e840bb8bfa5f8ed637eaaacb8d881167b440aa1b8b4ff11a5bdf115ef6e2f"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalWidgetSessionTests.swift",
+      "gitBlob": "8d98d14585bd0d53cde95e2954c9f98135094786",
+      "bytes": 10209,
+      "sha256": "f6c78127f295d404256d347d81aef6c8f8ca46136cff1770db1c20b37d656a82"
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6"
+    }
+  ],
+  "dependencyReadset": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptMetadata.swift",
+      "gitBlob": "346472665b8c40b52adb849ce6023e99397a7a32",
+      "bytes": 39990,
+      "sha256": "663856f861e2fd119363290c3ce43ca15409752b6771cf9d69b8d0990988b4dc"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Common/ScriptWidgetPackage.swift",
+      "gitBlob": "170b0fffc76956b1fa3d75dd6e1f98670d6d7688",
+      "bytes": 102752,
+      "sha256": "6064a2ffcaa70cc3c495f638137b0f23ffe7a4029fbca216745d6df09ebc1465"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/Runtime/ScriptWidgetRunningState.swift",
+      "gitBlob": "16d77bbfba6499183d665579e24a109c857463c0",
+      "bytes": 18383,
+      "sha256": "e6fda88f2322a888bb1f94dc4f354290f137406205003fefb3413c62ffcb479c"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetRuntimeBluetooth.swift",
+      "gitBlob": "ed84052156c5034109b493ee4d2c9e3b2946a4ff",
+      "bytes": 9630,
+      "sha256": "a0f9efdccdc1c24969acc623984b47570d86d3d716b1b7bea1d81bc9cf9e1902"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetSystemAudio.swift",
+      "gitBlob": "b91219b175a736f6e74f2dec04b366ed851df822",
+      "bytes": 9276,
+      "sha256": "7432763f2043e30c34a0a05378bf2a878d29d092d38402d0c2de0e7ab8fd2c41"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/Original/Widget/API/ScriptWidgetStorageNamespaces.swift",
+      "gitBlob": "6716e713bf92a71d2ef4a769301d55ae8143118d",
+      "bytes": 86119,
+      "sha256": "bd359b4ec67d5f1d0c560970afb957b36962dcaf3e85eae3b5c72039539cf7ee"
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptWidgetOriginal/HanlinOriginalScriptWidgetSession.swift",
+      "gitBlob": "cc6beab4ed6d5c5140f6c1acd92db55e1d9638bb",
+      "bytes": 16998,
+      "sha256": "6369224e16ec4de0dd5cc9a891c0241136375db0a86da8466c7a4dec867cb520"
+    }
+  ],
+  "previousRoute": "a9818ce990cc2b55edb7aa883f48e6649e578cab",
+  "actions": {
+    "hostCalls": 0,
+    "compilerTests": 0,
+    "productImports": 0,
+    "ast": 0,
+    "ciDispatches": 0,
+    "sourceOrRefMutations": 0,
+    "immutableHandoffOnly": true
+  }
+}

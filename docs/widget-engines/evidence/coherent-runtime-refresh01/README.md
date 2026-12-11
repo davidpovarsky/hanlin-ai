@@ -49,3 +49,13 @@ Workflow `360824688` / `.github/workflows/validate-expo-runtime-spike.yml` remai
 The original job runs nine Node compiler cases and the Swift package suite. Require all six named Swift Testing results with zero failures and the actual job source/toolchain identity. The existing original application workflow310046367 then checks the six native presentation methods; because that route resolves upstreams again, its actual source vector must be joined to this candidate before attributing results.
 
 This is a draft integration change. It does not merge another owner's branch, alter SDK580 locks, change shared native owners, sign, upload or publish a release.
+
+## Actual native package acceptance
+
+Original workflow360824688 run [48730436179](https://github.com/davidpovarsky/hanlin-ai/actions/runs/48730436179), job149798167855, tested exact source commit `457f9202488acc54f914d7513b21c25b665907d0` and completed successfully at 06:48:46 UTC. The actual runner was GitHub Actions1000031723. It used Xcode27.2, build27B52, Apple Swift6.4.2, target arm64-apple-macosx27.0.0. Build completed in257.22seconds.
+
+All **six named Swift Testing methods passed**, with no failed or missing method. The suite completed in0.175seconds. The original nine Node compiler/fixture cases also passed, zero failure/cancellation/skip. Those are repeated existing Node cases, not nine newly added tests.
+
+The exact original ZIP artifact9423bytes has SHA256 `c6f3387b2f6d0a5fd48bf0831c1bbc267ab6f156e98f3497db1fb438cc9a5b62`. Raw job log103799bytes has SHA256 `e0f25235ca699c25804690091e2e776870b2d9b8969cb57fbb422d5b806c05c3`. NativePackageCI01 retains the original run/job metadata, ZIP, full logs and named-method acceptance receipt. Each object was fully fetched back after publication.
+
+This establishes the six original macOS package session checks for457f920. The separate app6 iOS route, physical/OS surfaces and release remain unaccepted. Follow-up application run48732088222 and budget suite run48732095122 were dispatched on the same457f920 source. A controlled negative-test branch at a455e480e53446e5b042d3ffb3f5261801e70e14 replaces only Runtime23f1 with old9310; run48732101416 selects only the new settings regression. It is explicitly an evidence-only variant with the same fresh dependencies and fixture, not a coherent product candidate. Their results are pending at this evidence update.
