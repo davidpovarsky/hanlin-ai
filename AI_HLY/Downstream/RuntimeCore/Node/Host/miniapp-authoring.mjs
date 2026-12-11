@@ -708,6 +708,30 @@ async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSourc
   const nativePlugins = {};
   const directVersions = {};
   const rootModules = path.join(app, 'node_modules');
+  const preparedApp = input.packagedAuthor && input.engine === 'nativescript'
+    ? child(input.project, 'nativescript/app') : null;
+  const preparedSources = new Set();
+  const preparedPackage = async (name, from = preparedApp) => {
+    if (!preparedApp || !from) return null;
+    let directory = from;
+    while (inside(preparedApp, directory)) {
+      const candidate = path.resolve(directory, 'node_modules', name);
+      if (inside(preparedApp, candidate)) {
+        const actual = await fs.realpath(candidate).catch(error => {
+          if (error.code === 'ENOENT') return null;
+          throw error;
+        });
+        if (actual && inside(preparedApp, actual) && await optionalJSON(path.join(actual, 'package.json'))) {
+          preparedSources.add(actual);
+          return actual;
+        }
+      }
+      const parent = path.dirname(directory);
+      if (parent === directory) break;
+      directory = parent;
+    }
+    return null;
+  };
   const copy = async (name, source, importer) => {
     if (provided.has(name)) return;
     let destination = path.join(rootModules, name);
@@ -749,7 +773,10 @@ async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSourc
         ? await installedPackage(dependency, source, parsed.toolingRoot, inside(parsed.toolingRoot, source) ? parsed.toolingRoot : source)
         : parsed.originalPackages.has(dependency)
           ? await installedPackage(dependency, parsed.toolingRoot, undefined, parsed.toolingRoot)
-          : await installedPackage(dependency, source, parsed.toolingRoot);
+          : preparedSources.has(source)
+            ? await preparedPackage(dependency, source)
+              ?? await installedPackage(dependency, parsed.toolingRoot, undefined, parsed.toolingRoot)
+            : await installedPackage(dependency, source, parsed.toolingRoot);
       if (!resolved) {
         if (dependency in optional) continue;
         throw new Error('Original runtime dependency is not installed: ' + dependency + ' (used by ' + name + ').');
@@ -762,7 +789,8 @@ async function copyNativeScriptDependencies(ts, input, parsed, app, emittedSourc
     if (provided.has(name)) continue;
     const source = parsed.originalPackages.has(name)
       ? await installedPackage(name, parsed.toolingRoot, undefined, parsed.toolingRoot)
-      : await installedPackage(name, input.sourceRoot, parsed.toolingRoot);
+      : await installedPackage(name, input.sourceRoot, parsed.toolingRoot)
+        ?? await preparedPackage(name);
     if (!source) throw new Error('Original runtime package is not installed in the project or host SDK: ' + name);
     directSources.set(name, source);
     locations.set(path.join(rootModules, name), source);

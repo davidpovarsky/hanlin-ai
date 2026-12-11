@@ -799,3 +799,92 @@ test('NativeScript revalidates relocated source against its copied project runti
   assert.equal(checked.typecheck.dependencyDeclarationsChecked, true);
   assert.deepEqual(await snapshot(imported), beforeValidation);
 });
+
+test('NativeScript rebuilds relocated packages from the retained runtime dependency graph', async t => {
+  const f = await fixture(t);
+  const dependency = 'fixture-relocated-rebuild';
+  const transitive = 'fixture-relocated-rebuild-child';
+  const source = 'import {answer as value} from "fixture-relocated-rebuild";\nexport const answer: number = value;\n';
+  const packages = [
+    {name: dependency, root: path.join(f.project, 'node_modules', dependency),
+      runtime: 'exports.answer = require("fixture-relocated-rebuild-child").value + 2;\n',
+      declarations: 'import type {Answer} from "fixture-relocated-rebuild-child";\nexport declare const answer: Answer;\n',
+      dependencies: {[transitive]: '1.0.0'}},
+    {name: transitive, root: path.join(f.project, 'node_modules', dependency, 'node_modules', transitive),
+      runtime: 'exports.value = 40;\n',
+      declarations: 'export type Answer = number;\nexport declare const value: Answer;\n',
+      dependencies: {}}
+  ];
+  for (const item of packages) {
+    await fs.mkdir(item.root, {recursive: true});
+    await fs.writeFile(path.join(item.root, 'package.json'), JSON.stringify({
+      name: item.name, version: '1.0.0', main: 'index.cjs', types: 'index.d.ts', dependencies: item.dependencies
+    }));
+    await fs.writeFile(path.join(item.root, 'index.cjs'), item.runtime);
+    await fs.writeFile(path.join(item.root, 'index.d.ts'), item.declarations);
+  }
+  const packagePath = path.join(f.project, 'package.json');
+  const projectPackage = JSON.parse(await fs.readFile(packagePath));
+  projectPackage.dependencies = {[dependency]: '1.0.0'};
+  await fs.writeFile(packagePath, JSON.stringify(projectPackage));
+  await fs.writeFile(f.entry, source);
+  const sdk = JSON.parse(await fs.readFile(path.join(f.sdk, 'miniapp-sdk.json')));
+  for (const item of packages) {
+    assert.equal(Object.hasOwn(sdk.engines.nativescript.packageVersions, item.name), false);
+    await assert.rejects(fs.stat(path.join(f.sdk, 'original/node_modules', item.name)), {code: 'ENOENT'});
+  }
+  await assert.rejects(fs.stat(path.join(f.project, 'node_modules', transitive)), {code: 'ENOENT'});
+
+  const build = await f.run('build');
+  assert.equal(build.succeeded, true, JSON.stringify(build));
+  const imported = path.join(f.root, 'imported');
+  await fs.cp(build.preparedPackagePath, imported, {recursive: true});
+  assert.equal(await fs.readFile(path.join(imported, 'source/index.ts'), 'utf8'), source);
+  for (const item of packages) {
+    const copied = path.join(imported, 'nativescript/app/node_modules', item.name);
+    assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), item.runtime);
+    assert.equal(await fs.readFile(path.join(copied, 'index.d.ts'), 'utf8'), item.declarations);
+    let directory = path.join(imported, 'source');
+    while (true) {
+      await assert.rejects(fs.stat(path.join(directory, 'node_modules', item.name)), {code: 'ENOENT'});
+      const parent = path.dirname(directory);
+      if (parent === directory) break;
+      directory = parent;
+    }
+  }
+  const snapshot = async root => {
+    const files = [];
+    const visit = async directory => {
+      for (const entry of (await fs.readdir(directory, {withFileTypes: true})).sort((a, b) => a.name.localeCompare(b.name))) {
+        const file = path.join(directory, entry.name);
+        if (entry.isDirectory()) await visit(file);
+        else { assert.ok(entry.isFile()); files.push([path.relative(root, file), await fs.readFile(file)]); }
+      }
+    };
+    await visit(root);
+    return files;
+  };
+  const beforeRebuild = await snapshot(imported);
+  const outputDirectory = path.join(f.root, 'rebuilt');
+  const rebuilt = await f.run('build', {projectRoot: imported, outputDirectory});
+  assert.deepEqual(await snapshot(imported), beforeRebuild);
+  for (const item of packages) {
+    const copied = path.join(imported, 'nativescript/app/node_modules', item.name);
+    assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), item.runtime);
+    assert.equal(await fs.readFile(path.join(copied, 'index.d.ts'), 'utf8'), item.declarations);
+  }
+  assert.equal(rebuilt.succeeded, true, JSON.stringify(rebuilt));
+  assert.equal(rebuilt.preparedPackagePath, outputDirectory);
+  assert.equal(rebuilt.sdk.compilerVersion, ts.version);
+  assert.deepEqual(rebuilt.diagnostics, []);
+  assert.equal(await fs.readFile(path.join(outputDirectory, 'source/index.ts'), 'utf8'), source);
+  for (const item of packages) {
+    const copied = path.join(outputDirectory, 'nativescript/app/node_modules', item.name);
+    assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), item.runtime);
+    assert.equal(await fs.readFile(path.join(copied, 'index.d.ts'), 'utf8'), item.declarations);
+    assert.deepEqual(JSON.parse(await fs.readFile(path.join(copied, 'package.json'))),
+      JSON.parse(await fs.readFile(path.join(item.root, 'package.json'))));
+  }
+  const rebuiltPackage = JSON.parse(await fs.readFile(path.join(outputDirectory, 'nativescript/app/package.json')));
+  assert.equal(rebuiltPackage.dependencies[dependency], '1.0.0');
+});
