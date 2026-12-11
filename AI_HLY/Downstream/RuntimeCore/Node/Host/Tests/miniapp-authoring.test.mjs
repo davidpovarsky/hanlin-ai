@@ -1112,3 +1112,56 @@ test('NativeScript preserves configured declaration-module roots when emitting',
   const module = await import(pathToFileURL(path.join(output, 'nativescript/app/modules/index.mjs')).href);
   assert.equal(module.answer, 21);
 });
+
+test('NativeScript retains packages loaded through an alias of a genuine loader', async t => {
+  const {root, project, entry, run} = await fixture(t);
+  const packageName = 'fixture-loader-alias';
+  const installed = path.join(project, 'node_modules', packageName);
+  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});
+  const runtimeSource = 'module.exports = {answer: 42};\n';
+  await fs.mkdir(installed, {recursive: true});
+  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);
+  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);
+  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));
+  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);
+  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);
+  const author = JSON.parse(await fs.readFile(path.join(project, 'hanlin.authoring.json'), 'utf8'));
+  await fs.writeFile(path.join(project, 'hanlin.authoring.json'), JSON.stringify({...author, entry: 'index.js'}));
+  const config = JSON.parse(await fs.readFile(path.join(project, 'tsconfig.json'), 'utf8'));
+  await fs.writeFile(path.join(project, 'tsconfig.json'), JSON.stringify({
+    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']
+  }));
+  await fs.rm(entry);
+  const source = [
+    "import {createRequire as makeLoader} from 'node:module';",
+    'const loadPackage = makeLoader(import.meta.url);',
+    'const alias = (loadPackage);',
+    'const localLabel = value => value;',
+    'const localAlias = (localLabel);',
+    "export const answer = alias('fixture-loader-alias').answer;",
+    "export const localValue = localAlias('ordinary-alias-data');"
+  ].join('\n') + '\n';
+  await fs.writeFile(path.join(project, 'index.js'), source);
+  const inputs = new Map(await Promise.all(['index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json'].map(async name =>
+    [name, await fs.readFile(path.join(project, name), 'utf8')])));
+  // A sibling output cannot resolve the original project's node_modules by ancestry.
+  const output = path.join(root, 'prepared-loader-alias');
+  const report = await run('build', {outputDirectory: output});
+  for (const [name, bytes] of inputs)
+    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);
+  assert.equal(report.succeeded, true, JSON.stringify({report}));
+  assert.equal(report.preparedPackagePath, output);
+  const app = path.join(output, 'nativescript', 'app');
+  const copied = path.join(app, 'node_modules', packageName);
+  const manifestExists = await fs.stat(path.join(copied, 'package.json')).then(info => info.isFile(), error => {
+    if (error.code === 'ENOENT') return false;
+    throw error;
+  });
+  assert.equal(manifestExists, true, JSON.stringify({marker: 'ALIASED_CREATE_REQUIRE_PACKAGE_NOT_COPIED', report}));
+  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);
+  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);
+  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);
+  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);
+  assert.equal(loaded.answer, 42);
+  assert.equal(loaded.localValue, 'ordinary-alias-data');
+});

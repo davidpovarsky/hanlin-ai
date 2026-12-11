@@ -665,14 +665,19 @@ function runtimeImports(ts, emittedSources) {
         ts.isImportSpecifier(declaration) && (declaration.propertyName ?? declaration.name).text === 'createRequire' && importsModule(declaration)
         || ts.isVariableDeclaration(declaration) && declaration.initializer && isCreateRequire(declaration.initializer, visited));
     };
-    const isRuntimeRequire = node => {
+    const isRuntimeRequire = (node, seen = new Set()) => {
       const local = declarations(node);
-      // A genuine createRequire binding remains a runtime package loader.
-      return (local.length === 0 && node.text === 'require') || local.some(declaration => {
+      if (local.length === 0 && node.text === 'require') return true;
+      const symbol = checker.getSymbolAtLocation(node);
+      if (!symbol || seen.has(symbol)) return false;
+      const visited = new Set(seen).add(symbol);
+      // Follow initializer aliases of genuine loaders within this emitted AST.
+      return local.some(declaration => {
         if (!ts.isVariableDeclaration(declaration) || !declaration.initializer) return false;
         let initializer = declaration.initializer;
         while (ts.isParenthesizedExpression(initializer)) initializer = initializer.expression;
-        return ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);
+        return ts.isIdentifier(initializer) ? isRuntimeRequire(initializer, visited)
+          : ts.isCallExpression(initializer) && isCreateRequire(initializer.expression);
       });
     };
     const add = literal => {
