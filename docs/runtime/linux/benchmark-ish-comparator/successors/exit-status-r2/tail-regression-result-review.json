@@ -1,0 +1,122 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "blockingFindings": [],
+  "commonOutput": {
+    "bothStdoutFilesByteEqual": true,
+    "bothSummaryFilesByteEqualHistoricalOriginal": true,
+    "stderrBytesEach": 0,
+    "stdout": {
+      "bytes": 707,
+      "sha256": "69c0b01658e6aa5b0bc133561258ebc7415a13fdb12297a17bf1872be3050f1d"
+    },
+    "stdoutJSONEqualsOriginalSummary": true,
+    "summary": {
+      "bytes": 771,
+      "sha256": "cc84c8488c6fd7836c6fc1061837b4987e225e396f9dba49a6976978d06c40cd"
+    }
+  },
+  "decision": "PASS_FIXED_TWO_PARENT_COMPARATOR_CLI_FALSE_SUCCESS_REGRESSION",
+  "finding": "On the same retained seven-PASS/one-FAIL results, the original tail returned0 and the corrected tail returned1 while both retained the exact original failed summary. This closes the demonstrated parent CLI false-success defect for this retained-result case.",
+  "inputIntegrity": {
+    "allReadOriginalBytesAndStatsUnchangedDuringReview": true,
+    "archivedOriginalComparator": {
+      "bytes": 8106,
+      "sha256": "e261ef90485dc8795d580be11d035e37a059431adae6a624daca5e71b69e90b2"
+    },
+    "beforeAfterRecord": {
+      "bytes": 1065,
+      "sha256": "84a8dc87496694db1af4230cc380d700b13e79fb04f43ab700ee24de1421ff8b"
+    },
+    "beforeAfterRecordsByteEqual": true,
+    "correctedComparator": {
+      "bytes": 8168,
+      "sha256": "6b632b9cb95b3aec5e2344a4c78dca390e1fbf1319589700509df1bd5918a3f9"
+    },
+    "sevenCurrentInputIdentitiesMatchBothRecords": true
+  },
+  "parents": [
+    {
+      "elapsedSecondsOriginalLexeme": "0.04136450400255853",
+      "expectedReturncode": 0,
+      "label": "original",
+      "requestMatchesClosedFixedSource": true,
+      "returncode": 0,
+      "savedExecution": {
+        "bytes": 422,
+        "sha256": "de9077251bbbca4eee1bbd5df5c402e283304c24f8259837f2a15330cc04e881"
+      },
+      "startedAtUTC": "2026-12-11T02:33:29.729877+00:00",
+      "timedOut": false
+    },
+    {
+      "elapsedSecondsOriginalLexeme": "0.02593592599441763",
+      "expectedReturncode": 1,
+      "label": "corrected",
+      "requestMatchesClosedFixedSource": true,
+      "returncode": 1,
+      "savedExecution": {
+        "bytes": 423,
+        "sha256": "c25e81ef64ee32540b759f3a840d8f5c07869c1f8fb85ba05ce58412a1d3b470"
+      },
+      "startedAtUTC": "2026-12-11T02:33:29.771680+00:00",
+      "timedOut": false
+    }
+  ],
+  "qualification": {
+    "enginePerformanceRoutingOrProductAcceptance": false,
+    "futureMaintainedProducerBinding": "Not established by this narrow regression",
+    "historicalGuestFailureFixed": false,
+    "historicalGuestResults": {
+      "FAIL": 1,
+      "PASS": 7,
+      "expectedGuestExit": 7,
+      "failedRow": "guest-exit-error",
+      "observedGuestExit": 0
+    },
+    "newGuestChecks": 0,
+    "originalModuleOrMainOrExecuteRun": false,
+    "otherResultArraysOrSuccessBranchExercised": false,
+    "publicationOrCustodyCredit": false
+  },
+  "regressionElapsedSecondsOriginalLexeme": "0.06825696600571973",
+  "reviewOperations": {
+    "archiveOpens": 0,
+    "inputCopiesCreated": 0,
+    "nativeGitOrHostOrAPIOrNetwork": 0,
+    "sourceImportsOrCompile": 0,
+    "testOrTargetRuns": 0
+  },
+  "rootAttributedCustody": {
+    "accepted": 243,
+    "delta": 0,
+    "remaining": 23,
+    "total": 266
+  },
+  "rootCallerSavedReceipt": {
+    "basis": "Exact saved root execution receipt; no independent process observation by this reviewer.",
+    "elapsedSecondsOriginalLexeme": "0.16459918200416723",
+    "exitCode": 0,
+    "finishedAtUTC": "2026-12-11T02:33:29.834125+00:00",
+    "identity": {
+      "bytes": 727,
+      "sha256": "b604bec26b9ef7169aa50960948b296b8d524cd29babb228c54212b6f2e9e931"
+    },
+    "retries": 0,
+    "startedAtUTC": "2026-12-11T02:33:29.669506+00:00",
+    "timedOut": false,
+    "timeoutSeconds": 30
+  },
+  "savedResult": {
+    "bytes": 4013,
+    "sha256": "a75dd6cdb900dfd2ae478bd373970147bdb6aaa4332d70f6b7332717c9c53bb9"
+  },
+  "schema": 1,
+  "scope": "Saved outputs from one narrow regression only; no test, source, guest, engine, host, API or process replay.",
+  "sourcePeer": {
+    "bytes": 2879,
+    "sha256": "1d81911c5679949e1670895f91a4e45d8ad472acc54508d3f1c8135b36ca7158"
+  },
+  "status": "CLOSED_INDEPENDENT_SAVED_RESULT_REVIEW"
+}
