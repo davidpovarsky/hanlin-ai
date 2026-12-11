@@ -818,3 +818,31 @@ test('NativeScript resources cannot replace emitted entry modules', async t => {
   const emitted = await import(pathToFileURL(path.join(modules, 'index.mjs')).href);
   assert.equal(emitted.answer, 21);
 });
+
+test('NativeScript preserves configured declaration-module roots when emitting', async t => {
+  const f = await fixture(t);
+  const source = 'export const answer: AuthoredRootValue = 21;\n';
+  const declaration = 'export {};\ndeclare global { type AuthoredRootValue = 21; }\n';
+  await fs.writeFile(f.entry, source);
+  await fs.writeFile(path.join(f.project, 'globals.d.mts'), declaration);
+  const configPath = path.join(f.project, 'tsconfig.json');
+  const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
+  delete config.include;
+  config.files = ['index.ts', 'globals.d.mts'];
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const snapshots = new Map(await Promise.all(['index.ts', 'globals.d.mts', 'tsconfig.json'].map(async name =>
+    [name, await fs.readFile(path.join(f.project, name), 'utf8')])));
+  const validation = await f.run('validate');
+  assert.equal(validation.succeeded, true, JSON.stringify({validation}));
+  const output = path.join(f.root, 'declaration-root-output');
+  const build = await f.run('build', {outputDirectory: output});
+  for (const [name, bytes] of snapshots)
+    assert.equal(await fs.readFile(path.join(f.project, name), 'utf8'), bytes);
+  if (!build.succeeded) await assert.rejects(fs.stat(output), {code: 'ENOENT'});
+  assert.equal(build.succeeded, true, JSON.stringify({validation, build}));
+  assert.equal(build.preparedPackagePath, output);
+  for (const [name, bytes] of snapshots)
+    assert.equal(await fs.readFile(path.join(output, 'source', name), 'utf8'), bytes);
+  const module = await import(pathToFileURL(path.join(output, 'nativescript/app/modules/index.mjs')).href);
+  assert.equal(module.answer, 21);
+});
