@@ -1,0 +1,82 @@
+--- run06/runner.py
++++ run07/runner.py
+@@ -1,7 +1,7 @@
+ import pathlib,subprocess,json,hashlib,os,datetime,time,shutil,signal,traceback,sys,plistlib,stat,re
+ ROOT=pathlib.Path('/Users/m1/builds/notebook-media-010da439')
+ EV=pathlib.Path(__file__).parent
+-assert EV.name=='evidence-test-b59-mac1-recovery-06','Use the new isolated Mac1 recovery-06 evidence directory'
++assert EV.name=='evidence-test-b59-mac1-recovery-07','Use the new isolated Mac1 recovery-07 evidence directory'
+ SRC=ROOT/'source'
+ assert len(sys.argv)==2
+ BUILD=ROOT/sys.argv[1]
+@@ -18,10 +18,13 @@
+ def verify():
+     return [f['path'] for f in manifest['files'] if not (SRC/f['path']).is_file() or sha(SRC/f['path'])!=f['sha256'] or ('100755' if (SRC/f['path']).stat().st_mode&0o111 else '100644')!=f['mode']]
+ 
+-# Resource orchestration only: a NEW sampled 2 GiB owned physical-footprint
+-# contract, not old RSS accounting, unique host RAM, an OS quota, or a measured
+-# historical native59 peak. All original native gates remain.
+-RESOURCE_HELPER_SHA='22aa06219b71afb4c73c21544bb575aed90f26024a4293e4542a74e02d332312'
++# Resource orchestration only: a NEW sampled 3.5 GiB owned physical-footprint
++# contract. The previous 2 GiB trial reached zero native cases; another real
++# iOS boot used 2.362 GiB. This is an explicit larger capacity reservation,
++# not a product assertion, historical native59 peak, unique host RAM or quota.
++# All original native cases, timeouts, ownership and cleanup gates remain.
++RESOURCE_HELPER_SHA='03f8c44cc2896f62b54cc433474c0077a737f4a20ff3f73a9de9dfe6b30e0acd'
++RESOURCE_WARM_WORKER_SHA='b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833'
+ resource_observer=None
+ resource_log=None
+ resource_abort=None
+@@ -45,12 +48,12 @@
+         if age < -2 or age > 8:return {'reason':'observer LIVE is stale or future-dated','detail':age}
+         if live['policy']['violations']:return {'reason':'observer LIVE contains violations','detail':live['policy']['violations']}
+         if live['policy'].get('memoryMetric')!='physical-footprint':return {'reason':'wrong resource metric for NEW footprint contract','detail':live['policy'].get('memoryMetric')}
+-        if live['policy'].get('ownPhysicalFootprintCeilingBytes')!=2*1024**3 or live['policy'].get('ownRSSCeilingBytes') is not None:return {'reason':'wrong ceiling for NEW footprint contract','detail':live['policy']}
++        if live['policy'].get('ownPhysicalFootprintCeilingBytes')!=int(3.5*1024**3) or live['policy'].get('ownRSSCeilingBytes') is not None:return {'reason':'wrong ceiling for NEW footprint contract','detail':live['policy']}
+         footprint=live['owned'].get('ownedPhysicalFootprintBytes')
+         raw_rss=live['owned'].get('ownedRSSBytes')
+         if type(footprint) is not int or footprint<0:return {'reason':'owned physical-footprint coverage unavailable','detail':footprint}
+         if type(raw_rss) is not int or raw_rss<0:return {'reason':'separate raw RSS counter unavailable','detail':raw_rss}
+-        if footprint>2*1024**3:return {'reason':'owned physical footprint exceeds 2 GiB','detail':footprint}
++        if footprint>int(3.5*1024**3):return {'reason':'owned physical footprint exceeds 3.5 GiB','detail':footprint}
+         if live['machine']['pressure']>=4:return {'reason':'host memory pressure is critical','detail':live['machine']['pressure']}
+         if live['machine']['availableBytes']<2*1024**3:return {'reason':'OS available-memory margin below 2 GiB','detail':live['machine']['availableBytes']}
+     except BaseException as error:
+@@ -75,11 +78,12 @@
+     global resource_observer,resource_log
+     helper=EV/'owned_rss_observer.py'
+     assert sha(helper)==RESOURCE_HELPER_SHA,'Resource helper changed'
++    assert sha(EV/'warm_snapshot_worker.py')==RESOURCE_WARM_WORKER_SHA,'Warm snapshot worker changed'
+     assert not (EV/'resource-observer').exists()
+-    command=[sys.executable,str(helper),'--owner-pid',str(os.getpid()),'--phase-dir',str(EV),'--device-uuid',owned['uuid'],'--footprint-cap-gib','2','--peer-remaining-gib','3.5','--os-margin-gib','2','--max-pressure','3','--interval','1','--max-seconds','1800']
++    command=[sys.executable,str(helper),'--owner-pid',str(os.getpid()),'--phase-dir',str(EV),'--device-uuid',owned['uuid'],'--footprint-cap-gib','3.5','--peer-remaining-gib','0.5','--os-margin-gib','2','--max-pressure','3','--interval','1','--max-seconds','1800','--snapshot-transport','warm-serial']
+     resource_log=(EV/'resource-observer.log').open('wb')
+     resource_observer=subprocess.Popen(command,cwd=SRC,env=ENV,stdout=resource_log,stderr=subprocess.STDOUT,start_new_session=True)
+-    write('RESOURCE-OBSERVER-DISPATCH.json',{'at':utc(),'pid':resource_observer.pid,'processGroup':resource_observer.pid,'runnerPID':os.getpid(),'helperSHA256':RESOURCE_HELPER_SHA,'command':command,'resourceContract':'NEW_OWNED_PHYSICAL_FOOTPRINT_V1','sampledPhysicalFootprintCeilingBytes':2*1024**3,'rawRSSRetainedAsSeparateCounter':True,'peerForecastStatus':'Mac1 finite native59 attempt joins full Cherri original2 prospective3.5GiB RAM; SidebarBFT and PRO02 callback physically closed; fresh actual root join required','peerRemainingBytes':int(3.5*1024**3),'osMarginBytes':2*1024**3,'maximumLiveAgeSeconds':8,'historicalPeakClaim':False,'osEnforcedHardLimit':False})
++    write('RESOURCE-OBSERVER-DISPATCH.json',{'at':utc(),'pid':resource_observer.pid,'processGroup':resource_observer.pid,'runnerPID':os.getpid(),'helperSHA256':RESOURCE_HELPER_SHA,'warmWorkerSHA256':RESOURCE_WARM_WORKER_SHA,'snapshotTransport':'warm-serial','command':command,'resourceContract':'NEW_OWNED_PHYSICAL_FOOTPRINT_3POINT5_GIB_V2','sampledPhysicalFootprintCeilingBytes':int(3.5*1024**3),'rawRSSRetainedAsSeparateCounter':True,'peerForecastStatus':'Mac1 finite native59 after Sidebar/Apple GUI and BFT physical return; ordinary metadata0.5GiB RAM/0.125GiB NEW fully joined; root must verify current owner receipts and refuse any unjoined workload before dispatch','peerRemainingBytes':int(0.5*1024**3),'osMarginBytes':2*1024**3,'maximumLiveAgeSeconds':8,'historicalPeakClaim':False,'osEnforcedHardLimit':False})
+     deadline=time.monotonic()+10
+     while time.monotonic()<deadline:
+         directory=EV/'resource-observer'
+@@ -201,8 +205,8 @@
+     physical=int(subprocess.check_output(['/usr/sbin/sysctl','-n','hw.memsize'],text=True,timeout=10))
+     pressure=int(subprocess.check_output(['/usr/sbin/sysctl','-n','kern.memorystatus_vm_pressure_level'],text=True,timeout=10))
+     available_memory=physical*int(match.group(1))/100
+-    assert pressure!=4 and available_memory>=7.5*1024**3,{'pressure':pressure,'available':available_memory,'ownPhysicalFootprintTrial2GiB':2*1024**3,'peerForecast3point5GiB':int(3.5*1024**3),'OS2GiB':2*1024**3}
+-    assert free>7*1024**3,{'free':free,'ownNEW3GiB':3*1024**3,'peerNEW2GiB':2*1024**3,'OS2GiB':2*1024**3}
++    assert pressure!=4 and available_memory>=6*1024**3,{'pressure':pressure,'available':available_memory,'ownPhysicalFootprint3point5GiB':int(3.5*1024**3),'ordinaryMetadata0point5GiB':int(0.5*1024**3),'OS2GiB':2*1024**3}
++    assert free>5.125*1024**3,{'free':free,'ownNEW3GiB':3*1024**3,'ordinaryMetadataNEW0point125GiB':int(0.125*1024**3),'OS2GiB':2*1024**3}
+     copied=json.loads((ROOT/'inputs/MAC1-PRODUCTS-FULL-BEFORE.json').read_text())
+     assert len(copied['records'])==270
+     intake_changes=[]
+@@ -220,9 +224,9 @@
+     assert len(runtime_rows)==1 and runtime_rows[0]['buildversion']=='24A434' and runtime_rows[0]['isAvailable'],runtime_rows
+     device_types=[x for x in current['devicetypes'] if x['name']=='iPhone 18 Pro']
+     assert len(device_types)==1,device_types
+-    name='Notebook-Hanlin-Media59-6b32-5d1c1ec6-Mac1-06'
++    name='Notebook-Hanlin-Media59-6b32-5d1c1ec6-Mac1-07'
+     assert not [x for group in current['devices'].values() for x in group if x['name']==name],'Owned simulator name already exists; reconcile custody before retry'
+-    write('PREFLIGHT.json',{'utc':utc(),'uid':os.getuid(),'manager':manager,'manageruid':manageruid,'freeBytes':free,'incrementalBudgetBytes':3*1024**3,'peerRemainingBudgetBytes':2*1024**3,'osMarginBytes':2*1024**3,'memoryAvailableEstimateBytes':available_memory,'memoryPressureLevel':pressure,'ownRAMForecastBytes':2*1024**3,'ownRAMControl':'NEW sampled 2 GiB sum of owned process physical-footprint counters; not old RSS, unique host RAM, historical peak or OS hard quota','resourceContract':'NEW_OWNED_PHYSICAL_FOOTPRINT_V1','rawRSSRetainedAsSeparateCounter':True,'peerRAMForecastStatus':'Mac1 finite native59 attempt joins full Cherri original2 prospective3.5GiB RAM; SidebarBFT and PRO02 callback physically closed; fresh actual root join required','resourceHelperSHA256':RESOURCE_HELPER_SHA,'peerRAMForecastBytes':int(3.5*1024**3),'sourceFiles':len(manifest['files']),'sourceUnchanged':True,'copiedOriginalAppRecordsVerified':270,'buildReceiptSHA256':sha(BUILD/'RESULT-BUILD.json'),'originalDescriptorSHA256':sha(original_descriptor),'executionDescriptorSHA256':sha(descriptor),'runtime':runtime_rows[0],'developerStatus':developer,'environment':{k:ENV[k] for k in ['DEVELOPER_DIR','SWIFTPM_MIRROR_CONFIG']}})
++    write('PREFLIGHT.json',{'utc':utc(),'uid':os.getuid(),'manager':manager,'manageruid':manageruid,'freeBytes':free,'incrementalBudgetBytes':3*1024**3,'peerRemainingBudgetBytes':int(0.125*1024**3),'osMarginBytes':2*1024**3,'memoryAvailableEstimateBytes':available_memory,'memoryPressureLevel':pressure,'ownRAMForecastBytes':int(3.5*1024**3),'ownRAMControl':'NEW sampled3.5GiB sum of owned process physical-footprint counters; expanded reservation replaces unqualified2GiB operational trial, not a product assertion, unique host RAM, measured native59 peak or OS quota','resourceContract':'NEW_OWNED_PHYSICAL_FOOTPRINT_3POINT5_GIB_V2','rawRSSRetainedAsSeparateCounter':True,'peerRAMForecastStatus':'Mac1 finite native59 after Sidebar/Apple GUI and BFT physical return; ordinary metadata0.5GiB RAM/0.125GiB NEW fully joined; root must verify current owner receipts and refuse any unjoined workload before dispatch','resourceHelperSHA256':RESOURCE_HELPER_SHA,'warmWorkerSHA256':RESOURCE_WARM_WORKER_SHA,'snapshotTransport':'warm-serial','peerRAMForecastBytes':int(0.5*1024**3),'sourceFiles':len(manifest['files']),'sourceUnchanged':True,'copiedOriginalAppRecordsVerified':270,'buildReceiptSHA256':sha(BUILD/'RESULT-BUILD.json'),'originalDescriptorSHA256':sha(original_descriptor),'executionDescriptorSHA256':sha(descriptor),'runtime':runtime_rows[0],'developerStatus':developer,'environment':{k:ENV[k] for k in ['DEVELOPER_DIR','SWIFTPM_MIRROR_CONFIG']}})
+     phase('create-simulator',['/usr/bin/xcrun','simctl','create',name,device_types[0]['identifier'],runtime],60)
+     device=(EV/'create-simulator.log').read_text().strip()
+     assert re.fullmatch(r'[A-F0-9]{8}(?:-[A-F0-9]{4}){3}-[A-F0-9]{12}',device),device

@@ -1,0 +1,38 @@
+{
+  "schema": "NotebookEditorIndependentOperationalReview.v1",
+  "at": "2026-12-11T07:21:23.471138+00:00",
+  "reviewer": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "state": "ACCEPTED_OPERATIONAL_DELTA_CONDITIONAL_ON_GENUINE_CURRENT_ADMISSION",
+  "priorRunner": "/mnt/development/projects/evidence/notebook-native59-recovery-5d1c1ec6/mac1-recovery06-staging/runner.py",
+  "priorRunnerSHA256": "af55fa4e9fd8eb67ee338f07a1542b60933e992e3c66eb1f193b0af3c5bae1cd",
+  "files": {
+    "warm_snapshot_worker.py": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "runner.py": "94dfa6a7f27cfdc6217306d5d69f83f192ca58ca65d2dc7177a0cbf4f57735f7",
+    "submit_gui_job.py": "14a1b02176d8cfeaab8f7cad00691ac52f6c89ff1a9c0334a29745b8780c95ca",
+    "RUN07-DELTA.diff": "221902f31a923dbf00d24981d92605ebd82c61220432b0c827f8c7d35b4c06e8",
+    "owned_rss_observer.py": "03f8c44cc2896f62b54cc433474c0077a737f4a20ff3f73a9de9dfe6b30e0acd"
+  },
+  "exactDiffRecomputed": true,
+  "changedFunctions": [
+    "resource_problem",
+    "start_resource_observer"
+  ],
+  "findings": [
+    "Attempt evidence and owned simulator names06 to07 only; fresh namespace protects prior runs",
+    "Previously reviewed warm worker b8 and doc-only final observer03f are exact pinned inputs; explicit warm-serial route leaves original oneshot default elsewhere",
+    "Operational owned physical reservation increases from unqualified2GiB trial to3.5GiB, honestly labelled new reservation; previous trial had no native cases and no accepted native59 peak is asserted",
+    "RAM floor6GiB equals3.5 own plus0.5 actual ordinary-metadata peer allowance plus unchangedOS2; diskfloor5.125GiB equals3NEW plus0.125metadata plusOS2",
+    "All original source/build/descriptor/signature/ownership/device checks,36declarations59cases,900s native/300s case and existing cleanup remain byte-identical outside reviewed operational hunks",
+    "Original observer3s request/8s freshness/four metadata attempts and originalOS2GiB/pressure/test assertions are unchanged"
+  ],
+  "requiredBeforeRealEntry": [
+    "Original Sidebar and Apple GUI phases physically closed; PRO02 BFT05 plus any actual release/build owner scope returned",
+    "Fresh real producer/lease/source/GUI admission must confirm ordinarymetadata0.5/0.125 is the full remaining peer scope; strings in this runner do not prove that external fact",
+    "Any newly entered unjoined workload must be preserved and joined/refused before dispatch; no automatic budget inference from old timestamps"
+  ],
+  "limitations": [
+    "Source review only; no Mac staging, test or native execution by reviewer",
+    "Larger operational reservation does not qualify frozen6b product or58a candidate; actual59 native result remains required",
+    "Prior reviewed25 tests ran in ChatGPT Linux executor, not GCP; Mac metadata2 are not native cases"
+  ]
+}
