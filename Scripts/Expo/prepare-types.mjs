@@ -51,6 +51,7 @@ const patches = [
 ];
 const provenance = [];
 const installationChanges = [];
+const preparedDeclarations = [];
 for (const patch of patches) {
   const base = patch.package ? nativeAPI : rn;
   const file = path.join(base, patch.package ? 'types/ios' : 'types_generated', patch.file);
@@ -77,6 +78,9 @@ for (const patch of patches) {
     corrected = corrected.replace(before, after);
   }
   if (process.argv.includes('--check') && current !== corrected) throw new Error(`Declaration correction not applied: ${patch.file}`);
+  preparedDeclarations.push({patch,file,current,corrected,sourceSHA256});
+}
+for (const {patch,file,current,corrected,sourceSHA256} of preparedDeclarations) {
   if (current !== corrected) await writeFile(file, corrected);
   installationChanges.push({path:path.relative(import.meta.dirname,file).split(path.sep).join('/'),beforeSHA256:sha(current),afterSHA256:sha(corrected)});
   provenance.push({package: patch.package ?? 'react-native', file: patch.file, originalSHA256: patch.originalSHA256, correctedSHA256: sha(corrected),

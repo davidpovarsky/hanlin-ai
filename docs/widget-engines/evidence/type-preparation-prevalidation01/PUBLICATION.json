@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "sourceBase": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "sourceDraftReceipt": "02586376dfcf5d96a60ab1d531f51f8db971c690",
+  "sourcePeer": "0df0d77c43d30ee27ae9a0b3f33bfd9b2ab4d348",
+  "actualRedGreen": {
+    "status": "PASS_AUTHENTIC_BASELINE_RED_AND_CANDIDATE_GREEN",
+    "startedAt": "2026-12-11T08:40:24.202598+00:00",
+    "source": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+    "productionBaselineGit": "7cf9925613981be9f30b8794de61c5bbfc24b470",
+    "productionCandidateGit": "1375ddf6c60c384585a5cfa7af77646831852154",
+    "testCandidateGit": "face54e4fb86ea600a295145470f3f1443701156",
+    "receiptBeforeSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+    "freeBefore": 1616519168,
+    "steps": [
+      {
+        "phase": "baseline-red",
+        "argv": [
+          "npm",
+          "run",
+          "test:native-api-globals",
+          "--prefix",
+          "Scripts/Expo"
+        ],
+        "pid": 1092038,
+        "pgid": 1092038,
+        "exitCode": 1,
+        "stopReason": null,
+        "seconds": 32.23892207001336,
+        "processGroupAbsentTwice": [
+          true,
+          true
+        ],
+        "stdoutBytes": 8928,
+        "stdoutSHA256": "1fb6b53534b3af0b8bc62c2eeab6559f1aa25255fbb47b94b6c039ebe330af5d",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {
+          "tests": 4,
+          "suites": 0,
+          "pass": 1,
+          "fail": 3,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "freeAfter": 1612853248
+      },
+      {
+        "phase": "candidate-green",
+        "argv": [
+          "npm",
+          "run",
+          "test:native-api-globals",
+          "--prefix",
+          "Scripts/Expo"
+        ],
+        "pid": 1092444,
+        "pgid": 1092444,
+        "exitCode": 0,
+        "stopReason": null,
+        "seconds": 28.98908827395644,
+        "processGroupAbsentTwice": [
+          true,
+          true
+        ],
+        "stdoutBytes": 674,
+        "stdoutSHA256": "c59d1eb0b3a1844a8a5d8a2448feba9598cc41b3b9739ad955375109c2a54115",
+        "stderrBytes": 0,
+        "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "counts": {
+          "tests": 4,
+          "suites": 0,
+          "pass": 4,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "freeAfter": 1611468800
+      }
+    ],
+    "receiptAfterSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+    "correctionsAfterSHA256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+    "sourceChanges": [
+      "Scripts/Expo/Tests/native-api-globals.test.mjs",
+      "Scripts/Expo/prepare-types.mjs"
+    ],
+    "fixtureResiduals": [],
+    "guarantee": "All five original input validations complete before declaration writes; no whole-operation rollback claim. Genuine installed receipt unchanged.",
+    "sourceOverlay": "Two reviewed candidates retained in Root-owned checkout pending guarded integration",
+    "finishedAt": "2026-12-11T08:41:25.684034+00:00"
+  },
+  "actualPostVerification": {
+    "status": "PASS_ORIGINAL_POST_REGRESSION_GRAPH_VERIFY",
+    "at": "2026-12-11T08:44:15.983806+00:00",
+    "argv": [
+      "/usr/local/bin/node",
+      "Scripts/MiniApps/install-tooling.mjs",
+      "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+      "--engine=expo",
+      "--verify"
+    ],
+    "pid": 1094715,
+    "pgid": 1094715,
+    "exitCode": 0,
+    "timedOut": false,
+    "seconds": 27.36190631100908,
+    "processGroupAbsentTwice": [
+      true,
+      true
+    ],
+    "stdout": "{\"status\":\"verified\",\"packages\":645,\"files\":19598}\n",
+    "stderr": "",
+    "receiptBeforeSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+    "receiptAfterSHA256": "637635a1d94bb2073f64fb21bdcbb679e85fa95938bf7c9cc4f02fc457b3648e",
+    "sameGraphBeforeRedAfterGreen": true
+  },
+  "artifacts": [
+    {
+      "path": "RedGreen01/RESULT.json",
+      "gitBlob": "1390f2e5430cf39a8933e36177f665bd2b054fde",
+      "bytes": 2786,
+      "sha256": "7c70cc134ee3bfe61fcb12936d4b4f962ec39720ecc7f87e5fdc57ac6e2d01cc",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/baseline-red-stdout.log",
+      "gitBlob": "cff685b352993ff7742a8cd8b1dd22b33f63f07e",
+      "bytes": 8928,
+      "sha256": "1fb6b53534b3af0b8bc62c2eeab6559f1aa25255fbb47b94b6c039ebe330af5d",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/baseline-red-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/candidate-green-stdout.log",
+      "gitBlob": "a08bbcc0b5fe7d3523a78ed81848459b956d3a51",
+      "bytes": 674,
+      "sha256": "c59d1eb0b3a1844a8a5d8a2448feba9598cc41b3b9739ad955375109c2a54115",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/candidate-green-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/PostVerification01/RESULT.json",
+      "gitBlob": "f4d754736822a90f2c22253f8ba5c922b046f470",
+      "bytes": 809,
+      "sha256": "41ad4246efa8eb176824ad4fb1d0d8b127c5600c2befbde453db59f54abcbfec",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/PostVerification01/stdout.log",
+      "gitBlob": "dd5b85a00b4a53d73a9437c83d1f54da604a02ce",
+      "bytes": 51,
+      "sha256": "0ad80a508ea5685cc5452e20063dc5f44e9c8ecf1a1a19731123f32d2757b15c",
+      "fullReadback": true
+    },
+    {
+      "path": "RedGreen01/PostVerification01/stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/RESULT.json",
+      "gitBlob": "2acc2eb2debd8806042cf6687f728ce1f8dfd5ec",
+      "bytes": 2397,
+      "sha256": "165c3204e39810d46a087ba8aab1b38f8f93eba3fbca6cd1f64c2dd00aae2b57",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/step1-stdout.log",
+      "gitBlob": "e306b0aab2810afe97f501d8c95de0d46b3c354d",
+      "bytes": 90,
+      "sha256": "6104127c609c61304c6058c86e9f827fd85219a10aef358ef5957cb8b6ed2723",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/step1-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/step2-stdout.log",
+      "gitBlob": "158f119d32d443185296b3a540f6dbdf0ba6389e",
+      "bytes": 80,
+      "sha256": "778490182e5e05ce51de83f36f55386af20ef093efe1e562ce1c3418ebf539bb",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/step2-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/step3-stdout.log",
+      "gitBlob": "dd5b85a00b4a53d73a9437c83d1f54da604a02ce",
+      "bytes": 51,
+      "sha256": "0ad80a508ea5685cc5452e20063dc5f44e9c8ecf1a1a19731123f32d2757b15c",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/step3-stderr.log",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/corrections.json",
+      "gitBlob": "b1ae37a9280f9215026534f3370008b392cfc096",
+      "bytes": 3600,
+      "sha256": "c5e5322a6177f36a713380134006d4beb3a0ebd275e435e66b7de93a4cb60f82",
+      "fullReadback": true
+    },
+    {
+      "path": "TypesPreparation02/ORIGINAL-TOOLING-RECEIPT-AFTER.json.gz",
+      "gitBlob": "cbe88ecfa1893368e27713e085f9a47e6bf1986d",
+      "bytes": 1020987,
+      "sha256": "17846a66716595774af25b5df4db2e6a4c95b3c3a5d01e42549e6919dcf2de4a",
+      "fullReadback": true
+    },
+    {
+      "path": "Preparation01/RESULT.json",
+      "gitBlob": "3dd22735594747d187f0132c2c17f5ca38b288ca",
+      "bytes": 3391,
+      "sha256": "2874b4ccfbff62d4facd91eaf5fe4e1ca48dd12da41e3c6c771aa30828201aeb",
+      "fullReadback": true
+    },
+    {
+      "path": "RecoveryInstall02/RESULT.json",
+      "gitBlob": "36ad0fdff75e226371db754bf8deb229ecfa205a",
+      "bytes": 7361,
+      "sha256": "97023cef6b51558a1ce9e9d2d19bb3ac5f619ac3449769fd4b701dbc4c90fde3",
+      "fullReadback": true
+    },
+    {
+      "path": "RecoveryInstall03/RESULT.json",
+      "gitBlob": "533fb69e4c039c12fc62df977395bffa259e08ff",
+      "bytes": 3028,
+      "sha256": "b00a5d58034fea675bdc7c53d00576b6e4c12188aa0db6a3d978424c089f736f",
+      "fullReadback": true
+    },
+    {
+      "path": "Hydration02/RESULT.json",
+      "gitBlob": "afe841674d796fe9bc004d051f8f2e8280be1bbc",
+      "bytes": 1050,
+      "sha256": "227744dee0a1032ee5648c089a0fa3e1b0e818d52e0bdecf278b7a13dcfcc2e4",
+      "fullReadback": true
+    },
+    {
+      "path": "PartialPreparation01/RESULT.json",
+      "gitBlob": "be61dd82942489a955f315fe2878287f1fe750cf",
+      "bytes": 2485,
+      "sha256": "07f692e3c7d74dc9a7b86b1abe5495f428a45b2385b8dfc9d45e672fc3180cf2",
+      "fullReadback": true
+    },
+    {
+      "path": "RecoveryInstall02/PHYSICAL-CLOSURE.json",
+      "gitBlob": "33bc6840cd90338d2410f015ab5b08ae4625d7d8",
+      "bytes": 1102,
+      "sha256": "ec1336f2a629f23bf2927ce781f5d9773c73c74403e735a25436cbda4961c46a",
+      "fullReadback": true
+    }
+  ],
+  "claim": "Original prepared graph, meaningful original-source failure and candidate success, receipt immutable. No native or whole-operation atomicity claim."
+}

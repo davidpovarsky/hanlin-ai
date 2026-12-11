@@ -1,0 +1,30 @@
+{
+  "status": "OWN_PROCESS_GROUP_ABSENT_TWICE",
+  "originalStart": {
+    "pid": 1081408,
+    "pgid": 1081408,
+    "argv": [
+      "/usr/local/bin/node",
+      "/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/MiniApps/install-tooling.mjs",
+      "--repository=/mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo",
+      "--engine=expo",
+      "--ignore-scripts"
+    ],
+    "startedAt": "2026-12-11T08:16:58.184111+00:00",
+    "maximumSeconds": 600
+  },
+  "observations": [
+    {
+      "at": "2026-12-11T08:23:37.118447+00:00",
+      "pgid": 1081408,
+      "absent": true
+    },
+    {
+      "at": "2026-12-11T08:23:37.318626+00:00",
+      "pgid": 1081408,
+      "absent": true
+    }
+  ],
+  "classification": "Outer namespace observer failed on original npm-ci deleting/recreating own packages. Original producer acceptance not claimed; old result retained.",
+  "nextObserverPolicy": "Only exact ENOENT inside owned root receives up to7 bounded remeasurement attempts; no invalid size used; all other errors/floors/limits retained."
+}

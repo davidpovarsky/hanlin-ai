@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-11T08:13:22.545966+00:00",
+  "status": "ACTUAL_THREE_DECLARATIONS_CHANGED_BEFORE_FAILED_PATCH4_OLD_RECEIPT_UNCHANGED",
+  "receiptSHA256": "8d652842ffa2d31e205d749ecd7e587029d910b29eac55324d533332140e5ad5",
+  "receiptBytes": 3296932,
+  "declarations": [
+    {
+      "path": "node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts",
+      "bytes": 1275,
+      "actualSHA256": "aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c",
+      "originalReceiptRow": {
+        "path": "node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts",
+        "sha256": "0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21",
+        "bytes": 1249
+      },
+      "originalSHA256": "0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21",
+      "originalBytes": 1249,
+      "exactOriginalCorrectionApplied": true,
+      "differsFromOriginalReceipt": true
+    },
+    {
+      "path": "node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts",
+      "bytes": 1011,
+      "actualSHA256": "51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272",
+      "originalReceiptRow": {
+        "path": "node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts",
+        "sha256": "90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a",
+        "bytes": 1017
+      },
+      "originalSHA256": "90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a",
+      "originalBytes": 1017,
+      "exactOriginalCorrectionApplied": true,
+      "differsFromOriginalReceipt": true
+    },
+    {
+      "path": "node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts",
+      "bytes": 4098,
+      "actualSHA256": "9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf",
+      "originalReceiptRow": {
+        "path": "node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts",
+        "sha256": "b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae",
+        "bytes": 4091
+      },
+      "originalSHA256": "b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae",
+      "originalBytes": 4091,
+      "exactOriginalCorrectionApplied": true,
+      "differsFromOriginalReceipt": true
+    }
+  ],
+  "action": "Preserved actual partial declarations and independently reversed original bytes under Evidence only; no installed file or receipt edited."
+}

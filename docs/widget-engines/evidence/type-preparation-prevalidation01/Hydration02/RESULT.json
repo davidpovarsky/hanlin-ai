@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-11T08:16:54.815486+00:00",
+  "status": "PASS_TWO_GENUINE_HEAD_INPUTS_HYDRATED",
+  "head": "efea97db7c5b4979d7c6b545ed8a9257dd773f40",
+  "extra": [
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge/Install.mm",
+      "gitBlob": "cc695d81686610ab2b5c4542f0f479fd77f60e72",
+      "bytes": 64048,
+      "sha256": "f8c156b7ea87e6eed0e7aa9a5af1816bacb40332a68038ac521e191e15510e83"
+    },
+    {
+      "path": "Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge/host_objects/Object.mm",
+      "gitBlob": "2fd5b80be794be228f446b201a33f14f27b412fe",
+      "bytes": 53885,
+      "sha256": "fbc95bc22a5115453f944a408183ca2a64e3338954ba8ca4b2b045146afe7348"
+    }
+  ],
+  "totalExtraBytes": 117933,
+  "pid": 1081269,
+  "pgid": 1081269,
+  "processGroupAbsent": true,
+  "seconds": 4.406929224031046,
+  "workingTreeClean": true,
+  "sourceGuardChanged": false,
+  "installedFileOrReceiptManuallyChanged": false
+}

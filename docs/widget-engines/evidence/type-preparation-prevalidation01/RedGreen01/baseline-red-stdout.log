@@ -1,0 +1,107 @@
+
+> hanlin-expo-tooling@1.0.0 test:native-api-globals
+> node --test Tests/native-api-globals.test.mjs
+
+✔ actual Host global installer preserves C values when struct names collide (25.915417ms)
+▶ declaration preparation validates every pinned input before writing declarations
+  ✖ missing later native input leaves all five declarations untouched (213.554661ms)
+  ✖ mismatched later native input leaves all five declarations untouched (193.388673ms)
+✖ declaration preparation validates every pinned input before writing declarations (31029.185576ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 31243.886126
+
+✖ failing tests:
+
+test at Tests/native-api-globals.test.mjs:78:13
+✖ missing later native input leaves all five declarations untouched (213.554661ms)
+  AssertionError [ERR_ASSERTION]: a later input failure must not mutate earlier declarations
+  + actual - expected
+  
+    [
+      {
+        path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts',
+  +     sha256: 'aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c'
+  -     sha256: '0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts',
+  +     sha256: '51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272'
+  -     sha256: '90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts',
+  +     sha256: '9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf'
+  -     sha256: 'b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts',
+  +     sha256: '0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc'
+  -     sha256: 'f28f211c956653fe859b9fc30a3765afb8902aa3d505248e28e3991fe32d1ca1'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts',
+        sha256: '6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638'
+      }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/Tests/native-api-globals.test.mjs:107:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/Tests/native-api-globals.test.mjs:78:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts', sha256: 'aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts', sha256: '51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts', sha256: '9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts', sha256: '0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts', sha256: '6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638' } ],
+    expected: [ { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts', sha256: '0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts', sha256: '90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts', sha256: 'b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts', sha256: 'f28f211c956653fe859b9fc30a3765afb8902aa3d505248e28e3991fe32d1ca1' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts', sha256: '6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at Tests/native-api-globals.test.mjs:78:13
+✖ mismatched later native input leaves all five declarations untouched (193.388673ms)
+  AssertionError [ERR_ASSERTION]: a later input failure must not mutate earlier declarations
+  + actual - expected
+  
+    [
+      {
+        path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts',
+  +     sha256: 'aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c'
+  -     sha256: '0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts',
+  +     sha256: '51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272'
+  -     sha256: '90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts',
+  +     sha256: '9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf'
+  -     sha256: 'b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts',
+  +     sha256: '0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc'
+  -     sha256: 'f28f211c956653fe859b9fc30a3765afb8902aa3d505248e28e3991fe32d1ca1'
+      },
+      {
+        path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts',
+        sha256: '6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638'
+      }
+  
+      at TestContext.<anonymous> (file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/Tests/native-api-globals.test.mjs:107:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async TestContext.<anonymous> (file:///mnt/development/projects/shortcuts-api110-sdk-stage-20261211-0750-3be487f3/repo/Scripts/Expo/Tests/native-api-globals.test.mjs:78:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts', sha256: 'aed96d9f0b4b196eb342fdc5c0e952025cdcbb894179360d00319bc9c2b37b4c' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts', sha256: '51500c381dc135aba8268f7af110fb2cc657a0db9c823ec8555f0b9231de0272' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts', sha256: '9f09899132976f3110b403314e07e1a0157459e9f2194259df42094e4114dbaf' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts', sha256: '0ec1d58c4bc38f66f8ff77bf03240c304f5e74b5ac17b923de8976f45a68f0cc' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts', sha256: '6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638' } ],
+    expected: [ { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Animated/nodes/AnimatedProps.d.ts', sha256: '0dde4c5442c332f01cb8f830ead7965b64996dca6b9bcc3a280806f48b8d3f21' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/Libraries/Lists/VirtualizedList.d.ts', sha256: '90335722e3f37fbca6dc2dc699efac7ebf2f8866a9cfddce21a3dd6bb9e9a92a' }, { path: 'Scripts/Expo/node_modules/react-native/types_generated/src/private/webapis/dom/nodes/ReadOnlyNode.d.ts', sha256: 'b0599260380ad18e7b783d712990bdf0cfba1346719bb8273fbaf06ed5a61bae' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/Runtime.d.ts', sha256: 'f28f211c956653fe859b9fc30a3765afb8902aa3d505248e28e3991fe32d1ca1' }, { path: 'Scripts/Expo/node_modules/@nativescript/react-native/types/ios/UIKit.d.ts', sha256: '6ad19868e345469b507442f2666ca55ba69a5a98915e09459739e43246469638' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
