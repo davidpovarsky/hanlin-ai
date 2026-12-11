@@ -1,0 +1,47 @@
+{
+  "commands": [
+    {
+      "phase": "installer01",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/SDK/HostIntegration/install.py",
+        "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/Hanlin/HanlinMiniAppsApp/ShortcutsSDK",
+        "--modules",
+        "bridge",
+        "pickers",
+        "data",
+        "devices",
+        "spotlight",
+        "diagnostics"
+      ],
+      "timeoutSeconds": 20
+    },
+    {
+      "phase": "generation01",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/Evidence/generation01/APPLY-ORIGINAL-PIN.py"
+      ],
+      "timeoutSeconds": 60
+    },
+    {
+      "phase": "tests01",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "-B",
+        "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+        "-v"
+      ],
+      "timeoutSeconds": 60
+    }
+  ],
+  "cwd": "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/Hanlin",
+  "TMPDIR": "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/Evidence/Tmp",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "notice": "msg-84f791455b2d441589c1d017c6c68eb3",
+  "sourceManifestGit": "a70f011838457469693247f49e144844b8d1cb2f",
+  "sourceBundleGit": "c81028577e4fa403d97c3022fcc99d3a8311ff8d",
+  "applyGit": "d5a88c07a206afe9904a754bc6e7cbd69842d88a"
+}

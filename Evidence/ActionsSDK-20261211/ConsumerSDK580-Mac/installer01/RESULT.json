@@ -1,0 +1,27 @@
+{
+  "phase": "installer01",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/SDK/HostIntegration/install.py",
+    "/Users/m1/builds/hanlin-sdk580-consumer-a824-3be487f3/Hanlin/HanlinMiniAppsApp/ShortcutsSDK",
+    "--modules",
+    "bridge",
+    "pickers",
+    "data",
+    "devices",
+    "spotlight",
+    "diagnostics"
+  ],
+  "pid": 6991,
+  "pgid": 6991,
+  "returncode": 0,
+  "timedOut": false,
+  "terminationActions": [],
+  "seconds": 0.49954229200375266,
+  "stdoutSHA256": "0082f0df76575007d35c96c86cc51e302c6ad72d308f2435dd79bfbe8cf15efa",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutBytes": 650,
+  "stderrBytes": 0,
+  "reaped": true
+}

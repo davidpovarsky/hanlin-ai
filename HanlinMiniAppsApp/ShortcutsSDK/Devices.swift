@@ -125,7 +125,9 @@ struct GetConnectedDevicesIntent: AppIntent {
     init() {}
 
     func perform() async throws -> some IntentResult & ReturnsValue<[ConnectedDeviceEntity]> {
+        try Task.checkCancellation()
         let records = await ConnectedDeviceCollector.collect()
+        try Task.checkCancellation()
         let session = UUID().uuidString
         _ = try ActionSessions.save(records,feature:"device-snapshots",id:UUID(uuidString:session)!)
         try? ActionDiagnostics.record(component:"devices",code:"snapshot-created",count:records.count)

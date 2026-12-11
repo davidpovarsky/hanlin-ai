@@ -1,0 +1,20 @@
+{
+  "phase": "tests01",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "Scripts/SDK/tests/test_shortcuts_sdk_host.py",
+    "-v"
+  ],
+  "pid": 7043,
+  "pgid": 7043,
+  "returncode": 0,
+  "timedOut": false,
+  "terminationActions": [],
+  "seconds": 1.4798980000050506,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "7229fb22e623dc0cd9e8c250e50b0db06906222718f24413390e1faa1ed41213",
+  "stdoutBytes": 0,
+  "stderrBytes": 1176,
+  "reaped": true
+}
