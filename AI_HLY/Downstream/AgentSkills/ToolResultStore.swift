@@ -414,7 +414,13 @@ public final class ToolResultStore: @unchecked Sendable {
     public func cleanUpExpiredCache(at now: Date = .now) throws -> [String] {
         try withIndex {
             let expired = entries.values.filter { !$0.isRemoved && $0.artifact?.retention.canCleanUp(at: now) == true }
+            let removedCache = entries.values.filter {
+                $0.isRemoved && $0.artifact?.source.kind == .toolResult
+                    && $0.artifact?.retention.canCleanUp(at: now) == true
+            }
             for record in expired { try removeRecord(record) }
+            // Retry only owned payload deletion; retain the original tombstone and result identifiers.
+            for record in removedCache { try removeRecord(record) }
             return expired.map(\.referenceID)
         }
     }
