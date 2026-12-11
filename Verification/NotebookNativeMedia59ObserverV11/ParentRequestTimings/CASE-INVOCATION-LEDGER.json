@@ -1,0 +1,772 @@
+{
+  "caseInvocations": [
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_api_trace.RealSnapshotDiagnosticTest.test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error",
+      "outcome": "FAIL"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_census_time_anchor.PublicCensusTimeAnchorTests.test_child_listed_during_census_and_later_reuse_boundaries",
+      "outcome": "ERROR"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_child_startup.ChildStartupTest.test_exact_child_skips_parent_imports_preserves_protocol_and_full_pipe",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_coherent_census_rows.CoherentCensusRowsTests.test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics",
+      "outcome": "ERROR"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_coherent_census_rows.CoherentCensusRowsTests.test_precision_current_metadata_and_unreadable_metrics_still_refuse",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_coherent_census_rows.CoherentCensusRowsTests.test_required_closure_and_new_terminal_group_contacts_refuse",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_coherent_census_rows.CoherentCensusRowsTests.test_stable_rows_keep_original_single_detail_and_foreign_metadata_only",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_nonblocking_trace.NonblockingTraceTest.test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception",
+      "outcome": "FAIL"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost",
+      "outcome": "ERROR"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_birth_change_after_short_confirmation_retries_fail_closed",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_birth_filter_requires_exact_original_new_device_receipt",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_duplicate_launcher_and_owner_pid_reuse_fail_closed",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_ended_phase_does_not_acquire_a_reused_foreign_group",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_explicit_footprint_policy_preserves_separate_raw_rss_and_unknown_guard",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_full_global_graph_but_details_only_for_prospective_owned_trees",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_full_phase_group_and_device_tree_without_foreign_processes",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_identity_change_between_short_and_detailed_snapshots_retries_fail_closed",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_invalid_minimal_process_census_is_not_accepted",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_live_device_coverage_is_mandatory_after_boot",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_old_foreign_launchers_never_have_arguments_requested",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_open_unattributed_phase_fails_instead_of_reporting_zero",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_public_adapter_request_uses_same_bounded_child_without_ps",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_public_argv_parser_stops_before_environment_and_keeps_exact_uuid",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_remembered_reparented_child_keeps_resource_detail",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_reparented_child_exec_with_same_birth_fails_closed",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_reparented_device_child_stays_counted_and_pid_reuse_is_excluded",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_reused_leader_in_other_group_does_not_release_old_live_group",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_rss_cap_and_remaining_headroom_use_occupied_own_rss_once",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_terminal_marker_does_not_hide_unbound_live_group_members",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_unknown_launcher_birth_fails_before_any_argument_request",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_owned_rss_observer.OwnedResourceTests.test_unreadable_live_metadata_never_disappears_from_global_graph",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_dangling_parent_or_group_blocks_exclusion_of_unseen_descendants",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_esrch_pid_still_enumerated_cannot_be_omitted",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_exited_unknown_pid_requires_two_fresh_absences_and_second_esrch",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_new_readable_lifetime_during_second_probe_is_not_discarded",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_owner_phase_and_remembered_disappearance_do_not_use_unknown_pid_exception",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_permission_refusal_never_becomes_absence_even_if_pid_not_listed_later",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_public_info_types_only_zero_esrch_as_disappearance",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_real_child_exits_between_enumeration_and_short_metadata",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_reappearance_between_confirmations_retries_instead_of_hiding_reuse",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_census_exit.PublicCensusExitTests.test_verified_foreign_exit_does_not_drop_retained_reparented_owned_descendant",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_adapter_requests_only_exact_scalar_metadata",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_command_enforces_utc_c_locale_and_original_three_second_timeout",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_direct_protected_parent_or_group_is_never_excluded",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_first_permission_refusal_never_uses_terminal_metadata",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_parser_requires_one_complete_old_terminal_zero_rss_row",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_prospective_owned_parent_group_or_shared_group_is_never_excluded",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_protected_pid_never_reaches_terminal_fallback",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_reparented_remembered_owned_child_remains_accounted",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_second_read_rejects_reuse_and_every_identity_transition",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_second_short_must_be_same_typed_zero_esrch",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_stable_old_foreign_zombie_is_explicit_and_keeps_full_owned_detail",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_old_zombie.OldZombieTests.test_terminal_anchor_of_any_live_edge_is_never_excluded",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_disappearance_is_a_transition_and_does_not_create_terminal_metadata",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_incomplete_and_denied_reads_never_fall_back_to_ps_or_zero_usage",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_live_task_is_refused_even_if_its_resident_field_would_be_zero",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_microsecond_reuse_or_parent_group_change_is_rejected",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_real_traced_adapter_uses_public_terminal_path_without_scalar_child",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_two_fresh_terminal_reads_surround_original_live_esrch",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_unqualified_architecture_and_buffer_size_fail_closed",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_public_terminal_libproc.TerminalAdapterTests.test_wrong_live_or_recent_identity_is_rejected_before_task_read",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_all_current_parent_and_group_edges_block_both_absence_entrypoints",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_changed_captured_command_is_not_a_precise_exit_identity",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_enumerated_zombie_readable_and_reappeared_pid_still_refuse",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_missing_duplicate_or_imprecise_history_does_not_unprotect_remembered_pid",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_original_refusal_and_both_short_and_detail_absence_routes",
+      "outcome": "ERROR"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_original_tick_serializes_prior_identity_and_preserves_absence_proof",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_owner_phase_group_and_launcher_anchors_remain_protected",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_partial_permission_wrong_pid_and_flavor_never_become_absence",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_real_child_reaped_during_detail_is_proved_absent_at_original_api_seam",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_request_deadline_drain.RequestDeadlineDrainTests.test_real_delayed_diagnostic_drain_enforces_original_deadline_before_reap",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_complete_foreign_terminal_preserves_both_live_edges_and_owned_metrics",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_complete_proof_rejects_microsecond_reuse_parent_group_or_command_change",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_first_permission_or_wrong_typed_failure_never_reads_terminal_metadata",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_live_partial_denied_or_incomplete_public_metadata_never_becomes_terminal",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_live_reappearance_permission_or_wrong_esrch_cannot_complete_proof",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_pre_run_foreign_terminal_launcher_is_retained_without_device_authority",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_prospective_owned_parent_group_or_shared_group_never_receives_zero_metrics",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_real_original_warm_protocol_preserves_null_metrics_and_complete_fresh_edges",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_runner_phase_and_remembered_roots_refuse_before_new_terminal_reads",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_terminal_launcher_never_supplies_device_authority_or_argv",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_retained_terminal_graph.RetainedTerminalTests.test_two_complete_public_proofs_retain_young_identity_without_resource_values",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_retry_trace.SnapshotRetryDiagnosticTest.test_first_timeout_tail_survives_original_retry_and_terminal_failure",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.RealBoundedCommandTest.test_real_three_second_child_timeout_is_typed_and_direct_child_is_reaped",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_group_must_match_actual_public_process_identity",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_dispatch_is_exact_aware_and_raw_digest_pinned",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_late_complete_snapshot_is_rejected_before_scope_selection",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_later_observer_pid_reuse_cannot_inherit_group_custody",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_does_not_renew_live_when_retry_finishes_after_last_good_deadline",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_initial_birth_timeout_never_reaches_snapshot_retry",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_machine_timeout_is_fatal_without_retry_or_live",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_main_publishes_only_complete_fresh_retry_sample_then_original_stop",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_missing_or_incomplete_dispatch_exhausts_existing_metadata_budget_without_launch",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_no_retry_without_remaining_full_three_second_budget",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_observer_must_already_have_its_original_dedicated_process_group",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_budget_is_shared_across_metadata_retries",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_one_timeout_rereads_phases_and_recollects_full_owned_group_without_scope_mutation",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_only_actual_full_snapshot_timeout_is_typed_and_both_children_keep_three_seconds",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_oserror_and_command_nonzero_are_never_typed_as_snapshot_timeout",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_ownership_failure_does_not_retry_or_mutate_previous",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_protocol_abort_and_malformed_response_do_not_retry",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_second_timeout_aborts_with_no_third_child_or_scope_history",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_timeout_on_fourth_original_attempt_does_not_add_a_fifth",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_snapshot_timeout.SnapshotTimeoutTests.test_wrong_dispatch_owner_pid_group_or_timestamp_fails_closed_before_snapshot",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_terminal_reap_retry.TerminalReapRetryTests.test_no_reap_wait_without_full_next_three_second_budget",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_terminal_reap_retry.TerminalReapRetryTests.test_persistent_transition_keeps_four_attempts_and_fails_without_live",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_terminal_reap_retry.TerminalReapRetryTests.test_real_parent_reap_opportunity_precedes_fresh_complete_census",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_warm_snapshot_worker.WarmSnapshotTests.test_actual_three_second_timeout_reaps_only_owned_child_before_retry",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_warm_snapshot_worker.WarmSnapshotTests.test_observer_routes_real_fresh_worker_values_and_types_only_actual_snapshot_timeout",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_warm_snapshot_worker.WarmSnapshotTests.test_same_real_worker_recollects_changed_graph_and_owned_memory",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 0,
+      "log": "original-tests-03/unittest.log",
+      "name": "test_warm_snapshot_worker.WarmSnapshotTests.test_stale_foreign_token_and_partial_response_are_not_retryable_timeouts",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 1,
+      "log": "original-tests-03/original-input-completion/api-trace.log",
+      "name": "test_api_trace.RealSnapshotDiagnosticTest.test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 2,
+      "log": "original-tests-03/original-input-completion/census.log",
+      "name": "test_census_time_anchor.PublicCensusTimeAnchorTests.test_child_listed_during_census_and_later_reuse_boundaries",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 3,
+      "log": "original-tests-03/original-input-completion/coherence.log",
+      "name": "test_coherent_census_rows.CoherentCensusRowsTests.test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 4,
+      "log": "original-tests-03/original-input-completion/optional.log",
+      "name": "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost",
+      "outcome": "FAIL"
+    },
+    {
+      "commandIndex": 5,
+      "log": "original-tests-03/original-input-completion/absence.log",
+      "name": "test_remembered_child_absence.RememberedChildAbsenceTests.test_original_refusal_and_both_short_and_detail_absence_routes",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 6,
+      "log": "original-tests-03/fixture-completion/unittest.log",
+      "name": "test_nonblocking_trace.NonblockingTraceTest.test_saturated_pipe_drops_only_transport_preserving_snapshot_and_exception",
+      "outcome": "ok"
+    },
+    {
+      "commandIndex": 6,
+      "log": "original-tests-03/fixture-completion/unittest.log",
+      "name": "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost",
+      "outcome": "ok"
+    }
+  ],
+  "commands": [
+    {
+      "caseCount": 111,
+      "errorCount": 4,
+      "failCount": 2,
+      "log": "original-tests-03/unittest.log",
+      "passCount": 105,
+      "sha256": "7d1ce2db117308bda3429f3d2ad13e142da2a8c02f6b4a0d829187aa47364b5f"
+    },
+    {
+      "caseCount": 1,
+      "errorCount": 0,
+      "failCount": 0,
+      "log": "original-tests-03/original-input-completion/api-trace.log",
+      "passCount": 1,
+      "sha256": "dd657b73a704914da27f2b9eb3a6f53bf1e785648724f9a870e405f01256b10b"
+    },
+    {
+      "caseCount": 1,
+      "errorCount": 0,
+      "failCount": 0,
+      "log": "original-tests-03/original-input-completion/census.log",
+      "passCount": 1,
+      "sha256": "36f141476a468e98fdad57e8176636284055671d79d9af1737ff218afb4556be"
+    },
+    {
+      "caseCount": 1,
+      "errorCount": 0,
+      "failCount": 0,
+      "log": "original-tests-03/original-input-completion/coherence.log",
+      "passCount": 1,
+      "sha256": "34e2d09b9a080e12d7a1760da96d43de60d4aee1419576fea4845f930c8026dd"
+    },
+    {
+      "caseCount": 1,
+      "errorCount": 0,
+      "failCount": 1,
+      "log": "original-tests-03/original-input-completion/optional.log",
+      "passCount": 0,
+      "sha256": "5db38f6b2cc1f26b2146edde4068d87b3c9ddb5931644c4f3e17ae73901b9f84"
+    },
+    {
+      "caseCount": 1,
+      "errorCount": 0,
+      "failCount": 0,
+      "log": "original-tests-03/original-input-completion/absence.log",
+      "passCount": 1,
+      "sha256": "57b6706c68b4bdee88831ca9e03fda58820459d91927544c5c4023b9161e3583"
+    },
+    {
+      "caseCount": 2,
+      "errorCount": 0,
+      "failCount": 0,
+      "log": "original-tests-03/fixture-completion/unittest.log",
+      "passCount": 2,
+      "sha256": "591b2bb001f042bf2fb90660f7b731632c44a811d6ba2784619c40d5788b81fc"
+    }
+  ],
+  "distinctCases": 111,
+  "totalCaseInvocations": 118
+}

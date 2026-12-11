@@ -1,0 +1,46 @@
+{
+  "atEpoch": 1797021267.8068502,
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "sentinelx",
+    "env",
+    "PYTHONDONTWRITEBYTECODE=1",
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+    "-p",
+    "test_*.py",
+    "-v"
+  ],
+  "cwd": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6",
+  "source": {
+    "owned_rss_observer.py": "fe619a23eb059b73ebee98276a0e3b2a123db559ed18d3ba391232ea36fd4f85",
+    "warm_snapshot_worker.py": "9ff0058e053bb9c2da2555033857a09faa7fe5e07614d64a30ac4ee9bf9eff99"
+  },
+  "originalTests": {
+    "test_api_trace.py": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+    "test_census_time_anchor.py": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c",
+    "test_child_startup.py": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+    "test_coherent_census_rows.py": "ca771f4120903e7d175e7c8cfa9721b2c31c3de423f17c345ce7746dc63d6235",
+    "test_nonblocking_trace.py": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94",
+    "test_optional_trace_transport.py": "e18e4edf9d0fad28160700b22e16beca531bde54e085ab8ca67474c53a49367d",
+    "test_owned_rss_observer.py": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+    "test_public_census_exit.py": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+    "test_public_old_zombie.py": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+    "test_public_terminal_libproc.py": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8",
+    "test_remembered_child_absence.py": "f5f65f188c9506c7bb826d097073d57a2a190759e8f0b3873c3e587d5b6c6e57",
+    "test_request_deadline_drain.py": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8",
+    "test_retained_terminal_graph.py": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+    "test_snapshot_retry_trace.py": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+    "test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+    "test_terminal_reap_retry.py": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+    "test_warm_snapshot_worker.py": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+  },
+  "platform": "GCP Linux",
+  "noMacExecution": true
+}

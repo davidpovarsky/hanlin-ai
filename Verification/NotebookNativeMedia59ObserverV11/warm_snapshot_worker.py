@@ -55,12 +55,30 @@ def receive_frame(connection, limit, deadline):
     return json.loads(receive_exact(connection, size, deadline))
 
 
-def send_frame(connection, value, limit, deadline):
-    payload = json.dumps(value, separators=(",", ":")).encode("utf-8")
+def send_frame(connection, value, limit, deadline, send_facts=None):
+    encoding = time.monotonic() if send_facts is not None else None
+    try:
+        payload = json.dumps(value, separators=(",", ":")).encode("utf-8")
+    finally:
+        if send_facts is not None:
+            send_facts["jsonEncodeSeconds"] = time.monotonic() - encoding
+    if send_facts is not None:
+        send_facts.update(payloadBytes=len(payload), frameBytes=len(payload) + 4,
+                          payloadEncoded=True)
     if not 0 < len(payload) <= limit:
         raise WorkerError("snapshot frame size is outside its explicit bound")
     connection.settimeout(remaining(deadline))
-    connection.sendall(struct.pack("!I", len(payload)) + payload)
+    frame = struct.pack("!I", len(payload)) + payload
+    if send_facts is not None:
+        send_facts["sendAttempted"] = True
+    sending = time.monotonic() if send_facts is not None else None
+    try:
+        connection.sendall(frame)
+    finally:
+        if send_facts is not None:
+            send_facts["socketSendSeconds"] = time.monotonic() - sending
+    if send_facts is not None:
+        send_facts["sendCompleted"] = True
     remaining(deadline)
 
 
@@ -80,6 +98,7 @@ class WarmSnapshotWorker:
         self.diagnostic_deadline_exits = 0
         self.diagnostic_capture_may_be_incomplete = False
         self.receive_facts = {}
+        self.send_facts = {}
 
     def launch_argv(self, descriptor):
         return [sys.executable, str(Path(__file__).resolve()), "--serve",
@@ -205,6 +224,9 @@ class WarmSnapshotWorker:
         self.diagnostic_read_calls = 0
         self.diagnostic_deadline_exits = 0
         self.diagnostic_capture_may_be_incomplete = False
+        self.send_facts = dict(
+            payloadBytes=0, frameBytes=0, jsonEncodeSeconds=0, socketSendSeconds=0,
+            payloadEncoded=False, sendAttempted=False, sendCompleted=False)
         self.receive_facts = dict(
             responseBytesReceived=0, responseExpectedBytes=None, socketReadCalls=0,
             selectorCalls=0, selectorWaitSeconds=0, jsonDecodeSeconds=0,
@@ -233,7 +255,7 @@ class WarmSnapshotWorker:
             stage("send")
             send_frame(self.connection,
                        dict(token=self.token, sequence=sequence, request=request),
-                       REQUEST_LIMIT, deadline)
+                       REQUEST_LIMIT, deadline, self.send_facts)
             stage("receive")
             response = self.receive(deadline)
             stage("validate")
@@ -253,7 +275,7 @@ class WarmSnapshotWorker:
                 mode="warm-serial", workerPID=child_pid, requestSequence=sequence,
                 requestSeconds=time.monotonic() - started,
                 deadlineSeconds=REQUEST_SECONDS, reusedSnapshot=False,
-                receiveFacts=dict(self.receive_facts),
+                receiveFacts=dict(self.receive_facts), sendFacts=dict(self.send_facts),
                 diagnosticDrainSeconds=self.diagnostic_drain_seconds,
                 diagnosticReadCalls=self.diagnostic_read_calls,
                 diagnosticCaptureMayBeIncomplete=self.diagnostic_capture_may_be_incomplete)
@@ -290,7 +312,8 @@ class WarmSnapshotWorker:
                 diagnosticCaptureMayBeIncomplete=self.diagnostic_capture_may_be_incomplete,
                 custody="CLOSED" if custody_closed else "UNCLOSED",
                 outcome="DEADLINE" if timed_out else "ERROR",
-                stages=stages, receiveFacts=dict(self.receive_facts))
+                stages=stages, receiveFacts=dict(self.receive_facts),
+                sendFacts=dict(self.send_facts))
             if child_pid is not None:
                 diagnostics["workerPID"] = child_pid
             failure.parent_request_diagnostics = diagnostics

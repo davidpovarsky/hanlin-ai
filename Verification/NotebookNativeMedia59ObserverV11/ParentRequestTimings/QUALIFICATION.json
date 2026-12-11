@@ -1,0 +1,282 @@
+{
+  "baseCommit": "3897177283217a1e986a1a983cce415d2e57d5cd",
+  "completion": {
+    "allEarlierFailuresRetained": true,
+    "failedInvocationsPreserved": 7,
+    "fourCorrectedOriginalInputCasesPassed": 4,
+    "previouslyPassedMethodsRepeated": 0,
+    "skippedOrMaskedCases": 0,
+    "twoReviewedCompatibilityCasesPassed": 2
+  },
+  "distinctOriginalMethodsPassed": 111,
+  "evidence": {
+    "CANDIDATE02-CANDIDATE03.diff": {
+      "bytes": 3439,
+      "sha256": "2999aebadd02a7223383680a54bd1f1d4d3d2d7f6a89ceade808b4a4195577c9"
+    },
+    "CASE-INVOCATION-LEDGER.json": {
+      "bytes": 30037,
+      "sha256": "52513dde2d6082e3adf053eb71a0130aff5c706afbc21cce0fb0287e70e41fee"
+    },
+    "DIAGNOSTIC-ONLY03.diff": {
+      "bytes": 17049,
+      "sha256": "24619f97ebf8d2f49fdf0ea75522b19934ec1439851d2a77decf1f2ef5ae93f5"
+    },
+    "INDEPENDENT-DIAGNOSTIC-SOURCE-REVIEW.json": {
+      "bytes": 3060,
+      "sha256": "3cee6e0495b7f11de2e194080d9e65cf6a739d0da9f42e32062cc8e286d0c775"
+    },
+    "INDEPENDENT-TEST-FIXTURE-REVIEW.json": {
+      "bytes": 2174,
+      "sha256": "3f5d85bd738d5abd9371be15898d80f3e46127e8cadfc6a9a54b3b1f9debe75d"
+    },
+    "PAYLOAD-LENGTH-RECONSTRUCTION.json": {
+      "bytes": 3043,
+      "sha256": "916f56011c19bdd50ee9faf6428508397daad251baff21de196fcd9f87c279d8"
+    },
+    "SOURCE-INVARIANCE03.json": {
+      "bytes": 6541,
+      "sha256": "7f838dadc69bd68dccc327c02fc25b1691de36a542753337b5fc6861c604a482"
+    },
+    "original-tests-03/INVOCATION.json": {
+      "bytes": 2490,
+      "sha256": "397519c555f793c15cc22b3a9dc6c8dc53be575343b0f3848e3a6dfd58a6640d"
+    },
+    "original-tests-03/ORIGINAL-TEST-FIXTURE-COMPATIBILITY.diff": {
+      "bytes": 1828,
+      "sha256": "31b0e3915b61f19807c70788c695b81ebc7cafd38dd4195f39488cd12a8c7f4c"
+    },
+    "original-tests-03/ORIGINAL-TEST-FIXTURE-COMPATIBILITY.json": {
+      "bytes": 1452,
+      "sha256": "63f314c446860bed5e7d553ac36943b8855d1e444b9100d808c5833f15f9f6c1"
+    },
+    "original-tests-03/RESULT.json": {
+      "bytes": 890,
+      "sha256": "b756aabf0d8d1f7906f73ac6c09d5d01196321b313d41e085469ed1e9b25d332"
+    },
+    "original-tests-03/fixture-completion/RESULT.json": {
+      "bytes": 1517,
+      "sha256": "98cd010029da08efbe42227557174265bff72c50c1c918a78ceae32b9d606ae9"
+    },
+    "original-tests-03/fixture-completion/unittest.log": {
+      "bytes": 1536,
+      "sha256": "591b2bb001f042bf2fb90660f7b731632c44a811d6ba2784619c40d5788b81fc"
+    },
+    "original-tests-03/original-input-completion/BASELINE-INPUTS.json": {
+      "bytes": 1891,
+      "sha256": "6ab11fc35d8cba3b2041a5a745937de07d5d415877dc29c2cfea73e7119cfe15"
+    },
+    "original-tests-03/original-input-completion/RESULT.json": {
+      "bytes": 5522,
+      "sha256": "e758e93a515fe6957afb8415a5dedfe0210191713aa23cbdce68904ba59f5107"
+    },
+    "original-tests-03/original-input-completion/absence.log": {
+      "bytes": 2946,
+      "sha256": "57b6706c68b4bdee88831ca9e03fda58820459d91927544c5c4023b9161e3583"
+    },
+    "original-tests-03/original-input-completion/api-trace.log": {
+      "bytes": 318,
+      "sha256": "dd657b73a704914da27f2b9eb3a6f53bf1e785648724f9a870e405f01256b10b"
+    },
+    "original-tests-03/original-input-completion/baselines/absence/owned_rss_observer.py": {
+      "bytes": 81631,
+      "sha256": "38c5210a008a3aedced8db51bf0c41a80180c948defe3be39e2297eca05ef41b"
+    },
+    "original-tests-03/original-input-completion/baselines/census/owned_rss_observer.py": {
+      "bytes": 78119,
+      "sha256": "593b6900130f22d5849e77a0d492ed2f0f9dafadc672f775857f287fd2014e08"
+    },
+    "original-tests-03/original-input-completion/baselines/coherence/owned_rss_observer.py": {
+      "bytes": 85315,
+      "sha256": "51d12782a6f59b235b29a3cd3038f61afd3f7d37ec0661d8f45d7ee20386beb7"
+    },
+    "original-tests-03/original-input-completion/baselines/optional/owned_rss_observer.py": {
+      "bytes": 79056,
+      "sha256": "b449aef7b6d42c6982552a1a549de3216350af9d8a903ddc3ce2e3df35e783af"
+    },
+    "original-tests-03/original-input-completion/baselines/optional/warm_snapshot_worker.py": {
+      "bytes": 14889,
+      "sha256": "26fe2e6a0547f3f892a6ea10e11b002b6c797dc93501eba075ad31bde9ed01a2"
+    },
+    "original-tests-03/original-input-completion/census.log": {
+      "bytes": 3044,
+      "sha256": "36f141476a468e98fdad57e8176636284055671d79d9af1737ff218afb4556be"
+    },
+    "original-tests-03/original-input-completion/coherence.log": {
+      "bytes": 2164,
+      "sha256": "34e2d09b9a080e12d7a1760da96d43de60d4aee1419576fea4845f930c8026dd"
+    },
+    "original-tests-03/original-input-completion/optional.log": {
+      "bytes": 1269,
+      "sha256": "5db38f6b2cc1f26b2146edde4068d87b3c9ddb5931644c4f3e17ae73901b9f84"
+    },
+    "original-tests-03/test_nonblocking_trace.py.original": {
+      "bytes": 6158,
+      "sha256": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94"
+    },
+    "original-tests-03/test_optional_trace_transport.py.original": {
+      "bytes": 13913,
+      "sha256": "e18e4edf9d0fad28160700b22e16beca531bde54e085ab8ca67474c53a49367d"
+    },
+    "original-tests-03/unittest.log": {
+      "bytes": 31418,
+      "sha256": "7d1ce2db117308bda3429f3d2ad13e142da2a8c02f6b4a0d829187aa47364b5f"
+    }
+  },
+  "fixtureCorrections": [
+    {
+      "change": "Move the inert Linux constructor seam to PublicTerminalLibproc.__init__; keep actual Traced initialization/call, 132 writes, memory tail, errors, child reap and production Darwin/arm64 guard unchanged.",
+      "path": "test_nonblocking_trace.py"
+    },
+    {
+      "change": "Keep immutable727 baseline; require both later proof fields absent in historical expected and exactly[] in current, add only those two fixed empty arrays to copied expected, then retain full equality and all original wire/API/detail/tail/identity/custody checks.",
+      "path": "test_optional_trace_transport.py"
+    }
+  ],
+  "historicalSourceInvariance03": "Preserved as originally recorded before the two fixture corrections; final file accounting is15 unchanged plus2 reviewed fixture corrections.",
+  "interpretation": "The source retains first/retry/completed parent timings and splits encoding/frame-byte/sendall facts. It does not establish the historical native08 timeout cause or claim a performance correction.",
+  "native59CasesExecuted": 0,
+  "nativeAcceptance": false,
+  "noMacExecution": true,
+  "originalDiscovery": {
+    "errors": 4,
+    "failed": 2,
+    "methods": 111,
+    "passed": 105,
+    "passedAsInvoked": false,
+    "resultSHA256": "b756aabf0d8d1f7906f73ac6c09d5d01196321b313d41e085469ed1e9b25d332"
+  },
+  "originalTestFileCount": 17,
+  "productionDiffSHA256": "24619f97ebf8d2f49fdf0ea75522b19934ec1439851d2a77decf1f2ef5ae93f5",
+  "productionSourceSHA256": {
+    "owned_rss_observer.py": "fe619a23eb059b73ebee98276a0e3b2a123db559ed18d3ba391232ea36fd4f85",
+    "warm_snapshot_worker.py": "9ff0058e053bb9c2da2555033857a09faa7fe5e07614d64a30ac4ee9bf9eff99"
+  },
+  "qualifiedAtUTC": "2026-12-11T20:47:41.956642+00:00",
+  "reviewedOriginalFixtureCorrections": 2,
+  "reviews": {
+    "INDEPENDENT-DIAGNOSTIC-SOURCE-REVIEW.json": "3cee6e0495b7f11de2e194080d9e65cf6a739d0da9f42e32062cc8e286d0c775",
+    "INDEPENDENT-TEST-FIXTURE-REVIEW.json": "3f5d85bd738d5abd9371be15898d80f3e46127e8cadfc6a9a54b3b1f9debe75d",
+    "PAYLOAD-LENGTH-RECONSTRUCTION.json": "916f56011c19bdd50ee9faf6428508397daad251baff21de196fcd9f87c279d8"
+  },
+  "schemaVersion": 1,
+  "scope": "Original GCP/Linux observer controls for diagnostic-only parent request timing changes; not Darwin ABI or native59 acceptance.",
+  "status": "PASS",
+  "testFiles": [
+    {
+      "afterSHA256": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+      "beforeSHA256": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c",
+      "beforeSHA256": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_census_time_anchor.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+      "beforeSHA256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "ca771f4120903e7d175e7c8cfa9721b2c31c3de423f17c345ce7746dc63d6235",
+      "beforeSHA256": "ca771f4120903e7d175e7c8cfa9721b2c31c3de423f17c345ce7746dc63d6235",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_coherent_census_rows.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "daaff08ae03b53068e57f6eba1507717e37a6d76d4be2143c1fe8bccc21dc053",
+      "beforeSHA256": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py",
+      "unchanged": false
+    },
+    {
+      "afterSHA256": "5534e132d13900cdb366dbadb778f827a6433c3075da33131b27a9fc52b21d79",
+      "beforeSHA256": "e18e4edf9d0fad28160700b22e16beca531bde54e085ab8ca67474c53a49367d",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_optional_trace_transport.py",
+      "unchanged": false
+    },
+    {
+      "afterSHA256": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+      "beforeSHA256": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+      "beforeSHA256": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+      "beforeSHA256": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8",
+      "beforeSHA256": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "f5f65f188c9506c7bb826d097073d57a2a190759e8f0b3873c3e587d5b6c6e57",
+      "beforeSHA256": "f5f65f188c9506c7bb826d097073d57a2a190759e8f0b3873c3e587d5b6c6e57",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_remembered_child_absence.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8",
+      "beforeSHA256": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+      "beforeSHA256": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_retained_terminal_graph.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+      "beforeSHA256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+      "beforeSHA256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+      "beforeSHA256": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py",
+      "unchanged": true
+    },
+    {
+      "afterSHA256": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259",
+      "beforeSHA256": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259",
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py",
+      "unchanged": true
+    }
+  ],
+  "totalMethodInvocations": 118,
+  "unchangedContracts": [
+    "full collector and ownership coverage",
+    "precise identity and lifetime guards",
+    "three-second request",
+    "eight-second freshness",
+    "four metadata attempts",
+    "one permitted timeout retry",
+    "resource caps and cleanup custody",
+    "original59 native bodies"
+  ],
+  "unchangedOriginalFiles": 15,
+  "unittestCommandCount": 7
+}

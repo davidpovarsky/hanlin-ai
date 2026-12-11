@@ -372,6 +372,25 @@ def sanitized_parent_request_diagnostics(value):
                 return {}
             clean[key] = facts[key]
         result["receiveFacts"] = clean
+    if "sendFacts" in value:
+        facts = value["sendFacts"]
+        if not isinstance(facts, dict):
+            return {}
+        clean = {}
+        for key in ("payloadBytes", "frameBytes"):
+            if type(facts.get(key)) is not int or not 0 <= facts[key] < 2 ** 63:
+                return {}
+            clean[key] = facts[key]
+        for key in ("jsonEncodeSeconds", "socketSendSeconds"):
+            number = facts.get(key)
+            if type(number) not in (int, float) or not 0 <= number < float("inf"):
+                return {}
+            clean[key] = number
+        for key in ("payloadEncoded", "sendAttempted", "sendCompleted"):
+            if type(facts.get(key)) is not bool:
+                return {}
+            clean[key] = facts[key]
+        result["sendFacts"] = clean
     stages = value.get("stages")
     if not isinstance(stages, list) or not 1 <= len(stages) <= 6:
         return {}
@@ -389,14 +408,16 @@ def sanitized_parent_request_diagnostics(value):
     return result
 
 
-def parent_request_diagnostics_from_error(error):
+def parent_request_diagnostics_from_error(error, first_snapshot_timeout=False):
+    attribute = ("first_snapshot_timeout_parent_request_diagnostics" if first_snapshot_timeout
+                 else "parent_request_diagnostics")
     seen = set()
     for _ in range(8):
         if error is None or id(error) in seen:
             break
         seen.add(id(error))
         result = sanitized_parent_request_diagnostics(
-            getattr(error, "parent_request_diagnostics", None))
+            getattr(error, attribute, None))
         if result:
             return result
         error = error.__cause__ or error.__context__
@@ -1182,6 +1203,24 @@ def collect_public_snapshot(request, api=None):
                 retainedTerminalCensusNodes=sorted(retained_terminals, key=lambda row: row["pid"]))
 
 
+def completed_snapshot_transport_from_error(error):
+    # This transport dictionary is authored by the parent after strict response
+    # identity/deadline validation, not by the child collector's semantic result.
+    fields = ("mode", "workerPID", "requestSequence", "requestSeconds", "deadlineSeconds",
+              "reusedSnapshot", "receiveFacts", "sendFacts", "diagnosticDrainSeconds",
+              "diagnosticReadCalls", "diagnosticCaptureMayBeIncomplete")
+    seen = set()
+    for _ in range(8):
+        if error is None or id(error) in seen:
+            break
+        seen.add(id(error))
+        value = getattr(error, "completed_snapshot_transport", None)
+        if isinstance(value, dict) and value.get("mode") == "warm-serial":
+            return {key: value[key] for key in fields if key in value}
+        error = error.__cause__ or error.__context__
+    return {}
+
+
 def public_snapshot_request(request):
     if _WARM_SNAPSHOT_WORKER is None:
         text = command([sys.executable, str(Path(__file__).resolve()),
@@ -1203,6 +1242,7 @@ def public_snapshot_request(request):
             raise failure from error
     if result.get("state") == "RETRY":
         failure = MetadataTransition(result["error"])
+        failure.completed_snapshot_transport = result.get("snapshotTransport", {})
         failure.public_metadata_failure = sanitized_public_metadata_failure(result.get("publicMetadataFailure"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
         failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
@@ -1211,6 +1251,7 @@ def public_snapshot_request(request):
         raise failure
     if result.get("state") != "OK":
         failure = ObservationError(result.get("error", "public snapshot has no complete result"))
+        failure.completed_snapshot_transport = result.get("snapshotTransport", {})
         failure.public_metadata_failure = sanitized_public_metadata_failure(result.get("publicMetadataFailure"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
         failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
@@ -1514,8 +1555,10 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
     timeout_retries = 0
     first_timeout_trace = []
     first_timeout_child_stages = []
+    first_timeout_parent_diagnostics = {}
     metadata_transitions = []
     for metadata_attempt in range(4):
+        attempt_snapshot = None
         try:
             require_sample_deadline(deadline)
             phases = read_phases(phase_dir, scope.owner_pid)
@@ -1533,6 +1576,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
                     resourceStartAbsoluteTime=identity[2][1])
                     for pid, identity in sorted(scope.previous.items())
                     if identity[2] is not None]))
+            attempt_snapshot = snapshot
             require_sample_deadline(deadline)
             rows, births, arguments = snapshot["rows"], snapshot["births"], snapshot["arguments"]
             boot_complete = phase_dir / "RESULT-bootstatus.json"
@@ -1541,30 +1585,39 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             required = (boot_complete.is_file() or test_started or scope.device_seen) and not shutdown_started
             owned = scope.select(rows, births, arguments, phases, required)
             snapshot["metadataTransitions"] = metadata_transitions
+            snapshot["firstSnapshotTimeoutRequestFailure"] = first_timeout_parent_diagnostics
             return snapshot, owned, timeout_retries
         except SnapshotChildTimeout as error:
             if not timeout_retries:
                 first_timeout_trace = api_trace_from_error(error)
                 first_timeout_child_stages = child_stages_from_error(error)
+                first_timeout_parent_diagnostics = parent_request_diagnostics_from_error(error)
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             error.first_snapshot_timeout_child_stages = first_timeout_child_stages
+            error.first_snapshot_timeout_parent_request_diagnostics = first_timeout_parent_diagnostics
             error.snapshot_metadata_transitions = metadata_transitions
             if timeout_retries or metadata_attempt == 3:
                 raise
             if time.monotonic() + 3 > deadline:
-                raise ObservationError("no complete original 3s child budget remains for snapshot retry")
+                failure = ObservationError("no complete original 3s child budget remains for snapshot retry")
+                failure.snapshot_metadata_transitions = metadata_transitions
+                raise failure
             timeout_retries = 1
             # subprocess.run reaped only its direct child. The existing observer
             # group above accounts any reparented scalar-ps descendants. No signal,
             # new process group, scope update, cached sample, or LIVE publication.
         except MetadataTransition as error:
+            if attempt_snapshot is not None:
+                error.completed_snapshot_transport = attempt_snapshot.get("snapshotTransport", {})
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             error.first_snapshot_timeout_child_stages = first_timeout_child_stages
+            error.first_snapshot_timeout_parent_request_diagnostics = first_timeout_parent_diagnostics
             error.snapshot_metadata_transitions = metadata_transitions
             remaining = deadline - time.monotonic()
             metadata_transitions.append(dict(
                 at=utc(), attempt=metadata_attempt + 1, error=str(error),
                 publicMetadataFailure=public_metadata_failure_from_error(error),
+                completedRequestTransport=completed_snapshot_transport_from_error(error),
                 remainingOriginalMetadataSeconds=remaining))
             # Same bounded parent-reap opportunity as the accepted b482 app
             # observer. Preserve four attempts and the original 8s freshness
@@ -1573,8 +1626,11 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
                 raise
             time.sleep(1)
         except BaseException as error:
+            if attempt_snapshot is not None:
+                error.completed_snapshot_transport = attempt_snapshot.get("snapshotTransport", {})
             error.first_snapshot_timeout_api_trace_tail = first_timeout_trace
             error.first_snapshot_timeout_child_stages = first_timeout_child_stages
+            error.first_snapshot_timeout_parent_request_diagnostics = first_timeout_parent_diagnostics
             error.snapshot_metadata_transitions = metadata_transitions
             raise
     raise ObservationError("original bounded snapshot attempts exhausted")
@@ -1661,6 +1717,7 @@ def main():
     last_good = None
     scope = None
     worker = None
+    tick_snapshot = None
     try:
         if args.snapshot_transport == "warm-serial":
             from warm_snapshot_worker import WarmSnapshotWorker
@@ -1678,6 +1735,7 @@ def main():
         scope = OwnedScope(args.owner_pid, owner_birth, args.device_uuid, args.device_root)
         dispatch = ObserverDispatch(args.owner_pid, os.getpid(), os.getpgrp())
         while True:
+            tick_snapshot = None
             tick = time.monotonic()
             if tick - started > args.max_seconds:
                 raise ObservationError("finite observer lifetime exceeded")
@@ -1687,6 +1745,7 @@ def main():
             deadline = min(tick + 8, last_good + 8) if last_good is not None else tick + 8
             snapshot, owned, timeout_retries = snapshot_for_tick(
                 phase_dir, scope, minimum_birth, deadline, dispatch)
+            tick_snapshot = snapshot
             machine = machine_sample()
             policy = evaluate(owned, machine, int(cap_gib * GIB),
                               int(args.peer_remaining_gib * GIB),
@@ -1696,6 +1755,8 @@ def main():
             record = dict(schema=1, sequence=number, at=utc(), samplerSeconds=latency,
                           snapshotTransport=snapshot.get("snapshotTransport", {"mode": "oneshot"}),
                           fullSnapshotTimeoutRetries=timeout_retries,
+                          firstSnapshotTimeoutRequestFailure=snapshot.get(
+                              "firstSnapshotTimeoutRequestFailure", {}),
                           metadataTransitions=snapshot.get("metadataTransitions", []),
                           owned=owned, machine=machine, policy=policy,
                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
@@ -1737,7 +1798,14 @@ def main():
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
                        warmWorkerClosureError=worker_close_error,
                        warmSnapshotRequestFailure=parent_request_diagnostics_from_error(error),
-                       snapshotMetadataTransitions=getattr(error, "snapshot_metadata_transitions", []),
+                       firstSnapshotTimeoutRequestFailure=(
+                           tick_snapshot.get("firstSnapshotTimeoutRequestFailure", {})
+                           if tick_snapshot is not None else parent_request_diagnostics_from_error(
+                               error, first_snapshot_timeout=True)),
+                       warmSnapshotCompletedRequest=(tick_snapshot.get("snapshotTransport", {})
+                           if tick_snapshot is not None else completed_snapshot_transport_from_error(error)),
+                       snapshotMetadataTransitions=(tick_snapshot.get("metadataTransitions", [])
+                           if tick_snapshot is not None else getattr(error, "snapshot_metadata_transitions", [])),
                        publicMetadataFailure=public_metadata_failure_from_error(error),
                        publicAPITraceTail=api_trace_from_error(error),
                        publicSnapshotChildStages=child_stages_from_error(error),

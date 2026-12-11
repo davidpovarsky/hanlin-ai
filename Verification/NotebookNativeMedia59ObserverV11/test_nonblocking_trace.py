@@ -18,7 +18,7 @@ import owned_rss_observer as observer
 
 # Use the actual traced call/CLI serialization with inert API callbacks. The
 # complete Darwin census remains unmodified and is not claimed qualified here.
-observer.PublicLibproc.__init__ = lambda self: None
+observer.PublicTerminalLibproc.__init__ = lambda self: None
 adapter = object.__new__(observer.TracedPublicLibproc)
 token = object()
 assert adapter.call("sysctl_procargs2", lambda: token, pid=os.getpid()) is token

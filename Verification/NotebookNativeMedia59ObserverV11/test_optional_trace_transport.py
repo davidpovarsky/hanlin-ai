@@ -201,7 +201,15 @@ class OptionalWireIPCControl(unittest.TestCase):
                 def stable(value):
                     return {k:v for k,v in value.items()
                             if k not in ("startedEpoch", "censusCompletedEpoch")}
-                self.assertEqual(stable(expected["value"]), stable(result["value"]))
+                # The original727 wire baseline predates these later accepted
+                # collector proof fields. This inert graph must exercise neither
+                # route; keep the complete current record comparison strict.
+                expected_current = dict(expected["value"])
+                for field in ("coherentCensusRefreshes", "verifiedAbsentRememberedChildren"):
+                    self.assertNotIn(field, expected_current)
+                    self.assertEqual(result["value"][field], [])
+                    expected_current[field] = []
+                self.assertEqual(stable(expected_current), stable(result["value"]))
                 self.assertEqual(result["qualificationFacts"]["censusReads"], 1)
                 self.assertEqual(result["qualificationFacts"]["shortPIDs"], sorted(graph))
                 self.assertEqual(expected["qualificationFacts"]["detailPIDs"],

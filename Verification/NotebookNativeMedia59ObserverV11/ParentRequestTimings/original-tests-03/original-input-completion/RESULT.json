@@ -1,0 +1,124 @@
+{
+  "originalDiscoveryResultSHA256": "b756aabf0d8d1f7906f73ac6c09d5d01196321b313d41e085469ed1e9b25d332",
+  "onlyIncompleteCasesExecuted": 5,
+  "results": [
+    {
+      "name": "api-trace",
+      "target": "test_api_trace.RealSnapshotDiagnosticTest.test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_api_trace.RealSnapshotDiagnosticTest.test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error"
+      ],
+      "cwd": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+      "exitCode": 0,
+      "seconds": 3.2258169651031494,
+      "logSHA256": "dd657b73a704914da27f2b9eb3a6f53bf1e785648724f9a870e405f01256b10b"
+    },
+    {
+      "name": "census",
+      "target": "test_census_time_anchor.PublicCensusTimeAnchorTests.test_child_listed_during_census_and_later_reuse_boundaries",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "BASELINE_OBSERVER_PATH=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/parent-request-timings-01/original-tests-03/original-input-completion/baselines/census/owned_rss_observer.py",
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_census_time_anchor.PublicCensusTimeAnchorTests.test_child_listed_during_census_and_later_reuse_boundaries"
+      ],
+      "cwd": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+      "exitCode": 0,
+      "seconds": 0.26535820960998535,
+      "logSHA256": "36f141476a468e98fdad57e8176636284055671d79d9af1737ff218afb4556be"
+    },
+    {
+      "name": "coherence",
+      "target": "test_coherent_census_rows.CoherentCensusRowsTests.test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "BASELINE_OBSERVER_PATH=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/parent-request-timings-01/original-tests-03/original-input-completion/baselines/coherence/owned_rss_observer.py",
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_coherent_census_rows.CoherentCensusRowsTests.test_captured_transitions_refresh_once_keep_live_descendants_and_fresh_metrics"
+      ],
+      "cwd": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+      "exitCode": 0,
+      "seconds": 0.31775951385498047,
+      "logSHA256": "34e2d09b9a080e12d7a1760da96d43de60d4aee1419576fea4845f930c8026dd"
+    },
+    {
+      "name": "optional",
+      "target": "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "BASELINE_OBSERVER_DIR=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/parent-request-timings-01/original-tests-03/original-input-completion/baselines/optional",
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_optional_trace_transport.OptionalWireIPCControl.test_full_census_memory_tail_and_ready_frame_survive_optional_wire_cost"
+      ],
+      "cwd": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+      "exitCode": 1,
+      "seconds": 4.229156255722046,
+      "logSHA256": "5db38f6b2cc1f26b2146edde4068d87b3c9ddb5931644c4f3e17ae73901b9f84"
+    },
+    {
+      "name": "absence",
+      "target": "test_remembered_child_absence.RememberedChildAbsenceTests.test_original_refusal_and_both_short_and_detail_absence_routes",
+      "command": [
+        "sudo",
+        "-n",
+        "-u",
+        "sentinelx",
+        "env",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "BASELINE_OBSERVER_PATH=/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/parent-request-timings-01/original-tests-03/original-input-completion/baselines/absence/owned_rss_observer.py",
+        "python3",
+        "-m",
+        "unittest",
+        "-v",
+        "test_remembered_child_absence.RememberedChildAbsenceTests.test_original_refusal_and_both_short_and_detail_absence_routes"
+      ],
+      "cwd": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6/Verification/NotebookNativeMedia59ObserverV11",
+      "exitCode": 0,
+      "seconds": 0.26540112495422363,
+      "logSHA256": "57b6706c68b4bdee88831ca9e03fda58820459d91927544c5c4023b9161e3583"
+    }
+  ],
+  "allFivePassed": false,
+  "testBytesUnchanged": true,
+  "source": {
+    "owned_rss_observer.py": "fe619a23eb059b73ebee98276a0e3b2a123db559ed18d3ba391232ea36fd4f85",
+    "warm_snapshot_worker.py": "9ff0058e053bb9c2da2555033857a09faa7fe5e07614d64a30ac4ee9bf9eff99"
+  },
+  "baselineInputsSHA256": "6ab11fc35d8cba3b2041a5a745937de07d5d415877dc29c2cfea73e7119cfe15",
+  "nativeAcceptance": false,
+  "nonblockingLegacyConstructorControl": "Pending separate original fixture-seam diagnosis; not omitted from final gate"
+}

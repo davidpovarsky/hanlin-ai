@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "reviewerAgent": "agent-12ad56289a0a4cf98defcf62e1a38c4e",
+  "reviewerTask": "/root/ui_upstream_recovery",
+  "executionMode": "SUBAGENT",
+  "status": "SOURCE_CLEAR",
+  "scope": "Bounded independent review of diagnostic candidate03 against original parent and candidate01/02 findings. No test, benchmark, Mac work or native09 dispatch.",
+  "sourceRoot": "/mnt/development/projects/hanlin-native59-parent-timings-5d1c1ec6",
+  "parentCommit": "3897177283217a1e986a1a983cce415d2e57d5cd",
+  "files": {
+    "Verification/NotebookNativeMedia59ObserverV11/owned_rss_observer.py": "fe619a23eb059b73ebee98276a0e3b2a123db559ed18d3ba391232ea36fd4f85",
+    "Verification/NotebookNativeMedia59ObserverV11/warm_snapshot_worker.py": "9ff0058e053bb9c2da2555033857a09faa7fe5e07614d64a30ac4ee9bf9eff99"
+  },
+  "diffs": {
+    "CANDIDATE02-CANDIDATE03.diff": "2999aebadd02a7223383680a54bd1f1d4d3d2d7f6a89ceade808b4a4195577c9",
+    "DIAGNOSTIC-ONLY03.diff": "24619f97ebf8d2f49fdf0ea75522b19934ec1439851d2a77decf1f2ef5ae93f5"
+  },
+  "closedFindings": [
+    {
+      "id": "D1",
+      "fact": "Parent-authored completed transport retained on semantic RETRY/ABORT and in each metadata transition."
+    },
+    {
+      "id": "D2",
+      "fact": "Current-attempt snapshot is reset every attempt and retains completed transport through post-response freshness/select exceptions; current-tick snapshot resets every tick and retains first-timeout/current transport/metadata transitions after downstream failure. No-budget wrapper retains existing transition list and original exception context."
+    },
+    {
+      "id": "D3",
+      "fact": "Frame allocation precedes socket timer. socketSendSeconds measures sendall call/finally; sendCompleted is set only after normal return, preserving the distinction from subsequent absolute-deadline failure."
+    }
+  ],
+  "unchanged": [
+    "Original 3-second request and 8-second sample deadlines and existing check order",
+    "Four metadata attempts and one timeout retry only within remaining original budget",
+    "Collector logic and response receive implementation",
+    "Owner identity, exact-child cleanup and custody",
+    "No token or payload content logging, no stale snapshot publication or assertion relaxation"
+  ],
+  "openConcreteFindings": [],
+  "historical08": {
+    "cause": "UNPROVEN",
+    "reconstructionPath": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/parent-request-timings-ui12ad-review-01/PAYLOAD-LENGTH-RECONSTRUCTION.json",
+    "reconstructionSHA256": "916f56011c19bdd50ee9faf6428508397daad251baff21de196fcd9f87c279d8",
+    "firstPayloadBytes": 31411,
+    "retryPayloadBytes": 31410,
+    "frameOverheadBytes": 4,
+    "measurementLimit": "Reconstructed request lengths only; no measured historical JSON encoding/socket duration. Collector import follows complete frame receive; startup scheduling/backpressure remain unproven possibilities."
+  },
+  "executionStatus": "NOT_RUN_BY_REVIEWER",
+  "native09Granted": false,
+  "reviewedAt": "2026-12-11T20:31:00.824817+00:00"
+}

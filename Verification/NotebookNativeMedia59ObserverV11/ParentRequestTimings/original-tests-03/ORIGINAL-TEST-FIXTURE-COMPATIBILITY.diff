@@ -1,0 +1,30 @@
+--- original/test_nonblocking_trace.py
++++ current-fixture/test_nonblocking_trace.py
+@@ -18,7 +18,7 @@
+ 
+ # Use the actual traced call/CLI serialization with inert API callbacks. The
+ # complete Darwin census remains unmodified and is not claimed qualified here.
+-observer.PublicLibproc.__init__ = lambda self: None
++observer.PublicTerminalLibproc.__init__ = lambda self: None
+ adapter = object.__new__(observer.TracedPublicLibproc)
+ token = object()
+ assert adapter.call("sysctl_procargs2", lambda: token, pid=os.getpid()) is token
+--- original/test_optional_trace_transport.py
++++ current-fixture/test_optional_trace_transport.py
+@@ -201,7 +201,15 @@
+                 def stable(value):
+                     return {k:v for k,v in value.items()
+                             if k not in ("startedEpoch", "censusCompletedEpoch")}
+-                self.assertEqual(stable(expected["value"]), stable(result["value"]))
++                # The original727 wire baseline predates these later accepted
++                # collector proof fields. This inert graph must exercise neither
++                # route; keep the complete current record comparison strict.
++                expected_current = dict(expected["value"])
++                for field in ("coherentCensusRefreshes", "verifiedAbsentRememberedChildren"):
++                    self.assertNotIn(field, expected_current)
++                    self.assertEqual(result["value"][field], [])
++                    expected_current[field] = []
++                self.assertEqual(stable(expected_current), stable(result["value"]))
+                 self.assertEqual(result["qualificationFacts"]["censusReads"], 1)
+                 self.assertEqual(result["qualificationFacts"]["shortPIDs"], sorted(graph))
+                 self.assertEqual(expected["qualificationFacts"]["detailPIDs"],

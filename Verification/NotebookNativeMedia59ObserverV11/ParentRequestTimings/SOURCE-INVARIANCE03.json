@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "base": "3897177283217a1e986a1a983cce415d2e57d5cd",
+  "kind": "Diagnostic-only source invariance; no test or native execution",
+  "originalTestFilesByteIdentical": [
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py",
+      "sha256": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_census_time_anchor.py",
+      "sha256": "32c6ea906b6a23882a436e70d463cc29297916784b9a59804ccb7f55cea1f30c"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py",
+      "sha256": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_coherent_census_rows.py",
+      "sha256": "ca771f4120903e7d175e7c8cfa9721b2c31c3de423f17c345ce7746dc63d6235"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py",
+      "sha256": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_optional_trace_transport.py",
+      "sha256": "e18e4edf9d0fad28160700b22e16beca531bde54e085ab8ca67474c53a49367d"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py",
+      "sha256": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py",
+      "sha256": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py",
+      "sha256": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py",
+      "sha256": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_remembered_child_absence.py",
+      "sha256": "f5f65f188c9506c7bb826d097073d57a2a190759e8f0b3873c3e587d5b6c6e57"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py",
+      "sha256": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_retained_terminal_graph.py",
+      "sha256": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py",
+      "sha256": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py",
+      "sha256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py",
+      "sha256": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1"
+    },
+    {
+      "path": "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py",
+      "sha256": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+    }
+  ],
+  "definitions": {
+    "owned_rss_observer.py": {
+      "baseDefinitions": 56,
+      "unchanged": [
+        "emit_child_stage",
+        "ObservationError",
+        "SnapshotChildTimeout",
+        "MetadataTransition",
+        "ProcessDisappeared",
+        "utc",
+        "atomic_json",
+        "sanitized_api_trace",
+        "reset_api_trace",
+        "api_trace_transport_status",
+        "emit_api_trace",
+        "api_trace_from_stderr",
+        "api_trace_from_error",
+        "sanitized_child_stages",
+        "child_stages_from_stderr",
+        "child_stages_from_error",
+        "api_trace_transport_from_error",
+        "command",
+        "parse_processes",
+        "PublicLibproc",
+        "parse_public_terminal_kinfo",
+        "PublicTerminalLibproc",
+        "parse_retained_terminal_kinfo",
+        "PublicRetainedTerminalLibproc",
+        "TracedPublicLibproc",
+        "parse_public_argv",
+        "sanitized_public_metadata_failure",
+        "public_metadata_failure_from_error",
+        "same_process_metadata",
+        "refresh_coherent_public_detail",
+        "checked_public_detail",
+        "parse_old_zombie_metadata",
+        "verify_old_zombie_census_pid",
+        "verify_exited_census_pid",
+        "verify_retained_terminal_census_pid",
+        "verify_absent_remembered_child",
+        "public_snapshot_candidates",
+        "require_public_terminal_edges",
+        "collect_public_snapshot",
+        "births_for",
+        "public_snapshot_child",
+        "new_device_birth_floor",
+        "exact_launchers",
+        "descendants",
+        "read_phases",
+        "precise_process_lifetime",
+        "OwnedScope",
+        "ObserverDispatch",
+        "require_sample_deadline",
+        "machine_sample",
+        "evaluate"
+      ],
+      "changed": [
+        "sanitized_parent_request_diagnostics",
+        "parent_request_diagnostics_from_error",
+        "public_snapshot_request",
+        "snapshot_for_tick",
+        "main"
+      ],
+      "added": [
+        "completed_snapshot_transport_from_error"
+      ],
+      "sha256": "fe619a23eb059b73ebee98276a0e3b2a123db559ed18d3ba391232ea36fd4f85"
+    },
+    "warm_snapshot_worker.py": {
+      "baseDefinitions": 9,
+      "unchanged": [
+        "WorkerError",
+        "WorkerDeadline",
+        "remaining",
+        "receive_exact",
+        "receive_frame",
+        "original_result",
+        "serve"
+      ],
+      "changed": [
+        "send_frame",
+        "WarmSnapshotWorker"
+      ],
+      "added": [],
+      "sha256": "9ff0058e053bb9c2da2555033857a09faa7fe5e07614d64a30ac4ee9bf9eff99"
+    }
+  },
+  "unchangedSemantics": [
+    "collector coverage and metrics",
+    "OwnedScope and precise lifetime/parent/group rules",
+    "warm receive identity/token/sequence/schema rules",
+    "3-second request deadline",
+    "8-second freshness and metadata deadline",
+    "four metadata attempts and one timeout retry",
+    "direct-child kill/reap custody",
+    "all original native59 fixtures and signed products"
+  ],
+  "changes": "Parent-authored first/retry/completed transport diagnostics retained across existing error paths; encoding/send timings and length-only facts, no token/payload persistence."
+}

@@ -1,0 +1,70 @@
+{
+  "atUTC": "2026-12-11T20:17:06.694759+00:00",
+  "excludedLaterPhaseCount": 2,
+  "identicalPhaseStateAcrossFailureInterval": true,
+  "impreciseCount": 0,
+  "inputSHA256": {
+    "PROCESS-boot-simulator.json": "d09409de173e85d74c303e5e22c45a4b5a0ac927b0d0ac25a3a578bb4cd5c14d",
+    "PROCESS-bootstatus.json": "891224252abdcaaed2a61514e898cc949e6491df31f5f9fc6ca2b02cad081f21",
+    "PROCESS-create-simulator.json": "79fd03e386abaea4d305b712a6a3f14847c8194c29efee094574b3f27f22599a",
+    "PROCESS-signature-apple-checker.json": "705e4e0cf3493aba70e2dc2c61173599051feb182681ce8075f62028a1092daa",
+    "PROCESS-signature-host.json": "68acc0c0135999e02a8437e5f2c99d41446d69581639507155a17b613f09c5c2",
+    "PROCESS-signature-tests.json": "31fc7b1b9cc8bdd746496d44c8790d1e45152849d6c6ad3dfa13c988f51fef2e",
+    "PROCESS-test-without-building.json": "5939f6c7959b2a1378fd770bf61863aca2dffd65340934f5c18d9b2200c756ea",
+    "RESOURCE-OBSERVER-DISPATCH.json": "d0a4f734b3445afcfa1012ea9dba540ba08ae144aab964f486cc1cd5e272dbf5",
+    "owned_rss_observer.py": "f90c8f95e2ab912688a1d2d8558b5e2e382b6bdad86a2e167f0d1f0980e2f3ad",
+    "resource-observer/BIRTH-FILTER.json": "62b3a1c45ba5e4d4637f97193f633e75765ddddda12a952c813fce001f080e02",
+    "resource-observer/CONFIG.json": "1871eaa813dd58e6f811faa19daab1964e1d7b32c84eba7add8d16e232a18d71",
+    "resource-observer/LIVE.json": "d294dcd7ffa95da843104c6108a2b42364ed3986fb35a615cfe5b51666525f4d",
+    "resource-observer/RESOURCE-ABORT.json": "4588d6ab02aba640f8ffe95067e0489f7c376fc839b7847fa23e76ec521d2b2f",
+    "warm_snapshot_worker.py": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475"
+  },
+  "noPayloadContentLogged": true,
+  "noRequestExecuted": true,
+  "notMeasured": [
+    "historical JSON encoding time",
+    "historical sendall duration",
+    "historical socket buffer sizes",
+    "historical worker module import time",
+    "scheduler delays"
+  ],
+  "phaseCount": 8,
+  "preciseRememberedProcessCount": 198,
+  "previousProcessCount": 198,
+  "recordedRetryStartedEpoch": 1797016008.494357,
+  "requestObjectBytes": 31342,
+  "requestPartBytes": {
+    "deviceRoot": 51,
+    "deviceUUID": 38,
+    "minimumBirth": 10,
+    "mode": 10,
+    "ownerPID": 5,
+    "phases": 1427,
+    "rememberedPIDs": 1189,
+    "rememberedProcesses": 28496
+  },
+  "sizes": [
+    {
+      "frameBytes": 31415,
+      "payloadBytes": 31411,
+      "request": "firstFailedRequest",
+      "requestLimitBytes": 1048576,
+      "sequence": 35,
+      "tokenBytes": 32,
+      "tokenMaterial": "fixed-width placeholder only; original token not read"
+    },
+    {
+      "frameBytes": 31414,
+      "payloadBytes": 31410,
+      "request": "retryFailedRequest",
+      "requestLimitBytes": 1048576,
+      "sequence": 1,
+      "tokenBytes": 32,
+      "tokenMaterial": "fixed-width placeholder only; original token not read"
+    }
+  ],
+  "sourceSnapshotAtUTC": "2026-12-11T19:06:45.193741+00:00",
+  "sourceSnapshotSequence": 30,
+  "sourceTransportSequence": 34,
+  "status": "DETERMINISTIC_PAYLOAD_LENGTH_RECONSTRUCTION_ONLY"
+}
