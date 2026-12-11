@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/usr/sbin/sysctl",
+    "vm.swapusage"
+  ],
+  "exit": 0,
+  "finished_at": "2026-12-09T00:11:03.237687+00:00",
+  "owned_pid": 62466,
+  "seconds": 0.010520583,
+  "started_at": "2026-12-09T00:11:03.227174+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "45e9cb3bca30a6e97d9c365dc52b6ccbdd05091c31a4e2779cb40b626493b5b1",
+  "timed_out": false
+}

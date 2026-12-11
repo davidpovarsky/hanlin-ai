@@ -1,0 +1,35 @@
+{
+  "anyRetryOrFollowAuthorized": false,
+  "authorReaderHistory": {
+    "originalOperationReplayed": false,
+    "preservedPrivately": true,
+    "rawRecordsOrPriorSourceModified": false,
+    "stops": 2
+  },
+  "currentOperationAccepted": 237,
+  "currentOperationUnresolved": 29,
+  "historicalOriginalFailure": {
+    "LocationValueRetained": false,
+    "acceptedRowsUnchanged": 235,
+    "httpStatus": 302,
+    "receiptSHA256": "703bbce1af6bc8b19e2def58a3d25e5a2fc1434d693b7d3c9ffedebb81f8397c",
+    "rowsAdded": 0,
+    "status": "FAILED"
+  },
+  "historicalSourceAccepted": 234,
+  "historicalSourceUnresolved": 32,
+  "newOperationStatus": "FAILED",
+  "newPrivateLocationSummary": {
+    "completeValueRetained": true,
+    "locationFieldCount": 1,
+    "maximumLocationValueBytes": 8192,
+    "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+    "responseStatus": 302,
+    "singleFieldIdentity": {
+      "bytes": 918,
+      "index": 0,
+      "sha256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab"
+    }
+  },
+  "oldMissingLocationReconstructedOrInferred": false
+}

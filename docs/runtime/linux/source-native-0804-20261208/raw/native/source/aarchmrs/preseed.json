@@ -1,0 +1,43 @@
+{
+  "archive": {
+    "sha256": "4dc5da62a5c856d7b1086b895075f54807f821ea21a333049cb0f40f9479cecc",
+    "sizeBytes": 5371270
+  },
+  "distributionAllowed": false,
+  "execution": {
+    "controllerHelperSHA256": "4dd661bfe4d607292e0ed1be481858d9bdc8e9cd34eaaa9dcf4783dfb8267acc",
+    "controllerRevision": "1b12fd54fcf7ad8377b84b0b4ffd2998b5c9cf96",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "expandedBytes": 212545729,
+  "generator": {
+    "sha256": "be58d641c9c053075a08f484babc4af4542a063745e979b0a790bd9f77be4833",
+    "sizeBytes": 31915
+  },
+  "licenseNotice": "docs/notice.html (Arm BSD 3-clause); no file named LICENSE",
+  "memberCount": 374,
+  "override": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/aarchmrs",
+  "selected": {
+    "Instructions.json": {
+      "sha256": "bedf5f8fc142d6232f15caaa170b9fab996a732db0b04bf4604e91fb10c3244b",
+      "sizeBytes": 115312065
+    },
+    "README.md": {
+      "sha256": "514e17170d5f0065386051553bc46d3f246d4616aa9db7e5a63af0d2045b55d1",
+      "sizeBytes": 1242
+    },
+    "Registers.json": {
+      "sha256": "fe5d92734031cb61af4c00f63b63d29c6934dbf0091730c03e9c43cdfc7c4baf",
+      "sizeBytes": 93461804
+    },
+    "docs/notice.html": {
+      "sha256": "226329bc6900d775b5fa9f1a2256354c9aab38f95f551d65a13dfb8360277291",
+      "sizeBytes": 3666
+    }
+  },
+  "status": "PREPARED",
+  "url": "https://developer.arm.com/-/cdn-downloads/permalink/Exploration-Tools-OS-Machine-Readable-Data/AARCHMRS_BSD/AARCHMRS_OPENSOURCE_A_profile_FAT-2025-12.tar.gz"
+}

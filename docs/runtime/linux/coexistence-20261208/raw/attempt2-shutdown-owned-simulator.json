@@ -1,0 +1,20 @@
+{
+  "command": [
+    "xcrun",
+    "simctl",
+    "shutdown",
+    "C0FBB30A-BED9-400B-B8F8-B14446774032"
+  ],
+  "startedAt": "2026-12-08T12:50:14.066585+00:00",
+  "timeoutSeconds": 30,
+  "ownedPID": 43423,
+  "ownedProcessGroup": 43423,
+  "timedOut": false,
+  "finishedAt": "2026-12-08T12:50:14.562548+00:00",
+  "seconds": 0.49617604099999824,
+  "exitCode": 149,
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "94b882e1de39fc6d74beaad1a9251bbf28b2c7b00bc2c93783fb933e3a2b1353",
+  "stdoutBytes": 0,
+  "stderrBytes": 154
+}

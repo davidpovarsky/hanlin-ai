@@ -1,0 +1,151 @@
+{
+  "status": "HOST_WORKLOAD_MEASUREMENTS_COMPLETE_WITH_RECORDED_INTERRUPTION",
+  "sourcePOCCommit": "2da28038875fd4941ac37b0c1799ea5f0f57e8de",
+  "statisticsSource": {
+    "path": "statistics/analyze_performance_results.py",
+    "bytes": 19005,
+    "sha256": "ee100e3590bf616c3b918f8b54b2c7ea85c2181bdb892e05dbfe81ae806d16fc"
+  },
+  "warmupsPerEngine": 5,
+  "timedPerEngine": 30,
+  "independentInvocations": 70,
+  "sameHost": true,
+  "alternatingOrder": true,
+  "continuousCampaign": false,
+  "interruption": "After30 invocations, ps telemetry timed out before round15; retained all samples and resumed only rounds15through34",
+  "resumeAdmission": {
+    "path": "evidence/resume-admission.json",
+    "bytes": 876,
+    "sha256": "66b8a2d04547b28a842c749ee123ecb0b912531c8a3fea287176275185689f4f"
+  },
+  "outlierRemoval": false,
+  "cacheState": "Fresh guest roots and processes; warmed host filesystem caches; no cache purge",
+  "commonMetric": "External process lifetime with identical time+communicate wrapper; includes consumer launch/boot/execution/drain/validation/shutdown/JSON overhead",
+  "preparationAndCloningExcluded": true,
+  "engines": {
+    "ish": {
+      "wallMs": {
+        "count": 30,
+        "mean": 766.7111833333331,
+        "median": 748.7466039999999,
+        "min": 705.376958,
+        "max": 950.783125,
+        "std_dev": 59.79949026279879,
+        "cv_percent": 7.799480634000422,
+        "p95": 944.039917,
+        "variance": 3575.979035690568
+      },
+      "cpuMs": {
+        "count": 30,
+        "mean": 707.6666666666666,
+        "median": 700.0,
+        "min": 680.0,
+        "max": 770.0,
+        "std_dev": 23.734644158557195,
+        "cv_percent": 3.353929932909637,
+        "p95": 750.0,
+        "variance": 563.3333333333331
+      },
+      "peakRSSBytes": {
+        "count": 30,
+        "mean": 7106286.933333334,
+        "median": 7127040.0,
+        "min": 6553600,
+        "max": 7192576,
+        "std_dev": 113343.02855428505,
+        "cv_percent": 1.5949683655838456,
+        "p95": 7176192,
+        "variance": 12846642121.857475
+      },
+      "physicalFootprintBytes": {
+        "count": 30,
+        "mean": 5604267.733333333,
+        "median": 5603712.0,
+        "min": 5554560,
+        "max": 5669272,
+        "std_dev": 33189.52148612812,
+        "cv_percent": 0.592218699487212,
+        "p95": 5669272,
+        "variance": 1101544336.4781604
+      }
+    },
+    "swipterm": {
+      "wallMs": {
+        "count": 30,
+        "mean": 1341.4693806333335,
+        "median": 1004.474854,
+        "min": 823.17025,
+        "max": 11154.579583,
+        "std_dev": 1854.641158088048,
+        "cv_percent": 138.25445327812375,
+        "p95": 1188.845625,
+        "variance": 3439693.825274176
+      },
+      "cpuMs": {
+        "count": 30,
+        "mean": 812.6666666666666,
+        "median": 795.0,
+        "min": 750.0,
+        "max": 1170.0000000000002,
+        "std_dev": 79.43478493375098,
+        "cv_percent": 9.774583872077642,
+        "p95": 980.0,
+        "variance": 6309.8850574712715
+      },
+      "peakRSSBytes": {
+        "count": 30,
+        "mean": 181329920.0,
+        "median": 180961280.0,
+        "min": 173735936,
+        "max": 192315392,
+        "std_dev": 4191530.6693249736,
+        "cv_percent": 2.3115493953369493,
+        "p95": 189579264,
+        "variance": 17568929351891.861
+      },
+      "physicalFootprintBytes": {
+        "count": 30,
+        "mean": 155464438.93333334,
+        "median": 155198484.0,
+        "min": 147932168,
+        "max": 166577232,
+        "std_dev": 4301856.315394496,
+        "cv_percent": 2.7670998878651787,
+        "p95": 163808264,
+        "variance": 18505967758299.508
+      }
+    }
+  },
+  "swiptermOverIshExternalDurationPairedRatios": {
+    "count": 30,
+    "mean": 1.6689978213259662,
+    "median": 1.3413656639309073,
+    "min": 1.1254069020366642,
+    "max": 11.73199154433878,
+    "std_dev": 1.9028405790277598,
+    "cv_percent": 114.01096842151735,
+    "p95": 1.497356378207841,
+    "variance": 3.6208022691947006
+  },
+  "capabilityFailures": {
+    "ishHostNonzeroExitPropagation": "FAILED, independently reproduced; not repaired by successful output timing"
+  },
+  "physicalAcceptance": "NOT_RUN",
+  "HanlinIntegration": "NOT_RUN",
+  "engineRanking": "NOT_ESTABLISHED",
+  "eligibleToChangeRouting": false,
+  "energy": "UNAVAILABLE",
+  "thermalTelemetry": "UNAVAILABLE",
+  "limitations": [
+    "One BusyBox shell arithmetic workload",
+    "Original consumers have different startup, stream, validation and environment behavior",
+    "Reported shared-host load observed; named compiler snapshots were zero; source of load and outlier not established",
+    "Host times are not iOS or intrinsic engine performance"
+  ],
+  "contextClarification": {
+    "generatedSummarySHA256": "513eba0de0854f237e500fce82bcf04e3ab504eb8826462e46be84392892afad",
+    "rawSamplesAndStatisticsUnchanged": true,
+    "reason": "Replace generic preflight wording about concurrent native work with actual process-snapshot evidence",
+    "contextReceipt": "evidence/host-observation-context.json"
+  }
+}

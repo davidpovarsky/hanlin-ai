@@ -1,0 +1,145 @@
+{
+  "blockingFindings": [],
+  "cleanupScope": {
+    "arbitraryDescendantOrCurrentProcessClearanceClaimed": false,
+    "liveProbeRepeated": false,
+    "normalLeaderReapRecorded": true,
+    "oneSavedLaterNumericPIDAbsenceRecorded": true,
+    "ownedTemporaryDirectoryEmptyRecorded": true
+  },
+  "custody": {
+    "acceptedRowsAdded": 0,
+    "checksumLimit": "The saved qualifiedArchive identity is inherited checksum evidence from a failed operation. Its field name does not override sourceCustodyQualified=false.",
+    "frozenOperationAfter": 222,
+    "frozenOperationBaseline": 222,
+    "historicalLabelsAndOriginalFailedOutcomeUnchanged": true,
+    "historicalSourceTimeCount": 204,
+    "separateGNU12AcceptanceNotDecidedByThisReview": true,
+    "sourceCustodyQualified": false,
+    "totalLiteralRows": 266,
+    "twoPriorLocalNpmRowsNotRecounted": true,
+    "unresolvedAtFrozenOperation": 44
+  },
+  "disposition": "RETAINED_FIRST_FAILURE_EVIDENCE_CONSISTENT_NO_CUSTODY_ACCEPTANCE",
+  "frozenResult": {
+    "allGitBlobsAndManifestPayloadsMatch": true,
+    "cleanFrozenWorktreeObserved": true,
+    "closure": {
+      "bytes": 4876,
+      "sha256": "bda7b5b29789f5932204aa620b1af75063b087f65735ec01e4060aa7bb74dfb5"
+    },
+    "commit": "0ceeea28bce848b9b5b488a17b3523a1e63ed5e3",
+    "correspondence": {
+      "bytes": 45510,
+      "sha256": "1de8b93ba470467eb355e5cd3cb07350e10a0a49311fa527af782f17e1b6a18c"
+    },
+    "fileCount": 45,
+    "ledgerDelta": {
+      "bytes": 3117,
+      "sha256": "05dee07261f767f6e87af27460e91d4faacdfeb3bb13a77cb0f186ba1be49f24"
+    },
+    "manifest": {
+      "bytes": 7506,
+      "sha256": "c2dcc3e9e93398bb200631815e5d06e6d1f1f7b6a9312b1a627e94f0a4b5d86f"
+    },
+    "manifestPayloads": 44,
+    "parent": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "prefix": "docs/runtime/linux/npm-archive-failure-20261209",
+    "totalBytesIncludingManifest": 189111
+  },
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "limitations": [
+    "The archive body was not opened, rehashed or reparsed in this review; its identity and original checksum outcome are inherited from the saved receipt and capture manifest.",
+    "The retained prefix and notices do not establish a complete archive inventory, complete notices, full corresponding source, legal permission or security clearance.",
+    "Saved leader cleanup evidence is narrower than a current or exhaustive process-clearance observation.",
+    "The review validates the immutable failed-result record and does not authorize a retry, change limits, add an accepted row or resolve any open gate."
+  ],
+  "method": {
+    "archiveBodyReadRehashedOrParsed": false,
+    "collectorOrRequestRepeated": false,
+    "originalJobProcessOrDeviceQueried": false,
+    "rootOrOwnerSourceMutations": 0,
+    "scope": "Independent review of immutable saved UTF-8 text, Git identities and explicit safe/private projection correspondence.",
+    "sourceAuditRepeated": false,
+    "testsNativeCIOrPackageInstallations": 0
+  },
+  "observedFirstOutcome": {
+    "HTTPRequests": 1,
+    "HTTPStatus": 200,
+    "collectorReceiptElapsedSeconds": 0.329095625,
+    "failureMessage": "aggregate notice retention cap exceeded",
+    "failureType": "Refusal",
+    "originalReceiptStatesCompleteResponseAndRecipeSHA512Match": true,
+    "outerElapsedSeconds": 0.6910205420000001,
+    "outerExitCode": 1,
+    "redirects": 0,
+    "retries": 0,
+    "retryOrLimitRelaxationPerformed": false,
+    "sourceAndPlanUnchangedAfter": true,
+    "status": "FAILED",
+    "terminalDurationSeconds": 0.82,
+    "terminalExitCode": 1,
+    "terminalOutputTruncated": false
+  },
+  "partialEvidence": {
+    "capInferenceLimit": "The saved file count equals the configured 32-file ceiling; 90,266 bytes are below the separate 4 MiB byte ceiling. The generic error does not by itself establish byte-ceiling exhaustion. This review did not inspect the next archive member.",
+    "completeLogicalInventory": false,
+    "completeNoticeInventory": false,
+    "interpretation": "Retained bytes are partial evidence. Presence of package/LICENSE does not establish completion of the later required-license guard or full corresponding-source/notice coverage.",
+    "laterRequiredRootLicenseGuardReached": false,
+    "noticeLimits": {
+      "maximumAggregateBytes": 4194304,
+      "maximumFiles": 32,
+      "maximumSingleFileBytes": 262144
+    },
+    "orderedNoticeMapMatchesSavedInventory": true,
+    "savedLogicalInventoryRows": 35,
+    "savedNoticeBytes": 90266,
+    "savedNoticeFiles": 32,
+    "savedRootLicense": {
+      "archiveMemberPath": "package/LICENSE",
+      "bytes": 9742,
+      "sha256": "7610d223851f421d315df5e77974f1c68a04b97e02060e5bbbcf13d95e3ca257"
+    }
+  },
+  "privacy": {
+    "noRawArchiveOrPrivateReaderPublished": true,
+    "publicJobStatusObjectHasOnlySevenWhitelistedStatusTimingExitFields": true,
+    "publicReviewerFilesContainOnlyWhitelistedFindingsLogicalNamesAndDigests": true,
+    "rawHeadersMarkersTerminalOutputProcessIDsArgumentsEnvironmentAndHostValuesRemainPrivate": true
+  },
+  "readerHistory": {
+    "authorPreparationAndCommitIdentityStopsPreserved": true,
+    "correctionsAffectedSavedTextReviewOnly": true,
+    "localCorrectionAnchorAndFinalizerTemplateStopsOccurredBeforeRemoteCalls": true,
+    "originalOperationReplayed": false,
+    "reviewerOverbroadJobFieldPrivacyStopPreserved": true,
+    "reviewerTopLevelListSchemaDisplayStopPreserved": true
+  },
+  "reviewedAtUTC": "2026-12-09T06:47:46.068836+00:00",
+  "reviewer": "upstream_gate",
+  "schema": "hanlin.npm-archive-failure-independent-review.v1",
+  "verification": {
+    "archiveRowIdentityComparedFromSavedRecordsOnly": 1,
+    "directFloatLexemesPreserved": 5,
+    "exactCopyBytes": 98040,
+    "exactJSONValueMappings": 131,
+    "exactRetainedTextCopies": 33,
+    "explicitDerivedEmptyStringPredicateMapping": 1,
+    "fieldMappings": 132,
+    "originalFailedCaptureManifestRows": 38,
+    "originalFailureAndCleanupRecordsConsistent": true,
+    "rawStdoutMatchesReceiptPlusIdentity": true,
+    "rawTerminalOutputMatchesDispatchObject": true,
+    "savedTextRowsIndependentlyRehashed": 37,
+    "sourcePlanReviewOuterAuthorizationIntakeHashesConsistent": true
+  }
+}

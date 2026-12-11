@@ -1,0 +1,122 @@
+{
+  "G0Approved": false,
+  "ancillaryRequests": 0,
+  "aportsRevision": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+  "archiveParsing": false,
+  "archiveRequests": 0,
+  "cleanupScope": "Original HTTP context and owned evidence closure; unchanged outer manages only its own child on timeout.",
+  "collectorDeltaSHA256": "6fa8ad0330ef469b8a0ddffeeb9883e2bcf2a724d52a5c830ba840c1c3b0ce2a",
+  "collectorSHA256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a",
+  "completeCorrespondingSource": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "declaredLimitsAreCapsNotPredictedMeasurements": true,
+  "deferredFixedInputsInOtherProfile": [],
+  "dispatch": "Root binds a clean reviewed HEAD/spec/review into the original UNIT6 outer by identity/path strings only; nice19, credential-free allowlist,600s child,570s work plus30s closure.",
+  "distributionAllowed": false,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+      "filename": "zstd-1.6.0.tar.gz",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "expectedDownloadedByteSizes": null,
+  "failureDisposition": "Stop first access/rate/hash/path/size/format/deadline failure; no retry, remaining row or subsequent profile.",
+  "inputCount": 1,
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "0dd23197fb6a4b4b64473e5a550e99dd4524117816cb084576c0e799d3dc947697e1966064c49c37e570c74b04691ac8c425610f087370ec0fca4db997dea97b",
+      "filename": "fix-32bit-multithread-tests_patch",
+      "path": "main/zstd/fix-32bit-multithread-tests_patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fzstd%2Ffix-32bit-multithread-tests_patch?ref=feb6f46f38c5a25cb9b9cebb594733e9edea6be1"
+    }
+  ],
+  "legalClearance": false,
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 1,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "maximumOriginalRequestCeiling": 30,
+  "minimumHostFreeBytes": 134217728,
+  "nativeBuildsOrGuestExecutions": 0,
+  "noLoadIdleOrOtherJobGate": true,
+  "originPackage": "zstd",
+  "originalOuterBaseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "originalOuterConcreteBinding": "PENDING_NEW_SOURCE_FREEZE_AND_NEW_ATTRIBUTED_PEER_REVIEW",
+  "originalSourceAndResultFreezesChanged": false,
+  "outerRoot": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81",
+  "outputRoot": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-ff770f81-r1",
+  "ownedStorageBytes": 67108864,
+  "owner": "/root/mac2_inventory",
+  "patchApplication": false,
+  "priorActualResultPeer": {
+    "bundleRecopied": false,
+    "disposition": "ALL_31_ORIGINAL_LOCAL_INPUT_RECORDS_CONSISTENT",
+    "manifest": {
+      "bytes": 2361,
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/manifest.json",
+      "sha256": "57141ebe4baa05e31d8246bf4803e217f027d78477ca891143f2a304ecbb7798"
+    },
+    "newProfileApprovalClaimed": false,
+    "report": {
+      "bytes": 17259,
+      "path": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/baselayout-icu-node-result-review.json",
+      "sha256": "71b484789a314f28b67129b3a8414104d96e991712232e5cfdaa984eb415aa2f"
+    },
+    "reviewedResultCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+    "reviewer": "/root/quality_upstream"
+  },
+  "productAcceptance": false,
+  "profile": "zstd",
+  "qualification": "Require API ref/commit/path/base64/content SHA256/Git-blob and exact original recipe SHA512 before each row qualifies.",
+  "recipeReferenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "recipeSHA256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+  "requestsMadeDuringPreparation": 0,
+  "reuseBaseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "rootOwnsReplicationAndPublication": true,
+  "schema": 1,
+  "securityBehaviorTests": false,
+  "securityClearance": false,
+  "signatureOperations": 0,
+  "sourceBase": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+  "sourceOrPatchEvaluation": false,
+  "sourceShellEvaluation": false,
+  "specificationSHA256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389",
+  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_AND_ROOT_DISPATCH",
+  "stoppedAWKVulnerabilityReproducerExcluded": true,
+  "testsExecuted": 0,
+  "transport": "Original sequential HTTPS GitLab file API at the exact immutable revision; no redirects, proxies, credentials, retries or alternates.",
+  "unresolvedAfterPotentialCustody": [
+    "Target-selected source/build/toolchain obligations and complete notices remain unproven.",
+    "Corresponding-source distribution and legal/product acceptance remain open."
+  ],
+  "vulnerabilityReproduction": false
+}

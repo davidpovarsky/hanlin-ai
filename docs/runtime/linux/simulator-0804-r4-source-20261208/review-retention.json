@@ -1,0 +1,33 @@
+{
+  "G0_accepted": false,
+  "G1_accepted": false,
+  "R3_peer_duplicated": false,
+  "controller_revision": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+  "controller_sha256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8",
+  "current_candidate_simulator_acceptance": false,
+  "custody": "Exact relative layout retained. Reviewer optional saved-text display error/correction remains explicit; completed static derivation not rerun. Historical freeze PENDING statement remains unchanged.",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS; actual R4 preflight/setup/target/device/XCTest NOT_RUN.",
+  "distribution_allowed": false,
+  "full_proprietary_manual_text_added": false,
+  "native_or_test_execution": false,
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "purpose": "Exact additive retention of independent R4 source review only; no execution.",
+  "retained_review_bytes": 167891,
+  "retained_review_files": 11,
+  "review": {
+    "bytes": 27463,
+    "path": "source-review/closed/simulator-0804-r4-source-review.json",
+    "sha256": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991"
+  },
+  "review_manifest": {
+    "bytes": 2617,
+    "path": "source-review/closed/simulator-0804-r4-source-review-manifest.json",
+    "sha256": "b9c86156253ab0c5fe6a78fa14b4dc309ba24c6add3373a2199f9e6229093509"
+  },
+  "root_retains_separate_live_guard_and_dispatch_authority": true,
+  "schema": 1,
+  "security_clearance": false,
+  "source_changed_in_this_supplement": false,
+  "spec_sha256": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9"
+}

@@ -1,0 +1,11 @@
+--- e17519e5/collect_support.py
++++ corrected/collect_support.py
+@@ -188,7 +188,7 @@
+             'One exact whole original architecture-key table')
+     require(recipe_text.count(EXPECTED_SOURCE_APPEND_LOOP) == 1,
+             'Exact sole original source-append loop; never evaluated')
+-    require([line for line in recipe_text.splitlines() if re.match(r'^[ \\t]*source[+]?=', line)]
++    require([line for line in recipe_text.splitlines() if re.match(r'^[ \t]*source[+]?=', line)]
+             == [EXPECTED_SOURCE_APPEND_LINE], 'No additional source assignment')
+     source_names = list(SELECTED_FILES)
+     require(len(source_names) == MAX_REQUESTS == 18 and set(source_names) == ALLOWED_FILES,

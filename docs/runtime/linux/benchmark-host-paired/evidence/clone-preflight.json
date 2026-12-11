@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/cp",
+    "-cR",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/templates/ish",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/active-roots/clone-preflight"
+  ],
+  "exitCode": 0,
+  "stdout": "",
+  "stderr": "",
+  "kind": "APFS clone requested, no full-copy fallback",
+  "files": [
+    {
+      "path": "meta.db",
+      "sourceSHA256": "580031ddce945ead3e4b5e1b475a0727ab3167cbc13db22a0825577999a10083",
+      "cloneSHA256": "580031ddce945ead3e4b5e1b475a0727ab3167cbc13db22a0825577999a10083"
+    },
+    {
+      "path": "data/bin/busybox",
+      "sourceSHA256": "9f13dddddf82f22c0c3083dba22cf37d40838323dc29c65f92e475431c4f73c0",
+      "cloneSHA256": "9f13dddddf82f22c0c3083dba22cf37d40838323dc29c65f92e475431c4f73c0"
+    }
+  ]
+}

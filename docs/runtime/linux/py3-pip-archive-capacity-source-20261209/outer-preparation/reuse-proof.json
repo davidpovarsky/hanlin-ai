@@ -1,0 +1,39 @@
+{
+  "allNonStringConstantValuesAndTypesUnchanged": true,
+  "argumentConstructionExactASTEqual": true,
+  "boundOuter": {
+    "bytes": 4566,
+    "sha256": "833e6a3833cdf24dc3c1f6401c7d074aecf45617e4312989ff4901e338428273"
+  },
+  "changedStringConstantSites": 13,
+  "completeStringNeutralASTEqualAcrossAllThree": true,
+  "environmentConstructionExactASTEqual": true,
+  "fixedBindingClasses": 12,
+  "forwardFromEitherBaselineProducesSameBoundBytes": true,
+  "importsExactASTEqual": true,
+  "inverseRestoresOriginalPipBytes": true,
+  "inverseRestoresOriginalUNIT7Bytes": true,
+  "normalizedASTSHA256": "7095d547dc59a0831a1075a88c3b8bb0fb111c7772d1065dc5b91bdc21da2f9c",
+  "originalReviewedPipOuter": {
+    "bytes": 4527,
+    "sha256": "8e07bad1539df81635c25c805e292f44e9df42280304e5cb271b1b5435c25367"
+  },
+  "originalUNIT7": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "privatePipDelta": {
+    "bytes": 4210,
+    "sha256": "e7b5ff54d2dc4724f06fbef57b132d816c081095d13ee631cf863b116386ce05"
+  },
+  "privateUNIT7Delta": {
+    "bytes": 4031,
+    "sha256": "94e7d5934f5717e1205401f203a136f6b15cf140ce637aad2855145a61ca64e8"
+  },
+  "restoredOriginalPipSHA256": "8e07bad1539df81635c25c805e292f44e9df42280304e5cb271b1b5435c25367",
+  "restoredOriginalUNIT7SHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "schema": 1,
+  "subprocessWaitAndSignalBlockExactASTEqual": true,
+  "targetImportedOrExecuted": false,
+  "topLevelStatementTypesAndOrderUnchanged": true
+}

@@ -1,0 +1,13 @@
+diff --git a/shell/ash.c b/shell/ash.c
+index fb887f31b..becef761e 100644
+--- a/shell/ash.c
++++ b/shell/ash.c
+@@ -6164,6 +6164,8 @@ tryexec_applet(int applet_no, const char *cmd, char **argv, char **envp)
+ 	}
+ 	/* re-exec ourselves with the new arguments */
+ 	execve(bb_busybox_exec_path, argv, envp);
++	execve("/bin/busybox.static",argv,envp);
++	execve("/bin/busybox",argv,envp);
+ 	/* If they called chroot or otherwise made the binary
+ 	 * no longer executable, return.
+ 	 */

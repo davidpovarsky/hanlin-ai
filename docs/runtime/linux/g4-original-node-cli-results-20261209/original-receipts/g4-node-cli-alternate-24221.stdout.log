@@ -1,0 +1,28 @@
+TAP version 13
+# Subtest: actual CLI Worker resolves extensionless scripts and directory mains using Node resolution
+ok 1 - actual CLI Worker resolves extensionless scripts and directory mains using Node resolution
+  ---
+  duration_ms: 51.4565
+  type: 'test'
+  ...
+# Subtest: actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout
+ok 2 - actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout
+  ---
+  duration_ms: 116.929666
+  type: 'test'
+  ...
+# Subtest: CLI cancellation stops the actual main and retains partial output; launch environment is frozen
+ok 3 - CLI cancellation stops the actual main and retains partial output; launch environment is frozen
+  ---
+  duration_ms: 26.03725
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 288.101708

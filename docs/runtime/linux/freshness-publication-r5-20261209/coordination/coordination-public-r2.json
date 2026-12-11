@@ -1,0 +1,203 @@
+{
+  "accessRoute": "Original supported sudo read of latest.json and original agent_inbox.py list only.",
+  "actualSourceSchemaVersion": 3,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "createdUTC": "2026-12-09T00:35:23.113881+00:00",
+  "freshRelevantReporterRowsAtCapture": [
+    {
+      "ageSecondsAtCapture": 99.827,
+      "agent_id": "agent-14daa35ad629433db81cee0c1ee427f6",
+      "agent_kind": "chatgpt",
+      "at": 1796776313,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "H/peer-a2ui-original-generator-control-source01 REVIEW08072c; 21/23 exact reversals, no tests or Mac action. Native gates remain unadmitted.",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-c93670e47e7c45239f4e302f4c335d38",
+      "stage": "SDK Hebrew abd9 pushed; independent original A2UI generator controller/stager source peer complete and durable",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 264.827,
+      "agent_id": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+      "agent_kind": "chatgpt",
+      "at": 1796776148,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/SCOPE-BASELINE.json",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-2d21069b401a48239a489dcbb152a1fd",
+      "stage": "Original broker audit privacy: isolated source implementation; Mac1=0 Mac2=0",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 565.827,
+      "agent_id": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "agent_kind": "chatgpt",
+      "at": 1796775847,
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidence": "Share3a571 reviewed; new isolated WCI7b preserves old mode changes; SDK13 labels peerfee71; no Mac allocation",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+      "stage": "Share source integration; SDK Hebrew peer complete; native gates waiting",
+      "state": "working"
+    },
+    {
+      "ageSecondsAtCapture": 361.827,
+      "agent_id": "agent-a4b425662a294f3ca79451d7597b6ff7",
+      "agent_kind": "chatgpt",
+      "at": 1796776051,
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "evidence": "R5 readiness240s FAILED/noXCTest; root82b485c3 raw101texts retained; fourarchives+peer closed97/266;23replicas2306591021B; freshoriginalinventory active; G0/G1/G6 open",
+      "freshSelfReportAtCapture": true,
+      "run": "chat-2554058e46e5470c9b09d7cc67d7d734",
+      "stage": "R5 failure retained;97 source rows and23 private replicas verified",
+      "state": "working"
+    }
+  ],
+  "freshThresholdSeconds": 600,
+  "heartbeatCapture": {
+    "bytes": 1116860,
+    "finishedUTC": "2026-12-09T00:33:32.827486+00:00",
+    "priorUnprivilegedFailurePreservedInHistoricalCheckpoint": true,
+    "schema": 1,
+    "sha256": "714f2e5ad791c73edced99cc24a27b78ce1d887734ba29c9780bab29caa0b527",
+    "sourceCollectedAt": 1796776340,
+    "sourcePath": "/var/lib/project-heartbeat/latest.json",
+    "sourceSchema": null,
+    "startedUTC": "2026-12-09T00:33:32.826530+00:00",
+    "sudoSupportedReadRoute": true,
+    "topKeys": [
+      "schema_version",
+      "collected_at",
+      "hosts",
+      "projects",
+      "conversations",
+      "unlinked_runs_count",
+      "github",
+      "asana",
+      "notes"
+    ]
+  },
+  "inbox": {
+    "command": {
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "list",
+        "--agent",
+        "/root",
+        "--conversation",
+        "conv-ff770f81be75451e8b0afb40f1d7e7da",
+        "--limit",
+        "50"
+      ],
+      "cliSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+      "exitCode": 0,
+      "failure": null,
+      "finishedUTC": "2026-12-09T00:33:32.961726+00:00",
+      "scope": "Read-only list; no send, acknowledgement, claim or clear.",
+      "startedUTC": "2026-12-09T00:33:32.857173+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 67680,
+        "sha256": "a6045d8572b9472feb5e885ca6b33c4ab0a3c9f19b88c3bec730db7b6e2fdd2f"
+      }
+    },
+    "incrementalAfterEpoch": 1796773797,
+    "listedCount": 50,
+    "privateRawPath": "/mnt/development/projects/evidence/hanlin-linux-freshness-r5-final-ff770f81/inbox.stdout",
+    "selectedIncrementalCount": 3,
+    "selectedMessageMetadata": [
+      {
+        "created_at": 1796776167,
+        "id": "msg-c9ceb65be4c84fe48251d8f3566c8cef",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "status": null,
+        "subject": "SDK Hebrew PR3 published; Share source integration active; Mac future0",
+        "type": null
+      },
+      {
+        "created_at": 1796776148,
+        "id": "msg-8480e62e10da4b6d889296534bcce72a",
+        "project": "iTorahShortcutsKit",
+        "reference": "/mnt/development/projects/evidence/hanlin-shortcuts-request-file-3be487f3/miniapp-broker-audit-privacy-source01/SCOPE-BASELINE.json",
+        "status": null,
+        "subject": "Owned source: original MiniApp broker audit privacy (two files)",
+        "type": null
+      },
+      {
+        "created_at": 1796775305,
+        "id": "msg-108801e78dad480cbf8da2660f3ede5a",
+        "project": "iTorahShortcutsKit",
+        "reference": "https://github.com/davidpovarsky/hanlin-ai/commit/3a57178d0739a852b12180ebcb6bd41bfa653d6b",
+        "status": null,
+        "subject": "Share original ingress source03 published; source-only next audit, Mac future 0",
+        "type": null
+      }
+    ]
+  },
+  "limitations": [
+    "Freshness reflects explicit self-reports at the saved capture time only.",
+    "Stale/absent reports do not establish that a chat stopped.",
+    "Worker reports or CPU/CI activity do not establish an active ChatGPT conversation.",
+    "Other-owner statements are attributed reports, not transferred Linux gate evidence."
+  ],
+  "privateCustody": {
+    "directory": "/mnt/development/projects/evidence/hanlin-linux-freshness-r5-final-ff770f81",
+    "selectedBytes": 25554,
+    "selectedSHA256": "27d90ba6e6803df27c04e2e2814b592ea01e1aac155d08403816479d32be05b4"
+  },
+  "rawHeartbeatOrInboxPublished": false,
+  "relevantConversationsAtCapture": [
+    {
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "conversation_title": "iTorahShortcutsKit continuous completion",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796776313,
+      "projects": [
+        "iTorahShortcutsKit"
+      ],
+      "selectedSessionCount": 10,
+      "snapshotActiveAgentCount": 3,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 3
+    },
+    {
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "conversation_title": "HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796776051,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 1,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    },
+    {
+      "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation 20261206",
+      "freshChatGPTReporterAtCapture": false,
+      "last_report_at": 1796775753,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 4,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 0
+    }
+  ],
+  "reviewer": "/root",
+  "schema": 1,
+  "sourceAgeSecondsAtCapture": 72.827,
+  "sourceOrOwnerMutation": false
+}

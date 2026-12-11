@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+  "expectedPath": "main/bash/bashrc",
+  "expectedRecipeSHA512": "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff",
+  "method": "GET",
+  "number": 1,
+  "origin": "bash",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:53:31.799869+00:00",
+  "startedMonotonic": 0.346529333,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fbash%2Fbashrc?ref=052899da729dfcd14a202ddd63e5d5cc5e2fb533"
+}

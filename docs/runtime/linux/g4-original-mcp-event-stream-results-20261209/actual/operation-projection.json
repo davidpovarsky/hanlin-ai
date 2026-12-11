@@ -1,0 +1,61 @@
+{
+  "kind": "EXPLICIT_PUBLIC_PROJECTION_NOT_ORIGINAL_RAW_BYTES",
+  "projection": {
+    "actualDesktopNodeVersion": "24.22.1",
+    "approvedCommandMatched": true,
+    "automaticRetry": false,
+    "callerCancellationDeadlineSeconds": 200,
+    "currentQualifiedHostRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "declared2450Acceptance": false,
+    "declaredHostNodeVersion": "24.5.0",
+    "embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance": false,
+    "execution": {
+      "duration_seconds": 1.490823042,
+      "exit": 0,
+      "finished_at": "2026-12-09T03:13:47.712686+00:00",
+      "started_at": "2026-12-09T03:13:46.221894+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "04068465b3a0944064ff7185e49c5535c7dcef0702ab5886bb27b5f4ef390105",
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    "explicitAlternateDesktopVersionScope": true,
+    "finishedUTC": "2026-12-09T03:13:47.766200+00:00",
+    "hostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "initialFreeDiskBytes": 12919218176,
+    "initialMemoryFreePercent": 71,
+    "latestSourceReconciliationSHA256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19",
+    "materializedHostRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+    "newTestHarness": false,
+    "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+    "npmInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+    "operation": "ORIGINAL_NODE_HOST_MCP_EVENT_STREAM_LIFETIME_ALTERNATE_DESKTOP_VERSION_FIXTURE",
+    "performanceComparisonAcceptance": false,
+    "profileMatched": true,
+    "schema": 1,
+    "sourceFilesAfterUnchanged": 162,
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+    "sourceReviewSHA256": "8dca72d85da4273539f1972c672bc37539db07459cdb0d728965cf58a309cafe",
+    "sourceTestsModified": false,
+    "startedUTC": "2026-12-09T03:13:46.119253+00:00",
+    "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+    "tapSummary": {
+      "cancelled": 0,
+      "fail": 0,
+      "pass": 2,
+      "skipped": 0,
+      "suites": 0,
+      "tests": 2,
+      "todo": 0
+    },
+    "timeoutSeconds": 180,
+    "totalSeconds": 1.650206458
+  },
+  "rawSource": {
+    "bytes": 6133,
+    "originalPath": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1/receipts/g4-node-mcp-event-stream-lifetime-operation.json",
+    "privateSnapshotPath": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/private/snapshot/receipts/g4-node-mcp-event-stream-lifetime-operation.json",
+    "sha256": "07be3a6d554821ff47b1588baaa452f4dbb943467bf7bbb89fb5d8b0a02bec60"
+  },
+  "schema": 1
+}

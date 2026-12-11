@@ -1,0 +1,29 @@
+{
+  "command": [
+    "xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/build",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/spm-cache",
+    "--config-path",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/spm-config",
+    "--security-path",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/spm-security",
+    "-c",
+    "release",
+    "-j",
+    "2"
+  ],
+  "duration_seconds": 18.691975708,
+  "exit": 0,
+  "finished_at": "2026-12-08T11:50:22.920685+00:00",
+  "started_at": "2026-12-08T11:50:04.228802+00:00",
+  "stderr_sha256": "7d767c2cdbc302dedf8801c86762d9bea2c1dae067c75c0bff72fdace8f349e5",
+  "stdout_sha256": "f29d69fe07d504ec06cbc175803c3ec826be716f046472bd9b1874d4649a345f",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

@@ -1,5 +1,5 @@
 name: Check RuntimeCore Dependency Updates
-run-name: ${{ github.ref_name == 'main' && format('Upstream dispatcher {0}', github.run_id) || format('Upstream {0} PR{1} {2}', inputs.operation || 'renovate', inputs.candidate_pr || 'none', inputs.dispatch_token || github.run_id) }}
+run-name: ${{ github.ref_name == 'main' && inputs.operation != 'linux-poc-controls' && format('Upstream dispatcher {0}', github.run_id) || format('Upstream {0} PR{1} {2}', inputs.operation || 'renovate', inputs.candidate_pr || 'none', inputs.dispatch_token || github.run_id) }}
 
 on:
   workflow_call:
@@ -35,7 +35,7 @@ on:
       operation:
         description: Scoped upstream operation; no merge or distribution
         type: choice
-        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate]
+        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc, linux-poc-controls, linux-source-archive]
         default: audit
       base_branch:
         description: Original maintained branch or isolated acceptance base
@@ -50,18 +50,33 @@ on:
         description: Existing verified RuntimeCore artifact origin for unchanged native inputs
         type: string
         default: '42926628418'
+      archive_profile:
+        description: Fixed original archive profile (linux-source-archive only)
+        type: choice
+        options: [pax-utils, curl, nghttp2, libunistring]
+        default: pax-utils
+      source_profile:
+        description: Immutable original SwiptermKit producer and published comparison target (linux-source-poc only)
+        type: choice
+        options: [original-0801, original-0804]
+        default: original-0801
+      source_native_executor:
+        description: Hosted Apple execution or explicit NOT_RUN handoff for separately authenticated local continuation
+        type: choice
+        options: [hosted, local]
+        default: hosted
 
 permissions:
   contents: read
   actions: write
 
 concurrency:
-  group: ${{ github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref) }}
+  group: ${{ inputs.operation == 'linux-source-archive' && format('linux-source-archive-{0}', github.ref) || (inputs.operation == 'linux-poc-controls' && format('linux-poc-controls-{0}', github.ref) || (inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref)))) }}
   cancel-in-progress: false
 
 jobs:
   dispatch:
-    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main'
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls' && inputs.operation != 'linux-source-archive'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -400,13 +415,171 @@ jobs:
           gh pr create --base "${{ github.ref_name }}" --head "$BRANCH" \
             --title 'Update pinned RuntimeCore dependencies' --body-file "$RUNNER_TEMP/pr-body.md"
 
+  linux-poc-controls:
+    name: Original Linux POC evidence controls
+    if: github.repository == 'davidpovarsky/hanlin-ai' && inputs.operation == 'linux-poc-controls'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact reviewed control sources
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            Scripts/Runtime
+            Scripts/CI
+            .github/workflows
+          persist-credentials: false
+      - name: Run required original controls and retain actual evidence
+        shell: python
+        run: |
+          import datetime, hashlib, json, os, pathlib, platform, re, subprocess, sys, time, traceback
+
+          ROOT = pathlib.Path.cwd()
+          OUTPUT = ROOT / 'build/upstream-updates/linux-poc-controls'
+          SOURCE_FILES = (
+              '.github/workflows/check-runtime-dependency-updates.yml',
+              'Scripts/Runtime/Tests/test_updater_dispatcher.py',
+              'Scripts/Runtime/Tests/test_framework_artifact_sections.py',
+              'Scripts/Runtime/compare_framework_artifact_sections.py',
+              'Scripts/Runtime/linux-poc/test_vmm.py',
+              'Scripts/Runtime/linux-poc/test_vmm_benchmark.py',
+              'Scripts/Runtime/linux-poc/test_pairing.py',
+              'Scripts/Runtime/linux-poc/test_compatibility.py',
+              'Scripts/Runtime/linux-poc/compatibility_contract.py',
+              'Scripts/Runtime/linux-poc/compatibility_driver.py',
+              'Scripts/Runtime/linux-poc/compatibility/catalog.json',
+              'Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures.json',
+              'Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db',
+              'Scripts/Runtime/linux-poc/compatibility/author_fixtures.py',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/node.js',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/python.py',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh',
+              'Scripts/Runtime/linux-poc/vmm_driver.py',
+              'Scripts/Runtime/linux-poc/vmm_benchmark_driver.py',
+              'Scripts/Runtime/linux-poc/pairing_driver.py',
+              'Scripts/Runtime/linux-poc/run_poc.py',
+              'Scripts/Runtime/linux-poc/candidate_identity.py',
+              'Scripts/Runtime/linux-poc/rehearsal_driver.py',
+              'Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json',
+              'Scripts/Runtime/runtime_benchmark_evidence.py',
+              'Scripts/CI/analyze_performance_results.py',
+          )
+          SUITES = (
+              ('dispatcher', '.', [sys.executable, 'Scripts/Runtime/Tests/test_updater_dispatcher.py'], 24),
+              ('poc', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v',
+                                               'test_vmm', 'test_vmm_benchmark', 'test_pairing'], 91),
+              ('framework-identity', '.', [sys.executable, 'Scripts/Runtime/Tests/test_framework_artifact_sections.py'], 24),
+              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 44),
+          )
+
+          def require(value, why):
+              if not value:
+                  raise RuntimeError(why)
+
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          def git(*args):
+              return subprocess.check_output(['git', *args], cwd=ROOT, text=True, timeout=15).strip()
+
+          OUTPUT.mkdir(parents=True, exist_ok=True)
+          report = {'schema': 1, 'status': 'RUNNING', 'operation': 'linux-poc-controls',
+                    'startedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    'sourceSHA': os.environ.get('GITHUB_SHA'), 'runID': os.environ.get('GITHUB_RUN_ID'),
+                    'runAttempt': os.environ.get('GITHUB_RUN_ATTEMPT'), 'ref': os.environ.get('GITHUB_REF'),
+                    'workflowRef': os.environ.get('GITHUB_WORKFLOW_REF'),
+                    'pythonVersion': sys.version, 'pythonExecutable': sys.executable,
+                    'platform': platform.platform(), 'architecture': platform.machine(),
+                    'plannedSuites': [{'id': name, 'cwd': cwd, 'argv': argv, 'minimumTests': minimum}
+                                      for name, cwd, argv, minimum in SUITES],
+                    'executedSuites': [], 'runtimeAcceptance': False, 'physicalDeviceAcceptance': False,
+                    'distributionAllowed': False, 'scope': 'Pure controls only; no producer/guest/simulator command is configured'}
+          def save():
+              (OUTPUT / 'receipt.json').write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + '\n')
+
+          save()
+          try:
+              require(sys.version_info >= (3, 9), 'Python3.9 or newer is required')
+              require(re.fullmatch(r'[0-9a-f]{40}', report['sourceSHA'] or ''), 'Missing exact source identity')
+              require(re.fullmatch(r'[1-9][0-9]*', report['runID'] or '') and
+                      re.fullmatch(r'[1-9][0-9]*', report['runAttempt'] or ''), 'Missing actual run/attempt identity')
+              require(git('rev-parse', 'HEAD') == report['sourceSHA'], 'Checkout is not the dispatched source SHA')
+              require(git('status', '--porcelain', '--untracked-files=no') == '', 'Tracked source is not pristine')
+              report['sourceTreeObjects'] = {name: git('rev-parse', 'HEAD:' + name)
+                                             for name in ('Scripts/Runtime', 'Scripts/CI', '.github/workflows/check-runtime-dependency-updates.yml')}
+              for name in SOURCE_FILES:
+                  require((ROOT / name).is_file() and not (ROOT / name).is_symlink(), 'Required control input missing: ' + name)
+              report['sourceFilesSHA256'] = {name: digest(ROOT / name) for name in SOURCE_FILES}
+              save()
+              for name, cwd, argv, minimum in SUITES:
+                  stdout = OUTPUT / (name + '.stdout.log'); stderr = OUTPUT / (name + '.stderr.log')
+                  row = {'id': name, 'argv': argv, 'cwd': cwd, 'minimumTests': minimum, 'status': 'RUNNING'}
+                  report['executedSuites'].append(row); save()
+                  started = time.monotonic()
+                  try:
+                      with stdout.open('wb') as out, stderr.open('wb') as err:
+                          result = subprocess.run(argv, cwd=ROOT / cwd, stdout=out, stderr=err, timeout=120, check=False)
+                      row['exitCode'] = result.returncode
+                      raw = stderr.read_text(errors='replace')
+                      match = re.search(r'\nRan (\d+) tests? in [^\n]+\n\nOK\n?\Z', raw)
+                      row['reportedTestCount'] = int(match[1]) if match else None
+                      require(result.returncode == 0 and match is not None and int(match[1]) >= minimum,
+                              'Required control suite failed, skipped tests or reported fewer tests: ' + name)
+                      row['status'] = 'PASS'
+                  except BaseException as error:
+                      row.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+                      raise
+                  finally:
+                      row['durationSeconds'] = time.monotonic() - started
+                      row['raw'] = {label: {'path': path.name, 'bytes': path.stat().st_size, 'sha256': digest(path)}
+                                    for label, path in (('stdout', stdout), ('stderr', stderr)) if path.is_file()}
+                      save()
+              require(git('status', '--porcelain', '--untracked-files=no') == '' and
+                      all(digest(ROOT / name) == value for name, value in report['sourceFilesSHA256'].items()),
+                      'Tracked control sources changed while running')
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              (OUTPUT / 'controller-error.log').write_text(traceback.format_exc())
+          finally:
+              report['finishedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              save()
+          print(json.dumps({'status': report['status'], 'sourceSHA': report['sourceSHA'],
+                            'executedSuites': len(report['executedSuites']), 'receipt': str(OUTPUT / 'receipt.json')}))
+          if report['status'] != 'PASS':
+              raise SystemExit(1)
+      - name: Retain exact control evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-poc-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/upstream-updates/linux-poc-controls
+          if-no-files-found: error
+          retention-days: 14
+
   upstream:
     permissions:
       actions: write
       contents: write
       pull-requests: write
     name: Hanlin upstream acceptance
-    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only')
+    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls' && inputs.operation != 'linux-source-archive')
     runs-on: xcode-27
     timeout-minutes: 30
     env:
@@ -442,10 +615,17 @@ jobs:
       - name: Test updater, drift and merge policy
         run: |
           node --test Scripts/Runtime/Tests/dependency-updates.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-source-monitor.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-inventory.test.mjs
+          python3 Scripts/Runtime/Tests/test_linux_source_poc.py
+          python3 Scripts/Runtime/Tests/test_swipterm_source_smoke.py
           node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs
           node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs
           python3 Scripts/Runtime/Tests/test_upstream_proof_reader.py
           python3 Scripts/Runtime/Tests/test_updater_dispatcher.py
+          (cd Scripts/Runtime/linux-poc && python3 -m unittest -v test_vmm test_vmm_benchmark test_pairing)
+          python3 Scripts/Runtime/Tests/test_framework_artifact_sections.py
+          (cd Scripts/Runtime/linux-poc && python3 -m unittest -v test_compatibility)
       - name: Inventory actual tracked graphs
         run: node Scripts/Runtime/inventory-upstream-dependencies.mjs
       - name: Audit supported upstream releases without editing pins
@@ -567,4 +747,686 @@ jobs:
           name: upstream-swiftpm-proof-${{ github.run_id }}
           path: build/upstream-updates
           if-no-files-found: error
+          retention-days: 14
+
+  linux-source:
+    name: Original SwiptermKit ${{ matrix.stage }} source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [guest, kernel]
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      SOURCE_STAGE: ${{ matrix.stage }}
+      SWIPTERM_SOURCE_PROFILE: ${{ inputs.source_profile || 'original-0801' }}
+      SWIPTERM_NATIVE_EXECUTOR: ${{ inputs.source_native_executor || 'hosted' }}
+    steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: |
+            Scripts/Runtime
+            Scripts/CI
+            .github/workflows
+          persist-credentials: false
+      - name: Validate source identity controls and canonical rehearsal once
+        if: matrix.stage == 'guest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/Tests/test_linux_source_poc.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_local_continuation.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_profiles.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_smoke.py
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_rehearsal test_vmm test_vmm_benchmark test_pairing)
+          python3 hanlin/Scripts/Runtime/Tests/test_framework_artifact_sections.py
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_compatibility)
+      - name: Select and receipt the immutable source profile before upstream checkout
+        id: source-profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: ${{ steps.source-profile.outputs.source_revision }}
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Install original Linux producer prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "evidence/$SOURCE_STAGE"
+          sudo apt-get update 2>&1 | tee "evidence/$SOURCE_STAGE/apt-update.log"
+          sudo apt-get install -y --no-install-recommends bc bison ca-certificates ccache clang curl flex gcc git kmod libc6-dev lld llvm make perl python3 rsync xz-utils 2>&1 | tee "evidence/$SOURCE_STAGE/apt-install.log"
+          echo '/usr/lib/ccache' >> "$GITHUB_PATH"
+          { printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"; uname -a; go version; python3 --version; clang --version; gcc --version; ld.lld --version; llvm-config --version; make --version; xz --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/preflight.log"
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > "../evidence/$SOURCE_STAGE/go-modules.json"
+          go mod verify 2>&1 | tee "../evidence/$SOURCE_STAGE/go-mod-verify.log"
+          git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/module-retention.log"
+      - name: Run the original guest or kernel producer
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run "./internal/cmd/build_$SOURCE_STAGE" 2>&1 | tee "../evidence/$SOURCE_STAGE/producer.log"
+      - name: Hash stage outputs and retain corresponding source
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        shell: bash
+        run: |
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Retain raw producer evidence and exact intermediate inputs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/${{ matrix.stage }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  linux-source-native:
+    name: Original SwiptermKit hosted Apple source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc' && (inputs.source_native_executor == '' || inputs.source_native_executor == 'hosted')
+    needs: linux-source
+    permissions:
+      contents: read
+      actions: read
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      SOURCE_STAGE: native
+      SWIPTERM_SOURCE_PROFILE: ${{ inputs.source_profile || 'original-0801' }}
+      SWIPTERM_NATIVE_EXECUTOR: ${{ inputs.source_native_executor || 'hosted' }}
+    steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+            printf 'AARCHMRS_DIR=%s/aarchmrs\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: Scripts/Runtime
+          persist-credentials: false
+      - name: Select and receipt the immutable source profile before upstream checkout
+        id: source-profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: ${{ steps.source-profile.outputs.source_revision }}
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Capture actual hosted Apple toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/native
+          {
+            printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            sw_vers; uname -m; go version; python3 --version
+            xcode-select -p; xcodebuild -version; xcrun clang --version; xcrun swift --version
+            xcodebuild -showsdks
+            for sdk in macosx iphoneos iphonesimulator; do
+              printf 'Selected SDK: %s\n' "$sdk"
+              xcrun --sdk "$sdk" --show-sdk-path
+              xcrun --sdk "$sdk" --show-sdk-version
+              xcrun --sdk "$sdk" --show-sdk-build-version
+            done
+            df -h .
+          } > evidence/native/toolchain.log
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage native --source swipterm-source --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee evidence/native/preflight.log
+      - name: Download same-run original guest output
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-guest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/guest
+      - name: Download same-run original kernel outputs
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/kernel
+      - name: Authenticate and stage all four inputs before native execution
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py verify-inputs --stage native --source swipterm-source --incoming incoming --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > ../evidence/native/go-modules.json
+          go mod verify 2>&1 | tee ../evidence/native/go-mod-verify.log
+          git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage native --source swipterm-source --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee evidence/native/module-retention.log
+      - name: Run the original native producer with staged inputs
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run ./internal/cmd/build_libswipterm 2>&1 | tee ../evidence/native/producer.log
+      - name: Retain rebuilt archives, exact sources and comparison hashes
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage native --source swipterm-source --output evidence/native --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Execute canonical JIT-disabled POC against the freshly rebuilt frameworks
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py smoke --stage native --source swipterm-source --output evidence/native --workspace "$RUNNER_TEMP/swipterm-source-functional" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Retain raw source build evidence without publishing a release
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/native
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  linux-source-archive:
+    name: Original source archive (${{ inputs.archive_profile || 'pax-utils' }})
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-archive' && github.run_attempt == '1'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Select the fixed original archive profile
+        id: archive-profile
+        env:
+          ARCHIVE_PROFILE: ${{ inputs.archive_profile || 'pax-utils' }}
+        shell: /usr/bin/python3 {0}
+        run: |
+          import json, os, re
+          PROFILES = {'pax-utils': {'bindingStatus': 'BOUND',
+                         'prefix': 'docs/runtime/linux/pax-utils-source-ci-20261210',
+                         'sourceCommit': '95811db52a2503d2eceee2c5980fa4ee904ee1ea',
+                         'bound': '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1',
+                         'outer': '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1',
+                         'output': '/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1',
+                         'unit': 'UNIT7_PAX_UTILS_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+                         'files': [['docs/runtime/linux/pax-utils-source-ci-20261210/dispatch.bound.py',
+                                    'dispatch.py',
+                                    4434,
+                                    'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6'],
+                                   ['docs/runtime/linux/pax-utils-source-ci-20261210/hosted-source-peer.json',
+                                    'hosted-source-peer.json',
+                                    10016,
+                                    '716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a'],
+                                   ['docs/runtime/linux/pax-utils-source-ci-20261210/collector-delta.patch',
+                                    'collector-delta.patch',
+                                    1446,
+                                    '5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d'],
+                                   ['docs/runtime/linux/pax-utils-source-ci-20261210/pax-utils-source-objects.pack',
+                                    'pax-utils-source-objects.pack',
+                                    93543,
+                                    '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3']],
+                         'outerSHA256': 'cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6',
+                         'packName': 'pax-utils-source-objects.pack',
+                         'packBytes': 93543,
+                         'packSHA256': '63a4af1071c0ebc14fe833889f4f3d2130f1f548a0537f17e10df223cb4532f3',
+                         'packNativeID': '4e5a6e802e744a950832fee6b04e1ffa74b6e091',
+                         'fixedObjects': 25,
+                         'fixedReferenceDocuments': 7,
+                         'fixedReferenceBytes': 627015},
+           'curl': {'bindingStatus': 'BOUND',
+                    'prefix': 'docs/runtime/linux/curl-source-ci-20261210',
+                    'sourceCommit': '59aceaddf36c11e2dec575253ce01d8ec6f8d7f2',
+                    'bound': '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1',
+                    'outer': '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-dispatch-ff770f81-r1',
+                    'output': '/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-execution-ff770f81-r1',
+                    'unit': 'UNIT7_CURL_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+                    'files': [['docs/runtime/linux/curl-source-ci-20261210/dispatch.bound.py',
+                               'dispatch.py',
+                               4399,
+                               '34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee'],
+                              ['docs/runtime/linux/curl-source-ci-20261210/hosted-source-peer.json',
+                               'hosted-source-peer.json',
+                               18452,
+                               '2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa'],
+                              ['docs/runtime/linux/curl-source-ci-20261210/collector-delta.patch',
+                               'collector-delta.patch',
+                               1350,
+                               '79678316f1aabd25c56c31966ddcb53c72ef782df474e7942e2960f84ca92be8'],
+                              ['docs/runtime/linux/curl-source-ci-20261210/curl-source-objects.pack',
+                               'curl-source-objects.pack',
+                               96994,
+                               '2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334']],
+                    'outerSHA256': '34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee',
+                    'packName': 'curl-source-objects.pack',
+                    'packBytes': 96994,
+                    'packSHA256': '2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334',
+                    'packNativeID': 'abcba7e668689f084a90dbc53203537b40b5b213',
+                    'fixedObjects': 25,
+                    'fixedReferenceDocuments': 7,
+                    'fixedReferenceBytes': 642466},
+           'nghttp2': {'bindingStatus': 'BOUND',
+            'prefix': 'docs/runtime/linux/nghttp2-source-ci-20261210',
+            'sourceCommit': 'df9a2a6a334ae3ccbfd4cac6aae3d607a1312109',
+            'bound': '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-bound-ff770f81-r1',
+            'outer': '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-dispatch-ff770f81-r1',
+            'output': '/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-ci-execution-ff770f81-r1',
+            'unit': 'UNIT7_NGHTTP2_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+            'files': [['docs/runtime/linux/nghttp2-source-ci-20261210/dispatch.bound.py', 'dispatch.py', 4420, 'a563471955fee53fbdd245a12730ed983b4ed7d0c17b730bb24c62648adab9dd'],
+                      ['docs/runtime/linux/nghttp2-source-ci-20261210/hosted-source-peer.json',
+                       'hosted-source-peer.json',
+                       15842,
+                       'e8df6c1f26068770758f9da7f8b64c97f7737070e6a17ef4aa38a0a4b09065de'],
+                      ['docs/runtime/linux/nghttp2-source-ci-20261210/collector-delta.patch',
+                       'collector-delta.patch',
+                       1380,
+                       'be6c89e7bb463bae9e95a48122dea8a14905f5f7b9fc147b1e7e24bc1c27ffab'],
+                      ['docs/runtime/linux/nghttp2-source-ci-20261210/nghttp2-source-objects.pack',
+                       'nghttp2-source-objects.pack',
+                       93719,
+                       '8a3f3fcdcc82703def6d6220f60f115409b7c2810ce5b13e175456f7ec17802f']],
+            'outerSHA256': 'a563471955fee53fbdd245a12730ed983b4ed7d0c17b730bb24c62648adab9dd',
+            'packName': 'nghttp2-source-objects.pack',
+            'packBytes': 93719,
+            'packSHA256': '8a3f3fcdcc82703def6d6220f60f115409b7c2810ce5b13e175456f7ec17802f',
+            'packNativeID': '6f925f5543d6e9328825ba0378683f238d926a7c',
+            'fixedObjects': 25,
+            'fixedReferenceDocuments': 7,
+            'fixedReferenceBytes': 627256},
+           'libunistring': {'bindingStatus': 'BOUND',
+            'prefix': 'docs/runtime/linux/libunistring-source-ci-20261210',
+            'sourceCommit': 'deb24fea009211b1a038a1e2128d40b61bda8ec9',
+            'bound': '/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-bound-ff770f81-r1',
+            'outer': '/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-dispatch-ff770f81-r1',
+            'output': '/home/runner/work/hanlin-ai/hanlin-linux-libunistring-ci-execution-ff770f81-r1',
+            'unit': 'UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1',
+            'files': [['docs/runtime/linux/libunistring-source-ci-20261210/dispatch.bound.py',
+                       'dispatch.py',
+                       4455,
+                       '7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e'],
+                      ['docs/runtime/linux/libunistring-source-ci-20261210/hosted-source-peer.json',
+                       'hosted-source-peer.json',
+                       16968,
+                       '9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37'],
+                      ['docs/runtime/linux/libunistring-source-ci-20261210/collector-delta.patch',
+                       'collector-delta.patch',
+                       1510,
+                       'c754fb678767966e449445355ef721f856ab8ce1a0c324e4fa311d2ec2066897'],
+                      ['docs/runtime/linux/libunistring-source-ci-20261210/libunistring-source-objects.pack',
+                       'libunistring-source-objects.pack',
+                       92692,
+                       '4ef98f6a61bc1949f126c77fa792344928d395aa865f7e8864fe2629d4cc4a9a']],
+            'outerSHA256': '7db358c364a9b146a790c6884242a1609d1520d6b198c9f63d80ffc7cac5828e',
+            'packName': 'libunistring-source-objects.pack',
+            'packBytes': 92692,
+            'packSHA256': '4ef98f6a61bc1949f126c77fa792344928d395aa865f7e8864fe2629d4cc4a9a',
+            'packNativeID': '035d07310e4c11913cecc4768f6de2894598cb2c',
+            'fixedObjects': 25,
+            'fixedReferenceDocuments': 7,
+            'fixedReferenceBytes': 625161}}
+
+          def select_fixed_profile(selected):
+              selected = selected or 'pax-utils'
+              if selected not in PROFILES:
+                  raise RuntimeError('Unknown fixed archive profile')
+              cfg = PROFILES[selected]
+              if cfg['bindingStatus'] != 'BOUND':
+                  raise RuntimeError('Selected fixed archive profile remains UNBOUND')
+              if not isinstance(cfg['sourceCommit'], str) or not re.fullmatch('[0-9a-f]{40}', cfg['sourceCommit']):
+                  raise RuntimeError('Fixed source commit is unbound')
+              if not isinstance(cfg['packNativeID'], str) or not re.fullmatch('[0-9a-f]{40}', cfg['packNativeID']):
+                  raise RuntimeError('Fixed native pack identity is unbound')
+              for key in ('packBytes', 'fixedObjects', 'fixedReferenceDocuments', 'fixedReferenceBytes'):
+                  if type(cfg[key]) is not int or cfg[key] <= 0:
+                      raise RuntimeError('Fixed reference quantity is unbound')
+              for key in ('outerSHA256', 'packSHA256'):
+                  if not isinstance(cfg[key], str) or not re.fullmatch('[0-9a-f]{64}', cfg[key]):
+                      raise RuntimeError('Fixed source identity is unbound')
+              if len(cfg['files']) != 4:
+                  raise RuntimeError('Fixed binding file vector differs')
+              for relative, name, size, digest in cfg['files']:
+                  if not relative.startswith(cfg['prefix'] + '/') or '/' in name or name in ('', '.', '..'):
+                      raise RuntimeError('Fixed binding path differs')
+                  if type(size) is not int or size <= 0 or not isinstance(digest, str) or not re.fullmatch('[0-9a-f]{64}', digest):
+                      raise RuntimeError('Fixed binding file identity is unbound')
+              if cfg['files'][0][1:] != ['dispatch.py', cfg['files'][0][2], cfg['outerSHA256']]:
+                  raise RuntimeError('Fixed outer identity differs')
+              if cfg['files'][1][1] != 'hosted-source-peer.json' or cfg['files'][2][1] != 'collector-delta.patch':
+                  raise RuntimeError('Fixed peer or delta name differs')
+              if cfg['files'][3][1:] != [cfg['packName'], cfg['packBytes'], cfg['packSHA256']]:
+                  raise RuntimeError('Fixed pack identity differs')
+              return selected, cfg
+
+          selected, cfg = select_fixed_profile(os.environ.get('ARCHIVE_PROFILE', ''))
+          values = {'profile': selected, 'prefix': cfg['prefix'], 'source_commit': cfg['sourceCommit'],
+                    'bound': cfg['bound'], 'outer': cfg['outer'], 'output': cfg['output'],
+                    'profile_json': json.dumps(cfg, sort_keys=True, separators=(',', ':'))}
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as stream:
+              for key, value in values.items():
+                  if '\n' in value or '\r' in value:
+                      raise RuntimeError('Fixed profile output must be one line')
+                  stream.write(key + '=' + value + '\n')
+      - name: Checkout exact workflow and fixed binding inputs
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            ${{ steps.archive-profile.outputs.prefix }}
+          persist-credentials: false
+      - name: Stage reviewed fixed inputs outside the clean checkout
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, re, stat, subprocess
+          ROOT = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-ai')
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          SOURCE_COMMIT = CFG['sourceCommit']
+          FILES = tuple(tuple(row) for row in CFG['files'])
+          assert pathlib.Path.cwd() == ROOT and os.environ.get('GITHUB_WORKSPACE') == str(ROOT)
+          assert os.environ.get('GITHUB_REPOSITORY') == 'davidpovarsky/hanlin-ai'
+          assert os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
+          workflow_commit = os.environ.get('GITHUB_SHA', '')
+          assert re.fullmatch('[0-9a-f]{40}', workflow_commit)
+          os.umask(0o077)
+          BOUND.mkdir(mode=0o700)
+          report = {'schema': 1, 'operation': 'linux-source-archive', 'status': 'RUNNING',
+                    'workflowCommitW': workflow_commit, 'runtimeSourceCommitS': SOURCE_COMMIT,
+                    'runID': os.environ.get('GITHUB_RUN_ID'), 'runAttempt': os.environ.get('GITHUB_RUN_ATTEMPT'),
+                    'ancestryAuthority': 'Root reviewed S/W publication receipts; hosted full ancestry is not claimed',
+                    'copiedFiles': [], 'newCustodyRows': 0}
+          git_env = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C',
+                     'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0',
+                     'GIT_ALLOW_PROTOCOL': '', 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1',
+                     'GIT_OPTIONAL_LOCKS': '0'}
+          try:
+              check = subprocess.run(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=ROOT, env=git_env,
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
+              (BOUND / 'workflow-head.stdout').write_bytes(check.stdout)
+              (BOUND / 'workflow-head.stderr').write_bytes(check.stderr)
+              assert check.returncode == 0 and check.stdout.decode().strip() == workflow_commit
+              for relative, name, size, digest in FILES:
+                  source = ROOT / relative
+                  before = source.lstat()
+                  assert stat.S_ISREG(before.st_mode) and before.st_size == size
+                  raw = source.read_bytes()
+                  assert len(raw) == size and hashlib.sha256(raw).hexdigest() == digest
+                  target = BOUND / name
+                  with target.open('xb') as stream:
+                      stream.write(raw)
+                  assert target.read_bytes() == raw
+                  report['copiedFiles'].append({'source': relative, 'name': name, 'bytes': size, 'sha256': digest})
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              raise
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              (BOUND / 'binding-stage.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+      - name: Checkout the fixed reviewed runtime source
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ steps.archive-profile.outputs.source_commit }}
+          fetch-depth: 1
+          sparse-checkout: |
+            ${{ steps.archive-profile.outputs.prefix }}
+          persist-credentials: false
+      - name: Import the exact original reference Git objects once
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, subprocess
+          ROOT = pathlib.Path('/home/runner/work/hanlin-ai/hanlin-ai')
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          SOURCE_COMMIT = CFG['sourceCommit']
+          pack = BOUND / CFG['packName']
+          raw = pack.read_bytes()
+          assert len(raw) == CFG['packBytes'] and hashlib.sha256(raw).hexdigest() == CFG['packSHA256']
+          env = {'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C',
+                 'GIT_CONFIG_GLOBAL': '/dev/null', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_TERMINAL_PROMPT': '0',
+                 'GIT_ALLOW_PROTOCOL': '', 'GIT_NO_LAZY_FETCH': '1', 'GIT_NO_REPLACE_OBJECTS': '1',
+                 'GIT_OPTIONAL_LOCKS': '0'}
+          report = {'schema': 1, 'status': 'RUNNING', 'runtimeSourceCommitS': SOURCE_COMMIT,
+                    'packBytes': CFG['packBytes'], 'packSHA256': CFG['packSHA256'],
+                    'fixedObjects': CFG['fixedObjects'], 'fixedReferenceDocuments': CFG['fixedReferenceDocuments'],
+                    'fixedReferenceBytes': CFG['fixedReferenceBytes'],
+                    'fullHistoricalAncestryClaimed': False, 'retryCount': 0, 'nativeCallTimeoutSeconds': 10}
+          try:
+              head = subprocess.run(['/usr/bin/git', 'rev-parse', 'HEAD'], cwd=ROOT, env=env,
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
+              (BOUND / 'runtime-head.stdout').write_bytes(head.stdout)
+              (BOUND / 'runtime-head.stderr').write_bytes(head.stderr)
+              assert head.returncode == 0 and head.stdout.decode().strip() == SOURCE_COMMIT
+              with pack.open('rb') as source, (BOUND / 'index-pack.stdout').open('xb') as stdout, (BOUND / 'index-pack.stderr').open('xb') as stderr:
+                  completed = subprocess.run(['/usr/bin/git', 'index-pack', '--stdin'], cwd=ROOT, env=env,
+                                             stdin=source, stdout=stdout, stderr=stderr, timeout=10, check=False)
+              report['exitCode'] = completed.returncode
+              assert completed.returncode == 0
+              assert (BOUND / 'index-pack.stdout').read_bytes() == ('pack\t' + CFG['packNativeID'] + '\n').encode('ascii')
+              assert pack.read_bytes() == raw
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              raise
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              (BOUND / 'reference-import.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+      - name: Observe fixed hosted prerequisites and the original forecast
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          report = {'schema': 1, 'status': 'RUNNING', 'workflowCommitW': os.environ.get('GITHUB_SHA'),
+                    'runtimeSourceCommitS': CFG['sourceCommit'],
+                    'pythonExecutable': sys.executable, 'pythonVersion': sys.version,
+                    'requiredDiskFreeBytes': 167772160, 'requiredMemAvailableBytes': 1073741824,
+                    'hardQuota': False, 'sharedHostAdmissionInferred': False,
+                    'scope': 'Point-in-time hosted prerequisite and original forecast observation'}
+          try:
+              assert sys.executable == '/usr/bin/python3'
+              import lzma
+              report['lzma'] = {'module': lzma.__file__, 'FORMAT_XZ': lzma.FORMAT_XZ,
+                               'CRC32': lzma.is_check_supported(lzma.CHECK_CRC32),
+                               'CRC64': lzma.is_check_supported(lzma.CHECK_CRC64),
+                               'SHA256': lzma.is_check_supported(lzma.CHECK_SHA256)}
+              assert callable(lzma.LZMADecompressor)
+              version = subprocess.run(['/usr/bin/timeout', '--version'], stdout=subprocess.PIPE,
+                                       stderr=subprocess.PIPE, timeout=10, check=False,
+                                       env={'PATH': '/usr/bin:/bin:/usr/sbin:/sbin', 'LANG': 'C', 'LC_ALL': 'C'})
+              (BOUND / 'timeout-version.stdout').write_bytes(version.stdout)
+              (BOUND / 'timeout-version.stderr').write_bytes(version.stderr)
+              assert version.returncode == 0 and version.stdout.startswith(b'timeout (GNU coreutils)')
+              report['timeoutVersionFirstLine'] = version.stdout.decode('utf-8').splitlines()[0]
+              report['diskFreeBytes'] = shutil.disk_usage(BOUND.parent).free
+              with pathlib.Path('/proc/meminfo').open('rb') as stream:
+                  meminfo = stream.read(65537)
+              assert len(meminfo) <= 65536
+              (BOUND / 'meminfo.original.txt').write_bytes(meminfo)
+              available = re.findall(rb'^MemAvailable:\s+([0-9]+)\s+kB$', meminfo, re.MULTILINE)
+              assert len(available) == 1
+              report['memAvailableBytes'] = int(available[0]) * 1024
+              assert report['diskFreeBytes'] >= 167772160 and report['memAvailableBytes'] >= 1073741824
+              assert hashlib.sha256((BOUND / 'dispatch.py').read_bytes()).hexdigest() == CFG['outerSHA256']
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              raise
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              (BOUND / 'hosted-preflight.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+      - name: Invoke the original bounded outer once
+        env:
+          ARCHIVE_BOUND: ${{ steps.archive-profile.outputs.bound }}
+          ARCHIVE_OUTER: ${{ steps.archive-profile.outputs.outer }}
+        shell: bash
+        run: |
+          set +e
+          /usr/bin/env -i \
+            PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG=C LC_ALL=C \
+            PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 \
+            GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
+            TMPDIR="$ARCHIVE_OUTER/tmp" \
+            /usr/bin/timeout --signal=TERM --kill-after=5s 655s \
+            /usr/bin/python3 "$ARCHIVE_BOUND/dispatch.py" \
+            > "$ARCHIVE_BOUND/external.stdout" \
+            2> "$ARCHIVE_BOUND/external.stderr"
+          external_status=$?
+          set -e
+          printf '%s\n' "$external_status" > "$ARCHIVE_BOUND/external-exit-code.txt"
+          exit "$external_status"
+      - name: Record only the saved leader and group closure
+        if: always()
+        env:
+          ARCHIVE_PROFILE_JSON: ${{ steps.archive-profile.outputs.profile_json }}
+        shell: /usr/bin/python3 {0}
+        run: |
+          import datetime, hashlib, json, os, pathlib, time
+          CFG = json.loads(os.environ['ARCHIVE_PROFILE_JSON'])
+          BOUND = pathlib.Path(CFG['bound'])
+          OUTER = pathlib.Path(CFG['outer'])
+          SOURCE_COMMIT = CFG['sourceCommit']
+          report = {'schema': 1, 'status': 'UNKNOWN', 'workflowCommitW': os.environ.get('GITHUB_SHA'),
+                    'runtimeSourceCommitS': SOURCE_COMMIT, 'samples': [], 'signalsDeliveredByClosure': 0,
+                    'newCustodyRows': 0, 'distributionAllowed': False,
+                    'scope': 'Two snapshots of only the saved direct leader and equal process group',
+                    'limitation': 'No full-descendant or continuous-absence claim; GNU timeout does not prove detached descendants absent'}
+          def observe(call, identifier):
+              try:
+                  call(identifier, 0)
+              except ProcessLookupError:
+                  return {'state': 'ABSENT'}
+              except (PermissionError, OSError) as error:
+                  return {'state': 'UNKNOWN', 'error': type(error).__name__ + ': ' + str(error)}
+              return {'state': 'ALIVE'}
+          try:
+              assert BOUND.is_dir() and not BOUND.is_symlink()
+              external_raw = (BOUND / 'external-exit-code.txt').read_bytes()
+              external_status = int(external_raw.strip())
+              report['externalExitCode'] = external_status
+              raw = (OUTER / 'dispatch-result.json').read_bytes()
+              assert len(raw) <= 1048576
+              report['dispatchResult'] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+              result = json.loads(raw)
+              pid, pgid = result.get('pid'), result.get('pgid')
+              assert type(pid) is int and type(pgid) is int and pid > 1 and pid == pgid
+              assert result.get('ownedLeaderExited') is True
+              assert result.get('expectedCommit') == SOURCE_COMMIT
+              assert result.get('unit') == CFG['unit']
+              report['pid'], report['pgid'] = pid, pgid
+              for index in range(2):
+                  if index:
+                      time.sleep(1)
+                  report['samples'].append({'recordedAtUTC': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                                            'leader': observe(os.kill, pid), 'group': observe(os.killpg, pgid)})
+              qualified = all(sample[kind]['state'] == 'ABSENT'
+                              for sample in report['samples'] for kind in ('leader', 'group'))
+              report['knownScopeAbsentTwice'] = qualified
+              report['outerSourceUnchanged'] = result.get('sourceUnchangedAfter') is True
+              report['outerPlanUnchanged'] = result.get('planUnchangedAfter') is True
+              report['status'] = 'PASS' if (qualified and external_status == 0 and result.get('exitCode') == 0
+                                           and report['outerSourceUnchanged'] and report['outerPlanUnchanged']) else 'FAILED'
+          except BaseException as error:
+              report.update(status='UNKNOWN', error=type(error).__name__ + ': ' + str(error))
+          finally:
+              report['recordedAtUTC'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              if not BOUND.exists() and not BOUND.is_symlink():
+                  BOUND.mkdir(mode=0o700)
+              assert BOUND.is_dir() and not BOUND.is_symlink()
+              (BOUND / 'known-scope-closure.json').write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
+          print(json.dumps({'status': report['status'], 'newCustodyRows': 0}))
+          if report['status'] != 'PASS':
+              raise SystemExit(1)
+      - name: Retain bounded source evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-archive-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.archive-profile.outputs.bound }}
+            ${{ steps.archive-profile.outputs.outer }}
+            ${{ steps.archive-profile.outputs.output }}
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 0
           retention-days: 14

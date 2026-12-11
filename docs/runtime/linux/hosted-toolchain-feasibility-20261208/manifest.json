@@ -1,0 +1,62 @@
+{
+  "files": [
+    {
+      "bytes": 8,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 3774,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/README.md",
+      "sha256": "2cf027cc4b2224efc5976236690dbad80e417c1b91239532dabda7f5991386af"
+    },
+    {
+      "bytes": 2868,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/assessment.json",
+      "sha256": "6ec773b26148fa74353f42d8594efb9942dcc311f086aaf42aa8fb54a18eb76d"
+    },
+    {
+      "bytes": 6838,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/existing-native-job.yml",
+      "sha256": "70b5b981b03ca1bca2937f5e534f93dc1fec12379e2bbcc354cb98f5c3657735"
+    },
+    {
+      "bytes": 3699,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/http-receipts.json",
+      "sha256": "5b9191a3988fedb7f944138b077482afc64bbb1a8c560160559a31b748cd9588"
+    },
+    {
+      "bytes": 4717,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/inspect_official_runner_metadata.py",
+      "sha256": "db6b824aa39e0980ba29c880834d98937d0dbfff240d1bbce0254cb02131dedb"
+    },
+    {
+      "bytes": 17920,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/official-arm64-readme.md",
+      "sha256": "9ace65622e45c3a362761e7092766eebf3f78bf3a2917ba83b171a444116a6e3"
+    },
+    {
+      "bytes": 19744,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/official-image-labels.md",
+      "sha256": "602bdf1fe8f61569c2defb1546e5c59736990493983b920d88fdf08b21489d77"
+    },
+    {
+      "bytes": 1063,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/official-license.txt",
+      "sha256": "60eb5d7deb8d13876be870afae1481c3b8a9446f062f0d99fdef38ac0945646a"
+    },
+    {
+      "bytes": 349,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/official-main-ref.json",
+      "sha256": "68b223a5f838dc85460205b4f3942b4a8bf31b00dc63d14571be215be7cb1e61"
+    },
+    {
+      "bytes": 10655,
+      "path": "docs/runtime/linux/hosted-toolchain-feasibility-20261208/official-toolset-26.json",
+      "sha256": "4eb720be652b8e010db602e54f9b68a2b7553e423a245f7bc1ebbe205223698f"
+    }
+  ],
+  "officialRevision": "fb760e6754e21454952fdfe402861e0d4ec54757",
+  "schema": 1,
+  "scope": "Read-only hosted toolchain source metadata; no binary acquisition, build, dispatch or workflow mutation"
+}

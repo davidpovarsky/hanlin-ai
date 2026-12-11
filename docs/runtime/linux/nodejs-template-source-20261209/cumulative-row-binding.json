@@ -1,0 +1,52 @@
+{
+  "archiveHintsRemainUnchanged": 32,
+  "completeCorrespondingSource": false,
+  "countsFromExactReferencedRecordsOnly": {
+    "beforeSafe53": 148,
+    "derivedAfterSafe53": 201,
+    "derivedRemaining": 65,
+    "original": 76,
+    "safe53Rows": 53,
+    "total": 266
+  },
+  "distributionAllowed": false,
+  "historicalNode15AllAlreadyReferenced": true,
+  "method": "Reused hash-bound original ledger and saved cumulative row identities; no new recipe parser, payload custody or repeated result review.",
+  "originalLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "prior148Binding": {
+    "bytes": 44265,
+    "gitBlobID": "2d05b0108aa3edeae34cfec45078906cbb79f8a6",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+  },
+  "productAcceptance": false,
+  "prospectiveOnlyAfterBaselineAcceptanceAndSuccessfulOneCollection": {
+    "from": 201,
+    "remaining": 64,
+    "to": 202
+  },
+  "safe53ResultIndependentReviewAndRootAcceptance": "PENDING_AT_SOURCE_PREPARATION",
+  "safe53ResultLedger": {
+    "bytes": 76192,
+    "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+    "gitCommit": "421f6eea391d462bfc91a185c9be1880bf649412",
+    "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+    "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+  },
+  "schema": 1,
+  "selectedRow": {
+    "alreadyIn201ReferencedKeys": false,
+    "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "filename": "nodejs.pc.in",
+    "origin": "nodejs",
+    "originalCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE"
+  },
+  "sourcePreparationAddsCustodyRows": 0
+}

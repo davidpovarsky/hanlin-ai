@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-08T14:17:46.912373+00:00",
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "--allow-escape-sequences",
+    "run",
+    "view",
+    "48077466209",
+    "--repo",
+    "davidpovarsky/hanlin-ai",
+    "--attempt",
+    "1",
+    "--job",
+    "147516155180",
+    "--log"
+  ],
+  "exit": 1,
+  "stdout_bytes": 0,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 419,
+  "stderr_sha256": "03d38001fa55bc6038f77b095f07bf28e8e12848ab11d1ec438c8709661c3f3a",
+  "escaped_output_rendered": false,
+  "log_scope": "exact completed guest job of current run attempt"
+}

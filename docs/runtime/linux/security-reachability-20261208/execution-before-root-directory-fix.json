@@ -1,0 +1,30 @@
+{
+  "analysisGoArchive": {
+    "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+    "sizeBytes": 68231011
+  },
+  "analysisGoVersion": "go1.27.4",
+  "concurrentWork": "Mac1 soak PID3342 owned by /root/upstream_gate; analysis command windows retained separately",
+  "distributionAllowed": false,
+  "error": "Unsafe analysis Go archive member: go",
+  "finishedAtUTC": "2026-12-08T11:56:14.042246+00:00",
+  "originalAdvisoryCount": 32,
+  "originalAdvisoryInputs": {
+    "sha256": "a1c37c9f44149b29754f41fa3bdb70fd8df8ae8d4e70d4ba7092f525fbc72bb5",
+    "sizeBytes": 9845
+  },
+  "originalAdvisorySummary": {
+    "sha256": "1bb3afc31f96e90b0167b826d34b0bb4787d2730c2719f50a6043266cff9445f",
+    "sizeBytes": 39297
+  },
+  "originalProducerGoVersion": "go1.26.8",
+  "pocExecuted": false,
+  "producerPinsChanged": false,
+  "scannerCommit": "ef4cb2f7cae47fe3e21fc596455f694951867b29",
+  "scannerVersion": "v1.10.0",
+  "schemaVersion": 1,
+  "scope": "Pinned official govulncheck binary symbol inspection of the exact closed R5 POC executable; no source call graph or exploit claim",
+  "securityAcceptance": false,
+  "startedAtUTC": "2026-12-08T11:56:12.102233+00:00",
+  "status": "AUDIT_FAILED"
+}

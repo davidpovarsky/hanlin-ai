@@ -1,0 +1,580 @@
+{
+  "allCumulativeRowIdentitiesDistinctAndInOriginalLedger": true,
+  "archiveObjectsReopened": 0,
+  "custodiedRowsBefore": 117,
+  "missingRowsBefore": 149,
+  "originalLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "priorLedgerOrPayloadChanged": false,
+  "savedAdditiveChainNewestFirst": [
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 32,
+        "archiveFilenameHintsWithoutCustodyBefore": 32,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 117,
+        "withReferencedCustodyBefore": 114,
+        "withoutReferencedCustodyAfter": 149,
+        "withoutReferencedCustodyBefore": 152
+      },
+      "reference": {
+        "bytes": 6661,
+        "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+        "gitCommit": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+          "filename": "dont-check-for-last-version.patch",
+          "origin": "npm"
+        },
+        {
+          "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+          "filename": "npmrc",
+          "origin": "npm"
+        },
+        {
+          "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+          "filename": "certifi-cacert-2026.10.23.patch",
+          "origin": "py3-pip"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 32,
+        "archiveFilenameHintsWithoutCustodyBefore": 32,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 114,
+        "withReferencedCustodyBefore": 106,
+        "withoutReferencedCustodyAfter": 152,
+        "withoutReferencedCustodyBefore": 160
+      },
+      "reference": {
+        "bytes": 13194,
+        "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+        "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+        "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+        "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+          "filename": "fix-tests-fortify.patch",
+          "origin": "libffi"
+        },
+        {
+          "declaredSHA512": "29db8f49cc346d3bff1e76f4621dd64b1e70d714d17b541fca8d1faad991c3efc05cff30c175617606983d8f18985db0fae599a234393cdbfb5b0f92ca22c64d",
+          "filename": "LoongArch-align-the-by-value-aggregate-arguments-wit.patch",
+          "origin": "libffi"
+        },
+        {
+          "declaredSHA512": "5813df66ee7b4f0e0b265821f41cd2fd8b3661054fd93214fc675b46518880cb541046cf0db55714b647b5a3fe534289f0f81be7ee9b5365c0396a4d58146684",
+          "filename": "test-cls-struct-overaligned.patch",
+          "origin": "libffi"
+        },
+        {
+          "declaredSHA512": "f1ecb004871dc7e0c794eebe94ca1084b211924ecc97edc57f32a7c8df5d572e9ca6cdc45d6fc08009e480eb9a2c9f3d359d46989dc72c03679eb94ad97a2916",
+          "filename": "idle.desktop",
+          "origin": "python3"
+        },
+        {
+          "declaredSHA512": "46dd8230ee2ab66e9c4157c10b2bd9c414fd7f30be0bee73e21a9eea88f63fff362d47828e0fc77ddc59df097b414b21505f8b5f98bc866381115c58ae3f4862",
+          "filename": "externally-managed",
+          "origin": "python3"
+        },
+        {
+          "declaredSHA512": "ab8eaa2858d5109049b1f9f553198d40e0ef8d78211ad6455f7b491af525bffb16738fed60fc84e960c4889568d25753b9e4a1494834fea48291b33f07000ec2",
+          "filename": "musl-find_library.patch",
+          "origin": "python3"
+        },
+        {
+          "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+          "filename": "optimize-mips.patch",
+          "origin": "brotli"
+        },
+        {
+          "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+          "filename": "fix-lp64.patch",
+          "origin": "brotli"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 32,
+        "archiveFilenameHintsWithoutCustodyBefore": 32,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 106,
+        "withReferencedCustodyBefore": 97,
+        "withoutReferencedCustodyAfter": 160,
+        "withoutReferencedCustodyBefore": 169
+      },
+      "reference": {
+        "bytes": 13378,
+        "gitBlobID": "6fdfcabc8fe74d31bc486c28893e5b60588b9ba6",
+        "gitCommit": "f398587cb0a065e1fd2ad9c0f2e50216b7dfcf92",
+        "path": "docs/runtime/linux/ordinary-local-source-results-20261209/ledger-delta.json",
+        "sha256": "f03bded1aac06391af2bad4307bf8cb9f6dd67b84f059601e76cd793e6c3950c"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "d0430ae96d7a2d4e658a101c84262ba11048e3e3110ae9d7855b36792abc7827c0daba3cdcdec629130a9d3beb128052de458242e494a35962e903e50eddfe45",
+          "filename": "bzip2-1.0.4-makefile-CFLAGS.patch",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "2d9a306bc0f552a58916ebc702d32350a225103c487e070d2082121a54e07f1813d3228f43293cc80a4bee62053fd597294c99a1751b1685cd678f4e5c6a2fe7",
+          "filename": "bzip2-1.0.4-man-links.patch",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "b6810c73428f17245e0d7c2decd00c88986cd8ad1cfe4982defe34bdab808d53870ed92cb513b2d00c15301747ceb6ca958fb0e0458d0663b7d8f7c524f7ba4e",
+          "filename": "bzip2-1.0.2-progress.patch",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "aefcafaaadc7f19b20fe023e0bd161127b9f32e0cd364621f6e5c03e95fb976e7e69e354ec46673a554392519532a3bfe56d982a5cde608c10e0b18c3847a030",
+          "filename": "bzip2-1.0.3-no-test.patch",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "dd624110ce06426d2990ad1de96f5b6a2790c599030fb8848e26b64aa847cf956806f7a539fe61c6005d99bfc135920fc704f274862d2557ab1861adb7391d45",
+          "filename": "saneso.patch",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "e17c6f8f88a89d38667a68cd1397c863663c7996a9f18481f3f6ed35902044220c01e5fe19f114159fceac068a4dd32c2ddc903f0d0901cdf722c841dd9f2b93",
+          "filename": "bzip2.pc.in",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+          "filename": "cleanup-pkgconfig-ldflags.patch",
+          "origin": "ncurses"
+        },
+        {
+          "declaredSHA512": "3fa096385feee5f6c01866ef220a92ba646dcebf59c6bba701bc5a3d234df899c37c8f7954b900aa2738c70697b7444da2c9b76dc64ba33c68dec02ac2244371",
+          "filename": "fix-ncurses-underlinking.patch",
+          "origin": "readline"
+        },
+        {
+          "declaredSHA512": "5dbe872e94166aaed7ca2edec5a34ef9b13b254381e252cc6d851877b461579903cbb5b5dc588eabececcf1ebe636f6cb4da406cd01b64757f8c7e7f62e9a276",
+          "filename": "inputrc",
+          "origin": "readline"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 32,
+        "archiveFilenameHintsWithoutCustodyBefore": 36,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 97,
+        "withReferencedCustodyBefore": 93,
+        "withoutReferencedCustodyAfter": 169,
+        "withoutReferencedCustodyBefore": 173
+      },
+      "reference": {
+        "bytes": 8991,
+        "gitBlobID": "2b71c40e18c919ca5aa57af96e6aa43b357e3dbf",
+        "gitCommit": "edcd0866ce8e72822978a5ce52d34b57c796be1f",
+        "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/ledger-delta.json",
+        "sha256": "89a179220a1cd4ef41dedf421c89d57d557ac3e0727634df48e9c940530f1dca"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+          "filename": "libidn2-2.3.8.tar.gz",
+          "origin": "libidn2"
+        },
+        {
+          "declaredSHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+          "filename": "mpdecimal-4.0.1.tar.gz",
+          "origin": "mpdecimal"
+        },
+        {
+          "declaredSHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+          "filename": "bzip2-1.0.8.tar.gz",
+          "origin": "bzip2"
+        },
+        {
+          "declaredSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+          "filename": "ncurses-6.6-20261114.tgz",
+          "origin": "ncurses"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 36,
+        "archiveFilenameHintsWithoutCustodyBefore": 37,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 93,
+        "withReferencedCustodyBefore": 92,
+        "withoutReferencedCustodyAfter": 173,
+        "withoutReferencedCustodyBefore": 174
+      },
+      "reference": {
+        "bytes": 3598,
+        "gitBlobID": "ca11b01b07fb9942c05b8ac68c84fca157320277",
+        "gitCommit": "2e8158935368738ae91c80e6e504ed0c61aa917c",
+        "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/ledger-delta.json",
+        "sha256": "da57744376c892e9cd98a45eaccd503a8209b020f4c7507a6b607bf62853b37d"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344",
+          "filename": "readline-8.3.tar.gz",
+          "origin": "readline"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 37,
+        "archiveFilenameHintsWithoutCustodyBefore": 37,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 92,
+        "withReferencedCustodyBefore": 78,
+        "withoutReferencedCustodyAfter": 174,
+        "withoutReferencedCustodyBefore": 188
+      },
+      "reference": {
+        "bytes": 9468,
+        "gitBlobID": "3459a8fd0ef315680c78126eb3e1230dd29e6643",
+        "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+        "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/ledger-delta.json",
+        "sha256": "90f7434b7e15b75411fda39577e8b12ed4e91223957966c605cd67ccc6ec647b"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+          "filename": "handle-aux-at_base.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+          "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+          "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+          "filename": "fix-loongarch64-zero-len-extcontext.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+          "filename": "CVE-2026-6042.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+          "filename": "CVE-2026-40200.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+          "filename": "fstatat-null.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+          "filename": "adjust-paths.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+          "filename": "CVE-2026-107891.patch",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+          "filename": "ldconfig",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+          "filename": "__stack_chk_fail_local.c",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+          "filename": "getconf.c",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+          "filename": "getent.c",
+          "origin": "musl"
+        },
+        {
+          "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+          "filename": "iconv.c",
+          "origin": "musl"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 37,
+        "archiveFilenameHintsWithoutCustodyBefore": 38,
+        "originalFrozenWithReferencedCustody": 76,
+        "total": 266,
+        "withReferencedCustodyAfter": 78,
+        "withReferencedCustodyBefore": 77,
+        "withoutReferencedCustodyAfter": 188,
+        "withoutReferencedCustodyBefore": 189
+      },
+      "reference": {
+        "bytes": 5331,
+        "gitBlobID": "53603fe61470c572a494a9805c035dbe70ede8d2",
+        "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+        "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+        "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "1adad96eddb3a2eb0cacb3e363b0046568925fcdd75cf8b0503f2139df1f693d64730779ca0ce8131b7624ab2d37f4247bb1d3393c523de6e30d2b1d7732555c",
+          "filename": "musl-1.2.6.tar.gz",
+          "origin": "musl"
+        }
+      ]
+    },
+    {
+      "accounting": {
+        "archiveFilenameHintsWithoutCustodyAfter": 38,
+        "archiveFilenameHintsWithoutCustodyBefore": 39,
+        "total": 266,
+        "withReferencedCustodyAfter": 77,
+        "withReferencedCustodyBefore": 76,
+        "withoutReferencedCustodyAfter": 189,
+        "withoutReferencedCustodyBefore": 190
+      },
+      "reference": {
+        "bytes": 1869,
+        "gitBlobID": "ef90b0f003863b68055c451b6a5475eb9d172dc6",
+        "gitCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+        "path": "docs/runtime/linux/zlib-source-unit4-20261208/execution/ledger-delta.json",
+        "sha256": "4227a5f964fa0069e3798450bf9be3e663210210c42f50e23f84a87dde36d039"
+      },
+      "rows": [
+        {
+          "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+          "filename": "zlib-1.4.tar.gz",
+          "origin": "zlib"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "selectedRows": [
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "6e169c0975a1ad1ad871a863e8ee83f053de9ad0b58d94952efa4c28a8c221445d9e9732ad8b52832a50919c2f39aa965a929b3d5b3f9e62f169e2b2e0813d82",
+      "filename": "crontab",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "558071efdce2fe92afe4277006235b1a6368b070337c7567e5632a1a3fe531f87ca692eb36f3dda498d4d29d1f834fc8f7139f2985669ae3400b6d103d6f4c5e",
+      "filename": "color_prompt.sh.disabled",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "03361d912cf29c127608697ee14bfa5972f82a5c475e653378ca5f7670cbd8183efc7c8c339ff046ff6537944fe00c4a732bb6b552aecaecd1214ed3e11bdf90",
+      "filename": "20locale.sh",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "a3783aaebd3df882c3b946cd79cfca5cbe5e830bbaf4347ca66c5af51c803db70684f5ae3fe91b34d966f43b3979074200ddfb0cad24e94e0cca3516acc9cecb",
+      "filename": "usr_merge_nag.sh",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "bfe947bdd69e7d93b32c8cb4e2cabe5717cb6c1e1f49a74015ac2cfb13e96d1f12c4be23ae93a1d61aaa3760d33a032fa9bd99f227fb21223a76b5f5908acc65",
+      "filename": "aliases.conf",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "b5a098097592612d244e03c295d660701c15deba25b6da6c32817d562a1c0b7e1c4f5ed260979780251b2e66a640324b1819469beb8cd2687a61fb789d81afd3",
+      "filename": "blacklist.conf",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "49109d434b577563849c43dd8141961ca798dada74d4d3f49003dac1911f522c43438b8241fa254e4faacdd90058f4d39a7d69b1f493f6d57422c1f706547c95",
+      "filename": "i386.conf",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "e71850ae6d77cf9c8f5380d6a557fd99ba63130ad3b4c776610c82055474933d956f413b32f3f38dc2b5af70a298c9365bc229e91ecadbf185c4519992a27896",
+      "filename": "group",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "37d7b8348e604b12c055d9d7e79afb568ededea7153ff552c9f383cffd537d9c78cfd9facd612d2a6753fc626ff608a6d22d62637585a33166aa28f59fabed22",
+      "filename": "inittab",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "f0d12f365839e7e262ec91e151119de7f2f253e9d0443157de4d52e183f421fbbb9eb0a83b9267a9ee850bebe41bff3c3cef553f9bda6e70d59a754a955be57d",
+      "filename": "passwd",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "4eb857ed59c2edb257636d2bf196989e514a273e9701e9f076c9ae8c1589b4898269180569960acf072c0981ec7ea54014fd230f014401d6bb92314285d1e6aa",
+      "filename": "profile",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "1088668c3bad677c47ef772f2d3af6cd23edfe95c6aeb3b83434a4c767ceccda56b9ffe98a002de49c2642d08b6468c1491913d1c017ec457ca20f7bb7019550",
+      "filename": "hier.7",
+      "origin": "alpine-baselayout"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "c76fd529f92a7b27a45a307c8bb91c109910d012478414b08983af3320e29fbe76e03d8434c4efbde68ecaa56a86130d6514428c5a1085985634bc3650e8e96e",
+      "filename": "standardize-vtzone-output.patch",
+      "origin": "icu"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "c42817874c7ec659295d0b4f4058458deea1b78cd0e690bcab4f5affe5edb258e510fcf1cce0586c86ea2ec342feb4d57c9357fc148259ee979257ea26c7aa84",
+      "filename": "pc.patch",
+      "origin": "icu"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "609541c1ac10c12b2b52f7800a2057d5c97e49dc9a1774a1b53e13d88599128baa7637f1a63b4de52dfe58b1038c7f3462ef29ad223dbe2ecb2862e3249a1cf4",
+      "filename": "data-filter-en.yml",
+      "origin": "icu"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "c01ca145954a1eab3f2d371550c580f9f7ce96b6858de1360cb5cc157fd4b1af22ed1b32d9515a22055686cf5968aee113981e33412ed3dc8a52b2eedda8e216",
+      "filename": "fix-32-bit-test.patch",
+      "origin": "icu"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+      "filename": "remove-unused-openssl-config.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+      "filename": "fix-shared-simdutf.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+      "filename": "ppc64le-adjust-gcc-toc-flags.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+      "filename": "crates-auditable.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+      "filename": "install-no-build.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+      "filename": "v8-riscv-trap-handler.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+      "filename": "v8-no-static-zlib.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+      "filename": "v8-disable-trap-handler-on-riscv-sv39.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+      "filename": "v8-ppc_vsx-inl.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+      "filename": "v8-x86_mm_cvtsi128_si64.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+      "filename": "v8-yield-processor.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+      "filename": "v8-armhf_fixedtag.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+      "filename": "v8-s390x_mmap.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+      "filename": "v8-maglev-ir-riscv.patch",
+      "origin": "nodejs"
+    },
+    {
+      "alreadyReferenced": false,
+      "declaredSHA512": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+      "filename": "v8-temporal-zoneinfo64-length.patch",
+      "origin": "nodejs"
+    }
+  ],
+  "selectedRowsAreOriginalUnresolvedAndNotPreviouslyCollectedInReferencedChain": true,
+  "separateArchivedObjectCountNotReinterpretedAsSourceRows": true,
+  "total": 266
+}

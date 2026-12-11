@@ -1,0 +1,141 @@
+{
+  "previousFullCustodyBinding": {
+    "bytes": 16931,
+    "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+    "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+    "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+  },
+  "references": [
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30263,
+        "gitBlobID": "4de5089da0610c7675dc2d74d1db98f02367e355",
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+        "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1767,
+        "gitBlobID": "91a4129efec35185de71d308788d43285bf22400",
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/specification.json",
+        "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4160,
+        "gitBlobID": "28e9f59dc442d9ca115a9394f55f2ab799af0b4a",
+        "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/npm-dispatch.py",
+        "sha256": "b77c68a97b044bbe6ff7d47b088ac553b7b3197aa03fa68ff083451e391f1f5a"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 17015,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+        "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+        "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30282,
+        "gitBlobID": "37015b6454ebc3d2db540d615edabb1a112c5b91",
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+        "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1263,
+        "gitBlobID": "7029fa44305f41de8a1370ec4a94e165d44185ce",
+        "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/specification.json",
+        "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4180,
+        "gitBlobID": "bebc9b87a005a05e5c761602e5ea4bafc98f3150",
+        "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/py3-pip-dispatch.py",
+        "sha256": "f16d215816cc36a2c467249d5e7a3319c83a0242642698d3c83b097ed14fabfa"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 17015,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+        "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+        "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+        "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    }
+  ],
+  "rootAuthorization": {
+    "bytes": 998,
+    "gitBlobID": "cb9bad70594396baf1581fecd79e320325b27b86",
+    "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+    "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "18354a9aa4bd9502006acbe16aee55084418213f5374945d581c69c0f27397bb"
+  },
+  "rootCanonicalSourcePeerOuterPayloadsRecopied": false,
+  "schema": 1,
+  "sourceBatch": {
+    "bytes": 5341,
+    "gitBlobID": "6320737686da27a4669df7d375863ada31e73252",
+    "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+    "path": "docs/runtime/linux/npm-pip-local-source-20261209/batch-plan.json",
+    "sha256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4"
+  },
+  "sourceReview": {
+    "bytes": 17015,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+    "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+    "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+    "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+  }
+}

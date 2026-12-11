@@ -1,0 +1,661 @@
+{
+  "corrected_resolver_attempt": "NOT_RUN",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+  },
+  "files_or_directories_added_to_any_repository": false,
+  "finished_at": "2026-12-08T22:45:42.870545+00:00",
+  "pack_or_framework_binary_rehashed": false,
+  "purpose": "One bounded read-only comparison after immutable R2 outcome freeze5db108527; no resolver/native/test/HTTP execution or cache mutation.",
+  "repositories": {
+    "original_donor": {
+      "directories": [
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "."
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "hooks"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "info"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "objects"
+        },
+        {
+          "empty": true,
+          "mode": "0o755",
+          "path": "objects/info"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "objects/pack"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "refs"
+        },
+        {
+          "empty": true,
+          "mode": "0o755",
+          "path": "refs/heads"
+        },
+        {
+          "empty": true,
+          "mode": "0o755",
+          "path": "refs/tags"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 21,
+          "mode": "0o644",
+          "path": "HEAD"
+        },
+        {
+          "bytes": 301,
+          "mode": "0o644",
+          "path": "config"
+        },
+        {
+          "bytes": 73,
+          "mode": "0o644",
+          "path": "description"
+        },
+        {
+          "bytes": 478,
+          "mode": "0o755",
+          "path": "hooks/applypatch-msg.sample"
+        },
+        {
+          "bytes": 1972,
+          "mode": "0o755",
+          "path": "hooks/commit-msg.sample"
+        },
+        {
+          "bytes": 4611,
+          "mode": "0o755",
+          "path": "hooks/fsmonitor-watchman.sample"
+        },
+        {
+          "bytes": 189,
+          "mode": "0o755",
+          "path": "hooks/post-update.sample"
+        },
+        {
+          "bytes": 424,
+          "mode": "0o755",
+          "path": "hooks/pre-applypatch.sample"
+        },
+        {
+          "bytes": 1649,
+          "mode": "0o755",
+          "path": "hooks/pre-commit.sample"
+        },
+        {
+          "bytes": 416,
+          "mode": "0o755",
+          "path": "hooks/pre-merge-commit.sample"
+        },
+        {
+          "bytes": 1374,
+          "mode": "0o755",
+          "path": "hooks/pre-push.sample"
+        },
+        {
+          "bytes": 4898,
+          "mode": "0o755",
+          "path": "hooks/pre-rebase.sample"
+        },
+        {
+          "bytes": 544,
+          "mode": "0o755",
+          "path": "hooks/pre-receive.sample"
+        },
+        {
+          "bytes": 1492,
+          "mode": "0o755",
+          "path": "hooks/prepare-commit-msg.sample"
+        },
+        {
+          "bytes": 2783,
+          "mode": "0o755",
+          "path": "hooks/push-to-checkout.sample"
+        },
+        {
+          "bytes": 2308,
+          "mode": "0o755",
+          "path": "hooks/sendemail-validate.sample"
+        },
+        {
+          "bytes": 3650,
+          "mode": "0o755",
+          "path": "hooks/update.sample"
+        },
+        {
+          "bytes": 240,
+          "mode": "0o644",
+          "path": "info/exclude"
+        },
+        {
+          "bytes": 58808,
+          "mode": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx"
+        },
+        {
+          "bytes": 2838425,
+          "mode": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack"
+        },
+        {
+          "bytes": 8300,
+          "mode": "0o444",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev"
+        },
+        {
+          "bytes": 2379,
+          "mode": "0o644",
+          "path": "packed-refs"
+        }
+      ],
+      "read_only_git_commands": [
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--git-dir=/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a",
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 0,
+          "finished_at": "2026-12-08T22:45:42.806671+00:00",
+          "seconds": 0.011277208,
+          "started_at": "2026-12-08T22:45:42.795406+00:00",
+          "stderr": "",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "true\n",
+          "stdout_sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+        },
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--git-dir=/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a",
+            "rev-parse",
+            "--verify",
+            "12384d711b95fce50da5ec43acba78e3be45c0b6^{commit}"
+          ],
+          "exit": 0,
+          "finished_at": "2026-12-08T22:45:42.819977+00:00",
+          "seconds": 0.013285875000000003,
+          "started_at": "2026-12-08T22:45:42.806708+00:00",
+          "stderr": "",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout": "12384d711b95fce50da5ec43acba78e3be45c0b6\n",
+          "stdout_sha256": "43cb019b70258cfb00a9c376f85d09e33b69c206c830ef657636f2d8119faf1c"
+        }
+      ],
+      "root": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories/SwiptermKit-6a01125a",
+      "selected_small_metadata": {
+        ".git": {
+          "exists": false
+        },
+        "HEAD": {
+          "bytes": 21,
+          "exists": true,
+          "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "text": "ref: refs/heads/main\n"
+        },
+        "commondir": {
+          "exists": false
+        },
+        "config": {
+          "bytes": 301,
+          "exists": true,
+          "sha256": "15bc52679115ef51b76ec786edee9c733a46a725964662aadb6ff7b0a25ef592",
+          "text": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = true\n\tignorecase = true\n\tprecomposeunicode = true\n\tsymlinks = true\n\tfsmonitor = false\n\tlongpaths = true\n[remote \"origin\"]\n\turl = https://github.com/swipt-automation/SwiptermKit.git\n\ttagOpt = --no-tags\n\tfetch = +refs/*:refs/*\n\tmirror = true\n"
+        },
+        "objects/info/alternates": {
+          "exists": false
+        },
+        "packed-refs": {
+          "bytes": 2379,
+          "exists": true,
+          "sha256": "25930bd7e18d1f067df210c8cd763fb4493d61834d00c68483ab9a95f5ffa82b",
+          "text": "# pack-refs with: peeled fully-peeled sorted \n3e36254af48c34214e739f5b5a0c09ae220a49ca refs/heads/main\n4bd59df4c5fea20a59fe64c321c67b3c2a39b964 refs/tags/0.2.2026112902\n37bb6e79bc6bbc759262bb6afa8c05c120e8c5a1 refs/tags/0.2.2026120203\n7cf005ebc61758396b721af8ef1a7d4bae933f8c refs/tags/0.2.2026120301\ne52237f265c40cbb755f08d48598a3887737f4b3 refs/tags/0.2.2026120302\na6095f9cb366be5e13dbcaf0de1e88959b342b35 refs/tags/0.2.2026120303\nfcdc86753c520f5635895bb95490c4d51cfef9f7 refs/tags/0.2.2026120401\nc47e94537a503a647fd297d88a6edae8d4631927 refs/tags/0.2.2026120501\nb7502b30ac45095be379b51717986d7e610bf765 refs/tags/0.2.2026120701\n3ddefa0506f162e45c7191497f959726c9530334 refs/tags/0.2.2026120801\n9b6bfa2dd81067757c0c2b771ced948a5cda1ec6 refs/tags/0.2.2026120802\n6904c37bef5d932fb66a32db4674c3ec54107673 refs/tags/0.2.2026120803\n12384d711b95fce50da5ec43acba78e3be45c0b6 refs/tags/0.2.2026120804\n05619decd1b7af167232d589cbd9081931d2ad51 refs/tags/binary.2efe5362f42b\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/binary.5a661427ca14\nc5a5567ba2d520de3df13eda30bc6c280d47640e refs/tags/binary.5e6c8feda666\na695bdde4f26ab9f25d4636c9f4c34252d931e27 refs/tags/binary.65a525f9f482\nb5f897da0170a70d0cb0514f5e5e85973406a131 refs/tags/binary.66d97af67638\n7a52d5dc55677c5a41e33265e63a30bd2bd986d6 refs/tags/binary.ac4d23dd3c3e\nfcab000f3df053b6c06cd48d6309ed10170e7f34 refs/tags/binary.b35a7a2a6219\nef641b5307be1da98b71610a32697ce4cc3dee1e refs/tags/binary.b3c675738a10\n3e36254af48c34214e739f5b5a0c09ae220a49ca refs/tags/binary.b5c4478e10b3\nd21a15ae6ae6adb2996682f3e734bf9105b6c4bb refs/tags/binary.d79ab5f80e92\n67d1ecf68411fbfa2552601d641525a2006ef402 refs/tags/binary.de1ee8a91d88\ndde52d26cd708728a751617548a61112c1292874 refs/tags/binary.f0791ac283c0\nd21a15ae6ae6adb2996682f3e734bf9105b6c4bb refs/tags/guest.06205469bb0c\na844833fff1d18f06ea988e6388376e3c1a0cd53 refs/tags/guest.1653720e7fd6\n45ccbbaaa5234f372332a4e231ef83e5f3020490 refs/tags/guest.57fb7b629546\ndde52d26cd708728a751617548a61112c1292874 refs/tags/guest.7a47d202d451\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/guest.919cf88c6f1b\nc5a5567ba2d520de3df13eda30bc6c280d47640e refs/tags/guest.ee69017280f9\nfcab000f3df053b6c06cd48d6309ed10170e7f34 refs/tags/guest.f6f7a7730f03\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/kernel.72b4d3a7325d\n67d1ecf68411fbfa2552601d641525a2006ef402 refs/tags/kernel.78cb9a7cb042\n"
+        }
+      }
+    },
+    "r2_private_cache": {
+      "directories": [
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "."
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "hooks"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "info"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "objects"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "objects/pack"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 21,
+          "mode": "0o644",
+          "path": "HEAD"
+        },
+        {
+          "bytes": 301,
+          "mode": "0o644",
+          "path": "config"
+        },
+        {
+          "bytes": 73,
+          "mode": "0o644",
+          "path": "description"
+        },
+        {
+          "bytes": 478,
+          "mode": "0o644",
+          "path": "hooks/applypatch-msg.sample"
+        },
+        {
+          "bytes": 1972,
+          "mode": "0o644",
+          "path": "hooks/commit-msg.sample"
+        },
+        {
+          "bytes": 4611,
+          "mode": "0o644",
+          "path": "hooks/fsmonitor-watchman.sample"
+        },
+        {
+          "bytes": 189,
+          "mode": "0o644",
+          "path": "hooks/post-update.sample"
+        },
+        {
+          "bytes": 424,
+          "mode": "0o644",
+          "path": "hooks/pre-applypatch.sample"
+        },
+        {
+          "bytes": 1649,
+          "mode": "0o644",
+          "path": "hooks/pre-commit.sample"
+        },
+        {
+          "bytes": 416,
+          "mode": "0o644",
+          "path": "hooks/pre-merge-commit.sample"
+        },
+        {
+          "bytes": 1374,
+          "mode": "0o644",
+          "path": "hooks/pre-push.sample"
+        },
+        {
+          "bytes": 4898,
+          "mode": "0o644",
+          "path": "hooks/pre-rebase.sample"
+        },
+        {
+          "bytes": 544,
+          "mode": "0o644",
+          "path": "hooks/pre-receive.sample"
+        },
+        {
+          "bytes": 1492,
+          "mode": "0o644",
+          "path": "hooks/prepare-commit-msg.sample"
+        },
+        {
+          "bytes": 2783,
+          "mode": "0o644",
+          "path": "hooks/push-to-checkout.sample"
+        },
+        {
+          "bytes": 2308,
+          "mode": "0o644",
+          "path": "hooks/sendemail-validate.sample"
+        },
+        {
+          "bytes": 3650,
+          "mode": "0o644",
+          "path": "hooks/update.sample"
+        },
+        {
+          "bytes": 240,
+          "mode": "0o644",
+          "path": "info/exclude"
+        },
+        {
+          "bytes": 58808,
+          "mode": "0o644",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx"
+        },
+        {
+          "bytes": 2838425,
+          "mode": "0o644",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack"
+        },
+        {
+          "bytes": 8300,
+          "mode": "0o644",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev"
+        },
+        {
+          "bytes": 2379,
+          "mode": "0o644",
+          "path": "packed-refs"
+        }
+      ],
+      "read_only_git_commands": [
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--git-dir=/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache/repositories/SwiptermKit-6a01125a",
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 128,
+          "finished_at": "2026-12-08T22:45:42.833169+00:00",
+          "seconds": 0.01062175,
+          "started_at": "2026-12-08T22:45:42.822560+00:00",
+          "stderr": "fatal: not a git repository: '/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache/repositories/SwiptermKit-6a01125a'\n",
+          "stderr_sha256": "9a7cda3228927723a498f5188e381eb526b6e9840e2c88c3707b538a68fdec80",
+          "stdout": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--git-dir=/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache/repositories/SwiptermKit-6a01125a",
+            "rev-parse",
+            "--verify",
+            "12384d711b95fce50da5ec43acba78e3be45c0b6^{commit}"
+          ],
+          "exit": 128,
+          "finished_at": "2026-12-08T22:45:42.843660+00:00",
+          "seconds": 0.010473542000000002,
+          "started_at": "2026-12-08T22:45:42.833204+00:00",
+          "stderr": "fatal: not a git repository: '/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache/repositories/SwiptermKit-6a01125a'\n",
+          "stderr_sha256": "9a7cda3228927723a498f5188e381eb526b6e9840e2c88c3707b538a68fdec80",
+          "stdout": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "root": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/PackageCache/repositories/SwiptermKit-6a01125a",
+      "selected_small_metadata": {
+        ".git": {
+          "exists": false
+        },
+        "HEAD": {
+          "bytes": 21,
+          "exists": true,
+          "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "text": "ref: refs/heads/main\n"
+        },
+        "commondir": {
+          "exists": false
+        },
+        "config": {
+          "bytes": 301,
+          "exists": true,
+          "sha256": "15bc52679115ef51b76ec786edee9c733a46a725964662aadb6ff7b0a25ef592",
+          "text": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = true\n\tignorecase = true\n\tprecomposeunicode = true\n\tsymlinks = true\n\tfsmonitor = false\n\tlongpaths = true\n[remote \"origin\"]\n\turl = https://github.com/swipt-automation/SwiptermKit.git\n\ttagOpt = --no-tags\n\tfetch = +refs/*:refs/*\n\tmirror = true\n"
+        },
+        "objects/info/alternates": {
+          "exists": false
+        },
+        "packed-refs": {
+          "bytes": 2379,
+          "exists": true,
+          "sha256": "25930bd7e18d1f067df210c8cd763fb4493d61834d00c68483ab9a95f5ffa82b",
+          "text": "# pack-refs with: peeled fully-peeled sorted \n3e36254af48c34214e739f5b5a0c09ae220a49ca refs/heads/main\n4bd59df4c5fea20a59fe64c321c67b3c2a39b964 refs/tags/0.2.2026112902\n37bb6e79bc6bbc759262bb6afa8c05c120e8c5a1 refs/tags/0.2.2026120203\n7cf005ebc61758396b721af8ef1a7d4bae933f8c refs/tags/0.2.2026120301\ne52237f265c40cbb755f08d48598a3887737f4b3 refs/tags/0.2.2026120302\na6095f9cb366be5e13dbcaf0de1e88959b342b35 refs/tags/0.2.2026120303\nfcdc86753c520f5635895bb95490c4d51cfef9f7 refs/tags/0.2.2026120401\nc47e94537a503a647fd297d88a6edae8d4631927 refs/tags/0.2.2026120501\nb7502b30ac45095be379b51717986d7e610bf765 refs/tags/0.2.2026120701\n3ddefa0506f162e45c7191497f959726c9530334 refs/tags/0.2.2026120801\n9b6bfa2dd81067757c0c2b771ced948a5cda1ec6 refs/tags/0.2.2026120802\n6904c37bef5d932fb66a32db4674c3ec54107673 refs/tags/0.2.2026120803\n12384d711b95fce50da5ec43acba78e3be45c0b6 refs/tags/0.2.2026120804\n05619decd1b7af167232d589cbd9081931d2ad51 refs/tags/binary.2efe5362f42b\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/binary.5a661427ca14\nc5a5567ba2d520de3df13eda30bc6c280d47640e refs/tags/binary.5e6c8feda666\na695bdde4f26ab9f25d4636c9f4c34252d931e27 refs/tags/binary.65a525f9f482\nb5f897da0170a70d0cb0514f5e5e85973406a131 refs/tags/binary.66d97af67638\n7a52d5dc55677c5a41e33265e63a30bd2bd986d6 refs/tags/binary.ac4d23dd3c3e\nfcab000f3df053b6c06cd48d6309ed10170e7f34 refs/tags/binary.b35a7a2a6219\nef641b5307be1da98b71610a32697ce4cc3dee1e refs/tags/binary.b3c675738a10\n3e36254af48c34214e739f5b5a0c09ae220a49ca refs/tags/binary.b5c4478e10b3\nd21a15ae6ae6adb2996682f3e734bf9105b6c4bb refs/tags/binary.d79ab5f80e92\n67d1ecf68411fbfa2552601d641525a2006ef402 refs/tags/binary.de1ee8a91d88\ndde52d26cd708728a751617548a61112c1292874 refs/tags/binary.f0791ac283c0\nd21a15ae6ae6adb2996682f3e734bf9105b6c4bb refs/tags/guest.06205469bb0c\na844833fff1d18f06ea988e6388376e3c1a0cd53 refs/tags/guest.1653720e7fd6\n45ccbbaaa5234f372332a4e231ef83e5f3020490 refs/tags/guest.57fb7b629546\ndde52d26cd708728a751617548a61112c1292874 refs/tags/guest.7a47d202d451\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/guest.919cf88c6f1b\nc5a5567ba2d520de3df13eda30bc6c280d47640e refs/tags/guest.ee69017280f9\nfcab000f3df053b6c06cd48d6309ed10170e7f34 refs/tags/guest.f6f7a7730f03\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/kernel.72b4d3a7325d\n67d1ecf68411fbfa2552601d641525a2006ef402 refs/tags/kernel.78cb9a7cb042\n"
+        }
+      }
+    },
+    "r2_sourcepackages_repository": {
+      "directories": [
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "."
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "hooks"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "info"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "objects"
+        },
+        {
+          "empty": false,
+          "mode": "0o755",
+          "path": "objects/pack"
+        }
+      ],
+      "files": [
+        {
+          "bytes": 21,
+          "mode": "0o644",
+          "path": "HEAD"
+        },
+        {
+          "bytes": 301,
+          "mode": "0o644",
+          "path": "config"
+        },
+        {
+          "bytes": 73,
+          "mode": "0o644",
+          "path": "description"
+        },
+        {
+          "bytes": 478,
+          "mode": "0o644",
+          "path": "hooks/applypatch-msg.sample"
+        },
+        {
+          "bytes": 1972,
+          "mode": "0o644",
+          "path": "hooks/commit-msg.sample"
+        },
+        {
+          "bytes": 4611,
+          "mode": "0o644",
+          "path": "hooks/fsmonitor-watchman.sample"
+        },
+        {
+          "bytes": 189,
+          "mode": "0o644",
+          "path": "hooks/post-update.sample"
+        },
+        {
+          "bytes": 424,
+          "mode": "0o644",
+          "path": "hooks/pre-applypatch.sample"
+        },
+        {
+          "bytes": 1649,
+          "mode": "0o644",
+          "path": "hooks/pre-commit.sample"
+        },
+        {
+          "bytes": 416,
+          "mode": "0o644",
+          "path": "hooks/pre-merge-commit.sample"
+        },
+        {
+          "bytes": 1374,
+          "mode": "0o644",
+          "path": "hooks/pre-push.sample"
+        },
+        {
+          "bytes": 4898,
+          "mode": "0o644",
+          "path": "hooks/pre-rebase.sample"
+        },
+        {
+          "bytes": 544,
+          "mode": "0o644",
+          "path": "hooks/pre-receive.sample"
+        },
+        {
+          "bytes": 1492,
+          "mode": "0o644",
+          "path": "hooks/prepare-commit-msg.sample"
+        },
+        {
+          "bytes": 2783,
+          "mode": "0o644",
+          "path": "hooks/push-to-checkout.sample"
+        },
+        {
+          "bytes": 2308,
+          "mode": "0o644",
+          "path": "hooks/sendemail-validate.sample"
+        },
+        {
+          "bytes": 3650,
+          "mode": "0o644",
+          "path": "hooks/update.sample"
+        },
+        {
+          "bytes": 240,
+          "mode": "0o644",
+          "path": "info/exclude"
+        },
+        {
+          "bytes": 58808,
+          "mode": "0o644",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.idx"
+        },
+        {
+          "bytes": 2838425,
+          "mode": "0o644",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.pack"
+        },
+        {
+          "bytes": 8300,
+          "mode": "0o644",
+          "path": "objects/pack/pack-0e8aec9eb5f956c34ae4444f9738e7915cf67c3b.rev"
+        },
+        {
+          "bytes": 2379,
+          "mode": "0o644",
+          "path": "packed-refs"
+        }
+      ],
+      "read_only_git_commands": [
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--git-dir=/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages/repositories/SwiptermKit-6a01125a",
+            "rev-parse",
+            "--is-bare-repository"
+          ],
+          "exit": 128,
+          "finished_at": "2026-12-08T22:45:42.859407+00:00",
+          "seconds": 0.013527917,
+          "started_at": "2026-12-08T22:45:42.845896+00:00",
+          "stderr": "fatal: not a git repository: '/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages/repositories/SwiptermKit-6a01125a'\n",
+          "stderr_sha256": "e101acdd0c07ea22bc53cb84b4622654d9aa94f450c07630adb15dffb9944c9c",
+          "stdout": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/usr/bin/git",
+            "--git-dir=/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages/repositories/SwiptermKit-6a01125a",
+            "rev-parse",
+            "--verify",
+            "12384d711b95fce50da5ec43acba78e3be45c0b6^{commit}"
+          ],
+          "exit": 128,
+          "finished_at": "2026-12-08T22:45:42.870490+00:00",
+          "seconds": 0.011053292000000006,
+          "started_at": "2026-12-08T22:45:42.859454+00:00",
+          "stderr": "fatal: not a git repository: '/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages/repositories/SwiptermKit-6a01125a'\n",
+          "stderr_sha256": "e101acdd0c07ea22bc53cb84b4622654d9aa94f450c07630adb15dffb9944c9c",
+          "stdout": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "root": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2/SourcePackages/repositories/SwiptermKit-6a01125a",
+      "selected_small_metadata": {
+        ".git": {
+          "exists": false
+        },
+        "HEAD": {
+          "bytes": 21,
+          "exists": true,
+          "sha256": "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+          "text": "ref: refs/heads/main\n"
+        },
+        "commondir": {
+          "exists": false
+        },
+        "config": {
+          "bytes": 301,
+          "exists": true,
+          "sha256": "15bc52679115ef51b76ec786edee9c733a46a725964662aadb6ff7b0a25ef592",
+          "text": "[core]\n\trepositoryformatversion = 0\n\tfilemode = true\n\tbare = true\n\tignorecase = true\n\tprecomposeunicode = true\n\tsymlinks = true\n\tfsmonitor = false\n\tlongpaths = true\n[remote \"origin\"]\n\turl = https://github.com/swipt-automation/SwiptermKit.git\n\ttagOpt = --no-tags\n\tfetch = +refs/*:refs/*\n\tmirror = true\n"
+        },
+        "objects/info/alternates": {
+          "exists": false
+        },
+        "packed-refs": {
+          "bytes": 2379,
+          "exists": true,
+          "sha256": "25930bd7e18d1f067df210c8cd763fb4493d61834d00c68483ab9a95f5ffa82b",
+          "text": "# pack-refs with: peeled fully-peeled sorted \n3e36254af48c34214e739f5b5a0c09ae220a49ca refs/heads/main\n4bd59df4c5fea20a59fe64c321c67b3c2a39b964 refs/tags/0.2.2026112902\n37bb6e79bc6bbc759262bb6afa8c05c120e8c5a1 refs/tags/0.2.2026120203\n7cf005ebc61758396b721af8ef1a7d4bae933f8c refs/tags/0.2.2026120301\ne52237f265c40cbb755f08d48598a3887737f4b3 refs/tags/0.2.2026120302\na6095f9cb366be5e13dbcaf0de1e88959b342b35 refs/tags/0.2.2026120303\nfcdc86753c520f5635895bb95490c4d51cfef9f7 refs/tags/0.2.2026120401\nc47e94537a503a647fd297d88a6edae8d4631927 refs/tags/0.2.2026120501\nb7502b30ac45095be379b51717986d7e610bf765 refs/tags/0.2.2026120701\n3ddefa0506f162e45c7191497f959726c9530334 refs/tags/0.2.2026120801\n9b6bfa2dd81067757c0c2b771ced948a5cda1ec6 refs/tags/0.2.2026120802\n6904c37bef5d932fb66a32db4674c3ec54107673 refs/tags/0.2.2026120803\n12384d711b95fce50da5ec43acba78e3be45c0b6 refs/tags/0.2.2026120804\n05619decd1b7af167232d589cbd9081931d2ad51 refs/tags/binary.2efe5362f42b\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/binary.5a661427ca14\nc5a5567ba2d520de3df13eda30bc6c280d47640e refs/tags/binary.5e6c8feda666\na695bdde4f26ab9f25d4636c9f4c34252d931e27 refs/tags/binary.65a525f9f482\nb5f897da0170a70d0cb0514f5e5e85973406a131 refs/tags/binary.66d97af67638\n7a52d5dc55677c5a41e33265e63a30bd2bd986d6 refs/tags/binary.ac4d23dd3c3e\nfcab000f3df053b6c06cd48d6309ed10170e7f34 refs/tags/binary.b35a7a2a6219\nef641b5307be1da98b71610a32697ce4cc3dee1e refs/tags/binary.b3c675738a10\n3e36254af48c34214e739f5b5a0c09ae220a49ca refs/tags/binary.b5c4478e10b3\nd21a15ae6ae6adb2996682f3e734bf9105b6c4bb refs/tags/binary.d79ab5f80e92\n67d1ecf68411fbfa2552601d641525a2006ef402 refs/tags/binary.de1ee8a91d88\ndde52d26cd708728a751617548a61112c1292874 refs/tags/binary.f0791ac283c0\nd21a15ae6ae6adb2996682f3e734bf9105b6c4bb refs/tags/guest.06205469bb0c\na844833fff1d18f06ea988e6388376e3c1a0cd53 refs/tags/guest.1653720e7fd6\n45ccbbaaa5234f372332a4e231ef83e5f3020490 refs/tags/guest.57fb7b629546\ndde52d26cd708728a751617548a61112c1292874 refs/tags/guest.7a47d202d451\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/guest.919cf88c6f1b\nc5a5567ba2d520de3df13eda30bc6c280d47640e refs/tags/guest.ee69017280f9\nfcab000f3df053b6c06cd48d6309ed10170e7f34 refs/tags/guest.f6f7a7730f03\n6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff refs/tags/kernel.72b4d3a7325d\n67d1ecf68411fbfa2552601d641525a2006ef402 refs/tags/kernel.78cb9a7cb042\n"
+        }
+      }
+    }
+  },
+  "schema": 1,
+  "source_outcome_commit": "5db108527ebca94238d49bb303a0abcd3f4b5907",
+  "started_at": "2026-12-08T22:45:42.792052+00:00",
+  "user_global_git_configuration_read": false
+}

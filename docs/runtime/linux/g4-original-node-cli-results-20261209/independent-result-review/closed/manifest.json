@@ -1,0 +1,63 @@
+{
+  "createdAtUTC": "2026-12-09T02:15:27.713111+00:00",
+  "files": [
+    {
+      "bytes": 29394,
+      "path": "g4-node-cli-retained-result-review.json",
+      "sha256": "6bd96e2d136286790078ae597aa08002c261486dcd2133bde8097534668ec470"
+    },
+    {
+      "bytes": 7007,
+      "path": "../observations/01-frozen-receipt-inventory.json",
+      "sha256": "f21218f1ea4803371539c820fd525dab19c22b73ee6e5882a76f1ed844f6bd39"
+    },
+    {
+      "bytes": 34969,
+      "path": "../observations/02-saved-operation-and-invocation-observation.json",
+      "sha256": "1e00207a75af5a687cf2d1066f0e9240777088cd4c0ec04eb5fed66ceb118d71"
+    },
+    {
+      "bytes": 41529,
+      "path": "../observations/03-bound-existing-source-and-dependency-metadata.json",
+      "sha256": "03f1b0e592c49b98341763d7c68f1b046a06bcc1fd47515afd7ff7fb02c845e2"
+    },
+    {
+      "bytes": 6700,
+      "path": "../observations/04-independent-retained-record-reconciliation.json",
+      "sha256": "114bd49677d88a5c7539a3d1db0a4562b98e2b50bbc7cbcbfaadda351932c1a2"
+    },
+    {
+      "bytes": 1622,
+      "path": "../observations/05-original-observation-tool-metadata.json",
+      "sha256": "ff76a61f8caf7bcc63824a99da92b6c9c62d65ef4c5f4a7af8eac352f1aa6522"
+    },
+    {
+      "bytes": 1649,
+      "path": "../readers/01-frozen-receipt-inventory.py",
+      "sha256": "4d0e7db9e2f45770fb3620780888332287170fdf740078144dfde9d9f1364916"
+    },
+    {
+      "bytes": 1409,
+      "path": "../readers/02-saved-operation-and-invocation-observation.py",
+      "sha256": "377679eb8489799547b262152bd109afccecc2b33cee4f134f0542b2d238fcc6"
+    },
+    {
+      "bytes": 2923,
+      "path": "../readers/03-bound-existing-source-and-dependency-metadata.py",
+      "sha256": "c881e609a61118bf07dd5a2bbe766745a539cd02555f6bb0b254769ed91ef809"
+    },
+    {
+      "bytes": 18372,
+      "path": "../readers/04-reconcile-cli-retained-records.py",
+      "sha256": "7c52ac2f000ca4833617c0982649ed6e65832e73a667e5644c0def82a9179861"
+    }
+  ],
+  "kind": "Attributed independent retained-record review bundle",
+  "payloadBytes": 145574,
+  "payloadFileCount": 10,
+  "report": "g4-node-cli-retained-result-review.json",
+  "reportSHA256": "6bd96e2d136286790078ae597aa08002c261486dcd2133bde8097534668ec470",
+  "root": "/Users/m1/builds/hanlin-linux-g4-cli-result-review-ff770f81",
+  "schema": 1,
+  "scope": "Review report plus original retained observations and reader sources only. Original twelve execution receipts remain at their existing paths; no test, process, job, archive or API replay."
+}

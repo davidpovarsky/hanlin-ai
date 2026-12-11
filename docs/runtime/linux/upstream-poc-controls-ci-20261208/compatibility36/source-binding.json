@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "scope": "Read-only AST and immutable Git source binding, no compatibility import/test execution",
+  "ciBase": "a11aadb3e6356efe4efa471b5035cdb4a21c647c",
+  "compatibilityCommit": "055baeaadf88b07f3c7df575d9128b74872630d2",
+  "testSource": {
+    "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "sha256": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+    "bytes": 27591,
+    "gitBlobID": "63c74746d07e15dbaadaca72c5ed8aee0353ca2e",
+    "testMethodCount": 36,
+    "testMethods": [
+      "SolverAdmissionTests.test_metadata_index_can_retain_two_versions_without_choosing_one",
+      "SolverAdmissionTests.test_original_json_array_and_conditional_zero_size_records_are_accepted",
+      "SolverAdmissionTests.test_unknown_duplicate_and_missing_world_packages_are_rejected",
+      "SolverAdmissionTests.test_wrong_node_provider_or_metadata_cannot_be_admitted",
+      "SolverAdmissionTests.test_archive_and_installed_budget_rejection_occurs_on_original_selection",
+      "SolverAdmissionTests.test_non_array_duplicate_keys_and_nonfinite_json_are_rejected",
+      "SolverAdmissionTests.test_broken_initial_package_is_rejected",
+      "EvidenceAdmissionTests.test_qualified_help_and_original_version",
+      "EvidenceAdmissionTests.test_exact_known_help_requires_one_and_rejects_other_statuses",
+      "EvidenceAdmissionTests.test_help_exit_exception_rejects_relabelled_argv_and_unknown_id",
+      "EvidenceAdmissionTests.test_help_groups_diagnostics_and_option_token_boundaries_are_qualified",
+      "EvidenceAdmissionTests.test_unsupported_original_cli_fails_before_payload",
+      "EvidenceAdmissionTests.test_nonzero_timeout_signal_and_nan_duration_cannot_pass",
+      "EvidenceAdmissionTests.test_command_and_run_identity_cannot_be_relabelled",
+      "EvidenceAdmissionTests.test_missing_mutated_or_escaping_raw_output_cannot_pass",
+      "EvidenceAdmissionTests.test_index_drift_and_early_package_cache_are_rejected",
+      "EvidenceAdmissionTests.test_original_package_cache_requires_exact_verified_payload_bytes",
+      "EvidenceAdmissionTests.test_partial_extra_or_wrong_size_payload_cannot_install",
+      "EvidenceAdmissionTests.test_failed_original_simulation_prevents_any_fetch_admission",
+      "EvidenceAdmissionTests.test_discovery_and_installed_queries_use_separate_original_field_scopes",
+      "EvidenceAdmissionTests.test_initial_installed_status_failure_cannot_admit_fetch",
+      "EvidenceAdmissionTests.test_unqualified_solver_prevents_any_fetch_admission",
+      "EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request",
+      "EvidenceAdmissionTests.test_cancellation_never_produces_later_admission",
+      "EvidenceAdmissionTests.test_stale_phase_or_request_identity_is_rejected",
+      "EvidenceAdmissionTests.test_simulation_mutation_or_early_payload_prevents_fetch",
+      "EvidenceAdmissionTests.test_query_and_strict_simulation_use_availability_without_predownload",
+      "FinalOutcomeTests.test_exact_installed_identity_is_accepted",
+      "FinalOutcomeTests.test_changed_removed_and_extra_installed_packages_are_rejected",
+      "FinalOutcomeTests.test_installed_broken_script_or_missing_query_row_is_rejected",
+      "FinalOutcomeTests.test_exact_tool_outputs_and_markers_required",
+      "FinalOutcomeTests.test_owned_wheel_has_valid_record_and_no_dependency_or_hooks",
+      "FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact",
+      "FinalOutcomeTests.test_explicit_launcher_conflict_is_rejected_before_execution",
+      "FinalOutcomeTests.test_fixed_registry_tools_are_offline_and_install_to_owned_targets",
+      "FinalOutcomeTests.test_frozen_spec_rejects_wrong_producer_receipt_guard_and_source_bytes"
+    ]
+  },
+  "referenceCompatibilityCommit": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+  "compatibilityFixturePathsUnchanged": true,
+  "compatibilityRequiredPathCount": 15,
+  "fixtureFileCount": 11,
+  "requiredInputCount": 38,
+  "requiredInputs": [
+    ".github/workflows/check-runtime-dependency-updates.yml",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+    "Scripts/Runtime/compare_framework_artifact_sections.py",
+    "Scripts/Runtime/linux-poc/test_vmm.py",
+    "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+    "Scripts/Runtime/linux-poc/test_pairing.py",
+    "Scripts/Runtime/linux-poc/test_compatibility.py",
+    "Scripts/Runtime/linux-poc/compatibility_contract.py",
+    "Scripts/Runtime/linux-poc/compatibility_driver.py",
+    "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+    "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+    "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+    "Scripts/Runtime/linux-poc/vmm_driver.py",
+    "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+    "Scripts/Runtime/linux-poc/pairing_driver.py",
+    "Scripts/Runtime/linux-poc/run_poc.py",
+    "Scripts/Runtime/linux-poc/candidate_identity.py",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+    "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+    "Scripts/Runtime/runtime_benchmark_evidence.py",
+    "Scripts/CI/analyze_performance_results.py"
+  ],
+  "suiteCount": 4,
+  "suites": [
+    {
+      "id": "dispatcher",
+      "cwd": ".",
+      "argvAST": "List(elts=[Attribute(value=Name(id='sys', ctx=Load()), attr='executable', ctx=Load()), Constant(value='Scripts/Runtime/Tests/test_updater_dispatcher.py')], ctx=Load())",
+      "minimumTests": 24
+    },
+    {
+      "id": "poc",
+      "cwd": "Scripts/Runtime/linux-poc",
+      "argvAST": "List(elts=[Attribute(value=Name(id='sys', ctx=Load()), attr='executable', ctx=Load()), Constant(value='-m'), Constant(value='unittest'), Constant(value='-v'), Constant(value='test_vmm'), Constant(value='test_vmm_benchmark'), Constant(value='test_pairing')], ctx=Load())",
+      "minimumTests": 91
+    },
+    {
+      "id": "framework-identity",
+      "cwd": ".",
+      "argvAST": "List(elts=[Attribute(value=Name(id='sys', ctx=Load()), attr='executable', ctx=Load()), Constant(value='Scripts/Runtime/Tests/test_framework_artifact_sections.py')], ctx=Load())",
+      "minimumTests": 24
+    },
+    {
+      "id": "compatibility",
+      "cwd": "Scripts/Runtime/linux-poc",
+      "argvAST": "List(elts=[Attribute(value=Name(id='sys', ctx=Load()), attr='executable', ctx=Load()), Constant(value='-m'), Constant(value='unittest'), Constant(value='-v'), Constant(value='test_compatibility')], ctx=Load())",
+      "minimumTests": 36
+    }
+  ],
+  "totalMinimum": 175,
+  "selectedOwnerSourceFiles": {
+    "Scripts/Runtime/linux-poc/test_compatibility.py": {
+      "bytes": 27591,
+      "sha256": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+      "gitBlobID": "63c74746d07e15dbaadaca72c5ed8aee0353ca2e"
+    },
+    "Scripts/Runtime/linux-poc/compatibility_contract.py": {
+      "bytes": 20315,
+      "sha256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+      "gitBlobID": "ec98a64c8af38624c117a540332a3ad22e39ebb1"
+    },
+    "Scripts/Runtime/linux-poc/compatibility_driver.py": {
+      "bytes": 20487,
+      "sha256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+      "gitBlobID": "86c344bb078a84839f2b31cb2f9bfc6dd9aa4000"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/catalog.json": {
+      "bytes": 46074,
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+      "gitBlobID": "fcb1f8d14db1de02c56b5ad57311989f2eb436df"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures.json": {
+      "bytes": 3110,
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+      "gitBlobID": "0e03ced91701d10d485c47b252819b995d57a64a"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db": {
+      "bytes": 15104,
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+      "gitBlobID": "843130d3093ab6044beeb9c1329c6234d48f25d5"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py": {
+      "bytes": 3873,
+      "sha256": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793",
+      "gitBlobID": "12d31fe1bf3b530005ae4a3a00163c0262d86ac6"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh": {
+      "bytes": 304,
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b",
+      "gitBlobID": "15b33e2032e1cc09f623692f2342601c6ceb3bf4"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh": {
+      "bytes": 590,
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059",
+      "gitBlobID": "3cd3c26c31a4cca950999c77690dd096071bf52f"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl": {
+      "bytes": 1207,
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416",
+      "gitBlobID": "216827121eb028409d4e937f7b89c1a35d9415de"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt": {
+      "bytes": 16,
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+      "gitBlobID": "16af8896e28a895988ce042eb441f2179b39a646"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js": {
+      "bytes": 818,
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491",
+      "gitBlobID": "b84008d18134c3c3dcfd96531fca4280604f55f5"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js": {
+      "bytes": 27,
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f",
+      "gitBlobID": "d81d353e3fb8cb0738b05bc0a9d05b8368934f5d"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json": {
+      "bytes": 175,
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba",
+      "gitBlobID": "d566652250cf2f7f1cc7426e79768eab46122698"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh": {
+      "bytes": 734,
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a",
+      "gitBlobID": "b2cc7c18706d9a54429ec45501ecada4474ed2be"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh": {
+      "bytes": 557,
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179",
+      "gitBlobID": "01a295879395466f1d22c9972d8b7fe8974e276c"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py": {
+      "bytes": 649,
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405",
+      "gitBlobID": "f8bd67db1211aa72856eee3e96b9a47a4b52cdac"
+    },
+    "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh": {
+      "bytes": 222,
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0",
+      "gitBlobID": "fcfa7804bfb70711df7d9498477e898c5cf97d15"
+    }
+  },
+  "ownerRuntimeSourcesExecuted": false,
+  "runtimeAcceptance": false,
+  "hostedCIExecuted": false
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "read-only-proposal-inventory-after-bounded-reader-stop",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_21f2c768dba246089a02d1e2f831e15f/script.py"
+    ],
+    "output": "{\"revision\":\"fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4\",\"files\":[{\"path\":\"README.md\",\"bytes\":8310},{\"path\":\"closure-manifest.json\",\"bytes\":1074},{\"path\":\"derivation.json\",\"bytes\":333},{\"path\":\"derive_proposal.py\",\"bytes\":20435},{\"path\":\"manifest.json\",\"bytes\":543},{\"path\":\"proposal.json\",\"bytes\":84267},{\"path\":\"proposal.stderr\",\"bytes\":0},{\"path\":\"proposal.stdout\",\"bytes\":611}]}",
+    "duration": 0.09,
+    "returncode": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+  "expectedPath": "main/gcc/0022-ppc64-le-disable-multilib-support.patch",
+  "expectedRecipeSHA512": "8e6e6ed84c8cb39ecc35ad0986a91168fedbae2426c8ec1c83dec85a293777e0ec29eac13130193b1bdc2d98b6ffa180abf574dad70740d4720b4bfdab992ab8",
+  "method": "GET",
+  "number": 22,
+  "origin": "gcc",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T03:54:05.344513+00:00",
+  "startedMonotonic": 4.8840145,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fgcc%2F0022-ppc64-le-disable-multilib-support.patch?ref=21530a8b7b00b34c648a6b3744d461f32203a885"
+}

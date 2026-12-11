@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "show-ref",
+    "--verify",
+    "--quiet",
+    "refs/hanlin-observations/g4-82b6-ff770f81"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.009759792000000003,
+  "exit": 1,
+  "finishedUTC": "2026-12-09T01:42:16.857022+00:00",
+  "startedUTC": "2026-12-09T01:42:16.847276+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/owned-ref-before.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 0,
+    "path": "commands/owned-ref-before.stdout",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

@@ -1,0 +1,146 @@
+{
+  "official-kit-latest": {
+    "command": [
+      "/opt/homebrew/bin/gh",
+      "api",
+      "repos/swipt-automation/SwiptermKit/releases/latest"
+    ],
+    "observedAtUTC": "2026-12-08T18:51:17.244429+00:00",
+    "returncode": 0,
+    "stdoutBytes": 2052,
+    "stdoutSHA256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release": {
+      "id": 473751750,
+      "tag_name": "0.2.2026120804",
+      "published_at": "2026-12-08T13:08:39Z",
+      "target_commitish": "main",
+      "immutable": false,
+      "draft": false,
+      "prerelease": false,
+      "html_url": "https://github.com/swipt-automation/SwiptermKit/releases/tag/0.2.2026120804"
+    },
+    "assets": []
+  },
+  "official-application-latest": {
+    "command": [
+      "/opt/homebrew/bin/gh",
+      "api",
+      "repos/swipt-automation/Swipterm/releases/latest"
+    ],
+    "observedAtUTC": "2026-12-08T18:51:17.245871+00:00",
+    "returncode": 0,
+    "stdoutBytes": 16996,
+    "stdoutSHA256": "ae2847ded8f77e476a2aa64fb359a2b1be7b3586c1147f9c770146253d20e329",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "release": {
+      "id": 468779564,
+      "tag_name": "v0.1.1",
+      "published_at": "2026-12-04T06:38:56Z",
+      "target_commitish": "d8dba8a2c3d59b31d37eb7b7f53daa2634ab0319",
+      "immutable": false,
+      "draft": false,
+      "prerelease": false,
+      "html_url": "https://github.com/swipt-automation/Swipterm/releases/tag/v0.1.1"
+    },
+    "assets": [
+      {
+        "name": "altstore.json",
+        "size": 1786,
+        "digest": "sha256:af0bf1d15810b5a2f8de0142c9b1300c09094770ab7320169bbde4a964eff560",
+        "id": 830850212
+      },
+      {
+        "name": "icon.png",
+        "size": 60850,
+        "digest": "sha256:7c3df64b7a5d82b1dec73ff7923e91ca8486ca2f988b035689fce7d10719d5dc",
+        "id": 830850207
+      },
+      {
+        "name": "metadata.json",
+        "size": 1846,
+        "digest": "sha256:2d354abc95cf70cb41dd0cf0c9e7e33dd1256aa80764a11c0df52774d0d11929",
+        "id": 830850186
+      },
+      {
+        "name": "Swipterm-iOS.dSYMs.zip",
+        "size": 12027649,
+        "digest": "sha256:2f3a5cd4ba29075acbbfb09b15dd05bdec64880062460e3d01a7fa522c878783",
+        "id": 830850117
+      },
+      {
+        "name": "Swipterm-iphoneos-arm64.deb",
+        "size": 26934270,
+        "digest": "sha256:7b5e638866ceb850d6c3cd6981e858630a0c4ca333ec217dd475587b6eacd72d",
+        "id": 830850115
+      },
+      {
+        "name": "Swipterm-iphoneos-arm64e.deb",
+        "size": 26934268,
+        "digest": "sha256:e6321e893fd87b2c225e4db9bfe90d621b19e880e8c0649ef9179d7208d57b4e",
+        "id": 830850118
+      },
+      {
+        "name": "Swipterm.ipa",
+        "size": 27280850,
+        "digest": "sha256:5a3b267b08864654f70cd5f94f426176732f034b3302accb4d6192aea44367c9",
+        "id": 830850114
+      },
+      {
+        "name": "Swipterm.tipa",
+        "size": 27281601,
+        "digest": "sha256:4733839c293815cf7ebd99d989e18c5be8c79aa3c75dda4fae46be35e61b4d09",
+        "id": 830850116
+      },
+      {
+        "name": "trollapps.json",
+        "size": 2346,
+        "digest": "sha256:ec2a8c6c03336f09d3ff572fe3cdfee5a2a067595a1c59fdc3c0f38dd8bb7751",
+        "id": 830850213
+      }
+    ]
+  },
+  "source-refs": {
+    "command": [
+      "git",
+      "ls-remote",
+      "origin",
+      "refs/heads/codex/hanlin-app160-original-host-20261208",
+      "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+      "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36",
+      "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36"
+    ],
+    "observedAtUTC": "2026-12-08T18:51:17.246008+00:00",
+    "returncode": 0,
+    "stdoutBytes": 406,
+    "stdoutSHA256": "c8f33119a679b63bac4b9ddd7094df76f62d2463886e82a9458897c9ec18df79",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "refs": [
+      "b597867b63772a6bf8e691348466bafaf7fbe5b6\trefs/heads/codex/hanlin-app160-original-host-20261208",
+      "4ddb6e7da458f265681043c8bdaeb6c837de94fd\trefs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36",
+      "a1fd228fa409348940cc2ce3d6c700127e7c2f4a\trefs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36",
+      "28191faf318778161973940de6a7a348aeb216d7\trefs/heads/hanlin/miniapp-response-contract-20261208-3be487f3"
+    ]
+  },
+  "pr48": {
+    "command": [
+      "/opt/homebrew/bin/gh",
+      "api",
+      "repos/davidpovarsky/hanlin-ai/pulls/48"
+    ],
+    "observedAtUTC": "2026-12-08T18:51:17.248464+00:00",
+    "returncode": 0,
+    "stdoutBytes": 21218,
+    "stdoutSHA256": "da0381ffb24f4be774c25f482334e0ab6f1c8fff91299e1799213bdfaf2949c9",
+    "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pull": {
+      "head": "78c02c977cd34a7534c4a750001648684dc178f5",
+      "base": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "state": "open",
+      "draft": true,
+      "html_url": "https://github.com/davidpovarsky/hanlin-ai/pull/48",
+      "repositoryPrivate": false,
+      "bodySHA256": "c920d9145ce7f7131a7de7a4330d8a48fd457e248754b4884dd6e4eb507e7608"
+    }
+  }
+}

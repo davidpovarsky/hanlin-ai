@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "kind": "independent-frozen-compatibility-r4-query-scope-review",
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08T18:49:48.989982+00:00",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "blockingFindings": [],
+  "attribution": "Attributed read-only review, not a test rerun, cryptographic signature or runtime result.",
+  "controllerRevision": "055baeaadf88b07f3c7df575d9128b74872630d2",
+  "baselineControllerRevision": "038f28a63079389f24a5dd3be88e75bd04020863",
+  "parentFailureClosure": "d31e01d2de4a00959de576f8524ec8dec35e8632",
+  "worktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "specification": {
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r4.json",
+    "bytes": 4278,
+    "sha256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea"
+  },
+  "runID": "compatibility-0804-ff770f81-r4",
+  "sourceInputs": [
+    {
+      "bytes": 79714,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "sha256": "2c5c50ca46d15149f966e265e24ee77bb7836afe671fa8ddbd58a3c63b1166fc",
+      "unchangedFromR3": false
+    },
+    {
+      "bytes": 11363,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 46074,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "compatibility/catalog.json",
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 3110,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "compatibility/fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 15104,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "compatibility/installed-rootfs.db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 20315,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "compatibility_contract.py",
+      "sha256": "6b65e13ae1b73ad525f7dde914e1d582a93910ae66fa19b61483feacae691c6e",
+      "unchangedFromR3": false
+    },
+    {
+      "bytes": 20487,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "compatibility_driver.py",
+      "sha256": "f64f796e1381d116605809c8dd1a4ff0c6c754431f82df024c504667672e0a5c",
+      "unchangedFromR3": false
+    },
+    {
+      "bytes": 30532,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "pairing_driver.py",
+      "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 18624,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 25105,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "unchangedFromR3": true
+    },
+    {
+      "bytes": 35819,
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "path": "vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "unchangedFromR3": true
+    }
+  ],
+  "sourceDelta": {
+    "consumedFilesChanged": 3,
+    "swift": "Only one explicit apk-installed-before call is added after index admission and before discovery and strict simulation.",
+    "contract": "Discovery removes only status. A separate original offline --installed query targets the sorted exact initial names. Discovery rejects an unrequested status field. Numeric-zero handling is unchanged.",
+    "driver": "Fetch admission requires the installed-before zero-exit command receipt and exact installed-state output, then retains its stdout SHA with the admitted selection.",
+    "affectedTestFileSHA256": "55c3384c754c18f3eb376db196af0c2cd1f2fe5ffb43239b51886ae7a81fd86a",
+    "allElevenActualSpecAndFrozenGitBindingsMatch": true,
+    "otherEightConsumedInputsUnchanged": true,
+    "ASTComparisons": [
+      {
+        "changed": [
+          "fixed_commands",
+          "qualify_solver"
+        ],
+        "source": "compatibility_contract.py",
+        "unchanged": [
+          "require",
+          "sha",
+          "json_bytes",
+          "bounded_file",
+          "evidence_file",
+          "parse_database",
+          "qualify_catalog",
+          "apk",
+          "command",
+          "expected_exit",
+          "command_evidence",
+          "qualify_help",
+          "qualify_indexes",
+          "qualify_payloads",
+          "qualify_installed",
+          "qualify_installed_query",
+          "qualify_tools"
+        ]
+      },
+      {
+        "changed": [
+          "Admission"
+        ],
+        "source": "compatibility_driver.py",
+        "unchanged": [
+          "save",
+          "read_spec",
+          "verify_metadata",
+          "cancellation",
+          "run"
+        ]
+      }
+    ],
+    "trackedSourceUnchangedAfterFreeze": true,
+    "existingNonConsumedStorageOwnershipMarkerPreserved": true
+  },
+  "originalSemantics": {
+    "reference": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+    "headerSHA256": "fe5227a3b368c6805ed85a12411162573c2e06966c4f865395f086b9329ee6fb",
+    "querySourceSHA256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a",
+    "appQuerySHA256": "06113d15a8613c82b3b46ed76ee01eea7ed3d0365db2b1d3c6c61130155a4df6",
+    "checks": [
+      "The original header makes status installed-only; R3's failed discovery output is not retroactively accepted.",
+      "Original --installed sets filter.installed. The original matcher skips packages without ipkg state when that filter is active.",
+      "The original query preparation function documents installed-repository selection for --installed unless availability is explicitly requested. The new command supplies exact initial names and adds neither --world nor --available.",
+      "The original query applet opens the database read-only and delegates to apk_query_main.",
+      "Installed status serialization includes broken flags when present. The existing validator requires exactly ['installed'] with each expected version.",
+      "Optional download-url serialization can omit a value without setting exit 1. The status validator does not require that optional field.",
+      "The revised discovery fields contain no installed-only field and do not request the original unimplemented hash field."
+    ],
+    "sourceBindingReceiptSHA256": "9d2c9880ae4c9380f1303ff37b93a48a37b658ab06caf322dd799994612889b5",
+    "originalSourceFilesMatchFrozenGit": true
+  },
+  "commandAndAdmission": {
+    "initialInstalledCommand": {
+      "id": "apk-installed-before",
+      "originalQuery": "query --installed --format json --fields <existing installed fields> <sorted exact initial names>",
+      "offline": true,
+      "exactNameCount": 16,
+      "requiredExit": 0,
+      "exactVersionsRequired": true,
+      "exactStatus": [
+        "installed"
+      ]
+    },
+    "discoveryCommand": {
+      "originalQuery": "query --world --format json --fields <existing fields minus only status> <unchanged constraints>",
+      "originalRepositoryAvailability": true,
+      "requiredExit": 0
+    },
+    "sequence": [
+      "Existing CLI admission verifies original initial database/world, APK executable, rootfs trust keys, repositories and the existing empty config file.",
+      "Original update and exact signed-index identity admission precede both queries.",
+      "Original installed-before query, revised original discovery and unchanged strict original add --simulate execute sequentially.",
+      "Before any fetch command is emitted, all three exact command/run/environment/output receipts must pass zero-exit/no-timeout checks.",
+      "Fetch admission rechecks exact index hashes, original database SHA and original world bytes after simulation, and an empty payload directory.",
+      "The unchanged installed-query qualifier validates all 16 original names, versions and singleton installed statuses; missing, duplicate, extra, broken or wrong-version records fail.",
+      "The original discovery result is checked against the immutable catalog and package/byte budgets. Its admitted selection retains the initial status-output SHA before the existing single-use fetch admission is written."
+    ],
+    "allNonHelpExitCodesRemainZero": true,
+    "exactFiveHelpExitOneExceptionsUnchanged": true,
+    "strictOriginalAddSimulationRequiredBeforePayload": true,
+    "initialDatabaseSHA256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "originalWorldByteEqualityRequired": true,
+    "emptyPayloadDirectoryRequired": true,
+    "exactIndexEqualityRequired": true,
+    "originalNoPredownloadAndEmptyAPKConfigPreserved": true,
+    "postInstallAndFinalDatabaseChecksUnchanged": true,
+    "noManualDependencyResolver": true,
+    "noFallback": true,
+    "noAutomaticRetry": true,
+    "noAutomaticPinRefresh": true
+  },
+  "preservedInputsAndBudgets": {
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "closedFiles": 23,
+    "catalogRecords": 56,
+    "fixtures": 11,
+    "catalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "fixtureManifestSHA256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "limits": {
+      "build_seconds": 180,
+      "maximum_archive_bytes": 104857600,
+      "maximum_installed_bytes": 314572800,
+      "maximum_new_packages": 64,
+      "outer_seconds": 540,
+      "package_seconds": 180,
+      "root_and_boot_seconds": 45,
+      "stream_bytes": 4194304,
+      "tools_seconds": 90
+    },
+    "watchdogLimits": {
+      "maximum_owned_allocated_bytes": 1073741824,
+      "maximum_owned_group_rss_bytes": 2147483648,
+      "minimum_host_free_disk_bytes": 6442450944
+    },
+    "compilerJobs": 2,
+    "nice": 19,
+    "noBudgetExpansion": true
+  },
+  "ownerControls": {
+    "scope": "Owner executed the 10 directly affected pure controls once; reviewer only read their source-bound receipt and output.",
+    "selectedCount": 10,
+    "returncode": 0,
+    "fullModuleRun": false,
+    "moduleTestCount": 36,
+    "newMethods": 2,
+    "receiptSHA256": "b35c6ba7668880d598f6d72d8c0df359c2dc330b16b9a7a9066e03adf29a7ff8",
+    "stderrSHA256": "a3f78eb67ff3337c186f9326ae4ef27d0074eb5d55781a6422d4fd762e1d590f",
+    "startedAtUTC": "2026-12-08T18:39:42.782526+00:00",
+    "finishedAtUTC": "2026-12-08T18:39:42.965685+00:00",
+    "coverage": "Field scopes, incomplete/extra/broken/nonzero installed status rejection, exact non-help zero exits, mandatory strict simulation, original DB/world mutation and early-payload rejection, bound positive admission and previous canonical-mode preservation.",
+    "reviewerTestRuns": 0
+  },
+  "documentation": {
+    "manifestSHA256": "fefb15d4da7ed97442238d04d830bb11722d8d839446ad69d7dfff8b869aa5ab",
+    "payloadCount": 14,
+    "allPayloadsMatchManifestAndFrozenGit": true,
+    "rawSourcePatchSHA256": "9ff44ecfb4471a0ddb4da6600efb0d10ce51b7bb97bfc81df2470ed0b8f029ce",
+    "sourceQualificationSHA256": "fa91c68d0315a36dbc3c3a9ab90f2db4e0da82b8a7283352328f58709d303641",
+    "whitespaceObservation": "The retained full staging check flags literal blank context lines in the raw diff artifact. The consumed code diff check passed. Raw patch bytes remain unchanged.",
+    "priorR3ReviewSHA256": "f54de6848aaca859f57a80f350d7be54a47450c5f1260c7ed5d446a4a41e44b4",
+    "allPriorFailuresPreserved": true
+  },
+  "attributedPreflight": {
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-preflight-ff770f81-r4/preflight.json",
+    "bytes": 3797,
+    "sha256": "6c32a365f0d3a46280fe16fb87d87c342f5fa0929b20585e8243359ab6a53beb",
+    "observed": {
+      "capacityDisposition": "GO_RESOURCE_ENVELOPE_ONLY",
+      "endedAtUTC": "2026-12-08T18:45:19.514373+00:00",
+      "freeDiskBytes": 29970370560,
+      "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+      "memoryPressureFreePercent": 68,
+      "metadataProofSHA256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2",
+      "observedOwnedProcesses": [],
+      "originalInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+      "specSHA256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea",
+      "startedAtUTC": "2026-12-08T18:45:18.365330+00:00",
+      "swapObservedGrowthBytes": 0,
+      "workspaceAbsent": true
+    },
+    "scope": "Retained owner capacity/input preflight, not repeated by reviewer and not a substitute for final live dispatch guards."
+  },
+  "actions": {
+    "readOnlySourceAndEvidenceAnalysis": true,
+    "ASTComparisonWithoutImport": true,
+    "testsRun": 0,
+    "nativeBuilds": 0,
+    "guestRuns": 0,
+    "packageCommands": 0,
+    "signatureCommands": 0,
+    "downloads": 0,
+    "uploads": 0,
+    "sourceOrExistingEvidenceMutations": 0
+  },
+  "acceptance": {
+    "sourceReviewOnly": true,
+    "r4NativeExecutionNotRun": true,
+    "strictTransactionPassed": false,
+    "packageCompatibilityPassed": false,
+    "productAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "distributionAllowed": false,
+    "securityOrLicenseClearance": false,
+    "executionAuthorizedByThisReview": false
+  },
+  "remainingConditions": [
+    "Root owns separate execution authorization.",
+    "Owner must retain this receipt and recheck the exact source/spec/input hashes, fresh private workspace and live capacity before dispatch.",
+    "A first failure remains terminal for that operation; no silent status/index relaxation or retry."
+  ],
+  "observation": "../r4-source-read-observations/final-frozen-binding.json",
+  "persistenceNote": "A transient orchestration runtime reset interrupted the first receipt-save attempt before any files were written. The reviewer verified absence and performed this final read-only binding observation; no source, test, runtime or signature operation was replayed."
+}
+

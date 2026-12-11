@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "kind": "focused_source_profile_controls",
+  "sourceCommit": "721fbe8ae797133bcff1d94e62ea88fabffb543b",
+  "scope": "Portable fixture-only controller and workflow routing tests; no native runtime or source producer execution.",
+  "uniqueControls": 94,
+  "firstSourceSuite": {
+    "command": "python3 -m unittest discover -s Scripts/Runtime/Tests -p 'test*source*.py' -v",
+    "toolChunk": "c9774d",
+    "executed": 69,
+    "passed": 68,
+    "failed": 1,
+    "failure": "New wiring-test assertion expected11 helper calls; actual original-plus-profile workflow has10. All10 calls carry the selected profile."
+  },
+  "firstLocalSuite": {
+    "command": "python3 -m unittest discover -s Scripts/Runtime/Tests -p 'test_swipterm_local_continuation.py' -v",
+    "toolChunk": "aea137",
+    "executed": 25,
+    "passed": 25,
+    "failed": 0
+  },
+  "correctedAssertion": {
+    "path": "Scripts/Runtime/Tests/test_swipterm_source_profiles.py",
+    "change": "Expected helper-call count11 corrected to10; no producer/controller/runtime logic changed by this correction.",
+    "command": "python3 -m unittest Scripts.Runtime.Tests.test_swipterm_source_profiles.ProfileControls.test_every_source_workflow_helper_call_carries_the_selected_profile -v",
+    "toolChunk": "eb34a4",
+    "executed": 1,
+    "passed": 1,
+    "failed": 0,
+    "rawOutput": "controls-corrected.stdout.txt"
+  },
+  "acceptance": "94unique focused controls qualify:93prior actual passes remain unaffected by the sole assertion correction; the previously failed control was executed again and passed. Not a claim that all94were rerun together at finalHEAD.",
+  "nativeAcceptance": false
+}

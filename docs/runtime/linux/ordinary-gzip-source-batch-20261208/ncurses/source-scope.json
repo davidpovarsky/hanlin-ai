@@ -1,0 +1,89 @@
+{
+  "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+  "archiveDeclaration": {
+    "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "declarationStartLine": 206,
+    "declaredSHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+    "filename": "ncurses-6.6-20261114.tgz",
+    "filenameHintOnly": "archive_filename_hint"
+  },
+  "completeCorrespondingSource": false,
+  "conditionalRecipeScopeEvaluated": false,
+  "exactRecipe": {
+    "bytes": 4624,
+    "gitBlobID": "22040a534041560838810d4cc04f37d09e280666",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/23-ncurses-main/APKBUILD",
+    "sha256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022"
+  },
+  "expectedRootDirectoryIsAdmissionConstraintNotObservation": "ncurses-6.6-20261114",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "X11",
+      "name": "libncursesw",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "X11",
+      "name": "libpanelw",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "X11",
+      "name": "ncurses-terminfo-base",
+      "version": "6.6_p20261114-r0"
+    }
+  ],
+  "limits": [
+    "Literal checksum-row coverage does not prove selected build inputs or complete corresponding source.",
+    "All other declared local inputs, build/toolchain/transitive dependencies and complete notice obligations remain open.",
+    "Recipe, shell, source, patches and control flow are not evaluated or executed."
+  ],
+  "networkRequests": 0,
+  "noticeSelection": "Original bounded LICENSE/COPYING/NOTICE/COPYRIGHT basename and exact root README rules, at least one candidate; actual names/contents/hashes unknown before collection.",
+  "originPackage": "ncurses",
+  "rawControlFlowHints": [
+    {
+      "line": 118,
+      "raw": "\tfor lib in curses tic tinfo; do"
+    },
+    {
+      "line": 131,
+      "raw": "\t\tfor termfile in $termfiles; do"
+    }
+  ],
+  "rawInitialSourceDeclaration": "source=\"https://invisible-mirror.net/archives/ncurses/current/ncurses-$_pkgver.tgz\n\tcleanup-pkgconfig-ldflags.patch\n\t\"",
+  "remainingRecipeInputCount": 1,
+  "remainingRecipeInputsNotFetched": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 206,
+      "declaredSHA512": "201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a",
+      "filename": "cleanup-pkgconfig-ldflags.patch",
+      "filenameHintOnly": "patch_filename_hint"
+    }
+  ],
+  "retainedDependencyDeclarationsNotEvaluated": [],
+  "schema": 1,
+  "sourceExecuted": false,
+  "sourceVersionExpansion": {
+    "alternateURL": false,
+    "archiveVersion": "6.6-20261114",
+    "conditionalRecipeScopeEvaluated": false,
+    "operation": "Apply the exact retained _pkgver=${pkgver/_p/-} to the one fixed literal, replacing its single _p with -.",
+    "originalAssignment": "_pkgver=${pkgver/_p/-}",
+    "originalBuildDirectoryStatement": "builddir=\"$srcdir/$pkgname-$_pkgver\"",
+    "pkgverLiteral": "6.6_p20261114",
+    "resultURL": "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz",
+    "shellEvaluated": false,
+    "sourceToken": "$_pkgver",
+    "sourceURLTemplate": "https://invisible-mirror.net/archives/ncurses/current/ncurses-$_pkgver.tgz"
+  },
+  "staticLocalInputsNotFetched": [
+    "cleanup-pkgconfig-ldflags.patch"
+  ],
+  "testsExecuted": 0
+}

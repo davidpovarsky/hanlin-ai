@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 1146,
+      "gitBlobID": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/APKBUILD",
+      "sha256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad"
+    },
+    {
+      "bytes": 1958,
+      "gitBlobID": "79b8c84454c06a3e0d1d73b3ebe0dd4e4040481c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/response.body",
+      "sha256": "149eac6e99ec55562996d7a70cbae618e854c367fea8c7d1e11ed8112732b2c0"
+    },
+    {
+      "bytes": 1919,
+      "gitBlobID": "4323e3672fce0a170889330579c7f85101e055a1",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/response-receipt.json",
+      "sha256": "d3f34903bdd4b29444fe1e40907fe63d620cd324c7393b8a2ecf5e2149610d35"
+    },
+    {
+      "bytes": 701,
+      "gitBlobID": "c4739819f5746963d6a9c1740f81fe0055c5242d",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/request.json",
+      "sha256": "1d998b08491104459624f173e3b977a7d22936d14dfbd7a47b36134693affda2"
+    },
+    {
+      "bytes": 1336,
+      "gitBlobID": "14f1850179b62794cf9d0a5fc33d2f81cbd31db4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/authenticated-source.json",
+      "sha256": "5ccaf21b62b4014c11582181d49f0d45faf51e3f5f2c13c6bb4b29212901d096"
+    },
+    {
+      "bytes": 4978,
+      "gitBlobID": "86e76e1dc9648e8cd94e966d6e9f6866e1a94975",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/18-libpsl-main/lexical-declarations.json",
+      "sha256": "cf15c67d2eef8798d5d50a35c32b2f221fc62e6f36c288ba48082b7a51dfd0b7"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact original libpsl recipe/API and installed source-ledger Git blobs; no new request."
+}

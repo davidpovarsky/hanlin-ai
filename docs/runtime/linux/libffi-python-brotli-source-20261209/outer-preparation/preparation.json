@@ -1,0 +1,102 @@
+{
+  "archivePayloadOperations": 0,
+  "batchOwnedPlusMarginBytes": 268435456,
+  "batchPlanSHA256": "6333a58e17bfd39939f5d5b8fb39ab9cb5b66d0bc1c825c11621b53e177bd9fd",
+  "capacityObservedHere": false,
+  "collectorImportsOrExecutions": 0,
+  "expectedCleanControllerCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "expectedCleanControllerCommitMeaning": "Exact future expected clean source HEAD; actual operation remains NOT_RUN.",
+  "fixedOrder": [
+    "libffi",
+    "python3",
+    "brotli"
+  ],
+  "maximumRequestsIfAllPredecessorsPass": 8,
+  "networkRequests": 0,
+  "newBatchRunnerOrDispatcher": false,
+  "originalChildDeadlineSeconds": 600,
+  "originalCredentialFreeEnvironmentAndNice19Unchanged": true,
+  "originalKillGraceSeconds": 5,
+  "originalOuterSHA256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+  "originalTerminationGraceSeconds": 10,
+  "ownedStoragePerProfileBytes": 67108864,
+  "preparedUTC": "2026-12-09T01:34:18.715150+00:00",
+  "profileCloseoutSeconds": 30,
+  "profileRequestSeconds": 20,
+  "profileWorkSeconds": 570,
+  "profiles": [
+    {
+      "bytes": 4166,
+      "deltaSHA256": "047199ba12306260b97e3da85c7b8387a6cd5870f87fe10d48d3d5df38e2a22b",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-libffi-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-runtime-local-outer-preparation-ff770f81/libffi-dispatch.py",
+      "plan": {
+        "bindingScope": "Immutable reviewed plan and preparation map; unchanged original outer directly guards HEAD/source/spec/review.",
+        "bytes": 5808,
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/libffi/plan.json",
+        "sha256": "da01e2735ecad6d6a9d45df875d5a141bbf57b0af8235ffb703a64f570944825"
+      },
+      "profile": "libffi",
+      "proofSHA256": "5f8e9125a6c46870b34823409e10e3e6b11c646777d624e788bb696539dc6899",
+      "sha256": "2eed7bb934ce5ee34eec10720d2d28dce0c8b014bc4cd0e54f6c729219a103b4",
+      "sourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "sourceSHA256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04",
+      "specSHA256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "bytes": 4171,
+      "deltaSHA256": "1adc8cce43ca0666c3d3292d2713b2a7e6b9ae43d079a3bf1540129b0d2ee4f8",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-python3-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-runtime-local-outer-preparation-ff770f81/python3-dispatch.py",
+      "plan": {
+        "bindingScope": "Immutable reviewed plan and preparation map; unchanged original outer directly guards HEAD/source/spec/review.",
+        "bytes": 5634,
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/python3/plan.json",
+        "sha256": "7b8bd13b1c8c0a2529957198a29c221569815d0f05b374b223fc189064e33f89"
+      },
+      "profile": "python3",
+      "proofSHA256": "6894f1534cb8454eb9817e82f4413cc74c06d0276b746841cf7ec495bcac7e39",
+      "sha256": "8cfcafe0ed02d310893bcd30d65a2d822ba1765d2d12d294230a71a94345cc02",
+      "sourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "sourceSHA256": "893973f136f29c977a438d3de96d7ccc41c0a7da7f108ed09bd1b405078e3311",
+      "specSHA256": "55aeef86e277e6c71b1caeaf47555b09d5db6a04a745cb000aa32181d24852ba"
+    },
+    {
+      "bytes": 4166,
+      "deltaSHA256": "876a354542a9b858fa86fb9604db1985382b20cd74e97e2a58367023c9d0f595",
+      "outerRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-brotli-local-inputs-ff770f81-r1",
+      "path": "/Users/m1/builds/hanlin-linux-runtime-local-outer-preparation-ff770f81/brotli-dispatch.py",
+      "plan": {
+        "bindingScope": "Immutable reviewed plan and preparation map; unchanged original outer directly guards HEAD/source/spec/review.",
+        "bytes": 5080,
+        "gitCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+        "path": "docs/runtime/linux/libffi-python-brotli-source-20261209/brotli/plan.json",
+        "sha256": "23c473be693afbebdfa3afe7b2d6728ed5f6f26d601e70054993ae6a8fc9cfa0"
+      },
+      "profile": "brotli",
+      "proofSHA256": "5f675f716b25d32c4c5fb2d37f2849af96eb9b452fc72d6b35b17a9fe3c61db8",
+      "sha256": "e27983ffa4b85962ecd055a95c878b321e987b64835de171bd76c441760f7e28",
+      "sourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+      "sourceSHA256": "232a5a888faee150f36e8000b72e84aaa335a2ca51ee2f73bbd143c801a55cb5",
+      "specSHA256": "179ba42d0062ffe91f773ef6c698e1008a1e0828f7a4af3801f02d444abbdf97"
+    }
+  ],
+  "reviewBytes": 45629,
+  "reviewCopyPerformed": false,
+  "reviewExistenceAndHashGateOwner": "/root",
+  "reviewFileSuppliedByRoot": true,
+  "reviewSHA256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e",
+  "reviewTarget": "/Users/m1/builds/hanlin-linux-runtime-local-root-source-review-ff770f81/source-review.json",
+  "rootAloneDispatches": true,
+  "schema": 1,
+  "serialStopOnFirstNonAcceptingOrUnknown": true,
+  "sourceFilesWritten": false,
+  "sourceManifestSHA256": "e2997f4f743fa216faf2a67087c699e730a99a59bb235e24085a2ccece987d9c",
+  "status": "PREPARED_NOT_DISPATCHED",
+  "testsExecuted": 0
+}

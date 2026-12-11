@@ -1,0 +1,712 @@
+[
+  {
+    "application": {
+      "command": [
+        "/usr/bin/patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/selected-patches/0001-ash-exec-busybox.static.patch"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+      "exit_code": 0,
+      "selected_diff_sha256": "dfa26967cc3b1942b31b80035c99141c80b231cbd66cd92d1d907c51f38892c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    "bytes": 731,
+    "files": [
+      {
+        "new": "shell/ash.c",
+        "old": "shell/ash.c"
+      }
+    ],
+    "patch": "0001-ash-exec-busybox.static.patch",
+    "sha256": "b6a20c3c10e5cd0402a5a2e60dd3a62053fc5c9ce0b58e0c24a79cb5e52d0001",
+    "sha512_verified": true,
+    "target_diff_blocks": 1
+  },
+  {
+    "application": {
+      "command": [
+        "/usr/bin/patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/selected-patches/0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+      "exit_code": 0,
+      "selected_diff_sha256": "6966c6cbb9bc5d72c154e095aa66201b1f106ab863e1255d87aee47f31a8b109",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    "bytes": 2175,
+    "files": [
+      {
+        "new": "editors/awk.c",
+        "old": "editors/awk.c"
+      },
+      {
+        "new": "testsuite/awk.tests",
+        "old": "testsuite/awk.tests"
+      }
+    ],
+    "patch": "0002-awk-fix-handling-of-literal-backslashes-in-replaceme.patch",
+    "sha256": "64a9fbfc2d6b8c75196afda7128702f65f28a8d0bee9de8dbe933701ca0c17a2",
+    "sha512_verified": true,
+    "target_diff_blocks": 1
+  },
+  {
+    "bytes": 1088,
+    "files": [
+      {
+        "new": "util-linux/blkdiscard.c",
+        "old": "util-linux/blkdiscard.c"
+      }
+    ],
+    "patch": "0003-blkdiscard-ship-link-to-sbin-instead-of-usr-bin.patch",
+    "sha256": "e61a9eadbdc6a7c4154becccc65dbbb178ece34bb79dd56af475c69f4edb20ef",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 907,
+    "files": [
+      {
+        "new": "testsuite/hexdump.tests",
+        "old": "testsuite/hexdump.tests"
+      }
+    ],
+    "patch": "0004-hexdump-fix-regression-with-n4-e-u.patch",
+    "sha256": "f1e27fb8e59e6172306766d163eb238836ff3e2135c90d636f38b994bb31801b",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 7353,
+    "files": [
+      {
+        "new": "init/init.c",
+        "old": "init/init.c"
+      }
+    ],
+    "patch": "0005-init-add-support-for-separate-reboot-action.patch",
+    "sha256": "b5df4e08327cf7a0ea2efa19d5bc5591b40918afe5b5385369c2c3d7a5086694",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 2086,
+    "files": [
+      {
+        "new": "util-linux/mount.c",
+        "old": "util-linux/mount.c"
+      }
+    ],
+    "patch": "0006-mount-fix-parsing-proc-mounts-with-long-lines.patch",
+    "sha256": "6037320b731c4126134c3864c064bda585908316fd83e83e45acb9dceb8223e5",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1091,
+    "files": [
+      {
+        "new": "archival/libarchive/data_extract_all.c",
+        "old": "archival/libarchive/data_extract_all.c"
+      }
+    ],
+    "patch": "0007-tar-fix-TOCTOU-symlink-race-condition.patch",
+    "sha256": "5987a624819998cf22e6ad56fa1d6c8e7c6bf01b2d7715c92c617391c4efd1f0",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1375,
+    "files": [
+      {
+        "new": "networking/tunctl.c",
+        "old": "networking/tunctl.c"
+      }
+    ],
+    "patch": "0008-tunctl-fix-segfault-on-ioctl-failure.patch",
+    "sha256": "68b9417bee91f648d47592b080b7b4cdf6f59ea0c3a57c79cf6c982353ad7eff",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 3068,
+    "files": [
+      {
+        "new": "networking/wget.c",
+        "old": "networking/wget.c"
+      }
+    ],
+    "patch": "0009-wget-add-header-Accept.patch",
+    "sha256": "981be74698c5fb92d6b0eea1b1c9135b907ce5068d6df5d7de8111de9bfa8dda",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 789,
+    "files": [
+      {
+        "new": "loginutils/adduser.c",
+        "old": "loginutils/adduser.c"
+      }
+    ],
+    "patch": "0010-adduser-default-to-sbin-nologin-as-shell-for-system-.patch",
+    "sha256": "4b75169c1c4362463fad09525333b842a9c80670aebb3bd13c7881754131bb01",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "application": {
+      "command": [
+        "/usr/bin/patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/selected-patches/0011-ash-add-built-in-BB_ASH_VERSION-variable.patch"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+      "exit_code": 0,
+      "selected_diff_sha256": "df3d90d7b660cf763b3a0ccbfe11648f729a8e2e2b974a351341d1542e7a384a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    "bytes": 3333,
+    "files": [
+      {
+        "new": "shell/ash.c",
+        "old": "shell/ash.c"
+      }
+    ],
+    "patch": "0011-ash-add-built-in-BB_ASH_VERSION-variable.patch",
+    "sha256": "6207280492e21f4ac24868a2bc29db6be68c09d4f273e2912b33ae47a05ed1ac",
+    "sha512_verified": true,
+    "target_diff_blocks": 1
+  },
+  {
+    "bytes": 3136,
+    "files": [
+      {
+        "new": "include/libbb.h",
+        "old": "include/libbb.h"
+      },
+      {
+        "new": "libbb/messages.c",
+        "old": "libbb/messages.c"
+      },
+      {
+        "new": "libbb/utmp.c",
+        "old": "libbb/utmp.c"
+      },
+      {
+        "new": "util-linux/last_fancy.c",
+        "old": "util-linux/last_fancy.c"
+      }
+    ],
+    "patch": "0012-Avoid-redefined-warnings-when-buiding-with-utmps.patch",
+    "sha256": "ec516dc690f43aa1109fd50720fb8f83a457b54a713b2a1092c61b16d14769a1",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1313,
+    "files": [
+      {
+        "new": "libbb/xconnect.c",
+        "old": "libbb/xconnect.c"
+      }
+    ],
+    "patch": "0013-libbb-sockaddr2str-ensure-only-printable-characters-.patch",
+    "sha256": "1640d1b2b2a30d2b6936cb6415edce846c597fe5b1be32c6a12060e5d772dd3b",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 4906,
+    "files": [
+      {
+        "new": "modutils/modinfo.c",
+        "old": "modutils/modinfo.c"
+      }
+    ],
+    "patch": "0014-modinfo-add-k-option-for-kernel-version.patch",
+    "sha256": "7b056523114a85394cdbdcd14b691fa1e0adedf191050e5fe575b5a8adfb0821",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1063,
+    "files": [
+      {
+        "new": "util-linux/nologin.c",
+        "old": "util-linux/nologin.c"
+      }
+    ],
+    "patch": "0015-nologin-Install-applet-to-sbin-instead-of-usr-sbin.patch",
+    "sha256": "db1faf4360f46a44a65fad5df25f37ea6f2ef1e0a5f42f7c6e7451641dcc776b",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 4614,
+    "files": [
+      {
+        "new": "procps/pgrep.c",
+        "old": "procps/pgrep.c"
+      }
+    ],
+    "patch": "0016-pgrep-add-support-for-matching-against-UID-and-RUID.patch",
+    "sha256": "8dded5dfce321d4e1bac3fb8501538c49f71f51914aef40ee33ee26a0c81d47e",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 2470,
+    "files": [
+      {
+        "new": "networking/wget.c",
+        "old": "networking/wget.c"
+      }
+    ],
+    "patch": "0017-properly-fix-wget-https-support.patch",
+    "sha256": "cf0cdb5e0125ed586905948002754ce998f04078b0957f4ee0a9908a923ed2b1",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1896,
+    "files": [
+      {
+        "new": "e2fsprogs/fsck.c",
+        "old": "e2fsprogs/fsck.c"
+      }
+    ],
+    "patch": "0018-fsck-resolve-LABEL-.-UUID-.-spec-to-device.patch",
+    "sha256": "24167c359e34443ed00f4903678b317800d46a0ca3a6a7f5c5e56d677b8c5cfc",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 2322,
+    "files": [
+      {
+        "new": "networking/nslookup.c",
+        "old": "networking/nslookup.c"
+      }
+    ],
+    "patch": "0019-nslookup-sanitize-all-printed-strings-with-printable.patch",
+    "sha256": "adad195c4f3bda0b8824932375c45a2d65b285e8360224957f6855256d9e59fe",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1639,
+    "files": [
+      {
+        "new": "archival/cpio.c",
+        "old": "archival/cpio.c"
+      },
+      {
+        "new": "editors/vi.c",
+        "old": "editors/vi.c"
+      },
+      {
+        "new": "util-linux/lspci.c",
+        "old": "util-linux/lspci.c"
+      }
+    ],
+    "patch": "0020-app-location-for-cpio-vi-and-lspci.patch",
+    "sha256": "8a7804692e81f0fdbbb03e1237ebd2942d54b0445fc9dc4d47fc3b15d64637f1",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 2374,
+    "files": [
+      {
+        "new": "networking/udhcp/d6_dhcpc.c",
+        "old": "networking/udhcp/d6_dhcpc.c"
+      },
+      {
+        "new": "networking/udhcp/dhcpc.c",
+        "old": "networking/udhcp/dhcpc.c"
+      }
+    ],
+    "patch": "0021-udhcpc-set-default-discover-retries-to-5.patch",
+    "sha256": "1e7417f0fb7856f0542879e4752c0e6fdc013870e3959c57bdccc425077ed40b",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 6299,
+    "files": [
+      {
+        "new": "networking/ping.c",
+        "old": "networking/ping.c"
+      }
+    ],
+    "patch": "0022-ping-make-ping-work-without-root-privileges.patch",
+    "sha256": "49e609cb9b8a3fef8a03f15a21416800e4d7a7762fd4647bb32097339d7b9091",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 5465,
+    "files": [
+      {
+        "new": "miscutils/fbsplash.c",
+        "old": "miscutils/fbsplash.c"
+      }
+    ],
+    "patch": "0023-fbsplash-support-console-switching.patch",
+    "sha256": "888f85dcb2236b3775ba6eecb4f47f1201e2c23f33ab70dcf1ff79d90fd41c3c",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 5654,
+    "files": [
+      {
+        "new": "miscutils/fbsplash.c",
+        "old": "miscutils/fbsplash.c"
+      }
+    ],
+    "patch": "0024-fbsplash-support-image-and-bar-alignment-and-positio.patch",
+    "sha256": "1a65d14229948ab8c45f7f570c43c7e8dd7c267c0d9ae107d46643bb8a604efc",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 13859,
+    "files": [
+      {
+        "new": "modutils/Config.src",
+        "old": "modutils/Config.src"
+      },
+      {
+        "new": "modutils/depmod.c",
+        "old": "modutils/depmod.c"
+      },
+      {
+        "new": "modutils/modprobe.c",
+        "old": "modutils/modprobe.c"
+      },
+      {
+        "new": "modutils/modutils.c",
+        "old": "modutils/modutils.c"
+      },
+      {
+        "new": "modutils/modutils.h",
+        "old": "modutils/modutils.h"
+      }
+    ],
+    "patch": "0025-depmod-support-generating-kmod-binary-index-files.patch",
+    "sha256": "40f91f6c255799458f6791821da6fe490b2ee78f86a81ed6d127329e6d205377",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 2470,
+    "files": [
+      {
+        "new": "editors/diff.c",
+        "old": "editors/diff.c"
+      }
+    ],
+    "patch": "0026-Add-flag-for-not-following-symlinks-when-recursing.patch",
+    "sha256": "2a5f27cf094214094a2c1e11b331b4f58f7fa718afbfe0674dd8e0e8070ee6ac",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 3487,
+    "files": [
+      {
+        "new": "networking/udhcp/d6_dhcpc.c",
+        "old": "networking/udhcp/d6_dhcpc.c"
+      },
+      {
+        "new": "networking/udhcp/dhcpc.c",
+        "old": "networking/udhcp/dhcpc.c"
+      }
+    ],
+    "patch": "0027-udhcpc-Don-t-background-if-n-is-given.patch",
+    "sha256": "19d1b57c8211138cd06cd26ec0a15c025df5b54b4a95994cd6b226afae1e40bf",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1011,
+    "files": [
+      {
+        "new": "testsuite/tar.tests",
+        "old": "testsuite/tar.tests"
+      }
+    ],
+    "patch": "0028-tests-fix-tarball-creation.patch",
+    "sha256": "a80ab35251ce8f630d68824839de1079da874a39310b841efb81edba60990a81",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1258,
+    "files": [
+      {
+        "new": "testsuite/date/date-timezone",
+        "old": "testsuite/date/date-timezone"
+      }
+    ],
+    "patch": "0029-tests-musl-doesn-t-seem-to-recognize-UTC0-as-a-timez.patch",
+    "sha256": "0fd3ed05b434543c504603613576e389655dc724d7b88bf7c6b114b7d95aa635",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1661,
+    "files": [
+      {
+        "new": "libbb/hash_md5_sha.c",
+        "old": "libbb/hash_md5_sha.c"
+      }
+    ],
+    "patch": "0030-Hackfix-to-disable-HW-acceleration-for-MD5-SHA1-on-x.patch",
+    "sha256": "4705cf2f479bf0fa3e182f55c12e43e77f9e289a9b887c8189a47e219ce69122",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 6560,
+    "files": [
+      {
+        "new": "include/libbb.h",
+        "old": "include/libbb.h"
+      },
+      {
+        "new": "libbb/Kbuild.src",
+        "old": "libbb/Kbuild.src"
+      },
+      {
+        "new": "libbb/match_fsopts.c",
+        "old": "libbb/match_fsopts.c"
+      },
+      {
+        "new": "util-linux/umount.c",
+        "old": "util-linux/umount.c"
+      }
+    ],
+    "patch": "0031-umount-Implement-O-option-to-unmount-by-mount-option.patch",
+    "sha256": "59ff9c3e018b6d4cd72c5dcbf2bb9608cb2789ef47534bc7698f7298c7afd1d7",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 8082,
+    "files": [
+      {
+        "new": "findutils/find.c",
+        "old": "findutils/find.c"
+      },
+      {
+        "new": "include/libbb.h",
+        "old": "include/libbb.h"
+      },
+      {
+        "new": "libbb/recursive_action.c",
+        "old": "libbb/recursive_action.c"
+      }
+    ],
+    "patch": "0032-find-fix-xdev-depth-and-delete.patch",
+    "sha256": "9ffbdc73e4c620339e81da6b6b786cb7548b09b1294110cd270f374c8acc65bd",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "application": {
+      "command": [
+        "/usr/bin/patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/selected-patches/0033-awk.c-fix-CVE-2023-42366-bug-15874.patch"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+      "exit_code": 0,
+      "selected_diff_sha256": "b5102b293d98801e393d5a058fc04fc505bbbcc2924c1680bc7ab4479c5b57da",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+    },
+    "bytes": 926,
+    "files": [
+      {
+        "new": "editors/awk.c",
+        "old": "editors/awk.c"
+      }
+    ],
+    "patch": "0033-awk.c-fix-CVE-2023-42366-bug-15874.patch",
+    "sha256": "681cbf698f027b33476f9c426dbd4c8b1478f50f671dd555f7dd35417c7c83af",
+    "sha512_verified": true,
+    "target_diff_blocks": 1
+  },
+  {
+    "bytes": 1646,
+    "files": [
+      {
+        "new": "testsuite/awk.tests",
+        "old": "testsuite/awk.tests"
+      }
+    ],
+    "patch": "0034-awk-Mark-test-for-handling-of-start-of-word-pattern-.patch",
+    "sha256": "4ca5a433ce8ebacfdc687d5296dbed2fcd40893f730b746e8d1c3607d9bf56ca",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1225,
+    "files": [
+      {
+        "new": "sysklogd/syslogd.c",
+        "old": "sysklogd/syslogd.c"
+      }
+    ],
+    "patch": "0035-syslogd-fix-wrong-OPT_locallog-flag-detection.patch",
+    "sha256": "048c50d97e2b3bf37fb2f7e74303d6d669351463f1299a0444a9d1154dafb05f",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 1642,
+    "files": [
+      {
+        "new": "networking/netstat.c",
+        "old": "networking/netstat.c"
+      }
+    ],
+    "patch": "0036-Fix-CVE-2024-58251-sanitize-process-names-when-calli.patch",
+    "sha256": "e5e21d4528e62c0f3459ee77c091007381df901e1557e2039dfef9e20c5a9458",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 708,
+    "files": [
+      {
+        "new": "testsuite/hexdump.tests",
+        "old": "testsuite/hexdump.tests"
+      }
+    ],
+    "patch": "0037-Skip-additional-hexdump-test-on-big-endian-systems.patch",
+    "sha256": "b8b065f1ef0ed63f6f86487a705bf74fb934bd175f8ad8430fab287fc29a3865",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "application": {
+      "command": [
+        "/usr/bin/patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/selected-patches/0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+      "exit_code": 0,
+      "selected_diff_sha256": "826c3d0b51e39d395db0685ee9f91069c747a330c9f540b8e9e8c9628dc858f4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    "bytes": 1237,
+    "files": [
+      {
+        "new": "shell/ash.c",
+        "old": "shell/ash.c"
+      }
+    ],
+    "patch": "0038-ash-clear-bb_got_signal-for-non-interactive-shell.patch",
+    "sha256": "c94fb2ec3b1c844728dbb8946821518cf625768a5e9d76736004adbfaa1c0bc1",
+    "sha512_verified": true,
+    "target_diff_blocks": 1
+  },
+  {
+    "bytes": 1136,
+    "files": [
+      {
+        "new": "util-linux/lsblk.c",
+        "old": "util-linux/lsblk.c"
+      }
+    ],
+    "patch": "0039-Install-lsblk-to-bin-instead-of-usr-bin.patch",
+    "sha256": "8ac18fa35c332e2cab5dcf858d7d2e72655f553d6362680e449030035135aa3b",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "application": {
+      "command": [
+        "/usr/bin/patch",
+        "--batch",
+        "--forward",
+        "--fuzz=0",
+        "-p1",
+        "-i",
+        "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/selected-patches/0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+      "exit_code": 0,
+      "selected_diff_sha256": "50bf94241569d739c00599df936d293d51f3acfcc6634393a5c89cd70234f2db",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+    },
+    "bytes": 5333,
+    "files": [
+      {
+        "new": "shell/ash.c",
+        "old": "shell/ash.c"
+      }
+    ],
+    "patch": "0040-ash-fix-out-of-bounds-read-in-ifsbreakup.patch",
+    "sha256": "c6ca6ab957e3dd77242b82dd1f6b1a06a48a671f0631d7dd867a82706867e521",
+    "sha512_verified": true,
+    "target_diff_blocks": 1
+  },
+  {
+    "bytes": 1484,
+    "files": [
+      {
+        "new": "miscutils/less.c",
+        "old": "miscutils/less.c"
+      }
+    ],
+    "patch": "0041-less-Support-the-T-option.patch",
+    "sha256": "75fff8bd00e0db824b60c594cf000870069700e12f2b9072b33a56b399f382b7",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  },
+  {
+    "bytes": 4620,
+    "files": [
+      {
+        "new": "modutils/modutils.c",
+        "old": "modutils/modutils.c"
+      }
+    ],
+    "patch": "0042-modprobe-Check-for-ELF-header-to-determine-if-module.patch",
+    "sha256": "6f8327fd1d7f0d8a88d51bff503121588990ead733f75d586a251466aab889ec",
+    "sha512_verified": true,
+    "target_diff_blocks": 0
+  }
+]

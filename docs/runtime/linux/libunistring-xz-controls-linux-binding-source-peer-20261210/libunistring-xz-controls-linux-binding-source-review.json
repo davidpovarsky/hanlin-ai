@@ -1,0 +1,291 @@
+{
+  "accounting": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "rootSuppliedAcceptedRows": 239,
+    "rootSuppliedRemainingRows": 27,
+    "rootSuppliedTotalRows": 266
+  },
+  "actual": "NOT_RUN",
+  "author": "quality_upstream",
+  "conclusion": "FOUR_LITERAL_LINUX_BINDING_AND_DEPENDENT_METADATA_AGREE_WITH_CLOSED_MAC_BASELINE",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "hostQualificationBoundary": {
+    "capacity": "No current capacity claim or admission is made. Root resource observations remain separate private attribution.",
+    "futurePaths": "Source metadata only; no proposed preparation/output path was probed or created by this reviewer.",
+    "identitySource": "Root-supplied metadata only; neither author nor reviewer ran an interpreter or host probe.",
+    "macPinnedXcodeCompatibility": "NOT_RUN independently. A future Linux result cannot qualify the original Mac Python3.9/Xcode runtime.",
+    "rootReportedPythonVersion": "3.12.16",
+    "rootSelectedPlatform": "Linux x86_64",
+    "runtimeCapability": "_lzma availability, integrity support, fixture generation, actual case results, performance and encoder allocations remain unobserved.",
+    "versionPredicate": "No version guard existed in the baseline and none is introduced. The executable-path identity check is unchanged except its fixed literal."
+  },
+  "independentChecks": {
+    "allOtherPlanAndEntryFieldsExact": true,
+    "argv": "Only interpreter, fixed script path and updated plan digest differ; nice19, isolated/no-bytecode flags, one-shot flag and argument order remain exact.",
+    "documentation": "README/limitations identify Linux as a separate binding and preserve independent Mac NOT_RUN status. Historical frozen case-specification bytes are unchanged.",
+    "entryChangedTopLevelKeys": [
+      "argv",
+      "environment",
+      "futureOutput",
+      "futurePreparation",
+      "plan",
+      "rootStagingRequired",
+      "source",
+      "workingDirectory"
+    ],
+    "environment": "Only TMPDIR changes to the new owned output; all other minimal-environment entries are exact.",
+    "exactForwardInverse": {
+      "forwardExact": true,
+      "generatedDeltaExact": {
+        "bytes": 1513,
+        "sha256": "cdfc0864e4c56ac81776f26395d2451ed6c738035a24fecb346b85c1a1bec55c"
+      },
+      "inverseExact": true,
+      "transforms": 4
+    },
+    "importsExact": 19,
+    "literalChanges": [
+      {
+        "change": "Fixed future Mac preparation path to the exact root-selected isolated Linux preparation path.",
+        "site": "PREPARATION"
+      },
+      {
+        "change": "Fixed future Mac output path to a distinct root-selected Linux output path.",
+        "site": "RESULT_ROOT"
+      },
+      {
+        "change": "Pinned Xcode executable path to the exact root-selected Linux Python executable path.",
+        "site": "main executable identity guard"
+      },
+      {
+        "change": "Xcode label to Linux label; the refusal predicate and comparison remain unchanged.",
+        "site": "main refusal label"
+      }
+    ],
+    "mainChanges": "Exactly two strings: executable path and matching refusal label.",
+    "manifest": "All13 file lengths and SHA256 values agree with the frozen candidate map. Dependent source proof/delta/manifest replace metadata while preserving the saved Mac cohort.",
+    "metadataFullTextInverses": [
+      {
+        "after": {
+          "bytes": 8436,
+          "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+        },
+        "before": {
+          "bytes": 8361,
+          "sha256": "eb54d6c9e3d2057557fcb7fd55bc76c9ecaad55fce917e4542bc892357b0b16e"
+        },
+        "fullTextInverseExact": true,
+        "path": "plan.json"
+      },
+      {
+        "after": {
+          "bytes": 4180,
+          "sha256": "c0a14a03d5dbe355d8b0f52ff69f4c38c4673187bfc237e207543e39507ddc92"
+        },
+        "before": {
+          "bytes": 4079,
+          "sha256": "bf93d048751697809ac27dfdf3b33f0c0e5e009df749d58326cd61a2a412b6b9"
+        },
+        "fullTextInverseExact": true,
+        "path": "exact-invocation.json"
+      },
+      {
+        "after": {
+          "bytes": 1816,
+          "sha256": "c2a9e712225e8f2f6eab6b90a5fa7071f922ef3b67b56feb4d9fe24b7560450a"
+        },
+        "before": {
+          "bytes": 1662,
+          "sha256": "11cb0415cedab07e71eb4095d6ba648b4ecf85369d4d84c8b6a57b12a95ea2ba"
+        },
+        "fullTextInverseExact": true,
+        "path": "limitations.json"
+      },
+      {
+        "after": {
+          "bytes": 3959,
+          "sha256": "cf7f0fb790e3b7cad3653381e73aaf085dc18f019714b53ebcd46aec117ff28e"
+        },
+        "before": {
+          "bytes": 2841,
+          "sha256": "e3abe7ba31b2bdf0f0c841d3ecc460ce577dd7a6c6f283cbce7e3631ede19cba"
+        },
+        "fullTextInverseExact": true,
+        "path": "README.md"
+      }
+    ],
+    "newFlagOrResolverOrVersionGuard": false,
+    "noStructuralDriverChange": true,
+    "nonStringASTExact": true,
+    "nonStringConstantsExact": 224,
+    "onlyChangedDefinition": "main",
+    "originalOUTPUTAssignmentsExact": true,
+    "otherDefinitionsExact": 23,
+    "planChangedTopLevelKeys": [
+      "driverIdentity",
+      "driverSHA256",
+      "outputDirectory",
+      "preparationDirectory",
+      "runtimeAvailability"
+    ],
+    "same16CasesAndExpectedOutcomes": true,
+    "sameFourCollectorInputs": true,
+    "sourcePlanEntryIdentitiesJoined": true,
+    "targetFunctionPeerSpan": {
+      "bytes": 3208,
+      "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+    },
+    "unchangedRuntimeInputs": {
+      "case-specifications.json": {
+        "bytes": 6676,
+        "sha256": "a74877d00f4c5c3bf04addfc6878f7b7cf92ceb21ae3afce0a8dd8d98652c821"
+      },
+      "inputs/collect_libunistring_source.py": {
+        "bytes": 34853,
+        "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+      },
+      "inputs/collector-plan.json": {
+        "bytes": 6661,
+        "sha256": "3d366ffc22fa55c65b003f10726ed4b5bb3e88954f6ba424aa0a55b1ab9317af"
+      },
+      "inputs/reference-bindings.json": {
+        "bytes": 2780,
+        "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+      },
+      "inputs/xz-codec-policy.json": {
+        "bytes": 853,
+        "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+      }
+    },
+    "wholeCollectorExact": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    }
+  },
+  "independentProof": {
+    "bytes": 8186,
+    "sha256": "1b40a842cd9c3ced57906bc8922f673d509b9cc71dc5d93bae68b9265dc9392e"
+  },
+  "limitations": [
+    "This source peer is not a codec PASS, target import or runtime acceptance.",
+    "No arbitrary source/output/interpreter option is added; the frozen Linux binding remains fixed.",
+    "The baseline unknown-check/no-progress/compressed-cap-crossing coverage exclusions remain.",
+    "The unchanged decoder64MiB memlimit does not bound encoder/process RSS;1GiB remains a forecast.",
+    "No original references, actual archive, HTTP, tar inspection, production lifecycle or native/product acceptance is established.",
+    "No original Mac result is inferred from a prospective Linux run."
+  ],
+  "nextBoundary": "Root alone stages exact bytes, confirms the selected environment/admission, binds its original supervision and performs any one actual. No execution authorization is supplied by this peer.",
+  "preservedControlContract": {
+    "RAMForecastBytes": 1073741824,
+    "closeoutReserveSeconds": 30,
+    "codecCases": 16,
+    "collectorMainAuthHTTPOrTarScheduled": false,
+    "diskMarginBytes": 67108864,
+    "firstFailureAndOptionalCapabilityGaps": "Preserved byte-for-byte through unchanged definitions and inverse; unsupported optional cases remain NOT_RUN rather than passed.",
+    "functionUnderControlChanged": false,
+    "maximumExpandedTemporaryBytes": 67108864,
+    "maximumFixtureAggregateBytes": 2097152,
+    "maximumOneSyntheticFixtureBytes": 262144,
+    "maximumRetainedOutputBytes": 4194304,
+    "onlyCollectorGlobalOverride": "OUTPUT, restored in finally",
+    "outer": "No outer is authored or bound by this source successor. The unchanged proposed root control outer remains120 wait/5 TERM/2 KILL, external210, with separate root binding and admission.",
+    "ownedDiskForecastBytes": 100663296,
+    "productionNumericCapsChanged": false,
+    "proposalGroups": 11,
+    "ramForecastIsHardQuota": false,
+    "retry": false,
+    "totalSeconds": 120,
+    "workSeconds": 90
+  },
+  "prohibitedActionsNotPerformed": [
+    "Target import/compile/codec/fixture/control execution",
+    "Archive/payload reads",
+    "Git/network/API",
+    "Resource/process probes",
+    "Canonical or author-source changes"
+  ],
+  "reusedIndependentBaselinePeer": {
+    "baselineMacAuthorFreeze": {
+      "bytes": 6388,
+      "sha256": "8b57fc2e34db6ccef941b7f0bc637c1e5bee8e26b44c030ce12019a5c39c1454"
+    },
+    "baselineMacDriver": {
+      "bytes": 35938,
+      "sha256": "18d7f6a0e7c1b33b4ef5059ac8c30ec9b8611a17e4306f69cbab0b00ac4a1e01"
+    },
+    "decision": "NO_BLOCKING_SOURCE_FINDINGS; all controls NOT_RUN; exact Mac entry and resource/coverage limitations explicit.",
+    "freeze": {
+      "bytes": 1219,
+      "sha256": "c0bbee64d1240f38ef4155ea2100b504a0dddb806362990e0958b95e2affe57f"
+    },
+    "manifest": {
+      "bytes": 248,
+      "sha256": "f526d1870c9c7ed20f71d206fee9a56aef09110fa321516a8bb57660f3db284f"
+    },
+    "report": {
+      "bytes": 18957,
+      "name": "libunistring-xz-controls-source-review.json",
+      "sha256": "3e8ac35544cc2142b83fe1452f58b8dda6aa5d25bc6ec2b72a5517fc2941b887"
+    },
+    "reuse": "The baseline16-case behavior, fixture/refusal semantics,13 original helpers, decoder isolation and bounded output were already independently reviewed. This peer verifies their source preservation through the new binding."
+  },
+  "reviewer": "upstream_gate",
+  "reviewerHistory": {
+    "metadataStops": 0,
+    "originalAuthorAndMacCohortsChanged": false,
+    "sourceCorrectionsRequested": false
+  },
+  "schemaVersion": 1,
+  "scope": "Narrow inert-source and metadata review of the Linux host binding only; no repeated codec-case, collector or original-authentication audit.",
+  "sourceBaseCommit": "64be999747d2c9cf547f97235b06fdbf7316c040",
+  "sourceCommit": null,
+  "sourceOnly": true,
+  "state": "CLOSED_INDEPENDENT_SOURCE_REVIEW",
+  "target": {
+    "authorFreeze": {
+      "bytes": 4710,
+      "sha256": "4b662d4afe3869e9cdc9a55b561ade1f2badcce223ea1610e5c2a951b894be66"
+    },
+    "authorProof": {
+      "bytes": 7486,
+      "sha256": "a01fee24e17f9250b050a543b2ae3ddd3e5e807c895210fb52bc3a5ecb82960c"
+    },
+    "candidateBytes": 117161,
+    "candidateFiles": 13,
+    "driver": {
+      "bytes": 35977,
+      "sha256": "d06fd3ab999e360cefd7909e498e9d7fc07444c9aa07402695baeca4cd9ffea2"
+    },
+    "driverDelta": {
+      "bytes": 1513,
+      "sha256": "cdfc0864e4c56ac81776f26395d2451ed6c738035a24fecb346b85c1a1bec55c"
+    },
+    "driverJournal": {
+      "bytes": 2939,
+      "sha256": "eb64eb4b67bc67df001629b952a8f372ff332e137d36a4aa5813be4d94513d75"
+    },
+    "entry": {
+      "bytes": 4180,
+      "sha256": "c0a14a03d5dbe355d8b0f52ff69f4c38c4673187bfc237e207543e39507ddc92"
+    },
+    "manifest": {
+      "bytes": 1971,
+      "sha256": "2e5b1fb150037269da3365793955b594ccc1f328dfc85ad02e033d608b44412f"
+    },
+    "metadataJournal": {
+      "bytes": 45855,
+      "sha256": "24479daa0780d5312cd149b4b82bbd52e3f792004e43488b3ffd78eebca5041d"
+    },
+    "plan": {
+      "bytes": 8436,
+      "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+    }
+  }
+}

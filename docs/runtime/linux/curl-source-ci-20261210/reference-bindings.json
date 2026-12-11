@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 7759,
+      "gitBlobID": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/APKBUILD",
+      "sha256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f"
+    },
+    {
+      "bytes": 10776,
+      "gitBlobID": "0456fe4c1f66180ddcadef0ae731c78c624cc9b7",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/response.body",
+      "sha256": "6d0db57c4aa31d45dc7b139d30fe214ca969085b9e0763962d9b3b1d8d812713"
+    },
+    {
+      "bytes": 1908,
+      "gitBlobID": "900b86f9837dd30d4e2ca18f3963de0bcdc90636",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/response-receipt.json",
+      "sha256": "209b5970d6712a0091d6897a45bc2fc8481c9fa4f4db22409896cbc721578dd7"
+    },
+    {
+      "bytes": 696,
+      "gitBlobID": "02231703112124033c72ae948a3b5f4ac0164c2e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/request.json",
+      "sha256": "d39150f39874da658dfbcd49a6f96c8d5355eb676517b7b7f522cd9eb13a383d"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "b27d1c615d9ff0d2a3f621f499bf0ff16eeb75fa",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/authenticated-source.json",
+      "sha256": "ba9c958c0dca1e5bd7f93e4f7f96ad7061fd172aacb4925c0e7a3591469f980f"
+    },
+    {
+      "bytes": 6934,
+      "gitBlobID": "bd2bc686ea6301a420ed75efccb8aad8b6b93260",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/lexical-declarations.json",
+      "sha256": "a8a82a3b38c882f2ddb893ca4884b05ef1a0fa157d697ced8245a43e7de8fd26"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact original Curl recipe/API and installed-ledger blobs. Authorized offline cat-file type/size/blob reads retained original bytes. This source preparation did not execute the target authenticator."
+}

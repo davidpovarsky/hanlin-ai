@@ -1,0 +1,86 @@
+{
+  "argv": [
+    "/usr/bin/swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swipterm-poc-source",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swift-build",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/private-cache",
+    "--config-path",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/private-config",
+    "--security-path",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/private-security",
+    "--disable-dependency-cache",
+    "-c",
+    "release",
+    "-j",
+    "2"
+  ],
+  "environmentOverrides": {
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/clang-module-cache",
+    "SWIFTPM_MODULECACHE_OVERRIDE": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swift-module-cache",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/tmp/"
+  },
+  "sourceCommit": "2da28038875fd4941ac37b0c1799ea5f0f57e8de",
+  "upstreamRevision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "startedAt": "2026-12-08T10:57:22.052556+00:00",
+  "durationSeconds": 21.683978500000002,
+  "exitCode": 0,
+  "limitFailure": null,
+  "allocationObservations": [
+    {
+      "elapsedSeconds": 0.0016210829999999676,
+      "allocatedBytes": 10514432,
+      "freeDataVolumeBytes": 70093316096
+    },
+    {
+      "elapsedSeconds": 3.16162025,
+      "allocatedBytes": 11345920,
+      "freeDataVolumeBytes": 70092414976
+    },
+    {
+      "elapsedSeconds": 6.217291833,
+      "allocatedBytes": 143745024,
+      "freeDataVolumeBytes": 69959647232
+    },
+    {
+      "elapsedSeconds": 9.287462041000001,
+      "allocatedBytes": 207548416,
+      "freeDataVolumeBytes": 69937573888
+    },
+    {
+      "elapsedSeconds": 12.450910875,
+      "allocatedBytes": 243011584,
+      "freeDataVolumeBytes": 69902065664
+    },
+    {
+      "elapsedSeconds": 15.537478415999999,
+      "allocatedBytes": 243552256,
+      "freeDataVolumeBytes": 69903015936
+    },
+    {
+      "elapsedSeconds": 18.6616615,
+      "allocatedBytes": 258244608,
+      "freeDataVolumeBytes": 69885980672
+    }
+  ],
+  "scope": "Exact original-package benchmark POC built on Mac2; not full upstream producer rebuild",
+  "binary": {
+    "path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/swift-build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "bytes": 34906088,
+    "sha256": "39da532b58501c0c90a1ad6f64371eb359ac22b55ab01c91780dbce2a9f466af"
+  },
+  "handoffFilesUnchanged": true,
+  "stdout": {
+    "path": "evidence/swipterm-build.stdout.log",
+    "bytes": 658,
+    "sha256": "6782da37f7c8a9d96435253f42d6814e0c065a2f99af20387a0c950b7983f839"
+  },
+  "stderr": {
+    "path": "evidence/swipterm-build.stderr.log",
+    "bytes": 58659,
+    "sha256": "2315a29a5c4effb91ed60401df05a2e6d9031037a5483e9a4e3e430989287b6d"
+  }
+}

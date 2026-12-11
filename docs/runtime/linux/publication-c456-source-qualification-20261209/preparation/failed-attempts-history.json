@@ -1,0 +1,31 @@
+{
+  "fifth": {
+    "closeoutSHA256": "e03b4ba97f9cff22956080d383dd65fa36d60a149a3e9d5113f9f153fe148879",
+    "status": "FAILED_MISSING_CONTENT_ARGUMENTS_BEFORE_GIT_OR_LIVE_QUERY",
+    "terminalSHA256": "e28c5081ed2617dac99ecdbb662f7557b5bf2304ebf59100d5654fc5c94f7d01"
+  },
+  "firstFour": {
+    "count": 4,
+    "priorFinalBindingPeerSHA256": "518cedd6883a0b3da6a559dc203f19311468ee3173fd64c5106eac4159ea3426",
+    "priorReviewedAuditSHA256": "ca5dc559656431f32e1370c85c12714fc686e0073ea26a26678d35d705cf482e",
+    "scope": "Inherited already-closed history bound by the prior audit, its final source peer and retained body; no original operation or historical source review repeated.",
+    "status": "FAILED_PRESERVED"
+  },
+  "newOperationAuthorized": false,
+  "originalsUnmodified": true,
+  "schema": 1,
+  "sixth": {
+    "auditSourceSHA256": "ca5dc559656431f32e1370c85c12714fc686e0073ea26a26678d35d705cf482e",
+    "capturedTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+    "comparison": {
+      "bytes": 1185,
+      "sha256": "6fe4f03b29b24c9f7a20c51ffadf6261b8c27e0a7267d49f4d18614619ad8e4f"
+    },
+    "newSourceQualificationIsAdditive": true,
+    "oldTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "status": "FAILED_AT_CAPTURED_HOST_TREE_EQUALITY_BEFORE_PR_QUERY_OR_PUBLICATION",
+    "stoppedCaptureSHA256": "fdacb84cfeccfedcfd9459f6ba71e392e11f26bd349398cb4e56369c2d13d3d6"
+  },
+  "sourceOnlyReferenceProjection": true,
+  "status": "ALL_SIX_PRIOR_AUDITS_REMAIN_FAILED"
+}

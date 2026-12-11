@@ -1,0 +1,640 @@
+{
+  "commands": [
+    {
+      "bytes": 7746,
+      "command": [
+        "git",
+        "show",
+        "872973f39cd81e480f87a6a770c5476479fd3a4f:docs/runtime/linux/npm-pip-local-results-20261209/manifest.json"
+      ],
+      "exit": 0,
+      "sha256": "4a98a19b3260a526a2bc936f396469092bbb12c3690b6695c1198ce3e3e41769",
+      "stderr": ""
+    },
+    {
+      "bytes": 8630,
+      "command": [
+        "git",
+        "show",
+        "872973f39cd81e480f87a6a770c5476479fd3a4f:docs/runtime/linux/npm-pip-local-results-20261209/closure.json"
+      ],
+      "exit": 0,
+      "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638",
+      "stderr": ""
+    },
+    {
+      "bytes": 6661,
+      "command": [
+        "git",
+        "show",
+        "872973f39cd81e480f87a6a770c5476479fd3a4f:docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json"
+      ],
+      "exit": 0,
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c",
+      "stderr": ""
+    },
+    {
+      "bytes": 2921,
+      "command": [
+        "git",
+        "show",
+        "872973f39cd81e480f87a6a770c5476479fd3a4f:docs/runtime/linux/npm-pip-local-results-20261209/README.md"
+      ],
+      "exit": 0,
+      "sha256": "38fa38ba2f43cda0b48c6842fa006cf7f713f7f70ea96aba674bf07e7e8c7f4d",
+      "stderr": ""
+    }
+  ],
+  "commit": "872973f39cd81e480f87a6a770c5476479fd3a4f",
+  "finishedUTC": "2026-12-09T02:16:17.594272+00:00",
+  "prefix": "docs/runtime/linux/npm-pip-local-results-20261209",
+  "records": {
+    "README.md": {
+      "bytes": 2921,
+      "record": "# Three original npm and pip local inputs \u2014 retained actual results\n\nThe two root-dispatched original collectors completed successfully on 2026-12-09 UTC: npm two inputs and py3-pip one. There were three HTTP 200 responses, no retries or alternate requests, and 15,262 decoded original-source bytes bound to 21,735 raw API-response bytes. This closure uses already saved text only. It repeats no request, collector, job retrieval, process observation, archive operation, source execution or test.\n\nThe executed clean controller was a69f2a2c34c51d64daaf2e19266d7e105434c39c. All 23 original capture-manifest payloads are matched. The result retains 33 exact original raw text files; eight byte-identical captured collector/specification/dispatcher/review files reference existing canonical Git identities. The 21 prepared source files, 29-file source-review bundle, 11 outer-preparation files and root authorization remain in canonical root commit 2805c5277d8e67909792d12e0dda357e745e6e9f and are not duplicated.\n\nEach original stdout is JSONL with one progress row per input and a final row bound to its summary. npm collector duration was 1.08469175 seconds and py3-pip was 0.28876012500000003 seconds. These measure source custody, not runtime performance. The original 600-second outer and 570-plus-30-second collector bounds are unchanged; the saved Sentinel timeout is 660 seconds. The historical eight-input reader's first 640-second assumption failure remains at its original immutable location; it is not reattributed to either current operation.\n\nEach saved root-closeout is checked explicitly: saved PID matches the original dispatcher, normal leader reap and empty temporary directory are true, and the later numeric PID probe records exit 1 with empty stdout/stderr. Cleanup evidence remains limited to those saved observations; no arbitrary descendant or host-clearance claim is made. acceptedForSerialNextDecision controls only the root's serial decision and grants no product acceptance. The saved npm closeout precedes the pip dispatch.\n\nThe three exact original checksum rows reconcile against the complete 114-row prior custody set. The additive ledger advances to 117 of 266, leaving 149 unresolved. Its historical original ledger remains unchanged at 76. The archive-hint gap remains 32. npm-12.2.3.tgz and pip-26.2.1.tar.gz remain uncollected. Neither a checksum-row count nor source custody proves complete corresponding source, target-selected build inputs, full notices, source-to-binary correspondence, legal or security clearance, product acceptance or redistribution permission.\n\nAll three decoded source texts retain their original headers/notices and attribution byte-for-byte. No patch, shell, package, certificate trust, security behavior or vulnerability reproducer is applied, changed or executed. All product, legal, security, corresponding-source and distribution gates remain false.\n",
+      "sha256": "38fa38ba2f43cda0b48c6842fa006cf7f713f7f70ea96aba674bf07e7e8c7f4d"
+    },
+    "closure.json": {
+      "bytes": 8630,
+      "record": {
+        "G0Approved": false,
+        "archiveOperations": 0,
+        "attempts": [
+          {
+            "alternateRequests": 0,
+            "arbitraryDescendantOrHostClearanceClaimed": false,
+            "authenticatedInputs": 2,
+            "collectorSeconds": 1.08469175,
+            "collectorStatus": "ALL_2_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+            "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+            "decodedBytes": 659,
+            "dispatch": {
+              "bytes": 1951,
+              "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+            },
+            "httpRequests": 2,
+            "jobID": "job_55e209c59a23",
+            "normalLeaderReaped": true,
+            "oneSavedLaterNumericPIDProbeAbsent": true,
+            "originalCaptureManifest": {
+              "bytes": 2613,
+              "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+            },
+            "originalCapturePayloadCount": 14,
+            "outerFinishedUTC": "2026-12-09T02:08:01.356619+00:00",
+            "outerSeconds": 1.300914125,
+            "outerStartedUTC": "2026-12-09T02:08:00.055550+00:00",
+            "pid": 23000,
+            "profile": "npm",
+            "profileQualified": true,
+            "rawResponseBytes": 1785,
+            "requestRetries": 0,
+            "rootAcceptedOnlyForSerialNextDecision": true,
+            "savedLaterNumericPIDProbe": {
+              "exit": 1,
+              "stderr": "",
+              "stdout": ""
+            },
+            "savedRootCloseout": {
+              "bytes": 984,
+              "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+            },
+            "savedRootCloseoutUTC": "2026-12-09T02:08:32.147696+00:00",
+            "savedTmpEmpty": true,
+            "sentinelSeconds": 1.45,
+            "sentinelTimeoutSeconds": 660,
+            "signalsSentByOriginalOuter": 0,
+            "source": {
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+              "sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79"
+            },
+            "sourceScope": {
+              "bytes": 4085,
+              "gitBlobID": "16e08d7a2444e9d9cfa37ccfc1a41f2e05397307",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/source-scope.json",
+              "sha256": "d1a69dddbc035ac3656a9fa1fc0946611328272a67e305752d5f5bad8805336b"
+            },
+            "specification": {
+              "bytes": 1767,
+              "gitBlobID": "91a4129efec35185de71d308788d43285bf22400",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/npm/specification.json",
+              "sha256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+            },
+            "summary": {
+              "bytes": 2931,
+              "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+            },
+            "terminal": {
+              "bytes": 2569,
+              "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+            }
+          },
+          {
+            "alternateRequests": 0,
+            "arbitraryDescendantOrHostClearanceClaimed": false,
+            "authenticatedInputs": 1,
+            "collectorSeconds": 0.28876012500000003,
+            "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+            "controllerCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+            "decodedBytes": 14603,
+            "dispatch": {
+              "bytes": 1963,
+              "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+            },
+            "httpRequests": 1,
+            "jobID": "job_1b3b7d99797f",
+            "normalLeaderReaped": true,
+            "oneSavedLaterNumericPIDProbeAbsent": true,
+            "originalCaptureManifest": {
+              "bytes": 1756,
+              "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+            },
+            "originalCapturePayloadCount": 9,
+            "outerFinishedUTC": "2026-12-09T02:08:38.900647+00:00",
+            "outerSeconds": 0.596401167,
+            "outerStartedUTC": "2026-12-09T02:08:38.304299+00:00",
+            "pid": 23134,
+            "profile": "py3-pip",
+            "profileQualified": true,
+            "rawResponseBytes": 19950,
+            "requestRetries": 0,
+            "rootAcceptedOnlyForSerialNextDecision": true,
+            "savedLaterNumericPIDProbe": {
+              "exit": 1,
+              "stderr": "",
+              "stdout": ""
+            },
+            "savedRootCloseout": {
+              "bytes": 999,
+              "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+            },
+            "savedRootCloseoutUTC": "2026-12-09T02:08:52.751415+00:00",
+            "savedTmpEmpty": true,
+            "sentinelSeconds": 0.76,
+            "sentinelTimeoutSeconds": 660,
+            "signalsSentByOriginalOuter": 0,
+            "source": {
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+              "sha256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb"
+            },
+            "sourceScope": {
+              "bytes": 3441,
+              "gitBlobID": "9dec70b0713387ddf6ebc5872d62d589cf97069a",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/source-scope.json",
+              "sha256": "2209437df7d80095ac9a30d93b200af15fabf867d0b3c2ffe48c45bc1a6dec7d"
+            },
+            "specification": {
+              "bytes": 1263,
+              "gitBlobID": "7029fa44305f41de8a1370ec4a94e165d44185ce",
+              "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+              "path": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/specification.json",
+              "sha256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+            },
+            "summary": {
+              "bytes": 2037,
+              "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+            },
+            "terminal": {
+              "bytes": 2581,
+              "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+            }
+          }
+        ],
+        "bothSavedRootCloseoutsBound": true,
+        "canonicalPayloadReferences": 8,
+        "canonicalRootCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+        "cleanupScope": "Original normal leader reap and root saved later numeric PID absence/tmp-empty records only; no live query or arbitrary descendant/host clearance.",
+        "closedAtUTC": "2026-12-09T02:14:31.352245+00:00",
+        "collectorOrJobReplays": 0,
+        "completeCorrespondingSource": false,
+        "decodedOriginalSourceTextBytes": 15262,
+        "distributionAllowed": false,
+        "legalClearance": false,
+        "newDistinctLiteralRows": 3,
+        "originalCaptureManifestPayloadsVerified": 23,
+        "packageOrNativeExecutions": 0,
+        "privateCustody": {
+          "bytes": 12618,
+          "path": "/Users/m1/builds/hanlin-linux-npm-pip-local-results-ff770f81/private-custody.json",
+          "sha256": "32a72463c6428a8c1dd142807fab0e9a8d5698ccd3332050e192ecf97b70cff5"
+        },
+        "productAcceptance": false,
+        "publicRawTextCopies": 33,
+        "rawAPIResponseBytes": 21735,
+        "rootAuthorization": {
+          "bytes": 998,
+          "gitBlobID": "cb9bad70594396baf1581fecd79e320325b27b86",
+          "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/outer-preparation/root-authorization.json",
+          "sha256": "18354a9aa4bd9502006acbe16aee55084418213f5374945d581c69c0f27397bb"
+        },
+        "rootOwnsReplicationAndPublication": true,
+        "savedSerialOrderVerified": true,
+        "schema": 1,
+        "securityBehaviorOrReproducerExecuted": false,
+        "securityClearance": false,
+        "signatureVerifications": 0,
+        "sourceBatch": {
+          "bytes": 5341,
+          "gitBlobID": "6320737686da27a4669df7d375863ada31e73252",
+          "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/batch-plan.json",
+          "sha256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4"
+        },
+        "sourceCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+        "sourceHeadersNoticesAndAttribution": "All three original decoded text files are retained byte-for-byte, together with original API bodies and authentication records; no semantic or security behavior analysis.",
+        "sourcePatchesApplied": false,
+        "sourceReview": {
+          "bytes": 17015,
+          "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+          "gitBlobID": "60881087f6bf9634043df1132fe4451d9bdb9e06",
+          "gitCommit": "2805c5277d8e67909792d12e0dda357e745e6e9f",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/source-review/closed/npm-pip-local-source-review.json",
+          "sha256": "616b9402d8d5cdccd2c12d7a09cfb6f27de256092e5ef10f59b343042dbd87da"
+        },
+        "sourceShellEvaluated": false,
+        "sourceToBinaryCorrespondenceEstablished": false,
+        "status": "ALL_THREE_EXACT_ORIGINAL_LOCAL_INPUT_RECORDS_BOUND",
+        "testsExecuted": 0
+      },
+      "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638"
+    },
+    "ledger-delta.json": {
+      "bytes": 6661,
+      "record": {
+        "buildInputCompletenessEstablished": false,
+        "completeCorrespondingSource": false,
+        "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+          "npm": {
+            "missingArchiveRows": 1,
+            "total": 3,
+            "withReferencedCustody": 2
+          },
+          "py3-pip": {
+            "missingArchiveRows": 1,
+            "total": 2,
+            "withReferencedCustody": 1
+          }
+        },
+        "distributionAllowed": false,
+        "excludedUncollectedArchiveCount": 2,
+        "excludedUncollectedArchives": [
+          {
+            "archivePayloadOpened": false,
+            "archiveRequestPrepared": false,
+            "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+            "filename": "npm-12.2.3.tgz",
+            "originPackage": "npm",
+            "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+            "referencedCustodyEstablished": false
+          },
+          {
+            "archivePayloadOpened": false,
+            "archiveRequestPrepared": false,
+            "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+            "filename": "pip-26.2.1.tar.gz",
+            "originPackage": "py3-pip",
+            "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+            "referencedCustodyEstablished": false
+          }
+        ],
+        "literalChecksumRowAccountingOnly": {
+          "archiveFilenameHintsWithoutCustodyAfter": 32,
+          "archiveFilenameHintsWithoutCustodyBefore": 32,
+          "originalFrozenWithReferencedCustody": 76,
+          "total": 266,
+          "withReferencedCustodyAfter": 117,
+          "withReferencedCustodyBefore": 114,
+          "withoutReferencedCustodyAfter": 149,
+          "withoutReferencedCustodyBefore": 152
+        },
+        "newDistinctRows": 3,
+        "noticeInventoryComplete": false,
+        "originalSourceLedger": {
+          "bytes": 613061,
+          "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+          "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+          "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+          "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+        },
+        "originalUnresolvedRowsMatchedExactly": true,
+        "precedingAdditiveDelta": {
+          "bytes": 13194,
+          "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+          "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+          "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+          "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+        },
+        "previousFullCustodyBinding": {
+          "bytes": 16931,
+          "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+          "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+          "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+          "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+        },
+        "priorSnapshotModified": false,
+        "productAcceptance": false,
+        "rows": [
+          {
+            "actualHTTPStatus": 200,
+            "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+            "bytes": 564,
+            "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+            "declaredFilename": "dont-check-for-last-version.patch",
+            "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+            "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+            "originPackage": "npm",
+            "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+            "retainedAuthentication": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "retainedDecodedText": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+            "summary": {
+              "bytes": 2931,
+              "path": "npm/capture/summary.json",
+              "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+            }
+          },
+          {
+            "actualHTTPStatus": 200,
+            "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+            "bytes": 95,
+            "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+            "declaredFilename": "npmrc",
+            "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+            "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+            "originPackage": "npm",
+            "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+            "retainedAuthentication": "npm/capture/requests/02-npmrc/authenticated-source.json",
+            "retainedDecodedText": "npm/capture/requests/02-npmrc/decoded-source.txt",
+            "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+            "summary": {
+              "bytes": 2931,
+              "path": "npm/capture/summary.json",
+              "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+            }
+          },
+          {
+            "actualHTTPStatus": 200,
+            "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+            "bytes": 14603,
+            "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+            "declaredFilename": "certifi-cacert-2026.10.23.patch",
+            "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+            "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+            "originPackage": "py3-pip",
+            "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+            "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+            "retainedAuthentication": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "retainedDecodedText": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+            "summary": {
+              "bytes": 2037,
+              "path": "py3-pip/capture/summary.json",
+              "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+            }
+          }
+        ],
+        "schema": 1,
+        "sourceCodeBehaviorAnalyzed": false,
+        "sourceDeclarationsReparsedOrEvaluated": false,
+        "type": "three_additive_original_npm_pip_local_source_custody_rows"
+      },
+      "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+    },
+    "manifest.json": {
+      "bytes": 7746,
+      "record": {
+        "distributionAllowed": false,
+        "fileCount": 42,
+        "files": [
+          {
+            "bytes": 2921,
+            "path": "README.md",
+            "sha256": "38fa38ba2f43cda0b48c6842fa006cf7f713f7f70ea96aba674bf07e7e8c7f4d"
+          },
+          {
+            "bytes": 36094,
+            "path": "analysis/retain-result-text.py",
+            "sha256": "7d326859cadf961feeca1bea874236b54c63dc55dec9b0d523c36e4ab71d40e0"
+          },
+          {
+            "bytes": 1503,
+            "path": "analysis/retention-method.json",
+            "sha256": "3d4b27893545bbef6c96067fec66b4a069267623c0d7fb6f65606b363d858561"
+          },
+          {
+            "bytes": 1525,
+            "path": "analysis/root-terminal-handoff.json",
+            "sha256": "94232d594c6ff9e8d8168530454a64e7998685f1b7095060929485db1f040f3d"
+          },
+          {
+            "bytes": 1399,
+            "path": "analysis/schema-reading-observation.json",
+            "sha256": "25c8add8aac7d099b02e3171cb7f3453dda05332354b2247a7322074086eb74f"
+          },
+          {
+            "bytes": 6964,
+            "path": "canonical-input-references.json",
+            "sha256": "8c930f7a27e706cb11d062a54102b5314f64ff5560fe2745a0ad8504a092c9bc"
+          },
+          {
+            "bytes": 8630,
+            "path": "closure.json",
+            "sha256": "55798c50c223cdf805b4221a58816e408c1f8706c9807113d9332fb5b539d638"
+          },
+          {
+            "bytes": 10301,
+            "path": "copy-map.json",
+            "sha256": "0363b854ef4eaf3f69fe615b8d723a29a653cf52a45d066235b234b1b1714617"
+          },
+          {
+            "bytes": 6661,
+            "path": "ledger-delta.json",
+            "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+          },
+          {
+            "bytes": 2613,
+            "path": "npm/capture/manifest.json",
+            "sha256": "8f202b7c2db42b622cb5aaa3bfc3b6a5f0d626b862aede7b1067554ecf9cccfa"
+          },
+          {
+            "bytes": 1529,
+            "path": "npm/capture/one-campaign-marker.json",
+            "sha256": "bd994a071992218ca5c52e1e33becc8e5cc8e58f569725c187c37e0f34161886"
+          },
+          {
+            "bytes": 1628,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+            "sha256": "d7683b927c481096a4bfffb5d572f1cb013be754c00ffa9f046fbd595df4151f"
+          },
+          {
+            "bytes": 564,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+            "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a"
+          },
+          {
+            "bytes": 886,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/request.json",
+            "sha256": "1deee43c888dbfa4f6d80ce944216f558ecf2276bb35adc20148cd9f7609073b"
+          },
+          {
+            "bytes": 2153,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response-receipt.json",
+            "sha256": "1a8e667b98cae99bfc514b6dcf5572e6b8687edf1f07b54bd72c7f5e19bf5df0"
+          },
+          {
+            "bytes": 1233,
+            "path": "npm/capture/requests/01-dont-check-for-last-version.patch/response.body",
+            "sha256": "c1471b049a5f4ff166b58f571e528c8cc520fd0e955f75aaf29bf08f026db223"
+          },
+          {
+            "bytes": 1513,
+            "path": "npm/capture/requests/02-npmrc/authenticated-source.json",
+            "sha256": "773397bd7cbf10d0da84c87fbf40c9707ff1eca9638d40f051bde87bc815d52c"
+          },
+          {
+            "bytes": 95,
+            "path": "npm/capture/requests/02-npmrc/decoded-source.txt",
+            "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433"
+          },
+          {
+            "bytes": 831,
+            "path": "npm/capture/requests/02-npmrc/request.json",
+            "sha256": "b82ee1c614f8c91e2e5e7637dac08ee1f4646f01a8100f35d72c48cd9f20fca0"
+          },
+          {
+            "bytes": 2060,
+            "path": "npm/capture/requests/02-npmrc/response-receipt.json",
+            "sha256": "14f6c27d65eb247fdba485e8bf7d652091b630f7fac95a8e818ef054faa73d66"
+          },
+          {
+            "bytes": 552,
+            "path": "npm/capture/requests/02-npmrc/response.body",
+            "sha256": "d71aa48f16cd06eef8280cbeb03bdf1b407c700e90a3bda26d389a5ea59516d8"
+          },
+          {
+            "bytes": 2931,
+            "path": "npm/capture/summary.json",
+            "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+          },
+          {
+            "bytes": 0,
+            "path": "npm/dispatch/collector.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 724,
+            "path": "npm/dispatch/collector.stdout",
+            "sha256": "e9016e07ca854abe493ea741be2c1a67a236ad01a593a80d482dfd731d57db00"
+          },
+          {
+            "bytes": 1951,
+            "path": "npm/dispatch/dispatch-result.json",
+            "sha256": "17f78189a8aeae9a7e2e684e0469f511e8fdedcf354c00e1aa031efb25d269f4"
+          },
+          {
+            "bytes": 1470,
+            "path": "npm/dispatch/dispatch-start.json",
+            "sha256": "a2845ddbb727dc387eca4f8e666a8db2535303557b7d9aec66f44923f430ad2d"
+          },
+          {
+            "bytes": 984,
+            "path": "npm/dispatch/root-closeout.json",
+            "sha256": "910ed67c609a41b76dc6196a224b24f0bd7daffc0287e6bd7003dbc957f5c7be"
+          },
+          {
+            "bytes": 2569,
+            "path": "npm/dispatch/sentinel-job.json",
+            "sha256": "ed9b1f756711b6eb504b52d7b22a8c204bf34508d4bc0d9266f6241ac67fe4ac"
+          },
+          {
+            "bytes": 1756,
+            "path": "py3-pip/capture/manifest.json",
+            "sha256": "307238021ae6c0653793c70ec15546e4a45e95cd4e421128e3a68204e70f6ec0"
+          },
+          {
+            "bytes": 1533,
+            "path": "py3-pip/capture/one-campaign-marker.json",
+            "sha256": "7f43af4a8b0fe1b639c7ab30725cc3ad7b3adb0b09585db93526b6f5d4e1b67b"
+          },
+          {
+            "bytes": 1624,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+            "sha256": "e86d7ecf10b385a64970d69814c0ea459a2a0d4e7996bf9afd70a565881a43f8"
+          },
+          {
+            "bytes": 14603,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+            "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c"
+          },
+          {
+            "bytes": 885,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/request.json",
+            "sha256": "b438366e2dc6717295ceaec37111480ccf9adb1a5dc10c97c936a095aeb967b6"
+          },
+          {
+            "bytes": 2154,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response-receipt.json",
+            "sha256": "3bec313b4b9c56bd8e72e0029a25dcf6e424e32918102d3c913783c57fb0173d"
+          },
+          {
+            "bytes": 19950,
+            "path": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/response.body",
+            "sha256": "dc6decb088fa78c0f0aaf6c6a383d18559ed984fcd78a8e8a0d35a38707ea9a3"
+          },
+          {
+            "bytes": 2037,
+            "path": "py3-pip/capture/summary.json",
+            "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+          },
+          {
+            "bytes": 0,
+            "path": "py3-pip/dispatch/collector.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 532,
+            "path": "py3-pip/dispatch/collector.stdout",
+            "sha256": "41c63c5630797b45cc363f7fcac4fd124896c2361a0abb36fa86e80ef91ba393"
+          },
+          {
+            "bytes": 1963,
+            "path": "py3-pip/dispatch/dispatch-result.json",
+            "sha256": "d09307f3fc3d9f35d2686854ad433896c4878d61ed9d87438c65cbac14fb0d51"
+          },
+          {
+            "bytes": 1482,
+            "path": "py3-pip/dispatch/dispatch-start.json",
+            "sha256": "d3dff409013b1ac878bb71f3cd44436bbaac54d2c988a5a9761fc5e3f143e5b8"
+          },
+          {
+            "bytes": 999,
+            "path": "py3-pip/dispatch/root-closeout.json",
+            "sha256": "5a4b109d7584ecda638c4ffee03b2aae1ce797877f735bab3fef9d09d2a2cdbb"
+          },
+          {
+            "bytes": 2581,
+            "path": "py3-pip/dispatch/sentinel-job.json",
+            "sha256": "c86388b71125826f38cf0fd7ac1720537cc6a8cc4e338527684e522d4983c7d2"
+          }
+        ],
+        "productAcceptance": false,
+        "schema": 1,
+        "scope": "Every additive result text file except this manifest; original canonical references remain separate.",
+        "sourceTextBytesPreserved": true,
+        "totalBytes": 154383
+      },
+      "sha256": "4a98a19b3260a526a2bc936f396469092bbb12c3690b6695c1198ce3e3e41769"
+    }
+  },
+  "schema": 1,
+  "scope": "Read fixed immutable retained text blobs only; no collector, API, process, job, archive or test execution.",
+  "startedUTC": "2026-12-09T02:16:17.552107+00:00"
+}

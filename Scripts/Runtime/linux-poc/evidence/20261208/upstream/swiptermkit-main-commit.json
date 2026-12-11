@@ -1,0 +1,41 @@
+{
+  "observed_at": "2026-12-08T10:29:36.204913+00:00",
+  "source": "https://api.github.com/repos/swipt-automation/SwiptermKit/commits/fa890771f27f9d64760afdaa8b8926522be621ea",
+  "data": {
+    "sha": "fa890771f27f9d64760afdaa8b8926522be621ea",
+    "html_url": "https://github.com/swipt-automation/SwiptermKit/commit/fa890771f27f9d64760afdaa8b8926522be621ea",
+    "commit": {
+      "author": {
+        "name": "\u4e16\u754c",
+        "email": "i@sekai.icu",
+        "date": "2026-12-08T09:16:53Z"
+      },
+      "committer": {
+        "name": "\u4e16\u754c",
+        "email": "i@sekai.icu",
+        "date": "2026-12-08T09:16:53Z"
+      },
+      "message": "Add option to block device pairing connections",
+      "tree": {
+        "sha": "1b0e3da0817ffc86a82143efbe25b95e581ed614",
+        "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/trees/1b0e3da0817ffc86a82143efbe25b95e581ed614"
+      },
+      "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/commits/fa890771f27f9d64760afdaa8b8926522be621ea",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niJEEABYKADkWIQTaVay/3aQIU7/FSW7NEJknw0pjxAUCaxfLBRsUgAAAAAAEAA5t\nYW51MiwyLjUrMS4xMiwwLDMACgkQzRCZJ8NKY8RY8AEAuWNfpdYlKTKucmNacQIL\nSZLy0QjrJc5/s9ZVo1kYeF0BAJCb2OnEYgZsbDmuSAHUbGFE/H3se55R6Jni1jBS\nswIC\n=c6uo\n-----END PGP SIGNATURE-----",
+        "payload": "tree 1b0e3da0817ffc86a82143efbe25b95e581ed614\nparent 05619decd1b7af167232d589cbd9081931d2ad51\nauthor \u4e16\u754c <i@sekai.icu> 1796721413 +0800\ncommitter \u4e16\u754c <i@sekai.icu> 1796721413 +0800\n\nAdd option to block device pairing connections\n",
+        "verified_at": "2026-12-08T09:16:56Z"
+      }
+    },
+    "parents": [
+      {
+        "sha": "05619decd1b7af167232d589cbd9081931d2ad51",
+        "url": "https://api.github.com/repos/swipt-automation/SwiptermKit/commits/05619decd1b7af167232d589cbd9081931d2ad51",
+        "html_url": "https://github.com/swipt-automation/SwiptermKit/commit/05619decd1b7af167232d589cbd9081931d2ad51"
+      }
+    ]
+  }
+}

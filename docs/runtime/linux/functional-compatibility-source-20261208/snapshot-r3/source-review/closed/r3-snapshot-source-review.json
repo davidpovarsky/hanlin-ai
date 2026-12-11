@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "kind": "independent-frozen-compatibility-r3-successor-review",
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08 18:23:23 UTC",
+  "disposition": "NO_BLOCKING_FINDINGS",
+  "scope": "Read-only source/specification/closed-snapshot binding review. Index authentication and catalog-record analysis remain attributed to the separate metadata reviewer.",
+  "frozenControllerRevision": "038f28a63079389f24a5dd3be88e75bd04020863",
+  "baselineControllerRevision": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+  "worktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "specification": {
+    "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r3.json",
+    "bytes": 3214,
+    "sha256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d",
+    "matchesFrozenGit": true
+  },
+  "runID": "compatibility-0804-ff770f81-r3",
+  "blockingFindings": [],
+  "observedCodeDelta": [
+    "compatibility_contract.py selects the separately closed r3 metadata root and exact new closure hash.",
+    "The community index identity changes only to the exact captured r2 bytes: 2,498,430 bytes / SHA256 2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5.",
+    "One contract comment describes the existing unchanged 16 MiB index-text limit.",
+    "compatibility_driver.py changes the exact hash-bound closure count from 28 to 23."
+  ],
+  "consumedSourceFiles": [
+    {
+      "bytes": 79643,
+      "input": "Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 11363,
+      "input": "candidate_identity.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 46074,
+      "input": "compatibility/catalog.json",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 3110,
+      "input": "compatibility/fixtures.json",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 15104,
+      "input": "compatibility/installed-rootfs.db",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 19980,
+      "input": "compatibility_contract.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "aa073652b139f07cb70d0d4c1e051f004e99f0e9237459af1e1629b9db4ca8b5",
+      "unchangedFromR2": false
+    },
+    {
+      "bytes": 20248,
+      "input": "compatibility_driver.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "adececa7c4d390075f1b997d5bdf944ba2483866a5975e91fbeeeeaaf638eb26",
+      "unchangedFromR2": false
+    },
+    {
+      "bytes": 30532,
+      "input": "pairing_driver.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 18624,
+      "input": "rehearsal_driver.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 25105,
+      "input": "run_poc.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "unchangedFromR2": true
+    },
+    {
+      "bytes": 35819,
+      "input": "vmm_driver.py",
+      "matchesFrozenGit": true,
+      "matchesSpec": true,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "unchangedFromR2": true
+    }
+  ],
+  "sourceStructureChecks": {
+    "completeTrackedRuntimeSourceDiffNames": "M\tScripts/Runtime/linux-poc/compatibility_contract.py\nM\tScripts/Runtime/linux-poc/compatibility_driver.py\n",
+    "trackedRuntimeSourceHasOnlyDeclaredTwoFileDelta": true,
+    "allElevenSpecInputsMatchFrozenGitAndActualBytes": true,
+    "otherNineInputsByteIdenticalToR2": true,
+    "astComparisons": [
+      {
+        "changedASTFunctionsOrClasses": [],
+        "functionClassNamesMatch": true,
+        "source": "compatibility_contract.py",
+        "unchangedASTFunctionsOrClasses": [
+          "require",
+          "sha",
+          "json_bytes",
+          "bounded_file",
+          "evidence_file",
+          "parse_database",
+          "qualify_catalog",
+          "apk",
+          "command",
+          "fixed_commands",
+          "expected_exit",
+          "command_evidence",
+          "qualify_help",
+          "qualify_indexes",
+          "qualify_solver",
+          "qualify_payloads",
+          "qualify_installed",
+          "qualify_installed_query",
+          "qualify_tools"
+        ]
+      },
+      {
+        "changedASTFunctionsOrClasses": [
+          "verify_metadata"
+        ],
+        "functionClassNamesMatch": true,
+        "source": "compatibility_driver.py",
+        "unchangedASTFunctionsOrClasses": [
+          "save",
+          "read_spec",
+          "cancellation",
+          "Admission",
+          "run"
+        ]
+      }
+    ],
+    "allContractFunctionASTsUnchanged": true,
+    "onlyDriverFunctionASTChange": "verify_metadata: exact frozen file count 28 -> 23; no other function/class change",
+    "originalCommandsAndHelpExceptionSetUnchanged": true,
+    "unchangedOriginalGuardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "unchangedLauncherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "unchangedSwiftSHA256": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+    "unchangedCatalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "unchangedFixtureManifestSHA256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "elevenFixturesUnchangedInTrackedSource": true,
+    "trackedWorktreeCleanAtRead": true,
+    "knownNonConsumedStorageOwnershipMarkerPresent": true,
+    "markerScope": "An existing untracked storage-ownership marker is outside the consumed runtime source and specification. It was neither removed nor treated as executable input; all consumed files were separately matched to frozen Git blobs."
+  },
+  "snapshotBinding": {
+    "privateRoot": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3",
+    "closureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "closureBytes": 4181,
+    "exactFileCount": 23,
+    "declaredBindingComparison": {
+      "kind": "source-review-declared-binding-comparison",
+      "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+      "inputRoot": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3",
+      "declaredCount": 23,
+      "uniquePaths": 23,
+      "allDeclaredPathsRelativeAndBounded": true,
+      "peerReviewSHA256": "9b687dbcb0c3a43524ef7659afeabc7c4166c9ff7fb1721c24ecb09a41a46428",
+      "peerClosureRootAndHashMatch": true,
+      "declaredChecks": [
+        {
+          "path": "community/APKINDEX",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/APKINDEX.tar.gz",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/DESCRIPTION",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/authentication.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/index.signature",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/index.signed.gz",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/verify.stderr",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "community/verify.stdout",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "comparison/catalog-invariance.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "comparison/full-index-delta.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "main/APKINDEX",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "main/APKINDEX.tar.gz",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "main/DESCRIPTION",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "main/authentication.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "original-update/apk-update.command.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "original-update/apk-update.stderr",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "original-update/apk-update.stdout",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "original-update/cli.admission.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "original-update/indexes.request.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "original-update/inputs-before.json",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "snapshot-origin.json",
+          "derivedOriginMatches": true
+        },
+        {
+          "path": "trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-58199dcc.rsa.pub",
+          "bytesAndHashMatchPeer": true
+        },
+        {
+          "path": "trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+          "bytesAndHashMatchPeer": true
+        }
+      ]
+    },
+    "manifestSHA256": "2920965584c4139b3a9d0dcb389db2cd04e4288a6cbf353dd4e5e5a1b80ab1b2",
+    "allNineSnapshotManifestPayloadsMatchActualAndFrozenGit": true,
+    "originSHA256": "3cf27cfb09417c69a82e8514389c5dbd94917fcf7651d0256fc16b1a7f8c0335",
+    "priorActualRun": "compatibility-0804-ff770f81-r2",
+    "priorAttemptSummary": {
+      "bytes": 2752,
+      "matchesR3PriorSummary": true,
+      "path": "docs/runtime/linux/functional-compatibility-run-r2-20261208/attempt-summary.json",
+      "sha256": "e2d312cd635b5b6f3080135bd0b5b27a406ec0c37f6d7d46091c299c279e98f6",
+      "value": {
+        "actualSolver": "NOT_RUN",
+        "apkUpdate": {
+          "exit": 0,
+          "seconds": 2.031462167,
+          "stderrBytes": 0
+        },
+        "apkVersion": "PASS",
+        "automaticPinRefresh": false,
+        "automaticRetries": 0,
+        "binaryBytes": 35461352,
+        "binarySHA256": "16d85fb6acd7c05b9bb5affbe7c43ac23d98b74d9bc2a38451d83f57ad77fc58",
+        "classification": "Expected controller admission stop on a new official community snapshot; no engine crash or package/tool incompatibility established",
+        "cleanup": {
+          "allObservedOwnedPIDsAbsent": true,
+          "atUTC": "2026-12-08T18:06:11.738181+00:00",
+          "distinctObservedPIDs": 15,
+          "observedIdentityRecords": 72,
+          "receiptSHA256": "6cb69ff11915b2238981cc6a4467cf6976bbf2fe56dfe5b1112ddc6f17d28618",
+          "watchdogCleanupComplete": true
+        },
+        "cliAdmission": "PASS",
+        "closedAtUTC": "2026-12-08T18:13:27.704217+00:00",
+        "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+        "community": {
+          "frozenBytes": 2498435,
+          "frozenSHA256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948",
+          "observedBytes": 2498430,
+          "observedDescription": "v3.25.0-89-gb6d503e8da2",
+          "observedSHA256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5",
+          "oldDescription": "v3.25.0-88-g3368a7e24fb",
+          "separateReadOnlyRSASignatureCheck": "PASS"
+        },
+        "consumerBuild": "PASS",
+        "controllerRevision": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+        "docsOnlyHeadAtExecution": "11a78bac654a3e45a773107118802ab9b9fae440",
+        "exactFiveHelpCommands": "PASS_EXIT1_AND_QUALIFIED_CONTENT",
+        "indexesAdmission": "REJECTED_BEFORE_SOLVER_OR_PAYLOAD",
+        "main": {
+          "bytes": 539859,
+          "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191",
+          "unchanged": true
+        },
+        "originalInputsSuccessPathAfterReceipt": "ABSENT_BECAUSE_FAILURE_EXITED_EARLY",
+        "originalNativeBootJITDisabled": "PASS",
+        "originalProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "packageInstallation": "NOT_RUN",
+        "runtimeExit": -9,
+        "runtimeStopCause": "original shared watchdog rejected caller admission callback and cleaned only owned processes",
+        "schema": 1,
+        "scope": "Private macOS original0804 native fixture; no product, physical-device, distribution or seven-tool acceptance",
+        "sentinelJob": "job_199b97e11f73",
+        "separateReadOnlyAfterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+        "separateReadOnlyAfterFailureReceiptSHA256": "d79788616e7d0e59ebd25f2a72107d1e6464772ba4992f18dac2c39638843fd4",
+        "sevenToolFixtures": "NOT_RUN",
+        "specSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b",
+        "status": "FAILED_CLOSED_ON_AUTHENTICATED_INDEX_DRIFT",
+        "thirdPartyAPKPayloadDownload": "NOT_RUN"
+      }
+    },
+    "noNewSnapshotFetch": true,
+    "rootfsAndKeysUnchanged": true,
+    "snapshotInterpretation": "A separately reviewed successor snapshot is pinned for a separate proposed attempt. It does not reinterpret r2's rejected index as accepted during r2, or bypass the original runtime's next index gate."
+  },
+  "attributedMetadataReview": {
+    "owner": "/root/mac2_inventory",
+    "review": {
+      "path": "/workspace/scratch/0eb5500e7ead/apkindex-r2-review/independent-review.json",
+      "bytes": 63064,
+      "sha256": "2e6b4c2a2bd591d6ad5c793ca91d5080c676e70bdc26739111c64947a4666787",
+      "status": "RETAINED_METADATA_REVIEW_CONSISTENT"
+    },
+    "candidateClosureReview": {
+      "path": "/workspace/scratch/0eb5500e7ead/apkindex-r2-review/candidate-closure-binding.json",
+      "bytes": 7201,
+      "sha256": "9b687dbcb0c3a43524ef7659afeabc7c4166c9ff7fb1721c24ecb09a41a46428",
+      "status": "SELECTED_CANDIDATE_METADATA_BYTES_BOUND",
+      "files": 23,
+      "bytesSelected": 18319729,
+      "writableSelectedFiles": []
+    },
+    "scope": "The separate reviewer bound the retained original compressed index/signature/key/plaintext relationship and all 56 catalog records, plus the 23-file candidate closure. Its signature scope is the retained owner's RSA/SHA1 verification, without rerunning the signature command. This lane read/hash-verified those attributed receipts and checked the declared successor bindings; it did not repeat that metadata analysis.",
+    "unchangedCatalogRecords": 56,
+    "changedOutOfCatalogFamily": "Four Firecracker records; the reviewed catalog and selected-provider scope remain unchanged.",
+    "actualSolverStatus": "NOT_RUN",
+    "packagePayloadStatus": "NOT_DOWNLOADED",
+    "notDependencyResolution": true
+  },
+  "preservedAdmission": {
+    "readSpecPinsClosedSourceReceiptRootfsLimitsAndAllElevenSourceHashes": true,
+    "verifyMetadataHashesEntireClosedManifestAndEveryDeclaredFile": true,
+    "boundedOwnedPathChecksUnchanged": true,
+    "exactIndexEqualityStillRequired": true,
+    "newUnexpectedIndexBytesStillRejectedBeforePayloadAdmission": true,
+    "nonIndexCacheFilesBeforePayloadAdmissionStillRejected": true,
+    "originalSolverAndPrepayloadSimulationRequired": true,
+    "originalPayloadControlIdentityAndSignatureChecksRequired": true,
+    "fixedHelpExitOneOnlyForExactKnownHelpCommands": true,
+    "allOtherCommandsStillRequireZero": true,
+    "noAutomaticSnapshotRefresh": true,
+    "noFallback": true,
+    "noAutomaticRetry": true,
+    "originalCancellationAndCleanupUnchanged": true
+  },
+  "unchangedBudgets": {
+    "limits": {
+      "build_seconds": 180,
+      "maximum_archive_bytes": 104857600,
+      "maximum_installed_bytes": 314572800,
+      "maximum_new_packages": 64,
+      "outer_seconds": 540,
+      "package_seconds": 180,
+      "root_and_boot_seconds": 45,
+      "stream_bytes": 4194304,
+      "tools_seconds": 90
+    },
+    "watchdogLimits": {
+      "maximum_owned_allocated_bytes": 1073741824,
+      "maximum_owned_group_rss_bytes": 2147483648,
+      "minimum_host_free_disk_bytes": 6442450944
+    },
+    "consumerBuildJobs": 2,
+    "nice": 19,
+    "interpretation": "Same 540-second operation, 180-second consumer build, 45-second boot/root phase, 180-second package phase and 90-second tool phase; same 2 GiB owned RSS/1 GiB allocated/6 GiB free disk guard. No added run, repeat, or broader package budget is authorized by this review."
+  },
+  "ownerSourceQualification": {
+    "receiptSHA256": "ff7fc1977973278aeb059c0e7d008bb7e7a041bc10675d319abeaadaf32725c6",
+    "status": "SOURCE_AND_CLOSED_METADATA_QUALIFICATION_PASS",
+    "scope": "Owner's actual source-only qualification of the new constants and retained metadata. No compiler, guest, payload download, installation or new test-suite run.",
+    "qualificationRepeatsByReviewer": 0
+  },
+  "reviewerActions": {
+    "sourceAndReceiptReads": true,
+    "hashComparisons": true,
+    "astComparisonWithoutExecutingModules": true,
+    "testsRun": 0,
+    "nativeBuilds": 0,
+    "guestRuns": 0,
+    "packageCommands": 0,
+    "signatureCommands": 0,
+    "downloads": 0,
+    "archiveUploads": 0,
+    "originalSourceOrEvidenceMutations": 0
+  },
+  "remainingExecutionPrerequisites": [
+    "Root owns authorization for a new operation.",
+    "The owner must bind the dispatch to these exact frozen controller/specification/source hashes, a fresh owned workspace and current capacity.",
+    "Any later public-index drift must remain a recorded stop; no automatic pin update or retry."
+  ],
+  "acceptance": {
+    "sourceReviewOnly": true,
+    "actualR3RuntimeExecuted": false,
+    "solverPassed": false,
+    "packageCompatibilityPassed": false,
+    "productAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "distributionAllowed": false,
+    "securityOrLicenseClearance": false,
+    "executionAuthorizedByThisReview": false
+  },
+  "observationFiles": [
+    "../r3-source-read-observations/frozen-delta.json",
+    "../r3-source-read-observations/snapshot-binding.json",
+    "../r3-source-read-observations/gate-functions.json",
+    "../r3-source-read-observations/prior-summary-binding.json",
+    "../r3-source-read-observations/metadata-peer-summary.json",
+    "../r3-source-read-observations/peer-closure.json",
+    "../r3-source-read-observations/declared-binding-comparison.json"
+  ]
+}
+

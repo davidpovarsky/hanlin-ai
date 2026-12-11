@@ -1,0 +1,43 @@
+{
+  "archiveInspectionStarted": false,
+  "completeBodyOrRecipeChecksumQualified": false,
+  "compressedBytesCap": 8388608,
+  "declaredArchiveBytes": 141114614,
+  "declaredContentLengthLiteral": "141114614",
+  "declaredLengthExceededUnchangedCap": true,
+  "finalHTTP200StreamDecisionDoesNotAssertBodyRead": true,
+  "hops": {
+    "0": {
+      "decision": "ALLOW_EXACT_LOCATION_FOR_NEXT_ATTEMPT",
+      "elapsedSeconds": 0.265162625,
+      "finishedUTC": "2026-12-09T11:23:25.568355+00:00",
+      "index": 0,
+      "requestStartedUTC": "2026-12-09T11:23:25.303218+00:00",
+      "responseReceived": true,
+      "responseReceivedUTC": "2026-12-09T11:23:25.567932+00:00",
+      "status": 302
+    },
+    "1": {
+      "decision": "FINAL_HTTP200_STREAM",
+      "elapsedSeconds": 0.19641625000000007,
+      "finishedUTC": "2026-12-09T11:23:25.764775+00:00",
+      "index": 1,
+      "requestStartedUTC": "2026-12-09T11:23:25.568373+00:00",
+      "responseReceived": true,
+      "responseReceivedUTC": "2026-12-09T11:23:25.764462+00:00",
+      "status": 200
+    }
+  },
+  "initialRecipeURLUnchanged": true,
+  "maximumGETAttempts": 2,
+  "maximumLocationBytes": 8192,
+  "maximumRedirects": 1,
+  "memberInventoryOrNoticesProduced": false,
+  "noResponseBodyFileCreated": true,
+  "observedLocationMatchedOneExactPermittedPolicyString": true,
+  "priorLocationValueInferred": false,
+  "redirectsFollowed": 1,
+  "requestCount": 2,
+  "responseBodyBytesRead": 0,
+  "sharedTransportSeconds": 120
+}

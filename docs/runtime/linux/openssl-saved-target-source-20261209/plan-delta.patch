@@ -1,0 +1,285 @@
+--- a/original-5cac/plan.json
++++ b/exact-saved-target/plan.json
+@@ -3,6 +3,7 @@
+   "G1Approved": false,
+   "G6Approved": false,
+   "actualCollectionAuthorized": false,
++  "actualDispatchState": "NO_DISPATCH_TEMPORAL_BLOCKER_AT_SOURCE_PREPARATION",
+   "alreadyAcceptedLocalInputsNotRecounted": [
+     {
+       "alreadyAcceptedInClosed234Set": true,
+@@ -18,30 +19,54 @@
+   "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+   "archiveFilename": "openssl-3.5.10.tar.gz",
+   "archiveGitPAXRevisionAssertion": false,
++  "authoringClockComparison": {
++    "absoluteExpiryRemainsPrivate": true,
++    "basis": "Source-author timestamp compared with the already bound unverified saved expiry claim; no target/helper execution or remote observation.",
++    "doesNotEstablishPresentRemoteValidity": true,
++    "full120SecondWindowAtThisAuthoringCheckpoint": false,
++    "ifFalse": "NO_DISPATCH_TEMPORAL_BLOCKER; complete source/controls remain reviewable, with no automatic refresh."
++  },
+   "bounds": {
+     "alternateURLs": 0,
+     "closeoutReserveSeconds": 30,
+     "errorResponsePrefixBytes": 65536,
+-    "maximumCompressedBytes": 8388608,
+-    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
++    "maximumCompressedBytes": 67108864,
++    "maximumExpandedBytesIncludingAllHeadersAndPadding": 536870912,
+     "maximumHTTPHeaderBytes": 65536,
+     "maximumHTTPRequests": 1,
+     "maximumInventoryBytes": 8388608,
+     "maximumNoticeBytes": 4194304,
+     "maximumNoticeFileBytes": 262144,
+     "maximumNoticeFiles": 32,
+-    "maximumOwnedStorageBytes": 100663296,
++    "maximumOwnedStorageBytes": 805306368,
+     "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+     "outerTotalDeadlineSeconds": 600,
+     "redirects": 0,
+     "requestDeadlineSeconds": 120,
+     "retries": 0,
++    "savedInputsReadPerFileBytes": "Exactly the pinned size plus at most one sentinel byte; exact size and SHA256 are then mandatory.",
++    "savedPrivateInputTotalBytes": 12610,
+     "workDeadlineSeconds": 570
+   },
+   "boundsAreProposedCapsNotMeasuredSizes": true,
+   "cleanup": "Original in-process connection/context cleanup and owned anonymous temporary tar only. No peer process signals or source/cache removal.",
+-  "collectorSHA256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
++  "collectorSHA256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb",
+   "completeCorrespondingSource": false,
++  "controlledBindingCases": {
++    "harness": "test_saved_target_binding.py",
++    "harnessSHA256": "302e0f95eb995647bf008b589e418a8345ff90c2a3e2f34c5a93a1c9279bc9d6",
++    "limitations": [
++      "No live HTTP/TLS/expiry validity",
++      "No signature verification",
++      "No real archive/body/digest success",
++      "Original authenticator mocked only in two collect integration cases",
++      "No main/outer/timer-signal/process/device product acceptance"
++    ],
++    "methods": 8,
++    "network": "Fake HTTPS only plus socket/DNS tripwires; no actual private target inputs.",
++    "status": "NOT_RUN",
++    "targetCollectorSHA256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb"
++  },
+   "currentAuthority": {
+     "bytes": 10890,
+     "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+@@ -53,22 +78,91 @@
+   "currentRootSuppliedUnresolvedRows": 29,
+   "deviceProbes": 0,
+   "distributionAllowed": false,
++  "exactSavedTargetPolicy": {
++    "assessmentIdentity": {
++      "bytes": 11183,
++      "sha256": "5a5c86c130222abcb88a2a4e93741224fda4183507a414a8ab9108c97dd096c7"
++    },
++    "authorizationBoundary": "The old private proposal explicitly remains unauthorised. Root conversation selects this source policy only. Runtime still requires separately reviewed outer/admission and explicit one-operation authorization.",
++    "clockAccuracyOrPresentRemoteValidityProven": false,
++    "completeTargetLogicalUTF8Bytes": 918,
++    "completeTargetSHA256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab",
++    "dynamicTargetRefreshAllowed": false,
++    "expiryClaimBasis": "Exact hash-bound prior proposal, derived in the accepted saved assessment; no new query parsing or cryptographic validation.",
++    "fixedHTTPSHost": "release-assets.githubusercontent.com",
++    "freshInitialRequestAllowed": false,
++    "freshnessGuard": "Local wall clock must be strictly earlier than the saved earliest claimed expiry minus120seconds, both before output admission and immediately before the sole request.",
++    "originalCollector": {
++      "bytes": 33152,
++      "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
++      "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
++      "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
++      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
++    },
++    "originalOperation": {
++      "newCustodyRows": 0,
++      "redirectsFollowed": 0,
++      "requests": 1,
++      "retries": 0,
++      "sourceCustodyQualified": false,
++      "status": 302
++    },
++    "originalPlan": {
++      "bytes": 11947,
++      "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
++      "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
++      "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
++      "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
++    },
++    "originalRecipeSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
++    "originalRecipeURL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
++    "privateInputIdentities": [
++      {
++        "bytes": 2787,
++        "role": "proposal",
++        "sha256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188"
++      },
++      {
++        "bytes": 1543,
++        "role": "trace",
++        "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
++      },
++      {
++        "bytes": 5526,
++        "role": "receipt",
++        "sha256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52"
++      },
++      {
++        "bytes": 2754,
++        "role": "closeout",
++        "sha256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0"
++      }
++    ],
++    "rawGetheadersValueNotWireBytes": true,
++    "rawTargetQueryAndAbsoluteExpiryPublished": false,
++    "requestPathAndQueryBytes": 874,
++    "requestPathAndQuerySHA256": "361a54331e4d4ae70fcae85dec2b20bac1a3f8214d63d6eb57849e5cdfc2b26e",
++    "schema": 1,
++    "state": "SOURCE_ONLY_SAVED_INPUT_CHAIN_NO_REQUEST",
++    "targetNormalizationReconstructionAndFallbackAllowed": false
++  },
+   "excluded": [
+-    "Already accepted auxv.patch; no fetch, patch application or recount.",
+-    "All other recipes, archive inputs, source selection and external metadata.",
+-    "Redirects, retries, alternate URLs, format expansion or larger limits.",
+-    "Recipe/source execution, native/build/test, key/signature/trust operations and security reproduction.",
+-    "Host/process/device/capacity or actual output probes."
++    "Already accepted auxv.patch; no fetch/application/recount.",
++    "All other recipes/archive inputs and any new original URL, Location refresh, alternate destination or query policy.",
++    "Target/expiry values in public source, output or documentation.",
++    "Actual requests, collector/harness imports or execution, body/archive reads, probes and root mutations during preparation.",
++    "Cryptographic expiry/signature validation, build/test/package installation and product/legal acceptance."
+   ],
+   "expectedArchiveBytes": null,
+   "expectedArchiveSHA256": null,
+   "expectedExpandedBytes": null,
+   "expectedRootDirectory": "openssl-3.5.10",
+   "expectedSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+-  "failureDisposition": "Preserve the original failed attempt and the distinct new attempt separately. Existing status refusal/error-body prefix/digest/closeout are unchanged. Evidence write failure or cancellation follows the existing failure path, with no retry or fallback.",
++  "failureDisposition": "Keep prior302 failures immutable. Binding/hash/schema/clock/read failure stops through original failure handling; no target refresh or fallback. A newly returned302 remains an ordinary refused status. The old operation is neither reopened nor its deadline extended.",
+   "fixedVersionSubstitutionOccurrences": 2,
+-  "formatAndSizeQualification": "Filename hints gzip tar only. Actual format, compressed/expanded sizes and member/notice counts remain unknown and may exceed the unchanged caps.",
+-  "futureDispatch": "Root owns independent source review, any focused controlled coverage decision, original UNIT7 outer binding, fresh resource admission and a separately authorized distinct one-request operation. Nothing executes in this preparation.",
++  "formatAndSizeQualification": "Actual target response, full archive format/size/notice inventory and checksum acceptance remain unknown. The explicit64/512/768MiB ceilings do not assert fit.",
++  "freshTargetSubstitutionPermitted": false,
++  "futureDispatch": "Root alone reviews, executes controlled binding cases once, binds original outer, performs fresh resource/owner admission and decides a distinct authorized operation. If the saved claimed time window is insufficient, this fixed source refuses; no refresh or fallback.",
+   "globallyUnresolvedLocalInputsForThisOrigin": 0,
+   "historicalOriginalFailure": {
+     "LocationValueRetained": false,
+@@ -106,11 +200,12 @@
+   "licenseClearance": false,
+   "locationRetention": {
+     "destinationContacted": false,
++    "destinationContactedFieldMeaning": "The returned Location on the new response is not contacted; the separately bound previous saved target is this profile sole initial destination.",
+     "destinationNormalized": false,
+     "destinationParsed": false,
+     "existingStatusAndBodyDispositionUnchanged": true,
+     "headerValuesAddedToSafeHeaders": false,
+-    "locationIdentityMetadata": "Each field index, UTF-8 byte count and SHA256. Header admission bounds the number and amount of input. The inherited8MiB write_json metadata cap and96MiB storage limit still apply.",
++    "locationIdentityMetadata": "Unchanged per-field identities and private value branch under inherited8MiB metadata cap and newly selected768MiB owned ceiling.",
+     "maximumCompleteSingleLocationValueBytes": 8192,
+     "maximumHTTPRequests": 1,
+     "maximumRedirects": 0,
+@@ -141,7 +236,7 @@
+   "networkRequestsExecuted": 0,
+   "newCustodyRows": 0,
+   "noticeInventoryComplete": false,
+-  "originalCustodyLineage": "The original OpenSSL collector retains all14 helper/class definitions, authenticator, imports and existing numeric bounds. Only four identity literals, one fixed8192-byte Location constant and one bounded private evidence block are new.",
++  "originalCustodyLineage": "Closed5cac Location-retention source is the direct text baseline. Its imports,14 ordinary helper/class definitions and authenticator remain byte-identical. The collect routing, private marker and two freshness admission points are the declared structural change. Three cap and four identity literals are separately enumerated.",
+   "originalFrozenSource": {
+     "collector": {
+       "bytes": 30967,
+@@ -158,6 +253,20 @@
+       "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+     }
+   },
++  "originalLocationRetentionPlan": {
++    "bytes": 11947,
++    "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
++    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
++    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
++    "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
++  },
++  "originalLocationRetentionSource": {
++    "bytes": 33152,
++    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
++    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
++    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
++    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
++  },
+   "originalReviewedCollector": {
+     "bytes": 30028,
+     "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+@@ -167,12 +276,12 @@
+   "originalSourceGitRevision": null,
+   "originalSourceVersion": "3.5.10",
+   "outerDirectoryPresenceAtPreparation": "NOT_PROBED",
+-  "outputDirectory": "/Users/m1/builds/hanlin-linux-openssl-location-retention-ff770f81-r1",
++  "outputDirectory": "/Users/m1/builds/hanlin-linux-openssl-saved-target-ff770f81-r1",
+   "outputDirectoryPresenceAtPreparation": "NOT_PROBED",
+-  "owner": "/root/upstream_gate",
++  "owner": "/root/quality_upstream",
+   "packageInstallations": 0,
+   "productAcceptance": false,
+-  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-openssl-location-retention-dispatch-ff770f81",
++  "proposedOuterDirectory": "/Users/m1/builds/hanlin-linux-openssl-saved-target-dispatch-ff770f81",
+   "rawArchivePublishedToGit": false,
+   "rawBuilddirDeclaration": "builddir=\"$srcdir/openssl-$pkgver\"",
+   "rawRecipeSourceDeclaration": "source=\"https://github.com/openssl/openssl/releases/download/openssl-$pkgver/openssl-$pkgver.tar.gz\n\tauxv.patch\n\t\"",
+@@ -180,35 +289,40 @@
+   "referenceBindingsSHA256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+   "remainingRecipeInputsMeaning": "Outside this single-archive profile only; auxv.patch is already accepted globally.",
+   "remainingRecipeInputsNotCollected": 1,
+-  "resourceAdmission": "Future root admission only: 96 MiB owned plus 64 MiB free margin (160 MiB). No current capacity or actual output-path observation.",
++  "resourceAdmission": "Root future admission only:768MiB owned plus original64MiB additional free margin. No current capacity observation.",
++  "rootNoDispatchDecision": {
++    "basis": "Root explicitly reported that the earliest saved declared expiry has elapsed; no cryptographic expiry validation or remote validity probe was performed.",
++    "decision": "NO_DISPATCH_FOR_THIS_EXACT_SAVED_TARGET",
++    "newTargetRefreshOrLiveTwoHopSuccessorAuthorizedHere": false,
++    "sourceAndOfflineControlsRemainReviewable": true
++  },
+   "rootOwnsArchivalAndPublication": true,
+   "schema": 1,
+-  "scopeLimitation": "No follow, no destination parser/normalizer, no new URL, no changed body/status/digest/archive path. A later separately authorized distinct operation may still end with the same302 refusal.",
++  "scopeLimitation": "One new GET to the whole exact prior saved private target only. No new original request, redirect following, dynamic target policy, URL normalization or expiry verification. Original recipe identity, authenticator, digest and archive inspector remain mandatory.",
+   "securityClearance": false,
+   "signatureVerifications": 0,
+-  "sourceBaseCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
++  "sourceBaseCommit": "b13283c817227a6b679132f668e5b32528afc761",
+   "sourceCodeExecuted": false,
+   "sourceQualification": [
+-    "Reuse the already closed original OpenSSL recipe/reference/installed/source-universe qualification; no repeat audit or source evaluation.",
+-    "The complete original authenticate_references implementation and exact reference-bindings.json remain byte-identical.",
+-    "Only gather returned Location strings after original header admission and before original content-length/status/body logic.",
+-    "No follow, parse, normalize, target selection or credential-bearing request is introduced.",
+-    "All original numeric transport/archive/member/notice/storage/deadline caps remain; the new private complete-value cap is8192 UTF-8bytes.",
+-    "Current237 authority is a separate existing root receipt; source234 and old failure235 stay historical. No row is promoted.",
+-    "New branch behavior is source-qualified only and needs the listed focused controlled coverage before any root operation decision."
++    "Reuse the closed original recipe/reference/authenticator and archive controls without re-audit.",
++    "Hash/length-check four exact closed private JSON inputs before parsing; require regular nonsymlink files and their explicit chain.",
++    "Use a single fixed host and unchanged opaque path/query bytes from the saved value only after exact target and chain qualification.",
++    "Require the complete120-second local-clock window before allocation and immediately before one GET; retain original monotonic timers and cleanup.",
++    "Keep opaque target and absolute expiry private; receipt carries identities and limits only.",
++    "Author focused offline controls; do not import or execute collector or tests during source preparation."
+   ],
+   "sourceScopePath": "source-scope.json",
+-  "sourceScopeSHA256": "40bdf0830443c1f5f33da2c5958ad4dc1964ef585855a6ae0fbaf4a6363f8f92",
++  "sourceScopeSHA256": "ef4d1d0ffbc71ed2bcc5dceb4177ccbda280c40b7db7cd3e87d116698486e98d",
+   "sourceTimeAcceptedRows": 234,
+-  "sourceTimeFieldsMeaning": "Inherited original c1137cb8 historical source-time234/32; current root-supplied preparation checkpoint is separately237/29.",
++  "sourceTimeFieldsMeaning": "Inherited original c113 historical234/32 remains unchanged; current root-supplied source preparation checkpoint is independently237/29.",
+   "sourceTimeTotalRows": 266,
+   "sourceTimeUnresolvedRows": 32,
+-  "state": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_NO_OPERATION",
++  "state": "FROZEN_SOURCE_AND_CONTROLS_PENDING_INDEPENDENT_REVIEW_NOT_RUN",
+   "staticLocalRecipeInputsNotCollected": 1,
+-  "storageDesign": "One at most 8 MiB original response, one anonymous at most 64 MiB expanded tar including all headers/padding, at most 8 MiB member inventory and 4 MiB notice candidates. No member extraction; only exact owned temporary tar is closed/unlinked. Add one private Location-evidence JSON under the unchanged8MiB metadata and96MiB owned-storage caps; field identities are bounded by existing header admission. No quota increase.",
++  "storageDesign": "Finite component ceilings64MiB compressed +512MiB expanded temporary tar +8MiB inventory +4MiB notices =588MiB;180MiB remains within768MiB for bounded metadata and storage overhead. Allocation behavior is not predicted. Original storage walk and64MiB free margin remain.",
+   "targetImports": 0,
+   "testsExecuted": 0,
+-  "unit": "UNIT7_OPENSSL_LOCATION_RETENTION_SOURCE",
++  "unit": "UNIT7_OPENSSL_EXACT_SAVED_TARGET_SOURCE",
+   "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+   "vendorPatchesApplied": false
+ }

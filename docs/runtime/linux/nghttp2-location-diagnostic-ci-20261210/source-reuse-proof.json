@@ -1,0 +1,430 @@
+{
+  "HTTP200And302BothNonacceptingDiagnostics": true,
+  "LocationBlockExact": {
+    "bytes": 2118,
+    "sha256": "79a1c24a1c109da0239fa4a483d6fb080423360fe602bfde04a6378184312a15"
+  },
+  "LocationNotAddedToSafeHeaders": true,
+  "XZAndTarDefinitionsByteExact": true,
+  "actualAuthorized": false,
+  "allOriginal18ImportsExact": true,
+  "allOriginalNumericBoundsUnchanged": true,
+  "archiveRootStillUnobserved": true,
+  "baseCollector": {
+    "bytes": 34875,
+    "sha256": "4c07e0ecb67ab3aaa083cf6e44e8ea28f494bec2eb3868289b96c0164524ca5c"
+  },
+  "candidateCollector": {
+    "bytes": 37856,
+    "sha256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f"
+  },
+  "completeNghttp2AuthenticatorByteExact": true,
+  "copiedDiagnosticCapNumericTokens": [
+    "8",
+    "1024"
+  ],
+  "custodyChange": 0,
+  "dataInverseOperationCounts": {
+    "diagnostic-policy.json": 1,
+    "plan.json": 41,
+    "root-entry-contract.json": 29
+  },
+  "deadlineContractExact": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "definitions": [
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 35,
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      },
+      "changedOnlyByJournal": false,
+      "name": "Refusal",
+      "original": {
+        "bytes": 35,
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 86,
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      },
+      "changedOnlyByJournal": false,
+      "name": "require",
+      "original": {
+        "bytes": 86,
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 79,
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      },
+      "changedOnlyByJournal": false,
+      "name": "utc",
+      "original": {
+        "bytes": 79,
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 59,
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      },
+      "changedOnlyByJournal": false,
+      "name": "sha",
+      "original": {
+        "bytes": 59,
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 107,
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      },
+      "changedOnlyByJournal": false,
+      "name": "git_blob",
+      "original": {
+        "bytes": 107,
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 284,
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      },
+      "changedOnlyByJournal": false,
+      "name": "git",
+      "original": {
+        "bytes": 284,
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 480,
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      },
+      "changedOnlyByJournal": false,
+      "name": "read_blob",
+      "original": {
+        "bytes": 480,
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 444,
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      },
+      "changedOnlyByJournal": false,
+      "name": "digest_file",
+      "original": {
+        "bytes": 444,
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 306,
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      },
+      "changedOnlyByJournal": false,
+      "name": "write_json",
+      "original": {
+        "bytes": 306,
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 810,
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      },
+      "changedOnlyByJournal": false,
+      "name": "storage_observation",
+      "original": {
+        "bytes": 810,
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 521,
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      },
+      "changedOnlyByJournal": false,
+      "name": "safe_name",
+      "original": {
+        "bytes": 521,
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 457,
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      },
+      "changedOnlyByJournal": false,
+      "name": "safe_link",
+      "original": {
+        "bytes": 457,
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 1719,
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      },
+      "changedOnlyByJournal": false,
+      "name": "physical_tar_inventory",
+      "original": {
+        "bytes": 1719,
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 3208,
+        "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+      },
+      "changedOnlyByJournal": false,
+      "name": "expand_fixed_xz",
+      "original": {
+        "bytes": 3208,
+        "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 5598,
+        "sha256": "93e62c03857dfad4641337a4b5269d1b818ac22167198e90ad010346f6dad502"
+      },
+      "changedOnlyByJournal": false,
+      "name": "inspect_archive",
+      "original": {
+        "bytes": 5598,
+        "sha256": "93e62c03857dfad4641337a4b5269d1b818ac22167198e90ad010346f6dad502"
+      }
+    },
+    {
+      "byteExact": true,
+      "candidate": {
+        "bytes": 8555,
+        "sha256": "3cf04fec63d3c5697affc6f24943f3a4f9d984d60a3b9ee492a1c7e29bcf3f01"
+      },
+      "changedOnlyByJournal": false,
+      "name": "authenticate_references",
+      "original": {
+        "bytes": 8555,
+        "sha256": "3cf04fec63d3c5697affc6f24943f3a4f9d984d60a3b9ee492a1c7e29bcf3f01"
+      }
+    },
+    {
+      "byteExact": false,
+      "candidate": {
+        "bytes": 7206,
+        "sha256": "a951caa3e9be47abf09c3d1d7f35b116ae4d860653b93927665ac13f7a0d4063"
+      },
+      "changedOnlyByJournal": true,
+      "name": "collect",
+      "original": {
+        "bytes": 4491,
+        "sha256": "b3f7c23f73bc2f49c7edf676359e8011d6e054306a2222cbfd75ff81b4d298f7"
+      }
+    },
+    {
+      "byteExact": false,
+      "candidate": {
+        "bytes": 4838,
+        "sha256": "24e7288b9b542843251d62d0bc85adf68a37824b7e279d8813bff14331ae063e"
+      },
+      "changedOnlyByJournal": true,
+      "name": "main",
+      "original": {
+        "bytes": 4634,
+        "sha256": "02513dce572ed1561adc57041a224bb5ce0ce1bdfb2b94ad28188743c2b6912f"
+      }
+    }
+  ],
+  "diagnosticDonor": {
+    "bytes": 33877,
+    "sha256": "8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e"
+  },
+  "diagnosticPlanGuardExact": {
+    "bytes": 200,
+    "sha256": "d7e27f38cf2f5ffc50a5a460efa22786e1830ab11fd4d7100dd66311dca59724"
+  },
+  "earlyReturnIdentityBound": {
+    "bytes": 597,
+    "sha256": "2f9d307529f177e91d6262f39c86c5e4bc30a90094984e0f3c1c994645136c90"
+  },
+  "earlyReturnOriginal": {
+    "bytes": 596,
+    "sha256": "559a52ac67d0e0bc16f16a19978676c67b256673ac44fff959301d4810fadc09"
+  },
+  "emptyContinuationTokenGuardPreserved": true,
+  "fullForwardAndInverseExact": true,
+  "functionSpanFraming": "Original AST start line through end line, retaining the terminal LF when present.",
+  "headerAccounting": "Original65536 returned-string accounting units, not newly asserted wire bytes.",
+  "inputsBeforeAfterUnchanged": true,
+  "maximumLocationValueUTF8Bytes": 8192,
+  "metadataHelperReuse": {
+    "helpers": [
+      {
+        "bytes": 93,
+        "name": "identity",
+        "sha256": "32d72ac5dc5b995d162e2e8a4e32f7a16d49faa46f65b66d42b20d7c99130618"
+      },
+      {
+        "bytes": 161,
+        "name": "put",
+        "sha256": "b0f630a9f19093ea5d0a42e8b646825294e6eea046ad5c79faee7434c30e00e6"
+      },
+      {
+        "bytes": 109,
+        "name": "record",
+        "sha256": "6846ea0b97d4c9b3ff2cc56f12c36e34bd8c15b2df294c90d2b0d07f61e56f5f"
+      },
+      {
+        "bytes": 276,
+        "name": "retain",
+        "sha256": "4512d9c3b470a74767bcc141d40359aab8db2c762e2d36ac9234854cc161896a"
+      },
+      {
+        "bytes": 709,
+        "name": "structural_delta",
+        "sha256": "a16ceb4b555904c0bc8481e9515b60e38317d3946c0555aafad76290dd3087a9"
+      },
+      {
+        "bytes": 250,
+        "name": "invert",
+        "sha256": "5fbea487167983c1960e3a717c9322db90f9d463772e4c968dcad35c0d654681"
+      }
+    ],
+    "helpersExact": true,
+    "wholeOriginalMetadataAuthor": {
+      "bytes": 28131,
+      "sha256": "2f08ddce99606f3cfb50c3a2083b47ced9c1e9f52485e919af9cff927164f097"
+    }
+  },
+  "missingOriginalCAresPeerBodyNotSubstituted": true,
+  "newNonStringConstantsOnlyFromOriginalDiagnosticSpans": true,
+  "newPeerPending": true,
+  "noDestinationParsingNormalizationSelectionOrContact": true,
+  "onlyChangedDefinitions": [
+    "collect",
+    "main"
+  ],
+  "originalArchiveBodyTailByteExactAndUnreachable": true,
+  "originalAuthorityBlocksPreservedAsHistorical": true,
+  "originalContentLengthMultiplicityAndIntegerParsePreserved": true,
+  "originalMainAndCollectFinallyBodiesByteExact": true,
+  "originalNGFunctionsAndClassNamesPreserved": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "expand_fixed_xz",
+    "inspect_archive",
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "originalNativeReferenceReads": 14,
+  "originalNghttp2AcceptHeaderPreserved": true,
+  "originalNineFieldEnvironmentOnlyTMPDIRRebound": true,
+  "originalNumericTokenCount": 140,
+  "originalNumericTokenSequenceExactAfterRemovingOnlyCopiedDiagnosticSpans": true,
+  "originalPlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "outerAuthored": false,
+  "privateValueOnlyInOriginalPrivateTraceBlock": true,
+  "redirects": 0,
+  "referenceAuthOrNativeCallsPerformed": 0,
+  "referenceBindingsByteExact": {
+    "bytes": 2848,
+    "sha256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94"
+  },
+  "referenceBytes": 627256,
+  "referenceDocuments": 7,
+  "resourceForecastExact": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "retries": 0,
+  "rootContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "accepted": 242,
+    "newRows": 0,
+    "total": 266,
+    "unresolved": 24
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "maximumLocationValueBytes",
+    "outputDirectory",
+    "primaryLocationDiagnosticOnly",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "runtimeSourceCommit": null,
+  "schema": 1,
+  "separateExpectedCommitAndPlanHashArgumentsPreserved": true,
+  "singleOriginalConnectionAndGET": true,
+  "state": "STATIC_SOURCE_COMPOSITION_ONLY_NOT_RUN",
+  "testsOrTargetsExecuted": false,
+  "transformationCount": 8,
+  "unchangedDefinitionCount": 16,
+  "unchangedFixedPolicyPrivateAndCandidateCopiesQualifiedAsHistoricalArchivePolicy": true,
+  "unconditionalReturnBeforeAnyApplicationBodyReadBodyOpenDigestOrArchiveInspection": true,
+  "workflowAuthored": false
+}

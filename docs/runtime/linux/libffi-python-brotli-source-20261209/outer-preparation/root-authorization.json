@@ -1,0 +1,28 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "authorizedBy": "/root under explicit execution-owner authorization",
+  "authorizedUTC": "2026-12-09T01:36:22.701231+00:00",
+  "automaticRetry": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "eachOriginalOuterSeconds": 600,
+  "freeDiskBytes": 14294413312,
+  "maximumTotalRequests": 8,
+  "noArchiveOrPatchExecution": true,
+  "order": [
+    "libffi",
+    "python3",
+    "brotli"
+  ],
+  "outerManifestSHA256": "7563913b3f0aee3a27e6ba6083128a2d934de03150be6cb1d7b9e50f7223718e",
+  "ownedEnvelopeBytes": 268435456,
+  "rootAloneDispatchesIndividually": true,
+  "rootRequiredFreeBytesIncludingEnvelope": 6710886400,
+  "schema": 1,
+  "signalHandlingUnchanged": true,
+  "sourceCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "sourceReviewSHA256": "f7dca57a54047ab49594f95e741b125e1ac68ac4c8a82a73eba092420c7c913e",
+  "status": "AUTHORIZED_ONCE_NOT_YET_EXECUTED",
+  "stopAfterFirstNonAcceptingOrUnknown": true
+}

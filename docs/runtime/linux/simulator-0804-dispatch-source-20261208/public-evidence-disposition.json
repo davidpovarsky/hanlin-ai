@@ -1,0 +1,29 @@
+{
+  "historicalManifestReferences": "Original immutable source/review manifests retain the two private-only paths and hashes. Their absence from this public tree is intentional and enumerated here; all actual R1 outcome payloads are public and complete.",
+  "originalEvidenceAndManifestsUnchanged": true,
+  "privateOnlyFiles": [
+    {
+      "bytes": 1102,
+      "gitBlob": "8feab74b6506ffc2205d9744b0bcc15358c67966",
+      "mode": "100644",
+      "path": "docs/runtime/linux/simulator-0804-dispatch-source-20261208/apple-man/sandbox-exec.1",
+      "sha256": "0d264f72dc6a8e0db5474840f33b512542c469beb109ed146c17055da287336b",
+      "sourceCommit": "1428f74c6525793ab65ca218bd8bb8bb7ce7c1b5"
+    },
+    {
+      "bytes": 28291,
+      "gitBlob": "b75f41eead6f07a245cd139b37d7eae0b9b841f1",
+      "mode": "100644",
+      "path": "docs/runtime/linux/simulator-0804-dispatch-source-20261208/dispatch-source-review/simulator-0804-dispatch-observations/frozen-apple-documentation-and-qualification.json",
+      "sha256": "f2c71b87aa12d5aeb5b1b2fd5507650be24f15657aaa302838cec33089a1702c",
+      "sourceCommit": "1428f74c6525793ab65ca218bd8bb8bb7ce7c1b5"
+    }
+  ],
+  "privateSourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "reason": "The installed sandbox-exec manual carries an Apple all-rights-reserved notice without an accompanying redistribution grant in the retained file. Public evidence retains its exact identity and technical observations, while the complete manual and the observation embedding it remain in the original private custody. No new license clearance is inferred.",
+  "sandbox7": "The other retained installed manual includes its explicit redistribution notice and is preserved with that notice.",
+  "schema": 1,
+  "scope": "Public source-evidence handling only; original evidence remains intact in the private source worktree",
+  "sourceCommit": "1428f74c6525793ab65ca218bd8bb8bb7ce7c1b5",
+  "technicalObservation": "The installed sandbox-exec accepts a profile and command; the original R1 resolver used an additional task-local profile and failed with sandbox_apply Operation not permitted. The exact nested callsite was not traced. R2 is a separate source proposal, not a successful retry."
+}

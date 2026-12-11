@@ -1,0 +1,126 @@
+{
+  "observed_at": "2026-12-08T10:57:36.028479+00:00",
+  "upstream_repository": "swipt-automation/SwiptermKit",
+  "producer_revision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "release_metadata": [
+    {
+      "tag": "guest.919cf88c6f1b",
+      "source": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/tags/guest.919cf88c6f1b",
+      "target_commitish": "6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff",
+      "immutable": false,
+      "published_at": "2026-12-07T08:05:46Z",
+      "assets": [
+        {
+          "name": "initramfs.cpio.gz",
+          "size": 2536836,
+          "digest": "sha256:a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc",
+          "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/guest.919cf88c6f1b/initramfs.cpio.gz",
+          "created_at": "2026-12-07T08:05:45Z",
+          "updated_at": "2026-12-07T08:05:45Z"
+        }
+      ]
+    },
+    {
+      "tag": "kernel.72b4d3a7325d",
+      "source": "https://api.github.com/repos/swipt-automation/SwiptermKit/releases/tags/kernel.72b4d3a7325d",
+      "target_commitish": "6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff",
+      "immutable": false,
+      "published_at": "2026-12-07T08:17:51Z",
+      "assets": [
+        {
+          "name": "host.h",
+          "size": 5085,
+          "digest": "sha256:b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+          "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/kernel.72b4d3a7325d/host.h",
+          "created_at": "2026-12-07T08:17:48Z",
+          "updated_at": "2026-12-07T08:17:48Z"
+        },
+        {
+          "name": "modules.cpio",
+          "size": 241204,
+          "digest": "sha256:35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+          "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/kernel.72b4d3a7325d/modules.cpio",
+          "created_at": "2026-12-07T08:17:48Z",
+          "updated_at": "2026-12-07T08:17:48Z"
+        },
+        {
+          "name": "vmlinux",
+          "size": 33462464,
+          "digest": "sha256:055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+          "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/kernel.72b4d3a7325d/vmlinux",
+          "created_at": "2026-12-07T08:17:48Z",
+          "updated_at": "2026-12-07T08:17:50Z"
+        }
+      ]
+    }
+  ],
+  "downloaded_assets": [
+    {
+      "name": "initramfs.cpio.gz",
+      "size": 2536836,
+      "digest": "sha256:a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc",
+      "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/guest.919cf88c6f1b/initramfs.cpio.gz",
+      "created_at": "2026-12-07T08:05:45Z",
+      "updated_at": "2026-12-07T08:05:45Z",
+      "release_tag": "guest.919cf88c6f1b",
+      "actual_sha256": "a6ff3e0233b0a11b899b828367c5adeb4e89732c86ddfb151df82663b49a69dc",
+      "actual_bytes": 2536836,
+      "digest_and_size_match": true
+    },
+    {
+      "name": "host.h",
+      "size": 5085,
+      "digest": "sha256:b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+      "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/kernel.72b4d3a7325d/host.h",
+      "created_at": "2026-12-07T08:17:48Z",
+      "updated_at": "2026-12-07T08:17:48Z",
+      "release_tag": "kernel.72b4d3a7325d",
+      "actual_sha256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+      "actual_bytes": 5085,
+      "digest_and_size_match": true
+    },
+    {
+      "name": "modules.cpio",
+      "size": 241204,
+      "digest": "sha256:35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+      "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/kernel.72b4d3a7325d/modules.cpio",
+      "created_at": "2026-12-07T08:17:48Z",
+      "updated_at": "2026-12-07T08:17:48Z",
+      "release_tag": "kernel.72b4d3a7325d",
+      "actual_sha256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+      "actual_bytes": 241204,
+      "digest_and_size_match": true
+    },
+    {
+      "name": "vmlinux",
+      "size": 33462464,
+      "digest": "sha256:055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+      "browser_download_url": "https://github.com/swipt-automation/SwiptermKit/releases/download/kernel.72b4d3a7325d/vmlinux",
+      "created_at": "2026-12-07T08:17:48Z",
+      "updated_at": "2026-12-07T08:17:50Z",
+      "release_tag": "kernel.72b4d3a7325d",
+      "actual_sha256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+      "actual_bytes": 33462464,
+      "digest_and_size_match": true
+    }
+  ],
+  "all_digest_and_size_matches": true,
+  "publisher_attestation_verified": false,
+  "source_rebuild_match_claimed": false,
+  "published_source_input_comparison": {
+    "guest": {
+      "published_stage_source_revision": "6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff",
+      "published_input_sha256": "6c9b42969960d59c91821e30eed500aa7c465de6122ecdfa46511d754c06d0dc",
+      "binary_producer_input_sha256": "6c9b42969960d59c91821e30eed500aa7c465de6122ecdfa46511d754c06d0dc",
+      "input_index_bytes_match": true,
+      "scope": "exact declared git-index inputs only; not compiler/container/environment attestation"
+    },
+    "kernel": {
+      "published_stage_source_revision": "6c98cb71dab6a59745c8f5b6a77704bcfc9ce0ff",
+      "published_input_sha256": "8be8a94de134723da02d4e7ad396c86bd122ecdb1ffbce9f90897b3ad94d6212",
+      "binary_producer_input_sha256": "8be8a94de134723da02d4e7ad396c86bd122ecdb1ffbce9f90897b3ad94d6212",
+      "input_index_bytes_match": true,
+      "scope": "exact declared git-index inputs only; not compiler/container/environment attestation"
+    }
+  }
+}

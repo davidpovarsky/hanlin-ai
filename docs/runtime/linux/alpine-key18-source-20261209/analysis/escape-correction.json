@@ -1,0 +1,30 @@
+{
+  "actualPathsProbed": false,
+  "allOther19FunctionBodiesByteEqual": true,
+  "allOtherCollectorASTConstantsEqual": true,
+  "authorTemplateCorrection": {
+    "newSHA256": "8fe260438331875ba5eb5ff29c706b364f1237afb5a7c0c35d795788a7c513f5",
+    "occurrences": 1,
+    "oldSHA256": "fec3fce616f8ee65142aaea11c47bddee65adbbb4dd9308cf47419f53e6da2c3"
+  },
+  "collectorImportedOrExecuted": false,
+  "correctedCollector": {
+    "bytes": 41247,
+    "sha256": "9b2ed70d10eca8797efad14130d59b965a4bbdbe84049ae3136b7e9177b14bc4"
+  },
+  "historicalCollector": {
+    "bytes": 41248,
+    "sha256": "24e25139bcf5cd08c0f02101780eb6f4f4468ed09b20b336dda794dcd4c60aa5"
+  },
+  "historicalCommit": "e17519e5073894b6d458f167cd6456a39cbc0e2d",
+  "newRegexValue": "^[ \\t]*source[+]?=",
+  "oldRegexValue": "^[ \\\\t]*source[+]?=",
+  "original18HelpersImportsRunControlUnchanged": true,
+  "phase": "Source-only emitted-literal correction before collector review/execution",
+  "qualificationAndActualSourcesModified": false,
+  "reason": "The author template doubled the backslash in a raw regex, conservatively rejecting the exact tab-indented source assignment.",
+  "requests": 0,
+  "schema": 1,
+  "sourceCodeLiteralChanges": 1,
+  "tests": 0
+}

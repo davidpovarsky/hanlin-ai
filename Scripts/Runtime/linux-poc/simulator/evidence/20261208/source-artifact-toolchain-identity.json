@@ -1,0 +1,104 @@
+{
+  "captured_at": "2026-12-08T11:17:53.139663+00:00",
+  "owned_udid": "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+  "platform": "iOS_Simulator_not_physical",
+  "files": [
+    {
+      "path": "SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "bytes": 22662576,
+      "sha256": "aa25e2c1a368764133b26342f1d9d16ef6cbd8cd60b96d8524d0a0d9b430f9de"
+    },
+    {
+      "path": "SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "bytes": 18806280,
+      "sha256": "00a17cba5d0958c5d0bf02279fba11094b01f67f205db24aca9c0810c9b6714d"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "3ddefa0506f162e45c7191497f959726c9530334\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SourcePackages/checkouts/SwiptermKit",
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "--sdk",
+        "iphonesimulator",
+        "--show-sdk-version"
+      ],
+      "exit": 0,
+      "stdout": "27.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "xcrun",
+        "swift",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    }
+  ],
+  "package_resolved": {
+    "path": "Package.resolved",
+    "bytes": 371,
+    "sha256": "e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd",
+    "contents": {
+      "originHash": "8f6d059d3e5f59b78055dcd1f02151f63feaef042b4cea008cc4571a4319e06c",
+      "pins": [
+        {
+          "identity": "swiptermkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swipt-automation/SwiptermKit.git",
+          "state": {
+            "revision": "3ddefa0506f162e45c7191497f959726c9530334"
+          }
+        }
+      ],
+      "version": 3
+    }
+  },
+  "wrapper_files": [
+    {
+      "path": "Package.swift",
+      "sha256": "4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084"
+    },
+    {
+      "path": "Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    }
+  ],
+  "bundle_rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "captured_at_final": "2026-12-08T11:23:26.290870+00:00"
+}

@@ -1,0 +1,344 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G4Approved": false,
+  "acceptedDesktopCountAfter": 19,
+  "acceptedDesktopCountBefore": 17,
+  "actualCommandSeconds": 0.325766333,
+  "actualOriginalCommandsAfter": 7,
+  "currentSourceRootQualified724dBeforeActual": true,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 6658,
+      "origin": {
+        "retainedFile": "workspace-io-result-review.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/workspace-io-result-review.json",
+      "sha256": "7126ae967aa55958932a5a8a2a30d539d404d2d1fa6835bf96f5de40a275d2b2"
+    },
+    {
+      "bytes": 1223,
+      "origin": {
+        "retainedFile": "test-results.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/test-results.json",
+      "sha256": "cfd5bac0bd1c92a44831d4002c7c8198513114ca7f12acbf4c83399257f25bf7"
+    },
+    {
+      "bytes": 2279,
+      "origin": {
+        "retainedFile": "input-provenance.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/input-provenance.json",
+      "sha256": "2dacc5897eb299c4bf59b291af5e7c2b548addf825c384d849a5fcf47b342cea"
+    },
+    {
+      "bytes": 2077,
+      "origin": {
+        "retainedFile": "sampled-resource-scope.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/sampled-resource-scope.json",
+      "sha256": "eb8c34e3b46f476a98ebd487692428eb69cf63abf21165b222b558bc7a820fd9"
+    },
+    {
+      "bytes": 7544,
+      "origin": {
+        "retainedFile": "private-record-bindings.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/private-record-bindings.json",
+      "sha256": "14f8b83d6ffbe77b4ea181960e5cca98905c40ac39f36fdd7d3f4c8aa300dc8f"
+    },
+    {
+      "bytes": 1128,
+      "origin": {
+        "retainedFile": "reviewer-history.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/reviewer-history.json",
+      "sha256": "f48201b6dfdcab2e77e2aaa0d4932ec31234ea2e47ccd2f39be001e465474307"
+    },
+    {
+      "bytes": 1246,
+      "origin": {
+        "retainedManifest": "manifest.json",
+        "scope": ""
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/manifest.json",
+      "sha256": "4765cd83db2b51fa1149280a641e93173ca78b0ad63a4c904911eee861658e8b"
+    },
+    {
+      "bytes": 3264,
+      "origin": {
+        "retainedFile": "README.md",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/README.md",
+      "sha256": "5f82f14d83bed3ffaa8c4efcd9d7563d09004504dd8fe24ea404c91496cd2157"
+    },
+    {
+      "bytes": 20456,
+      "origin": {
+        "retainedFile": "discovery-inventory.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/discovery-inventory.json",
+      "sha256": "7f71b658fd9ede2197d4a2d67d7163a5af5274181178242d97f0a40d2c7d7e5c"
+    },
+    {
+      "bytes": 5844,
+      "origin": {
+        "retainedFile": "input-bindings.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/input-bindings.json",
+      "sha256": "d88cd98f1776ae5e2aeed2c8226742c8e476cb1d245a9856e8b50890b6d54364"
+    },
+    {
+      "bytes": 5259,
+      "origin": {
+        "retainedFile": "inspected-not-selected/portable-shell.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/inspected-not-selected/portable-shell.mjs.txt",
+      "sha256": "2059b49ae6e86d45d8533e2a2bd66e2f9604307c73b3784f04c370f8c87b91f3"
+    },
+    {
+      "bytes": 6081,
+      "origin": {
+        "retainedFile": "inspected-not-selected/portable-shell.test.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/inspected-not-selected/portable-shell.test.mjs.txt",
+      "sha256": "709ad1b564b1f7a0daa87a35059d25dd8f4bd89db28bdcf4f4436a0706801b8a"
+    },
+    {
+      "bytes": 3018,
+      "origin": {
+        "retainedFile": "inspected-not-selected/prerequisite-disposition.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/inspected-not-selected/prerequisite-disposition.json",
+      "sha256": "5ae26a58be86f301abc503a7700b3bb9d94ab0a31c6aeb7c770d3838ac0d3028"
+    },
+    {
+      "bytes": 1223,
+      "origin": {
+        "retainedFile": "proposed-profile.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/proposed-profile.json",
+      "sha256": "3f90eb2cafdf07b919b7f65d52aa0c39ca324bb203c04b4b0ab09449afd806f4"
+    },
+    {
+      "bytes": 13058,
+      "origin": {
+        "retainedFile": "qualification.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/qualification.json",
+      "sha256": "b35d47dc7b8f1120eda095d175152faa713cdca32420bd314af439db37a553a3"
+    },
+    {
+      "bytes": 1213,
+      "origin": {
+        "retainedFile": "read-history.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/read-history.json",
+      "sha256": "bd742f8a5f2233b2f1b1f8f2a824f25ee2455780a115c729733f9e7aa5557361"
+    },
+    {
+      "bytes": 2959,
+      "origin": {
+        "retainedFile": "sources/execution-context.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/sources/execution-context.mjs.txt",
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7"
+    },
+    {
+      "bytes": 3438,
+      "origin": {
+        "retainedFile": "sources/execution-modules.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/sources/execution-modules.mjs.txt",
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252"
+    },
+    {
+      "bytes": 1284,
+      "origin": {
+        "retainedFile": "sources/execution-worker.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/sources/execution-worker.mjs.txt",
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1"
+    },
+    {
+      "bytes": 2341,
+      "origin": {
+        "retainedFile": "sources/fetch-compatibility.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/sources/fetch-compatibility.mjs.txt",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483"
+    },
+    {
+      "bytes": 3020,
+      "origin": {
+        "retainedFile": "sources/workspace-io.test.mjs.txt",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/sources/workspace-io.test.mjs.txt",
+      "sha256": "d817d3b2d244013c900dfa2b72287bee4d577a07b4a1cb3aaddd4b681ab9f2a2"
+    },
+    {
+      "bytes": 2490,
+      "origin": {
+        "retainedManifest": "manifest.json",
+        "scope": "source-qualification/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/source-qualification/manifest.json",
+      "sha256": "01dc8930e6e1ae65e9b3ac837eef5aaace416cda54515140b47c5b9e61ebc8f5"
+    },
+    {
+      "bytes": 7033,
+      "origin": {
+        "retainedFile": "original-fetch-invocation.py.txt",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/original-fetch-invocation.py.txt",
+      "sha256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f"
+    },
+    {
+      "bytes": 7006,
+      "origin": {
+        "retainedFile": "invocation.py",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/invocation.py",
+      "sha256": "45f04d599bc7897e608d241c6b050364dc71ded3c588012db5286373bedfb875"
+    },
+    {
+      "bytes": 1223,
+      "origin": {
+        "retainedFile": "profile.json",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/profile.json",
+      "sha256": "3f90eb2cafdf07b919b7f65d52aa0c39ca324bb203c04b4b0ab09449afd806f4"
+    },
+    {
+      "bytes": 3950,
+      "origin": {
+        "retainedFile": "invocation-delta.patch",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/invocation-delta.patch",
+      "sha256": "37eac7d8f1fe1db6610918f80e6869ac9851cb1ab26744b2b857c0d253000851"
+    },
+    {
+      "bytes": 4202,
+      "origin": {
+        "retainedFile": "reuse-analysis.json",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/reuse-analysis.json",
+      "sha256": "2c553688850c7eee6d8690b9105a8c8add3618e83d57f4e219d6c196ba34ee57"
+    },
+    {
+      "bytes": 2324,
+      "origin": {
+        "retainedFile": "input-bindings.json",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/input-bindings.json",
+      "sha256": "2ee1f828e27391aa334340af78fa74febbf18acb49abf33a6c620810c76d514a"
+    },
+    {
+      "bytes": 3133,
+      "origin": {
+        "retainedFile": "PLAN.md",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/PLAN.md",
+      "sha256": "6144ac52deaef4f0af7edbbadaeef6c2f48d47af9acac3e1d63743f65fd1645a"
+    },
+    {
+      "bytes": 1241,
+      "origin": {
+        "retainedManifest": "manifest.json",
+        "scope": "invocation-preparation/"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/invocation-preparation/manifest.json",
+      "sha256": "7d101bae5323dadbbc85d9c601a9e7595a0b38b3b87debfc67876cd81609e20a"
+    },
+    {
+      "bytes": 5495,
+      "origin": {
+        "rootAuthorizationFile": "authorization.json"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/root-authorization/authorization.json",
+      "sha256": "7d3c46b322cdbce2312ffc3ba279ad8d884f85f0d4ae41f3bc45884be73589f6"
+    },
+    {
+      "bytes": 0,
+      "origin": {
+        "rootAuthorizationFile": "memory.stderr"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/root-authorization/memory.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7192,
+      "origin": {
+        "rootAuthorizationFile": "authorization-source.py"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/root-authorization/authorization-source.py",
+      "sha256": "a50e25c564efbadc20d836ed587d5bccac5579c659677642059f36125101e4c0"
+    },
+    {
+      "bytes": 425,
+      "origin": {
+        "rootAuthorizationFile": "read-history.json"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/root-authorization/read-history.json",
+      "sha256": "c35f43b252d77fbf316baad26fa3cf64923076080875022337cd1ad671ca34f2"
+    },
+    {
+      "bytes": 110,
+      "origin": {
+        "rootAuthorizationFile": "memory.stdout"
+      },
+      "path": "docs/runtime/linux/g4-original-workspace-io-results-20261209/root-authorization/memory.stdout",
+      "sha256": "4585ab9bab68bf96d33159b6d82d395cf0020b52dbb61845630e37c79928015f"
+    }
+  ],
+  "independentReviewCountAfter": 5,
+  "invocationPreparationFiles": 8,
+  "networkOrProcessOrDeviceQuery": false,
+  "newOriginalCases": 2,
+  "newSourceCustodyRows": 0,
+  "originalIntentStatusUnchanged": "STARTED",
+  "parentRootCommit": "05196b9e80ab58835b1232cb5db2c62870404142",
+  "payloadBytes": 140437,
+  "payloadFiles": 35,
+  "productAcceptance": false,
+  "qualificationFiles": 15,
+  "rawActualAndReviewerPrivateDirectoriesExcluded": true,
+  "retainedUTC": "2026-12-09T04:48:33.602095+00:00",
+  "retentionOnly": true,
+  "reviewSHA256": "7126ae967aa55958932a5a8a2a30d539d404d2d1fa6835bf96f5de40a275d2b2",
+  "rootAuthorizationFiles": 5,
+  "safeResultFiles": 7,
+  "schema": 1,
+  "sourceOrTestOrCollectorReplayed": false,
+  "sourceTimeQualification3717Preserved": true,
+  "status": "ORIGINAL_WORKSPACE_IO_TWO_CASE_RESULT_ACCEPTED_WITH_SCOPED_PEER"
+}

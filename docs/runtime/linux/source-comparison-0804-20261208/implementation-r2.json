@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-08T17:11:52.161843+00:00",
+  "distributionAllowed": false,
+  "equivalenceClaim": false,
+  "executionReceipt": "controls-r2.json",
+  "fullOriginalComparison": "NOT_RUN_PENDING_PARENT_REVIEW",
+  "licenseAccepted": false,
+  "newTestsExecuted": 3,
+  "observedSymbolMetadataNames": [
+    "__.SYMDEF",
+    "__.SYMDEF SORTED"
+  ],
+  "physicalDeviceAcceptance": false,
+  "previousEvidenceCommit": "84b312d2f2a1e7e6a9b319df340e16237438a221",
+  "previousSourceCommit": "dca6bfa96f4cfc501259bfa076a0668b18d5498d",
+  "priorASTDefinitionsUnchanged": true,
+  "priorTestsNotRerun": 21,
+  "productAcceptance": false,
+  "protectedOriginalPathsVerifiedUnchanged": [
+    "docs/runtime/linux/integration-validation/compare-framework-macho-sections.py",
+    "docs/runtime/linux/source-native-0804-20261208/raw/inspection/compare-framework-macho-sections.py",
+    "docs/runtime/linux/source-native-0804-20261208/raw/run/compare-local-0804.py",
+    "docs/runtime/linux/source-native-0804-20261208/raw/comparison/local-native-artifact-comparison.json",
+    "Scripts/Runtime/linux-poc/run_poc.py",
+    "Scripts/Runtime/linux-poc/vmm_driver.py",
+    "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift"
+  ],
+  "schema": 1,
+  "securityAccepted": false,
+  "sourceSHA256": {
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924",
+    "Scripts/Runtime/compare_framework_artifact_sections.py": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+  },
+  "status": "FOCUSED_FORMAT_CORRECTION_CONTROLS_EXECUTED_PASS"
+}

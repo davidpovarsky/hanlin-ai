@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "purpose": "internal-original-vmm-0804",
+  "workspace": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1",
+  "one_explicit_runtime_boot": true,
+  "upstream_package": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "producer": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "kernel_release": "7.3.8-0-virt",
+  "original_defaults_preserved": {
+    "virtual_guest_RAM": "half host physical RAM on macOS (8 GiB on measured 16 GiB host)",
+    "vcpus": "min(hw.activecpu,8); not represented as a 2-CPU runtime"
+  },
+  "network": "Explicit public GitHub identity/SwiftPM source access during preparation; authenticated ZIPs seeded locally. Guest commands request loopback only.",
+  "limits": {
+    "maximum_owned_allocated_bytes": 2147483648,
+    "maximum_owned_group_rss_bytes": 4294967296,
+    "minimum_host_free_disk_bytes": 6442450944,
+    "minimum_memory_pressure_free_percent": 20,
+    "maximum_raw_log_bytes": 33554432,
+    "sample_seconds": 1,
+    "build_deadline_seconds": 180,
+    "runtime_deadline_seconds": 180,
+    "build_jobs": 2,
+    "nice": 19,
+    "root_archive_reservation_bytes": 0
+  },
+  "minimum_start_free_bytes": 8589934592,
+  "required_checks": [
+    "jitless",
+    "rootfs_kernel_import",
+    "vmm_boot",
+    "guest_identity_exit",
+    "file_roundtrip",
+    "concurrent_process_barrier",
+    "host_mount_boundary",
+    "guest_loopback",
+    "cancel_process",
+    "suspend_resume",
+    "shutdown",
+    "vmm_poc"
+  ],
+  "automatic_retry": false,
+  "product_acceptance": false,
+  "distribution_allowed": false
+}

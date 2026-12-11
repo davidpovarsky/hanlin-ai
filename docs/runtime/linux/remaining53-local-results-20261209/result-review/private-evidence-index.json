@@ -1,0 +1,85 @@
+{
+  "observations": [
+    {
+      "bytes": 1299324,
+      "logicalName": "observations/00-safe-frozen-payload-map.json",
+      "payloadPublished": false,
+      "sha256": "bb025d832870516cefd943be096858e5713b7787629543692eabb28b78c88ec4"
+    },
+    {
+      "bytes": 1294171,
+      "logicalName": "observations/01-frozen-payload-map.json",
+      "payloadPublished": false,
+      "sha256": "3b7ceffe367d1cca24c1418caa17ebe9b6da2730387293bf4db8630287ab9c7e"
+    },
+    {
+      "bytes": 14975,
+      "logicalName": "observations/02-snapshot-scope-and-parity.json",
+      "payloadPublished": false,
+      "sha256": "2ea1703acd3cb5754800422e5695c9bcb011aa6dd94699b26d581509aab88b5e"
+    },
+    {
+      "bytes": 481468,
+      "logicalName": "observations/03-canonical-and-source-binding.json",
+      "payloadPublished": false,
+      "sha256": "8aa833ea938c55a5d69cddc80617e5bcbddf12cbebab58043e2e4c17258a547c"
+    },
+    {
+      "bytes": 1610,
+      "logicalName": "observations/04-actual-bindings-attempt-r1-result.json",
+      "payloadPublished": false,
+      "sha256": "48d358ce4d4c53d42a671adfd94b036978bcd16cb555e75e594682a7c800c02c"
+    },
+    {
+      "bytes": 57675,
+      "logicalName": "observations/04-actual-record-bindings.json",
+      "payloadPublished": false,
+      "sha256": "0bdbc9c888f1b626b9c672280d36f12ee0195d583d12951bc0574e0d422894aa"
+    },
+    {
+      "bytes": 524,
+      "logicalName": "observations/04-origin-variable-correction.json",
+      "payloadPublished": false,
+      "sha256": "a1be4519e333d60fc08db4852c1f80b81e3c96c049c6cef75d2e999217fbbd7c"
+    },
+    {
+      "bytes": 13031,
+      "logicalName": "observations/05-safe-projection-schema.json",
+      "payloadPublished": false,
+      "sha256": "9602dd195486a7ea43db1f21b1032d6841605f694a492b9a2b9959e653b72dd5"
+    },
+    {
+      "bytes": 9751,
+      "logicalName": "observations/05b-safe-projection-noncapture-scope.json",
+      "payloadPublished": false,
+      "sha256": "cc40e249cb76a5e57cdc7c59189ceb69886182f687d3bc0f3a46c835e2a3082f"
+    },
+    {
+      "bytes": 6631,
+      "logicalName": "observations/05c-safe-field-semantics.json",
+      "payloadPublished": false,
+      "sha256": "058d52aaaa4fe40d40f0caa8de380f3efb0fe92cbcfe156df0346ff736e15bfb"
+    },
+    {
+      "bytes": 5553,
+      "logicalName": "observations/06-safe-projection-correspondence.json",
+      "payloadPublished": false,
+      "sha256": "911b4d3bea150e9e3c0e3266bdbb9777985b8a416896d44c7f6434246d2aed2e"
+    },
+    {
+      "bytes": 122362,
+      "logicalName": "observations/private-custody-input.json",
+      "payloadPublished": false,
+      "sha256": "a1658b0201e4a60acfb8d6bfad996a04bf0f3ca5242ee84e4b610b708ef4e393"
+    }
+  ],
+  "privateManifest": {
+    "bytes": 5856,
+    "payloadPublished": false,
+    "sha256": "35d0f4f5e76489e3179048fce05dbbabc6ec99764c3f62c628fd07945b208a2d"
+  },
+  "readerAndToolResultsPrivate": true,
+  "readerToolResultSerializationIsNotTransportByteIdentity": true,
+  "schema": 1,
+  "scope": "Only logical names, sizes and digests of private review evidence are published. No private payload is included or requested for public intake."
+}

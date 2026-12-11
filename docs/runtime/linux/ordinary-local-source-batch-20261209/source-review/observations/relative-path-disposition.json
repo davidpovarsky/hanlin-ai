@@ -1,0 +1,384 @@
+{
+  "archivePayloadReads": 0,
+  "cause": "The saved source snapshot has one fixed full prefix and per-file relative paths. The original reviewer condition incorrectly required each relative path to begin with the full prefix. All other original checks passed.",
+  "collectorExecutions": 0,
+  "collectorImports": 0,
+  "correction": "Join the pinned snapshot prefix to each validated relative path. Independently recheck only the 28 affected byte/SHA/Git-blob identities; reuse the already completed other static comparisons.",
+  "nativeOperations": 0,
+  "networkRequests": 0,
+  "originalObservationSHA256": "be062d19d6f91763b7acf3c8103af7461048ed4e54d2538bc60bdad7cd2d433c",
+  "originalObservationUnchanged": true,
+  "resolvedSourceChecks": 28,
+  "rows": [
+    {
+      "bytes": 2345,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "3ff26c15f1f919965ee76a9d61f95fee4b4f2840",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/README.md",
+      "relativePath": "README.md",
+      "sha256": "3dc01de00657d218fdf5624e8e51aeaf91c062966fc0806a65ab6c4de6eb1240"
+    },
+    {
+      "bytes": 5965,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "2b1cbd74c153f0c39ad4b33e43fb578ac2697670",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/batch-plan.json",
+      "relativePath": "batch-plan.json",
+      "sha256": "d50d960057395640057b77af1c8af9cb037d9c07dec6534a9076e1f941b98fd2"
+    },
+    {
+      "bytes": 30397,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "3d2ab825c6e6024b5bbed687ffe2221972549213",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collect_support.py",
+      "relativePath": "bzip2/collect_support.py",
+      "sha256": "078d002e3dc4b6b25a749aff4ae949a60c60c1f5cbcbcd5f44ef2d129eee9cc0"
+    },
+    {
+      "bytes": 11289,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "9453212cda0e066d00dd5d5d81ba1be9292f51f2",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/collector-delta.patch",
+      "relativePath": "bzip2/collector-delta.patch",
+      "sha256": "4b847e93d1ca1e4978c068c7b20eabf3f2148c76ed1075b85f96a5dce79cccc7"
+    },
+    {
+      "bytes": 7308,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "d22a4189dbbc7d27ffba6e400bf59b73964b0f50",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/plan.json",
+      "relativePath": "bzip2/plan.json",
+      "sha256": "c6e7aa293e12104cf00f22a8c243cc5b837d8d3723ceac40f0ec0aeea51bed3c"
+    },
+    {
+      "bytes": 2506,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "757484ca1f764ac825d92782ad4a333dc0aa4e4c",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/reference-bindings.json",
+      "relativePath": "bzip2/reference-bindings.json",
+      "sha256": "59166bc4b3e1b6a593a84910bd8d8faa627fa7830f0b324e0b4d9efce2832ee0"
+    },
+    {
+      "bytes": 1238,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "75054d2ff1f9492f264ee5011cbe8177d75c307e",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/reuse-analysis.json",
+      "relativePath": "bzip2/reuse-analysis.json",
+      "sha256": "87aba977db057c8845bf6f8a29848eb3352dc88a1bf88a061cae6b9302f43cc3"
+    },
+    {
+      "bytes": 7393,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "026f3d0d291d1fedec56fc527f84bb57faa53ef5",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/source-scope.json",
+      "relativePath": "bzip2/source-scope.json",
+      "sha256": "bab2c2e6f716331f97d4f0a90f09435b4bfce1500edc77c6bbff54f85105e3db"
+    },
+    {
+      "bytes": 3979,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "eed5cf1df02c5b7accb4ff23c47eab0564c5e09f",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/bzip2/specification.json",
+      "relativePath": "bzip2/specification.json",
+      "sha256": "668f60cb120f4f0b74afc46ed9d508c269508ffa7953602e46ab562783c3668e"
+    },
+    {
+      "bytes": 4559,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "36757efd9e186c70f3b41a4948057e1f4198cfa2",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/manifest.json",
+      "relativePath": "manifest.json",
+      "sha256": "d8bacc0d1742caf7ed74c62f09ba0f87cc0175da93b3e787e8c6b0aa98ed2d3b"
+    },
+    {
+      "bytes": 30315,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "2021e2f3e8406da8c7cb9e4f1ae97917148c5125",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collect_support.py",
+      "relativePath": "ncurses/collect_support.py",
+      "sha256": "694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95"
+    },
+    {
+      "bytes": 11204,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "7f03a6824e0d17f1f331b0530a472c55824ae3a7",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collector-delta.patch",
+      "relativePath": "ncurses/collector-delta.patch",
+      "sha256": "150d8d67e067b25736615808aa011ea58978a56ca16d7cf999482bc2ea7048d8"
+    },
+    {
+      "bytes": 4594,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "96cab1c0caa60f5ce1e24e41509c519dc8baf0aa",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/plan.json",
+      "relativePath": "ncurses/plan.json",
+      "sha256": "c81f8a6c1e40140f41be3a81f6b50e62a044d9b091efd31ef832fd6c1620c1e2"
+    },
+    {
+      "bytes": 2518,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "6e48d735134a0fc96bec284b7dcd62f932ed5370",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/reference-bindings.json",
+      "relativePath": "ncurses/reference-bindings.json",
+      "sha256": "d44120490a85a2eddd3fd9e0bf9702bb2b823957fc08f410afada63365c75430"
+    },
+    {
+      "bytes": 1238,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "5bda7db61da7f344cbfed988d1a50ad4ed092096",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/reuse-analysis.json",
+      "relativePath": "ncurses/reuse-analysis.json",
+      "sha256": "0ab7b7a9bd8370a155cb142cfd4bb0723084fbd7f6aa6e29ab18817deccc9be4"
+    },
+    {
+      "bytes": 4020,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "525844a40feb733a23ac529d42cfbd425fe4ff84",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/source-scope.json",
+      "relativePath": "ncurses/source-scope.json",
+      "sha256": "4004e221e669b5afaa657ee7aeeb3fa5a2f0895ba6da8bc15f33a4d5c6a0fa26"
+    },
+    {
+      "bytes": 1263,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "5ba578a4a6ec0abac06754f5142eb1d379631eea",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/specification.json",
+      "relativePath": "ncurses/specification.json",
+      "sha256": "8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964"
+    },
+    {
+      "bytes": 4117,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/original-unit6-outer.py.txt",
+      "relativePath": "original-unit6-outer.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 3372,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "020a4d9292812686bd6edb23a2d198dc12346688",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/outer-preparation.json",
+      "relativePath": "outer-preparation.json",
+      "sha256": "9ed40bba543985ed528fe64b019c0acdd15da89ea475cbf85a83e13922bbafd4"
+    },
+    {
+      "bytes": 2663,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "f54943b54a10271cb5a123ce829fdcde8b30e5fb",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/preparation.json",
+      "relativePath": "preparation.json",
+      "sha256": "04224adb728450a38adf73450046da53ecae82f392cc22b9e4861e6b18c904be"
+    },
+    {
+      "bytes": 28670,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "5e782882e113e9fe3c8ea29f98772ea5043dbec7",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/prepare_profiles.py",
+      "relativePath": "prepare_profiles.py",
+      "sha256": "947ee3d8e49bdfb4f71f57ba98b5e26cd352a2849ca8eaf14d28c96988d6bca7"
+    },
+    {
+      "bytes": 30419,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "9b0728bfdd0b3dd7b293eed4c8547fd13463293b",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/collect_support.py",
+      "relativePath": "readline/collect_support.py",
+      "sha256": "d0edee3a90fc7b6e8c0a43baafa97a39d712b676644010099c0ab5141e9ab875"
+    },
+    {
+      "bytes": 11310,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "d4b342103e0368cab8fb27c7387ec8ff3556cd64",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/collector-delta.patch",
+      "relativePath": "readline/collector-delta.patch",
+      "sha256": "bbc52ecdcecb55e757608c3e39f784a2770eb41c1ff3c24c31bdcc899f814e59"
+    },
+    {
+      "bytes": 6086,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "b43495314db65d0874723500a57faff9500887a6",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/plan.json",
+      "relativePath": "readline/plan.json",
+      "sha256": "e9fae44a1223f703f72b498448d455ec52044366ec913c78e8ecaa1490be3668"
+    },
+    {
+      "bytes": 2504,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "5617b4bdbbc4e2e51c2d4f3a77e222b3fa18c77d",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/reference-bindings.json",
+      "relativePath": "readline/reference-bindings.json",
+      "sha256": "a727d1bf2dfbd9c52d36df11f4e99778a628360d6a7b40f1cb54feef461fe290"
+    },
+    {
+      "bytes": 1238,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "14788b5040e4a100d24600b46e59f0334378ed1a",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/reuse-analysis.json",
+      "relativePath": "readline/reuse-analysis.json",
+      "sha256": "832a7fb36a0fb8ccb27a81b2a89dc37d64daf6f57a5844d7e78ea26eed336f0c"
+    },
+    {
+      "bytes": 6054,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "7e11fcd65d41c0a00066fdff5e6b556676740597",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/source-scope.json",
+      "relativePath": "readline/source-scope.json",
+      "sha256": "d6f1d9a3986a3317a87d066e2a5202fd342dc51cced87b559e8014a05f11573c"
+    },
+    {
+      "bytes": 1774,
+      "checks": {
+        "gitBlob": true,
+        "relativeSafePath": true,
+        "sha256": true,
+        "size": true
+      },
+      "gitBlob": "c02017e5ced33dedf555815d38dfbbfa8d79d5a5",
+      "qualifiedGitPath": "docs/runtime/linux/ordinary-local-source-batch-20261209/readline/specification.json",
+      "relativePath": "readline/specification.json",
+      "sha256": "78a32ae608569040fbed07d7cf7d9eea96ec89558977009d19b93af7e730c939"
+    }
+  ],
+  "schema": 1,
+  "sourceMutation": false,
+  "sourceSnapshotSHA256": "8a5ff0353cd47dd7e2aa7abe6a439bd6f92bba28594009cf43966f87b5171e6a",
+  "status": "REVIEWER_RELATIVE_PATH_ASSERTION_RESOLVED",
+  "testsExecuted": 0,
+  "unaffectedOriginalChecks": 177
+}

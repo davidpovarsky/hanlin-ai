@@ -1,0 +1,21 @@
+{
+  "attempt": 2,
+  "atUTC": "2026-12-08T11:03:53.668186+00:00",
+  "sourceSHA": "2e713a7de72b546387ac2c0e670503f910eca225",
+  "branch": "hanlin/linux-admission-20261208-ff770f81",
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "workflow",
+    "run",
+    "check-runtime-dependency-updates.yml",
+    "--repo",
+    "davidpovarsky/hanlin-ai",
+    "--ref",
+    "hanlin/linux-admission-20261208-ff770f81",
+    "-f",
+    "operation=linux-source-poc"
+  ],
+  "exitCode": 0,
+  "stdout": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48045992874\n",
+  "stderr": ""
+}

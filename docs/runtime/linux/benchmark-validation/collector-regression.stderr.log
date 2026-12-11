@@ -1,0 +1,15 @@
+test_a_passing_suite_or_zero_case_heading_is_not_executed_evidence (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_a_prior_passing_report_cannot_replace_unexecuted_current_cases (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_case_ownership_rejects_same_named_other_suite_and_missing_identity (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_evaluate_acceptance_maps_nodes_to_cases (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_identical_test_ids_cannot_hide_a_conflicting_failed_execution (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_partition_selectors_separates_unit_and_ui (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_registered_case_fragments_exist_in_actual_selected_suite_sources (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_runner_executes_at_most_two_phases (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_select_best_match_rejects_ambiguous_matches (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+test_select_best_match_resolves_exact_over_substring_collision (test_runtime_tooling_acceptance.RuntimeToolingAcceptanceRunnerTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.812s
+
+OK

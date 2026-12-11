@@ -1,0 +1,42 @@
+{
+  "baseCommit": "81b1c5591a50392cb3c8a15ad6330bfe701cc8bb",
+  "files": [
+    {
+      "bytes": 53715,
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "4abe0c31fef7e8c942efd7f3a74a9bb7d78b70dd8127e553547abc65f76e9809"
+    },
+    {
+      "bytes": 22439,
+      "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+      "sha256": "f507f75bd845db749c8c29e1f68629fe493288800db7c5d96e607de7860f2ebc"
+    },
+    {
+      "bytes": 1028,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility34/README.md",
+      "sha256": "9bd3e561232ca9366caa347ca21282c7c99b049dd61b433d5a881bc53f8c0943"
+    },
+    {
+      "bytes": 1801,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility34/controls.json",
+      "sha256": "19bcd552ca61d1cdf24bdee59f66f4d1b5bda322173ce706cb7c48f8ff9f2f65"
+    },
+    {
+      "bytes": 303,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility34/controls.stderr",
+      "sha256": "fc4ec7842c26c002e65d9f3eff5028de7de922721b56ea16956bc68c0f7d8340"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility34/controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3752,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility34/delta.patch",
+      "sha256": "5839c4c0d6ba4532aa7ef0c1c8ed87903024e59c0941536fc8c4b34a04583ac8"
+    }
+  ],
+  "schema": 1,
+  "scope": "Minimal compatibility count correction and focused synthetic controls only"
+}

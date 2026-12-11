@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "immutable-evidence-human-label-correction",
+  "recordedAt": "2026-12-08T13:43:19.000600+00:00",
+  "originalSummaryPath": "docs/runtime/linux/source-native-20261208/run/closure-summary.json",
+  "originalSummarySHA256": "166bf6b3392abdac7c408606b8452398a18c1a950bdb169ba0d6844d9687bc01",
+  "field": "baselineRelease",
+  "recordedIncorrectValue": "2026.1208.0801",
+  "correctOfficialTag": "0.2.2026120801",
+  "packageRevision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "tagObjectType": "commit",
+  "officialAPI": "https://api.github.com/repos/swipt-automation/SwiptermKit/git/refs/tags/0.2.2026120801",
+  "officialAPIRawFile": "original-baseline-tag-api.json",
+  "officialAPIRawSHA256": "a36cf609112abae1f845e80ac8dbc26d5042581462b3e615be78f13b50e62f08",
+  "originalSummaryAndClosedZIPUnchanged": true,
+  "changesToMeasuredResultsOrGates": false,
+  "explanation": "The expanded human release label was transcribed incorrectly. The package commit, source producer revision, original artifact hashes, raw execution, and all gate limitations in the original closure remain unchanged. This additive erratum corrects only that human-readable label."
+}

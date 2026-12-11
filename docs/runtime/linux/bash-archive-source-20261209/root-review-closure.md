@@ -1,0 +1,7 @@
+# Original Bash base archive source and outer accepted
+
+Root read the entire frozen collector, plan, independent source review and original bound UNIT7 outer. Eleven exact source files, two peer files and eight safe outer-preparation files are retained by Git byte identities and manifests. The source-time235 and older234 labels remain separate. Fourteen original definitions and all parser, transport and numeric limits are unchanged.
+
+The installed Bash5.3.9-r2 and selected base5.3 archive remain distinct. The fixed raw parameter declarations, complete initial source and append blocks, alias, root and all13 checksums are bound without shell, arithmetic or loop evaluation. Three local inputs and nine GNU patches already accepted are excluded from collection, recounting and application. Additional install-script content outside the checksum universe remains unqualified. Actual archive bytes, format, size, root and notices are unobserved; neither complete corresponding source nor a patched build is established.
+
+Current235/266,31 unresolved is bound to the closed234 history plus the single accepted SQLite addition; no full235 set is reconstructed. This preparation adds zero. The wrapper authoring-only generic-label stop is retained; the exact existing peer decision and source commit are bound in its successor, without changing source or peer. Fresh160MiB admission remains required before the one original request. Raw operational source/readers stay private. No legal, security, product or distribution acceptance is granted.

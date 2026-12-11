@@ -1,0 +1,476 @@
+{
+  "accountingAndGates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedRows": 237,
+    "actualCollectionExecuted": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "newCustodyRows": 0,
+    "previousSupportInputRecounted": false,
+    "productAcceptance": false,
+    "resourceAdmissionGranted": false,
+    "securityClearance": false,
+    "signatureVerified": false,
+    "sourceToBinaryProof": false,
+    "totalRows": 266,
+    "unresolvedRows": 29
+  },
+  "author": "quality_upstream",
+  "closedUTC": "2026-12-09T17:09:38.810308+00:00",
+  "decision": "The exact frozen Ada Mac path binding has no blocking source finding. This disposition qualifies the reviewed source only and grants no actual request, test, capacity admission, archive custody or publication.",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "independentChecks": {
+    "collectorDelta": {
+      "changedGlobalAssignments": [
+        "REPO",
+        "PREFIX",
+        "OUTPUT"
+      ],
+      "changedStringLiteralSites": 4,
+      "checkedInDeltaIsExactRegeneratedDiff": true,
+      "correctAdaSuccessStatusRetained": "ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+      "eachReplacementOccursOnce": true,
+      "exactDelta": {
+        "bytes": 1422,
+        "gitBlobID": "150f8a238094d7d2a3796840596ec8acdb63e927",
+        "sha256": "281d46b3e79e07e1b55814f01040bab294558e32358de131309532833b3d35d1"
+      },
+      "exactReplacementClasses": [
+        "REPO",
+        "PREFIX",
+        "OUTPUT",
+        "main receipt unit"
+      ],
+      "forwardReconstructionEqual": true,
+      "inverseRestoresComplete38240ByteCorrectedOriginal": true,
+      "newReceiptUnit": "UNIT7_ADA_ORIGINAL_RELEASE_ARCHIVE_MAC_R1",
+      "nonStringASTEqual": true,
+      "numericLiteralSequenceEqual": true
+    },
+    "gitDiskManifest": {
+      "fourteenFrozenGitBlobsMatchSavedDiskBytes": true,
+      "headParentAndCleanStateCapturedAtSourceRead": true,
+      "originalAuthorityObjectsReread": 0,
+      "thirteenManifestPayloadIdentitiesMatch": true
+    },
+    "planAndReferences": {
+      "actualMainRuntimeFileNames": [
+        "collect_ada_source.py",
+        "plan.json",
+        "reference-bindings.json"
+      ],
+      "checkedInPlanDeltaIsExactRegeneratedDiff": true,
+      "exactPlanDelta": {
+        "bytes": 5442,
+        "gitBlobID": "43fccb8fadd1c674dfd1e26d72db2703ec83290c",
+        "sha256": "b18df43db6086462dec65094a2aae66ec96e237ee8f19ce377621414df603395"
+      },
+      "fiveDirectRuntimePlanKeys": [
+        "expectedSHA512",
+        "outputDirectory",
+        "redirectPolicy",
+        "referenceBindingsSHA256",
+        "url"
+      ],
+      "historicalGCPPlanPreservedExactly": {
+        "bytes": 9254,
+        "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65",
+        "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+      },
+      "historicalGCPPreparationLabelsAreNotMacAuthorization": true,
+      "newCollectorHashAndMacSourcePrefixRepositoryUnitBindingsMatch": true,
+      "newOutputMatchesCollectorLiteral": true,
+      "onlyOutputDirectoryRuntimeValueDiffers": true,
+      "referencePolicyInheritedPlanAndHistoricalMetadataPreservedExactly": true,
+      "sevenOriginalRuntimeReferenceBindingsUnchanged": true,
+      "unchangedRuntimeValues": [
+        "expectedSHA512",
+        "redirectPolicy",
+        "referenceBindingsSHA256",
+        "url"
+      ]
+    },
+    "unchangedCode": {
+      "importNodeCount": 18,
+      "importsEqual": true,
+      "mainCommittedSourcePlanReferenceAndHeadChecksPreserved": true,
+      "mainOnlyReceiptUnitDiffers": true,
+      "noAuthenticatorTransportParserOrFailureHandlingChange": true,
+      "topLevelDefinitionCount": 17,
+      "unchangedDefinitionCountExcludingMain": 16,
+      "unchangedDefinitions": [
+        {
+          "bytes": 35,
+          "gitBlobID": "ba689beb35387adddea591ee11ebe2aa63940823",
+          "name": "Refusal",
+          "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+        },
+        {
+          "bytes": 86,
+          "gitBlobID": "d93178127cb81db7c7734fd94d33ce07c0bf4d57",
+          "name": "require",
+          "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+        },
+        {
+          "bytes": 79,
+          "gitBlobID": "d5453f791889396695319bbb3fd3bb9f7e3e0ce5",
+          "name": "utc",
+          "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+        },
+        {
+          "bytes": 59,
+          "gitBlobID": "befe7a63f37a4c105c81835da13f49ad15f81280",
+          "name": "sha",
+          "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+        },
+        {
+          "bytes": 107,
+          "gitBlobID": "f42cb08bf9e4f7c1f56325451c5e65b3f08eb9a6",
+          "name": "git_blob",
+          "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+        },
+        {
+          "bytes": 284,
+          "gitBlobID": "30710afcc0af4a534ded91cbe0a27c5ba3c4c966",
+          "name": "git",
+          "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+        },
+        {
+          "bytes": 480,
+          "gitBlobID": "529a6eaacd8cfa8cba02ba46c3a29699e20b016b",
+          "name": "read_blob",
+          "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+        },
+        {
+          "bytes": 444,
+          "gitBlobID": "eb3748aaee39898a877ce14521c426b1c33f447c",
+          "name": "digest_file",
+          "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+        },
+        {
+          "bytes": 306,
+          "gitBlobID": "92b87f9d7cdf64174b7abedf972dfe6b5c46b479",
+          "name": "write_json",
+          "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+        },
+        {
+          "bytes": 810,
+          "gitBlobID": "f655d16920f01c03b90949302c125054a62fb595",
+          "name": "storage_observation",
+          "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+        },
+        {
+          "bytes": 521,
+          "gitBlobID": "56bdb87a6dbf5e01ea3d2fcf084bc6db17725614",
+          "name": "safe_name",
+          "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+        },
+        {
+          "bytes": 457,
+          "gitBlobID": "0e98419eec07e727a2d7b43f7b037317b2953e9c",
+          "name": "safe_link",
+          "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+        },
+        {
+          "bytes": 1719,
+          "gitBlobID": "9a9238a55b8c14caed5e1ffb2961b6200e6fed30",
+          "name": "physical_tar_inventory",
+          "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+        },
+        {
+          "bytes": 6061,
+          "gitBlobID": "35479431f66d5232d9696721f1783a751a9d8149",
+          "name": "inspect_archive",
+          "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+        },
+        {
+          "bytes": 8780,
+          "gitBlobID": "766e80176ebc18c467bd6b6a39362e31fcdd233e",
+          "name": "authenticate_references",
+          "sha256": "6352dad8321ce450013398ba966add6dd050dfa8f2a3dff5dcbe77c59ec0f470"
+        },
+        {
+          "bytes": 10497,
+          "gitBlobID": "32a8e7c5f77efc98b2895e9a85c26ccf545eb601",
+          "name": "collect",
+          "sha256": "6a8353ba306641416dcd56e18c14e62771897030b8254f2dda574b7cf848a7c7"
+        }
+      ]
+    }
+  },
+  "inheritedFixedScope": {
+    "alreadyAcceptedLocalInputsNotRecounted": [
+      {
+        "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+        "filename": "use-any-simdjson-version.patch",
+        "ledgerReference": {
+          "bytes": 76192,
+          "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+          "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+          "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+          "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+        },
+        "originPackage": "ada",
+        "priorAcceptedBytes": 661,
+        "priorAcceptedSHA256": "ca1af491012bf5eb6425e9beb02cafa6619ba1369f3454ccaeca9a1b17d61459",
+        "rootAcceptanceReference": {
+          "bytes": 133508,
+          "gitBlobID": "42a4f34fd12fe2ec76feee4505f1d185a969e4e5",
+          "gitCommit": "befa3fd3e3f8093b3284902651a25f2fafdcd1ab",
+          "path": "docs/runtime/linux/remaining53-local-results-20261209/root-intake.json",
+          "sha256": "dc80d85f635718549c41b0801a2ae60317a93246b08265421d1f28da87190cc3"
+        }
+      }
+    ],
+    "aportsRecipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+    "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+    "architecture": "aarch64",
+    "archiveFilename": "ada-4.1.1.tar.gz",
+    "archiveFormatObserved": false,
+    "archiveRootObserved": false,
+    "archiveSizeObserved": false,
+    "expandedSizeObserved": false,
+    "expectedRootDirectory": "ada-4.1.1",
+    "expectedSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+    "explicitRecipeBuilddir": null,
+    "fixedRedirectCandidateIsNotAnObservedLocation": true,
+    "noGenericExpansionDiscoveryOrFallback": true,
+    "originalLedgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "originalRecipeCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "package": "ada",
+    "rootPolicyStatus": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
+    "storageDesign": "8MiB compressed +64MiB anonymous expanded tar +8MiB inventory +4MiB notices =84MiB, leaving12MiB within the unchanged96MiB owned cap; unchanged64MiB free margin gives160MiB. This is not a fit or fresh admission claim.",
+    "unchangedBounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 2,
+      "maximumInventoryBytes": 8388608,
+      "maximumLocationBytes": 8192,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 1,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "url": "https://github.com/ada-url/ada/archive/v4.1.1/ada-4.1.1.tar.gz",
+    "version": "4.1.1-r0",
+    "wholeArtifactRequired": true,
+    "wholeChecksumUniverseRows": 2
+  },
+  "kind": "INDEPENDENT_ADA_MAC_PATH_BINDING_SOURCE_REVIEW",
+  "privacy": {
+    "observedEnvironmentArgumentsProcessIDsJobsOrLocationValuesPublished": false,
+    "privateFilesystemLocatorsPublished": false,
+    "privateSourceSnapshotsAndReadersPublished": false,
+    "publicContent": "Source identities, independent static findings and bounded qualification only.",
+    "rootSoleCanonicalPeerRetention": true
+  },
+  "retainedEvidence": {
+    "authorFreeze": {
+      "bytes": 5668,
+      "sha256": "6225803463025e5b5b53b97c89d8a9b61ed2586487d855df79dd6ada5055936a"
+    },
+    "authorPrivateManifest": {
+      "bytes": 5072,
+      "sha256": "19802480fda79ef87a6dd0dd121e7017a2603272bd0e71807d4229c71a58852c"
+    },
+    "independentStaticProof": {
+      "bytes": 13133,
+      "sha256": "91e6a5e7f14eb2cbe8e289f33ee2e589a465ac7376eb2b31092fdced2c668037"
+    },
+    "privateSourceAndReaderHistoryRetained": true,
+    "sourceCapture": {
+      "bytes": 242562,
+      "sha256": "bf069c40a51265330b101044c843afe4aeee7746c72deb99aa9049b85a96bc62"
+    }
+  },
+  "reusedClosedAuthorities": {
+    "closedMacReferenceControlPeer": {
+      "bytes": 5727,
+      "manifestSHA256": "8e4cb9e4b1641aab8ea187e12846e731313bbefe61a71e40bef63487520f4f2b",
+      "scope": "Four original positive reference authenticators only; no main/collect/network/archive call. Reused by identity, not rerun.",
+      "sha256": "d350d4b938146e8b736ff0ee4124ba78d4464627bd24465491d27e4b852e46d6"
+    },
+    "closedMacRouteFeasibility": {
+      "bytes": 18076,
+      "manifestSHA256": "ad06b578a1479d7ac8a8dfb13614dec78d935d1d8661b1b915dbb3b98f08da5e",
+      "scope": "Source-only feasibility; not actual platform equivalence.",
+      "sha256": "f73d05054298e2bf90b8e7385ea3b5bba4c6e9adea0a5a3226b0ce41a0675611"
+    },
+    "current237Authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "retainedOriginalSourcePeer": {
+      "bytes": 24137,
+      "manifestSHA256": "28ace6e2872a794c7a8b6ee8b7c4d535364217fe914f187e6c84d60ee8ce8f1a",
+      "replayed": false,
+      "sha256": "d54a4c0739487fa316e0418ff3a947824b4982ccf24aae48a548927d960df449"
+    }
+  },
+  "reviewActions": {
+    "archiveReadsOrParses": 0,
+    "authenticatorCalls": 0,
+    "futureOutputOrOuterPathProbes": 0,
+    "jobProcessResourceOrDeviceQueries": 0,
+    "newSourceGitAndFileMetadataReads": true,
+    "publicArtifactsWritten": 2,
+    "requests": 0,
+    "sourceOrCanonicalMutations": 0,
+    "staticASTByteAndJSONComparison": true,
+    "targetImports": 0,
+    "testsExecuted": 0
+  },
+  "reviewer": "mac2_inventory",
+  "schema": 1,
+  "scope": {
+    "baselineCollector": {
+      "bytes": 38240,
+      "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+      "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+    },
+    "baselineCommit": "dc6e0f6557615ce70e6277fe73cc72fd66e0a0e7",
+    "newCollector": {
+      "bytes": 38224,
+      "gitBlobID": "a5110dae102d63a9cd8db02467ea26981913f0f3",
+      "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+    },
+    "newPlan": {
+      "bytes": 10078,
+      "gitBlobID": "734372e56f2ab836f7c36f809e5059486f5706a6",
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    "originalPositiveReferenceAuthenticationControlsReplayed": false,
+    "originalSourceAndSevenReferenceAuditReplayed": false,
+    "purpose": "Independent narrow source qualification of the Ada GCP-to-Mac fixed path and receipt-unit binding.",
+    "runtimeOperationAcceptance": false
+  },
+  "scopeLimits": {
+    "admissionScope": "Root retains ownership of fresh resource and owner admission, exact runtime source availability checks and any actual collector operation. No existing resource refusal is weakened.",
+    "historicalSourceCorrectionsAndLabelsPreserved": true,
+    "originalKnownUnknownsRemainFailClosed": true,
+    "originalOuterBytes": 4355,
+    "originalOuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "outerScope": "A separately reviewed original Mac UNIT7 outer still requires exact binding to this source and this closed report. No outer was authored or dispatched in this peer.",
+    "platformScope": "This is a fixed source path binding. It does not establish whole-collector Mac/GCP execution equivalence, network behavior, actual root, archive size, archive custody or future output suitability.",
+    "priorMacReferenceControlScope": "The closed four-profile controls established four positive original authenticate_references calls in their recorded Mac REPO-override scope. This review reuses that evidence by identity; it does not repeat the calls."
+  },
+  "subject": {
+    "cleanAtFrozenRead": true,
+    "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+    "fileCount": 14,
+    "files": [
+      {
+        "bytes": 1702,
+        "gitBlobID": "18173b3c42868c8f4aedb1b8c1ee9adfacd5da91",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/README.md",
+        "sha256": "de8d2a64eabfabcb0738954c4e7b34fb5b2d3b9ddaec09bc436a086d09f59eff"
+      },
+      {
+        "bytes": 38224,
+        "gitBlobID": "a5110dae102d63a9cd8db02467ea26981913f0f3",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/collect_ada_source.py",
+        "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+      },
+      {
+        "bytes": 1422,
+        "gitBlobID": "150f8a238094d7d2a3796840596ec8acdb63e927",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/collector-delta.patch",
+        "sha256": "281d46b3e79e07e1b55814f01040bab294558e32358de131309532833b3d35d1"
+      },
+      {
+        "bytes": 2524,
+        "gitBlobID": "f2e83e49194bdcf640131dfe5252425bab9e94d5",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/fixed-source-policy.json",
+        "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+      },
+      {
+        "bytes": 9254,
+        "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/historical-gcp-plan.json",
+        "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+      },
+      {
+        "bytes": 6857,
+        "gitBlobID": "c4841664b7e07fd05fe68bb56f9ddfbec7ed56f2",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/historical-metadata.json",
+        "sha256": "168cc743a7df1e3a4b17d5d7e6b8f1560f4f337ee40dda3c625d13024ddd5f51"
+      },
+      {
+        "bytes": 15426,
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/inherited-strict-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      {
+        "bytes": 3081,
+        "gitBlobID": "e6f65b301a33cf0a30ea0ec140d344b846ffc409",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/manifest.json",
+        "sha256": "42177e04a3cafff97d33a4b1b747e1be8c0c69e4b9fe950f2946a57427d5592f"
+      },
+      {
+        "bytes": 5442,
+        "gitBlobID": "43fccb8fadd1c674dfd1e26d72db2703ec83290c",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/plan-delta.patch",
+        "sha256": "b18df43db6086462dec65094a2aae66ec96e237ee8f19ce377621414df603395"
+      },
+      {
+        "bytes": 10078,
+        "gitBlobID": "734372e56f2ab836f7c36f809e5059486f5706a6",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/plan.json",
+        "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+      },
+      {
+        "bytes": 2697,
+        "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/reference-bindings.json",
+        "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+      },
+      {
+        "bytes": 3525,
+        "gitBlobID": "888ac60bd8517f657a59768663f7fc3add0b59c6",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/source-bindings.json",
+        "sha256": "5c2790bf15a80449758a822aa087d0bb9c0f19ed401d5150c3d5cfdf77e72d12"
+      },
+      {
+        "bytes": 9083,
+        "gitBlobID": "73ac8b5993791750dcdc3be23ba83462845443d2",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/source-reuse-analysis.json",
+        "sha256": "da8dc0646d4b60c7658300c0206f78f006a0de118ef3fd1ce4df0f1ce02b56f9"
+      },
+      {
+        "bytes": 2540,
+        "gitBlobID": "829a839f7ba9d46a44b6d05cda265afce7efaac6",
+        "path": "docs/runtime/linux/ada-mac-source-20261209/source-scope.json",
+        "sha256": "10323848981f05d19d089360d2dc2319e59afd1c267b65f75ec3a322856d705c"
+      }
+    ],
+    "manifest": {
+      "bytes": 3081,
+      "gitBlobID": "e6f65b301a33cf0a30ea0ec140d344b846ffc409",
+      "sha256": "42177e04a3cafff97d33a4b1b747e1be8c0c69e4b9fe950f2946a57427d5592f"
+    },
+    "manifestPayloadCount": 13,
+    "onlyPrefixAdditions": true,
+    "parent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "prefix": "docs/runtime/linux/ada-mac-source-20261209",
+    "state": "SOURCE_ONLY_NOT_RUN",
+    "totalBytes": 111855
+  }
+}

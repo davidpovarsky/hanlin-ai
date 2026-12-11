@@ -1,0 +1,114 @@
+{
+  "excludesSelf": true,
+  "fileCount": 21,
+  "files": [
+    {
+      "bytes": 1943,
+      "path": "README.md",
+      "sha256": "b259670e374a0af00ef112aad924dd63dc7d88a665e054c974ec1ec8e93c6331"
+    },
+    {
+      "bytes": 6421,
+      "path": "bzip2-binding.json",
+      "sha256": "02cafc5358bd696d1d6f145df057b7de8485a61394d111f21430e864af72bf9c"
+    },
+    {
+      "bytes": 4368,
+      "path": "bzip2-dispatch.py",
+      "sha256": "a74eb2e377a467691e5b1deb529403d0611276701ae90431c33eeba4e0c123ce"
+    },
+    {
+      "bytes": 4250,
+      "path": "bzip2-outer-delta.patch",
+      "sha256": "4f69d0ff07a865fda8314452bb280e60581de2b9a0a6002d47aff0b516e69363"
+    },
+    {
+      "bytes": 12812,
+      "path": "bzip2-source-delta.patch",
+      "sha256": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5"
+    },
+    {
+      "bytes": 6461,
+      "path": "libidn2-binding.json",
+      "sha256": "75768d46abc511a41617587bacab1c1c2512ccb5b4244e085b0640a12692507f"
+    },
+    {
+      "bytes": 4380,
+      "path": "libidn2-dispatch.py",
+      "sha256": "cdda69f844e1e769aafc97ed3d16d6196de088717e76b98b747bbb47d0bd6b01"
+    },
+    {
+      "bytes": 4264,
+      "path": "libidn2-outer-delta.patch",
+      "sha256": "46c891a6d6d80e09066e2b8cdbf86cf3eb8e25fabbde2ee3a693f02c0ac0a337"
+    },
+    {
+      "bytes": 11934,
+      "path": "libidn2-source-delta.patch",
+      "sha256": "ca2a95108fed5880edfc05343f824180556fd27472f68fa81d46aa5cd821e40c"
+    },
+    {
+      "bytes": 6501,
+      "path": "mpdecimal-binding.json",
+      "sha256": "10bf3e74089602fba8db66e9a32b3b9efbd0a6feebaa85e552e55df01337a48e"
+    },
+    {
+      "bytes": 4392,
+      "path": "mpdecimal-dispatch.py",
+      "sha256": "4f460e0a563d926d0d38a3423b628191aeefad2ef4834995953fad5d27ae35e0"
+    },
+    {
+      "bytes": 4278,
+      "path": "mpdecimal-outer-delta.patch",
+      "sha256": "44a9ea408f9a27f85190196560223256be1db662c0b30233e7f76b14931fbb61"
+    },
+    {
+      "bytes": 12641,
+      "path": "mpdecimal-source-delta.patch",
+      "sha256": "8f0c8081eff1d3e2178de3a5c7c12eb0cdd9cffa5dea64c53b1837babf0272be"
+    },
+    {
+      "bytes": 6461,
+      "path": "ncurses-binding.json",
+      "sha256": "c92cc4b901a85ab8cc6e1df5cdb071f5d7d5845a2dc75c73481964e8f4ebdcdd"
+    },
+    {
+      "bytes": 4380,
+      "path": "ncurses-dispatch.py",
+      "sha256": "f4bee08b9182b201cde2720c684adc30220c237bf69133dfa187338990245a9c"
+    },
+    {
+      "bytes": 4264,
+      "path": "ncurses-outer-delta.patch",
+      "sha256": "f592b148d2c4f016095e78b9962d48bdec94e1e7f0f131452fe5f8994ed1fa1e"
+    },
+    {
+      "bytes": 13290,
+      "path": "ncurses-source-delta.patch",
+      "sha256": "2c0a40753c3f784561179fae27b5d2710ba01e6e181423aa11622647fd821813"
+    },
+    {
+      "bytes": 4355,
+      "path": "original-unit7-approved-dispatch.py",
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    {
+      "bytes": 31179,
+      "path": "preparation.json",
+      "sha256": "b637a75b77941c8b8d83de9057a622a0274aade381910f5206ccc594ce967986"
+    },
+    {
+      "bytes": 12130,
+      "path": "prepare_outers.py",
+      "sha256": "53fdd79c7e6b4f742251efaf6345f1efd900f66135546a27a3c71989e2c73758"
+    },
+    {
+      "bytes": 20034,
+      "path": "source-review.json",
+      "sha256": "11e674c3ff5567f02ec3390a228b3107f05b556f29806a54d9a26259eede6fd8"
+    }
+  ],
+  "schema": 1,
+  "state": "SOURCE_ONLY_NOT_RUN",
+  "totalBytes": 180738
+}

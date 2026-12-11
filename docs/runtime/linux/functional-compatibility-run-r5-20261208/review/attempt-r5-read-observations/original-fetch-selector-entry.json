@@ -1,0 +1,19 @@
+{
+  "kind": "read-only-review-tool-observation",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_fd44b3d3eec94d2cbba9e599bb941ce3/script.py"
+    ],
+    "output": "{\"bytes\": 32079, \"end\": 798, \"path\": \"/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/query.c\", \"scope\": \"Read-only completion of retained original query selector entry path\", \"sha256\": \"0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a\", \"start\": 748, \"text\": \"\\t\\t\\tm->qm.name = name;\\n\\t\\t\\tr = m->cb(m->cb_ctx, &m->qm);\\n\\t\\t\\tif (r) return r;\\n\\t\\t\\tif (!qs->filter.all_matches) continue;\\n\\t\\t}\\n\\t\\tm->qm.name = NULL;\\n\\t\\tm->done_matching = false;\\n\\t\\t__apk_package_serialize(p->pkg, &pc);\\n\\t}\\n\\tif (m->best) {\\n\\t\\treturn m->ser_cb(m->ser_cb_ctx, &(struct apk_query_match) {\\n\\t\\t\\t.query = m->q,\\n\\t\\t\\t.pkg = m->best,\\n\\t\\t});\\n\\t}\\n\\treturn r;\\n}\\n\\nint apk_query_matches(struct apk_ctx *ac, struct apk_query_spec *qs, struct apk_string_array *args, apk_query_match_cb match, void *pctx)\\n{\\n\\tchar buf[PATH_MAX];\\n\\tstruct apk_database *db = ac->db;\\n\\tstruct match_ctx m = {\\n\\t\\t.db = ac->db,\\n\\t\\t.qs = qs,\\n\\t\\t.cb = match,\\n\\t\\t.cb_ctx = pctx,\\n\\t\\t.ser_cb = match,\\n\\t\\t.ser_cb_ctx = pctx,\\n\\t\\t.ser.ops = &serialize_match,\\n\\t};\\n\\tint r, no_matches = 0;\\n\\n\\tif (!qs->match) qs->match = BIT(APK_Q_FIELD_NAME);\\n\\tif (qs->match & ~APK_Q_FIELDS_MATCHABLE) return -ENOTSUP;\\n\\n\\tif (qs->mode.empty_matches_all && apk_array_len(args) == 0) {\\n\\t\\tqs->match = 0;\\n\\t\\treturn apk_hash_foreach(&db->available.names, match_name, &m);\\n\\t}\\n\\tif (qs->mode.recursive) return apk_query_recursive(ac, qs, args, match, pctx);\\n\\n\\t// Instead of reporting all matches, report only best\\n\\tif (!qs->filter.all_matches) {\\n\\t\\tm.cb = update_best_match;\\n\\t\\tm.cb_ctx = &m;\\n\\t}\\n\\n\\tapk_array_foreach_item(arg, args) {\\n\\t\\tapk_blob_t bname, bvers;\\n\\t\\tint op;\"}",
+    "duration": 0.07,
+    "returncode": 0
+  }
+}

@@ -1,0 +1,455 @@
+{
+  "schema": 1,
+  "createdUTC": "2026-12-09T00:03:54.114222+00:00",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "reviewer": "/root/quality_upstream",
+  "status": "SOURCE_REVIEW_QUALIFIED_FOR_SEPARATE_ROOT_CONTROLLED_R5_ATTEMPT",
+  "disposition": "NO_BLOCKING_FINDINGS_IN_MINIMAL_R5_DEVICE_PROBE_DELTA",
+  "sourceCommit": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+  "baselineCommit": "20554f30ccff664a3000ce24d3b1d684fbbc7818",
+  "baselineController": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+  "scope": "One independent static delta/spec review from frozen20554f30 to frozenf85b80ef. No repeated R1-R4 implementation analysis, no collector/helper import or behavioral/native/preflight execution.",
+  "dispatcher": {
+    "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+    "bytes": 48500,
+    "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+    "gitBlob": "4365ae0c7342799904d41810f26379733f6f8b51"
+  },
+  "specification": {
+    "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r5.json",
+    "bytes": 14969,
+    "sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+    "gitBlob": "a172b16d84ab17dfcfc119dd0a2a0906ca9392e6"
+  },
+  "scopeFiles": [
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R5.md",
+      "bytes": 2159,
+      "sha256": "64782af952e9c2fc5f4d92c614eb2d84c1c543a6ab416da64d2d0d096efc2337",
+      "gitBlob": "9df5dd8054538f401d9a160c6a32c0f444aba781",
+      "workingScopedBytesMatch": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r5.json",
+      "bytes": 14969,
+      "sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6",
+      "gitBlob": "a172b16d84ab17dfcfc119dd0a2a0906ca9392e6",
+      "workingScopedBytesMatch": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "bytes": 48500,
+      "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+      "gitBlob": "4365ae0c7342799904d41810f26379733f6f8b51",
+      "workingScopedBytesMatch": true
+    },
+    {
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/README.md",
+      "bytes": 1667,
+      "sha256": "39416f8b546d0a420c7844a67e12d0753687d7229be46a1331dfdc8c00d5e124",
+      "gitBlob": "7bc08760c1ad9b1fd793b763c32c3bd934c76f89",
+      "workingScopedBytesMatch": true
+    },
+    {
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/dispatcher-r4-to-r5.diff",
+      "bytes": 5587,
+      "sha256": "ff0514f15995cbed8b396e6dde299a97538d9337ee150261f9474ee0f68ccb66",
+      "gitBlob": "c0dd576278df080aa4ba293ef59c4e3dbae36746",
+      "workingScopedBytesMatch": true
+    },
+    {
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/manifest.json",
+      "bytes": 596,
+      "sha256": "f63edef989cc3ecb13acac8c71cd14947f024c59e304a829dcb3844fed93ca6d",
+      "gitBlob": "0bd213dd3b417443ece4feeacddf12f54b68fd6f",
+      "workingScopedBytesMatch": true
+    },
+    {
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-qualification.json",
+      "bytes": 4021,
+      "sha256": "78e53c544e73bf39b75fd1bd213ab2e61a90ef6f929da9cb51e43529cb27b8d6",
+      "gitBlob": "672ae72507f78bac7ae0345e4d2642a1057a8c60",
+      "workingScopedBytesMatch": true
+    }
+  ],
+  "priorReviewReuse": {
+    "r4SourceReviewSHA256": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991",
+    "r4ActualResultReviewSHA256": "d8bd4fab2a2fe1000a77b3fbc019c3ff9bdfb3d3efe150f428edf83f5304492f",
+    "r4OutcomeCommit": "57c3bb8d1b008d10d187e8fc284b4058b386ced8",
+    "scope": "Reuse already closed R4 source/result evidence. No repeat runtime, observer, shared guard or cleanup analysis."
+  },
+  "operationalDelta": {
+    "oldRuntimeDeviceProbeSeconds": 3,
+    "newMaximumRuntimeDeviceProbeSeconds": 5,
+    "timeoutExpression": "min(self.spec[\"limits\"][\"device_probe_seconds\"], remaining)",
+    "remainingExpression": "self.deadline - time.monotonic()",
+    "nonpositiveRemaining": "Returns campaign_deadline before subprocess invocation.",
+    "postSuccessfulProbe": "Existing output validation, measurement recording and2GiB allocation check remain; pending cancellation and active deadline are then rechecked before a noncanceling return. Errors, timeout, nonzero/malformed output or over-cap allocation still stop through unchanged guard.",
+    "newProbeInvocations": 0,
+    "singleExistingInvocationPreserved": true,
+    "successfulSampleScheduleSecondsUnchanged": 5,
+    "noRetryOrFallbackAdded": true
+  },
+  "independentComparisons": {
+    "unchangedWholeFunctionCount": 26,
+    "unchangedWholeFunctions": [
+      {
+        "name": "check_time",
+        "textAndASTEqual": true,
+        "sha256": "60314b1d30bde8abe670a6ca8dabf0a282daa139adb59892539c4b53182c31e4"
+      },
+      {
+        "name": "cleanup",
+        "textAndASTEqual": true,
+        "sha256": "b2eccc73d4364c250f577ae5b47967a74487460ee79c224288ac6a5ddb62427e"
+      },
+      {
+        "name": "command",
+        "textAndASTEqual": true,
+        "sha256": "45863d447a1a3306de402f10dff61c3fe1faff0b5c244f6a1bc29813771bc84e"
+      },
+      {
+        "name": "consumed",
+        "textAndASTEqual": true,
+        "sha256": "05518433b999700d951830b5504ea694d33b2177e0b80b0982063c1d0d524e3b"
+      },
+      {
+        "name": "copy",
+        "textAndASTEqual": true,
+        "sha256": "fa5ab37c8cfc15f12283da11714d6c889a360ae1d37c1f659fb32023095991aa"
+      },
+      {
+        "name": "create_and_boot",
+        "textAndASTEqual": true,
+        "sha256": "6ff87e8d4153789c140bba86b2286fe3be4ae1392705807a62d4701671798a51"
+      },
+      {
+        "name": "digest",
+        "textAndASTEqual": true,
+        "sha256": "74f0d61676e64abcc440978f86c50e31ab1d26ca02122b305fc9229fe324ae8f"
+      },
+      {
+        "name": "git_read",
+        "textAndASTEqual": true,
+        "sha256": "79f4eee21dd05192237df8066839455d64ef35241b7868913cb2a85c5188710e"
+      },
+      {
+        "name": "guarded",
+        "textAndASTEqual": true,
+        "sha256": "3d4eec283edff75caf8542047a9f6579dd56095cf983ad41645c2808a29d73f1"
+      },
+      {
+        "name": "json_bytes",
+        "textAndASTEqual": true,
+        "sha256": "719e5c955cb53235d644b1da7b2631eb4e1d7a202ec845fcbf448aeaf63e31ad"
+      },
+      {
+        "name": "list_devices",
+        "textAndASTEqual": true,
+        "sha256": "bbd95a02c0b408e674b85022c2f690d20ceb586171c80b7de74074e26dd1e384"
+      },
+      {
+        "name": "main",
+        "textAndASTEqual": true,
+        "sha256": "b77f67644c317107edf18573ffc3a0f629427ec432cd59998e2f1e9d1ca218da"
+      },
+      {
+        "name": "minimal_env",
+        "textAndASTEqual": true,
+        "sha256": "af6ac02c5ca0a238d502d5a8839918a42c1ed224a0b8c2bd2a1c088838852b1c"
+      },
+      {
+        "name": "no_duplicate_keys",
+        "textAndASTEqual": true,
+        "sha256": "edb91319281e01f74e0ea52f20c48ddef3d39e982317639074c4f53e4c400625"
+      },
+      {
+        "name": "read_json",
+        "textAndASTEqual": true,
+        "sha256": "693dc6fea35df879dcc994c16e633a804fd67dd37d3f11482ff123ee5a89e3ea"
+      },
+      {
+        "name": "regular",
+        "textAndASTEqual": true,
+        "sha256": "b7d158123f2cfeccebb66a1365a647c2fdcc66eb082337c2a4ddcfc0a0586a55"
+      },
+      {
+        "name": "require",
+        "textAndASTEqual": true,
+        "sha256": "4401c58e623a8ca3953bc951bd1a67697469832d42b4c949b4071e32c57c35e7"
+      },
+      {
+        "name": "run",
+        "textAndASTEqual": true,
+        "sha256": "79462a529325794e693b91262badae3a136e5673339e7e417fae8ff5a9e31438"
+      },
+      {
+        "name": "save",
+        "textAndASTEqual": true,
+        "sha256": "fbf7716fa07ac5a6e7dcdfe7f3b4a805cac03d96b8ab206e8e02063b5dd53da9"
+      },
+      {
+        "name": "select_own",
+        "textAndASTEqual": true,
+        "sha256": "fa59fb72483772c9f15d4debfe4e7f2654bdac72e51575efdee334986e08157c"
+      },
+      {
+        "name": "snapshot_inputs",
+        "textAndASTEqual": true,
+        "sha256": "e69b077caff612b466016da1ec807f587265d065663cee0b984475190f18682d"
+      },
+      {
+        "name": "stage",
+        "textAndASTEqual": true,
+        "sha256": "98f5d4a4863242376c550cfe605cb9561848642eb92aee39af79e0356a674cfa"
+      },
+      {
+        "name": "utc",
+        "textAndASTEqual": true,
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "name": "validate_results",
+        "textAndASTEqual": true,
+        "sha256": "e643bd9cda2bb22b4852729da2db0f0387c58b564ec991745f73a465a6a3b2c1"
+      },
+      {
+        "name": "verify_fixed_staged",
+        "textAndASTEqual": true,
+        "sha256": "3e5c14d9d83770ab6ad9b6f5c4d2cdcf1d706f80e04327c6b1f7ef031c3dde00"
+      },
+      {
+        "name": "within",
+        "textAndASTEqual": true,
+        "sha256": "2b206e8f5c2a6d76e53de6ab643fed5842ceaa2ec902bc7cff4ff0e9a087ab1e"
+      }
+    ],
+    "changedFunctions": [
+      {
+        "name": "__init__",
+        "beforeSHA256": "59725cb83693bda017cfbb9d400954ff34d0416d48c1deeb05bf3506e1aa9f4f",
+        "afterSHA256": "00cfc77424c1c7017f59017d0cab9a5585013761918e76de9e114b8a97d4b638"
+      },
+      {
+        "name": "cancellation",
+        "beforeSHA256": "22bf4d8aaec68bd0b95a635d23efacb4410f82edc80dec5479258aaa9ddca528",
+        "afterSHA256": "6f9793b340fbc9a88df30ff793b3a6862536e70251ff57254acf86b6ad242779"
+      },
+      {
+        "name": "validate_source",
+        "beforeSHA256": "5f3ca88bd4aa4d51feb42202bf078e52a2d89e3836e4e7386b4ae35b19b02d2f",
+        "afterSHA256": "8329d445f35848c0bdbb919dd4cf37c1fed705943f77d394a3687c7e92f4ac6a"
+      }
+    ],
+    "changedFunctionRoles": {
+      "validate_source": "Exact new schema/purpose/attempt/workspace and explicit fixed device_probe_seconds5 admission; fresh argv binding only.",
+      "__init__": "Recorded attempt4→5 only. Active deadline and all other state/ownership setup unchanged.",
+      "cancellation": "The only operational change is the bounded runtime device-du allowance and immediate successful-path cancellation/deadline recheck."
+    },
+    "sourceInputs": [
+      {
+        "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "baselineSHA256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "baselineSHA256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/run_poc.py",
+        "bytes": 25105,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "baselineSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+        "bytes": 8721,
+        "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+        "baselineSHA256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md",
+        "bytes": 101,
+        "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+        "baselineSHA256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+        "bytes": 736,
+        "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+        "baselineSHA256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+        "bytes": 48500,
+        "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc",
+        "baselineSHA256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8",
+        "byteEqualToR4": false,
+        "workingScopedBytesMatch": true
+      },
+      {
+        "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+        "bytes": 35819,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "baselineSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "byteEqualToR4": true,
+        "workingScopedBytesMatch": true
+      }
+    ],
+    "unchangedOtherConsumedInputs": 7,
+    "historicalR4Spec": {
+      "bytes": 13116,
+      "sha256": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9",
+      "unchangedInNewCommit": true
+    },
+    "inheritedLimitsUnchanged": true,
+    "networkScopeUnchanged": true,
+    "resolverAndTestArgvOnlyFreshR5Paths": true,
+    "documentationManifestEntriesVerified": 3
+  },
+  "preservedLimits": {
+    "active_seconds": 600,
+    "campaign_seconds": 650,
+    "cleanup_seconds": 45,
+    "device_probe_seconds": 5,
+    "host_free_disk_bytes": 6442450944,
+    "jobs": 2,
+    "owned_group_rss_bytes": 4294967296,
+    "readiness_seconds": 240,
+    "resolver_seconds": 120,
+    "simulator_allocated_bytes": 2147483648,
+    "test_seconds": 300,
+    "workspace_allocated_bytes": 2147483648,
+    "xctest_seconds": 90
+  },
+  "preservedMechanisms": [
+    "Original XCTest fixture70f5faaa and candidate Package.swift b40051db remain exact.",
+    "Original package revision12384d711b95fce50da5ec43acba78e3be45c0b6, artifact hashes, rootfs/input admissions and source proof remain unchanged.",
+    "Original SwiftPM sandbox remains enabled; no outer Seatbelt or --disable-sandbox is introduced.",
+    "Shared guard69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4, original ps3s, memory5s, join16s, process ownership/cleanup and finalshutdown du3s remain byte-identical.",
+    "Readiness240, resolver120, test300, XCTest90, jobs2, active600, campaign650 and cleanup45 remain unchanged.",
+    "Fresh-r5 workspace/attempt binding, unique owned-device creation, first-failure stop, no alternate measurement/no retry, final cancellation failure and closed-thread cleanup gates are preserved."
+  ],
+  "guardTextObservations": [
+    {
+      "line": 105,
+      "text": "def processes(timeout=3):"
+    },
+    {
+      "line": 133,
+      "text": "    value = subprocess.run(command, capture_output=True, text=True, timeout=5)"
+    },
+    {
+      "line": 380,
+      "text": "        thread.join(timeout=16)"
+    },
+    {
+      "line": 530,
+      "text": "        discovered = subprocess.run(build + [\"--show-bin-path\"], cwd=work, env=env, capture_output=True, text=True, timeout=30)"
+    }
+  ],
+  "cleanupTextObservations": [
+    {
+      "relativeLine": 23,
+      "text": "                    _, allocation, _ = self.command([\"/usr/bin/du\", \"-sk\", str(own_path)],"
+    },
+    {
+      "relativeLine": 24,
+      "text": "                                                  \"cleanup-owned-device-storage\", 3, cleanup=True)"
+    },
+    {
+      "relativeLine": 32,
+      "text": "            table = self.guard.processes(timeout=3)"
+    }
+  ],
+  "qualifications": [
+    "The configured5s subprocess allowance is capped by remaining active time; no absolute wall-time or observer-completion guarantee follows from timeout values. Filesystem walks, output recording, subprocess cleanup and other overhead do not acquire an independent hard sub-deadline.",
+    "The unchanged16s join remains an acceptance check, not proof that the observer will close. A nonclosed thread or incomplete cleanup must remain nonaccepting.",
+    "The underlying cause of R4 measurement latency is not established; no prediction that5s suffices or that boot/XCTest succeeds.",
+    "Retained historical R2/R3/R4 source-preparation fields remain historical. The explicit current attempt5/nativeExecutionStatusNOT_RUN and fresh-r5 paths control this new source plan.",
+    "Network scope and later-Xcode cache/system-service limitations remain unchanged; no new offline or whole-host isolation claim.",
+    "Root still owns cohort publication, a fresh exact source/input/resource/workspace guard and separate one-attempt authorization. No such preflight or operation has been performed by reviewer."
+  ],
+  "findings": [],
+  "executionAuthorizedByThisReview": false,
+  "actualR5Execution": "NOT_RUN",
+  "actualR5Preflight": "NOT_RUN",
+  "sourcePreparationAloneAuthorizesExecution": false,
+  "acceptance": {
+    "current0804Simulator": false,
+    "physicalDevice": false,
+    "G0": false,
+    "G1": false,
+    "product": false,
+    "security": false,
+    "distribution": false
+  },
+  "reviewActivities": {
+    "staticGitAndTextReads": true,
+    "reviewedHelperImports": 0,
+    "behavioralControlsOrTests": 0,
+    "probeOrPreflightCalls": 0,
+    "helpQueries": 0,
+    "HTTPRequests": 0,
+    "nativeBuildOrRuntime": 0,
+    "deviceCommands": 0,
+    "jobQueries": 0,
+    "archiveOperations": 0,
+    "sourceMutations": 0
+  },
+  "readerCustody": {
+    "schema": 1,
+    "scope": "Static review-reader custody only",
+    "initialResult": "Source-reader completed returncode0; an overly broad changed-class body made the tool response exceed its delivery cap, so the delivered JSON was truncated. The original response/truncation metadata is preserved unchanged.",
+    "recovery": "All seven complete path objects and the full original source diff were recovered from intact JSON segments. A bounded function-only AST/input comparison supplied the missing complete26-function and7-input proof, avoiding class-body output.",
+    "reviewedCodeExecuted": false,
+    "missingBytesInvented": false,
+    "originalFailureBytesPreserved": true,
+    "transportTruncation": {
+      "response_truncated": true,
+      "original_bytes": 137880,
+      "delivered_bytes": 124441,
+      "continuation_available": false,
+      "execution_status": "completed"
+    }
+  },
+  "evidence": [
+    {
+      "path": "../simulator-0804-r5-source-observations/focused-functions-and-input-parity.json",
+      "bytes": 15802,
+      "sha256": "aa8565c7628385a39eaa25a2386a2a8000178272387643b8a47b7e9494c4aec0"
+    },
+    {
+      "path": "../simulator-0804-r5-source-observations/frozen-source-delta-and-spec.json",
+      "bytes": 126490,
+      "sha256": "dda254285fdec3dd9624c46ac524fc844b5b778cf5fcc076c43472d18270aa9b"
+    },
+    {
+      "path": "../simulator-0804-r5-source-observations/recovered-source-plan-and-diff.json",
+      "bytes": 35325,
+      "sha256": "e5cb4fc9954da20e333574740457e77d60bff636b21c6f7f10c294e2d486f78b"
+    },
+    {
+      "path": "../simulator-0804-r5-source-observations/review-reader-disposition.json",
+      "bytes": 873,
+      "sha256": "3d7a8f7a64b76e640e1d600014fe63c877020d23d70a078f341f911c68767e54"
+    }
+  ]
+}

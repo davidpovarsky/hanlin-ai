@@ -1,0 +1,46 @@
+--- closed-original-cli-host-invocation.py
++++ prepared-mcp-event-stream-invocation.py
+@@ -1,11 +1,11 @@
+ from pathlib import Path
+ import os,sys,json,hashlib,subprocess,datetime,time,signal,shutil,re,traceback
+-staging=Path('/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1');work=Path('/Users/m1/builds/hanlin-linux-g4-node-cli-ff770f81-r1');receipts=work/'receipts';profile=json.loads(sys.argv[1]);stem=profile['stem']
++staging=Path('/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1');work=Path('/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1');receipts=work/'receipts';profile=json.loads(sys.argv[1]);stem=profile['stem']
+ assert not work.exists()
+ work.mkdir();receipts.mkdir();(work/'tmp').mkdir();(work/'home').mkdir();(work/'npm-cache').mkdir()
+-(work/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da: original CLI alternate-version evidence; root-owned\n')
++(work/'.storage-pin').write_text('conv-ff770f81be75451e8b0afb40f1d7e7da: original MCP event-stream lifetime alternate-version evidence; root-owned\n')
+ for name in ['npm-user.config','npm-global.config']:(work/'home'/name).write_text('')
+-assert stem=='g4-node-cli-alternate-24221'
++assert stem=='g4-node-mcp-event-stream-lifetime'
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(p):
+  h=hashlib.sha256()
+@@ -17,7 +17,7 @@
+ assert not (receipts/(stem+'-operation.json')).exists() and not (receipts/(stem+'-intent.json')).exists()
+ manifest=staging/'receipts/source-manifest.json';assert sha(manifest)=='237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0';m=json.loads(manifest.read_text())
+ install=staging/'receipts/g4-npm-install-r2-operation.json';assert sha(install)=='dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095';installed=json.loads(install.read_text());assert installed['status']=='ORIGINAL_NPM_LOCKED_STAGING_PASS'
+-reconciliation=Path('/Users/m1/builds/hanlin-linux-g4-host-reconciliation-ff770f81-82b6/reconciliation.json');assert sha(reconciliation)=='f43b0c49869de5a6a2e02bf664639067bc7cef72934618ad2c441375c75f12c7'
++reconciliation=Path('/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json');assert sha(reconciliation)=='c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19'
+ def bind_source():
+  for row in m['files']:
+   p=staging/row['stagedPath'];assert p.is_file() and not p.is_symlink() and p.stat().st_size==row['bytes'] and sha(p)==row['sha256'],row['stagedPath']
+@@ -27,9 +27,8 @@
+ tests=[]
+ for row in profile['files']:
+  test=staging/'Host'/row['path'];assert str(test.resolve()).startswith(str((staging/'Host').resolve())+'/') and sha(test)==row['sha256'];tests.append(test)
+-assert len(tests)==2
++assert len(tests)==1
+ review=Path(profile['sourceReviewPath']);assert sha(review)==profile['sourceReviewSHA256'] and review.stat().st_size==profile['sourceReviewBytes']
+-assert sha(staging/'Host/cli-preload.mjs')=='f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833'
+ node=Path('/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node');assert sha(node)=='6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329'
+ env=dict(installed['environment']);env.update({'HOME':str(work/'home'),'TMPDIR':str(work/'tmp'),'NPM_CONFIG_USERCONFIG':str(work/'home/npm-user.config'),'NPM_CONFIG_GLOBALCONFIG':str(work/'home/npm-global.config'),'NPM_CONFIG_CACHE':str(work/'npm-cache')})
+ assert 'HANLIN_RUN_LONG_JOBS' not in env
+@@ -46,7 +45,7 @@
+ command=['/usr/bin/nice','-n','19',str(node),'--test','--test-concurrency=1','--test-reporter=tap']
+ if profile.get('pattern'):command.append('--test-name-pattern='+profile['pattern'])
+ command.extend(str(test) for test in tests)
+-record={'schema':1,'operation':'ORIGINAL_NODE_HOST_CLI_ALTERNATE_DESKTOP_VERSION_FIXTURE','profile':profile,'startedUTC':now(),'materializedHostRevision':m['hostRevision'],'currentQualifiedHostRevision':'82b6bdcf6409d5d0fe02392e15fc3fe54c810959','hostTree':m['hostTree'],'latestSourceReconciliationSHA256':sha(reconciliation),'sourceManifestSHA256':sha(manifest),'sourceReviewSHA256':sha(review),'explicitAlternateDesktopVersionScope':True,'declared2450Acceptance':False,'freshOwnedWorkDirectory':str(work),'reusedReadOnlyStaging':str(staging),'actualDesktopNodeVersion':'24.22.1','declaredHostNodeVersion':'24.5.0','nodeSHA256':sha(node),'npmInstallOperationSHA256':sha(install),'command':command,'environment':env,'timeoutSeconds':180,'callerCancellationDeadlineSeconds':200,'initialFreeDiskBytes':free,'initialMemoryFreePercent':int(match.group(1)),'automaticRetry':False,'sourceTestsModified':False,'newTestHarness':False,'embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance':False,'performanceComparisonAcceptance':False,'status':'STARTED'}
++record={'schema':1,'operation':'ORIGINAL_NODE_HOST_MCP_EVENT_STREAM_LIFETIME_ALTERNATE_DESKTOP_VERSION_FIXTURE','profile':profile,'startedUTC':now(),'materializedHostRevision':m['hostRevision'],'currentQualifiedHostRevision':'2b9beac4be47617b669bf09dc64eeb73db0f9a75','hostTree':m['hostTree'],'latestSourceReconciliationSHA256':sha(reconciliation),'sourceManifestSHA256':sha(manifest),'sourceReviewSHA256':sha(review),'explicitAlternateDesktopVersionScope':True,'declared2450Acceptance':False,'freshOwnedWorkDirectory':str(work),'reusedReadOnlyStaging':str(staging),'actualDesktopNodeVersion':'24.22.1','declaredHostNodeVersion':'24.5.0','nodeSHA256':sha(node),'npmInstallOperationSHA256':sha(install),'command':command,'environment':env,'timeoutSeconds':180,'callerCancellationDeadlineSeconds':200,'initialFreeDiskBytes':free,'initialMemoryFreePercent':int(match.group(1)),'automaticRetry':False,'sourceTestsModified':False,'newTestHarness':False,'embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance':False,'performanceComparisonAcceptance':False,'status':'STARTED'}
+ write(stem+'-intent.json',record);(receipts/(stem+'-invocation.py')).write_bytes(Path(__file__).read_bytes())
+ sys.dont_write_bytecode=True;sys.path.insert(0,str(staging/'original-poc'));import vmm_driver
+ try:

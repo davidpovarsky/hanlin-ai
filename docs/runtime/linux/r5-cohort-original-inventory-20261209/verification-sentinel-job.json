@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796776268.5566232,
+    "duration_s": 0.96,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T00:31:09.563726+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_ba6d12520aae",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receipt\": {\"schema\": 1, \"startedUTC\": \"2026-12-09T00:31:08.724835+00:00\", \"head\": \"82b485c3a96feb708811d2b9c670e8979455ff87\", \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/verify_final_inventory.py\", \"--root\", \"/Users/m1/builds/hanlin-linux-admission-ff770f81\", \"--expected-head\", \"82b485c3a96feb708811d2b9c670e8979455ff87\", \"--report\", \"/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/execution/inventory-report.json\", \"--report-sha256\", \"3288620aca061a7ab613576aed232abf5a430bddcfa6bea7430b8a2b40d42925\", \"--output\", \"/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/verification.json\"], \"timeoutSeconds\": 120, \"originalVerifierSHA256\": \"fb32400fa871acaf1f1615ff754d10e890d20998b1edad953a1557676c676b5c\", \"originalInventoryInvocationsByThisVerification\": 0, \"nativeOrTestExecutions\": 0, \"terminal\": {\"bytes\": 2789, \"sha256\": \"f1a444d1c2c6eb1b7d992d53fbb2ccc63047de4f4620c321a10d2e808385aca3\"}, \"exit\": 0, \"status\": \"ORIGINAL_PARITY_VERIFIER_PASS\", \"durationSeconds\": 0.825553375, \"finishedUTC\": \"2026-12-09T00:31:09.550925+00:00\", \"outputs\": {\"verification.json\": {\"bytes\": 900553, \"sha256\": \"48726869c75e976d8d4fdf7145e3dce7d1c30bf1c3d5709d43dfd4c3044eb7e0\"}, \"verification-stdout.log\": {\"bytes\": 217, \"sha256\": \"8190ddfaa80b8e4ba8b137924a1c4e042f14df062997c964c83018c0b25d5231\"}, \"verification-stderr.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"verification-execution.py\": {\"bytes\": 2879, \"sha256\": \"7fd96b0f0148daf00ad5553fff6d0c8ecce174a0bf3fbaef223fa26b77dba5e9\"}}}, \"receiptSHA256\": \"6415e7a3521cf8938667cb0a3508aae2a8715a9fe82d0768eb9d587245632b0b\", \"stdout\": \"{\\\"status\\\": \\\"PASS\\\", \\\"path\\\": \\\"/Users/m1/builds/hanlin-linux-r5-cohort-inventory-ff770f81/verification.json\\\", \\\"bytes\\\": 900553, \\\"sha256\\\": \\\"48726869c75e976d8d4fdf7145e3dce7d1c30bf1c3d5709d43dfd4c3044eb7e0\\\", \\\"error\\\": null}\\n\", \"stderr\": \"\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-09T00:31:08.607276+00:00",
+    "status": "succeeded",
+    "timeout_s": 150,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

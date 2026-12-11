@@ -1,0 +1,79 @@
+{
+  "collectorBinding": {
+    "bytes": 33152,
+    "commit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "path": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "scope": "Exact source binding only; target not imported or invoked during authoring.",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "fixturePatchedAttributeNames": [
+    "dont_write_bytecode",
+    "OUTPUT",
+    "EXPECTED_SHA512",
+    "authenticate_references",
+    "statvfs",
+    "monotonic",
+    "setitimer",
+    "create_default_context",
+    "HTTPSConnection",
+    "inspect_archive",
+    "open"
+  ],
+  "harnessImports": 0,
+  "networkRequests": 0,
+  "pattern": {
+    "bytes": 20537,
+    "commit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+    "originalTestsExecuted": false,
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/test_hdr_redirect_transport.py",
+    "schema": 1,
+    "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+  },
+  "schema": 1,
+  "staticSyntax": "ast.parse only; neither target nor harness imported",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "structuralAdaptation": "New focused test class/scenario and explicit collector-path CLI. Whole-harness AST parity is not claimed.",
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unchangedGuardProof": {
+    "capsRequireCollectWriteJsonDigestFilePatched": false,
+    "inspectArchiveWrapsOriginal": true,
+    "originalTimerFunctionOwners": [
+      "collect",
+      "main"
+    ],
+    "targetCollectCopiedIntoHarness": false,
+    "targetSourceEditedOrRecompiledAfterSubstitution": false
+  },
+  "unchangedOriginalFixtureHelpers": [
+    {
+      "ASTEqual": true,
+      "bytes": 185,
+      "name": "FixtureClock",
+      "sha256": "d1f5da4733633e92a664de2d9119557602afec9524ce908ae16bd70e3ec6ae53",
+      "sourceBytesEqual": true
+    },
+    {
+      "ASTEqual": true,
+      "bytes": 878,
+      "name": "FixtureResponse",
+      "sha256": "9cb8c8f30dc9389addf14b9470d030baeb113a664e5de05c5fdf12fd322f6c1f",
+      "sourceBytesEqual": true
+    },
+    {
+      "ASTEqual": true,
+      "bytes": 1286,
+      "name": "FixtureHTTPS",
+      "sha256": "65b170b51e8cd0a158bfab82dd6d27f1d5c3df8daba6ce98d8b326d4a4e6457a",
+      "sourceBytesEqual": true
+    },
+    {
+      "ASTEqual": true,
+      "bytes": 725,
+      "name": "fixture_archive",
+      "sha256": "11dd5a9da036c279b93a4a7d70f481e01c9ad0f7055a35049e6e4988cec11647",
+      "sourceBytesEqual": true
+    }
+  ]
+}

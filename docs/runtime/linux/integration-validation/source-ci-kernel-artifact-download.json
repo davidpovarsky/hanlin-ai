@@ -1,0 +1,65 @@
+{
+  "runID": 48045992874,
+  "artifactID": 16161404389,
+  "expectedSHA256": "f46de1b2e3067c98e04596bef6642c4ec185ccfcadc9bce7f9685f025aa8b9de",
+  "startedAtUTC": "2026-12-08T11:16:33.660308+00:00",
+  "status": "VERIFIED_DOWNLOADED",
+  "downloadExit": 0,
+  "stderr": "",
+  "actualSHA256": "f46de1b2e3067c98e04596bef6642c4ec185ccfcadc9bce7f9685f025aa8b9de",
+  "archiveBytes": 281241393,
+  "sourceReceipt": {
+    "byteReproducibility": "NOT_ESTABLISHED",
+    "distributionAllowed": false,
+    "execution": {
+      "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48045992874",
+      "GITHUB_SHA": "2e713a7de72b546387ac2c0e670503f910eca225"
+    },
+    "goMod": {
+      "sha256": "7e1615518dbeb510adf9fd6f82013b718805b10909508ae05c0d04fc4b02bf29",
+      "sizeBytes": 1282
+    },
+    "goSum": {
+      "sha256": "3670cde086c3f93c00695adb387c1aa407ebc8af94c304193ce120d384621f18",
+      "sizeBytes": 5328
+    },
+    "goVersion": "go1.26.8",
+    "kernelSource": {
+      "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+      "sha256": "9feaf1f81298daae14ac9008fdab8a6ee64d19c01e076805e7bc3508821d9159",
+      "sizeBytes": 246552417
+    },
+    "limitation": "Source producer execution only. A hash match is not license, guest, physical-device, or consumer acceptance. Rootfs admission remains NOT_RUN.",
+    "outputs": {
+      "build/asm/host.h": {
+        "sha256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+        "sizeBytes": 5085
+      },
+      "build/modules.cpio": {
+        "sha256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+        "sizeBytes": 241204
+      },
+      "build/vmlinux": {
+        "sha256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+        "sizeBytes": 33462464
+      }
+    },
+    "physicalDeviceAcceptance": false,
+    "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+    "producerCommand": "go run ./internal/cmd/build_kernel",
+    "producerOutcome": "success",
+    "productAcceptance": false,
+    "rootfsAdmission": "NOT_RUN",
+    "schemaVersion": 1,
+    "sourceArchive": {
+      "sha256": "edf7f4400c08f1c0c7d0c1719057ee2dc0d4d5a48ec18d77997e1032d251f02c",
+      "sizeBytes": 882737
+    },
+    "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+    "stage": "kernel",
+    "status": "BUILT"
+  },
+  "finishedAtUTC": "2026-12-08T11:16:48.924656+00:00"
+}

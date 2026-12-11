@@ -1,0 +1,12 @@
+{
+  "correction": "Remove only the extra final newline; complete source AST unchanged.",
+  "firstGitDiffCheck": {
+    "exitCode": 2,
+    "stderr": "",
+    "stdout": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py:459: new blank line at EOF.\n"
+  },
+  "newCollectorSHA256": "78ec2cce871964e59526137fe2b78cab6453e796fc5f630dd39d3b10923c0bbf",
+  "noRequestsOrTests": true,
+  "oldCollectorSHA256": "44e9099811b951c1b8827ec045563505471dc0473e73d97b562e06fd941648e1",
+  "scope": "Source preparation only; collector never imported or executed"
+}

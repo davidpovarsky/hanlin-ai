@@ -1,0 +1,30 @@
+{
+  "collector_sha256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+      "filename": "use-any-simdjson-version.patch",
+      "path": "main/ada/use-any-simdjson-version.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fada%2Fuse-any-simdjson-version.patch?ref=77a44f3806414a82f5ade93b4541a61572c4dccb"
+    }
+  ],
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 1,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "output_root": "/Users/m1/builds/hanlin-linux-ada-local-inputs-ff770f81-r1",
+  "purpose": "exact-ada-local-input-custody-profile",
+  "schema": 1
+}

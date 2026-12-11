@@ -1,0 +1,174 @@
+{
+  "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "buildInputCompletenessEstablished": false,
+  "currentCustody": "UNIT6_ORIGINAL_LOCAL_INPUTS_API_AND_RECIPE_SHA512_AUTHENTICATED",
+  "distributionAllowed": false,
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 37,
+    "archiveFilenameHintsWithoutCustodyBefore": 37,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 92,
+    "withReferencedCustodyBefore": 78,
+    "withoutReferencedCustodyAfter": 174,
+    "withoutReferencedCustodyBefore": 188
+  },
+  "muslDeclaredChecksumRows": 15,
+  "muslDeclaredChecksumRowsWithCustody": 15,
+  "newDistinctRows": 14,
+  "noticeInventoryComplete": false,
+  "originPackage": "musl",
+  "originalSourceLedger": {
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "precedingAdditiveDelta": {
+    "bytes": 5331,
+    "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+    "path": "docs/runtime/linux/musl-source-unit5-20261208/execution/ledger-delta.json",
+    "sha256": "0e5eec608a0860d43cbcf68f081070ed5408082999350c67683f75f1d3040b1f"
+  },
+  "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+  "priorSnapshotModified": false,
+  "priorUnresolvedRowsMatchedExactly": true,
+  "productAcceptance": false,
+  "recipeSHA256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06",
+  "remainingDeclaredLocalMuslChecksumRowsWithoutCustody": 0,
+  "rows": [
+    {
+      "aportsPath": "main/musl/handle-aux-at_base.patch",
+      "declaredSHA512": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+      "decodedBytes": 1214,
+      "decodedSHA256": "2a65e03b94217063d72fe998e5fb2e25cd01716078a3ba1b0ab574ab205111e6",
+      "evidence": "capture/requests/01-handle-aux-at_base.patch/decoded-source.txt",
+      "filename": "handle-aux-at_base.patch",
+      "gitBlob": "7c9f2dc5fc05abaf82f2e7b59704862b325c0aab"
+    },
+    {
+      "aportsPath": "main/musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "declaredSHA512": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+      "decodedBytes": 896,
+      "decodedSHA256": "b2067680c66af9eb9f4fdc1fa5d9337a9fd62bdab2c437b416aa97d79eb884ee",
+      "evidence": "capture/requests/02-0001-add-stub-for-pthread_mutexattr_setprioceiling.patch/decoded-source.txt",
+      "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "gitBlob": "0afb1fbc2e96c3f6a41d02635d64115184b8e614"
+    },
+    {
+      "aportsPath": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "declaredSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+      "decodedBytes": 2819,
+      "decodedSHA256": "f93dacf1044877a7d1a50dd34df00ce982e3599bc37b89c3753111cd9d5a4284",
+      "evidence": "capture/requests/03-0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch/decoded-source.txt",
+      "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "gitBlob": "8f62213836c6cfeb6c21bac3fd4323caea231965"
+    },
+    {
+      "aportsPath": "main/musl/fix-loongarch64-zero-len-extcontext.patch",
+      "declaredSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+      "decodedBytes": 738,
+      "decodedSHA256": "92c8e965798ed516c15cb2a4e7c4ac45ec1eb68b6abff16c73adff2a3bae1b14",
+      "evidence": "capture/requests/04-fix-loongarch64-zero-len-extcontext.patch/decoded-source.txt",
+      "filename": "fix-loongarch64-zero-len-extcontext.patch",
+      "gitBlob": "7955bddd4db379bdf668d80666a141cbf175c986"
+    },
+    {
+      "aportsPath": "main/musl/CVE-2026-6042.patch",
+      "declaredSHA512": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+      "decodedBytes": 7506,
+      "decodedSHA256": "1d0be2e72b9d5bd16546b923aa8af861d271322f01644716a81823bec4065c99",
+      "evidence": "capture/requests/05-CVE-2026-6042.patch/decoded-source.txt",
+      "filename": "CVE-2026-6042.patch",
+      "gitBlob": "4c52c0a3211ec70c5010bc6bce0446c183914380"
+    },
+    {
+      "aportsPath": "main/musl/CVE-2026-40200.patch",
+      "declaredSHA512": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+      "decodedBytes": 5594,
+      "decodedSHA256": "1ee29f64f9ca8e8ad7c349779d661ff6b52126a27575d3586981357a52c406fb",
+      "evidence": "capture/requests/06-CVE-2026-40200.patch/decoded-source.txt",
+      "filename": "CVE-2026-40200.patch",
+      "gitBlob": "88298ca471d38b2c8861f817caf394a591fcdc26"
+    },
+    {
+      "aportsPath": "main/musl/fstatat-null.patch",
+      "declaredSHA512": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+      "decodedBytes": 451,
+      "decodedSHA256": "1a3407b311b0b65f50330496986124c987c31ce25254b271a3c7b2bffea1f626",
+      "evidence": "capture/requests/07-fstatat-null.patch/decoded-source.txt",
+      "filename": "fstatat-null.patch",
+      "gitBlob": "ec2dc1f4bf708a987246e7384493c89e085046d1"
+    },
+    {
+      "aportsPath": "main/musl/adjust-paths.patch",
+      "declaredSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+      "decodedBytes": 1578,
+      "decodedSHA256": "a918356c67939dfbe3cc2888a18cdff2bf74915f547ee3f35089a5d5c5321285",
+      "evidence": "capture/requests/08-adjust-paths.patch/decoded-source.txt",
+      "filename": "adjust-paths.patch",
+      "gitBlob": "45668d5988a928637e59a7cf875bb0a8b1b1d630"
+    },
+    {
+      "aportsPath": "main/musl/CVE-2026-107891.patch",
+      "declaredSHA512": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+      "decodedBytes": 5943,
+      "decodedSHA256": "0cf0090ab433e8f9ed08ae03a0c93aff557c1d3e347260f62a61a10281f5333b",
+      "evidence": "capture/requests/09-CVE-2026-107891.patch/decoded-source.txt",
+      "filename": "CVE-2026-107891.patch",
+      "gitBlob": "2abae19db458c2b3e9b45281a6f4867347c7c26f"
+    },
+    {
+      "aportsPath": "main/musl/ldconfig",
+      "declaredSHA512": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+      "decodedBytes": 393,
+      "decodedSHA256": "7065021e04a5060957b5c6907af671a7028230d91927fb0c25892cadd9312b7c",
+      "evidence": "capture/requests/10-ldconfig/decoded-source.txt",
+      "filename": "ldconfig",
+      "gitBlob": "9a6c05978d1bfae6871fb96a862dfd3e7bb9c326"
+    },
+    {
+      "aportsPath": "main/musl/__stack_chk_fail_local.c",
+      "declaredSHA512": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+      "decodedBytes": 133,
+      "decodedSHA256": "299a7d75a09de3e2e11e7fb4acc3182e4a14e868093d2f30938fce9bfcff13da",
+      "evidence": "capture/requests/11-__stack_chk_fail_local.c/decoded-source.txt",
+      "filename": "__stack_chk_fail_local.c",
+      "gitBlob": "2b403a6e046fb288af4b3d16eda76980a599aea4"
+    },
+    {
+      "aportsPath": "main/musl/getconf.c",
+      "declaredSHA512": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+      "decodedBytes": 11614,
+      "decodedSHA256": "d87d0cbb3690ae2c5d8cc218349fd8278b93855dd625deaf7ae50e320aad247c",
+      "evidence": "capture/requests/12-getconf.c/decoded-source.txt",
+      "filename": "getconf.c",
+      "gitBlob": "c4235242b0ef70bb7a99cb210a134d19c15dc0b9"
+    },
+    {
+      "aportsPath": "main/musl/getent.c",
+      "declaredSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+      "decodedBytes": 12947,
+      "decodedSHA256": "d3e8e0c6e40a4f905757b607ed3d7476d46bb49ff9a8e641eb5233ac4208e8c5",
+      "evidence": "capture/requests/13-getent.c/decoded-source.txt",
+      "filename": "getent.c",
+      "gitBlob": "ae9a884b989558a9aae1bc04f24f726c4d7bf4c4"
+    },
+    {
+      "aportsPath": "main/musl/iconv.c",
+      "declaredSHA512": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+      "decodedBytes": 2577,
+      "decodedSHA256": "f79a2930a2e5bb0624321589edf8b889d1e9b603e01e6b7ae214616605b3fdd7",
+      "evidence": "capture/requests/14-iconv.c/decoded-source.txt",
+      "filename": "iconv.c",
+      "gitBlob": "f5d5ce2aa730461df126cdf8bc8b084b4ebb881c"
+    }
+  ],
+  "schema": 1,
+  "sourceDeclarationsReparsed": false,
+  "summary": {
+    "bytes": 14713,
+    "path": "capture/summary.json",
+    "sha256": "d7b4f081e87123a3f8d23815a8dfd1bb90b84f94bdf2e803f718a822a58c7068"
+  },
+  "type": "fourteen_additive_local_input_custody_rows"
+}

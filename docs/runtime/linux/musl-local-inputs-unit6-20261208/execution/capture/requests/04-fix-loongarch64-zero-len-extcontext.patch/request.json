@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "expectedPath": "main/musl/fix-loongarch64-zero-len-extcontext.patch",
+  "expectedRecipeSHA512": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+  "method": "GET",
+  "number": 4,
+  "origin": "musl",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T22:56:03.552698+00:00",
+  "startedMonotonic": 1.17624725,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ffix-loongarch64-zero-len-extcontext.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+}

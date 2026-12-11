@@ -1,0 +1,244 @@
+{
+  "G0_accepted": false,
+  "G1_accepted": false,
+  "attempt": 4,
+  "automatic_retry": false,
+  "cleanup": {
+    "complete": true,
+    "delete_erase_or_restart_requested": false,
+    "errors": [],
+    "final_owned_device_allocated_bytes": 269488128,
+    "final_owned_device_state": "Shutdown",
+    "finished_at": "2026-12-08T23:34:15.862362+00:00",
+    "observed_owned_identities": [
+      {
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve",
+        "pgid": 42613,
+        "pid": 42613,
+        "ppid": 42466,
+        "rss_bytes": 18710528,
+        "started": "Wed Dec 9 00:33:42 2026"
+      },
+      {
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver --driver-mode=swiftc -Xfrontend -new-driver-path -Xfrontend /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver -print-target-info",
+        "pgid": 42615,
+        "pid": 42615,
+        "ppid": 42613,
+        "rss_bytes": 9207808,
+        "started": "Wed Dec 9 00:33:42 2026"
+      },
+      {
+        "command": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/tmp/TemporaryDirectory.9MwBVf/swiptermkit-manifest -fileno 4 -context {\"packageDirectory\":\"\\/\"}",
+        "pgid": 42685,
+        "pid": 42685,
+        "ppid": 42613,
+        "rss_bytes": 4161536,
+        "started": "Wed Dec 9 00:33:43 2026"
+      },
+      {
+        "command": "unzip -t /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework.zip",
+        "pgid": 42735,
+        "pid": 42735,
+        "ppid": 42613,
+        "rss_bytes": 2408448,
+        "started": "Wed Dec 9 00:33:44 2026"
+      },
+      {
+        "command": "<defunct>",
+        "pgid": 42736,
+        "pid": 42736,
+        "ppid": 42613,
+        "rss_bytes": 0,
+        "started": "Wed Dec 9 00:33:44 2026"
+      },
+      {
+        "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus 9796432D-E3C2-4C16-B93F-2924DC8F9C28 -b",
+        "pgid": 42800,
+        "pid": 42800,
+        "ppid": 42466,
+        "rss_bytes": 11042816,
+        "started": "Wed Dec 9 00:33:46 2026"
+      }
+    ],
+    "other_devices_targeted": false,
+    "owned_udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+    "remaining_matching_identities": [],
+    "started_at": "2026-12-08T23:34:09.533028+00:00"
+  },
+  "consumed_before_test": {
+    "actual_simulator_slices": [
+      {
+        "bytes": 18825496,
+        "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+        "sha256": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33",
+        "target": "LibSwipterm"
+      },
+      {
+        "bytes": 22662576,
+        "path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+        "sha256": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037",
+        "target": "LibSwiptermKernel"
+      }
+    ],
+    "at": "2026-12-08T23:33:45.739757+00:00",
+    "checkout_object_alternates": [
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/repositories/SwiptermKit-6a01125a/objects"
+    ],
+    "checkout_origin": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages/repositories/SwiptermKit-6a01125a",
+    "generated_lock_path": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/Package.resolved",
+    "lock_authored_by_dispatcher": false,
+    "lock_sha256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de",
+    "package_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "resolved": {
+      "originHash": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+      "pins": [
+        {
+          "identity": "swiptermkit",
+          "kind": "remoteSourceControl",
+          "location": "https://github.com/swipt-automation/SwiptermKit.git",
+          "state": {
+            "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6"
+          }
+        }
+      ],
+      "version": 3
+    },
+    "source_of_binary_expectations": "closed prior published/donor receipts",
+    "upstream_manifest_sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "workspace_state_sha256": "61e279d84060b7997fcbc5fd70b707fbd6ea2738471528d2ed1e4cea05be5148"
+  },
+  "controller_pid": 42466,
+  "device_creation_requested": true,
+  "distribution_allowed": false,
+  "duration_seconds": 34.342066042,
+  "error": "RuntimeError: simulator-readiness failed: exit=-9, timed_out=False; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/receipts",
+  "failed_phase": "single-owned-simulator-boot",
+  "finished_at": "2026-12-08T23:34:15.862724+00:00",
+  "free_disk_bytes": 24623206400,
+  "network_scope": {
+    "artifactSHA256": {
+      "LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "artifactURLs": [
+      "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+      "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+    ],
+    "credentialControls": "Minimal child environment excludes inherited token/proxy/signing variables; original HOME is preserved. Git global/system configuration is disabled for children without writing global configuration. Original bare config is hash bound. SwiftPM --disable-netrc and --disable-keychain apply to this resolver; no new credential is provided.",
+    "exactCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "extraOuterSeatbeltApplied": false,
+    "failurePolicy": "First failure in source, staging, resolver, generated lock/state, device, test, custody or cleanup is terminal. No switch to manifest-cache none, no --disable-sandbox, fallback, repin, automatic retry or second resolver invocation.",
+    "laterXcodeScope": "Existing test argv disables automatic package resolution and skips updates after exact generated lock/state and Simulator slices pass. Later Xcode incidental diagnostics and system-service behavior are not claimed to be fully private or network confined.",
+    "originalSwiftPMManifestSandboxDisabled": false,
+    "osEnforcedEndpointAllowlist": false,
+    "privateCacheReuse": "Copy the exact authenticated artifact ZIPs and bounded original bare repository, then let the original resolver manage its new private state. Cache hits are not presumed before execution.",
+    "redirectScope": "Only provider redirects necessary for those original declared resources; no new repository, registry substitution, mirror, proxy, credentials or alternative download route is supplied.",
+    "skipUpdateIsOfflineEnforcement": false,
+    "sourceRepository": "https://github.com/swipt-automation/SwiptermKit.git",
+    "status": "SOURCE_PREPARED_FOR_SEPARATE_ROOT_DISPATCH_DECISION",
+    "transportEvidenceLimit": "The dispatcher supplies only the pinned original manifest, repository and two binary declarations. It does not intercept HTTP or enforce a network endpoint firewall, and does not claim all original-tool transport internals are single-attempt. One resolver invocation is permitted; no harness retry or fallback."
+  },
+  "owned_device": {
+    "name": "HanlinLinuxPOC-0804-ff770f81-18347fd41a48",
+    "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28"
+  },
+  "package_revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "physical_device_acceptance": false,
+  "product_acceptance": false,
+  "purpose": "root-owned-original-simulator-0804-r4-dispatch",
+  "resolver": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--package-path",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4",
+      "--scratch-path",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/SourcePackages",
+      "--cache-path",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageCache",
+      "--config-path",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageConfig",
+      "--security-path",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4/PackageSecurity",
+      "--manifest-cache",
+      "local",
+      "--skip-update",
+      "--disable-prefetching",
+      "--disable-netrc",
+      "--disable-keychain",
+      "--disable-scm-to-registry-transformation",
+      "--resolver-fingerprint-checking",
+      "strict",
+      "--enable-signature-validation",
+      "--verbose",
+      "-j",
+      "2",
+      "resolve"
+    ],
+    "duration_seconds": 2.9124420410000003,
+    "exit": 0,
+    "finished_at": "2026-12-08T23:33:45.601018+00:00",
+    "owned_pid": 42613,
+    "owned_process_group": 42613,
+    "started_at": "2026-12-08T23:33:42.688604+00:00",
+    "stderr_sha256": "18844d8c8748685253bb581db672c2ad19e7df5b5db3a68ffc94b07831e4a9c8",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 120
+  },
+  "schema": 1,
+  "security_clearance": false,
+  "source": {
+    "allowed_untracked_ownership_marker": ".storage-pin",
+    "controller_revision": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+    "full_status_lines": [
+      "?? .storage-pin"
+    ],
+    "observed_head": "85366b34786cee4fb113a2591061fbfa842662d6",
+    "source_files": {
+      "Scripts/Runtime/linux-poc/candidate_identity.py": {
+        "bytes": 11363,
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+      },
+      "Scripts/Runtime/linux-poc/rehearsal_driver.py": {
+        "bytes": 18624,
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+      },
+      "Scripts/Runtime/linux-poc/run_poc.py": {
+        "bytes": 25105,
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+      },
+      "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": {
+        "bytes": 8721,
+        "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+      },
+      "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": {
+        "bytes": 101,
+        "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": {
+        "bytes": 736,
+        "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+      },
+      "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": {
+        "bytes": 48084,
+        "sha256": "caef5811bfe5e53701f5f2f246b80d6e038d5d0ebff16446d48e52d7634a9db8"
+      },
+      "Scripts/Runtime/linux-poc/vmm_driver.py": {
+        "bytes": 35819,
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      }
+    },
+    "specification_sha256": "9db808f2270e692b4548545a8ce78fd0eb10203f10756075c85e47d25190e3f9"
+  },
+  "started_at": "2026-12-08T23:33:41.520756+00:00",
+  "status": "FAILED",
+  "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r4",
+  "workspace_allocated_bytes": 196247552
+}

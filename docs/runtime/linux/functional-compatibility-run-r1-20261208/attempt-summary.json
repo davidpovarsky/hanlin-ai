@@ -1,0 +1,51 @@
+{
+  "apkHelp": {
+    "observedExit": 1,
+    "stderrBytes": 0,
+    "stdoutBytes": 1847,
+    "stdoutSHA256": "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a",
+    "timeout": false
+  },
+  "apkVersion": {
+    "architecture": "aarch64",
+    "exit": 0,
+    "status": "PASS",
+    "version": "3.0.11-r0"
+  },
+  "automaticRetries": 0,
+  "binary": {
+    "bytes": 35459256,
+    "privatePath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "sha256": "db27bd21bf3fed1e66b60f194255f0400404bbb1b3a93ae4eb1cde2ce7928c05"
+  },
+  "classification": "Harness-only original CLI help convention mismatch; package and seven-tool compatibility unexecuted",
+  "cleanup": {
+    "allObservedOwnedPIDsAbsent": true,
+    "atUTC": "2026-12-08T17:49:17.154956+00:00",
+    "distinctObservedPIDs": 11,
+    "observedIdentityRecords": 45,
+    "receiptSHA256": "c029d4d8d7347f7dac5b4e614599c5181b1ef86d609e3d58af02b87da588f359"
+  },
+  "cliAdmission": "NOT_REACHED",
+  "closedAtUTC": "2026-12-08T17:56:02.338205+00:00",
+  "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+  "consumerBuild": "PASS",
+  "controllerRevision": "181dd383930693f38ac7d0f995324f30c1f72f63",
+  "docsOnlyHeadAtExecution": "cd8833bff8eef2555156cb79d5f36fba0763ce31",
+  "indexUpdate": "NOT_RUN",
+  "originalInputsSuccessPathAfterReceipt": "ABSENT_BECAUSE_FAILURE_EXITED_EARLY",
+  "originalNativeBootJITDisabled": "PASS",
+  "originalProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "packageInstallation": "NOT_RUN",
+  "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "schema": 1,
+  "scope": "Host-only private original0804 native consumer, no product integration or physical-device acceptance",
+  "sentinelJob": "job_77731285f61f",
+  "separateReadOnlyAfterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "separateReadOnlyAfterFailureReceiptSHA256": "76c978cc1d0ed872ef261b0125647ea3803347cc1bb7044c37429c76073fce53",
+  "sevenToolFixtures": "NOT_RUN",
+  "solver": "NOT_RUN",
+  "specSHA256": "0431e8ef9db0f83b86f6180f27f52eb1444b7810f7b910d195d0d85edbc64921",
+  "status": "FAILED_HELP_EXIT_ASSUMPTION",
+  "thirdPartyPackagePayloadDownload": "NOT_RUN"
+}

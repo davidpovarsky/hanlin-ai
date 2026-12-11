@@ -1,0 +1,11 @@
+# c456 publication result
+
+The original publication completed successfully: the owned branch advanced by normal fast-forward to 400810b1f21e6021be2df85722b42e242cfc5237, and the saved PR48 and remote-branch readbacks agree with that head, the pinned base, OPEN/DRAFT state, and the exact 17,779-byte approved PR body. The original operation recorded 13.12 seconds. Force push, merge and release were false.
+
+The preceding audit covered 731 documentation paths totaling 6,014,457 bytes. Its saved records report one fresh three-owner-reference capture, zero conditional fetches, unchanged original 1,935 inventory identities, 39 consumed CI inputs and five protected product scopes. The new documentation has no cumulative or since-qualified overlap. The full PR still contains one historical shared workflow overlap; no full-PR zero-overlap or product merge acceptance is claimed.
+
+The accepted source-custody state at publication was 237 of 266 rows, with 29 unresolved. Publication adds no custody rows. Historical 19-case runtime evidence remains bound to its original 162-input manifest and 68c Host tree; c456/a044 is a separate pinned source qualification. All six prior failed audits, the first body-history wording finding, and the historical source/authorization preparation labels remain preserved. The approved correction separates pip/HDR attempt234, OpenSSL source234/attempt235 and later failure-intake235.
+
+This bundle uses immutable saved records only. It contains safe projections, explicit typed-field and exact numeric-token-span correspondence, the exact approved and already published PR body, and the closed safe final-binding review. Raw PR/API responses, network outputs, command arguments, job identifiers, operational records and reader source remain private. The exact approved body retains its static project/conversation attribution as authorized; it is not a raw operational record.
+
+The author did not replay an audit, publication, source/control test, inventory, owner query, runtime or device operation. Current canonical HEAD may advance independently after this recorded publication and was not queried. Independent result review and root intake remain pending. G0, G1, G6, distribution and product gates remain open.

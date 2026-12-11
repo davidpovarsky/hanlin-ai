@@ -1,0 +1,128 @@
+{
+  "declarations": [
+    {
+      "endLine": 2,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "nghttp2",
+      "name": "pkgname",
+      "rawAssignmentOrFirstLine": "pkgname=nghttp2",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 2
+    },
+    {
+      "endLine": 3,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "1.71.0",
+      "name": "pkgver",
+      "rawAssignmentOrFirstLine": "pkgver=1.71.0",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 3
+    },
+    {
+      "endLine": 4,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "0",
+      "name": "pkgrel",
+      "rawAssignmentOrFirstLine": "pkgrel=0",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 4
+    },
+    {
+      "endLine": 5,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "HTTP/2 C client, server and proxy",
+      "name": "pkgdesc",
+      "rawAssignmentOrFirstLine": "pkgdesc=\"HTTP/2 C client, server and proxy\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 5
+    },
+    {
+      "endLine": 6,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "https://nghttp2.org",
+      "name": "url",
+      "rawAssignmentOrFirstLine": "url=\"https://nghttp2.org\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 6
+    },
+    {
+      "endLine": 7,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "all",
+      "name": "arch",
+      "rawAssignmentOrFirstLine": "arch=\"all\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 7
+    },
+    {
+      "endLine": 8,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "MIT",
+      "name": "license",
+      "rawAssignmentOrFirstLine": "license=\"MIT\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 8
+    },
+    {
+      "endLine": 10,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "cunit-dev",
+      "name": "checkdepends",
+      "rawAssignmentOrFirstLine": "checkdepends=\"cunit-dev\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 10
+    },
+    {
+      "endLine": 11,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "subpackages",
+      "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-static $pkgname-doc $pkgname-dev $pkgname-libs\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 11
+    },
+    {
+      "endLine": 12,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "source",
+      "rawAssignmentOrFirstLine": "source=\"https://github.com/nghttp2/nghttp2/releases/download/v$pkgver/nghttp2-$pkgver.tar.xz\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 12
+    },
+    {
+      "endLine": 78,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n3e8702d86ce7fd85e578bf04fcf1283a090d369e9d6530144212726c07c70a5efc53afde16bac877ffc7e8ea7eabc65868e9156e67ce7c424ab5849f4f79cac0  nghttp2-1.71.0.tar.xz\n",
+      "name": "sha512sums",
+      "rawAssignmentOrFirstLine": "sha512sums=\"\n3e8702d86ce7fd85e578bf04fcf1283a090d369e9d6530144212726c07c70a5efc53afde16bac877ffc7e8ea7eabc65868e9156e67ce7c424ab5849f4f79cac0  nghttp2-1.71.0.tar.xz\n\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 76
+    }
+  ],
+  "legalOrBuildAcceptance": false,
+  "requestedFieldsWithoutLexicalOccurrence": [
+    "builddir",
+    "depends",
+    "install",
+    "makedepends",
+    "options",
+    "provides",
+    "replaces",
+    "triggers"
+  ],
+  "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+  "shellEvaluated": false,
+  "sourceURLsResolved": false
+}

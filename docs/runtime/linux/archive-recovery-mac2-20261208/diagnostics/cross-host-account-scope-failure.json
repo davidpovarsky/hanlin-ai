@@ -1,0 +1,18 @@
+{
+  "status": "fulfilled",
+  "value": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"ok\":false,\"error\":\"agent_offline\",\"message\":\"no connected host matches 'host_a7a5c99a2800101b' (tried host_id, label, hostname) for user 017cd0e0-a782-42a0-8266-03dec0402d6a. Currently connected hosts: ['host_4b47bdb65d00e49d']. Use sentinel_list_hosts for details, or pass one of those host_ids.\",\"hub_request_id\":\"hreq_884dbb2daeba47f8\"}"
+      }
+    ],
+    "structuredContent": {
+      "ok": false,
+      "error": "agent_offline",
+      "message": "no connected host matches 'host_a7a5c99a2800101b' (tried host_id, label, hostname) for user 017cd0e0-a782-42a0-8266-03dec0402d6a. Currently connected hosts: ['host_4b47bdb65d00e49d']. Use sentinel_list_hosts for details, or pass one of those host_ids.",
+      "hub_request_id": "hreq_884dbb2daeba47f8"
+    },
+    "isError": false
+  }
+}

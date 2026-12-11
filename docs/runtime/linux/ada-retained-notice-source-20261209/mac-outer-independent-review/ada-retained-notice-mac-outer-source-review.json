@@ -1,0 +1,216 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualAuthorization": false,
+    "custody": {
+      "accepted": 237,
+      "added": 0,
+      "total": 266,
+      "unresolved": 29
+    },
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "rootSoleCanonicalRetentionAndActualOwner": true,
+    "sourceOnly": true
+  },
+  "actions": {
+    "archiveBodyReadsHashesParses": 0,
+    "authenticatorCalls": 0,
+    "futurePathResourceProcessQueries": 0,
+    "requests": 0,
+    "resultReplays": 0,
+    "sourceOrCanonicalMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "boundMode": {
+    "explanation": "The original process wrapper invokes the exact independently reviewed local-mode collector. It adds no network loop, fallback, receipt replacement, retained-input copy or archive inspection logic. Historical network bounds in the plan remain provenance; active local mode is explicitly zero-GET.",
+    "fixedInputOwnershipRemainsRootPrerequisite": true,
+    "mode": "SINGLE_FIXED_RETAINED_ARCHIVE_LOCAL_NOTICE_INSPECTION",
+    "newGETAttempts": 0,
+    "newOutputAndOuterOutsideOldInputDirectory": true,
+    "newRedirects": 0,
+    "noArchiveOrReceiptOpenedByOuterReviewer": true,
+    "oldAdaAttempt": "FAILED",
+    "priorCustodyAdded": 0,
+    "retainedInspection": "NOT_RUN",
+    "retries": 0,
+    "sourceAndPlanUnchangedByOuter": true,
+    "sourceNoticePredicateNotModifiedByWrapper": true,
+    "unit": "UNIT7_ADA_RETAINED_ARCHIVE_FIXED_NOTICE_INSPECTION_MAC_R1"
+  },
+  "conclusion": "NO_BLOCKING_SOURCE_FINDINGS",
+  "controls": {
+    "childWaitSeconds": 600,
+    "externalBoundImplementedByOuter": false,
+    "externalInvocationSeconds": 660,
+    "interpreter": "Original Xcode Python 3",
+    "killGraceSeconds": 5,
+    "minimalEnvironmentAndCaptureSuffixUnchanged": true,
+    "nicePriority": 19,
+    "normalExitAndAfterSourcePlanChecksUnchanged": true,
+    "ownedProcessGroupChecksAndNewSessionUnchanged": true,
+    "resourceAdmissionOrActualAuthorizationGranted": false,
+    "retryCount": 0,
+    "rootArchiveFloorGiB": 18,
+    "rootFloorMeasuredOrSatisfiedHere": false,
+    "rootMustBindExternalInvocation": true,
+    "scopeLimits": "This static review does not establish live cleanup, host-wide or arbitrary-descendant absence, current resource capacity, exclusive input ownership, eventual inspection success or real-time filesystem bounds.",
+    "termGraceSeconds": 10
+  },
+  "evidenceAndHistory": {
+    "authorMetadataStop": {
+      "actualOperations": 0,
+      "archiveOrOriginalResultReadOrReplay": false,
+      "correction": "The actual closed peer schema uses acceptance, not decision. Only the private input metadata binding was corrected; the original literal outer and full inverse/control proof were unchanged. The first stop preceded all per-profile payload writes.",
+      "firstStop": {
+        "bytes": 662,
+        "sha256": "d9ae738c0f2ec8bcd7be49025837aa1031e03fb7b666cb45d49ed758ef9655b3"
+      },
+      "initialAuthorSource": {
+        "bytes": 27202,
+        "sha256": "12607c687658b7b6b87ee25b92e87b8e26f8fac972ae05af5fc8258541e3b1dd"
+      },
+      "sourceOnlyMetadataFirstStopPreserved": true
+    },
+    "informationalInputLocator": {
+      "hashVerifiedHandoffBasename": "01-frozen-source-peer-inputs.json",
+      "hashVerifiedInput": {
+        "bytes": 98198,
+        "sha256": "831096933549b79067a690cf81e6af91843b0ce7607e3addb2714225389ff0db"
+      },
+      "manifestBasename": "01-source-and-closed-peer-bindings.json",
+      "scope": "Different informational basename. The exact author handoff input was independently read and hash-verified; neither locator is read by dispatch. No assertion about existence of the alternate informational path and no runtime source correction required."
+    },
+    "oldFailedReceiptPreserved": true,
+    "originalPendingAndNOT_RUNLabelsPreserved": true,
+    "planOwnerAnnotation": {
+      "closedSourceAddendum": {
+        "bytes": 795,
+        "sha256": "29ed60d75533bae5a9fb1cf0f3375ae3ac1fc4419d90e1bfcb7dea4a83ab00fe"
+      },
+      "independentReviewer": "/root/quality_upstream",
+      "literal": "/root/quality_upstream",
+      "outerAuthor": "/root/mac2_inventory",
+      "role": "Inherited non-runtime annotation; not successor authorship or execution authority.",
+      "rootOwnsActualDispatch": true,
+      "sourceAuthor": "/root/upstream_gate"
+    },
+    "reviewerSourceCaptureRepeated": false,
+    "reviewerTargetCalls": 0
+  },
+  "findings": {
+    "blocking": [],
+    "nonblocking": [
+      {
+        "frozenBytesPreserved": true,
+        "kind": "INFORMATIONAL_PRIVATE_METADATA_LOCATOR",
+        "runtimeCorrectionRequired": false,
+        "summary": "The private manifest's shared-input basename differs from the author's authoritative handoff basename. The handoff input was read by its exact byte count and SHA256; neither locator is used by dispatch. The source/plan/closed-peer bindings and full inverses independently agree."
+      }
+    ]
+  },
+  "independentProof": {
+    "absoluteDeltaOperandQualifiedByPurePathOnly": true,
+    "actualClosedReviewDigestBoundAtTwoSites": true,
+    "allNonStringASTUnchanged": true,
+    "argvAndEnvironmentExpressionsByteExact": true,
+    "changedStringSites": 13,
+    "exactCurrentPlanBytesEqualSourceReviewSnapshot": true,
+    "fullBothDeltasAndJournalsIndependentlyRecomputed": true,
+    "fullInverseToImmediateBytesExact": true,
+    "fullInverseToUNIT7BytesExact": true,
+    "importsByteExact": true,
+    "literalClasses": 12,
+    "noAdditionalControlOrAdmissionCode": true,
+    "noFuturePathAccess": true,
+    "processSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "sourceHeadCollectorPlanReviewDeltaAndUnitBindingsAgree": true,
+    "unchangedNonStringConstants": 24
+  },
+  "remainingPrerequisites": [
+    "Root reads and accepts the exact wrapper and this peer, binds the external invocation and separately admits current resource/owner constraints.",
+    "Root preserves the fixed old receipt/archive throughout any newly authorized local inspection. Before/after identity checks do not replace ownership.",
+    "Any actual result requires its own retained-record review and root custody acceptance; original Ada first failure remains immutable."
+  ],
+  "reusedClosedScope": {
+    "closedImmediateOuterPeer": {
+      "bytes": 11416,
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    "earlierPositiveReferenceCallsDoNotValidateLocalMode": true,
+    "immediateOuter": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "originalUNIT7": {
+      "bytes": 4355,
+      "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+    },
+    "separateThreeMacMechanismPeer": {
+      "bytes": 10123,
+      "profile": "simdjson",
+      "sha256": "ddc4328f46878bbf0995cce1570af9edbd8027d45a6bf04602255b6a7a9ba5bd"
+    },
+    "sourcePeer": "The exact closed fe9fef0e source review is bound by its full digest. The collector, local receipt/archive binding, notice predicate, authenticator and original controls were not audited or executed again."
+  },
+  "review": "Independent Ada retained-notice original UNIT7 Mac outer source binding",
+  "reviewerEvidence": {
+    "independentObservation": {
+      "bytes": 3186,
+      "sha256": "44b49538d87de4b3cb8bcebc15afa58617bf53b0c46ea58f5c625d75c802f783"
+    },
+    "originalRawOuterAndOperationalPathsPrivate": true,
+    "privateSnapshot": {
+      "bytes": 245815,
+      "sha256": "b32aba1f25aebcb0c893324f080cafb58bd798ee6cc37193cf85cff81252314c"
+    },
+    "publicBundleContainsProofSummariesAndIdentitiesOnly": true
+  },
+  "schema": 1,
+  "state": "CLOSED_SOURCE_ONLY_PEER",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 4358,
+      "sha256": "c22ce1f8b4b6bb6bb6d00d219338b758efa2a7f70b5992ebeb125e0fa7cdf193"
+    },
+    "authorPublicBytes": 16826,
+    "authorPublicFiles": 8,
+    "authorPublicManifest": {
+      "bytes": 1215,
+      "sha256": "44ec79b0409513b1b9b2233134f70826c5e7eeef027a4c6f03e26fdec3cf680f"
+    },
+    "closedSourcePeer": {
+      "bytes": 13495,
+      "sha256": "fe9fef0efca957a766b98a010b411b4c4df3363982fa5c89f2fbd6bc3725bad2"
+    },
+    "collector": {
+      "bytes": 46452,
+      "sha256": "50c12cf9da236e3c8000a1dd21252a3321c6ece32890e791c8c5bf7a6f86dc25"
+    },
+    "outer": {
+      "bytes": 4575,
+      "sha256": "6496e06ecf89f227a7d9fb56b72e2a57226464350c95fd3d9fb9422b0c621071"
+    },
+    "plan": {
+      "bytes": 14156,
+      "sha256": "85e550835a53ff2d9f348a570602a64290f553e506cbf3a1a997dd971aad21e5"
+    },
+    "sourceCommit": "5f3c8f252298228232f07b8a2ec4027bd28732b6",
+    "sourceDelta": {
+      "bytes": 13503,
+      "sha256": "e6f37b3f31d32e50475c9709f6fc975a313fa81feddfd4c0ab8dcb77a00e3a5c"
+    },
+    "sourceManifest": {
+      "bytes": 4434,
+      "sha256": "6a2f3709a58c178f312dfca050ac84ee042d0a43749336edec986b122a70dfce"
+    },
+    "sourceParent": "e9b97420db1a6a073ab0ad654fc8a5635f86251e",
+    "sourcePrefix": "docs/runtime/linux/ada-retained-notice-source-20261209"
+  }
+}

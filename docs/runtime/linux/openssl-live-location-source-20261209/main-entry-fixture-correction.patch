@@ -1,0 +1,10 @@
+--- a/0824/test_openssl_live_location.py
++++ b/corrected-fixture/test_openssl_live_location.py
+@@ -622,7 +622,6 @@
+         stdout = io.StringIO()
+         with ExitStack() as stack:
+             stack.enter_context(mock.patch.object(c, 'REPO', owned_repo))
+-            stack.enter_context(mock.patch.object(c, 'OUTPUT', self.root / 'unused-main-output'))
+             stack.enter_context(mock.patch.object(c, '__file__', str(source_dir / 'collect_openssl_source.py')))
+             stack.enter_context(mock.patch.object(c, 'git', side_effect=frozen_git))
+             stack.enter_context(mock.patch.object(c, 'collect', side_effect=collect_boundary))

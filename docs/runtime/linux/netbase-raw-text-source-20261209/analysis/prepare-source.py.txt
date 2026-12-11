@@ -1,0 +1,453 @@
+#!/usr/bin/env python3
+"""Source authoring from retained text only; never import or invoke collectors."""
+import ast
+import copy
+import datetime
+import difflib
+import hashlib
+import json
+import pathlib
+import subprocess
+
+REPO = pathlib.Path('/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81')
+PREP = pathlib.Path('/Users/m1/builds/hanlin-linux-netbase-raw-author-preparation-ff770f81')
+BASE = '50e3ad1d00186ee1352b26899f11b6e7c7ad2113'
+ACCEPTED = '3c4e2c73e03fa31a4d90dbbd5a127808184492b3'
+PREFIX = 'docs/runtime/linux/netbase-raw-text-source-20261209'
+QUAL = pathlib.Path('/Users/m1/builds/hanlin-linux-netbase-source-qualification-ff770f81')
+OLD_COMMIT = '579a452ef1b8d75661f8226527f3373d410ff212'
+OLD_PATH = 'docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py'
+OLD_SHA = 'b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70'
+REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/'
+LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+UNCHANGED = ['Refusal', 'require', 'utc', 'sha', 'git_blob', 'git', 'read_blob', 'write_json', 'storage_observation']
+ARCHIVE_ONLY = ['safe_name', 'safe_link', 'physical_tar_inventory', 'inspect_archive']
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(value):
+    return (json.dumps(value, indent=2, sort_keys=True, ensure_ascii=False) + '\n').encode()
+
+
+def identity(data, **extra):
+    return dict(extra, bytes=len(data), sha256=sha(data))
+
+
+def git(*args):
+    return subprocess.check_output(['git', *args], cwd=REPO, timeout=15, stderr=subprocess.PIPE)
+
+
+def blob(commit, path, expected=None):
+    data = git('cat-file', 'blob', commit + ':' + path)
+    assert len(data) <= 1024 * 1024
+    if expected is not None:
+        assert sha(data) == expected, path
+    oid = git('rev-parse', commit + ':' + path).decode().strip()
+    assert hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest() == oid
+    return data, identity(data, gitCommit=commit, path=path, gitBlobID=oid)
+
+
+def replace_one(text, old, new):
+    assert text.count(old) == 1, (old[:120], text.count(old))
+    return text.replace(old, new, 1)
+
+
+def definitions(source):
+    return {node.name: node for node in ast.parse(source).body if isinstance(node, (ast.FunctionDef, ast.ClassDef))}
+
+
+def segment(source, node):
+    return ''.join(source.splitlines(keepends=True)[node.lineno - 1:node.end_lineno])
+
+
+def assignment(source, name, replacement):
+    nodes = [node for node in ast.parse(source).body if isinstance(node, ast.Assign)
+             and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) and node.targets[0].id == name]
+    assert len(nodes) == 1, name
+    return replace_one(source, segment(source, nodes[0]), replacement + ('\n' if replacement else ''))
+
+
+def normalize_cap_and_strings(node):
+    class Normalize(ast.NodeTransformer):
+        def visit_Name(self, node):
+            if node.id == 'BODY_CAP':
+                node.id = 'COMPRESSED_CAP'
+            return node
+        def visit_Constant(self, node):
+            if isinstance(node.value, str):
+                node.value = '<fixed-string>'
+            return node
+    return ast.dump(Normalize().visit(copy.deepcopy(node)), include_attributes=False)
+
+
+def main():
+    assert git('rev-parse', 'HEAD').decode().strip() == BASE
+    assert not git('status', '--porcelain').strip()
+    dest = REPO / PREFIX
+    assert not dest.exists()
+    qualified = {}
+    qualification_refs = []
+    for rel, size, expected in [
+        ('qualification.json', 6160, 'b13a184d813fce181d51f9fcb2376c0780db3d4b12485b9b6a0c9d21cbf1d0b7'),
+        ('manifest.json', 3893, '6cb162a30d8179f35925ed97d596aa863f982dcdcb7a42e126d7696a444f60e2'),
+        ('analysis/fixed-alias-map.json', 7668, '094bf0ccd1eb609254b2869e5eed3267f7e001993ebb8c3b3c541661d4b9e290'),
+        ('analysis/transport-suitability.json', 5001, '837a4a0ba137025f880c8c79e819030a4bab545ba7067d1c0ebb3dd1bb0b85b4'),
+    ]:
+        data = (QUAL / rel).read_bytes()
+        assert len(data) == size and sha(data) == expected
+        qualified[rel] = json.loads(data)
+        qualification_refs.append(identity(data, privatePath=str(QUAL / rel)))
+    q = qualified['qualification.json']
+    mapping = qualified['analysis/fixed-alias-map.json']
+    assert q['actions']['networkRequests'] == q['actions']['collectorAuthoring'] == 0
+    assert mapping['literalVersion'] == {'line': 17, 'rawLine': '_nbver=6.4'}
+    aliases = mapping['fixedAliases']
+    assert [x['alias'] for x in aliases] == ['protocols-6.4', 'services-6.4']
+    assert len(mapping['entire14ChecksumUniverse']) == 14
+    old_raw, old_ref = blob(OLD_COMMIT, OLD_PATH, OLD_SHA)
+    old = old_raw.decode()
+    old_defs = definitions(old)
+    refs, docs = [], {}
+    for name in ['APKBUILD', 'response.body', 'response-receipt.json', 'request.json', 'authenticated-source.json', 'lexical-declarations.json']:
+        data, row = blob(REFERENCE, REF_PREFIX + name)
+        refs.append(row)
+        docs[name] = data
+    original_raw, original_ref = blob(LEDGER_REFERENCE, LEDGER_PATH, 'daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b')
+    refs.append(original_ref)
+    original = json.loads(original_raw)
+    origins = [g for g in original['originGroups'] if g['originPackage'] == 'alpine-baselayout']
+    assert len(origins) == 1
+    origin = origins[0]
+    assert origin['aportsCommitDeclared'] == '5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65'
+    assert {(r['name'], r['version'], r['architecture']) for r in origin['packages']} == {
+        ('alpine-baselayout', '3.8.0-r0', 'aarch64'), ('alpine-baselayout-data', '3.8.0-r0', 'aarch64')}
+    assert sha(docs['APKBUILD']) == '3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f'
+    lexical = json.loads(docs['lexical-declarations.json'])
+    assert lexical['declarations'] == origin['rawRecipeDeclarations']
+    assert [d['rawAssignmentOrFirstLine'] for d in lexical['declarations'] if d['name'] == 'source'] == [mapping['completeSourceDeclaration']['rawAssignmentOrFirstLine']]
+    declared_names = [r['filename'] for r in mapping['entire14ChecksumUniverse']]
+    declared = {r['filename']: r['declaredSHA512'] for r in mapping['entire14ChecksumUniverse']}
+    assert {r['filename']: r['declaredSHA512'] for r in origin['literalChecksumRows']} == declared
+    accepted_raw, accepted_ref = blob(ACCEPTED, 'docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json', '8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d')
+    accepted = json.loads(accepted_raw)
+    assert accepted['literalChecksumRowAccountingOnly']['withReferencedCustodyAfter'] == 201
+    assert not any(r['originPackage'] == 'alpine-baselayout' and r['declaredFilename'] in {x['alias'] for x in aliases} for r in accepted['rows'])
+    original_auth = segment(old, old_defs['authenticate_references'])
+    head = original_auth.split("    text = recipe.decode('utf-8')\n", 1)[0]
+    assert head.count("'main/readline/APKBUILD'") == 2
+    head = head.replace("'main/readline/APKBUILD'", "'main/alpine-baselayout/APKBUILD'")
+    head = head.replace("'readline'", "'alpine-baselayout'")
+    head = head.replace('one original readline origin required', 'one original alpine-baselayout origin required')
+    head = head.replace('frozen original readline ledger identity mismatch', 'frozen original alpine-baselayout ledger identity mismatch')
+    head = replace_one(head, "len(origin['packages']) == 1", "len(origin['packages']) == 2")
+    head = replace_one(head, "{('alpine-baselayout', '8.3.3-r1', 'aarch64')}", "{('alpine-baselayout', '3.8.0-r0', 'aarch64'),\n             ('alpine-baselayout-data', '3.8.0-r0', 'aarch64')}")
+    checksum_block = original_auth[original_auth.index("    sum_rows = [d for d in declarations if d['name'] == 'sha512sums']\n"):original_auth.index("    recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}\n")]
+    raw_source = mapping['completeSourceDeclaration']['rawAssignmentOrFirstLine']
+    files = {}
+    profiles = []
+    bounds = {'maximumHTTPRequests': 1, 'requestDeadlineSeconds': 20, 'workDeadlineSeconds': 570,
+              'closeoutReserveSeconds': 30, 'outerTotalDeadlineSeconds': 600,
+              'maximumRawBodyBytes': 1024**2, 'maximumHTTPHeaderBytes': 65536,
+              'errorResponsePrefixBytes': 65536, 'maximumMetadataBytes': 8 * 1024**2,
+              'maximumOwnedStorageBytes': 64 * 1024**2, 'redirects': 0, 'retries': 0, 'alternateURLs': 0}
+    for alias in aliases:
+        label = alias['alias'].split('-', 1)[0]
+        profile = 'netbase-' + label
+        subprefix = PREFIX + '/' + profile
+        output = '/Users/m1/builds/hanlin-linux-' + profile + '-raw-text-ff770f81-r1'
+        outer = '/Users/m1/builds/hanlin-linux-' + profile + '-raw-text-dispatch-ff770f81'
+        assert declared[alias['alias']] == alias['sha512']
+        unit = 'NETBASE_' + label.upper() + '_ORIGINAL_RAW_TEXT'
+        status = 'ORIGINAL_NETBASE_' + label.upper() + '_RAW_TEXT_RECIPE_SHA512_VERIFIED'
+        fixed_map = {'rawVersionAssignment': '_nbver=6.4', 'rawSourceToken': alias['rawToken'],
+                     'alias': alias['alias'], 'url': alias['fixedURL'], 'httpPath': alias['remotePath'],
+                     'expectedSHA512': alias['sha512'], 'remoteNamedRef': 'v6.4',
+                     'remoteCommitVerified': False, 'genericExpansion': False}
+        auth_tail = """    text = recipe.decode('utf-8')
+    declarations = lexical['declarations']
+    require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+    for name, value in [('pkgname', 'alpine-baselayout'), ('pkgver', '3.8.0'), ('pkgrel', '0')]:
+        require(text.splitlines().count(name + '=' + value) == 1 and
+                [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                'ambiguous literal package identity declaration')
+    require([line for line in text.splitlines() if line.startswith('_nbver=')] == ['_nbver=6.4'],
+            'one exact raw netbase version declaration required; no evaluation')
+    source_rows = [d for d in declarations if d['name'] == 'source']
+    require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+            'one complete retained initial source declaration required')
+    source_text = source_rows[0]['rawAssignmentOrFirstLine']
+    require(source_text == RAW_SOURCE_DECLARATION and text.count(source_text) == 1,
+            'complete original source declaration mismatch')
+    require(source_text.splitlines().count('\\t' + RAW_SOURCE_TOKEN) == 1,
+            'one exact original aliased source token required')
+"""
+        auth_tail += checksum_block
+        auth_tail += """    recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}
+    require(len(origin['literalChecksumRows']) == len(declared) == 14 and recorded == declared
+            and set(declared) == CHECKSUM_NAMES,
+            'complete original14 checksum universe mismatch')
+    require(declared.get(PAYLOAD_NAME) == EXPECTED_SHA512,
+            'one fixed alias original recipe checksum mismatch')
+    require(PAYLOAD_NAME == """ + repr(alias['alias']) + ' and URL == ' + repr(alias['fixedURL']) + "\n            and HTTP_PATH == " + repr(alias['remotePath']) + ' and RAW_SOURCE_TOKEN == ' + repr(alias['rawToken']) + """,
+            'fixed literal alias/URL/path mapping changed')
+    return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+            'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
+            'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),
+            'installedPackagesInClosedLedger': origin['packages'],
+            'fixedAliasMapping': {'rawVersionAssignment': '_nbver=6.4',
+                                 'rawSourceToken': RAW_SOURCE_TOKEN, 'alias': PAYLOAD_NAME,
+                                 'resultURL': URL, 'genericExpansion': False, 'shellEvaluated': False},
+            'remoteNamedRef': 'v6.4', 'remoteCommitVerified': False,
+            'otherDeclaredInputsExcludedFromThisOperation':
+                [{'filename': name, 'declaredSHA512': declared[name]}
+                 for name in declared if name != PAYLOAD_NAME],
+            'otherDeclaredInputCount': 13, 'totalOriginalChecksumRows': 14,
+            'sourceOrPatchExecuted': False, 'archiveParsingPerformed': False,
+            'buildInputCompletenessEstablished': False, 'conditionalRecipeScopeEvaluated': False,
+            'shellEvaluated': False, 'sourceGitRevisionAsserted': False,
+            'signatureVerificationPerformed': False}
+"""
+        new_auth = head + auth_tail
+        source = replace_one(old, original_auth, new_auth)
+        for name in ARCHIVE_ONLY:
+            source = replace_one(source, segment(source, definitions(source)[name]), '')
+        for statement in ['import gzip\n', 'import posixpath\n', 'import tarfile\n', 'import tempfile\n']:
+            source = replace_one(source, statement, '')
+        source = replace_one(source, 'from pathlib import Path, PurePosixPath\n', 'from pathlib import Path\n')
+        source = assignment(source, 'REPO', 'REPO = Path(' + repr(str(REPO)) + ')')
+        source = assignment(source, 'PREFIX', 'PREFIX = ' + repr(subprefix))
+        source = assignment(source, 'OUTPUT', 'OUTPUT = Path(' + repr(output) + ')')
+        source = assignment(source, 'REF_PREFIX', 'REF_PREFIX = ' + repr(REF_PREFIX))
+        source = assignment(source, 'URL', 'URL = ' + repr(alias['fixedURL']))
+        source = assignment(source, 'HTTP_PATH', 'HTTP_PATH = ' + repr(alias['remotePath']))
+        source = assignment(source, 'ARCHIVE_NAME', 'PAYLOAD_NAME = ' + repr(alias['alias']))
+        source = assignment(source, 'ROOT_NAME', '')
+        source = assignment(source, 'ORIGINAL_VERSION', "ORIGINAL_VERSION = '6.4'")
+        source = assignment(source, 'APORTS_REVISION', "APORTS_REVISION = '5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65'")
+        source = assignment(source, 'EXPECTED_SHA512', 'EXPECTED_SHA512 = ' + repr(alias['sha512']))
+        source = assignment(source, 'COMPRESSED_CAP', 'BODY_CAP = MIB')
+        for name in ['EXPANDED_CAP', 'NOTICE_CAP', 'NOTICE_FILE_CAP', 'MAX_MEMBERS', 'MAX_NOTICE_FILES']:
+            source = assignment(source, name, '')
+        source = assignment(source, 'STORAGE_CAP', 'STORAGE_CAP = 64 * MIB')
+        source = assignment(source, 'REQUEST_SECONDS', 'REQUEST_SECONDS = 20')
+        source = source.replace('COMPRESSED_CAP', 'BODY_CAP')
+        source = replace_one(source, "'received file exceeds compressed cap'", "'received file exceeds raw-body cap'")
+        source = replace_one(source, 'MIB = 1024 * 1024\n', 'RAW_SOURCE_TOKEN = ' + repr(alias['rawToken']) + '\nRAW_SOURCE_DECLARATION = ' + repr(raw_source) + '\nCHECKSUM_NAMES = frozenset(' + repr(tuple(sorted(declared_names))) + ')\nMIB = 1024 * 1024\n')
+        module_doc = ast.parse(source).body[0]
+        assert isinstance(module_doc, ast.Expr) and isinstance(module_doc.value, ast.Constant) and isinstance(module_doc.value.value, str)
+        source = replace_one(source, segment(source, module_doc), '"""One exact-recipe netbase raw-text custody profile using the original finite HTTPS lineage."""\n')
+        current_defs = definitions(source)
+        before_collect = segment(source, current_defs['collect'])
+        old_collect = segment(old, old_defs['collect'])
+        transport_pairs = [("HTTPSConnection('ftp.gnu.org'", "HTTPSConnection('salsa.debian.org'"),
+                           ("'application/gzip, application/octet-stream'", "'text/plain, application/octet-stream'"),
+                           ("'HTTP archive length outside cap'", "'HTTP raw-text length outside cap'"),
+                           ("'compressed cap reached without exact declared completion'", "'raw-body cap reached without exact declared completion'"),
+                           ("'incomplete HTTP archive body'", "'incomplete HTTP raw-text body'")]
+        new_collect = before_collect
+        for a, b in transport_pairs:
+            new_collect = replace_one(new_collect, a, b)
+        old_tail = """    archive = OUTPUT / ARCHIVE_NAME
+    raw.rename(archive)
+    receipt['qualifiedArchive'] = dict(identity, filename=ARCHIVE_NAME, privatePath=str(archive))
+    receipt['recipeArchiveSHA512Verified'] = True
+    inspect_archive(archive, receipt)
+    receipt['sourceCustodyQualified'] = True
+    receipt['status'] = 'ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
+"""
+        new_tail = """    body = raw.read_bytes()
+    require(len(body) == identity['bytes'] and 0 < len(body) <= BODY_CAP,
+            'bounded received raw-text identity mismatch')
+    body.decode('utf-8', errors='strict')
+    require(b'\\x00' not in body, 'NUL is not accepted in these fixed text inputs')
+    payload = OUTPUT / PAYLOAD_NAME
+    raw.rename(payload)
+    receipt['qualifiedRawText'] = dict(identity, filename=PAYLOAD_NAME, privatePath=str(payload))
+    receipt['recipePayloadSHA512Verified'] = True
+    receipt['textUTF8ValidatedAfterChecksum'] = True
+    receipt['bytesNormalizedOrRewritten'] = False
+    receipt['archiveParsingPerformed'] = False
+    receipt['sourceOrPatchExecuted'] = False
+    receipt['remoteCommitVerified'] = False
+    receipt['sourceCustodyQualified'] = True
+    receipt['status'] = """ + repr(status) + '\n'
+        new_collect = replace_one(new_collect, old_tail, new_tail)
+        source = replace_one(source, before_collect, new_collect)
+        original_main = segment(old, old_defs['main'])
+        new_main = segment(source, definitions(source)['main'])
+        receipt_start = new_main.index('    receipt = {')
+        receipt_end = new_main.index('    def interrupted(', receipt_start)
+        receipt = """    receipt = {'schema': 1, 'unit': """ + repr(unit) + """, 'startedUTC': utc(),
+               'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+               'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+               'sourceInputKind': 'RAW_TEXT', 'sourceGitRevision': None,
+               'remoteNamedRef': 'v6.4', 'remoteCommitVerified': False,
+               'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+               'packageInstallations': 0, 'nativeExecutions': 0, 'archiveParsingPerformed': False,
+               'sourceOrPatchExecuted': False, 'url': URL, 'alias': PAYLOAD_NAME,
+               'maximumRequests': 1, 'retries': 0, 'substitutions': 0,
+               'requestCountSemantics': 'One connection/request attempt; server receipt is known only if a response arrives'}
+"""
+        new_main = new_main[:receipt_start] + receipt + new_main[receipt_end:]
+        new_main = new_main.replace('collect_readline_source.py', 'collect_raw_text.py')
+        anchor = "                and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')\n"
+        extra = """        require(plan['sourceInputKind'] == 'RAW_TEXT' and plan['payloadFilename'] == PAYLOAD_NAME
+                and plan['expectedPayloadBytes'] is None and plan['expectedPayloadSHA256'] is None,
+                'raw-text profile or unobserved-payload identity mismatch')
+        require(plan['collectorSHA256'] == sha(script.read_bytes()), 'collector digest mismatch')
+        require(plan['literalAliasMapping'] == """ + repr(fixed_map) + ",\n                'fixed original alias association mismatch')\n        require(plan['bounds'] == " + repr(bounds) + ",\n                'fixed original-or-tighter transport bounds mismatch')\n"
+        new_main = replace_one(new_main, anchor, anchor + extra)
+        source = replace_one(source, segment(source, definitions(source)['main']), new_main)
+        new_defs = definitions(source)
+        assert set(new_defs) == set(old_defs) - set(ARCHIVE_ONLY)
+        helper_rows = []
+        for name in UNCHANGED:
+            a, b = segment(old, old_defs[name]), segment(source, new_defs[name])
+            assert a == b and ast.dump(old_defs[name], include_attributes=False) == ast.dump(new_defs[name], include_attributes=False), name
+            helper_rows.append({'name': name, 'bytes': len(b.encode()), 'sha256': sha(b.encode()), 'byteAndASTEqual': True})
+        assert normalize_cap_and_strings(old_defs['digest_file']) == normalize_cap_and_strings(new_defs['digest_file'])
+        old_prefix = old_collect.split('    identity = digest_file(raw)\n', 1)[0]
+        new_prefix = segment(source, new_defs['collect']).split('    identity = digest_file(raw)\n', 1)[0]
+        expected_prefix = old_prefix.replace('COMPRESSED_CAP', 'BODY_CAP')
+        for a, b in transport_pairs:
+            expected_prefix = replace_one(expected_prefix, a, b)
+        assert expected_prefix == new_prefix
+        assert normalize_cap_and_strings(ast.parse(old_prefix)) == normalize_cap_and_strings(ast.parse(new_prefix))
+        old_failure_tail = original_main[original_main.index('    except BaseException as exc:'):]
+        new_failure_tail = segment(source, new_defs['main'])[segment(source, new_defs['main']).index('    except BaseException as exc:'):]
+        assert old_failure_tail == new_failure_tail
+        imports = [n for n in ast.parse(source).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+        imported_names = [a.name for n in imports for a in n.names]
+        assert not ({'gzip', 'tarfile', 'tempfile', 'posixpath', 'PurePosixPath'} & set(imported_names))
+        calls = [n.func.id for n in ast.walk(ast.parse(source)) if isinstance(n, ast.Call) and isinstance(n.func, ast.Name)]
+        assert not set(ARCHIVE_ONLY) & set(calls)
+        assert 'inspect_archive' not in new_defs
+        assert 'qualifiedArchive' not in source and 'recipeArchiveSHA512Verified' not in source
+        for required in ['TOTAL_SECONDS = 600', 'WORK_SECONDS = 570', 'REQUEST_SECONDS = 20', 'BODY_CAP = MIB', 'STORAGE_CAP = 64 * MIB']:
+            assert required in source
+        bindings = {'schema': 1, 'documents': refs, 'scope': 'Six exact retained official aports recipe/API texts plus unchanged original ledger; new Salsa raw payload identity is not an API commit/blob claim.'}
+        bindings_raw = encode(bindings)
+        scope = {'schema': 1, 'profile': profile, 'originalOrigin': 'alpine-baselayout',
+                 'literalAliasMapping': fixed_map, 'rawCompleteSourceDeclaration': raw_source,
+                 'rawVersionAssignment': {'line': 17, 'text': '_nbver=6.4', 'originalLexicalHelperDidNotCaptureThisField': True},
+                 'entire14ChecksumUniverse': mapping['entire14ChecksumUniverse'],
+                 'excludedFromThisOperation': [{'filename': name, 'declaredSHA512': declared[name]} for name in declared_names if name != alias['alias']],
+                 'allOtherTwelveLocalInputsOutsideThisBatch': mapping['otherTwelveInitialLocalNamesExcluded'],
+                 'remoteGitRefImmutabilityProven': False, 'futureReceivedSHA512Required': alias['sha512'],
+                 'expectedPayloadSizeAndSHA256': None, 'genericExpansion': False, 'sourceEvaluation': False,
+                 'archiveInspection': False, 'sourceCustodyAddsNoCurrentRows': True}
+        scope_raw = encode(scope)
+        plan = {'schema': 1, 'state': 'SOURCE_FROZEN_PENDING_INDEPENDENT_REVIEW_AND_ROOT_DISPATCH',
+                'unit': unit, 'profile': profile, 'sourceInputKind': 'RAW_TEXT', 'owner': '/root/mac2_inventory',
+                'conversation': 'conv-ff770f81be75451e8b0afb40f1d7e7da',
+                'sourceBase': BASE, 'sourceWorktree': str(REPO), 'collectorSHA256': sha(source.encode()),
+                'operativeSpecification': 'This plan.json is the original --expected-plan-sha256 input; no new dispatcher interface.',
+                'referenceBindingsSHA256': sha(bindings_raw), 'sourceScopeSHA256': sha(scope_raw),
+                'url': alias['fixedURL'], 'payloadFilename': alias['alias'], 'expectedSHA512': alias['sha512'],
+                'expectedPayloadBytes': None, 'expectedPayloadSHA256': None,
+                'literalAliasMapping': fixed_map, 'bounds': bounds, 'boundsAreCapsNotMeasuredSizes': True,
+                'outputDirectory': output, 'outerDirectory': outer, 'actualOutputOrOuterCreatedOrProbed': False,
+                'aportsRevision': '5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65', 'aportsRecipeSHA256': sha(docs['APKBUILD']),
+                'originalCollector': old_ref, 'qualificationReferences': qualification_refs,
+                'installedPackagesInClosedLedger': origin['packages'], 'accepted201LedgerReference': accepted_ref,
+                'accepted201Authority': 'Root explicitly accepted201 at04:28UTC in3c4e2c73; exact ledger bytes rebound here without result-review replay.',
+                'independentSourceReview': 'PENDING', 'actualAuthorization': 'NOT_PROVIDED',
+                'proposedOriginalOuter': {'sourceSHA256': 'e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55',
+                                         'lineage': 'Original UNIT7/UNIT5/UNIT3 archive outer with plan CLI; identity-only future adaptation pending root.',
+                                         'expectedPlanFlag': '--expected-plan-sha256', 'seconds': 600, 'proposedSentinelSeconds': 660, 'preparedHere': False},
+                'structuralChanges': ['Exact alpine-baselayout recipe and both installed package identities; fixed alias map and whole14 checksum universe.',
+                                      'Remove archive-only definitions/imports/constants from this raw-text copy; original UNIT7 stays untouched.',
+                                      'Original HTTPS stream prefix retains control AST; host,Accept,error strings and cap identifier specialize.',
+                                      'After original SHA512: bounded strict UTF-8 and NUL exclusion, raw rename and raw-text receipt; no normalization.',
+                                      'Plan-kind/bounds/fixed-alias/code-digest guards added; original exception/finally/return tail byte-equal.'],
+                'failureDisposition': 'Preserve first attempt. No redirect, retry, alternate URL, normalization, substitution or exact-output reuse.',
+                'cleanup': 'Original in-process connection close and unchanged main failure/final receipt tail; no anonymous archive temporary file or source-input child exists.',
+                'rootOwnsActualCapacityDispatchArchiveAndPublication': True,
+                'actions': {'networkRequests': 0, 'collectorImports': 0, 'collectorExecutions': 0, 'tests': 0, 'native': 0, 'capacityOrProcessProbes': 0, 'newCustodyRows': 0},
+                'G0Approved': False, 'completeCorrespondingSource': False, 'noticeInventoryComplete': False,
+                'licenseClearance': False, 'securityClearance': False, 'productAcceptance': False, 'distributionAllowed': False}
+        reuse = {'schema': 1, 'status': 'STATIC_SOURCE_COMPARISON_ONLY', 'originalCollector': old_ref,
+                 'newCollector': identity(source.encode(), path='collect_raw_text.py'),
+                 'unchangedHelpers': helper_rows, 'unchangedHelperCount': len(helper_rows),
+                 'digestFileFlowEqualAfterCapNameAndErrorStringSpecialization': True,
+                 'transportPrefixExactAfterListedSubstitutions': True,
+                 'transportNonStringControlASTEqualAfterCOMPRESSED_CAPToBODY_CAP': True,
+                 'transportFixedStringSubstitutions': [{'old': a, 'new': b} for a, b in transport_pairs],
+                 'originalMainExceptionFinallyReturnTailByteEqual': True,
+                 'archiveOnlyDefinitionsAbsent': ARCHIVE_ONLY, 'archiveOnlyImportsAbsent': ['gzip', 'tarfile', 'tempfile', 'posixpath', 'PurePosixPath'],
+                 'originalSourceUnchanged': True, 'sourceAndReceiptContractStructurallyChanged': True,
+                 'unchangedAPIOrArchiveValidationClaimed': False, 'collectorImportsOrExecutions': 0, 'tests': 0}
+        profile_files = {'collect_raw_text.py': source.encode(), 'plan.json': encode(plan), 'reference-bindings.json': bindings_raw,
+                         'source-scope.json': scope_raw, 'original-reuse.json': encode(reuse),
+                         'collector-delta.patch': ''.join(difflib.unified_diff(old.splitlines(keepends=True), source.splitlines(keepends=True), fromfile='original-unit7/collect_readline_source.py', tofile=profile+'/collect_raw_text.py')).encode(),
+                         'authentication-delta.patch': ''.join(difflib.unified_diff(original_auth.splitlines(keepends=True), new_auth.splitlines(keepends=True), fromfile='original-unit7/authenticate_references', tofile=profile+'/authenticate_references')).encode()}
+        for name, data in profile_files.items():
+            files[profile + '/' + name] = data
+        profiles.append({'profile': profile, 'alias': alias['alias'], 'origin': 'alpine-baselayout', 'inputCount': 1,
+                         'collector': identity(source.encode(), path=profile+'/collect_raw_text.py'),
+                         'plan': identity(encode(plan), path=profile+'/plan.json'), 'referenceBindings': identity(bindings_raw, path=profile+'/reference-bindings.json'),
+                         'outputRoot': output, 'outerRoot': outer, 'status': 'NOT_RUN'})
+    batch = {'schema': 1, 'state': 'SOURCE_ONLY_TWO_FIXED_RAW_TEXT_PROFILES', 'sourceBase': BASE,
+             'sourceWorktree': str(REPO), 'prefix': PREFIX, 'profiles': profiles,
+             'fixedSerialOrder': ['netbase-protocols', 'netbase-services'],
+             'stopOnFirstNonaccepting': True, 'newBatchRunnerCreated': False,
+             'proposedTotalBytes': 192 * 1024**2, 'proposedEnvelope': 'Two64MiB profiles plus64MiB margin; not observed free capacity.',
+             'capacityObserved': False, 'independentSourceReview': 'PENDING', 'actualAuthorization': 'NOT_PROVIDED',
+             'acceptedBaseline': {'count': 201, 'total': 266, 'rootCommit': ACCEPTED, 'ledger': accepted_ref,
+                                  'rootAcceptanceUTC': '2026-12-09T04:28:00Z', 'timePrecision': 'Minute from coordinator handoff; not an independently sampled clock'},
+             'nodeTemplateOneExcludedFromCounts': True, 'currentNewCustodyRows': 0,
+             'potentialOnlyIfNoOtherAdditionsAndBothFutureResultsAccepted': {'after': 203, 'remaining': 63},
+             'historicalQualificationPendingLabelPreserved': True,
+             'qualificationReferences': qualification_refs, 'qualificationBundleNotRecopied': True,
+             'productAcceptance': False, 'distributionAllowed': False}
+    files['batch-plan.json'] = encode(batch)
+    files['qualification-binding.json'] = encode({'schema': 1, 'references': qualification_refs, 'status': 'Saved recipe/transport qualification; not approval of new source or execution.', 'historicalPending201LabelNotRewritten': True, 'bundleRecopied': False})
+    files['accepted201-baseline.json'] = encode({'schema': 1, 'acceptedRoot': ACCEPTED, 'ledger': accepted_ref, 'acceptedCount': 201, 'total': 266, 'authority': 'Root acceptance handoff04:28UTC; exact existing Git bytes verified here.', 'newResultVerificationPerformed': False, 'nodeTemplateNotCounted': True, 'currentCustodyDelta': 0})
+    files['analysis/prepare-source.py.txt'] = pathlib.Path(__file__).read_bytes()
+    files['analysis/authoring-history.json'] = encode({'schema': 1, 'events': [{'type': 'STRUCTURAL_SUCCESSOR_EXPLICIT', 'detail': 'This raw-text successor does not claim unchanged API or archive acceptance. Original UNIT7 source is immutable; only new profile copies change.'}], 'collectorImportsOrExecutions': 0, 'networkOrArchiveOrTestOrNativeOperations': 0})
+    files['README.md'] = '''# Two fixed original netbase raw-text source profiles
+
+This source-only pair reuses the original UNIT7 finite HTTPS custody lineage for protocols-6.4 and services-6.4. The original UNIT7 collector and every held source/result worktree remain unchanged. No collector has been imported or run, and no output, capacity or network probe occurred.
+
+Each plan.json is the existing command's operative specification, supplied through --expected-plan-sha256. Each collector accepts only its fixed Salsa URL, alias and original recipe SHA512. The six retained official aports recipe/API texts plus the original source ledger are authenticated again by the future collector. The full source declaration, sole raw _nbver=6.4 assignment and all14 original checksum names/values remain bound; no general variable expansion or recipe evaluator exists.
+
+These are explicit structural raw-text successors. Nine non-archive helpers remain byte- and AST-equal to UNIT7. The original HTTP stream prefix preserves its non-string control AST after one cap identifier specialization; five fixed host/Accept/error strings change. The digest flow changes only the cap identifier and error text. The original main exception/finally/return tail remains byte-equal. Four archive-only helpers and their imports/constants are absent from these two copies. No gzip/tar parser is reachable or present.
+
+After exact original SHA512 verification, a bounded strict UTF-8 check and NUL exclusion qualify the fixed text input. Original raw bytes are renamed without normalization; SHA256/size and actual HTTP facts are retained. The remote v6.4 named ref is not asserted to be an immutable commit or signed source. Whole payload size/SHA256, live access and redirects are unknown before collection.
+
+Caps are unchanged or tighter: one request per profile,20s request,1MiB raw body,64MiB owned storage,570s work plus30s closeout,600s original outer and proposed660s Sentinel. Two profiles plus64MiB margin propose192MiB total; no actual capacity or dispatch authorization is claimed. Root dispatches original outers serially and stops at the first nonaccepting result. No new downloader framework, scheduler, package manager or runtime is introduced.
+
+The coordinator accepted201/266 source rows at root3c4e2c73. This preparation adds zero. Node's separately pending template is excluded. A future203 count is conditional on both actual captures, no intervening additions and result reconciliation. Historical pending labels in the original qualification stay unchanged. All full-source, notice, legal, security, product and distribution gates remain false.
+'''.encode()
+    assert all(len(data) < 256 * 1024 for data in files.values())
+    assert not git('status', '--porcelain').strip()
+    for rel, data in files.items():
+        path = dest / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    manifest = {'schema': 1, 'sourceBase': BASE, 'state': 'SOURCE_ONLY_NO_EXECUTION',
+                'files': [identity(data, path=rel) for rel, data in sorted(files.items())],
+                'payloadFiles': len(files), 'payloadBytes': sum(len(data) for data in files.values())}
+    manifest_data = encode(manifest)
+    (dest / 'manifest.json').write_bytes(manifest_data)
+    result = {'state': 'TWO_RAW_TEXT_PROFILES_AUTHORED_NOT_EXECUTED', 'worktree': str(REPO), 'base': BASE,
+              'prefix': PREFIX, 'profiles': profiles, 'fileCount': len(files) + 1,
+              'payloadBytes': manifest['payloadBytes'], 'manifest': identity(manifest_data),
+              'batchPlan': identity(files['batch-plan.json']), 'sourceOnly': True}
+    (PREP / 'author-result.json').write_bytes(encode(result))
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except BaseException as exc:
+        PREP.mkdir(mode=0o700, exist_ok=True)
+        name = 'author-failure-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S%fZ') + '.json'
+        (PREP / name).write_bytes(encode({'type': type(exc).__name__, 'message': str(exc), 'collectorImportedOrExecuted': False, 'networkRequests': 0}))
+        raise

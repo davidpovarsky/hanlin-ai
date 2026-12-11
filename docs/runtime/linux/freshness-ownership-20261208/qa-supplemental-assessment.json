@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/mac2_inventory",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "scope": "READ_ONLY_OTHER_OWNER_EVIDENCE_DISCOVERY",
+  "owner": {
+    "conversationID": "conv-b80134302b114f8ba4e67e686ceba4be",
+    "agentID": "agent-fd03a98ba8f545069987d39907a7b7f1",
+    "heartbeatRunID": "chat-6a384c25ddb74623998de07baff433be",
+    "taskTitle": "Hanlin Linux — comparative runtime load QA",
+    "asanaTaskID": "UNKNOWN_FROM_SCOPED_RECEIPTS",
+    "statusBasis": "Self-reported working at14:08:38 UTC; stale by600-second threshold at14:22:40 UTC; later closed receipt14:24:08 is observed, not a termination proof."
+  },
+  "jobs": [
+    {
+      "id": "job_90ab2de43ca1",
+      "startedAt": "2026-12-08T14:09:15.335940+00:00",
+      "finishedAt": "2026-12-08T14:11:23.705948+00:00",
+      "status": "succeeded",
+      "exitCode": 0
+    },
+    {
+      "id": "job_7867e353b092",
+      "startedAt": "2026-12-08T14:12:52.584261+00:00",
+      "finishedAt": "2026-12-08T14:13:51.567673+00:00",
+      "status": "succeeded",
+      "exitCode": 0
+    }
+  ],
+  "workspace": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208",
+  "sourceReceipt": {
+    "path": "/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/heavy-campaign-receipt.json",
+    "sha256": "d2c1f5b984df9cc0d8c0195f6908b7243a39a81b0f552bd6860f89c3acf00e24",
+    "sizeBytes": 20690
+  },
+  "sourceIdentity": {
+    "standaloneApplication": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13",
+    "packageResolution": {
+      "path": "/Users/m1/builds/hanlin-swipterm-standalone-app-qa-bf2cbe1-20261208/Swipterm.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sizeBytes": 2056,
+      "sha256": "1a098debebb2a57f7f304399a463ab73c9c1e468a984d7b172a33579c3d590d6",
+      "text": "{\n  \"originHash\" : \"058e74bb86b4fda37094bf77bbef9eac3003acf8149971157c5532e5f0a56ed5\",\n  \"pins\" : [\n    {\n      \"identity\" : \"displaylink\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/Lakr233/DisplayLink.git\",\n      \"state\" : {\n        \"revision\" : \"41bea2661e04bebcb1c4f15fc0b6197850100fdd\",\n        \"version\" : \"3.0.1\"\n      }\n    },\n    {\n      \"identity\" : \"grdb.swift\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/groue/GRDB.swift\",\n      \"state\" : {\n        \"revision\" : \"92a554cd0d5e8d67cb18993c6054e73fe42c066c\",\n        \"version\" : \"7.12.0\"\n      }\n    },\n    {\n      \"identity\" : \"libghostty-spm\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/Lakr233/libghostty-spm\",\n      \"state\" : {\n        \"revision\" : \"6ed4ed60d2d2fd5505dac7a33760bdb4bc03a621\",\n        \"version\" : \"2.2.2026112303\"\n      }\n    },\n    {\n      \"identity\" : \"swift-issue-reporting\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/pointfreeco/swift-issue-reporting\",\n      \"state\" : {\n        \"revision\" : \"b23bb4493c439d3e05152bc167014235ba3d47fc\",\n        \"version\" : \"2.1.2\"\n      }\n    },\n    {\n      \"identity\" : \"swift-perception\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/pointfreeco/swift-perception\",\n      \"state\" : {\n        \"revision\" : \"597afd46249f4a71885b95d26b26cc5b893daf32\",\n        \"version\" : \"2.0.12\"\n      }\n    },\n    {\n      \"identity\" : \"swift-syntax\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swiftlang/swift-syntax\",\n      \"state\" : {\n        \"revision\" : \"050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf\",\n        \"version\" : \"604.0.0\"\n      }\n    },\n    {\n      \"identity\" : \"swiptermkit\",\n      \"kind\" : \"remoteSourceControl\",\n      \"location\" : \"https://github.com/swipt-automation/SwiptermKit\",\n      \"state\" : {\n        \"revision\" : \"12384d711b95fce50da5ec43acba78e3be45c0b6\",\n        \"version\" : \"0.2.2026120804\"\n      }\n    }\n  ],\n  \"version\" : 3\n}\n"
+    },
+    "guestPublishedVersion": "0.2.2026120804",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "consumedGuestFrameworkHashVerification": "NOT_PERFORMED_BY_THIS_RECONCILIATION",
+    "nativeAppBuild": "149203",
+    "nativeAppSource": "UNKNOWN: unavailable in local build provenance",
+    "nativeManifestSource": "d4d1b5e14e9f418e33878539b4e64642896dd3b2 (runtime bundle only, not whole application provenance)",
+    "rawGuestIdentity": [
+      {
+        "jit": false,
+        "kind": "identity",
+        "prepared": false,
+        "scope": "original 0804 simulator framework from Swipterm app build"
+      },
+      {
+        "command": "uname -a; python3 --version; node --version; apk info -v",
+        "elapsed": 1.846442167,
+        "exit": 0,
+        "kind": "guest-command",
+        "output": "Linux hanlin-heavy-qa 6.12.120-swipterm #1 SMP Mon Dec  7 07:52:32 UTC 2026 aarch64 Linux\r\nPython 3.14.10\r\nv26.13.1\r\n\u001b7[fetch https://cdn.alpinelinux.org/v3.25/main/aarch64/APKINDEX.tar.gz]\u001b8\u001b[0K\u001b7[fetch https://cdn.alpinelinux.org/v3.25/community/aarch64/APKINDEX.tar.gz]\u001b8\u001b[0Kada-libs-4.1.1-r0\r\nalpine-baselayout-3.8.0-r0\r\nalpine-baselayout-data-3.8.0-r0\r\nalpine-keys-2.6-r0\r\nalpine-release-3.25.0-r0\r\napk-tools-3.0.11-r0\r\nbrotli-libs-1.2.1-r0\r\nbusybox-1.38.0-r9\r\nbusybox-binsh-1.38.0-r9\r\nc-ares-1.34.9-r0\r\nca-certificates-20261020-r0\r\nca-certificates-bundle-20261020-r0\r\ngit-2.56.1-r0\r\ngit-init-template-2.56.1-r0\r\nhdrhistogram-c-0.12.1-r0\r\nicu-data-en-78.3-r0\r\nicu-libs-78.3-r0\r\nlibapk-3.0.11-r0\r\nlibbz2-1.0.8-r6\r\nlibcrypto3-3.5.10-r0\r\nlibcurl-8.23.0-r0\r\nlibexpat-2.11.0-r0\r\nlibffi-3.8.2-r1\r\nlibgcc-15.2.0-r9\r\nlibidn2-2.3.8-r0\r\nlibncursesw-6.6_p20261114-r0\r\nlibpanelw-6.6_p20261114-r0\r\nlibpsl-0.21.5-r3\r\nlibssl3-3.5.10-r0\r\nlibstdc++-15.2.0-r9\r\nlibunistring-1.4.2-r0\r\nllhttp-9.4.4-r0\r\nmpdecimal-4.0.1-r0\r\nmusl-1.2.6-r7\r\nmusl-utils-1.2.6-r7\r\nncurses-terminfo-base-6.6_p20261114-r0\r\nnghttp2-libs-1.71.0-r0\r\nnodejs-26.13.1-r1\r\nnpm-12.2.3-r0\r\npcre2-10.49-r0\r\npyc-3.14.10-r1\r\npython3-3.14.10-r1\r\npython3-pyc-3.14.10-r1\r\npython3-pycache-pyc0-3.14.10-r1\r\nreadline-8.3.3-r1\r\nscanelf-1.3.11-r0\r\nsimdjson-5.2.0-r0\r\nsimdutf-9.4.0-r0\r\nsqlite-3.54.1-r0\r\nsqlite-libs-3.54.1-r0\r\nssl_client-1.38.0-r9\r\nxz-libs-5.8.5-r0\r\nzlib-1.4-r0\r\nzstd-libs-1.6.0-r1\r\n"
+      }
+    ]
+  },
+  "expectedAdmission": "NOT_ACCEPTED",
+  "measuredByThisLane": false,
+  "automaticRoutingEligible": false,
+  "physicalDeviceAcceptance": false,
+  "productionIntegrationAcceptance": false,
+  "distributionAcceptance": false,
+  "observedReportedCounts": {
+    "comparativeRows": 186,
+    "passed": 174,
+    "failed": 12,
+    "perWorkloadSamples": 3
+  },
+  "failedWasmRows": [
+    {
+      "engine": "hanlin_node",
+      "rowId": "hanlin_node/wasm_1M/0",
+      "sourceSHA256": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0",
+      "name": "wasm_1M",
+      "sample": 0,
+      "seconds": 0.014000177383422852,
+      "status": "FAIL",
+      "error": "RangeError: Maximum call stack size exceeded"
+    },
+    {
+      "engine": "hanlin_node",
+      "rowId": "hanlin_node/wasm_1M/1",
+      "sourceSHA256": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0",
+      "name": "wasm_1M",
+      "sample": 1,
+      "seconds": 0.010999917984008789,
+      "status": "FAIL",
+      "error": "RangeError: Maximum call stack size exceeded"
+    },
+    {
+      "engine": "hanlin_node",
+      "rowId": "hanlin_node/wasm_1M/2",
+      "sourceSHA256": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0",
+      "name": "wasm_1M",
+      "sample": 2,
+      "seconds": 0.01100015640258789,
+      "status": "FAIL",
+      "error": "RangeError: Maximum call stack size exceeded"
+    },
+    {
+      "engine": "guest_node_jitless",
+      "rowId": "guest_node_jitless/wasm_1M/0",
+      "sourceSHA256": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6",
+      "name": "wasm_1M",
+      "sample": 0,
+      "seconds": 0.003000020980834961,
+      "status": "FAIL",
+      "error": "ReferenceError: WebAssembly is not defined"
+    },
+    {
+      "engine": "guest_node_jitless",
+      "rowId": "guest_node_jitless/wasm_1M/1",
+      "sourceSHA256": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6",
+      "name": "wasm_1M",
+      "sample": 1,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: WebAssembly is not defined"
+    },
+    {
+      "engine": "guest_node_jitless",
+      "rowId": "guest_node_jitless/wasm_1M/2",
+      "sourceSHA256": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6",
+      "name": "wasm_1M",
+      "sample": 2,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: WebAssembly is not defined"
+    },
+    {
+      "engine": "quickjs",
+      "rowId": "quickjs/wasm_1M/0",
+      "sourceSHA256": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132",
+      "name": "wasm_1M",
+      "sample": 0,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: WebAssembly is not defined"
+    },
+    {
+      "engine": "quickjs",
+      "rowId": "quickjs/wasm_1M/1",
+      "sourceSHA256": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132",
+      "name": "wasm_1M",
+      "sample": 1,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: WebAssembly is not defined"
+    },
+    {
+      "engine": "quickjs",
+      "rowId": "quickjs/wasm_1M/2",
+      "sourceSHA256": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132",
+      "name": "wasm_1M",
+      "sample": 2,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: WebAssembly is not defined"
+    },
+    {
+      "engine": "hermes",
+      "rowId": "hermes/wasm_1M/0",
+      "sourceSHA256": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff",
+      "name": "wasm_1M",
+      "sample": 0,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: Property 'WebAssembly' doesn't exist"
+    },
+    {
+      "engine": "hermes",
+      "rowId": "hermes/wasm_1M/1",
+      "sourceSHA256": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff",
+      "name": "wasm_1M",
+      "sample": 1,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: Property 'WebAssembly' doesn't exist"
+    },
+    {
+      "engine": "hermes",
+      "rowId": "hermes/wasm_1M/2",
+      "sourceSHA256": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff",
+      "name": "wasm_1M",
+      "sample": 2,
+      "seconds": 0,
+      "status": "FAIL",
+      "error": "ReferenceError: Property 'WebAssembly' doesn't exist"
+    }
+  ],
+  "limitations": [
+    "Same Mac1 iOS27.2 Simulator; no physical iPad/iPhone or whole-application E2E acceptance.",
+    "Three warm observations per workload, sequential suites; not five warmups plus30short/fivelong independent accepted samples.",
+    "Guest and native Python/Node versions differ; guest V8 default and --jitless variants are different configurations.",
+    "Host VMM JIT-disabled identity does not imply guest V8 has its own JIT disabled.",
+    "Guest root had network-installed packages after the original Alpine archive; not the original16-package rootfs SBOM.",
+    "Native application source unavailable; runtime-manifest pins are retained claims, not a recomputed native binary/source closure.",
+    "Package.resolved pins0804 but consumed framework-member hashes were not reverified here; no transfer to our native0804 receipt.",
+    "Exact workload hashes and raw failure rows retained; no p95, full energy/thermal, all-engine matched RSS or automatic routing admission.",
+    "Harness guest-probe.swift ignores per-command nonzero return outside installation; wrapper exit0 must not override recorded row or command failures.",
+    "Native Node singleWasm addition succeeds while mixed wasm_1M fails; this does not establish the root cause or complete WebAssembly incompatibility.",
+    "Current Node Host differs from our tested source in four explicitly retained paths; no whole-Host pass transfer.",
+    "No archive upload or restore closure was verified for this other-owner campaign."
+  ]
+}

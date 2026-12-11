@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "kind": "LATER_RETENTION_OF_SAVED_SOURCE_QUALIFICATION",
+  "retainedAtUTC": "2026-12-09T01:46:48.718894+00:00",
+  "reviewer": "/root/quality_upstream",
+  "sourceReread": false,
+  "runtimeExecuted": false,
+  "files": [
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodePaths.stdout.json",
+      "bytes": 11751,
+      "sha256": "0a56ef730424215e2e0b4d0ed7cee96d5760f4b25bac9ba38f3d623867369a19"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodePaths.invocation.json",
+      "bytes": 444,
+      "sha256": "08a72d4404d93073178c3a6308f29ca52a4f07bf9d085e1fe9fd0d30a88ff244"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodePaths.reader.py",
+      "bytes": 1059,
+      "sha256": "8da49426c16e727dc4059dde106b4b6cebee01a704a1499ea8b21a04af2f4ed0"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/exact-node-retained-recipes.stdout.json",
+      "bytes": 18162,
+      "sha256": "8f1a8ab83a0ad1db7be64e12808fc7415fbbda1b62fd19552107d2ca782c06a4"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/exact-node-retained-recipes.invocation.json",
+      "bytes": 444,
+      "sha256": "0d4483556cc146ac035669368077f46cfc9847f21f777bea8244d481907d15d3"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/exact-node-retained-recipes.reader.py",
+      "bytes": 1136,
+      "sha256": "af64f6bf7abf8a49476693254b7df570b9df64bda2d4c6642aecdeefbb514d00"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/candidate-cli-fixtures.stdout.json",
+      "bytes": 23575,
+      "sha256": "c4f85fc9953ac4c39646dae4be367ddef7e00f88e3471758073a785b38a0e022"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/candidate-cli-fixtures.invocation.json",
+      "bytes": 443,
+      "sha256": "feaea25d934bb6009a35d30d11f07fed22f08a4abd699019ced5990d3c9ba2bc"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/candidate-cli-fixtures.reader.py",
+      "bytes": 1066,
+      "sha256": "d157206af352108b6553233456493107796f288990d0df0d041d9ffe3a33ca9d"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodeWorkflow.stdout.json",
+      "bytes": 12368,
+      "sha256": "2aed499c395701bfdc71875eb39b25b5ead6d946a045951ad9ee8bc85836719f"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodeWorkflow.invocation.json",
+      "bytes": 444,
+      "sha256": "53da916be9f59a522f1b348de0541dbf26990640010b524185884686e7bfa2da"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodeWorkflow.reader.py",
+      "bytes": 876,
+      "sha256": "7983deb7a61d3ef02807a334818a971c4dc2853d2a201b840482afb8434b1234"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.stdout.json",
+      "bytes": 14310,
+      "sha256": "67fa830d1f123c5297ae5e11373a99df25003f8bcd3391b61295cc223bad70b1"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.invocation.json",
+      "bytes": 444,
+      "sha256": "8270235f346451959ca6bd204c23ff10677bf2889dede0ad90c356a6e9290fba"
+    },
+    {
+      "path": "../g4-exact-node-cli-observations/g4ExactNodeWorkflowDetail.reader.py",
+      "bytes": 1776,
+      "sha256": "8242b3b78bc730a04d7ab4ed94262f2145781d0be3ba40f5a9516eec5ce7a699"
+    },
+    {
+      "path": "g4-exact-node-cli-source-qualification.json",
+      "bytes": 11342,
+      "sha256": "d3a53965a85e77c99c0f72cd23347bfbc339f01c64c9c010f679bf043f694167"
+    }
+  ]
+}

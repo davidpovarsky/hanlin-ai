@@ -1,0 +1,6 @@
+{
+  "exit_code": 1,
+  "classification": "LOCAL_RETAINED_RESULT_JSON_READER_FAILURE",
+  "error": "json.decoder.JSONDecodeError: Invalid control character at: line 1 column 67342 (char 67341)",
+  "scope": "Parsing saved returned text only. The upstream operation was not replayed. Initial combined read is preserved; recover the same immutable records in smaller text slices."
+}

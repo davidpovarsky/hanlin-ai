@@ -1,0 +1,35 @@
+{
+  "owned_udid": "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+  "started_at": "2026-12-08T11:18:59.422061+00:00",
+  "shutdown": {
+    "command": [
+      "xcrun",
+      "simctl",
+      "shutdown",
+      "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0"
+    ],
+    "exit": 0,
+    "seconds": 3.3616727500000003,
+    "stdout": "",
+    "stderr": ""
+  },
+  "boot": {
+    "command": [
+      "xcrun",
+      "simctl",
+      "boot",
+      "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0"
+    ],
+    "exit": 0,
+    "seconds": 3.171881459,
+    "stdout": "",
+    "stderr": ""
+  },
+  "bootstatus": {
+    "exit": 0,
+    "timed_out": false,
+    "seconds": 16.637464959,
+    "log_sha256": "a2c68338cf5876cc0da7bc0bb883573c3d462c3e47cae47e71492c3c77980e12"
+  },
+  "finished_at": "2026-12-08T11:19:23.146911+00:00"
+}

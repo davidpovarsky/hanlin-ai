@@ -1,0 +1,51 @@
+{
+  "files": [
+    {
+      "bytes": 33498,
+      "path": "collector.py",
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    {
+      "bytes": 1541,
+      "path": "one-campaign-marker.json",
+      "sha256": "35524bd351e3971cf2c03f7ffd4bf7b8a9a4f9a0f6e690a993b7f3998b5441f2"
+    },
+    {
+      "bytes": 1540,
+      "path": "requests/01-nodejs.pc.in/authenticated-source.json",
+      "sha256": "90dcceb298143c9592803fe40cf7f7a3d64c3435f74a87b1da8a8be11afe6074"
+    },
+    {
+      "bytes": 208,
+      "path": "requests/01-nodejs.pc.in/decoded-source.txt",
+      "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538"
+    },
+    {
+      "bytes": 844,
+      "path": "requests/01-nodejs.pc.in/request.json",
+      "sha256": "ddb68f866856ac3ebcd1973c5aee6f62ccaeb2c1032af1fcade0364546d3d028"
+    },
+    {
+      "bytes": 2076,
+      "path": "requests/01-nodejs.pc.in/response-receipt.json",
+      "sha256": "b4a5a58e6c278f59275e04febfedd96f9b98d0ee23a2874c9c52759ed8965d4e"
+    },
+    {
+      "bytes": 717,
+      "path": "requests/01-nodejs.pc.in/response.body",
+      "sha256": "a1240c2a2d4a8ff5e3cec9f015da60d36d2387ac41a4a44595b24560be40bdce"
+    },
+    {
+      "bytes": 1753,
+      "path": "specification.json",
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    },
+    {
+      "bytes": 1953,
+      "path": "summary.json",
+      "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

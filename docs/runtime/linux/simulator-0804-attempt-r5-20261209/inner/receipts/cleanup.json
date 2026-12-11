@@ -1,0 +1,62 @@
+{
+  "complete": true,
+  "delete_erase_or_restart_requested": false,
+  "errors": [],
+  "final_owned_device_allocated_bytes": 478920704,
+  "final_owned_device_state": "Shutdown",
+  "finished_at": "2026-12-09T00:15:13.388952+00:00",
+  "observed_owned_identities": [
+    {
+      "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve",
+      "pgid": 62480,
+      "pid": 62480,
+      "ppid": 62453,
+      "rss_bytes": 19185664,
+      "started": "Wed Dec 9 01:11:03 2026"
+    },
+    {
+      "command": "(xcrun)",
+      "pgid": 62483,
+      "pid": 62483,
+      "ppid": 62480,
+      "rss_bytes": 4358144,
+      "started": "Wed Dec 9 01:11:04 2026"
+    },
+    {
+      "command": "(git)",
+      "pgid": 62520,
+      "pid": 62520,
+      "ppid": 62480,
+      "rss_bytes": 983040,
+      "started": "Wed Dec 9 01:11:05 2026"
+    },
+    {
+      "command": "unzip /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework.zip -d /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/extract/swiptermkit/LibSwipterm/1F1B282A-041E-44D5-9B05-3639E873A724",
+      "pgid": 62535,
+      "pid": 62535,
+      "ppid": 62480,
+      "rss_bytes": 2408448,
+      "started": "Wed Dec 9 01:11:06 2026"
+    },
+    {
+      "command": "unzip /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework.zip -d /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r5/SourcePackages/artifacts/extract/swiptermkit/LibSwiptermKernel/128ABDF3-00BD-4E8C-A280-38BB8751B291",
+      "pgid": 62536,
+      "pid": 62536,
+      "ppid": 62480,
+      "rss_bytes": 2342912,
+      "started": "Wed Dec 9 01:11:06 2026"
+    },
+    {
+      "command": "/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD -b",
+      "pgid": 62571,
+      "pid": 62571,
+      "ppid": 62453,
+      "rss_bytes": 17137664,
+      "started": "Wed Dec 9 01:11:08 2026"
+    }
+  ],
+  "other_devices_targeted": false,
+  "owned_udid": "EC4E0E5C-D3A0-4ADF-8352-0F12C49F38BD",
+  "remaining_matching_identities": [],
+  "started_at": "2026-12-09T00:15:08.866437+00:00"
+}

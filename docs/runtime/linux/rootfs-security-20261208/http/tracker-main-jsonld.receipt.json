@@ -1,0 +1,23 @@
+{
+  "url": "https://security.alpinelinux.org/branch/3.25-main",
+  "method": "GET",
+  "request_headers": {
+    "Accept": "application/ld+json",
+    "Accept-Encoding": "identity"
+  },
+  "started_at": "2026-12-08T12:07:54.922055+00:00",
+  "reason": "Tracker documents JSON-LD content negotiation; original HTTP406 retained",
+  "max_body_bytes": 2097152,
+  "http_status": 200,
+  "final_url": "https://security.alpinelinux.org/branch/3.25-main",
+  "headers": {
+    "Content-Length": "1301810",
+    "Content-Type": "application/json",
+    "Date": "Tue, 08 Dec 2026 12:08:00 GMT"
+  },
+  "body_path": "http/tracker-main-jsonld.body",
+  "body_bytes": 1301810,
+  "body_sha256": "107a022d48a6ed26010533de92468254924fe1125311dca63ca3aca2e74808e1",
+  "status": "FETCHED",
+  "finished_at": "2026-12-08T12:08:00.487106+00:00"
+}

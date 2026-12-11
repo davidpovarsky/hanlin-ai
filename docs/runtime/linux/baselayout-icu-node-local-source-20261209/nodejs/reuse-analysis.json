@@ -1,0 +1,75 @@
+{
+  "allImportsUnchanged": true,
+  "authenticationTransportPredecodeBoundsAndDeadlinesUnchanged": true,
+  "baseline": {
+    "bytes": 30650,
+    "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+    "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+    "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+  },
+  "changeScope": "Fixed identities, whole raw initial-declaration equality, fixed selected-name list, explicit excluded-token rejection, allowlists, counts, paths and labels. validate_spec has a declared structural specialization; run changes string literals only.",
+  "changedDefinitions": [
+    "validate_spec",
+    "run"
+  ],
+  "collectorCalls": 0,
+  "collectorImports": 0,
+  "collectorSHA256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+  "definitionsUnchangedInASTAndBytes": [
+    "StopOperation",
+    "DeadlineExceeded",
+    "require",
+    "sha",
+    "now",
+    "encoded",
+    "unique_json",
+    "EvidenceWriter",
+    "save",
+    "url_for",
+    "NoRedirect",
+    "deadline_signal",
+    "cancellation_signal",
+    "arm",
+    "immutable_blob",
+    "authenticate_api",
+    "request_once",
+    "main"
+  ],
+  "entireValidatorLiteralOnlyASTClaimed": false,
+  "networkRequests": 0,
+  "runControlStructureUnchangedExceptStringLiterals": true,
+  "schema": 1,
+  "testsExecuted": 0,
+  "validatorSpecialization": {
+    "completeRawDeclarationBytes": 513,
+    "completeRawDeclarationSHA256": "5009f9459800bd40b20da82f384eb5d8bc969fb44bd0a1fa5ff57f719772729b",
+    "excludedFixedTokenAndChecksumIdentifiers": [
+      "$pkgname.pc.in",
+      "https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz",
+      "node-v26.13.1.tar.gz",
+      "nodejs.pc.in"
+    ],
+    "explicitExcludedTokenGuardRequired": true,
+    "fixedLiteralListRequired": true,
+    "noRuntimeParserOrDynamicSourceSelection": true,
+    "selectedFixedNames": [
+      "remove-unused-openssl-config.patch",
+      "fix-shared-simdutf.patch",
+      "ppc64le-adjust-gcc-toc-flags.patch",
+      "crates-auditable.patch",
+      "install-no-build.patch",
+      "v8-riscv-trap-handler.patch",
+      "v8-no-static-zlib.patch",
+      "v8-disable-trap-handler-on-riscv-sv39.patch",
+      "v8-ppc_vsx-inl.patch",
+      "v8-x86_mm_cvtsi128_si64.patch",
+      "v8-yield-processor.patch",
+      "v8-armhf_fixedtag.patch",
+      "v8-s390x_mmap.patch",
+      "v8-maglev-ir-riscv.patch",
+      "v8-temporal-zoneinfo64-length.patch"
+    ],
+    "wholeDeclarationEqualityRequired": true
+  }
+}

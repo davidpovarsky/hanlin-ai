@@ -1,0 +1,126 @@
+{
+  "files": [
+    {
+      "bytes": 18319,
+      "path": "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+      "sha256": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606"
+    },
+    {
+      "bytes": 8,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 1342,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+      "sha256": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6"
+    },
+    {
+      "bytes": 10603,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2"
+    },
+    {
+      "bytes": 43368,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+      "sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c"
+    },
+    {
+      "bytes": 371,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+      "sha256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b"
+    },
+    {
+      "bytes": 21538,
+      "path": "Scripts/Runtime/linux-poc/vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+      "sha256": "4441659d2c73c8862e20835346cc2512b678839a880402c6f2b7e33e949c5e30"
+    },
+    {
+      "bytes": 43613,
+      "path": "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+      "sha256": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb"
+    },
+    {
+      "bytes": 35819,
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    },
+    {
+      "bytes": 8,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/.gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "bytes": 5344,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/IMPLEMENTATION.md",
+      "sha256": "9a5edcfbd537ebc04d0b7f23fec029fb577b0414370a7fdb06c9adbab9758dea"
+    },
+    {
+      "bytes": 13501,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/PLAN.md",
+      "sha256": "a97b2dc6fbc033fa9343b84ab2d8ae221044813d9b252edd5a31628eb0640be9"
+    },
+    {
+      "bytes": 630,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r1.json",
+      "sha256": "5b01db3d0edb340baa610a95b8951bbedc1fef1fec2304cfd86d6695603ea448"
+    },
+    {
+      "bytes": 2516,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r1.stderr",
+      "sha256": "2e907b3fca7322c5a8f22a51840804072b2a6333ad3f59b4129d80cc29a6e798"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r1.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 966,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r2.json",
+      "sha256": "dae607a04e6ac426668b682d60fefe66dfc330c231535c2c568f0da623b204b9"
+    },
+    {
+      "bytes": 734,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r2.stderr",
+      "sha256": "24aa8d3d6fc9e2ee945c720771def35f49cb1492197b52203e58b50213a50edb"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/controls-r2.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 647,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/dry-run.json",
+      "sha256": "04f3a0204e9143df7018223abcf623b0c1f66c38391481caf53bd49e016344b7"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/dry-run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2832,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/dry-run.stdout",
+      "sha256": "232fe9250a8e62e6802dfe69b32b6ab0d914055faec2cbf9f8aa03e40c91ff55"
+    },
+    {
+      "bytes": 2875,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/source-reuse-proof-r1.json",
+      "sha256": "b599f3e2704d6ce7388d60091a38efa1dff17392f9825fc5999ed450a7f25ab7"
+    },
+    {
+      "bytes": 3251,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/source-reuse-proof.json",
+      "sha256": "87a2697a733ac739476c7b0868d0f8ee18dbdc51d0a325b8914eeab97c68f4f8"
+    },
+    {
+      "bytes": 1074,
+      "path": "docs/runtime/linux/benchmark-vmm-native-0804-20261208/spec.json",
+      "sha256": "2380866117d0e51e108c07e2887ea0d172318d7e3d0a6c4f6dcd4d85d91bdbdd"
+    }
+  ],
+  "schema": 1,
+  "scope": "source implementation, retained27 pure controls plus5 targeted successor controls and read-only input qualification; no new native execution"
+}

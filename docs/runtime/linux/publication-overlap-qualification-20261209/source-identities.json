@@ -1,0 +1,113 @@
+{
+  "CIReceipt": {
+    "bytes": 10245,
+    "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "gitBlobID": "14c4ef9c9d5c9cd57f5bcf1d8d307da8bcbcef7b",
+    "logicalPath": "docs/runtime/linux/r5-cohort-publication-20261209/ci183-scoped-reuse.json",
+    "path": "ci183-scoped-reuse.json",
+    "sha256": "a22418248ec34aeda99d9a3c915193191f80b11742fa7c8f46ca6ac528de1ebe"
+  },
+  "allIdentitiesReferToImmutableSourceOrRetainedText": true,
+  "fixtureSources": {
+    "mini_current": {
+      "bytes": 14180,
+      "commit": "b4f82c2e981882056aa0c1df8a41323673d33480",
+      "gitBlobID": "28680823578dfe2119a280edc836953e72457240",
+      "mode": "100644",
+      "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "present": true,
+      "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4"
+    },
+    "mini_previous": {
+      "bytes": 14180,
+      "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+      "gitBlobID": "28680823578dfe2119a280edc836953e72457240",
+      "mode": "100644",
+      "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "present": true,
+      "sha256": "ccce6847fc1cd3f179421cdbcac458308aeb0250938d313ac8d116497d5d7bb4"
+    },
+    "root": {
+      "bytes": 10882,
+      "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "gitBlobID": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+      "mode": "100644",
+      "path": "Scripts/Audit/Tests/expo-operation-contract.test.mjs",
+      "present": true,
+      "sha256": "bf2a3222c90d47d02debbe87c5af8fa14953b64466c473846b5ba9432a6f3550"
+    }
+  },
+  "historicalFixtureSources": {
+    "app_base": {
+      "commit": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "gitBlobID": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+      "mode": "100644",
+      "present": true,
+      "type": "blob"
+    },
+    "mini_baseline": {
+      "commit": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "gitBlobID": "ae7e47fb5611baf3be633bd382d1a16cde138ff7",
+      "mode": "100644",
+      "present": true,
+      "type": "blob"
+    }
+  },
+  "inventorySelector": {
+    "bytes": 26691,
+    "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+    "gitBlobID": "b8a3cb43fa75ffdc2c90ecb411a137cdeb4ff466",
+    "importedOrExecuted": false,
+    "logicalPath": "docs/runtime/linux/r5-cohort-original-inventory-20261209/verify_final_inventory.py",
+    "modified": false,
+    "sha256": "fb32400fa871acaf1f1615ff754d10e890d20998b1edad953a1557676c676b5c"
+  },
+  "savedReconciliation": {
+    "bytes": 19161,
+    "path": "saved-reconciliation.json",
+    "sha256": "a0ddf7224376e611cea973d39942c15a03a3f4623488fafff803cc447c19cb93"
+  },
+  "schema": 1,
+  "workflowSources": {
+    "app_base": {
+      "bytes": 228084,
+      "commit": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+      "gitBlobID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+      "logicalPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "path": "workflow-app_base.yml.txt",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+    },
+    "mini_baseline": {
+      "bytes": 228084,
+      "commit": "7b71827eaf285d8550cf5459d013105256fe314c",
+      "gitBlobID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+      "logicalPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "path": "workflow-mini_baseline.yml.txt",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+    },
+    "mini_current": {
+      "bytes": 228739,
+      "commit": "b4f82c2e981882056aa0c1df8a41323673d33480",
+      "gitBlobID": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+      "logicalPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "path": "workflow-mini_current.yml.txt",
+      "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+    },
+    "mini_previous": {
+      "bytes": 228084,
+      "commit": "41f0a8c45c9256f29550197670ad12e991b9827d",
+      "gitBlobID": "453e4c5fd3e18342ec1f1061c4f6244111fe2038",
+      "logicalPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "path": "workflow-mini_previous.yml.txt",
+      "sha256": "765215314ed6b7c686d7114450ae0514d42b095ea88a3a775cc020b55c66ec56"
+    },
+    "root": {
+      "bytes": 228348,
+      "commit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+      "gitBlobID": "463109a7396b84f36791dce89353aa554be50268",
+      "logicalPath": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "path": "workflow-root.yml.txt",
+      "sha256": "69e786587a3564b75fa199c749fc068455b2910a2febb6922c79917fe26f960f"
+    }
+  }
+}

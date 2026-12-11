@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "bytes": 2598,
+      "path": "README.md",
+      "sha256": "5207dfd86a7999c31bbd83844d3eec39a32c44fde14c9949af47433d6da9c055"
+    },
+    {
+      "bytes": 947,
+      "path": "analysis/authoring-history.json",
+      "sha256": "64cf95ecdb9a4ab33634b0045c5f5a0698586362e08b0e60dc7cb269b9bed9b0"
+    },
+    {
+      "bytes": 29760,
+      "path": "analysis/prepare-source.py.txt",
+      "sha256": "89582e29f72dce0321024c9fb0dc316b9e48e51a18380c6b952144da76bc7c96"
+    },
+    {
+      "bytes": 33498,
+      "path": "collect_support.py",
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    {
+      "bytes": 11343,
+      "path": "collector-delta.patch",
+      "sha256": "db6fd575dff4437c7d21495a3b0a7f5240c3d3cdf5ab5de72e65063a10804be7"
+    },
+    {
+      "bytes": 2205,
+      "path": "cumulative-row-binding.json",
+      "sha256": "055fcb766ab4403106c628f6115f6c1a4017d7b1ec71c9af604fa44bcb278944"
+    },
+    {
+      "bytes": 6112,
+      "path": "literal-template-binding.json",
+      "sha256": "911b83c3fc34be4620f7f28a5978ca14065778cb8305a0d653f0e9cb7fb50aca"
+    },
+    {
+      "bytes": 6574,
+      "path": "original-reuse.json",
+      "sha256": "04caa617e061793e10616dac247732c6e312042c2046049bd919050ed381cd04"
+    },
+    {
+      "bytes": 5254,
+      "path": "plan.json",
+      "sha256": "d8bbb8b30a1dc9cc2d3452528e3a6e61a752f184bf73a2594c68b16e8c39bb43"
+    },
+    {
+      "bytes": 4882,
+      "path": "reference-bindings.json",
+      "sha256": "8275802590680ef7a7bbf426d8ccd5aee910dcafe56f2461af2aa98d9f6d63c8"
+    },
+    {
+      "bytes": 1753,
+      "path": "specification.json",
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    },
+    {
+      "bytes": 7941,
+      "path": "validator-delta.patch",
+      "sha256": "bb86ef7c9fbe569f454fd9105f2c39b484875b73b06722879e9421c9540261af"
+    }
+  ],
+  "payloadBytes": 112867,
+  "payloadFiles": 12,
+  "schema": 1,
+  "scope": "Only the new fixed one-template collector source/specification and static provenance; no live input custody.",
+  "sourceBase": "421f6eea391d462bfc91a185c9be1880bf649412",
+  "status": "SOURCE_ONLY_NOT_IMPORTED_OR_EXECUTED"
+}

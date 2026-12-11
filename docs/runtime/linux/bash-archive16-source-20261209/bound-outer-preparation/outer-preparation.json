@@ -1,0 +1,93 @@
+{
+  "ancestralOriginalUNIT7Outer": {
+    "bytes": 4355,
+    "logicalName": "original-unit7-dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "boundOuter": {
+    "bytes": 4495,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "eb094cb5cd93d68c69f21744d18d42144a3b752ed9d8962124bb25e8d0a45732"
+  },
+  "executionStatus": "NOT_RUN",
+  "immediateOriginalBashOuter": {
+    "bytes": 4478,
+    "logicalName": "closed-original-bash-dispatch.py",
+    "sha256": "eb1b8f92d69b526ad7b8bd05b691dceaed375a1c08381eb28a2cdf92cc5dadc9"
+  },
+  "newCustodyRows": 0,
+  "oldHeaderDeclarationIsNotFutureBodySize": true,
+  "originalReferenceAndLedgerAuditRepeated": false,
+  "originalSourceAndFirstFailurePreserved": true,
+  "otherAlreadyAcceptedRowsExcluded": 12,
+  "pathBindingScope": "Exact frozen source worktree and distinct r2 output/outer identities are private fixed literals. No actual directory was inspected or created.",
+  "rootOwnsAdmissionDispatchRetentionAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "e3b735c3a7bbd0942ccb5955200fa25cfaf0e03b",
+  "sourceCommit": "8b59a6f50330332ff93299f38592970c9a709b6c",
+  "sourceOnly": true,
+  "sourceReferences": {
+    "collect_bash_source.py": {
+      "bytes": 34660,
+      "gitBlobID": "e1bfed8ab2bb73b4f7da23de9e566b6d3188f983",
+      "logicalPath": "docs/runtime/linux/bash-archive16-source-20261209/collect_bash_source.py",
+      "sha256": "7e4248a232cb93360ad6a1d11e7ed43e13acd3826a7dc46b62746b15450be9b9"
+    },
+    "collector-delta.patch": {
+      "bytes": 1696,
+      "gitBlobID": "e8fb7a8abee19ae096fd04d9739491395fb6a3c5",
+      "logicalPath": "docs/runtime/linux/bash-archive16-source-20261209/collector-delta.patch",
+      "sha256": "0a2807cd1784396600e320dbaae37e031c1ea1f1abc1c194bce1295c76c6b46d"
+    },
+    "manifest.json": {
+      "bytes": 1886,
+      "gitBlobID": "b56681c7e6fb81441a2761ce5f21e9ef7372b841",
+      "logicalPath": "docs/runtime/linux/bash-archive16-source-20261209/manifest.json",
+      "sha256": "510ec455fffd5ef8897b1ce2a15a08129f759c9775bebe2eef1c8e1908f356b8"
+    },
+    "plan.json": {
+      "bytes": 13362,
+      "gitBlobID": "39738b7ff6259017950c1114dd9fe69c77af3a1f",
+      "logicalPath": "docs/runtime/linux/bash-archive16-source-20261209/plan.json",
+      "sha256": "62745fc42bf7782e8fc2fd7092db14d3e17ab084f4dea8d6bb51eb88dfb04e2e"
+    }
+  },
+  "sourceReview": {
+    "actualOperationAuthorized": false,
+    "bytes": 20227,
+    "commitPointer": "/source/commit",
+    "decision": "NO_BLOCKING_SOURCE_FINDINGS",
+    "decisionPointer": "/decision",
+    "logicalName": "bash-archive16-source-review.json",
+    "manifest": {
+      "bytes": 402,
+      "sha256": "84d3d946be1336c522fcfb3348d3e993232cd7087c39a3be4726cb1e7b3f8417"
+    },
+    "sha256": "f78751bed765bb5aff3907f653c2d0c7c9c7a688c649d4eb142eae8c49a5aab0"
+  },
+  "sourceTimeAcceptedRows": 235,
+  "sourceTimeUnresolvedRows": 31,
+  "state": "FROZEN_BOUND_SOURCE_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "compressedCapBytes": 16777216,
+    "expandedCapBytes": 67108864,
+    "fitGuarantee": false,
+    "futureAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "mainMaximaBeforeAncillaryBytes": 96468992,
+    "ownedBytes": 100663296,
+    "unchangedOwnedStorageGateRemainsAuthoritative": true
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_BASH16_ORIGINAL_SOURCE",
+  "wholeChecksumRows": 13
+}

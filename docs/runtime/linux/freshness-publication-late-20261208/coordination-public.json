@@ -1,0 +1,257 @@
+{
+  "accessRoute": "The initial unprivileged read failed and is preserved. The existing Development Heartbeat supported sudo:true read succeeded; no permission, account, service or configuration change.",
+  "actualSourceSchemaVersion": 3,
+  "attributedOwnerScope": [
+    "Release owner reported an original absent-only reconstruction and a separate Mini UI plan; no release evidence was transferred.",
+    "MiniApps owner reported original eleven-file source restore closure and a separate source-only Expo cancelled-reply ownership lane.",
+    "The Expo lane names the original action channel, Expo host adapter and TS action-serving loop; these are outside the Linux POC/CI changed-path set.",
+    "Owner future-allocation and result statements are retained as self-reports only, not independently accepted resource or runtime evidence."
+  ],
+  "captureSchemaFieldNote": "Initial capture metadata looked for schema; immutable raw uses schema_version. This derived observation reads the already saved raw field.",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "createdUTC": "2026-12-08T23:10:14.368305+00:00",
+  "freshRelevantReporterRowsAtCapture": [
+    {
+      "ageSecondsAtCapture": 498.625,
+      "ageSecondsAtSummary": 680.368,
+      "agent_id": "agent-9c19f2bbacf14d8287c58455fe2947e9",
+      "agent_kind": "chatgpt",
+      "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "evidenceSHA256": "779b29e5d4c77442988e9cca8d22b920ba897b0ac4808f0bc4941a171a0a84b3",
+      "freshAtCapture": true,
+      "freshInSavedSnapshotAtSummaryTime": false,
+      "project": "Hanlin AI",
+      "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
+      "reportedAtEpoch": 1796770734,
+      "reportedState": "working",
+      "run": "chat-71d135e05fee454fb3231ab62dc2eef3",
+      "stageSHA256": "f25ba9fec9b7f22adccb5746cddc16a1b638e9f43d2d161a072dfe18c362cc8d"
+    },
+    {
+      "ageSecondsAtCapture": 567.625,
+      "ageSecondsAtSummary": 749.368,
+      "agent_id": "agent-a4b425662a294f3ca79451d7597b6ff7",
+      "agent_kind": "chatgpt",
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "evidenceSHA256": "73cf8ab38331ce096d2d8826482c73f92426178847a595ac876737a9d84c232b",
+      "freshAtCapture": true,
+      "freshInSavedSnapshotAtSummaryTime": false,
+      "project": "Hanlin AI",
+      "project_id": "ab08f0b45c8143ea95e4494f746bcbcf",
+      "reportedAtEpoch": 1796770665,
+      "reportedState": "working",
+      "run": "chat-2554058e46e5470c9b09d7cc67d7d734",
+      "stageSHA256": "6f0482cb09a4dd8bceda90ccc8a2990c0c603fa86f6e382c15354f0d1fd354fa"
+    },
+    {
+      "ageSecondsAtCapture": 559.625,
+      "ageSecondsAtSummary": 741.368,
+      "agent_id": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+      "agent_kind": "chatgpt",
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "evidenceSHA256": "055e0660eef02b5d9d8b5a03e57448b921df581c129d19a8edda47b558ce8587",
+      "freshAtCapture": true,
+      "freshInSavedSnapshotAtSummaryTime": false,
+      "project": "iTorahShortcutsKit",
+      "project_id": "ddde5fbae7154053fb3fc881ae8bbb6e",
+      "reportedAtEpoch": 1796770673,
+      "reportedState": "working",
+      "run": "chat-8ea7f5dc9db845ce8db88a9a3260f32d",
+      "stageSHA256": "c10fb512046776dbdd51ee7c5716c525917ae608611a389052babc512af29e25"
+    }
+  ],
+  "freshThresholdSeconds": 600,
+  "freshnessLimit": "All capture freshness uses the one saved 23:07 read. Later freshness is evaluated from those retained timestamps only; stale does not mean inactive.",
+  "heartbeatCapture": {
+    "bytes": 1117461,
+    "finishedUTC": "2026-12-08T23:07:12.624805+00:00",
+    "priorUnprivilegedFailurePreserved": true,
+    "schema": 1,
+    "sha256": "155d88bb1ebb72e7e8c1f0d30a4bce750f87658482bf5b9473213dc3da3a89a2",
+    "sourceCollectedAt": 1796771169,
+    "sourcePath": "/var/lib/project-heartbeat/latest.json",
+    "sourceSchema": null,
+    "startedUTC": "2026-12-08T23:07:12.623791+00:00",
+    "sudoSupportedReadRoute": true,
+    "topKeys": [
+      "schema_version",
+      "collected_at",
+      "hosts",
+      "projects",
+      "conversations",
+      "unlinked_runs_count",
+      "github",
+      "asana",
+      "notes"
+    ]
+  },
+  "inbox": {
+    "command": {
+      "argv": [
+        "/usr/bin/python3",
+        "/opt/project-heartbeat/agent_inbox.py",
+        "list",
+        "--agent",
+        "/root/mac2_inventory",
+        "--conversation",
+        "conv-ff770f81be75451e8b0afb40f1d7e7da",
+        "--limit",
+        "50"
+      ],
+      "cliSHA256": "e439842669b4ce500be5725ca2306cea9fc981911cdf0011416ca1ef6adc4a16",
+      "exitCode": 0,
+      "failure": null,
+      "finishedUTC": "2026-12-08T23:07:12.722682+00:00",
+      "scope": "Read-only list; no send, acknowledgement, claim or clear.",
+      "startedUTC": "2026-12-08T23:07:12.648063+00:00",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 66258,
+        "sha256": "39df6e6f8968d0806f15b3398f34621cd612f69bb1a4bc3326db43410cb8082a"
+      }
+    },
+    "incrementalAfterEpoch": 1796761697,
+    "listedCount": 50,
+    "privateRawPath": "/mnt/development/projects/evidence/hanlin-linux-freshness-late-ff770f81/inbox.stdout",
+    "selectedIncrementalCount": 5,
+    "selectedMessageMetadata": [
+      {
+        "bodyBytes": 794,
+        "bodySHA256": "c41334fdf967e10e9b5269bc43ff2975dca5dac258ad11e1b6bd239457769e72",
+        "created_at": 1796770673,
+        "id": "msg-a77b412711154352b81e882815b9eaa5",
+        "kind": "update",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Shortcuts original11 source restore PASS and closed;16MiB released"
+      },
+      {
+        "bodyBytes": 910,
+        "bodySHA256": "3e9801b110e6eda0f35f3b8143cdb539ef853b6d38c107765904da4fc6ba341c",
+        "created_at": 1796770358,
+        "id": "msg-1b7783eddd0342be8d43156b8e136f13",
+        "kind": "update",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Shortcuts exact11 source evidence restore16MiB committed; no resolver"
+      },
+      {
+        "bodyBytes": 1105,
+        "bodySHA256": "44b43d4adef6c5f8af9c20f2ad6ae2b2f8af0068b7cd3721c86e5e17782e8ed1",
+        "created_at": 1796769943,
+        "id": "msg-7be1112634204fae814bc0303e6468a1",
+        "kind": "update",
+        "project": "iTorahShortcutsKit",
+        "reference": "1220374076182161/1221233946586333",
+        "sender": "agent-9c293c1cf55e4140a146da3aff2a16c1",
+        "subject": "Hanlin Expo cancelled-reply source ownership; original channel and TS loop only"
+      },
+      {
+        "bodyBytes": 605,
+        "bodySHA256": "7ad89683764999976c1b28cc483eb4939859fe65d8d617a6fb984bbf42a569c4",
+        "created_at": 1796769677,
+        "id": "msg-6f0b3bb8a816445f933cdf7b5b277e8c",
+        "kind": "update",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "Shortcuts/Hanlin reviewed combined47e71 source FF to existing Draft PR47"
+      },
+      {
+        "bodyBytes": 1035,
+        "bodySHA256": "6d54689a50e00765e2cbffd4a43656ab51dae40a54006d04c9c4ac22da3a9778",
+        "created_at": 1796767722,
+        "id": "msg-515c7d0f124c4c8fb2746946c16963a1",
+        "kind": "update",
+        "project": "iTorahShortcutsKit",
+        "reference": "conv-3be487f363704f81bcec61339386b15f",
+        "sender": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+        "subject": "S3 original source guard refused missing tracked evidence; closed and released5GiB"
+      }
+    ]
+  },
+  "limitations": [
+    "Freshness reflects explicit self-reports at the saved capture time only.",
+    "Stale/absent reports do not establish that a chat stopped.",
+    "Worker reports or CPU/CI activity do not establish an active ChatGPT conversation.",
+    "Other-owner statements are attributed reports, not transferred Linux gate evidence."
+  ],
+  "privateCustody": {
+    "heartbeatRaw": {
+      "bytes": 1117461,
+      "path": "/mnt/development/projects/evidence/hanlin-linux-freshness-late-ff770f81/heartbeat-source.json",
+      "sha256": "155d88bb1ebb72e7e8c1f0d30a4bce750f87658482bf5b9473213dc3da3a89a2"
+    },
+    "inboxRaw": {
+      "bytes": 66258,
+      "path": "/mnt/development/projects/evidence/hanlin-linux-freshness-late-ff770f81/inbox.stdout",
+      "sha256": "39df6e6f8968d0806f15b3398f34621cd612f69bb1a4bc3326db43410cb8082a"
+    },
+    "selectedPrivate": {
+      "bytes": 23710,
+      "path": "/mnt/development/projects/evidence/hanlin-linux-freshness-late-ff770f81/coordination-selected-private.json",
+      "sha256": "583947a0701a62df41c067adac89deb5bdee48e0da9dececf93820db7452d942"
+    },
+    "unprivilegedFailure": {
+      "bytes": 678,
+      "path": "/mnt/development/projects/evidence/hanlin-linux-freshness-late-ff770f81/coordination-access-failure.txt",
+      "sha256": "d50237e7b2394f127c2e970869dea12f3cc3a6ae4dbf22aecdd244d328555fd0"
+    }
+  },
+  "rawHeartbeatOrInboxPublished": false,
+  "relevantConversationsAtCapture": [
+    {
+      "conversation_id": "conv-8c41bf36fbf9486abf72060e38d617e3",
+      "conversation_title": "HANLIN-INTEGRATION-RELEASE continuation 20261206",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796770734,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 4,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    },
+    {
+      "conversation_id": "conv-3be487f363704f81bcec61339386b15f",
+      "conversation_title": "SHORTCUTS-SDK-FINAL-CONTINUOUS-COMPLETION-PRO",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796770673,
+      "projects": [
+        "iTorahShortcutsKit"
+      ],
+      "selectedSessionCount": 10,
+      "snapshotActiveAgentCount": 3,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    },
+    {
+      "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+      "conversation_title": "HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO",
+      "freshChatGPTReporterAtCapture": true,
+      "last_report_at": 1796770665,
+      "projects": [
+        "Hanlin AI",
+        "HanlinAI",
+        "ab08f0b45c8143ea95e4494f746bcbcf"
+      ],
+      "selectedSessionCount": 1,
+      "snapshotActiveAgentCount": 1,
+      "snapshotFreshChatReport": true,
+      "uniqueFreshReportersAtCapture": 1
+    }
+  ],
+  "reviewer": "/root/mac2_inventory",
+  "schema": 1,
+  "sourceAgeSecondsAtCapture": 63.625,
+  "sourceOrOwnerMutation": false,
+  "unlinkedRunsCount": 4
+}

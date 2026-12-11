@@ -1,0 +1,998 @@
+name: Check RuntimeCore Dependency Updates
+run-name: ${{ github.ref_name == 'main' && inputs.operation != 'linux-poc-controls' && format('Upstream dispatcher {0}', github.run_id) || format('Upstream {0} PR{1} {2}', inputs.operation || 'renovate', inputs.candidate_pr || 'none', inputs.dispatch_token || github.run_id) }}
+
+on:
+  workflow_call:
+    inputs:
+      dispatch_token:
+        type: string
+        default: ''
+      package_name:
+        type: string
+        default: ''
+      operation:
+        type: string
+        required: true
+      candidate_pr:
+        type: string
+        required: true
+      runtime_baseline_run_id:
+        type: string
+        default: '42926628418'
+        required: false
+  schedule:
+    - cron: '23 4 * * 2'
+  workflow_dispatch:
+    inputs:
+      dispatch_token:
+        description: Caller correlation recorded in the actual run identity
+        type: string
+        default: ''
+      package_name:
+        description: Optional single original dependency for scoped Renovate acceptance
+        type: string
+        default: ''
+      operation:
+        description: Scoped upstream operation; no merge or distribution
+        type: choice
+        options: [audit, renovate, candidate, failure-demo, swiftpm-candidate, swiftpm-pin-only, native-candidate, linux-source-poc, linux-poc-controls]
+        default: audit
+      base_branch:
+        description: Original maintained branch or isolated acceptance base
+        type: choice
+        options: [codex/hanlin-product-completion-20261117, codex/upstream-acceptance-base-20261119-v3]
+        default: codex/hanlin-product-completion-20261117
+      candidate_pr:
+        description: Same-repository isolated Host update PR (candidate/failure-demo)
+        type: string
+        default: ''
+      runtime_baseline_run_id:
+        description: Existing verified RuntimeCore artifact origin for unchanged native inputs
+        type: string
+        default: '42926628418'
+      source_profile:
+        description: Immutable original SwiptermKit producer and published comparison target (linux-source-poc only)
+        type: choice
+        options: [original-0801, original-0804]
+        default: original-0801
+      source_native_executor:
+        description: Hosted Apple execution or explicit NOT_RUN handoff for separately authenticated local continuation
+        type: choice
+        options: [hosted, local]
+        default: hosted
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ${{ inputs.operation == 'linux-poc-controls' && format('linux-poc-controls-{0}', github.ref) || (inputs.operation == 'linux-source-poc' && format('linux-source-poc-{0}', github.ref) || (github.ref_name == 'main' && 'upstream-default-dispatcher' || format('runtime-core-update-check-{0}', github.ref))) }}
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name == 'main' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Dispatch the original updater with a correlated source receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          UPDATE_OPERATION: ${{ inputs.operation || 'renovate' }}
+          BASE_BRANCH: ${{ inputs.base_branch || 'codex/hanlin-product-completion-20261117' }}
+          CANDIDATE_PR: ${{ inputs.candidate_pr }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          RUNTIME_BASELINE_RUN_ID: ${{ inputs.runtime_baseline_run_id || '42926628418' }}
+          DISPATCH_PARENT_RUN: ${{ github.run_id }}
+        shell: python
+        run: |
+          import base64, datetime, hashlib, json, os, pathlib, re, subprocess, time, uuid
+          repo=os.environ["REPOSITORY"]
+          operation=os.environ["UPDATE_OPERATION"]
+          base=os.environ["BASE_BRANCH"]
+          number=os.environ.get("CANDIDATE_PR","")
+          baseline=os.environ["RUNTIME_BASELINE_RUN_ID"]
+          package=os.environ.get("PACKAGE_NAME","")
+          allowed={"codex/hanlin-product-completion-20261117","codex/upstream-acceptance-base-20261119-v3"}
+          if repo!="davidpovarsky/hanlin-ai" or base not in allowed or not baseline.isdigit():
+              raise RuntimeError("Unrecognized original repository/base/native origin")
+          def api(path,body=None):
+              args=["gh","api","repos/"+repo+"/"+path]
+              if body is not None: args+=["--method","POST","--input","-"]
+              p=subprocess.run(args,input=None if body is None else json.dumps(body),text=True,capture_output=True,check=True,timeout=45)
+              return json.loads(p.stdout) if p.stdout.strip() else None
+          ref=base
+          if operation in {"candidate","failure-demo","swiftpm-candidate"}:
+              if not number.isdigit(): raise RuntimeError("Candidate operation requires a real PR")
+              pr=api("pulls/"+number)
+              if pr["state"]!="open" or pr["base"]["ref"]!=base or pr["head"]["repo"]["full_name"]!=repo:
+                  raise RuntimeError("Candidate must be an open original-repository proposal against the selected base")
+              ref=pr["head"]["ref"]
+          elif number:
+              raise RuntimeError("Unexpected PR for non-candidate operation")
+          from urllib.parse import quote
+          branch=api("branches/"+quote(ref,safe=""))
+          head=branch["commit"]["sha"]
+          workflow=api("contents/.github/workflows/check-runtime-dependency-updates.yml?ref="+head)
+          source=base64.b64decode(workflow["content"])
+          if b"upstream-host-accounting.mjs capture native-origin" not in source or b"dispatch_token:" not in source:
+              raise RuntimeError("Selected branch lacks the reviewed original schema2 producer")
+          token="dispatch-"+os.environ["DISPATCH_PARENT_RUN"]+"-"+uuid.uuid4().hex[:12]
+          inputs={"operation":operation,"candidate_pr":number,"runtime_baseline_run_id":baseline,"dispatch_token":token,"package_name":package}
+          output=pathlib.Path("upstream-dispatch");output.mkdir()
+          receipt={"schemaVersion":1,"repository":repo,"parentRun":os.environ["DISPATCH_PARENT_RUN"],"targetRef":ref,"expectedHead":head,"base":base,"operation":operation,"candidatePR":number or None,"workflowSHA256":hashlib.sha256(source).hexdigest(),"correlation":token,"dispatchedAt":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          (output/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+          api("actions/workflows/check-runtime-dependency-updates.yml/dispatches",{"ref":ref,"inputs":inputs})
+          for attempt in range(8):
+              runs=api("actions/workflows/check-runtime-dependency-updates.yml/runs?event=workflow_dispatch&per_page=30")["workflow_runs"]
+              matches=[run for run in runs if token in run["display_title"]]
+              if len(matches)>1: raise RuntimeError("Ambiguous correlated run")
+              if matches:
+                  run=matches[0]
+                  receipt.update({"runID":run["id"],"runURL":run["html_url"],"actualHead":run["head_sha"],"sourceMatched":run["head_sha"]==head})
+                  (output/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+                  if run["head_sha"]!=head: raise RuntimeError("Selected branch moved before dispatch")
+                  print(json.dumps(receipt));break
+              time.sleep(3)
+          else:
+              raise RuntimeError("Dispatch accepted but no uniquely correlated run observed")
+      - name: Retain actual dispatch identity
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: upstream-dispatch-${{ github.run_id }}
+          path: upstream-dispatch
+          if-no-files-found: error
+          retention-days: 14
+
+  update-and-verify:
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    if: github.ref_name != 'main' && (github.event_name == 'workflow_dispatch' && inputs.operation == 'native-candidate')
+    name: Pin, build, test, and propose RuntimeCore updates
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HOST_ROOT: AI_HLY/Downstream/RuntimeCore/Node/Host
+    steps:
+      - name: Live Activity · refresh
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Checkout protected branch without modifying it
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+
+      - name: Live Activity · refresh
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Set up pinned Node
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24.5.0
+          cache: npm
+          cache-dependency-path: AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json
+
+      - name: Live Activity · refresh
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Resolve exact supported upstream releases
+        id: update
+        run: |
+          set -euo pipefail
+          cp RuntimeDependencies.lock.json "$RUNNER_TEMP/baseline-lock.json"
+          baseline_hash="$(node Scripts/Runtime/compute-runtime-dependency-hash.mjs "$RUNNER_TEMP/baseline-lock.json")"
+          echo "baseline_hash=$baseline_hash" >> "$GITHUB_OUTPUT"
+
+          npm ci --ignore-scripts --no-audit --no-fund --prefix "$HOST_ROOT"
+          node Scripts/Runtime/update-runtime-dependencies.mjs --include-native --allow-major
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund --prefix "$HOST_ROOT"
+          node Scripts/Runtime/update-runtime-dependencies.mjs \
+            RuntimeDependencies.lock.json "$HOST_ROOT/package.json" "$HOST_ROOT/package-lock.json" \
+            --sync-package-lock
+          node Scripts/Runtime/generate-runtime-manifest.mjs
+          node Scripts/Runtime/validate-runtime-lock.mjs RuntimeDependencies.lock.json --allow-pending-build
+
+          if git diff --quiet -- RuntimeDependencies.lock.json "$HOST_ROOT/package.json" "$HOST_ROOT/package-lock.json"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "All supported RuntimeCore dependencies are already current."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Live Activity · refresh
+        if: steps.update.outputs.changed == 'true'
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Test updated host dependency graph
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund --prefix "$HOST_ROOT"
+          npm test --prefix "$HOST_ROOT"
+          node Scripts/Runtime/validate-runtime-localization.mjs
+
+      - name: Live Activity · refresh
+        if: steps.update.outputs.changed == 'true'
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Create isolated update branch
+        if: steps.update.outputs.changed == 'true'
+        id: branch
+        run: |
+          set -euo pipefail
+          branch="codex/runtime-core-dependencies-${GITHUB_RUN_ID}"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git switch -c "$branch"
+          git add RuntimeDependencies.lock.json "$HOST_ROOT/package.json" "$HOST_ROOT/package-lock.json" \
+            AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json
+          git commit -m "Update pinned RuntimeCore dependencies"
+          git push --set-upstream origin "$branch"
+          echo "name=$branch" >> "$GITHUB_OUTPUT"
+
+      - name: Live Activity · refresh
+        if: steps.update.outputs.changed == 'true'
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Build immutable candidate runtime artifact (no release)
+        if: steps.update.outputs.changed == 'true'
+        id: runtime
+        env:
+          BRANCH: ${{ steps.branch.outputs.name }}
+        run: |
+          set -euo pipefail
+          gh workflow run build-runtime-bundle.yml --ref "$BRANCH" \
+            -f publish_release=false -f force_rebuild=false -f reuse_artifacts_run_id=''
+          for attempt in {1..30}; do
+            run_id="$(gh run list --workflow build-runtime-bundle.yml --branch "$BRANCH" \
+              --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+            [[ -n "$run_id" ]] && break
+            sleep 2
+          done
+          test -n "${run_id:-}" || { echo "Runtime build dispatch was not found." >&2; exit 1; }
+          gh run watch "$run_id" --interval 60 --exit-status
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+
+      - name: Live Activity · refresh
+        if: steps.update.outputs.changed == 'true'
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Finalize verified runtime checksums
+        if: steps.update.outputs.changed == 'true'
+        env:
+          BRANCH: ${{ steps.branch.outputs.name }}
+        run: |
+          set -euo pipefail
+          dependency_hash="$(node Scripts/Runtime/compute-runtime-dependency-hash.mjs RuntimeDependencies.lock.json)"
+          release_tag="runtime-core-v1-${dependency_hash}"
+          mkdir -p "$RUNNER_TEMP/runtime-release"
+          gh run download "${{ steps.runtime.outputs.run_id }}" \
+            --name "hanlin-runtime-bundle-${dependency_hash}" --dir "$RUNNER_TEMP/runtime-release"
+          (cd "$RUNNER_TEMP/runtime-release" && sha256sum -c runtime-bundle.sha256)
+          bundle_sha="$(awk 'NR == 1 {print $1}' "$RUNNER_TEMP/runtime-release/runtime-bundle.sha256")"
+          node_sha="$(awk 'NR == 1 {print $1}' "$RUNNER_TEMP/runtime-release/node-xcframework.sha256")"
+          node - "$bundle_sha" "$node_sha" <<'NODE'
+          const fs = require('node:fs');
+          const lock = JSON.parse(fs.readFileSync('RuntimeDependencies.lock.json', 'utf8'));
+          lock.runtimeBundle.sha256 = process.argv[2];
+          lock.runtimeBundle.verificationStatus = 'verified';
+          lock.node.xcframeworkSha256 = process.argv[3];
+          lock.node.verificationStatus = 'verified';
+          fs.writeFileSync('RuntimeDependencies.lock.json', `${JSON.stringify(lock, null, 2)}\n`);
+          NODE
+          node Scripts/Runtime/generate-runtime-manifest.mjs
+          node Scripts/Runtime/validate-runtime-lock.mjs
+          git add RuntimeDependencies.lock.json AI_HLY/Downstream/RuntimeCore/Resources/RuntimeManifest.json
+          git commit -m "Record verified RuntimeCore binary checksums"
+          git push origin "$BRANCH"
+
+      - name: Live Activity · refresh
+        if: steps.update.outputs.changed == 'true'
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Build the candidate app and unsigned IPA
+        if: steps.update.outputs.changed == 'true'
+        id: app
+        env:
+          BRANCH: ${{ steps.branch.outputs.name }}
+        run: |
+          set -euo pipefail
+          gh workflow run build-ios26-unsigned-ipa.yml --ref "$BRANCH" \
+            -f testflight_upload=false -f runtime_publish_release=false \
+            -f runtime_bundle_artifact_run_id="${{ steps.runtime.outputs.run_id }}"
+          for attempt in {1..30}; do
+            run_id="$(gh run list --workflow build-ios26-unsigned-ipa.yml --branch "$BRANCH" \
+              --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+            [[ -n "$run_id" ]] && break
+            sleep 2
+          done
+          test -n "${run_id:-}" || { echo "IPA build dispatch was not found." >&2; exit 1; }
+          gh run watch "$run_id" --interval 60 --exit-status
+          mkdir -p "$RUNNER_TEMP/candidate-ipa"
+          gh run download "$run_id" --name AI_Hanlin-iOS26-unsigned-ipa --dir "$RUNNER_TEMP/candidate-ipa"
+          ipa_size="$(find "$RUNNER_TEMP/candidate-ipa" -name '*.ipa' -type f -exec stat -c '%s' {} \; | head -1)"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "ipa_size=$ipa_size" >> "$GITHUB_OUTPUT"
+
+      - name: Live Activity · refresh
+        if: steps.update.outputs.changed == 'true'
+        uses: davidpovarsky/github-automation/live-refresh@main
+        continue-on-error: true
+        with:
+          event: refresh
+          device_id: ${{ secrets.NOTIFY_DEVICE_ID }}
+          token: ${{ secrets.NOTIFY_DEVICE_TOKEN }}
+          github_token: ${{ github.token }}
+      - name: Open update pull request with provenance and size evidence
+        if: steps.update.outputs.changed == 'true'
+        env:
+          BRANCH: ${{ steps.branch.outputs.name }}
+          RUNTIME_RUN: ${{ steps.runtime.outputs.run_id }}
+          APP_RUN: ${{ steps.app.outputs.run_id }}
+          IPA_SIZE: ${{ steps.app.outputs.ipa_size }}
+          BASELINE_HASH: ${{ steps.update.outputs.baseline_hash }}
+        run: |
+          set -euo pipefail
+          dependency_hash="$(node Scripts/Runtime/compute-runtime-dependency-hash.mjs RuntimeDependencies.lock.json)"
+          release_tag="runtime-core-v1-${dependency_hash}"
+          old_tag="runtime-core-v1-${BASELINE_HASH}"
+          new_size="$(find "$RUNNER_TEMP/runtime-release" -name 'hanlin-runtime-*.zip' -type f -exec stat -c '%s' {} \; | head -1)"
+          old_size="$(gh release view "$old_tag" --json assets --jq \
+            ".assets[] | select(.name == \"hanlin-runtime-${BASELINE_HASH}.zip\") | .size" 2>/dev/null || echo 0)"
+          delta=$((new_size - old_size))
+          node - <<'NODE' > "$RUNNER_TEMP/versions.txt"
+          const lock = require('./RuntimeDependencies.lock.json');
+          console.log(`- Node: ${lock.node.version} (${lock.node.commit})`);
+          console.log(`- Python: ${lock.python.version} (${lock.python.release})`);
+          console.log(`- TypeScript: ${lock.typescript.version}`);
+          console.log(`- ios_system: ${lock.iosSystem.release} (${lock.iosSystem.commit})`);
+          console.log(`- Runtime bundle SHA-256: ${lock.runtimeBundle.sha256}`);
+          console.log(`- Node XCFramework SHA-256: ${lock.node.xcframeworkSha256}`);
+          NODE
+          {
+            echo 'Automated RuntimeCore update candidate. No automatic merge is enabled.'
+            echo "Maintained dependency base: ${{ github.ref_name }} @ ${{ github.sha }}"
+            echo
+            cat "$RUNNER_TEMP/versions.txt"
+            echo
+            echo "- Runtime build: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${RUNTIME_RUN}"
+            echo "- App/IPA build: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${APP_RUN}"
+            echo "- Candidate unsigned IPA size: ${IPA_SIZE} bytes"
+            echo "- Runtime bundle size: ${new_size} bytes (delta ${delta} bytes)"
+            echo '- Host tests, lock validation, localization validation, runtime smoke tests, and the Xcode app build passed.'
+          } > "$RUNNER_TEMP/pr-body.md"
+          gh pr create --base "${{ github.ref_name }}" --head "$BRANCH" \
+            --title 'Update pinned RuntimeCore dependencies' --body-file "$RUNNER_TEMP/pr-body.md"
+
+  linux-poc-controls:
+    name: Original Linux POC evidence controls
+    if: github.repository == 'davidpovarsky/hanlin-ai' && inputs.operation == 'linux-poc-controls'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact reviewed control sources
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            Scripts/Runtime
+            Scripts/CI
+            .github/workflows
+          persist-credentials: false
+      - name: Run required original controls and retain actual evidence
+        shell: python
+        run: |
+          import datetime, hashlib, json, os, pathlib, platform, re, subprocess, sys, time, traceback
+          
+          ROOT = pathlib.Path.cwd()
+          OUTPUT = ROOT / 'build/upstream-updates/linux-poc-controls'
+          SOURCE_FILES = (
+              '.github/workflows/check-runtime-dependency-updates.yml',
+              'Scripts/Runtime/Tests/test_updater_dispatcher.py',
+              'Scripts/Runtime/Tests/test_framework_artifact_sections.py',
+              'Scripts/Runtime/compare_framework_artifact_sections.py',
+              'Scripts/Runtime/linux-poc/test_vmm.py',
+              'Scripts/Runtime/linux-poc/test_vmm_benchmark.py',
+              'Scripts/Runtime/linux-poc/test_pairing.py',
+              'Scripts/Runtime/linux-poc/test_compatibility.py',
+              'Scripts/Runtime/linux-poc/compatibility_contract.py',
+              'Scripts/Runtime/linux-poc/compatibility_driver.py',
+              'Scripts/Runtime/linux-poc/compatibility/catalog.json',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures.json',
+              'Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db',
+              'Scripts/Runtime/linux-poc/compatibility/author_fixtures.py',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/node.js',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/python.py',
+              'Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh',
+              'Scripts/Runtime/linux-poc/vmm_driver.py',
+              'Scripts/Runtime/linux-poc/vmm_benchmark_driver.py',
+              'Scripts/Runtime/linux-poc/pairing_driver.py',
+              'Scripts/Runtime/linux-poc/run_poc.py',
+              'Scripts/Runtime/linux-poc/candidate_identity.py',
+              'Scripts/Runtime/linux-poc/rehearsal_driver.py',
+              'Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json',
+              'Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json',
+              'Scripts/Runtime/runtime_benchmark_evidence.py',
+              'Scripts/CI/analyze_performance_results.py',
+          )
+          SUITES = (
+              ('dispatcher', '.', [sys.executable, 'Scripts/Runtime/Tests/test_updater_dispatcher.py'], 24),
+              ('poc', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v',
+                                               'test_vmm', 'test_vmm_benchmark', 'test_pairing'], 91),
+              ('framework-identity', '.', [sys.executable, 'Scripts/Runtime/Tests/test_framework_artifact_sections.py'], 24),
+              ('compatibility', 'Scripts/Runtime/linux-poc', [sys.executable, '-m', 'unittest', '-v', 'test_compatibility'], 31),
+          )
+          
+          def require(value, why):
+              if not value:
+                  raise RuntimeError(why)
+          
+          def digest(path):
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+          
+          def git(*args):
+              return subprocess.check_output(['git', *args], cwd=ROOT, text=True, timeout=15).strip()
+          
+          OUTPUT.mkdir(parents=True, exist_ok=True)
+          report = {'schema': 1, 'status': 'RUNNING', 'operation': 'linux-poc-controls',
+                    'startedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                    'sourceSHA': os.environ.get('GITHUB_SHA'), 'runID': os.environ.get('GITHUB_RUN_ID'),
+                    'runAttempt': os.environ.get('GITHUB_RUN_ATTEMPT'), 'ref': os.environ.get('GITHUB_REF'),
+                    'workflowRef': os.environ.get('GITHUB_WORKFLOW_REF'),
+                    'pythonVersion': sys.version, 'pythonExecutable': sys.executable,
+                    'platform': platform.platform(), 'architecture': platform.machine(),
+                    'plannedSuites': [{'id': name, 'cwd': cwd, 'argv': argv, 'minimumTests': minimum}
+                                      for name, cwd, argv, minimum in SUITES],
+                    'executedSuites': [], 'runtimeAcceptance': False, 'physicalDeviceAcceptance': False,
+                    'distributionAllowed': False, 'scope': 'Pure controls only; no producer/guest/simulator command is configured'}
+          def save():
+              (OUTPUT / 'receipt.json').write_text(json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + '\n')
+          
+          save()
+          try:
+              require(sys.version_info >= (3, 9), 'Python3.9 or newer is required')
+              require(re.fullmatch(r'[0-9a-f]{40}', report['sourceSHA'] or ''), 'Missing exact source identity')
+              require(re.fullmatch(r'[1-9][0-9]*', report['runID'] or '') and
+                      re.fullmatch(r'[1-9][0-9]*', report['runAttempt'] or ''), 'Missing actual run/attempt identity')
+              require(git('rev-parse', 'HEAD') == report['sourceSHA'], 'Checkout is not the dispatched source SHA')
+              require(git('status', '--porcelain', '--untracked-files=no') == '', 'Tracked source is not pristine')
+              report['sourceTreeObjects'] = {name: git('rev-parse', 'HEAD:' + name)
+                                             for name in ('Scripts/Runtime', 'Scripts/CI', '.github/workflows/check-runtime-dependency-updates.yml')}
+              for name in SOURCE_FILES:
+                  require((ROOT / name).is_file() and not (ROOT / name).is_symlink(), 'Required control input missing: ' + name)
+              report['sourceFilesSHA256'] = {name: digest(ROOT / name) for name in SOURCE_FILES}
+              save()
+              for name, cwd, argv, minimum in SUITES:
+                  stdout = OUTPUT / (name + '.stdout.log'); stderr = OUTPUT / (name + '.stderr.log')
+                  row = {'id': name, 'argv': argv, 'cwd': cwd, 'minimumTests': minimum, 'status': 'RUNNING'}
+                  report['executedSuites'].append(row); save()
+                  started = time.monotonic()
+                  try:
+                      with stdout.open('wb') as out, stderr.open('wb') as err:
+                          result = subprocess.run(argv, cwd=ROOT / cwd, stdout=out, stderr=err, timeout=120, check=False)
+                      row['exitCode'] = result.returncode
+                      raw = stderr.read_text(errors='replace')
+                      match = re.search(r'\nRan (\d+) tests? in [^\n]+\n\nOK\n?\Z', raw)
+                      row['reportedTestCount'] = int(match[1]) if match else None
+                      require(result.returncode == 0 and match is not None and int(match[1]) >= minimum,
+                              'Required control suite failed, skipped tests or reported fewer tests: ' + name)
+                      row['status'] = 'PASS'
+                  except BaseException as error:
+                      row.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+                      raise
+                  finally:
+                      row['durationSeconds'] = time.monotonic() - started
+                      row['raw'] = {label: {'path': path.name, 'bytes': path.stat().st_size, 'sha256': digest(path)}
+                                    for label, path in (('stdout', stdout), ('stderr', stderr)) if path.is_file()}
+                      save()
+              require(git('status', '--porcelain', '--untracked-files=no') == '' and
+                      all(digest(ROOT / name) == value for name, value in report['sourceFilesSHA256'].items()),
+                      'Tracked control sources changed while running')
+              report['status'] = 'PASS'
+          except BaseException as error:
+              report.update(status='FAILED', error=type(error).__name__ + ': ' + str(error))
+              (OUTPUT / 'controller-error.log').write_text(traceback.format_exc())
+          finally:
+              report['finishedAt'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+              save()
+          print(json.dumps({'status': report['status'], 'sourceSHA': report['sourceSHA'],
+                            'executedSuites': len(report['executedSuites']), 'receipt': str(OUTPUT / 'receipt.json')}))
+          if report['status'] != 'PASS':
+              raise SystemExit(1)
+      - name: Retain exact control evidence on success or failure
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-poc-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/upstream-updates/linux-poc-controls
+          if-no-files-found: error
+          retention-days: 14
+
+  upstream:
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    name: Hanlin upstream acceptance
+    if: github.ref_name != 'main' && (inputs.operation != 'native-candidate' && inputs.operation != 'swiftpm-candidate' && inputs.operation != 'swiftpm-pin-only' && inputs.operation != 'linux-source-poc' && inputs.operation != 'linux-poc-controls')
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      UPDATE_OPERATION: ${{ inputs.operation || 'renovate' }}
+      CANDIDATE_PR: ${{ inputs.candidate_pr }}
+      UPSTREAM_PACKAGE: ${{ inputs.package_name }}
+      UPSTREAM_RUNTIME_BASELINE_RUN_ID: ${{ inputs.runtime_baseline_run_id || '42926628418' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.22.1'
+          cache: npm
+          cache-dependency-path: Scripts/Runtime/DependencyUpdates/package-lock.json
+      - name: Preflight actual automation toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/upstream-updates
+          { sw_vers; uname -m; xcodebuild -version; node --version; npm --version; df -h .; } > build/upstream-updates/preflight.log
+      - name: Install pinned updater tooling
+        working-directory: Scripts/Runtime/DependencyUpdates
+        run: |
+          npm ci --ignore-scripts --workspaces=false --no-audit --no-fund
+          npm rebuild re2 --foreground-scripts --workspaces=false
+          npm sbom --sbom-format cyclonedx > ../../../build/upstream-updates/tooling-sbom.json
+      - name: Validate actual Renovate configuration
+        run: node Scripts/Runtime/DependencyUpdates/node_modules/renovate/dist/config-validator.js --strict .renovaterc.json
+      - name: Test updater, drift and merge policy
+        run: |
+          node --test Scripts/Runtime/Tests/dependency-updates.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-source-monitor.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-inventory.test.mjs
+          python3 Scripts/Runtime/Tests/test_linux_source_poc.py
+          python3 Scripts/Runtime/Tests/test_swipterm_source_smoke.py
+          node --test Scripts/Runtime/Tests/upstream-host-accounting.test.mjs
+          node --test Scripts/Runtime/Tests/upstream-run-consumer.test.mjs Scripts/Runtime/Tests/upstream-check-lineage.test.mjs Scripts/Runtime/Tests/upstream-dispatch-synchronization.test.mjs Scripts/Runtime/Tests/upstream-protection-reader.test.mjs Scripts/Runtime/Tests/upstream-protection-access.test.mjs Scripts/Runtime/Tests/upstream-proof-handoff.test.mjs
+          python3 Scripts/Runtime/Tests/test_upstream_proof_reader.py
+          python3 Scripts/Runtime/Tests/test_updater_dispatcher.py
+          (cd Scripts/Runtime/linux-poc && python3 -m unittest -v test_vmm test_vmm_benchmark test_pairing)
+          python3 Scripts/Runtime/Tests/test_framework_artifact_sections.py
+          (cd Scripts/Runtime/linux-poc && python3 -m unittest -v test_compatibility)
+      - name: Inventory actual tracked graphs
+        run: node Scripts/Runtime/inventory-upstream-dependencies.mjs
+      - name: Audit supported upstream releases without editing pins
+        if: env.UPDATE_OPERATION == 'audit' || env.UPDATE_OPERATION == 'renovate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd AI_HLY/Downstream/RuntimeCore/Node/Host && npm ci --ignore-scripts --workspaces=false --no-audit --no-fund)
+          node Scripts/Runtime/update-runtime-dependencies.mjs --plan --include-native --report=build/upstream-updates/plan.json
+      - name: Run the single configured Renovate bot
+        if: env.UPDATE_OPERATION == 'renovate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RENOVATE_TOKEN: ${{ github.token }}
+          RENOVATE_BASE_BRANCH_PATTERNS: ${{ github.ref_name }}
+          RENOVATE_ONBOARDING: 'false'
+          RENOVATE_REQUIRE_CONFIG: ignored
+          RENOVATE_ALLOW_SCRIPTS: 'false'
+          RENOVATE_BINARY_SOURCE: global
+          LOG_FILE: build/upstream-updates/renovate.log
+        run: node Scripts/Runtime/run-upstream-bot.mjs "${{ github.repository }}" "${{ github.ref_name }}" apply "$UPSTREAM_PACKAGE"
+      - name: Authenticate candidate diff and upstream source pins
+        if: env.UPDATE_OPERATION == 'candidate' || env.UPDATE_OPERATION == 'failure-demo'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node Scripts/Runtime/prepare-upstream-verification.mjs "${{ github.repository }}" "$CANDIDATE_PR"
+      - name: Reproduce real failure gate on the candidate
+        if: env.UPDATE_OPERATION == 'failure-demo'
+        run: |
+          echo 'Intentional negative acceptance demonstration: merge gate must reject this actual failed run.'
+          exit 1
+      - name: Select actual embedded Host engine for candidate validation
+        if: env.UPDATE_OPERATION == 'candidate'
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24.5.0'
+      - name: Authenticate and stage the unchanged native binary origin
+        if: env.UPDATE_OPERATION == 'candidate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNTIME_CORE_ARTIFACT_RUN_ID: ${{ inputs.runtime_baseline_run_id }}
+        run: |
+          node Scripts/Runtime/upstream-host-accounting.mjs capture native-origin
+          python3 Scripts/Runtime/runtime_native_identity.py --verify-reuse
+          bash Scripts/Runtime/prepare-runtime-core.sh 2>&1 | tee build/upstream-updates/native-origin.log
+      - name: Prepare Host artifact or verify its same-run reuse
+        id: host-closure
+        if: env.UPDATE_OPERATION == 'candidate'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = 'v24.5.0'
+          node Scripts/Runtime/upstream-host-accounting.mjs capture host
+          bash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee build/upstream-updates/host.log
+          node Scripts/Runtime/validate-runtime-lock.mjs
+          cp build/runtime-host/host-metadata.json build/upstream-updates/host-metadata.json
+      - name: Generate source lock SBOM and complete candidate receipt
+        if: env.UPDATE_OPERATION == 'candidate'
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd AI_HLY/Downstream/RuntimeCore/Node/Host && npm sbom --package-lock-only --omit=dev --sbom-format cyclonedx) > build/upstream-updates/host-sbom.json
+          node Scripts/Runtime/record-upstream-receipt.mjs
+      - name: Preserve complete candidate Host artifact
+        if: always() && env.UPDATE_OPERATION == 'candidate' && steps.host-closure.outcome == 'success'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: upstream-host-${{ github.run_id }}
+          path: build/runtime-host
+          if-no-files-found: error
+          retention-days: 14
+      - name: Hand off bot-generated candidate proof through the original consumer
+        if: always() && (env.UPDATE_OPERATION == 'candidate' || env.UPDATE_OPERATION == 'failure-demo')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node Scripts/Runtime/dispatch-upstream-proof.mjs "${{ github.repository }}" "$CANDIDATE_PR"
+      - name: Retain original evidence even on failed/blocked verification
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: upstream-proof-${{ github.run_id }}
+          path: build/upstream-updates
+          if-no-files-found: error
+          retention-days: 14
+
+  swiftpm:
+    permissions:
+      actions: write
+      contents: write
+      pull-requests: write
+    name: Hanlin SwiftPM upstream acceptance
+    if: github.ref_name != 'main' && (inputs.operation == 'swiftpm-candidate' || inputs.operation == 'swiftpm-pin-only')
+    runs-on: xcode-27
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify authoritative SwiftPM manifest constraints
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/upstream-updates
+          python3 Scripts/Runtime/Tests/test_swiftpm_pin.py 2>&1 | tee build/upstream-updates/pin-semantic-tests.log
+          python3 Scripts/Runtime/verify-swiftpm-pin.py Packages/HanlinSkillFormat 6.2.2 jpsim/Yams a27b21e0c81c5bf42049b897a62aaf387e80f279 > build/upstream-updates/pin-semantic-receipt.json
+      - name: Execute actual pinned SwiftPM baseline and candidate
+        if: inputs.operation == 'swiftpm-candidate'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 Scripts/Runtime/verify-swiftpm-update.py "${{ github.repository }}" "${{ inputs.candidate_pr }}"
+      - name: Retain original SwiftPM evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: upstream-swiftpm-proof-${{ github.run_id }}
+          path: build/upstream-updates
+          if-no-files-found: error
+          retention-days: 14
+
+  linux-source:
+    name: Original SwiptermKit ${{ matrix.stage }} source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc'
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        stage: [guest, kernel]
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      SOURCE_STAGE: ${{ matrix.stage }}
+      SWIPTERM_SOURCE_PROFILE: ${{ inputs.source_profile || 'original-0801' }}
+      SWIPTERM_NATIVE_EXECUTOR: ${{ inputs.source_native_executor || 'hosted' }}
+    steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: |
+            Scripts/Runtime
+            Scripts/CI
+            .github/workflows
+          persist-credentials: false
+      - name: Validate source identity controls and canonical rehearsal once
+        if: matrix.stage == 'guest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/Tests/test_linux_source_poc.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_local_continuation.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_profiles.py
+          python3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_smoke.py
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_rehearsal test_vmm test_vmm_benchmark test_pairing)
+          python3 hanlin/Scripts/Runtime/Tests/test_framework_artifact_sections.py
+          (cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_compatibility)
+      - name: Select and receipt the immutable source profile before upstream checkout
+        id: source-profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: ${{ steps.source-profile.outputs.source_revision }}
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Install original Linux producer prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "evidence/$SOURCE_STAGE"
+          sudo apt-get update 2>&1 | tee "evidence/$SOURCE_STAGE/apt-update.log"
+          sudo apt-get install -y --no-install-recommends bc bison ca-certificates ccache clang curl flex gcc git kmod libc6-dev lld llvm make perl python3 rsync xz-utils 2>&1 | tee "evidence/$SOURCE_STAGE/apt-install.log"
+          echo '/usr/lib/ccache' >> "$GITHUB_PATH"
+          { printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"; uname -a; go version; python3 --version; clang --version; gcc --version; ld.lld --version; llvm-config --version; make --version; xz --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/preflight.log"
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > "../evidence/$SOURCE_STAGE/go-modules.json"
+          go mod verify 2>&1 | tee "../evidence/$SOURCE_STAGE/go-mod-verify.log"
+          git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/module-retention.log"
+      - name: Run the original guest or kernel producer
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run "./internal/cmd/build_$SOURCE_STAGE" 2>&1 | tee "../evidence/$SOURCE_STAGE/producer.log"
+      - name: Hash stage outputs and retain corresponding source
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        shell: bash
+        run: |
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Retain raw producer evidence and exact intermediate inputs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-${{ matrix.stage }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/${{ matrix.stage }}
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+
+  linux-source-native:
+    name: Original SwiptermKit hosted Apple source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc' && (inputs.source_native_executor == '' || inputs.source_native_executor == 'hosted')
+    needs: linux-source
+    permissions:
+      contents: read
+      actions: read
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      SOURCE_STAGE: native
+      SWIPTERM_SOURCE_PROFILE: ${{ inputs.source_profile || 'original-0801' }}
+      SWIPTERM_NATIVE_EXECUTOR: ${{ inputs.source_native_executor || 'hosted' }}
+    steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+            printf 'AARCHMRS_DIR=%s/aarchmrs\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: Scripts/Runtime
+          persist-credentials: false
+      - name: Select and receipt the immutable source profile before upstream checkout
+        id: source-profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: ${{ steps.source-profile.outputs.source_revision }}
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Capture actual hosted Apple toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/native
+          {
+            printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            sw_vers; uname -m; go version; python3 --version
+            xcode-select -p; xcodebuild -version; xcrun clang --version; xcrun swift --version
+            xcodebuild -showsdks
+            for sdk in macosx iphoneos iphonesimulator; do
+              printf 'Selected SDK: %s\n' "$sdk"
+              xcrun --sdk "$sdk" --show-sdk-path
+              xcrun --sdk "$sdk" --show-sdk-version
+              xcrun --sdk "$sdk" --show-sdk-build-version
+            done
+            df -h .
+          } > evidence/native/toolchain.log
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage native --source swipterm-source --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee evidence/native/preflight.log
+      - name: Download same-run original guest output
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-guest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/guest
+      - name: Download same-run original kernel outputs
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/kernel
+      - name: Authenticate and stage all four inputs before native execution
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py verify-inputs --stage native --source swipterm-source --incoming incoming --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > ../evidence/native/go-modules.json
+          go mod verify 2>&1 | tee ../evidence/native/go-mod-verify.log
+          git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage native --source swipterm-source --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee evidence/native/module-retention.log
+      - name: Run the original native producer with staged inputs
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run ./internal/cmd/build_libswipterm 2>&1 | tee ../evidence/native/producer.log
+      - name: Retain rebuilt archives, exact sources and comparison hashes
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage native --source swipterm-source --output evidence/native --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Execute canonical JIT-disabled POC against the freshly rebuilt frameworks
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py smoke --stage native --source swipterm-source --output evidence/native --workspace "$RUNNER_TEMP/swipterm-source-functional" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Retain raw source build evidence without publishing a release
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/native
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+

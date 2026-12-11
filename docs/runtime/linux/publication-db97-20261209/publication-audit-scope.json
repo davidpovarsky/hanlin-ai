@@ -1,0 +1,58 @@
+{
+  "allProductFlagsFalse": true,
+  "auditAtUTC": "2026-12-09T02:53:35.381443+00:00",
+  "documentationIncrement": {
+    "allChangedFilesUTF8AndNULFree": true,
+    "bytes": 7919230,
+    "deletedPaths": [],
+    "documentationOnlyClaim": true,
+    "files": 822
+  },
+  "head": "db97a082004248672ec99e5380e43da5590c5527",
+  "historicalCIScopedReuse": {
+    "attempt": 1,
+    "newCICoverageClaimed": false,
+    "runID": 48150539677,
+    "unchangedConsumedFiles": 39,
+    "wholeRuntimeTreeEqualityClaimed": false
+  },
+  "historicalPublishedField": false,
+  "inventoryParity": {
+    "allFiveExplicitInputBlobsUnchanged": true,
+    "allPathsAndGitBlobsUnchanged": true,
+    "explicitInputBlobCount": 5,
+    "inventoryGeneratorRerunByThisClosure": false,
+    "manifestAndLockPaths": 1935,
+    "originalExclusionsApplied": true,
+    "originalInventorySourceHead": "82b485c3a96feb708811d2b9c670e8979455ff87",
+    "originalR4SelectorCorrectionRetained": true
+  },
+  "kind": "SAFE_ACCEPTED_AUDIT_SCOPE_PROJECTION",
+  "monitorPayloadSHA256Unchanged": true,
+  "newCICoverageClaimed": false,
+  "ownerReconciliation": {
+    "hostTreeAtBoth": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "newMiniAppsRevision": "2b9beac4be47617b669bf09dc64eeb73db0f9a75",
+    "newThreeOwnerQueryInFollowupAudit": false,
+    "oldMiniAppsRevision": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "originalExpectedObservedMismatchPreserved": true,
+    "reportSHA256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19",
+    "retainedCaptureFinishedUTC": "2026-12-09T02:43:04.643199+00:00",
+    "runtimeAcceptanceTransferred": false,
+    "sixSelectedSourcesEqual": true
+  },
+  "previousPublishedHead": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+  "protectedProductParity": {
+    "referenceCommit": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+    "scopeCount": 5,
+    "source": "Saved accepted audit"
+  },
+  "schema": 1,
+  "scopeLimit": "These are the bounds recorded by the saved accepted audit. This closure reads those records; it does not rerun inventory, CI, product parity, source reconciliation or tests.",
+  "sourceRecord": {
+    "bytes": 286676,
+    "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/publication-audit-g4-cohort.json",
+    "sha256": "0b1959013e9c8ee90edacab99af8283e4ba8bb7061def07182677e59b44dfd55"
+  },
+  "wholeRuntimeTreeEqualityClaimed": false
+}

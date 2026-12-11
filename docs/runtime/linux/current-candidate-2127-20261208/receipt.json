@@ -1,0 +1,49 @@
+{
+  "commands": [
+    {
+      "bytes": 2052,
+      "exitCode": 0,
+      "name": "kit-latest-release",
+      "observed": {
+        "assets": [],
+        "draft": false,
+        "html_url": "https://github.com/swipt-automation/SwiptermKit/releases/tag/0.2.2026120804",
+        "id": 473751750,
+        "immutable": false,
+        "prerelease": false,
+        "published_at": "2026-12-08T13:08:39Z",
+        "tag_name": "0.2.2026120804",
+        "target_commitish": "main",
+        "updated_at": "2026-12-08T13:08:39Z"
+      },
+      "sha256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    {
+      "bytes": 16817,
+      "exitCode": 0,
+      "name": "kit-main",
+      "observed": {
+        "committed": "2026-12-08T12:56:29Z",
+        "html_url": "https://github.com/swipt-automation/SwiptermKit/commit/3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "sha": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+      },
+      "sha256": "a7b7f4b2ba0ae269c16e15bbebf3128e991135a5edc44febae37d162dab7debe"
+    },
+    {
+      "bytes": 26429,
+      "exitCode": 0,
+      "name": "own-pr48",
+      "observed": {
+        "base": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+        "bodySHA256": "c4c18b061a000fe9af04195c2ffa6bf98779c2a28e12eb1010991f056942cbdd",
+        "draft": true,
+        "head": "202fb176545125edf45f8ff2a39b67f21ebcef9f",
+        "state": "open"
+      },
+      "sha256": "c748926e4bf4030b1217adaa94a4fcd12146a0e93a671f008bda6c1e6a722858"
+    }
+  ],
+  "directory": "/Users/m1/builds/hanlin-linux-current-candidate-check-ff770f81-2126",
+  "observedAtUTC": "2026-12-08T21:26:53.812156+00:00",
+  "scope": "Read-only exact official candidate and own existing PR; no branch/cache/workspace mutation"
+}

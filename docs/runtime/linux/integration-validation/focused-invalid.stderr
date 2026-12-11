@@ -1,0 +1,7 @@
++ perf_flags=()
++ '[' false '!=' true ']'
++ [[ '' != *\H\a\n\l\i\n\U\I\P\e\r\f\o\r\m\a\n\c\e\U\I\T\e\s\t\s* ]]
++ perf_flags+=("--no-require-canonical-flows")
++ perf_flags+=("--unselected-reason" "Affected validation did not select the canonical performance suite")
++ python3 Scripts/CI/analyze_performance_results.py --log-dir /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-j3s9z_05 --output-json /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-j3s9z_05/performance-summary.json --output-markdown /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-j3s9z_05/performance-summary.md --github-step-summary /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-j3s9z_05/step-summary.md --xcode-version WORKFLOW_FIXTURE --runner-arch WORKFLOW_FIXTURE --platform 'iOS Simulator SDK WORKFLOW_FIXTURE' --configuration Release --no-require-canonical-flows --unselected-reason 'Affected validation did not select the canonical performance suite'
+Performance validation failed on hard regression gates.

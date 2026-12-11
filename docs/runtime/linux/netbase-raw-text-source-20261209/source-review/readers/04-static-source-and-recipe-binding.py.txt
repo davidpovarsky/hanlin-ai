@@ -1,0 +1,121 @@
+from pathlib import Path
+import subprocess,os,json,hashlib,ast,copy,base64
+repo=Path("/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81");rev="d51797c9192d1f07e8723fa82b84cd623ffebdd2";prefix="docs/runtime/linux/netbase-raw-text-source-20261209"
+out=Path("/Users/m1/builds/hanlin-linux-netbase-raw-source-review-ff770f81")
+env=dict(os.environ);env["GIT_OPTIONAL_LOCKS"]="0"
+def git(*args):
+ p=subprocess.run(["/usr/bin/git","-C",str(repo),*args],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=10)
+ assert not p.stderr
+ return p.stdout
+def sha(b):return hashlib.sha256(b).hexdigest()
+def blob(b):return hashlib.sha1(("blob "+str(len(b))+"\0").encode()+b).hexdigest()
+def get(rel):return git("show",rev+":"+prefix+"/"+rel)
+manifest_raw=get("manifest.json");manifest=json.loads(manifest_raw)
+assert sha(manifest_raw)=="8567ed8f40a91b71f9cf95526e82dfeb4172f4b99dc5810c6706dc03a4c71871"
+entries=manifest["files"];assert len(entries)==22 and len({x["path"] for x in entries})==22
+files={};source_bindings=[]
+for entry in entries+[{"path":"manifest.json","bytes":len(manifest_raw),"sha256":sha(manifest_raw)}]:
+ rel=entry["path"];assert not Path(rel).is_absolute() and ".." not in Path(rel).parts
+ b=get(rel);p=repo/prefix/rel
+ assert len(b)==entry["bytes"] and sha(b)==entry["sha256"] and p.is_file() and not p.is_symlink()
+ assert all(not x.is_symlink() for x in p.parents if x!=repo.parent)
+ assert p.read_bytes()==b;b.decode("utf-8");files[rel]=b
+ source_bindings.append({"path":prefix+"/"+rel,"bytes":len(b),"sha256":sha(b),"gitBlob":blob(b),"worktreeEqualsGit":True})
+assert sum(x["bytes"] for x in source_bindings)==225177
+tree=git("ls-tree","-r",rev,"--",prefix).decode().splitlines()
+assert sorted(x.split("\t",1)[1] for x in tree)==sorted(x["path"] for x in source_bindings)
+assert all(x.split()[0] in ("100644","100755") for x in tree)
+batch=json.loads(files["batch-plan.json"]);profiles=batch["profiles"]
+assert [p["profile"] for p in profiles]==["netbase-protocols","netbase-services"]
+original=git("show","579a452ef1b8d75661f8226527f3373d410ff212:docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py")
+assert len(original)==30028 and sha(original)=="b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+def parsed(raw):
+ text=raw.decode();lines=text.splitlines(keepends=True);t=ast.parse(text)
+ defs={n.name:(n,"".join(lines[n.lineno-1:n.end_lineno])) for n in t.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
+ return text,t,defs
+old_text,ot,od=parsed(original)
+profile_observations=[];profile_trees=[]
+for profile in profiles:
+ name=profile["profile"];body=files[name+"/collect_raw_text.py"];text,tree,defs=parsed(body);profile_trees.append(tree)
+ plan=json.loads(files[name+"/plan.json"]);reuse=json.loads(files[name+"/original-reuse.json"]);scope=json.loads(files[name+"/source-scope.json"])
+ assert sha(body)==plan["collectorSHA256"]==profile["collector"]["sha256"]
+ assert sha(files[name+"/plan.json"])==profile["plan"]["sha256"]
+ assert sha(files[name+"/reference-bindings.json"])==plan["referenceBindingsSHA256"]
+ assert sha(files[name+"/source-scope.json"])==plan["sourceScopeSHA256"]
+ helpers=[]
+ for h in reuse["unchangedHelpers"]:
+  d=h["name"]
+  assert defs[d][1]==od[d][1] and ast.dump(defs[d][0],include_attributes=False)==ast.dump(od[d][0],include_attributes=False)
+  assert len(defs[d][1].encode())==h["bytes"] and sha(defs[d][1].encode())==h["sha256"]
+  helpers.append(h)
+ assert len(helpers)==9
+ assert set(reuse["archiveOnlyDefinitionsAbsent"])=={"safe_name","safe_link","physical_tar_inventory","inspect_archive"}
+ assert all(x not in defs for x in reuse["archiveOnlyDefinitionsAbsent"])
+ imports=[ast.unparse(n) for n in tree.body if isinstance(n,(ast.Import,ast.ImportFrom))]
+ assert all(x not in "\n".join(imports) for x in ("gzip","tarfile","tempfile","posixpath","PurePosixPath"))
+ expected_digest=od["digest_file"][1].replace("COMPRESSED_CAP","BODY_CAP").replace("received file exceeds compressed cap","received file exceeds raw-body cap")
+ assert defs["digest_file"][1]==expected_digest
+ old_stream=od["collect"][1].split("    connection = ",1)[1].split("    identity = digest_file(raw)",1)[0]
+ new_stream=defs["collect"][1].split("    connection = ",1)[1].split("    identity = digest_file(raw)",1)[0]
+ expected_stream=old_stream.replace("COMPRESSED_CAP","BODY_CAP")
+ for row in reuse["transportFixedStringSubstitutions"]:
+  assert expected_stream.count(row["old"])==1
+  expected_stream=expected_stream.replace(row["old"],row["new"],1)
+ assert new_stream==expected_stream
+ old_tail=od["main"][1].split("    except BaseException as exc:",1)[1]
+ new_tail=defs["main"][1].split("    except BaseException as exc:",1)[1]
+ assert old_tail==new_tail
+ assert plan["bounds"]=={"maximumHTTPRequests":1,"requestDeadlineSeconds":20,"workDeadlineSeconds":570,"closeoutReserveSeconds":30,"outerTotalDeadlineSeconds":600,"maximumRawBodyBytes":1048576,"maximumHTTPHeaderBytes":65536,"errorResponsePrefixBytes":65536,"maximumMetadataBytes":8388608,"maximumOwnedStorageBytes":67108864,"redirects":0,"retries":0,"alternateURLs":0}
+ assert plan["expectedPayloadBytes"] is None and plan["expectedPayloadSHA256"] is None and plan["sourceInputKind"]=="RAW_TEXT"
+ constants={n.targets[0].id:n.value.value for n in tree.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and isinstance(n.value,ast.Constant)}
+ for key,plan_key in [("URL","url"),("PAYLOAD_NAME","payloadFilename"),("EXPECTED_SHA512","expectedSHA512"),("APORTS_REVISION","aportsRevision")]:
+  assert constants[key]==plan[plan_key]
+ m=plan["literalAliasMapping"]
+ assert m["alias"]==constants["PAYLOAD_NAME"] and m["url"]==constants["URL"] and m["httpPath"]==constants["HTTP_PATH"] and m["rawSourceToken"]==constants["RAW_SOURCE_TOKEN"]
+ assert m["expectedSHA512"]==constants["EXPECTED_SHA512"] and m["rawVersionAssignment"]=="_nbver=6.4" and m["genericExpansion"] is False and m["remoteCommitVerified"] is False
+ profile_observations.append({"profile":name,"collectorSHA256":sha(body),"planSHA256":sha(files[name+"/plan.json"]),"helpers":helpers,"transportStreamEqualAfterExactlyListedChanges":True,"transportChanges":reuse["transportFixedStringSubstitutions"],"digestCapSpecializationOnly":True,"mainFailureFinallyReturnTailByteEqual":True,"archiveOnlyDefinitionsAndImportsAbsent":True,"imports":imports,"fixedAlias":m,"bounds":plan["bounds"],"operativePlanFlag":"--expected-plan-sha256"})
+class Norm(ast.NodeTransformer):
+ def visit_Constant(self,n):return ast.copy_location(ast.Constant("<string>"),n) if type(n.value) is str else n
+assert ast.dump(Norm().visit(copy.deepcopy(profile_trees[0])),include_attributes=False)==ast.dump(Norm().visit(copy.deepcopy(profile_trees[1])),include_attributes=False)
+lists=[[n.value for n in ast.walk(t) if isinstance(n,ast.Constant) and type(n.value) is str] for t in profile_trees]
+assert len(lists[0])==len(lists[1])
+changes=[{"protocols":a,"services":b} for a,b in zip(*lists) if a!=b]
+claimed=json.loads(files["analysis/profile-pair-parity.json"])
+assert len(changes)==18 and changes==claimed["exactFixedStringDifferences"]
+bindings=json.loads(files["netbase-protocols/reference-bindings.json"])
+assert files["netbase-protocols/reference-bindings.json"]==files["netbase-services/reference-bindings.json"]
+docs={};ref_obs=[]
+for row in bindings["documents"]:
+ b=git("show",row["gitCommit"]+":"+row["path"])
+ assert len(b)==row["bytes"]<=1048576 and sha(b)==row["sha256"] and blob(b)==row["gitBlobID"]
+ docs[Path(row["path"]).name]=b
+ ref_obs.append({**row,"retainedGitObjectMatches":True})
+ledger=json.loads(docs["source-coverage.json"]);origins=[x for x in ledger["originGroups"] if x["originPackage"]=="alpine-baselayout"]
+assert len(origins)==1
+origin=origins[0];recipe=docs["APKBUILD"];api=json.loads(docs["response.body"]);lex=json.loads(docs["lexical-declarations.json"]);response=json.loads(docs["response-receipt.json"]);request=json.loads(docs["request.json"]);auth=json.loads(docs["authenticated-source.json"])
+assert base64.b64decode(api["content"],validate=True)==recipe
+assert api["ref"]==api["commit_id"]==auth["ref"]==auth["commit_id"]==origin["aportsCommitDeclared"]=="5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65"
+assert api["content_sha256"]==auth["decodedSHA256"]==sha(recipe)
+assert api["blob_id"]==auth["computedGitBlob"]==blob(recipe)
+assert response["responseBodySHA256"]==sha(docs["response.body"]) and response["decodedRecipeSHA256"]==sha(recipe)
+assert request["url"]==response["responseURL"] and request["expectedPath"]=="main/alpine-baselayout/APKBUILD"
+assert lex["declarations"]==origin["rawRecipeDeclarations"]
+packages={(x["name"],x["version"],x["architecture"]) for x in origin["packages"]}
+assert packages=={("alpine-baselayout","3.8.0-r0","aarch64"),("alpine-baselayout-data","3.8.0-r0","aarch64")}
+text=recipe.decode();assert [x for x in text.splitlines() if x.startswith("_nbver=")]==["_nbver=6.4"]
+rawsource=[x for x in lex["declarations"] if x["name"]=="source"];assert len(rawsource)==1 and rawsource[0]["simpleLexicalCaptureComplete"] is True
+checks=[x for x in lex["declarations"] if x["name"]=="sha512sums"];assert len(checks)==1
+pairs=[line.split() for line in checks[0]["literalValueIfUnambiguous"].strip().splitlines()]
+assert all(len(p)==2 for p in pairs)
+table={n:h for h,n in pairs}
+assert len(table)==len(pairs)==14 and table=={r["filename"]:r["declaredSHA512"] for r in origin["literalChecksumRows"]}
+for profile in profile_observations:
+ m=profile["fixedAlias"]
+ assert table[m["alias"]]==m["expectedSHA512"]
+ assert rawsource[0]["rawAssignmentOrFirstLine"].splitlines().count("\t"+m["rawSourceToken"])==1
+ assert text.count(rawsource[0]["rawAssignmentOrFirstLine"])==1
+observation={"schema":1,"sourceCommit":rev,"sourceFiles":source_bindings,"sourceTotalBytes":225177,"profiles":profile_observations,"profilePairASTEqualExcept18FixedStrings":True,"profilePairStringChanges":changes,"referenceDocuments":ref_obs,"fixedRecipe":{"sha256":sha(recipe),"gitBlob":blob(recipe),"bytes":len(recipe),"APIBase64NoRepairNeeded":True,"all14Checksums":[{"filename":n,"declaredSHA512":h} for n,h in table.items()],"installedPackageIdentities":sorted(packages),"soleRawVersionLine":"_nbver=6.4","fullRawSourceDeclaration":rawsource[0]["rawAssignmentOrFirstLine"]},"operations":{"collectorImport":0,"collectorExecution":0,"tests":0,"network":0,"archiveOpen":0,"signature":0,"actualOutputOrCapacityProbe":0,"rootOrOwnerMutation":0}}
+b=(json.dumps(observation,indent=2,sort_keys=True)+"\n").encode()
+p=out/"observations/02-structural-and-recipe-bindings.json"
+with p.open("xb") as f:f.write(b)
+print(json.dumps({"observation":{"path":str(p),"bytes":len(b),"sha256":sha(b)},"sourceFiles":23,"sourceBytes":225177,"profiles":2,"helpersPerProfile":9,"pairStringChanges":18,"referenceDocuments":7,"allChecksumRows":14,"savedAPIBase64Compatible":True,"actualRequests":0}))

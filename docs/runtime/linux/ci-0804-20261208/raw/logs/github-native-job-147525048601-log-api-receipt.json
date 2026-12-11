@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "--hostname",
+    "github.com",
+    "--allow-escape-sequences",
+    "repos/davidpovarsky/hanlin-ai/actions/jobs/147525048601/logs"
+  ],
+  "startedAt": "2026-12-08T14:38:19.908920+00:00",
+  "finishedAt": "2026-12-08T14:38:20.894041+00:00",
+  "exitCode": 1,
+  "stdout": {
+    "path": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-native-job-147525048601-api.log",
+    "sizeBytes": 215,
+    "sha256": "c8c65dad6e039fbd0df290052938e55778684187a43f07b0e1357a694f631f2f"
+  },
+  "stderr": {
+    "path": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/logs/github-native-job-147525048601-api.stderr",
+    "sizeBytes": 13,
+    "sha256": "6c5ec582d3b25e97273d17fd4088d0e13837c8384ee94aba555afc35856ec3ae"
+  }
+}

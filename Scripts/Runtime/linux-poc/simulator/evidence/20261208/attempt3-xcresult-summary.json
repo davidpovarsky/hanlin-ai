@@ -1,0 +1,15 @@
+{
+  "command": [
+    "xcrun",
+    "xcresulttool",
+    "get",
+    "test-results",
+    "summary",
+    "--path",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/SimulatorPOCAttempt3.xcresult",
+    "--compact"
+  ],
+  "exit": 0,
+  "stdout": "{\"devicesAndConfigurations\":[{\"device\":{\"architecture\":\"arm64\",\"deviceId\":\"3A73CCDD-42D6-464B-9E94-2C79BBCA23A0\",\"deviceName\":\"HanlinLinuxPOC-ff770f81-d4f31c\",\"modelName\":\"iPhone 17\",\"osBuildNumber\":\"24A434\",\"osVersion\":\"27.0\",\"platform\":\"iOS Simulator\"},\"expectedFailures\":0,\"failedTests\":0,\"passedTests\":1,\"skippedTests\":0,\"testPlanConfiguration\":{\"configurationId\":\"1\",\"configurationName\":\"Test Scheme Action\"}}],\"environmentDescription\":\"HanlinLinuxSimulatorPOC-Package \u00b7 Built with macOS 27.0\",\"expectedFailures\":0,\"failedTests\":0,\"finishTime\":1796728880.561,\"passedTests\":1,\"result\":\"Passed\",\"runtimeWarnings\":[],\"skippedTests\":0,\"startTime\":1796728867.441,\"statistics\":[],\"testFailures\":[],\"title\":\"Test - HanlinLinuxSimulatorPOC-Package\",\"topInsights\":[],\"totalTestCount\":1}\n",
+  "stderr": ""
+}

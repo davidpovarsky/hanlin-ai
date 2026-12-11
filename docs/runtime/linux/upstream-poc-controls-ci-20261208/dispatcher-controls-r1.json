@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+  ],
+  "baseCommit": "3249fce8570743688401efe39b93789e90bd996c",
+  "durationSeconds": 0.19529300000000005,
+  "exit": 1,
+  "guidanceUnchanged": {
+    "AGENTS.md": "9b44996af167f35c6e660695f651e4cfb20bd82b",
+    "PROJECT_AGENT_GUIDANCE.md": "5e8d8b3c195ddb5167dc68afac8c4590d0db76b4"
+  },
+  "schema": 1,
+  "scope": "Only affected dispatcher/CI receipt controls actually run; all GitHub/CI child suites are synthetic fixture endpoints; no91POC/comparator/native/hostedCI run",
+  "startedAt": "2026-12-08T17:25:01.024935+00:00",
+  "stderrSHA256": "b25927c1951260dfeac311f199ccff865936c318290ee0fb58250309002b5a96",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "testSHA256": "5ce5a3b9929df20020e424859372eb62499c9b9d4130ed0aee21b2f4d9cd87c3",
+  "workflowSHA256": "65ee3bf5e99fb5bfdbfdaed1b91197553de9c496117982118b1f2231b2ce1a94"
+}

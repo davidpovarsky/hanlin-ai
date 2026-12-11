@@ -1,0 +1,249 @@
+{
+  "acceptedCheckpoint": {
+    "accepted222SetSHA256": "a2f9ff7572109c696431ff2af96030a17763541edcc9add69766bc9d3dbc3794",
+    "acceptedRows": 222,
+    "bytes": 49097,
+    "gitBlobID": "06a4af623da2eea132c9e596e8268c4fcd00322c",
+    "historical202And204Preserved": true,
+    "newCustodyRows": 0,
+    "original266SetSHA256": "79c829a7de244f3f9104c81e7fee56d81d9b248476ac82c902f921cf40727cf9",
+    "originalRows": 266,
+    "otherUnresolvedRows": 12,
+    "path": "docs/runtime/linux/alpine-key18-results-20261209/root-intake.json",
+    "rootCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+    "scope": "This is the projection's saved accepted checkpoint, not a live-root or publication claim. Later separately owned operations are outside this review.",
+    "selected32SetSHA256": "4290f4e347c232c4ec3d255f4c63117276537cbb5a6118786d02e18ce0357546",
+    "selectedDistinctRows": 32,
+    "selectedIntersectionsWithAccepted": 0,
+    "selectedOrigins": 28,
+    "setEncoding": "Sorted arrays [origin, filename, declared SHA512], compact ASCII JSON plus one LF.",
+    "sha256": "d9eb9dc3bb62c3cd965a8af1b3d84b0f22b44d480abc60f94cca6e3d1e573f4f",
+    "unresolvedRows": 44
+  },
+  "blockingFindings": [],
+  "canonicalSourceReferences": [
+    {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "checks": [
+    {
+      "detail": "All ten public files and all 165 original private text files matched their saved byte counts and SHA256 identities. No archive body was opened.",
+      "name": "Public and original saved manifest integrity",
+      "result": "PASS"
+    },
+    {
+      "detail": "130 fixed commit/path text objects matched the retained bytes, Git blob IDs and SHA256 values: 118 recipe/authentication/lexical references, three original ledger/SBOM/current-intake references, seven lineage references and two historical checkpoint references. The local Git batch disabled lazy fetch; no live ref lookup or network retrieval occurred.",
+      "name": "Pinned Git correspondence",
+      "result": "PASS"
+    },
+    {
+      "detail": "The 40-origin map preserves all 56 installed origin/name/version/architecture/declared-license identities from the original SBOM and all 266 literal checksum keys from the retained source ledger. Thirty-eight lexical files and two explicitly method-only lexical records retain their different schemas.",
+      "name": "Installed identities and whole checksum universe",
+      "result": "PASS"
+    },
+    {
+      "detail": "Each selected filename, declared SHA512, fixed source token and literal URL substitution matched its retained recipe. The complete saved initial source declarations match the original lexical records for all 28 selected origins. No shell, conditional, loop, source or patch was evaluated.",
+      "name": "Fixed 32 literal mappings",
+      "result": "PASS"
+    },
+    {
+      "detail": "The 28 selected-origin saved authentication records match exact aports revision, API ref/commit/path, recipe byte count, content SHA256 and Git blob identity. This verifies retained record correspondence; it repeats no API request or signature operation.",
+      "name": "Selected authentication records",
+      "result": "PASS"
+    },
+    {
+      "detail": "The original 266-key universe, saved accepted 222-key set and exact selected 32-key set independently reconcile. The 32 are distinct, all unresolved at the pinned checkpoint, and disjoint from all 222 accepted keys. Twelve other unresolved rows remain outside this task.",
+      "name": "Finite accepted-set reconciliation",
+      "result": "PASS"
+    },
+    {
+      "detail": "The fixed 32-row map is byte-exact. The whole 40-origin map differs only by the 118 declared reference localPath removals and one historical apk-tools archive privatePath removal. The lineage removes only seven reference localPath fields; the historical204 references remove only two. All other compared JSON content and source-time checkpoint labels are preserved.",
+      "name": "Safe projection correspondence",
+      "result": "PASS"
+    },
+    {
+      "detail": "README, qualification, lineage and safe correction descriptions consistently preserve zero new custody, source-only status, historical reader mistakes, unchanged original caps and unobserved payload/layout/notice properties. The later separate npm source or actual result is not imported into this snapshot.",
+      "name": "Limit and history representation",
+      "result": "PASS"
+    }
+  ],
+  "closedAtUTC": "2026-12-09T06:21:25.229045+00:00",
+  "disposition": "RETAINED_SAFE_32_METADATA_PROJECTION_CONSISTENT",
+  "independentObservationDigests": [
+    {
+      "bytes": 658193,
+      "label": "00-safe-public-snapshot.json",
+      "sha256": "1a0cad7ede4d02175e4467f08b57f1ae95a50d0efa924fdac42fdf85a69da4b7"
+    },
+    {
+      "bytes": 3654549,
+      "label": "01-original-qualification-snapshot.json",
+      "sha256": "c536be0abcd9fda26aab595ca4ffb72ef4605ef03d1fa809321dcd8ac4552553"
+    },
+    {
+      "bytes": 256093,
+      "label": "02-current222-saved-inputs.json",
+      "sha256": "468e022122a832182beb42b4cfd486020759cfba54434cd5b5dd3ed172e23857"
+    },
+    {
+      "bytes": 20558,
+      "label": "03-projection-and-fixed-set-review.json",
+      "sha256": "d3cc2ea1cb4fa14276a19a8e74c7911ddcfd2bedb1caf65b87aba6b8efb709c4"
+    },
+    {
+      "bytes": 67670,
+      "label": "04-pinned-git-and-authentication-review.json",
+      "sha256": "52d3111c0bdfd21c8968c32402396451843e41f5f012aceb04701f72d7b0a869"
+    }
+  ],
+  "inheritedOriginalLimits": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "noticeAggregateBytes": 4194304,
+    "noticeFiles": 32,
+    "noticePerFileBytes": 262144,
+    "outerSeconds": 600,
+    "ownedStorageBytes": 100663296,
+    "physicalHeadersAndLogicalMembersEach": 10000,
+    "redirects": 0,
+    "requestSeconds": 120,
+    "requests": 1,
+    "retries": 0,
+    "status": "Lineage description only, not new-profile approval or compatibility evidence.",
+    "workSeconds": 570
+  },
+  "limitations": [
+    "At the qualification snapshot, all 32 body bytes, actual compression/layout, compressed/expanded size, HTTP status/redirect behavior, members, notice completeness and resulting body SHA256 remain unobserved by this projection.",
+    "Filename hints do not establish format. Fourteen declarations are outside the reviewed gzip-only parser; no decoder expansion or larger limit is qualified.",
+    "Recipe SHA512 is an exact future body requirement, not evidence that a body was retrieved or that an upstream release/tag is immutable.",
+    "The original notice selector and finite caps do not prove complete notices or corresponding source. In particular, the npm recipe's declared removal of bundled notice candidates is not legal clearance.",
+    "Source-time 202/204 labels, the separate accepted222 checkpoint, prior reader failures and later separately owned operations remain distinct.",
+    "No new source/profile, live host capacity, collection authorization, G0/G1, legal, security, distribution or product acceptance is established."
+  ],
+  "mappingQualifications": {
+    "actualFormatsObserved": false,
+    "auxiliaryCases": [
+      "bash",
+      "expat",
+      "gcc",
+      "hdrhistogram-c",
+      "llhttp",
+      "sqlite"
+    ],
+    "dataNotRelabeledAsCorrespondingSource": true,
+    "declarationCategories": {
+      "icuData": 1,
+      "icuPrebuiltBinaryData": 2,
+      "ordinaryReleaseOrSourceDistribution": 29
+    },
+    "gcc": "The retained release token occurs in both the original comment and the active source declaration; both occurrences are preserved. No branch or computed package-name evaluation is inferred.",
+    "llhttp": "A full commit literal in the fixed URL is source metadata only. No remote Git object or archive subtree identity was verified.",
+    "outsideOriginalGzipParser": 14,
+    "sourceFormatHints": {
+      "bzip2Tar": 2,
+      "gzipTar": 18,
+      "xzTar": 8,
+      "zip": 4
+    },
+    "sqlite": "The fixed numeric alias is anchored to the exact retained checksum filenames and explicit literal mapping; original padding code was not evaluated."
+  },
+  "noReplay": {
+    "archiveBodyReads": 0,
+    "archiveParses": 0,
+    "collectorImportsOrRuns": 0,
+    "deviceProcessOrJobQueries": 0,
+    "hostCapacityProbes": 0,
+    "liveRefRefreshes": 0,
+    "nativeOperations": 0,
+    "networkRequests": 0,
+    "signatureOrKeyOperations": 0,
+    "sourceOrPatchExecution": 0,
+    "tests": 0
+  },
+  "privateReviewRetention": {
+    "bytes": 6027,
+    "rawRecordsPublished": false,
+    "sha256": "8f525e049beebc16765837347afc21679fc64a5fc560a62fab0f7d83945ea7d1"
+  },
+  "projectionCorrespondence": {
+    "fixedMapByteExact": true,
+    "historical204ReferenceLocalPathsRemoved": 2,
+    "inertRecipeTextNotTreatedAsObservedRuntimeArguments": true,
+    "lineageReferenceLocalPathsRemoved": 7,
+    "rawObservedOperationalRecordsPublishedByThisReview": false,
+    "removals": [
+      {
+        "count": 118,
+        "pointerPattern": "/originGroups/*/references/*/localPath"
+      },
+      {
+        "count": 1,
+        "pointer": "/originGroups/4/wholeLiteralChecksumUniverse/0/evidence/archive/privatePath"
+      }
+    ],
+    "wholeOriginMapPrivateFieldsRemoved": 119
+  },
+  "reviewer": "/root/quality_upstream",
+  "reviewerHistory": {
+    "corrections": [
+      {
+        "event": "The first reviewer assumed top-level files and encountered the existing analysis directory before a snapshot write. The succeeding reader used the exact manifest paths.",
+        "stage": "Public saved-file inventory"
+      },
+      {
+        "event": "The first reviewer used acceptedCheckpoint where the saved original uses currentAcceptedCheckpoint. The saved-field correction preserved the original record and completed only the remaining correspondence checks.",
+        "stage": "Historical checkpoint schema"
+      },
+      {
+        "event": "A local string-method typo stopped source construction before any remote call. The corrected authoring used indexOf; no original evidence or operation changed.",
+        "stage": "Continuation author preparation"
+      },
+      {
+        "event": "The successful bounded reader saved its result before an oversized display. The closed result was recovered from the saved tool response; no Git batch or validation was replayed.",
+        "stage": "Final Git review display"
+      }
+    ],
+    "originalHistoryPreserved": true,
+    "originalQualificationCorrections": "The original metadata-reader schema, draft URL, GCC token-count and one-field privacy corrections remain separately attributed to their author; they are not collection failures."
+  },
+  "schema": 1,
+  "scope": "Independent review of the frozen saved-text qualification and safe projection only. This report adds no source-custody row and authorizes no collection.",
+  "target": {
+    "exactFixedMap": {
+      "bytes": 201015,
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    "originalPrivateBytesIncludingManifest": 2716121,
+    "originalPrivateFilesIncludingManifest": 165,
+    "originalPrivateQualificationManifest": {
+      "bytes": 29245,
+      "sha256": "254f56f5b82084d4838b754b2f37e1bbd06016b27102a962b2d5a6c6ca9f519d"
+    },
+    "publicBytesIncludingManifest": 491997,
+    "publicFilesIncludingManifest": 10,
+    "publicManifest": {
+      "bytes": 1952,
+      "sha256": "fe87864fa9d405e02fc3032a68459a4cf94a6a200c3e3bf2c97cc6098aa48185"
+    },
+    "qualification": {
+      "bytes": 7955,
+      "sha256": "b0f4c08410187e28df635137e61e4322fdcd77f4ffa6c1e1ca9e6d41e32dbd36"
+    },
+    "qualificationClosedAtUTC": "2026-12-09T06:04:51.749498+00:00"
+  }
+}

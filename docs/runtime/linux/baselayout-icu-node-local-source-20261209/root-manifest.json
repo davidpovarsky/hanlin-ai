@@ -1,0 +1,826 @@
+{
+  "files": [
+    {
+      "bytes": 4308,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "f739ea0a58da2dcea3242a504bf6fc366686e819"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/README.md",
+      "sha256": "59bb1f67c168f8076dc4bac7829cc76c2a9dc245de9a09182b94a84f5bd30e27"
+    },
+    {
+      "bytes": 31450,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "9743afbf2d6320836ac20b0cb8966a2dd4c02241"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/collect_support.py",
+      "sha256": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38"
+    },
+    {
+      "bytes": 12664,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "25e9d479127bb2c6abd1b26f7962d46a2be0d0bd"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/collector-delta.patch",
+      "sha256": "509fe971aaf8f7c4bd618518338abb5cb69f51d4c8b6697bcfb685b5b90580f1"
+    },
+    {
+      "bytes": 11383,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "ecd7c8a516feb8eb2c73018c5d8c8c664b263246"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/plan.json",
+      "sha256": "1710d183aa22ba7d19a08e49a1abd9be88a8dd311275ca15346f73776606d8a6"
+    },
+    {
+      "bytes": 2259,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "464628a7346b623b067426d1f35381829674b23b"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/reference-bindings.json",
+      "sha256": "4fd7f4d25ef51dd84615579d52948a052a626324de562e4aa8e05658ac5a0c73"
+    },
+    {
+      "bytes": 2365,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "ace69816be96184eb48d4351ff4277b6b6b99820"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/reuse-analysis.json",
+      "sha256": "575387a5d687e0db0bf25dbb7652f4eddcc8dc00120b227437d3276d54ae74b1"
+    },
+    {
+      "bytes": 13741,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "3ea76f864dfc3e03a481ddee2f6d079e40a18810"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/source-scope.json",
+      "sha256": "4605208e4bb613b022188cc3757ec7c63e32ed830d916030773f7523cc9555d5"
+    },
+    {
+      "bytes": 7160,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "25acd600aaa19906ef272c245f546591fb7f413b"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/specification.json",
+      "sha256": "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c"
+    },
+    {
+      "bytes": 602,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "27f06738b3d1662e4ea69e2bbe5aef7467c63fae"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/authoring-history/author-attempt-r1-result.json",
+      "sha256": "584a6cf8f1b42b35ca9fbc948c711d6bb6fb0d8a31e118d1698086f28cca01c9"
+    },
+    {
+      "bytes": 42051,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "9d4a8f93fcdb8914202b4a4757163143fc5a3143"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/authoring-history/author-attempt-r1.py",
+      "sha256": "a85543e037d7166af6a74e6cc5bd6f9fd98c290c9d58ad5a88c0cdc4ba8706ee"
+    },
+    {
+      "bytes": 611,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "642200f1287473b76907e127d30c7affe7baf279"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/authoring-history/author-correction.json",
+      "sha256": "295740bc3ea7da5f91a7b1b8061c9ebec5892937dfb7e6494cde8f2cdbf48b02"
+    },
+    {
+      "bytes": 9111,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "9e34a102ce240fb601512d125bb30d6760a369cc"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/batch-plan.json",
+      "sha256": "15656016dd101bbaaab2f060b5446c84225d97bdd2f05bf45d044a856eb482ac"
+    },
+    {
+      "bytes": 953,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "50f5ab615adf65effe9bfcbe5a5b6e6a825f92fb"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/classification-reference.json",
+      "sha256": "354f61ae708957a5a831bb580815410ee77f562228df4cf07f2f61c4535e6aa2"
+    },
+    {
+      "bytes": 26149,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "f8b8f5514188624f48ae8524c6c136e4ec5d7a8e"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/cumulative-custody-binding.json",
+      "sha256": "968a9e3fc8d590d1473cbb5341e390c7754c36c96c49d5401d019dc720f5aa14"
+    },
+    {
+      "bytes": 31582,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "f4cd076d4de9379a7b897e02b7e633cd4f53e0e9"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collect_support.py",
+      "sha256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207"
+    },
+    {
+      "bytes": 12774,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "f56aa837fc5bf4571c9cf58cd0fc8969c5df7e70"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collector-delta.patch",
+      "sha256": "f7e411c2004a7b94749bc744476b4054ff153ca1dd8500845fff8794d2276b64"
+    },
+    {
+      "bytes": 7877,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "d1dc2c8781808fb8a6ab3d67d6f98739c4157b16"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/plan.json",
+      "sha256": "ea8bc84f92de12d2e350482f28b261c310450781d481cfde5e9423c71b23dd57"
+    },
+    {
+      "bytes": 2202,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "7aba00ee69ab866e434ac324e061d7bdac4d8a5b"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/reference-bindings.json",
+      "sha256": "a3a25f4212b151050b307cb1d4ce305948f025d3f6b240011176c97e0e505840"
+    },
+    {
+      "bytes": 2560,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "1a809dd9de3d2d961c995c5f7a6715954e1218a2"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/reuse-analysis.json",
+      "sha256": "6da0ea1bd40f4377ea84c8d46474fcdfc51e2dace5b19c943b66125d6b46b185"
+    },
+    {
+      "bytes": 9495,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "ded12c28e34a04417a85c8317ffa3ab9815a6c23"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/source-scope.json",
+      "sha256": "4f4375f0a6242de5693760f4fc1df49a05366398ccbbb3f448c0966ecc418daa"
+    },
+    {
+      "bytes": 2825,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "14846b6cb4d63197a121d0ccb058c5367576e248"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/specification.json",
+      "sha256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e"
+    },
+    {
+      "bytes": 5329,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "754e080bfc0bac2c2d03ce54b337972089500d79"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/manifest.json",
+      "sha256": "a623dda4ca2e37e554f13e8a5bb5a3a4fa3cee6335b06fb875aa72782ab9055c"
+    },
+    {
+      "bytes": 32010,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "b0668608d06b884641705c991166e14afab9bba0"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+      "sha256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496"
+    },
+    {
+      "bytes": 13216,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "2148f803959267503919af167adceb95b2a2bea3"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collector-delta.patch",
+      "sha256": "ef430644b0b0c0247dcbfc3e300e3cdc62d395951499e77b8de6ba3ee7f56d56"
+    },
+    {
+      "bytes": 13389,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "fbfb6c353246cfd586f650209e221a278895f2fc"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/plan.json",
+      "sha256": "5dc8fe69d6aa94cffd9a684733f24847ba3073b85d116c5bb4d42807cc9a2f61"
+    },
+    {
+      "bytes": 2216,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "eb531fa3f9a4d884c94229d29e0c99309fcc848a"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/reference-bindings.json",
+      "sha256": "5ec663d45fa182d8ca2107c0c5764d5f889d4b5dbc5136fa0e957135bf81803b"
+    },
+    {
+      "bytes": 2584,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "f8ae1521d2c7ab00c9d54416ce40d54986e41b7c"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/reuse-analysis.json",
+      "sha256": "9acbcb00be3ddd76816556c01e124cbcb0abeb9cbc6fe52925be2aa3c987953b"
+    },
+    {
+      "bytes": 17415,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "bb24e3d2073a20f529aaf3ed162e74b4e94cdf91"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/source-scope.json",
+      "sha256": "3f266d71d700b7d210dbc19dbcbdc48353a1a6d48b569898f5553a6278e9ef9b"
+    },
+    {
+      "bytes": 9166,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "4f3de83f6260fdb42c6bfb00b8fdd25488318ed8"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/specification.json",
+      "sha256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7"
+    },
+    {
+      "bytes": 3432,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "616c85b53f98d03d6eb88a7202b2e3e2f0fa910c"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation.json",
+      "sha256": "e5dc7568d3e37fa74b08b8dfbcad729fb181973fb9bde447f36318555c97a3e2"
+    },
+    {
+      "bytes": 3868,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "54441f8eb1309058262cd2fdc65db7fa4210a55b"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/preparation.json",
+      "sha256": "7175b3df8d4bc18add0acd84726c90f73ce563652d5e6623c5281957fa56f465"
+    },
+    {
+      "bytes": 43378,
+      "origin": {
+        "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+        "gitBlob": "3dad0ff72be496914e390fdea168d3d946442a13"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/prepare_profiles.py",
+      "sha256": "4db5ecbc25abdc34f15f07b5f81e61ccd290be4d3c0a67f3a65617f9b98b1316"
+    },
+    {
+      "bytes": 26477,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/baselayout-icu-node-source-review.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+      "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408"
+    },
+    {
+      "bytes": 520,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/00-display-transport-history.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/00-display-transport-history.json",
+      "sha256": "ca90244260aa21e0ef06883442a6afbc9fa8e6c08fed588afab2f8c1f699545d"
+    },
+    {
+      "bytes": 443678,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/01-frozen-source-payload-map.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/01-frozen-source-payload-map.json",
+      "sha256": "c8bc67c835d4774e52b2b882f0c50abf404a09106e0df47399932d162082882f"
+    },
+    {
+      "bytes": 100306,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/02-source-ast-and-validator-deltas.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/02-source-ast-and-validator-deltas.json",
+      "sha256": "ebbbecb4dfcb427103b46c45eca934490e565ffa42808c3993ba86f98caaca08"
+    },
+    {
+      "bytes": 3142,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/02a-metadata-serialization-history.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/02a-metadata-serialization-history.json",
+      "sha256": "fb6566ebceebc3af0952ec47c155f343c953e0d5f8b847dfd2da4b04fbe7d3c7"
+    },
+    {
+      "bytes": 3104,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/02b-metadata-correction-history.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/02b-metadata-correction-history.json",
+      "sha256": "379736ae4891143d3e624b8eaf3a702fc7235a75047f601789be930e6e7cab4d"
+    },
+    {
+      "bytes": 190187,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/03-exact-recipe-and-ledger-reference-binding.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/03-exact-recipe-and-ledger-reference-binding.json",
+      "sha256": "487a1e50367136face41d7f0e593299791b39ef73667f8f544d2c951c3a568ec"
+    },
+    {
+      "bytes": 28587,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/04-structural-validator-and-input-binding.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/04-structural-validator-and-input-binding.json",
+      "sha256": "70e840f4f5289a32ab604ec21597ed971b04f8901506e1d8d6ac47674bd5e6be"
+    },
+    {
+      "bytes": 1651,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/04a-static-reader-schema-history.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/04a-static-reader-schema-history.json",
+      "sha256": "b9f973bbd69859d08f5f204756fca934a64fdb0fcca8d0e82d6f29c8b56a0873"
+    },
+    {
+      "bytes": 4855,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/05-artifact-closure-history.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/05-artifact-closure-history.json",
+      "sha256": "a7026bd03e7b54262000130f21f80c875b0ecc46ce4c9d2b8962adf20922d41e"
+    },
+    {
+      "bytes": 124356,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-01-next31SourceOverview.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-01-next31SourceOverview.json",
+      "sha256": "36c6ee3eed9b53b0ac52f45373e497412d28c4a803bbc1594afd229256b5b73c"
+    },
+    {
+      "bytes": 17487,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-02-next31DisplayRecovery.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-02-next31DisplayRecovery.json",
+      "sha256": "77953f2f1959492c66a7781d2788af28cd1f4f1d450d7075fa4e0f632cd10c9c"
+    },
+    {
+      "bytes": 3348,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-03-next31Mechanical.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-03-next31Mechanical.json",
+      "sha256": "583f79c5a06f7598fe385c28572a1cbf3a113666cc73b461b02a7a56d026f1fb"
+    },
+    {
+      "bytes": 3487,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-04-next31MechanicalR2.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-04-next31MechanicalR2.json",
+      "sha256": "10b8be754c44df9e8f00f9df36aba2264a4cc302289ea12a717b33d8c3a0509f"
+    },
+    {
+      "bytes": 23169,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-05-next31MechanicalR3.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-05-next31MechanicalR3.json",
+      "sha256": "59833975e27d811d708d75006d1f010b6dd003c5e38e7b4196b1601b30d03739"
+    },
+    {
+      "bytes": 6050,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-06-next31References.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-06-next31References.json",
+      "sha256": "b33d857dfe6a2b059d52309f46eabd7ebc5bfbb53fcd081e271b325ac8da75d9"
+    },
+    {
+      "bytes": 110664,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-07-next31FocusedDisplay.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-07-next31FocusedDisplay.json",
+      "sha256": "e9c1287df493760691a75c5f311d46c64c29a10073874a4ef5584ee14e7b8bae"
+    },
+    {
+      "bytes": 1752,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-08-next31StaticBinding.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-08-next31StaticBinding.json",
+      "sha256": "5807f86180735d18af52b13f951fc0b77b935233ab413af200c42c76af94c6fa"
+    },
+    {
+      "bytes": 3288,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-09-next31RequestSchema.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-09-next31RequestSchema.json",
+      "sha256": "0309a59f61a666586508680a076b8263ac27007e3d3f0cde840e6c28311c736f"
+    },
+    {
+      "bytes": 7495,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/observations/tool-10-next31StaticBindingR2.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/observations/tool-10-next31StaticBindingR2.json",
+      "sha256": "ef9753659e6704392c4145681a61c26929a5ae66d1ff060f9c2d97036f17296d"
+    },
+    {
+      "bytes": 3906,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/01-next31SourceOverview.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/01-next31SourceOverview.py",
+      "sha256": "80fbc15d4f2bd85046f4329d89ba82c727dad48a503b8affe7dc4ff21d3cc7bb"
+    },
+    {
+      "bytes": 1401,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/02-next31DisplayRecovery.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/02-next31DisplayRecovery.py",
+      "sha256": "6dd43fb0727d4946acc2fb8cae8850867b975caf42de4c25ddf4ca6af0677691"
+    },
+    {
+      "bytes": 3072,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/03-next31Mechanical.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/03-next31Mechanical.py",
+      "sha256": "8c642c8d62f047965bac6ffed03e0269c462a753a513d9481f0bfdcf564a68d6"
+    },
+    {
+      "bytes": 6628,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/04-next31MechanicalR2.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/04-next31MechanicalR2.py",
+      "sha256": "96f19ef66de6ab115066d8fdde88dc7b72db36622afaa953b881a479b41dd7d8"
+    },
+    {
+      "bytes": 6299,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/05-next31MechanicalR3.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/05-next31MechanicalR3.py",
+      "sha256": "0e364b57fe8d7d2e84c1c8a39da0c48f10d0dc3b9320cea154134442dd546546"
+    },
+    {
+      "bytes": 4158,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/06-next31References.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/06-next31References.py",
+      "sha256": "6027682f286c12b6593c267dcdb2eeddc45c575ca1a823e9b9caeb74428d783f"
+    },
+    {
+      "bytes": 1151,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/07-next31FocusedDisplay.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/07-next31FocusedDisplay.py",
+      "sha256": "4148f90d9247478c5733ebc755705a3cbdd230e72454ff62d20fd17fb3e72a08"
+    },
+    {
+      "bytes": 14342,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/08-next31StaticBinding.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/08-next31StaticBinding.py",
+      "sha256": "b7c3ed6c8e9ed0250c2139c98eeb8eff3a10e8b42537347012340882e75dbae4"
+    },
+    {
+      "bytes": 314,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/09-next31RequestSchema.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/09-next31RequestSchema.py",
+      "sha256": "d2b20db81465e70b964f120e6b6044f78d0a0700254b36292dc09e366e894994"
+    },
+    {
+      "bytes": 14594,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/readers/10-next31StaticBindingR2.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/readers/10-next31StaticBindingR2.py",
+      "sha256": "abee71d1dcc78869156f3de8ea6bd7b02548ad2f02448e354c05416e1e83812a"
+    },
+    {
+      "bytes": 5706,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-source-review-ff770f81/closed/manifest.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/manifest.json",
+      "sha256": "dcefb77ee33779b0e379498a9511ed024485328e95d3d11584bd434962b139e9"
+    },
+    {
+      "bytes": 1580,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/README.md"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/README.md",
+      "sha256": "9212952623eb7fff90a728ecb6b70af3837af98056802feb28d857af5aea7e9f"
+    },
+    {
+      "bytes": 4233,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/alpine-baselayout-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/alpine-baselayout-dispatch.template.py",
+      "sha256": "fe97e263dd65facb8f347ffb2d333b73d4f0ed805b8537512d4faf55393492d6"
+    },
+    {
+      "bytes": 3238,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/alpine-baselayout-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/alpine-baselayout-identity-proof.json",
+      "sha256": "7d3f2f25b74fa28980c1fca7d971f934a3f5d069df160a2a2e3bfc582d81f250"
+    },
+    {
+      "bytes": 4002,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/alpine-baselayout-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/alpine-baselayout-literal-delta.patch",
+      "sha256": "3af0c877d3f141035c29471d077ce5d213a388ae6000cf49c54145a7d7980bf0"
+    },
+    {
+      "bytes": 4163,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/icu-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/icu-dispatch.template.py",
+      "sha256": "f2b20a7cd43dce03bec524ce8903dd0ce0d2f73fa2c37a114a1d56d892dc42c0"
+    },
+    {
+      "bytes": 3126,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/icu-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/icu-identity-proof.json",
+      "sha256": "8dc34513380fc61f8b0028c504e46f7432c1cb0cb5e3d47536ec58aeb2bbc537"
+    },
+    {
+      "bytes": 3918,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/icu-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/icu-literal-delta.patch",
+      "sha256": "6caea42b41e8b0cfb2f2a183325dda6ac6e0752278b6bf46c5e584b390fa8243"
+    },
+    {
+      "bytes": 4178,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/nodejs-dispatch.template.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/nodejs-dispatch.template.py",
+      "sha256": "27e811d74e91a9164daa35dbaa5abf943fe35afe3942162f89e40cb54e6dd272"
+    },
+    {
+      "bytes": 3150,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/nodejs-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/nodejs-identity-proof.json",
+      "sha256": "b31e5cc8ac90d1e97c5a53f81f0585a405da57b8e6ba8a0c0f94a2907de0ab89"
+    },
+    {
+      "bytes": 3936,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/nodejs-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/nodejs-literal-delta.patch",
+      "sha256": "d5586d8e3ed08efacb55831bbcc7176353e6d52b292ae5b2c6c66bbf32f74f8c"
+    },
+    {
+      "bytes": 4117,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/original-unit6-dispatch.py.txt"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 3946,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/preparation.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/preparation.json",
+      "sha256": "429ac2440cd15d899d44acf383d1bb87183fbe2264f24b53d198e2b003e00d8e"
+    },
+    {
+      "bytes": 10509,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/prepare-pending-source.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/prepare-pending-source.py",
+      "sha256": "6df7e7905d33aca747b7f030e6163337ebede9095601d17650e7b9e14d9451e0"
+    },
+    {
+      "bytes": 12510,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/prior-prepare-outers.py.txt"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/prior-prepare-outers.py.txt",
+      "sha256": "9986fa7635dde06571910854b13b24987ff197b21901a3955571a01a57299451"
+    },
+    {
+      "bytes": 2390,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/pending-review/manifest.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/pending-review/manifest.json",
+      "sha256": "9daac9baec2b10fa87168895ef0f202472f4c69b25579630403e7d2501a1fde3"
+    },
+    {
+      "bytes": 1669,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/README.md"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/README.md",
+      "sha256": "48bc226e1468f58e6d88ecbdf783c820856f36217ec727847c4ea7144d17eb57"
+    },
+    {
+      "bytes": 4254,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/alpine-baselayout-dispatch.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/alpine-baselayout-dispatch.py",
+      "sha256": "85712a448b096ad145b21d23a3085f70db4a8350c65a98c716cf2319e42907f4"
+    },
+    {
+      "bytes": 3701,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/alpine-baselayout-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/alpine-baselayout-identity-proof.json",
+      "sha256": "62a4502727f0a7b13718ab65a275160f93959fd03cd7ce6861136d045e454fd5"
+    },
+    {
+      "bytes": 4014,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/alpine-baselayout-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/alpine-baselayout-literal-delta.patch",
+      "sha256": "7c87412ee52db187fd585c0d187d73b357972da8fc05fa10d0bb3f64cff6d274"
+    },
+    {
+      "bytes": 755,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/alpine-baselayout-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/alpine-baselayout-review-binding.patch",
+      "sha256": "a072b5eb7b90611b3a6400593445803f4128baa218811ac651c3c8dfb6476d77"
+    },
+    {
+      "bytes": 7243,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/bind-review-source.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/bind-review-source.py",
+      "sha256": "1e7899e106b11253f6b7fe8cdc51a333acb95e0c96518664d8d9310fb94179ca"
+    },
+    {
+      "bytes": 4184,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/icu-dispatch.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/icu-dispatch.py",
+      "sha256": "e805ca25ae234ce1aabd90dcea7fbe5d9cb8e8c11f482e722f8a1acdc5c2ec25"
+    },
+    {
+      "bytes": 3589,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/icu-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/icu-identity-proof.json",
+      "sha256": "f19d38dc461b57924f2322f72929ad4f06aec9919ba993c2d07cd8a93277f122"
+    },
+    {
+      "bytes": 3930,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/icu-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/icu-literal-delta.patch",
+      "sha256": "ecc27d14545bb59bf12b53c41e47f5b5021fe42aa6906b0712c24dc687a3f6b8"
+    },
+    {
+      "bytes": 699,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/icu-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/icu-review-binding.patch",
+      "sha256": "db9845c65db6ac42853bbdf88d4bd52f0b97c2b48e83104918e3e70b0f1e9954"
+    },
+    {
+      "bytes": 4199,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/nodejs-dispatch.py"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/nodejs-dispatch.py",
+      "sha256": "241248bab1f1197d722e07c1c2ad547c6e7bd7275e13acce48dff1b22fb5e8b2"
+    },
+    {
+      "bytes": 3613,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/nodejs-identity-proof.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/nodejs-identity-proof.json",
+      "sha256": "7bda6c468f9418af8f4cfc10d5d4e3b6d705fb337eef67a314bbdb17e3df1b36"
+    },
+    {
+      "bytes": 3948,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/nodejs-literal-delta.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/nodejs-literal-delta.patch",
+      "sha256": "44f2def7f0547aa93dfad839187411417d76e78a7bf688633dde21c0e6db2d70"
+    },
+    {
+      "bytes": 711,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/nodejs-review-binding.patch"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/nodejs-review-binding.patch",
+      "sha256": "e08217121f429001a1663b0da5de3b6f6861d15128b09cbfe43316d7f6fb228e"
+    },
+    {
+      "bytes": 4117,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/original-unit6-dispatch.py.txt"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 4974,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/preparation.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/preparation.json",
+      "sha256": "0e094d0e706b06b2545e8d91243512fa09727b849ca167c4ae0793cc51993be2"
+    },
+    {
+      "bytes": 2860,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-outer-preparation-ff770f81/bound-review/manifest.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/manifest.json",
+      "sha256": "b25436ba592fd880aa0f68c6c741357bee9039fe5b9dcdd8137f354c3560c4a9"
+    },
+    {
+      "bytes": 1263,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-root-authorization-ff770f81.json"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/root-authorization.json",
+      "sha256": "8c849664de1ce80acff47d6dcfdecc6e73e1ae66e61b9a54e37f0daa1e2ff696"
+    },
+    {
+      "bytes": 534,
+      "origin": {
+        "privatePath": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/terminal.json",
+        "scope": "Completed prior publication only"
+      },
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/root-publication-prerequisite.json",
+      "sha256": "cc3207566821df5dee2b671c7e45cf442f07e9c27393648ebc357128830b555a"
+    },
+    {
+      "bytes": 47498,
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/root-intake.json",
+      "sha256": "c52e451be1aa5157acfcbd69fda81bff609439c90aee4816efdb4c8605a30ab6"
+    },
+    {
+      "bytes": 703,
+      "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/root-review-closure.md",
+      "sha256": "5d5fe8860c9e043860eaf7bf546ed09b052560ce8bfd8e1af1676fb852efd8c6"
+    }
+  ],
+  "payloadBytes": 1722753,
+  "payloadFiles": 99,
+  "schema": 1
+}

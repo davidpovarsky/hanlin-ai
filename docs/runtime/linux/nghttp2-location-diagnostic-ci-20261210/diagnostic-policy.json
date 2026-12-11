@@ -1,0 +1,48 @@
+{
+  "HTTP200IsNotArchiveAcceptance": true,
+  "actualAuthorized": false,
+  "alternateURLs": 0,
+  "archiveCollectionAttempted": false,
+  "bodyReadCalls": 0,
+  "captureOrHeaderError": "Original error/timeout/closeout behavior remains FAILED; a retained private trace does not make a failed diagnostic accepted.",
+  "completionMeaning": "The diagnostic observed admitted primary headers and original Content-Length field parsing only. Empty/multiple/oversize Location outcomes remain explicit and do not qualify a follow target.",
+  "headerAccounting": "Original sum(len(name)+len(value)+4)<=65536 returned-string accounting units, unchanged; not newly asserted as a raw-wire byte cap.",
+  "maximumGETAttempts": 1,
+  "maximumLocationValueBytes": 8192,
+  "mode": "PRIMARY_RESPONSE_HEADER_OBSERVATION_ONLY",
+  "noCurrentOrPriorDestinationInference": true,
+  "noURLParsingNormalizationDestinationSelectionOrContact": true,
+  "originalURL": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+  "outcomes": [
+    {
+      "completeValueRetained": false,
+      "fieldCount": 0,
+      "outcome": "NO_LOCATION_FIELD"
+    },
+    {
+      "completeValueRetained": true,
+      "fieldCount": "exactly1",
+      "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+      "utf8Bytes": "0..8192"
+    },
+    {
+      "completeValueRetained": false,
+      "fieldCount": "exactly1",
+      "outcome": "SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED",
+      "utf8Bytes": ">8192"
+    },
+    {
+      "completeValueRetained": false,
+      "fieldCount": ">1",
+      "outcome": "MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED",
+      "retained": "Ordered index/length/SHA256 identities only"
+    }
+  ],
+  "privateEvidenceFilename": "location-evidence.private.json",
+  "redirects": 0,
+  "retries": 0,
+  "rootOnlyActual": true,
+  "schemaVersion": 1,
+  "sourceCustodyQualified": false,
+  "valueSemantics": "UTF-8 identity of unchanged HTTPResponse.getheaders() values; not raw wire bytes"
+}

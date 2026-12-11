@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+  "expectedPath": "main/nodejs/nodejs.pc.in",
+  "expectedRecipeSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+  "method": "GET",
+  "number": 1,
+  "origin": "nodejs",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T04:40:40.084547+00:00",
+  "startedMonotonic": 0.278669666,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fnodejs.pc.in?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+}

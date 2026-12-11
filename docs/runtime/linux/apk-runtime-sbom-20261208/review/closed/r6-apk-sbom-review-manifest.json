@@ -1,0 +1,26 @@
+{
+  "observations": [
+    {
+      "bytes": 79576,
+      "path": "../apk-sbom-read-observations/frozen-source-and-schema.json",
+      "sha256": "59187aa3c2bd044bc619c5131c568985692b1ce4ed779188309c2765827feb4b"
+    },
+    {
+      "bytes": 70870,
+      "path": "../apk-sbom-read-observations/independent-56-record-and-git-parity.json",
+      "sha256": "4ad43ed935d8cc55fdf113947fd9da5985dcc8756a2d689c95d368a4655ba028"
+    },
+    {
+      "bytes": 66555,
+      "path": "../apk-sbom-read-observations/source-coverage-scope.json",
+      "sha256": "3963069b634f1992a8dcb83299e1bae3ec090be203a75b0707f34498e43a78c1"
+    }
+  ],
+  "review": {
+    "bytes": 79501,
+    "path": "r6-apk-sbom-review.json",
+    "sha256": "c4b4ec7f09182dc38faa7a432ad60a5eb978c0bed42916cb8295817bd51a0a12"
+  },
+  "schema": 1,
+  "scope": "Independent frozen R6 APK evidence projection review; raw observations are text-only"
+}

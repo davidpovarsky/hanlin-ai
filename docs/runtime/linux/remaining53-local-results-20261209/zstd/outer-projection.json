@@ -1,0 +1,136 @@
+{
+  "authenticatedInputs": 1,
+  "bounds": {
+    "killGraceSeconds": 5,
+    "outerWaitSeconds": 600,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "custodyDurationsOnly": {
+    "collectorSeconds": 0.302348083,
+    "outerSeconds": 0.599665333,
+    "sentinelSeconds": 0.84
+  },
+  "decodedBytes": 658,
+  "derivedProjectionNotOriginalRawJSON": true,
+  "distributionAllowed": false,
+  "executedControllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "httpRequests": 1,
+  "observedOutcome": {
+    "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "jobExitCode": 0,
+    "jobSucceeded": true,
+    "originalRetries": 0,
+    "originalSignalActionCount": 0,
+    "outerExitCode": 0,
+    "outerTimedOut": false,
+    "savedTerminalOutputTruncated": false,
+    "sourceAndSpecificationUnchanged": true
+  },
+  "omittedObservedFields": [
+    "PID",
+    "PGID",
+    "argv",
+    "environment",
+    "captured start/finish identities",
+    "raw terminal/stdout/stderr"
+  ],
+  "originPackage": "zstd",
+  "originalCaptureManifest": {
+    "bytes": 1763,
+    "sha256": "7c56dcce9a9dd8b0d1cf4741f79b84eb49af4b86eeb8ad9c0b6523ec2ca7e70a"
+  },
+  "originalRawBytesRewritten": false,
+  "privateOriginalValidationReplayed": false,
+  "privateRawEvidence": [
+    {
+      "bytes": 1958,
+      "gitBlobID": "0c411311532e58a7d9f7a752bdfcc30b0635c573",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/zstd/dispatch/dispatch-result.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/dispatch-result.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "6d42c72a569b70570261774617048164634aa98098305860d94da36368e44d20"
+    },
+    {
+      "bytes": 2428,
+      "gitBlobID": "d6426d631a0978c1f3797fa9fb40fa2b01a6e914",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/zstd/dispatch/sentinel-job.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "c88c6f7bef68227d3122bdef566e489fdf70d6fbe76d39742a1b8a60a753192a"
+    },
+    {
+      "bytes": 985,
+      "gitBlobID": "fb4ac68ae5fed88d02603d17406b6768a9578878",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/zstd/dispatch/root-closeout.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/root-closeout.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "5c323011dd849c2c4994b0e6f1e3a2493d2a7a9a428913e1021d416c3a86a543"
+    },
+    {
+      "bytes": 1477,
+      "gitBlobID": "c1ee183d2feed54d7a500bcb350376956b73b1b4",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/zstd/dispatch/dispatch-start.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/dispatch-start.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "e4a86a93e3d67d24abaa9af55fc7244798e4d65c79e9c277d7ca73d9d0d11090"
+    },
+    {
+      "bytes": 528,
+      "gitBlobID": "054cba49c31c58cf5dae0cb77ff825f9f2ac36e9",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/zstd/dispatch/collector.stdout",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/collector.stdout",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "37b0e085c480d4962d246a202f7e6feb4f0e672b4ea9689eef9216fdfb953d6b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/zstd/dispatch/collector.stderr",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/collector.stderr",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "processOrJobQueried": false,
+  "productAcceptance": false,
+  "profile": "zstd",
+  "rawResponseBytes": 1357,
+  "rootSerialNextDecisionAccepted": true,
+  "savedCleanup": {
+    "arbitraryDescendantOrHostClearanceClaimed": false,
+    "normalLeaderReaped": true,
+    "oneLaterNumericPIDObservedAbsent": true,
+    "ownedTemporaryDirectoryEmpty": true
+  },
+  "schema": 1,
+  "source": {
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collect_support.py",
+    "sha256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a"
+  },
+  "specification": {
+    "bytes": 1257,
+    "gitBlobID": "fd50ba1228e43e7b33e367a1528d970ef4769086",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/specification.json",
+    "sha256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+  },
+  "summary": {
+    "bytes": 2026,
+    "sha256": "cb297ef03fb5f57bc26cf16ad98c1eeb1fc6c9e1185d9152b45ac7d882634696"
+  },
+  "type": "SAFE_PROJECTION_OF_PRIVATE_SAVED_OUTER_RECORDS"
+}

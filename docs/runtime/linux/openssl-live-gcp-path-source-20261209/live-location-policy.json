@@ -1,0 +1,263 @@
+{
+  "allowedInitialStatuses": [
+    200,
+    302
+  ],
+  "assetPath": {
+    "byteEqualToSavedPathRequired": true,
+    "bytes": 77,
+    "rawPathPublished": false,
+    "sha256": "4d4ae4e328baad35aadf241699963f2a6d526d2c27016420e2e8d33d4c254158"
+  },
+  "completeNewLocationMaximumUTF8Bytes": 8192,
+  "completeNewLocationRetention": "Write an exclusive owned location-hop-N.private.json after original header admission and before Location qualification. Only then may a fixed-policy follow be selected.",
+  "fallbacks": 0,
+  "fixedFollowAuthority": {
+    "explicitPort": false,
+    "fragment": false,
+    "host": "release-assets.githubusercontent.com",
+    "scheme": "https",
+    "userinfo": false
+  },
+  "fixedPredicates": [
+    "Read-only sp=r",
+    "Blob sr=b",
+    "HTTPS spr=https",
+    "Both disposition values match the original archive filename",
+    "Both content types match their saved identity",
+    "Fixed JWT issuer/audience/key/path",
+    "Exact recipe SHA512 and original archive-root parser after complete body"
+  ],
+  "followOnlyAfterNewInitial302": true,
+  "initialHost": "github.com",
+  "initialRecipeURL": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+  "jwtStructure": {
+    "claimKeys": [
+      "aud",
+      "exp",
+      "iss",
+      "key",
+      "nbf",
+      "path"
+    ],
+    "duplicateJSONKeysAllowed": false,
+    "fixedClaimIdentities": [
+      {
+        "key": "aud",
+        "sha256": "a8797ed2200d27ee3299b3dcdf899b5e8add4fcc9e8e270fd21db02fa5873aae",
+        "utf8Bytes": 36
+      },
+      {
+        "key": "iss",
+        "sha256": "3aeb002460381c6f258e8395d3026f571f0d9a76488dcd837639b13aed316560",
+        "utf8Bytes": 10
+      },
+      {
+        "key": "key",
+        "sha256": "8174099687a26621f4e2cdd7cc03b3dacedb3fb962255b1aafd033cabe831530",
+        "utf8Bytes": 4
+      },
+      {
+        "key": "path",
+        "sha256": "b698c07c15a949d864e8c121fbce0522e48e5f47c2a6213c601c29bfdc1c8059",
+        "utf8Bytes": 44
+      }
+    ],
+    "header": {
+      "alg": "HS256",
+      "typ": "JWT"
+    },
+    "signatureCryptographicallyVerified": false,
+    "signatureDecodedBytes": 32,
+    "timeTypes": "Exact JSON integers; booleans/floats/nonfinite values refused.",
+    "unknownHeaderOrClaimKeysAllowed": false,
+    "variableTimeClaims": [
+      "nbf",
+      "exp"
+    ]
+  },
+  "malformedMultipleOversizeUnknownOrExpired": "Fail first, keep bounded private evidence/partial state, no alternate target.",
+  "maximumGETAttempts": 2,
+  "maximumRedirects": 1,
+  "newBudgetPerHop": false,
+  "oldSavedTargetProfile": "ROOT_NO_DISPATCH remains immutable. This is a distinct future original-URL operation. The old complete target supplies only the path/fixed-field reference and is never used as a fallback.",
+  "querySchema": {
+    "blankValuesAllowed": false,
+    "duplicatesAllowed": false,
+    "encodingPolicy": "Every percent escape is complete hexadecimal; decoded values are strict UTF-8 without control characters. Plus is never changed to space. Parsing never rewrites the request path/query.",
+    "exactKeyOrderAndFixedRawEncodingRequired": true,
+    "fixedFieldDecodedValueIdentities": [
+      {
+        "bytes": 1,
+        "key": "sp",
+        "sha256": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+      },
+      {
+        "bytes": 10,
+        "key": "sv",
+        "sha256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80"
+      },
+      {
+        "bytes": 1,
+        "key": "sr",
+        "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+      },
+      {
+        "bytes": 5,
+        "key": "spr",
+        "sha256": "3e1943522517e81328e3f3f7ea1f0d7fc2ca886dfe1639a7fa6508760d1cee3a"
+      },
+      {
+        "bytes": 42,
+        "key": "rscd",
+        "sha256": "7c777e300ebd955657ff3b96b319f334192ace62ff3216a31342b0315855bb3e"
+      },
+      {
+        "bytes": 24,
+        "key": "rsct",
+        "sha256": "1e86d1bc52f24f75cdba3765b30e79519a49e5dc5c0d27605048b15591e07892"
+      },
+      {
+        "bytes": 36,
+        "key": "skoid",
+        "sha256": "36a11f8045ba1bd050c645e5011971c219c35fa9844d66119d2c0a6e06ebf3b3"
+      },
+      {
+        "bytes": 36,
+        "key": "sktid",
+        "sha256": "f4c99f7fce1fc7260822d6552b8e0508dd0335a03d66c5eafe36666b2b4a9375"
+      },
+      {
+        "bytes": 1,
+        "key": "sks",
+        "sha256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+      },
+      {
+        "bytes": 10,
+        "key": "skv",
+        "sha256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80"
+      },
+      {
+        "bytes": 42,
+        "key": "response-content-disposition",
+        "sha256": "7c777e300ebd955657ff3b96b319f334192ace62ff3216a31342b0315855bb3e"
+      },
+      {
+        "bytes": 24,
+        "key": "response-content-type",
+        "sha256": "1e86d1bc52f24f75cdba3765b30e79519a49e5dc5c0d27605048b15591e07892"
+      }
+    ],
+    "keyCount": 17,
+    "orderedKeys": [
+      "sp",
+      "sv",
+      "sr",
+      "spr",
+      "se",
+      "rscd",
+      "rsct",
+      "skoid",
+      "sktid",
+      "skt",
+      "ske",
+      "sks",
+      "skv",
+      "sig",
+      "jwt",
+      "response-content-disposition",
+      "response-content-type"
+    ],
+    "rawFixedValues": [
+      {
+        "key": "sp",
+        "rawValueSHA256": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1",
+        "rawValueUTF8Bytes": 1
+      },
+      {
+        "key": "sv",
+        "rawValueSHA256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80",
+        "rawValueUTF8Bytes": 10
+      },
+      {
+        "key": "sr",
+        "rawValueSHA256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "rawValueUTF8Bytes": 1
+      },
+      {
+        "key": "spr",
+        "rawValueSHA256": "3e1943522517e81328e3f3f7ea1f0d7fc2ca886dfe1639a7fa6508760d1cee3a",
+        "rawValueUTF8Bytes": 5
+      },
+      {
+        "key": "rscd",
+        "rawValueSHA256": "12c72c0eaed92ad6904b7b56cb4e39bd25497e7d708a6ce4774ff3b7f535b2cd",
+        "rawValueUTF8Bytes": 46
+      },
+      {
+        "key": "rsct",
+        "rawValueSHA256": "9a84483539bbfd9b071fe47353dbb88443731b98b5d93fd22e5736195768e5aa",
+        "rawValueUTF8Bytes": 26
+      },
+      {
+        "key": "skoid",
+        "rawValueSHA256": "36a11f8045ba1bd050c645e5011971c219c35fa9844d66119d2c0a6e06ebf3b3",
+        "rawValueUTF8Bytes": 36
+      },
+      {
+        "key": "sktid",
+        "rawValueSHA256": "f4c99f7fce1fc7260822d6552b8e0508dd0335a03d66c5eafe36666b2b4a9375",
+        "rawValueUTF8Bytes": 36
+      },
+      {
+        "key": "sks",
+        "rawValueSHA256": "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d",
+        "rawValueUTF8Bytes": 1
+      },
+      {
+        "key": "skv",
+        "rawValueSHA256": "7cd3d829ba99b800d9462d87f726f2c0a0a30119e8ee1c0e91553a4275eedc80",
+        "rawValueUTF8Bytes": 10
+      },
+      {
+        "key": "response-content-disposition",
+        "rawValueSHA256": "c48ce4b3d95a34892d8011d8c18aa9917686b0766a787b5b7ea55a494e9ea69a",
+        "rawValueUTF8Bytes": 48
+      },
+      {
+        "key": "response-content-type",
+        "rawValueSHA256": "9a84483539bbfd9b071fe47353dbb88443731b98b5d93fd22e5736195768e5aa",
+        "rawValueUTF8Bytes": 26
+      }
+    ],
+    "variableRoles": {
+      "jwt": "Three canonical unpadded base64url segments; exact fixed header and non-time claims; only nbf/exp and opaque32-byte signature may vary.",
+      "se": "New signed URL expiry: strict UTC whole-second syntax, ordered and bounded.",
+      "sig": "Opaque canonical standard-base64 structure of32 bytes; not verified.",
+      "ske": "New delegation expiry: strict UTC whole-second syntax, no earlier than signed URL expiry.",
+      "skt": "New delegation start: strict UTC whole-second syntax, no later than token not-before."
+    }
+  },
+  "rawLocationNormalizationOrReencoding": false,
+  "rawValuesPublic": false,
+  "response302Body": "Not read; at most one fixed-policy follow. A second302 is refused.",
+  "retries": 0,
+  "schema": 1,
+  "sharedOriginalTransportSeconds": 120,
+  "state": "SOURCE_POLICY_ONLY_NOT_AUTHORIZATION",
+  "timePolicy": {
+    "absoluteTimesPublished": false,
+    "ceilingBasis": "Conservative exact interval maxima from the already qualified saved observation: exp-nbf1800 and ske-skt3604. These may refuse a later otherwise valid provider token; no automatic widening or retry.",
+    "checkPlacements": [
+      "During NEW Location qualification",
+      "Immediately before the second GET inside original connection-finally scope"
+    ],
+    "clockAccuracyProven": false,
+    "declaredTimesCryptographicallyAuthenticated": false,
+    "maximumDelegationIntervalSeconds": 3604,
+    "maximumJWTIntervalSeconds": 1800,
+    "ordering": "0 < skt <= nbf <= localNow < localNow + remainingOriginalBudget < exp <= se <= ske",
+    "remainingBudgetSeconds": "Positive and at most120 from the original unchanged monotonic deadline.",
+    "remoteUsabilityPromised": false
+  }
+}

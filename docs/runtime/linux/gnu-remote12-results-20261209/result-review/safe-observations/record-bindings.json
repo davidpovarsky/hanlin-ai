@@ -1,0 +1,57 @@
+{
+  "canonicalGitReferencesVerified": 13,
+  "directParent": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "eachBodyIndependentSHA256AndRecipeSHA512Matched": true,
+  "exactJSONFieldProjectionsVerified": 802,
+  "exactProjectedFloatLexemesVerified": 34,
+  "frozenPublicGitWorktreeParity": {
+    "allManifestPayloadsMatch": true,
+    "bytes": 539747,
+    "files": 29,
+    "onlyDeclaredPrefixChanged": true
+  },
+  "originalCapturePayloadsVerified": 58,
+  "originalGNUAttributionPreservedByteForByte": true,
+  "ownedResultPrefix": "docs/runtime/linux/gnu-remote12-results-20261209",
+  "privateLogicalRecordBindingsVerified": 85,
+  "publicSourceBodiesVerified": 12,
+  "publicSourceBodyBytes": 25898,
+  "requestsProfiles": [
+    {
+      "captureBytes": 125230,
+      "captureManifestSHA256": "dc3423f92d0577237e6549e6b1edfa2ad6584623de758953a3562bcf87b218a0",
+      "capturePayloadCount": 41,
+      "collectorSHA256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
+      "count": 9,
+      "profile": "bash9",
+      "rawBytes": 20155,
+      "sourceTimeAcceptedCount": 204,
+      "specSHA256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe",
+      "summarySHA256": "ae16a3e7457cfd5ebac672d851cd790a0384dd68bc8b66847e4d37c1230e8fbb",
+      "wholeChecksumUniverseRows": 13
+    },
+    {
+      "captureBytes": 81391,
+      "captureManifestSHA256": "e39358eab091a3fe316bd30bf0294b9ce8c787848eabd00cae507cb240e4e4ff",
+      "capturePayloadCount": 17,
+      "collectorSHA256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6",
+      "count": 3,
+      "profile": "readline3",
+      "rawBytes": 5743,
+      "sourceTimeAcceptedCount": 204,
+      "specSHA256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426",
+      "summarySHA256": "45fb6e4d180e2f595f70946ecc99340ad9b06ea087c146446e80bcade037f237",
+      "wholeChecksumUniverseRows": 6
+    }
+  ],
+  "reviewedCommit": "75131a2d0adce02de67610c1f34ff75848a2ef29",
+  "savedProof": {
+    "bytes": 290245,
+    "logicalRecord": "independent-record-bindings",
+    "sha256": "f4f2a4bb7b081ee1eb75f362fbe34993d66cfa3e9ae88756e389e33ff82df3b8"
+  },
+  "schema": 1,
+  "sourceAuditRepeated": false,
+  "sourceRecipeAuthenticationInheritedFromClosedPeer": true,
+  "status": "PASS"
+}

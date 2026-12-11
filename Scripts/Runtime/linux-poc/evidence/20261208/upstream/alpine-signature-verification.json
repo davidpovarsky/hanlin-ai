@@ -1,0 +1,9 @@
+{
+  "key_url": "https://alpinelinux.org/keys/ncopa.asc",
+  "expected_fingerprint": "0482D84022F52DF1C4E7CD43293ACD0907D9495A",
+  "import_exit": 2,
+  "fingerprints": "tru::1:1796725215:0:3:1:5\npub:-:4096:1:293ACD0907D9495A:1418203196:::-:::scESC::::::23::0:\nfpr:::::::::0482D84022F52DF1C4E7CD43293ACD0907D9495A:\nuid:-::::1418203196::0FB74FF08B7C679D11ACB2A97C5F6D4C8FDB37A4::Natanael Copa <ncopa@alpinelinux.org>::::::::::0:\nsub:-:4096:1:9E2CE29C63FE7A06:1418203196::::::e::::::23:\nfpr:::::::::498A2E7C598FFE67966416B19E2CE29C63FE7A06:\n",
+  "verify_exit": 0,
+  "status": "[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED 0482D84022F52DF1C4E7CD43293ACD0907D9495A 0\n[GNUPG:] SIG_ID 4QTKHdKMDvgkkN4k6A6MpB6ENS4 2026-12-03 1796334062\n[GNUPG:] GOODSIG 293ACD0907D9495A Natanael Copa <ncopa@alpinelinux.org>\n[GNUPG:] NOTATION_NAME manu\n[GNUPG:] NOTATION_FLAGS 0 1\n[GNUPG:] NOTATION_DATA 2,2.5+1.12,2,2\n[GNUPG:] VALIDSIG 0482D84022F52DF1C4E7CD43293ACD0907D9495A 2026-12-03 1796334062 0 4 0 1 10 00 0482D84022F52DF1C4E7CD43293ACD0907D9495A\n[GNUPG:] TRUST_UNDEFINED 0 pgp\n",
+  "stderr": "gpg: Signature made Thu Dec  3 23:41:02 2026 IST\ngpg:                using RSA key 0482D84022F52DF1C4E7CD43293ACD0907D9495A\ngpg: Good signature from \"Natanael Copa <ncopa@alpinelinux.org>\" [unknown]\ngpg: Signature notation: manu=2,2.5+1.12,2,2\ngpg: WARNING: This key is not certified with a trusted signature!\ngpg:          There is no indication that the signature belongs to the owner.\nPrimary key fingerprint: 0482 D840 22F5 2DF1 C4E7  CD43 293A CD09 07D9 495A\n"
+}

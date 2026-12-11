@@ -1,0 +1,51 @@
+{
+  "collectorSHA256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc",
+  "failure": {
+    "message": "no original notice/header candidates found in qualified release archive",
+    "type": "Refusal"
+  },
+  "historicalCustodyAdded": 0,
+  "legalClearance": false,
+  "newCustodyAdded": 0,
+  "originalReceiptRewritten": false,
+  "originalSourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+  "planSHA256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8",
+  "receiptIdentity": {
+    "bytes": 7562,
+    "sha256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7"
+  },
+  "recordedArchiveIdentity": {
+    "bytes": 624569,
+    "filename": "ada-4.1.1.tar.gz",
+    "sha256": "ed818cfe260ec063e1f1d93fdafca4d158162ba515369bef085adc366a03a41c",
+    "sha512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538"
+  },
+  "recordedFixedCandidates": [
+    {
+      "archivePath": "ada-4.1.1/LICENSE-APACHE",
+      "bytes": 11342,
+      "sha256": "508d4676d4083e874df706f302d9d42e5e7f9aed3f5a7ea614dc6d2b2252a22f"
+    },
+    {
+      "archivePath": "ada-4.1.1/LICENSE-MIT",
+      "bytes": 1071,
+      "sha256": "af0d7d2cef91fc243cf4ad98570b03d1f26f5e0227cad0f5f4a7376e2feb3160"
+    }
+  ],
+  "recordedGETAttempts": 2,
+  "recordedInventory": {
+    "bytes": 48969,
+    "rows": 244,
+    "sha256": "e8e3883fec0ea57d8782043669a0a285d375f1314b89c0e05ef297b5b514d1f1"
+  },
+  "recordedRecipeSHA512Verified": true,
+  "runtimeOrProductAcceptance": false,
+  "savedDiagnosisIdentity": {
+    "bytes": 2484,
+    "sha256": "77233ee35a957d9dc60cbd8753df65ec9358584f6d5ebca51e7a9504089483f3"
+  },
+  "schema": 1,
+  "sourceAuthorBodyReadsOrHashes": 0,
+  "state": "ORIGINAL_FAILED_ATTEMPT_PRESERVED_SOURCE_PROVENANCE_ONLY",
+  "status": "FAILED"
+}

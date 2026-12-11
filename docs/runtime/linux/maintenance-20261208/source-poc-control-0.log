@@ -1,0 +1,20 @@
+test_artifact_size_bound_precedes_read (__main__.InputEvidenceTests) ... ok
+test_changed_input_bytes_fail_before_any_staging (__main__.InputEvidenceTests) ... ok
+test_exact_four_same_run_outputs_are_staged_and_receipted (__main__.InputEvidenceTests) ... ok
+test_existing_native_input_is_never_overwritten (__main__.InputEvidenceTests) ... ok
+test_failed_stage_cannot_qualify_even_with_all_files (__main__.InputEvidenceTests) ... ok
+test_missing_actual_run_identity_is_rejected (__main__.InputEvidenceTests) ... ok
+test_missing_and_extra_output_inventory_is_rejected (__main__.InputEvidenceTests) ... ok
+test_missing_last_input_stages_nothing (__main__.InputEvidenceTests) ... ok
+test_other_source_run_attempt_or_workflow_cannot_qualify (__main__.InputEvidenceTests) ... ok
+test_oversized_receipt_is_rejected_without_reading_it (__main__.InputEvidenceTests) ... ok
+test_skipped_producer_retains_failure_receipt_without_pass (__main__.InputEvidenceTests) ... ok
+test_symbolic_input_file_is_rejected (__main__.InputEvidenceTests) ... ok
+test_hosted_read_only_jobs_preserve_original_producer_commands (__main__.WorkflowRoutingTests) ... ok
+test_new_operation_cannot_enter_any_existing_mutating_or_shared_mac_path (__main__.WorkflowRoutingTests) ... ok
+test_original_operation_routing_is_preserved (__main__.WorkflowRoutingTests) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.053s
+
+OK

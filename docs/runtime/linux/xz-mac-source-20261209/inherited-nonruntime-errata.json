@@ -1,0 +1,235 @@
+{
+  "closedGCPSourcePeer": {
+    "bytes": 24859,
+    "manifestSHA256": "81c960b6cd6268ac9caa76dfc4010760598a17b002ddf47eb9616fba9e2a6a2f",
+    "sha256": "b82ef2268b082fd7935c149e8a0baacc0a795000d018183e94306fd6020a36ab"
+  },
+  "entries": [
+    {
+      "jsonPointer": "/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/controlled-fixture-reuse.json",
+      "originalSourceFile": {
+        "bytes": 2722,
+        "gitBlobID": "332583dbec9cbba21d17b7749fde7504c8f3db90",
+        "sha256": "cca4704ea147540d64f61a20d219300860b9e0d5d4453b13f99539eccf25fa85"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": true
+    },
+    {
+      "jsonPointer": "/newSimdjsonMethodsAuthored",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/controlled-fixture-reuse.json",
+      "originalSourceFile": {
+        "bytes": 2722,
+        "gitBlobID": "332583dbec9cbba21d17b7749fde7504c8f3db90",
+        "sha256": "cca4704ea147540d64f61a20d219300860b9e0d5d4453b13f99539eccf25fa85"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": 0
+    },
+    {
+      "jsonPointer": "/newSimdjsonMethodsExecuted",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/controlled-fixture-reuse.json",
+      "originalSourceFile": {
+        "bytes": 2722,
+        "gitBlobID": "332583dbec9cbba21d17b7749fde7504c8f3db90",
+        "sha256": "cca4704ea147540d64f61a20d219300860b9e0d5d4453b13f99539eccf25fa85"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": 0
+    },
+    {
+      "jsonPointer": "/newSimdjsonFirstActualOperationPerformed",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/historical-metadata.json",
+      "originalSourceFile": {
+        "bytes": 5266,
+        "gitBlobID": "3f4f34151afaf0001ed35b1e3cd50a95ddbde035",
+        "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": false
+    },
+    {
+      "jsonPointer": "/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/historical-metadata.json",
+      "originalSourceFile": {
+        "bytes": 5266,
+        "gitBlobID": "3f4f34151afaf0001ed35b1e3cd50a95ddbde035",
+        "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": [
+        {
+          "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+          "filename": "xz-5.8.5.tar.gz"
+        }
+      ]
+    },
+    {
+      "jsonPointer": "/originalSimdjsonFixed32RowUnchanged",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/historical-metadata.json",
+      "originalSourceFile": {
+        "bytes": 5266,
+        "gitBlobID": "3f4f34151afaf0001ed35b1e3cd50a95ddbde035",
+        "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": {
+        "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+        "URLFinalPathName": "xz-5.8.5.tar.gz",
+        "actualContentFormat": "UNOBSERVED",
+        "aportsRevision": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+        "blockers": [
+          "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+          "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+          "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+          "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+          "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW",
+          "NO_EXPLICIT_TOP_LEVEL_ROOT_CANDIDATE_QUALIFIED_FROM_RETAINED_BUILDDIR"
+        ],
+        "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+        "collection": "NOT_RUN",
+        "contentsAndNotices": "UNOBSERVED",
+        "custodyAdded": 0,
+        "declaredSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+        "exactRawTokenOccurrences": [
+          {
+            "line": 13,
+            "literalComment": false,
+            "raw": "source=\"https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz\""
+          }
+        ],
+        "expectedCompressedBytes": null,
+        "expectedExpandedBytes": null,
+        "expectedSHA256": null,
+        "explicitDownloadAlias": null,
+        "filename": "xz-5.8.5.tar.gz",
+        "filenameFormatHint": "gzip_tar_filename_hint",
+        "fixedLiteralBindings": [
+          {
+            "allRawColumnZeroAssignments": [
+              {
+                "line": 4,
+                "raw": "pkgver=5.8.5"
+              }
+            ],
+            "fixedValue": "5.8.5",
+            "name": "pkgver",
+            "shellEvaluated": false
+          }
+        ],
+        "fixedURL": "https://github.com/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+        "installedPackages": [
+          {
+            "architecture": "aarch64",
+            "declaredLicenseExpression": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+            "name": "xz-libs",
+            "version": "5.8.5-r0"
+          }
+        ],
+        "origin": "xz",
+        "originalBuildDirectoryDeclarations": [],
+        "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+        "originalRecipe": {
+          "bytes": 1571,
+          "gitBlob": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/APKBUILD",
+          "sha256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147"
+        },
+        "originalRecipeAuthentication": {
+          "bytes": 1328,
+          "gitBlob": "f1cfa26f61a2262c4fcee7d90dd49a944f1b3c0a",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/authenticated-source.json",
+          "sha256": "dc0a89703006e64c23eff22114896e1fc8b0b2f3e1f7f5fc19abe5ebabc81b9d"
+        },
+        "originalTransportPolicy": {
+          "HTTPS": true,
+          "alternateURLs": 0,
+          "firstNon200Stops": true,
+          "maximumRequests": 1,
+          "redirects": 0,
+          "retries": 0
+        },
+        "rawSourceToken": "https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz",
+        "redirectBehavior": "UNOBSERVED",
+        "remoteImmutableCommitVerified": false,
+        "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+        "rowKey": {
+          "declaredSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+          "filename": "xz-5.8.5.tar.gz",
+          "originPackage": "xz"
+        },
+        "sourceCorrespondence": "UNOBSERVED",
+        "specialFixedMappingExplanation": null,
+        "topLevelRootCandidate": null,
+        "unselectedChecksumRows": [],
+        "wholeChecksumUniverseIdentity": {
+          "count": 1,
+          "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+          "recipeSHA256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147"
+        },
+        "wholeInitialSourceDeclarations": [
+          {
+            "endLine": 13,
+            "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+            "literalValueIfUnambiguous": null,
+            "name": "source",
+            "rawAssignmentOrFirstLine": "source=\"https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz\"",
+            "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+            "simpleLexicalCaptureComplete": true,
+            "startLine": 13
+          }
+        ]
+      }
+    },
+    {
+      "jsonPointer": "/newSimdjsonTransferNeedsDistinctRootBinding",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/plan.json",
+      "originalSourceFile": {
+        "bytes": 8088,
+        "gitBlobID": "19fa05cbb15fe96969338b6561e7dce245007af6",
+        "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": true
+    },
+    {
+      "jsonPointer": "/futureSimdjsonTransferIsDistinctIncremental",
+      "originalCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+      "originalPath": "docs/runtime/linux/xz-gcp-source-20261209/source-bindings.json",
+      "originalSourceFile": {
+        "bytes": 5441,
+        "gitBlobID": "a3f8bf77789809bc2969b8e49019564c924e8cb6",
+        "sha256": "7f4df53a7761af90ecd83171bfa04470063caa27c93e9b416341447291d7635b"
+      },
+      "qualifiedAttribution": "xz",
+      "runtimeRead": false,
+      "unchangedValue": true
+    }
+  ],
+  "historicalMetadataAndPlanCopiedByteForByte": true,
+  "inheritedAttributionErratumCount": 8,
+  "interpretation": "For simdutf and XZ, eight inherited descriptive key names still say Simdjson. The closed source peer qualifies their meaning for the actual named profile; they are not runtime selectors or acceptance predicates. This host binding preserves their original values and the erratum, without rewriting the held GCP history.",
+  "newRuntimePredicateIntroduced": false,
+  "originalFrozenGCPFilesUnchanged": true,
+  "originalGCPSourceCommit": "93a3e2bae3f0780330f17509e69797fea4e1eacc",
+  "profile": "xz",
+  "schema": 1,
+  "targetOperations": 0
+}

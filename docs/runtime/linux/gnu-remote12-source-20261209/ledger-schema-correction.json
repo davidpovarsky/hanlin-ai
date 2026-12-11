@@ -1,0 +1,180 @@
+{
+  "actualOutputPathProbes": 0,
+  "authorAgent": "/root/quality_upstream",
+  "capacityProbes": 0,
+  "collectorImports": 0,
+  "collectorInvocations": 0,
+  "exactHistoricalScope": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "acceptedSourceTimeBaseline": {
+      "acceptedCount": 201,
+      "acceptedRoot": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+      "authority": "Root acceptance handoff04:28UTC; exact existing Git bytes verified here.",
+      "currentCustodyDelta": 0,
+      "ledger": {
+        "bytes": 76192,
+        "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+        "gitCommit": "3c4e2c73e03fa31a4d90dbbd5a127808184492b3",
+        "path": "docs/runtime/linux/remaining53-local-results-20261209/ledger-delta.json",
+        "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+      },
+      "newResultVerificationPerformed": false,
+      "nodeTemplateNotCounted": true,
+      "schema": 1,
+      "total": 266
+    },
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "newDistinctRows": 2,
+    "priorSnapshotModified": false,
+    "rootAcceptance": "PENDING",
+    "schema": 1,
+    "type": "two_additive_original_netbase_raw_text_custody_rows"
+  },
+  "finding": {
+    "actualCollectorFailureObserved": false,
+    "actualFieldType": "object",
+    "foundBy": [
+      "/root",
+      "/root/upstream_gate"
+    ],
+    "id": "GNU12-SOURCE-001",
+    "networkRequests": 0,
+    "oldPredicate": "ledger['literalChecksumRowAccountingOnly'] is True"
+  },
+  "independentReview": "PENDING",
+  "ledgerReference": {
+    "bytes": 16546,
+    "gitBlobID": "799f183d30f68d7f28b9b1ad7e0a542efb50f3f5",
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "maximumBytes": 16546,
+    "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+    "role": "currentLedger",
+    "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+  },
+  "originalQualificationUnchanged": true,
+  "originalRunAdaptationUnchanged": true,
+  "originalStaticProofRetainedAsHistorical": true,
+  "originalTransportSnippetsUnchanged": true,
+  "pendingOuterTemplatesUnchanged": true,
+  "predecessor": {
+    "commit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+    "immutable": true,
+    "manifestSHA256": "4407b67a161ca1fff633939cce375ace928dc3d429ad395dc19a94467ab3edf4",
+    "status": "SOURCE_BLOCKED_BEFORE_ANY_REQUEST"
+  },
+  "profiles": [
+    {
+      "changedDefinition": "validate_spec",
+      "collector": {
+        "bytes": 46798,
+        "path": "bash9/collect_raw_text.py",
+        "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+      },
+      "constantSpecAndRetainedLedgerFieldsEqual": true,
+      "exactOldSourceRecoveredByTwoReversals": true,
+      "fixedRequests": 9,
+      "maximumRequests": 14,
+      "plan": {
+        "bytes": 14966,
+        "path": "bash9/plan.json",
+        "sha256": "e52bf6a937a8be029bc34edbb26e49edc9e5a6dcfc09bf1948ec0b7139511db1"
+      },
+      "profile": "bash9",
+      "specification": {
+        "bytes": 16072,
+        "path": "bash9/specification.json",
+        "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+      },
+      "transportAndRunUnchanged": true,
+      "unchangedDefinitionCount": 17,
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_raw_body",
+        "request_once",
+        "run",
+        "main"
+      ]
+    },
+    {
+      "changedDefinition": "validate_spec",
+      "collector": {
+        "bytes": 43462,
+        "path": "readline3/collect_raw_text.py",
+        "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+      },
+      "constantSpecAndRetainedLedgerFieldsEqual": true,
+      "exactOldSourceRecoveredByTwoReversals": true,
+      "fixedRequests": 3,
+      "maximumRequests": 14,
+      "plan": {
+        "bytes": 11184,
+        "path": "readline3/plan.json",
+        "sha256": "dd97c6ba7abd47eb1dc3175c16f23d3c680b05cfda0a0dca888cb503c441cb28"
+      },
+      "profile": "readline3",
+      "specification": {
+        "bytes": 12230,
+        "path": "readline3/specification.json",
+        "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+      },
+      "transportAndRunUnchanged": true,
+      "unchangedDefinitionCount": 17,
+      "unchangedDefinitions": [
+        "StopOperation",
+        "DeadlineExceeded",
+        "require",
+        "sha",
+        "now",
+        "encoded",
+        "unique_json",
+        "EvidenceWriter",
+        "save",
+        "deadline_signal",
+        "cancellation_signal",
+        "arm",
+        "immutable_blob",
+        "authenticate_raw_body",
+        "request_once",
+        "run",
+        "main"
+      ]
+    }
+  ],
+  "recordedAtUTC": "2026-12-09T05:56:08.450665+00:00",
+  "requests": 0,
+  "schema": 1,
+  "separateAcceptedRootIntake": {
+    "accepted": 204,
+    "commit": "d5e462b6270624fa45eb3962137817e54c9cd76d",
+    "sourceBindingUnchanged": true,
+    "total": 266,
+    "unresolved": 62
+  },
+  "staticSyntaxAndLiteralCorrespondenceOnly": true,
+  "tests": 0,
+  "type": "source_only_exact_ledger_schema_correction"
+}

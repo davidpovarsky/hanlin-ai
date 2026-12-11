@@ -1,0 +1,60 @@
+{
+  "baseCommit": "4b5614b3d3a7015f2fbc387bcc2dd26220d3af72",
+  "files": [
+    {
+      "bytes": 3111,
+      "path": "README.md",
+      "sha256": "f6093355548336b5245b95cbbfe0996dca329733f1266cfbffbfa8d3383089c2"
+    },
+    {
+      "bytes": 8262,
+      "path": "authentication-template-delta.patch",
+      "sha256": "f7399de7283825a48abc777d99dd90e6b2576b2bf79d1d1fe348fd32921cc6a2"
+    },
+    {
+      "bytes": 30967,
+      "path": "collect_openssl_source.py",
+      "sha256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e"
+    },
+    {
+      "bytes": 13783,
+      "path": "collector-delta.patch",
+      "sha256": "747fac63d037bdadacbe363b22051a57155a931e86e06872dbcc112292630ca7"
+    },
+    {
+      "bytes": 7566,
+      "path": "plan.json",
+      "sha256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2"
+    },
+    {
+      "bytes": 896,
+      "path": "preparation.json",
+      "sha256": "2b2452ae52e8d8b2506df4c2e2a5a30d13a60adf91e556d91e3c076423b81c39"
+    },
+    {
+      "bytes": 6952,
+      "path": "qualification-bindings.json",
+      "sha256": "8f335c5f3df69fd67f685c9ae1c72b7d7a763494212e371cf1d3fdbb8fdbd64d"
+    },
+    {
+      "bytes": 2706,
+      "path": "reference-bindings.json",
+      "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+    },
+    {
+      "bytes": 4686,
+      "path": "reuse-analysis.json",
+      "sha256": "5b33b17df6451d02cc40a405e24000ec8128e2fc35984c6ebc856e79b6ef10df"
+    },
+    {
+      "bytes": 4761,
+      "path": "source-scope.json",
+      "sha256": "e605fe5a7d0de4918464e426549b839c0df4725fb911cf54f3528c9d36b1f3fc"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 83690,
+  "payloadFiles": 10,
+  "schema": 1,
+  "scope": "Fixed original OpenSSL archive source profile only; zero collection/custody"
+}

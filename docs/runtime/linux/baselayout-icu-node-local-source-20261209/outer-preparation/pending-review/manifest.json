@@ -1,0 +1,77 @@
+{
+  "files": [
+    {
+      "bytes": 1580,
+      "path": "README.md",
+      "sha256": "9212952623eb7fff90a728ecb6b70af3837af98056802feb28d857af5aea7e9f"
+    },
+    {
+      "bytes": 4233,
+      "path": "alpine-baselayout-dispatch.template.py",
+      "sha256": "fe97e263dd65facb8f347ffb2d333b73d4f0ed805b8537512d4faf55393492d6"
+    },
+    {
+      "bytes": 3238,
+      "path": "alpine-baselayout-identity-proof.json",
+      "sha256": "7d3f2f25b74fa28980c1fca7d971f934a3f5d069df160a2a2e3bfc582d81f250"
+    },
+    {
+      "bytes": 4002,
+      "path": "alpine-baselayout-literal-delta.patch",
+      "sha256": "3af0c877d3f141035c29471d077ce5d213a388ae6000cf49c54145a7d7980bf0"
+    },
+    {
+      "bytes": 4163,
+      "path": "icu-dispatch.template.py",
+      "sha256": "f2b20a7cd43dce03bec524ce8903dd0ce0d2f73fa2c37a114a1d56d892dc42c0"
+    },
+    {
+      "bytes": 3126,
+      "path": "icu-identity-proof.json",
+      "sha256": "8dc34513380fc61f8b0028c504e46f7432c1cb0cb5e3d47536ec58aeb2bbc537"
+    },
+    {
+      "bytes": 3918,
+      "path": "icu-literal-delta.patch",
+      "sha256": "6caea42b41e8b0cfb2f2a183325dda6ac6e0752278b6bf46c5e584b390fa8243"
+    },
+    {
+      "bytes": 4178,
+      "path": "nodejs-dispatch.template.py",
+      "sha256": "27e811d74e91a9164daa35dbaa5abf943fe35afe3942162f89e40cb54e6dd272"
+    },
+    {
+      "bytes": 3150,
+      "path": "nodejs-identity-proof.json",
+      "sha256": "b31e5cc8ac90d1e97c5a53f81f0585a405da57b8e6ba8a0c0f94a2907de0ab89"
+    },
+    {
+      "bytes": 3936,
+      "path": "nodejs-literal-delta.patch",
+      "sha256": "d5586d8e3ed08efacb55831bbcc7176353e6d52b292ae5b2c6c66bbf32f74f8c"
+    },
+    {
+      "bytes": 4117,
+      "path": "original-unit6-dispatch.py.txt",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    {
+      "bytes": 3946,
+      "path": "preparation.json",
+      "sha256": "429ac2440cd15d899d44acf383d1bb87183fbe2264f24b53d198e2b003e00d8e"
+    },
+    {
+      "bytes": 10509,
+      "path": "prepare-pending-source.py",
+      "sha256": "6df7e7905d33aca747b7f030e6163337ebede9095601d17650e7b9e14d9451e0"
+    },
+    {
+      "bytes": 12510,
+      "path": "prior-prepare-outers.py.txt",
+      "sha256": "9986fa7635dde06571910854b13b24987ff197b21901a3955571a01a57299451"
+    }
+  ],
+  "payloadBytes": 66606,
+  "schema": 1,
+  "status": "SOURCE_PREPARED_NEW_REVIEW_HASH_UNBOUND_NOT_DISPATCHED"
+}

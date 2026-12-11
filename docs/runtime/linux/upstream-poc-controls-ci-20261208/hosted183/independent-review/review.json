@@ -1,0 +1,924 @@
+{
+  "actualPassedTests": 183,
+  "actualSkippedTests": 0,
+  "artifact": {
+    "bytes": 8780,
+    "id": 16209602656,
+    "matchesRetainedAuthenticatedAPIDigest": true,
+    "memberByteParity": [
+      {
+        "bytes": 0,
+        "path": "compatibility.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 3517,
+        "path": "dispatcher.stderr.log",
+        "sha256": "d234772a7857e881087756eb203b97b49a69b809137ba205475f0c7006b0423d",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 0,
+        "path": "dispatcher.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 7415,
+        "path": "compatibility.stderr.log",
+        "sha256": "fbcad4e228b20e5831b799e18750dffd3062d0a907ec444efd924df2721f73a5",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 123,
+        "path": "framework-identity.stderr.log",
+        "sha256": "35ca44b72f2036f11f388272afcc96c8b05cd32d318e135feb1ba51c7a7c65be",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 0,
+        "path": "framework-identity.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 12144,
+        "path": "poc.stderr.log",
+        "sha256": "081f1ff2a8e7c179d6b62d93dedcea092cc879efe4bde960968aeb1d95d6de5f",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 0,
+        "path": "poc.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "zipMemberEqualsRetainedFile": true
+      },
+      {
+        "bytes": 10228,
+        "path": "receipt.json",
+        "sha256": "8d873bf81e00dbf92cb8a65767086816fc7b516ae7252df25c4f280b17ffc8f3",
+        "zipMemberEqualsRetainedFile": true
+      }
+    ],
+    "memberCount": 9,
+    "name": "linux-poc-controls-48150539677-1",
+    "sha256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68"
+  },
+  "attempt": 1,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "findings": [],
+  "headSHA": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+  "headTreeID": "43f94811a2bf58ed375be553a8ae1160915503f0",
+  "hostedEnvironment": {
+    "architecture": "x86_64",
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "pythonExecutable": "/usr/bin/python",
+    "pythonVersion": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
+  },
+  "inputs": [
+    {
+      "bytes": 13386,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/run-attempt1.json",
+      "sha256": "39f80cadcc797a08a56d64c5f6343629a0fa31d1a84af1a743b247d45c55625c"
+    },
+    {
+      "bytes": 14910,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/run-identified.json",
+      "sha256": "4cab1b6ac20b8d6ee02cdc35c22175117a1d48bbb261c7b17fb46adcc8a5800e"
+    },
+    {
+      "bytes": 8108,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/jobs-attempt1.json",
+      "sha256": "1dc0cc665aaef77bdf3447fb44cf9002edc0921b6f58e3783b00c9cd17f38c1e"
+    },
+    {
+      "bytes": 772,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifacts.json",
+      "sha256": "a96d91c53e91be12554be9de92c384a33534d38e10b892158a8673b73d8f4f4d"
+    },
+    {
+      "bytes": 950,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/dispatch-receipt.json",
+      "sha256": "4f9f1084c99bdc5dca930331ee77396a93c5860779622346786e5283d18c6f2d"
+    },
+    {
+      "bytes": 186,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/dispatch-request.json",
+      "sha256": "c48d08fcbbb99d3878f713fe4b5236bb59c8b7daad7ec7ad22a2c0b807615b16"
+    },
+    {
+      "bytes": 1960,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact-intake.json",
+      "sha256": "8e6d9db0c4adfa2c5fa11bea9edc0d9564c7f59337a4b4f5db430c798c8f3e6b"
+    },
+    {
+      "bytes": 10228,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/receipt.json",
+      "sha256": "8d873bf81e00dbf92cb8a65767086816fc7b516ae7252df25c4f280b17ffc8f3"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/dispatch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/dispatch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8780,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/linux-poc-controls-48150539677-1.zip",
+      "sha256": "853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/compatibility.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3517,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/dispatcher.stderr.log",
+      "sha256": "d234772a7857e881087756eb203b97b49a69b809137ba205475f0c7006b0423d"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/dispatcher.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7415,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/compatibility.stderr.log",
+      "sha256": "fbcad4e228b20e5831b799e18750dffd3062d0a907ec444efd924df2721f73a5"
+    },
+    {
+      "bytes": 123,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/framework-identity.stderr.log",
+      "sha256": "35ca44b72f2036f11f388272afcc96c8b05cd32d318e135feb1ba51c7a7c65be"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/framework-identity.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12144,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/poc.stderr.log",
+      "sha256": "081f1ff2a8e7c179d6b62d93dedcea092cc879efe4bde960968aeb1d95d6de5f"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/artifact/poc.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 53797,
+      "path": "/Users/m1/builds/hanlin-linux-ci183-ff770f81/workflow.yml",
+      "sha256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b"
+    }
+  ],
+  "intentionallySkippedUnrelatedJobs": [
+    {
+      "conclusion": "skipped",
+      "executedSteps": 0,
+      "id": 147776191694,
+      "name": "dispatch"
+    },
+    {
+      "conclusion": "skipped",
+      "executedSteps": 0,
+      "id": 147776191707,
+      "name": "Hanlin SwiftPM upstream acceptance"
+    },
+    {
+      "conclusion": "skipped",
+      "executedSteps": 0,
+      "id": 147776192136,
+      "name": "Original SwiptermKit hosted Apple source producer"
+    },
+    {
+      "conclusion": "skipped",
+      "executedSteps": 0,
+      "id": 147776192211,
+      "name": "Hanlin upstream acceptance"
+    },
+    {
+      "conclusion": "skipped",
+      "executedSteps": 0,
+      "id": 147776192548,
+      "name": "Original SwiptermKit ${{ matrix.stage }} source producer"
+    },
+    {
+      "conclusion": "skipped",
+      "executedSteps": 0,
+      "id": 147776194301,
+      "name": "Pin, build, test, and propose RuntimeCore updates"
+    }
+  ],
+  "limitations": [
+    "This verifies the four pure-control suites, not a new producer, guest, simulator, physical device or application acceptance run.",
+    "Six unrelated workflow jobs were intentionally skipped by operation routing; zero tests were skipped in the four executed suites.",
+    "The framework-identity command emits aggregate dots rather than individual test names; all24 dots, summary count, exact source and exit0 are verified.",
+    "GitHub evidence uses the one authenticated capture retained by root; the reviewer made no fresh API request or second artifact download."
+  ],
+  "ownerModulesImported": false,
+  "physicalDeviceAcceptance": false,
+  "qualificationSHA256": "34e6ad8bc76d282d087ab3c4bba919e43ac553e3b2be6e2fdaa7c7d421f48f45",
+  "receiptSHA256": "8d873bf81e00dbf92cb8a65767086816fc7b516ae7252df25c4f280b17ffc8f3",
+  "requiredJob": {
+    "allSixRecordedStepsSucceeded": true,
+    "completedAt": "2026-12-08T20:10:08Z",
+    "conclusion": "success",
+    "id": 147776188937,
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "name": "Original Linux POC evidence controls",
+    "runnerID": 1000030621,
+    "startedAt": "2026-12-08T20:09:56Z"
+  },
+  "retainedInputsUnchangedAtReviewEnd": true,
+  "reviewedUTC": "2026-12-08T20:17:11.536495+00:00",
+  "reviewer": "/root/mac2_inventory",
+  "reviewerDispatches": 0,
+  "reviewerDownloads": 0,
+  "reviewerNativeOrGuestExecutions": 0,
+  "reviewerNetworkRequests": 0,
+  "reviewerSignatureCommands": 0,
+  "reviewerTestExecutions": 0,
+  "runID": 48150539677,
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "scope": "Independent read-only correlation of root-retained GitHub API/dispatch/artifact bytes, raw results and immutable Git source; no test replay",
+  "sourceBindings": [
+    {
+      "bytes": 53797,
+      "gitBlobID": "ae68606b9f7de2172281195c5a9da0ed3f386f53",
+      "mode": "100644",
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b"
+    },
+    {
+      "bytes": 23276,
+      "gitBlobID": "30445a66ea302d52fe68c6ae37a0345bfa475e74",
+      "mode": "100644",
+      "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7"
+    },
+    {
+      "bytes": 18544,
+      "gitBlobID": "1cf112fc0db718417f13cf2d2e2c4a297eba3b9e",
+      "mode": "100644",
+      "path": "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924"
+    },
+    {
+      "bytes": 20779,
+      "gitBlobID": "3e7771414bcd36351278dbe42ffe1dd72cbd0522",
+      "mode": "100644",
+      "path": "Scripts/Runtime/compare_framework_artifact_sections.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+    },
+    {
+      "bytes": 16428,
+      "gitBlobID": "28cbbe1e116ddbee478c2db84e63338f8b3771a2",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac"
+    },
+    {
+      "bytes": 18319,
+      "gitBlobID": "a3df53753d56cc40f483f5c101f047c0671f07af",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606"
+    },
+    {
+      "bytes": 14271,
+      "gitBlobID": "48fa4045dc348f57879ccaeb6dcfec92c580f44c",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/test_pairing.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2"
+    },
+    {
+      "bytes": 40352,
+      "gitBlobID": "ae9fabee125f6dde905f86ff4a7efec6d394b700",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599"
+    },
+    {
+      "bytes": 27399,
+      "gitBlobID": "cc40c41e08a7498e789c91f870825fd9e6e90272",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+    },
+    {
+      "bytes": 22550,
+      "gitBlobID": "f43056bcd44332ecadba0895f166cfdb39654253",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility_driver.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2"
+    },
+    {
+      "bytes": 46074,
+      "gitBlobID": "fcb1f8d14db1de02c56b5ad57311989f2eb436df",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d"
+    },
+    {
+      "bytes": 28884,
+      "gitBlobID": "eed40c5c2b085b8f4de70d676a5adde16be4bef5",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6"
+    },
+    {
+      "bytes": 3110,
+      "gitBlobID": "0e03ced91701d10d485c47b252819b995d57a64a",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+    },
+    {
+      "bytes": 15104,
+      "gitBlobID": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 3873,
+      "gitBlobID": "12d31fe1bf3b530005ae4a3a00163c0262d86ac6",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793"
+    },
+    {
+      "bytes": 304,
+      "gitBlobID": "15b33e2032e1cc09f623692f2342601c6ceb3bf4",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b"
+    },
+    {
+      "bytes": 590,
+      "gitBlobID": "3cd3c26c31a4cca950999c77690dd096071bf52f",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059"
+    },
+    {
+      "bytes": 1207,
+      "gitBlobID": "216827121eb028409d4e937f7b89c1a35d9415de",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416"
+    },
+    {
+      "bytes": 16,
+      "gitBlobID": "16af8896e28a895988ce042eb441f2179b39a646",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+    },
+    {
+      "bytes": 818,
+      "gitBlobID": "b84008d18134c3c3dcfd96531fca4280604f55f5",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491"
+    },
+    {
+      "bytes": 27,
+      "gitBlobID": "d81d353e3fb8cb0738b05bc0a9d05b8368934f5d",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    {
+      "bytes": 175,
+      "gitBlobID": "d566652250cf2f7f1cc7426e79768eab46122698",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    {
+      "bytes": 734,
+      "gitBlobID": "b2cc7c18706d9a54429ec45501ecada4474ed2be",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a"
+    },
+    {
+      "bytes": 557,
+      "gitBlobID": "01a295879395466f1d22c9972d8b7fe8974e276c",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179"
+    },
+    {
+      "bytes": 649,
+      "gitBlobID": "f8bd67db1211aa72856eee3e96b9a47a4b52cdac",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405"
+    },
+    {
+      "bytes": 222,
+      "gitBlobID": "fcfa7804bfb70711df7d9498477e898c5cf97d15",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0"
+    },
+    {
+      "bytes": 35819,
+      "gitBlobID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    },
+    {
+      "bytes": 43613,
+      "gitBlobID": "7081db55fc26213ffcec6e65a01874f75d1e251e",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb"
+    },
+    {
+      "bytes": 30532,
+      "gitBlobID": "194a35bb87cdf38d40a0a118e9ac8fe075fff805",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/pairing_driver.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54"
+    },
+    {
+      "bytes": 25105,
+      "gitBlobID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "bytes": 11363,
+      "gitBlobID": "9370601ea228d348f9747b0885f2dacf42c81753",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "bytes": 18624,
+      "gitBlobID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "bytes": 80140,
+      "gitBlobID": "d2a734b0b6a62a7dc1d1404b81fe425ea19c19e1",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0"
+    },
+    {
+      "bytes": 43368,
+      "gitBlobID": "56a8bf2e92268626406746c10ee4fa42ace50e8e",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c"
+    },
+    {
+      "bytes": 10603,
+      "gitBlobID": "358902b9c17bb00974c35dd659f52d49c9dfac53",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2"
+    },
+    {
+      "bytes": 1342,
+      "gitBlobID": "a612f3d93d2565a336bfb32638c2130ad3b1ff02",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6"
+    },
+    {
+      "bytes": 371,
+      "gitBlobID": "39c67faf35b21759b48806b58620e93ddc45439c",
+      "mode": "100644",
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b"
+    },
+    {
+      "bytes": 22691,
+      "gitBlobID": "9f8bfb01ae7cf99720478b1a1479326ebba22324",
+      "mode": "100644",
+      "path": "Scripts/Runtime/runtime_benchmark_evidence.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51"
+    },
+    {
+      "bytes": 19952,
+      "gitBlobID": "db705ac2d5ae82edc26010b6bb95e8b62690f54f",
+      "mode": "100644",
+      "path": "Scripts/CI/analyze_performance_results.py",
+      "receiptMatchesExactDispatchedGitBlob": true,
+      "sha256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91"
+    }
+  ],
+  "sourcePathCount": 39,
+  "sourceTreeBindings": [
+    {
+      "gitObjectID": "ae68606b9f7de2172281195c5a9da0ed3f386f53",
+      "matches": true,
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "type": "blob"
+    },
+    {
+      "gitObjectID": "9c4fc291bfbe3a9db67410b29263fbc428435cb8",
+      "matches": true,
+      "path": "Scripts/CI",
+      "type": "tree"
+    },
+    {
+      "gitObjectID": "6324020542e25cfa09b97b2fddc8953bef52ca23",
+      "matches": true,
+      "path": "Scripts/Runtime",
+      "type": "tree"
+    }
+  ],
+  "status": "HOSTED_CI183_RECEIPTS_AND_SOURCE_BINDINGS_VERIFIED",
+  "suiteReviews": [
+    {
+      "argv": [
+        "/usr/bin/python",
+        "Scripts/Runtime/Tests/test_updater_dispatcher.py"
+      ],
+      "cwd": ".",
+      "durationSeconds": 0.4146685340000147,
+      "exitCode": 0,
+      "id": "dispatcher",
+      "methodIdentityScope": "Every verbose passed method identity matches the exact dispatched source AST, without duplicates",
+      "minimumTests": 24,
+      "raw": {
+        "stderr": {
+          "bytes": 3517,
+          "path": "dispatcher.stderr.log",
+          "sha256": "d234772a7857e881087756eb203b97b49a69b809137ba205475f0c7006b0423d"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "dispatcher.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "rawReportedTests": 24,
+      "skipCount": 0,
+      "sourceModules": [
+        {
+          "module": "__main__",
+          "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+          "staticMethodCount": 24
+        }
+      ],
+      "status": "VERIFIED_PASS",
+      "unittestReportedSeconds": 0.117,
+      "verbosePassedMethodIDs": [
+        "__main__.ControlJobTests.test_changed_source_head_cannot_enter_controls",
+        "__main__.ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence",
+        "__main__.ControlJobTests.test_failed_suite_retains_raw_failure_and_does_not_run_later_suites",
+        "__main__.ControlJobTests.test_missing_required_control_is_a_recorded_failure_without_execution",
+        "__main__.ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted",
+        "__main__.DispatcherTests.test_ambiguous_run_is_not_accepted",
+        "__main__.DispatcherTests.test_api_failure_does_not_claim_a_successful_dispatch",
+        "__main__.DispatcherTests.test_candidate_operations_dispatch_validated_pr_head",
+        "__main__.DispatcherTests.test_candidate_requires_numeric_pr",
+        "__main__.DispatcherTests.test_closed_wrong_base_and_fork_candidates_cannot_dispatch",
+        "__main__.DispatcherTests.test_invalid_repository_base_or_origin_refuses_before_api",
+        "__main__.DispatcherTests.test_missing_correlated_run_has_bounded_observation",
+        "__main__.DispatcherTests.test_moved_branch_rejected_with_actual_head_receipt",
+        "__main__.DispatcherTests.test_non_candidate_operations_preserve_base_and_input_receipt",
+        "__main__.DispatcherTests.test_non_candidate_rejects_unexpected_pr",
+        "__main__.DispatcherTests.test_unreviewed_workflow_refuses_before_dispatch",
+        "__main__.RoutingTests.test_branch_operations_select_exactly_one_original_producer",
+        "__main__.RoutingTests.test_branch_schedule_retains_original_upstream_path",
+        "__main__.RoutingTests.test_controls_cannot_route_a_foreign_repository",
+        "__main__.RoutingTests.test_controls_concurrency_is_separate_and_original_groups_are_unchanged",
+        "__main__.RoutingTests.test_explicit_controls_select_only_the_read_only_job_on_main_and_branches",
+        "__main__.RoutingTests.test_main_manual_operations_run_only_dispatch",
+        "__main__.RoutingTests.test_main_schedule_runs_only_dispatch",
+        "__main__.RoutingTests.test_original_source_executor_routing_is_preserved"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_vmm",
+        "test_vmm_benchmark",
+        "test_pairing"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "durationSeconds": 0.46480432699999596,
+      "exitCode": 0,
+      "id": "poc",
+      "methodIdentityScope": "Every verbose passed method identity matches the exact dispatched source AST, without duplicates",
+      "minimumTests": 91,
+      "raw": {
+        "stderr": {
+          "bytes": 12144,
+          "path": "poc.stderr.log",
+          "sha256": "081f1ff2a8e7c179d6b62d93dedcea092cc879efe4bde960968aeb1d95d6de5f"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "poc.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "rawReportedTests": 91,
+      "skipCount": 0,
+      "sourceModules": [
+        {
+          "module": "test_vmm",
+          "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+          "staticMethodCount": 40
+        },
+        {
+          "module": "test_vmm_benchmark",
+          "path": "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+          "staticMethodCount": 32
+        },
+        {
+          "module": "test_pairing",
+          "path": "Scripts/Runtime/linux-poc/test_pairing.py",
+          "staticMethodCount": 19
+        }
+      ],
+      "status": "VERIFIED_PASS",
+      "unittestReportedSeconds": 0.352,
+      "verbosePassedMethodIDs": [
+        "test_vmm.CleanupControls.test_caller_can_tighten_allocation_rss_caps",
+        "test_vmm.CleanupControls.test_caller_cannot_loosen_default_limits",
+        "test_vmm.CleanupControls.test_disappearing_leader_does_not_skip_cross_session_child",
+        "test_vmm.CleanupControls.test_fallback_reused_pid_is_not_killed",
+        "test_vmm.CleanupControls.test_full_snapshot_failure_still_cleans_frozen_cross_session_child",
+        "test_vmm.CleanupControls.test_persistent_matching_child_never_claims_cleanup",
+        "test_vmm.CleanupControls.test_pid_reuse_never_signalled_during_cleanup",
+        "test_vmm.CleanupControls.test_targeted_lookup_failure_is_explicit_incomplete_cleanup",
+        "test_vmm.CleanupControls.test_targeted_lookup_preserves_start_identity",
+        "test_vmm.CleanupControls.test_targeted_lookup_rejects_wrong_pid",
+        "test_vmm.OwnershipControls.test_child_new_session_is_still_owned",
+        "test_vmm.OwnershipControls.test_failed_start_hook_kills_only_actual_launched_group",
+        "test_vmm.OwnershipControls.test_foreign_owner_not_selected",
+        "test_vmm.OwnershipControls.test_observed_reparented_child_remains_owned",
+        "test_vmm.OwnershipControls.test_reused_pid_not_selected",
+        "test_vmm.ReceiptControls.test_changed_exit_rejected",
+        "test_vmm.ReceiptControls.test_changed_imported_image_rejected",
+        "test_vmm.ReceiptControls.test_changed_raw_output_rejected",
+        "test_vmm.ReceiptControls.test_changed_rootfs_rejected",
+        "test_vmm.ReceiptControls.test_complete_synthetic_contract_only",
+        "test_vmm.ReceiptControls.test_different_kernel_rejected",
+        "test_vmm.ReceiptControls.test_duplicate_worker_rejected_even_with_recomputed_container_hash",
+        "test_vmm.ReceiptControls.test_external_network_scope_rejected",
+        "test_vmm.ReceiptControls.test_fabricated_metadata_scope_rejected",
+        "test_vmm.ReceiptControls.test_failed_check_rejected",
+        "test_vmm.ReceiptControls.test_file_payload_mismatch_rejected",
+        "test_vmm.ReceiptControls.test_fixture_port_mismatch_rejected",
+        "test_vmm.ReceiptControls.test_foreign_run_rejected",
+        "test_vmm.ReceiptControls.test_jit_enabled_rejected",
+        "test_vmm.ReceiptControls.test_loopback_does_not_prove_network_confinement",
+        "test_vmm.ReceiptControls.test_missing_cancellation_readiness_rejected",
+        "test_vmm.ReceiptControls.test_native_route_cannot_satisfy_vmm",
+        "test_vmm.ReceiptControls.test_negative_duration_rejected",
+        "test_vmm.ReceiptControls.test_no_barrier_readiness_rejected",
+        "test_vmm.ReceiptControls.test_nonfinite_duration_rejected",
+        "test_vmm.ReceiptControls.test_nonfinite_worker_duration_rejected",
+        "test_vmm.ReceiptControls.test_partial_checks_rejected",
+        "test_vmm.ReceiptControls.test_physical_claim_rejected",
+        "test_vmm.ReceiptControls.test_wrong_signal_rejected",
+        "test_vmm.ReceiptControls.test_wrong_worker_output_rejected_even_with_recomputed_hashes",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_changed_raw_output_prevents_retirement",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_duplicate_identity_rejected",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_exact_balanced_35_pairs",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_failed_root_is_retained",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_missing_invocation_cannot_be_replaced_or_ignored",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_only_successful_owned_root_is_retired",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_symlink_cannot_redirect_retirement",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_template_storage_rejects_symlink",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_wrong_inode_or_owner_preserves_root",
+        "test_vmm_benchmark.CampaignAndCustodyControls.test_wrong_pair_order_or_phase_rejected",
+        "test_vmm_benchmark.DeadlineCleanupControls.test_campaign_alarm_during_shared_finally_preserves_cleanup_and_prevents_replay",
+        "test_vmm_benchmark.DeadlineCleanupControls.test_sigterm_during_shared_finally_preserves_cleanup_and_prevents_next_operation",
+        "test_vmm_benchmark.IdentityControls.test_actual_0804_receipts_keep_all_three_old_source_labels_visible",
+        "test_vmm_benchmark.IdentityControls.test_changed_producer_or_asset_rejected",
+        "test_vmm_benchmark.IdentityControls.test_false_consumed_identity_rejected",
+        "test_vmm_benchmark.IdentityControls.test_modified_source_rejected",
+        "test_vmm_benchmark.IdentityControls.test_old_receipt_cannot_bind_new_package",
+        "test_vmm_benchmark.IdentityControls.test_resolved_old_package_rejected",
+        "test_vmm_benchmark.IdentityControls.test_wrong_actual_binary_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_changed_external_binding_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_duplicate_json_status_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_incomplete_output_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_missing_negative_boolean_or_nonfinite_phase_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_native_raw_historical_label_is_preserved",
+        "test_vmm_benchmark.ReceiptControls.test_nonzero_or_boolean_exit_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_silently_rewritten_native_label_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_vmm_original_route_and_configuration",
+        "test_vmm_benchmark.ReceiptControls.test_vmm_wrong_kernel_pairing_or_confinement_claim_rejected",
+        "test_vmm_benchmark.ReceiptControls.test_wrong_workload_or_rootfs_rejected",
+        "test_vmm_benchmark.SharedCancellationControls.test_callback_error_fails_closed_through_existing_owned_cleanup",
+        "test_vmm_benchmark.SharedCancellationControls.test_default_none_preserves_original_monitor_without_caller_cancellation",
+        "test_vmm_benchmark.SharedCancellationControls.test_monitor_observes_signal_request_and_uses_existing_owned_cleanup",
+        "test_pairing.CaseAdmissionTests.test_corrupted_hash_and_cross_case_receipt_fail",
+        "test_pairing.CaseAdmissionTests.test_empty_or_partial_forward_greeting_and_missing_barrier_fail",
+        "test_pairing.CaseAdmissionTests.test_exact_controls_and_nonzero_partial_prefixes_are_admissible",
+        "test_pairing.CaseAdmissionTests.test_exact_reset_is_qualified_but_nonzero_transport_exit_is_not",
+        "test_pairing.CaseAdmissionTests.test_full_forward_signature_is_rejected_even_without_completion_marker",
+        "test_pairing.CaseAdmissionTests.test_full_reverse_signature_is_rejected_even_without_completion_marker",
+        "test_pairing.CaseAdmissionTests.test_missing_connection_cannot_satisfy_block",
+        "test_pairing.CaseAdmissionTests.test_missing_verbose_unknown_error_and_bad_counts_cannot_satisfy_block",
+        "test_pairing.CaseAdmissionTests.test_nonfinite_elapsed_and_unrelated_prefix_fail",
+        "test_pairing.CaseAdmissionTests.test_timeout_alone_cannot_satisfy_forward_block",
+        "test_pairing.CaseAdmissionTests.test_truncated_positive_control_fails",
+        "test_pairing.CaseAdmissionTests.test_wrong_option_and_failed_feeder_fail",
+        "test_pairing.CaseAdmissionTests.test_wrong_reverse_request_or_unsent_reply_fails",
+        "test_pairing.CaseAdmissionTests.test_zero_exit_guest_timeout_cannot_satisfy_either_block",
+        "test_pairing.CleanupAndPersistenceTests.test_failed_raw_receipt_save_never_publishes_a_passing_record",
+        "test_pairing.CleanupAndPersistenceTests.test_sigterm_handler_unwinds_and_restores_original_handler",
+        "test_pairing.SpecificationTests.test_canonical_workload_bytes_remain_exact",
+        "test_pairing.SpecificationTests.test_pairing_cannot_select_an_existing_execution_mode",
+        "test_pairing.SpecificationTests.test_public_address_wrong_port_wrong_profile_and_missing_file_binding_fail"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "Scripts/Runtime/Tests/test_framework_artifact_sections.py"
+      ],
+      "cwd": ".",
+      "durationSeconds": 0.06409322499999348,
+      "exitCode": 0,
+      "id": "framework-identity",
+      "methodIdentityScope": "24 original unittest success dots plus summary/static source count; individual names are not emitted by this configured command",
+      "minimumTests": 24,
+      "raw": {
+        "stderr": {
+          "bytes": 123,
+          "path": "framework-identity.stderr.log",
+          "sha256": "35ca44b72f2036f11f388272afcc96c8b05cd32d318e135feb1ba51c7a7c65be"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "framework-identity.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "rawReportedTests": 24,
+      "skipCount": 0,
+      "sourceModules": [
+        {
+          "module": "__main__",
+          "path": "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+          "staticMethodCount": 24
+        }
+      ],
+      "status": "VERIFIED_PASS",
+      "unittestReportedSeconds": 0.008,
+      "verbosePassedMethodIDs": []
+    },
+    {
+      "argv": [
+        "/usr/bin/python",
+        "-m",
+        "unittest",
+        "-v",
+        "test_compatibility"
+      ],
+      "cwd": "Scripts/Runtime/linux-poc",
+      "durationSeconds": 0.26437049000000457,
+      "exitCode": 0,
+      "id": "compatibility",
+      "methodIdentityScope": "Every verbose passed method identity matches the exact dispatched source AST, without duplicates",
+      "minimumTests": 44,
+      "raw": {
+        "stderr": {
+          "bytes": 7415,
+          "path": "compatibility.stderr.log",
+          "sha256": "fbcad4e228b20e5831b799e18750dffd3062d0a907ec444efd924df2721f73a5"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "compatibility.stdout.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "rawReportedTests": 44,
+      "skipCount": 0,
+      "sourceModules": [
+        {
+          "module": "test_compatibility",
+          "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+          "staticMethodCount": 44
+        }
+      ],
+      "status": "VERIFIED_PASS",
+      "unittestReportedSeconds": 0.16,
+      "verbosePassedMethodIDs": [
+        "test_compatibility.EvidenceAdmissionTests.test_cancellation_never_produces_later_admission",
+        "test_compatibility.EvidenceAdmissionTests.test_command_and_run_identity_cannot_be_relabelled",
+        "test_compatibility.EvidenceAdmissionTests.test_discovery_and_installed_queries_use_separate_original_field_scopes",
+        "test_compatibility.EvidenceAdmissionTests.test_exact_known_help_requires_one_and_rejects_other_statuses",
+        "test_compatibility.EvidenceAdmissionTests.test_failed_original_simulation_prevents_any_fetch_admission",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_configuration_captures_precede_existing_gate",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_proof_is_required_and_byte_bound",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_ambiguous_or_incomplete_names",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_unqualified_alias_or_source",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_identity_rejects_wrong_candidate_fields",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_rebinds_complete_index_and_authentication_bytes",
+        "test_compatibility.EvidenceAdmissionTests.test_fetch_requires_fresh_repository_and_config_captures",
+        "test_compatibility.EvidenceAdmissionTests.test_help_exit_exception_rejects_relabelled_argv_and_unknown_id",
+        "test_compatibility.EvidenceAdmissionTests.test_help_groups_diagnostics_and_option_token_boundaries_are_qualified",
+        "test_compatibility.EvidenceAdmissionTests.test_index_drift_and_early_package_cache_are_rejected",
+        "test_compatibility.EvidenceAdmissionTests.test_initial_installed_status_failure_cannot_admit_fetch",
+        "test_compatibility.EvidenceAdmissionTests.test_missing_mutated_or_escaping_raw_output_cannot_pass",
+        "test_compatibility.EvidenceAdmissionTests.test_nonzero_timeout_signal_and_nan_duration_cannot_pass",
+        "test_compatibility.EvidenceAdmissionTests.test_original_package_cache_requires_exact_verified_payload_bytes",
+        "test_compatibility.EvidenceAdmissionTests.test_partial_extra_or_wrong_size_payload_cannot_install",
+        "test_compatibility.EvidenceAdmissionTests.test_qualified_help_and_original_version",
+        "test_compatibility.EvidenceAdmissionTests.test_query_and_strict_simulation_use_availability_without_predownload",
+        "test_compatibility.EvidenceAdmissionTests.test_simulation_mutation_or_early_payload_prevents_fetch",
+        "test_compatibility.EvidenceAdmissionTests.test_stale_phase_or_request_identity_is_rejected",
+        "test_compatibility.EvidenceAdmissionTests.test_successful_admission_is_bound_once_to_actual_request",
+        "test_compatibility.EvidenceAdmissionTests.test_unqualified_solver_prevents_any_fetch_admission",
+        "test_compatibility.EvidenceAdmissionTests.test_unsupported_original_cli_fails_before_payload",
+        "test_compatibility.FinalOutcomeTests.test_changed_removed_and_extra_installed_packages_are_rejected",
+        "test_compatibility.FinalOutcomeTests.test_exact_installed_identity_is_accepted",
+        "test_compatibility.FinalOutcomeTests.test_exact_tool_outputs_and_markers_required",
+        "test_compatibility.FinalOutcomeTests.test_explicit_launcher_conflict_is_rejected_before_execution",
+        "test_compatibility.FinalOutcomeTests.test_fixed_registry_tools_are_offline_and_install_to_owned_targets",
+        "test_compatibility.FinalOutcomeTests.test_frozen_spec_rejects_wrong_producer_receipt_guard_and_source_bytes",
+        "test_compatibility.FinalOutcomeTests.test_generated_phase_matches_swift_fixed_command_shape",
+        "test_compatibility.FinalOutcomeTests.test_installed_broken_script_or_missing_query_row_is_rejected",
+        "test_compatibility.FinalOutcomeTests.test_owned_wheel_has_valid_record_and_no_dependency_or_hooks",
+        "test_compatibility.FinalOutcomeTests.test_shared_guard_and_original_canonical_modes_remain_byte_exact",
+        "test_compatibility.SolverAdmissionTests.test_archive_and_installed_budget_rejection_occurs_on_original_selection",
+        "test_compatibility.SolverAdmissionTests.test_broken_initial_package_is_rejected",
+        "test_compatibility.SolverAdmissionTests.test_metadata_index_can_retain_two_versions_without_choosing_one",
+        "test_compatibility.SolverAdmissionTests.test_non_array_duplicate_keys_and_nonfinite_json_are_rejected",
+        "test_compatibility.SolverAdmissionTests.test_original_json_array_and_conditional_zero_size_records_are_accepted",
+        "test_compatibility.SolverAdmissionTests.test_unknown_duplicate_and_missing_world_packages_are_rejected",
+        "test_compatibility.SolverAdmissionTests.test_wrong_node_provider_or_metadata_cannot_be_admitted"
+      ]
+    }
+  ],
+  "workflow": {
+    "dispatchToken": "hanlin-linux-controls-ff770f81-20261208T200950Z",
+    "exactReviewedWorkflowAndRetainedSnapshotMatch": true,
+    "id": 423297153,
+    "path": ".github/workflows/check-runtime-dependency-updates.yml",
+    "sha256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b"
+  }
+}

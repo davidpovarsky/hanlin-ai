@@ -1,0 +1,84 @@
+{
+  "actualDispatcherWillRecheck": true,
+  "capacityPass": true,
+  "controllerRevision": "24d4708717a3a6f716d652be77e4e032f4b646ca",
+  "cpuLoadOrJobCountUsedAsGate": false,
+  "currentBuildAndSimulatorProcesses": [],
+  "freeDiskBytes": 41983766528,
+  "fullStatus": [
+    "?? .storage-pin"
+  ],
+  "memoryPressureFreePercent": 67,
+  "memoryPressureRaw": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 15399 \nPages purgeable: 827 \nPages purged: 179762839 \n\nSwap I/O:\nSwapins: 42407913 \nSwapouts: 51074441 \n\nPage Q counts:\nPages active: 206777 \nPages inactive: 465226 \nPages speculative: 344 \nPages throttled: 0 \nPages wired down: 182756 \n\nCompressor Stats:\nPages used by compressor: 144546 \nPages decompressed: 2893665089 \nPages compressed: 4218426939 \n\nFile I/O:\nPageins: 2750276368 \nPageouts: 10856346 \n\nSystem-wide memory free percentage: 67%\n",
+  "nativeActionsExecutedByPreflight": 0,
+  "observedAtUTC": "2026-12-08T21:40:07.356345+00:00",
+  "otherOwnersTargeted": false,
+  "owner": "/root",
+  "physicalMemoryBytes": 17179869184,
+  "resourceBudget": {
+    "active_seconds": 600,
+    "campaign_seconds": 650,
+    "cleanup_seconds": 45,
+    "host_free_disk_bytes": 6442450944,
+    "jobs": 2,
+    "owned_group_rss_bytes": 4294967296,
+    "readiness_seconds": 120,
+    "resolver_seconds": 120,
+    "simulator_allocated_bytes": 2147483648,
+    "test_seconds": 300,
+    "workspace_allocated_bytes": 2147483648,
+    "xctest_seconds": 90
+  },
+  "reviewSHA256": "4f06e4bf853d45be27d6a8f019f9485c0b972fa609c355327f6ef1c0351f0d21",
+  "schema": 1,
+  "sourceFiles": [
+    {
+      "bytes": 11363,
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6"
+    },
+    {
+      "bytes": 18624,
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea"
+    },
+    {
+      "bytes": 25105,
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+    },
+    {
+      "bytes": 8721,
+      "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d"
+    },
+    {
+      "bytes": 101,
+      "path": "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md",
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7"
+    },
+    {
+      "bytes": 736,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+    },
+    {
+      "bytes": 41966,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "sha256": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07"
+    },
+    {
+      "bytes": 299,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb",
+      "sha256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65"
+    },
+    {
+      "bytes": 35819,
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+    }
+  ],
+  "sourceHead": "4b01c077339bf528c58e54cda75847e4d8c79f97",
+  "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81",
+  "workspaceAbsent": true
+}

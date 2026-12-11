@@ -1,0 +1,33 @@
+{
+  "earlier_global_help": {
+    "argv": [
+      "/usr/bin/xcrun",
+      "swift",
+      "package",
+      "--help"
+    ],
+    "exit": 0,
+    "finished_at": "2026-12-08T21:50:32.000824Z",
+    "observed_stdout_sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e",
+    "raw_response_custody": "NOT_DURABLY_RETAINED_AFTER_CONTEXT_STORE_LOSS",
+    "started_at": "2026-12-08T21:50:31.883797Z"
+  },
+  "new_authorized_observation": {
+    "no_resolver_build_boot_test_or_network_request_invoked_by_controller": true,
+    "original_expected_sha_matches": true,
+    "receipt": "new-global/observation.json",
+    "receipt_sha256": "498eabb91d04eb2c2cb0db156552b41544d35c93ceba417c50900e2fcd1de131",
+    "stdout_bytes": 11572,
+    "stdout_sha256": "d9d81ead9f6f3e24f54ed4000393a69d75f101199d36d966dc5612f5e0ef3c3e"
+  },
+  "rejected_reconstruction": {
+    "cause": "Missing command line and formatting/content differences were not hash-identical; no reconstructed response was admitted.",
+    "initial_bytes": 11460,
+    "initial_sha256": "29f4d9cadc4dfc3aad50ec7707b956c16b7d998ae2246b9ee195d47cf0b1e184",
+    "second_bytes": 11522,
+    "second_sha256": "6ee4abe18a4fb76b6f8ba288219b3535d2d51f72ef8239c0f433a52b9aaeee85",
+    "status": "REJECTED_NOT_ORIGINAL_RAW_EVIDENCE"
+  },
+  "reused_resolve_help": "retained-resolve/retention.json",
+  "schema": 1
+}

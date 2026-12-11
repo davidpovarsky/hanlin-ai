@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "sourceCount": 5,
+  "monitors": [
+    {
+      "repository": "https://github.com/swipt-automation/SwiptermKit",
+      "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "release": {
+        "tag": "0.2.2026120804",
+        "revision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+        "binaryTag": "binary.b5c4478e10b3",
+        "binaryTagRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+        "immutable": false
+      },
+      "metadataStatus": "MONITOR_ONLY",
+      "productDependency": false,
+      "distributionAllowed": false,
+      "automaticPromotion": false,
+      "nativeAcceptanceVerified": false,
+      "reportedGates": {
+        "license": {
+          "status": "BLOCKED",
+          "reason": "No accepted combined distribution model or alternate grant. Root24 and four additional source-version notice inventories are complete within documented scope; complete corresponding-source, kernel/native, archive redistribution and Apple obligations remain open."
+        },
+        "sourceToBinary": {
+          "status": "IN_PROGRESS",
+          "reason": "The exact 0804 source campaign is in progress in GitHub run 48077466209. No complete 0804 source-to-binary chain has been accepted; prior 0801 results and unchanged recipes do not transfer that acceptance."
+        },
+        "nativePOC": {
+          "status": "EXECUTED_PASS",
+          "reason": "The actual canonical 0804 macOS host native-kernel probe passed all 12 checks with disabled/unprepared JIT, verified consumed package/archive identities and unchanged source. This scoped execution does not accept full G1, physical devices, either product, security, performance or distribution.",
+          "evidencePath": "docs/runtime/linux/rollback-20261208/candidate-0804-poc-summary.json",
+          "evidenceSHA256": "cdfdfbb083da172a4c1b927e59732f39ec031c4e5e8542f6d808a2e51270e554"
+        },
+        "guestBoundaries": {
+          "status": "NOT_RUN",
+          "reason": "The exact 0804 controlled read-only/parent/symlink and loopback fixtures passed in the canonical native probe. Complete hostile-guest, multi-tenant and both-consumer security admission remains unperformed; optional pairing-inspector enabled tests and known advisory disposition remain incomplete."
+        },
+        "physicalDevice": {
+          "status": "NOT_RUN",
+          "reason": "No retained physical iPhone/iPad execution or acceptance for exact 0804 or either Hanlin consumer."
+        },
+        "updateRollback": {
+          "status": "NOT_RUN",
+          "reason": "The original 0801 to 0804 to 0801 fixture rehearsal passed 19 scoped rows with explicit single update and snapshot restoration; see docs/runtime/linux/rollback-20261208/raw/phases/rehearsal-summary.json. Full application-data/schema migration, production recovery and either-consumer update/rollback acceptance remain unperformed."
+        }
+      },
+      "limitation": "Structural provenance metadata only; source-to-binary, license and physical evidence require independent acceptance.",
+      "evidenceChecks": [
+        {
+          "gate": "nativePOC",
+          "path": "docs/runtime/linux/rollback-20261208/candidate-0804-poc-summary.json",
+          "sha256": "cdfdfbb083da172a4c1b927e59732f39ec031c4e5e8542f6d808a2e51270e554",
+          "bytes": 6284,
+          "result": "CONTENT_HASH_RELEASE_PRODUCER_AND_ASSETS_VERIFIED",
+          "receiptSchema": "candidate-native-poc-v1",
+          "releaseRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+          "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+          "validatedCheckCount": 12,
+          "assetChecks": [
+            {
+              "component": "runtime-library",
+              "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+              "sha256": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+              "bytes": 24422555
+            },
+            {
+              "component": "kernel-framework",
+              "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip",
+              "sha256": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+              "bytes": 30842714
+            }
+          ],
+          "limitation": "Bounded content and supported receipt declarations only; no independent issuer, binary equivalence, physical-device or product admission is inferred."
+        }
+      ],
+      "manifestPath": "Scripts/Runtime/UpstreamCandidates/swiptermkit.json",
+      "manifestSHA256": "ba4bc0d59dad4f4cfbcea162ba15b5d3982b6b393693fd5e026d84033dfe7ce3"
+    }
+  ]
+}

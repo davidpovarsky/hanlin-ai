@@ -1,0 +1,499 @@
+{
+  "accounting": {
+    "authority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "closedFixed32SelectedRowIndex": 27,
+    "closedFixed32SelectedRowMatchesHistoricalCopy": true,
+    "full237LedgerReconstructionRepeated": false,
+    "limits": "The exact authority record and original selected declaration are bound. This source peer adds no row; a future original result and independent result/root acceptance are separate.",
+    "newAcceptedRows": 0,
+    "originalSelectedRowCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "priorLocalInputRecount": 0,
+    "selectedRowKey": {
+      "declaredSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+      "filename": "simdutf-9.4.0.tar.gz",
+      "originPackage": "simdutf"
+    },
+    "sourceTimeAccepted": 237,
+    "totalRows": 266,
+    "unresolved": 29
+  },
+  "bounds": {
+    "aggregateNoticeBytes": 4194304,
+    "closeoutSeconds": 30,
+    "compressedBytes": 8388608,
+    "expandedBytes": 67108864,
+    "freeMarginBytes": 67108864,
+    "inventoryBytes": 8388608,
+    "limits": "All are inherited finite refusal boundaries, not observed archive sizes, fit guarantees, fresh capacity grants or instantaneous filesystem quotas. The reused sample/accounting semantics are not expanded by this review.",
+    "maxGETAttempts": 2,
+    "maxMembers": 10000,
+    "maxNotices": 32,
+    "maxOwnedPaths": 100,
+    "maxRedirects": 1,
+    "maxRetries": 0,
+    "outerWaitSeconds": 600,
+    "ownedBytes": 100663296,
+    "perNoticeBytes": 262144,
+    "proposedSentinelSeconds": 660,
+    "requestSeconds": 120,
+    "storageArithmetic": "8 + 64 + 8 + 4 = 84 MiB, leaving 12 MiB inside the 96 MiB owned cap; the existing 64 MiB free-space margin makes a 160 MiB planning envelope.",
+    "workSeconds": 570
+  },
+  "closedAtUTC": "2026-12-09T15:07:27.135682+00:00",
+  "disposition": "NO_BLOCKING_COLLECTOR_FINDINGS_WITH_EXPLICIT_METADATA_ATTRIBUTION_ERRATUM",
+  "evidenceObservations": [
+    {
+      "bytes": 258256,
+      "path": "observations/00-frozen-source-and-reuse.json",
+      "sha256": "61117f77d9e4c75f93961d6d3681f89c3927dad0846dada34b1d87d32678f08a"
+    },
+    {
+      "bytes": 39249,
+      "path": "observations/01-metadata-read.json",
+      "sha256": "0ad90881458c7c6e8a5e3784e5482d45d61a1aad45a3ddc5cb786e52ebb89c2c"
+    },
+    {
+      "bytes": 691208,
+      "path": "observations/02-reference-and-policy-bindings.json",
+      "sha256": "36cb33c26358276cc6df59d34eb52a812864016ea5f48848fa3e596f072f4349"
+    }
+  ],
+  "execution": {
+    "actualOutputPathProbes": 0,
+    "admission": "Root must separately retain the exact source and peer, qualify any original outer and required Git/reference hydration, and make fresh platform/resource/owner and actual-dispatch decisions.",
+    "archiveBodyReads": 0,
+    "archiveParses": 0,
+    "collectorCalls": 0,
+    "collectorImports": 0,
+    "fixtureRuns": 0,
+    "futureGitTransferOperations": 0,
+    "networkRequests": 0,
+    "ownerOrCanonicalRootMutations": 0,
+    "processOrDeviceQueries": 0,
+    "resourceObservations": 0,
+    "status": "NOT_RUN"
+  },
+  "findingsSummary": {
+    "descriptiveAttributionFindings": 1,
+    "remainingBlockingCollectorFindings": 0,
+    "remainingBlockingFindings": 0
+  },
+  "fixedMapProvenance": {
+    "correctCommitAndBlobFieldsFromInitialFreeze": true,
+    "qualifiedReference": {
+      "bytes": 201015,
+      "gitBlobID": "be03532e8bf8bc648b0de6366fd29a321b80d797",
+      "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+      "gitObjectType": "blob",
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "runtimeGitDependency": false,
+      "selectedJSONPath": [
+        "rows",
+        27
+      ],
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+      "sourceBaseCommitPathQualifiedAgainstSavedBytes": true
+    }
+  },
+  "limitations": [
+    "Source review does not execute or prove the authenticator, parser, cleanup or HTTP behavior on the target host.",
+    "The unobserved proposed root and redirect may cause a future bounded operation to fail, without fallback.",
+    "Full corresponding-source, source-to-binary, build/runtime, license/distribution, signature/security and product gates remain unestablished.",
+    "G0, G1 and G6 remain open; this peer establishes no native, Simulator, device or product acceptance."
+  ],
+  "metadataAttributionFinding": {
+    "erratum": "For this frozen simdutf profile, the eight listed descriptive keys refer to simdutf. Their original Simdjson spellings remain unchanged in the source. The contained identities, the actual runtime source selection and the absence of new simdutf execution are independently established in this report; none of these keys supplies an operative check or approval.",
+    "exactPointers": [
+      "controlled-fixture-reuse.json/independentSourceReviewRequiredForSimdjsonDeclarationRootAndRedirectBindings",
+      "controlled-fixture-reuse.json/newSimdjsonMethodsAuthored",
+      "controlled-fixture-reuse.json/newSimdjsonMethodsExecuted",
+      "historical-metadata.json/newSimdjsonFirstActualOperationPerformed",
+      "historical-metadata.json/originalLedgerSimdjsonCustodyLabelsRemainHistorical",
+      "historical-metadata.json/originalSimdjsonFixed32RowUnchanged",
+      "plan.json/newSimdjsonTransferNeedsDistinctRootBinding",
+      "source-bindings.json/futureSimdjsonTransferIsDistinctIncremental"
+    ],
+    "finding": "Eight current-profile descriptive JSON keys still use the inherited Simdjson name. Their values and selected row bodies describe simdutf; all runtime inputs, authenticator, unit and success-status identities are simdutf.",
+    "id": "SIMDUTF-METADATA-001",
+    "meaning": "This is a source-metadata attribution defect. It does not alter a collector predicate, request, checksum, byte limit or source selection.",
+    "rootDecision": "Root may retain this explicit source-attribution erratum or request a distinct metadata-only successor. This review neither rewrites the source nor treats the inherited keys as evidence of simdjson execution or authorization.",
+    "runtimeRead": false,
+    "severity": "NON_RUNTIME_ATTRIBUTION",
+    "status": "EXPLICIT_NON_RUNTIME_PEER_ERRATUM"
+  },
+  "newSourceHydration": "The fixed existing eight-tip Git stream is unchanged and does not automatically authorize or hydrate this distinct source tip. Root must separately bind any incremental source/reference transfer and original outer.",
+  "privateProofIndex": {
+    "bytes": 1614,
+    "fileCount": 8,
+    "path": "private/proof-index.json",
+    "rawFilesRemainPrivate": true,
+    "sha256": "37c240138722db988278494de1de5f64f3f444c431646c9ea8017f3b4b0031a3"
+  },
+  "publicBoundary": {
+    "rawOperationalValuesPublished": false,
+    "rawReaderAndSnapshotLocation": "Separate private reviewer evidence; not copied into the public peer bundle.",
+    "safeReportContains": "Source identities, logical Git paths, fixed public recipe URL/checksum facts, bounded review conclusions and observation digests.",
+    "scope": "No original runtime environment, PID, argv, job, signed target or private source body is promoted by this review."
+  },
+  "readerHistory": [],
+  "recipeAndAuthority": {
+    "apiChain": "The saved request, HTTP200 response receipt, response-body content, decoded APKBUILD, authenticated-source record and lexical declarations agree with the original ledger on the same fixed aports revision and exact recipe identity. The collector's new structural authenticator matches these saved facts.",
+    "aportsRevision": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+    "builddir": "Neither the exact recipe nor the retained lexical record contains an explicit builddir assignment. CMake build arguments in inert functions do not establish the archive root.",
+    "fullSevenDocumentSetChecked": true,
+    "installedSelection": {
+      "architecture": "aarch64",
+      "declaredLicense": "Apache-2.0 OR MIT",
+      "package": "simdutf",
+      "version": "9.4.0-r0"
+    },
+    "literalDeclarationBoundary": "The full two-line source assignment includes its original LF and tab before the closing quote. The AST literal value, exact recipe, lexical/ledger declaration and plan text match without normalization.",
+    "literalSubstitution": "Exactly two occurrences of the one fixed pkgver=9.4.0 are replaced in the complete original URL token. No general variable evaluator, recipe execution or branch evaluation is introduced.",
+    "noticeDeclaration": {
+      "archiveMemberObserved": false,
+      "literalRecipeReferencePresent": true,
+      "meaning": "The package function names this notice source. No body or archive member has been observed, and this does not establish notice completeness or legal acceptance.",
+      "name": "LICENSE-MIT"
+    },
+    "originalLedgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "otherDeclaredChecksumInputs": 0,
+    "previouslyAcceptedLocalInputsToRecount": 0,
+    "recipe": {
+      "bytes": 1578,
+      "gitBlobID": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/APKBUILD",
+      "sha256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb"
+    },
+    "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "runtimeReferences": [
+      {
+        "bytes": 613061,
+        "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+        "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+        "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+        "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b",
+        "verificationBasis": "EXACT_ALREADY_VERIFIED_SAVED_ORIGINAL_LEDGER_TEXT"
+      },
+      {
+        "bytes": 1578,
+        "gitBlobID": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/APKBUILD",
+        "sha256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 2535,
+        "gitBlobID": "fe17aac9ba257eaec039ade3e8a347a3dcf43b9d",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/response.body",
+        "sha256": "c7477aed2b23ecc327e07c39717a61869adbb07e2285fe1562cdbb7d7f605f3d",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 1922,
+        "gitBlobID": "fba0a83912e3b0fca42050d40acb76660073b748",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/response-receipt.json",
+        "sha256": "f8594f0e6c4a6118e2125b8e3a8d10c58d25a9a1975e3bcd9ec8164980d056ea",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 704,
+        "gitBlobID": "701996bb1034441e427b91d587e82a0c96b276d5",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/request.json",
+        "sha256": "d240bb13d9941d6caf896a83fd8e9690329b80a745297b5958ab2b403ed11cef",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 1338,
+        "gitBlobID": "d63e28f03f103e07f2b1171487a1d20ae16f9f0a",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/authenticated-source.json",
+        "sha256": "4d7155e6a7dc04e928e619c4b8e0bf42f524b7c0474ef49f2ee3c2ac948233dd",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      },
+      {
+        "bytes": 5500,
+        "gitBlobID": "707d8881cbf5c9648266c4000bc9113c539c66a4",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/lexical-declarations.json",
+        "sha256": "b7ca9414336e73d2fcf7759d0552ae89515d98a81b514b7d2145b9714324d179",
+        "verificationBasis": "EXACT_PINNED_LOCAL_GIT_BLOB_READ"
+      }
+    ],
+    "sourceDeclaration": "source=\"https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz\n\t\"",
+    "toolchainAndBranchScope": "The original case statement, auxiliary version variable, build/package functions, dependency declarations and subpackage expressions remain inert evidence. This source review does not evaluate them or establish a complete build-input graph.",
+    "verification": "Each reference's exact bytes, SHA256, Git blob identity, fixed commit and path agree. Six profile-specific recipe/API texts were read from pinned local Git objects; the original ledger body was reused from its already verified saved text and its Git descriptor was also bound in this source repository.",
+    "wholeChecksumUniverse": [
+      {
+        "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+        "declarationStartLine": 68,
+        "declaredSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+        "filename": "simdutf-9.4.0.tar.gz",
+        "filenameHintOnly": "archive_filename_hint"
+      }
+    ],
+    "wholeChecksumUniverseCount": 1
+  },
+  "reuse": {
+    "allOtherGlobalAssignmentsAndNumericCapsUnchanged": true,
+    "authenticator": "Structural fixed simdutf specialization, reviewed in full against its seven saved reference documents and one-row source/checksum universe.",
+    "baselineCollectorBytes": 37764,
+    "baselineCollectorPath": "docs/runtime/linux/py3-pip-redirect-source-20261209/collect_py3_pip_source.py",
+    "baselineCollectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+    "baselineCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+    "baselineSourcePeerSHA256": "e06d59f9fd0fbf7ddfd33e7816bf901b0cddf847763547afaa2f2136b07a87db",
+    "collect": "Only the success-status string differs from the original strict collect function. Reversing it reproduces every original collect byte; the transport, archive inspector calls, checksum, accounting, partial-evidence and failure logic are unchanged.",
+    "fixedGlobalsChanged": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512",
+      "REDIRECT_TARGETS"
+    ],
+    "fixtureEvidence": "The existing 17-method closed strict transport evidence is referenced only for unchanged logic. No new test was authored or run, and no simdutf authenticator, response, root, body, checksum, notice, cleanup-platform or custody acceptance transfers from those fixtures.",
+    "fullReverseExact": true,
+    "fullReverseTransformationCount": 15,
+    "importStatementsUnchanged": 18,
+    "inheritedPlan": "The complete original strict plan is retained byte-exact as inherited-strict-plan.json; current runtime reads use the simdutf plan.",
+    "main": "The two collector-filename string sites and one unit literal are the only main changes. Exact reverse to the saved original main passed.",
+    "ordinaryHelperDefinitionsUnchanged": 14,
+    "ordinaryHelperNames": [
+      "Refusal",
+      "require",
+      "utc",
+      "sha",
+      "git_blob",
+      "git",
+      "read_blob",
+      "digest_file",
+      "write_json",
+      "storage_observation",
+      "safe_name",
+      "safe_link",
+      "physical_tar_inventory",
+      "inspect_archive"
+    ],
+    "originalSourceOrControlsAuditReplayed": false,
+    "successStatus": "ORIGINAL_SIMDUTF_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED"
+  },
+  "reviewMode": "FROZEN_SOURCE_AND_SAVED_METADATA_ONLY",
+  "reviewedSource": {
+    "allFrozenGitAndWorktreeBytesMatched": true,
+    "cleanSourceStatusObserved": true,
+    "collector": {
+      "bytes": 38059,
+      "sha256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8"
+    },
+    "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+    "fileCount": 14,
+    "files": [
+      {
+        "bytes": 4643,
+        "gitBlobID": "f71dc50720c561011a53f77ea44a5c853b65d9db",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/README.md",
+        "sha256": "3c24476a5eb172e4ac821a37b3b63b1877ed4ed97f792429f72567901dd0ae40"
+      },
+      {
+        "bytes": 9518,
+        "gitBlobID": "1bd403b777ed01d96c01c1f5e268b471993d4664",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/authenticator-delta.patch",
+        "sha256": "3c962017c1522bb8fd17b8aca5f2d4b68f22f925573f652286b2de9d52078368"
+      },
+      {
+        "bytes": 38059,
+        "gitBlobID": "57606add4c78d71cb6abacb1553bd2321a2a5dca",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/collect_simdutf_source.py",
+        "sha256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8"
+      },
+      {
+        "bytes": 13681,
+        "gitBlobID": "e4d20db9cc7e35d9498ac764e1ff3006c089762f",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/collector-delta.patch",
+        "sha256": "34a6ad2e34660d731ac2e7f8e3a892feb82dbed975d4b9f41b186b76bd0037db"
+      },
+      {
+        "bytes": 2737,
+        "gitBlobID": "e895c063399e6d0c423a86d9fbe37ed4c2a6c4f8",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/controlled-fixture-reuse.json",
+        "sha256": "ad6c4c9f63b4a908c7770392139c8f27d75aa39af1e9981db0ebce8e940ccd8f"
+      },
+      {
+        "bytes": 2549,
+        "gitBlobID": "efafa4db83da161bd962ea2827ab34d687e10673",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/fixed-source-policy.json",
+        "sha256": "484b10cbe3e5ef0b640353c9e974229d4afee09b4733401dacf59874d22dba9b"
+      },
+      {
+        "bytes": 5228,
+        "gitBlobID": "cdfd0b76efc92de0280b4aa415b6786946149022",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/historical-metadata.json",
+        "sha256": "bf754ac415883afe6a4ff23b563b86bc6beb0b52c16be72d3d62c16d6442d544"
+      },
+      {
+        "bytes": 15426,
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/inherited-strict-plan.json",
+        "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+      },
+      {
+        "bytes": 2216,
+        "gitBlobID": "e47c62524beecfd4a84e0640842976f00988911a",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/manifest.json",
+        "sha256": "36fcc430240761787b40feae4057090b088873f3f5bbcfe80c6a34c03295d863"
+      },
+      {
+        "bytes": 8087,
+        "gitBlobID": "0ab2fd413b81be78bb7036bbf971e8739388a32a",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/plan.json",
+        "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+      },
+      {
+        "bytes": 2725,
+        "gitBlobID": "be3e572633c56792ac42dc8c5c0271246640efe3",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/reference-bindings.json",
+        "sha256": "6cf78ee66b3f09884ae857b9cd8fc9bc6f06fd3f159f270bd62b43a59e670c70"
+      },
+      {
+        "bytes": 5471,
+        "gitBlobID": "810dba5f4ca1a18ece2f74ec929472ab5872bd18",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/source-bindings.json",
+        "sha256": "3aafdd87968252de828d2a4bcb2b12901c2d7193d6a7426f81cf812102ba5346"
+      },
+      {
+        "bytes": 68789,
+        "gitBlobID": "683171017a38cc0f4ec2c7fd905071ea78342e53",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/source-reuse-analysis.json",
+        "sha256": "47fe1054c1fa98d78a055e15a77e6297d38f5215d6becefe62d134853181015a"
+      },
+      {
+        "bytes": 4269,
+        "gitBlobID": "12819907704d4ef6ae9bf6ecb3eaa35363f91dcd",
+        "mode": "100644",
+        "path": "docs/runtime/linux/simdutf-gcp-source-20261209/source-scope.json",
+        "sha256": "fbd6d80768f78c1690ba23c5af8360aacc5c0dbafbabe72b1bd2e5d0c3ff32cb"
+      }
+    ],
+    "manifest": {
+      "bytes": 2216,
+      "sha256": "36fcc430240761787b40feae4057090b088873f3f5bbcfe80c6a34c03295d863"
+    },
+    "originalBase": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "parent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "plan": {
+      "bytes": 8087,
+      "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+    },
+    "prefix": "docs/runtime/linux/simdutf-gcp-source-20261209",
+    "totalBytes": 183398
+  },
+  "reviewer": "upstream_gate",
+  "runtimeInputBindings": {
+    "actualNestedPlanPaths": [
+      [
+        "referenceBindingsSHA256"
+      ],
+      [
+        "url"
+      ],
+      [
+        "expectedSHA512"
+      ],
+      [
+        "outputDirectory"
+      ],
+      [
+        "redirectPolicy",
+        "initialURL"
+      ],
+      [
+        "redirectPolicy",
+        "allowedRedirectStatus"
+      ],
+      [
+        "redirectPolicy",
+        "maximumGETAttempts"
+      ],
+      [
+        "redirectPolicy",
+        "maximumRedirects"
+      ],
+      [
+        "redirectPolicy",
+        "maximumLocationBytes"
+      ],
+      [
+        "redirectPolicy",
+        "sharedTransportSeconds"
+      ],
+      [
+        "redirectPolicy",
+        "allowedNextLocations"
+      ],
+      [
+        "redirectPolicy"
+      ]
+    ],
+    "actualTopLevelPlanKeys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "redirectPolicy",
+      "referenceBindingsSHA256",
+      "url"
+    ],
+    "collectorPlanAndReferenceDigestBindingsPass": true,
+    "currentPlanRequiredFieldsAllPresent": true,
+    "files": [
+      "collect_simdutf_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ],
+    "supportingPolicy": "fixed-source-policy.json exactly equals the embedded redirectPolicy. All operative policy fields checked by main match the collector's fixed constants. This support file is not a separate fourth runtime read."
+  },
+  "schema": "SIMDUTF_GCP_SOURCE_INDEPENDENT_REVIEW_V1",
+  "sourcePolicy": {
+    "archiveFormatObserved": false,
+    "archiveRootObserved": false,
+    "compressedSizeObserved": false,
+    "exactProposedRedirect": "https://codeload.github.com/simdutf/simdutf/tar.gz/refs/tags/v9.4.0",
+    "expandedSizeObserved": false,
+    "expectedRecipeSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+    "identityGate": "The exact original recipe SHA512 must match before the unchanged archive inspector runs. A different root or any other inspection bound fails without alternate-artifact, root-discovery or parser fallback.",
+    "noticesObserved": false,
+    "originalMappingPreserved": "The historical fixed32 single-request/no-follow descriptor remains historical. This distinct source proposal explicitly describes its strict two-attempt transport policy and grants no operation.",
+    "originalURL": "https://github.com/simdutf/simdutf/archive/v9.4.0/simdutf-9.4.0.tar.gz",
+    "policyMeaning": "The same-tag redirect and root are explicit fail-closed source policy candidates. Neither a filename convention nor this source review establishes an observed Location, remote immutable commit, archive layout or body identity.",
+    "proposedArchiveRoot": "simdutf-9.4.0",
+    "redirectObserved": false,
+    "transport": "The original declared URL is requested first. Only one newly returned exact HTTP302 Location matching the fixed same-repository/tag target can authorize the second GET. The inherited transport rejects other targets and a second redirect, uses one shared 120-second budget and has zero retries."
+  }
+}

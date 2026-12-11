@@ -1,0 +1,60 @@
+{
+  "actor": "/root/upstream_gate",
+  "executionMode": "SUBAGENT",
+  "guide": {
+    "commit": "457af2e21a8da622d61067ff8f6d0ac51af1195f",
+    "manifestSHA256": "370c3a3d55373a2b8bf57e2705a1884c524dffb499d854d6a176c331112071ca",
+    "prefix": "docs/runtime/linux/py3-pip-gcp-path-source-20261209",
+    "role": "Ten-file path-only organization guide; no Pip authenticator, artifact, runtime acceptance or capacity authority is substituted."
+  },
+  "newCustodyRows": 0,
+  "originalCapacityPeer": {
+    "bytes": 26595,
+    "canonicalAt": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/independent-review/llhttp-capacity-source-review.json",
+    "sha256": "bca98bb353bfb6a0eb021ba791047ab031ae95fb72f66bc62118dd0aa0d58f76"
+  },
+  "originalCapacitySourceCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+  "originalFixedPolicy": {
+    "bytes": 3642,
+    "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10",
+    "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "gitPath": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/root-policy/llhttp-fixed-redirect-policy.json",
+    "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+  },
+  "originalFullPlan": {
+    "bytes": 15920,
+    "gitBlobID": "5867d850aae5d2f365750cba1ff458238447b14f",
+    "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "gitPath": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/plan.json",
+    "sha256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a"
+  },
+  "originalOperationsReplayed": false,
+  "originalReferenceBindings": {
+    "bytes": 2698,
+    "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33",
+    "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "gitPath": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/reference-bindings.json",
+    "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+  },
+  "originalScope": {
+    "bytes": 12654,
+    "gitBlobID": "fa7efc215751b9dff515c01bf87c4e7f9775a558",
+    "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "gitPath": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/source-scope.json",
+    "sha256": "36a96c10565ab6685ba77cb2ada52640879b699697f48ef6a35c83e14bbc1668"
+  },
+  "originalSource": {
+    "bytes": 38694,
+    "gitBlobID": "55bc2e2da3a6cf68a4a43a141ed2bd109a3da232",
+    "gitCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+    "gitPath": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/collect_llhttp_source.py",
+    "sha256": "1481f2e6594da41bbd9460d2af78e7796b2265070b3687f230eef95cc78e5864"
+  },
+  "parentRootCommit": "b5518b2e5a2d51dd4dc4536ca6942cb19e1b51d1",
+  "privateAncestorsIntaken": false,
+  "privateAuthoringHistory": "A failed short guide lookup was corrected using the exact existing guide worktree. A saved-snapshot display parse stop was recovered by bounded slices of that same immutable snapshot. Neither changed the collector or invoked target logic.",
+  "rawAPIRecordsCopiedIntoPublicSource": false,
+  "schema": 1,
+  "targetExecution": false
+}

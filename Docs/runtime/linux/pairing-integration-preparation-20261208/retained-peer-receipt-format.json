@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-08T16:11:07.395321+00:00",
+  "status": "HASH_BOUND_RAW_RECEIPT_PRESERVED",
+  "receipt": "docs/runtime/linux/pairing-integration-preparation-20261208/independent-peer-review.json",
+  "receiptSHA256": "65db2007faa2158720d8cb57749edc5ff05c7cb30493fd36592fb1df320197e7",
+  "wholeDiffCheckReturncode": 2,
+  "wholeDiffCheckOutput": "docs/runtime/linux/pairing-integration-preparation-20261208/independent-peer-review.json:152: new blank line at EOF.\n",
+  "reason": "The original independently issued and pre-dispatch-bound receipt ends with a blank line. Its exact bytes are preserved; no normalization or rewritten review identity is claimed. The scoped whitespace check excludes only this exact immutable receipt."
+}

@@ -1,0 +1,246 @@
+{
+  "observed_at": "2026-12-08T10:32:58.656994+00:00",
+  "source": "original SwiftPM extracted upstream framework slices, no changes/signing applied",
+  "slices": [
+    {
+      "framework": "build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework",
+      "binary": "build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "aa25e2c1a368764133b26342f1d9d16ef6cbd8cd60b96d8524d0a0d9b430f9de",
+      "bytes": 22662576,
+      "observations": [
+        {
+          "command": [
+            "file",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel: current ar archive random library\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "codesign",
+            "--display",
+            "--verbose=4",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel: code object is not signed at all\n"
+        },
+        {
+          "command": [
+            "codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework: code object is not signed at all\n"
+        }
+      ]
+    },
+    {
+      "framework": "build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework",
+      "binary": "build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "548b59868ea201abe724080a54271b5ff4a116c1522930104bd5711d4f3b2fbc",
+      "bytes": 22662312,
+      "observations": [
+        {
+          "command": [
+            "file",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel: current ar archive random library\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "codesign",
+            "--display",
+            "--verbose=4",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/LibSwiptermKernel: code object is not signed at all\n"
+        },
+        {
+          "command": [
+            "codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework: code object is not signed at all\n"
+        }
+      ]
+    },
+    {
+      "framework": "build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework",
+      "binary": "build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "sha256": "7a39b8e422b5f191b69bcf3e4a0e52468bcfbe9681b799f3fbc0b08ee5e96728",
+      "bytes": 22662360,
+      "observations": [
+        {
+          "command": [
+            "file",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel: current ar archive random library\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "codesign",
+            "--display",
+            "--verbose=4",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel: code object is not signed at all\n"
+        },
+        {
+          "command": [
+            "codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework: code object is not signed at all\n"
+        }
+      ]
+    },
+    {
+      "framework": "build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework",
+      "binary": "build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "sha256": "00a17cba5d0958c5d0bf02279fba11094b01f67f205db24aca9c0810c9b6714d",
+      "bytes": 18806280,
+      "observations": [
+        {
+          "command": [
+            "file",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm: current ar archive\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "codesign",
+            "--display",
+            "--verbose=4",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm: code object is not signed at all\n"
+        },
+        {
+          "command": [
+            "codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework: code object is not signed at all\n"
+        }
+      ]
+    },
+    {
+      "framework": "build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework",
+      "binary": "build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm",
+      "sha256": "f40c702902892497bf8d524b2efabfb29e0a75514290155afd69643312071c47",
+      "bytes": 18804360,
+      "observations": [
+        {
+          "command": [
+            "file",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm: current ar archive\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "codesign",
+            "--display",
+            "--verbose=4",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/LibSwipterm: code object is not signed at all\n"
+        },
+        {
+          "command": [
+            "codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework: code object is not signed at all\n"
+        }
+      ]
+    },
+    {
+      "framework": "build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework",
+      "binary": "build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm",
+      "sha256": "1138999ee36c9b872b56742ffc6b2f1fd9edd60976c35806c6f54731ff0e6ccd",
+      "bytes": 18781408,
+      "observations": [
+        {
+          "command": [
+            "file",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm"
+          ],
+          "exit": 0,
+          "stdout": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm: current ar archive\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "codesign",
+            "--display",
+            "--verbose=4",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm: code object is not signed at all\n"
+        },
+        {
+          "command": [
+            "codesign",
+            "--verify",
+            "--strict",
+            "--verbose=2",
+            "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework"
+          ],
+          "exit": 1,
+          "stdout": "",
+          "stderr": "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework: code object is not signed at all\n"
+        }
+      ]
+    }
+  ]
+}

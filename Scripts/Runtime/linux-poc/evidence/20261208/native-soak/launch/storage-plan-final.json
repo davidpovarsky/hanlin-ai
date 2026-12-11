@@ -1,0 +1,24 @@
+{
+  "observed_at": "2026-12-08T11:47:47.779593+00:00",
+  "command": [
+    "/opt/homebrew/bin/mac-storage",
+    "plan",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81",
+    "--project",
+    "HanlinLinuxSoakPOC",
+    "--dependency-file",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/Package.swift"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"workspace\": \"/Users/m1/builds/hanlin-linux-soak-ff770f81\",\n  \"workspace_lock_key\": \"6db3c32ed2404fcab92ea6ab.workspace.lock\",\n  \"project\": \"HanlinLinuxSoakPOC\",\n  \"profile\": \"default\",\n  \"job_key\": \"196fa7bb4eeb4c87e1031d00\",\n  \"package_key\": \"c52f1aa35dfd48645a9e93e7\",\n  \"derived\": \"/Users/m1/caches/managed/derived/196fa7bb4eeb4c87e1031d00\",\n  \"sources\": \"/Users/m1/caches/managed/sources/196fa7bb4eeb4c87e1031d00\",\n  \"packages\": \"/Users/m1/caches/managed/packages/c52f1aa35dfd48645a9e93e7\"\n}\n",
+  "stderr": "",
+  "native_workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81/native",
+  "native_workspace_must_be_new": true,
+  "manifest_sha256": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+  "plan_scope": "Existing exclusive task container with exact manifest copy; native child and private caches stay inside planned directory.",
+  "prior_setup_constraints_preserved": [
+    "workspace must exist under ~/builds",
+    "dependency file must reside inside that workspace"
+  ]
+}

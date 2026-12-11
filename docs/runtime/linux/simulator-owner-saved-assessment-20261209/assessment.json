@@ -1,0 +1,97 @@
+{
+  "comparisonToClosedR5": {
+    "materialChangeFromThisSavedOwnerReport": "None established.",
+    "newAttemptAuthorized": false,
+    "recordedLastStatus": "Nonterminal Data Migration status; not a proven cause.",
+    "recordedReadinessSeconds": 240.131416583,
+    "recordedTimedOut": true,
+    "reference": "Previously accepted R5 result commit 9f0343230f7f6e7f5c74640dd8c497061b7c67cd and parent-supplied terminal facts; not reread here.",
+    "rootCauseEstablished": false,
+    "targetOrXCTestAcceptanceEstablished": false
+  },
+  "decisionOwner": "Parent root decides any future operation; this assessment supplies no operational permission.",
+  "disposition": "ATTRIBUTED_OWNER_REPORT_ONLY_NO_CONCRETE_R5_CORRECTION_ESTABLISHED",
+  "evidenceGap": "A concrete owner-retained terminal/command/boot-readiness receipt and its original path would be needed to determine relevance. The inspected saved report supplies neither a filesystem nor URL pointer, so no path was guessed and no live query was substituted.",
+  "inspection": {
+    "filesystemEvidencePointers": 0,
+    "furtherMacEvidenceReads": 0,
+    "matchingRawRepresentations": 2,
+    "matchingRepresentationsAreIndependentCorroboration": false,
+    "relevantQualificationRows": 1,
+    "uniqueSavedOwnerConversationRows": 8,
+    "urlEvidencePointers": 0
+  },
+  "notPerformed": [
+    "new Heartbeat or inbox retrieval",
+    "job/notification query",
+    "process/device/service/capacity probe",
+    "native/test/boot operation",
+    "owner/cache modification",
+    "permission change",
+    "network/API request",
+    "archive access",
+    "root Git mutation",
+    "R6 source or execution"
+  ],
+  "preparationHistory": {
+    "localPathAbsentInChatGPTScratch": true,
+    "oneToolSourceSyntaxErrorBeforeRemoteDispatch": true,
+    "parentConfirmedOriginalGCPHostAndSupportedSudoReadRoute": true,
+    "thatSyntaxErrorChangedNoEvidenceAndExecutedNoHostCommand": true
+  },
+  "privacy": {
+    "fullHeartbeatCopiedToPublic": false,
+    "ownerConversationIdentifiersPublic": false,
+    "physicalIdentifiersPublic": false,
+    "privateRawRecordsUnchanged": true,
+    "rawInboxCopiedToPublic": false,
+    "rawOwnerRecordCopiedToPublic": false
+  },
+  "privateObservation": {
+    "bytes": 5300,
+    "containsAttributedRawRecordSubset": true,
+    "path": "/mnt/development/projects/evidence/hanlin-linux-simulator-owner-saved-review-ff770f81/private-owner-pointer-observation.json",
+    "publicCopyAllowed": false,
+    "sha256": "fe2da4c03c25f8099154a3ff6ea2cd12a3baf143170375800ed0c187e63d08f0"
+  },
+  "qualificationReportAtEpoch": 1796781491,
+  "qualificationReportAtUTC": "2026-12-09T01:58:11+00:00",
+  "rawHeartbeatJSONPointers": [
+    "/conversations/3/runs/0",
+    "/projects/0/agent_sessions/0"
+  ],
+  "savedReportDoesNotEstablish": {
+    "SimulatorBootReadinessOrMigrationResult": true,
+    "actualCommandsOrCapturedTerminal": true,
+    "deviceModelOrOperatingSystem": true,
+    "metadataOnlyVersusRuntimeQualification": true,
+    "permissionToOperateOnAnyDevice": true,
+    "physicalDeviceQualification": true,
+    "prerequisiteOrCorrectionForR5": true,
+    "resourceOrServiceRootCause": true,
+    "simulatorQualification": true
+  },
+  "savedReportSupports": {
+    "attributedMac1OneDeviceQualificationSuccess": true,
+    "jobReferenceCompleteness": "Only an abbreviated job reference is present; no query was made.",
+    "reportedDurationSeconds": 38.68,
+    "reportedEvidenceClosureState": "Owner reported that saved evidence closure was in progress."
+  },
+  "schema": "hanlin.saved-apple-owner-simulator-readiness-assessment.v1",
+  "scope": "Bounded read-only inspection of the previously saved coordination snapshot and its exact source; no new capture.",
+  "selectedCoordinationJSONPointer": "/projects/0/selectedSessions/0",
+  "snapshotCollectedAtEpoch": 1796781610,
+  "snapshotCollectedAtUTC": "2026-12-09T02:00:10+00:00",
+  "sources": {
+    "coordination-selected-private-r2.json": {
+      "bytes": 28029,
+      "path": "/mnt/development/projects/evidence/hanlin-linux-freshness-cli-before-ff770f81/coordination-selected-private-r2.json",
+      "sha256": "4bb5b7d5771128581bdc2e2e3add75266d2b3cbc72dd1bfc5f74b3f4fa2aa4f8"
+    },
+    "heartbeat-source.json": {
+      "bytes": 1119209,
+      "path": "/mnt/development/projects/evidence/hanlin-linux-freshness-cli-before-ff770f81/heartbeat-source.json",
+      "sha256": "ada42da78ba8a2e61fec9c9300a9026cba3f55d934e6eee05837aa5c3df05076"
+    }
+  }
+}

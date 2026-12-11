@@ -1,0 +1,234 @@
+{
+  "acceptance": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "MacCompatibilityEstablishedByThisActual": false,
+    "acceptedRows": "239",
+    "archiveGitRevisionAsserted": false,
+    "archiveMembersExtracted": "0",
+    "currentCountBasis": "The saved root authority snapshot remains 239/266 with 27 unresolved; this failed operation contributes no custody row.",
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "nativeExecutions": "0",
+    "newCustodyRows": "0",
+    "noticeInventoryComplete": false,
+    "packageInstallations": "0",
+    "productAcceptance": false,
+    "remainingRows": "27",
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "substitutions": "0",
+    "totalRows": "266"
+  },
+  "actualScope": "isolated_local_Linux_not_shared_GCP",
+  "closure": {
+    "newCustodyRows": "0",
+    "noForeignScopeClaim": true,
+    "observations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-10T09:47:04.361024+00:00",
+        "ownedGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-10T09:47:05.361176+00:00",
+        "ownedGroupAbsent": true
+      }
+    ],
+    "ownedLeaderAndGroupClosed": true,
+    "scope": "Only the saved owned leader and process-group observations are asserted. No host-wide or foreign-process closure is inferred.",
+    "targetRepeated": false
+  },
+  "connectionAttempt": {
+    "HTTPResponseRecorded": false,
+    "HTTPStatus": "NOT_OBSERVED",
+    "archiveDownloadChecksumAndInspection": "NOT_REACHED",
+    "causeScope": "The saved gaierror identifies a name-resolution failure in this invocation. It does not establish permanent DNS failure, remote-server failure, allowlist causation or future reachability.",
+    "maximumRequests": "1",
+    "redirectFollow": "NOT_REACHED",
+    "requestCount": "1",
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+    "retries": "0",
+    "serverReceivedGET": "NOT_ESTABLISHED"
+  },
+  "failure": {
+    "message": "[Errno -3] Temporary failure in name resolution",
+    "type": "gaierror"
+  },
+  "historicalQualification": {
+    "automaticRetryOrAlternativeHostAuthorized": false,
+    "boundActualCommitIsSeparate": "77d865029d7942cb648a92ab961a378f63974862",
+    "existingNetworkControlsUnchanged": true,
+    "forecastsAreNotHardQuotas": true,
+    "originalSourceNullCommitAndNOT_RUNFieldsAreHistorical": true,
+    "originalSourcePlanAndEntryUnchanged": true,
+    "priorRootObservationErrorPreserved": true,
+    "priorRootObservationErrorScope": "Root separately reported the first preadmission helper cgroup FileNotFound assumption before target execution. The R2 authorization preserves that error flag; this reviewer did not replay or independently read the earlier helper failure.",
+    "resourceInterpretation": "The R2 authorization is an original saved admission snapshot, not fresh capacity, a hard memory quota, or evidence of an exposed cgroup limit. No current resource claim is made."
+  },
+  "kind": "LibunistringInitialLocalLinuxSavedFailureOutcome",
+  "nativeReferencePreparation": {
+    "all358ImmediateExternalLinksVerified": true,
+    "forbiddenAncestorsAbsent": true,
+    "genuineNativeImport": true,
+    "nativeGitVersion": "git version 2.47.3",
+    "nativeOriginalCommonBlobsHydrated": "195",
+    "qualification": "These are the separately saved native-import receipt assertions. This result peer did not repeat Git, enumerate objects or establish complete historical blob availability.",
+    "requiredObjectsHydrated": true,
+    "selfContained493OriginalObjectsImportedByNativeIndexPackStrict": true,
+    "sevenPayloadBytes": "625161",
+    "strictOptionUnchanged": true,
+    "wholeHistoricalBlobClosureAsserted": false,
+    "wholeRepositoryHydrated": false
+  },
+  "numericRepresentation": "Original JSON numbers in projected factual fields are exact original token strings. The provenance records original numeric type and exact byte spans. Generated schema/count values are separately described.",
+  "originalIdentities": [
+    {
+      "bytes": "3341",
+      "role": "receipt",
+      "sha256": "50ac4bf8dd08b3ad3f6cab58b9d5289689c066128ac2e84d47edf8e7eba6433b"
+    },
+    {
+      "bytes": "2205",
+      "role": "outer",
+      "sha256": "674bf3254e7610b0dfbeac40d3d2d00d17c630669a8b0e0b2d27ccf152d22352"
+    },
+    {
+      "bytes": "3173",
+      "role": "stdout",
+      "sha256": "7bde24ca29e149f2c2232239d56970681d9466d43bf4df6cd475456745653719"
+    },
+    {
+      "bytes": "0",
+      "role": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": "605",
+      "role": "closure",
+      "sha256": "fb4fc71ee55a197f64d5ef415065533b18e1a635c81304e66ddb5213ac2761d9"
+    },
+    {
+      "bytes": "2136",
+      "role": "authorization",
+      "sha256": "12f01adb2e62e16baa79ea957d3f442141a222acd9f2b7cfe779bcc7a5f43546"
+    },
+    {
+      "bytes": "1153",
+      "role": "root-dispatch",
+      "sha256": "b707ae3f0228e4ef947555d04eb9bf7038981ba8f1aad8d185012fa155101735"
+    },
+    {
+      "bytes": "3472",
+      "role": "native-import",
+      "sha256": "94ea0c87e1ac377c43c025d9e49c4487e79f799b2342d998f62a0f8af24c400f"
+    },
+    {
+      "bytes": "1249",
+      "role": "outer-binding",
+      "sha256": "bf6b9041c3c29ba500802e8b7b6f8ee14318e0e5390387680cbcbd8699d9a3c1"
+    },
+    {
+      "bytes": "12392",
+      "role": "source-peer",
+      "sha256": "6f25dcef26abaa474c04963b6aa006de4915eaf6b0f645e24a94f49015ce7bb1"
+    },
+    {
+      "bytes": "8737",
+      "role": "plan",
+      "sha256": "6db0c1aff32424e81dbf6124037f5e6db84cc3ced2c00e2c75bea927bb3526b4"
+    },
+    {
+      "bytes": "2780",
+      "role": "references",
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    {
+      "bytes": "9392",
+      "role": "entry",
+      "sha256": "5aba2884859d4f97191d4206fdd97755dacdd8f2e2af198df21d7ff29a40bcb1"
+    },
+    {
+      "bytes": "34893",
+      "role": "collector-source",
+      "sha256": "a9e4cb411edc9d41dedbec75b85e96b20a62a09f851d9702ae04d2aeace61304"
+    },
+    {
+      "bytes": "4699",
+      "role": "bound-outer-source",
+      "sha256": "76737eb13bd04527bd79af37de1fd034e842650d0dcc05a3c4649589397bcf17"
+    }
+  ],
+  "outcome": {
+    "controllerCommit": "77d865029d7942cb648a92ab961a378f63974862",
+    "controllerSHA256": "a9e4cb411edc9d41dedbec75b85e96b20a62a09f851d9702ae04d2aeace61304",
+    "elapsedSeconds": "0.06573642400326207",
+    "finishedUTC": "2026-12-10T09:46:38.215779+00:00",
+    "planSHA256": "6db0c1aff32424e81dbf6124037f5e6db84cc3ced2c00e2c75bea927bb3526b4",
+    "requestStartedUTC": "2026-12-10T09:46:38.214130+00:00",
+    "sourceVersion": "1.4.2",
+    "startedUTC": "2026-12-10T09:46:38.150049+00:00",
+    "status": "FAILED",
+    "unit": "UNIT7_LIBUNISTRING_ORIGINAL_SOURCE_ARCHIVE_LOCAL_LINUX_R1",
+    "workElapsedSeconds": "0.0655469090124825",
+    "workFinishedUTC": "2026-12-10T09:46:38.215588+00:00"
+  },
+  "outer": {
+    "elapsedSeconds": "0.16463546399609186",
+    "exitCode": "1",
+    "externalMaximumSeconds": "660",
+    "finishedUTC": "2026-12-10T09:46:38.252393+00:00",
+    "killGraceSeconds": "5",
+    "outerProcessDeadlineSeconds": "600",
+    "ownedLeaderExited": true,
+    "planUnchangedAfter": true,
+    "recordedSignalActionCount": 0,
+    "retryCount": "0",
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T09:46:38.087764+00:00",
+    "stderr": {
+      "bytes": "0",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": "3173",
+      "sha256": "7bde24ca29e149f2c2232239d56970681d9466d43bf4df6cd475456745653719"
+    },
+    "terminationGraceSeconds": "10",
+    "timeoutConclusionBasis": "Natural saved exit code 1 with the DNS exception and an empty outer actions array; no timeout or signal error is recorded.",
+    "timeoutObserved": false
+  },
+  "referenceAuthentication": {
+    "aportsRevision": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+    "expectedArchiveRoot": "libunistring-1.4.2",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libunistring",
+        "version": "1.4.2-r0"
+      }
+    ],
+    "officialRecipeResponseSHA256": "d3c9feb45c69a322c5067959726768a98ef153b3168ea7114b63454fbd8e13aa",
+    "otherDeclaredInputCount": "0",
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "007ad0c05a8c9c7f118f7d4b0dd3797adc5ab452",
+    "referenceDocuments": "7",
+    "scope": "The original authenticator returned seven-document metadata before the single connection attempt. No authenticator or reference body was replayed by this reviewer.",
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "1.4.2",
+    "staticLocalInputCount": "0",
+    "vendorPatchesApplied": false
+  },
+  "schemaVersion": 1
+}

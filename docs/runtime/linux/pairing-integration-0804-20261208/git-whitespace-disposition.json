@@ -1,0 +1,26 @@
+{
+  "fullCheckExit": 2,
+  "fullCheckOutput": "docs/runtime/linux/pairing-integration-0804-20261208/dispatch/peer-review.json:152: new blank line at EOF.\ndocs/runtime/linux/pairing-integration-0804-20261208/executed-result-review.json:262: new blank line at EOF.\ndocs/runtime/linux/pairing-integration-0804-20261208/metadata/swift-version.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \n",
+  "preservedRawPaths": [
+    "docs/runtime/linux/pairing-integration-0804-20261208/dispatch/peer-review.json",
+    "docs/runtime/linux/pairing-integration-0804-20261208/executed-result-review.json",
+    "docs/runtime/linux/pairing-integration-0804-20261208/metadata/swift-version.stderr"
+  ],
+  "reason": "Preserve exact independently attributed review bytes and actual compiler stderr; normalizing whitespace would change authenticated evidence hashes. No source or acceptance rule was weakened.",
+  "remainingStagedFilesCheck": {
+    "command": [
+      "git",
+      "diff",
+      "--cached",
+      "--check",
+      "--",
+      ".",
+      ":(exclude)docs/runtime/linux/pairing-integration-0804-20261208/dispatch/peer-review.json",
+      ":(exclude)docs/runtime/linux/pairing-integration-0804-20261208/executed-result-review.json",
+      ":(exclude)docs/runtime/linux/pairing-integration-0804-20261208/metadata/swift-version.stderr"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  }
+}

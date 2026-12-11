@@ -1,0 +1,39 @@
+{
+  "collector_sha256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+      "filename": "dont-check-for-last-version.patch",
+      "path": "community/npm/dont-check-for-last-version.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+      "filename": "npmrc",
+      "path": "community/npm/npmrc",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+    }
+  ],
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 2,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "output_root": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1",
+  "purpose": "exact-npm-local-input-custody-profile",
+  "schema": 1
+}

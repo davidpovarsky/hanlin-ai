@@ -1,0 +1,270 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "acceptanceScope": "Exactly the original Pax-utils archive/checksum row is accepted as limited source custody under the existing root-owned rule. This does not accept complete corresponding source, all build inputs, legal, runtime, product, security, engine benchmarking or distribution gates.",
+  "acceptedIdentity": [
+    "pax-utils",
+    "pax-utils-1.3.11.tar.xz",
+    "c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754"
+  ],
+  "actualHostedOperation": {
+    "GETs": 1,
+    "HTTPStatus": 200,
+    "attempt": 1,
+    "closure": "Two saved direct-leader/equal-group absence samples,1000174microseconds apart; no full-descendant or continuous-absence claim.",
+    "collectorElapsedSecondsOriginalToken": "0.3785356879999995",
+    "collectorExitCode": 0,
+    "collectorWorkElapsedSecondsOriginalToken": "0.3782611139999972",
+    "conclusion": "SUCCESS",
+    "expandedBytesIncludingHeadersAndPadding": 768000,
+    "externalExitCode": 0,
+    "jobID": 149363444196,
+    "logicalArchiveMembers": 81,
+    "outerElapsedSecondsOriginalToken": "0.465382175000002",
+    "outerExitCode": 0,
+    "physicalHeadersIncludingExtensions": 162,
+    "redirects": 0,
+    "retries": 0,
+    "runID": 48605572226,
+    "selectedNoticeBytes": 18011,
+    "selectedNoticeFiles": 1,
+    "sourceAndPlanUnchanged": true,
+    "timingsAreNotEngineBenchmarks": true
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveIdentity": {
+    "bytes": 123608,
+    "sha256": "0ca000bca244e22589e38f1db0daaeaf4cc8b2960381fc7cf673cc3296b8d6f5",
+    "sha512": "c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754"
+  },
+  "baseCommit": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+  "buildInputCompletenessAccepted": false,
+  "completeCorrespondingSource": false,
+  "currentAcceptedCustody": 241,
+  "custodyAfter": 241,
+  "custodyBefore": 240,
+  "distributionAllowed": false,
+  "engineBenchmarkAcceptance": false,
+  "evidence": {
+    "independentActualResultPeer": {
+      "bytes": 13960,
+      "sha256": "3a91b099ef04e73a868e69ccc10cf1f5afbba13ad5f0ef333ca5b2a32af00d26"
+    },
+    "knownScopeClosure": {
+      "bytes": 1172,
+      "sha256": "048d12e749a599bc2c417111fd5ebc10a63fd1f7803c780a4b888d14b9a0485b"
+    },
+    "originalCollectorReceipt": {
+      "bytes": 6246,
+      "sha256": "3c81c2392908df06b7d06068e2b4b73632a52e3d871d0ccc0c1adbab68e59f00"
+    },
+    "rawArtifact": {
+      "bytes": 327446,
+      "id": 16433877005,
+      "memberBytes": 319712,
+      "memberCount": 35,
+      "sha256": "3fa8b71313195b57857fc90428ca8428249d31fb0239fb4b82572d701ab48a24"
+    },
+    "rootPayloadComparison": {
+      "bytes": 4124,
+      "sha256": "fa4efa38bc3e54c82b6551331ecc7155fcb21ec60e9c288786bd65d5bb73f26d"
+    },
+    "safeProjection": {
+      "bytes": 12150,
+      "sha256": "becd9833ea02943b03f32598e29fee6e3037383a83954d84ae033053fe1c9d78"
+    }
+  },
+  "files": [
+    {
+      "bytes": 13960,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/pax-utils-hosted-actual-result-review.json",
+      "sha256": "3a91b099ef04e73a868e69ccc10cf1f5afbba13ad5f0ef333ca5b2a32af00d26"
+    },
+    {
+      "bytes": 13481,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/pax-utils-current-intake-source-review.json",
+      "sha256": "ed884e047648217d03d689cb65e6530da23a35b01ffc4197007ce12926686801"
+    },
+    {
+      "bytes": 6131,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/consumer-applicability-review.json",
+      "sha256": "7acb9bbe2a15cdabea9c8c63b1cc63ae828b5103e691c72aa63ea8e54d55233f"
+    },
+    {
+      "bytes": 12150,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/actual-outcome.public.json",
+      "sha256": "becd9833ea02943b03f32598e29fee6e3037383a83954d84ae033053fe1c9d78"
+    },
+    {
+      "bytes": 66030,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/actual-outcome.provenance.json",
+      "sha256": "cb89fad048f94b37b8cba82144353c209b2103521afc0bf6474f9ebe55ff6c71"
+    },
+    {
+      "bytes": 4226,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/README.md",
+      "sha256": "c95f7137615450a85a0d69b25b74966100a130c9a9c04e28105b70a7929950a8"
+    },
+    {
+      "bytes": 1111,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/manifest.json",
+      "sha256": "878129de499682b2fce0be31ab0b775512b56bd970035f9794ea4a52e8b96d10"
+    },
+    {
+      "bytes": 4685,
+      "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/remaining25-identities.json",
+      "sha256": "bc04a1ca3277a27118f1bdc1fa11bca83db221b92c0d33e5af425cff233937b1"
+    }
+  ],
+  "legalClearance": false,
+  "newDistinctCustodyRows": 1,
+  "noticeInventoryComplete": false,
+  "noveltyProof": {
+    "acceptedPipAndAllPrior240Preserved": true,
+    "allOtherOrderedTuplesPreserved": true,
+    "currentRemainingVector": {
+      "bytes": 4877,
+      "candidateOccurrences": 1,
+      "candidateZeroBasedIndex": 18,
+      "length": 26,
+      "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+      "sha256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f",
+      "uniqueTuples": 26
+    },
+    "exactTupleOccurrence": 1,
+    "fullAccepted240SetReconstructed": false,
+    "olderMissingCustodyLabelNotUsedAsCurrentAbsenceProof": true
+  },
+  "originalIntakeMechanism": {
+    "closedNativeSourcePeer": {
+      "bytes": 13481,
+      "sha256": "ed884e047648217d03d689cb65e6530da23a35b01ffc4197007ce12926686801"
+    },
+    "differentAuthorRouteAssessment": {
+      "bytes": 9004,
+      "sha256": "6fc3e159d1763739f823d9a75b2c84b6ce904d37f90886bce44b92bd4738be1b"
+    },
+    "everyCommittedBodyAndFinalRefReadbackRequired": true,
+    "exactAdditiveChangeSetRequired": true,
+    "existingPublicationContract": {
+      "bytes": 3498,
+      "sha256": "89004f4ee52074d2c02894e43a8b95c90e9894e9c8b86183a60714ba56fd8763"
+    },
+    "failureOrExpectedHeadMismatchStopsWithoutBlindRetry": true,
+    "forceUpdateAllowed": false,
+    "nativeFastForwardStoppedBeforeGit": true,
+    "nativeMacHelperExecuted": false,
+    "nativeWorktreeOrIndexWrittenBySelectedRoute": false,
+    "newDestinationsRequiredAbsentAtSelectedBase": true,
+    "newMechanismCreated": false,
+    "ordinarySoleParentAndExpectedHeadRequired": true,
+    "originalDiffCheckRequiredBeforePublication": "git diff --cached --check on the exact nine added files in an isolated local validation index, with exact staged path and Git-blob correspondence.",
+    "originalOrderedFilterAndSerializationReused": true,
+    "originalPipWriter": {
+      "bytes": 5915,
+      "sha256": "520528c32c761ca1aeb3a749d721cc2f90b89a464719d966fac751af83d5e919"
+    },
+    "reviewedPaxNativeBinding": {
+      "bytes": 5914,
+      "sha256": "4528aa58c670b78b2d3c3edc361b6cf91833afc7c4c34bb7ff1cf0967a19b4e3"
+    },
+    "selectedPublicationRoute": "Separately reviewed use of the already-used original GitHub create_tree/create_commit/update_ref publisher. The native helper was not invoked or represented as executed."
+  },
+  "originalRecipeBinding": {
+    "aportsRevision": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+    "architecture": "aarch64",
+    "declaredLicenseExpression": "GPL-2.0-only",
+    "installedPackageNames": [
+      "scanelf"
+    ],
+    "installedPackageVersion": "1.3.11-r0",
+    "licenseDeclarationIsLegalClearance": false,
+    "origin": "pax-utils",
+    "recipeGitBlobID": "c06e49c648056caf964a15fdd4a1d3bbbdb3480f",
+    "recipeSHA256": "8731be0854ad4a44a34ceeb48adc769b3fa7c7cde001bc240601c5263367affa",
+    "referenceBodiesNotRereadHere": true
+  },
+  "packaging": {
+    "operationalPathsProcessIdentifiersArgumentsEnvironmentAndHeadersExcluded": true,
+    "originalRawArtifactAlreadyRetained": true,
+    "rawOriginalsAndHistoricalFailuresRetainedPrivately": true,
+    "safeMetadataBytes": 117089,
+    "safeMetadataFiles": 7
+  },
+  "previousCustodyAuthority": {
+    "bytes": 11660,
+    "path": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/root-intake.json",
+    "sha256": "6b8c8919f9c265b441813037f78fc5b66aabe881a5548271448d3e148ebb1752"
+  },
+  "productAcceptance": false,
+  "remainingVector": {
+    "bytes": 4685,
+    "derivation": "Remove exactly the accepted Pax-utils tuple from the unchanged root-accepted remaining26 vector; preserve all other ordered tuples.",
+    "path": "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/remaining25-identities.json",
+    "sha256": "bc04a1ca3277a27118f1bdc1fa11bca83db221b92c0d33e5af425cff233937b1"
+  },
+  "reviewedAtUTC": "2026-12-10T18:19:00.946058+00:00",
+  "rootReview": {
+    "all183TypedAnd64NumericMappingsVerified": true,
+    "archiveInventoryOrNoticePayloadReopenedByIntake": false,
+    "blockingEvidenceFindings": [],
+    "currentPipAuthorityAndRemaining26ReadAtSelectedBase": true,
+    "differentAuthorActualResultPeerRead": true,
+    "historicalPayloadREADMEAndPeerNativeRouteLabelsRemainAtTheirOwnCutoff": true,
+    "originalCollectorAuthenticatorCodecOrArchiveOperationRepeated": false,
+    "originalIntakeSourceAndIndependentPeerRead": true,
+    "originalJSONAndNumericLexemesPreserved": true,
+    "safeCopiedMetadataRead": true,
+    "separateExistingPublisherAssessmentRead": true
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "securityClearance": false,
+  "selectedBaseAncestry": {
+    "allReturnedCommitsReachable": true,
+    "commitCount": 4674,
+    "forbidden": [
+      {
+        "present": false,
+        "sha": "67937c41e1dc2a33bc33c84ed90d76380aa19115"
+      },
+      {
+        "present": false,
+        "sha": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0"
+      }
+    ],
+    "missingParents": 0,
+    "pageCount": 47,
+    "priorComparison404sProvideNoExclusionEvidence": true,
+    "proof": {
+      "bytes": 732520,
+      "sha256": "df315fb24b2403a067407559b4caed7fac87acb11bd62d1cceefc4600957c94c"
+    },
+    "rootCommit": "ffbc4c60822cf71918ac43e07ac6cdf55dad04f0",
+    "source": "Complete original GitHub commits collection pinned to W; no native rev-list execution claim."
+  },
+  "separateConsumer": {
+    "applicableCandidateAcceptance": false,
+    "desiredTrustedPinActivationEstablished": false,
+    "priorProtection403Cleared": false,
+    "runID": 48605668757,
+    "status": "NOT_APPLICABLE"
+  },
+  "signatureVerified": false,
+  "signedBuildOrTestFlight": false,
+  "sourceBindings": {
+    "boundOuterSHA256": "cd25fa52f9f69562c7c4c205d46a3670d3d58de7bfcbfbd4b30f54af999be2b6",
+    "closedSourcePeerSHA256": "716b6c3297dd2f0d7c20647c277c5177396f25bcc1e9ad1848813d9ac671944a",
+    "collectorSHA256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4",
+    "commit": "95811db52a2503d2eceee2c5980fa4ee904ee1ea",
+    "planSHA256": "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6",
+    "workflowCommit": "9a291c687ec2ab77c787378fe2cff554b49fb6cc"
+  },
+  "sourceGitRevision": null,
+  "sourceToInstalledBuildCorrespondence": false,
+  "state": "ORIGINAL_PAX_UTILS_REVIEWED_HOSTED_SOURCE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+  "totalLiteralRows": 266,
+  "unresolved": 25,
+  "unresolvedBefore": 26
+}

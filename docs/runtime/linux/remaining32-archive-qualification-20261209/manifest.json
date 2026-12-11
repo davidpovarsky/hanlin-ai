@@ -1,0 +1,57 @@
+{
+  "acceptedRootCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+  "acceptedRowsUnchanged": 222,
+  "files": [
+    {
+      "bytes": 5977,
+      "path": "README.md",
+      "sha256": "061e81d10e6927066d4d909c2f6f0b3d61f61097240fa4796dc68491eeef0585"
+    },
+    {
+      "bytes": 9395,
+      "path": "analysis/current222-disjointness.json",
+      "sha256": "627f4c4ba2a5834c8a929a0423024bab9d2877c76d6bceb8f7203b57cc2b76b4"
+    },
+    {
+      "bytes": 201015,
+      "path": "analysis/fixed32-archive-mappings.json",
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    {
+      "bytes": 243816,
+      "path": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "sha256": "becfb40f40e809638922163768c84124dedefac1367f2ba8cef95ffd5f53a7f2"
+    },
+    {
+      "bytes": 6853,
+      "path": "analysis/historical-checkpoints.json",
+      "sha256": "f89051cbe491947235ba21f1e1add1ed9fa48db0de037817ce9f66f6711ed785"
+    },
+    {
+      "bytes": 5185,
+      "path": "analysis/original-lineage-limits-and-gaps.json",
+      "sha256": "c04706d128788d9a95742f08c6dafa65dc88d2a6e2e6a4f72e6c34e502daf40c"
+    },
+    {
+      "bytes": 5353,
+      "path": "analysis/private-custody-and-history.json",
+      "sha256": "2f227167147d062222ed4c5ccee7066a44519cdaf045b7517005f34c15d8e629"
+    },
+    {
+      "bytes": 4496,
+      "path": "analysis/projection-correspondence.json",
+      "sha256": "7fc202680ee91d9371ebc713673403cb73c4d7525bae6d60db2d859d341a7933"
+    },
+    {
+      "bytes": 7955,
+      "path": "qualification.json",
+      "sha256": "b0f4c08410187e28df635137e61e4322fdcd77f4ffa6c1e1ca9e6d41e32dbd36"
+    }
+  ],
+  "newCustodyRows": 0,
+  "originalQualificationManifestSHA256": "254f56f5b82084d4838b754b2f37e1bbd06016b27102a962b2d5a6c6ca9f519d",
+  "payloadBytes": 490045,
+  "payloadFiles": 9,
+  "schema": 1,
+  "scope": "Safe remaining32 metadata projection only; raw private evidence and reader excluded."
+}

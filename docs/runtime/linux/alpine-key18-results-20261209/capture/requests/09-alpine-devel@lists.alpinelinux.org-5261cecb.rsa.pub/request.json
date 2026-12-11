@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+  "expectedPath": "main/alpine-keys/alpine-devel@lists.alpinelinux.org-5261cecb.rsa.pub",
+  "expectedRecipeSHA512": "721134f289ab1e7dde9158359906017daee40983199fe55f28206c8cdc46b8fcf177a36f270ce374b0eba5dbe01f68cbb3e385ae78a54bb0a2ed1e83a4d820a5",
+  "method": "GET",
+  "number": 9,
+  "origin": "alpine-keys",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T05:29:30.172818+00:00",
+  "startedMonotonic": 4.242107416,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-keys%2Falpine-devel%40lists.alpinelinux.org-5261cecb.rsa.pub?ref=b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+}

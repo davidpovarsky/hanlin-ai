@@ -1,0 +1,24 @@
+{
+  "created_at": 1796745995.6689663,
+  "duration_s": 24.37,
+  "error": null,
+  "exit_code": 0,
+  "finished_at": "2026-12-08T16:07:00.091336+00:00",
+  "host": "host_4b47bdb65d00e49d",
+  "id": "job_214f584e0309",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "{\"status\": \"DISPATCHED_NOT_ACCEPTED\", \"dispatchEvidence\": \"/Users/m1/builds/hanlin-linux-pairing-dispatch-0804-ff770f81\", \"workspace\": \"/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81\", \"preflightSHA256\": \"01de22ac5e1cb65543bfddf38a6326aab4080dbaf7a718e2b051878d6139e7a0\", \"launchSHA256\": \"b4904af9392b16cc5db07a114122b08f2d16396922d8e1fb720aadca781b2443\"}\n{\n  \"status\": \"EIGHT_SYNTHETIC_LOOPBACK_TCP_CASES_PASSED\",\n  \"receipts\": \"/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/receipts\",\n  \"cases_completed\": 8,\n  \"security_clearance\": false\n}",
+  "output_truncated": false,
+  "read": true,
+  "severity": "info",
+  "source": "script_run@host_4b47bdb65d00e49d",
+  "started_at": "2026-12-08T16:06:35.724067+00:00",
+  "status": "succeeded",
+  "timeout_s": 480,
+  "tool": "script_run",
+  "type": "job_result"
+}

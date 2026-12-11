@@ -1,0 +1,900 @@
+{
+  "actualPackageManifestBasenamesPreserved": true,
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "createdUTC": "2026-12-08T23:26:56.965079+00:00",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 3675,
+      "gitBlobID": "d0902ddf60911a8cfba94fba9fe83ba89c196924",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/README.md",
+      "sha256": "2079e37df178f0b5ee7330ef78b6ecba8abb27729fe9e3a882cb441cfa47192b",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 649,
+      "gitBlobID": "99b80485d63dcfe82db2e807b22e93e4b6fd4b2c",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/custody-readers/initial-reader-failure.json",
+      "sha256": "996d8e1d9339f9633dcbdba6fb3b892b7f7ad35ee9805516f2b02b967f003c1c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 331,
+      "gitBlobID": "afd6d8f40576d728c81c4f1c574314d8fbf59016",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/custody-readers/recovery.json",
+      "sha256": "b40a874e5c38b17a3393bb2e2dc20381a288cfcd8ad0b4158225e486a71ae4d4",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 565,
+      "gitBlobID": "1e24c57211452bd4152df1aeaa392098c823dbf6",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/custody-readers/resource-reader-history.json",
+      "sha256": "28921a7a21a069f8e1e26aff6d0a9ea7cc78a93a93315bb35592cae74e3412f3",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 370,
+      "gitBlobID": "14b402c8f0f0d6e97cd7840a6a415356ecdd4006",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/custody-readers/transport-metadata.json",
+      "sha256": "ded46eec407f5f4804bce8deb60b4180de9e35ff89b5b0dba8af8073ced0b794",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 371,
+      "gitBlobID": "3026dfb7e6691951d876e1d80ad6b17e4e572fe0",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/Package.resolved",
+      "sha256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 736,
+      "gitBlobID": "624e4fc5ee09411c397a2be72b22bc180f71f1f4",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/Package.swift",
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 2198,
+      "gitBlobID": "d6f663f0e9f04b250604542ec052ae29444a11fc",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/SourcePackages/workspace-state.json",
+      "sha256": "7cef8c28a03f751e24bb13b54de1a4a6d681986e3e925b4208275753db01ca3b",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 8721,
+      "gitBlobID": "ecc0f063d4d29263a5d74dc11094144425e345b8",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift",
+      "sha256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 101,
+      "gitBlobID": "646b4f247a9960278eb2b5d15d782b5b1ee5a83e",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/Tests/SwiptermSimulatorTests/Resources/README.md",
+      "sha256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 450,
+      "gitBlobID": "72c5a722584e3e769363f26d0b9cea8537da8434",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-after.json",
+      "sha256": "81081f5402976a579a56274dae8df4a94be328780f78baf18882aff747284530",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-after.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 125735,
+      "gitBlobID": "15213827f90dbd895b554579a7b9d1998f832b35",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-after.stdout.log",
+      "sha256": "f2ca45e26aadf25c94e805180a0b03d0d2fd3e763a62b2c6c9b22bafb6bfb838",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 450,
+      "gitBlobID": "7285d3644e37c26f19e368c0e71138950b65a9cb",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-before.json",
+      "sha256": "75aaf85838ecad458d60c203ab78c1c7ccec6984389f58e08abbb7b5aa486bc4",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-before.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 125733,
+      "gitBlobID": "9872df48ea8cf36d727c6e62e2a5dffeae6685c4",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-before.stdout.log",
+      "sha256": "6f93f5c804251dc9908a93822889ccbbd9a70dd3c9432745956ddebdbbd474e2",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 487,
+      "gitBlobID": "c965649aaddf3ab0643f1471916e3952a4f4c7bd",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-shutdown.json",
+      "sha256": "4cd234f21ee6e20dc3f5e92b8114f9054a531c7014edcb6b44de412180685a65",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-shutdown.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-shutdown.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 516,
+      "gitBlobID": "83f96c0942ece56f43260071fdc9a12620e197ab",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-storage.json",
+      "sha256": "597c880db22a65b8f1430973de14eb9c76940f2eb3bf3cf75e9b8f27c27d00c6",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-storage.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 94,
+      "gitBlobID": "96f2351a0517e491502e64ea2871e8c53ad1adad",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-storage.stdout.log",
+      "sha256": "809efd1c7735cc911d5c48b43ac6c9032a60f002f4495cfc0a54fd84cbbeb1af",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 2443,
+      "gitBlobID": "2d750142647158a1604102c4c70eccbc3b743ce2",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup.json",
+      "sha256": "3b7c52d31d673a356b8441c6443bf7c074da9122af3b4231a48fc80c166db5e5",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 2044,
+      "gitBlobID": "0683a315d19e9ac7875d2974f420808513767174",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/consumed-before-test.json",
+      "sha256": "0cc654ef37d242fea7a2e76d86d4e5975fbb2c50105d50bf93d90de87afb24b9",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 460,
+      "gitBlobID": "3850d2d64d11548e6a311bee79bc271c42845525",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-admission.json",
+      "sha256": "2ebf9aa8c0f2f883cb04ddff747871243130bd20fc4d80e35f793a464ea980c3",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 572,
+      "gitBlobID": "3658e3545271efb8916b2e682f918f0caa0c034c",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-bare.json",
+      "sha256": "cf706248272142499443ee1f0f1014f3d21782d0e9fde564a30ba92470c53f31",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-bare.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 5,
+      "gitBlobID": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-bare.stdout.log",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 617,
+      "gitBlobID": "6844516dc20f04074bc4f888acda7d287fe859b9",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-commit.json",
+      "sha256": "e5346791b2382d79170e0defa78bfcd7f77c56732f78ce900dc8aa1e70a183b8",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-commit.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 41,
+      "gitBlobID": "561e37f48bb6740f16ef2f3f2a1f9c323a622903",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-commit.stdout.log",
+      "sha256": "43cb019b70258cfb00a9c376f85d09e33b69c206c830ef657636f2d8119faf1c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 790,
+      "gitBlobID": "42b329bbfd5cb35949d42f3aa11174fb491c288d",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-layout.json",
+      "sha256": "baa05c353118c50bc26768224028be998521e5b86efdf1f11bd714c7176d00fb",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 601,
+      "gitBlobID": "78fc7e4a10886cf622420f59a9d603cb28488b52",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-manifest.json",
+      "sha256": "50962d78ae3abf8b370556d870f67442538bd18a282b3c57c3c2721957962815",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-manifest.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1478,
+      "gitBlobID": "41adb925592b0867bcd93897ea54e11872a637f1",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/copied-cache-manifest.stdout.log",
+      "sha256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 11805,
+      "gitBlobID": "e7505bab20d41344cd6a9e1fac42bd0746f6620b",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/dispatch-plan.json",
+      "sha256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 10603,
+      "gitBlobID": "358902b9c17bb00974c35dd659f52d49c9dfac53",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/inherited-candidate-consumed-identity.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 6944,
+      "gitBlobID": "e74b27c20930840f481cb4e4cc8f7d00b70cdc7e",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/inherited-closed-assets.json",
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 15789,
+      "gitBlobID": "d6443d2527b0e7ef569a3cfa8231f08a142ab57d",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/inputs-after-failure.json",
+      "sha256": "b893f11e87489d00fb3768485a8d4e994045088b28c735b2c4a451fef90a5c36",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 15789,
+      "gitBlobID": "df2f065926b16037fd371e9ffc3a7e4401346420",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/inputs-before.json",
+      "sha256": "f21d34f669e8519d2980367fdfed69d9ad07661445b2449f243334a79510e032",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 642,
+      "gitBlobID": "55846f7a357fcef4481fb4918255c4b367d46c2a",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/minimal-environment.json",
+      "sha256": "42b220fee7b750caa4fc21e34f267e425a3350b5e2053aef1ebffaabd4701177",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 2316,
+      "gitBlobID": "bfdd1415d211e0c7855f81d8b680efc5c0bb6085",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver-resource-summary.json",
+      "sha256": "4b35dc37d73b4c4fa879a442841baac8fa9c8223fcf2c5826328d7ed48dc0fcb",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 4403,
+      "gitBlobID": "1945048a18d6e27adf0ba0335f20e311b2dbbeda",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver-resources.jsonl",
+      "sha256": "78b9b12b95a996a47545c499467c51dc0941c0eaa53c4be16aadc2a76e49f2c4",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1026,
+      "gitBlobID": "442770cbf77ff7876ac2d544a8c163aa11e9ffb4",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver-running.json",
+      "sha256": "57422a35fee99db4fca90a2a5b7dab77f14c8ae659bb24024b0f03787c042c44",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1323,
+      "gitBlobID": "08073e6efb4a3402b5a3438054c8509293f67cf7",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver.json",
+      "sha256": "8101be24c3c14a4744da9f18f48c62b615b09a54dcc9c554e6bfc6c7387ba57c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 12303,
+      "gitBlobID": "01597cdbb5b24705bf7a47abfdd93f3dbea4fbbe",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver.stderr.log",
+      "sha256": "b5c4e406cbb33ee955c4cfd464d071dd832546f6f81d5042c71c7e812efba726",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/original-resolver.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1334,
+      "gitBlobID": "4dfa83e0652ef9ac4b7b65887025d5333ba8db42",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/owned-device-intent.json",
+      "sha256": "c3da5c9a250357a2b49fda61d8690adc9fffa0a6a61fc8624149bb6d8c358766",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 2298,
+      "gitBlobID": "65d5bd5e360a6236be02dcec9823716948f3e06a",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/owned-device-resources.jsonl",
+      "sha256": "7dbc8ab0300548d28b9504a082a75198ca77d6690434f02c48b401c44f0ff48f",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 268,
+      "gitBlobID": "f1a6b1b146e149474896ac86a315f9202e1f7ac8",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/owned-device.json",
+      "sha256": "f21ef3cd0ed9c1e986e3101486e0b49038ffa03bb1a7dac4fcd8a500df1461da",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 416,
+      "gitBlobID": "cd6a71dfc2072a5a8e1805214ebe4aac42b0af70",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-load-observation.json",
+      "sha256": "8f194e066e8e45d09825c8b73f69f8f3528d4267f6afd67191c457637dc55cd6",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-load-observation.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 64,
+      "gitBlobID": "be61b2189ceef9cd4c62e7048d52219e45d3a79e",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-load-observation.stdout.log",
+      "sha256": "6dddfbb3de4458e31aa890fdc38602311d7b6c733e3dc7a401214a801f1fb7b5",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 684,
+      "gitBlobID": "87baa37b905f4a95af241bc958afeed0e7e0aab0",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-memory.json",
+      "sha256": "ce243231a4f6f1821012264fc9fdddc7eee2b0b60b4934ada283e389a990a06f",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 476,
+      "gitBlobID": "0e0ae1d574e1d7cb61e175d90dd24b6027b242ab",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-simulator-sdk.json",
+      "sha256": "18c971533fd692ce41dba13cde76e55182c2bf674b5ffe33a808828897ec2630",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-simulator-sdk.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 5,
+      "gitBlobID": "a0d6856dbeecfde64269587cdef95a06b5edc878",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-simulator-sdk.stdout.log",
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 437,
+      "gitBlobID": "cd4396b25e6d1da4eff9734eeaf358c1adb17455",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-swap.json",
+      "sha256": "f03cc2f8526eeb2676b111248549c69c9a177782ffc1d119cb6a0c88156907e3",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-swap.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 77,
+      "gitBlobID": "fd274f6f3873f58fb2e76a0e1f9a25cf6a55b353",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-swap.stdout.log",
+      "sha256": "127408bcbf75756f7180d59dc3d4748b44ee34347593904aa974e93030e52e0f",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 436,
+      "gitBlobID": "e75299be34e994da3724ceb24cbfafe9f24357a8",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-swift-version.json",
+      "sha256": "767ba6f4e4b1573bbd2fe004ea6e43ab41dd18eec98bcd240abd4e1224cb801c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 30,
+      "gitBlobID": "156c118032d5dbcad7097b0cc1bb24ee84a59d72",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-swift-version.stderr.log",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 98,
+      "gitBlobID": "1b0f2ac9777e4f29e87fa4b3e03628285366b803",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-swift-version.stdout.log",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 417,
+      "gitBlobID": "35a6897681cb4a341062fcc1c989e8e047ccc0c5",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-vm-stat.json",
+      "sha256": "0e911b80dca402c7376af613742db8e3b09c451eac9578ab1f8343d25552f872",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-vm-stat.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1247,
+      "gitBlobID": "c3f364d8794e4123cc1da2866df1d62b4bd1ffd5",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-vm-stat.stdout.log",
+      "sha256": "f981fb71e3077646bbed1a83917fbc1a4be9a2cf8ca1c9d6d8abf0145562754c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 427,
+      "gitBlobID": "90fe5745e8c25597342496cf8198111ebcdf70dc",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-xcode-version.json",
+      "sha256": "ddb1468e581763e84a2b265af9696351d05451021a76ccd0a19cd14ea7052330",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-xcode-version.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 33,
+      "gitBlobID": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/preflight-xcode-version.stdout.log",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 3024,
+      "gitBlobID": "c589737fe5823ec8c080fea2e1ee87964d9b88d2",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/resolver-policy.json",
+      "sha256": "615f4972d79dea7b50ad78bbd4a10d4e4b33735625871fb7c86c07bfdf8576e4",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 450,
+      "gitBlobID": "9be1d3c6461dce41fb0ef5efa91e0a50bb1f7029",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-availability.json",
+      "sha256": "3cf90a19ec2173bf1cbf04a60c2ce8d69b3cbc27989c4696d04f9b0d96cdd3fb",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-availability.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 125114,
+      "gitBlobID": "0ab8f65683bd296027581e69963f9ff560090474",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-availability.stdout.log",
+      "sha256": "fce5db5b0723b04eda2a21347d95408e9da2099421d94ffa07bd110e80b1bd21",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 596,
+      "gitBlobID": "277f6aca52869f49468826af0004fcdd5a52983b",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-create.json",
+      "sha256": "0d763c1ffa2ce586dcda42be427b80536bf4adb0553cac2e4d738c6a1be6df00",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-create.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 37,
+      "gitBlobID": "5e7a4bf88782549169129bfc43b1580880f2b555",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-create.stdout.log",
+      "sha256": "d3000d8be38586674543c06756bc47ae72b33059e9c775de3a5a5359b88e749a",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 450,
+      "gitBlobID": "9da7a04c37594805a8b5e6913a6c140f66801e7f",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-created-identity.json",
+      "sha256": "9177b40e11df4402257ba94c74069f0ffe94f8942bc44a4a69b1471f9c64c0af",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-created-identity.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 125655,
+      "gitBlobID": "064d5ac07243975e3bfcda0cf83134f54502fedf",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-created-identity.stdout.log",
+      "sha256": "47cb0f2caa976cccff9a5a49be6655f632fe0352ac4c948b8d84962429390916",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 917,
+      "gitBlobID": "cd6199e9a4d4cb0a2d4e65c78ec590679a9c388a",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness-resource-summary.json",
+      "sha256": "69dfeb0ac5fa47c279082334e7244e3c204be14999474ffee8e666d72f345d6c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 52932,
+      "gitBlobID": "5d31611dbd90bad370ac634e6a81ce08ac314c38",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness-resources.jsonl",
+      "sha256": "08da2c84a7b2886e21e846a2421a7e49ee0ec21c68155f5d411217694e85ae78",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 303,
+      "gitBlobID": "f2609d9e29352e8285b0066602e3b7fc2dec9e6f",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness-running.json",
+      "sha256": "e72bb3519db35e4ff2a4667f1e916891873be81f59532b221887688c98e9d02f",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 602,
+      "gitBlobID": "74c865c728e3fba1c51310e98222d0f9d726d65c",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.json",
+      "sha256": "dbdb5a9afc50607fdb4f6a0b346229048a35a67e4ebacebe54b447148c6341af",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 26170,
+      "gitBlobID": "9042432b193d30335c48bc5167959ab86c4761a2",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.stdout.log",
+      "sha256": "9e9e44ceca8309fbbbc39e95360028436d665aae6169b2582650d766d1482cd3",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1807,
+      "gitBlobID": "66512936885541d8bc73bb7c7d7f83304d7229d5",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/source-identity.json",
+      "sha256": "3c9ba048720dd77f150cb1275a19610d6412cc9172bc654c8546104013a6a71f",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 11895,
+      "gitBlobID": "9ea21ddd918dcd29d7c8b7a5986cbccd0d7cef56",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/summary.json",
+      "sha256": "6af3cf7078c0fa395c590ef5e91f8c7fb7deaaa67d12a2916697d9271db760b6",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 18017,
+      "gitBlobID": "09f0ebf9fdf899a765af75001c52502f1dfbc8f3",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/manifest.json",
+      "sha256": "311704dbabb0ae6f574e59bd2824e8c7311d7241432e598d5ebf69f701d01c70",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 21409,
+      "gitBlobID": "2903b7dd334de04e9406e02f38b400776218285f",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outcome.json",
+      "sha256": "ea257ed33edb667b184919607cdceee1a4947c27d3c3a80f1ae099e4a1cc27a0",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 4401,
+      "gitBlobID": "17081c185602b5e2893733232d060d8737ce89bc",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/approved-outer.py",
+      "sha256": "47d4ea6bed530d90694dd825b7b38432914d1ce78a915a56f953c51d324da649",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 914,
+      "gitBlobID": "a417cf94bc743d97f880c57949a6f1c45a159c26",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/authorization.json",
+      "sha256": "59f432797a080dc937f7a904bd03ae493b10b325ae6dfdcb3fce1d4f67627522",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/controller.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 167,
+      "gitBlobID": "bcd3d3a12161d0a51aa3258a413f962d6c3d9f0a",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/controller.stdout",
+      "sha256": "f0a5d17cf42bd638c4ab4b635ec05e1bc7e26a60df45b4c76db19602975ab45d",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 4035,
+      "gitBlobID": "fa21302b19c84c4f3529e515c04239319cbc9c6c",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/dispatch-result.json",
+      "sha256": "42101ea285797a83b43c65bc5c2369dd8a5dba16ecdf94727f144bbfcf74545a",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1497,
+      "gitBlobID": "3342896f7b671ba10db834ceae4e39f2b799d20d",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/dispatch-start.json",
+      "sha256": "025b76c2bca6ecf0de88489d7e1cabeb2825dd19781ef2375c3d9de87a63b3ff",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 29396,
+      "gitBlobID": "74a9093252f24cd96007c02bb89d449aed077691",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/independent-source-review.json",
+      "sha256": "416f1be42b50d79c169b9be7a83ff598f4d84e19508a06cdf3e67c0643d0db28",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 399,
+      "gitBlobID": "47ff3bc059a8bec52b62b4e35de050196ccfc0d5",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/notification-check-error.json",
+      "sha256": "5d0a05c63b6316e19eb2c8b9f6d1375f200e2030f201791a21dc67b22eb4f2cd",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 4401,
+      "gitBlobID": "17081c185602b5e2893733232d060d8737ce89bc",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/outer-dispatch.py",
+      "sha256": "47d4ea6bed530d90694dd825b7b38432914d1ce78a915a56f953c51d324da649",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 135048,
+      "gitBlobID": "89499cc4a757fe548f1ff75ede9d8ee858647df9",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/preflight.json",
+      "sha256": "efefb9d276cab89b81e48f31dbba2b45823d7413e21df88512d7abac10fefdb7",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 4306,
+      "gitBlobID": "fab88ce1a5e76f83b124b3c55ff1cea9c8fb1590",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/outer/sentinel-job.json",
+      "sha256": "95bd64658a7c9952a41f733fd7004b064cb5d0c8002110ae62a9d2a982e54c3d",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 7471,
+      "gitBlobID": "b7b2fd3661e7d70706fe13c85c778836a7aeab60",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/pre-run-retention-checklist.json",
+      "sha256": "6a717ba22cfe0e2752ad32e71dfe71b7451384ea07ce4db73bd4137bff67632c",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 1318,
+      "gitBlobID": "601e654c5e221b06610b8049c3b786d40fee4f65",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/private-custody.json",
+      "sha256": "15df48db3fc93e043acd73d55c87f8c16be47d49f33f7d8c741a81ffab71100f",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 30843,
+      "gitBlobID": "3b9cda13a71ab1a8a36660140dfcc8e8316cfbb5",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/retention-observation.json",
+      "sha256": "123423aea7f111b19cf5ed0864f73f0db36dd09a024fe7d24bfb4a0c0a11c5b2",
+      "sourceCommit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0"
+    },
+    {
+      "bytes": 2131,
+      "gitBlobID": "808913072e4d27c1e047424ba859d593a1430204",
+      "path": "docs/runtime/linux/simulator-0804-r3-readiness-diagnosis-20261208/README.md",
+      "sha256": "46ce92180ab258ac48be133f56f92a2a09a6446b71b485a9d81c9402dd02a3d9",
+      "sourceCommit": "5d9d1a08922c35ca1208ea2638b25c2007eeee1a"
+    },
+    {
+      "bytes": 14539,
+      "gitBlobID": "7e3e27c8446cbacb63cd0d3d5ff03e8f15917fd4",
+      "path": "docs/runtime/linux/simulator-0804-r3-readiness-diagnosis-20261208/analysis.json",
+      "sha256": "a1ba47104ce0cfa01178fb0ff618af6ebef0b535a52577bc8c92e1a2054a6b65",
+      "sourceCommit": "5d9d1a08922c35ca1208ea2638b25c2007eeee1a"
+    },
+    {
+      "bytes": 26158,
+      "gitBlobID": "27bf9a4ddf22c4eef36f4701d91067b98ed634f8",
+      "path": "docs/runtime/linux/simulator-0804-r3-readiness-diagnosis-20261208/frozen-source-excerpts.json",
+      "sha256": "1aac9db8f6a2224d5f3b4349c1ec0539043578aef9e7baa1b7dd1173a897969b",
+      "sourceCommit": "5d9d1a08922c35ca1208ea2638b25c2007eeee1a"
+    },
+    {
+      "bytes": 760,
+      "gitBlobID": "bb083a3b8ad1687f5e8edc7533ddbdefd86f6a68",
+      "path": "docs/runtime/linux/simulator-0804-r3-readiness-diagnosis-20261208/manifest.json",
+      "sha256": "d4658112d802f84645f3928e8696581953df9abef598b907f2ff70b6eed07397",
+      "sourceCommit": "5d9d1a08922c35ca1208ea2638b25c2007eeee1a"
+    },
+    {
+      "bytes": 2203,
+      "gitBlobID": "7802480409f819066e32ff50e192713113977c9d",
+      "path": "docs/runtime/linux/simulator-0804-r3-readiness-diagnosis-20261208/retained-evidence-bindings.json",
+      "sha256": "2ab29fdae86ed12f4cf2379c5f7721303411aef1d72199bd0e8c5e519c6c6af3",
+      "sourceCommit": "5d9d1a08922c35ca1208ea2638b25c2007eeee1a"
+    },
+    {
+      "bytes": 3856,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/closed/simulator-0804-r3-result-review-manifest.json",
+      "sha256": "c009d10ac75585ce2992746a5074e32a9f05f06bb39346b850a118b0da7824ac",
+      "source": "independent frozen review",
+      "sourceRelativePath": "closed/simulator-0804-r3-result-review-manifest.json"
+    },
+    {
+      "bytes": 34491,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/closed/simulator-0804-r3-result-review.json",
+      "sha256": "140108a5cce1a83fcce2b427821bdc5728f2bb8b6f0ad3f652423242d86a45f9",
+      "source": "independent frozen review",
+      "sourceRelativePath": "closed/simulator-0804-r3-result-review.json"
+    },
+    {
+      "bytes": 36153,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/actual-plan-and-inherited-provenance.json",
+      "sha256": "727327f92c17b5092c8ec231346e42cf9ae8e202aac5d00bfcf6c4b95fa3178e",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/actual-plan-and-inherited-provenance.json"
+    },
+    {
+      "bytes": 33750,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/cache-resolver-generated-state-text.json",
+      "sha256": "d347cdd86daf942b7ea34acf5e5d66107d7910924f7cc8eb1daebd36867c7546",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/cache-resolver-generated-state-text.json"
+    },
+    {
+      "bytes": 63067,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/compact-recorded-resources-commands-and-preflight.json",
+      "sha256": "60524adb5579a1a9f3be62ce50332e40774225043f677bce22b557912ba07d59",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/compact-recorded-resources-commands-and-preflight.json"
+    },
+    {
+      "bytes": 23021,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/derive-r3-result-bindings-r2.py",
+      "sha256": "7485ce0e079ab3bff0ebfd0ef833ac98ad739f323f1fb0f165177932c200e43a",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/derive-r3-result-bindings-r2.py"
+    },
+    {
+      "bytes": 22848,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/derive-r3-result-bindings.py",
+      "sha256": "13f613775b4f0322a01011c44c938ce12eaf6e4b18f0a0ff7bf709bd324e94c9",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/derive-r3-result-bindings.py"
+    },
+    {
+      "bytes": 5129,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/derived-r3-result-bindings.json",
+      "sha256": "8dff40c7af933f8967032265fd690824ca97351bf12e6a4c3c59a0c138eee857",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/derived-r3-result-bindings.json"
+    },
+    {
+      "bytes": 450,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/derived-reader-result-r2.json",
+      "sha256": "bb954c6176fcdd0b9c2d83178bd249cf71d471f07e1a26594596c4656332be68",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/derived-reader-result-r2.json"
+    },
+    {
+      "bytes": 452,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/derived-reader-result.json",
+      "sha256": "f39ec5df5ccf6aad37e74d16aeea7407aef76a6493796b782432be61e8e17a17",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/derived-reader-result.json"
+    },
+    {
+      "bytes": 15443,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/device-resource-command-text.json",
+      "sha256": "9aae56a334b2896b0807c4d0d449a2f4a5c5f180ecf37df15008f41c664b031d",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/device-resource-command-text.json"
+    },
+    {
+      "bytes": 36223,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/execution-source-and-cleanup-text.json",
+      "sha256": "c9b4321216e8110886774f22bf7fe85abdb4db52f1e7f6b21b01f356e9782d4a",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/execution-source-and-cleanup-text.json"
+    },
+    {
+      "bytes": 38969,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/frozen-inventory-and-outcome.json",
+      "sha256": "0f78457d8cf5b882549845018996e4f56986735d149688541dc4a01b8d62c9f8",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/frozen-inventory-and-outcome.json"
+    },
+    {
+      "bytes": 38148,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/frozen-retention-mapping.json",
+      "sha256": "2424b91c0626b57f53c564fda71e94ff8563105fab621bca9e6965eeed7779a6",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/frozen-retention-mapping.json"
+    },
+    {
+      "bytes": 32170,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/manifests-and-reader-history.json",
+      "sha256": "378c4c417661fef6112ef00cc2b5dcdd53570d945dbc9ed4c945ce5cefc61108",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/manifests-and-reader-history.json"
+    },
+    {
+      "bytes": 37330,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/original-input-custody-text.json",
+      "sha256": "e26c61002418997870c0e5c976a390abedd4721ffa331d513a626fd2f42a9472",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/original-input-custody-text.json"
+    },
+    {
+      "bytes": 16206,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/resource-schema-and-owned-device-text-projection.json",
+      "sha256": "b790144d3e1c04689e6264f93587da1503616624c223bb8ecd777629f817729c",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/resource-schema-and-owned-device-text-projection.json"
+    },
+    {
+      "bytes": 1508,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/result-review/simulator-0804-r3-result-observations/reviewer-notification-label-correction.json",
+      "sha256": "57e33eee1177a685999f7c29771906c18162481292446fb410df19847b4ecc47",
+      "source": "independent frozen review",
+      "sourceRelativePath": "simulator-0804-r3-result-observations/reviewer-notification-label-correction.json"
+    }
+  ],
+  "outcome": "FAILED before target build/XCTest: original Git admissions and resolver passed; owned Simulator first-boot readiness timed out after120.1206s with nonterminal migration status; owned cleanup complete.",
+  "payloadBytes": 1470502,
+  "payloadFiles": 126,
+  "peerManifestSHA256": "c009d10ac75585ce2992746a5074e32a9f05f06bb39346b850a118b0da7824ac",
+  "peerReportSHA256": "140108a5cce1a83fcce2b427821bdc5728f2bb8b6f0ad3f652423242d86a45f9",
+  "priorAttemptsPreserved": true,
+  "productAcceptance": false,
+  "rootParent": "91e287588be55d326113d1947b893abeadd68aca",
+  "schema": 1,
+  "scope": "Exact-path original R3 text result, bounded recorded-log diagnosis and independent peer review only. No ancestry import and no operation replay."
+}

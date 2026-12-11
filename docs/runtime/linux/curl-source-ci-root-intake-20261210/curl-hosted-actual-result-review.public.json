@@ -1,0 +1,333 @@
+{
+  "acceptanceBoundary": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "archiveSourceGitRevisionAsserted": false,
+    "buildRuntimeExecutionsRecorded": 0,
+    "distributionAllowed": false,
+    "independentSavedResultNoBlockingFinding": true,
+    "legalClearance": false,
+    "nativeSetupQualification": "The original recorded native Git object import and source-reference reads are distinct from the collector's zero package/build/runtime-execution fields.",
+    "nestedArchiveMembersExtractedRecorded": 0,
+    "newCustodyRows": 0,
+    "originalCollectorSourceCustodyQualified": true,
+    "packageInstallationsRecorded": 0,
+    "productAcceptance": false,
+    "remainingAuthority": "Root must make and retain any separate current-authority single-row intake decision. Workflow success, the collector's qualification flag and this peer do not themselves update custody or clear product gates.",
+    "rootCanonicalCustodyIntakePerformedByReviewer": false,
+    "rootContextAtAssignment": {
+      "accepted": 241,
+      "qualification": "Root attributed, unchanged by this peer.",
+      "remaining": 25,
+      "total": 266
+    },
+    "signatureVerified": false,
+    "sourceGitRevision": null
+  },
+  "artifact": {
+    "allExtractedMemberSizesSHA256AndCRC32MatchRootTransferRecord": true,
+    "bytes": 4149327,
+    "expiredAtSavedObservation": false,
+    "expiresAtUTC": "2026-12-24T19:31:48Z",
+    "id": 16447145836,
+    "name": "linux-source-archive-48629167242-1",
+    "outerMemberBytes": 4141745,
+    "providerDigestMatchesLocalOpaqueBytes": true,
+    "qualification": "The reviewer hashed the existing original outer ZIP and all 36 already-extracted members. The nested source archive and native Git pack remained opaque. Thirty-four metadata/text members were copied exactly into private review inputs; opaque bodies remain in the original transfer cohort.",
+    "regularOuterMembers": 36,
+    "reviewerNestedXZTarOrPackDecodes": 0,
+    "reviewerOuterZIPParserOpens": 0,
+    "rootOuterZIPParserOpensRecorded": 1,
+    "sha256": "b95a18eebececfdb7879791ecf46404e832cf05b7098831ea3535131882abbd1"
+  },
+  "authorBoundary": {
+    "actualResultReviewRepeated": false,
+    "consumerApplicabilityInferredFromProducerSuccess": false,
+    "newCustodyCredit": false,
+    "originalRawPeerChanged": false
+  },
+  "codecAndLimits": {
+    "originalLimits": {
+      "KILLGraceSeconds": 5,
+      "TERMGraceSeconds": 10,
+      "compressedBytes": 8388608,
+      "expandedBytes": 67108864,
+      "externalContractSeconds": 660,
+      "forecastDiskBytes": 167772160,
+      "forecastRAMBytes": 1073741824,
+      "inventoryBytes": 8388608,
+      "noticeFileBytes": 262144,
+      "noticeFiles": 32,
+      "noticeTotalBytes": 4194304,
+      "outerWaitSeconds": 600,
+      "ownedStorageBytes": 100663296,
+      "physicalAndLogicalMembersEach": 10000,
+      "workSeconds": 570
+    },
+    "originalQualification": "The actual successful codec outcome is recorded for this archive and interpreter. No earlier sixteen-case controls were replayed; no process RSS hard quota, continuous capacity guarantee or admission for another host follows.",
+    "recordedXZ": {
+      "compressedBytesRead": 2990916,
+      "decoderMemoryLimitBytes": 67108864,
+      "expandedBytes": 26040320,
+      "format": "FORMAT_XZ",
+      "integrityCheckID": 4,
+      "integrityCheckName": "CRC64",
+      "integrityCheckSupported": true,
+      "singleStreamVerified": true,
+      "stage": "COMPLETE",
+      "streamEOF": true,
+      "trailingDataCheckCompleted": true
+    }
+  },
+  "inventoryAndNoticeEvidence": {
+    "completeCorrespondingSource": false,
+    "declaredRegularPayloadBytes": 22537672,
+    "directories": 38,
+    "emptyRegularFiles": 0,
+    "extensionHeaderCountRecorded": 0,
+    "identity": {
+      "bytes": 965399,
+      "sha256": "3e316e27d858cc31dd1eefe513f7c419fcc95192021fc8fba93a068456c9799a"
+    },
+    "legalClearance": false,
+    "links": 0,
+    "logicalRows": 4553,
+    "noticeInventoryComplete": false,
+    "noticeSelection": "Original LICENSE/COPYING/NOTICE/COPYRIGHT basename rule plus root README. These are retained candidates; no absence-of-license inference is made for other files.",
+    "physicalHeaderCountRecorded": 4553,
+    "qualification": "These are corroborating calculations over the saved JSONL inventory. The reviewer did not decode the nested archive or independently recompute each nested member hash.",
+    "recordedExpandedBytesIncludingHeadersAndPadding": 26040320,
+    "recordedExpandedRemainderAfterFinalPaddedPayloadBytes": 1024,
+    "recordedOffsetsContinuous": true,
+    "regularFiles": 4515,
+    "selectedNoticeBytes": 2549,
+    "selectedNoticeCount": 2,
+    "selectedNoticeRowsMatchOriginalBasenameRuleExactly": true,
+    "selectedNotices": [
+      {
+        "archivePath": "curl-8.23.0/COPYING",
+        "bytes": 1088,
+        "retainedArtifactMember": "notice-text/0000.txt",
+        "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681",
+        "strictUTF8": true
+      },
+      {
+        "archivePath": "curl-8.23.0/README",
+        "bytes": 1461,
+        "retainedArtifactMember": "notice-text/0001.txt",
+        "sha256": "4e3177f14f86cac279e34a80001da61fdf0476f68cf647c9b52f5422d7a132a0",
+        "strictUTF8": true
+      }
+    ],
+    "strictUTF8ReconfirmedForBothSavedNoticeTexts": true,
+    "uniquePaths": 4553
+  },
+  "kind": "SafeProjectionOfClosedHostedCurlActualResultReview",
+  "lifecycle": {
+    "actions": [],
+    "closureSignalsDelivered": 0,
+    "continuousAbsenceEstablished": false,
+    "deadlineQualification": "The fixed limits are preserved by the closed source/workflow contracts; this natural-zero run did not exercise termination escalation or prove behavior at the deadlines.",
+    "externalExitCode": 0,
+    "foreignCommitmentReleased": false,
+    "fullDescendantAbsenceEstablished": false,
+    "hostWideIdleClaimed": false,
+    "knownLeaderAndEqualGroupAbsentTwice": true,
+    "originalNativeExporterPairedAbsence": "NOT_ESTABLISHED; this later hosted collector closure does not upgrade that earlier separate record.",
+    "outerExitCode": 0,
+    "ownedLeaderExited": true,
+    "sampleTimes": [
+      "2026-12-10T19:31:47.355035+00:00",
+      "2026-12-10T19:31:48.355217+00:00"
+    ],
+    "sourceAndPlanAfterChecksPass": true
+  },
+  "originalReview": {
+    "blockingFindings": [],
+    "kind": "IndependentSavedHostedCurlActualResultReview",
+    "reviewer": "mac2_inventory",
+    "scope": "Independent review of immutable original Actions artifact members, original API/service records and closed source bindings. This review neither replays the operation nor performs canonical custody intake.",
+    "sourceChangesRequested": false,
+    "state": "CLOSED_NO_BLOCKING_SAVED_RESULT_FINDINGS_FOR_HOSTED_CURL_ARCHIVE"
+  },
+  "originalReviewIdentity": {
+    "bytes": 18154,
+    "sha256": "523e42c164ed4b3a8db64101adaca05b7a19a41bfefb206174828adf947056e1"
+  },
+  "originalSerializationEvidence": {
+    "allSourceCopiesAndOpaqueOriginalHashesRecheckedUnchanged": true,
+    "comparisonRetainsNumericTypeAndExactLexeme": true,
+    "copiedOriginalInputs": 53,
+    "criticalOriginalLexemes": {
+      "collectorElapsedSeconds": "1.0573038839999995",
+      "collectorWorkElapsedSeconds": "1.0569389509999993",
+      "dispatchProviderDuration": "2.98",
+      "downloadProviderDuration": "2.81",
+      "outerElapsedSeconds": "1.1671327369999993",
+      "partsProviderDuration": "0.43",
+      "preflightProviderDuration": "1.14"
+    },
+    "exactDecodedProviderOutputCopies": 4,
+    "jsonSerializations": 35,
+    "orderedNumericTokens": 19395,
+    "originalAPIAndServiceFiles": 13,
+    "originalFilesReserialized": false,
+    "originalProviderFileBytes": 374176,
+    "prettyOuterResultEqualsCompactExternalStdout": true,
+    "receiptEqualsCollectorStdoutExceptAppendedReceiptIdentity": true
+  },
+  "preservedOriginalHistory": {
+    "consumerApplicabilityOrHistoricalProtection403Cleared": false,
+    "dispatchInvocationsRecorded": 1,
+    "dispatchRetries": 0,
+    "downloadFileSizeHardLimitBytes": 4194304,
+    "downloadInvocationsRecorded": 1,
+    "downloadNativeTimeoutSeconds": 30,
+    "downloadRetries": 0,
+    "downloadSource": {
+      "bytes": 1980,
+      "sha256": "e42c6e5bfc730f46645fa2bef8250e86fed9455fbe8ff14aae30dfc604aa5d06"
+    },
+    "exactSubmittedDispatcher": {
+      "bytes": 4488,
+      "sha256": "ba59a7010129da045df60b222caae95a70171b4b11afa641aec0fad32b991695"
+    },
+    "noEarlierFailureSourceOrPendingRecordChanged": true,
+    "reviewerMetadataStops": 0,
+    "transferRead14InternalError": "Root reports one -32603 response and same-path successful read retry among the first sixteen metadata transfers; individual read envelopes remain separately retained by root. This peer does not claim a new audit of every transfer envelope.",
+    "transferSegments": {
+      "contiguousRecordedOffsets": true,
+      "firstSixteenBytesEach": 32768,
+      "lastFourMatchOriginalManagedPartsRecord": true,
+      "lastFourMaximumBytes": 983040,
+      "recordedTotal": 20,
+      "totalBytes": 4149327
+    },
+    "unsupportedNestedRunList400": {
+      "bytes": 112,
+      "preserved": true,
+      "qualification": "A read-only endpoint refusal preceded the successful documented repository-run-list read. It is not a dispatch or producer retry.",
+      "sha256": "057f31fbf5e0244c0b80e46027d0a6ac619dee619f775a71ec728945a64a4896"
+    }
+  },
+  "projectionScope": "Selected safe fields from the closed original Curl actual-result peer. Process identifiers, interpreter and host resource observations are omitted. All selected types and original numeric spellings are mapped to the exact original report.",
+  "referenceAndTransport": {
+    "HTTPStatus": 200,
+    "archive": {
+      "bytes": 2990916,
+      "filename": "curl-8.23.0.tar.xz",
+      "sha256": "8dadd7d2536a314f982ad05a651b713f426bf7d02cc2c76cffb9796f2218e6c5",
+      "sha512": "69cf0feafdc79fbad007cf2fc977b777ce6ccb05d01afd17b5a42f8bedbfcc342fc3a48193faa7f3eafe6800cd7d07948916e8733db1b9de60287ed06219b840"
+    },
+    "authenticatorCallsByReviewer": 0,
+    "bodyIdentityMatchesRetainedSourceArchive": true,
+    "contentLength": "2990916",
+    "exactRecipeChecksumAndSourceConstantAndPlanMatch": true,
+    "fullHistoricalAncestryClaimed": false,
+    "hostedIndexPack": {
+      "exitCode": 0,
+      "nativeCallTimeoutSeconds": 10,
+      "recordedCalls": 1,
+      "retryCount": 0,
+      "reviewerImports": 0,
+      "stdoutMatchesOriginalNativeTrailer": true
+    },
+    "installedLedgerMapping": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "curl",
+        "name": "libcurl",
+        "version": "8.23.0-r0"
+      }
+    ],
+    "ledgerCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "nativePack": {
+      "bytes": 96994,
+      "nativeTrailer": "abcba7e668689f084a90dbc53203537b40b5b213",
+      "objects": 25,
+      "sha256": "2f054cce1f198665edc2f16daf255f5785c971202107931665e29bd212242334"
+    },
+    "opaqueArchiveSHA512IndependentlyRecomputed": true,
+    "originalReferenceBytes": 642466,
+    "originalReferenceDocuments": 7,
+    "otherDeclaredRecipeInputsInSelectedOriginalUniverse": 0,
+    "receivedBodyComplete": true,
+    "recipeCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "recipeGitBlob": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+    "recipeSHA256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f",
+    "recordedSourceRequests": 1,
+    "redirectsFollowed": 0,
+    "referenceJoinsMatchClosedNativeResult": true,
+    "retries": 0,
+    "rootPolicy": {
+      "all4553SavedInventoryPathsMatchFixedRootOrDescendants": true,
+      "explicitBuilddir": null,
+      "name": "curl-8.23.0",
+      "preinspectionAuthenticationArchiveRootObservedField": false,
+      "qualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+      "qualificationOfObservation": "The saved original inspector outcome and inventory show the fixed root policy matched on this run. The preinspection authentication field remains false and is not turned into a recipe builddir fact."
+    },
+    "sourceURL": "https://curl.se/download/curl-8.23.0.tar.xz"
+  },
+  "run": {
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "jobCompletedUTC": "2026-12-10T19:31:53Z",
+    "jobID": 149448063129,
+    "jobName": "Original source archive (curl)",
+    "jobStartedUTC": "2026-12-10T19:31:41Z",
+    "repository": "davidpovarsky/hanlin-ai",
+    "runAttempt": 1,
+    "runID": 48629167242,
+    "runtimeSourceCommitS2": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "solePublishedWorkflowParentIsS2": true,
+    "status": "completed",
+    "successfulSteps": 13,
+    "unrelatedJobsSkipped": 7,
+    "workflowCommitW2": "6d565c172a8e395eb7da1ec0220b1d5aac96240a",
+    "workflowID": 423297153,
+    "workflowPath": ".github/workflows/check-runtime-dependency-updates.yml",
+    "workflowTree": "c32244bb5b5d13a1d968cd4a0c4024d316574e3c"
+  },
+  "schemaVersion": 1,
+  "sourceBindings": {
+    "allRecordedControllerPlanOuterPeerAndDeltaIdentitiesAgree": true,
+    "closedFinalWorkflowDispatchPeer": {
+      "bytes": 16694,
+      "sha256": "a1ecd94632c009d53977f7a5fb1d69bb7ed46d14f31e5bc13312096b665fc5bf"
+    },
+    "closedHostedSourcePeer": {
+      "bytes": 18452,
+      "sha256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa"
+    },
+    "closedNativeExportResultPeer": {
+      "bytes": 13041,
+      "sha256": "c0d8357ef7d13fd8d50c51e901bd135919acb026c801c625c8b9303fb8c3ce30"
+    },
+    "collector": {
+      "bytes": 34645,
+      "sha256": "a6e621d1d8055240db1892633cb2ca5da1b20b30209ddd675e205d8eb2def3e1"
+    },
+    "collectorDelta": {
+      "bytes": 1350,
+      "sha256": "79678316f1aabd25c56c31966ddcb53c72ef782df474e7942e2960f84ca92be8"
+    },
+    "frozenPlan": {
+      "bytes": 10982,
+      "sha256": "a7111a869241665310608cd90d0240fa9af07c67c4618ee2e8f79626bf9f9d6b"
+    },
+    "historicalFrozenPlan": "All preparation-time null/UNBOUND/NOT_RUN/PENDING fields and the original 240/266/26 context remain byte-exact. They are not rewritten as current actual fields. This distinct actual receipt binds S2 and records the later execution.",
+    "originalBoundOuter": {
+      "bytes": 4399,
+      "sha256": "34de54c061210dcfb1c385de73933cd828c9b3e22106e54c4ed51759c0cc4bee"
+    },
+    "originalThreeCommittedBodyAndHEADCleanChecks": "The unchanged original collector checks the exact runtime HEAD, clean checkout and committed collector/plan/reference bytes before authentication. Their successful passage is evidenced by the actual receipt and natural-zero outcome; the reviewer did not run native Git.",
+    "referenceBindings": {
+      "bytes": 2772,
+      "sha256": "7e8d61b60c00a6a082b78e2472f43167cfbcb0350c3cf7d9e4822d5686ab0aa6"
+    },
+    "sourceAndPlanUnchangedAfterOriginalOuter": true
+  },
+  "status": "FROZEN_SAFE_PROJECTION_PENDING_ROOT_REVIEW"
+}

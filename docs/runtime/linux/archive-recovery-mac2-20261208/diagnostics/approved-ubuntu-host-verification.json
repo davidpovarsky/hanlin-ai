@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_4db26e68491c4807a8fcfd74cc802da8/script.py"
+  ],
+  "output": "{\"account\": \"ubuntu\", \"authorization\": \"Existing pinned route in dual-mac-routing skill; no known-host or credential changes\", \"probes\": [{\"alias\": \"scaleway-mac\", \"returncode\": 0, \"observedHostname\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"expectedHostname\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"matched\": true, \"error\": \"\"}, {\"alias\": \"scaleway-mac-2\", \"returncode\": 0, \"observedHostname\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"expectedHostname\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"matched\": true, \"error\": \"\"}]}",
+  "duration": 1.53,
+  "returncode": 0
+}

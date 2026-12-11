@@ -1,0 +1,38 @@
+{
+  "atUTC": "2026-12-08T21:27:38.251727+00:00",
+  "concreteDispatcherIndependentReview": "PENDING",
+  "controlFlowLimits": "Source assertions and read-only manual evidence are not a proof of nested sandbox/cache-only resolver success. All first failures remain terminal.",
+  "dispatchSpecificationSHA256": "55f76395746c7f5ba4b45a7b48b5f8be6e0efa164263de72c8ed9bf16857c8c5",
+  "execution": {
+    "behaviouralTests": false,
+    "compile": false,
+    "download": false,
+    "resolver": false,
+    "signatureCommand": false,
+    "simulatorBoot": false,
+    "simulatorCreation": false,
+    "xctest": false
+  },
+  "preparationCommit": "abade5a72962d76d5dcf4ca37752c90564465864",
+  "qualification": [
+    "Python AST parsed without importing dispatcher or shared modules",
+    "Nine declared source identities equal local byte copies; remote Git parity required at freeze and future dispatch",
+    "Original XCTest70f5 and baseline preparation manifest retained unchanged",
+    "Installed Apple man/usage source read; no sandbox profile applied"
+  ],
+  "rootNativeAuthorization": "REQUIRED_SEPARATELY",
+  "schema": 1,
+  "sourceFiles": {
+    "Scripts/Runtime/linux-poc/candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "Scripts/Runtime/linux-poc/run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": "eb18785d0e5646032329ec795a4534390b2822edc04497ff1651cc469df71187",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "sourceReviewOfMinimalPlanSHA256": "64a60f7e6319c20d17932a72bcbb54a3f73832b381b359a778a08ac6c309da4e",
+  "status": "SOURCE_SYNTAX_AND_RETAINED_IDENTITY_QUALIFIED_NATIVE_NOT_RUN"
+}

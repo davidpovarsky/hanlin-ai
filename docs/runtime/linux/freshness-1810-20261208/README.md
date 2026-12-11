@@ -1,0 +1,5 @@
+# Fresh official source and shared-branch observations
+
+Official read-only metadata was obtained at 2026-12-08T18:09:31.525022+00:00. SwiptermKit latest remains0.2.2026120804 and its release is not marked immutable. The separate Swipterm application release isv0.1.1; this is not the Kit or kernel version. The draft PR48 response was still at the previously published acf2bfb8 checkpoint, not at the current unpublished integration head. Mergeable/clean metadata does not establish CI success.
+
+At 2026-12-08T18:10:21.673091+00:00, current App160, MiniApps and Apple-leaf refs were re-read. The separately owned reviewed-integration branch is nowa1fd228fa409348940cc2ce3d6c700127e7c2f4a. Its24 changed paths have zero overlap with the owned changes; the8 selected original runtime/maintenance contracts are byte-identical across the observed refs. The root merge base remains current App160b597867b. No release branch, production provider, runtime cache or signing input was modified. These are scoped source observations, not full-app equivalence.

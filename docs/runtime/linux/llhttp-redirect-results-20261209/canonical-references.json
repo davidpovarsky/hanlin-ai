@@ -1,0 +1,102 @@
+{
+  "canonicalSourceManifestBytesVerifiedAgainstClosedPeer": true,
+  "frozenResultBase": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+  "references": [
+    {
+      "bytes": 12250,
+      "gitBlobID": "7af37a5b6845f4fc583e53649cdd25152fb38e5d",
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "label": "source-intake",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/root-intake.json",
+      "sha256": "50fa6c5335362fd3089bbcac107d3248ec5414a0ca699269a0fbdd5f771a0385"
+    },
+    {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "label": "accepted-237-authority",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    {
+      "bytes": 2234,
+      "gitBlobID": "73623a820be4beee8ce60b914fe63abca61723cb",
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "label": "source-manifest",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/manifest.json",
+      "sha256": "66d8b5e8060b2a2c6f18a5a3d1dc1edb45def448896246f7b0d72d70878c54f9"
+    },
+    {
+      "bytes": 8200,
+      "gitBlobID": "a64e6b9a0b31097db6081c0ca197fd49c49422f3",
+      "gitCommit": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+      "label": "original-reviewed-llhttp-plan",
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/plan.json",
+      "sha256": "c16b5e4662a6c7ea28e4b882a83e7a41c68df689e66461d53b6ba5659428316f"
+    },
+    {
+      "bytes": 6226,
+      "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f",
+      "gitCommit": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+      "label": "original-reviewed-llhttp-scope",
+      "path": "docs/runtime/linux/llhttp-archive-source-20261209/source-scope.json",
+      "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+    },
+    {
+      "bytes": 11089,
+      "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+      "gitCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+      "label": "historical-source-235-SQLite-authority",
+      "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+      "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+    },
+    {
+      "bytes": 38663,
+      "gitBlobID": "d17bc134708d0852a930617e3120491958fb0d1a",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "label": "reviewed-successor-collector",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collect_llhttp_source.py",
+      "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+    },
+    {
+      "bytes": 13410,
+      "gitBlobID": "a86e916b8b4ef89d9386f682b8a6912d3bb5111d",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "label": "reviewed-successor-plan",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/plan.json",
+      "sha256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7"
+    },
+    {
+      "bytes": 2234,
+      "gitBlobID": "73623a820be4beee8ce60b914fe63abca61723cb",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "label": "reviewed-successor-manifest",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/manifest.json",
+      "sha256": "66d8b5e8060b2a2c6f18a5a3d1dc1edb45def448896246f7b0d72d70878c54f9"
+    },
+    {
+      "bytes": 16812,
+      "gitBlobID": "415d3839722fefbcc8b0a1e48d0fbbbafecc87a5",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "label": "reviewed-successor-completeDelta",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collector-delta.patch",
+      "sha256": "42f1688db2c25605d3896cec7f3a6896a66d52be3d2c4663aed4a4c46f0108fa"
+    },
+    {
+      "bytes": 3642,
+      "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10",
+      "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+      "label": "reviewed-successor-rootPolicy",
+      "path": "docs/runtime/linux/llhttp-redirect-source-20261209/root-policy/llhttp-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    }
+  ],
+  "rootWorktreeMutated": false,
+  "schema": 1,
+  "sourceReviewReused": {
+    "bytes": 23591,
+    "sha256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d",
+    "sourceAuditRepeated": false,
+    "status": "NO_BLOCKING_SOURCE_FINDING_ON_EXACT_FROZEN_LLHTTP_STRICT_REDIRECT_PROFILE"
+  }
+}

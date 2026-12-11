@@ -1,0 +1,60 @@
+{
+  "guestInvocations": 0,
+  "indexes": [
+    {
+      "authenticatedUTC": "2026-12-08T16:40:46.557659+00:00",
+      "authentication": {
+        "bytes": 2309,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/authentication.json",
+        "sha256": "3b1b6bc4f7900430056135dc46541237638d38c35440f2e9730893dbf2755ffc"
+      },
+      "description": "v3.25.0-88-g3368a7e24fb",
+      "index": {
+        "bytes": 2498435,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/APKINDEX.tar.gz",
+        "sha256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948"
+      },
+      "keySha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+      "plainIndex": {
+        "bytes": 10283182,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/APKINDEX",
+        "sha256": "9f225c44cfc9dcc0cee976ab7249c78a42ad599a07ef0cb0a05268f701d14191"
+      },
+      "repository": "community",
+      "startedUTC": "2026-12-08T16:40:46.484754+00:00",
+      "status": "AUTHENTICATED_METADATA_ONLY",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/APKINDEX.tar.gz"
+    },
+    {
+      "authenticatedUTC": "2026-12-08T16:40:46.609165+00:00",
+      "authentication": {
+        "bytes": 2280,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/authentication.json",
+        "sha256": "f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27"
+      },
+      "description": "v3.25.0-82-gf9da859990d",
+      "index": {
+        "bytes": 539859,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX.tar.gz",
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      },
+      "keySha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d",
+      "plainIndex": {
+        "bytes": 2432940,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX",
+        "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+      },
+      "repository": "main",
+      "startedUTC": "2026-12-08T16:40:46.574773+00:00",
+      "status": "AUTHENTICATED_METADATA_ONLY",
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz"
+    }
+  ],
+  "nativeBuilds": 0,
+  "packageInstallations": 0,
+  "packagePayloadDownloads": 0,
+  "schema": 1,
+  "scope": "Two original repository metadata snapshots, acquired sequentially; timestamp and description retained, not an atomic upstream repository snapshot.",
+  "status": "AUTHENTICATED_METADATA_ONLY",
+  "timeUTC": "2026-12-08T16:40:46.614971+00:00"
+}

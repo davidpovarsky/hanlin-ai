@@ -1,0 +1,338 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "actualSourceContentCustodyForProposedThree": false,
+    "buildInputCompleteness": false,
+    "completeCorrespondingSource": false,
+    "completeNoticeInventory": false,
+    "distributionAllowed": false,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceOnlyFixedProfilesQualified": true
+  },
+  "blockingFindings": [],
+  "boundsAndStopBehavior": {
+    "aggregateDecodedBytesPerProfile": 8388608,
+    "aggregateResponseBytesPerProfile": 16777216,
+    "campaignSeconds": 600,
+    "closureReserveSeconds": 30,
+    "currentCapacityObservedByReviewer": false,
+    "existingOutputOrOuterPathsProbedByReviewer": false,
+    "firstFailureStops": "Original run catches a first failure and closes retained evidence without retry or alternate request. Batch plan directs root to stop subsequent profile decisions on any nonaccepting or unknown outcome.",
+    "freshOwnedOutputRequiredAtExecution": true,
+    "maximumDecodedBytes": 1048576,
+    "maximumOwnedBytesPerProfile": 67108864,
+    "maximumResponseBytes": 2097152,
+    "minimumFreeBytesPerProfile": 134217728,
+    "perProfileRequests": [
+      2,
+      1
+    ],
+    "proposedBatchFreeSpaceEnvelopeBytes": 201326592,
+    "prospectiveOwnStorageAcrossProfiles": 134217728,
+    "requestSeconds": 20,
+    "sequentialProfilesOnly": true,
+    "timeScope": "Original signal timer arms a true request/work deadline. Original outer600s limit and10s+5s cleanup grace are referenced for later root binding; no outer operation was run.",
+    "workSeconds": 570
+  },
+  "closedUTC": "2026-12-09T02:05:01.191012+00:00",
+  "cumulativeLedger": {
+    "additionalDistinctPreviouslyReferencedRows": 38,
+    "all114IdentitiesIndependentlyReconstructed": true,
+    "allDeltaIdentitiesInOriginalLedgerAndPreviouslyUnresolved": true,
+    "currentMissingRows": 152,
+    "currentReferencedRows": 114,
+    "derivedSequence": [
+      76,
+      77,
+      78,
+      92,
+      93,
+      97,
+      106,
+      114
+    ],
+    "hypotheticalIfAllThreeLaterAuthenticate": {
+      "missing": 149,
+      "referenced": 117
+    },
+    "initialReferencedRows": 76,
+    "noDuplicateIdentityWithinOrAcrossDeltas": true,
+    "normalization": "Identity is (originPackage, declaredFilename/filename, declaredSHA512). Per-row origin is used where present; UNIT6's top-level origin is applied only to its own rows; singleton deltas are treated as one row.",
+    "originalLiteralRows": 266,
+    "originalOriginGroups": 40,
+    "originalReference": {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    "priorLedgerAndArchivePayloadsUnmodifiedAndNotReopened": true,
+    "rowsAddedByPreparationOrReview": 0,
+    "savedAdditiveDeltas": 7,
+    "scopeLimit": "These are distinct literal recipe-declaration identities with cited custody, not a count of binary/archive objects or proof of target-selected build completeness, corresponding-source completeness, notices or legal compliance.",
+    "selected": [
+      {
+        "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+        "filename": "dont-check-for-last-version.patch",
+        "origin": "npm"
+      },
+      {
+        "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+        "filename": "npmrc",
+        "origin": "npm"
+      },
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch",
+        "origin": "py3-pip"
+      }
+    ],
+    "selectedAllOriginalUnresolvedAndAbsentFrom114": true,
+    "selectedCount": 3,
+    "sevenSavedReferenceRowsAndAccountingMatch": true
+  },
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_NPM_PIP_LOCAL_INPUT_PROFILES",
+  "exclusions": {
+    "archiveRequestsPrepared": false,
+    "certificateOrTrustSettingsChanged": false,
+    "newSecurityBehaviorAnalysis": false,
+    "npmArchive": "npm-12.2.3.tgz",
+    "npmOrPipInstalledOrExecuted": false,
+    "patchesApplied": false,
+    "pipArchive": "pip-26.2.1.tar.gz",
+    "sourceShellEvaluated": false,
+    "stoppedAWKLaneExcluded": true,
+    "vulnerabilityReproduction": false
+  },
+  "executionBoundary": {
+    "actual": "NOT_RUN",
+    "newConcreteOuterCopiesReviewedHere": false,
+    "newOuterExecutionHEADAndPeerSlotsWerePendingInFrozenPlan": true,
+    "oldApprovalWasNotRelabeled": true,
+    "originalOuterControlSourceIdentity": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e",
+    "rootOwnsDispatch": true,
+    "separateRootAuthorizationAndExactBindingStillRequired": true
+  },
+  "fixedRequestQualification": {
+    "apiOrigin": "https://gitlab.alpinelinux.org",
+    "apiPrefix": "/api/v4/projects/alpine%2Faports/repository/files/",
+    "digestMeaning": "The three expected SHA512 values are literal original recipe declarations. Expected response bytes and SHA256 remain null until an actual request authenticates them; no archive SHA is substituted.",
+    "inheritanceLimit": "Unchanged authentication and request code is inherited from the exact UNIT6 source, not newly executed by this review. Future original API response/base64/content/Git-blob/ref/path/SHA512 checks must still pass.",
+    "literalSourceEvidence": "Each proposed filename appears literally in the single complete initial source block. Ordered source names, raw recipe checksum rows and retained lexical declarations agree; no shell expansion or recipe execution is used.",
+    "maximumSequentialRequests": 3,
+    "noProxyCredentialsOrRedirectChange": "The exact original opener, empty proxy handler, default TLS, safe headers and NoRedirect implementation remain unchanged.",
+    "noRouteDiscoveryOrFallback": true,
+    "npmPath": "community/npm",
+    "npmRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+    "pathEvidence": "Retained recipe API authentication and original request records independently bind npm to community/npm/APKBUILD and pip to main/py3-pip/APKBUILD, with exact commit/ref, decoded content SHA256, size and computed Git blob.",
+    "pipPath": "main/py3-pip",
+    "pipRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "requestMethod": "Original GET"
+  },
+  "originalReuse": {
+    "allDefinitionNamesUnchanged": true,
+    "baseline": {
+      "bytes": 30650,
+      "gitBlobID": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+      "gitCommit": "8d0ae363524dfd3f16233b7bad224a4143b963a6",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    "changedDefinitionsOnly": [
+      "validate_spec",
+      "run"
+    ],
+    "executableModuleStructureUnchanged": true,
+    "globalChanges": "Only fixed identity/path/reference values, MAX_REQUESTS and ALLOWED_FILES change. Origin, API prefix, safe headers, transport controls and numeric limits are unchanged.",
+    "importsUnchanged": true,
+    "newDownloaderOrParserOrBatchRunnerOrManager": false,
+    "outerBaseline": {
+      "bytes": 4117,
+      "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+      "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+      "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+      "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+    },
+    "runControlStructure": "Byte/AST comparison confirms only four string-literal changes per profile: origin label, completion text, success label and its final comparison. Numeric/timer/control-flow behavior is unchanged.",
+    "sourceBytesAndASTCompared": true,
+    "unchangedDefinitionCountPerProfile": 18,
+    "unchangedDefinitions": [
+      "StopOperation",
+      "DeadlineExceeded",
+      "require",
+      "sha",
+      "now",
+      "encoded",
+      "unique_json",
+      "EvidenceWriter",
+      "save",
+      "url_for",
+      "NoRedirect",
+      "deadline_signal",
+      "cancellation_signal",
+      "arm",
+      "immutable_blob",
+      "authenticate_api",
+      "request_once",
+      "main"
+    ],
+    "validateSpecControlStructure": "AST structure is unchanged after type-preserving string/integer literal normalization. The only changed integer values are original checksum-count15 to3/2 and request-count14 to2/1. All remaining changes are exact package/ref/path/source-declaration/archive-name/label strings."
+  },
+  "profiles": [
+    {
+      "actualOperation": "NOT_RUN",
+      "collectorSHA256": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "excludedArchive": {
+        "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+        "filename": "npm-12.2.3.tgz"
+      },
+      "inputCount": 2,
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 2,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "newInputBytesOrSHA256": "NOT_CAPTURED",
+      "originalRequestReference": {
+        "bytes": 703,
+        "gitBlobID": "9223684d8bd9780ecb47f7a8ed527137f7f6e766",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/request.json",
+        "sha256": "d01dcf07d4d62b55dfb9f1d64f5641ed156232f797611d75686603e610e0f698"
+      },
+      "profile": "npm",
+      "qualifiedFutureInputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+          "filename": "dont-check-for-last-version.patch",
+          "path": "community/npm/dont-check-for-last-version.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fdont-check-for-last-version.patch?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+        },
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+          "filename": "npmrc",
+          "path": "community/npm/npmrc",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/community%2Fnpm%2Fnpmrc?ref=1f81e150c97ef27dfe07a8739fc128dc3bdab4c9"
+        }
+      ],
+      "recipeAuthenticationReference": {
+        "bytes": 1340,
+        "gitBlobID": "81c88d10b62d1cc79bc64405567fb3366e261986",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/authenticated-source.json",
+        "sha256": "1d2ab260e15ecde671903792a2bdc11071985828cb1919d364dbbc344950b3e9"
+      },
+      "recipeReference": {
+        "bytes": 2979,
+        "gitBlobID": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/26-npm-community/APKBUILD",
+        "sha256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8"
+      },
+      "sourceCorrespondenceOrLegalAcceptance": false,
+      "specSHA256": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7"
+    },
+    {
+      "actualOperation": "NOT_RUN",
+      "collectorSHA256": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "excludedArchive": {
+        "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+        "filename": "pip-26.2.1.tar.gz"
+      },
+      "inputCount": 1,
+      "limits": {
+        "campaign_seconds": 600,
+        "closeout_reserve_seconds": 30,
+        "maximum_aggregate_decoded_bytes": 8388608,
+        "maximum_aggregate_response_bytes": 16777216,
+        "maximum_decoded_bytes": 1048576,
+        "maximum_owned_bytes": 67108864,
+        "maximum_requests": 1,
+        "maximum_response_bytes": 2097152,
+        "minimum_host_free_bytes": 134217728,
+        "request_seconds": 20,
+        "work_seconds": 570
+      },
+      "newInputBytesOrSHA256": "NOT_CAPTURED",
+      "originalRequestReference": {
+        "bytes": 704,
+        "gitBlobID": "7d3e1216b12c730968b91613df249c074609affa",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/request.json",
+        "sha256": "1015feead81e64eea3eabe043153dcf7d1730f16ecd8d80951a0ed22c4643271"
+      },
+      "profile": "py3-pip",
+      "qualifiedFutureInputs": [
+        {
+          "expectedBytes": null,
+          "expectedSHA256": null,
+          "expectedSHA512FromExactRecipe": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+          "filename": "certifi-cacert-2026.10.23.patch",
+          "path": "main/py3-pip/certifi-cacert-2026.10.23.patch",
+          "status": "NOT_REQUESTED",
+          "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fpy3-pip%2Fcertifi-cacert-2026.10.23.patch?ref=f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0"
+        }
+      ],
+      "recipeAuthenticationReference": {
+        "bytes": 1338,
+        "gitBlobID": "1681408700f17869df1ae6015e3506c11a7aeb9f",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/authenticated-source.json",
+        "sha256": "0455eb7fbf13aac004bbf3bc28c1cf94c47e201e34ff8a53bcff327d30584f71"
+      },
+      "recipeReference": {
+        "bytes": 3697,
+        "gitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/30-py3-pip-main/APKBUILD",
+        "sha256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745"
+      },
+      "sourceCorrespondenceOrLegalAcceptance": false,
+      "specSHA256": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9"
+    }
+  ],
+  "reviewEvidence": {
+    "failedMechanicalChecks": 0,
+    "immutableRetainedReferenceIdentitiesMatched": 18,
+    "mechanicalSourceAndLedgerChecks": 381,
+    "originalArtifactsAndBinaryInputsRehashed": false,
+    "retainedReferenceTextBytesRehashed": true,
+    "reviewerReaderFailures": [],
+    "textReferenceCopies": "Exact already-present Git text copies are retained privately in references/ and bound by this peer manifest; no remote source, archive, binary or package payload was retrieved.",
+    "theseAreReadOnlyComparisonsNotRuntimeTests": true
+  },
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Independent immutable-source/AST/retained-metadata review only. No original collector imported or called, no request, job query, source archive, package manager, signature, native program, test or security reproducer executed.",
+  "source": {
+    "allExactGitBlobSHA256SizeAndSelectedWorktreeBytesMatch": true,
+    "allManifestPayloadsMatch": true,
+    "batchPlanSHA256": "20045109fca21f5f5f15c6a7afc10307e0d4d697c5cb6abe48538e00cb9035a4",
+    "cumulativeBindingSHA256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c",
+    "frozenBytes": 174695,
+    "frozenFiles": 21,
+    "manifestSHA256": "cfcc17793b632c1dfdeb509d2ad13b5f02fe12996824806f05a2b6b08ead2574",
+    "parent": "964d79ac701676fb11605236c7fb8b24806e3b09",
+    "prefix": "docs/runtime/linux/npm-pip-local-source-20261209",
+    "reviewChangedOwnerFiles": false,
+    "revision": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+    "sourceHeadObservation": "Exact a69f2a2c at initial frozen intake; no live dispatch/preflight inference",
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  }
+}

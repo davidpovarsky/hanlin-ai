@@ -1,0 +1,55 @@
+{
+  "auditedPublicationIncrement": {
+    "bytes": 3902869,
+    "textFiles": 354
+  },
+  "bodyBytes": 6919,
+  "bodySHA256": "09ea76be2d6bbd167875b592f74b7957a1b7b6ce23fb4323683a0d463409858e",
+  "closureReaderHistory": {
+    "correction": "The 64-character digest is bound to the retained original publication binding; raw source/audit/job records remain unchanged.",
+    "initialAttempt": "Stopped before public writes on a transcribed expected-template digest with one extra final character.",
+    "publicationOrAuditReplayed": false
+  },
+  "disposition": "SAVED_PUBLICATION_AND_READBACK_RECORDS_CONSISTENT",
+  "draft": true,
+  "evidence": [
+    "publication-events.json",
+    "publication-audit-scope.json",
+    "publication-readback.json",
+    "private-record-identities.json"
+  ],
+  "finishedUTC": "2026-12-09T03:36:10.773016+00:00",
+  "freshnessOrSourceReconciliationRepeated": false,
+  "future53SourceCollectionIncluded": false,
+  "head": "8a1b6d61a2cba0393b91bfa096ac7fe7fdc99bfb",
+  "historicalScope": "The audit remains published=false. The later publication terminal establishes publication only. Existing runtime, source-custody and acceptance findings retain their original scope.",
+  "previousPublishedHead": "db97a082004248672ec99e5380e43da5590c5527",
+  "publicPrivacyBoundary": {
+    "binariesOrPrivateAppleManualIncluded": false,
+    "physicalOrHostIDsIncluded": false,
+    "processOrEnvironmentIncluded": false,
+    "rawHeartbeatOrInboxIncluded": false,
+    "rawPRAndAPIBodiesIncluded": false,
+    "rawPrivateSourceRecordsCopiedIntoPublicBundle": false
+  },
+  "publicationOperationRepeated": false,
+  "pullRequestURL": "https://github.com/davidpovarsky/hanlin-ai/pull/48",
+  "recordedUTC": "2026-12-09T03:52:45.803012+00:00",
+  "reviewMethod": "Hash-bound comparison and whitelisted projection of already saved records. No job, ref, API, repository, process, device, archive, test, collector or native operation was replayed.",
+  "reviewer": "/root/quality_upstream",
+  "rootOwnsCanonicalIntake": true,
+  "schema": 1,
+  "scopePreserved": {
+    "entireRuntimeTreeEqualityClaimed": false,
+    "explicitInventoryInputs": 5,
+    "historicalCIConsumedFiles": 39,
+    "inventoryPaths": 1935,
+    "monitorPayloadUnchanged": true,
+    "newCIOrDesktopTestExecution": false,
+    "newGateAcceptance": false,
+    "protectedProductScopes": 5
+  },
+  "state": "open",
+  "summary": "One actual normal fast-forward and draft PR body update completed with matching saved remote and PR readbacks. The initial owner-freshness stop, subsequent source reconciliation and accepted audit remain separate historical events.",
+  "type": "SAFE_SAVED_RECORD_PUBLICATION_CLOSURE"
+}

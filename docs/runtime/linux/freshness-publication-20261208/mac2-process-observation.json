@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-axww",
+    "-o",
+    "pid=,ppid=,lstart=,comm="
+  ],
+  "cwdObservations": [],
+  "exitCode": 0,
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "matchingCounts": {},
+  "observedUTC": "2026-12-08T20:33:22.309003+00:00",
+  "omittedPrimaryCount": 0,
+  "previousReportedReleasePIDsPresent": {
+    "92631": false,
+    "92633": false
+  },
+  "rawTableBytes": 598108,
+  "rawTableSHA256": "573eece51a82fbf08e06a391e5d664ffeae07f1ea160d4a737955aca08c4a115",
+  "scope": "Point-in-time process-name/cwd observation only; no signal, device probe, build/test, lease change or global inactivity assertion",
+  "selectedPrimaryRows": [],
+  "selection": "Exact executable basename allowlist plus previously reported92631/92633; command arguments and environment not collected"
+}

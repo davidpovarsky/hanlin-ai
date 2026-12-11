@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "at": "2026-12-08T17:04:14.470191+00:00",
+  "baseCommit": "c389d5d65ed5646a32e09d06f3adff5afa0732b5",
+  "originals": [
+    {
+      "path": "docs/runtime/linux/integration-validation/compare-framework-macho-sections.py",
+      "bytes": 4086,
+      "sha256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "docs/runtime/linux/source-native-0804-20261208/raw/inspection/compare-framework-macho-sections.py",
+      "bytes": 4086,
+      "sha256": "658e4d43fc5a61caef9fa9f627bf96f647f458fd30e3f06ff3aa1ef2295fb79f",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "docs/runtime/linux/source-native-0804-20261208/raw/run/compare-local-0804.py",
+      "bytes": 11293,
+      "sha256": "94a2c261253449fdb46905101e974d49d831b763be35b5a5fc87cb4bd130346a",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "docs/runtime/linux/source-native-0804-20261208/raw/comparison/local-native-artifact-comparison.json",
+      "bytes": 103184,
+      "sha256": "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "bytes": 24472,
+      "sha256": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "bytes": 35819,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "bytes": 55626,
+      "sha256": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "sourceScope": "Only comparator successor, its pure controls and new source-comparison-0804 documentation/evidence",
+  "closedOriginalComparisonStatus": "NOT_RUN_PENDING_PARENT_REVIEW",
+  "nativeBuildOrRuntime": false
+}

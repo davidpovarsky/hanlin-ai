@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-timed-11-native.time.log",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "benchmark",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-timed-11-native",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt"
+  ],
+  "duration_seconds": 1.0480569170000038,
+  "exit": 0,
+  "finished_at": "2026-12-08T16:51:51.193409+00:00",
+  "owned_pid": 80786,
+  "owned_process_group": 80786,
+  "started_at": "2026-12-08T16:51:50.145539+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "6f2af5bd8bf4a3fe76d1a50dbeffb4b66eb0edcb31fe2519814bbb1bba07a524",
+  "timed_out": false,
+  "timeout_seconds": 45
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "expectedPath": "main/musl/adjust-paths.patch",
+  "expectedRecipeSHA512": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+  "method": "GET",
+  "number": 8,
+  "origin": "musl",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T22:56:04.307785+00:00",
+  "startedMonotonic": 1.931333833,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fadjust-paths.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+}

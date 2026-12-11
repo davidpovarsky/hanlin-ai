@@ -1,0 +1,248 @@
+{
+  "bytesExcludingManifest": 196281,
+  "fileCountExcludingManifest": 29,
+  "files": [
+    {
+      "bytes": 2064,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "70bf4eaf955c25b55fc50e8340e2b5fcf2855ce0"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/README.md",
+      "sha256": "2509a3c9993da5286600e5f2791481017c953d3a0b60e868ca50cf1ef9c2a32c"
+    },
+    {
+      "bytes": 38043,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "fd6cec7094190300c381f57b1c5cefaa6c403aaa"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/collect_simdutf_source.py",
+      "sha256": "a3ef23b9ef27c1f5f755277bbfdca02af3cdfb2d3b21d852ae475fac58de2641"
+    },
+    {
+      "bytes": 1474,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "ef7aa30449b81166812359eb59375348510fa958"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/collector-delta.patch",
+      "sha256": "8dbe90e7fb91780812c6102551ce16c03a3903fc3aaa9cd1faec65f046b7aadc"
+    },
+    {
+      "bytes": 2549,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "efafa4db83da161bd962ea2827ab34d687e10673"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/fixed-source-policy.json",
+      "sha256": "484b10cbe3e5ef0b640353c9e974229d4afee09b4733401dacf59874d22dba9b"
+    },
+    {
+      "bytes": 8087,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "0ab2fd413b81be78bb7036bbf971e8739388a32a"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/historical-gcp-plan.json",
+      "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+    },
+    {
+      "bytes": 5228,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "cdfd0b76efc92de0280b4aa415b6786946149022"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/historical-metadata.json",
+      "sha256": "bf754ac415883afe6a4ff23b563b86bc6beb0b52c16be72d3d62c16d6442d544"
+    },
+    {
+      "bytes": 10569,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "ac0f0d3213d606c0107e9470c9cbdbfbdbd3b0a4"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/inherited-nonruntime-errata.json",
+      "sha256": "062b8cb8b6404b546dec5f1d8abb2dac84dbfd5514f9146ae6f6606202e6d7d9"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 3320,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "6035ceb41afa3cf59fa1cf12364b4e0e3a52ed7e"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/manifest.json",
+      "sha256": "0d3da9bf20e3fbdf7b608cf59807d6dc2c71b105a6327a7ff631fe8bb1fcb043"
+    },
+    {
+      "bytes": 5744,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "cc78deed089aa5576d0a8741cce76875152a36ea"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/plan-delta.patch",
+      "sha256": "d21e9270d8c16732b9dc0dc28c25ef3ffff848e5a96ad30e8270c060a0fe07ee"
+    },
+    {
+      "bytes": 9137,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "b23c36ee53fba1cba5082413bd422bd7ae36707c"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/plan.json",
+      "sha256": "4f7f3523b65e846f7060f0683f364fd3a2e2cd684381313a9ad19328a849b785"
+    },
+    {
+      "bytes": 2725,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "be3e572633c56792ac42dc8c5c0271246640efe3"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/reference-bindings.json",
+      "sha256": "6cf78ee66b3f09884ae857b9cd8fc9bc6f06fd3f159f270bd62b43a59e670c70"
+    },
+    {
+      "bytes": 4836,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "9e37ebf6cb1e6c75d969ffc1adab911013be4190"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/source-bindings.json",
+      "sha256": "f9895ad3cc8d2c72996eb0715a692ac0393bf20f35640c27f0171dbd8e0fb20c"
+    },
+    {
+      "bytes": 12694,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "f6e6f43fcf8ab88181e3b6fb8926383dd00af6da"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/source-reuse-analysis.json",
+      "sha256": "e6624772d3ef3e8325a1a9053d188601ae6ae29cf975c9cee9e40b56427a6418"
+    },
+    {
+      "bytes": 2617,
+      "origin": {
+        "commit": "6e9e04665104b0b871019c0e39e15dbd60d81143",
+        "gitBlobID": "1cd5912f4a87b0c79386ec2a78c1eda7aa4f8403"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/source-scope.json",
+      "sha256": "da8bb06278ee8b2971594864de6f5ed8d47c835fb9f6d34d8a4cc602c6bb3b3e"
+    },
+    {
+      "bytes": 30404,
+      "origin": {
+        "safeIndependentResultReview": "simdutf-mac-source-review.json"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/independent-review/simdutf-mac-source-review.json",
+      "sha256": "1683566c46f92f8d0585d784318ee0d0c91aaa1181f6d53f1d84067fb610233e"
+    },
+    {
+      "bytes": 201,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/independent-review/manifest.json",
+      "sha256": "4a1bc60208103dac8aa48db3c63950a278457c294cb50e6ae83dad06ccf161f3"
+    },
+    {
+      "bytes": 1690,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/README.md",
+      "sha256": "0d9937be4b739c22be1786648ddc4b53fd5022664ceaa344f08a7567ee25157c"
+    },
+    {
+      "bytes": 2209,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/execution-boundary.json",
+      "sha256": "1c32bf87977ba0824839bc7585c976be94a1289ddb189c4b5d158cc2d847acff"
+    },
+    {
+      "bytes": 4521,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/literal-change-summary.json",
+      "sha256": "d7dc3da1aa1af56ca0c01d4306e3c6213f0436cdc1c30e20d54482a8278c713b"
+    },
+    {
+      "bytes": 1215,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/manifest.json",
+      "sha256": "c0b1bbff7a24b22b839a171779f46b06515514c14d6347b05ca10b7614e54818"
+    },
+    {
+      "bytes": 1060,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/preparation.json",
+      "sha256": "bc72dbac3adf82101969d404cda1ed497c193a6bfe5faac2d313680f5b635101"
+    },
+    {
+      "bytes": 1405,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/private-file-identities.json",
+      "sha256": "3e078f3e3e24d8a2e82d22732098a11cd9ac1c0748fc1506416e9b2dbd3dd164"
+    },
+    {
+      "bytes": 2354,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/reuse-proof.json",
+      "sha256": "197b7759f3f40a4b65db206d0a5b3b68996e7e1ef2e1f937ff5483508d008e12"
+    },
+    {
+      "bytes": 1926,
+      "origin": {
+        "safeRetainedEvidence": "Original safe Mac outer source preparation; historical pending labels preserved"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-source/source-bindings.json",
+      "sha256": "bc13ecda4cec5710bcf0381cec6b1b7b3084ab860d5faac1381099929f894d06"
+    },
+    {
+      "bytes": 10121,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-independent-review/simdutf-mac-outer-source-review.json",
+      "sha256": "8f01c9891ba507a19b8be1f9c8b9e085625d030fa8e51e804f3f71381e71ed41"
+    },
+    {
+      "bytes": 291,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/mac-outer-independent-review/manifest.json",
+      "sha256": "f5e4fea404a9afa05ebc3081c5d5f81d2858d2c374ec2019837cb3385fecf986"
+    },
+    {
+      "bytes": 12448,
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/root-intake.json",
+      "sha256": "0f2b42e15bfe1853c519ea2400f90de585a5040fc558b296b170c23f56e8e7e9"
+    },
+    {
+      "bytes": 1923,
+      "path": "docs/runtime/linux/simdutf-mac-source-20261209/root-review-closure.md",
+      "sha256": "7aaf04f0f97d05335df659aedc802adbf698272fc63cf13144e3f3c06aeb6c3f"
+    }
+  ],
+  "schema": 1
+}

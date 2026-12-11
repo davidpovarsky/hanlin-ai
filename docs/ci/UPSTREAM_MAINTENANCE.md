@@ -81,3 +81,162 @@ No Host149, SwiftPM20+20 or native/iOS CI was executed for this accounting corre
 Accounting correction validation:18 focused Node accounting controls passed521.1942ms,7 bounded ZIP-reader controls passed3.180s,33 affected policy controls passed1,167.131ms, and34 affected CI optimization regressions passed1.537s. The new capture/receipt schema2 pipeline itself has not been dispatched; no new149-case or native/SwiftPM run is claimed for it. This validates metadata classification and fail-closed consumer behavior, not a new full-CI pass.
 
 A read-only live audit using code4b34f3e3590a0b6961fa1d120d9356d9dc67f45b reauthenticated original run43754712044 and returned `consumerAccounting.status=UNKNOWN`, validationPassed=false/mergeEligible=false/exit1 under the new generic schema2 contract, because the immutable old schema1 artifact has no stage captures. This is an accounting-contract limit, not a failed historical Host test. Its actual native-origin149PASS/0FAIL/1SKIP remains separately authenticated in the correction above. The old2dec3a60 policy report is retained as an old-contract snapshot. No artifact was modified, no schema2 legacy receipt was manufactured, and no149-test rerun was requested. Evidence: host-accounting-legacy-contract-live.json and host-accounting-legacy-contract-identity.json.
+
+## SwiptermKit source monitoring — 8 December 2026
+
+The original Renovate source registry now includes
+`https://github.com/swipt-automation/SwiptermKit`. The existing Git-ref
+manager watches `main` against its recorded immutable revision. This is a
+monitoring input, not a product dependency. No engine, app package, existing
+runtime pin, schedule, credential, branch rule or release setting is replaced.
+
+`Scripts/Runtime/UpstreamCandidates/swiptermkit.json` keeps the observed
+source revision, release tag/revision, separate binary-tag identity and expected
+archive SHA-256/byte counts. It separately records the kernel source and unresolved
+rootfs/e2fsprogs provenance. Published binaries, current source and guest images
+must not be treated as one verified build merely because their names agree.
+
+Both the existing inventory and `run-upstream-bot.mjs` load this metadata
+through `upstream-source-monitor.mjs` before updater execution. The reader
+rejects source drift, incomplete archive identity, unsafe paths/symlinks,
+unknown gate states and attempted product/automatic/OTA promotion. Its output
+always states `MONITOR_ONLY`, `distributionAllowed=false` and
+`nativeAcceptanceVerified=false`. Even reported gate passes cannot turn
+metadata validation into native or licensing acceptance. The existing
+`dependencyImpact` and merge policy continue classifying these changes as
+native/unknown and require manual review.
+
+A Renovate digest PR changes the tracking revision; before it can be accepted,
+its reviewer must refresh the candidate manifest with the corresponding release,
+component provenance and actual evidence. An unchanged manifest fails the source
+binding check. No automatic native build/release is dispatched by the Host-only
+candidate path. RuntimeDependencies.lock.json remains the accepted native lock
+and is not populated with this unaccepted runtime.
+
+Read-only local metadata check:
+
+```bash
+node Scripts/Runtime/upstream-source-monitor.mjs
+```
+
+Original bot extraction/lookup still requires its pinned
+`Scripts/Runtime/DependencyUpdates` tooling and normal authorized credentials.
+Missing tooling fails before credential retrieval. A local metadata check is
+not an actual Renovate lookup, a created PR, a live CI pass or continuous
+maintenance acceptance.
+
+The focused tests exercise malformed metadata, existing merge-policy rejection,
+the real original-bot preflight, and update/reverse-apply restoration in an
+isolated Git fixture. That fixture proves exact **metadata** rollback only.
+Native binary replacement, guest data migration/rollback, source reproducibility,
+both app regressions, device measurements and the original protected CI
+demonstration remain separate open gates under HANLIN-LINUX-01/07/08. The
+original PRO-03 protection-read credential prerequisite remains with its owner.
+
+## Isolated original SwiptermKit source producer (manual operation)
+
+The existing `check-runtime-dependency-updates.yml` workflow accepts the optional
+`linux-source-poc` operation on a reviewed non-main branch. It uses two isolated
+GitHub-hosted `ubuntu-24.04-arm` matrix jobs for the original guest and kernel
+commands, followed by the original native producer on hosted `macos-26`. Each job
+has a 60-minute timeout. This operation is excluded from the main dispatcher,
+existing upstream acceptance, SwiftPM and RuntimeCore candidate paths. It never
+uses the shared `xcode-27` machines. Existing operations retain their routing.
+
+The official producer is pinned to
+`swipt-automation/SwiptermKit@05619decd1b7af167232d589cbd9081931d2ad51`, the
+source behind `binary.2efe5362f42b`. This is intentionally distinct from the later
+package-manifest commit and newer monitored main commit. Go is exactly 1.26.8;
+Go module and build caches, GOPATH and the upstream Linux cache directory are
+isolated per job/run/attempt. Dependency download and `go mod verify` precede the
+unchanged original producer commands. Existing checkout/upload/download action
+versions are retained; setup-go@v5 follows the official upstream release recipe
+because this Hanlin workflow had no previous Go setup action.
+
+Before the guest producer runs, the wrapper seeds its original cache with the
+original e2fsprogs 1.47.4 archive: 7,337,236 bytes and SHA-256
+`fd5bf388cbdbe006a3d3b318d983b2948382440acc85a87f1e7d108653e8db0b`.
+This pin comes from an independently verified developer signature anchored to
+primary key `3AB057B7E78D945C8C5591FBD36F769BC11804F0`. The workflow checks the
+archive hash; it does not claim to repeat that GPG signature verification.
+
+The native job accepts exactly these four same-run, same-attempt, same-workflow
+and same-source outputs: `build/initramfs.cpio.gz`, `build/vmlinux`,
+`build/asm/host.h` and `build/modules.cpio`. It checks each file's size and SHA-256
+before staging any input. Missing, failed, altered, symbolic or cross-run inputs
+stop the job before the original native command; the upstream producer's
+missing-file release-download fallback is not used. No existing input is replaced.
+
+The original Go commands produce the archives. The receipt wrapper only records
+identity, bounds and hashes, copies evidence, and preserves corresponding source.
+Artifacts retain raw logs, actual toolchain/package versions, the exact original
+Kit source archive and notices, the guest dependency archive, the pinned kernel
+source archive and GPL notices, and native Go dependency source ZIPs with their
+module checksums. Intermediate artifacts are required for the dependent native
+job. Artifacts expire after 14 days and must be preserved by the execution owner
+before acceptance evidence is considered durable. No release, tag, app package,
+RuntimeDependencies lock, credential, permission policy or product pin is written.
+
+A successful producer receipt means `BUILT` from the pinned source with recorded
+inputs; it keeps `distributionAllowed`, `productAcceptance` and
+`physicalDeviceAcceptance` false. The output ZIP hashes are compared with the
+published ZIP hashes without claiming byte reproducibility in advance. Linux
+package versions and the hosted Xcode image may differ from the upstream release.
+This does not pass licensing, guest boundary, rootfs, physical-device, both-consumer,
+update/rollback, performance or production-distribution acceptance.
+
+The execution owner publishes the reviewed workflow branch, verifies its exact
+head, and dispatches this existing workflow with operation `linux-source-poc`
+and a unique `dispatch_token`. That actual Actions run and its receipts are the
+native-source evidence. The portable receipt/routing tests are separate evidence.
+
+### Retained evidence for reported monitor observations
+
+A monitor can report a scoped executed observation without authorizing a product. When a gate reports EXECUTED_PASS or REUSED_VERIFIED_PASS, the original loader now reads its actual retained repository evidence through a bounded stream, rejects missing/oversized/symlink/escaping paths, and verifies SHA-256. A content match does not authenticate an issuer, establish full device acceptance, or authorize distribution. The canonical R5 macOS POC is the first such positive observation; G0, full source correspondence, physical devices, hostile guest boundaries and both consumers remain separate gates.
+
+### Functional execution of freshly built frameworks
+
+The native source job now runs the canonical `linux-poc` harness after its producer
+receipt succeeds. It verifies that all six local framework binaries match the new
+ZIP archives and that the linker aliases select those exact bytes. The original
+upstream Package.swift must still use local Frameworks paths. A new private
+consumer package changes only its temporary dependency to that local source path;
+the tracked release manifest and Package.resolved remain untouched. The canonical
+main.swift and run_poc.py are read from the same immutable Hanlin workflow checkout.
+
+The wrapper reuses the canonical process-group timeout helper: 180 seconds for the
+Swift consumer build and 60 seconds for execution with phase `all`. It uses its
+own hash-verified Alpine archive, guest image and host-boundary fixtures. A pass
+requires all twelve completed functional checks, explicitly disabled/unprepared
+JIT, the native macOS kernel, and the eight-process readiness barrier. Missing,
+duplicate, failed or incomplete check output cannot pass. The retained
+`functional/summary.json` is separate from the source producer's `receipt.json`;
+`BUILT` does not imply a functional pass. Raw canonical G0/G1 wording is retained
+unchanged, including its generic incomplete-G1 message.
+
+Functional evidence includes the generated consumer manifest, unchanged harness
+and its hash, local framework hashes, linked executable hash, rootfs and fixture
+inputs, bounded build/runtime logs and JSON receipts, and the raw timing record.
+Licensing, physical-device, product and performance acceptance remain false even
+when this finite source-built functional POC succeeds. Portable wrapper tests use
+explicit mocked fixtures and cannot substitute for that actual hosted execution.
+
+### Bounded complete inventory in sparse checkouts
+
+The original dependency inventory queries Git only for its existing manifest
+basenames and the native lock, preserving the original exclusions and ownership
+rules. The filename response is capped at 8 MiB and 20,000 eligible index entries.
+Each manifest is capped at 16 MiB; logical input bytes and the JSON report are
+capped at 128 MiB. These bounds fail explicitly rather than truncating the graph.
+
+Existing working-tree files remain authoritative, including the original updater
+manifests before their first commit. Their hashes and index agreement are recorded.
+A missing file is read from its exact Git index blob only when Git marks that path
+skip-worktree. Sparse reads use one metadata batch and one bounded content batch,
+verify each blob identity, and record the object ID and content source. A normal
+missing file, conflict, symlink, invalid JSON or exceeded budget fails the inventory.
+No files are materialized and no sparse/index configuration is changed. HEAD and
+the manifest index are checked again before writing the report; sourceSHA remains
+the observed immutable HEAD, while per-row origin and hashes describe actual
+working-tree or index content. Native/source-monitor admission stays with its
+original validators; a successful inventory is not a native or device test.

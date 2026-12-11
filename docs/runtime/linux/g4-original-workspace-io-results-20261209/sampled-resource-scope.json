@@ -1,0 +1,55 @@
+{
+  "admission": {
+    "initialFreeDiskBytes": 11116032000,
+    "initialMemoryFreePercent": 73,
+    "requiredFreeDiskBytes": 8589934592,
+    "requiredMemoryFreePercent": 40
+  },
+  "boundedOperation": {
+    "automaticRetry": false,
+    "callerCancellationSeconds": 200,
+    "nice": 19,
+    "originalGuardSeconds": 180,
+    "supervisorSeconds": 240
+  },
+  "limitations": [
+    "One saved sample observed the qualified Node leader and one matching known direct child.",
+    "The sampled aggregate RSS is not an established peak.",
+    "Short-lived processes outside the sampled interval are not ruled out.",
+    "A null guard reason and closed observer thread are recorded; no new post-run process-absence probe or host-wide clearance is claimed."
+  ],
+  "limitsInterpretation": "The shared helper retains generic build limit keys; this command executed the existing Node fixture and did not run a native build.",
+  "measurement": {
+    "guardReason": null,
+    "independentPostRunProcessAbsenceProbe": false,
+    "limits": {
+      "build_deadline_seconds": 180,
+      "build_jobs": 2,
+      "maximum_owned_allocated_bytes": 2147483648,
+      "maximum_owned_group_rss_bytes": 4294967296,
+      "maximum_raw_log_bytes": 33554432,
+      "minimum_host_free_disk_bytes": 6442450944,
+      "minimum_memory_pressure_free_percent": 20,
+      "nice": 19,
+      "root_archive_reservation_bytes": 0,
+      "runtime_deadline_seconds": 180,
+      "sample_seconds": 1
+    },
+    "observerThreadClosed": true,
+    "peakOrCompleteDescendantCoverageEstablished": false,
+    "sampledAggregateRSSBytes": 111476736,
+    "sampledFreeDiskBytes": 11115991040,
+    "sampledKnownDirectChild": 1,
+    "sampledLeader": 1,
+    "sampledMemoryFreePercent": 73,
+    "sampledOwnedAllocatedBytes": 36864,
+    "sampledProcesses": 2,
+    "sampledRawLogBytes": 207,
+    "sampledUniquePIDStartIdentities": 2,
+    "samples": 1
+  },
+  "performanceAcceptance": false,
+  "rawIdentitiesAndCommandsPublished": false,
+  "schema": 1,
+  "scope": "Safe aggregate projection of the one saved known-ancestry resource sample."
+}

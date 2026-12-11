@@ -1,0 +1,307 @@
+{
+  "author": "upstream_gate",
+  "authorityAndIdentity": {
+    "allOtherOrderedTuplesPreservedBySourceAlgorithm": true,
+    "authorityAcceptedCount": 240,
+    "authorityTotalRows": 266,
+    "authorityUnresolvedCount": 26,
+    "authorityVectorPathLengthHashJoinExact": true,
+    "currentAuthority": {
+      "bytes": 11660,
+      "sha256": "6b8c8919f9c265b441813037f78fc5b66aabe881a5548271448d3e148ebb1752"
+    },
+    "currentAuthorityRepositoryPath": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/root-intake.json",
+    "currentVector": {
+      "bytes": 4877,
+      "sha256": "55cd6232e769c144676f979b787b31cc9d13fae215cf2f68932b9e93a331782f"
+    },
+    "currentVectorRepositoryPath": "docs/runtime/linux/py3-pip-fixed-metadata-root-intake-20261210/remaining26-identities.json",
+    "exactTargetOccurrences": 1,
+    "existingAccepted240SetReconstructed": false,
+    "existingNodePipAndEarlierAuthorityRecordsUnchanged": true,
+    "newRemainingVectorConstructedOrWrittenByReviewer": false,
+    "newRootDecisionConstructedOrWrittenByReviewer": false,
+    "prospectiveOnlyIfRootSeparatelyAccepts": {
+      "after": 241,
+      "before": 240,
+      "delta": 1,
+      "remainingAfter": 25,
+      "total": 266
+    },
+    "removalAlgorithm": "The unchanged original ordered filter removes only the unique supplied target, after the exact byte-bound vector and index checks.",
+    "rootInputTargetBoundToExactSavedIndex": true,
+    "targetIdentity": [
+      "pax-utils",
+      "pax-utils-1.3.11.tar.xz",
+      "c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754"
+    ],
+    "targetIndexZeroBased": 18,
+    "uniqueTuples": 26,
+    "vectorLength": 26
+  },
+  "blockingFindings": [],
+  "correctionRequested": false,
+  "custody": {
+    "accepted": 240,
+    "delta": 0,
+    "remaining": 26,
+    "total": 266
+  },
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_PAX_INTAKE_BINDING",
+  "differentAuthor": true,
+  "frozenIdentities": {
+    "authorFreeze": {
+      "bytes": 1695,
+      "sha256": "7b63f5dfdb6b66dac96d001244f0dbf92db699f27b645a7f10358df8fb68c7c9"
+    },
+    "authorManifest": {
+      "bytes": 1007,
+      "sha256": "9add8982212f69f5e613c84ca975dfa47a09781055d987776a3f1f8f0a9903da"
+    },
+    "authorPrivateManifest": {
+      "bytes": 1734,
+      "sha256": "22539eb62c371bc266f3dd4b0042cbfd12996e8f5e404b6b38d6cb0482be0c73"
+    },
+    "authorProof": {
+      "bytes": 3517,
+      "sha256": "3ac02e6a34dc0c081a0b11cba6fb43a4a334c080c017d05c7ea84813b96ad32c"
+    },
+    "candidateWriter": {
+      "bytes": 5914,
+      "sha256": "4528aa58c670b78b2d3c3edc361b6cf91833afc7c4c34bb7ff1cf0967a19b4e3"
+    },
+    "completeDelta": {
+      "bytes": 6516,
+      "sha256": "1f78f1a8d4c1ccaabf7e413cbac38a4e251dec98c84c770070ff8395023ca3d9"
+    },
+    "entryContract": {
+      "bytes": 5354,
+      "sha256": "dd83bc7eaf40c54697ed0ccf9b278da42b0c9d8c98f4539ba4fb4d81ab0d92f0"
+    },
+    "journal": {
+      "bytes": 7149,
+      "sha256": "eb744ee7c34d6484f32ca9353720ec7173fb017f4f58baa9341ae3b81fbc09b8"
+    },
+    "originalPipEntry": {
+      "bytes": 4269,
+      "sha256": "3163b9d52e37ff1b15925b73d46269fb1e1d7b52f11897b4f3334308465a15a4"
+    },
+    "originalPipSourcePeer": {
+      "bytes": 10247,
+      "sha256": "2dffd9f2017fdb4c5a4d7998d377df14ec3361e239dddca42453e627277ed0ae"
+    },
+    "originalPipWriter": {
+      "bytes": 5915,
+      "sha256": "520528c32c761ca1aeb3a749d721cc2f90b89a464719d966fac751af83d5e919"
+    },
+    "sourceCommit": null
+  },
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN"
+  },
+  "history": {
+    "authorMetadataParseStopPreserved": {
+      "bytes": 1020,
+      "sha256": "cee76eadecd7be97b11aca9d6891c816e8dfc5a1bb5ee913e6fc3fb43af21c7a"
+    },
+    "authorOriginalsAndFailuresPreserved": true,
+    "authorParseStopWasNotTargetOrTestFailure": true,
+    "historicalPendingAndNotRunLabelsUnchanged": true,
+    "privatePathsRawInvocationAndOperationalDetailsExcludedFromPublicReport": true,
+    "rawOriginalSourceAndJSONBytesUnchanged": true,
+    "reviewerMetadataStops": 1,
+    "reviewerStop": "The initial lexical counter included subprocess.run in addition to the plain run call sites and function definition. Its exact source and return remain private. A separate reader used the same retained copies, excluded the one dotted call and completed all comparisons.",
+    "reviewerTargetOrTestFailures": 0
+  },
+  "independentSourceComparison": {
+    "allNineIntermediateLengthsAndHashesMatched": true,
+    "allOtherSourceBytesPreservedByFullInverse": true,
+    "bindingChanges": [
+      "owned-evidence-output-namespace",
+      "direct-exact-current-pip240-authority-and-schema",
+      "direct-exact-current-remaining26-vector",
+      "one-pax-tuple-at-current-vector-index18",
+      "prospective-remaining25-only",
+      "new-additive-vector-destination",
+      "pax-only-ordered-derivation-description",
+      "new-additive-decision-destination",
+      "only-original-git-commit-message-literal"
+    ],
+    "bindingClasses": 9,
+    "callSitesAreNotActualCommandCounts": true,
+    "completeDeltaRegeneratedByteExact": true,
+    "fullForwardAndInverseToOriginalByteExact": true,
+    "independentProof": {
+      "bytes": 7985,
+      "sha256": "2185e708221620f79dda094058f999194a52e8e88d0b5def188daad8102be430"
+    },
+    "lexicalPlainRunTokensIncludingDefinition": 15,
+    "nativeRunCallSites": 14,
+    "onlyChangedGitCallText": "The commit-message literal.",
+    "originalControlSpans": [
+      {
+        "bytes": 770,
+        "name": "canonical-remote-main-ancestry",
+        "sha256": "3aff070a319c9898bf4ec2a91c1080770707ed8c33dee7551f3377feb8724063"
+      },
+      {
+        "bytes": 378,
+        "name": "payload-privacy",
+        "sha256": "f3e33211a964ec9a5ec91bcde4228da37345dfcd73eef4127f0a0274fdc24d84"
+      },
+      {
+        "bytes": 555,
+        "name": "exclusive-stage-base",
+        "sha256": "b1b29817b9b0ef901be6b798e7d1564965f3e78b57516c13baeb8a40aabc4d17"
+      },
+      {
+        "bytes": 317,
+        "name": "commit-parent-readback-clean",
+        "sha256": "a5b345dc4397e0de265716435e19dcab412817f4dff4ae1b5b07758215b0ade2"
+      },
+      {
+        "bytes": 166,
+        "name": "failure-finally",
+        "sha256": "d068f5990539eb8c80dc3b7840558f52daa3b50326e52c4f8b038309cf2b928a"
+      }
+    ],
+    "originalHelpers": [
+      {
+        "bytes": 222,
+        "name": "save",
+        "sha256": "49ef3167c3e84bac6af82b43a24e46baf4cfbdbc6d01dd66a400d149d0184bdf",
+        "terminalLFIncluded": true
+      },
+      {
+        "bytes": 277,
+        "name": "run",
+        "sha256": "de7fca1259593864cf74c9078fdd384a2ab3804cf945f02be587069d99be3330",
+        "terminalLFIncluded": true
+      },
+      {
+        "bytes": 108,
+        "name": "clean",
+        "sha256": "12c2d08aadecbcbff163b3a8b380ca2096293f1518952db582ac63c05f104f8a",
+        "terminalLFIncluded": true
+      }
+    ],
+    "originalImportsUnchanged": true,
+    "singleOriginalSubprocessCallUnchanged": true,
+    "targetCodeImportedCompiledOrEvaluated": false,
+    "textSites": 9
+  },
+  "inheritedContractLimits": [
+    "This remains a trusted root-data writer. It does not independently decide the evidence acceptance scope, legal status, counts or custody.",
+    "Root must review safe relative payload destinations and the decision fields. No general untrusted-input path resolver is added.",
+    "The original privacy expression scans copied payload bytes. It is not a complete credential classifier and does not newly validate all root-authored decision fields.",
+    "Writes are sequential and exclusive. An actual failure may retain partial evidence, worktree files or staged changes; there is no rollback or retry mechanism.",
+    "The forty-second bound is per native Git call. There is no new internal whole-operation deadline, quota, resource observation or admission.",
+    "The native environment and remote reads remain inherited. This source-only review observes none of those live prerequisites."
+  ],
+  "inputRetention": {
+    "authorFilesChanged": false,
+    "inputIndex": {
+      "bytes": 6704,
+      "sha256": "6b27ee3d53de5c93e3805daabd4495c2d560d5224d73ae3d07facc918b5cd463"
+    },
+    "originalBytes": 95002,
+    "originalFiles": 19
+  },
+  "kind": "DifferentAuthorOriginalIntakeSourceReview",
+  "legalProductNativeDistributionOrSecurityAcceptance": false,
+  "nativePrerequisitesAndEntry": {
+    "GitHubContentsTreeCommitAPICanExecuteThisHelper": false,
+    "actualIntake": "NOT_RUN",
+    "currentNativeWorktreeState": "UNKNOWN_NOT_OBSERVED",
+    "fallbackPublisherAuthoredOrInvoked": false,
+    "futureWorktreeOutputOrDestinationProbed": false,
+    "newCanonicalDestinations": [
+      "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/root-intake.json",
+      "docs/runtime/linux/pax-utils-source-ci-root-intake-20261210/remaining25-identities.json"
+    ],
+    "newEvidenceRootMustBeAbsentAtActual": true,
+    "noImplicitBaseRefreshOrStaleSubstitution": true,
+    "publishedWImpliesNativeWorktreeSynchronized": false,
+    "requiredRootQualification": [
+      "The original native worktree exists, is writable and is on the required admission branch at the actual selected base.",
+      "The exact current authority and vector are available there, and the unchanged clean, remote-main, remote-branch and forbidden-ancestry checks pass.",
+      "Normal native commit state, commit identity and origin access are qualified for this original route.",
+      "The actual safe root decision and exact reviewed payload catalogue are supplied after actual-result review.",
+      "Fresh owner/resource conditions and root supervision are satisfied separately."
+    ],
+    "rootDecision": null,
+    "sourceCommit": null,
+    "unchangedFixedNativeMacWorktreeRequired": true,
+    "worktreeIdentityRetainedPrivately": true
+  },
+  "originalNativeMechanism": {
+    "actualBaseCommit": "Required root decision field; the helper checks it against native HEAD and the admission branch remote before proceeding and checks HEAD again before commit.",
+    "actualInputSupplied": false,
+    "argumentContract": "Exactly one root-authored JSON TEXT argument, not a JSON filename.",
+    "cachedDiffCheckPreserved": true,
+    "cleanState": "Original status predicate permits only a completely clean worktree/index or the sole pre-existing storage-pin exception.",
+    "completeParentVectorIndependentlyEnumerated": false,
+    "completedGitResultRecordedBeforeReturnCodeAssertion": true,
+    "everyCommittedPayloadReadBackByExactBytesAndSHA256": true,
+    "finalCleanCheckPreserved": true,
+    "forbiddenAncestorCheck": "Original full rev-list of the supplied base, followed by both exact exclusions.",
+    "forbiddenAncestors": [
+      "67937c41e1dc2a33bc33c84ed90d76380aa19115",
+      "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0"
+    ],
+    "newDestinationAbsenceAndExclusiveWrites": true,
+    "newRunnerPublisherOrResourcePolicy": false,
+    "normalCommitParentEquality": "The unchanged post-commit HEAD^ comparison must equal the supplied base.",
+    "ordinaryCommitPreserved": true,
+    "originalFailureAndFinallyRecordsPreserved": true,
+    "parentQualification": "The intended operation is an ordinary single-parent commit. The inherited helper checks the first parent, not a separate complete parent-count predicate. Root must qualify normal native commit state; this review does not strengthen the existing guard by description.",
+    "payloadElementKeys": [
+      "src",
+      "dest",
+      "bytes",
+      "sha256"
+    ],
+    "perGitCallTimeoutSeconds": 40,
+    "privacyPredicateUnchanged": true,
+    "prospectiveBaseW": "9a291c687ec2ab77c787378fe2cff554b49fb6cc",
+    "pushOrPublicationPerformedByHelper": false,
+    "requiredBranch": "hanlin/linux-admission-20261208-ff770f81",
+    "requiredMain": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "rollbackOrAutomaticCleanupAdded": false,
+    "runtimeSNotSubstitutedForBase": true,
+    "sourcePayloadGuards": "Original regular-file/non-symlink predicate plus exact byte length and SHA256 before copy.",
+    "stagedPathSetExactlyEqualsIntendedPaths": true,
+    "topLevelInputKeys": [
+      "decision",
+      "files"
+    ]
+  },
+  "reviewer": "quality_upstream",
+  "reviewerActions": {
+    "GitCalls": 0,
+    "MacCalls": 0,
+    "archiveOrNoticePayloadReads": 0,
+    "canonicalWrites": 0,
+    "custodyDecisions": 0,
+    "helperImportsOrExecution": 0,
+    "networkCalls": 0,
+    "remainingVectorWrites": 0,
+    "resourceOrProcessProbes": 0,
+    "tests": 0
+  },
+  "rootSoleNextAuthority": "Full source review, actual-result acceptance, genuine native-path qualification, original supervised intake and separate publication. This review requests no helper source correction and grants none of those actual actions.",
+  "schemaVersion": 1,
+  "scope": "The exact nine-binding successor of the closed original Pip native intake helper, its saved current Pip240 authority, remaining26 vector and prospective root entry. No actual-result acceptance or new custody decision is made.",
+  "sourceVersusActual": {
+    "actualArtifactOrResultReviewRepeatedHere": false,
+    "actualResultPeerAtAuthorCutoff": "PENDING_MAC2_HANDOFF",
+    "noNewDecisionOrVectorFromSourcePreparation": true,
+    "producerSuccessIsNotRootCustodyAcceptance": true,
+    "rootReportedAttempt": "1",
+    "rootReportedHostedProducerRun": "48605572226",
+    "rootReportedProducerConclusion": "SUCCESS"
+  },
+  "status": "CLOSED_SOURCE_ONLY"
+}

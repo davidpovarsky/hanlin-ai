@@ -1,0 +1,479 @@
+--- original-unit7/collect_readline_source.py
++++ netbase-services/collect_raw_text.py
+@@ -1,51 +1,44 @@
+ #!/usr/bin/env python3
+-"""One explicitly authorized original source-custody request; never extracts files."""
++"""One exact-recipe netbase raw-text custody profile using the original finite HTTPS lineage."""
+ import argparse
+ import base64
+ import datetime
+-import gzip
+ import hashlib
+ import http.client
+ import json
+ import os
+-from pathlib import Path, PurePosixPath
+-import posixpath
++from pathlib import Path
+ import signal
+ import ssl
+ import stat
+ import subprocess
+ import sys
+-import tarfile
+-import tempfile
+ import time
+ 
+ 
+-REPO = Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-PREFIX = 'docs/runtime/linux/readline-source-unit7-20261208'
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-readline-source-ff770f81-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81')
++PREFIX = 'docs/runtime/linux/netbase-raw-text-source-20261209/netbase-services'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-netbase-services-raw-text-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+-REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/'
++REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/03-alpine-baselayout-main/'
+ LEDGER_PATH = 'docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json'
+-URL = 'https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz'
+-HTTP_PATH = '/gnu/readline/readline-8.3.tar.gz'
+-ARCHIVE_NAME = 'readline-8.3.tar.gz'
+-ROOT_NAME = 'readline-8.3'
+-ORIGINAL_VERSION = '8.3'
+-APORTS_REVISION = 'a854c03acdac188901fb012f7acbee70a36e8041'
+-EXPECTED_SHA512 = '513002753dcf5db9213dbbb61d51217245f6a40d33b1dd45238e8062dfa8eef0c890b87a5548e11db959e842724fb572c4d3d7fb433773762a63c30efe808344'
++URL = 'https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services'
++HTTP_PATH = '/md/netbase/-/raw/v6.4/etc/services'
++PAYLOAD_NAME = 'services-6.4'
++ORIGINAL_VERSION = '6.4'
++APORTS_REVISION = '5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65'
++EXPECTED_SHA512 = '47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888'
++RAW_SOURCE_TOKEN = 'services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services'
++RAW_SOURCE_DECLARATION = 'source="crontab\n\tcolor_prompt.sh.disabled\n\t20locale.sh\n\tusr_merge_nag.sh\n\n\taliases.conf\n\tblacklist.conf\n\ti386.conf\n\n\tgroup\n\tinittab\n\tpasswd\n\tprofile\n\tprotocols-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/protocols\n\tservices-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services\n\thier.7\n\t"'
++CHECKSUM_NAMES = frozenset(('20locale.sh', 'aliases.conf', 'blacklist.conf', 'color_prompt.sh.disabled', 'crontab', 'group', 'hier.7', 'i386.conf', 'inittab', 'passwd', 'profile', 'protocols-6.4', 'services-6.4', 'usr_merge_nag.sh'))
+ MIB = 1024 * 1024
+-COMPRESSED_CAP = 8 * MIB
+-EXPANDED_CAP = 64 * MIB
+-STORAGE_CAP = 96 * MIB
++BODY_CAP = MIB
++STORAGE_CAP = 64 * MIB
+ METADATA_CAP = 8 * MIB
+-NOTICE_CAP = 4 * MIB
+-NOTICE_FILE_CAP = 256 * 1024
+-MAX_MEMBERS = 10000
+-MAX_NOTICE_FILES = 32
+ TOTAL_SECONDS = 600
+ WORK_SECONDS = 570
+-REQUEST_SECONDS = 120
++REQUEST_SECONDS = 20
+ SAFE_HEADERS = frozenset(['date', 'content-type', 'content-length', 'content-encoding',
+                          'transfer-encoding', 'content-disposition', 'etag',
+                          'last-modified', 'cache-control', 'retry-after',
+@@ -96,7 +89,7 @@
+     with path.open('rb') as stream:
+         for block in iter(lambda: stream.read(65536), b''):
+             total += len(block)
+-            require(total <= COMPRESSED_CAP, 'received file exceeds compressed cap')
++            require(total <= BODY_CAP, 'received file exceeds raw-body cap')
+             h256.update(block)
+             h512.update(block)
+     return {'bytes': total, 'sha256': h256.hexdigest(), 'sha512': h512.hexdigest()}
+@@ -130,153 +123,12 @@
+     return {'logicalBytes': logical, 'allocatedBytes': allocated}
+ 
+ 
+-def safe_name(name):
+-    require(isinstance(name, str) and 0 < len(name.encode('utf-8')) <= 4096,
+-            'invalid or excessive archive path')
+-    require(not any(ord(c) < 32 or ord(c) == 127 for c in name) and '\\' not in name,
+-            'control character or backslash in archive path')
+-    name = name.rstrip('/')
+-    parts = name.split('/')
+-    require(parts[0] == ROOT_NAME and all(p not in ('', '.', '..') for p in parts),
+-            'archive path is not safely inside expected source root')
+-    return name
+-
+-
+-def safe_link(name, target, hard):
+-    require(target and len(target.encode('utf-8')) <= 4096 and not target.startswith('/'),
+-            'absolute or excessive link target')
+-    require(not any(ord(c) < 32 or ord(c) == 127 for c in target) and '\\' not in target,
+-            'unsafe link target characters')
+-    resolved = posixpath.normpath(target if hard else posixpath.join(posixpath.dirname(name), target))
+-    safe_name(resolved)
+-    return resolved
+-
+-
+-def physical_tar_inventory(stream, expanded_bytes):
+-    """Count every physical header, including PAX/GNU metadata, before tarfile resolves it."""
+-    stream.seek(0)
+-    count, special = 0, 0
+-    allowed = {b'0', b'\0', b'1', b'2', b'5', b'x', b'g', b'L', b'K'}
+-    while True:
+-        header = stream.read(512)
+-        require(len(header) == 512, 'missing complete tar end marker')
+-        if header == bytes(512):
+-            require(stream.read(512) == bytes(512), 'missing second tar end marker')
+-            while True:
+-                padding = stream.read(65536)
+-                if not padding:
+-                    break
+-                require(not padding.strip(b'\0'), 'nonzero data after tar end marker')
+-            break
+-        count += 1
+-        require(count <= MAX_MEMBERS, 'physical tar member/header count exceeded')
+-        member = tarfile.TarInfo.frombuf(header, 'utf-8', 'strict')
+-        require(member.type in allowed and member.sparse is None, 'unsupported tar member format')
+-        require(0 <= member.size <= EXPANDED_CAP, 'invalid physical tar member size')
+-        if member.type in {b'x', b'g', b'L', b'K'}:
+-            special += 1
+-            require(member.size <= MIB, 'excessive tar extension header payload')
+-        require(stream.tell() + ((member.size + 511) // 512) * 512 <= expanded_bytes,
+-                'tar member extends past expanded bytes')
+-        stream.seek(member.size, 1)
+-        padding = stream.read((-member.size) % 512)
+-        require(not padding.strip(b'\0'), 'nonzero tar member padding')
+-    require(stream.tell() == expanded_bytes, 'expanded tar end mismatch')
+-    return {'physicalHeaderCountIncludingExtensions': count, 'extensionHeaderCount': special}
+-
+-
+-def inspect_archive(archive, receipt):
+-    names, links, notices = set(), set(), []
+-    notice_total, inventory_bytes, logical_count = 0, 0, 0
+-    # The only expanded file is anonymous/temporary tar storage; no member is extracted.
+-    with tempfile.TemporaryFile(prefix='.unit5-expanded-', dir=OUTPUT) as expanded:
+-        count = 0
+-        with archive.open('rb') as raw, gzip.GzipFile(fileobj=raw, mode='rb') as zipped:
+-            while True:
+-                block = zipped.read(min(65536, EXPANDED_CAP - count + 1))
+-                if not block:
+-                    break
+-                require(count + len(block) <= EXPANDED_CAP, 'expanded bytes including headers exceed cap')
+-                expanded.write(block)
+-                count += len(block)
+-                if count % MIB < 65536:
+-                    storage_observation(expanded)
+-        expanded.flush()
+-        receipt['expandedBytesIncludingHeadersAndPadding'] = count
+-        receipt['gzipStreamCRCAndLengthChecked'] = True
+-        receipt['physicalTar'] = physical_tar_inventory(expanded, count)
+-        storage_observation(expanded)
+-        expanded.seek(0)
+-        (OUTPUT / 'notice-text').mkdir()
+-        with (OUTPUT / 'members.jsonl').open('xb') as inventory:
+-            with tarfile.open(fileobj=expanded, mode='r:', encoding='utf-8', errors='strict') as tar:
+-                for member in tar:
+-                    logical_count += 1
+-                    require(logical_count <= MAX_MEMBERS, 'logical member count exceeded')
+-                    name = safe_name(member.name)
+-                    require(name not in names, 'duplicate archive path: ' + name)
+-                    names.add(name)
+-                    require(member.sparse is None and not any('sparse' in key.lower() for key in member.pax_headers),
+-                            'sparse tar member refused')
+-                    row = {'path': name, 'bytes': member.size, 'mode': member.mode,
+-                           'type': member.type.decode('ascii'), 'offset': member.offset,
+-                           'payloadOffset': member.offset_data}
+-                    if member.isfile():
+-                        h, consumed = hashlib.sha256(), 0
+-                        basename = PurePosixPath(name).name.upper()
+-                        is_notice = (any(basename == p or basename.startswith(p + '.')
+-                                         for p in ('LICENSE', 'COPYING', 'NOTICE', 'COPYRIGHT'))
+-                                     or name == ROOT_NAME + '/README')
+-                        require(not is_notice or member.size <= NOTICE_FILE_CAP, 'notice per-file cap exceeded')
+-                        notice = bytearray() if is_notice else None
+-                        with tar.extractfile(member) as payload:
+-                            while True:
+-                                block = payload.read(65536)
+-                                if not block:
+-                                    break
+-                                consumed += len(block)
+-                                require(consumed <= member.size, 'member payload exceeds declared size')
+-                                h.update(block)
+-                                if notice is not None:
+-                                    notice.extend(block)
+-                        require(consumed == member.size, 'member payload length mismatch')
+-                        row['sha256'] = h.hexdigest()
+-                        if notice is not None:
+-                            require(len(notices) < MAX_NOTICE_FILES and notice_total + len(notice) <= NOTICE_CAP,
+-                                    'aggregate notice retention cap exceeded')
+-                            notice.decode('utf-8', errors='strict')
+-                            relative = 'notice-text/%04d.txt' % len(notices)
+-                            with (OUTPUT / relative).open('xb') as text:
+-                                text.write(notice)
+-                            notices.append({'archivePath': name, 'retainedPath': relative,
+-                                            'bytes': len(notice), 'sha256': sha(notice)})
+-                            notice_total += len(notice)
+-                    elif member.isdir():
+-                        require(member.size == 0, 'directory with payload refused')
+-                    elif member.issym() or member.islnk():
+-                        require(member.size == 0, 'link with payload refused')
+-                        row['linkTarget'] = member.linkname
+-                        row['normalizedLinkTarget'] = safe_link(name, member.linkname, member.islnk())
+-                        row['followed'] = False
+-                        links.add(name)
+-                    else:
+-                        raise Refusal('unsupported logical tar member type')
+-                    line = (json.dumps(row, sort_keys=True, allow_nan=False) + '\n').encode()
+-                    require(inventory_bytes + len(line) <= METADATA_CAP, 'inventory output cap exceeded')
+-                    inventory.write(line)
+-                    inventory_bytes += len(line)
+-                receipt['archiveGlobalPAXCommentObserved'] = tar.pax_headers.get('comment')
+-                receipt['archiveGitRevisionAsserted'] = False
+-        for name in names:
+-            require(not any(str(parent) in links for parent in PurePosixPath(name).parents),
+-                    'archive path is nested below a link')
+-        require(notices, 'no original notice/header candidates found in qualified release archive')
+-        receipt.update({'logicalMemberCount': logical_count, 'preexistingMemberComparisons': 0,
+-                        'noticeInventoryComplete': False,
+-                        'noticeSelectionScope': 'LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance',
+-                        'linksRecordedWithoutFollowing': len(links), 'noticeFiles': notices,
+-                        'noticeBytes': notice_total, 'inventoryBytes': inventory_bytes,
+-                        'peakStageStorageObservation': storage_observation(expanded)})
++
++
++
++
++
++
+ 
+ 
+ def authenticate_references(bindings):
+@@ -293,14 +145,15 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'readline']
+-    require(len(origin_rows) == 1, 'one original readline origin required')
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'alpine-baselayout']
++    require(len(origin_rows) == 1, 'one original alpine-baselayout origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+-            'frozen original readline ledger identity mismatch')
++            'frozen original alpine-baselayout ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+-    require(len(origin['packages']) == 1 and package_identity ==
+-            {('readline', '8.3.3-r1', 'aarch64')}, 'closed installed package identity mismatch')
++    require(len(origin['packages']) == 2 and package_identity ==
++            {('alpine-baselayout', '3.8.0-r0', 'aarch64'),
++             ('alpine-baselayout-data', '3.8.0-r0', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -309,7 +162,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/readline/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/alpine-baselayout/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -319,7 +172,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/readline/APKBUILD'
++            and request['expectedPath'] == 'main/alpine-baselayout/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -330,26 +183,20 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'readline'), ('pkgver', '8.3.3'), ('pkgrel', '1')]:
++    for name, value in [('pkgname', 'alpine-baselayout'), ('pkgver', '3.8.0'), ('pkgrel', '0')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    require(text.splitlines().count('_myver=${pkgver%.*}') == 1,
+-            'original archive-version derivation statement mismatch')
+-    literal_pkgver = '8.3.3'
+-    derived_myver = literal_pkgver.rsplit('.', 1)[0]
+-    require(derived_myver == ORIGINAL_VERSION == '8.3', 'fixed archive-version derivation mismatch')
++    require([line for line in text.splitlines() if line.startswith('_nbver=')] == ['_nbver=6.4'],
++            'one exact raw netbase version declaration required; no evaluation')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text.startswith('source="https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n')
+-            and text.count(source_text) == 1, 'original archive URL/source statement mismatch')
+-    local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+-    require(local_tokens == ['fix-ncurses-underlinking.patch', 'inputrc'],
+-            'static local-input declaration boundary mismatch')
+-    require(text.splitlines().count('while [ $_i -le ${pkgver##*.} ]; do') == 1,
+-            'retained appended-source loop statement mismatch')
++    require(source_text == RAW_SOURCE_DECLARATION and text.count(source_text) == 1,
++            'complete original source declaration mismatch')
++    require(source_text.splitlines().count('\t' + RAW_SOURCE_TOKEN) == 1,
++            'one exact original aliased source token required')
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -362,25 +209,27 @@
+                 'unexpected literal checksum row')
+         declared[fields[1]] = fields[0]
+     recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}
+-    require(len(origin['literalChecksumRows']) == len(declared) == 6 and recorded == declared,
+-            'complete retained declaration-table parity mismatch')
+-    patch_names = ['readline83-001.patch', 'readline83-002.patch', 'readline83-003.patch']
+-    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and
+-            set(declared) == {ARCHIVE_NAME, *local_tokens, *patch_names},
+-            'archive/other-input declaration boundary mismatch')
++    require(len(origin['literalChecksumRows']) == len(declared) == 14 and recorded == declared
++            and set(declared) == CHECKSUM_NAMES,
++            'complete original14 checksum universe mismatch')
++    require(declared.get(PAYLOAD_NAME) == EXPECTED_SHA512,
++            'one fixed alias original recipe checksum mismatch')
++    require(PAYLOAD_NAME == 'services-6.4' and URL == 'https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services'
++            and HTTP_PATH == '/md/netbase/-/raw/v6.4/etc/services' and RAW_SOURCE_TOKEN == 'services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services',
++            'fixed literal alias/URL/path mapping changed')
+     return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+             'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
+             'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),
+             'installedPackagesInClosedLedger': origin['packages'],
+-            'literalSubstitution': {'pkgver': literal_pkgver,
+-                                    'originalAssignment': '_myver=${pkgver%.*}',
+-                                    'derivedMyver': derived_myver, 'resultURL': URL,
+-                                    'shellEvaluated': False},
+-            'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}
+-                                                for name in declared if name != ARCHIVE_NAME],
+-            'otherDeclaredInputCount': 5, 'staticLocalInputCount': 2,
+-            'appendedUpstreamPatchChecksumRowsNotCollected': patch_names,
+-            'appendedSourceLoopEvaluated': False, 'vendorPatchesApplied': False,
++            'fixedAliasMapping': {'rawVersionAssignment': '_nbver=6.4',
++                                 'rawSourceToken': RAW_SOURCE_TOKEN, 'alias': PAYLOAD_NAME,
++                                 'resultURL': URL, 'genericExpansion': False, 'shellEvaluated': False},
++            'remoteNamedRef': 'v6.4', 'remoteCommitVerified': False,
++            'otherDeclaredInputsExcludedFromThisOperation':
++                [{'filename': name, 'declaredSHA512': declared[name]}
++                 for name in declared if name != PAYLOAD_NAME],
++            'otherDeclaredInputCount': 13, 'totalOriginalChecksumRows': 14,
++            'sourceOrPatchExecuted': False, 'archiveParsingPerformed': False,
+             'buildInputCompletenessEstablished': False, 'conditionalRecipeScopeEvaluated': False,
+             'shellEvaluated': False, 'sourceGitRevisionAsserted': False,
+             'signatureVerificationPerformed': False}
+@@ -400,14 +249,14 @@
+     write_json(OUTPUT / 'reference-bindings.json', bindings)
+     receipt['freeDiskBytesBefore'] = free
+     raw = OUTPUT / 'response-body.bin'
+-    connection = http.client.HTTPSConnection('ftp.gnu.org', timeout=REQUEST_SECONDS,
++    connection = http.client.HTTPSConnection('salsa.debian.org', timeout=REQUEST_SECONDS,
+                                             context=ssl.create_default_context())
+     request_deadline = min(deadline, time.monotonic() + REQUEST_SECONDS)
+     signal.setitimer(signal.ITIMER_REAL, max(0.001, request_deadline - time.monotonic()))
+     try:
+         receipt['requestCount'] = 1
+         receipt['requestStartedUTC'] = utc()
+-        connection.request('GET', HTTP_PATH, headers={'Accept': 'application/gzip, application/octet-stream',
++        connection.request('GET', HTTP_PATH, headers={'Accept': 'text/plain, application/octet-stream',
+                            'Accept-Encoding': 'identity', 'User-Agent': 'Hanlin-Source-Custody/1', 'Connection': 'close'})
+         response = connection.getresponse()
+         headers = response.getheaders()
+@@ -424,24 +273,24 @@
+                 stream.write(response.read(65536))
+             receipt['errorBodyIsBoundedPrefix'] = length is None or raw.stat().st_size < length
+             raise Refusal('HTTP status refused without retry: ' + str(response.status))
+-        require(length is None or 0 < length <= COMPRESSED_CAP, 'HTTP archive length outside cap')
++        require(length is None or 0 < length <= BODY_CAP, 'HTTP raw-text length outside cap')
+         encodings = [v.lower().strip() for k, v in headers if k.lower() == 'content-encoding']
+         require(not encodings or encodings == ['identity'], 'unexpected HTTP content encoding')
+         count = 0
+         with raw.open('xb') as stream:
+             while True:
+                 require(time.monotonic() < request_deadline, 'single request deadline exceeded')
+-                if count == COMPRESSED_CAP:
+-                    require(length == count, 'compressed cap reached without exact declared completion')
++                if count == BODY_CAP:
++                    require(length == count, 'raw-body cap reached without exact declared completion')
+                     break
+-                block = response.read(min(65536, COMPRESSED_CAP - count))
++                block = response.read(min(65536, BODY_CAP - count))
+                 if not block:
+                     break
+                 stream.write(block)
+                 count += len(block)
+                 if count % MIB < 65536:
+                     storage_observation()
+-        require(count > 0 and (length is None or count == length), 'incomplete HTTP archive body')
++        require(count > 0 and (length is None or count == length), 'incomplete HTTP raw-text body')
+         receipt['responseBodyComplete'] = True
+         receipt['requestFinishedUTC'] = utc()
+     finally:
+@@ -450,13 +299,22 @@
+     identity = digest_file(raw)
+     receipt['receivedBodyIdentity'] = identity
+     require(identity['sha512'] == EXPECTED_SHA512, 'exact APKBUILD SHA512 mismatch; bytes retained')
+-    archive = OUTPUT / ARCHIVE_NAME
+-    raw.rename(archive)
+-    receipt['qualifiedArchive'] = dict(identity, filename=ARCHIVE_NAME, privatePath=str(archive))
+-    receipt['recipeArchiveSHA512Verified'] = True
+-    inspect_archive(archive, receipt)
++    body = raw.read_bytes()
++    require(len(body) == identity['bytes'] and 0 < len(body) <= BODY_CAP,
++            'bounded received raw-text identity mismatch')
++    body.decode('utf-8', errors='strict')
++    require(b'\x00' not in body, 'NUL is not accepted in these fixed text inputs')
++    payload = OUTPUT / PAYLOAD_NAME
++    raw.rename(payload)
++    receipt['qualifiedRawText'] = dict(identity, filename=PAYLOAD_NAME, privatePath=str(payload))
++    receipt['recipePayloadSHA512Verified'] = True
++    receipt['textUTF8ValidatedAfterChecksum'] = True
++    receipt['bytesNormalizedOrRewritten'] = False
++    receipt['archiveParsingPerformed'] = False
++    receipt['sourceOrPatchExecuted'] = False
++    receipt['remoteCommitVerified'] = False
+     receipt['sourceCustodyQualified'] = True
+-    receipt['status'] = 'ORIGINAL_READLINE_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED'
++    receipt['status'] = 'ORIGINAL_NETBASE_SERVICES_RAW_TEXT_RECIPE_SHA512_VERIFIED'
+ 
+ 
+ def main():
+@@ -468,13 +326,15 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_READLINE_ORIGINAL_SOURCE', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'NETBASE_SERVICES_ORIGINAL_RAW_TEXT', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+-               'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,
++               'sourceInputKind': 'RAW_TEXT', 'sourceGitRevision': None,
++               'remoteNamedRef': 'v6.4', 'remoteCommitVerified': False,
+                'productAcceptance': False, 'distributionAllowed': False, 'signatureVerified': False,
+-               'packageInstallations': 0, 'nativeExecutions': 0, 'archiveMembersExtracted': 0,
+-               'url': URL, 'maximumRequests': 1, 'retries': 0, 'substitutions': 0,
++               'packageInstallations': 0, 'nativeExecutions': 0, 'archiveParsingPerformed': False,
++               'sourceOrPatchExecuted': False, 'url': URL, 'alias': PAYLOAD_NAME,
++               'maximumRequests': 1, 'retries': 0, 'substitutions': 0,
+                'requestCountSemantics': 'One connection/request attempt; server receipt is known only if a response arrives'}
+     def interrupted(signum, frame):
+         raise Refusal('bounded deadline or cancellation signal: ' + str(signum))
+@@ -488,8 +348,8 @@
+                 'controller HEAD mismatch')
+         require(not git('status', '--porcelain').strip(), 'controller worktree is not clean')
+         script = Path(__file__).resolve()
+-        require(script == REPO / PREFIX / 'collect_readline_source.py', 'unexpected controller path')
+-        for name in ('collect_readline_source.py', 'plan.json', 'reference-bindings.json'):
++        require(script == REPO / PREFIX / 'collect_raw_text.py', 'unexpected controller path')
++        for name in ('collect_raw_text.py', 'plan.json', 'reference-bindings.json'):
+             actual = (script.parent / name).read_bytes()
+             committed = git('cat-file', 'blob', args.expected_commit + ':' + PREFIX + '/' + name)
+             require(actual == committed, 'frozen controller input changed: ' + name)
+@@ -501,6 +361,14 @@
+         bindings = json.loads(bindings_bytes)
+         require(plan['url'] == URL and plan['expectedSHA512'] == EXPECTED_SHA512
+                 and plan['outputDirectory'] == str(OUTPUT), 'plan identity mismatch')
++        require(plan['sourceInputKind'] == 'RAW_TEXT' and plan['payloadFilename'] == PAYLOAD_NAME
++                and plan['expectedPayloadBytes'] is None and plan['expectedPayloadSHA256'] is None,
++                'raw-text profile or unobserved-payload identity mismatch')
++        require(plan['collectorSHA256'] == sha(script.read_bytes()), 'collector digest mismatch')
++        require(plan['literalAliasMapping'] == {'rawVersionAssignment': '_nbver=6.4', 'rawSourceToken': 'services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services', 'alias': 'services-6.4', 'url': 'https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services', 'httpPath': '/md/netbase/-/raw/v6.4/etc/services', 'expectedSHA512': '47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888', 'remoteNamedRef': 'v6.4', 'remoteCommitVerified': False, 'genericExpansion': False},
++                'fixed original alias association mismatch')
++        require(plan['bounds'] == {'maximumHTTPRequests': 1, 'requestDeadlineSeconds': 20, 'workDeadlineSeconds': 570, 'closeoutReserveSeconds': 30, 'outerTotalDeadlineSeconds': 600, 'maximumRawBodyBytes': 1048576, 'maximumHTTPHeaderBytes': 65536, 'errorResponsePrefixBytes': 65536, 'maximumMetadataBytes': 8388608, 'maximumOwnedStorageBytes': 67108864, 'redirects': 0, 'retries': 0, 'alternateURLs': 0},
++                'fixed original-or-tighter transport bounds mismatch')
+         receipt['controllerSHA256'] = sha(script.read_bytes())
+         receipt['planSHA256'] = sha(plan_bytes)
+         receipt['pythonVersion'] = sys.version

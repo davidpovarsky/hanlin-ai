@@ -1,0 +1,54 @@
+{
+  "closureSHA256": "56f4bc155dcecc739e100913724810a6006526baf1ead39be4e380639610cf72",
+  "exactNoExtraFiles": true,
+  "failures": [],
+  "manifestDeclaredBytes": 991319,
+  "manifestDeclaredCount": 123,
+  "manifestPayloadBytes": 991319,
+  "manifestPayloadCount": 123,
+  "privateCustodySHA256": "030ab3888c06acb0c933b897ab60e8d65094ca5e862e0b28c989afdd9914921f",
+  "privateCustodyShape": {
+    "fileCount": {
+      "firstEntryKeys": null,
+      "length": null,
+      "type": "int"
+    },
+    "files": {
+      "firstEntryKeys": [
+        "bytes",
+        "privateReason",
+        "publicPath",
+        "sha256",
+        "sourcePath"
+      ],
+      "length": 213,
+      "type": "list"
+    },
+    "retainedUTC": {
+      "firstEntryKeys": null,
+      "length": 32,
+      "type": "str"
+    },
+    "retentionOnly": {
+      "firstEntryKeys": null,
+      "length": null,
+      "type": "bool"
+    },
+    "schema": {
+      "firstEntryKeys": null,
+      "length": null,
+      "type": "int"
+    },
+    "sourceArtifactsUnmodified": {
+      "firstEntryKeys": null,
+      "length": null,
+      "type": "bool"
+    },
+    "totalBytes": {
+      "firstEntryKeys": null,
+      "length": null,
+      "type": "int"
+    }
+  },
+  "scope": "Frozen public text hash/closure intake; private custody metadata only"
+}

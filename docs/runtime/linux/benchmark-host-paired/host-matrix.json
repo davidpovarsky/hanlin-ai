@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "campaignID": "conv-ff770f81be75451e8b0afb40f1d7e7da-Mac2-host-paired-shell-sum10000",
+  "sourceSHA": "2e713a7de72b546387ac2c0e670503f910eca225",
+  "matrix": [
+    {
+      "id": "ish-host-shell-sum10000",
+      "engineID": "ish",
+      "consumer": "ish",
+      "workloadID": "alpine-shell-sum10000",
+      "variant": "reference",
+      "cacheState": "warm",
+      "concurrency": 1,
+      "measurementClass": "short"
+    },
+    {
+      "id": "swipterm-host-shell-sum10000",
+      "engineID": "swipterm-upstream",
+      "consumer": "swipterm-upstream",
+      "workloadID": "alpine-shell-sum10000",
+      "variant": "upstream",
+      "cacheState": "warm",
+      "concurrency": 1,
+      "measurementClass": "short"
+    }
+  ],
+  "observations": [
+    {
+      "id": "ish-host-shell-sum10000",
+      "status": "EXECUTED",
+      "environment": {
+        "kind": "host",
+        "platform": "macOS",
+        "osVersion": "27.0 (26A428)",
+        "hardwareModel": "Mac14,12",
+        "architecture": "arm64",
+        "toolchain": "Xcode27.0(27A266a); AppleSwift6.4(swiftlang-6.4.0.34.1); Appleclang21.0.0(clang-2100.3.34.2)",
+        "deviceIdentitySHA256": "b5f52032a94d3566e06b2e3f1b2831baa1e5e39c18b7fd7ddfa5d512273026af"
+      },
+      "build": {
+        "product": "ish",
+        "configuration": "Release",
+        "buildID": "Mac2-20261208-ish",
+        "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+        "artifactSHA256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+        "variant": "reference"
+      },
+      "engine": {
+        "id": "ish",
+        "version": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+        "sourceURL": "https://github.com/OpenMinis/ish-arm64",
+        "provenanceKind": "upstream-git",
+        "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+        "binarySHA256": "da53beee44c9aee9d7de8ff7ccb7caa2da4d05f1644bef30bfbd7b16c3822fa0",
+        "kernelSHA256": "9065ae04409532b02eceef63d7ab9dd0c0839844675fde9b2f36489a5d59de07",
+        "kernelVersion": "4.20.69-ish (emulated syscall kernel; libish.a hash)",
+        "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "rootfsVersion": "Alpine3.25.0 AArch64 minirootfs archive (same source archive; original prepared formats differ)"
+      },
+      "workload": {
+        "id": "alpine-shell-sum10000",
+        "version": "canonical fc1681f5; two run segments with recorded telemetry interruption",
+        "inputSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+        "argumentsSHA256": "714dd7696288a4c1768f8a09e559d27ee78920026fe7726fef961932a4b83aeb",
+        "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+      },
+      "collector": "Original paired host runner then explicit hash-verified remaining-pair resume; timed execution function identical",
+      "evidenceKind": "raw-execution",
+      "independentInvocations": true,
+      "clock": "monotonic",
+      "rawSamples": {
+        "path": "evidence/ish-samples.jsonl",
+        "bytes": 110997,
+        "sha256": "0f359fea3a9b3ecc3bd2930f8b9e5ba4a4329e622c75e7360765a759d7d00f23"
+      }
+    },
+    {
+      "id": "swipterm-host-shell-sum10000",
+      "status": "EXECUTED",
+      "environment": {
+        "kind": "host",
+        "platform": "macOS",
+        "osVersion": "27.0 (26A428)",
+        "hardwareModel": "Mac14,12",
+        "architecture": "arm64",
+        "toolchain": "Xcode27.0(27A266a); AppleSwift6.4(swiftlang-6.4.0.34.1); Appleclang21.0.0(clang-2100.3.34.2)",
+        "deviceIdentitySHA256": "b5f52032a94d3566e06b2e3f1b2831baa1e5e39c18b7fd7ddfa5d512273026af"
+      },
+      "build": {
+        "product": "swipterm-upstream",
+        "configuration": "Release",
+        "buildID": "Mac2-20261208-swipterm",
+        "sourceSHA": "2da28038875fd4941ac37b0c1799ea5f0f57e8de",
+        "artifactSHA256": "39da532b58501c0c90a1ad6f64371eb359ac22b55ab01c91780dbce2a9f466af",
+        "variant": "upstream"
+      },
+      "engine": {
+        "id": "swipterm-upstream",
+        "version": "0.2.2026120801",
+        "sourceURL": "https://github.com/swipt-automation/SwiptermKit",
+        "provenanceKind": "upstream-git",
+        "sourceSHA": "3ddefa0506f162e45c7191497f959726c9530334",
+        "binarySHA256": "f40c702902892497bf8d524b2efabfb29e0a75514290155afd69643312071c47",
+        "kernelSHA256": "548b59868ea201abe724080a54271b5ff4a116c1522930104bd5711d4f3b2fbc",
+        "kernelVersion": "6.12.120-swipterm (matched original native kernel framework)",
+        "rootfsSHA256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+        "rootfsVersion": "Alpine3.25.0 AArch64 minirootfs archive (same source archive; original prepared formats differ)"
+      },
+      "workload": {
+        "id": "alpine-shell-sum10000",
+        "version": "canonical fc1681f5; two run segments with recorded telemetry interruption",
+        "inputSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+        "argumentsSHA256": "714dd7696288a4c1768f8a09e559d27ee78920026fe7726fef961932a4b83aeb",
+        "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e"
+      },
+      "collector": "Original paired host runner then explicit hash-verified remaining-pair resume; timed execution function identical",
+      "evidenceKind": "raw-execution",
+      "independentInvocations": true,
+      "clock": "monotonic",
+      "rawSamples": {
+        "path": "evidence/swipterm-samples.jsonl",
+        "bytes": 171773,
+        "sha256": "7fddd97ecc7f1183a62fa4368ae470d9083a3a606f681b0b016ed82cc0e930e2"
+      }
+    }
+  ],
+  "comparisons": [],
+  "scope": "Host-only descriptive measurements; complete70 plannedinvocations across recorded interruption; no physical comparison admission",
+  "knownCapabilityFailures": {
+    "ishStandaloneHostNonzeroExit": "FAILED; successful arithmetic samples do not repair command error propagation"
+  },
+  "eligibleToChangeRouting": false
+}

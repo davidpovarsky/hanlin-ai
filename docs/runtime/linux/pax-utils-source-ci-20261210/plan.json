@@ -1,0 +1,232 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualCollectionAuthorized": false,
+  "aportsRecipeSHA256": "8731be0854ad4a44a34ceeb48adc769b3fa7c7cde001bc240601c5263367affa",
+  "aportsRevision": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+  "archiveFilename": "pax-utils-1.3.11.tar.xz",
+  "archiveReadsOrParses": 0,
+  "archiveRootObserved": false,
+  "authenticatorCalls": 0,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreCapsNotObservedSizes": true,
+  "buildInputCompletenessEstablished": false,
+  "closedCodecLineage": {
+    "portableLinux16CaseResultPeer": {
+      "bytes": 25977,
+      "sha256": "9960f5c70ec7ecf481688093a861fe57b69bbc8f5cb1bc10f132ee2f52d21216"
+    },
+    "qualification": "Retained closed original-control lineage only; no controls rerun or current-host capability, archive acceptance, or new runtime PASS is claimed."
+  },
+  "closedCompatibilityPeer": {
+    "bytes": 19559,
+    "sha256": "c0cec71b3761dae6e8aafed458f49876837a260a8db8c1e1044fd6dc6b510c59"
+  },
+  "closedOriginalCollectorSourcePeer": {
+    "bytes": 25425,
+    "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+  },
+  "closedPaxUtilsCandidateSourcePeer": {
+    "bytes": 31866,
+    "scope": "Closed original GCP candidate source comparison, reused without replay; not hosted execution acceptance.",
+    "sha256": "b425a0504bbc29a77f215751defd3ad42de133215207d5d578fa7889b80cd0e7"
+  },
+  "collectorSHA256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4",
+  "compatibilityAssessment": {
+    "bytes": 14935,
+    "sha256": "58355793eaf42eec85dc7d7efaec3120201ca1f866f95707c2eb37a7dfd94720"
+  },
+  "completeCorrespondingSource": false,
+  "currentRootSuppliedAccounting": {
+    "accepted": 240,
+    "basis": "Root-supplied current counts only; no new custody decision or accepted-set query.",
+    "newRows": 0,
+    "total": 266,
+    "unresolved": 26
+  },
+  "declaredLicenseExpression": "GPL-2.0-only",
+  "declaredLicenseIsClearance": false,
+  "distributionAllowed": false,
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedHostedRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "expectedRootDirectory": "pax-utils-1.3.11",
+  "expectedRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+  "expectedSHA512": "c4c437c89735bacb7a81581eb73b04507c12b62bcf4c3508fe8a5b31ef78718b79028788bfedd3426d36285fe9fa7a94555c590a21b5eb65b1187e33c7384754",
+  "fixedLiteralSubstitutionCounts": {
+    "pkgverInSelectedURL": 1
+  },
+  "fixedSourcePolicySHA256": "e5f30ecdb37df7b8d16bfb612ee70b2f3d882e0f43a2bc708301b541675d9cfc",
+  "frozenGCPSourcePreparation": {
+    "actual": "NOT_RUN",
+    "collector": {
+      "bytes": 34906,
+      "sha256": "35a59ed7c379820ff422bce00a5b73cc6be35fa99301d4305b8417b7737d5656"
+    },
+    "entry": {
+      "bytes": 4217,
+      "sha256": "9da3d6d241de8a2af2f285eb52e9d4d48ce5ff84694b8c8a396396399f6d28d3"
+    },
+    "freeze": {
+      "bytes": 2878,
+      "sha256": "f2da2d14a1047dde2c67d6c2d5c778e44de735c7a4179e02fbfdab0f303c3db0"
+    },
+    "plan": {
+      "bytes": 8771,
+      "sha256": "2622f2244dbc024d395db2bd4f88536329fd093b47e3edf8b459adf98dd1f395"
+    },
+    "preserved": true
+  },
+  "futurePaths": "NOT_PROBED_OR_CREATED",
+  "genuineReferenceObjectAvailability": "PENDING_ROOT_WORKFLOW_QUALIFICATION_OF_EXACT_24AA_AND_4DBC_OBJECTS; the original fourteen native Git reference reads are unchanged.",
+  "historicalAuthorityAtDonorPreparation": {
+    "accepted": 239,
+    "basis": "Root-supplied authority; no Git or accepted-set query.",
+    "bytes": 13058,
+    "gitCommit": "0cb5442d12f70cbff0f66f53c07bd863a73c8d5f",
+    "newRows": 0,
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/root-intake.json",
+    "sha256": "a8f973a50821971f4d550bf054ae1442c0dd9eab62adfd31ffddc9434441b70e",
+    "total": 266,
+    "unresolved": 27
+  },
+  "historicalAuthorityQualification": "The exact donor Node239/remaining27 authority is historical. It is not the current240/remaining26 custody decision.",
+  "historicalPriorPaxUtilsCollectionUse": "UNKNOWN; this new fixed profile is NOT_RUN.",
+  "hostedInterpreterAndCodecQualification": "NOT_OBSERVED on the selected hosted interpreter. Existing LOCAL Python3.12.16 sixteen-case qualification remains limited to its original host/interpreter; no qualification transfer or replay is claimed.",
+  "inheritedFixedSourcePolicyQualification": "The byte-exact fixed-source-policy rootPolicyAuthority mentions the earlier GCP source-only selection. It is historical policy lineage; this plan and entry select the initial hosted route without changing root, transport, codec, or caps.",
+  "inheritedXZPolicyStateQualification": "The byte-exact codecActualAndControls=NOT_RUN policy field is preserved from the original donor. It is not rewritten into a claim about later historical controls.",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "scanelf",
+      "version": "1.3.11-r0"
+    }
+  ],
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "legalClearance": false,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "observedSourceAnchor": {
+    "commit": "71b3c8bf19a427573d7b3cde2b2422b1113d8525",
+    "qualification": "Root-supplied observed source anchor only; not a chosen stage parent or local-presence assertion."
+  },
+  "originalBuildDirectoryDeclarations": [],
+  "originalMacTemplate": {
+    "closedPeer": {
+      "bytes": 18520,
+      "sha256": "ce9f986e9bda81a3b204782923d37993d871ba05d47205e31f4977a396a4b3a7"
+    },
+    "collector": {
+      "bytes": 31938,
+      "sha256": "dcb268ed9bbcf6d5db62c332126c403a90e4a1e6b1dc8f47c55f3e9c8a5c6955"
+    },
+    "plan": {
+      "bytes": 7285,
+      "sha256": "2da79273eae140f59a795d6287b4adb662ad9dc9af4561af97102849e874e632"
+    }
+  },
+  "originalRecordNumericalLexemesPreserved": "Exact private seven-reference bytes are retained without reserialization.",
+  "outerPrepared": false,
+  "outerSourcePreparationState": "ORIGINAL_UNIT7_TEMPLATE_PENDING_GENUINE_COMMIT_AND_PEER_BINDING",
+  "outputDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-execution-ff770f81-r1",
+  "plannedOwnedStorageAndMarginBytes": 167772160,
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1",
+  "proposedOuterDirectoryAuthority": "Exact root-selected hosted sibling output. The original UNIT7 outer is prepared only as a fixed literal-binding template; root must bind a genuine source commit and exact hosted peer before actual.",
+  "prospectiveExternalSentinelSeconds": 660,
+  "rawBuilddirDeclaration": null,
+  "rawRecipeSourceDeclaration": "source=\"https://distfiles.gentoo.org/pub/proj/toolchain/pax-utils/pax-utils-$pkgver.tar.xz\n\t\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c",
+  "remainingRecipeInputsNotCollected": 0,
+  "resourceAdmission": "NOT_GRANTED_BY_SOURCE. Original fixed96MiB owned+64MiB margin/1GiB forecast and root admission policy unchanged.",
+  "rootRAMForecastBytes": 1073741824,
+  "routeSelection": "Explicit root-selected INITIAL HOSTED route before any pax-utils GCP or hosted actual. The frozen GCP preparation remains unchanged; this is not an actual retry or runtime fallback.",
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false
+  },
+  "schema": 1,
+  "selectedSourceParentContext": {
+    "authority": "Root-selected latest qualified parent; root must bind the genuine new source commit and refresh stage authority separately.",
+    "commit": "d63d74715790e3521036fee14ecbfa066659cddf"
+  },
+  "sourceBaseAuthority": "The root-selected parent context is retained separately. Source/base commit fields remain null until genuine root Git stage; no Git query or mutation occurred in this source preparation.",
+  "sourceBaseCommit": null,
+  "sourceCodeExecuted": false,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourceFilename": "collect_pax_utils_source.py",
+  "sourcePrefix": "docs/runtime/linux/pax-utils-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "SOURCE_ONLY_PAX_UTILS_INITIAL_HOSTED_ROUTE_NOT_RUN",
+  "staticLocalInputsNotCollected": 0,
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_PAX_UTILS_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://distfiles.gentoo.org/pub/proj/toolchain/pax-utils/pax-utils-1.3.11.tar.xz",
+  "wholeChecksumUniverseRows": 1,
+  "xzCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  },
+  "xzControlsExecuted": false
+}

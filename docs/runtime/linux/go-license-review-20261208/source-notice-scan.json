@@ -1,0 +1,1039 @@
+{
+  "scope": "literal phrase scan of first 65536 bytes/member; pointers for bounded manual review, not full license classification",
+  "patterns": [
+    "Permission is hereby granted",
+    "Redistribution and use",
+    "Lucent",
+    "SPDX-License-Identifier:",
+    "GNU General Public License",
+    "GNU GENERAL PUBLIC LICENSE",
+    "Public Domain",
+    "public domain",
+    "Mozilla Public License"
+  ],
+  "modules": [
+    {
+      "module": "github.com/miekg/dns",
+      "version": "v1.1.72",
+      "matches": []
+    },
+    {
+      "module": "github.com/sagernet/gomobile",
+      "version": "v0.1.13",
+      "matches": []
+    },
+    {
+      "module": "github.com/sagernet/sing",
+      "version": "v0.9.7-0.20261110095940-27b73774b240",
+      "matches": []
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "matches": [
+        {
+          "path": "README.md",
+          "matches": [
+            {
+              "line": 13,
+              "text": "it under the terms of the GNU General Public License as published by"
+            },
+            {
+              "line": 20,
+              "text": "GNU General Public License for more details."
+            },
+            {
+              "line": 22,
+              "text": "You should have received a copy of the GNU General Public License"
+            }
+          ],
+          "match_count": 3,
+          "first_65536_bytes_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+          "file_bytes": 777
+        },
+        {
+          "path": "internal/winfw/winfw.go",
+          "matches": [
+            {
+              "line": 2,
+              "text": "// SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5",
+          "file_bytes": 9557
+        },
+        {
+          "path": "internal/winipcfg/interface_change_handler.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801",
+          "file_bytes": 2477
+        },
+        {
+          "path": "internal/winipcfg/luid.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291",
+          "file_bytes": 12007
+        },
+        {
+          "path": "internal/winipcfg/mksyscall.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e",
+          "file_bytes": 241
+        },
+        {
+          "path": "internal/winipcfg/netsh.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f",
+          "file_bytes": 3984
+        },
+        {
+          "path": "internal/winipcfg/route_change_handler.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6",
+          "file_bytes": 2313
+        },
+        {
+          "path": "internal/winipcfg/types.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424",
+          "file_bytes": 41159
+        },
+        {
+          "path": "internal/winipcfg/types_32.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22",
+          "file_bytes": 9197
+        },
+        {
+          "path": "internal/winipcfg/types_64.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269",
+          "file_bytes": 8900
+        },
+        {
+          "path": "internal/winipcfg/types_test.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212",
+          "file_bytes": 48574
+        },
+        {
+          "path": "internal/winipcfg/types_test_32.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac",
+          "file_bytes": 2487
+        },
+        {
+          "path": "internal/winipcfg/types_test_64.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64",
+          "file_bytes": 2495
+        },
+        {
+          "path": "internal/winipcfg/unicast_address_change_handler.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015",
+          "file_bytes": 2711
+        },
+        {
+          "path": "internal/winipcfg/winipcfg.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71",
+          "file_bytes": 8825
+        },
+        {
+          "path": "internal/winipcfg/winipcfg_test.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8",
+          "file_bytes": 18045
+        },
+        {
+          "path": "internal/wintun/dll_windows.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+          "file_bytes": 1891
+        },
+        {
+          "path": "internal/wintun/dll_windows_386.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+          "file_bytes": 190
+        },
+        {
+          "path": "internal/wintun/dll_windows_amd64.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+          "file_bytes": 192
+        },
+        {
+          "path": "internal/wintun/dll_windows_arm.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+          "file_bytes": 190
+        },
+        {
+          "path": "internal/wintun/dll_windows_arm64.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+          "file_bytes": 192
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+          "file_bytes": 26417
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_32.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+          "file_bytes": 333
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_386.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+          "file_bytes": 168
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_64.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+          "file_bytes": 857
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_amd64.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+          "file_bytes": 169
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_arm.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+          "file_bytes": 169
+        },
+        {
+          "path": "internal/wintun/memmod/memmod_windows_arm64.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+          "file_bytes": 169
+        },
+        {
+          "path": "internal/wintun/memmod/syscall_windows.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+          "file_bytes": 15387
+        },
+        {
+          "path": "internal/wintun/memmod/syscall_windows_32.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+          "file_bytes": 3869
+        },
+        {
+          "path": "internal/wintun/memmod/syscall_windows_64.go",
+          "matches": [
+            {
+              "line": 3,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+          "file_bytes": 3845
+        },
+        {
+          "path": "internal/wintun/session_windows.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+          "file_bytes": 2726
+        },
+        {
+          "path": "internal/wintun/wintun_windows.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+          "file_bytes": 3319
+        },
+        {
+          "path": "stack_gvisor_tcpbuf_default.go",
+          "matches": [
+            {
+              "line": 2,
+              "text": "// SPDX-License-Identifier: BSD-3-Clause"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05",
+          "file_bytes": 437
+        },
+        {
+          "path": "stack_gvisor_tcpbuf_ios.go",
+          "matches": [
+            {
+              "line": 2,
+              "text": "// SPDX-License-Identifier: BSD-3-Clause"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52",
+          "file_bytes": 611
+        },
+        {
+          "path": "tun_offload_linux.go",
+          "matches": [
+            {
+              "line": 1,
+              "text": "/* SPDX-License-Identifier: MIT"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df",
+          "file_bytes": 30728
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/sync",
+      "version": "v0.20.0",
+      "matches": []
+    },
+    {
+      "module": "golang.org/x/sys",
+      "version": "v0.47.0",
+      "matches": []
+    },
+    {
+      "module": "github.com/florianl/go-nfqueue/v2",
+      "version": "v2.1.0",
+      "matches": []
+    },
+    {
+      "module": "github.com/fsnotify/fsnotify",
+      "version": "v1.9.0",
+      "matches": [
+        {
+          "path": "internal/ztest/diff.go",
+          "matches": [
+            {
+              "line": 6,
+              "text": "// Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "1d519057d156dee021dbc93a0c07fd11656983fb7b4e5002a5dd505d3b6cd959",
+          "file_bytes": 17021
+        }
+      ]
+    },
+    {
+      "module": "github.com/go-ole/go-ole",
+      "version": "v1.3.0",
+      "matches": [
+        {
+          "path": "_example/libreoffice/libreoffice.go",
+          "matches": [
+            {
+              "line": 20,
+              "text": "Permission is hereby granted, free of charge, to any person obtaining a copy of"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "5d0146421e1febf1097545b7ed983f442116751d83d012061859fd15e33e18a3",
+          "file_bytes": 6078
+        }
+      ]
+    },
+    {
+      "module": "github.com/google/btree",
+      "version": "v1.1.3",
+      "matches": []
+    },
+    {
+      "module": "github.com/google/go-cmp",
+      "version": "v0.7.0",
+      "matches": []
+    },
+    {
+      "module": "github.com/mdlayher/netlink",
+      "version": "v1.11.2",
+      "matches": []
+    },
+    {
+      "module": "github.com/mdlayher/socket",
+      "version": "v0.6.0",
+      "matches": []
+    },
+    {
+      "module": "github.com/sagernet/fswatch",
+      "version": "v0.1.2",
+      "matches": []
+    },
+    {
+      "module": "github.com/sagernet/gvisor",
+      "version": "v0.0.0-20260727.0-sing-box-mod.1",
+      "matches": [
+        {
+          "path": "pkg/safecopy/memcpy_amd64.s",
+          "matches": [
+            {
+              "line": 1,
+              "text": "// Copyright \u00a9 1994-1999 Lucent Technologies Inc. All rights reserved."
+            },
+            {
+              "line": 5,
+              "text": "// Permission is hereby granted, free of charge, to any person obtaining a copy"
+            }
+          ],
+          "match_count": 2,
+          "first_65536_bytes_sha256": "06c8027196cccae951e497b7139a82d85a9475c11cd7f6f6d89e5a67e0eeee24",
+          "file_bytes": 5878
+        }
+      ]
+    },
+    {
+      "module": "github.com/sagernet/netlink",
+      "version": "v0.0.0-20261125120807-b006b90aa077",
+      "matches": []
+    },
+    {
+      "module": "github.com/sagernet/nftables",
+      "version": "v0.3.0-mod.4.0.20261114074246-0b310c3e010b",
+      "matches": []
+    },
+    {
+      "module": "github.com/vishvananda/netns",
+      "version": "v0.0.4",
+      "matches": []
+    },
+    {
+      "module": "go4.org/netipx",
+      "version": "v0.0.0-20231129151722-fdeea329fbba",
+      "matches": []
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "matches": [
+        {
+          "path": "shootout/binary-tree-freelist.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "0d5b90f6d369ba491f8debafdcf2626e38f614d5f3f58feb6284e75f6dfc3e99",
+          "file_bytes": 3500
+        },
+        {
+          "path": "shootout/binary-tree.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "d4428932d5ca9fdca492a7a00c3152bb9e3fd567c119775a743d065c38f69db7",
+          "file_bytes": 4376
+        },
+        {
+          "path": "shootout/binary-tree.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "020aaeb7f06fc49792a9186c7cf6d98edf1ec5367d08fccdef2cef58f3470b40",
+          "file_bytes": 2943
+        },
+        {
+          "path": "shootout/chameneosredux.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "237ee9aa27e8ffbe045f03dc5be9164dee060bd3aec8e4a6d31b2a56da79ff57",
+          "file_bytes": 7603
+        },
+        {
+          "path": "shootout/chameneosredux.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "e8642862073c5989f7ab2b14891d18e06975f518d18f29d1280cc40d67f3788f",
+          "file_bytes": 5239
+        },
+        {
+          "path": "shootout/fannkuch-parallel.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "2b3488756011496277d213c0cf296732483d4289b727ee557f1c77733fa37edd",
+          "file_bytes": 4705
+        },
+        {
+          "path": "shootout/fannkuch.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "61312e2d5218ba6ae4325a70f4bc702f61818158a9fa14f6300ebf83e5a9e385",
+          "file_bytes": 3541
+        },
+        {
+          "path": "shootout/fannkuch.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "a34d341149e44e6e3c30a6cea2b81cd453a095bd779637af5c8840bc9ba1b225",
+          "file_bytes": 3108
+        },
+        {
+          "path": "shootout/fasta.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "32a102f786a61ebab49eb1aea0eef5b867c2ea664cd4c27db77fbe98a72b90b6",
+          "file_bytes": 6008
+        },
+        {
+          "path": "shootout/fasta.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "f891ec268364241e1a9d302c136d8253cd37f514b0f415ee7b483f144ae935aa",
+          "file_bytes": 4745
+        },
+        {
+          "path": "shootout/k-nucleotide-parallel.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "89440fdb3b7926f69b86c50311d962c17542c6a2331fa8f737b75dc279aba142",
+          "file_bytes": 4036
+        },
+        {
+          "path": "shootout/k-nucleotide.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "dddcd121430d2337b82c7bf49a21408e5cb0df669ca0fa4a3838c6b8e576b0ec",
+          "file_bytes": 5603
+        },
+        {
+          "path": "shootout/k-nucleotide.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "7aa21bfcfcf65894fc358b1b796fb80175411996fc7056a84c382d9a5626a1f9",
+          "file_bytes": 3637
+        },
+        {
+          "path": "shootout/mandelbrot.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "588541b050e5d979b95f68de45ac8d6a3c5e4cc03025259308f82cc329a7116d",
+          "file_bytes": 2979
+        },
+        {
+          "path": "shootout/mandelbrot.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "13182b6cdf88644727eafb5175bb3c2f5afd7b864b499d2763d47a90b55a93c1",
+          "file_bytes": 2703
+        },
+        {
+          "path": "shootout/meteor-contest.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "f1c5f3958afe0a0aabcb3d358ea1036d248687f144652f24b4ea6d2558e7fa1d",
+          "file_bytes": 19973
+        },
+        {
+          "path": "shootout/meteor-contest.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "142bc9d758ee163541767cb82698edb427cd3b7373abaa4ad1a948462d5f83f4",
+          "file_bytes": 17981
+        },
+        {
+          "path": "shootout/nbody.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "feb12f8876ece40b7088fd0c1c53e55f3ecf39fa7f14c46eaf7d04eac2ba3910",
+          "file_bytes": 5338
+        },
+        {
+          "path": "shootout/nbody.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "0eee2651400afc7320b074c2663af091166b6297796652197d594dd5bfaedb8e",
+          "file_bytes": 5045
+        },
+        {
+          "path": "shootout/pidigits.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "702bb2023f6f603810b2d9e00ce92e70111aae02d370109896366d2cd1f99bca",
+          "file_bytes": 3330
+        },
+        {
+          "path": "shootout/pidigits.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "803e38eb3462e29d0d055685af1fda2ab700ca2671eb12e0b9bb2c4bf8361ec9",
+          "file_bytes": 3379
+        },
+        {
+          "path": "shootout/regex-dna-parallel.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "d7022b65d0cfc318313801de31d4b2b9688c8ae26258727572759717e497c09d",
+          "file_bytes": 3398
+        },
+        {
+          "path": "shootout/regex-dna.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "9620ec065c8c5ae585610c116c49d72238ec9500429909dab57a23a15d62e75f",
+          "file_bytes": 4946
+        },
+        {
+          "path": "shootout/regex-dna.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "3a32d80e9cf6afbba62726ac4d1fda832c3bdc1f266f05c391226baeb26815d8",
+          "file_bytes": 3109
+        },
+        {
+          "path": "shootout/reverse-complement.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "c555ae77abe60eb27a44a22529b6df0f841d223ef379826b97ee918d8982615c",
+          "file_bytes": 4212
+        },
+        {
+          "path": "shootout/reverse-complement.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "aa43914a1eb7724b9eb76b62ba6f407a863dec9a19440156b4cd38ae2ddbfceb",
+          "file_bytes": 3064
+        },
+        {
+          "path": "shootout/spectral-norm-parallel.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "96d3d411bcf295bafec4d963be899dda6209f4898fe0532c4868dc822ae3f517",
+          "file_bytes": 3038
+        },
+        {
+          "path": "shootout/spectral-norm.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "2b7a5ef679e6292ebea1e599cdb994faec8628c725571f560936fe8fd7be0d39",
+          "file_bytes": 2654
+        },
+        {
+          "path": "shootout/spectral-norm.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "3caf8b5c78526c0f44212039f31dc5cfd8ad40c82077b2a78b8fcdebfeb9c784",
+          "file_bytes": 2641
+        },
+        {
+          "path": "shootout/threadring.c",
+          "matches": [
+            {
+              "line": 4,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "ef7fc1016c1f921137933b81baf8678f785fca05b5a661e054035e816b03c951",
+          "file_bytes": 3342
+        },
+        {
+          "path": "shootout/threadring.go",
+          "matches": [
+            {
+              "line": 5,
+              "text": "Redistribution and use in source and binary forms, with or without"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "e5d5be1cd8432245c4ecddfcd9bcb48034267455e07a8ca4f9e35a8ed3e52773",
+          "file_bytes": 2252
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/mod",
+      "version": "v0.31.0",
+      "matches": []
+    },
+    {
+      "module": "golang.org/x/net",
+      "version": "v0.57.0",
+      "matches": [
+        {
+          "path": "html/testdata/html5lib-tests/README",
+          "matches": [
+            {
+              "line": 10,
+              "text": "Permission is hereby granted, free of charge, to any person obtaining"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "5603c30efb3cb0f041ab599d808b2a110646f71ed6a89c6ffa4f79e261dbe3cf",
+          "file_bytes": 1352
+        }
+      ]
+    },
+    {
+      "module": "golang.org/x/time",
+      "version": "v0.15.0",
+      "matches": []
+    },
+    {
+      "module": "golang.org/x/tools",
+      "version": "v0.40.0",
+      "matches": [
+        {
+          "path": "cmd/goyacc/yacc.go",
+          "matches": [
+            {
+              "line": 13,
+              "text": "Copyright \u00a9 1994-1999 Lucent Technologies Inc.  All rights reserved."
+            },
+            {
+              "line": 19,
+              "text": "Revisions Copyright \u00a9 2000-2007 Lucent Technologies Inc. and others"
+            },
+            {
+              "line": 22,
+              "text": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+            }
+          ],
+          "match_count": 3,
+          "first_65536_bytes_sha256": "792f861cb3492c4dc4d44c5bac809d1d50271e68fad9f3ff986339df2e0e6252",
+          "file_bytes": 71472
+        },
+        {
+          "path": "internal/mcp/create-repo.sh",
+          "matches": [
+            {
+              "line": 54,
+              "text": "Permission is hereby granted, free of charge, to any person obtaining a copy"
+            }
+          ],
+          "match_count": 1,
+          "first_65536_bytes_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+          "file_bytes": 3034
+        }
+      ]
+    }
+  ]
+}

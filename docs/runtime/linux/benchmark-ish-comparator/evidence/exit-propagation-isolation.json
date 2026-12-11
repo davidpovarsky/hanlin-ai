@@ -1,0 +1,105 @@
+{
+  "recordedAt": "2026-12-08T10:43:56.512035+00:00",
+  "sourceSHA": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f",
+  "cases": [
+    {
+      "name": "native-time-control",
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/bin/sh",
+        "-c",
+        "exit 7"
+      ],
+      "expectedExitCode": 7,
+      "actualExitCode": 7,
+      "durationSeconds": 0.008758333,
+      "stdout": "",
+      "stderrSHA256": "9df466ce6f6101b14564ab7e0acca8821c60deda92a40cfec74fa6f77f289339",
+      "status": "PASS"
+    },
+    {
+      "name": "ish-direct-exit-1",
+      "argv": [
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "-f",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+        "/bin/sh",
+        "-c",
+        "exit 1"
+      ],
+      "expectedExitCode": 1,
+      "actualExitCode": 0,
+      "durationSeconds": 0.043228125000000006,
+      "stdout": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "FAIL"
+    },
+    {
+      "name": "ish-direct-exit-7",
+      "argv": [
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "-f",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+        "/bin/sh",
+        "-c",
+        "exit 7"
+      ],
+      "expectedExitCode": 7,
+      "actualExitCode": 0,
+      "durationSeconds": 0.020899332999999992,
+      "stdout": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "FAIL"
+    },
+    {
+      "name": "ish-direct-exit-42",
+      "argv": [
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "-f",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+        "/bin/sh",
+        "-c",
+        "exit 42"
+      ],
+      "expectedExitCode": 42,
+      "actualExitCode": 0,
+      "durationSeconds": 0.018128500000000006,
+      "stdout": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "FAIL"
+    },
+    {
+      "name": "ish-direct-bin-false",
+      "argv": [
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "-f",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+        "/bin/false"
+      ],
+      "expectedExitCode": 1,
+      "actualExitCode": 0,
+      "durationSeconds": 0.017206291999999998,
+      "stdout": "",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "FAIL"
+    },
+    {
+      "name": "ish-guest-child-status",
+      "argv": [
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "-f",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+        "/bin/sh",
+        "-c",
+        "/bin/sh -c 'exit 7'; printf 'CHILD_STATUS=%s\\n' \"$?\""
+      ],
+      "expectedExitCode": 0,
+      "actualExitCode": 0,
+      "durationSeconds": 0.021371958000000024,
+      "stdout": "CHILD_STATUS=7\n",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "status": "PASS"
+    }
+  ]
+}

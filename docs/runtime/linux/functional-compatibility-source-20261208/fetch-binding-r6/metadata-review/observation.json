@@ -1,0 +1,3236 @@
+{
+  "alternateProvidedNameDeclarationCount": 1,
+  "alternateSolverExecuted": false,
+  "ambiguities": [
+    {
+      "failures": [
+        "Original query mismatch: installed-size"
+      ],
+      "name": "pyc"
+    },
+    {
+      "failures": [
+        "Original query mismatch: installed-size"
+      ],
+      "name": "python3-pyc"
+    }
+  ],
+  "apkArchiveSHA256": "NOT_DOWNLOADED",
+  "conditionsForLaterBareNameFetch": [
+    "Rebind exact full index archive hashes and repository bytes immediately before original fetch.",
+    "Require one direct-name record equal to original solver version/arch/control checksum/URL/size; reject multiplicity or mismatch.",
+    "Retain original nonrecursive fetch mode; this finding does not transfer to recursive/alternate matching.",
+    "Keep original package verification and payload SHA/size/identity checks before installation."
+  ],
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "fetchSuccessProved": false,
+  "fullIndexRecordCount": 28524,
+  "indexes": [
+    {
+      "actualR5BeforeFetchCapture": {
+        "bytes": 539859,
+        "guest_path": "/work/hanlin-compat/cache/APKINDEX.bfbff110.tar.gz",
+        "path": "raw/cache-before-fetch-1.bin",
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      },
+      "archive": {
+        "bytes": 539859,
+        "path": "main/APKINDEX.tar.gz",
+        "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+      },
+      "authenticationReceipt": {
+        "bytes": 2280,
+        "path": "main/authentication.json",
+        "sha256": "f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27"
+      },
+      "plaintext": {
+        "bytes": 2432940,
+        "path": "main/APKINDEX",
+        "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+      },
+      "recordCount": 6122,
+      "repository": "main",
+      "signatureVerificationReexecuted": false
+    },
+    {
+      "actualR5BeforeFetchCapture": {
+        "bytes": 2498430,
+        "guest_path": "/work/hanlin-compat/cache/APKINDEX.b584e053.tar.gz",
+        "path": "raw/cache-before-fetch-0.bin",
+        "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+      },
+      "archive": {
+        "bytes": 2498430,
+        "path": "community/APKINDEX.tar.gz",
+        "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+      },
+      "authenticationReceipt": {
+        "bytes": 2161,
+        "path": "community/authentication.json",
+        "sha256": "49374b00974bd5febce1c4c5271817cdb63f88342b64bc008f52ec961efdd09e"
+      },
+      "plaintext": {
+        "bytes": 10283182,
+        "path": "community/APKINDEX",
+        "sha256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86"
+      },
+      "recordCount": 22402,
+      "repository": "community",
+      "signatureVerificationReexecuted": false
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 4181,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/closure-manifest.json",
+      "sha256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d"
+    },
+    {
+      "bytes": 32871,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/receipts/original-solver-admission.json",
+      "sha256": "9c5879de5d5be37b288fb9975443f515cf1428730ee65f52027a9f0cb407ec2a"
+    },
+    {
+      "bytes": 19903,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/raw/apk-query.stdout",
+      "sha256": "146b61bcb9ea7d57e4f562f68df389b41ee123bb791865b3ffe33c798b2f0f06"
+    },
+    {
+      "bytes": 1994,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/raw/apk-query.command.json",
+      "sha256": "ca0c6216b984dddec4cdc2dd860fb1746130b653a560a7b08f9e8ab4552b46da"
+    },
+    {
+      "bytes": 1195,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/gates/fetch.request.json",
+      "sha256": "1a85c43a0f72f3833f0fa7bde4e2ed3ac2b1399676609a788c06117bbc3694ab"
+    },
+    {
+      "bytes": 11820,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/gates/fetch.admission.json",
+      "sha256": "98f1a358581e096a55288b8cd000a2335b61946fe5f03b54d1e95e784f83f85d"
+    },
+    {
+      "bytes": 2883,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/raw/apk-fetch.command.json",
+      "sha256": "65599fe1704846f65f1a1d818aa756ea409b594ba0eb2bc36d574006ddb6e0b0"
+    },
+    {
+      "bytes": 109,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/raw/repositories",
+      "sha256": "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+    },
+    {
+      "bytes": 46074,
+      "commit": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+      "path": "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d"
+    },
+    {
+      "bytes": 32079,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/query.c",
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    {
+      "bytes": 9162,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/app_fetch.c",
+      "sha256": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1"
+    },
+    {
+      "bytes": 32874,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/package.c",
+      "sha256": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228"
+    },
+    {
+      "bytes": 106559,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/database.c",
+      "sha256": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4"
+    },
+    {
+      "bytes": 2432940,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/main/APKINDEX",
+      "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+    },
+    {
+      "bytes": 539859,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/main/APKINDEX.tar.gz",
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    {
+      "bytes": 2280,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/main/authentication.json",
+      "sha256": "f4e52e7d7fddabceccd0dbc435e4fb67c868eb52fff565076ef07e1fe6003a27"
+    },
+    {
+      "bytes": 23,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/main/DESCRIPTION",
+      "sha256": "11acd0207b1fa136e239c16974c834321bb9587f0126018082a969275f979a5c"
+    },
+    {
+      "bytes": 539859,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/raw/cache-before-fetch-1.bin",
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    {
+      "bytes": 10283182,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/community/APKINDEX",
+      "sha256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86"
+    },
+    {
+      "bytes": 2498430,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/community/APKINDEX.tar.gz",
+      "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    },
+    {
+      "bytes": 2161,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/community/authentication.json",
+      "sha256": "49374b00974bd5febce1c4c5271817cdb63f88342b64bc008f52ec961efdd09e"
+    },
+    {
+      "bytes": 23,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81-r3/community/DESCRIPTION",
+      "sha256": "51ffbdc9dbe790f784180de842b9d463b323c7725efd33e3dbe5a3af9a3591aa"
+    },
+    {
+      "bytes": 2498430,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r5/raw/cache-before-fetch-0.bin",
+      "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    }
+  ],
+  "limitations": [
+    "Retained metadata and source-selection inference only; no new fetch, signature, payload or execution proof.",
+    "Literal provides declarations are enumerated; differently named packages are excluded by the authenticated original nonrecursive provider loop.",
+    "No claim that a future index or payload remains unchanged."
+  ],
+  "nativeOrGuestExecution": false,
+  "networkRequests": 0,
+  "observedUTC": "2026-12-08T19:31:13.626668+00:00",
+  "observer": "/root/mac2_inventory",
+  "originalSource": {
+    "fileSHA256": {
+      "app_fetch.c": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1",
+      "database.c": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4",
+      "package.c": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228",
+      "query.c": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    "references": {
+      "URLBinding": "database.c667-686,2693-2703; URLs compared to actual original R5 query output",
+      "defaultNonrecursiveExactSelection": "query.c781-794,818-834; no version comparator is needed when exactly one direct package identity exists",
+      "directNameAndAliasFilter": "query.c619-623,714-745; aliases with a different actual package name are skipped at738",
+      "fetchNoStateAndErrorStop": "app_fetch.c273-288,291-295; NO_STATE and download loop only when errors==0",
+      "providerRegistration": "database.c589-611; own names and provides entries are registered separately",
+      "rawProvidesDeclarations": "package.c143-167,193-221,498-502; raw tokens retained, original parser not executed"
+    },
+    "revision": "06d2fcf249ff45257f695d422c00aca108c4fb23"
+  },
+  "ownerModulesImportedOrTestsRun": false,
+  "packageDownloadOrInstall": false,
+  "packages": [
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 280275,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ada-libs-4.1.1-r0.apk",
+          "indexControlChecksum": "Q17qeH4v2ai+3OT7w/Akh9MDobhuk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 658520,
+          "licenseFromMetadata": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+          "name": "ada-libs",
+          "originPackage": "ada",
+          "parsedFieldsSHA256": "42b56fddcccb523768a626c7a94c3247a2f0a77b31a3c3310886504cec6f2730",
+          "providerPriority": null,
+          "provides": [
+            "so:libada.so.4=4.1.1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "63b0767a3c0574388e687d02f9bddcf040a4aa2ae5e9eda3279bbefc1a150346",
+          "repository": "main",
+          "version": "4.1.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ada-libs-4.1.1-r0.apk",
+        "file-size": 280275,
+        "installed-size": 658520,
+        "license": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+        "name": "ada-libs",
+        "origin": "ada",
+        "version": "4.1.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 280275,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libgcc_s.so.1",
+          "so:libstdc++.so.6"
+        ],
+        "indexControlChecksum": "Q17qeH4v2ai+3OT7w/Akh9MDobhuk=",
+        "installIf": [],
+        "installedBytesFromMetadata": 658520,
+        "licenseFromMetadata": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+        "name": "ada-libs",
+        "originPackage": "ada",
+        "providerPriority": null,
+        "provides": [
+          "so:libada.so.4=4.1.1"
+        ],
+        "recordSha256": "eecea06da627779252ac3cc216efffbd0fcd5a295e6cc837a0850126f2b3c041",
+        "repository": "main",
+        "version": "4.1.1-r0"
+      },
+      "requestedBareName": "ada-libs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 542094,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "/bin/sh",
+            "so:libc.musl-aarch64.so.1",
+            "so:libreadline.so.8"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/bash-5.3.9-r2.apk",
+          "indexControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 3563731,
+          "licenseFromMetadata": "GPL-3.0-or-later",
+          "name": "bash",
+          "originPackage": "bash",
+          "parsedFieldsSHA256": "177bd7fffeb7477dc14251935d515e27f00473961f5b29c0da9746131071986b",
+          "providerPriority": null,
+          "provides": [
+            "cmd:bash=5.3.9-r2"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "e46f9c58a8b49d5fd86b50545269654cf75678d6b4b63c717f7dae6c03ae617f",
+          "repository": "main",
+          "version": "5.3.9-r2"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/bash-5.3.9-r2.apk",
+        "file-size": 542094,
+        "installed-size": 3563731,
+        "license": "GPL-3.0-or-later",
+        "name": "bash",
+        "origin": "bash",
+        "version": "5.3.9-r2"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 542094,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "/bin/sh",
+          "so:libc.musl-aarch64.so.1",
+          "so:libreadline.so.8"
+        ],
+        "indexControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+        "installIf": [],
+        "installedBytesFromMetadata": 3563731,
+        "licenseFromMetadata": "GPL-3.0-or-later",
+        "name": "bash",
+        "originPackage": "bash",
+        "providerPriority": null,
+        "provides": [
+          "cmd:bash=5.3.9-r2"
+        ],
+        "recordSha256": "e0c6068ffe0077e9474f948982a10ad5a4d7f837c9af0f143e08a95b05b993c5",
+        "repository": "main",
+        "version": "5.3.9-r2"
+      },
+      "requestedBareName": "bash",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 424996,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/brotli-libs-1.2.1-r0.apk",
+          "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 988752,
+          "licenseFromMetadata": "MIT",
+          "name": "brotli-libs",
+          "originPackage": "brotli",
+          "parsedFieldsSHA256": "ded8b718f0a28c99fdd37b1752a50052f851f3adeb0d656695f939ec72110c07",
+          "providerPriority": null,
+          "provides": [
+            "so:libbrotlicommon.so.1=1.2.1",
+            "so:libbrotlidec.so.1=1.2.1",
+            "so:libbrotlienc.so.1=1.2.1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "bb688003c0e9b437d78e25b4865492f192fdac3d3c1f3be7ea77127d512c8cdd",
+          "repository": "main",
+          "version": "1.2.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/brotli-libs-1.2.1-r0.apk",
+        "file-size": 424996,
+        "installed-size": 988752,
+        "license": "MIT",
+        "name": "brotli-libs",
+        "origin": "brotli",
+        "version": "1.2.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 424996,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+        "installIf": [],
+        "installedBytesFromMetadata": 988752,
+        "licenseFromMetadata": "MIT",
+        "name": "brotli-libs",
+        "originPackage": "brotli",
+        "providerPriority": null,
+        "provides": [
+          "so:libbrotlicommon.so.1=1.2.1",
+          "so:libbrotlidec.so.1=1.2.1",
+          "so:libbrotlienc.so.1=1.2.1"
+        ],
+        "recordSha256": "c4fab969755d9f98ec94722f55bf70e26089262f82a1a4fdb7250a0124c8f7b9",
+        "repository": "main",
+        "version": "1.2.1-r0"
+      },
+      "requestedBareName": "brotli-libs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 111043,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/c-ares-1.34.9-r0.apk",
+          "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+          "installIf": [],
+          "installedBytesFromMetadata": 263952,
+          "licenseFromMetadata": "MIT",
+          "name": "c-ares",
+          "originPackage": "c-ares",
+          "parsedFieldsSHA256": "0b328c58a917d75c4f0078acc2d4bab9f1c294678d4d6a9704edba914550deec",
+          "providerPriority": null,
+          "provides": [
+            "so:libcares.so.2=2.19.8"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "0db3efd8c667437aa9cec22d06dae0260f29eb9e5e8aa04953eab6858ecb109f",
+          "repository": "main",
+          "version": "1.34.9-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/c-ares-1.34.9-r0.apk",
+        "file-size": 111043,
+        "installed-size": 263952,
+        "license": "MIT",
+        "name": "c-ares",
+        "origin": "c-ares",
+        "version": "1.34.9-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 111043,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+        "installIf": [],
+        "installedBytesFromMetadata": 263952,
+        "licenseFromMetadata": "MIT",
+        "name": "c-ares",
+        "originPackage": "c-ares",
+        "providerPriority": null,
+        "provides": [
+          "so:libcares.so.2=2.19.8"
+        ],
+        "recordSha256": "03480e6ab1caa16b5b5ea4c39d5f073552c9ee8760893db543aef25c1e6ec255",
+        "repository": "main",
+        "version": "1.34.9-r0"
+      },
+      "requestedBareName": "c-ares",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 130930,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "/bin/sh",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ca-certificates-20261020-r0.apk",
+          "indexControlChecksum": "Q1ur8DN7z5G8Vq5thONYF6oFZbnT8=",
+          "installIf": [],
+          "installedBytesFromMetadata": 318601,
+          "licenseFromMetadata": "MPL-2.0 AND MIT",
+          "name": "ca-certificates",
+          "originPackage": "ca-certificates",
+          "parsedFieldsSHA256": "4b4d0fdfbddfcdabe4b9b193513bf3ea9180bc8963ea75bf705742f53a2f433f",
+          "providerPriority": null,
+          "provides": [
+            "cmd:c_rehash=20261020-r0",
+            "cmd:update-ca-certificates=20261020-r0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "c6c04e3bb089aa569db3e94700c331b1b2f46d2d474e56d9bdfdcde8d5ee3c0f",
+          "repository": "main",
+          "version": "20261020-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ca-certificates-20261020-r0.apk",
+        "file-size": 130930,
+        "installed-size": 318601,
+        "license": "MPL-2.0 AND MIT",
+        "name": "ca-certificates",
+        "origin": "ca-certificates",
+        "version": "20261020-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 130930,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "/bin/sh",
+          "so:libc.musl-aarch64.so.1",
+          "so:libcrypto.so.3"
+        ],
+        "indexControlChecksum": "Q1ur8DN7z5G8Vq5thONYF6oFZbnT8=",
+        "installIf": [],
+        "installedBytesFromMetadata": 318601,
+        "licenseFromMetadata": "MPL-2.0 AND MIT",
+        "name": "ca-certificates",
+        "originPackage": "ca-certificates",
+        "providerPriority": null,
+        "provides": [
+          "cmd:c_rehash=20261020-r0",
+          "cmd:update-ca-certificates=20261020-r0"
+        ],
+        "recordSha256": "1872d1510334191476d82c7fd178e75aeffb38538294d64157875d037a13e98a",
+        "repository": "main",
+        "version": "20261020-r0"
+      },
+      "requestedBareName": "ca-certificates",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 3771020,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libcurl.so.4",
+            "so:libexpat.so.1",
+            "so:libpcre2-8.so.0",
+            "so:libz.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/git-2.56.1-r0.apk",
+          "indexControlChecksum": "Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=",
+          "installIf": [],
+          "installedBytesFromMetadata": 7592096,
+          "licenseFromMetadata": "GPL-2.0-only",
+          "name": "git",
+          "originPackage": "git",
+          "parsedFieldsSHA256": "781dde348d70d50db69839cd9788e4ff720bef8e09b8e1ccd48de4a1d16c9b42",
+          "providerPriority": null,
+          "provides": [
+            "cmd:git-receive-pack=2.56.1-r0",
+            "cmd:git-shell=2.56.1-r0",
+            "cmd:git-upload-archive=2.56.1-r0",
+            "cmd:git-upload-pack=2.56.1-r0",
+            "cmd:git=2.56.1-r0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "6e8d6274c85efb55a3a4d8ceb4b889e7052e940f016d6717d2c50da7203bc6e4",
+          "repository": "main",
+          "version": "2.56.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/git-2.56.1-r0.apk",
+        "file-size": 3771020,
+        "installed-size": 7592096,
+        "license": "GPL-2.0-only",
+        "name": "git",
+        "origin": "git",
+        "version": "2.56.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 3771020,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libcurl.so.4",
+          "so:libexpat.so.1",
+          "so:libpcre2-8.so.0",
+          "so:libz.so.1"
+        ],
+        "indexControlChecksum": "Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=",
+        "installIf": [],
+        "installedBytesFromMetadata": 7592096,
+        "licenseFromMetadata": "GPL-2.0-only",
+        "name": "git",
+        "originPackage": "git",
+        "providerPriority": null,
+        "provides": [
+          "cmd:git-receive-pack=2.56.1-r0",
+          "cmd:git-shell=2.56.1-r0",
+          "cmd:git-upload-archive=2.56.1-r0",
+          "cmd:git-upload-pack=2.56.1-r0",
+          "cmd:git=2.56.1-r0"
+        ],
+        "recordSha256": "189f103d6160054ca71acc5b877457241b8a30e4c10d16b7f4a02be21ece1d28",
+        "repository": "main",
+        "version": "2.56.1-r0"
+      },
+      "requestedBareName": "git",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 10813,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/git-init-template-2.56.1-r0.apk",
+          "indexControlChecksum": "Q17VIM6ndC/CQje5GrUa4JCMhfUWs=",
+          "installIf": [
+            "git=2.56.1-r0"
+          ],
+          "installedBytesFromMetadata": 22490,
+          "licenseFromMetadata": "GPL-2.0-only",
+          "name": "git-init-template",
+          "originPackage": "git",
+          "parsedFieldsSHA256": "af259eb3863ff8f52c8d7924aaa29886c640806eaae0ddb44fb6ae64a10faf98",
+          "providerPriority": null,
+          "provides": [],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "f77995ace4e29967fdcb077dd0ec4ec950ec415a1453b818715487501e8c438d",
+          "repository": "main",
+          "version": "2.56.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/git-init-template-2.56.1-r0.apk",
+        "file-size": 10813,
+        "installed-size": 22490,
+        "license": "GPL-2.0-only",
+        "name": "git-init-template",
+        "origin": "git",
+        "version": "2.56.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 10813,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [],
+        "indexControlChecksum": "Q17VIM6ndC/CQje5GrUa4JCMhfUWs=",
+        "installIf": [
+          "git=2.56.1-r0"
+        ],
+        "installedBytesFromMetadata": 22490,
+        "licenseFromMetadata": "GPL-2.0-only",
+        "name": "git-init-template",
+        "originPackage": "git",
+        "provides": [],
+        "recordSha256": "9935e97b271b93c503123ca796d0e9728d405a57d57c3fe116ef9c42e0e1206a",
+        "repository": "main",
+        "version": "2.56.1-r0"
+      },
+      "requestedBareName": "git-init-template",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 24032,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libz.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/hdrhistogram-c-0.12.1-r0.apk",
+          "indexControlChecksum": "Q1ouviD8B7JDgIiHPRKx5bFIfGwnM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67400,
+          "licenseFromMetadata": "BSD-2-Clause",
+          "name": "hdrhistogram-c",
+          "originPackage": "hdrhistogram-c",
+          "parsedFieldsSHA256": "783cb74949514a73fa35af5652a3b5fbd9f1c670b6904574ccf585a07c1ceb04",
+          "providerPriority": null,
+          "provides": [
+            "so:libhdr_histogram.so.6=6.5.4"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "b0cb10d47e75e625d67ba21b37a5c5e4e83344588af7b91d3221086b1e8a65a7",
+          "repository": "main",
+          "version": "0.12.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/hdrhistogram-c-0.12.1-r0.apk",
+        "file-size": 24032,
+        "installed-size": 67400,
+        "license": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "origin": "hdrhistogram-c",
+        "version": "0.12.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 24032,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libz.so.1"
+        ],
+        "indexControlChecksum": "Q1ouviD8B7JDgIiHPRKx5bFIfGwnM=",
+        "installIf": [],
+        "installedBytesFromMetadata": 67400,
+        "licenseFromMetadata": "BSD-2-Clause",
+        "name": "hdrhistogram-c",
+        "originPackage": "hdrhistogram-c",
+        "providerPriority": null,
+        "provides": [
+          "so:libhdr_histogram.so.6=6.5.4"
+        ],
+        "recordSha256": "6322b55d5a9d8e9f25feaa91bc95c2bc76cbea9eccaa572ae6ce8db9620d9601",
+        "repository": "main",
+        "version": "0.12.1-r0"
+      },
+      "requestedBareName": "hdrhistogram-c",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 12731144,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/icu-data-full-78.3-r0.apk",
+          "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+          "installIf": [],
+          "installedBytesFromMetadata": 33107232,
+          "licenseFromMetadata": "ICU",
+          "name": "icu-data-full",
+          "originPackage": "icu",
+          "parsedFieldsSHA256": "5a85c333d65c69182498a577598b250e88e7aea2d315ba9ec239700b5e6c738f",
+          "providerPriority": "10",
+          "provides": [
+            "icu-data=78.3-r0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "357938f2ed22da5d4c018087980a60ec61a35a283bfd45eeca3fbd318792ce76",
+          "repository": "main",
+          "version": "78.3-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/icu-data-full-78.3-r0.apk",
+        "file-size": 12731144,
+        "installed-size": 33107232,
+        "license": "ICU",
+        "name": "icu-data-full",
+        "origin": "icu",
+        "version": "78.3-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 12731144,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [],
+        "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+        "installIf": [],
+        "installedBytesFromMetadata": 33107232,
+        "licenseFromMetadata": "ICU",
+        "name": "icu-data-full",
+        "originPackage": "icu",
+        "providerPriority": "10",
+        "provides": [
+          "icu-data=78.3-r0"
+        ],
+        "recordSha256": "4bcac703c156d70eef61b05715ed161fdb6b9b41eee29fa82ec4240024434c53",
+        "repository": "main",
+        "version": "78.3-r0"
+      },
+      "requestedBareName": "icu-data-full",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1957353,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "icu-data=78.3-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/icu-libs-78.3-r0.apk",
+          "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 5184720,
+          "licenseFromMetadata": "ICU",
+          "name": "icu-libs",
+          "originPackage": "icu",
+          "parsedFieldsSHA256": "5fd64be7a5794b873a60028c6f25d08d701c4e0cbebb5d8077e96bf3e9dc8af4",
+          "providerPriority": null,
+          "provides": [
+            "so:libicudata.so.78=78.3",
+            "so:libicui18n.so.78=78.3",
+            "so:libicuio.so.78=78.3",
+            "so:libicuuc.so.78=78.3"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "f06cfb30250e52a36a65fb7e0cc9b6a995deb886e8c13f2a556544c47952a230",
+          "repository": "main",
+          "version": "78.3-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/icu-libs-78.3-r0.apk",
+        "file-size": 1957353,
+        "installed-size": 5184720,
+        "license": "ICU",
+        "name": "icu-libs",
+        "origin": "icu",
+        "version": "78.3-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 1957353,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "icu-data=78.3-r0",
+          "so:libc.musl-aarch64.so.1",
+          "so:libgcc_s.so.1",
+          "so:libstdc++.so.6"
+        ],
+        "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+        "installIf": [],
+        "installedBytesFromMetadata": 5184720,
+        "licenseFromMetadata": "ICU",
+        "name": "icu-libs",
+        "originPackage": "icu",
+        "providerPriority": null,
+        "provides": [
+          "so:libicudata.so.78=78.3",
+          "so:libicui18n.so.78=78.3",
+          "so:libicuio.so.78=78.3",
+          "so:libicuuc.so.78=78.3"
+        ],
+        "recordSha256": "db32cd4d1ccc4684dfd61ae43a1cb0bfd8a7acf51faa8a29f2430040905abfcf",
+        "repository": "main",
+        "version": "78.3-r0"
+      },
+      "requestedBareName": "icu-libs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 34259,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libbz2-1.0.8-r6.apk",
+          "indexControlChecksum": "Q14p2p7lLtDiIE0Teq2+XGbjgjpFA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 70320,
+          "licenseFromMetadata": "bzip2-1.0.6",
+          "name": "libbz2",
+          "originPackage": "bzip2",
+          "parsedFieldsSHA256": "48e87e02b10976d608b8e1369b517e048054f6119a6950288e75f38b3b9befb7",
+          "providerPriority": null,
+          "provides": [
+            "so:libbz2.so.1=1.0.8"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "74d628ed2e4b337691f84149e8cd41d267a9c1e1c3cf25ba25d03bcd5f4b1a2d",
+          "repository": "main",
+          "version": "1.0.8-r6"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "33283848034c9885d984c8e8697c645c57324938",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libbz2-1.0.8-r6.apk",
+        "file-size": 34259,
+        "installed-size": 70320,
+        "license": "bzip2-1.0.6",
+        "name": "libbz2",
+        "origin": "bzip2",
+        "version": "1.0.8-r6"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 34259,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q14p2p7lLtDiIE0Teq2+XGbjgjpFA=",
+        "installIf": [],
+        "installedBytesFromMetadata": 70320,
+        "licenseFromMetadata": "bzip2-1.0.6",
+        "name": "libbz2",
+        "originPackage": "bzip2",
+        "providerPriority": null,
+        "provides": [
+          "so:libbz2.so.1=1.0.8"
+        ],
+        "recordSha256": "51c5569b42cb7023c5e2cb10db0bb5092439d583d5ef99450d0b0e332a877abd",
+        "repository": "main",
+        "version": "1.0.8-r6"
+      },
+      "requestedBareName": "libbz2",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 365705,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ca-certificates-bundle",
+            "so:libbrotlidec.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcares.so.2",
+            "so:libcrypto.so.3",
+            "so:libidn2.so.0",
+            "so:libnghttp2.so.14",
+            "so:libpsl.so.5",
+            "so:libssl.so.3",
+            "so:libz.so.1",
+            "so:libzstd.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libcurl-8.23.0-r0.apk",
+          "indexControlChecksum": "Q1fj86YuH3BjY0PnBciSjsMDaqOzE=",
+          "installIf": [],
+          "installedBytesFromMetadata": 791931,
+          "licenseFromMetadata": "curl",
+          "name": "libcurl",
+          "originPackage": "curl",
+          "parsedFieldsSHA256": "3f79afe899f1fc6ab875ce06cd496d8f2c9f23a70422362c3d6fd50ef01dc5eb",
+          "providerPriority": null,
+          "provides": [
+            "so:libcurl.so.4=4.8.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "f0b50ee2df45ce86d458fb694cd5ba2e170355cda8b2fc46718090fb2171740c",
+          "repository": "main",
+          "version": "8.23.0-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libcurl-8.23.0-r0.apk",
+        "file-size": 365705,
+        "installed-size": 791931,
+        "license": "curl",
+        "name": "libcurl",
+        "origin": "curl",
+        "version": "8.23.0-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 365705,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "ca-certificates-bundle",
+          "so:libbrotlidec.so.1",
+          "so:libc.musl-aarch64.so.1",
+          "so:libcares.so.2",
+          "so:libcrypto.so.3",
+          "so:libidn2.so.0",
+          "so:libnghttp2.so.14",
+          "so:libpsl.so.5",
+          "so:libssl.so.3",
+          "so:libz.so.1",
+          "so:libzstd.so.1"
+        ],
+        "indexControlChecksum": "Q1fj86YuH3BjY0PnBciSjsMDaqOzE=",
+        "installIf": [],
+        "installedBytesFromMetadata": 791931,
+        "licenseFromMetadata": "curl",
+        "name": "libcurl",
+        "originPackage": "curl",
+        "providerPriority": null,
+        "provides": [
+          "so:libcurl.so.4=4.8.0"
+        ],
+        "recordSha256": "219975136a48613ca6070fc312d8fecf07934f2ed7762b40894a97e1a77ab3f6",
+        "repository": "main",
+        "version": "8.23.0-r0"
+      },
+      "requestedBareName": "libcurl",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 65801,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libexpat-2.11.0-r0.apk",
+          "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198392,
+          "licenseFromMetadata": "MIT",
+          "name": "libexpat",
+          "originPackage": "expat",
+          "parsedFieldsSHA256": "57dbe88a4cb99682b8475903d24a16bf2a93a503b83538933254ff6e2f59cf76",
+          "providerPriority": null,
+          "provides": [
+            "so:libexpat.so.1=1.14.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "06b4b5e2570c19052adce111abc71ad95bd80493aa70ec9c74988669bfff94b3",
+          "repository": "main",
+          "version": "2.11.0-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "17a850105cb64f89503b8f0735b3330a65830387",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libexpat-2.11.0-r0.apk",
+        "file-size": 65801,
+        "installed-size": 198392,
+        "license": "MIT",
+        "name": "libexpat",
+        "origin": "expat",
+        "version": "2.11.0-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 65801,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+        "installIf": [],
+        "installedBytesFromMetadata": 198392,
+        "licenseFromMetadata": "MIT",
+        "name": "libexpat",
+        "originPackage": "expat",
+        "providerPriority": null,
+        "provides": [
+          "so:libexpat.so.1=1.14.0"
+        ],
+        "recordSha256": "8c2736d1219cb0404d2175024bcd9ff68a2e4a0526da1c3ccb9025f83ee48b6c",
+        "repository": "main",
+        "version": "2.11.0-r0"
+      },
+      "requestedBareName": "libexpat",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 19087,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libffi-3.8.2-r1.apk",
+          "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67544,
+          "licenseFromMetadata": "MIT",
+          "name": "libffi",
+          "originPackage": "libffi",
+          "parsedFieldsSHA256": "7905e3ad0a72039b794e5ec9bd6f41f2562282123da0e39a5fe325ac75d7b6f8",
+          "providerPriority": null,
+          "provides": [
+            "so:libffi.so.8=8.5.2"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "f94f89070fa556e8ce69d57c82f519e9f1152af8a2f86f4e4afbf1f80d4f5e64",
+          "repository": "main",
+          "version": "3.8.2-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libffi-3.8.2-r1.apk",
+        "file-size": 19087,
+        "installed-size": 67544,
+        "license": "MIT",
+        "name": "libffi",
+        "origin": "libffi",
+        "version": "3.8.2-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 19087,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+        "installIf": [],
+        "installedBytesFromMetadata": 67544,
+        "licenseFromMetadata": "MIT",
+        "name": "libffi",
+        "originPackage": "libffi",
+        "providerPriority": null,
+        "provides": [
+          "so:libffi.so.8=8.5.2"
+        ],
+        "recordSha256": "2a1d73bb8bda180e2653aee7345f6c2c3c9c775d8f24a2159996beb8768aa7ae",
+        "repository": "main",
+        "version": "3.8.2-r1"
+      },
+      "requestedBareName": "libffi",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 66314,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libgcc-15.2.0-r9.apk",
+          "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+          "installIf": [],
+          "installedBytesFromMetadata": 133008,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "originPackage": "gcc",
+          "parsedFieldsSHA256": "c068fd9b8bc073b332b103feb51dd200fa64a23f0da0dde2520f0bd27cefd5ec",
+          "providerPriority": null,
+          "provides": [
+            "so:libgcc_s.so.1=1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "159293114654ca1dddad2ab62d61f21205dba1e452e43e857a68e025eac1a4dd",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libgcc-15.2.0-r9.apk",
+        "file-size": 66314,
+        "installed-size": 133008,
+        "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+        "name": "libgcc",
+        "origin": "gcc",
+        "version": "15.2.0-r9"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 66314,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+        "installIf": [],
+        "installedBytesFromMetadata": 133008,
+        "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+        "name": "libgcc",
+        "originPackage": "gcc",
+        "providerPriority": null,
+        "provides": [
+          "so:libgcc_s.so.1=1"
+        ],
+        "recordSha256": "62922df6bd79d0084251924f79a3b8b2480517d4c789b5d4aa3d657c93fd53ce",
+        "repository": "main",
+        "version": "15.2.0-r9"
+      },
+      "requestedBareName": "libgcc",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 105432,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libunistring.so.5"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libidn2-2.3.8-r0.apk",
+          "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198640,
+          "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "originPackage": "libidn2",
+          "parsedFieldsSHA256": "147aa6794f07acd73dd643a9b56868281f75a630c0ec550be01e956735a13b84",
+          "providerPriority": null,
+          "provides": [
+            "so:libidn2.so.0=0.4.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "a1aeb833490e299670515c76cc8c4305b5355b2a46f38b3faed33f2f5dd35a32",
+          "repository": "main",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libidn2-2.3.8-r0.apk",
+        "file-size": 105432,
+        "installed-size": 198640,
+        "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libidn2",
+        "origin": "libidn2",
+        "version": "2.3.8-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 105432,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libunistring.so.5"
+        ],
+        "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+        "installIf": [],
+        "installedBytesFromMetadata": 198640,
+        "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libidn2",
+        "originPackage": "libidn2",
+        "providerPriority": null,
+        "provides": [
+          "so:libidn2.so.0=0.4.0"
+        ],
+        "recordSha256": "859f59c827a7e8a98a1816c952add37b458dddda7a38720de326bdd98b5d6e4b",
+        "repository": "main",
+        "version": "2.3.8-r0"
+      },
+      "requestedBareName": "libidn2",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 163842,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ncurses-terminfo-base=6.6_p20261114-r0",
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libncursesw-6.6_p20261114-r0.apk",
+          "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 396160,
+          "licenseFromMetadata": "X11",
+          "name": "libncursesw",
+          "originPackage": "ncurses",
+          "parsedFieldsSHA256": "9b3839be68d39f0ac8cd5b82b53820d309c75d5cbd8e8c47daffa44c0b65e8be",
+          "providerPriority": null,
+          "provides": [
+            "so:libncursesw.so.6=6.6"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "a31e2eff009ab117ac3d294b6cd0104676e9b0d959ecf09405792aca002550c4",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libncursesw-6.6_p20261114-r0.apk",
+        "file-size": 163842,
+        "installed-size": 396160,
+        "license": "X11",
+        "name": "libncursesw",
+        "origin": "ncurses",
+        "version": "6.6_p20261114-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 163842,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "ncurses-terminfo-base=6.6_p20261114-r0",
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+        "installIf": [],
+        "installedBytesFromMetadata": 396160,
+        "licenseFromMetadata": "X11",
+        "name": "libncursesw",
+        "originPackage": "ncurses",
+        "providerPriority": null,
+        "provides": [
+          "so:libncursesw.so.6=6.6"
+        ],
+        "recordSha256": "30ddc49c8d187f7b1a0d7dcb79f6c534653383799c1bdc90f677ac41a0588f72",
+        "repository": "main",
+        "version": "6.6_p20261114-r0"
+      },
+      "requestedBareName": "libncursesw",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 5899,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ncurses-terminfo-base=6.6_p20261114-r0",
+            "so:libc.musl-aarch64.so.1",
+            "so:libncursesw.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libpanelw-6.6_p20261114-r0.apk",
+          "indexControlChecksum": "Q1Ed4tpJqyeY9LnZJ3YVobH+jVdeI=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67168,
+          "licenseFromMetadata": "X11",
+          "name": "libpanelw",
+          "originPackage": "ncurses",
+          "parsedFieldsSHA256": "0dcfacecb7f4d323fb5e94fdd41c5aee25b607e589133a0e274377664049cb2d",
+          "providerPriority": null,
+          "provides": [
+            "so:libpanelw.so.6=6.6"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "d7e739961b187db2acfb1f73b5b2ee313c443dbcb8f228c4276e97eb2af615ec",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libpanelw-6.6_p20261114-r0.apk",
+        "file-size": 5899,
+        "installed-size": 67168,
+        "license": "X11",
+        "name": "libpanelw",
+        "origin": "ncurses",
+        "version": "6.6_p20261114-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 5899,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "ncurses-terminfo-base=6.6_p20261114-r0",
+          "so:libc.musl-aarch64.so.1",
+          "so:libncursesw.so.6"
+        ],
+        "indexControlChecksum": "Q1Ed4tpJqyeY9LnZJ3YVobH+jVdeI=",
+        "installIf": [],
+        "installedBytesFromMetadata": 67168,
+        "licenseFromMetadata": "X11",
+        "name": "libpanelw",
+        "originPackage": "ncurses",
+        "providerPriority": null,
+        "provides": [
+          "so:libpanelw.so.6=6.6"
+        ],
+        "recordSha256": "f2c4f1d76b7b7a9c9dc179a488061d295bfb5e559daadb08dfb79d90545fd908",
+        "repository": "main",
+        "version": "6.6_p20261114-r0"
+      },
+      "requestedBareName": "libpanelw",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 55304,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libidn2.so.0",
+            "so:libunistring.so.5"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libpsl-0.21.5-r3.apk",
+          "indexControlChecksum": "Q1UBqIdMGSg6JpxKJhM8mOxwxL4vA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 132936,
+          "licenseFromMetadata": "MIT",
+          "name": "libpsl",
+          "originPackage": "libpsl",
+          "parsedFieldsSHA256": "9869ca4f74990fc1fa0e8bb24fa6af42e727c6c32f34174e715cd68d714c2e46",
+          "providerPriority": null,
+          "provides": [
+            "so:libpsl.so.5=5.3.5"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "e336e8e433a0dd204ea9d56ae6d2aa297d1adb058e4889177fe7e25f74d0095a",
+          "repository": "main",
+          "version": "0.21.5-r3"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libpsl-0.21.5-r3.apk",
+        "file-size": 55304,
+        "installed-size": 132936,
+        "license": "MIT",
+        "name": "libpsl",
+        "origin": "libpsl",
+        "version": "0.21.5-r3"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 55304,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libidn2.so.0",
+          "so:libunistring.so.5"
+        ],
+        "indexControlChecksum": "Q1UBqIdMGSg6JpxKJhM8mOxwxL4vA=",
+        "installIf": [],
+        "installedBytesFromMetadata": 132936,
+        "licenseFromMetadata": "MIT",
+        "name": "libpsl",
+        "originPackage": "libpsl",
+        "providerPriority": null,
+        "provides": [
+          "so:libpsl.so.5=5.3.5"
+        ],
+        "recordSha256": "9a0fccbce6ef12ff92da31d0656c73b0cc7b17fa071d7e4e9eb29fc7facfdcfb",
+        "repository": "main",
+        "version": "0.21.5-r3"
+      },
+      "requestedBareName": "libpsl",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 908698,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libstdc++-15.2.0-r9.apk",
+          "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+          "installIf": [],
+          "installedBytesFromMetadata": 2820600,
+          "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "originPackage": "gcc",
+          "parsedFieldsSHA256": "5bf24d22e45e719e3203a7b010e8367335dfb43887ab0255d56f943edf5a8727",
+          "providerPriority": null,
+          "provides": [
+            "so:libstdc++.so.6=6.0.34"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "4fc7622b61b844f6bc0a389533d1b7f60b1cce13dfdd78fdaa16b265143801e2",
+          "repository": "main",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libstdc++-15.2.0-r9.apk",
+        "file-size": 908698,
+        "installed-size": 2820600,
+        "license": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+        "name": "libstdc++",
+        "origin": "gcc",
+        "version": "15.2.0-r9"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 908698,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libgcc_s.so.1"
+        ],
+        "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+        "installIf": [],
+        "installedBytesFromMetadata": 2820600,
+        "licenseFromMetadata": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+        "name": "libstdc++",
+        "originPackage": "gcc",
+        "providerPriority": null,
+        "provides": [
+          "so:libstdc++.so.6=6.0.34"
+        ],
+        "recordSha256": "cead77710432b68d1475ad1e6088ee73ed58a407ae423bebddc183bc95db5fb8",
+        "repository": "main",
+        "version": "15.2.0-r9"
+      },
+      "requestedBareName": "libstdc++",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 746257,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libunistring-1.4.2-r0.apk",
+          "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1967944,
+          "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libunistring",
+          "originPackage": "libunistring",
+          "parsedFieldsSHA256": "3687b8484b587063482cfafac2182163ef725daef2eeeeed46415255f6eaf5f5",
+          "providerPriority": null,
+          "provides": [
+            "so:libunistring.so.5=5.2.1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "06567c4a13640dfb373d957ff581097ce3183651241345a5416afe8a17621a86",
+          "repository": "main",
+          "version": "1.4.2-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/libunistring-1.4.2-r0.apk",
+        "file-size": 746257,
+        "installed-size": 1967944,
+        "license": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libunistring",
+        "origin": "libunistring",
+        "version": "1.4.2-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 746257,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+        "installIf": [],
+        "installedBytesFromMetadata": 1967944,
+        "licenseFromMetadata": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+        "name": "libunistring",
+        "originPackage": "libunistring",
+        "providerPriority": null,
+        "provides": [
+          "so:libunistring.so.5=5.2.1"
+        ],
+        "recordSha256": "4e93453d3d8132925e773ad10ac00c5de1ecad85cd550da1b71e95ed027303fe",
+        "repository": "main",
+        "version": "1.4.2-r0"
+      },
+      "requestedBareName": "libunistring",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 22646,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/llhttp-9.4.4-r0.apk",
+          "indexControlChecksum": "Q1Ok0XIDLbPEqBd3KIMoH5C+B93y0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 67240,
+          "licenseFromMetadata": "MIT",
+          "name": "llhttp",
+          "originPackage": "llhttp",
+          "parsedFieldsSHA256": "4dd9b89f1a9f1b255061687e5f0accc11d0b8780670912c6665fc1e11167d25a",
+          "providerPriority": null,
+          "provides": [
+            "so:libllhttp.so.9.4=9.4.4"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "75c2af0a22467b115e8c4659b8dd4108313f6670b6f13868810e7f354405bf3d",
+          "repository": "main",
+          "version": "9.4.4-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/llhttp-9.4.4-r0.apk",
+        "file-size": 22646,
+        "installed-size": 67240,
+        "license": "MIT",
+        "name": "llhttp",
+        "origin": "llhttp",
+        "version": "9.4.4-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 22646,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1Ok0XIDLbPEqBd3KIMoH5C+B93y0=",
+        "installIf": [],
+        "installedBytesFromMetadata": 67240,
+        "licenseFromMetadata": "MIT",
+        "name": "llhttp",
+        "originPackage": "llhttp",
+        "providerPriority": null,
+        "provides": [
+          "so:libllhttp.so.9.4=9.4.4"
+        ],
+        "recordSha256": "517d55053e888b5e0b6feef3b6ac025d60abb0498666f1051df459e5039490d9",
+        "repository": "main",
+        "version": "9.4.4-r0"
+      },
+      "requestedBareName": "llhttp",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 81033,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/mpdecimal-4.0.1-r0.apk",
+          "indexControlChecksum": "Q1RM3xMeJi9HDFZ2W56S/5mXD9MMQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 266272,
+          "licenseFromMetadata": "BSD-2-Clause",
+          "name": "mpdecimal",
+          "originPackage": "mpdecimal",
+          "parsedFieldsSHA256": "906aa5f42ab945b2e9ff4debe2e8a6f34684d6f1b3e1d80096f5de66331292d2",
+          "providerPriority": null,
+          "provides": [
+            "so:libmpdec++.so.4=4.0.1",
+            "so:libmpdec.so.4=4.0.1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "2838932b6d3821bc24642f5415690ecfadb0244dbeedec90e05b8fc5005df7dd",
+          "repository": "main",
+          "version": "4.0.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/mpdecimal-4.0.1-r0.apk",
+        "file-size": 81033,
+        "installed-size": 266272,
+        "license": "BSD-2-Clause",
+        "name": "mpdecimal",
+        "origin": "mpdecimal",
+        "version": "4.0.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 81033,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libgcc_s.so.1",
+          "so:libstdc++.so.6"
+        ],
+        "indexControlChecksum": "Q1RM3xMeJi9HDFZ2W56S/5mXD9MMQ=",
+        "installIf": [],
+        "installedBytesFromMetadata": 266272,
+        "licenseFromMetadata": "BSD-2-Clause",
+        "name": "mpdecimal",
+        "originPackage": "mpdecimal",
+        "providerPriority": null,
+        "provides": [
+          "so:libmpdec++.so.4=4.0.1",
+          "so:libmpdec.so.4=4.0.1"
+        ],
+        "recordSha256": "3547554ce11f614d46632787345906d28ae6b46f2eed6f74f65c73af04c0a73f",
+        "repository": "main",
+        "version": "4.0.1-r0"
+      },
+      "requestedBareName": "mpdecimal",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 22566,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ncurses-terminfo-base-6.6_p20261114-r0.apk",
+          "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+          "installIf": [],
+          "installedBytesFromMetadata": 106044,
+          "licenseFromMetadata": "X11",
+          "name": "ncurses-terminfo-base",
+          "originPackage": "ncurses",
+          "parsedFieldsSHA256": "811e15265ecfd16c56b0a3bee0301cb28f29d358fd7eea76252b2f444da24ff7",
+          "providerPriority": null,
+          "provides": [],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "17fabb2c3739e7b209cd2c7a94aeae5fdf1293441a8769354acc7f04feedf6b8",
+          "repository": "main",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/ncurses-terminfo-base-6.6_p20261114-r0.apk",
+        "file-size": 22566,
+        "installed-size": 106044,
+        "license": "X11",
+        "name": "ncurses-terminfo-base",
+        "origin": "ncurses",
+        "version": "6.6_p20261114-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 22566,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [],
+        "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+        "installIf": [],
+        "installedBytesFromMetadata": 106044,
+        "licenseFromMetadata": "X11",
+        "name": "ncurses-terminfo-base",
+        "originPackage": "ncurses",
+        "providerPriority": null,
+        "provides": [],
+        "recordSha256": "00638af6309a0156545638ff3385c792d1c797a7eced20b4480029c51803cf3e",
+        "repository": "main",
+        "version": "6.6_p20261114-r0"
+      },
+      "requestedBareName": "ncurses-terminfo-base",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 63970,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/nghttp2-libs-1.71.0-r0.apk",
+          "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+          "installIf": [],
+          "installedBytesFromMetadata": 198456,
+          "licenseFromMetadata": "MIT",
+          "name": "nghttp2-libs",
+          "originPackage": "nghttp2",
+          "parsedFieldsSHA256": "ddc626ee7437cdf2664c9cdfba8561c0dca54481695b00880b3f1b1a48932f8d",
+          "providerPriority": null,
+          "provides": [
+            "so:libnghttp2.so.14=14.30.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "1b6b2d6eaa167cf7b1daa19ed93cb85fc6a27e2ccbd4dff7bb567da155d68e2f",
+          "repository": "main",
+          "version": "1.71.0-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/nghttp2-libs-1.71.0-r0.apk",
+        "file-size": 63970,
+        "installed-size": 198456,
+        "license": "MIT",
+        "name": "nghttp2-libs",
+        "origin": "nghttp2",
+        "version": "1.71.0-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 63970,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+        "installIf": [],
+        "installedBytesFromMetadata": 198456,
+        "licenseFromMetadata": "MIT",
+        "name": "nghttp2-libs",
+        "originPackage": "nghttp2",
+        "providerPriority": null,
+        "provides": [
+          "so:libnghttp2.so.14=14.30.0"
+        ],
+        "recordSha256": "8000a354e63758082411993aa5924419653e32b181954b63b9c0ba97f7b15c02",
+        "repository": "main",
+        "version": "1.71.0-r0"
+      },
+      "requestedBareName": "nghttp2-libs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [
+        {
+          "actualPackage": {
+            "aportsCommit": "2d63fb178b4bc39edc384b38d8b18581c8fe3f96",
+            "architecture": "aarch64",
+            "archiveBytesFromMetadata": 26388741,
+            "archiveSHA256": "NOT_DOWNLOADED",
+            "dependencies": [
+              "ca-certificates",
+              "so:libada.so.4",
+              "so:libbrotlidec.so.1",
+              "so:libbrotlienc.so.1",
+              "so:libc.musl-aarch64.so.1",
+              "so:libcares.so.2",
+              "so:libcrypto.so.3",
+              "so:libffi.so.8",
+              "so:libgcc_s.so.1",
+              "so:libhdr_histogram.so.6",
+              "so:libicui18n.so.78",
+              "so:libicuuc.so.78",
+              "so:libllhttp.so.9.4",
+              "so:libnghttp2.so.14",
+              "so:libsimdjson.so.37",
+              "so:libsqlite3.so.0",
+              "so:libssl.so.3",
+              "so:libstdc++.so.6",
+              "so:libuv.so.1",
+              "so:libz.so.1",
+              "so:libzstd.so.1"
+            ],
+            "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/nodejs-current-26.13.1-r2.apk",
+            "indexControlChecksum": "Q1uML3gXqCu7+Aw/bDgd7mYiKr+wM=",
+            "installIf": [],
+            "installedBytesFromMetadata": 72068976,
+            "licenseFromMetadata": "MIT",
+            "name": "nodejs-current",
+            "originPackage": "nodejs-current",
+            "parsedFieldsSHA256": "212dae0560e8c1ad45f912414678492cc6fa43aa7dea6591097336e625e2c719",
+            "providerPriority": "10",
+            "provides": [
+              "nodejs",
+              "cmd:node=26.13.1-r2"
+            ],
+            "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+            "recordTextSHA256": "2261cd5f6fe1521f14cba4d7e4528c1ad7ad21ac0faee811cfaf859ee7d5ba7a",
+            "repository": "community",
+            "version": "26.13.1-r2"
+          },
+          "declaredOperator": "",
+          "declaredToken": "nodejs",
+          "declaredVersion": "",
+          "providedName": "nodejs",
+          "sourceFilter": "EXCLUDED by query.c738: actual package name differs"
+        }
+      ],
+      "alternateProvidedNameRecordCount": 1,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 21441791,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "ca-certificates",
+            "/bin/sh",
+            "so:libada.so.4",
+            "so:libbrotlidec.so.1",
+            "so:libbrotlienc.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcares.so.2",
+            "so:libcrypto.so.3",
+            "so:libffi.so.8",
+            "so:libgcc_s.so.1",
+            "so:libhdr_histogram.so.6",
+            "so:libicui18n.so.78",
+            "so:libicuuc.so.78",
+            "so:libllhttp.so.9.4",
+            "so:libnghttp2.so.14",
+            "so:libsimdjson.so.37",
+            "so:libsimdutf.so.38",
+            "so:libsqlite3.so.0",
+            "so:libssl.so.3",
+            "so:libstdc++.so.6",
+            "so:libz.so.1",
+            "so:libzstd.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/nodejs-26.13.1-r1.apk",
+          "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+          "installIf": [],
+          "installedBytesFromMetadata": 58153648,
+          "licenseFromMetadata": "MIT",
+          "name": "nodejs",
+          "originPackage": "nodejs",
+          "parsedFieldsSHA256": "1bfb03f690f799f3f7f3a49a92fdf3af3ee46ec9c3169e41081ccac97542b986",
+          "providerPriority": "100",
+          "provides": [
+            "nodejs-lts=26.13.1-r1",
+            "cmd:node=26.13.1-r1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "5348a65a3016339fb825b63986e09e5c04a94e4c52b2c129af30ad29df6e5238",
+          "repository": "main",
+          "version": "26.13.1-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/nodejs-26.13.1-r1.apk",
+        "file-size": 21441791,
+        "installed-size": 58153648,
+        "license": "MIT",
+        "name": "nodejs",
+        "origin": "nodejs",
+        "version": "26.13.1-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 21441791,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "ca-certificates",
+          "/bin/sh",
+          "so:libada.so.4",
+          "so:libbrotlidec.so.1",
+          "so:libbrotlienc.so.1",
+          "so:libc.musl-aarch64.so.1",
+          "so:libcares.so.2",
+          "so:libcrypto.so.3",
+          "so:libffi.so.8",
+          "so:libgcc_s.so.1",
+          "so:libhdr_histogram.so.6",
+          "so:libicui18n.so.78",
+          "so:libicuuc.so.78",
+          "so:libllhttp.so.9.4",
+          "so:libnghttp2.so.14",
+          "so:libsimdjson.so.37",
+          "so:libsimdutf.so.38",
+          "so:libsqlite3.so.0",
+          "so:libssl.so.3",
+          "so:libstdc++.so.6",
+          "so:libz.so.1",
+          "so:libzstd.so.1"
+        ],
+        "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+        "installIf": [],
+        "installedBytesFromMetadata": 58153648,
+        "licenseFromMetadata": "MIT",
+        "name": "nodejs",
+        "originPackage": "nodejs",
+        "providerPriority": "100",
+        "provides": [
+          "nodejs-lts=26.13.1-r1",
+          "cmd:node=26.13.1-r1"
+        ],
+        "recordSha256": "058ca0138db066f785bce979b9ec74a92f778f0d8b679712561483d4faa8421b",
+        "repository": "main",
+        "version": "26.13.1-r1"
+      },
+      "requestedBareName": "nodejs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2428162,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "nodejs"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/npm-12.2.3-r0.apk",
+          "indexControlChecksum": "Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=",
+          "installIf": [],
+          "installedBytesFromMetadata": 8833979,
+          "licenseFromMetadata": "Artistic-2.0",
+          "name": "npm",
+          "originPackage": "npm",
+          "parsedFieldsSHA256": "c8a6ea6b153a63efef07f373f0e8252676e006564f920afb176a5bb1ca6f8498",
+          "providerPriority": null,
+          "provides": [
+            "cmd:node-gyp=12.2.3-r0",
+            "cmd:npm=12.2.3-r0",
+            "cmd:npx=12.2.3-r0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "d380fcd7c412034e95c6bc770ad4928c6e081b6305829fc4f4f48b732dd2e911",
+          "repository": "community",
+          "version": "12.2.3-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/npm-12.2.3-r0.apk",
+        "file-size": 2428162,
+        "installed-size": 8833979,
+        "license": "Artistic-2.0",
+        "name": "npm",
+        "origin": "npm",
+        "version": "12.2.3-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 2428162,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "nodejs"
+        ],
+        "indexControlChecksum": "Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=",
+        "installIf": [],
+        "installedBytesFromMetadata": 8833979,
+        "licenseFromMetadata": "Artistic-2.0",
+        "name": "npm",
+        "originPackage": "npm",
+        "providerPriority": null,
+        "provides": [
+          "cmd:node-gyp=12.2.3-r0",
+          "cmd:npm=12.2.3-r0",
+          "cmd:npx=12.2.3-r0"
+        ],
+        "recordSha256": "f97b0f4397f640406af785fb9d2dce2919513dfccf97a4e61f2a5361d50d0a0b",
+        "repository": "community",
+        "version": "12.2.3-r0"
+      },
+      "requestedBareName": "npm",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 320291,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/pcre2-10.49-r0.apk",
+          "indexControlChecksum": "Q129qUBDbBx0hWFK0n6rvlIqAZ0rM=",
+          "installIf": [],
+          "installedBytesFromMetadata": 855784,
+          "licenseFromMetadata": "BSD-3-Clause",
+          "name": "pcre2",
+          "originPackage": "pcre2",
+          "parsedFieldsSHA256": "92fb4899b625d8a00c164b16618e709d1005e93622391aff5b2492605ac4b568",
+          "providerPriority": null,
+          "provides": [
+            "so:libpcre2-8.so.0=0.16.1",
+            "so:libpcre2-posix.so.3=3.0.9"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "7808a0bc1950b4451c4536855f2630a808956dc28c8b48411e00df2088093242",
+          "repository": "main",
+          "version": "10.49-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/pcre2-10.49-r0.apk",
+        "file-size": 320291,
+        "installed-size": 855784,
+        "license": "BSD-3-Clause",
+        "name": "pcre2",
+        "origin": "pcre2",
+        "version": "10.49-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 320291,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q129qUBDbBx0hWFK0n6rvlIqAZ0rM=",
+        "installIf": [],
+        "installedBytesFromMetadata": 855784,
+        "licenseFromMetadata": "BSD-3-Clause",
+        "name": "pcre2",
+        "originPackage": "pcre2",
+        "providerPriority": null,
+        "provides": [
+          "so:libpcre2-8.so.0=0.16.1",
+          "so:libpcre2-posix.so.3=3.0.9"
+        ],
+        "recordSha256": "292ca80de5a2061dd61bc48320894aac6b8c511008e8307d966957b40ae252d9",
+        "repository": "main",
+        "version": "10.49-r0"
+      },
+      "requestedBareName": "pcre2",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1672644,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "python3",
+            "python3~3.14"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/py3-pip-26.2.1-r1.apk",
+          "indexControlChecksum": "Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=",
+          "installIf": [],
+          "installedBytesFromMetadata": 5667068,
+          "licenseFromMetadata": "MIT",
+          "name": "py3-pip",
+          "originPackage": "py3-pip",
+          "parsedFieldsSHA256": "97a307993a1719945163345d89f277690b009b13f95b96dc0428ead3db0c4873",
+          "providerPriority": null,
+          "provides": [
+            "py-pip=26.2.1-r1",
+            "cmd:pip3=26.2.1-r1",
+            "cmd:pip=26.2.1-r1",
+            "py3.14:pip=26.2.1-r1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "219d4cd6481173f05405ac03402c9e9a1693d6a62a4bb93619814304062b0e8f",
+          "repository": "main",
+          "version": "26.2.1-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/py3-pip-26.2.1-r1.apk",
+        "file-size": 1672644,
+        "installed-size": 5667068,
+        "license": "MIT",
+        "name": "py3-pip",
+        "origin": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 1672644,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "python3",
+          "python3~3.14"
+        ],
+        "indexControlChecksum": "Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=",
+        "installIf": [],
+        "installedBytesFromMetadata": 5667068,
+        "licenseFromMetadata": "MIT",
+        "name": "py3-pip",
+        "originPackage": "py3-pip",
+        "providerPriority": null,
+        "provides": [
+          "py-pip=26.2.1-r1",
+          "cmd:pip3=26.2.1-r1",
+          "cmd:pip=26.2.1-r1",
+          "py3.14:pip=26.2.1-r1"
+        ],
+        "recordSha256": "2fb0a7688c59d945003a2fd56bf9f69c18d77f352068af55950ff08a98fda473",
+        "repository": "main",
+        "version": "26.2.1-r1"
+      },
+      "requestedBareName": "py3-pip",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 2265211,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "python3~3.14"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/py3-pip-pyc-26.2.1-r1.apk",
+          "indexControlChecksum": "Q1GbffRfzxr4aqwsqwR7Kfz1JOzNQ=",
+          "installIf": [
+            "py3-pip=26.2.1-r1",
+            "pyc"
+          ],
+          "installedBytesFromMetadata": 5781899,
+          "licenseFromMetadata": "MIT",
+          "name": "py3-pip-pyc",
+          "originPackage": "py3-pip",
+          "parsedFieldsSHA256": "e8b181c12a11af78178d564f0d665c754adbe004a30da4526d4b4d95c958d7fe",
+          "providerPriority": null,
+          "provides": [],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "687c7d4606a2cd2e77c5d6929ddcb86b62b6fea74a503f07b39f5d859cf5074c",
+          "repository": "main",
+          "version": "26.2.1-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/py3-pip-pyc-26.2.1-r1.apk",
+        "file-size": 2265211,
+        "installed-size": 5781899,
+        "license": "MIT",
+        "name": "py3-pip-pyc",
+        "origin": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 2265211,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "python3~3.14"
+        ],
+        "indexControlChecksum": "Q1GbffRfzxr4aqwsqwR7Kfz1JOzNQ=",
+        "installIf": [
+          "py3-pip=26.2.1-r1",
+          "pyc"
+        ],
+        "installedBytesFromMetadata": 5781899,
+        "licenseFromMetadata": "MIT",
+        "name": "py3-pip-pyc",
+        "originPackage": "py3-pip",
+        "provides": [],
+        "recordSha256": "5cc4a7bb924d47ae7f7f96557a2a73c72d4fae247a886ffab4f08ad18dc7870a",
+        "repository": "main",
+        "version": "26.2.1-r1"
+      },
+      "requestedBareName": "py3-pip-pyc",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1254,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/pyc-3.14.10-r1.apk",
+          "indexControlChecksum": "Q1lHGnEv3V2JkgtMSknH170Vngk4k=",
+          "installIf": [],
+          "installedBytesFromMetadata": 0,
+          "licenseFromMetadata": "PSF-2.0",
+          "name": "pyc",
+          "originPackage": "python3",
+          "parsedFieldsSHA256": "9869b099c6f49af447de45734ad6a0789f53d25849be9f7eef5969c2546493eb",
+          "providerPriority": null,
+          "provides": [],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "4a14242885b8b79a6ff6db4dea4b4a30e9b5235ab4e54e6b994795ec6f108cb1",
+          "repository": "main",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [
+        "Original query mismatch: installed-size"
+      ],
+      "metadataUniqueBeforeBareNameFetch": false,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/pyc-3.14.10-r1.apk",
+        "file-size": 1254,
+        "license": "PSF-2.0",
+        "name": "pyc",
+        "origin": "python3",
+        "version": "3.14.10-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 1254,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [],
+        "indexControlChecksum": "Q1lHGnEv3V2JkgtMSknH170Vngk4k=",
+        "installIf": [],
+        "installedBytesFromMetadata": 0,
+        "licenseFromMetadata": "PSF-2.0",
+        "name": "pyc",
+        "originPackage": "python3",
+        "provides": [],
+        "recordSha256": "0b1782712bf92426916f0586b8fdbce468a60622c6f0715ca8484dff6fab443f",
+        "repository": "main",
+        "version": "3.14.10-r1"
+      },
+      "requestedBareName": "pyc",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 8394781,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "libssl3>=3.3.0",
+            "libexpat>=2.9.0",
+            "so:libbz2.so.1",
+            "so:libc.musl-aarch64.so.1",
+            "so:libcrypto.so.3",
+            "so:libexpat.so.1",
+            "so:libffi.so.8",
+            "so:liblzma.so.5",
+            "so:libmpdec.so.4",
+            "so:libncursesw.so.6",
+            "so:libpanelw.so.6",
+            "so:libreadline.so.8",
+            "so:libsqlite3.so.0",
+            "so:libssl.so.3",
+            "so:libz.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-3.14.10-r1.apk",
+          "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 26403910,
+          "licenseFromMetadata": "PSF-2.0",
+          "name": "python3",
+          "originPackage": "python3",
+          "parsedFieldsSHA256": "dd407f046bac81e49a980287620f4c54aa4603eaa0e828035a0bcad101d615a0",
+          "providerPriority": null,
+          "provides": [
+            "pythonispython3=3.14.10-r1",
+            "cmd:pydoc3.14=3.14.10-r1",
+            "cmd:pydoc3=3.14.10-r1",
+            "cmd:python3.14=3.14.10-r1",
+            "cmd:python3=3.14.10-r1",
+            "cmd:python=3.14.10-r1",
+            "so:libpython3.14.so.1.0=1.0",
+            "so:libpython3.so=0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "5a7beeeb30af87e6c2bd49332fdf693bdaeb303e970eb5445d1b6cfce51f6e5c",
+          "repository": "main",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-3.14.10-r1.apk",
+        "file-size": 8394781,
+        "installed-size": 26403910,
+        "license": "PSF-2.0",
+        "name": "python3",
+        "origin": "python3",
+        "version": "3.14.10-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 8394781,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "libssl3>=3.3.0",
+          "libexpat>=2.9.0",
+          "so:libbz2.so.1",
+          "so:libc.musl-aarch64.so.1",
+          "so:libcrypto.so.3",
+          "so:libexpat.so.1",
+          "so:libffi.so.8",
+          "so:liblzma.so.5",
+          "so:libmpdec.so.4",
+          "so:libncursesw.so.6",
+          "so:libpanelw.so.6",
+          "so:libreadline.so.8",
+          "so:libsqlite3.so.0",
+          "so:libssl.so.3",
+          "so:libz.so.1"
+        ],
+        "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+        "installIf": [],
+        "installedBytesFromMetadata": 26403910,
+        "licenseFromMetadata": "PSF-2.0",
+        "name": "python3",
+        "originPackage": "python3",
+        "providerPriority": null,
+        "provides": [
+          "pythonispython3=3.14.10-r1",
+          "cmd:pydoc3.14=3.14.10-r1",
+          "cmd:pydoc3=3.14.10-r1",
+          "cmd:python3.14=3.14.10-r1",
+          "cmd:python3=3.14.10-r1",
+          "cmd:python=3.14.10-r1",
+          "so:libpython3.14.so.1.0=1.0",
+          "so:libpython3.so=0"
+        ],
+        "recordSha256": "2f773780270d9e94bef9220a537bc47f2994b00d7216fab9d2df792359de5015",
+        "repository": "main",
+        "version": "3.14.10-r1"
+      },
+      "requestedBareName": "python3",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 1317,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "python3-pycache-pyc0=3.14.10-r1",
+            "pyc"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-pyc-3.14.10-r1.apk",
+          "indexControlChecksum": "Q1blORY5uPDjD2WtpOB6EeLvOgzQE=",
+          "installIf": [
+            "python3=3.14.10-r1"
+          ],
+          "installedBytesFromMetadata": 0,
+          "licenseFromMetadata": "PSF-2.0",
+          "name": "python3-pyc",
+          "originPackage": "python3",
+          "parsedFieldsSHA256": "3fd9e756dce9340b6068eac4f970c03389bb644c06e788420a05866e0ed44551",
+          "providerPriority": null,
+          "provides": [
+            "python3-tkinter-pyc=3.14.10-r1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "60cd6040aacc9f8af0e33d5c3c2f278e1d6cf770ad87b423ae5a3932d7439de3",
+          "repository": "main",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [
+        "Original query mismatch: installed-size"
+      ],
+      "metadataUniqueBeforeBareNameFetch": false,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-pyc-3.14.10-r1.apk",
+        "file-size": 1317,
+        "license": "PSF-2.0",
+        "name": "python3-pyc",
+        "origin": "python3",
+        "version": "3.14.10-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 1317,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "python3-pycache-pyc0=3.14.10-r1",
+          "pyc"
+        ],
+        "indexControlChecksum": "Q1blORY5uPDjD2WtpOB6EeLvOgzQE=",
+        "installIf": [
+          "python3=3.14.10-r1"
+        ],
+        "installedBytesFromMetadata": 0,
+        "licenseFromMetadata": "PSF-2.0",
+        "name": "python3-pyc",
+        "originPackage": "python3",
+        "provides": [
+          "python3-tkinter-pyc=3.14.10-r1"
+        ],
+        "recordSha256": "da94ad93626c4970b254eac49c04796cad0f86739118d21a49c39309700f499e",
+        "repository": "main",
+        "version": "3.14.10-r1"
+      },
+      "requestedBareName": "python3-pyc",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 4641738,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-pycache-pyc0-3.14.10-r1.apk",
+          "indexControlChecksum": "Q1iK3ASRuBHmwsLBNzg3ptjsMcap0=",
+          "installIf": [],
+          "installedBytesFromMetadata": 12096172,
+          "licenseFromMetadata": "PSF-2.0",
+          "name": "python3-pycache-pyc0",
+          "originPackage": "python3",
+          "parsedFieldsSHA256": "b097cda9c17d6c0b8c32609245d1bf11cce1874372ab412aafd938f45604c178",
+          "providerPriority": null,
+          "provides": [],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "267a5de2fb743e0da35a5c3cff973e0f218d720086e7b273d47a7282810ff6a1",
+          "repository": "main",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/python3-pycache-pyc0-3.14.10-r1.apk",
+        "file-size": 4641738,
+        "installed-size": 12096172,
+        "license": "PSF-2.0",
+        "name": "python3-pycache-pyc0",
+        "origin": "python3",
+        "version": "3.14.10-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 4641738,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [],
+        "indexControlChecksum": "Q1iK3ASRuBHmwsLBNzg3ptjsMcap0=",
+        "installIf": [],
+        "installedBytesFromMetadata": 12096172,
+        "licenseFromMetadata": "PSF-2.0",
+        "name": "python3-pycache-pyc0",
+        "originPackage": "python3",
+        "provides": [],
+        "recordSha256": "5ec9e55215e4a855565f9597329a410ceb6af6e56ef0e83d80399f65ee2dc813",
+        "repository": "main",
+        "version": "3.14.10-r1"
+      },
+      "requestedBareName": "python3-pycache-pyc0",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 129706,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libncursesw.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/readline-8.3.3-r1.apk",
+          "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+          "installIf": [],
+          "installedBytesFromMetadata": 352692,
+          "licenseFromMetadata": "GPL-3.0-or-later",
+          "name": "readline",
+          "originPackage": "readline",
+          "parsedFieldsSHA256": "ab8a160df403700f93b078d3ad5881ad60846e2189266c8c1cc55ab181d8eba4",
+          "providerPriority": null,
+          "provides": [
+            "so:libreadline.so.8=8.3"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "65dc54f3a29bc647e3305342ab94925a5f67216316c9f4466e6f820237ecdc67",
+          "repository": "main",
+          "version": "8.3.3-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/readline-8.3.3-r1.apk",
+        "file-size": 129706,
+        "installed-size": 352692,
+        "license": "GPL-3.0-or-later",
+        "name": "readline",
+        "origin": "readline",
+        "version": "8.3.3-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 129706,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libncursesw.so.6"
+        ],
+        "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+        "installIf": [],
+        "installedBytesFromMetadata": 352692,
+        "licenseFromMetadata": "GPL-3.0-or-later",
+        "name": "readline",
+        "originPackage": "readline",
+        "providerPriority": null,
+        "provides": [
+          "so:libreadline.so.8=8.3"
+        ],
+        "recordSha256": "9f6f9ae23d52bfcef0a0b8945ded29e2bf392b30c7744def65afa86558777326",
+        "repository": "main",
+        "version": "8.3.3-r1"
+      },
+      "requestedBareName": "readline",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 111185,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/simdjson-5.2.0-r0.apk",
+          "indexControlChecksum": "Q19PO74yqBHq9gGne6/Ae37xkPE/E=",
+          "installIf": [],
+          "installedBytesFromMetadata": 264200,
+          "licenseFromMetadata": "Apache-2.0 OR MIT",
+          "name": "simdjson",
+          "originPackage": "simdjson",
+          "parsedFieldsSHA256": "3c9988d316711d8c94f090be591c7ce5b3f1eed93b4428f99a4530fca27985d8",
+          "providerPriority": null,
+          "provides": [
+            "so:libsimdjson.so.37=37.0.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "463162c7948490784b3217ad88c2a528cac48b66af5f7465a26db0db3d5cdfae",
+          "repository": "main",
+          "version": "5.2.0-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/simdjson-5.2.0-r0.apk",
+        "file-size": 111185,
+        "installed-size": 264200,
+        "license": "Apache-2.0 OR MIT",
+        "name": "simdjson",
+        "origin": "simdjson",
+        "version": "5.2.0-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 111185,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libgcc_s.so.1",
+          "so:libstdc++.so.6"
+        ],
+        "indexControlChecksum": "Q19PO74yqBHq9gGne6/Ae37xkPE/E=",
+        "installIf": [],
+        "installedBytesFromMetadata": 264200,
+        "licenseFromMetadata": "Apache-2.0 OR MIT",
+        "name": "simdjson",
+        "originPackage": "simdjson",
+        "providerPriority": null,
+        "provides": [
+          "so:libsimdjson.so.37=37.0.0"
+        ],
+        "recordSha256": "7552e76967d385cead8af636b8acd46456ebaad10de5cc5e34d561893985c028",
+        "repository": "main",
+        "version": "5.2.0-r0"
+      },
+      "requestedBareName": "simdjson",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 135558,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1",
+            "so:libgcc_s.so.1",
+            "so:libstdc++.so.6"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/simdutf-9.4.0-r0.apk",
+          "indexControlChecksum": "Q1XcPKiDzGqfQNivFGxiBqUfvLqyQ=",
+          "installIf": [],
+          "installedBytesFromMetadata": 395264,
+          "licenseFromMetadata": "Apache-2.0 OR MIT",
+          "name": "simdutf",
+          "originPackage": "simdutf",
+          "parsedFieldsSHA256": "b5a61af939192932350b92edd71b2f08463f05a2b732b106d96d24aa3df4ab3c",
+          "providerPriority": null,
+          "provides": [
+            "so:libsimdutf.so.38=38.0.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "007eb03f41778457c330227985bcc1246fd66ae642f7e6b5367410fe2b014208",
+          "repository": "main",
+          "version": "9.4.0-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/simdutf-9.4.0-r0.apk",
+        "file-size": 135558,
+        "installed-size": 395264,
+        "license": "Apache-2.0 OR MIT",
+        "name": "simdutf",
+        "origin": "simdutf",
+        "version": "9.4.0-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 135558,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1",
+          "so:libgcc_s.so.1",
+          "so:libstdc++.so.6"
+        ],
+        "indexControlChecksum": "Q1XcPKiDzGqfQNivFGxiBqUfvLqyQ=",
+        "installIf": [],
+        "installedBytesFromMetadata": 395264,
+        "licenseFromMetadata": "Apache-2.0 OR MIT",
+        "name": "simdutf",
+        "originPackage": "simdutf",
+        "providerPriority": null,
+        "provides": [
+          "so:libsimdutf.so.38=38.0.0"
+        ],
+        "recordSha256": "bd80b0bb08b3710a342ba34ddf0ae39fa36192da85633000fa501a7185dc5218",
+        "repository": "main",
+        "version": "9.4.0-r0"
+      },
+      "requestedBareName": "simdutf",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 866489,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/sqlite-libs-3.54.1-r0.apk",
+          "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+          "installIf": [],
+          "installedBytesFromMetadata": 1591920,
+          "licenseFromMetadata": "blessing",
+          "name": "sqlite-libs",
+          "originPackage": "sqlite",
+          "parsedFieldsSHA256": "abf4685d42f5b7bbaa6f81216fb1ab874ee9179763466f4544c2d92d7017d4ac",
+          "providerPriority": null,
+          "provides": [
+            "so:libsqlite3.so.0=3.54.1"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "112791f03c07ec5ba0ee5b30acaf5e7b114e9361dabe0d629f740fbdd71c62eb",
+          "repository": "main",
+          "version": "3.54.1-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/sqlite-libs-3.54.1-r0.apk",
+        "file-size": 866489,
+        "installed-size": 1591920,
+        "license": "blessing",
+        "name": "sqlite-libs",
+        "origin": "sqlite",
+        "version": "3.54.1-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 866489,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+        "installIf": [],
+        "installedBytesFromMetadata": 1591920,
+        "licenseFromMetadata": "blessing",
+        "name": "sqlite-libs",
+        "originPackage": "sqlite",
+        "providerPriority": null,
+        "provides": [
+          "so:libsqlite3.so.0=3.54.1"
+        ],
+        "recordSha256": "b8e25c5745de05d4e1896a4b5689fe6857aefb8047369978a2b11b589a752351",
+        "repository": "main",
+        "version": "3.54.1-r0"
+      },
+      "requestedBareName": "sqlite-libs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 122000,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/xz-libs-5.8.5-r0.apk",
+          "indexControlChecksum": "Q1gs5GLfM45O+wPL5IHfRYXSsmk1M=",
+          "installIf": [],
+          "installedBytesFromMetadata": 263928,
+          "licenseFromMetadata": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+          "name": "xz-libs",
+          "originPackage": "xz",
+          "parsedFieldsSHA256": "851fa61f329feb39ef28f23bc79507857d4c2b6562f2bd2a9aae19886e43492f",
+          "providerPriority": null,
+          "provides": [
+            "so:liblzma.so.5=5.8.5"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "4e6566d7f87c72a6651c5c08a2ac880e296d9429f5fcf7ab7ad0196ec60f7ce2",
+          "repository": "main",
+          "version": "5.8.5-r0"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/xz-libs-5.8.5-r0.apk",
+        "file-size": 122000,
+        "installed-size": 263928,
+        "license": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+        "name": "xz-libs",
+        "origin": "xz",
+        "version": "5.8.5-r0"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 122000,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1gs5GLfM45O+wPL5IHfRYXSsmk1M=",
+        "installIf": [],
+        "installedBytesFromMetadata": 263928,
+        "licenseFromMetadata": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+        "name": "xz-libs",
+        "originPackage": "xz",
+        "providerPriority": null,
+        "provides": [
+          "so:liblzma.so.5=5.8.5"
+        ],
+        "recordSha256": "3929148f3bbbd297e3b67f92adaabf3b1eda2ef611db2a40564b9ccc0beddcb7",
+        "repository": "main",
+        "version": "5.8.5-r0"
+      },
+      "requestedBareName": "xz-libs",
+      "samePackageProvidedNameDeclarations": []
+    },
+    {
+      "alternateProvidedNameCandidates": [],
+      "alternateProvidedNameRecordCount": 0,
+      "directNameCandidates": [
+        {
+          "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+          "architecture": "aarch64",
+          "archiveBytesFromMetadata": 339016,
+          "archiveSHA256": "NOT_DOWNLOADED",
+          "dependencies": [
+            "so:libc.musl-aarch64.so.1"
+          ],
+          "downloadURL": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/zstd-libs-1.6.0-r1.apk",
+          "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+          "installIf": [],
+          "installedBytesFromMetadata": 591800,
+          "licenseFromMetadata": "BSD-3-Clause OR GPL-2.0-or-later",
+          "name": "zstd-libs",
+          "originPackage": "zstd",
+          "parsedFieldsSHA256": "f6aaf716a0a4907b2eecbb65e56ced87527a31ebb9c3ad0344fa701787139253",
+          "providerPriority": null,
+          "provides": [
+            "so:libzstd.so.1=1.6.0"
+          ],
+          "recordTextHashScope": "Exact record bytes excluding blank separator newlines",
+          "recordTextSHA256": "3aa2d0f3bfa01a5720793a57d179dfedbdfbfdde3f05c9e8d809c83752ee6527",
+          "repository": "main",
+          "version": "1.6.0-r1"
+        }
+      ],
+      "directNameRecordCount": 1,
+      "failures": [],
+      "metadataUniqueBeforeBareNameFetch": true,
+      "originalQuery": {
+        "arch": "aarch64",
+        "commit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+        "download-url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/zstd-libs-1.6.0-r1.apk",
+        "file-size": 339016,
+        "installed-size": 591800,
+        "license": "BSD-3-Clause OR GPL-2.0-or-later",
+        "name": "zstd-libs",
+        "origin": "zstd",
+        "version": "1.6.0-r1"
+      },
+      "originalSolverSelection": {
+        "aportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+        "architecture": "aarch64",
+        "archiveBytesFromMetadata": 339016,
+        "archiveSha256": "NOT_DOWNLOADED",
+        "dependencies": [
+          "so:libc.musl-aarch64.so.1"
+        ],
+        "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+        "installIf": [],
+        "installedBytesFromMetadata": 591800,
+        "licenseFromMetadata": "BSD-3-Clause OR GPL-2.0-or-later",
+        "name": "zstd-libs",
+        "originPackage": "zstd",
+        "providerPriority": null,
+        "provides": [
+          "so:libzstd.so.1=1.6.0"
+        ],
+        "recordSha256": "59a6722d42a928753429f6a197c88d5abb9128b05e95fcdaa306d726f8fca8fe",
+        "repository": "main",
+        "version": "1.6.0-r1"
+      },
+      "requestedBareName": "zstd-libs",
+      "samePackageProvidedNameDeclarations": []
+    }
+  ],
+  "productAcceptance": false,
+  "runID": "compatibility-0804-ff770f81-r5",
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "scope": "Exhaustive read-only direct-name/provides metadata for all40 original R5 selections across two closed full indexes; not a solver",
+  "selectedNamesWithAlternateProviders": [
+    "nodejs"
+  ],
+  "selectedPackageCount": 40,
+  "signatureVerificationReexecuted": false,
+  "snapshotClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+  "sourceCommit": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+  "status": "METADATA_BINDING_BLOCKED",
+  "totals": {
+    "archiveBytesFromMetadata": 65581656,
+    "installedBytesFromMetadata": 180502413,
+    "packageCount": 40
+  },
+  "uniqueDirectNameCount": 40,
+  "unqualifiedProviderTokens": []
+}

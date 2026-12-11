@@ -1,0 +1,48 @@
+{
+  "baseCommit": "9f959d653079415e4038b6ae57e0d02cb622cc8d",
+  "compatibilityCommit": "8d2a4be9ab848b07576cf22d5d0047ba76279c7f",
+  "files": [
+    {
+      "bytes": 1826,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/README.md",
+      "sha256": "e2c6eac74ac3bd65fff5e6615f7db33bbdc8ab5a5ab7b8464c31eb1a9db4d6fb"
+    },
+    {
+      "bytes": 2531,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/controls.json",
+      "sha256": "0d05c921cb074c136c3177c3fd68588ffc0fdae4e99a7e0de6675085f6b3817e"
+    },
+    {
+      "bytes": 303,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/controls.stderr",
+      "sha256": "8b80c4fc127911b23e2b00146a3047f016ae79caa88d449acb354428bb4d3fc8"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1931,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/delta.patch",
+      "sha256": "24ba94009f8f42945826f9c35212afb402b90e9c91c491ba33a30f9e7fd79527"
+    },
+    {
+      "bytes": 7403,
+      "path": "docs/runtime/linux/upstream-poc-controls-ci-20261208/compatibility37/source-binding.json",
+      "sha256": "f11361e0ef30ef89abc8cc57ba8c0e64a623ea9873eb7509e93156d753190604"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "Existing CI minimum176; exact frozen R5 source binding and only2 actual synthetic receipt controls",
+  "sourceFiles": {
+    ".github/workflows/check-runtime-dependency-updates.yml": {
+      "bytes": 53715,
+      "sha256": "ec249a3f968e507d7aef547b276d95e5812906432ac9bae46759753fec5c8f0c"
+    },
+    "Scripts/Runtime/Tests/test_updater_dispatcher.py": {
+      "bytes": 22439,
+      "sha256": "665ece4981740e5ddee9532772eb5ae991655ae874fe791333056fb9f74f44ba"
+    }
+  }
+}

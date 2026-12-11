@@ -1,0 +1,11 @@
+--- pending-review/zstd-dispatch.template.py
++++ bound-review/zstd-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
+ expectedSource='cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a'
+ expectedSpec='67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-zstd-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

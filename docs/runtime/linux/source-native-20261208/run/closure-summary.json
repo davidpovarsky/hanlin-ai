@@ -1,0 +1,117 @@
+{
+  "archiveStatus": "PREPARED_LOCALLY_FOR_ROOT_COORDINATED_UPLOAD; no independent upload or restore claim",
+  "baselinePackageRevision": "3ddefa0506f162e45c7191497f959726c9530334",
+  "baselineRelease": "2026.1208.0801",
+  "byteReproducibilityVerified": false,
+  "canonicalCheckCount": 12,
+  "canonicalHarness": {
+    "sha256": "39578ad71a5603e96264c36c26ca596d4c8b2350adc5d34af952e45ac37c7ad9",
+    "sizeBytes": 31220
+  },
+  "canonicalRunner": {
+    "sha256": "bcd86939ce7b516fec9f8a3dde8422c32ae128e5859d25f28a2235fe1e03c302",
+    "sizeBytes": 22331
+  },
+  "checks": [
+    "jitless",
+    "rootfs",
+    "native_boot",
+    "concurrent_process_barrier",
+    "process_pty_exit",
+    "file_roundtrip",
+    "host_mount_boundary",
+    "guest_loopback",
+    "cancel_process",
+    "suspend_resume",
+    "shutdown",
+    "poc"
+  ],
+  "comparisonLimitation": "Kernel runtime.c.o text/relocations and compact-unwind differ on all3 slices against both published0801 andCI2. LibSwipterm has LLVM bitcode/cmdline differences; original positional parser stops at000005.o section-layout mismatch. No non-DWARF equivalence or complete causal explanation is claimed.",
+  "comparisonReceipt": {
+    "sha256": "d61b9dd1f1bf3878e377703015b0e4c7970dce2c322f4c69a81bb1dd9094edc5",
+    "sizeBytes": 195491
+  },
+  "comparisonStatus": "LIMITED",
+  "completedAt": "2026-12-08T13:15:25.251682+00:00",
+  "consumerBuildSeconds": 15.134820458,
+  "consumerIntegrationAcceptance": false,
+  "current0802SourceAcceptance": false,
+  "distributionAllowed": false,
+  "executedBinary": {
+    "path": "HanlinLinuxUpstreamPOC",
+    "sha256": "4cea2df7add3af85f241b10660655cd1b9c309969547db3e20ffb3e906856520",
+    "sizeBytes": 34993432
+  },
+  "execution": {
+    "controllerHelperSHA256": "3d579fd6f0d1b08356af45d8ee81871509504eb1e8c58c538e2efa291a71a879",
+    "controllerRevision": "3bea92bb8144bb08c603c5c5d6186ec94e2b2cc9",
+    "executor": "sentinelx-host",
+    "executorID": "host_4b47bdb65d00e49d",
+    "kind": "local-native-continuation",
+    "localRunID": "hanlin-local-ci3-ff770f81-20261208-r2"
+  },
+  "fullNativeAcceptanceVerified": false,
+  "functionalReceipt": {
+    "sha256": "60fa17c0450b0f91381620408b850f114f5aad4bb048b5fbfeaa3eafbe37e8f4",
+    "sizeBytes": 8355
+  },
+  "generatedArmTables": 6,
+  "goBootstrapSourceArchives": 4,
+  "goRootSourceArchives": 24,
+  "licenseClearance": false,
+  "nativeExecutionSeconds": 2.9510475839999977,
+  "nativeProducerSeconds": 44.093943958,
+  "originalGitHubWorkflowPassed": false,
+  "originalLinuxOrigin": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48054994062",
+    "GITHUB_SHA": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70"
+  },
+  "originalNativeProducerCommand": "go run ./internal/cmd/build_libswipterm",
+  "outputs": {
+    "build/LibSwipterm.xcframework.zip": {
+      "sha256": "b7ff5e0fbe9c1e4d778ee4c2278405ad39ffb2a8eeefad707b49f395834e076c",
+      "sizeBytes": 24409661
+    },
+    "build/LibSwiptermKernel.xcframework.zip": {
+      "sha256": "399f3017f4e6d247d4c7be9741748d326945d630a18faeece51c5ad5c5139901",
+      "sizeBytes": 30842510
+    }
+  },
+  "physicalDeviceAcceptance": false,
+  "publishedArchiveEquality": {
+    "build/LibSwipterm.xcframework.zip": {
+      "identical": false,
+      "publishedSHA256": "91f4492dbff2e69cf904113f1faf985edcb652dd40eb5be9698a73af2d85757a"
+    },
+    "build/LibSwiptermKernel.xcframework.zip": {
+      "identical": false,
+      "publishedSHA256": "b0006cdbbca9b12d5473579f1f18da75ba8f2befa278281cae2f352b5d0d29c9"
+    }
+  },
+  "publishedArchivesIdentical": false,
+  "resourceSamples": {
+    "count": 20,
+    "maxOwnedAggregateRSSBytes": 1221427200,
+    "maxOwnedAllocatedStorageBytes": 2173042688,
+    "minimumHostFreeDiskBytes": 40729595904,
+    "minimumHostMemoryFreePercent": 72,
+    "scope": "Sampled shared-host build/resource safety observations; not comparative engine performance or device energy",
+    "unavailable": 0
+  },
+  "runtimeRawGateWording": "Unchanged canonical raw G1 text still says incomplete_physical_device_and_rebuild. This separately authenticated source-build receipt establishes execution; it does not rewrite the original raw runtime record or close other gates.",
+  "schemaVersion": 1,
+  "scope": "original0801 source native build and one canonical macOS functional execution",
+  "securityClearance": false,
+  "sourceBuildReceipt": {
+    "sha256": "9caaeab35b7fb24c986e2ed5b73010ff27026bc421c61ca641d20687a02a4b13",
+    "sizeBytes": 12502
+  },
+  "sourceControllerRevision": "3bea92bb8144bb08c603c5c5d6186ec94e2b2cc9",
+  "sourceProducerRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "sourceProvenance": "Original unmodified05619 producer, source-pinned CI3 Linux outputs, authenticated exact Go1.26.8 and Arm input; real hosted Linux stages plus separately identified local Apple continuation",
+  "startedAt": "2026-12-08T13:14:11.088435+00:00",
+  "status": "EXECUTED_PASS",
+  "totalSeconds": 74.168527042
+}

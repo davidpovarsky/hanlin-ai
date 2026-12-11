@@ -1,0 +1,21 @@
+{
+  "entries": [
+    {
+      "bytes": 1667,
+      "path": "README.md",
+      "sha256": "39416f8b546d0a420c7844a67e12d0753687d7229be46a1331dfdc8c00d5e124"
+    },
+    {
+      "bytes": 5587,
+      "path": "dispatcher-r4-to-r5.diff",
+      "sha256": "ff0514f15995cbed8b396e6dde299a97538d9337ee150261f9474ee0f68ccb66"
+    },
+    {
+      "bytes": 4021,
+      "path": "source-qualification.json",
+      "sha256": "78e53c544e73bf39b75fd1bd213ab2e61a90ef6f929da9cb51e43529cb27b8d6"
+    }
+  ],
+  "schema": 1,
+  "scope": "Minimal R5 device-probe source change and static comparisons; no actual operation"
+}

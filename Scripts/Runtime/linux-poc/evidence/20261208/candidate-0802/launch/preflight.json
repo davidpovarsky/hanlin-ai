@@ -1,0 +1,39 @@
+{
+  "active_native_compilers": [],
+  "at": "2026-12-08T12:32:42.294412+00:00",
+  "compiler_jobs": 2,
+  "consumer_manifest_sha256": "b9a0aecb3f8fd4c86f3eb75de1a53487a0a668c692f23472890b0c1370d1cad6",
+  "estimated_new_allocated_disk_under_bytes": 1073741824,
+  "free_bytes": 50715639808,
+  "load_1_5_15": [
+    2.58740234375,
+    2.11572265625,
+    2.37109375
+  ],
+  "memory_free_percentage": 72,
+  "memory_pressure_exit": 0,
+  "memory_pressure_stderr": "",
+  "memory_pressure_stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 23629 \nPages purgeable: 533 \nPages purged: 179652861 \n\nSwap I/O:\nSwapins: 42405966 \nSwapouts: 51074441 \n\nPage Q counts:\nPages active: 293920 \nPages inactive: 421908 \nPages speculative: 137 \nPages throttled: 0 \nPages wired down: 162030 \n\nCompressor Stats:\nPages used by compressor: 113424 \nPages decompressed: 2880613716 \nPages compressed: 4200018509 \n\nFile I/O:\nPageins: 2656367687 \nPageouts: 10853083 \n\nSystem-wide memory free percentage: 72%\n",
+  "no_other_worktrees_or_devices_touched": true,
+  "owner": "upstream_gate",
+  "preflight_passed": true,
+  "source": "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc",
+  "source_commit": "d299b7fad268f25a86052836474402fd0b81587c",
+  "storage_plan": {
+    "command": [
+      "/opt/homebrew/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81",
+      "--project",
+      "HanlinLinuxCandidate0802",
+      "--dependency-file",
+      "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/Package.swift"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout": "{\n  \"workspace\": \"/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81\",\n  \"workspace_lock_key\": \"434711f31815172c3f026481.workspace.lock\",\n  \"project\": \"HanlinLinuxCandidate0802\",\n  \"profile\": \"default\",\n  \"job_key\": \"1a163dae05cd6672461979da\",\n  \"package_key\": \"b4fbe2a43e161ca6d55ca3f3\",\n  \"derived\": \"/Users/m1/caches/managed/derived/1a163dae05cd6672461979da\",\n  \"sources\": \"/Users/m1/caches/managed/sources/1a163dae05cd6672461979da\",\n  \"packages\": \"/Users/m1/caches/managed/packages/b4fbe2a43e161ca6d55ca3f3\"\n}\n"
+  },
+  "upstream_revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+  "workspace": "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native"
+}

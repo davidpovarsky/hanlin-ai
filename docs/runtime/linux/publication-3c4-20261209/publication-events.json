@@ -1,0 +1,72 @@
+{
+  "acceptedAuditPublishedField": false,
+  "automaticRuntimeOrPublicationReplayByClosure": false,
+  "events": [
+    {
+      "durationSeconds": 1.53,
+      "exitCode": 1,
+      "finishedUTC": "2026-12-09T04:29:52.123233+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 745,
+        "logicalName": "firstAudit/audit-sentinel-job.json",
+        "sha256": "dd9761a8ee083eb2c43c66113cd168537b94bb66b7027f0357c99b55ff05c74a"
+      },
+      "stage": "initial-owner-freshness-audit",
+      "startedUTC": "2026-12-09T04:29:50.593501+00:00",
+      "status": "failed"
+    },
+    {
+      "durationSeconds": 1.06,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T04:31:09.931077+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 19848,
+        "logicalName": "reconciliationDispatch/sentinel-job.json",
+        "sha256": "e4553f7ff9857f1cf1665ceda34a70acbb52f22239fb3802bfff3b0c6ecbbcf7"
+      },
+      "stage": "exact-source-reconciliation",
+      "startedUTC": "2026-12-09T04:31:08.873659+00:00",
+      "status": "succeeded"
+    },
+    {
+      "durationSeconds": 2.38,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T04:33:20.791792+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 56897,
+        "logicalName": "actual/preparation-history/audit-sentinel-job.json",
+        "sha256": "cdce48012351325275299cb9c7b9d3a696d5698623cc3aa8b5705141575f770d"
+      },
+      "stage": "accepted-publication-audit",
+      "startedUTC": "2026-12-09T04:33:18.410570+00:00",
+      "status": "succeeded"
+    },
+    {
+      "durationSeconds": 7.79,
+      "exitCode": 0,
+      "finishedUTC": "2026-12-09T04:34:23.525306+00:00",
+      "rawJobIdentifierIncluded": false,
+      "savedOutputTruncated": false,
+      "savedRecord": {
+        "bytes": 1044,
+        "logicalName": "dispatch/sentinel-job.json",
+        "sha256": "e880414cf89ef36273e9afb46b412b6985135a01c519d4cf3e2fcb770fe6b3da"
+      },
+      "stage": "single-publication-and-readback",
+      "startedUTC": "2026-12-09T04:34:15.733972+00:00",
+      "status": "succeeded"
+    }
+  ],
+  "initialFailureMeaning": "The initial audit stopped on owner-reference inequality before publication. The captured MiniApps revision advanced from 3717 to 724d; its original failed record is unchanged.",
+  "initialFailurePreserved": true,
+  "publicationIsSeparateLaterEvent": true,
+  "rawJobAndProcessIdentifiersIncluded": false,
+  "reconciliationMeaning": "A separate original source reader then qualified the unchanged Host tree and six selected source files. It did not execute or transfer runtime acceptance.",
+  "schema": 1
+}

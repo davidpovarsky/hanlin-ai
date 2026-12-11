@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "guest": {
+      "id": 16165586200,
+      "sha256": "168962815c862e750a184c9cc1027afea77dfa037f8f6303f3ab109ab1e55aa1",
+      "sizeBytes": 23389794
+    },
+    "kernel": {
+      "id": 16164039454,
+      "sha256": "8b9253289a70966e56dc20856ddcde92c5a7b7a02d62911c70919ee703cd9b3c",
+      "sizeBytes": 293740302
+    }
+  },
+  "controllerHelperSHA256": "3d579fd6f0d1b08356af45d8ee81871509504eb1e8c58c538e2efa291a71a879",
+  "controllerRevision": "3bea92bb8144bb08c603c5c5d6186ec94e2b2cc9",
+  "executorID": "host_4b47bdb65d00e49d",
+  "inputRoot": "/Users/m1/builds/hanlin-linux-ci-ff770f81/run-48054994062",
+  "localRunID": "hanlin-local-ci3-ff770f81-20261208-r2",
+  "origin": {
+    "attempt": 1,
+    "headSHA": "8b216ed048007724a4cb7e9acf5a9ac0a92b2c70",
+    "repository": "davidpovarsky/hanlin-ai",
+    "runID": 48054994062,
+    "workflowID": 423297153,
+    "workflowPath": ".github/workflows/check-runtime-dependency-updates.yml"
+  },
+  "output": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2",
+  "schemaVersion": 1,
+  "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source",
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51"
+}

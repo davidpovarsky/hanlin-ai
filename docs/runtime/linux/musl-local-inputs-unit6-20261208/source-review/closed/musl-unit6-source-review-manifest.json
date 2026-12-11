@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "bytes": 28770,
+      "path": "musl-unit6-source-review.json",
+      "sha256": "9fea47dde542b3e277afba9cbd9bfcfe41de3712dd3e163f97feaa80a4188b5e"
+    },
+    {
+      "bytes": 10936,
+      "path": "../musl-unit6-source-observations/derive-source-scope-and-reuse-bindings.py",
+      "sha256": "081cecb7bd7925ac43a997ed949cecc144c9397634053f963a52815c83c70ab7"
+    },
+    {
+      "bytes": 447,
+      "path": "../musl-unit6-source-observations/derived-reader-result.json",
+      "sha256": "52ba1dbe8423ee4d75c1bb525270219b08e14f08d3d295e21161a464498a8fe0"
+    },
+    {
+      "bytes": 14611,
+      "path": "../musl-unit6-source-observations/derived-source-scope-and-reuse-bindings.json",
+      "sha256": "5a09c97de8235c7d2339c62cc5a1af55412321a74e2ae80d37e93b64b6211b50"
+    },
+    {
+      "bytes": 4448,
+      "path": "../musl-unit6-source-observations/frozen-reference-git-object-bindings.json",
+      "sha256": "d8f2fc88d3adc841b71f1cd67db24702d1cab3bdb0ddaad32fef3945f032b5fd"
+    },
+    {
+      "bytes": 5090,
+      "path": "../musl-unit6-source-observations/frozen-source-inventory.json",
+      "sha256": "388a62fe30f521c67d173e9f6c55627001da5d63bd3ed6b3c6e116911e05bf13"
+    },
+    {
+      "bytes": 46327,
+      "path": "../musl-unit6-source-observations/frozen-source-slice-1.json",
+      "sha256": "b6d038bb571accd5d8c4d6eabc0df9759e739ff2fc3b3b333497f66a455a3db6"
+    },
+    {
+      "bytes": 44791,
+      "path": "../musl-unit6-source-observations/frozen-source-slice-2.json",
+      "sha256": "a96c25fafe4b23ada6a3e4dcaf40f5c8b34142dfd9f62098a10bb8cc1455dcb3"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact attributed UNIT6 source-only delta review and seven read-only observations/readers; preserve relative layout and original bytes. No collector or source input executed."
+}

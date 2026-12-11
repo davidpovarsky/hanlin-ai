@@ -1,0 +1,74 @@
+{
+  "files": [
+    {
+      "bytes": 2617,
+      "gitBlobID": "bf0a8ec269b392a3e0ce799c4fa2599df9109581",
+      "path": "README.md",
+      "sha256": "df0fe1dd7359caac640119b71e1eb4bb67653ebcea666d4ac71b2cf25d7a3156"
+    },
+    {
+      "bytes": 30884,
+      "gitBlobID": "d12038fe633b008a9338f36f1866743e4ec43bdd",
+      "path": "collect_libpsl_source.py",
+      "sha256": "ad2b56857beb26dc9fe35f0531c021874e18ddcd790d90a1b4b9dd64d4286146"
+    },
+    {
+      "bytes": 13712,
+      "gitBlobID": "00c82276462a14841200979892ed3e831e22f53f",
+      "path": "collector-delta.patch",
+      "sha256": "29011e86663cf23022828902a684163083ef3fd22014bdaed33dbc72dff52455"
+    },
+    {
+      "bytes": 1264,
+      "gitBlobID": "c40fb36185e79ab53350e0697221a13a187baf3d",
+      "path": "fixed-source-policy.json",
+      "sha256": "130ea40db8a00ff27bdd3a29862b7c0c7285e83cf339912b1d25df5609712396"
+    },
+    {
+      "bytes": 1587,
+      "gitBlobID": "4c06f87e19cedcb667039aa2c3946cda4aad5bc1",
+      "path": "historical-metadata.json",
+      "sha256": "88f76a78f6ccb9404461a12651307d61b810ea0ff980a8b543dcfeb22044ebb6"
+    },
+    {
+      "bytes": 7481,
+      "gitBlobID": "f3e1933f72b10be1411b12877e575f5f8710044d",
+      "path": "plan.json",
+      "sha256": "e183adf4a6603de77a40fb0915277af47653d96d89eb260fe36fa63ffad3e101"
+    },
+    {
+      "bytes": 2672,
+      "gitBlobID": "79c5a7af5443afc6a26381ede1c75eaac1f23997",
+      "path": "reference-bindings.json",
+      "sha256": "8c6465f7b2b11bd47ee2d3aa44f3912bf511e26b776ff2f973bbbaa003c5027d"
+    },
+    {
+      "bytes": 5707,
+      "gitBlobID": "d323faf5788ae0c60aef402b69214de48ec3fe6a",
+      "path": "reuse-analysis.json",
+      "sha256": "4faf83870e87b3ab155ab8f6e600320111bda6496474ca85246848be9598d600"
+    },
+    {
+      "bytes": 3032,
+      "gitBlobID": "5987e2262f5938f68e78f378d8600e8b82965a51",
+      "path": "source-bindings.json",
+      "sha256": "f847661766f8831db4dea8c7b9f3bf65fa546170d7c78e74672e60fc4ebcfd0c"
+    },
+    {
+      "bytes": 3441,
+      "gitBlobID": "7152f8b3800180ae928113979e414ca18236578b",
+      "path": "source-scope.json",
+      "sha256": "4129a560a15f6d7b1c3372d48e3b6fd87229f216f626f161a63ae48d57ea5974"
+    },
+    {
+      "bytes": 12090,
+      "gitBlobID": "f003b0f2f240e9d61f711faa51b19e843031090c",
+      "path": "template-delta.patch",
+      "sha256": "f257652a8277594d6b8125503c5628f44ea929ef6df17b835b3060081825814a"
+    }
+  ],
+  "schema": 1,
+  "scope": "LIBPSL_ORIGINAL_SINGLE_GET_SOURCE_ONLY",
+  "selfExcluded": true,
+  "sourceBaseCommit": "16739ef819090ff0ed0c34b00b12c34b9cb76c7c"
+}

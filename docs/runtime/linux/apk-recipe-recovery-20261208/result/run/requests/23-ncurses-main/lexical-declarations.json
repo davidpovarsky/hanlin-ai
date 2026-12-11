@@ -1,0 +1,137 @@
+{
+  "declarations": [
+    {
+      "endLine": 3,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "ncurses",
+      "name": "pkgname",
+      "rawAssignmentOrFirstLine": "pkgname=ncurses",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 3
+    },
+    {
+      "endLine": 4,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "6.6_p20261114",
+      "name": "pkgver",
+      "rawAssignmentOrFirstLine": "pkgver=6.6_p20261114",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 4
+    },
+    {
+      "endLine": 6,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "0",
+      "name": "pkgrel",
+      "rawAssignmentOrFirstLine": "pkgrel=0",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 6
+    },
+    {
+      "endLine": 7,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "Console display library",
+      "name": "pkgdesc",
+      "rawAssignmentOrFirstLine": "pkgdesc=\"Console display library\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 7
+    },
+    {
+      "endLine": 8,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "https://invisible-island.net/ncurses/",
+      "name": "url",
+      "rawAssignmentOrFirstLine": "url=\"https://invisible-island.net/ncurses/\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 8
+    },
+    {
+      "endLine": 9,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "all",
+      "name": "arch",
+      "rawAssignmentOrFirstLine": "arch=\"all\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 9
+    },
+    {
+      "endLine": 10,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "!check",
+      "name": "options",
+      "rawAssignmentOrFirstLine": "options=\"!check\" # \"tests\" are actual demo programs, not a test suite.",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 10
+    },
+    {
+      "endLine": 11,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "X11",
+      "name": "license",
+      "rawAssignmentOrFirstLine": "license=\"X11\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 11
+    },
+    {
+      "endLine": 25,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "subpackages",
+      "rawAssignmentOrFirstLine": "subpackages=\"\n\t$pkgname-static\n\t$pkgname-dev\n\t$pkgname-doc\n\t$pkgname-terminfo-base:base:noarch\n\t$pkgname-terminfo:terminfo:noarch\n\t$pkgname-libs:compat:noarch\n\tlibformw\n\tlibmenuw\n\tlibncurses++:pp\n\tlibncursesw\n\tlibpanelw\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 13
+    },
+    {
+      "endLine": 28,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "source",
+      "rawAssignmentOrFirstLine": "source=\"https://invisible-mirror.net/archives/ncurses/current/ncurses-$_pkgver.tgz\n\tcleanup-pkgconfig-ldflags.patch\n\t\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 26
+    },
+    {
+      "endLine": 29,
+      "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+      "literalValueIfUnambiguous": null,
+      "name": "builddir",
+      "rawAssignmentOrFirstLine": "builddir=\"$srcdir/$pkgname-$_pkgver\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 29
+    },
+    {
+      "endLine": 209,
+      "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+      "literalValueIfUnambiguous": "\n5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8  ncurses-6.6-20261114.tgz\n201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a  cleanup-pkgconfig-ldflags.patch\n",
+      "name": "sha512sums",
+      "rawAssignmentOrFirstLine": "sha512sums=\"\n5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8  ncurses-6.6-20261114.tgz\n201ef1876655101cedabc83a0ce46f75079b08f565ca8de4cf96fd69e41332a2d0597b77fe360dc58b10772586fa39bd52ac9ee670a912fef84840278356065a  cleanup-pkgconfig-ldflags.patch\n\"",
+      "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+      "simpleLexicalCaptureComplete": true,
+      "startLine": 206
+    }
+  ],
+  "legalOrBuildAcceptance": false,
+  "requestedFieldsWithoutLexicalOccurrence": [
+    "checkdepends",
+    "depends",
+    "install",
+    "makedepends",
+    "provides",
+    "replaces",
+    "triggers"
+  ],
+  "scope": "Raw recipe is authoritative; these observations do not resolve shell expressions, dependency selection or source completeness.",
+  "shellEvaluated": false,
+  "sourceURLsResolved": false
+}

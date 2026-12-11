@@ -1,0 +1,47 @@
+{
+  "allOtherParentSourceBytesRestoredExactly": true,
+  "changedCollectorStringCount": 1,
+  "changedDefinitions": [
+    "collect"
+  ],
+  "correctionDelta": {
+    "bytes": 514,
+    "gitBlobID": "6bfffe6c44e66560c8d51dad63bd138963f3e1f6",
+    "sha256": "c07d678fed1ce61113338fdee65d471c344104117c34361bf90f51e8ed7243b2"
+  },
+  "finding": "Inherited strict Pip success-status label in Ada collect().",
+  "fullBaselineDelta": {
+    "bytes": 13500,
+    "gitBlobID": "8e271a94ced2c2fcb67b4113d177dddfbd6d7d31",
+    "sha256": "8739109bed4008e9c83bb0fa777f494293dd023fddbcd82fbefe63f654de822a"
+  },
+  "immutableParent": "f6b6d1ef6fbee3762b780b9c0b18a399c5f66055",
+  "initialPrivateAuthoringFreezeSHA256": "fd386a1c23d48d50b0ecebe1f9751bc33edc314587d04ee51584ae0da560001e",
+  "newCustodyRows": 0,
+  "noRequests": true,
+  "noTargetImport": true,
+  "noTests": true,
+  "originalSource": {
+    "bytes": 38244,
+    "gitBlobID": "1605e9f8ce5835d5221c8f72f735f969a8e49009",
+    "sha256": "4410b133ba0bddbd3299a5d242d6075880c7967101b4be85b2cca24c3141de53"
+  },
+  "parentSuccessStatus": "ORIGINAL_PY3_PIP_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "priorAuthenticatorUnchanged": true,
+  "priorBoundsUnchanged": true,
+  "priorOriginalSourceAndRecipeReferencesUnchanged": true,
+  "schema": 1,
+  "status": "SOURCE_ONLY_ONE_STRING_RECEIPT_IDENTITY_CORRECTION_PENDING_PEER",
+  "strictBaselineCollectorDefinitionsByteEqual": 14,
+  "successorSource": {
+    "bytes": 38240,
+    "gitBlobID": "88c55a58e8d8e101f5ed6dcf6050b7ebb9cfe2d0",
+    "sha256": "8d76e69e1a34b26af0a25ff985ef596da75d7655308b596c121a0086ce898211"
+  },
+  "successorSuccessStatus": "ORIGINAL_ADA_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "wholeStrictBaselineInverse": {
+    "bytes": 37764,
+    "gitBlobID": "187dbb3c9df4b8dd507697bfc30213f28fbc8c77",
+    "sha256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df"
+  }
+}

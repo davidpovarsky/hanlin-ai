@@ -1,0 +1,44 @@
+{
+  "actualOperation": "NOT_RUN",
+  "fileCount": 7,
+  "files": [
+    {
+      "bytes": 10177,
+      "path": "alpine-key18-source-review.json",
+      "sha256": "8e3b964e7e1845c7cbc4f50fb6ee05928aec913ff4ddaf0aab09eec1546b6144"
+    },
+    {
+      "bytes": 6084,
+      "path": "../observations/01-frozen-source-bindings.json",
+      "sha256": "7b6a058244047b136ebb84c3667017a35044da2d2241dd7cb6b8284427c3cd8a"
+    },
+    {
+      "bytes": 5258,
+      "path": "../observations/02-reference-bindings.json",
+      "sha256": "0daaef0261b32ddfcc76820a404053972b9a64d3ac53fb9149ff5a33159aefd5"
+    },
+    {
+      "bytes": 5167,
+      "path": "../observations/03-static-reuse-and-correction.json",
+      "sha256": "50a2f22d762bfd2dc44d6e86783511ab616ab0b5e1332f83ea0c7167eb0aaa87"
+    },
+    {
+      "bytes": 7130,
+      "path": "../observations/04-fixed-table-ledger-and-plan.json",
+      "sha256": "6f9891f4705df3438e4aeda5c05a7898f6b054dc1b73319390a3ed28b86dcd38"
+    },
+    {
+      "bytes": 1554,
+      "path": "../observations/05-metadata-ordering-erratum.json",
+      "sha256": "fa341435be84da62eb1d7628c0d3fca5e6d7a43d11337ffacce06e68b4084d31"
+    },
+    {
+      "bytes": 3371,
+      "path": "../observations/06-reviewer-history.json",
+      "sha256": "27d62f48ba1a88ac13643ba8cd5129d5734ed1541245fffbb06196ea65187a15"
+    }
+  ],
+  "schema": 1,
+  "scope": "Source-only independent peer. Preserve closed/../observations; exclude all private/ checkpoints, reader sources and raw tool responses.",
+  "totalBytes": 38741
+}

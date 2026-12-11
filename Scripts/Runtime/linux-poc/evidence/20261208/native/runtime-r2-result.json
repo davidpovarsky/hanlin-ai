@@ -1,0 +1,22 @@
+{
+  "phase": "network_and_lifecycle",
+  "command": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/receipts/runtime-time.log",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/guest-root",
+    "/Users/m1/builds/hanlin-linux-poc-ff770f81/host-fixture",
+    "network_and_lifecycle"
+  ],
+  "exit": 1,
+  "timed_out": false,
+  "duration_seconds": 2.2470667362213135,
+  "free_after": 9427755008,
+  "binary_sha256": "87a3f4991c05bf31c2539021074f24cc6d615bc6f0899b55c8ceb1a84daaf107",
+  "stdout": "{\"at\":\"2026-12-08T10:22:03Z\",\"check\":\"jitless\",\"enabled\":false,\"prepared\":false,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:22:03Z\",\"check\":\"rootfs\",\"seconds\":0.00049641599999999996,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:22:04Z\",\"check\":\"native_boot\",\"device_kind\":\"macOS_host_not_iOS\",\"kernel_mode\":\"native\",\"seconds\":0.19403162500000001,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:22:05Z\",\"check\":\"guest_loopback\",\"host_forwarding_enabled\":false,\"output\":\"httpd: applet not found\\r\\nwget: can't connect to remote host (127.0.0.1): Connection refused\\r\\n\",\"status\":\"failed\",\"termination\":\"exited(1)\"}\n{\"at\":\"2026-12-08T10:22:05Z\",\"check\":\"cancel_process\",\"mechanism\":\"upstream_process_signal_not_task_cancel\",\"seconds\":0.001739916,\"status\":\"passed\",\"termination\":\"signaled(SwiptermKit.LinuxSignal(rawValue: 9))\"}\n{\"at\":\"2026-12-08T10:22:05Z\",\"check\":\"suspend_resume\",\"seconds\":0.17517350000000001,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:22:05Z\",\"check\":\"shutdown\",\"seconds\":0.020577749999999999,\"status\":\"passed\"}\n{\"at\":\"2026-12-08T10:22:05Z\",\"check\":\"poc\",\"error\":\"failed(\\\"guest loopback failed; independent lifecycle checks executed\\\")\",\"status\":\"failed\"}\n",
+  "stderr": "",
+  "time": "        2.17 real         0.16 user         0.09 sys\n           194609152  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               11832  page reclaims\n                 476  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  49  messages sent\n                  57  messages received\n                  29  signals received\n                  85  voluntary context switches\n                1720  involuntary context switches\n           753314466  instructions retired\n           451756341  cycles elapsed\n           165577712  peak memory footprint\n"
+}

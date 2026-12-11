@@ -1,0 +1,17 @@
+{
+  "method": "Existing read-only GitHub connector; raw decoded source/log bodies retained, normalized jobs documented",
+  "runDiscovery": {
+    "tool": "fetch_commit_workflow_runs",
+    "repo": "swipt-automation/SwiptermKit",
+    "commit": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "event": "workflow_dispatch"
+  },
+  "workflowRunURL": "https://api.github.com/repos/swipt-automation/SwiptermKit/actions/runs/48064828297",
+  "workflowJobsURL": "https://api.github.com/repos/swipt-automation/SwiptermKit/actions/runs/48064828297/jobs",
+  "releaseLogURL": "https://api.github.com/repos/swipt-automation/SwiptermKit/actions/jobs/147472243817/logs",
+  "resolveLogURL": "https://api.github.com/repos/swipt-automation/SwiptermKit/actions/jobs/147471999742/logs",
+  "runnerImageURL": "https://github.com/actions/runner-images/blob/macos-26-arm64/20261130.0538/images/macos/macos-26-arm64-Readme.md",
+  "runnerImageModifiedDate": "2026-11-30T16:53:59Z",
+  "exactConnectorRetrievalTimestamp": "not captured; persistence and subsequent API request times are explicit",
+  "attestationDocs": "https://docs.github.com/en/rest/repos/attestations"
+}

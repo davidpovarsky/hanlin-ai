@@ -1,0 +1,147 @@
+{
+  "collector_sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+  "inputs": [
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+      "filename": "handle-aux-at_base.patch",
+      "path": "main/musl/handle-aux-at_base.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fhandle-aux-at_base.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+      "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "path": "main/musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F0001-add-stub-for-pthread_mutexattr_setprioceiling.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+      "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "path": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+      "filename": "fix-loongarch64-zero-len-extcontext.patch",
+      "path": "main/musl/fix-loongarch64-zero-len-extcontext.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ffix-loongarch64-zero-len-extcontext.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+      "filename": "CVE-2026-6042.patch",
+      "path": "main/musl/CVE-2026-6042.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FCVE-2026-6042.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+      "filename": "CVE-2026-40200.patch",
+      "path": "main/musl/CVE-2026-40200.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FCVE-2026-40200.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+      "filename": "fstatat-null.patch",
+      "path": "main/musl/fstatat-null.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ffstatat-null.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+      "filename": "adjust-paths.patch",
+      "path": "main/musl/adjust-paths.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fadjust-paths.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+      "filename": "CVE-2026-107891.patch",
+      "path": "main/musl/CVE-2026-107891.patch",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FCVE-2026-107891.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+      "filename": "ldconfig",
+      "path": "main/musl/ldconfig",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fldconfig?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+      "filename": "__stack_chk_fail_local.c",
+      "path": "main/musl/__stack_chk_fail_local.c",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F__stack_chk_fail_local.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+      "filename": "getconf.c",
+      "path": "main/musl/getconf.c",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fgetconf.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+      "filename": "getent.c",
+      "path": "main/musl/getent.c",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fgetent.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    },
+    {
+      "expectedBytes": null,
+      "expectedSHA256": null,
+      "expectedSHA512FromExactRecipe": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+      "filename": "iconv.c",
+      "path": "main/musl/iconv.c",
+      "status": "NOT_REQUESTED",
+      "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ficonv.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+    }
+  ],
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 14,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "output_root": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+  "purpose": "exact-musl-local-input-custody-unit6",
+  "schema": 1
+}

@@ -1,0 +1,32 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/xcrun",
+    "swift",
+    "build",
+    "--package-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1",
+    "--scratch-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/build",
+    "--cache-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/spm-cache",
+    "--config-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/spm-config",
+    "--security-path",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/spm-security",
+    "-c",
+    "release",
+    "-j",
+    "2",
+    "-Xlinker",
+    "-map",
+    "-Xlinker",
+    "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/run-r1/receipts/vmm-link.map"
+  ],
+  "owned_pid": 71061,
+  "owned_process_group": 71061,
+  "started_at": "2026-12-08T15:43:11.753827+00:00",
+  "timeout_seconds": 180
+}

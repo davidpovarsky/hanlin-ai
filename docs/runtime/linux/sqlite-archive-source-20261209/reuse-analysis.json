@@ -1,0 +1,161 @@
+{
+  "archiveParserByteAndASTIdentical": true,
+  "authTemplateEvaluation": "AST literal extraction only; original preparer and collector were not imported or executed.",
+  "authTemplateSource": {
+    "authTemplateBytes": 7034,
+    "authTemplateSHA256": "a815cfa7400ac51f09e1f8d2386582399309f62371ca6b67e44e4d059892dd75",
+    "bytes": 42312,
+    "gitBlobID": "8b91e1a1076657955877960318582fadff4e6aac",
+    "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "inertOnly": true,
+    "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/prepare_profiles.py",
+    "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+  },
+  "baseline": {
+    "bytes": 30028,
+    "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "changedGlobalIdentityNames": [
+    "REPO",
+    "PREFIX",
+    "OUTPUT",
+    "REF_PREFIX",
+    "URL",
+    "HTTP_PATH",
+    "ARCHIVE_NAME",
+    "ROOT_NAME",
+    "ORIGINAL_VERSION",
+    "APORTS_REVISION",
+    "EXPECTED_SHA512"
+  ],
+  "collectNonStringASTIdentical": true,
+  "definitionChanges": [
+    "authenticate_references structural fixed SQLite specialization",
+    "collect two string identities",
+    "main three string identities"
+  ],
+  "importsASTIdentical": true,
+  "mainNonStringASTIdentical": true,
+  "newHTTPCallSites": 0,
+  "newParallelExecutorDownloaderParserOrScheduler": false,
+  "numericAndLimitAssignmentsUnchanged": true,
+  "reverseReplacementRecoversOriginalByteForByte": true,
+  "schema": 1,
+  "staticProofOnly": true,
+  "targetImportsExecutionsTests": 0,
+  "unchangedClass": "Refusal",
+  "unchangedConstantNames": [
+    "REFERENCE",
+    "LEDGER_REFERENCE",
+    "LEDGER_PATH",
+    "MIB",
+    "COMPRESSED_CAP",
+    "EXPANDED_CAP",
+    "STORAGE_CAP",
+    "METADATA_CAP",
+    "NOTICE_CAP",
+    "NOTICE_FILE_CAP",
+    "MAX_MEMBERS",
+    "MAX_NOTICE_FILES",
+    "TOTAL_SECONDS",
+    "WORK_SECONDS",
+    "REQUEST_SECONDS",
+    "SAFE_HEADERS"
+  ],
+  "unchangedDefinitionCount": 14,
+  "unchangedDefinitions": [
+    {
+      "bytes": 35,
+      "kind": "ClassDef",
+      "name": "Refusal",
+      "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+    },
+    {
+      "bytes": 86,
+      "kind": "FunctionDef",
+      "name": "require",
+      "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+    },
+    {
+      "bytes": 79,
+      "kind": "FunctionDef",
+      "name": "utc",
+      "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+    },
+    {
+      "bytes": 59,
+      "kind": "FunctionDef",
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "bytes": 107,
+      "kind": "FunctionDef",
+      "name": "git_blob",
+      "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+    },
+    {
+      "bytes": 284,
+      "kind": "FunctionDef",
+      "name": "git",
+      "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+    },
+    {
+      "bytes": 480,
+      "kind": "FunctionDef",
+      "name": "read_blob",
+      "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+    },
+    {
+      "bytes": 444,
+      "kind": "FunctionDef",
+      "name": "digest_file",
+      "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+    },
+    {
+      "bytes": 306,
+      "kind": "FunctionDef",
+      "name": "write_json",
+      "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+    },
+    {
+      "bytes": 810,
+      "kind": "FunctionDef",
+      "name": "storage_observation",
+      "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+    },
+    {
+      "bytes": 521,
+      "kind": "FunctionDef",
+      "name": "safe_name",
+      "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+    },
+    {
+      "bytes": 457,
+      "kind": "FunctionDef",
+      "name": "safe_link",
+      "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+    },
+    {
+      "bytes": 1719,
+      "kind": "FunctionDef",
+      "name": "physical_tar_inventory",
+      "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+    },
+    {
+      "bytes": 6061,
+      "kind": "FunctionDef",
+      "name": "inspect_archive",
+      "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+    }
+  ],
+  "unchangedHelperFunctionCount": 13,
+  "validatorStructuralChanges": [
+    "Bind exact raw numeric-declaration block and one fixed filename-backed identifier without evaluating arithmetic/case/shell.",
+    "Bind exact initial source declaration and both tar/ZIP fixed URL tokens; the second token is remote, not local.",
+    "Require the complete exact two-row checksum universe and one sqlite-libs3.54.1-r0 aarch64 installed identity.",
+    "Bind raw builddir and fixed tar root; retain excluded ZIP/notice correspondence as open."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "argumentConstructionExactASTEqual": true,
+  "baseline": {
+    "bytes": 4355,
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "boundOuter": {
+    "bytes": 4508,
+    "sha256": "28193e660b3f0fe0c1d1612733b683310f67e12f8aaff400f612369a8a86277d"
+  },
+  "changedStringConstantSites": 13,
+  "completeStringNeutralASTEqual": true,
+  "environmentConstructionExactASTEqual": true,
+  "fixedBindingClasses": 12,
+  "fullPrivateDelta": {
+    "bytes": 3968,
+    "sha256": "bddd1aa50c14b2ea3defa556405520247597355260122872475b9117bd2a85b8"
+  },
+  "importsExactASTEqual": true,
+  "nonStringConstantValuesAndTypesUnchanged": true,
+  "normalizedASTSHA256": "7095d547dc59a0831a1075a88c3b8bb0fb111c7772d1065dc5b91bdc21da2f9c",
+  "restoredOriginalSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+  "reverseSubstitutionByteEqual": true,
+  "schema": 1,
+  "subprocessWaitAndSignalBlockExactASTEqual": true,
+  "targetImportedOrExecuted": false,
+  "topLevelStatementTypesAndOrderUnchanged": true
+}

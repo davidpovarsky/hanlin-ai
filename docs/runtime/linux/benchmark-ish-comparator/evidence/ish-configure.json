@@ -1,0 +1,27 @@
+{
+  "name": "ish-configure",
+  "argv": [
+    "/usr/bin/python3",
+    "-m",
+    "mesonbuild.mesonmain",
+    "setup",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source",
+    "--buildtype=release",
+    "-Dguest_arch=arm64",
+    "-Djit=false",
+    "-Dkernel=ish",
+    "-Dengine=asbestos"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:40:30.090721+00:00",
+  "durationSeconds": 2.233518791999998,
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "ish-configure.stdout.log",
+  "stderr": "ish-configure.stderr.log",
+  "stdoutSHA256": "96a1272da20751882f9eb9395c0d7516a0ef9dd98070151751972da66eda3dc2",
+  "stdoutBytes": 1487,
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrBytes": 0
+}

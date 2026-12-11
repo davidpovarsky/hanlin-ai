@@ -1,0 +1,18 @@
+{
+  "analyzer_sha256": "aeed3bc56024bc722f88117995d602d7c02f5b2c5c6cbdcebc5dcf2b142f6972",
+  "command": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-soak-closeout-ff770f81/analyze_soak.py",
+    "--receipts",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native/receipts",
+    "--launch",
+    "/Users/m1/builds/hanlin-linux-soak-launch-ff770f81",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-soak-closeout-ff770f81/analysis-r1"
+  ],
+  "exit": 0,
+  "finished_at": "2026-12-08T12:20:38.687790+00:00",
+  "started_at": "2026-12-08T12:20:38.539766+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "ae3d75dd43817667dffad03f51c056293127b77909ef6c17bf7165d57c986d02"
+}

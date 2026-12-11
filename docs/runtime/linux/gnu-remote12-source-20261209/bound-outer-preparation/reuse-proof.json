@@ -1,0 +1,108 @@
+{
+  "additionalTestsOrExecution": false,
+  "method": "Static parsing only: reverse every assignment-line substitution and compare all bytes; restore only four AST assignment values and compare the complete AST; separately compare string-normalized AST, imports, non-string constants and unchanged assignment source hashes.",
+  "originalLineageReuseProof": {
+    "bytes": 1031,
+    "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/public/reuse-proof.json",
+    "sha256": "f2ae1f11d060e88fb4be42b4618c23a0f56d636c6a830300a903f45fa59e4788"
+  },
+  "profiles": [
+    {
+      "allStringNormalizedASTEqual": true,
+      "boundTemplateSHA256": "244e4a80862351c4f288bfe2e0afbf46195f6540a1350fac5d1ef160f5c1e074",
+      "identityAssignmentASTRestoresExactPredecessorAST": true,
+      "importsByteEqual": true,
+      "numericAndOtherNonStringConstantsEqual": true,
+      "pendingTemplateSHA256": "05d9f3d4ccf187b0c8c9b27bf00206baf0ac9e4f3ff9ae5b4b6c578135141174",
+      "profile": "bash9",
+      "remainingSourceFromOutputAssignmentByteEqual": true,
+      "remainingSourceSHA256": "0d7a5353786889a2f5c30be40b497b9ce0362f151e7caee05af0033e0dc5c58c",
+      "reverseSubstitutionRecoversExactPendingBytes": true,
+      "targetExecutions": 0,
+      "targetImports": 0,
+      "unchangedAssignments": {
+        "argv": {
+          "bytes": 204,
+          "sha256": "f261ad404e6c789151a08ba9a2df9e75e7650b1c62674721372ce4afd5966fb0"
+        },
+        "env": {
+          "bytes": 231,
+          "sha256": "c4d2d237f9bcce3eae1e6aabc14d55ca7e5574afacf2ef9abd416b15d269c219"
+        },
+        "out": {
+          "bytes": 80,
+          "sha256": "23f652fec6b349ef26994de98b37665a245da42714f1c5e683a0779b879d2a4c"
+        },
+        "outer": {
+          "bytes": 88,
+          "sha256": "06d7aeb00c72e5af3e0f0c18afaedf8f3650dd9f97894567ae94b6db8a2654ae"
+        },
+        "review": {
+          "bytes": 127,
+          "sha256": "39258a348c3513f7f811cc3b9dc28f4fb1846276f91f5000e8b902796aac24c3"
+        },
+        "source": {
+          "bytes": 87,
+          "sha256": "66475199aadb57e821b99a5151b09125d0d5e8077cb4b374086307083b18fbf0"
+        },
+        "spec": {
+          "bytes": 39,
+          "sha256": "57acb82e0b2874a67146d91cb48526d278051ec6e636459195428fbfe3ce7b31"
+        },
+        "work": {
+          "bytes": 79,
+          "sha256": "d8f6888782d8d31e30349c5dd5a5cbe41fe4a63c70da4769a1bff399580c518f"
+        }
+      }
+    },
+    {
+      "allStringNormalizedASTEqual": true,
+      "boundTemplateSHA256": "188f555749bb1f345917f4d7d918e056b41039e7818f0496d9e28e0b67f0a96c",
+      "identityAssignmentASTRestoresExactPredecessorAST": true,
+      "importsByteEqual": true,
+      "numericAndOtherNonStringConstantsEqual": true,
+      "pendingTemplateSHA256": "e24555f1a133318c527ec23c75e337df32243c7e132c6416dc9958f546f10fa2",
+      "profile": "readline3",
+      "remainingSourceFromOutputAssignmentByteEqual": true,
+      "remainingSourceSHA256": "2a76d880740b67c513d732366a476b77056df2d4e9067bce537647427b2ff388",
+      "reverseSubstitutionRecoversExactPendingBytes": true,
+      "targetExecutions": 0,
+      "targetImports": 0,
+      "unchangedAssignments": {
+        "argv": {
+          "bytes": 204,
+          "sha256": "f261ad404e6c789151a08ba9a2df9e75e7650b1c62674721372ce4afd5966fb0"
+        },
+        "env": {
+          "bytes": 231,
+          "sha256": "c4d2d237f9bcce3eae1e6aabc14d55ca7e5574afacf2ef9abd416b15d269c219"
+        },
+        "out": {
+          "bytes": 84,
+          "sha256": "342e82316e030895db4ef2d5544faf0c2d3ad2561023ff9d93980c50f03928b6"
+        },
+        "outer": {
+          "bytes": 92,
+          "sha256": "dc9a69bb0c9edb169ac58900b5120617867c6bd0d2b3f22c4ba98b7b6cb23709"
+        },
+        "review": {
+          "bytes": 127,
+          "sha256": "39258a348c3513f7f811cc3b9dc28f4fb1846276f91f5000e8b902796aac24c3"
+        },
+        "source": {
+          "bytes": 91,
+          "sha256": "e42258760ca9218cc1f403227732e0e829a6cf1f463af64968d09446a58321bd"
+        },
+        "spec": {
+          "bytes": 39,
+          "sha256": "57acb82e0b2874a67146d91cb48526d278051ec6e636459195428fbfe3ce7b31"
+        },
+        "work": {
+          "bytes": 79,
+          "sha256": "d8f6888782d8d31e30349c5dd5a5cbe41fe4a63c70da4769a1bff399580c518f"
+        }
+      }
+    }
+  ],
+  "schema": 1
+}

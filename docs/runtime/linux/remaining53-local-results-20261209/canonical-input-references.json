@@ -1,0 +1,406 @@
+{
+  "previousFullCustodyBinding": {
+    "bytes": 44265,
+    "gitBlobID": "2d05b0108aa3edeae34cfec45078906cbb79f8a6",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+  },
+  "references": [
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30559,
+        "gitBlobID": "424e832dc02576c58e81dc5a07f32c2f3e6a17a4",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/collect_support.py",
+        "sha256": "d9691c7f5acb1d207b1df26d76415d3e91c3aef7ee0f2dfe434797aef207c063"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-ada-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1244,
+        "gitBlobID": "d248c3122c263adb618af1ff3e42614947b144c3",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/ada/specification.json",
+        "sha256": "84995713ed8e9d64fceb8305eb6f04a0254efe42de782d4c199f4b5b6306b1fd"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-ada-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4160,
+        "gitBlobID": "9e9b32a2a91bef426413b94a8d97a9ce7c53023c",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/ada-dispatch.py",
+        "sha256": "185e824b356126b6470a9bd4f9a62824d88611a31361a3e5e35157734bd16402"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-ada-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-ada-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30908,
+        "gitBlobID": "774a86bba11e75254e400f3166ee28e66c26e4d6",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/collect_support.py",
+        "sha256": "f33dca96a2f8c06b41bcbded12dd6be5e9d2fdeadf86016826b5afadcba9d062"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-bash-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 2240,
+        "gitBlobID": "7cd2aeb625f1423db8e4377e7ca9cef1c45f0787",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/bash/specification.json",
+        "sha256": "7bd3caa7da35c377a783e7f20c6e1754f1bbdda4043fbdfa16d874d25785555a"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-bash-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4165,
+        "gitBlobID": "ad74c3f776aa500fb6624301ee27e9967849aa9d",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/bash-dispatch.py",
+        "sha256": "45487d6f74c122c4c9eaae5537ef2889e540ee243cd7957942da13ce94bb5c35"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-bash-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-bash-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 39140,
+        "gitBlobID": "74e2eda7015becd336ee267f32301a78bfcf9f3d",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/collect_support.py",
+        "sha256": "8140c36dd6da5d21ea57b6019701887c07a896f66643da5524d875187843d688"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 19438,
+        "gitBlobID": "ed952beb3eff061382935de2fd9fc52f1fa95231",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-01/specification.json",
+        "sha256": "481e5a0a22444df562e928c90b551c0f6dd55e6e7ad16e7eeaa8545e1fb9655b"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4175,
+        "gitBlobID": "d68b1e9b8703190ed77dcffa8593f43cbb9456c6",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-01-dispatch.py",
+        "sha256": "e68723101333dc6459b8ba46e475a7745902b10b2e7ff168dae251ee7bb7de81"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-01-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 39080,
+        "gitBlobID": "077682a0885747cda248ac945cf8ca0270394272",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py",
+        "sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 10378,
+        "gitBlobID": "e532a7ee6cfab09b5b9f413acc74f9ee2ac293d9",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/specification.json",
+        "sha256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4175,
+        "gitBlobID": "462b002cd75a9f70eaf9cedc71b5171f094427e3",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/gcc-02-dispatch.py",
+        "sha256": "5aa1059fee7897d53de702f5a0aad079d820a10738777ab7e372912430090b84"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30576,
+        "gitBlobID": "922eb2bb323f35e5763606804b4b3e1e8d4fc9e4",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/collect_support.py",
+        "sha256": "d39aa01271df28504725c6d19060b9996eef611a08fd86d5fb126fc5ea0d0c32"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1729,
+        "gitBlobID": "dc1898436d3539c34827733dcb0ed4819d982df8",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/git/specification.json",
+        "sha256": "0860455eb9720c3615e969fc6d54fe3c1cda5bdeca6ee527fd28109e571ab093"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-git-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4160,
+        "gitBlobID": "e26ec85e949e15af1eea42eaaad08d9e2de2c100",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/git-dispatch.py",
+        "sha256": "f08c0005ac20ae66f726b35118cafc8c6e24d66fb9559dd4b057b3a331df4fdf"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-git-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30612,
+        "gitBlobID": "2078aa349f9312c2bc83a2ceb0335b8eda614cfe",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/collect_support.py",
+        "sha256": "6035eb29c75f5667b8d9ce346dc80c5ab24d0be8bef119ba549f7244f9db7688"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1200,
+        "gitBlobID": "bb850c9d9b6aac4525ff9776ea2115fec7275cf2",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/openssl/specification.json",
+        "sha256": "cf4de551386ccf78462b42cb146be57b3697099401669e3107fbe717f41a1f7e"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4180,
+        "gitBlobID": "4f4938b1bd6f32352dd10cbb404dc982073a765b",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/openssl-dispatch.py",
+        "sha256": "72dba772d3e0d7c737465fcd71d91464a37018db80902f237db0a06a728164d3"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-openssl-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 30605,
+        "gitBlobID": "1dfaa35651fc6f8d4d8a5547a445c01f4a61c53e",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/collect_support.py",
+        "sha256": "cdc7e543333158af9f2cf95102acbe0e14ba23dbfc349032e3cd872ebc38d97a"
+      },
+      "kind": "actual captured collector equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-ff770f81-r1/collector.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 1257,
+        "gitBlobID": "fd50ba1228e43e7b33e367a1528d970ef4769086",
+        "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/zstd/specification.json",
+        "sha256": "67d5012d8730c1626d35eb390ce9b6052526a08bcee269f17488ba0547174389"
+      },
+      "kind": "actual captured specification equals reviewed source",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-ff770f81-r1/specification.json"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 4165,
+        "gitBlobID": "4b9f8a4bc1065e272a7668aa9f4c2964fa1edf12",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/bound-review/zstd-dispatch.py",
+        "sha256": "1372677559479aaaa4c9cb17f8bdf951614b5e4a082f0a3f667c83a64b8a4095"
+      },
+      "kind": "actual dispatcher equals canonical original outer identity adaptation",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/dispatch.py"
+    },
+    {
+      "byteIdentityVerifiedAtClosure": true,
+      "canonical": {
+        "bytes": 36702,
+        "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+        "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+        "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+        "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+        "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+      },
+      "kind": "actual copied attributed source review",
+      "payloadRecopiedToPublicResult": false,
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-zstd-local-inputs-dispatch-ff770f81/independent-source-review.json"
+    }
+  ],
+  "rootAuthorization": {
+    "bytes": 1302,
+    "gitBlobID": "2a5227826bc95890b0f9eb16bfd7b70490542e0a",
+    "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/outer-preparation/root-authorization.json",
+    "sha256": "fd7261c93380f4af083c59404d49066f1f94e9de2a5285423b41989f7e2aece0"
+  },
+  "rootCanonicalSourcePeerOuterPayloadsRecopied": false,
+  "schema": 1,
+  "sourceBatch": {
+    "bytes": 16623,
+    "gitBlobID": "26fcad56d7cfe68520e1c1205e7e1a9d408f1a6d",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/batch-plan.json",
+    "sha256": "9223ff51fbf60bd3121f24fb5a420ef708413e19da4d678d746f6e8b8f3e6553"
+  },
+  "sourceReview": {
+    "bytes": 36702,
+    "canonicalRootIdentityReusedWithoutBundleRecopy": true,
+    "gitBlobID": "17a7c78aa9ca3cecd6d5b14483eda2c6dc231e00",
+    "gitCommit": "012e21b59be69daa23fc511a4b4e25240f391623",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/source-review/closed/remaining53-source-review.json",
+    "sha256": "595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0"
+  }
+}

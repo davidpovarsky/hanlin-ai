@@ -1,0 +1,154 @@
+{
+  "bounds": {
+    "closeoutReserveSeconds": 30,
+    "killGraceSeconds": 5,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 20,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10,
+    "workSeconds": 570
+  },
+  "custodyDurationsOnly": {
+    "collectorSecondsDecimal": "0.42940716700000003",
+    "originalNumericTokensPreservedAsDecimalStrings": true,
+    "outerSecondsDecimal": "0.701013125",
+    "sentinelSecondsDecimal": "0.83"
+  },
+  "derivedProjectionNotOriginalRawJSON": true,
+  "distributionAllowed": false,
+  "executedControllerCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+  "observedOutcome": {
+    "alternateRequests": 0,
+    "collectorStatus": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "jobExitCode": 0,
+    "jobSucceeded": true,
+    "originalSignalActionCount": 0,
+    "outerExitCode": 0,
+    "outerTimedOut": false,
+    "requestRetries": 0,
+    "savedTerminalOutputTruncated": false,
+    "sourceAndSpecificationUnchanged": true
+  },
+  "omittedObservedFields": [
+    "PID",
+    "PGID",
+    "argv",
+    "environment",
+    "start identities",
+    "raw terminal",
+    "raw stdout",
+    "raw stderr"
+  ],
+  "originPackage": "nodejs",
+  "originalCaptureManifest": {
+    "bytes": 1657,
+    "path": "capture/manifest.json",
+    "sha256": "25cd582a5e1fa550adb89f806eb1fd77059cd0f7313e95477c42e47296dad48e"
+  },
+  "originalRawBytesRewritten": false,
+  "privateMarker": {
+    "bytes": 1541,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/one-campaign-marker.json",
+    "payloadPublished": false,
+    "role": "private-original-campaign-marker",
+    "sha256": "35524bd351e3971cf2c03f7ffd4bf7b8a9a4f9a0f6e690a993b7f3998b5441f2"
+  },
+  "privateRawEvidence": [
+    {
+      "bytes": 1993,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch-result.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "ae49b27a2fa2ccad9010fc129ca1426718c231ee9f90dce6c8e1671485527430"
+    },
+    {
+      "bytes": 2461,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "b69062bcff5f0d68c6863090c003e126fdeb42fcdf71a77620a8d810970336d3"
+    },
+    {
+      "bytes": 1002,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/root-closeout.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "37de7134fac22ef44b72f9ed7fed0b700f1b9d245ca8f7276519ca381b6a7974"
+    },
+    {
+      "bytes": 1512,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch-start.json",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "6047a15f89b22bb1709f8297bb76a4e351fa4be0be6efbd4a0ee89ec70103094"
+    },
+    {
+      "bytes": 505,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/collector.stdout",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "acefa10b5b68a3d08d54ba0d48533d92dcc85998fb7536149f18dd0127bcfa6d"
+    },
+    {
+      "bytes": 0,
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/collector.stderr",
+      "payloadPublished": false,
+      "role": "private-original-outer-record",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "productAcceptance": false,
+  "profile": "nodejs-template",
+  "rootSerialDecisionAccepted": true,
+  "savedCleanup": {
+    "arbitraryDescendantOrHostClearanceClaimed": false,
+    "newProcessQueries": 0,
+    "normalLeaderReaped": true,
+    "oneLaterNumericPIDObservedAbsent": true,
+    "ownedTemporaryDirectoryEmpty": true
+  },
+  "schema": 1,
+  "source": {
+    "collector": {
+      "bytes": 33498,
+      "gitBlobID": "3704be2f0183fac719ce3a47d23abd9ab2438f22",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/collect_support.py",
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    "literalTemplateBinding": {
+      "bytes": 6112,
+      "gitBlobID": "6245bedb8d31438ce567b0b97f6d0eb58b2bb943",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/literal-template-binding.json",
+      "sha256": "911b83c3fc34be4620f7f28a5978ca14065778cb8305a0d653f0e9cb7fb50aca"
+    },
+    "plan": {
+      "bytes": 5254,
+      "gitBlobID": "da461257254717610e7fb11d2338931e1dee9a2e",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/plan.json",
+      "sha256": "d8bbb8b30a1dc9cc2d3452528e3a6e61a752f184bf73a2594c68b16e8c39bb43"
+    },
+    "specification": {
+      "bytes": 1753,
+      "gitBlobID": "5a8540eec5036bd7a0cc9efb1e31206822b38790",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/specification.json",
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    }
+  },
+  "sourceCustodyCounts": {
+    "authenticatedInputs": 1,
+    "decodedBytes": 208,
+    "originalCapturePayloadsVerified": 9,
+    "rawResponseBytes": 717,
+    "requests": 1
+  },
+  "summary": {
+    "bytes": 1953,
+    "path": "capture/summary.json",
+    "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+  },
+  "type": "WHITELISTED_PROJECTION_OF_SAVED_PRIVATE_OUTER_RECORDS"
+}

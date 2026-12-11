@@ -1,0 +1,19 @@
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -resolvePackageDependencies -scheme HanlinLinuxCoexistencePOC-Package -clonedSourcePackagesDirPath /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/SourcePackages -packageCachePath /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/PackageCache
+
+Resolve Package Graph
+
+Fetching from https://github.com/swipt-automation/SwiptermKit.git
+
+Creating working copy of package ‘SwiptermKit’
+
+Checking out 9b6bfa2dd81067757c0c2b771ced948a5cda1ec6 of package ‘SwiptermKit’
+
+
+Resolved source packages:
+  HanlinNodeBridge: /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/package/Original/AI_HLY/Downstream/RuntimeCore/Node @ local
+  SwiptermKit: https://github.com/swipt-automation/SwiptermKit.git @ 9b6bfa2
+  HanlinNodeMobileBinary: /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/package/Original/Vendor/NodeMobile @ local
+  HanlinLinuxCoexistencePOC: /Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/package
+
+resolved source packages: HanlinNodeBridge, SwiptermKit, HanlinNodeMobileBinary, HanlinLinuxCoexistencePOC

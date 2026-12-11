@@ -1,0 +1,14 @@
+OBSERVED 2026-12-08T14:26:34.041011+00:00
+PID 37574 {"argv": ["/bin/ps", "-p", "37574", "-o", "pid=,ppid=,etime=,%cpu=,rss=,command="], "exit_code": 1, "stdout": "", "stderr": ""}
+CWD 37574 {"argv": ["/usr/sbin/lsof", "-a", "-p", "37574", "-d", "cwd", "-Fn"], "exit_code": 1, "stdout": "", "stderr": ""}
+PID 37572 {"argv": ["/bin/ps", "-p", "37572", "-o", "pid=,ppid=,etime=,%cpu=,rss=,command="], "exit_code": 1, "stdout": "", "stderr": ""}
+CWD 37572 {"argv": ["/usr/sbin/lsof", "-a", "-p", "37572", "-d", "cwd", "-Fn"], "exit_code": 1, "stdout": "", "stderr": ""}
+PID 37989 {"argv": ["/bin/ps", "-p", "37989", "-o", "pid=,ppid=,etime=,%cpu=,rss=,command="], "exit_code": 1, "stdout": "", "stderr": ""}
+CWD 37989 {"argv": ["/usr/sbin/lsof", "-a", "-p", "37989", "-d", "cwd", "-Fn"], "exit_code": 1, "stdout": "", "stderr": ""}
+BOUNDED_GO_RELEVANT_DIRS /Users/m1/builds []
+BOUNDED_GO_RELEVANT_DIRS /Users/m1/Library/Caches ["go-build"]
+BOUNDED_GO_RELEVANT_DIRS /Users/m1/go/pkg/mod/golang.org []
+GO_VERSION_FILE {"path": "/opt/homebrew/opt/go/libexec/VERSION", "exists": false}
+GO_VERSION_FILE {"path": "/usr/local/go/VERSION", "exists": false}
+GO_VERSION_FILE {"path": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tooling/go/VERSION", "exists": false}
+GO_VERSION_FILE {"path": "/Users/m1/builds/hanlin-linux-swipterm-benchmark-ff770f81/tooling/go/VERSION", "exists": false}

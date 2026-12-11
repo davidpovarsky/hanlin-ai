@@ -1,0 +1,10 @@
+{
+  "causeObserved": "The successful tool's display inserted a Sentinel truncation marker inside JSON; the complete source observation had already been saved on Mac1.",
+  "message": "Bad control character in string literal in JSON at position 71265 (line 1 column 71266)",
+  "noReaderReplay": true,
+  "outputLength": 118814,
+  "recovery": "Read a compact projection from the saved review observation only; do not rerun original Git reads.",
+  "type": "SyntaxError",
+  "underlyingOk": true,
+  "underlyingReturncode": 0
+}

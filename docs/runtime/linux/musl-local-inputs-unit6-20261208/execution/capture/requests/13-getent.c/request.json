@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "expectedPath": "main/musl/getent.c",
+  "expectedRecipeSHA512": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+  "method": "GET",
+  "number": 13,
+  "origin": "musl",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T22:56:06.101301+00:00",
+  "startedMonotonic": 3.724855666,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fgetent.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+}

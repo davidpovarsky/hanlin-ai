@@ -1,0 +1,359 @@
+{
+  "author": "mac2_inventory",
+  "collectorWriteCaps": {
+    "JSONFileCount": 4,
+    "JSONRoles": [
+      "retained inspection marker",
+      "frozen plan",
+      "reference bindings",
+      "final receipt"
+    ],
+    "aggregateNoticeBytes": 4194304,
+    "aggregateNoticeMiB": 4,
+    "eachJSONBytes": 8388608,
+    "finalReceiptWrittenAfterInspectorReturnOrUnwind": true,
+    "finalStorageObservationPrecedesReceiptWrite": true,
+    "inventoryBytes": 33554432,
+    "inventoryMiB": 32,
+    "noticeAndInventoryBoundsBeforeTheirWrites": true,
+    "noticeSelectorAndStrictUTF8Unchanged": true,
+    "preInspectionJSONFiles": 3,
+    "singleNoticeBytes": 262144
+  },
+  "decision": {
+    "actualAdmissionGranted": false,
+    "allowancesReduced": false,
+    "assessmentNoReductionConclusionSupported": true,
+    "blockingFindings": [],
+    "currentCapacityEstablished": false,
+    "ramAllowanceBasis": "Root-supplied existing allowance; this assessment and peer do not invent a collector RSS predicate.",
+    "retainedOwnDiskAllowanceBytes": 1946157056,
+    "retainedOwnDiskAllowanceMiB": 1856,
+    "retainedRootRAMAllowanceBytes": 1073741824,
+    "retainedRootRAMAllowanceGiB": 1,
+    "sourceCorrectionRequested": false,
+    "summary": "The zero-GET retained mode still creates the complete expanded tar under OUTPUT and keeps it open during the physical, logical and notice passes. Small inventories and historical expanded-byte observations do not justify reducing the unchanged disk predicate or the root's existing RAM allowance.",
+    "wholeOperationHardQuotaClaimed": false
+  },
+  "expandedTarLifecycle": {
+    "beforeAfterRetainedInputGuardsUnchanged": true,
+    "completeBeforePhysicalAndLogicalPasses": true,
+    "compressedCapStillPresentBytes": 167772160,
+    "entry": "main calls inspect_retained_archive; the original network collect definition is unreachable through the statically identified local-function call graph.",
+    "expandedLimitBytes": 1610612736,
+    "expandedLimitEnforcedBeforeWrite": true,
+    "expandedLimitMiB": 1536,
+    "isAnonymousFileStorageRatherThanClaimedAnonymousRAMAllocation": true,
+    "memberTreeExtracted": false,
+    "newCompressedArchiveCopyBytes": 0,
+    "normalAndPythonExceptionContextExitClosesTemporary": true,
+    "savedPhysicalAndCensusMeasurementsSubstitutedForCaps": false,
+    "sourceExpression": "tempfile.TemporaryFile(prefix='.unit5-expanded-', dir=OUTPUT)",
+    "temporaryRetainedWhileInventoryAndNoticesAreWritten": true
+  },
+  "historicalAndActualBoundaries": {
+    "authorFrozenNOT_RUNLabelsPreserved": true,
+    "currentSourceHEADOrWorktreeStateQueried": false,
+    "historicalMeasurementsAreSavedMetadataOnly": true,
+    "nativeProductNoticeCompletenessOrLegalAcceptance": false,
+    "newActualNamespaceObserved": false,
+    "noSourcePlanOuterPolicyChange": true,
+    "previousFailuresPhysicalDiagnosticsAndCensusesUnchanged": true,
+    "sourceCustodyRowsAdded": 0
+  },
+  "independentLogicalPayloadArithmetic": {
+    "afterTemporaryClose": {
+      "MiB": 68,
+      "bytes": 71303168,
+      "expression": "32 + 4 + 4*8"
+    },
+    "allCollectorPayloads": {
+      "MiB": 1604,
+      "bytes": 1681915904,
+      "expression": "1536 + 32 + 4 + 4*8"
+    },
+    "compressedAllowanceRemovalFromArithmeticIsNotPolicyReduction": true,
+    "oldConservativeTotalIncluding160MiBRetainedArchiveAllowance": {
+      "MiB": 1764,
+      "bytes": 1849688064
+    },
+    "oldUnassignedWithinOwnedReserve": {
+      "MiB": 28,
+      "bytes": 29360128
+    },
+    "qualification": "These are collector file-payload calculations, not complete physical allocation, peak RSS, total-operation reservations or fresh fit measurements.",
+    "sequentialPeakBeforeReceipt": {
+      "MiB": 1596,
+      "bytes": 1673527296,
+      "expression": "1536 + 32 + 4 + 3*8"
+    },
+    "unitBytesPerMiB": 1048576
+  },
+  "outerAndPhysicalLimits": {
+    "KILLGraceSeconds": 5,
+    "TERMGraceSeconds": 10,
+    "collectorTotalSeconds": 600,
+    "externalInvocationBoundFromEntrySeconds": 660,
+    "finiteTimeIsNotByteRateQuota": true,
+    "fixedRetainedEntryMaximumGETs": 0,
+    "gzipCRCAndLengthPathRetained": true,
+    "memberPathLinkAndNoticeRulesUnchanged": true,
+    "originalNice19AndInterpreterBindingsUnchanged": true,
+    "originalRequestSecondsInInertNetworkBranch": 120,
+    "outerCopies": {
+      "closedReviewBytes": 35450,
+      "llhttpDeltaBytes": 15065,
+      "nodejsDeltaBytes": 15180,
+      "sourceBytesEach": 4645
+    },
+    "outerMetadataOutsideCollectorOutputBudget": true,
+    "outerMetadataSerializationCapEstablished": false,
+    "outerOtherWrites": "Storage pin, start/result metadata, raw child stdout/stderr and its temporary directory remain separate.",
+    "outerStreamByteCapEstablished": false,
+    "outerWaitSeconds": 600,
+    "physicalParserAndAcceptingInspectorHashesEqualAcrossProfiles": true,
+    "physicalTypeChecksumFramingPaddingAndEndChecksRetained": true,
+    "postStopWholeStreamRead": "The original outer reads each complete captured stream to hash it after the child stops. Its all-failure stream size and resulting read-memory allocation are not bounded by the collector receipt cap.",
+    "workSeconds": 570
+  },
+  "privacyAndOperations": {
+    "Git": 0,
+    "archiveBodyReadsHashesParses": 0,
+    "canonicalOrAuthorSourceWrites": 0,
+    "futureOutputProbes": 0,
+    "network": 0,
+    "publicContainsSourceIdentitiesAndBoundedArithmeticOnly": true,
+    "rawOperationalPathsAndFullSourceRemainPrivate": true,
+    "resourceOrProcessObservations": 0,
+    "rootSoleActualDispatcher": true,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "profiles": [
+    {
+      "boundSourceCommit": "def5909635b3e8b9811c335bda5f3fb90a48c795",
+      "collector": {
+        "bytes": 56006,
+        "sha256": "363f62e7760537bf7055651f1126fba0e02f954c467f84779166303d1c4d48b0"
+      },
+      "completeExpandedTemporaryRetained": true,
+      "entry": {
+        "bytes": 6654,
+        "sha256": "6fa6f79645d4c8e97992221659b4cbfdef2a32b5f7afe2d8500e43d7d3f5bcdb"
+      },
+      "historicalSavedMeasurements": {
+        "compressedInputBytes": 128969415,
+        "expandedBytes": 715325440,
+        "inventoryBytes": 10150583,
+        "notNewMeasurements": true
+      },
+      "maximumNamedCollectorPaths": 256,
+      "maximumNoticeFiles": 250,
+      "maximumPhysicalAndLogicalMembersEach": 44616,
+      "networkCollectReachableFromFixedEntry": false,
+      "outer": {
+        "bytes": 4645,
+        "sha256": "693e490add2515b51dcc77f1154ca6d957e0f4d3dd7bcac288c8feeb8d65992d"
+      },
+      "plan": {
+        "bytes": 18699,
+        "sha256": "dbf4edf8a7385414039a2cbd91b491a418f253f1af5dac689434999ab02c3cd3"
+      },
+      "profile": "nodejs",
+      "relevantFunctionIdentities": {
+        "inspect_archive": {
+          "bytes": 6061,
+          "endLine": 283,
+          "function": "inspect_archive",
+          "sha256": "b0f7fadfa1e6dd6422e727afc6a038d7757bf12c777d6226b6467dcd7db501c8",
+          "startLine": 192
+        },
+        "inspect_retained_archive": {
+          "bytes": 4361,
+          "endLine": 672,
+          "function": "inspect_retained_archive",
+          "sha256": "ad5f3cbe4bf2faab00bd3893cb23bac17ae4aea977014b932782d5cb725c2c19",
+          "startLine": 608
+        },
+        "main": {
+          "bytes": 4887,
+          "endLine": 825,
+          "function": "main",
+          "sha256": "4cc6a6ca2ba753a01918e866a7ce9f392c6663fd27105d794fcf52e1bdb53e7e",
+          "startLine": 748
+        },
+        "physical_tar_inventory": {
+          "bytes": 1718,
+          "endLine": 189,
+          "function": "physical_tar_inventory",
+          "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f",
+          "startLine": 159
+        },
+        "storage_observation": {
+          "bytes": 809,
+          "endLine": 134,
+          "function": "storage_observation",
+          "sha256": "75f574e0c313c5331a3ac3b4c13d73c7064ebbdfe8cf8972f91a06de8dbe5016",
+          "startLine": 117
+        },
+        "write_json": {
+          "bytes": 305,
+          "endLine": 114,
+          "function": "write_json",
+          "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632",
+          "startLine": 109
+        }
+      },
+      "sourcePrefix": "docs/runtime/linux/nodejs-retained-full-notice-source-20261210"
+    },
+    {
+      "boundSourceCommit": "b1e48026a391e17a995c3281b995ad0a43690c9f",
+      "collector": {
+        "bytes": 59484,
+        "sha256": "eef43f51fbf4135bd21664f08b16bea4050e376cb7e6a75754a831875117b9b1"
+      },
+      "completeExpandedTemporaryRetained": true,
+      "entry": {
+        "bytes": 6654,
+        "sha256": "5b0b206194381ef72b80ebb1e85eab7e384f23140417db20d8e846ecead437eb"
+      },
+      "historicalSavedMeasurements": {
+        "compressedInputBytes": 141114614,
+        "expandedBytes": 750735360,
+        "inventoryBytes": 15443629,
+        "notNewMeasurements": true
+      },
+      "maximumNamedCollectorPaths": 261,
+      "maximumNoticeFiles": 255,
+      "maximumPhysicalAndLogicalMembersEach": 56947,
+      "networkCollectReachableFromFixedEntry": false,
+      "outer": {
+        "bytes": 4645,
+        "sha256": "9029cc2755fb3f4bff202094ebcb0be8738f3e65a1c39e024147c2173640cd2e"
+      },
+      "plan": {
+        "bytes": 22999,
+        "sha256": "2621eb18d6c14f311ac3f55a16147ff0b621e560c73cca2099e48f64b70157af"
+      },
+      "profile": "llhttp",
+      "relevantFunctionIdentities": {
+        "inspect_archive": {
+          "bytes": 6061,
+          "endLine": 291,
+          "function": "inspect_archive",
+          "sha256": "b0f7fadfa1e6dd6422e727afc6a038d7757bf12c777d6226b6467dcd7db501c8",
+          "startLine": 200
+        },
+        "inspect_retained_archive": {
+          "bytes": 4361,
+          "endLine": 645,
+          "function": "inspect_retained_archive",
+          "sha256": "b393302b4ea10f15eb90c09940dec30756bb09335a0037e28cf2dfed0e3e5f0b",
+          "startLine": 581
+        },
+        "main": {
+          "bytes": 5538,
+          "endLine": 900,
+          "function": "main",
+          "sha256": "ce1b62f7c0da6e6e9bf964693c5592fda867cf2eccad5776ba3aa69d0dab7807",
+          "startLine": 814
+        },
+        "physical_tar_inventory": {
+          "bytes": 1718,
+          "endLine": 197,
+          "function": "physical_tar_inventory",
+          "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f",
+          "startLine": 167
+        },
+        "storage_observation": {
+          "bytes": 809,
+          "endLine": 142,
+          "function": "storage_observation",
+          "sha256": "2333dd84b83b592d806af15a37a32efe81601813e84b5c9843005a4c0bee97b9",
+          "startLine": 125
+        },
+        "write_json": {
+          "bytes": 305,
+          "endLine": 122,
+          "function": "write_json",
+          "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632",
+          "startLine": 117
+        }
+      },
+      "sourcePrefix": "docs/runtime/linux/llhttp-retained-full-notice-source-20261210"
+    }
+  ],
+  "ramQualification": {
+    "basis": "Root's existing one-GiB admission allowance, retained without change.",
+    "doesNotProveOneGiBAlwaysSuffices": true,
+    "hardRSSQuotaEstablished": false,
+    "historicalExpandedTarBytesArePeakRAMMeasurements": false,
+    "inventoryFileBytesArePeakRAMMeasurements": false,
+    "resourceAdmissionRemainsRootOwned": true,
+    "retainedAllowanceBytes": 1073741824,
+    "smallerPeakRSSBoundEstablished": false,
+    "staticObservations": "The expanded tar is file storage. Source also retains path/link sets, notice buffers and serialized metadata, while the outer may read complete captured streams. Those facts do not establish a reduced numerical peak-memory ceiling."
+  },
+  "recordType": "INDEPENDENT_SOURCE_ONLY_ALLOCATION_REVIEW",
+  "reviewedAssessment": {
+    "bytes": 12150,
+    "sha256": "d51ef6886ab44223a17582196b8b4432be2e158a679db88345b0736af41b1be2"
+  },
+  "reviewedFreeze": {
+    "bytes": 1361,
+    "sha256": "c0a8e4d1921cae91a027e71248f0716332515671cba33461adbd5e76064aa717"
+  },
+  "reviewedPrivateManifest": {
+    "bytes": 5621,
+    "sha256": "82a1e6d73877c484fb994736ca16fe6de2728e05197bc5b9f1b1a1b4aae9f03c"
+  },
+  "reviewedPublicManifest": {
+    "bytes": 237,
+    "sha256": "151e5ff59d2c361636294825696b861ead65e7fefe6c3e27fdfecaa9bad84861"
+  },
+  "reviewer": "quality_upstream",
+  "reviewerHistory": {
+    "detail": "A copied expected hash contained66 characters and stopped before peer directory/payload writes. The exact64-character root-supplied hash was then used; the immutable author cohort verified without correction.",
+    "displayTruncationRecoveredFromStoredResponse": true,
+    "hashTranscriptionStopRetained": true,
+    "targetOperationRepeated": false
+  },
+  "schemaVersion": 1,
+  "sourceCommit": null,
+  "status": "CLOSED_NO_BLOCKING_FINDINGS_RETAIN_ORIGINAL_ALLOWANCES",
+  "unchangedDiskControls": {
+    "directoryInodeJournalOverheadIsNotInTheRegularFileSum": true,
+    "externalForecastCannotWaiveUnchangedSourcePredicate": true,
+    "filesystemQuotaEstablished": false,
+    "freeMarginBytes": 67108864,
+    "freeMarginMiB": 64,
+    "newOutputPreflightBytes": 1946157056,
+    "openTemporaryIncludedByFstat": true,
+    "ownedLogicalAndAllocatedGuardBytes": 1879048192,
+    "ownedLogicalAndAllocatedGuardMiB": 1792,
+    "preflightOccursBeforeOutputCreation": true,
+    "regularFileSizeAndAllocatedBlocksAccounted": true,
+    "sourcePredicate": "free >= STORAGE_CAP + 64 * MIB",
+    "storageChecksAreDiscreteCallSites": true
+  },
+  "verifiedScope": {
+    "allocationSourcePassages": 14,
+    "authorPrivatePayloadBytes": 323404,
+    "authorPrivatePayloads": 18,
+    "authorPublicBytes": 12387,
+    "authorPublicFiles": 2,
+    "closedSourcePeerReuse": {
+      "bytes": 35450,
+      "scope": "Existing exact source qualification and outer review-copy identity reused; no authentication/parser/test replay.",
+      "sha256": "7f94f35bdf6c4dafe7c4dfcee1a0e52498afecafa6608373521ad751016a6870"
+    },
+    "exactAuthorFileBytes": 342773,
+    "exactAuthorFiles": 22,
+    "method": "Saved-file byte identity, inert AST/value extraction, full reads of the allocation-relevant functions and original bound outer, and independently recomputed payload arithmetic.",
+    "privateProof": {
+      "bytes": 20758,
+      "sha256": "c79d0c9333d8297bc04ff6a0e354add1a83e51e05eb0925046ee6e12373dc261"
+    },
+    "sourceProfiles": 2
+  }
+}

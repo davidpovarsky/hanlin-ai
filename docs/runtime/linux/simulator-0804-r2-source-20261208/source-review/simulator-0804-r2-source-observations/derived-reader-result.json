@@ -1,0 +1,7 @@
+{
+  "chunk_id": "cf1591",
+  "wall_time_seconds": 0.000047021,
+  "exit_code": 1,
+  "original_token_count": 73,
+  "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/0eb5500e7ead/review-compatibility-0804/simulator-0804-r2-source-observations/derive-delta-help-and-spec-bindings.py\", line 32, in <module>\n    assert len(manifest[\"files\"])==12\n               ~~~~~~~~^^^^^^^^^\nKeyError: 'files'\n"
+}

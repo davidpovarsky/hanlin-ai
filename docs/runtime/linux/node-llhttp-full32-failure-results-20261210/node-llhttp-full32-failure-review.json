@@ -1,0 +1,351 @@
+{
+  "actionBoundary": {
+    "GitCommands": 0,
+    "actualDispatches": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "authenticatorCalls": 0,
+    "authorMetadataStops": 0,
+    "displayOnlyTruncation": "The first metadata-capture presentation was truncated. The complete saved response was recovered without another original capture; no original actual was repeated.",
+    "networkRequests": 0,
+    "originalSourcesAndResultsMutated": false,
+    "resourceProcessDeviceOrFutureOutputProbes": 0,
+    "rootSoleCanonicalIntakeAndActualAuthority": true,
+    "savedJSONAndTextReadsOnly": true,
+    "targetImports": 0,
+    "testsOrTargetValidators": 0
+  },
+  "checks": {
+    "allTenSavedRecordIdentitiesVerified": true,
+    "archiveBodiesOrReferenceBodiesRead": 0,
+    "diagnosisAndFutureCensusReplayed": false,
+    "originalNumericFieldsPreservedWithoutJSOrFloatReserialization": true,
+    "profiles": {
+      "llhttp": {
+        "fullInspectionLogicalAndNoticeCompletionRemainFalse": true,
+        "naturalLeaderExitAndZeroSignalsRecorded": true,
+        "originalRetainedBeforeAndAfterIdentityObjectsEqual": true,
+        "outerAndCloseoutBindExactStreams": true,
+        "rawReceiptAndStdoutAreDistinctSerializations": true,
+        "receiptOuterAndCloseoutStatusAgree": true,
+        "savedKnownClosureRowsEmptyTwice": true,
+        "sourceCommitCollectorPlanAndClosedPeerAgree": true,
+        "stdoutAllReceiptFieldsAndOriginalNumberTokensEqual": true,
+        "stdoutOnlyExtraField": "receiptIdentity",
+        "stdoutReceiptIdentityMatchesExactSavedBytes": true,
+        "zeroNewCustodyAndNoNetworkRecorded": true
+      },
+      "node": {
+        "fullInspectionLogicalAndNoticeCompletionRemainFalse": true,
+        "naturalLeaderExitAndZeroSignalsRecorded": true,
+        "originalRetainedBeforeAndAfterIdentityObjectsEqual": true,
+        "outerAndCloseoutBindExactStreams": true,
+        "rawReceiptAndStdoutAreDistinctSerializations": true,
+        "receiptOuterAndCloseoutStatusAgree": true,
+        "savedKnownClosureRowsEmptyTwice": true,
+        "sourceCommitCollectorPlanAndClosedPeerAgree": true,
+        "stdoutAllReceiptFieldsAndOriginalNumberTokensEqual": true,
+        "stdoutOnlyExtraField": "receiptIdentity",
+        "stdoutReceiptIdentityMatchesExactSavedBytes": true,
+        "zeroNewCustodyAndNoNetworkRecorded": true
+      }
+    },
+    "providerTerminalIndependentlyRead": false
+  },
+  "closedSourceReviewReused": {
+    "bothOuterRootReviewBindingsMatch": true,
+    "manifest": {
+      "bytes": 274,
+      "sha256": "321db066f8e2f4b907d477a3f9c4948c309e118043b8329ce4577710c9f6f3aa"
+    },
+    "report": {
+      "bytes": 26751,
+      "sha256": "73cbe2d27574291e35ecf053c4579322f469422e7eb0852ff80c80a4cc8c52da"
+    },
+    "sourceBodyOrControlsReaudited": false
+  },
+  "completionFieldCorrespondence": [
+    {
+      "pointer": "/fullInspectionComplete",
+      "profile": "node",
+      "recordedBoolean": false,
+      "source": "node-receipt"
+    },
+    {
+      "pointer": "/logicalInventoryComplete",
+      "profile": "node",
+      "recordedBoolean": false,
+      "source": "node-receipt"
+    },
+    {
+      "pointer": "/noticeRetentionCompleteWithinOriginalSelection",
+      "profile": "node",
+      "recordedBoolean": false,
+      "source": "node-receipt"
+    },
+    {
+      "pointer": "/sourceCustodyQualified",
+      "profile": "node",
+      "recordedBoolean": false,
+      "source": "node-receipt"
+    },
+    {
+      "pointer": "/rootCustodyAcceptance",
+      "profile": "node",
+      "recordedBoolean": false,
+      "source": "node-receipt"
+    },
+    {
+      "pointer": "/fullInspectionComplete",
+      "profile": "llhttp",
+      "recordedBoolean": false,
+      "source": "llhttp-receipt"
+    },
+    {
+      "pointer": "/logicalInventoryComplete",
+      "profile": "llhttp",
+      "recordedBoolean": false,
+      "source": "llhttp-receipt"
+    },
+    {
+      "pointer": "/noticeRetentionCompleteWithinOriginalSelection",
+      "profile": "llhttp",
+      "recordedBoolean": false,
+      "source": "llhttp-receipt"
+    },
+    {
+      "pointer": "/sourceCustodyQualified",
+      "profile": "llhttp",
+      "recordedBoolean": false,
+      "source": "llhttp-receipt"
+    },
+    {
+      "pointer": "/rootCustodyAcceptance",
+      "profile": "llhttp",
+      "recordedBoolean": false,
+      "source": "llhttp-receipt"
+    }
+  ],
+  "custodyAndHistory": {
+    "acceptedSetReconstructed": false,
+    "allPriorFAILEDAndNOT_RUNRecordsUnchanged": true,
+    "basis": "Both original root closeouts carry the same238/266/28 tuple and zero new rows, directly mapped to outcome.json.",
+    "canonicalFilesWritten": false,
+    "legalProductNativeDistributionOrMergePromotion": false,
+    "newRowsAccepted": 0,
+    "recordedAccepted": 238,
+    "recordedRemaining": 28,
+    "recordedTotal": 266,
+    "rootIntakeStillPendingForThisSafeCohort": true,
+    "separateCensusActualIncluded": false
+  },
+  "disposition": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "elapsedQualification": "These strings preserve all eight distinct original elapsed tokens. The public outcome emits mapped numeric fields with those exact unrounded spellings. Provider, outer and collector/work scopes remain distinct.",
+  "exactSavedRecords": [
+    {
+      "bytes": 8750,
+      "kind": "original actual saved JSON text",
+      "label": "node-receipt",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "2fe50925c812d74ae327cb7f1e928342628551c50aa94cb37eda2b8942e38d9a"
+    },
+    {
+      "bytes": 1966,
+      "kind": "original actual saved JSON text",
+      "label": "node-closeout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "50d205a5024e2d47ce5a136423b7a89866c4ee840e9020f5514d8981047e6648"
+    },
+    {
+      "bytes": 2043,
+      "kind": "original actual saved JSON text",
+      "label": "node-outer",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "7a1e0fbb94341fd598ee0418114862e869a2f818c37a493d8b03e5cdf190d588"
+    },
+    {
+      "bytes": 5747,
+      "kind": "original actual saved JSON text",
+      "label": "llhttp-receipt",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "0132101934989ff59ea0b79d48cce360b52df001911a0a792b83d0a152fcfc19"
+    },
+    {
+      "bytes": 1969,
+      "kind": "original actual saved JSON text",
+      "label": "llhttp-closeout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "374ddd9099fd703e17aca865712cfb89c24525a90706561ef0ae6dc8cb125b82"
+    },
+    {
+      "bytes": 2043,
+      "kind": "original actual saved JSON text",
+      "label": "llhttp-outer",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "147a86697e80151d92d229fc217bde273e9d43fb5bf34fdd5251f7ef577c32a4"
+    },
+    {
+      "bytes": 7850,
+      "kind": "original actual saved JSON text",
+      "label": "node-stdout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "0080324e58b9316dd867a6180f598768409de9d06c169dfec0df5170473693bc"
+    },
+    {
+      "bytes": 0,
+      "kind": "empty stderr text",
+      "label": "node-stderr",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5351,
+      "kind": "original actual saved JSON text",
+      "label": "llhttp-stdout",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "b9dce12c26664151907d02ebcc1138e86defd81f05ff62b50bebde1fff4334b1"
+    },
+    {
+      "bytes": 0,
+      "kind": "empty stderr text",
+      "label": "llhttp-stderr",
+      "retention": "EXACT_SAVED_BYTES_PRIVATE",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "findings": [],
+  "losslessCorrespondence": {
+    "allMappedScalarTypesAndNumberSpellingsChecked": true,
+    "derivedCounts": "Each saved closeout contains two known-leader/group observation rows. The two array-length derivations are explicit.",
+    "derivedMappings": 2,
+    "directTypedMappings": 283,
+    "originalReceiptStdoutRelationship": "For each profile, stdout agrees with every receipt field and exact numeric spelling and adds only receiptIdentity. Both distinct raw serializations retain their individual identities.",
+    "outcome": {
+      "bytes": 21000,
+      "path": "outcome.json",
+      "sha256": "b292f9953cb4f4fae4c4bae6ef1c8708a995a1352eefb5607f7da16ea50df23a"
+    },
+    "privateOriginalNumericTokens": 172,
+    "privateProof": {
+      "bytes": 33026,
+      "path": "private/03-projection-validation.private.json",
+      "sha256": "13d711e584be4a7ba8e72fa70881dcc289b28d8d9403fc329983c2226109a081"
+    },
+    "provenance": {
+      "bytes": 109929,
+      "path": "provenance.json",
+      "sha256": "937c930b8c117c44ec4345b1bd8276bd171d00b185657466ebc04ab00a37256c"
+    },
+    "providerTerminal": "Identity and duration are attributed only to each saved root closeout. Provider terminal contents were not independently read.",
+    "publicOriginalNumericTokens": 89,
+    "spanConvention": "Original UTF8 byte offsets, zero-based start inclusive/end exclusive, recorded for source and destination numeric tokens."
+  },
+  "originalElapsedLexemes": {
+    "llhttp-closeout/providerDurationSeconds": "10.89",
+    "llhttp-outer/elapsedSeconds": "10.70705534890294",
+    "llhttp-receipt/elapsedSeconds": "10.528827634989284",
+    "llhttp-receipt/workElapsedSeconds": "10.52820331195835",
+    "node-closeout/providerDurationSeconds": "9.26",
+    "node-outer/elapsedSeconds": "9.051050534006208",
+    "node-receipt/elapsedSeconds": "8.884917763993144",
+    "node-receipt/workElapsedSeconds": "8.88424879394006"
+  },
+  "originalProjectionMethod": {
+    "helperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "method": "Exact Num/token-span/typed-equality/original-token-serializer helper reuse with a fixed explicit two-profile field projection.",
+    "reader": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "targetOrOldProjectionOperationReplayed": false,
+    "unchangedDefinitions": 13
+  },
+  "outcomeSummary": {
+    "acceptance": "Both sourceCustodyQualified and rootCustodyAcceptance remain false. Neither operation adds custody or establishes complete notices, legal, product, distribution, merge or runtime acceptance.",
+    "equalityQualification": "Equal recorded before/after identities do not establish an exclusive lease or prove that no intermediate write occurred.",
+    "failure": "Both receipt and retainedInspectionFirstFailure fields record Refusal: aggregate notice retention cap exceeded. Both outer and root closeout exit codes are1.",
+    "incompleteStage": "fullInspectionComplete, logicalInventoryComplete and noticeRetentionCompleteWithinOriginalSelection are false in both receipts. No complete logical member or notice inventory is claimed.",
+    "networkAndSideEffects": "The saved receipts record zero requests, follows, retries, substitutions, extracted archive members, installations and native executions. The local mode did not invoke a new download.",
+    "normalClosure": "Both outers record natural owned-leader exit, no actions and zero retries. Both root closeouts record zero delivered signals and two empty known-leader/group observation rows.",
+    "passedPhysicalStage": "Both receipts record gzip CRC/length checks and physical tar header counts. Node44616 includes1916 extension headers; llhttp56947 includes23 extension headers.",
+    "retainedIdentity": "Before/after archive, original failed receipt and earlier diagnostic receipt identity objects compare exactly. Identities are inherited from these saved actual records; this review did not open or hash those inputs.",
+    "separateArtifacts": "Node release archive and llhttp whole-Node commit archive remain distinct. Saved llhttp authentication does not establish source-to-binary correspondence.",
+    "supportInputs": "The16 other Node support inputs and all previously accepted items are not recounted.",
+    "unknowns": "No cause-specific notice candidate, selected-notice count or aggregate bytes beyond the closed refusal is inferred. The separate census is not part of this cohort."
+  },
+  "publicPrivacyBoundary": {
+    "archiveInventoryOrNoticePayloadIncluded": false,
+    "artifactCohortCommit": null,
+    "excluded": [
+      "Raw response headers, signed URL/query/JWT and signature values",
+      "Absolute operational paths",
+      "PIDs and process-group identifiers",
+      "argv and environment",
+      "provider/job identifiers and original streams",
+      "local resource observations and interpreter build strings",
+      "raw filesystem identifiers or timestamps if present"
+    ],
+    "included": "Explicit safe scalar facts, source/input identities, selected numeric tokens and field correspondence.",
+    "rawActualSerializationPublished": false,
+    "retainedInputPaths": "Operational locations occur only in private saved input maps. Public input hashes are attributed saved observations."
+  },
+  "reviewRole": "Review of two already-closed full-inspection actual records and authorship of their explicit safe projection. No source audit, archive inspection, diagnosis, census or target action was repeated.",
+  "savedRecordTotals": {
+    "JSONDocuments": 8,
+    "archiveInventoryNoticeOrDiagnosticInputsReopened": false,
+    "byteIdenticalPrivateRetention": true,
+    "bytes": 35719,
+    "files": 10,
+    "originalRawJSONReserialized": false,
+    "sourceOfCopies": "The exact six root-specified receipt, outer and closeout originals plus the four stdout/stderr records identified by those saved closeouts.",
+    "zeroByteStderrTexts": 2
+  },
+  "schema": 1,
+  "state": "CLOSED_SAVED_RESULTS_AND_SAFE_PROJECTION_REVIEW_PENDING_ROOT_INTAKE",
+  "subjects": {
+    "llhttp": {
+      "collector": {
+        "bytes": 51676,
+        "sha256": "93162f15cf57aade55ebd0eb1c6bb4ecd93b36c2b282429858d002090819bb6f"
+      },
+      "operation": "Original llhttp retained full-inspection32 attempt",
+      "plan": {
+        "bytes": 17400,
+        "sha256": "34f9d6cb7f8466b67c8c956bbb67cf1b0186b6f395c7fdd390603a075887be29"
+      },
+      "providerDurationOriginalLexeme": "10.89",
+      "receipt": {
+        "bytes": 5747,
+        "sha256": "0132101934989ff59ea0b79d48cce360b52df001911a0a792b83d0a152fcfc19"
+      },
+      "recordedExpandedBytesIncludingHeadersAndPadding": 750735360,
+      "recordedExtensionHeaderCount": 23,
+      "recordedOutcome": "FAILED",
+      "recordedPhysicalHeaderCount": 56947,
+      "sourceCommit": "97d2b09a3b4f4c2b69ed0b852d123ef564782e1c"
+    },
+    "node": {
+      "collector": {
+        "bytes": 48197,
+        "sha256": "faf22e452fb90f9d66ae4e348a6f5a03b7e2031e7a6311c4d456ffc3d55959a1"
+      },
+      "operation": "Original Node retained full-inspection32 attempt",
+      "plan": {
+        "bytes": 13000,
+        "sha256": "b73b43f8528dec65596fc7262319fb312e3bf480ad109b26f966008ada8ec889"
+      },
+      "providerDurationOriginalLexeme": "9.26",
+      "receipt": {
+        "bytes": 8750,
+        "sha256": "2fe50925c812d74ae327cb7f1e928342628551c50aa94cb37eda2b8942e38d9a"
+      },
+      "recordedExpandedBytesIncludingHeadersAndPadding": 715325440,
+      "recordedExtensionHeaderCount": 1916,
+      "recordedOutcome": "FAILED",
+      "recordedPhysicalHeaderCount": 44616,
+      "sourceCommit": "0ea3e614826d1ffe85cf1f795922f565fb003a33"
+    }
+  }
+}

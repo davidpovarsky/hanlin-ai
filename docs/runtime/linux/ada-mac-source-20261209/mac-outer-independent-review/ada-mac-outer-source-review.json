@@ -1,0 +1,276 @@
+{
+  "accountingAndGates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualCollectionExecuted": false,
+    "actualRequestAuthorized": false,
+    "distributionAllowed": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "rootOnlyActualDispatcher": true,
+    "sourceTimeAcceptedRows": 237,
+    "totalRows": 266,
+    "unresolvedRows": 29
+  },
+  "author": "/root/upstream_gate",
+  "closedUTC": "2026-12-09T17:23:15.556274+00:00",
+  "decision": "The frozen Ada Mac outer is an exact fixed-literal adaptation of the original UNIT7 dispatcher. The actual closed independent Ada Mac source peer is bound. This review qualifies the dispatcher source only; root must separately retain it, set the external invocation limit, admit current owners/resources and authorize any operation.",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "findings": [],
+  "independentChecks": {
+    "bindings": {
+      "MacRepositoryMatchesFrozenPlan": true,
+      "absoluteDeltaOperand": "The original review.parent / literal expression is retained. A fixed absolute literal selects the frozen source delta. Independent PurePosixPath algebra proves the resulting path equals that source path; no filesystem existence or future-path probe was used.",
+      "closedProfileReportPathAndBothDigestSitesMatch": true,
+      "collectorAndPlanHashesMatchFrozenSourceInputs": true,
+      "collectorRelativePathMatchesSourcePrefix": true,
+      "expectedHeadMatchesActualSourceFreeze": true,
+      "outputAndOuterMatchFrozenPlan": true,
+      "pathAliasOrDigestBypassIntroduced": false,
+      "sourceDeltaPathAndHashMatch": true,
+      "unitMatchesFrozenPlan": true
+    },
+    "literalTransformation": {
+      "ASTPairsDerivedIndependently": true,
+      "ASTStringSites": 13,
+      "classes": 12,
+      "derivedPairsEqualAuthorsExactJournal": true,
+      "fullInverseByteEqual": true,
+      "fullInverseMethod": "Replace only the 13 changed string-token spans at their parsed source positions with the original token spans. The reconstructed source equals the exact original bytes.",
+      "inverseBytes": 4355,
+      "inverseSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+      "privateLiteralJournal": {
+        "bytes": 7935,
+        "sha256": "456dc6429cac738fcedbda6b4150fecd3ee1577aa32463123dd762af03c8513a"
+      },
+      "rawDelta": {
+        "bytes": 3917,
+        "sha256": "b7169ab778e994e2233e11d23c64de7f2f3f671e289a32102440ccfd119f0060"
+      },
+      "rawDeltaReconstructedExactly": true,
+      "roles": [
+        {
+          "role": "source_worktree",
+          "sites": 1
+        },
+        {
+          "role": "collector_relative_path",
+          "sites": 1
+        },
+        {
+          "role": "expected_source_head",
+          "sites": 1
+        },
+        {
+          "role": "expected_collector_sha256",
+          "sites": 1
+        },
+        {
+          "role": "expected_plan_sha256",
+          "sites": 1
+        },
+        {
+          "role": "owned_output_identity",
+          "sites": 1
+        },
+        {
+          "role": "owned_outer_identity",
+          "sites": 1
+        },
+        {
+          "role": "closed_profile_peer_path",
+          "sites": 1
+        },
+        {
+          "role": "absolute_frozen_collector_delta_operand",
+          "sites": 1
+        },
+        {
+          "role": "closed_profile_peer_sha256",
+          "sites": 2
+        },
+        {
+          "role": "expected_collector_delta_sha256",
+          "sites": 1
+        },
+        {
+          "role": "correct_profile_unit",
+          "sites": 1
+        }
+      ]
+    },
+    "manifestIntegrity": {
+      "freezeIdentity": true,
+      "privateManifestAndEveryPayload": true,
+      "publicManifestAndEveryPayload": true
+    },
+    "metadata": {
+      "futureRootAdmissionStillPending": true,
+      "historicalPendingAndNotRunLabelsPreserved": true,
+      "safeReuseProofEqualsPrivateProof": true,
+      "safeSourceBindingsMatchPinnedInputs": true,
+      "unchangedCollectorBounds": {
+        "alternateURLs": 0,
+        "closeoutReserveSeconds": 30,
+        "errorResponsePrefixBytes": 65536,
+        "maximumCompressedBytes": 8388608,
+        "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+        "maximumHTTPHeaderBytes": 65536,
+        "maximumHTTPRequests": 2,
+        "maximumInventoryBytes": 8388608,
+        "maximumLocationBytes": 8192,
+        "maximumNoticeBytes": 4194304,
+        "maximumNoticeFileBytes": 262144,
+        "maximumNoticeFiles": 32,
+        "maximumOwnedStorageBytes": 100663296,
+        "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+        "outerTotalDeadlineSeconds": 600,
+        "redirects": 1,
+        "requestDeadlineSeconds": 120,
+        "retries": 0,
+        "workDeadlineSeconds": 570
+      }
+    },
+    "originalControls": {
+      "beforeLaunchSourcePlanReviewDeltaHashesUnchanged": true,
+      "childStartsOwnedSessionUnchanged": true,
+      "expectedHeadAndCleanStatusChecksUnchanged": true,
+      "externalSentinelQualification": "The 660-second bound is a separate future root invocation requirement. The outer itself implements the original 600-second wait and TERM/KILL graces; no external invocation was created or exercised by this review.",
+      "fixedXcodePythonInterpreterUnchanged": true,
+      "killGraceSeconds": 5,
+      "leaderReapAndExitDecisionUnchanged": true,
+      "minimalEnvironmentConstructionUnchanged": true,
+      "nicePriority": 19,
+      "outerAbsencePrivateModeAndTemporaryDirectoryConstructionUnchanged": true,
+      "outerWaitSeconds": 600,
+      "outputAbsenceAndSymlinkCheckUnchanged": true,
+      "proposedExternalSentinelSeconds": 660,
+      "retryCount": 0,
+      "signalScope": "Original timeout handling only; signal the recorded child group when its current PGID equals its leader PID, then use the original waits.",
+      "stdoutStderrCustodyAndSourcePlanAfterHashesUnchanged": true,
+      "terminationGraceSeconds": 10
+    },
+    "structure": {
+      "all24NonStringConstantsEqual": true,
+      "allNonStringASTEqual": true,
+      "importsByteEqual": true,
+      "originalArgvExpressionByteEqual": true,
+      "originalEnvironmentExpressionByteEqual": true,
+      "originalNoHelperStructurePreserved": true,
+      "originalProcessSuffixByteEqual": true,
+      "reviewerNormalization": "Replace every string Constant with __STRING_LITERAL__; ast.dump excludes source position attributes.",
+      "reviewerNormalizedASTSHA256": "d8646ea252bc42871b504a4a7c2e95fe63287167042f78dea938b6cf29a8dc4d"
+    }
+  },
+  "kind": "INDEPENDENT_ADA_MAC_ORIGINAL_UNIT7_OUTER_SOURCE_REVIEW",
+  "originalMechanism": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "newHelperOrRunnerIntroduced": false,
+    "oldOperationReplayed": false,
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "processSuffix": {
+      "bytes": 1530,
+      "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+    },
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "snapshotHashVerified": true
+  },
+  "privacy": {
+    "actualOperationalRecordsPublished": false,
+    "publicReportContainsOnlyScopeAndDigestReferences": true,
+    "rawEnvironmentOrArgvValuesPublished": false,
+    "rawOuterJournalSourceAndInputSnapshotPrivate": true,
+    "rawPrivatePathsPublished": false
+  },
+  "retainedEvidence": {
+    "independentBindingObservation": {
+      "bytes": 6334,
+      "sha256": "05bcdaef68b247ab02fa7f768faefd9bdc86114387635c18f9af7c8dd596e40a"
+    },
+    "privateFrozenInputSnapshot": {
+      "bytes": 93269,
+      "sha256": "c9eb04a4bf3585d961ca33733022bac0d92282e67b717bdab329687c7be86e41"
+    }
+  },
+  "reviewActions": {
+    "archiveBodyReadsOrParses": 0,
+    "authenticatorCalls": 0,
+    "frozenSourceAndMetadataReads": true,
+    "futureActualPathProbes": 0,
+    "priorOperationsReplayed": 0,
+    "purePathAlgebraOnly": true,
+    "requests": 0,
+    "resourceProcessDeviceJobOrNetworkQueries": 0,
+    "reviewerPreparationStops": 0,
+    "sourceOrCanonicalMutations": 0,
+    "staging": 0,
+    "staticASTAndByteComparison": true,
+    "targetCompilation": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scopeLimits": [
+    "Independent review is limited to this new outer and its exact binding to the already reviewed source and actual closed profile report. The Ada source authenticator, recipe, original four positive Mac reference controls and earlier transport/parser controls were not rerun or re-audited.",
+    "No target source was imported, compiled, invoked or used for an actual request. This is a static byte/AST/path-binding review, not evidence that transport, archive fit, interpreter behavior or cleanup has succeeded for Ada.",
+    "The new output and outer paths remain future identities. Neither path was probed, created or staged by this review.",
+    "The original group cleanup logic is preserved. This source-only review makes no process-absence or arbitrary-descendant-clearance claim.",
+    "Root owns the independent current owner/resource admission, external timeout binding, canonical intake and actual dispatch. No capacity observation or grant is inferred from the closed source review.",
+    "The source preparation and original GCP preparation remain unchanged. Their historical NOT_RUN and PENDING labels are not rewritten by this additive peer."
+  ],
+  "subject": {
+    "independentProfilePeer": {
+      "bytes": 20327,
+      "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+      "existingActualReportEqualsFrozenOuterInput": true,
+      "expectedDigestSites": 2,
+      "manifestBytes": 311,
+      "manifestSHA256": "296a3d7ae4bb1e5b4a22a76583bdb45159ffaf4084a1f595f6f708efb9771784",
+      "profileAuditRepeated": false,
+      "sha256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+    },
+    "outer": {
+      "bytes": 4463,
+      "sha256": "2a04376c9bf969d52a66c90dbffcc097bcc1597d1e3d5bb2bb91b7d2262402ba"
+    },
+    "outerPrivateManifest": {
+      "bytes": 2951,
+      "sha256": "1ae5e21142b4c0093e7a0a67571d4b483ffa9444fa02218d5efd0138d3cfbe12"
+    },
+    "outerSafeBytes": 13614,
+    "outerSafeFiles": 8,
+    "outerSafeManifest": {
+      "bytes": 1213,
+      "sha256": "4be1d11906d7821b3b896be787cba5f1190dea3a7c29623e20d11fae4bfa1862"
+    },
+    "outerSourceFreeze": {
+      "bytes": 3226,
+      "sha256": "1ee57781244760c38bb98542ecac7933c9bef51882ba68732db3299db7795cb0"
+    },
+    "privatePayloadBytesBound": 126348,
+    "privatePayloadFilesBound": 17,
+    "sourceCollector": {
+      "bytes": 38224,
+      "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+    },
+    "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+    "sourceDelta": {
+      "bytes": 1422,
+      "sha256": "281d46b3e79e07e1b55814f01040bab294558e32358de131309532833b3d35d1"
+    },
+    "sourceManifest": {
+      "bytes": 3081,
+      "sha256": "42177e04a3cafff97d33a4b1b747e1be8c0c69e4b9fe950f2946a57427d5592f"
+    },
+    "sourceParent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "sourcePlan": {
+      "bytes": 10078,
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    "sourcePrefix": "docs/runtime/linux/ada-mac-source-20261209",
+    "state": "SOURCE_ONLY_NOT_RUN"
+  }
+}

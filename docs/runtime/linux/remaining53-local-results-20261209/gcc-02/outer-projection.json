@@ -1,0 +1,136 @@
+{
+  "authenticatedInputs": 15,
+  "bounds": {
+    "killGraceSeconds": 5,
+    "outerWaitSeconds": 600,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "custodyDurationsOnly": {
+    "collectorSeconds": 3.05687,
+    "outerSeconds": 3.383517458,
+    "sentinelSeconds": 3.57
+  },
+  "decodedBytes": 38917,
+  "derivedProjectionNotOriginalRawJSON": true,
+  "distributionAllowed": false,
+  "executedControllerCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+  "httpRequests": 15,
+  "observedOutcome": {
+    "collectorStatus": "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+    "jobExitCode": 0,
+    "jobSucceeded": true,
+    "originalRetries": 0,
+    "originalSignalActionCount": 0,
+    "outerExitCode": 0,
+    "outerTimedOut": false,
+    "savedTerminalOutputTruncated": false,
+    "sourceAndSpecificationUnchanged": true
+  },
+  "omittedObservedFields": [
+    "PID",
+    "PGID",
+    "argv",
+    "environment",
+    "captured start/finish identities",
+    "raw terminal/stdout/stderr"
+  ],
+  "originPackage": "gcc",
+  "originalCaptureManifest": {
+    "bytes": 17375,
+    "sha256": "c67cd5e685f18afde76bcba9dfabdc52cdb8cb9941b37561894b35c089c6bbc3"
+  },
+  "originalRawBytesRewritten": false,
+  "privateOriginalValidationReplayed": false,
+  "privateRawEvidence": [
+    {
+      "bytes": 1965,
+      "gitBlobID": "da6292ace3d87a58779982c100111f95ce48e3db",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/gcc-02/dispatch/dispatch-result.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/dispatch-result.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "c3b95e59b21b7bf5f9979a784b216efa146db0dd5f235a80125f18d143b079be"
+    },
+    {
+      "bytes": 2434,
+      "gitBlobID": "fea9e0909322b8529fac8fd9512fea9700360f4c",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/gcc-02/dispatch/sentinel-job.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "8e26833bf0df88d157beaedbece8970a32ed50579ddf2a9bac25936d402e8687"
+    },
+    {
+      "bytes": 988,
+      "gitBlobID": "0a09b5cc9b91bbb6220423d3621b4d7e171cc890",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/gcc-02/dispatch/root-closeout.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/root-closeout.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "9e00597a24f64d32f75719278cd8119fd653c7b6373c462a4f6388ffffdc4f63"
+    },
+    {
+      "bytes": 1483,
+      "gitBlobID": "9a7fa6d2419165551d26d30aaccdfbe9e1824412",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/gcc-02/dispatch/dispatch-start.json",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/dispatch-start.json",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "a9be8e41cc5df86523aeeae980d5ff8be382dcdbb86657a9fb2204ca9938df51"
+    },
+    {
+      "bytes": 4053,
+      "gitBlobID": "1807c8d3c29f150816358bae5477abb9c89e293d",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/gcc-02/dispatch/collector.stdout",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/collector.stdout",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "0c454caa9ad85ce4ec81ba29b05aecb944f70180618be6b2c685180b77d95165"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "docs/runtime/linux/remaining53-local-results-20261209/gcc-02/dispatch/collector.stderr",
+      "payloadPublished": false,
+      "privateCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+      "privateOriginalPath": "/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81/collector.stderr",
+      "reason": "Original observed outer/process/terminal record remains private",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "processOrJobQueried": false,
+  "productAcceptance": false,
+  "profile": "gcc-02",
+  "rawResponseBytes": 59751,
+  "rootSerialNextDecisionAccepted": true,
+  "savedCleanup": {
+    "arbitraryDescendantOrHostClearanceClaimed": false,
+    "normalLeaderReaped": true,
+    "oneLaterNumericPIDObservedAbsent": true,
+    "ownedTemporaryDirectoryEmpty": true
+  },
+  "schema": 1,
+  "source": {
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/collect_support.py",
+    "sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd"
+  },
+  "specification": {
+    "bytes": 10378,
+    "gitBlobID": "e532a7ee6cfab09b5b9f413acc74f9ee2ac293d9",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/gcc-02/specification.json",
+    "sha256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+  },
+  "summary": {
+    "bytes": 17565,
+    "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+  },
+  "type": "SAFE_PROJECTION_OF_PRIVATE_SAVED_OUTER_RECORDS"
+}

@@ -1,0 +1,67 @@
+{
+  "command" : {
+    "argv" : [
+      "\/sbin\/apk",
+      "--repositories-file",
+      "\/work\/hanlin-compat\/repositories",
+      "--cache-dir",
+      "\/work\/hanlin-compat\/cache",
+      "--cache-max-age",
+      "999999",
+      "--timeout",
+      "20",
+      "--no-progress",
+      "--no-interactive",
+      "--no-pretty-print",
+      "--no-cache-predownload",
+      "query",
+      "--world",
+      "--format",
+      "json",
+      "--fields",
+      "name,version,arch,license,origin,commit,file-size,installed-size,download-url,status",
+      "git=2.56.1-r0",
+      "bash=5.3.9-r2",
+      "python3=3.14.10-r1",
+      "nodejs=26.13.1-r1",
+      "npm=12.2.3-r0",
+      "py3-pip=26.2.1-r1",
+      "icu-data-full=78.3-r0"
+    ],
+    "id" : "apk-query",
+    "timeout_seconds" : 30
+  },
+  "environment" : {
+    "APK_CONFIG" : "\/work\/hanlin-compat\/apk.conf",
+    "GIT_CONFIG_GLOBAL" : "\/dev\/null",
+    "GIT_CONFIG_NOSYSTEM" : "1",
+    "GIT_TERMINAL_PROMPT" : "0",
+    "HOME" : "\/work\/hanlin-compat\/home",
+    "LANG" : "C.UTF-8",
+    "LC_ALL" : "C.UTF-8",
+    "npm_config_ignore_scripts" : "true",
+    "npm_config_offline" : "true",
+    "PATH" : "\/usr\/sbin:\/usr\/bin:\/sbin:\/bin",
+    "PIP_CONFIG_FILE" : "\/dev\/null",
+    "PIP_NO_INDEX" : "1",
+    "PYTHONDONTWRITEBYTECODE" : "1"
+  },
+  "run_id" : "compatibility-0804-ff770f81-r3",
+  "seconds" : 1.53902125,
+  "shell_exit" : 1,
+  "status_scope" : "original shell wait status for the named tool; not a reinterpreted child signal",
+  "stderr" : {
+    "bytes" : 0,
+    "guest_path" : "\/work\/hanlin-compat\/logs\/apk-query.stderr",
+    "path" : "raw\/apk-query.stderr",
+    "sha256" : "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout" : {
+    "bytes" : 20559,
+    "guest_path" : "\/work\/hanlin-compat\/logs\/apk-query.stdout",
+    "path" : "raw\/apk-query.stdout",
+    "sha256" : "e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8"
+  },
+  "termination" : "exited(1)",
+  "timed_out" : false
+}

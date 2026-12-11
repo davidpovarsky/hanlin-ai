@@ -1,0 +1,301 @@
+{
+  "accounting": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "rootSuppliedAcceptedRows": 239,
+    "rootSuppliedRemainingRows": 27,
+    "rootSuppliedTotalRows": 266,
+    "sourceCustodyAccepted": false
+  },
+  "author": "/root/mac2_inventory",
+  "candidate": {
+    "authorFreeze": {
+      "bytes": 2910,
+      "sha256": "6a779115fcc067e7f2fb56d60f1981b0b4a8bb60db94f62fe9d767521697735c"
+    },
+    "authorManifest": {
+      "bytes": 3906,
+      "sha256": "7c82fc653446473a2d24b296755a578185cc8a67b394ba356475e22b1d74f494"
+    },
+    "baseAuthority": "Root-supplied preparation context; no Git or local object-presence query by this reviewer.",
+    "baseCommit": "a549bb3d5eac2e019c4c81d94255e8d7799e5c9f",
+    "collector": {
+      "bytes": 34893,
+      "file": "collect_libunistring_source.py",
+      "sha256": "a9e4cb411edc9d41dedbec75b85e96b20a62a09f851d9702ae04d2aeace61304"
+    },
+    "entry": {
+      "bytes": 9392,
+      "sha256": "5aba2884859d4f97191d4206fdd97755dacdd8f2e2af198df21d7ff29a40bcb1"
+    },
+    "outerTemplate": {
+      "bytes": 4672,
+      "sha256": "ad1553accd6ae940da3157aee0eff2bb7b8df6ca5b3b2c96d313ba6314bc9512"
+    },
+    "plan": {
+      "bytes": 8737,
+      "sha256": "6db0c1aff32424e81dbf6124037f5e6db84cc3ced2c00e2c75bea927bb3526b4"
+    },
+    "references": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "runtimeBytes": 46410,
+    "runtimeFileCount": 3,
+    "runtimeManifest": {
+      "bytes": 849,
+      "sha256": "1de63f9dd4f076925f21b65bcc2cd36aade05e95aaebe194d435a366b61b58a1"
+    },
+    "sourceCommit": null
+  },
+  "conclusion": "The frozen initial local Linux profile preserves the original substantive collector and lifecycle contracts. Its source binding is qualified, while genuine Git materialization, final outer binding, admission and any actual remain root-owned and unobserved by this review.",
+  "correctionRequested": false,
+  "decision": "NO_BLOCKING_SOURCE_FINDINGS",
+  "differentAuthor": true,
+  "findings": [],
+  "historyAndPrivacy": {
+    "authorOriginalsAndFreezeUnchanged": true,
+    "captureAndDisplayHistoryPreservedPrivately": true,
+    "privateAbsolutePathsAndInvocationEnvironmentRetainedPrivately": true,
+    "publicContainsNoRawOperationalRecordsOrSignedValues": true,
+    "reviewerOnlyCountScopeStopPreserved": true,
+    "reviewerStopExplanation": "The initial static reader excluded bytes constants from a236 non-text constant assertion. A bounded source-only count confirmed215 other constants plus21 bytes constants in both sources. The corrected reader passed; no author source correction was needed."
+  },
+  "hostAndOuterContract": {
+    "KILLGraceSeconds": 5,
+    "RAMForecastBytes": 1073741824,
+    "TERMGraceSeconds": 10,
+    "actualNewClosedSourcePeerDigestStillUnboundAtAuthorFreeze": true,
+    "alternateInterpreterOrAutomaticFallback": false,
+    "commitPlaceholderOccurrences": 1,
+    "diskForecastBytes": 167772160,
+    "diskMarginBytes": 67108864,
+    "entryHashesPathsAndInvocationsMatch": true,
+    "exactInterpreterPathBoundPrivately": true,
+    "externalSupervisionAndScopedPhysicalClosureOwnedByRoot": true,
+    "externalSupervisorSeconds": 660,
+    "forecastsAreHardQuotas": false,
+    "freshResourceAdmissionObserved": false,
+    "genuineNewCommitStillUnbound": true,
+    "historicalMac18GiBFloorChanged": false,
+    "outerRealFileEntryRequiredForOriginalSelfCopy": true,
+    "outerWaitSeconds": 600,
+    "ownedStorageBytes": 100663296,
+    "parentEnvironmentRequirement": "Both early outer Git calls inherit the parent environment. Root must use the entry-bound parent and child settings disabling protocols, lazy fetch, replacement objects and optional locks, with the original Git configuration restrictions retained.",
+    "peerPlaceholderOccurrences": 2,
+    "placeholderAssertionsPrecedeOutputAndOuterCreation": true,
+    "route": "Distinct explicit initial local Linux profile. Historical Mac profile and its no-alternate-interpreter contract remain unchanged.",
+    "solePrimaryPythonVersionFromClosedCodecEvidence": "3.12.16"
+  },
+  "independentProof": {
+    "allFrozenInputIdentitiesMatched": true,
+    "authorManifestPayloadBytes": 206217,
+    "authorManifestPayloadFiles": 22,
+    "collector": {
+      "XZFunctionASTSpan": {
+        "bytes": 3207,
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      "authenticatorUnchanged": true,
+      "byteExactDefinitionsExceptMain": 17,
+      "changedRoles": [
+        "REPO",
+        "PREFIX",
+        "OUTPUT",
+        "receipt.unit"
+      ],
+      "collectTransportBodyUnchanged": true,
+      "completeDeltaRegenerated": true,
+      "fullForwardAndByteInverse": true,
+      "importsUnchanged": 18,
+      "mainChange": "One receipt unit string only.",
+      "nonTextConstantsUnchanged": 236,
+      "nonTextCountIncludesBytesConstants": 21,
+      "textSites": 4,
+      "topLevelDefinitions": 18,
+      "transformClasses": 4
+    },
+    "identity": {
+      "bytes": 8070,
+      "sha256": "1396800fcea7142d20b32cbac285c4d37f4bee9cd47b2453f0fdefb39e5d51f6"
+    },
+    "outer": {
+      "PopenWaitPollAndOwnedGroupSignalASTUnchanged": true,
+      "changeScope": "Fixed identities, paths, sole primary interpreter and root-only placeholders; exactly four child Git environment fields added.",
+      "completeDeltaRegenerated": true,
+      "fullForwardAndByteInverse": true,
+      "importsUnchanged": true,
+      "nonTextConstantsUnchanged": 24,
+      "originalEnvironmentFieldsUnchanged": true,
+      "parentAndChildOfflineGitSettingsAgree": true,
+      "postPNoneLifecycleSuffix": {
+        "bytes": 1530,
+        "sha256": "590460d5a22dd842066a5adef9609b4b46fe7b7d70f259e2a871cac613773dba"
+      },
+      "textSites": 15,
+      "transformClasses": 14
+    },
+    "plan": {
+      "changedTopLevelKeys": [
+        "collectorSHA256",
+        "expectedInterpreterPath",
+        "expectedLocalRepository",
+        "expectedMacRepository",
+        "futurePaths",
+        "gitOfflineEnvironmentFields",
+        "historicalAuthorityQualification",
+        "outerTemplatePrepared",
+        "outerTemplateStatus",
+        "outputDirectory",
+        "priorProfileRetained",
+        "proposedOuterDirectory",
+        "prospectiveExternalSentinelSeconds",
+        "prospectiveExternalSupervisorSeconds",
+        "reusedPortableLinuxCodecEvidence",
+        "routeSelection",
+        "sourceBaseAuthority",
+        "sourceBaseCommit",
+        "sourcePrefix",
+        "sourceRepository",
+        "state",
+        "unit"
+      ],
+      "completeDeltaRegenerated": true,
+      "fullSemanticAndSerializedByteInverse": true,
+      "onlyChangedRuntimeValue": "outputDirectory",
+      "originalBoundsAndEmbeddedXZPolicyExact": true,
+      "originalReferenceBindingFileByteExact": true,
+      "runtimeReadKeys": [
+        "expectedSHA512",
+        "outputDirectory",
+        "referenceBindingsSHA256",
+        "url",
+        "xzCodecPolicy"
+      ]
+    }
+  },
+  "kind": "IndependentLibunistringInitialLocalLinuxSourcePeer",
+  "originalReferenceContract": {
+    "authenticatorDefinitionByteExact": {
+      "bytes": 8515,
+      "sha256": "b9f471770ed9a60649d1fd5586210c2fbf03d8a4418adf1dd8364f9df8f398cb"
+    },
+    "declaredBlobBytes": 625161,
+    "documentCount": 7,
+    "entryMatchesAllSevenRows": true,
+    "ledgerAuthorityCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "noReferenceBodiesRereadOrAuthenticatorReplay": true,
+    "originalCommitPathBlobAndHashSelectorsUnchanged": true,
+    "recipeAuthorityCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "referenceFile": {
+      "bytes": 2780,
+      "sha256": "ba0b94cb5c7aff1f704b2d0144c0a66bfdd6237f05934e363f88c61a5cbf0a07"
+    },
+    "referenceObjectAvailabilityNotAsserted": true,
+    "runtimeAuthentication": "NOT_RUN",
+    "runtimeRequirement": "Original genuine Git commit:path reads remain mandatory under offline settings. Loose saved JSON or historical source exports do not replace the original runtime reads."
+  },
+  "preservedProfilePolicy": {
+    "archiveFilename": "libunistring-1.4.2.tar.xz",
+    "archiveFitOrNoticeCountUnobserved": true,
+    "archiveRootObserved": false,
+    "bounds": {
+      "alternateURLs": 0,
+      "closeoutReserveSeconds": 30,
+      "errorResponsePrefixBytes": 65536,
+      "maximumCompressedBytes": 8388608,
+      "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+      "maximumHTTPHeaderBytes": 65536,
+      "maximumHTTPRequests": 1,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedStorageBytes": 100663296,
+      "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+      "outerTotalDeadlineSeconds": 600,
+      "redirects": 0,
+      "requestDeadlineSeconds": 120,
+      "retries": 0,
+      "workDeadlineSeconds": 570
+    },
+    "expectedRootDirectory": "libunistring-1.4.2",
+    "expectedSHA512": "0215f7f40f426227eca5174140654a3fa43ac1520eeb212c2ba08043470f905687b2703afdda12e9635359a6187643900136b6bb11b422bd7567d17ca71b555f",
+    "noticeInventoryComplete": false,
+    "originalBuildDirectoryDeclarations": [],
+    "rawBuilddirDeclaration": null,
+    "requests": {
+      "alternateURLs": 0,
+      "follow": 0,
+      "maximum": 1,
+      "requiredStatus": 200,
+      "retry": 0
+    },
+    "rootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "tarPathLinkPaddingInventoryNoticeUTF8AndStorageGuardsUnchanged": true,
+    "url": "https://ftp.gnu.org/gnu/libunistring/libunistring-1.4.2.tar.xz",
+    "xzPolicy": {
+      "decoderMemoryLimitBytes": 67108864,
+      "embeddedOriginalPolicyByteSemanticsUnchanged": true,
+      "format": "FORMAT_XZ",
+      "rejectsConcatenationTrailingBytesAndTruncation": true,
+      "rejectsNoneUnsupportedUnknownChecks": true,
+      "singleStream": true,
+      "supportedAllowedIntegrityChecks": [
+        "CRC32",
+        "CRC64",
+        "SHA256"
+      ]
+    }
+  },
+  "reusedClosedEvidence": {
+    "currentFunctionIsByteExactToThatCollector": true,
+    "historicalEmbeddedNOT_RUNLabelsPreserved": true,
+    "noReplayOrRepeatedActualQualification": true,
+    "originalCollector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "originalSourcePeer": {
+      "bytes": 25425,
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    },
+    "portableLinuxCodecResultPeer": {
+      "bytes": 25977,
+      "sha256": "9960f5c70ec7ecf481688093a861fe57b69bbc8f5cb1bc10f132ee2f52d21216"
+    },
+    "priorCodecResult": {
+      "bytes": 11106,
+      "sha256": "c94e8cbf9594161a23dc52860eb248c27f37035c059ec834fd8c5a27d679224c"
+    },
+    "priorPassedSyntheticCases": 16,
+    "priorStatus": "PASS_PORTABLE_CODEC_CONTROLS_ONLY",
+    "scopeLimit": "The saved16-case codec result does not establish new-profile reference authentication, HTTP reachability, real archive/tar inspection, archive root/size fit, forced production deadlines, source custody, or Mac Xcode compatibility."
+  },
+  "reviewScope": "Exact frozen four-literal collector binding, dependent plan/entry and original outer template. Prior codec and source reviews are reused by identity; the collector, authenticator, codec and supervisor were not executed.",
+  "reviewer": "/root/upstream_gate",
+  "reviewerActions": {
+    "GitCalls": 0,
+    "archiveOrPayloadReads": 0,
+    "authenticatorCalls": 0,
+    "canonicalMutations": 0,
+    "futureTargetPathProbes": 0,
+    "networkRequests": 0,
+    "resourceOrProcessProbes": 0,
+    "targetExecutions": 0,
+    "targetImports": 0,
+    "testsOrCodecControls": 0
+  },
+  "rootRemainingActions": [
+    "Bind a genuine new source commit and this actual closed peer digest in the designated outer slots; preserve historical unbound preparations.",
+    "Materialize and verify the original seven Git references with the original runtime gates; no missing-object or ancestry success is asserted here.",
+    "Apply the fixed parent and child offline Git settings, fresh local admission, original external deadline and scoped closure before any root-selected actual."
+  ],
+  "schemaVersion": 1,
+  "state": "CLOSED_SOURCE_ONLY_PEER"
+}

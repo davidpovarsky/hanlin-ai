@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "--expected-spec-sha256",
+    "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 2744,
+    "sha256": "275e624c8696618c98e4305bca87236dcb23dd73190d9bddd42e5698af067fe1"
+  },
+  "collectorSHA256": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "elapsedSeconds": 4.5063015,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "exitCode": 0,
+  "expectedCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "finishedUTC": "2026-12-09T03:02:02.143875+00:00",
+  "independentSourceReviewSHA256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 47396,
+  "pid": 47396,
+  "retryCount": 0,
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "specSHA256": "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c",
+  "specUnchangedAfter": true,
+  "startedUTC": "2026-12-09T03:01:57.637345+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_ALPINE-BASELAYOUT_LOCAL_INPUTS_PROFILE"
+}

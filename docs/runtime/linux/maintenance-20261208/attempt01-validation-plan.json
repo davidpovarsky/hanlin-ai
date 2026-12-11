@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "agent": "/root/quality_upstream",
+  "conversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "base": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "scope": "upstream metadata admission and original bot preflight; no native execution",
+  "testsToRun": [
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs"
+  ],
+  "reason": "New metadata gate and original bot/inventory call sites; verify promotion rejection, path/symlink security, source binding, original merge policy and exact metadata rollback",
+  "unaffectedNotRerun": [
+    "Host runtime engines",
+    "SwiftPM",
+    "original native producer",
+    "iOS consumers",
+    "protected live CI sequence"
+  ],
+  "runtime": "v22.23.5",
+  "time": "2026-12-08T10:22:45.383508+00:00",
+  "inputs": {
+    "Scripts/Runtime/upstream-source-monitor.mjs": "1c896898f8c9ff2072d64ee9995da8743f53573ccd99c1d9b37196710bdd9e75",
+    "Scripts/Runtime/Tests/upstream-source-monitor.test.mjs": "4fc6c32310cfb17802798a8ee3d9ba758423028547d5c40f59e8ca2fcd9cbb14",
+    "Scripts/Runtime/UpstreamCandidates/swiptermkit.json": "7b65c0a5fbc6970f201825828a9581d581fc984e37e0beb429d7c7e9dd1681db",
+    "Scripts/Runtime/run-upstream-bot.mjs": "c2d1127fb8664d53e43dbf7a7741a61756c11ba185765317e94455fb1bdb035e",
+    "Scripts/Runtime/inventory-upstream-dependencies.mjs": "98b5dad765cafb49995648025183c11a0926b6a94093d469b009794622d925c6",
+    "Scripts/Runtime/upstream-sources.json": "1da828b4bbd015d826d1c842bb90daf061fa5f777353f4b63614036716c85cb3"
+  }
+}

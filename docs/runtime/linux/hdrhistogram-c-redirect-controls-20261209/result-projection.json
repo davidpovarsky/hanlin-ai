@@ -1,0 +1,47 @@
+{
+  "allMethodsPassed": true,
+  "currentAcceptedCustody": 235,
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.18445825,
+  "error": null,
+  "exitCode": 0,
+  "expectedTestMethods": 17,
+  "finishedUTC": "2026-12-09T09:50:49.671382+00:00",
+  "fixtureDigestAndOriginalInspectorExercised": true,
+  "mainOrOriginalOuterExercised": false,
+  "ownedTemporaryDirectoryEmpty": true,
+  "productAcceptance": false,
+  "realArchiveOrNetworkExercised": false,
+  "realRecipeAuthenticationExercised": false,
+  "realRecipeSHA512Verified": false,
+  "realSIGALRMTimingValidated": false,
+  "schema": 1,
+  "sourceBindings": [
+    {
+      "bytes": 38221,
+      "path": "collect_hdrhistogram_c_source.py",
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    },
+    {
+      "bytes": 20537,
+      "path": "test_hdr_redirect_transport.py",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    {
+      "bytes": 14489,
+      "path": "plan.json",
+      "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+    }
+  ],
+  "sourceBytesUnchangedAfter": true,
+  "sourceCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+  "sourceCustodyRowsAdded": 0,
+  "sourcePeerSHA256": "53f48d598b07953dab85ace764a813be9125794d46e161dff8070cb986a3aed5",
+  "sourceWorktreeCleanAfter": true,
+  "startedUTC": "2026-12-09T09:50:49.486936+00:00",
+  "status": "PASS",
+  "testMethodsRun": 17,
+  "timedOut": false,
+  "unittestReportedSecondsToken": "0.099",
+  "unresolved": 31
+}

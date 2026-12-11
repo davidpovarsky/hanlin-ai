@@ -1,0 +1,29 @@
+{
+  "automaticRetries": 0,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/Scripts/Runtime/linux-poc/run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2",
+    "--compatibility-spec",
+    "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/compatibility-spec-r2.json"
+  ],
+  "controllerRevision": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+  "dispatchWrapperSHA256": "3d6692b04357abef229cd8cf4580c9f50287637ff50078dc3b6bad3979cd575e",
+  "docsOnlyHead": "11a78bac654a3e45a773107118802ab9b9fae440",
+  "environment": {
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "freeDiskBytes": 34347954176,
+  "inputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "memoryPressureFreePercent": 65,
+  "operationBudgetSeconds": 540,
+  "reviewSHA256": "3f2d5108870629d50c416fe84a5497ba0e83a997e2ae0a330b2bb565971f8a03",
+  "sentinelTransportSeconds": 600,
+  "specSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b",
+  "startedAtUTC": "2026-12-08T18:04:37.839370+00:00"
+}

@@ -1,0 +1,642 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "blockingFindings": [],
+  "capacity": {
+    "arithmetic": {
+      "collectorOwnFormulaBytes": 1946157056,
+      "collectorOwnFormulaMiB": 1856,
+      "compressedMiB": 160,
+      "expandedMiB": 1536,
+      "headroomBytes": 88080384,
+      "headroomMiB": 84,
+      "inventoryMiB": 8,
+      "listedComponentsBytes": 1790967808,
+      "listedComponentsMiB": 1708,
+      "noticeAggregateMiB": 4,
+      "ownedBytes": 1879048192,
+      "ownedMiB": 1792,
+      "unchangedAdditionalFreeMarginBytes": 67108864,
+      "unchangedAdditionalFreeMarginMiB": 64
+    },
+    "automaticCapExpansion": false,
+    "automaticRetry": false,
+    "budgetMeaning": "160+1536+8+4 =1708MiB, leaving84MiB inside1792MiB owned; the unchanged64MiB additional free margin gives1856MiB in the original collector-local formula.",
+    "changedConstants": [
+      {
+        "afterBytes": 167772160,
+        "afterMiB": 160,
+        "beforeBytes": 8388608,
+        "beforeMiB": 8,
+        "name": "COMPRESSED_CAP"
+      },
+      {
+        "afterBytes": 1610612736,
+        "afterMiB": 1536,
+        "beforeBytes": 67108864,
+        "beforeMiB": 64,
+        "name": "EXPANDED_CAP"
+      },
+      {
+        "afterBytes": 1879048192,
+        "afterMiB": 1792,
+        "beforeBytes": 100663296,
+        "beforeMiB": 96,
+        "name": "STORAGE_CAP"
+      }
+    ],
+    "compressedCeilingCoversHistoricalDeclaredLength": true,
+    "declaredLengthIsNotMeasuredCompleteBody": true,
+    "expandedCeilingMeaning": "1536MiB is a finite selected ceiling, not an observed expanded size, compression ratio or fit guarantee.",
+    "fitGuaranteed": false,
+    "freshCapacityObserved": false,
+    "historicalDeclaredLengthBytes": 141114614,
+    "independentArithmeticVerified": true,
+    "root18GBFloorNotReplacedOrReinterpreted": true,
+    "rootSeparateAdmission": {
+      "collectorOwnFormulaIsNotAuthorization": true,
+      "currentCapacityObserved": false,
+      "exactInputAndBoundOuterAuthorizationRequired": true,
+      "freshOwnerAndCapacityAdmissionRequired": true,
+      "rootStatedFreeFloor": "18GB floor, as stated by root; a separate root policy, not replaced or reinterpreted by this collector formula."
+    }
+  },
+  "closedUTC": "2026-12-09T12:25:21.473088+00:00",
+  "completeCorrespondingSource": false,
+  "conclusion": "No blocking finding in the exact frozen seven-literal capacity source successor. This source review grants no actual operation, capacity admission, custody promotion or product acceptance.",
+  "controlledFixtureReuse": {
+    "closedOriginalSourcePeerSHA256": "e66313bdea44b620c99b8100f3e5e7dca1391dd12e70886c58fe315ddd86a19d",
+    "historical17MethodsRemainInherited": true,
+    "historicalAcceptanceExtendedToActualCapacityOperation": false,
+    "newTestsAuthored": 0,
+    "newTestsExecuted": 0,
+    "unchangedFixtureReference": {
+      "bytes": 3555,
+      "gitBlobID": "0af0f53cc2aedbeaef1d8952ff4fde39ce8c5be9",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/fixture-reuse.json",
+      "sha256": "93c164458add2f34b8065da32fa5f1bf5c32f0da0a155c8b501887a695355c66"
+    },
+    "unchangedTransportSupportsSourceReuseOnly": true
+  },
+  "custody": {
+    "candidateRowsAdded": 0,
+    "currentAccepted": 237,
+    "currentAuthority": {
+      "bytes": 10890,
+      "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+      "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "distinctLaterRootIntakeRequiredForAnySuccessfulNewRow": true,
+    "originalLedgerOrAcceptedSetReconstructed": false,
+    "sourceTime": {
+      "accepted": 235,
+      "pendingBashAndHDRCounted": false,
+      "total": 266,
+      "unresolved": 31
+    },
+    "sourceTimeFieldsRelabeled": false,
+    "total": 266,
+    "unresolved": 29
+  },
+  "distributionAllowed": false,
+  "fixedTransportAndArtifact": {
+    "NodeReleaseArchiveSubstitutionAllowed": false,
+    "archiveAlias": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "currentResponseBodyExpandedSizeAndNoticesObserved": false,
+    "declaredBuildSubtree": "deps/llhttp",
+    "directAlternativeProbeOrFallbackAllowed": false,
+    "expectedRecipeSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+    "expectedRoot": "node-e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+    "fullOneRowChecksumUniverseUnchanged": true,
+    "initialURL": "https://github.com/nodejs/node/archive/e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "llhttp",
+        "version": "9.4.4-r0"
+      }
+    ],
+    "literalRecipeAndAportsBindingsUnchanged": true,
+    "noRecipeShellSourceOrPatchEvaluation": true,
+    "normalizationOrResolutionAllowed": false,
+    "onlyAllowedNextLocation": "https://codeload.github.com/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+    "subtreeTreatedAsSeparateArtifact": false,
+    "wholeNodeCommit": "e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+    "wholeNodeCommitArchiveRequired": true
+  },
+  "historicalFailure": {
+    "acceptedR2IndependentPeerSHA256": "d1a832b4b9ceb1908a7d393c65a768e1af3941b045d44dcbde2dbd87fbcc4a28",
+    "acceptedR2RootIntake": {
+      "bytes": 9167,
+      "gitBlobID": "5f63141279b904a9445c450413ae902429d5588e",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/llhttp-redirect-results-20261209/root-intake.json",
+      "sha256": "78b65f419182c208271d530ed28f8b3f24980861bfe4a675c495c73c78221cfc"
+    },
+    "acceptedSafeClosure": {
+      "bytes": 2748,
+      "gitBlobID": "6f62cd5c3160ee40b93a97fd7f54fe8f98c87076",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/llhttp-redirect-results-20261209/closure.json",
+      "sha256": "693afed62f7eacbe636fa568f4b7fff0f7a9202c03c661b70109c09e28a83374"
+    },
+    "acceptedSafeLedger": {
+      "bytes": 1312,
+      "gitBlobID": "87ac5ec86d48489aa8c203b9c94e57ab570c21b9",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/llhttp-redirect-results-20261209/ledger-delta.json",
+      "sha256": "191f6b4f1317d3bd378232e49aa05d9180a393caab5b13b85660c0b5b62f9fbf"
+    },
+    "archiveChecksumOrInspectionEstablished": false,
+    "declaredLengthBytes": 141114614,
+    "exactFollows": 1,
+    "oldCompressedCapBytes": 8388608,
+    "originalFirstFailureAndR2FailureRemainImmutable": true,
+    "originalJobRequestBodyAndProcessEvidenceReplayed": false,
+    "rawRuntimeNumberTokensNotReserializedInThisReview": true,
+    "refusedBeforeBodyReadOrFileCreation": true,
+    "requestAttempts": 2,
+    "retries": 0,
+    "rowsAdded": 0,
+    "statuses": [
+      302,
+      200
+    ]
+  },
+  "licenseClearance": false,
+  "metadataBindings": {
+    "fourExactCopiedDocuments": [
+      {
+        "bytes": 2698,
+        "path": "reference-bindings.json",
+        "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+      },
+      {
+        "bytes": 3642,
+        "path": "root-policy/llhttp-fixed-redirect-policy.json",
+        "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+      },
+      {
+        "bytes": 6226,
+        "path": "inherited-source-scope.json",
+        "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+      },
+      {
+        "bytes": 3555,
+        "path": "fixture-reuse.json",
+        "sha256": "93c164458add2f34b8065da32fa5f1bf5c32f0da0a155c8b501887a695355c66"
+      }
+    ],
+    "historicalPolicyMeaning": "The byte-identical fixed policy keeps its original8/64/96MiB capacity fields as history. The distinct root-selected proposal explicitly changes only those capacities to160/1536/1792MiB; target/status/count/deadline policy remains unchanged.",
+    "independentlyObservedChangedPlanFields": [
+      "automaticCapExpansion",
+      "bounds",
+      "capacityProposalPath",
+      "collectorSHA256",
+      "current237Authority",
+      "currentRootAcceptedRows",
+      "currentRootUnresolvedRows",
+      "excluded",
+      "failureDisposition",
+      "formatAndSizeQualification",
+      "futureDispatch",
+      "historicalOriginalPlanFlags",
+      "historicalRootFixedPolicyMeaning",
+      "originalCustodyLineage",
+      "originalStrictRedirectCollector",
+      "originalStrictRedirectPlan",
+      "outputDirectory",
+      "owner",
+      "pendingBashAndHDRResultsIncluded",
+      "priorFailureReferencePath",
+      "proposedOuterDirectory",
+      "resourceAdmission",
+      "sourceBaseCommit",
+      "sourceQualification",
+      "sourceScopeSHA256",
+      "sourceTimeFieldsMeaning",
+      "state",
+      "storageDesign",
+      "testsAuthored",
+      "unit"
+    ],
+    "onlyChangedPlanBoundFields": [
+      "maximumCompressedBytes",
+      "maximumExpandedBytesIncludingAllHeadersAndPadding",
+      "maximumOwnedStorageBytes"
+    ],
+    "originalReferenceBindingAuditRepeated": false,
+    "planCollectorAndScopeHashesMatched": true,
+    "planReferenceBindingsHashMatched": true,
+    "sourceScopeAndPlanArchiveIdentityEqualToClosedPredecessor": true,
+    "sourceScopeSelectedRow": {
+      "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+      "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+      "originPackage": "llhttp"
+    }
+  },
+  "noticeInventoryComplete": false,
+  "operations": {
+    "actualOutputExistenceChecks": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "processCapacityDeviceJobQueries": 0,
+    "requests": 0,
+    "rootOrSourceMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "privacy": {
+    "publicScope": "Source identities, bounded static differences, exact public recipe artifact mapping, scalar budget and custody conclusions only.",
+    "rawOperationalArgvEnvironmentPIDJobValuesPublished": false,
+    "rawReaderSnapshotsAndOperationalValues": "PRIVATE"
+  },
+  "privateEvidence": {
+    "authorFrozenMapSHA256": "4be08034410e57fccf28777ccaacac60683d88e048efea2361ea757f4ae8b606",
+    "frozenSourceSnapshot": {
+      "bytes": 147152,
+      "path": "/Users/m1/builds/hanlin-linux-llhttp-capacity-source-peer-ff770f81/private/00-frozen-source-snapshot.json",
+      "sha256": "d034dceeda1376961729aab6570a3c52044b3a21197449b4fd3dc769bc8787b2"
+    },
+    "independentComparison": {
+      "bytes": 8022,
+      "path": "/Users/m1/builds/hanlin-linux-llhttp-capacity-source-peer-ff770f81/private/02-independent-static-comparison.json",
+      "sha256": "8872c02e1bf3d609be59281933dd98ab7041e0ef27d526982b7717037aa3c68e"
+    },
+    "savedPredecessorSnapshotSHA256": "eb227ad4f71d50ead5fff55e52a480078dca3a65ac9233fac964df2b86b2fa22"
+  },
+  "productAcceptance": false,
+  "remainingPrerequisites": [
+    "Root reviews and binds the exact original outer successor and current input identities.",
+    "Root separately applies the existing18GB floor with original byte interpretation and fresh other-owner/capacity coordination.",
+    "A distinct explicit root authorization is required before any future r3 request.",
+    "A real operation may still fail transport/deadline, exact checksum, gzip/tar/root, expanded/member/path/link/type, notice/inventory or owned-allocation limits. No success or fit is promised."
+  ],
+  "reviewIsActualAuthorization": false,
+  "reviewScope": [
+    "Exact16 frozen file identities, committed blob parity, direct parent and sole-prefix scope.",
+    "Independent reconstruction of four identity-string changes and three numeric capacity changes, with full source inverse.",
+    "Unchanged sixteen definitions/imports and original fixed redirect transport, authentication, parser and completion logic.",
+    "Plan/scope/checksum/artifact parity, separate source-time235 and current237 labels, saved accepted-failure references and finite budget arithmetic.",
+    "No original source-reference audit, prior result review, controlled fixture or real operation repeated."
+  ],
+  "reviewer": "/root/upstream_gate",
+  "reviewerHistory": {
+    "authorHistoricalReaderStopsPreservedByReference": 4,
+    "meaning": "The complete source snapshot was already retained and parsed; subsequent model views used bounded saved-text projections. No source capture or target action was replayed.",
+    "optionalInitialDisplayTruncated": true,
+    "privateDiagnosticsNotPublished": true,
+    "readerExecutionFailures": 0
+  },
+  "safeSourceFileMap": [
+    {
+      "bytes": 3484,
+      "gitBlobID": "98406d90e132f2b6305082d94ef604fde2b786f0",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/README.md",
+      "sha256": "4681dddc0d7b1ec2ab6765a1d5df7e5be124b5d083243d4a64fe493204246fb5"
+    },
+    {
+      "bytes": 3825,
+      "gitBlobID": "5c207f938111ec7e3f7a65bfa1f17dd735760819",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/capacity-and-admission.json",
+      "sha256": "08c60220e71d7f8ac010abac7e31df2e7bacf891dd26706f069b8f70acab9ff6"
+    },
+    {
+      "bytes": 38694,
+      "gitBlobID": "55bc2e2da3a6cf68a4a43a141ed2bd109a3da232",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/collect_llhttp_source.py",
+      "sha256": "1481f2e6594da41bbd9460d2af78e7796b2265070b3687f230eef95cc78e5864"
+    },
+    {
+      "bytes": 1879,
+      "gitBlobID": "7fddb89f285cc6cc9376045457f7aa5b52a311eb",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/collector-delta.patch",
+      "sha256": "592d80bc7a1eb4c24346fb162c46db78d9292d8d17fda1fb4b8431fe78803fbc"
+    },
+    {
+      "bytes": 3555,
+      "gitBlobID": "0af0f53cc2aedbeaef1d8952ff4fde39ce8c5be9",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/fixture-reuse.json",
+      "sha256": "93c164458add2f34b8065da32fa5f1bf5c32f0da0a155c8b501887a695355c66"
+    },
+    {
+      "bytes": 6226,
+      "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/inherited-source-scope.json",
+      "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+    },
+    {
+      "bytes": 4456,
+      "gitBlobID": "3daf04dcc395bccb49321dd4c801f87feebb8091",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/lineage.json",
+      "sha256": "b4a3f144fdc2dde6f70a86ec4ee22b4742a23c7bb8db2389110e0764c519ccec"
+    },
+    {
+      "bytes": 2452,
+      "gitBlobID": "1f25566651d374e3843767ac817cf463208babed",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/manifest.json",
+      "sha256": "c64a241b3d329ac65e74ef013cd842488eca790ecc81ea1cf14779f5c714d58d"
+    },
+    {
+      "bytes": 12307,
+      "gitBlobID": "91246d2ad0c1a6774d1564b3047e05202077e5c3",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/plan-delta.patch",
+      "sha256": "359a0c6447172502c2fb3b63fe6a933448adde8408d6f71cd0c29124b4f7a883"
+    },
+    {
+      "bytes": 15920,
+      "gitBlobID": "5867d850aae5d2f365750cba1ff458238447b14f",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/plan.json",
+      "sha256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a"
+    },
+    {
+      "bytes": 2484,
+      "gitBlobID": "803265d34a192ff1f7649c22a0d5258ceddae96e",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/prior-failure-reference.json",
+      "sha256": "6f0efdbb28963c37e180af2a1c6bd969daed0ab1f951b4bffa8dc9b828ace44d"
+    },
+    {
+      "bytes": 2698,
+      "gitBlobID": "9949eac34f8207d039f6c2fa604349e52a6b7b33",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/reference-bindings.json",
+      "sha256": "76196f7696232fee1611c445c1bb95563de5c45b808495726fab3bed2e2d8437"
+    },
+    {
+      "bytes": 7386,
+      "gitBlobID": "9a60c36e13c99a4fef7ef0876645983673bb38e5",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/reuse-analysis.json",
+      "sha256": "a83656b40d9dcd47f472be6a32a9a69cc8127445b99dd83017f35a1a685cd451"
+    },
+    {
+      "bytes": 3642,
+      "gitBlobID": "aefeaf9e79a7afb00e418828746527880b510b10",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/root-policy/llhttp-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    {
+      "bytes": 11358,
+      "gitBlobID": "dc4e1ae611f03fc80901485c8a016f0bff27eed6",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/source-scope-delta.patch",
+      "sha256": "68021934da2881334ad7766d58e628624d936dbd0d58b16abdd3123dcd0ce80d"
+    },
+    {
+      "bytes": 12654,
+      "gitBlobID": "fa7efc215751b9dff515c01bf87c4e7f9775a558",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/source-scope.json",
+      "sha256": "36a96c10565ab6685ba77cb2ada52640879b699697f48ef6a35c83e14bbc1668"
+    }
+  ],
+  "schema": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "sourceDelta": {
+    "ASTChangedConstants": [
+      {
+        "after": "docs/runtime/linux/llhttp-archive-capacity-source-20261209",
+        "before": "docs/runtime/linux/llhttp-redirect-source-20261209",
+        "newLine": 24,
+        "oldLine": 24,
+        "type": "str"
+      },
+      {
+        "after": "/Users/m1/builds/hanlin-linux-llhttp-archive-capacity-source-ff770f81",
+        "before": "/Users/m1/builds/hanlin-linux-llhttp-redirect-source-ff770f81",
+        "newLine": 23,
+        "oldLine": 23,
+        "type": "str"
+      },
+      {
+        "after": "/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r3",
+        "before": "/Users/m1/builds/hanlin-linux-llhttp-archive-ff770f81-r2",
+        "newLine": 25,
+        "oldLine": 25,
+        "type": "str"
+      },
+      {
+        "after": 160,
+        "before": 8,
+        "newLine": 38,
+        "oldLine": 38,
+        "type": "int"
+      },
+      {
+        "after": 1536,
+        "before": 64,
+        "newLine": 39,
+        "oldLine": 39,
+        "type": "int"
+      },
+      {
+        "after": 1792,
+        "before": 96,
+        "newLine": 40,
+        "oldLine": 40,
+        "type": "int"
+      },
+      {
+        "after": "UNIT7_LLHTTP_STRICT_REDIRECT_CAPACITY_SOURCE_R3",
+        "before": "UNIT7_LLHTTP_STRICT_REDIRECT_SOURCE_R2",
+        "newLine": 583,
+        "oldLine": 583,
+        "type": "str"
+      }
+    ],
+    "allExistingNumericLimitsUnchangedClaimed": false,
+    "allOtherASTValuesAndControlFlowIdenticalAfterDeclaredReversals": true,
+    "authenticatorReferencesCapacityConstants": false,
+    "baselineCollectorBytes": 38663,
+    "baselineCollectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+    "baselineCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "changedIdentityStringSites": 4,
+    "changedNumericCapacitySites": 3,
+    "collectorTransportByteEqual": true,
+    "fullInverse": {
+      "byteEqual": true,
+      "bytes": 38663,
+      "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+    },
+    "importsByteAndASTEqual": true,
+    "mainDifference": "Only the fixed receipt unit string; reversing it restores the original main bytes.",
+    "newFunctionsClassesImportsOrRetryMechanisms": 0,
+    "onlyThreeNamedCapacityAssignmentsChanged": true,
+    "totalChangedLiteralSites": 7,
+    "unchangedDefinitionCount": 16,
+    "unchangedDefinitions": [
+      {
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "bytes": 6060,
+        "name": "inspect_archive",
+        "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+      },
+      {
+        "bytes": 9029,
+        "name": "authenticate_references",
+        "sha256": "c726f3952b1751d87f4599d21224a89d281a341cb8b14d9f61ada5016626c793"
+      },
+      {
+        "bytes": 10496,
+        "name": "collect",
+        "sha256": "2f9d5791d41a18f60624e8366d7859604f0ead825ed66d430941c5c45b9699e2"
+      }
+    ]
+  },
+  "sourceOnly": true,
+  "sourceToInstalledBuildCorrespondence": false,
+  "status": "NO_BLOCKING_SOURCE_FINDINGS",
+  "subject": {
+    "capacityProposal": {
+      "bytes": 3825,
+      "gitBlobID": "5c207f938111ec7e3f7a65bfa1f17dd735760819",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/capacity-and-admission.json",
+      "sha256": "08c60220e71d7f8ac010abac7e31df2e7bacf891dd26706f069b8f70acab9ff6"
+    },
+    "cleanAtFrozenRead": true,
+    "collector": {
+      "bytes": 38694,
+      "gitBlobID": "55bc2e2da3a6cf68a4a43a141ed2bd109a3da232",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/collect_llhttp_source.py",
+      "sha256": "1481f2e6594da41bbd9460d2af78e7796b2265070b3687f230eef95cc78e5864"
+    },
+    "collectorDelta": {
+      "bytes": 1879,
+      "gitBlobID": "7fddb89f285cc6cc9376045457f7aa5b52a311eb",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/collector-delta.patch",
+      "sha256": "592d80bc7a1eb4c24346fb162c46db78d9292d8d17fda1fb4b8431fe78803fbc"
+    },
+    "commit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+    "directParent": "68b40977156ad26ad62edefba0be43a6277bfb72",
+    "fileCount": 16,
+    "manifest": {
+      "bytes": 2452,
+      "gitBlobID": "1f25566651d374e3843767ac817cf463208babed",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/manifest.json",
+      "sha256": "c64a241b3d329ac65e74ef013cd842488eca790ecc81ea1cf14779f5c714d58d"
+    },
+    "onlyExactPrefixChanged": true,
+    "plan": {
+      "bytes": 15920,
+      "gitBlobID": "5867d850aae5d2f365750cba1ff458238447b14f",
+      "gitCommit": "4ccb732eff13a19a7ca2fa0f3dbcd5b76dd97b77",
+      "path": "docs/runtime/linux/llhttp-archive-capacity-source-20261209/plan.json",
+      "sha256": "de7a40faa678f0627c4cd32ba6effa7bb20ff22cbc86b3298ec55d2bedae4c7a"
+    },
+    "prefix": "docs/runtime/linux/llhttp-archive-capacity-source-20261209",
+    "totalBytes": 133020,
+    "worktree": "/Users/m1/builds/hanlin-linux-llhttp-archive-capacity-source-ff770f81"
+  },
+  "unchangedBounds": {
+    "allowedFirstRedirectStatus": 302,
+    "archivePathUTF8Bytes": 4096,
+    "closeoutReserveSeconds": 30,
+    "completionRule": "At the compressed ceiling, absent the original exact declared completion, refusal remains. No extra probing read, inferred EOF or continuation loop was added.",
+    "errorPrefixBytes": 65536,
+    "headerCharacterAccountingLimit": 65536,
+    "laterBoundFailureIsTerminal": true,
+    "maximumExactRedirectFollows": 1,
+    "maximumHTTPAttempts": 2,
+    "maximumLocationUTF8Bytes": 8192,
+    "memberInventoryBytes": 8388608,
+    "noticeAggregateBytes": 4194304,
+    "noticeFileBytes": 262144,
+    "noticeFiles": 32,
+    "outerKILLGraceSeconds": 5,
+    "outerTERMGraceSeconds": 10,
+    "outerWaitSeconds": 600,
+    "ownedOutputPathCount": 100,
+    "pathTypeLinkDigestAndExpectedRootRulesUnchanged": true,
+    "physicalHeadersAndLogicalMembersEach": 10000,
+    "requiredSentinelSeconds": 660,
+    "retries": 0,
+    "secondRedirectAllowed": false,
+    "sharedTransportSeconds": 120,
+    "workSeconds": 570
+  }
+}

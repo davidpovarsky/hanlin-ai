@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "kind": "Review-local saved-text display reader failure",
+  "operation": "Read previously saved R4 observation JSON only",
+  "input": "frozen-source-inventory-spec-and-docs.json",
+  "observedExitCode": 1,
+  "observedTraceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 7, in <module>\nAttributeError: 'list' object has no attribute 'items'\n",
+  "cause": "The optional metadata-display reader identified textsExceptController as a list, then incorrectly called .items() when trying to display the specification. The completed mechanical derivation did not use this failed reader and remains exit 0 with its original bytes.",
+  "sourceExpression": "for key,v in a['textsExceptController'].items():",
+  "correction": "Select list entries by their path, then parse entry['text'].",
+  "effects": {
+    "sourceModified": false,
+    "nativeOperation": false,
+    "newSourceOrProviderRead": false,
+    "filesWrittenByFailedReader": false
+  },
+  "custody": "This is an attributed error note made from the observed exec result; it is not labelled as transport-byte capture."
+}

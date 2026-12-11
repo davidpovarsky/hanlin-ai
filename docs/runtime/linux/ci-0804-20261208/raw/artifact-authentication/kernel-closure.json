@@ -1,0 +1,68 @@
+{
+  "api_after_sha256": "44fe6937342eb8b282a3ee7ad324655d780efc46c4398e77598aa1cd3557a263",
+  "api_before_sha256": "44fe6937342eb8b282a3ee7ad324655d780efc46c4398e77598aa1cd3557a263",
+  "artifact_id": 16177276171,
+  "bytes": 293750145,
+  "container": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/kernel-artifact.zip",
+  "container_sha256": "708aec8f419f611abfb251028a19323a949a4a1940791fc4bd7735b2183cce33",
+  "expected_bytes": 293750145,
+  "expected_sha256": "708aec8f419f611abfb251028a19323a949a4a1940791fc4bd7735b2183cce33",
+  "extracted": "/Users/m1/builds/hanlin-linux-ci-0804-ff770f81/artifacts/kernel",
+  "finished_at": "2026-12-08T14:24:33.840616+00:00",
+  "free_bytes_before": 17044316160,
+  "full_member_crc_and_sha": true,
+  "member_count": 72,
+  "native_execution_performed": false,
+  "outputs": {
+    "build/asm/host.h": {
+      "sha256": "b183d921100aa4c0bee2ab39735cc81ad14a307b9f7bc4294e32521c81f1ebb3",
+      "sizeBytes": 5085
+    },
+    "build/modules.cpio": {
+      "sha256": "35a71961aefe1afdda421e5abdf46a7487b2f213d813ba3a2d1228b59cfdae39",
+      "sizeBytes": 241204
+    },
+    "build/vmlinux": {
+      "sha256": "055ce2c0fec0646c1baf3d85cbcd64761c11c17e494671b4a4e277c3f8cf73ea",
+      "sizeBytes": 33462464
+    }
+  },
+  "receipt_sha256": "c18b12fcef9eb20e87cefd75602ce83daf125a1af77dcc1789e336ccedd3afb6",
+  "source_archive": {
+    "sha256": "a05b8312f4f85d3725dcc82b99a89759ad48b2ae6ba206dc39655c54bfe29258",
+    "sizeBytes": 883677
+  },
+  "source_profile": {
+    "binaryTag": "binary.b5c4478e10b3",
+    "goVersion": "go1.26.8",
+    "kernelRevision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+    "name": "original-0804",
+    "packageManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "publishedArchives": {
+      "build/LibSwipterm.xcframework.zip": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "build/LibSwiptermKernel.xcframework.zip": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b"
+    },
+    "release": "0.2.2026120804",
+    "sourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "sourceTree": "12ca369dac7053cf02a4e3cf8c4b7869a688b09f"
+  },
+  "stage": "kernel",
+  "started_at": "2026-12-08T14:24:16.880284+00:00",
+  "status": "AUTHENTICATED_BUILT_STAGE",
+  "top_level": [
+    "apt-install.log",
+    "apt-update.log",
+    "go-mod-verify.log",
+    "go-modules.json",
+    "module-retention.log",
+    "payload",
+    "preflight.json",
+    "preflight.log",
+    "producer.log",
+    "profile-selection.json",
+    "receipt.json",
+    "source",
+    "toolchain.log"
+  ]
+}

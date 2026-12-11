@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 7746,
+      "gitBlobID": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/APKBUILD",
+      "sha256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c"
+    },
+    {
+      "bytes": 10759,
+      "gitBlobID": "3fe6023d0a2484b9594c88bcc560b453556943a8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response.body",
+      "sha256": "000cdc3e4ab886c41b9fa3fe1b8d90a7122c345dc0735c3dad9743c8a3f59869"
+    },
+    {
+      "bytes": 1924,
+      "gitBlobID": "35cb3cc8a5197c93e4744f3f59e8a051d245107e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/response-receipt.json",
+      "sha256": "de79d28b464bffa743335f733285a337cb667953f0850fe800813701fdb1bce0"
+    },
+    {
+      "bytes": 705,
+      "gitBlobID": "41a4876a34c12619dd2b7a772f4fe5a944a1a5cf",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/request.json",
+      "sha256": "032743b729a3a207d901d438243c8496bc8884aee22acdb3c952a8f41e9abc81"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "b9d785790e129d4690e10dd41c06318273f37b51",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/authenticated-source.json",
+      "sha256": "7d2d850a8628488521253673ffebd7347e878c93f8ae3a01c45ea75165345c14"
+    },
+    {
+      "bytes": 6657,
+      "gitBlobID": "7216ee17e6885474155b18535d4520c60ddbf72c",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/27-openssl-main/lexical-declarations.json",
+      "sha256": "9ec93ba7d125bb2d9f31da267451bcc219a9079022e81994b4544f98e67b12ac"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven fixed original OpenSSL recipe/API and original installed-ledger Git objects. Original read_blob contract retained."
+}

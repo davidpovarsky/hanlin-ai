@@ -1,0 +1,1362 @@
+{
+  "buildInputCompletenessEstablished": false,
+  "completeCorrespondingSource": false,
+  "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+    "ada": {
+      "total": 2,
+      "uncollectedDeclaredInputs": 1,
+      "withReferencedCustody": 1
+    },
+    "bash": {
+      "total": 13,
+      "uncollectedDeclaredInputs": 10,
+      "withReferencedCustody": 3
+    },
+    "gcc": {
+      "total": 46,
+      "uncollectedDeclaredInputs": 1,
+      "withReferencedCustody": 45
+    },
+    "git": {
+      "total": 3,
+      "uncollectedDeclaredInputs": 1,
+      "withReferencedCustody": 2
+    },
+    "openssl": {
+      "total": 2,
+      "uncollectedDeclaredInputs": 1,
+      "withReferencedCustody": 1
+    },
+    "zstd": {
+      "total": 2,
+      "uncollectedDeclaredInputs": 1,
+      "withReferencedCustody": 1
+    }
+  },
+  "distributionAllowed": false,
+  "excludedCounts": {
+    "appendedUpstreamPatches": 9,
+    "archives": 6
+  },
+  "excludedDeclaredInputCount": 15,
+  "excludedDeclaredInputs": [
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "a755608c8f4be9116365ee73e1154139c5fd93e441310ace19a5974b2f7a6b9923206fa686f9a9a9c9759fbf2b5b726f08bd8bf8606cb076c7ba335672176538",
+      "filename": "ada-4.1.1.tar.gz",
+      "originPackage": "ada",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8",
+      "filename": "bash-5.3-1.tar.gz",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "66d0987f1a8951974c3a707a1980ef391a1f2a2938f0fa46adb77fcdcef6a3ca49e67182b9640ece3e59bb289e5b4a17eb870aa2a525a03e829a7be158d020a6",
+      "filename": "bash53-001",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "05caea1c1f5a3d27f2aa351c24f324f9d544ded89db4183ae2872e0283dde62dd6166ca4e780304398935b4aa3fb4db77ecf57acd0f0e295d279ffe40b772158",
+      "filename": "bash53-002",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "3d4004653cb3f2cba984e67b8e7ae54c19351e176b62bb415f88fdd482ae04be063dacf6303c8343ab6c8bf4f2388026c1742ac603a5cd5c330db22a4b76f4cb",
+      "filename": "bash53-003",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "d3c7c83ae0742f2a4e1bc96e8fdb3f05c8c0a7e631d3473922ac245f83194925ae443e761269fa6a519298b1123ee4008bcbcdaf9180dff0a0df7fbe5e029bbb",
+      "filename": "bash53-004",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "e81b43b084c1e9d59acd174d0792a93053780bdef61e7f4072d90b425d99a3fb7d35ef4c0ab79c4fb24bb6b38a8d9e99aad2fceac6efddf723a2cd123b32f0ea",
+      "filename": "bash53-005",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "f7e303405571635e20c26507c46f9ae0a61ea1328fa0492f2eba2095d398f799e62c1dbf0c07b440c290244f2c54186691ef4aaa2d65f2de101f9888386e2391",
+      "filename": "bash53-006",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "5f9419b34c759b92a29f25d97e5da3f02603b3138afc11523c7bd304139db0cd02ff82a093cf78a338a7f9d88cb50a880fa6a105be83f8ca85ea8ff7d5c5d80b",
+      "filename": "bash53-007",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "094b7dc2abe6fc41c62494c6b69640fbd8c6bd93e7cde0618504bb8589fc51fec2fb1686b2729c37e430d336d93ec174233d78f23c82026aca49a240a00477c1",
+      "filename": "bash53-008",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "APPENDED_UPSTREAM_PATCH",
+      "declaredSHA512": "07f37cee118e510ae58ea408f9d97b942017e1378532d4e3cd5a4d7405994ddadaba5d3ddb4bbda6b375760967faa51add7f46914ba919a27c14e7036f64f3be",
+      "filename": "bash53-009",
+      "originPackage": "bash",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "89047a2e07bd9da265b507b516ed3635adb17491c7f4f67cf090f0bd5b3fc7f2ee6e4cc4008beef7ca884b6b71dffe2bb652b21f01a702e17b468cca2d10b2de",
+      "filename": "gcc-15.2.0.tar.xz",
+      "originPackage": "gcc",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+      "filename": "git-2.56.1.tar.xz",
+      "originPackage": "git",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "49493c3a39e46275140dba404d6f0130a5c9a55523284ac2982954fb4797eeb04ae5bccd01efc86f97444cff2416b3a1f684a664be8d7ca098455d9a741987dd",
+      "filename": "openssl-3.5.10.tar.gz",
+      "originPackage": "openssl",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "classification": "ARCHIVE_DECLARATION",
+      "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+      "filename": "zstd-1.6.0.tar.gz",
+      "originPackage": "zstd",
+      "referencedCustodyEstablished": false,
+      "requestPrepared": false,
+      "sourceTokenExpansionPerformed": false
+    }
+  ],
+  "gccProfileMapping": {
+    "actualCounts": [
+      30,
+      15
+    ],
+    "distinctUnionCount": 45,
+    "eachFrozenDeferredSetEqualsOtherActualProfile": true,
+    "firstProfile": "gcc-01",
+    "originalOrigin": "gcc",
+    "overlapCount": 0,
+    "secondProfile": "gcc-02",
+    "sharedExcludedArchiveCountedOnce": true
+  },
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 201,
+    "withReferencedCustodyBefore": 148,
+    "withoutReferencedCustodyAfter": 65,
+    "withoutReferencedCustodyBefore": 118
+  },
+  "newDistinctRows": 53,
+  "noticeInventoryComplete": false,
+  "originalSourceLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "originalUnresolvedRowsMatchedExactly": true,
+  "precedingAdditiveDelta": {
+    "bytes": 42304,
+    "gitBlobID": "652d3837490675bdc9bad88d0c7e709c27f89a50",
+    "gitCommit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+    "path": "docs/runtime/linux/baselayout-icu-node-local-results-20261209/ledger-delta.json",
+    "sha256": "4ee7e2d3422be298d5dd266e5d05714fa2237fb7b68db836e2473173893789ec"
+  },
+  "previousFullCustodyBinding": {
+    "bytes": 44265,
+    "gitBlobID": "2d05b0108aa3edeae34cfec45078906cbb79f8a6",
+    "gitCommit": "5773ba9be29a93161c055f54b399319abdff7986",
+    "path": "docs/runtime/linux/remaining53-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "de263138a61f3d704d4cbf2d810936a3967ca3b97121a3c3e3298b4b6508024a"
+  },
+  "priorSnapshotModified": false,
+  "productAcceptance": false,
+  "rows": [
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "bytes": 661,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "use-any-simdjson-version.patch",
+      "declaredSHA512": "fe62c9a1e79be553ef40c59f74aba8f226464cd138efe83fb6a23b553bea9a2a4a9d64ed2d63988673d72de379634b16f1e2bb182d7eceaee3f8a4947902d5b0",
+      "gitBlob": "a22a4690263fb0d23f9f66ceba4a3d03dfa2d0b4",
+      "originPackage": "ada",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "ada",
+      "recipeSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+      "retainedAuthentication": "ada/capture/requests/01-use-any-simdjson-version.patch/authenticated-source.json",
+      "retainedDecodedText": "ada/capture/requests/01-use-any-simdjson-version.patch/decoded-source.txt",
+      "sha256": "ca1af491012bf5eb6425e9beb02cafa6619ba1369f3454ccaeca9a1b17d61459",
+      "summary": {
+        "bytes": 2012,
+        "path": "ada/capture/summary.json",
+        "sha256": "2ed78ea565569da4209353499b1501e34f3c5195a809d4a3c053407f09d1ad8b"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "bytes": 265,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bashrc",
+      "declaredSHA512": "a9ff38b7a11c7a4935726dddcdde320a0d9616f50bae390f149e23d47bdf07a4c6e09ade2eea2dd9fa8dc449f3d1992a327e19cd57af1b8aad77b39d681c7dff",
+      "gitBlob": "c880a4ba850a4438f1d427b5cc72fb57995f2d2b",
+      "originPackage": "bash",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "bash",
+      "recipeSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+      "retainedAuthentication": "bash/capture/requests/01-bashrc/authenticated-source.json",
+      "retainedDecodedText": "bash/capture/requests/01-bashrc/decoded-source.txt",
+      "sha256": "ff75bd25a858d543a9a42089dccabcd2e27778e786b4bcb35ae2a376201fef03",
+      "summary": {
+        "bytes": 3816,
+        "path": "bash/capture/summary.json",
+        "sha256": "334fc9517487c6ab13ff893551f2cf69cdfe0252db06707f5179e2770a3dd495"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "bytes": 393,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "bash-noinfo.patch",
+      "declaredSHA512": "9d8845491d0fe335bdd8e9a2bd98bda54bfed2ae3c35b2196c6d5a38bdf96c4d97572ba7d6b19ab605ef4e8f001f64cf3312f87dedebb9e37a95ad2c44e33cdb",
+      "gitBlob": "bf4f0956a4717d40dc6751bc04fb17e0b3fbb4ba",
+      "originPackage": "bash",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "bash",
+      "recipeSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+      "retainedAuthentication": "bash/capture/requests/02-bash-noinfo.patch/authenticated-source.json",
+      "retainedDecodedText": "bash/capture/requests/02-bash-noinfo.patch/decoded-source.txt",
+      "sha256": "d821496623974e1930dab5f9c11e82f7d4d92c5d6005a2b28a9da62bc6a0699d",
+      "summary": {
+        "bytes": 3816,
+        "path": "bash/capture/summary.json",
+        "sha256": "334fc9517487c6ab13ff893551f2cf69cdfe0252db06707f5179e2770a3dd495"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "bytes": 402,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "profile-bashrc.sh",
+      "declaredSHA512": "9b44e2fc4a37fb97bdd75f1563a7b472c3f1260f2da5542f8f063b7647cf751006e70c683c573d0eea4c4bd64863b90997472f5fbc3f9c1ee775cd662b6eab31",
+      "gitBlob": "f4bd6f76d59fbbbec2ac859c37f1756fe0294b28",
+      "originPackage": "bash",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "bash",
+      "recipeSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+      "retainedAuthentication": "bash/capture/requests/03-profile-bashrc.sh/authenticated-source.json",
+      "retainedDecodedText": "bash/capture/requests/03-profile-bashrc.sh/decoded-source.txt",
+      "sha256": "92995ce139ad668bf9e70b9246cee6cdd080942d9a13fdcfbbe1cdaaacdfd9a8",
+      "summary": {
+        "bytes": 3816,
+        "path": "bash/capture/summary.json",
+        "sha256": "334fc9517487c6ab13ff893551f2cf69cdfe0252db06707f5179e2770a3dd495"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1435,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0001-posix_memalign.patch",
+      "declaredSHA512": "fd5cebc5deb1d588583424acbc1b5a6d8d6f5b1bfa9f4bdbc082cfd406723f423d87011ee30e04ed18128a7ed8021cbfc9262becff5419125dc1afb6f407defa",
+      "gitBlob": "bbc2db9ca8cf758f088410b60b63c0138abba51b",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/01-0001-posix_memalign.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/01-0001-posix_memalign.patch/decoded-source.txt",
+      "sha256": "d7d611f683e53f42b8f4928ec044075f0f04e109fc4236260c9877abc3dbc882",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 9509,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0002-gcc-poison-system-directories.patch",
+      "declaredSHA512": "6634004cb9feea9ee0d063d6b6984d7db3b10c692b6139bb99169a4f2d74f0e10b5ca0ab31ce346ffef34b8eb9c3f536aa4d94bce1b27f8e0b8a9fc5cc4b7057",
+      "gitBlob": "de66b72d0d97f347fd7c140119b2a73c451073b9",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/02-0002-gcc-poison-system-directories.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/02-0002-gcc-poison-system-directories.patch/decoded-source.txt",
+      "sha256": "8466aa1b19d862e83c7c95b3b3e577139ad302829f4775fde6869fefd13b48f8",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1644,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0003-specs-turn-on-Wl-z-now-by-default.patch",
+      "declaredSHA512": "37e089791dbcbad73af866b662cda611dc0970d93e28251c7a9aa898db3b96446654e8b778d7866eb8550ba7f4a57cf22e8514d562bfed0c66613e65550d9c85",
+      "gitBlob": "be6a3dc60b217b4ddfddbad05ab75d121bbb4e29",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/03-0003-specs-turn-on-Wl-z-now-by-default.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/03-0003-specs-turn-on-Wl-z-now-by-default.patch/decoded-source.txt",
+      "sha256": "465bcd43c44591e19ce4b1aa0e5dd432e550f45542d65d0e99bb5ef1ab1ab66a",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1774,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch",
+      "declaredSHA512": "d4d5bfeb20a9fac968f37497d86d7eff4a9ac863e015dadbffae24c08236f5efde69b615d95191e2546672ce2d4b30d3627528c64a83fc64b715e8fa6fd4c372",
+      "gitBlob": "cf5150f17fe2b8538f404479e23c1b37bd8817a3",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/04-0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/04-0004-Turn-on-D_FORTIFY_SOURCE-2-by-default-for-C-C-ObjC-O.patch/decoded-source.txt",
+      "sha256": "2dbb0fe518b6026999992a10781f39cf89ebd277580c1be87df1ed4aebe481bf",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 12097,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch",
+      "declaredSHA512": "4806687c806154dd3d5423ea9ef1203db344dfb8fd21f3eb3543d9f05f4dc01aacc4f012f45db8e890eeddc7b1c75ec06a6b29e29a1ef7b9ec6f853d1854cfd0",
+      "gitBlob": "630e5f8ada9618b9b06468b24b0a780079a96961",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/05-0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/05-0005-On-linux-targets-pass-as-needed-by-default-to-the-li.patch/decoded-source.txt",
+      "sha256": "460166779c04872acd684a30e90b0603cc22f96a2315d60f6af8e68feae94d3f",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1437,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0006-Enable-Wformat-and-Wformat-security-by-default.patch",
+      "declaredSHA512": "6b225df0dd76339b06d5efbe07edd6648391a7b9415a219041189c35c084ceffe8fb96b2660d60d62099e7afdfeb8e053622a2b6660d2e8a13adb924f4bc8c8a",
+      "gitBlob": "501b8de245ab9739ba846bd414e1622bdf6e30a2",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/06-0006-Enable-Wformat-and-Wformat-security-by-default.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/06-0006-Enable-Wformat-and-Wformat-security-by-default.patch/decoded-source.txt",
+      "sha256": "a1e5c5b23cc7d4eb7c8e159d7186ecaffb7e1338d76cee22baaa31e6532b7758",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 743,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0007-Enable-Wtrampolines-by-default.patch",
+      "declaredSHA512": "e419b7f20a74384bfb1ac792e3625f9bfe69f8031c2c0beb23f4015df9d48a6c6f107d89bea3c20fa56309b022637863c13e90c1565d027eb47c08154389b7a0",
+      "gitBlob": "2179ff434d19e4661791e03183bd2c6ad6950a75",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/07-0007-Enable-Wtrampolines-by-default.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/07-0007-Enable-Wtrampolines-by-default.patch/decoded-source.txt",
+      "sha256": "db68b9e21f882ad271865ba619299217c5a8d5b5675d7c9666079eeb0e7638e6",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1253,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch",
+      "declaredSHA512": "e6307eec09196900bcd2c0154a62d6694576b4da48a1cf901750b97b4603cd694c4daee2476c33bce09f10bee92a72749face835eb18fbf2c2a50aa1dd251572",
+      "gitBlob": "d947fcc86b91eb2e7c51d7a408889767ac382838",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/08-0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/08-0008-gcc-disable-SSP-on-ffreestanding-nostdlib-and-nodefa.patch/decoded-source.txt",
+      "sha256": "5c8b38c74adcf2d87a5ac2eeee195fe60acdcf766aa50481baf5a96805987ae6",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 963,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0009-gcc-params-set-default-ssp-buffer-size-to-4.patch",
+      "declaredSHA512": "969797f99602c119e1632f0c5be02a566be5fb4c7e59affefb5eb6084a06b97120d99d5ee63fef0dab6c0278c7cecf1d8caa53521cc5b6622de2aaa7deabf86e",
+      "gitBlob": "d0c159df89bb2e1e2c7dfe913fc53c6ab58fd1d6",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/09-0009-gcc-params-set-default-ssp-buffer-size-to-4.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/09-0009-gcc-params-set-default-ssp-buffer-size-to-4.patch/decoded-source.txt",
+      "sha256": "ef0af1da070b627e6ff3a81f6f1d089645da6c080561a93d7fb47b58e8389eff",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1771,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch",
+      "declaredSHA512": "c15f062790367c9e786a4933deec33931438680176ec752b172c2a0504463a23d588ead4350d32e474603750ceb130ba0ccadfcde601bcf8e2eabca5af8322d0",
+      "gitBlob": "3ee3ad168a58a9fc1c8d68eb691446a5e1f463da",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/10-0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/10-0010-Ensure-that-msgfmt-doesn-t-encounter-problems-during.patch/decoded-source.txt",
+      "sha256": "8a094cbb17e832e7920915540030ac104d928e2ff0cf562883024ad60d42cd68",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 895,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch",
+      "declaredSHA512": "03a1012f1022cd68cf08440428e7d6cbf65ea2184e4a088a55976f34af627d80f42f15f713841ec9cbfc4afa39117d4fc384c3f27a4f9ad0ff3947bd45b71c4a",
+      "gitBlob": "2f12bd585a8a5fbb710d36e005931917c2d499f0",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/11-0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/11-0011-Don-t-declare-asprintf-if-defined-as-a-macro.patch/decoded-source.txt",
+      "sha256": "212eddf17bd479babe233f15c20b6379abad2ab8e4001f34ad81b339633e9d8c",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 716,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0012-libiberty-copy-PIC-objects-during-build-process.patch",
+      "declaredSHA512": "8f098de9fcf4bbece0923dc4a2acfc67cf751c1d5c007535c5d88b8637a4482c1a42d5721a2760127498e327f6983bbc865a592a8e0db9ef7efc0e36b6d4102f",
+      "gitBlob": "e907d44c12283b9db72a82b5b9e875a6c90cc310",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/12-0012-libiberty-copy-PIC-objects-during-build-process.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/12-0012-libiberty-copy-PIC-objects-during-build-process.patch/decoded-source.txt",
+      "sha256": "388080f5b65c4799aa475e71d47e301449c09eaff9a75b6cd99f5d8803a9e746",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2143,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0013-libgcc_s.patch",
+      "declaredSHA512": "bbe2b561b5288ca724af37353e17b413df8bf247bce724391e75373aee5cdcdb85e6489d51622c11f4041ed8f317278cf687aee14dfc8756398f03f1a796feb9",
+      "gitBlob": "7f0987263de74e5831dadf503c6e7571a7f4f5ee",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/13-0013-libgcc_s.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/13-0013-libgcc_s.patch/decoded-source.txt",
+      "sha256": "1fb11ba7b4a55517a6f78f44d9de0965d82a6c00c54d61bd27ee8ad5d37977cb",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2455,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0014-nopie.patch",
+      "declaredSHA512": "ae34ca2bc5a53ed1c832651e3f6425ca29b5873f1e112b45613277fb9611693be41986d5879593f09149777e3e57d04ba17b142c43eaa990375d31e4e0b4adde",
+      "gitBlob": "303c80d2a6255294d53896062376219bf8ffbe24",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/14-0014-nopie.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/14-0014-nopie.patch/decoded-source.txt",
+      "sha256": "de050e328d18f085e50e9b59fecfb18229bbe31bab40335809f20a362e5d51c8",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1614,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0015-ada-fix-shared-linking.patch",
+      "declaredSHA512": "2c91a1eadf7236efff42eb53037862a342807596e37c6cc3c270d25c2d89078bf8db68bb2e93e57a8ad39b3af825e33db72e2f48a6311951fff53776933bc48c",
+      "gitBlob": "09fbaa4d7241c0d25eddc726257e9d228ef714e6",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/15-0015-ada-fix-shared-linking.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/15-0015-ada-fix-shared-linking.patch/decoded-source.txt",
+      "sha256": "4df63c8c0353e717e9f3b27602760c0ce0d9f3e0472f65dc97d62bdfabfdbd14",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 696,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch",
+      "declaredSHA512": "1366d696a952ed35e5e56ab5bd1eba67e58a8ce752c0ef7e7fe4ad3eef44f25ce6016342d11add9548f9e719dc9ee0772064dda68784257a1a3234ae5957f3fb",
+      "gitBlob": "d7b8b1677efef9c5a0a57c5d1d8180ff213cda83",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/16-0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/16-0016-build-fix-CXXFLAGS_FOR_BUILD-passing.patch/decoded-source.txt",
+      "sha256": "9fc2ce9a2df8b498819fd4bc650f89c903801aab49a64f3d7c0c00a8d472495a",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 821,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0017-add-fortify-headers-paths.patch",
+      "declaredSHA512": "af739373285e89a4ab0000042b537ff7197b0b366019b56991008c43f3d2b76709d472841cda40e9fb61e6f0dacc0fe8c6b888abb31f393ec1a87acc1c0585b3",
+      "gitBlob": "12e81eb8172a6051e2ea6716a6f436c99096ffc0",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/17-0017-add-fortify-headers-paths.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/17-0017-add-fortify-headers-paths.patch/decoded-source.txt",
+      "sha256": "0f378465137aa1c6b2d66a0c89e3a7359ec4125c50e73e0f200cf987b6aaab73",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1204,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch",
+      "declaredSHA512": "c18f3eef4d7d6fcbfa64570edb71157a62dad1f3d7276f10fe3424e49caa33f57a0a5952f03189199472802a2dd966e4832789685a94911fe9a86bb1fd6c1d50",
+      "gitBlob": "21e51a8250bb91e49ebe61c4553de78621f76460",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/18-0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/18-0018-Alpine-musl-package-provides-libssp_nonshared.a.-We-.patch/decoded-source.txt",
+      "sha256": "570197543425bf5e348f23179956a82562c3a701c5e7abc823d68f608d68a078",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 3024,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch",
+      "declaredSHA512": "341d39a40ffd896db152863c717798c6885bdde44c9ac645c5d099c2364cbd8f6f526f97cc98302c420682cb5d6d88bbe28d838c7141456f2ba5581f3edfd64f",
+      "gitBlob": "a0585d80e5aa7822f3a2a567d63e48973904b863",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/19-0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/19-0019-DP-Use-push-state-pop-state-for-gold-as-well-when-li.patch/decoded-source.txt",
+      "sha256": "9e4ddf59a0ba5dd39e06b0864c8b7b71604190be6364ddba1743b89d3d4b1084",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1044,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0020-aarch64-disable-multilib-support.patch",
+      "declaredSHA512": "e603652f341909820789a2cec173b8e547ee607b040863f1745b998b8a69d51cb412a4ac55d2c9e3c5192cc298f6288f9dd48fa06fe53ba8f6b1cabbe61c997a",
+      "gitBlob": "5f250f594ae804ca80952f6370e3992538855889",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/20-0020-aarch64-disable-multilib-support.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/20-0020-aarch64-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "631a4068987630d1ffc053a0eee8c1bdf7ae4d58d6303a38730e6f6db4766721",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 885,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0021-s390x-disable-multilib-support.patch",
+      "declaredSHA512": "26819f3c3a5844c96cee89fc9766a4f8153e7bb22f6296c6c9fd6a13d45648e3f6c7059397ad7e5be66f55addc21054614b38f480b52a7c9a967cf389735644a",
+      "gitBlob": "e994c6979d7a0900814b9922de2f654563fcf343",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/21-0021-s390x-disable-multilib-support.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/21-0021-s390x-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "15127f91185858c0ea7994ecd1543037328e4727dcd76f37d1eb3a156dc4a27d",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 3467,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0022-ppc64-le-disable-multilib-support.patch",
+      "declaredSHA512": "8e6e6ed84c8cb39ecc35ad0986a91168fedbae2426c8ec1c83dec85a293777e0ec29eac13130193b1bdc2d98b6ffa180abf574dad70740d4720b4bfdab992ab8",
+      "gitBlob": "229fce89b96303ea5af9879c58f8aa1eb9ff5c92",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/22-0022-ppc64-le-disable-multilib-support.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/22-0022-ppc64-le-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "65eeb0637c8d52b2128e7c05199f2b0752cd503a28d4653ff177dbabe6de12ba",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1066,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0023-x86_64-disable-multilib-support.patch",
+      "declaredSHA512": "264eaa54a76ec5a12294d91ad2f995eddac9210a569ba85aef27176cb015354aa427840bb22f1e3ba2f7761f6f85cc98ddb3b00584b295c6a10a9770c59a2607",
+      "gitBlob": "2a56f0cd71c4c0531f9e727c32eb35c41d7c880b",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/23-0023-x86_64-disable-multilib-support.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/23-0023-x86_64-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "bfcf9bc83f7591e130b404d06ce5cab0903e727968854e9e3f98ff5f7c5b9c90",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 3506,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0024-riscv-disable-multilib-support.patch",
+      "declaredSHA512": "47a1a407298b6c259d7faff774f26e4843c9d3764362d74230e7d3f77c46ea8bb51211e09a66bb51c04a9f276ea5b07570fb52312fdb1d354c72a0343bc40c57",
+      "gitBlob": "b43715953c8882a4eb108cb77590912987ee51ff",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/24-0024-riscv-disable-multilib-support.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/24-0024-riscv-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "40dff2d834668966111d58e9e817447e07c38e643e0059742bcb2ef6bccef889",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1616,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0025-always-build-libgcc_eh.a.patch",
+      "declaredSHA512": "b86fcf40e75861bdffb00069d3a0c9cec3fe8042d49d6ce2beae48ffeadccc576b8ab36e5a85421db5cffeb080a75f3a66dbcbb825d7f4462d40ec621964efe3",
+      "gitBlob": "4246607270657ffdfd4b5a41edc2c3f61c898c92",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/25-0025-always-build-libgcc_eh.a.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/25-0025-always-build-libgcc_eh.a.patch/decoded-source.txt",
+      "sha256": "0105b6896dc54c33c3b296e42b8fd6409a74f7a27ac0d7d3adc0384fe5d8fac9",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2299,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch",
+      "declaredSHA512": "1425543ce064bfd8e33d7e6e07f45cc16d94f156adcfe190c842722652d5ea0c9ba60f6a3e1b444bb0e5bc906ec4f9ca54720b306f274b441600b79bff47dc57",
+      "gitBlob": "d5f15cbd043b7e642ae59428814a3a26fd4d417a",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/26-0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/26-0026-ada-libgnarl-remove-use-of-glibc-specific-pthread_rw.patch/decoded-source.txt",
+      "sha256": "1b2ad766fdabb2d027ac025923aadd0a3c82c3a6ad33eefd8eff16fd42752b06",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1790,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch",
+      "declaredSHA512": "b8851d0e7fc66201e323007f7c1d702ea8a0d0405aa5945621128ebfb93afd967ec8b3ab6fd4ea779ec10dca2a32e1797f7a2622124ccf8ace2a7596f66ff0bf",
+      "gitBlob": "cba042707803698e6a00bd74deb02eab7ad49aa9",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/27-0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/27-0027-ada-libgnarl-use-posix_openpt-instead-of-glibc-speci.patch/decoded-source.txt",
+      "sha256": "49aeaa495d1b9c533979b054d89c977cdfb2a4ae99b51572d63ef3902f81b3f7",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1365,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch",
+      "declaredSHA512": "12b09a171d61406a2bfa10bb25398cee8c92676b12506afe7aace7028e94cbf8d7df25f62ff7af07e8ed471c6edd3ab7811fa51dfaf3a221a6b367858b1f032c",
+      "gitBlob": "5dca2c462acfc183f728d99f0ae7bc8a8aea2ccf",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/28-0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/28-0028-ada-libgnarl-adaint-fix-sched.h-inclusion-for-musl.patch/decoded-source.txt",
+      "sha256": "2b3e713059e754e008f855985afbc44882bd193a8b43ec53b984d32347c4c732",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 9253,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch",
+      "declaredSHA512": "15bed06ee74a36e9f21f4b29d7bce9c4188769abb6391560e13ea6b165da51f5ae908e141de7510d3d7eec6b998d0fc53de1042fdb7bd056efa703d230a683b4",
+      "gitBlob": "ceec7a739375a4c339ff0f86d3cdf30d3e4c4fd8",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/29-0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/29-0029-configure-Add-enable-autolink-libatomic-use-in-LINK_.patch/decoded-source.txt",
+      "sha256": "d4a73c034dd8ccfbbef46c3c5a65eda67673499cbe803a7abf459c9d7d83d6db",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2150,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0030-configure-fix-detection-of-atomic-builtins-in-libato.patch",
+      "declaredSHA512": "4c5501256669fd33527a5394eaa4b84451ee341a943dd24a179b661d3c53ef70e87ed5d5f3e76c6c3f9cb79cb5d120ea40101278a7b9d04a55d9405e4cbf9796",
+      "gitBlob": "f17da9cdb22b838d1c462e53d6000ffb942806ca",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-01",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-01/capture/requests/30-0030-configure-fix-detection-of-atomic-builtins-in-libato.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-01/capture/requests/30-0030-configure-fix-detection-of-atomic-builtins-in-libato.patch/decoded-source.txt",
+      "sha256": "351454d833a3ace7bf46d52529790a8062125d9895aff671665bc0b026528177",
+      "summary": {
+        "bytes": 33283,
+        "path": "gcc-01/capture/summary.json",
+        "sha256": "b4545fe77b362fd4c4834c2477fcb543cbef9bb28d754e26625c25002731b1e3"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 941,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch",
+      "declaredSHA512": "eecc77e2a9cf956fd752693ad7f8ff8253a7bb557e00564bb488bbc1deac895e63104cc1182a0bdd700e440763f4a72e29876f560e13e4f5e6de2a1d9438c2f6",
+      "gitBlob": "5c5f63823d9a3e3f8e2370f9261fa3fa2e8ba18f",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/decoded-source.txt",
+      "sha256": "e338ea3906c22671cbcce334d26edae80ea5fbce416de13dbd9cbe153152ef8b",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 827,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0032-gdc-unconditionally-link-libgphobos-against-libucont.patch",
+      "declaredSHA512": "2b09f90d9cb417170060c8ce198bd4aa2e4ef163286c8f24f6e6c5a673ae80f5a883b078b1a5dd5fa71bc1502e08c886687072694da039eb82baa1ea1948ac2c",
+      "gitBlob": "51171b4ad057220eddb49b586a74b6c77341284b",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/decoded-source.txt",
+      "sha256": "de4217bc5b6a357e1c539bb31cc63c7525d32aeb32383fe09f695080501566cc",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2056,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0033-druntime-link-against-libucontext-on-all-platforms.patch",
+      "declaredSHA512": "99c74242b6d79e6a814f1199b9fb0b56c6a43eb93e5d1a79b674cea750bb025363cdd1505d05cd2195a43c918831fa586c427556ee5bc826aa79cd82e7ee1c24",
+      "gitBlob": "d2c608a51a23c4a6083960a4bdc8620784e84297",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/decoded-source.txt",
+      "sha256": "d4ad893f9fbcf1188725b05f0d74cdd048adc5f7593df08381d1347f3d5243b0",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 851,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch",
+      "declaredSHA512": "4f8f7876bf8647cda47cbd2b145ff31efe2a7ac21c012c4134174f93482aad1fbab2592c66aacc3b05fccd1a694ff97511b794139db4aac719e243c114373240",
+      "gitBlob": "8f21b102951ac067599f244cf4e880c84b50bbac",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/decoded-source.txt",
+      "sha256": "ac043f2500ad3ec79f11e3efd5f627289d1f64dffb88fbb11ba40d88a73cd807",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1081,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0035-libphobos-do-not-use-LFS64-symbols.patch",
+      "declaredSHA512": "0069da1d8cb9adb9bab081a34fec680a9ebb1236e606a2497e4565e99bef434518a0f06474a9a1fdfa70811ed3da5d35ca95d267268328f2764bf41c50e924de",
+      "gitBlob": "89fc98ee602949e4807573e9a3e6c1400d3abf64",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/decoded-source.txt",
+      "sha256": "62cb57a3d33912b1fbc1ab80ce57b1625a93fe8cbcb1c814985d11d8c5384106",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 6724,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0036-libgo-fix-lfs64-use.patch",
+      "declaredSHA512": "1cbe85b63ef13bdf2804bfd3173998a6e86752d8ffc09d4cc75a9ba80b98aec5a04efa732bce97a2f50a90c84b92c442ca8f6639841fe7d6618f928ea65916a6",
+      "gitBlob": "f5a64d64473bbfa643b509d238865ff6464f670e",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/06-0036-libgo-fix-lfs64-use.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/06-0036-libgo-fix-lfs64-use.patch/decoded-source.txt",
+      "sha256": "b0650eae7315da9afa11c7e2813ec3991ba07d79f30adf1c8a9c3479e5db7488",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1227,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0037-loongarch-disable-multilib-support.patch",
+      "declaredSHA512": "98fcd5b893a1646edab961a5d00246151c47b449f8eca99c51f4026ffdb53f60b5b9f6426437c0a6411342da10db8983e20337a29cd46ed22b70e0478573ea30",
+      "gitBlob": "f17391cdb249fc8b3e1019933ba32bac72f1890c",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/07-0037-loongarch-disable-multilib-support.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/07-0037-loongarch-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "e5c508cfdebfc73c19e21979e604f65010692e69e5f90ba06fdf20e8d688d4ff",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 4030,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0038-static-PIE-ensure-static-reaches-the-linker.patch",
+      "declaredSHA512": "1ad48e39dab351b7bb3e17d9b4b8b78e7de7c736e212638c9d6874b1dde0360dcfc85586c39f515fbd2a6d9910fedc4f0c6ad7ff652b10a5c288c47173671ec7",
+      "gitBlob": "09162097520db7bb644728168cb96bdf76253f2a",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/decoded-source.txt",
+      "sha256": "07d87bb9aea8eecf86c6ea74f0a7d8a89c17afd12ebfea73c2977cbe84af0124",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2830,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch",
+      "declaredSHA512": "9f4c3fa0d17cfcd72626bdbaf51992ff3018f878d673ab19b9056047ee2630b581e5a5a4d4857444f08ba9bcdb0fc94f90dcda6180816e39690d1652843f0d8a",
+      "gitBlob": "b8a3620026a0d16d6a13871fa52c6afbe314c9be",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/decoded-source.txt",
+      "sha256": "f271babf2a4413e2eef9f5922cf53db4b93ff0b89a03375da7874e36d323a0fb",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 7320,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch",
+      "declaredSHA512": "d166475e340c91bbb24cf257240aab37129b04f2609e5ce323b530ab83853a4c34c525e0072c15732717f1681db07e6b3b0a4d268720c31f460435ccf4c99b7f",
+      "gitBlob": "901daa7df648aefd7c0dc3c30b6729a573c92dd6",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/decoded-source.txt",
+      "sha256": "ea960840a7a751e9be4c82c478cf25c1af7ad42b9f80a09a831f038a0dbf6484",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 817,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch",
+      "declaredSHA512": "c717764ef52c0226a23cbf434654cdefa6cbf38ec625648575d9143c5513b16d8914c25015db743033b8a46ac5b2c33ab75e1b67076128d67bb1319e5a83dd85",
+      "gitBlob": "617bab5d595947410e9351411ce2788b33363c72",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/decoded-source.txt",
+      "sha256": "6e9c993a1ccf88762453b4686c7a01eadfdfb4958e796b8c2049e0f05432205c",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 1345,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0042-libsanitizer-struct_sock_fprog_sz.patch",
+      "declaredSHA512": "5dd452a80c496a587a8826b04a4917045e4028631606e85cabd8e87e0460642d188a2156c4e0cf37a5d88e66ebd08a08393d48a6065045178c69eaba2edd063e",
+      "gitBlob": "5b7971d1ef538530a91a05866ff4e4a3d17e484a",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/decoded-source.txt",
+      "sha256": "de29cfa21663011718cebca12b41d0a24759fb18a3176f513928255c9d26ce74",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2443,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch",
+      "declaredSHA512": "aff3b00b6244b361a5936ca37823cfde3aa6824ab1845a9c5c8b69bbd93d4bffc9b581802d1f365dcf834d042688068551fa27a181bcf85fe3aeea92afd306af",
+      "gitBlob": "48e98f662d377f42a67d79b7e579c4734df01a66",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/decoded-source.txt",
+      "sha256": "bc85f45c975ad6a1879eddf0a95f63d30f77f84ab8d901626d68367f6ba5660a",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 2397,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch",
+      "declaredSHA512": "c3b64b05332bd4dd7fad3fff3cacd4f9de0512943f1548c6f1205fab1a74c83622024f30471805f57d625198cc32f647b32172914528fd5605d0bf61cb0c3ff1",
+      "gitBlob": "cc814d0d465bbb6e6c678cf0dd828a89540292ba",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/decoded-source.txt",
+      "sha256": "a32d3f77984c4a551e3b6ef95559e85057dd3202906651a76ac1077ff13917f8",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "bytes": 4028,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch",
+      "declaredSHA512": "e91873055550eba051d9297bec5c6acd27abb9ee6ce8911cdd04b5faf37d77b6b2a7607ec588d2863f13f14b48af9398cb4ac42443d8567bfa5037dc6bd50404",
+      "gitBlob": "d10f4e51e62b9693797e6172be097286e7366e67",
+      "originPackage": "gcc",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "gcc-02",
+      "recipeSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "retainedAuthentication": "gcc-02/capture/requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/authenticated-source.json",
+      "retainedDecodedText": "gcc-02/capture/requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/decoded-source.txt",
+      "sha256": "cacd4041f1a0d7fcc74a13323b30b0e0c879adb90bc3642fa43fc53c85e20b5a",
+      "summary": {
+        "bytes": 17565,
+        "path": "gcc-02/capture/summary.json",
+        "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "bytes": 375,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "git-daemon.initd",
+      "declaredSHA512": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a",
+      "gitBlob": "394feb97eeba31cf303c2e8f8b9532865ebf13af",
+      "originPackage": "git",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "git",
+      "recipeSHA256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02",
+      "retainedAuthentication": "git/capture/requests/01-git-daemon.initd/authenticated-source.json",
+      "retainedDecodedText": "git/capture/requests/01-git-daemon.initd/decoded-source.txt",
+      "sha256": "ff9b5beefbe55ba6340f1c4acced195515002d0ccb431a8fcd5b1078eacd2e59",
+      "summary": {
+        "bytes": 2900,
+        "path": "git/capture/summary.json",
+        "sha256": "ec336a9926728202f001fa80d4c4bf51d145ff1e974a32e4edf236ae6a8362e6"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "bytes": 710,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "git-daemon.confd",
+      "declaredSHA512": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+      "gitBlob": "69b209ff18ccd39292e862d418162f23ae4ec8bc",
+      "originPackage": "git",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "git",
+      "recipeSHA256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02",
+      "retainedAuthentication": "git/capture/requests/02-git-daemon.confd/authenticated-source.json",
+      "retainedDecodedText": "git/capture/requests/02-git-daemon.confd/decoded-source.txt",
+      "sha256": "4703ba2372c661fb674a29fea7f64983f8b1b3136d971663509249655bca6e21",
+      "summary": {
+        "bytes": 2900,
+        "path": "git/capture/summary.json",
+        "sha256": "ec336a9926728202f001fa80d4c4bf51d145ff1e974a32e4edf236ae6a8362e6"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "bytes": 2013,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "auxv.patch",
+      "declaredSHA512": "b2541075148fd5af4552d34158deb1a325f5adced90626dc03fd126f47323cde949b15b2657523c34b26530b322312a43bd42ada7295b4f2dd1d3b5d11892c62",
+      "gitBlob": "7803ef811cc802650a1a3b3808899fb8202c7b34",
+      "originPackage": "openssl",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "openssl",
+      "recipeSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+      "retainedAuthentication": "openssl/capture/requests/01-auxv.patch/authenticated-source.json",
+      "retainedDecodedText": "openssl/capture/requests/01-auxv.patch/decoded-source.txt",
+      "sha256": "0b3a36c0f1b3d8e0adcf02c251374ce4d2578b0c9f4b88207bf85c5c1b58c7d8",
+      "summary": {
+        "bytes": 1950,
+        "path": "openssl/capture/summary.json",
+        "sha256": "8a8dc609b14ba3c2fa1593070ffc13f48d198d1d41ab25097423975ab468eea9"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "bytes": 658,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "fix-32bit-multithread-tests_patch",
+      "declaredSHA512": "0dd23197fb6a4b4b64473e5a550e99dd4524117816cb084576c0e799d3dc947697e1966064c49c37e570c74b04691ac8c425610f087370ec0fca4db997dea97b",
+      "gitBlob": "7a0aa4296e64d8f8d78f9ff3ceea2faf9dbe153f",
+      "originPackage": "zstd",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "profile": "zstd",
+      "recipeSHA256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+      "retainedAuthentication": "zstd/capture/requests/01-fix-32bit-multithread-tests_patch/authenticated-source.json",
+      "retainedDecodedText": "zstd/capture/requests/01-fix-32bit-multithread-tests_patch/decoded-source.txt",
+      "sha256": "8811df81d040f18c4e38622932327804e2268890d47ff7d95dc365a21dcde54c",
+      "summary": {
+        "bytes": 2026,
+        "path": "zstd/capture/summary.json",
+        "sha256": "cb297ef03fb5f57bc26cf16ad98c1eeb1fc6c9e1185d9152b45ac7d882634696"
+      }
+    }
+  ],
+  "schema": 1,
+  "sourceCodeBehaviorAnalyzed": false,
+  "sourceDeclarationsReparsedOrEvaluated": false,
+  "type": "fifty_three_additive_original_local_source_custody_rows"
+}

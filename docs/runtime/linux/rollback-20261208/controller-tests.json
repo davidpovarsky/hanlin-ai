@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-08T13:37:50.160389+00:00",
+  "exit": 0,
+  "host": "macOS owner-isolated control suite",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_rehearsal"
+  ],
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSHA256": "0472f97d7fb51897fd3e09ae2507d596416b9086bc3f181496d97335860d7103",
+  "nativeAcceptance": false
+}

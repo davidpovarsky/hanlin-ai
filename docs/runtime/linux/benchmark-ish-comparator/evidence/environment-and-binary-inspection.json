@@ -1,0 +1,103 @@
+{
+  "recordedAt": "2026-12-08T10:43:13.166256+00:00",
+  "kind": "host",
+  "platform": "macOS",
+  "physicalIOSAcceptance": false,
+  "observations": {
+    "0": {
+      "argv": [
+        "/usr/bin/sw_vers"
+      ],
+      "exitCode": 0,
+      "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428\n",
+      "stderr": ""
+    },
+    "1": {
+      "argv": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "exitCode": 0,
+      "stdout": "Xcode 27.0\nBuild version 27A266a\n",
+      "stderr": ""
+    },
+    "2": {
+      "argv": [
+        "/usr/bin/clang",
+        "--version"
+      ],
+      "exitCode": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+      "stderr": ""
+    },
+    "3": {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "-n",
+        "hw.model",
+        "hw.memsize",
+        "hw.ncpu"
+      ],
+      "exitCode": 0,
+      "stdout": "Mac14,12\n17179869184\n10\n",
+      "stderr": ""
+    },
+    "4": {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exitCode": 0,
+      "stdout": "0fd17a135e78b7a0cf08a4f5831217bbb76ed22f\n",
+      "stderr": ""
+    },
+    "5": {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/source",
+        "status",
+        "--porcelain"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "6": {
+      "argv": [
+        "/usr/bin/file",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/vdso/arm64/libvdso.so.elf"
+      ],
+      "exitCode": 0,
+      "stdout": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish:                       Mach-O 64-bit executable arm64\n/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify:           Mach-O 64-bit executable arm64\n/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/vdso/arm64/libvdso.so.elf: ELF 64-bit LSB shared object, ARM aarch64, version 1 (SYSV), dynamically linked, not stripped\n",
+      "stderr": ""
+    },
+    "7": {
+      "argv": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify"
+      ],
+      "exitCode": 0,
+      "stdout": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish:\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 406.0.0)\n/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/tools/fakefsify:\n\t/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/lib/libarchive.13.dylib (compatibility version 22.0.0, current version 22.11.0)\n\t/usr/lib/libsqlite3.dylib (compatibility version 9.0.0, current version 406.0.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n",
+      "stderr": ""
+    },
+    "8": {
+      "argv": [
+        "/usr/bin/codesign",
+        "-d",
+        "--verbose=2",
+        "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": "Executable=/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish\nIdentifier=ish\nFormat=Mach-O thin (arm64)\nCodeDirectory v=20400 size=6204 flags=0x20002(adhoc,linker-signed) hashes=191+0 location=embedded\nSignature=adhoc\nInfo.plist=not bound\nTeamIdentifier=not set\nSealed Resources=none\nInternal requirements=none\n"
+    }
+  }
+}

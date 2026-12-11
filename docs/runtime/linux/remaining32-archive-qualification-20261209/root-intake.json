@@ -1,0 +1,127 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "acceptedRowsUnchanged": 222,
+  "all32ExactKeysMatched": true,
+  "archiveBodyReadsOrParses": 0,
+  "currentCustodyAuthoritySHA256": "d9eb9dc3bb62c3cd965a8af1b3d84b0f22b44d480abc60f94cca6e3d1e573f4f",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 5977,
+      "origin": {
+        "safeSavedBundlePath": "README.md"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/README.md",
+      "sha256": "061e81d10e6927066d4d909c2f6f0b3d61f61097240fa4796dc68491eeef0585"
+    },
+    {
+      "bytes": 9395,
+      "origin": {
+        "safeSavedBundlePath": "analysis/current222-disjointness.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/current222-disjointness.json",
+      "sha256": "627f4c4ba2a5834c8a929a0423024bab9d2877c76d6bceb8f7203b57cc2b76b4"
+    },
+    {
+      "bytes": 201015,
+      "origin": {
+        "safeSavedBundlePath": "analysis/fixed32-archive-mappings.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/fixed32-archive-mappings.json",
+      "sha256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571"
+    },
+    {
+      "bytes": 243816,
+      "origin": {
+        "safeSavedBundlePath": "analysis/forty-origin-installed-recipe-checksum-map.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/forty-origin-installed-recipe-checksum-map.json",
+      "sha256": "becfb40f40e809638922163768c84124dedefac1367f2ba8cef95ffd5f53a7f2"
+    },
+    {
+      "bytes": 6853,
+      "origin": {
+        "safeSavedBundlePath": "analysis/historical-checkpoints.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/historical-checkpoints.json",
+      "sha256": "f89051cbe491947235ba21f1e1add1ed9fa48db0de037817ce9f66f6711ed785"
+    },
+    {
+      "bytes": 5185,
+      "origin": {
+        "safeSavedBundlePath": "analysis/original-lineage-limits-and-gaps.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/original-lineage-limits-and-gaps.json",
+      "sha256": "c04706d128788d9a95742f08c6dafa65dc88d2a6e2e6a4f72e6c34e502daf40c"
+    },
+    {
+      "bytes": 5353,
+      "origin": {
+        "safeSavedBundlePath": "analysis/private-custody-and-history.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/private-custody-and-history.json",
+      "sha256": "2f227167147d062222ed4c5ccee7066a44519cdaf045b7517005f34c15d8e629"
+    },
+    {
+      "bytes": 4496,
+      "origin": {
+        "safeSavedBundlePath": "analysis/projection-correspondence.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/analysis/projection-correspondence.json",
+      "sha256": "7fc202680ee91d9371ebc713673403cb73c4d7525bae6d60db2d859d341a7933"
+    },
+    {
+      "bytes": 7955,
+      "origin": {
+        "safeSavedBundlePath": "qualification.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/qualification.json",
+      "sha256": "b0f4c08410187e28df635137e61e4322fdcd77f4ffa6c1e1ca9e6d41e32dbd36"
+    },
+    {
+      "bytes": 1952,
+      "origin": {
+        "safeSavedBundleManifest": true
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/manifest.json",
+      "sha256": "fe87864fa9d405e02fc3032a68459a4cf94a6a200c3e3bf2c97cc6098aa48185"
+    },
+    {
+      "bytes": 12363,
+      "origin": {
+        "safeSavedBundlePath": "remaining32-archive-qualification-peer.json"
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/independent-review/remaining32-archive-qualification-peer.json",
+      "sha256": "9636486a7a0dc95472385c27afb2bce070329d971effe5ccb01f6bf3719add5f"
+    },
+    {
+      "bytes": 523,
+      "origin": {
+        "safeSavedBundleManifest": true
+      },
+      "path": "docs/runtime/linux/remaining32-archive-qualification-20261209/independent-review/manifest.json",
+      "sha256": "808f5d6fa32abfe2225b4006f87e67e70a1b1536181e96b1c49055fc50690453"
+    }
+  ],
+  "historical202204AndCurrent222Preserved": true,
+  "independentReviewOriginalPrivateFiles": 165,
+  "independentReviewPinnedGitObjects": 130,
+  "independentReviewSHA256": "9636486a7a0dc95472385c27afb2bce070329d971effe5ccb01f6bf3719add5f",
+  "laterGNUAndNPMOperationsNotIncluded": true,
+  "newCustodyRows": 0,
+  "newProfileAuthorization": false,
+  "parentRootCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "payloadBytes": 504883,
+  "payloadFiles": 12,
+  "privateOriginalsAndReadersIntaken": false,
+  "productAcceptance": false,
+  "requestsOrTestsOrProbes": 0,
+  "retainedUTC": "2026-12-09T06:23:04.728979+00:00",
+  "rootReviewedAllFixedURLsKeysAndReportLimits": true,
+  "schema": 1,
+  "selectedKeySetSHA256": "4290f4e347c232c4ec3d255f4c63117276537cbb5a6118786d02e18ce0357546",
+  "sourceManifestSHA256": "fe87864fa9d405e02fc3032a68459a4cf94a6a200c3e3bf2c97cc6098aa48185",
+  "status": "SAFE32_SOURCE_METADATA_AND_INDEPENDENT_REVIEW_ACCEPTED_ZERO_CUSTODY",
+  "unresolvedRowsUnchanged": 44
+}

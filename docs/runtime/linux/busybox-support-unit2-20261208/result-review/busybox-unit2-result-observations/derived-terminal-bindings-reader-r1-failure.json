@@ -1,0 +1,11 @@
+{
+  "cause": "Original summary.sourceArchivesFetched is an exact integer count 0, not boolean false. The reviewer incorrectly grouped this count with admission booleans. Original summary and collector were unchanged.",
+  "correction": "Check exact int type and value 0 separately; preserve first reader and failure.",
+  "exitCode": 1,
+  "readerPath": "derive-result-bindings.py",
+  "readerSHA256": "4b96af6772153b65a2c9f4bb94fe90f465972b197411ba328e21c2742a6e47b1",
+  "recordedAtUTC": "2026-12-08T21:29:45.244892+00:00",
+  "schema": 1,
+  "scope": "Reviewer-only local cross-binding reader; no collector or request execution.",
+  "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/0eb5500e7ead/review-compatibility-0804/busybox-unit2-result-observations/derive-result-bindings.py\", line 66, in <module>\n    assert summary[key] is False\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

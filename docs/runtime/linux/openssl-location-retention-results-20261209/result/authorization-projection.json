@@ -1,0 +1,55 @@
+{
+  "actualExecutedByThisRecord": false,
+  "authorizationScope": "The original closed single operation only; no successor request or follow is authorized by this retained result.",
+  "authorized": true,
+  "bindings": {
+    "collector": {
+      "bytes": 33152,
+      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+    },
+    "controlledResult": {
+      "bytes": 926,
+      "sha256": "8442d22316ae4d6ca558aa7a5ca0c84d5dee8f70220ee730996fc2249264e860"
+    },
+    "outer": {
+      "bytes": 4606,
+      "sha256": "203e8ecde3827f63cad83ec3a136d837440e0278bd54fae2c0fde453cce2c0ba"
+    },
+    "peer": {
+      "bytes": 19518,
+      "sha256": "ad7468f103a2466f294a08200090ad3254dfa6ccc16ca84ab7672fc7f7d4d2e0"
+    },
+    "plan": {
+      "bytes": 11947,
+      "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+    },
+    "rootIntake": {
+      "bytes": 14776,
+      "sha256": "1976ce550fd4c135beb4324e24e43533d758c30e23b6fcfc83e3599e934849d8"
+    }
+  },
+  "bounds": {
+    "GETs": 1,
+    "KILLSeconds": 5,
+    "SentinelSeconds": 660,
+    "TERMSeconds": 10,
+    "follows": 0,
+    "outerSeconds": 600,
+    "requestSeconds": 120,
+    "retries": 0,
+    "workSeconds": 570
+  },
+  "currentCustodyAccepted": 237,
+  "distributionAllowed": false,
+  "exactOneOriginalOperationOnly": true,
+  "historicalClosedOperationsReplayed": false,
+  "observedUTC": "2026-12-09T12:13:21.142343+00:00",
+  "oldMissingLocationNotInferred": true,
+  "productAcceptance": false,
+  "rawLocationPrivateOnly": true,
+  "rootHead": "355e0d76cfa6c0fe8cd0b3517992d8be6f94e99f",
+  "schema": 1,
+  "status": "ROOT_ADMITTED_ONE_ORIGINAL_OPENSSL_LOCATION_RETENTION_OPERATION",
+  "total": 266,
+  "unresolved": 29
+}

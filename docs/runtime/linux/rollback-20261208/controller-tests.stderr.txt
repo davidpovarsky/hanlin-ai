@@ -1,0 +1,22 @@
+test_artifact_origin_and_size_bounds_preserved (test_rehearsal.RehearsalControls) ... ok
+test_complete_rows_only_match_expected_generations (test_rehearsal.RehearsalControls) ... ok
+test_dry_run_and_conflicting_cli_do_not_create_workspace (test_rehearsal.RehearsalControls) ... ok
+test_exact_historical_revisions_and_sequence (test_rehearsal.RehearsalControls) ... ok
+test_failed_and_timed_out_commands_keep_owned_process_receipts (test_rehearsal.RehearsalControls) ... ok
+test_fixtures_include_binary_unicode_modes_and_one_update (test_rehearsal.RehearsalControls) ... ok
+test_implicit_replay_sequence_rejected (test_rehearsal.RehearsalControls) ... ok
+test_missing_failed_replayed_or_promoted_rows_cannot_pass (test_rehearsal.RehearsalControls) ... ok
+test_offline_restore_cannot_claim_a_fourth_runtime (test_rehearsal.RehearsalControls) ... ok
+test_old_swift_workloads_remain_byte_identical (test_rehearsal.RehearsalControls) ... ok
+test_original_candidate_all_mode_remains_supported_and_strict (test_rehearsal.RehearsalControls) ... ok
+test_receipt_is_create_only (test_rehearsal.RehearsalControls) ... ok
+test_rehearsal_purpose_cannot_enter_all_or_benchmark_mode (test_rehearsal.RehearsalControls) ... ok
+test_snapshot_copy_checks_hash_symlink_and_overwrite (test_rehearsal.RehearsalControls) ... ok
+test_substitute_revision_rejected (test_rehearsal.RehearsalControls) ... ok
+test_three_plans_use_distinct_fresh_roots_and_explicit_snapshots (test_rehearsal.RehearsalControls) ... ok
+test_unbounded_or_symlink_spec_rejected (test_rehearsal.RehearsalControls) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.227s
+
+OK

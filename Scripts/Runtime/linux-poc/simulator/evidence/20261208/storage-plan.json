@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/homebrew/bin/mac-storage",
+    "plan",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81",
+    "--project",
+    "HanlinLinuxSimulatorPOC",
+    "--dependency-file",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Package.swift"
+  ],
+  "exit": 0,
+  "stdout": "{\n  \"workspace\": \"/Users/m1/builds/hanlin-linux-sim-poc-ff770f81\",\n  \"workspace_lock_key\": \"12d9affaa8d8d3c03eaa16e4.workspace.lock\",\n  \"project\": \"HanlinLinuxSimulatorPOC\",\n  \"profile\": \"default\",\n  \"job_key\": \"099578ee1a46d113ecf81035\",\n  \"package_key\": \"2a5113fc78e241f2cb59c2be\",\n  \"derived\": \"/Users/m1/caches/managed/derived/099578ee1a46d113ecf81035\",\n  \"sources\": \"/Users/m1/caches/managed/sources/099578ee1a46d113ecf81035\",\n  \"packages\": \"/Users/m1/caches/managed/packages/2a5113fc78e241f2cb59c2be\"\n}\n",
+  "stderr": ""
+}

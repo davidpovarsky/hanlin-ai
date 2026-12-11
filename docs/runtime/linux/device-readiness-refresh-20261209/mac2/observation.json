@@ -1,0 +1,170 @@
+{
+  "adaptationScope": "Reuse exact original list argv/15-second CLI deadline and 20-second child bound. Use already known tool path and fresh JSON version; no separate discovery/version commands. Export aggregate counts only.",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/devicectl",
+    "list",
+    "devices",
+    "--timeout",
+    "15",
+    "--json-output",
+    "/Users/m1/builds/hanlin-linux-device-readiness-20261209T042800Z-ff770f81/device-list.json"
+  ],
+  "classificationBasis": "Explicit hardwareProperties.reality only; names/models/pairing do not imply physical hardware.",
+  "cliTimeoutSeconds": 15,
+  "counts": {
+    "connectedSimulatedTunnels": 9,
+    "listed": 26,
+    "physical": 0,
+    "simulated": 26,
+    "unknownReality": 0
+  },
+  "deviceActionBootInstallBuildPairTrustResetSigningOrCredentialOperations": 0,
+  "discoveryInvocations": 1,
+  "durationSeconds": 0.684142333,
+  "finishedUTC": "2026-12-09T04:26:42.942620+00:00",
+  "historicalToolVersionAt1902UTC": "651.32",
+  "historicalVersionIsNotFreshVersionProof": true,
+  "hostLabel": "Mac2",
+  "jsonInfoFieldNames": [
+    "arguments",
+    "commandType",
+    "environment",
+    "jsonVersion",
+    "outcome",
+    "version"
+  ],
+  "jsonOutcome": "success",
+  "launchErrorClass": null,
+  "limitation": "One point-in-time listing does not establish absence of hardware outside this tool view or unlocked/trusted execution readiness.",
+  "parseError": null,
+  "physicalConnectionTrustLockPermissionConclusion": "NO_PHYSICAL_ROW_OBSERVED; those physical states are not exposed",
+  "physicalDeviceAcceptance": false,
+  "physicalExecutionPerformed": false,
+  "physicalMetadata": {
+    "connectionProperties.authenticationType": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.connected": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.isConnected": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.isTrusted": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.isUSBConnected": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.pairingState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.permissionState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.permissionStatus": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.trustState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.trusted": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "connectionProperties.tunnelState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.ddiServicesAvailable": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.developerModeStatus": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.isLocked": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.isUnlocked": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.lockState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.permissionState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.permissionStatus": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    },
+    "deviceProperties.unlockState": {
+      "exposedPhysicalRows": 0,
+      "notExposedPhysicalRows": 0,
+      "observedValues": {}
+    }
+  },
+  "pollingPerformed": false,
+  "priorCaptureSource": "docs/runtime/linux/device-readiness-1902-20261208/mac2-capture.py",
+  "privateDirectory": "/Users/m1/builds/hanlin-linux-device-readiness-20261209T042800Z-ff770f81",
+  "processTimeoutSeconds": 20,
+  "rawFileBindings": [
+    {
+      "bytes": 4564,
+      "path": "device-list.stdout",
+      "sha256": "bcdc185d2e1aae29b2fb865d3ea979cf1d9cc6df936774dca38d461977507a69"
+    },
+    {
+      "bytes": 0,
+      "path": "device-list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 180108,
+      "path": "device-list.json",
+      "sha256": "3db539750e3ac0a1f7ed787aaaa06735b1628976a8719f2e352f826c8c0b660d"
+    }
+  ],
+  "rawIdentifiersNamesSerialsAndStdoutKeptPrivate": true,
+  "returnCode": 0,
+  "schemaVersion": 1,
+  "scope": "One original supported Apple device-discovery invocation; metadata only.",
+  "startedUTC": "2026-12-09T04:26:42.258322+00:00",
+  "status": "OBSERVED",
+  "timedOut": false,
+  "toolPath": "/Applications/Xcode.app/Contents/Developer/usr/bin/devicectl",
+  "toolVersionFromThisJSON": "651.32"
+}

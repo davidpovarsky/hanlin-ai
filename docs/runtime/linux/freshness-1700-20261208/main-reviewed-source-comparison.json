@@ -1,0 +1,93 @@
+{
+  "atUTC": "2026-12-08T17:03:37.839807+00:00",
+  "rootHEAD": "296605c59ae755c8a30a5ab2ef4b41301f9f3203",
+  "latestReviewedMainBranch": "hanlin/main-reviewed-integration-20261208-8c41bf36",
+  "source": "9fa65d7fae4a4bb421c61501a704d2f7d761ed3b",
+  "baseApp160": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "alreadyLocal": true,
+  "mergeBase": "b597867b63772a6bf8e691348466bafaf7fbe5b6",
+  "contractFiles": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+      "existsInLatest": true,
+      "baseSHA256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
+      "latestSHA256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+      "existsInLatest": true,
+      "baseSHA256": "2a881551d543a6b3853d1f19e88c618f13ed788bd41436fa8bb5482c201a9490",
+      "latestSHA256": "2a881551d543a6b3853d1f19e88c618f13ed788bd41436fa8bb5482c201a9490",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeCapabilityContract.swift",
+      "existsInLatest": true,
+      "baseSHA256": "63285a8eae6e054790d30a928b3aaed58d069074596adf73a136ecd5f2d3fa1e",
+      "latestSHA256": "63285a8eae6e054790d30a928b3aaed58d069074596adf73a136ecd5f2d3fa1e",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+      "existsInLatest": true,
+      "baseSHA256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142",
+      "latestSHA256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeModels.swift",
+      "existsInLatest": true,
+      "baseSHA256": "b9ea45c988129aa39bae892edc43f1e19bb007986f4fa1ba640b074a889e6283",
+      "latestSHA256": "b9ea45c988129aa39bae892edc43f1e19bb007986f4fa1ba640b074a889e6283",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+      "existsInLatest": true,
+      "baseSHA256": "f55711a2584481a336a86d83e36bc7490712c5fdc2e25637ba4736caac03dcb2",
+      "latestSHA256": "f55711a2584481a336a86d83e36bc7490712c5fdc2e25637ba4736caac03dcb2",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+      "existsInLatest": true,
+      "baseSHA256": "f7769614f1b5ec3bd6f564cc56a8db6a6b39568952b3fcf3bd967789d78e0c1b",
+      "latestSHA256": "f7769614f1b5ec3bd6f564cc56a8db6a6b39568952b3fcf3bd967789d78e0c1b",
+      "byteIdentical": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift",
+      "existsInLatest": true,
+      "baseSHA256": "84b8efc06336cf6dc3b33d0e31586ff68b91f7450469e6cf2a722f3731336971",
+      "latestSHA256": "84b8efc06336cf6dc3b33d0e31586ff68b91f7450469e6cf2a722f3731336971",
+      "byteIdentical": true
+    }
+  ],
+  "changedPathCount": 21,
+  "nonDocumentationPaths": [
+    "AI_HLY.xcodeproj/project.pbxproj",
+    "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinCompactChatWorkspace.swift",
+    "AI_HLY/Downstream/ChatInput/OrganizerDock/HanlinSidebarReveal.swift",
+    "AI_HLY/Downstream/ChatPresentation/HanlinPersonalLibraryView.swift",
+    "AI_HLY/ListView.swift",
+    "AI_HLY/Views/Components/ListViewComponents.swift",
+    "AI_HLYUITests/HanlinDynamicTypeAcceptanceUITests.swift",
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatEngine.swift",
+    "Packages/HanlinPlatform/Sources/HanlinChatCore/HanlinChatStreamParser.swift",
+    "Packages/HanlinPlatform/Sources/HanlinScriptDeviceServices/HanlinAppleResourceAccess.swift",
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinCompactProviderErrorTests.swift",
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGeminiCompletionBoundaryTests.swift",
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinGeminiStreamErrorTests.swift",
+    "Packages/HanlinPlatform/Tests/HanlinChatCoreTests/HanlinOpenAIStreamErrorTests.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceDataSnapshotFailureTests.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceSnapshotCopyFailureTests.swift",
+    "Packages/HanlinPlatform/Tests/HanlinScriptDeviceServicesTests/HanlinAppleResourceSnapshotLifetimeTests.swift",
+    "Packages/HanlinPresentationSDK/Sources/HanlinAgentActivityCore/Diagnostics/AgentDiagnosticsRedactor.swift",
+    "Packages/HanlinPresentationSDK/Tests/HanlinAgentActivityCoreTests/AgentDiagnosticsEscapedCredentialTests.swift",
+    "Packages/HanlinSkillFormat/Sources/HanlinSkillFormat/SkillDocumentEditing.swift",
+    "Packages/HanlinSkillFormat/Tests/HanlinSkillFormatTests/SkillUnicodeBodyBoundaryEditingTests.swift"
+  ],
+  "overlapWithCurrentAdmission": [],
+  "scope": "Read-only comparison of authenticated newly observed integration source; no branch merge, production change or native execution"
+}

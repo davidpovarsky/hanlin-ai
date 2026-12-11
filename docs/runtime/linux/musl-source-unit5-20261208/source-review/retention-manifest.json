@@ -1,0 +1,62 @@
+{
+  "HTTPRequests": 0,
+  "files": [
+    {
+      "bytes": 14016,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/closed/musl-unit5-source-review.json",
+      "path": "closed/musl-unit5-source-review.json",
+      "sha256": "527fac20ba6ea1d3a937b5092a0610ec9af8e7443a35a82689cc5426b84f95e8"
+    },
+    {
+      "bytes": 8958,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit5-source-observations/derive-source-reference-bindings.py",
+      "path": "musl-unit5-source-observations/derive-source-reference-bindings.py",
+      "sha256": "64fc412b36c81c1f572715d49a7a8940d2a06218562d08c2ccde1b78d0c80140"
+    },
+    {
+      "bytes": 439,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit5-source-observations/derived-reader-result.json",
+      "path": "musl-unit5-source-observations/derived-reader-result.json",
+      "sha256": "c46550ea066d8b620ed916b293d4d6ee9b544352b6334b1ec289dce67073211d"
+    },
+    {
+      "bytes": 7267,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit5-source-observations/derived-source-reference-bindings.json",
+      "path": "musl-unit5-source-observations/derived-source-reference-bindings.json",
+      "sha256": "ed15e6513d8c9926bcb147618c65f0e78b9782552db1b0f80281d9ba0ae03186"
+    },
+    {
+      "bytes": 79060,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit5-source-observations/frozen-baseline-and-original-references.json",
+      "path": "musl-unit5-source-observations/frozen-baseline-and-original-references.json",
+      "sha256": "e80cd1118e07661397dc7a7fe34073ed782793af34a46fc8682c3accc8bbcdf5"
+    },
+    {
+      "bytes": 93965,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/musl-unit5-source-observations/frozen-source-plan-and-references.json",
+      "path": "musl-unit5-source-observations/frozen-source-plan-and-references.json",
+      "sha256": "d1cf76e3858dc0a8d55daf77b3fad1d2a5193b325a00fcb7d6cb42c9a35d3b7b"
+    },
+    {
+      "bytes": 1356,
+      "origin": "/workspace/scratch/0eb5500e7ead/review-compatibility-0804/closed/musl-unit5-source-review-manifest.json",
+      "path": "closed/musl-unit5-source-review-manifest.json",
+      "sha256": "b83bba90991715453e61dd406a68739a2dceb1f68dcbae2399db8b24347b6131"
+    }
+  ],
+  "originalRelativeLayoutPreserved": true,
+  "owner": "/root/mac2_inventory",
+  "retainedUTC": "2026-12-08T22:08:54.326953+00:00",
+  "reviewOrCollectorReexecuted": false,
+  "reviewedSourceCommit": "a6f89e41e6eeb4f6cd836cc732110ef781977773",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "sourcePinsUnchanged": {
+    "collect_musl_source.py": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa",
+    "collector-delta.patch": "df2ab3bff5acacbfb51ea5c7f931f1c22054834a44fadbc1ac61bd8c35b487b3",
+    "plan.json": "195571473feb68b7c1eecb5526c88ff4f6f268c1390e1f1329ac3747a33169c7",
+    "reference-bindings.json": "c0666f8d20f65e4f1a191e442c74048b8771f9e5fa1ed5e790a788f647eebb5c"
+  },
+  "testsExecuted": 0,
+  "transport": "Own text bundle serialized for byte-exact copy; no source archive operation. Initial local return exceeded the tool output budget, then exact packed bytes were transferred in bounded chunks; no Mac writes occurred on that failed formatting attempt."
+}

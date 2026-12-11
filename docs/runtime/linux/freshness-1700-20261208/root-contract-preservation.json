@@ -1,0 +1,60 @@
+{
+  "head": "a0154096542851d464699854a0754b441fb5aa85",
+  "contractFiles": [
+    {
+      "path": "AI_HLY/Downstream/HostServices/Runtime/HanlinRuntimeBroker.swift",
+      "bytes": 8336,
+      "sha256": "21d1efbec005cf40a1aabfdaebbc942e669f070a8992d85d4ee15c093521e53c",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/AppRuntimeCore.swift",
+      "bytes": 6454,
+      "sha256": "2a881551d543a6b3853d1f19e88c618f13ed788bd41436fa8bb5482c201a9490",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeCapabilityContract.swift",
+      "bytes": 6179,
+      "sha256": "63285a8eae6e054790d30a928b3aaed58d069074596adf73a136ecd5f2d3fa1e",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeJobStore.swift",
+      "bytes": 9933,
+      "sha256": "45af1982217198bb8bb75f5a5a8dba8aa888aad3d1c9152154af660a0c49e142",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/RuntimeModels.swift",
+      "bytes": 9678,
+      "sha256": "b9ea45c988129aa39bae892edc43f1e19bb007986f4fa1ba640b074a889e6283",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeContract.swift",
+      "bytes": 8191,
+      "sha256": "f55711a2584481a336a86d83e36bc7490712c5fdc2e25637ba4736caac03dcb2",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimePlanner.swift",
+      "bytes": 7842,
+      "sha256": "f7769614f1b5ec3bd6f564cc56a8db6a6b39568952b3fcf3bd967789d78e0c1b",
+      "unchangedFromApp160": true
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/Skills/SkillRuntimeRegistry.swift",
+      "bytes": 5918,
+      "sha256": "84b8efc06336cf6dc3b33d0e31586ff68b91f7450469e6cf2a722f3731336971",
+      "unchangedFromApp160": true
+    }
+  ],
+  "changesOutsideKnownAdmissionPaths": [
+    ".renovaterc.json",
+    "Docs/runtime/linux/integration-validation/pr48-before-update-1613.json",
+    "Docs/runtime/linux/integration-validation/pr48-body-1613.md",
+    "Docs/runtime/linux/pairing-integration-preparation-20261208/retained-peer-receipt-format.json"
+  ],
+  "status": "?? .storage-pin\n"
+}

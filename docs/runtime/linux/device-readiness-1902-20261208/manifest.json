@@ -1,0 +1,39 @@
+{
+  "baseCommit": "f8ae4fd1d3bc13f0cf727b18761b19b2f4f7a975",
+  "files": [
+    {
+      "bytes": 1823,
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/README.md",
+      "sha256": "da106f22a64faa3a7f6789898a7f0f5ae96367b9742d63516020816859d63e27"
+    },
+    {
+      "bytes": 5226,
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac1-capture.py",
+      "sha256": "f6b8e8b0a9b8b606c382e9ac295314f4b4f3eb1e773adec1e1b15d05b7e2145a"
+    },
+    {
+      "bytes": 1483,
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac1-private-manifest.json",
+      "sha256": "0bbb67414acc5ee4465cfec526f9339c845084476de0cc5fa6806e807382d2af"
+    },
+    {
+      "bytes": 5226,
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac2-capture.py",
+      "sha256": "169e5ad5542a1b7e2c71ec05268abc9391e0af39bbd8932eceeecdb4a8c384e7"
+    },
+    {
+      "bytes": 1484,
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/mac2-private-manifest.json",
+      "sha256": "1e9e7928820458b98e6e45ded6aa37f0a48e0b49462268db1e8138f67e91e8ca"
+    },
+    {
+      "bytes": 11864,
+      "path": "docs/runtime/linux/device-readiness-1902-20261208/observation-summary.json",
+      "sha256": "7c9d92769201f62385412178cb515a646eea996c5a185cecc2fffd279b4d0c87"
+    }
+  ],
+  "listingReexecutedForRetention": false,
+  "rootWorktreeModified": false,
+  "schemaVersion": 1,
+  "scope": "Public aggregate device-readiness evidence only; raw device identities/stdout remain private"
+}

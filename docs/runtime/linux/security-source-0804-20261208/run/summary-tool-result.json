@@ -1,0 +1,14 @@
+{
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_024093d5475246739620fbcecab23b69/script.py"
+  ],
+  "cwd": null,
+  "duration": 0.62,
+  "interpreter": "python3",
+  "ok": true,
+  "output": "{\"exitCode\": 0, \"stdout\": \"{\\\"status\\\": \\\"SOURCE_CALL_PATH_EVIDENCE_RECORDED\\\", \\\"matchedAdvisories\\\": 17, \\\"highestLevelCounts\\\": {\\\"MODULE_VERSION\\\": 4, \\\"SOURCE_CALL_TRACE\\\": 11, \\\"IMPORTED_PACKAGE\\\": 2}, \\\"sourceModulesBound\\\": 7, \\\"sourceBytesCompared\\\": 22897234, \\\"assessmentSHA256\\\": \\\"a648391be4da18697f08db0910d6be025d5691d96406a764c7961bd4bbab48a3\\\", \\\"rawGzipSHA256\\\": \\\"bac0a2f416fb34d8020832a6eedba6a933a8a2193a4be418a8625791611f54d4\\\"}\\n\", \"stderr\": \"\", \"scriptSHA256\": \"1f76ace9cb1755afb3cf9ffcde2f7cfac3b50f89f68ac8bb6d37dabc1bf3cbc8\"}",
+  "returncode": 0,
+  "sudo": false
+}

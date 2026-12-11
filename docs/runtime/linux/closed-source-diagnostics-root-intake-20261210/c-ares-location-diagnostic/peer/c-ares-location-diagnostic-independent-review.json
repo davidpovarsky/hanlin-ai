@@ -1,0 +1,233 @@
+{
+  "author": "mac2_inventory",
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied current context preserved from the frozen author cohort; no accepted-set reconstruction or live canonical query.",
+    "denominator": 266,
+    "legalNativeProductDistributionAcceptance": false,
+    "newRows": 0,
+    "qualifiedRows": 239,
+    "remainingRows": 27,
+    "reviewDoesNotAuthorizeNextRequestOrFollow": true,
+    "rootIntake": "PENDING_ROOT_ONLY"
+  },
+  "closureAndPreservation": {
+    "cleanupReclaimedBytesContinuousQuotaOrFutureCapacityClaim": false,
+    "earlierOriginalFAILED302Preserved": true,
+    "earlierUnretainedLocation": "UNKNOWN",
+    "fullDescendantOrHostAbsenceClaim": false,
+    "knownLeaderAbsentAtBothSamples": true,
+    "knownProcessGroupAbsentAtBothSamples": true,
+    "laterLocationDoesNotPopulateEarlierFailure": true,
+    "nextActualRequiresRootDecisionAndFreshAdmission": true,
+    "originalOuterActions": [],
+    "sampleTimesUTC": [
+      "2026-12-10T05:56:29.136064+00:00",
+      "2026-12-10T05:56:30.136374+00:00"
+    ],
+    "savedKnownScopeAbsenceObservations": 2,
+    "signalsDeliveredByRoot": 0,
+    "sourceAndPlanUnchanged": true
+  },
+  "conclusion": "The frozen safe projection agrees with the six exact saved execution records, including original typed values, original numeric lexemes and JSON embedded inside provider.output. It describes a completed nonaccepting header diagnostic. It creates no source-custody, legal, native, product or distribution acceptance.",
+  "disposition": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+  "exactNumericLexemes": {
+    "embeddedOuterElapsedSeconds": "0.5176483399700373",
+    "meaning": "These are exact saved original token spellings, not recomputed durations or performance benchmarks.",
+    "outerElapsedSeconds": "0.5176483399700373",
+    "providerCreatedAt": "1796882053.8907142",
+    "providerDurationSeconds": "0.65",
+    "receiptElapsedSeconds": "0.38581999903544784",
+    "receiptWorkElapsedSeconds": "0.3849755810806528"
+  },
+  "findings": [],
+  "frozenAuthorBinding": {
+    "additiveHistorySupplement": {
+      "bytes": 1831,
+      "sha256": "1857a5e0dad9ab9c83c08490eebdceba03ba9a8f682a6e19a7fa27e99289f4a8"
+    },
+    "authorFrozenPendingLabelsUnchanged": true,
+    "freeze": {
+      "bytes": 3679,
+      "sha256": "2ca71ec0b7d241c4978511d7b9eb8bd5a78e51e70899aaf529ee2acd43c96ae8"
+    },
+    "initialInputIndex": {
+      "bytes": 2774,
+      "sha256": "3ac0d8ca049daf3b8352919d9e04961a18870498481217b616c185ff3dcdbad4"
+    },
+    "privateManifest": {
+      "bytes": 2918,
+      "sha256": "a984fb824c15ff2eaa528a5089ee573774453056c85775b729717e9e4e464446"
+    },
+    "publicFiles": [
+      {
+        "bytes": 8273,
+        "path": "outcome.json",
+        "sha256": "73734c61932d814a72adea9196c1bd079f64afb42387486eb4578ffb5e7135a7"
+      },
+      {
+        "bytes": 59851,
+        "path": "provenance.json",
+        "sha256": "cf03558c8f091b0bcf79519ada4f447f70614ceff6da57e5998dd72435ddd2c7"
+      },
+      {
+        "bytes": 5556,
+        "path": "c-ares-location-diagnostic-author-review.json",
+        "sha256": "5dcf61a9ce01ab083196601491d8303917d718ce14fb6d3bb777149c9686b871"
+      },
+      {
+        "bytes": 661,
+        "path": "manifest.json",
+        "sha256": "14aa86a10aed8b9684a716b95402fc078f8bc2620b246f9d7ecbfdc0077529cf"
+      }
+    ]
+  },
+  "independentCorrespondence": {
+    "allAdvertisedSourceAndTargetByteSpansVerified": true,
+    "allCopiedOutcomeLeavesMappedExactlyOnce": true,
+    "allMappedScalarRawTokensEqual": true,
+    "copiedNumericMappings": 40,
+    "fiveAdditionalOutcomeNumbers": "One schema version and four explicitly root-supplied custody-context values; not copied execution facts.",
+    "originalNativeJSONNumericTokens": 75,
+    "originalNumericCountsByRecord": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 25,
+      "stdout": 26
+    },
+    "outerBindsExactStdoutAndEmptyStderr": true,
+    "privateCompleteNumericCatalogue": {
+      "bytes": 30766,
+      "sha256": "d2862cff86908861f31234e26e0a4b6506e4a9a9a7e5a2d1559fb565496d456a"
+    },
+    "privateIndependentProof": {
+      "bytes": 39232,
+      "sha256": "00fb0951e3966d8f4de475293afcdb27cb168654f99af128ed59340b5e2daf35"
+    },
+    "providerOutputVersusOuter": {
+      "allElevenNumericSpansAlsoLocatedInOriginalProviderString": true,
+      "decodedAndPersistedSerializationsRemainDistinct": true,
+      "decodedBytes": 1860,
+      "decodedSHA256": "6a0d0b05fd73bc87745c3ea065745e26835c08ca3f919f1a5c5677ee28ece3c9",
+      "numericPairs": 11,
+      "originalEnvelopeStringTokenBytes": 1996,
+      "originalEnvelopeStringTokenSHA256": "1d10356427acf33d341d3c93dd99d1aba7d8fc333f971fbfcee9394027e76688",
+      "publicEmbeddedNumericMappings": 2,
+      "scalarPairs": 43
+    },
+    "publicOutcomeNumericTokens": 45,
+    "receiptVersusStdout": {
+      "numericPairs": 25,
+      "onlyAdditionalStdoutObject": "Exact receiptIdentity binding the original receipt bytes and SHA-256.",
+      "originalSerializationsRemainDistinct": true,
+      "scalarPairs": 104,
+      "typedAndRawScalarEquality": true
+    },
+    "rootCloseoutBindsAllFiveOtherOriginalExecutionRecords": true,
+    "typedKinds": {
+      "boolean": 31,
+      "empty-array": 3,
+      "null": 3,
+      "number": 40,
+      "string": 48
+    },
+    "typedMappings": 125
+  },
+  "kind": "DIFFERENT_AUTHOR_C_ARES_LOCATION_DIAGNOSTIC_SAVED_DATA_REVIEW",
+  "notPerformed": {
+    "GitOrNetworkQueries": true,
+    "LocationEvidenceValueReadOrFollow": true,
+    "archiveInventoryNoticeResponseBodyOrBinaryPayloadReadOrHash": true,
+    "canonicalAuthorSourceOrOriginalRecordMutation": true,
+    "resourceProcessOrFuturePathProbe": true,
+    "targetImportAuthenticatorValidatorCollectorOrTest": true
+  },
+  "privacyAndHistory": {
+    "allSixOriginalSerializationsRemainPrivateAndUnchanged": true,
+    "authorHelperLineage": "The author records use of its existing 13-definition pure metadata region. This peer used a separate decoder and did not rerun the historical projector or audit its full source.",
+    "authorHistoricalNumVersusIntegerStop": "One reported metadata-only stop before public writes; preserved by the author with its correction. No original token was changed. This peer did not replay that stop.",
+    "initialCaptureFlagMeaning": "Historically correct at capture, not an assertion about all later author work.",
+    "initialCaptureLocationReadFlag": false,
+    "privacyCheck": "All public JSON values and mapped fields were reviewed; forbidden operational keys, filesystem/URL/identifier patterns and JWT-shaped values were absent. Only bounded Location identities and summaries are public. No private Location value was opened for comparison.",
+    "privateAnatomyLimit": "Saved syntax and saved-clock arithmetic only. No cryptographic signature, clock trust, current validity, target suitability or future-follow qualification.",
+    "publicContainsFreeDiskOrWholeHostResourceObservations": false,
+    "publicContainsOperationalPathsArgvEnvironmentPIDsJobHostReleaseIdentifiers": false,
+    "publicContainsRawLocationURLJWTQueryHeaderValues": false,
+    "reviewerMetadataStops": 0,
+    "subsequentAuthorizedPrivateAnatomyRecordedSeparately": true
+  },
+  "recordedOutcome": {
+    "HTTPStatus": 302,
+    "LocationFieldCount": 1,
+    "LocationIdentityBasis": "Copied receipt metadata only; the reviewer did not reopen or hash the Location evidence.",
+    "applicationResponseBodyReadCalls": 0,
+    "archiveCollectionAttempted": false,
+    "archiveRootObserved": false,
+    "noBodyReadQualification": "Zero application-level response-body reads does not imply zero HTTP framing, network buffering or transport bytes.",
+    "outerExitCode": 0,
+    "primaryGETs": 1,
+    "privateEvidenceFileBytes": 1544,
+    "privateEvidenceFileSHA256": "983b31f1ebbf5a392ead2f713ea9940684a25b60f8e62b1cd501fb9161b743a6",
+    "providerExitCode": 0,
+    "providerStatus": "succeeded",
+    "receiptStatus": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+    "redirectsFollowed": 0,
+    "referenceAuthenticationBasis": "Original recorded fields; the authenticator was not rerun.",
+    "retries": 0,
+    "signatureVerified": false,
+    "singleLocationValueBytes": 919,
+    "singleLocationValueSHA256": "5cb8f19ebec9f634fb51a9f0d3b853f8f9384afe2202e413ac3665180d59a64d",
+    "sourceCustodyQualified": false
+  },
+  "reviewer": "upstream_gate",
+  "savedOriginalIdentities": [
+    {
+      "bytes": 2490,
+      "id": "provider",
+      "sha256": "84f284e1d2bbad978f318b31469ab5d1eb57b1771c88252873d9930160ddc750"
+    },
+    {
+      "bytes": 2210,
+      "id": "closeout",
+      "sha256": "3ce1dc7df2aef7db2da682dad6beb9f39a00b142e5d2ce561aeeabe2380fd82b"
+    },
+    {
+      "bytes": 2021,
+      "id": "outer",
+      "sha256": "d23c0e4e39798c466f492cd02f422ac5b2408764a74452f9a5f49adbd9c74001"
+    },
+    {
+      "bytes": 4391,
+      "id": "stdout",
+      "sha256": "6b5bb2cd4d29a57b43287712448d2b2e31c3548306352cc898b57a646fa97494"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4865,
+      "id": "receipt",
+      "sha256": "e9440830f68d375187027658ae01e3729c6472dfc1f92ad84825d88bc079068f"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "LocationEvidenceOrAnatomyBodyOpenedByReviewer": false,
+    "authorProjectionReplayed": false,
+    "frozenPublicBytes": 74341,
+    "frozenPublicFileCount": 4,
+    "method": "Independent strict JSON parser over preserved UTF-8 bytes, with separate types and original number strings. Every advertised public mapping was resolved by JSON pointer and independently checked against exact source and target byte spans. Original author projector and target code were not run.",
+    "originalOperationReplayed": false,
+    "originalRecordBytes": 15977,
+    "originalRecordCount": 6,
+    "records": "Provider, root closeout, original outer, collector stdout, empty collector stderr and original receipt.",
+    "sourceCommit": "61653a8a79e4accf910b8de4224bcee1c5a27bd5",
+    "sourceOrPayloadAuditedAgain": false
+  },
+  "state": "CLOSED_SAVED_DATA_PEER"
+}

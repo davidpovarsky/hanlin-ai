@@ -1,0 +1,974 @@
+{
+  "directTypedMappings": [
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/schema",
+      "sourcePointer": "/schema",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "result.json",
+      "type": "number"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/timedOut",
+      "sourcePointer": "/timedOut",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/error",
+      "sourcePointer": "/error",
+      "sourceRecord": "result.json",
+      "type": "null"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/testMethodsRun",
+      "sourcePointer": "/testMethodsRun",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/expectedTestMethods",
+      "sourcePointer": "/expectedTestMethods",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/allMethodsPassed",
+      "sourcePointer": "/allMethodsPassed",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/unittestReportedSecondsToken",
+      "sourcePointer": "/unittestReportedSecondsToken",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceCommit",
+      "sourcePointer": "/sourceCommit",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourcePeerSHA256",
+      "sourcePointer": "/sourcePeerSHA256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/0/bytes",
+      "sourcePointer": "/sourceBindings/0/bytes",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/0/path",
+      "sourcePointer": "/sourceBindings/0/path",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/0/sha256",
+      "sourcePointer": "/sourceBindings/0/sha256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/1/bytes",
+      "sourcePointer": "/sourceBindings/1/bytes",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/1/path",
+      "sourcePointer": "/sourceBindings/1/path",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/1/sha256",
+      "sourcePointer": "/sourceBindings/1/sha256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/2/bytes",
+      "sourcePointer": "/sourceBindings/2/bytes",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/2/path",
+      "sourcePointer": "/sourceBindings/2/path",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBindings/2/sha256",
+      "sourcePointer": "/sourceBindings/2/sha256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceBytesUnchangedAfter",
+      "sourcePointer": "/sourceBytesUnchangedAfter",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceWorktreeCleanAfter",
+      "sourcePointer": "/sourceWorktreeCleanAfter",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/ownedTemporaryDirectoryEmpty",
+      "sourcePointer": "/ownedTemporaryDirectoryEmpty",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/fixtureDigestAndOriginalInspectorExercised",
+      "sourcePointer": "/fixtureDigestAndOriginalInspectorExercised",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/mainOrOriginalOuterExercised",
+      "sourcePointer": "/mainOrOriginalOuterExercised",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/realArchiveOrNetworkExercised",
+      "sourcePointer": "/realArchiveOrNetworkExercised",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/realRecipeAuthenticationExercised",
+      "sourcePointer": "/realRecipeAuthenticationExercised",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/realRecipeSHA512Verified",
+      "sourcePointer": "/realRecipeSHA512Verified",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/realSIGALRMTimingValidated",
+      "sourcePointer": "/realSIGALRMTimingValidated",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/sourceCustodyRowsAdded",
+      "sourcePointer": "/sourceCustodyRowsAdded",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/currentAcceptedCustody",
+      "sourcePointer": "/currentAcceptedCustody",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/unresolved",
+      "sourcePointer": "/unresolved",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "result-projection.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "result.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/schema",
+      "sourcePointer": "/schema",
+      "sourceRecord": "authorization.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/atUTC",
+      "sourcePointer": "/atUTC",
+      "sourceRecord": "authorization.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/scope",
+      "sourcePointer": "/scope",
+      "sourceRecord": "authorization.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/maximumSeconds",
+      "sourcePointer": "/maximumSeconds",
+      "sourceRecord": "authorization.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/maximumBodyFixtureBytes",
+      "sourcePointer": "/maximumBodyFixtureBytes",
+      "sourceRecord": "authorization.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/rootAuthorizedFixtureExecution",
+      "sourcePointer": "/rootAuthorizedFixtureExecution",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/rootSourceHarnessAndPeerFullyRead",
+      "sourcePointer": "/rootSourceHarnessAndPeerFullyRead",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/realArchiveRequestAuthorized",
+      "sourcePointer": "/realArchiveRequestAuthorized",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/realNetworkReplacedAndSocketTrapPrepared",
+      "sourcePointer": "/realNetworkReplacedAndSocketTrapPrepared",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/actualR1AndR2OutputDirectoriesNotProbed",
+      "sourcePointer": "/actualR1AndR2OutputDirectoriesNotProbed",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/canonicalHeadHoldPreserved",
+      "sourcePointer": "/canonicalHeadHoldPreserved",
+      "sourceRecord": "authorization.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/G0Approved",
+      "sourcePointer": "/G0Approved",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/G1Approved",
+      "sourcePointer": "/G1Approved",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/G6Approved",
+      "sourcePointer": "/G6Approved",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "authorization-projection.json",
+      "publicPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "authorization.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/status",
+      "sourcePointer": "/job/status",
+      "sourceRecord": "sentinel-job.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/started_at",
+      "sourcePointer": "/job/started_at",
+      "sourceRecord": "sentinel-job.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/finished_at",
+      "sourcePointer": "/job/finished_at",
+      "sourceRecord": "sentinel-job.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "sentinel-job.json",
+      "type": "number"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/exit_code",
+      "sourcePointer": "/job/exit_code",
+      "sourceRecord": "sentinel-job.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/error",
+      "sourcePointer": "/job/error",
+      "sourceRecord": "sentinel-job.json",
+      "type": "null"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/timeout_s",
+      "sourcePointer": "/job/timeout_s",
+      "sourceRecord": "sentinel-job.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/output_truncated",
+      "sourcePointer": "/job/output_truncated",
+      "sourceRecord": "sentinel-job.json",
+      "type": "boolean"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/0/name",
+      "sourcePointer": "/methods/10",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/1/name",
+      "sourcePointer": "/methods/11",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/2/name",
+      "sourcePointer": "/methods/15",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/3/name",
+      "sourcePointer": "/methods/1",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/4/name",
+      "sourcePointer": "/methods/13",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/5/name",
+      "sourcePointer": "/methods/4",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/6/name",
+      "sourcePointer": "/methods/3",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/7/name",
+      "sourcePointer": "/methods/2",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/8/name",
+      "sourcePointer": "/methods/16",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/9/name",
+      "sourcePointer": "/methods/0",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/10/name",
+      "sourcePointer": "/methods/5",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/11/name",
+      "sourcePointer": "/methods/14",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/12/name",
+      "sourcePointer": "/methods/6",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/13/name",
+      "sourcePointer": "/methods/9",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/14/name",
+      "sourcePointer": "/methods/8",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/15/name",
+      "sourcePointer": "/methods/7",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methods/16/name",
+      "sourcePointer": "/methods/12",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/methodCount",
+      "sourcePointer": "/testMethodsRun",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "method-results.json",
+      "publicPointer": "/unittestReportedSecondsToken",
+      "sourcePointer": "/unittestReportedSecondsToken",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/0/bytes",
+      "sourcePointer": "/sourceBindings/0/bytes",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/0/path",
+      "sourcePointer": "/sourceBindings/0/path",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/0/sha256",
+      "sourcePointer": "/sourceBindings/0/sha256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/1/bytes",
+      "sourcePointer": "/sourceBindings/1/bytes",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/1/path",
+      "sourcePointer": "/sourceBindings/1/path",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/1/sha256",
+      "sourcePointer": "/sourceBindings/1/sha256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/2/bytes",
+      "sourcePointer": "/sourceBindings/2/bytes",
+      "sourceRecord": "result.json",
+      "type": "integer"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/2/path",
+      "sourcePointer": "/sourceBindings/2/path",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceBindings/2/sha256",
+      "sourcePointer": "/sourceBindings/2/sha256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourceCommit",
+      "sourcePointer": "/sourceCommit",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/sourcePeerSHA256",
+      "sourcePointer": "/sourcePeerSHA256",
+      "sourceRecord": "result.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/realCodeScopeFromFrozenMetadata/0",
+      "sourcePointer": "/realCodeWithinFixtures/0",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/realCodeScopeFromFrozenMetadata/1",
+      "sourcePointer": "/realCodeWithinFixtures/1",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/realCodeScopeFromFrozenMetadata/2",
+      "sourcePointer": "/realCodeWithinFixtures/2",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/realCodeScopeFromFrozenMetadata/3",
+      "sourcePointer": "/realCodeWithinFixtures/3",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/fakeDependenciesFromFrozenMetadata/0",
+      "sourcePointer": "/fakeDependencies/0",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/fakeDependenciesFromFrozenMetadata/1",
+      "sourcePointer": "/fakeDependencies/1",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/fakeDependenciesFromFrozenMetadata/2",
+      "sourcePointer": "/fakeDependencies/2",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/fakeDependenciesFromFrozenMetadata/3",
+      "sourcePointer": "/fakeDependencies/3",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/fakeDependenciesFromFrozenMetadata/4",
+      "sourcePointer": "/fakeDependencies/4",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    },
+    {
+      "publicPath": "closure.json",
+      "publicPointer": "/fakeDependenciesFromFrozenMetadata/5",
+      "sourcePointer": "/fakeDependencies/5",
+      "sourceRecord": "source/fixture-controls.json",
+      "type": "string"
+    }
+  ],
+  "originalNumericTokens": [
+    {
+      "originalJSONNumber": "0.18445825",
+      "publicPath": "result-projection.json",
+      "publicPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "result.json"
+    },
+    {
+      "originalJSONNumber": "0.33",
+      "publicPath": "terminal-projection.json",
+      "publicPointer": "/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "sentinel-job.json"
+    }
+  ],
+  "schema": 1,
+  "scope": "Whitelisted JSON scalar projections plus exact per-method stderr-line extraction; no raw stream is copied",
+  "sourcePreparationHistoricalLabelsPreserved": true,
+  "sourceRecordIdentities": [
+    {
+      "bytes": 1976,
+      "name": "result.json",
+      "sha256": "1b0a166d3281e37c9cbb11e61f81afc11b37fbe26a552eb0e52d6427e148700b"
+    },
+    {
+      "bytes": 919,
+      "name": "manifest.json",
+      "sha256": "4d8d543bb7aa1bd3a932f918880f5a57c8f816342a80791ae917f48292290615"
+    },
+    {
+      "bytes": 1456,
+      "name": "authorization.json",
+      "sha256": "bf761902b713de15b2467626e6f409ba7b5ceb765af3d0ada43b2353d9f35687"
+    },
+    {
+      "bytes": 1849,
+      "name": "stderr.txt",
+      "sha256": "968fb0a2a77feec46c5171a2d88cf5de00a09feed2a88d8065725914d3e5dc24"
+    },
+    {
+      "bytes": 954,
+      "name": "sentinel-job.json",
+      "sha256": "3012689f92f2a71e5d1dbc437ee1137b640bcad21ff21f20a0ccb9bc893e9326"
+    },
+    {
+      "bytes": 1410,
+      "name": "root-retention.json",
+      "sha256": "b1d8e4e0297fbb6c4d441e34263cbb2ff2862439963eb5d17638324b26d09418"
+    },
+    {
+      "bytes": 3194,
+      "gitBlob": "d6c6c9824896cbdf2d11ee5ffad2f2d3957ca6f6",
+      "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+      "gitPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/fixture-controls.json",
+      "name": "source/fixture-controls.json",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    {
+      "bytes": 2516,
+      "gitBlob": "3b555e4d8418f1368ef8777cf69abe971e6791bf",
+      "gitCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd",
+      "gitPath": "docs/runtime/linux/hdrhistogram-c-redirect-source-20261209/manifest.json",
+      "name": "source/manifest.json",
+      "sha256": "68d41d72d1fdfe5900a8e605508f9038965653ccfb4622831677363e7eeee96f"
+    },
+    {
+      "bytes": 423,
+      "name": "terminal-output-json",
+      "sha256": "f275c846a642fc28ab626ba9aff8621d349ec0836cff81f6677e4a44c51b4642"
+    }
+  ],
+  "stderrExtractions": [
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 1,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/0/name",
+      "publicOutcomePointer": "/methods/0/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 2,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/1/name",
+      "publicOutcomePointer": "/methods/1/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 3,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/2/name",
+      "publicOutcomePointer": "/methods/2/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 4,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/3/name",
+      "publicOutcomePointer": "/methods/3/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 5,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/4/name",
+      "publicOutcomePointer": "/methods/4/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 6,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/5/name",
+      "publicOutcomePointer": "/methods/5/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 7,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/6/name",
+      "publicOutcomePointer": "/methods/6/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 8,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/7/name",
+      "publicOutcomePointer": "/methods/7/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 9,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/8/name",
+      "publicOutcomePointer": "/methods/8/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 10,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/9/name",
+      "publicOutcomePointer": "/methods/9/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 11,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/10/name",
+      "publicOutcomePointer": "/methods/10/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 12,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/11/name",
+      "publicOutcomePointer": "/methods/11/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 13,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/12/name",
+      "publicOutcomePointer": "/methods/12/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 14,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/13/name",
+      "publicOutcomePointer": "/methods/13/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 15,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/14/name",
+      "publicOutcomePointer": "/methods/14/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 16,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/15/name",
+      "publicOutcomePointer": "/methods/15/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "fullMatchPattern": "(test_[a-z0-9_]+) \\(__main__\\.FixedRedirectControls\\) \\.\\.\\. (ok)",
+      "nameGroup": 1,
+      "oneBasedLine": 17,
+      "outcomeGroup": 2,
+      "publicNamePointer": "/methods/16/name",
+      "publicOutcomePointer": "/methods/16/observedOutcome",
+      "publicPath": "method-results.json",
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "countGroup": 1,
+      "fullMatchPattern": "Ran ([0-9]+) tests in ([0-9.]+)s",
+      "oneBasedLine": 20,
+      "publicCountPointer": "/methodCount",
+      "publicPath": "method-results.json",
+      "publicSecondsPointer": "/unittestReportedSecondsToken",
+      "secondsGroup": 2,
+      "sourceRecord": "stderr.txt"
+    },
+    {
+      "exactLine": "OK",
+      "oneBasedLine": 22,
+      "publicPath": "method-results.json",
+      "publicPointer": "/finalResult",
+      "sourceRecord": "stderr.txt"
+    }
+  ],
+  "terminalRawOutputNotPublished": true,
+  "unittestSecondsRemainExactString": "0.099"
+}

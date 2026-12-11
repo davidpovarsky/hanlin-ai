@@ -1,0 +1,170 @@
+{
+  "actualRequests": 0,
+  "actualSourceCollection": "NOT_RUN",
+  "fileCount": 32,
+  "files": [
+    {
+      "bytes": 5021,
+      "path": "README.md",
+      "sha256": "e26668fa91e87705f67e2bca973b06e1ff18a6b1735b40ef1c0b71a11e39a326"
+    },
+    {
+      "bytes": 14485,
+      "path": "batch-plan.json",
+      "sha256": "b6eb4d0fbc614e52240a4d7dcaad2c51884199eec7a1c3fe4215e2a609179750"
+    },
+    {
+      "bytes": 30070,
+      "path": "bzip2/collect_source.py",
+      "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+    },
+    {
+      "bytes": 12812,
+      "path": "bzip2/collector-delta.patch",
+      "sha256": "b1250d0ebac78321443c184a73b65e2af3d65319c7b315c3bb8657b133a045f5"
+    },
+    {
+      "bytes": 1098,
+      "path": "bzip2/manifest.json",
+      "sha256": "908ccf69b4d3a3b42affdfa4c5d25c33ccb4cb2eb33689cd7df43971a5e6f3f8"
+    },
+    {
+      "bytes": 8166,
+      "path": "bzip2/plan.json",
+      "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+    },
+    {
+      "bytes": 2749,
+      "path": "bzip2/reference-bindings.json",
+      "sha256": "1ca7c00933712b941d3057ca42a1d9233b2892504b907002f441239362fd5ee0"
+    },
+    {
+      "bytes": 3752,
+      "path": "bzip2/reuse-analysis.json",
+      "sha256": "71ee14b7d2fe19fefc37099d2f530e9a9d5109dee3b294b6905e870a2360b3cd"
+    },
+    {
+      "bytes": 5096,
+      "path": "bzip2/source-scope.json",
+      "sha256": "e8ab2b9d506ae4e2c3c80243df75192516ccc8413747aac9c44f266496e5652a"
+    },
+    {
+      "bytes": 29775,
+      "path": "libidn2/collect_source.py",
+      "sha256": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19"
+    },
+    {
+      "bytes": 11934,
+      "path": "libidn2/collector-delta.patch",
+      "sha256": "ca2a95108fed5880edfc05343f824180556fd27472f68fa81d46aa5cd821e40c"
+    },
+    {
+      "bytes": 1098,
+      "path": "libidn2/manifest.json",
+      "sha256": "4b4d4cba7d1937f546c53630641a84d178e2db788bf2fe5b253be45a63297006"
+    },
+    {
+      "bytes": 8041,
+      "path": "libidn2/plan.json",
+      "sha256": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded"
+    },
+    {
+      "bytes": 2761,
+      "path": "libidn2/reference-bindings.json",
+      "sha256": "58e950d888229b6e0bc653327a332be4f265247e3eeed38de51b45476b7039db"
+    },
+    {
+      "bytes": 3768,
+      "path": "libidn2/reuse-analysis.json",
+      "sha256": "8789cf08f46bad9163be16600967a7d38f6791a72ae222122db1e15488ab3ba4"
+    },
+    {
+      "bytes": 3445,
+      "path": "libidn2/source-scope.json",
+      "sha256": "709859675b64dbf0f96580d0737397c9d09cb582f67784c9f103c975c78fd9a1"
+    },
+    {
+      "bytes": 29895,
+      "path": "mpdecimal/collect_source.py",
+      "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+    },
+    {
+      "bytes": 12641,
+      "path": "mpdecimal/collector-delta.patch",
+      "sha256": "8f0c8081eff1d3e2178de3a5c7c12eb0cdd9cffa5dea64c53b1837babf0272be"
+    },
+    {
+      "bytes": 1098,
+      "path": "mpdecimal/manifest.json",
+      "sha256": "6412ffb37d7ec6f2a22256d655f341c824bc9e9423ed6a664808a3f6c8386b46"
+    },
+    {
+      "bytes": 8124,
+      "path": "mpdecimal/plan.json",
+      "sha256": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65"
+    },
+    {
+      "bytes": 2772,
+      "path": "mpdecimal/reference-bindings.json",
+      "sha256": "1e97a00c60b617806b3a95f42b99b9e5c9d44f203076e86330dfb81217f3bd8e"
+    },
+    {
+      "bytes": 3832,
+      "path": "mpdecimal/reuse-analysis.json",
+      "sha256": "640faf036dfbb1874167e4ffb4a071667c357954d680ebe2d0323745dc2f417f"
+    },
+    {
+      "bytes": 2651,
+      "path": "mpdecimal/source-scope.json",
+      "sha256": "27c2140727285e5b5f23213590c6a9a4fa5617fe795b4588087434ce8803eae3"
+    },
+    {
+      "bytes": 30476,
+      "path": "ncurses/collect_source.py",
+      "sha256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534"
+    },
+    {
+      "bytes": 13290,
+      "path": "ncurses/collector-delta.patch",
+      "sha256": "2c0a40753c3f784561179fae27b5d2710ba01e6e181423aa11622647fd821813"
+    },
+    {
+      "bytes": 1098,
+      "path": "ncurses/manifest.json",
+      "sha256": "3d74af71e820b2e393b21b7a548769dd7cfc52f43b19567367cb687816bd49f4"
+    },
+    {
+      "bytes": 8661,
+      "path": "ncurses/plan.json",
+      "sha256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f"
+    },
+    {
+      "bytes": 2761,
+      "path": "ncurses/reference-bindings.json",
+      "sha256": "afecc4286cd7bebc5cb2eb9ae8009bb9d9254ba5c0e5a15248abe563d95af6b7"
+    },
+    {
+      "bytes": 3840,
+      "path": "ncurses/reuse-analysis.json",
+      "sha256": "4c4a95f5436c67a65c394b1f39e0bb1b72109b93eb86b6dd18f2a90f9b41fda7"
+    },
+    {
+      "bytes": 3763,
+      "path": "ncurses/source-scope.json",
+      "sha256": "0e1484b473ff4a8ac36884f2b0ecb1172c0fa5e3d037285f4324e1fee479db6b"
+    },
+    {
+      "bytes": 817,
+      "path": "preparation-observation.json",
+      "sha256": "99dec5c57732268766b315343d1e9c2feab3935e134b619bb8aa2d11ccf025dc"
+    },
+    {
+      "bytes": 42312,
+      "path": "prepare_profiles.py",
+      "sha256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Four fixed source-only profiles; excludes this manifest.",
+  "totalBytes": 312102
+}

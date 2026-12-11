@@ -1,0 +1,306 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "acceptedAdditiveIdentities": [],
+  "actualAttemptCustody": 235,
+  "alreadyAcceptedOtherInputsNotRecounted": 12,
+  "archiveBodyReadsHashesOrParsesDuringIntake": 0,
+  "currentAcceptedCustody": 235,
+  "currentAuthoritySHA256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214",
+  "currentOutcome": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedRowsAdded": 0,
+    "actualAttemptAcceptedCustody": 235,
+    "alreadyAcceptedOtherInputsNotRecounted": 12,
+    "archiveParsed": false,
+    "archiveReceived": false,
+    "bodyArtifactCreated": false,
+    "bodyReadStarted": false,
+    "currentAcceptedCustody": 235,
+    "declaredHTTPContentLength": 11355854,
+    "declaredLengthIsNotReceivedBytes": true,
+    "distributionAllowed": false,
+    "exactFloatTokenMappings": 8,
+    "historicalFailureAndPendingLabelsPreserved": true,
+    "historicalSourceAcceptedCustody": 235,
+    "httpStatus": 200,
+    "independentResultReviewManifestSHA256": "2a5af93bc416c61112ddd318eab40e506403a3068743e797ffe9a09253a7fcff",
+    "independentResultReviewSHA256": "8c2d4669a612db4c2b11187cd0719a858b26a8122d242ea219cba20d96ef0d84",
+    "observedAtUTC": "2026-12-09T09:35:50.722606+00:00",
+    "originalCompressedCapBytes": 8388608,
+    "originalDurationTokens": [
+      {
+        "originalJSONNumber": "0.612791208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.611281958",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "capture/receipt-projection.json",
+        "publicPointer": "/workElapsedSeconds",
+        "sourcePointer": "/workElapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.84550425",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/outer-projection.json",
+        "publicPointer": "/elapsedSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.97",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/terminal-projection.json",
+        "publicPointer": "/duration_s",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      },
+      {
+        "originalJSONNumber": "0.612791208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "dispatch/cleanup-projection.json",
+        "publicPointer": "/collectorSeconds",
+        "sourcePointer": "/collectorSeconds",
+        "sourceRecord": "root-closeout.json"
+      },
+      {
+        "originalJSONNumber": "0.612791208",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/collectorDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "receipt.json"
+      },
+      {
+        "originalJSONNumber": "0.84550425",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/outerDurationSeconds",
+        "sourcePointer": "/elapsedSeconds",
+        "sourceRecord": "dispatch-result.json"
+      },
+      {
+        "originalJSONNumber": "0.97",
+        "publicJSONNumberByteEqual": true,
+        "publicPath": "closure.json",
+        "publicPointer": "/actualOperation/terminalDurationSeconds",
+        "sourcePointer": "/job/duration_s",
+        "sourceRecord": "sentinel-job.json"
+      }
+    ],
+    "originalOperationReplayed": false,
+    "productAcceptance": false,
+    "recipeArchiveSHA512Verified": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "resultCommit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+    "retainedArchiveBodyBytes": 0,
+    "retries": 0,
+    "rootIntake": "docs/runtime/linux/bash-archive-failure-20261209/root-intake.json",
+    "safeFieldMappings": 185,
+    "separateSuccessorNotIncluded": true,
+    "sourceCustodyQualified": false,
+    "status": "FIRST_HTTP200_DECLARED_LENGTH_FAILURE_RETAINED",
+    "totalLiteralRows": 266,
+    "unresolved": 31,
+    "zeroLengthBodyIdentityAsserted": false
+  },
+  "custodyAfter": 235,
+  "custodyBefore": 235,
+  "distributionAllowed": false,
+  "exactFloatTokenMappings": 8,
+  "failedArchiveRemainsUnresolved": true,
+  "files": [
+    {
+      "bytes": 2333,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "14e7b5caa3a54d57cf806a67f4b99d608460708d"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/README.md",
+      "sha256": "985689c36cfe2ec581e9ce9a0e8620143b9dc7a9a8e788e45fa7c95e235c4892"
+    },
+    {
+      "bytes": 7663,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "1234d5c7823b3e666016895ed02d79914887789f"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/canonical-source-references.json",
+      "sha256": "e189e69bd7e797bfd594a4513b7ebc0cc142dceed25c3e172f634eae7f27c2c7"
+    },
+    {
+      "bytes": 1807,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "7e8ac36fb9beb2fb5c8dae83084f857a3ec0d1de"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/capture/capture-manifest-projection.json",
+      "sha256": "b1cac74f5ea9958b319bb3a97f5abf8231ee6a668151b29054dbf99333809e54"
+    },
+    {
+      "bytes": 820,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "5d7cdbb934b47593ef22bcc5aad7f81a29e7d3ed"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/capture/http-failure-projection.json",
+      "sha256": "478904c7e83017fba71616a93dc0a48090c4c11837352f9f99688ea85e6453de"
+    },
+    {
+      "bytes": 6776,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "9b0d740c54223e6299df842a490bcf13200395ff"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/capture/receipt-projection.json",
+      "sha256": "b500f806f3082566fcd2d47a3364112c91d8044ae68c8c62415b967d21901b8d"
+    },
+    {
+      "bytes": 2564,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "d55fbf46161c73ed4a227895d2604ad6b97331e1"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/closure.json",
+      "sha256": "5618d93592de9fa355e048f34016615a83de8509305c1a2f6eefd8e6c97c0c64"
+    },
+    {
+      "bytes": 2389,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "2dbf4ccfa06af1cb94a55e1348ba454e62b3a602"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/dispatch/authorization-projection.json",
+      "sha256": "ed36d460ed97389929bff0eff56627c2fc455211015f07971f509154461ea40a"
+    },
+    {
+      "bytes": 2158,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "a77cc7ec69a2cb1c174d2c3bd102d2d6aa9b95cd"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/dispatch/cleanup-projection.json",
+      "sha256": "4790b8c8ce4325f90036c7254eb647b46d9ffada3ccb90b9dbaa8a63a1a26b3e"
+    },
+    {
+      "bytes": 1359,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "85602f49efa2e59bf39448fd15bb6945fe1c55e3"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/dispatch/outer-projection.json",
+      "sha256": "75603aa32768fc555927f9caafa1f2bd7f00f2c3d581ac55d86879a5954516f7"
+    },
+    {
+      "bytes": 490,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "073f04a133ec276a1e95edaaa910175402074142"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/dispatch/terminal-projection.json",
+      "sha256": "e31558c466a37e7efe8502d79bc79c378c3f5eceb3ebe47454ec5863925c7765"
+    },
+    {
+      "bytes": 4515,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "e2ebdc487c5e0fc45f146a50a52b4d25807f02f5"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/ledger-delta.json",
+      "sha256": "ad376a8eb03ca2081e56c9b62e8b4565ac09f45fdf8b9b9cb5ecd34809bff994"
+    },
+    {
+      "bytes": 2549,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "86060491ecfe98b8c053f29057808f0805548a1e"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/manifest.json",
+      "sha256": "ad6bece05b9cd1350bbaeaedc44b094ef4744ad13eb5c3e97a3ee9a4a4204464"
+    },
+    {
+      "bytes": 2420,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "2967e77619f1bd1055f0970374b367bec27fe5fc"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/privacy-and-history.json",
+      "sha256": "71f6521475e0ffe202576bdf633060e45d9a2ef4360be0f7c77832c58206b089"
+    },
+    {
+      "bytes": 3237,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "1710baac599fc23f548d7a59ceef9cfa82491ccf"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/private-record-identities.json",
+      "sha256": "c1a4310e8979de909a4a757c12320eaef5dfafbed0786fd7de4b7e6084f1ad7c"
+    },
+    {
+      "bytes": 51308,
+      "origin": {
+        "commit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+        "gitBlobID": "f5a51e8d0b55e7cfd5de2c4cc6153bbf55f1f6a0"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/projection-correspondence.json",
+      "sha256": "fcf2a019a4d5db76b997aca561535d6aaf1a6f9141f9742d05b42f68e643b962"
+    },
+    {
+      "bytes": 14508,
+      "origin": {
+        "independentSafePeer": "bash-archive-failure-result-review.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/result-review/bash-archive-failure-result-review.json",
+      "sha256": "8c2d4669a612db4c2b11187cd0719a858b26a8122d242ea219cba20d96ef0d84"
+    },
+    {
+      "bytes": 318,
+      "origin": {
+        "independentSafePeer": "manifest.json"
+      },
+      "path": "docs/runtime/linux/bash-archive-failure-20261209/result-review/manifest.json",
+      "sha256": "2a5af93bc416c61112ddd318eab40e506403a3068743e797ffe9a09253a7fcff"
+    }
+  ],
+  "fullAncestorIntake": false,
+  "historicalSourceCustody": 235,
+  "independentPeerFiles": 2,
+  "independentResultPeerManifestSHA256": "2a5af93bc416c61112ddd318eab40e506403a3068743e797ffe9a09253a7fcff",
+  "independentResultPeerSHA256": "8c2d4669a612db4c2b11187cd0719a858b26a8122d242ea219cba20d96ef0d84",
+  "legalClearance": false,
+  "newDistinctCustodyRows": 0,
+  "newRequestsOrCollectorRuns": 0,
+  "noBodyArtifactOrEmptyBodyIdentityPublished": true,
+  "parentRootCommit": "25a39e4067a965c69b769eab3d62755d942a47b8",
+  "payloadBytes": 107214,
+  "payloadFiles": 17,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "rawOperationalPrivateDataExcluded": true,
+  "resultManifestSHA256": "ad6bece05b9cd1350bbaeaedc44b094ef4744ad13eb5c3e97a3ee9a4a4204464",
+  "resultMappingCount": 185,
+  "retainedUTC": "2026-12-09T09:35:50.722606+00:00",
+  "safeResultCommit": "b82f66f5276b390b65c0f4398ef1d0fe0b1e55aa",
+  "safeResultFiles": 15,
+  "safeResultParent": "97179508b6b738192e9e50b841e42739da28cfc1",
+  "schema": 1,
+  "securityClearance": false,
+  "separate16MiBSourceOrAttemptNotIncluded": true,
+  "sourceOwnerWorktreeModified": false,
+  "sourceResultClosureSHA256": "5618d93592de9fa355e048f34016615a83de8509305c1a2f6eefd8e6c97c0c64",
+  "sourceResultLedgerSHA256": "ad376a8eb03ca2081e56c9b62e8b4565ac09f45fdf8b9b9cb5ecd34809bff994",
+  "sourceTime235Historical234AndPendingLabelsPreserved": true,
+  "status": "ORIGINAL_BASH_FIRST_HEADER_LENGTH_FAILURE_RETAINED_AFTER_INDEPENDENT_REVIEW_NO_NEW_CUSTODY",
+  "totalOriginalLiteralRows": 266,
+  "unresolved": 31
+}

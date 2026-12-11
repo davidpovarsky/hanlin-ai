@@ -1,0 +1,45 @@
+{
+  "originalFloatTokens": {
+    "/durationSeconds": "3.4746724999999996"
+  },
+  "originalRecord": {
+    "bytes": 9026,
+    "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+    "id": "bash9/capture/summary.json",
+    "sha256": "ae16a3e7457cfd5ebac672d851cd790a0384dd68bc8b66847e4d37c1230e8fbb"
+  },
+  "publicPayloadCount": 9,
+  "rawSummaryUnmodifiedAndPrivate": true,
+  "schema": 1,
+  "summary": {
+    "G0Approved": false,
+    "acceptedCustodyAtFrozenSource": 204,
+    "aggregateAuthenticatedRawBytes": 20155,
+    "aggregateResponseBytes": 20155,
+    "alternateRequests": 0,
+    "authenticatedInputs": 9,
+    "automaticRetries": 0,
+    "collectorSHA256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
+    "controllerCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+    "distributionAllowed": false,
+    "durationSeconds": 3.4746724999999996,
+    "failure": null,
+    "finishedAtUTC": "2026-12-09T06:09:08.220548+00:00",
+    "inputsNotStarted": [],
+    "legalClearance": false,
+    "productAcceptance": false,
+    "profile": "bash9",
+    "redirectsAllowed": false,
+    "remoteCommitVerified": false,
+    "requestsStarted": 9,
+    "schema": 1,
+    "securityBehaviorOrReproducerExecuted": false,
+    "securityClearance": false,
+    "sourceArchivesFetched": 0,
+    "sourcePatchesApplied": false,
+    "sourceShellEvaluated": false,
+    "specSHA256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe",
+    "startedAtUTC": "2026-12-09T06:09:04.745906+00:00",
+    "status": "ALL_FIXED_GNU_RAW_TEXTS_AUTHENTICATED"
+  }
+}

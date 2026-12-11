@@ -1,0 +1,35 @@
+{
+  "scope": "Read-only binding to immutable original source and diagnosis already retained in R3 closure",
+  "source_revision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "r3_receipt_commit": "d31e01d2de4a00959de576f8524ec8dec35e8632",
+  "observation": {
+    "files": {
+      "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/apk_query.api.json": {
+        "bytes": 6596,
+        "sha256": "97a08edcc497de8f07d410876c83bef92a5659aaced71beb3d49bdd82118fced"
+      },
+      "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/apk_query.h": {
+        "bytes": 4624,
+        "sha256": "fe5227a3b368c6805ed85a12411162573c2e06966c4f865395f086b9329ee6fb"
+      },
+      "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/apk_query.receipt.json": {
+        "bytes": 1865,
+        "sha256": "7b67f11d7eaeb4bfabaa8a2a23a6826abf0aa61afa7866a7fff1e398b96251f1"
+      },
+      "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/app_query.c": {
+        "bytes": 581,
+        "sha256": "06113d15a8613c82b3b46ed76ee01eea7ed3d0365db2b1d3c6c61130155a4df6"
+      },
+      "docs/runtime/linux/functional-compatibility-run-r3-20261208/original-query-source/query.c": {
+        "bytes": 32079,
+        "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+      }
+    },
+    "source_diagnosis": {
+      "apkQueryHeaderSHA256": "fe5227a3b368c6805ed85a12411162573c2e06966c4f865395f086b9329ee6fb",
+      "chain": "apk_query.h installed-only status bit -> query.c serializer returns1 for non-installed packages -> apk_query_run propagates1 while emitting array",
+      "originalRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+      "querySourceSHA256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    }
+  }
+}

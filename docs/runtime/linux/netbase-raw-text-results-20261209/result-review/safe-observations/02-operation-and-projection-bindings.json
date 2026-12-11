@@ -1,0 +1,102 @@
+{
+  "captureFilesVerified": 10,
+  "newRequestsOrJobProcessQueries": 0,
+  "noSourceReviewRepeated": true,
+  "observationsAreSavedRecords": true,
+  "profiles": [
+    {
+      "HTTPStatus": 200,
+      "URL": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/protocols",
+      "actualRequests": 1,
+      "alias": "protocols-6.4",
+      "archiveParsing": false,
+      "cleanupScope": "Saved normal leader reap, later numeric-PID absence and empty task temporary directory only; no arbitrary descendant clearance or start-time recheck.",
+      "collectorSHA256": "ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f",
+      "collectorSeconds": 2.0443025,
+      "exitCode": 0,
+      "outerSeconds": 2.300480791,
+      "payload": {
+        "bytes": 3144,
+        "path": "payloads/protocols-6.4",
+        "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46",
+        "sha512": "3a00083bcdf5a9e884c9d07877d52311e3d99e79cbee656e236ba06e08ba0dddb7ba76494fdc9dd1a826c48e197a790a69e6bb458e9df64832d6b5e904e9fd15"
+      },
+      "planSHA256": "6181e2b0b9974a5418c15eac3f361d73b82ec143565abe7287c06499f85c49a2",
+      "productAcceptance": false,
+      "profile": "netbase-protocols",
+      "rawReceiptIdentity": {
+        "bytes": 8514,
+        "logicalRecord": "protocols/receipt.json",
+        "sha256": "e1617ff439879fd77aaeb5783971435ad56b499955e34d64aeaf3a05a805e58f"
+      },
+      "redirects": 0,
+      "remoteImmutableCommitVerified": false,
+      "remoteNamedRef": "v6.4",
+      "requestWindowUTC": [
+        "2026-12-09T04:54:45.076697+00:00",
+        "2026-12-09T04:54:46.901821+00:00"
+      ],
+      "retries": 0,
+      "savedCloseoutUTC": "2026-12-09T04:56:44.536707+00:00",
+      "signatureVerified": false,
+      "sourceAndPlanUnchanged": true,
+      "sourceExecution": false,
+      "substitutions": 0,
+      "terminalWindowUTC": [
+        "2026-12-09T04:54:44.585350+00:00",
+        "2026-12-09T04:54:46.981146+00:00"
+      ]
+    },
+    {
+      "HTTPStatus": 200,
+      "URL": "https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services",
+      "actualRequests": 1,
+      "alias": "services-6.4",
+      "archiveParsing": false,
+      "cleanupScope": "Saved normal leader reap, later numeric-PID absence and empty task temporary directory only; no arbitrary descendant clearance or start-time recheck.",
+      "collectorSHA256": "2f7b7b256b7c455bf046b5638bc3d6aa4723f66ac79ffcb544c8e17502e7d1ef",
+      "collectorSeconds": 0.8480976250000001,
+      "exitCode": 0,
+      "outerSeconds": 1.070365709,
+      "payload": {
+        "bytes": 12813,
+        "path": "payloads/services-6.4",
+        "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48",
+        "sha512": "47b0f3ee73af2d259bd206a026204be0ea25531a895a0b035a904b38fe5407bc3dd2beab7f8fcb3d760587e6159702ebdb9cbc4f508942befdf7f10c10c87888"
+      },
+      "planSHA256": "e558ce17ab07dace3679fbf64fa10b1c1e01244f3c4241d04123dcf7161f591a",
+      "productAcceptance": false,
+      "profile": "netbase-services",
+      "rawReceiptIdentity": {
+        "bytes": 8516,
+        "logicalRecord": "services/receipt.json",
+        "sha256": "891333885668ca87eb8b6453cc159186144f216ab2d0ebab09b513dd05af3b51"
+      },
+      "redirects": 0,
+      "remoteImmutableCommitVerified": false,
+      "remoteNamedRef": "v6.4",
+      "requestWindowUTC": [
+        "2026-12-09T04:56:50.874258+00:00",
+        "2026-12-09T04:56:51.483329+00:00"
+      ],
+      "retries": 0,
+      "savedCloseoutUTC": "2026-12-09T04:57:31.232046+00:00",
+      "signatureVerified": false,
+      "sourceAndPlanUnchanged": true,
+      "sourceExecution": false,
+      "substitutions": 0,
+      "terminalWindowUTC": [
+        "2026-12-09T04:56:50.323813+00:00",
+        "2026-12-09T04:56:51.524118+00:00"
+      ]
+    }
+  ],
+  "protocolsCloseoutBeforeServicesStart": true,
+  "publicFieldCorrespondencesVerified": 146,
+  "receivedPayloadBytes": 15957,
+  "rootAuthorizationSHA256": "21a83ff3e8df3921d94ed689b75d8e6a4bf1d8494304930292d67934625b1129",
+  "savedPrivateLogicalRecordsVerified": 39,
+  "schema": 1,
+  "servicesSavedPredecessorCloseoutMatches": true,
+  "sourcePeerAcceptedByReferenceSHA256": "65bb7ae555245694bc8af4031b46d332926fd932e60c4fa1ea0ce49a56ec4be4"
+}

@@ -1,0 +1,22 @@
+{
+  "status": "READ_ONLY_ORIGINAL_PREREQUISITES_OBSERVED",
+  "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "original_sources": {
+    "Guest/swiptermd/main.c": "e8031a7e4a95eb72d340d756b716f5deabd000e06eba5e055f13a3e6273af8f0",
+    "Guest/swiptermd/network.c": "b44a35b7d989289f2e7b454b1ccae398e17cb1abb7469ec1946cc6b70634114a"
+  },
+  "observations": [
+    "setup_guest includes network_setup before container assembly",
+    "configure_guest_links sets original guest eth0 address/gateway",
+    "no host or guest network configuration changes are proposed"
+  ],
+  "rootfs_applet_links": [
+    "./usr/bin/printf",
+    "./usr/bin/od",
+    "./usr/bin/nc",
+    "./bin/sleep",
+    "./bin/cat"
+  ],
+  "all_link_targets": "/bin/busybox",
+  "runtime_verification": false
+}

@@ -1,0 +1,90 @@
+{
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "archiveOrNoticeBodyPublished": false,
+  "controllerCommit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+  "controllerSHA256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb",
+  "distributionAllowed": false,
+  "elapsedSeconds": 0.490737209,
+  "errorBodyIsBoundedPrefix": false,
+  "failure": {
+    "message": "HTTP status refused without retry: 302",
+    "type": "Refusal"
+  },
+  "finishedUTC": "2026-12-09T07:29:30.926289+00:00",
+  "maximumRequests": 1,
+  "nativeExecutions": 0,
+  "observedHeadersAndVersionsExcluded": true,
+  "packageInstallations": 0,
+  "planSHA256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457",
+  "productAcceptance": false,
+  "referenceAuthentication": {
+    "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+    "expectedArchiveRoot": "pip-26.2.1",
+    "fixedBuilddirDeclaration": "builddir=\"$srcdir/pip-$pkgver\"",
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip",
+        "version": "26.2.1-r1"
+      },
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "py3-pip-pyc",
+        "version": "26.2.1-r1"
+      }
+    ],
+    "literalSubstitution": {
+      "archiveVersion": "26.2.1",
+      "operation": "Replace exactly two occurrences of the one fixed literal pkgver=26.2.1 in the complete pinned original URL token. No shell evaluation or dynamic source resolver.",
+      "pkgver": "26.2.1",
+      "resultURL": "https://github.com/pypa/pip/archive/26.2.1/pip-26.2.1.tar.gz",
+      "shellEvaluated": false,
+      "sourceURLTemplate": "https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz"
+    },
+    "officialRecipeResponseSHA256": "3a971fb946fdf4034071e78bf3d0d6ce83a40c22bda29f15d8200ed911b23aab",
+    "otherDeclaredInputCount": 1,
+    "otherDeclaredInputsNotCollected": [
+      {
+        "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+        "filename": "certifi-cacert-2026.10.23.patch"
+      }
+    ],
+    "otherInputsNotCollectedMeansThisProfileOnly": true,
+    "recipeGitBlobID": "613537515239e15dcebcee5236c864f4b19da1f8",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "26.2.1",
+    "staticLocalInputCount": 1,
+    "vendorPatchesApplied": false
+  },
+  "requestCount": 1,
+  "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+  "requestStartedUTC": "2026-12-09T07:29:30.631278+00:00",
+  "retries": 0,
+  "schema": 1,
+  "scope": "Explicit safe field projection of the immutable original record; raw record remains private.",
+  "signatureVerified": false,
+  "sourceCustodyQualified": false,
+  "sourceGitRevision": null,
+  "sourceRecord": {
+    "bytes": 4734,
+    "logicalLabel": "receipt.json",
+    "sha256": "aad3c6bc7e6398e7a4b3a31fe25038313a933ea0d776abf5361eb82ef37da034"
+  },
+  "sourceVersion": "26.2.1",
+  "startedUTC": "2026-12-09T07:29:30.435572+00:00",
+  "status": "FAILED",
+  "substitutions": 0,
+  "unit": "UNIT7_PY3_PIP_ORIGINAL_SOURCE",
+  "workElapsedSeconds": 0.489974792,
+  "workFinishedUTC": "2026-12-09T07:29:30.925445+00:00"
+}

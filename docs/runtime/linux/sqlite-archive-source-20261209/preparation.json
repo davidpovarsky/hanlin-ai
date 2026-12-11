@@ -1,0 +1,61 @@
+{
+  "actualOutputOrOuterOrCapacityProbes": 0,
+  "archiveBodiesRead": 0,
+  "authTemplateIdentityCorrection": {
+    "inertLiteralBytes": 7034,
+    "inertLiteralSHA256": "a815cfa7400ac51f09e1f8d2386582399309f62371ca6b67e44e4d059892dd75",
+    "wholeCanonicalPreparerBytes": 42312,
+    "wholeCanonicalPreparerSHA256": "a75088272e09316748474548afe57265c3d405cd0cf67a88e05ddb4abd1b349b"
+  },
+  "author": "/root/mac2_inventory",
+  "baseCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+  "executionMode": "SUBAGENT",
+  "networkRequests": 0,
+  "newCustodyRows": 0,
+  "newOwnedSparseWorktreeInitializedWithReadTree": true,
+  "ownedPrefix": "docs/runtime/linux/sqlite-archive-source-20261209",
+  "preWriteHistory": [
+    {
+      "disposition": "The supplied a750 digest is the whole canonical preparer, not the extracted literal. Reader stopped before source writes; whole file and literal identities are now bound separately.",
+      "logicalLabel": "inert-template digest assumption",
+      "privateRawBytes": 683,
+      "privateRawSHA256": "df29ca1069f3caa25eb3fce4b018a54aebf350f4eb444523d757e9aa45f220d8",
+      "publicRawRecord": false
+    },
+    {
+      "disposition": "The private source author expected row[...] but the unchanged original read_blob uses expected[...]. The assertion stopped before any target-prefix write. The corrected proof checks the original parameter exactly; no collector import, request, test or source modification was repeated.",
+      "logicalLabel": "pre-write read_blob proof parameter assumption",
+      "privateRawBytes": 930,
+      "privateRawSHA256": "b64e57e82343f9e885ddff99ad082acf8b2e15380dfbd100619b17c2312ae861",
+      "publicRawRecord": false
+    },
+    {
+      "disposition": "rg was unavailable on this host; the source-only guidance reader used Python standard-library text selection. No collector, request or test was run.",
+      "logicalLabel": "guidance text search availability",
+      "privateRawBytes": 1470,
+      "privateRawSHA256": "afedcd62b131646eefa691fc8972632d018e6a0910170ea481b0a13e9cd7bd01",
+      "publicRawRecord": false
+    }
+  ],
+  "reviewAndActualDispatch": "Parent coordinates independent source review and any future exact operation.",
+  "rootAndOtherWorktreesUnchanged": true,
+  "schema": 1,
+  "sourceOnly": true,
+  "sourceScope": "One exact SQLite tar profile; no second mechanism or global instruction change.",
+  "stagingHistory": [
+    {
+      "cause": "The case-insensitive Mac working tree resolved the new directory through an existing uppercase Docs entry. Git add staged only the eleven new owned paths under that case.",
+      "classification": "PRIVATE_PRE_COMMIT_INDEX_CASE_GUARD_STOP",
+      "diagnosisBytes": 4549,
+      "diagnosisSHA256": "d14dee1b6cc236fdd188db750228457778013ba78495d44ef8d84654a146bc6a",
+      "disposition": "The exact path-set guard stopped before commit. Only these new index entries are removed and re-added under the authorized lowercase docs prefix using exact Git blob identities; source bytes and other worktrees remain unchanged.",
+      "failureBytes": 563,
+      "failureSHA256": "80cb3d305574a0fec3b21b215de1f92f21fabe0510c18f42387e3ba1d72c5cfb",
+      "originalCollectorOrRequestOrTestReplayed": false,
+      "rootOrOtherOwnerMutation": false
+    }
+  ],
+  "staticASTParsingOnly": true,
+  "targetImportedOrRun": false,
+  "tests": 0
+}

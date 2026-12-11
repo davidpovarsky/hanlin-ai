@@ -1,0 +1,552 @@
+{
+  "blockingFindings": [],
+  "bounds": {
+    "actualResponseSizesKnown": false,
+    "aggregateDecodedBytes": 8388608,
+    "aggregateRawBytes": 16777216,
+    "campaignSeconds": 600,
+    "closeoutReserveSeconds": 30,
+    "declaredUpperBoundsNotMeasuredSizes": true,
+    "decodedRemainingBudgetGuard": "Inherited byte-exact UNIT2 authenticate_api/request_once predecode admission, including declared size/base64 length/padding constraints.",
+    "minimumHostFreeBytes": 134217728,
+    "otherJobCountOrIdleGateAdded": false,
+    "ownedEvidenceBytes": 67108864,
+    "perDecodedFileBytes": 1048576,
+    "perResponseBytes": 2097152,
+    "requestBodyAndParsingDeadline": "Inherited original SIGALRM request/campaign path; no behavioral timer replay in this review.",
+    "requestCountCurrent": 14,
+    "requestCountPrevious": 30,
+    "requestSeconds": 20,
+    "rootDispatchResponsibility": "Existing UNIT2 outer with only exact identity substitutions, fresh path/live capacity check and one explicit clean-HEAD/spec operation. Root remains the sole dispatcher; this review does not execute or schedule it.",
+    "specificationLimits": {
+      "campaign_seconds": 600,
+      "closeout_reserve_seconds": 30,
+      "maximum_aggregate_decoded_bytes": 8388608,
+      "maximum_aggregate_response_bytes": 16777216,
+      "maximum_decoded_bytes": 1048576,
+      "maximum_owned_bytes": 67108864,
+      "maximum_requests": 14,
+      "maximum_response_bytes": 2097152,
+      "minimum_host_free_bytes": 134217728,
+      "request_seconds": 20,
+      "work_seconds": 570
+    },
+    "workSeconds": 570
+  },
+  "conclusion": "No blocking source-delta finding for the exact frozen one-campaign source-custody operation. Actual UNIT6 remains NOT_RUN at review closure. Fourteen successful authenticated receipts would establish those literal file identities only; all broader build, notice, legal, security, product and distribution gates remain open.",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "custodyNotes": {
+    "observationFiles": 7,
+    "ownerLocalTransferCorrection": {
+      "bytes": 2252,
+      "gitBlob": "59edf6965fa403b78cc0f8b027a80dbebafba5d8",
+      "path": "local-transfer-correction.json",
+      "sha256": "cd916ce5af0268aafe5d9508c177c709a6d0b3cc725638362cf51552e2038bc9"
+    },
+    "qualification": "The owner recorded removal of one transport-added LF in scratch copies only after restoring each known immutable original SHA. Original Git/host source bytes were not rewritten. This review independently matched the baseline/reference text identities used in the final source.",
+    "rawDeltaWhitespacePreserved": true,
+    "rawPatchIsSourceReviewEvidenceOnly": true,
+    "reviewerBehaviorTests": 0,
+    "reviewerCollectorImportsOrInvocations": 0,
+    "reviewerNativeOrJobOrCacheProbes": 0,
+    "reviewerNetworkRequests": 0,
+    "reviewerReaderFailures": [],
+    "reviewerSourceArchiveReadsOrHashes": 0,
+    "rootOwnsArchiveAndPublication": true
+  },
+  "disposition": "NO_BLOCKING_FINDINGS_FOR_EXACT_FROZEN_UNIT6_CUSTODY_SOURCE; ACTUAL_OPERATION_NOT_RUN",
+  "failureAndScopeLimits": {
+    "G0Approved": false,
+    "actualSuccessRequiredBeforeAnyCustodyPromotion": true,
+    "alternateRefsOrSources": false,
+    "automaticRetries": 0,
+    "collectorInvokedDuringReview": false,
+    "completeCorrespondingSource": false,
+    "conditionalBuildSelectionEvaluated": false,
+    "continueRemainingAfterFailure": false,
+    "distributionAllowed": false,
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "privateOriginalTextRetention": "Future received original text remains private unless root separately decides retention. Source identity checks do not grant redistribution or legal clearance.",
+    "productAcceptance": false,
+    "redirectsAllowed": false,
+    "securityBehaviorOrVulnerabilityReproduction": false,
+    "securityClearance": false,
+    "sourceArchivesFetched": 0,
+    "sourceContentCompiledOrExecuted": false,
+    "sourcePatchApplication": false,
+    "sourceShellEvaluation": false,
+    "stopOn404Or403Or429OrOtherNon200": true,
+    "testsExecutedDuringReview": 0
+  },
+  "frozenIdentity": {
+    "actualCollectionStatus": "NOT_RUN",
+    "adaptationAuthoringScript": {
+      "behaviorNotExecutedOrReanalyzed": true,
+      "identity": {
+        "bytes": 21769,
+        "gitBlob": "e1721ce2a637737855defcad3086b2c55c269cf4",
+        "path": "adapt_unit2.py",
+        "sha256": "ec2442deff43d8a804755b0146af2a8fdcb0102fd98847f0c2586e81eb64462b"
+      },
+      "partOfRuntimeImportOrDispatchGraph": false
+    },
+    "all11FrozenGitBlobsMatched": true,
+    "collector": {
+      "bytes": 30650,
+      "gitBlob": "215d1fbeb9fa2ea746fae392570565d14b9ed69b",
+      "path": "collect_support.py",
+      "sha256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb"
+    },
+    "commit": "ddd6dfb96decb3b269483d4ade591c63ae7186dd",
+    "fileCount": 11,
+    "freshOutputAtExecutionRequired": true,
+    "headMatchedAtRead": true,
+    "manifest": {
+      "bytes": 1895,
+      "gitBlob": "d4148e008c9857c004465455247df24bbc9262b5",
+      "path": "manifest.json",
+      "sha256": "92280c597c7497a3d2a9f7ccca3d5ab8d97d0854493d04871ae9743d7657bc2f"
+    },
+    "manifestPayloads": 10,
+    "ownedOutputRoot": "/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1",
+    "plan": {
+      "bytes": 11895,
+      "gitBlob": "b17255ffb4ed6b43a6f040c7f38b3c3d76a94b54",
+      "path": "plan.json",
+      "sha256": "c366fc9b7d72ac88b8a496b6190a13ffed9c9241553066d99e7e36a660ebb3d1"
+    },
+    "prefix": "docs/runtime/linux/musl-local-inputs-unit6-20261208",
+    "rawDelta": {
+      "bytes": 13499,
+      "gitBlob": "ea4c84a38c16635e20180432c0c8b9104b5a3103",
+      "path": "collector-delta.patch",
+      "sha256": "43e96191c25e5fdcb69cad7bbfe53690f04136cebb2483564686f21079c1e13f"
+    },
+    "referenceBindings": {
+      "bytes": 2113,
+      "gitBlob": "d2ce3ca5b5360f38c430d90e4b920afc4703edf3",
+      "path": "reference-bindings.json",
+      "sha256": "54c25e29df66375287104545827d71b3ed0420755208ac35d9e68bbfa13ae697"
+    },
+    "sourceBase": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+    "specification": {
+      "bytes": 8418,
+      "gitBlob": "93f78b51e812db4e26cd8e82299004733eab30e3",
+      "path": "specification.json",
+      "sha256": "44ef15c95cc84c0838e826d0b79d42b9833fc5e7bf24fe92d40a50acc3442da6"
+    },
+    "textBytes": 97912,
+    "trackedAndUntrackedStatusAtRead": "",
+    "worktree": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81"
+  },
+  "mechanicalBindings": {
+    "all10SourceManifestPayloadsMatch": true,
+    "all14InputsMatchOriginalRecipeAndFrozenUNIT5RemainingList": true,
+    "allFiveReferencesMatchSavedBytesAndExactCommitBlobIdentities": true,
+    "allOtherOriginalTransportLimitsUnchanged": true,
+    "changedDefinitions": [
+      "run",
+      "validate_spec"
+    ],
+    "definitionsAddedOrRemoved": [],
+    "derivedReaderExitCode": 0,
+    "derivedReaderStatus": "FROZEN_UNIT6_SOURCE_SCOPE_AND_REUSE_BINDINGS_MATCH",
+    "derivedRecordSHA256": "5a09c97de8235c7d2339c62cc5a1af55412321a74e2ae80d37e93b64b6211b50",
+    "importsUnchanged": true,
+    "method": "Python AST parsing and exact saved-text/Git-object/literal data comparisons only; neither collector was imported or called.",
+    "rawUnifiedDeltaEqualsExactOldToNewText": true,
+    "unchangedASTSHA256": {
+      "DeadlineExceeded": "4d11bdc0f22f00d58a9729e4d05ba8341b91eed51d46a3f51a29b46f6c86a61c",
+      "EvidenceWriter": "ea49c12a04e3796f8e1800aa43b55917fa96d3f784a61449dfb9af3b60598aa5",
+      "NoRedirect": "c9bbb25f2fc2b72cc1b36a84423435f0ddfe77296508ef486b178814aea98154",
+      "StopOperation": "bd56a6fe2107784b58f1ae8dcd367862c7a41cd61b5a9b3d23593dca49ca29d3",
+      "arm": "9d020b38b82dd1fea70be8f162e35e6a3cc70c22684e315081f8c635be74640a",
+      "authenticate_api": "0c2b26048dfbfb7d7fbab9f49ebaf9c3cdea6ffb64881281a3d9d6a7515f927f",
+      "cancellation_signal": "ffc9a043ccc9e3f0426a1ad5a1df31c695f9d0de9561bcfcb38a1a2055232394",
+      "deadline_signal": "98ad79aeac154adf2973dad4a8ac760e5a71d1ef24100f08196e5d555adce9e6",
+      "encoded": "86f1df9a42d38e998804748d13147d6ed0f2e3f2788b7b61c7327de3f0845fb0",
+      "immutable_blob": "1465de06ea8424e07c7bec555410f1c0920e89719fcdc6e1ced77673b7326bb8",
+      "main": "2b56582f467434df4e4c032af39fe2d7e5c92b04e031d1b0f5d5e2471ba74396",
+      "now": "b99c66735a3e9c6a78ff6f0985160e715909dcc5dfa52c1a5ac6a107ddb1977a",
+      "request_once": "1caf7fb7505944c1ab28123e96a390600fb1d3a0c503f11ba881f4f0b115be40",
+      "require": "656902e0d1cf572a4cff7dff353978dc5a797762d5cc9468ad39a790aaf8f1cd",
+      "save": "2499e2989ee91d556394d6a410d5e330c5bd0dbe3f08e4476ac180ffb6d99097",
+      "sha": "87191a4a1d6f9f9404d87bb99ad2beeb2e96ca92d77fbcf51ac3740484fdfda6",
+      "unique_json": "0a172f0134288f7e10a5188c6ce3a489faf9265429b77e3f0935c47750590cc9",
+      "url_for": "801c45841dafdf0e312805a4b35539d73a1b2e965e38a06061453701b26741ee"
+    },
+    "unchangedDefinitions": [
+      "DeadlineExceeded",
+      "EvidenceWriter",
+      "NoRedirect",
+      "StopOperation",
+      "arm",
+      "authenticate_api",
+      "cancellation_signal",
+      "deadline_signal",
+      "encoded",
+      "immutable_blob",
+      "main",
+      "now",
+      "request_once",
+      "require",
+      "save",
+      "sha",
+      "unique_json",
+      "url_for"
+    ],
+    "unchangedTopLevelDefinitions": 18
+  },
+  "originalInputBinding": {
+    "allNewInputsRemainNOT_REQUESTED": true,
+    "aportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "archiveChecksumRowStillRequiredInFrozenRecipe": true,
+    "archiveEligibleForRequest": false,
+    "collectorRechecks": [
+      "APKBUILD",
+      "lexical-declarations.json",
+      "authenticated-source.json"
+    ],
+    "declaredChecksumRows": 15,
+    "eligibleLocalNames": 14,
+    "exactInputBindings": [
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "a76f79b801497ad994746cf82bb6eaf86f9e1ae646e6819fbae8532a7f4eee53a96ac1d4e789ec8f66aea2a68027b0597f7a579b3369e01258da8accfce41370",
+        "filename": "handle-aux-at_base.patch",
+        "path": "main/musl/handle-aux-at_base.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fhandle-aux-at_base.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "83ec0f774dbb5d4f4d4b917d149ea0ef609d028d18ae7624e90fedda6e3174c91ade93751bfd376adfa2848155110fc4dd02b6790363b98e5395c4787e8731e8",
+        "filename": "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+        "path": "main/musl/0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F0001-add-stub-for-pthread_mutexattr_setprioceiling.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+        "filename": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+        "path": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "6eae45aa82db69bc96386aedf3d1bfe83dfa0a7b4b824326c1c7e1bab31100d635ed0e8930c26a1694697fad59167a42e2b5f3a2ac51b07e36d85f047e268cff",
+        "filename": "fix-loongarch64-zero-len-extcontext.patch",
+        "path": "main/musl/fix-loongarch64-zero-len-extcontext.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ffix-loongarch64-zero-len-extcontext.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "f7849abeab0e4eab992a80464afa07b9c8aae5cee76040523b9dbc0931435f28ea8f5792b8a4a0cd6d608ac2f37e3225e89afcb3171a0a6df44450ed57cee83b",
+        "filename": "CVE-2026-6042.patch",
+        "path": "main/musl/CVE-2026-6042.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FCVE-2026-6042.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c46ddda8dc2a812f2261557fc8ee98dc3bdf7322761bd6d9c",
+        "filename": "CVE-2026-40200.patch",
+        "path": "main/musl/CVE-2026-40200.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FCVE-2026-40200.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75",
+        "filename": "fstatat-null.patch",
+        "path": "main/musl/fstatat-null.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ffstatat-null.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949",
+        "filename": "adjust-paths.patch",
+        "path": "main/musl/adjust-paths.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fadjust-paths.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e",
+        "filename": "CVE-2026-107891.patch",
+        "path": "main/musl/CVE-2026-107891.patch",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2FCVE-2026-107891.patch?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "29da5e89358103846a42987c2a5ff26ec131e29a6a7a714cd0e2941baf1f1e5cd9b1ee66f488c8e222135031bf2de507d7d05b037ab65c30482147dba63d2e52",
+        "filename": "ldconfig",
+        "path": "main/musl/ldconfig",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fldconfig?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "062bb49fa54839010acd4af113e20f7263dde1c8a2ca359b5fb2661ef9ed9d84a0f7c3bc10c25dcfa10bb3c5a4874588dff636ac43d5dbb3d748d75400756d0b",
+        "filename": "__stack_chk_fail_local.c",
+        "path": "main/musl/__stack_chk_fail_local.c",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2F__stack_chk_fail_local.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "0d80f37b34a35e3d14b012257c50862dfeb9d2c81139ea2dfa101d981d093b009b9fa450ba27a708ac59377a48626971dfc58e20a3799084a65777a0c32cbc7d",
+        "filename": "getconf.c",
+        "path": "main/musl/getconf.c",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fgetconf.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "48732b0a4eac10446321f285767e1d9a1ae8ff71b934333408f12c7347e3c4640956dacaf7c018134659f68e2431283b900cc89481d8cd7fb1a8dfdccea35811",
+        "filename": "getent.c",
+        "path": "main/musl/getent.c",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Fgetent.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      },
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "9d42d66fb1facce2b85dad919be5be819ee290bd26ca2db00982b2f8e055a0196290a008711cbe2b18ec9eee8d2270e3b3a4692c5a1b807013baa5c2b70a2bbf",
+        "filename": "iconv.c",
+        "path": "main/musl/iconv.c",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fmusl%2Ficonv.c?ref=68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac"
+      }
+    ],
+    "excludedArchive": "musl-1.2.6.tar.gz",
+    "expectedNewWholeFileSHA256AndByteSizes": null,
+    "inputNamesInExactOriginalOrder": [
+      "handle-aux-at_base.patch",
+      "0001-add-stub-for-pthread_mutexattr_setprioceiling.patch",
+      "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+      "fix-loongarch64-zero-len-extcontext.patch",
+      "CVE-2026-6042.patch",
+      "CVE-2026-40200.patch",
+      "fstatat-null.patch",
+      "adjust-paths.patch",
+      "CVE-2026-107891.patch",
+      "ldconfig",
+      "__stack_chk_fail_local.c",
+      "getconf.c",
+      "getent.c",
+      "iconv.c"
+    ],
+    "interpretation": "Exact literal filename/checksum custody scope only. Filename classifications do not describe patch behavior, vulnerability reachability, conditional recipe applicability or corresponding-source completeness.",
+    "knownOriginalUNIT5ArchiveIdentityInheritedOnly": {
+      "archiveSHA256": "d585fd3b613c66151fc3249e8ed44f77020cb5e6c1e635a616d3f9f82460512a",
+      "refetch": false,
+      "resultCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+      "unit": "UNIT5"
+    },
+    "literalPackageIdentity": {
+      "pkgname": "musl",
+      "pkgrel": "7",
+      "pkgver": "1.2.6"
+    },
+    "otherSupportFilenameHints": 5,
+    "patchFilenameHints": 9,
+    "preparationOnlyAdditionalReferences": [
+      "request.json",
+      "UNIT5/source-scope.json"
+    ],
+    "recipeBytes": 7092,
+    "recipeGitBlob": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+    "recipePath": "main/musl/APKBUILD",
+    "recipeSHA256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06",
+    "referenceDocuments": [
+      {
+        "bytes": 7092,
+        "gitBlobID": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD",
+        "sha256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06"
+      },
+      {
+        "bytes": 10502,
+        "gitBlobID": "fb54923dd21c3e091c3a7c3e94319363349e3953",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json",
+        "sha256": "d75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298"
+      },
+      {
+        "bytes": 1332,
+        "gitBlobID": "86c9df0fb1b8e8123c366f51df47b8c80a316fea",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json",
+        "sha256": "fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a"
+      },
+      {
+        "bytes": 696,
+        "gitBlobID": "db58447c55259bb5ba2b2aa79b84c56ab67350d1",
+        "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+        "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/request.json",
+        "sha256": "461cd13abb1e715a7c541cf5d91b7770f2d1cd49fa22f272c4c4e53226fb8fbe"
+      },
+      {
+        "bytes": 8689,
+        "gitBlobID": "bd397d2a3a7440251ae97023dbf783b0bad62f69",
+        "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+        "path": "docs/runtime/linux/musl-source-unit5-20261208/source-scope.json",
+        "sha256": "c483e9e7c3482c09a0d0dbb59b8681e2bb130b49ead13e2ceff697a107d2fc16"
+      }
+    ],
+    "referenceGitObjectBindings": [
+      {
+        "bytes": 7092,
+        "gitBlob": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+        "reference": {
+          "bytes": 7092,
+          "gitBlobID": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD",
+          "sha256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06"
+        }
+      },
+      {
+        "bytes": 10502,
+        "gitBlob": "fb54923dd21c3e091c3a7c3e94319363349e3953",
+        "reference": {
+          "bytes": 10502,
+          "gitBlobID": "fb54923dd21c3e091c3a7c3e94319363349e3953",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json",
+          "sha256": "d75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298"
+        }
+      },
+      {
+        "bytes": 1332,
+        "gitBlob": "86c9df0fb1b8e8123c366f51df47b8c80a316fea",
+        "reference": {
+          "bytes": 1332,
+          "gitBlobID": "86c9df0fb1b8e8123c366f51df47b8c80a316fea",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json",
+          "sha256": "fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a"
+        }
+      },
+      {
+        "bytes": 696,
+        "gitBlob": "db58447c55259bb5ba2b2aa79b84c56ab67350d1",
+        "reference": {
+          "bytes": 696,
+          "gitBlobID": "db58447c55259bb5ba2b2aa79b84c56ab67350d1",
+          "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+          "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/request.json",
+          "sha256": "461cd13abb1e715a7c541cf5d91b7770f2d1cd49fa22f272c4c4e53226fb8fbe"
+        }
+      },
+      {
+        "bytes": 8689,
+        "gitBlob": "bd397d2a3a7440251ae97023dbf783b0bad62f69",
+        "reference": {
+          "bytes": 8689,
+          "gitBlobID": "bd397d2a3a7440251ae97023dbf783b0bad62f69",
+          "gitCommit": "43b7d71862120b3a7bfcb1f510f710a5bca437dd",
+          "path": "docs/runtime/linux/musl-source-unit5-20261208/source-scope.json",
+          "sha256": "c483e9e7c3482c09a0d0dbb59b8681e2bb130b49ead13e2ceff697a107d2fc16"
+        }
+      },
+      {
+        "bytes": 27626,
+        "gitBlob": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
+        "reference": {
+          "gitCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+          "path": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py"
+        }
+      }
+    ],
+    "retainedRecipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae"
+  },
+  "owner": "/root/mac2_inventory",
+  "reusedAcceptedEvidence": {
+    "UNIT2ActualResultReview": {
+      "bytes": 13786,
+      "name": "busybox-unit2-result-review.json",
+      "sha256": "09436d03c1931f2c1e9fa76c00c784b30a9dce870f13ca1528862993184680c7"
+    },
+    "UNIT2SourceReview": {
+      "bytes": 8516,
+      "name": "busybox-unit2-source-review.json",
+      "sha256": "f0bbf5821006beb1d1d75dcb1ea212c9355c358b6c88acf89cd9ea6e19b612fe"
+    },
+    "UNIT5ActualResultReview": {
+      "bytes": 24903,
+      "name": "musl-unit5-result-review.json",
+      "sha256": "4ac9d0be57976619cec7ebf9171992a08312071b7871062db7ad94582450306a"
+    },
+    "UNIT5SourceReview": {
+      "bytes": 14016,
+      "name": "musl-unit5-source-review.json",
+      "sha256": "527fac20ba6ea1d3a937b5092a0610ec9af8e7443a35a82689cc5426b84f95e8"
+    },
+    "baseline": {
+      "actualReuseCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+      "bytes": 27626,
+      "gitBlob": "3066b01e423bd9a589ef5e109d3f23ff5f62b731",
+      "sha256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+      "sourceReviewCommit": "0c3a0c42bc825216b8e31d8e82030d9dcd9fb2d7"
+    },
+    "baselineResultReplayed": false,
+    "baselineReusePath": "docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+    "originalUNIT5ArchiveRefetch": false,
+    "originalUNIT5SourceOrResultModified": false,
+    "referenceReuseScope": "Original recipe/API authentication/lexical text and source-scope bytes were reused from accepted UNIT5 observations. Exact current immutable Git object metadata at the declared commits was matched to those saved bytes. No official-source request or original source analysis was repeated."
+  },
+  "reviewedAtUTC": "2026-12-08T22:52:27Z",
+  "reviewedDeltaBehavior": [
+    {
+      "area": "Frozen controller admission",
+      "finding": "Requires exact clean execution HEAD and original absolute controller path; current collector/spec bytes must equal the requested immutable Git blobs, specification hash and collector hash. Requires a fresh owned output path and fixed parent/storage margin before a request can start."
+    },
+    {
+      "area": "Original recipe authentication",
+      "finding": "Binds the retained exact recipe SHA and Git blob plus the earlier official authentication receipt ref/commit/path/name/size/content hashes. Literal musl1.2.6-r7 package fields, one complete raw source declaration and all15 checksum rows must agree with the retained lexical projection."
+    },
+    {
+      "area": "Fourteen-name scope",
+      "finding": "Requires exact14 allowed local names, no duplicates, exact recipe order and SHA512; constructs only main/musl file-API paths at the one immutable aports commit. The original archive remains excluded, and uncaptured sizes/SHA256 stay null."
+    },
+    {
+      "area": "Original request/authentication path",
+      "finding": "The original UNIT2 immutable_blob, authenticate_api, request_once, timers, writer and main ASTs remain identical. API identity, bounded base64 decoding, exact SHA256/Git-blob and original recipe SHA512 checks remain in the accepted path; no alternate implementation or bypass was introduced."
+    },
+    {
+      "area": "Sequential execution and failure",
+      "finding": "Only the fixed14 specification rows are iterated sequentially. Request count is reduced30→14. Any first failure stops remaining inputs; original no redirects/proxy/credentials/retry/404 fallback behavior remains. Success requires all14 exact authenticated rows within the work deadline."
+    },
+    {
+      "area": "Custody and cleanup",
+      "finding": "run changes unit/origin/count/provenance labels and explicitly records that no patch is applied or security behavior/reproducer executed. It retains the original bounded evidence closure and returns failure for incomplete custody; no source child, archive parsing, package/runtime execution or peer-process action is introduced."
+    }
+  ],
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "scope": "Read-only source/specification and immutable reference binding review of the narrow UNIT2-to-UNIT6 collector adaptation. Only the two changed definitions, identity constants, exact input scope, full plan and reused-helper identity were assessed. No collector import/invocation, behavioral control, test, HTTP request, archive operation, source evaluation, patch application, signature, index, native or vulnerability-reproduction work was performed.",
+  "type": "INDEPENDENT_FOCUSED_SOURCE_DELTA_REVIEW",
+  "unit": "UNIT6_MUSL_ORIGINAL_LOCAL_INPUTS"
+}

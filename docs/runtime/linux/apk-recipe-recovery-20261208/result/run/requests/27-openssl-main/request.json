@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "candidateOrder": 1,
+  "expectedAportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+  "expectedPath": "main/openssl/APKBUILD",
+  "method": "GET",
+  "number": 27,
+  "origin": "openssl",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T20:52:02.368284+00:00",
+  "startedMonotonic": 3.886942333,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fopenssl%2FAPKBUILD?ref=50ad5d792191f346db948d0ca6614c561e3d3b4b"
+}

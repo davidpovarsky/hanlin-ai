@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-08T16:43:30.148376+00:00",
+  "base": "b5f30ee16c386c267b7f773ef3abc9f64d1ef5f6",
+  "campaignWorkspaceStillAbsent": true,
+  "intentionallyExtendedSharedHelper": {
+    "afterSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+    "beforeSHA256": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3",
+    "historicalExecutedWorktreesModified": false,
+    "ownerAuthorization": "Root explicitly authorized optional cancellation_requested callback on existing guarded_invoke; default None preserves prior callers",
+    "path": "Scripts/Runtime/linux-poc/vmm_driver.py"
+  },
+  "originalVMMFunctionalBodyUnchangedSHA256": "f3eb7bcadb8247edb1c87d4eca8cb6edc2a8ad3f676baac20111e042cf909296",
+  "protectedOriginalFiles": [
+    {
+      "path": "Scripts/Runtime/linux-poc/Package.swift",
+      "sha256": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "sha256": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/Fixtures/shell-sum.sh",
+      "sha256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/Fixtures/shell-sum.expected.txt",
+      "sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/linux-poc/benchmark-contract.json",
+      "sha256": "ee73fc5546400371375072548267616d2eafcf4baa3492db22ac8010b7970208",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/runtime_benchmark_evidence.py",
+      "sha256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/Runtime/run_runtime_tooling_acceptance.py",
+      "sha256": "17370e385de5857650794b8b67ab9d5b11e3a444fdb710ec5959a65c6f31bbc1",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "Scripts/CI/analyze_performance_results.py",
+      "sha256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "docs/runtime/linux/benchmark-host-paired/commands/resume-same-host-benchmark.py",
+      "sha256": "78bc087ee8385018ec982b69b1cce8701581cb83d64e552632536b0cf6075eeb",
+      "unchangedFromBase": true
+    }
+  ],
+  "sourceOnlyNoNativeBuild": true,
+  "supersedesProofFromCommit": "8807072ebaa52fadb3258a45df51cdbd1a607fe5"
+}

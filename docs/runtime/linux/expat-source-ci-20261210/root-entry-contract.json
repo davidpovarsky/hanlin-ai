@@ -1,0 +1,192 @@
+{
+  "actualAuthorized": false,
+  "admissionBinding": "PENDING_ROOT_HOSTED_RESOURCE_AND_WORKFLOW_QUALIFICATION",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/expat-source-ci-20261210/collect_expat_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357"
+  ],
+  "collector": {
+    "bytes": 35173,
+    "sha256": "6f03967fcabccaa345e93fade8637d3ddc83e1e856af717e342299472b4dd228"
+  },
+  "collectorFilename": "collect_expat_source.py",
+  "commitBinding": "UNBOUND_PENDING_ROOT_GENUINE_EXPAT_HOSTED_SOURCE_COMMIT",
+  "committedRuntimeFileGuard": "All three runtime inputs must equal genuine Git blobs at the supplied new Expat source commit. The unchanged collector requires a clean checkout, exact script path and exact plan identity.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "externalBoundOwnership": "Root/workflow owns the existing GNU timeout655s TERM plus5s KILL external bound and read-only recorded owned leader/group closure. Source preparation grants no admission.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-expat-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "UNBOUND_PENDING_ROOT_EXACT_GENUINE_EXPAT_PACK",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "referenceBytes": 629198,
+    "syntheticAuthenticationAllowed": false
+  },
+  "historicalProfilesAndAttemptsQualification": "Original GCP profile, fixed-tag blocker, r3 offline controls and all source/NOT_RUN labels remain immutable. This is a separately selected hosted source binding. Wider historical live archive attempts remain UNKNOWN; no first-ever attempt, automatic retry or fallback is asserted.",
+  "historicalSavedAuthenticationControls": {
+    "acceptedScope": "ACCEPTED_EXACT_LOCAL_R3_SAVED_AUTHENTICATION_AND_NINE_GUARD_CONTROL_RESULT_ONLY",
+    "actualGitProcesses": 0,
+    "archivePayloadsRead": false,
+    "codecInvoked": false,
+    "collectorMainInvoked": false,
+    "collectorTransportInvoked": false,
+    "controlReplayAuthorized": false,
+    "controlsReplayedHere": false,
+    "driverResult": {
+      "bytes": 15985,
+      "sha256": "d0b1eef0209ea2b853b89ff4aa3cf270391fffa35269fbeccd391ece258b5212"
+    },
+    "historicalCollector": {
+      "bytes": 35193,
+      "sha256": "a110bb0d10cf9ecd54079e34a51eb775f527c51bfd1d8fb240da262e36fe6c98"
+    },
+    "isolatedGuardCases": 9,
+    "networkAttempts": 0,
+    "newCustodyRows": 0,
+    "originalGroups": 6,
+    "outerResult": {
+      "bytes": 13537,
+      "sha256": "8fa8d46bb48e127dd8f9b5a108b8dc5ee7107783586f1ab619486d46b0a2668e"
+    },
+    "qualification": "Historical exact saved-reference and isolated-guard result only. It does not establish any live archive response, present native Git objects, hosted execution or source custody.",
+    "rootIntake": {
+      "bytes": 4440,
+      "sha256": "e0101016610390d824364a7a62cb49cc7da49ce2f8439f8bef245b5eb153d3be"
+    },
+    "savedAuthenticationCalls": 1,
+    "tarInspectorInvoked": false,
+    "unchangedAuthenticatorInThisCandidate": true
+  },
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "inheritedMacFieldsQualification": "The unchanged originalMacEntryLineage is historical source provenance, not a current Mac route, selected hosted interpreter or authored new outer.",
+  "inheritedPolicyQualification": "The unchanged fixed-source-policy.json retains its original initial GCP rootPolicyAuthority. The same expat-2.11.0 filename-derived UNOBSERVED policy, fixed tag R_2_11_0, exact source expression, complete checksum universe, HTTP200-only oneGET/zero-follow/zero-retry, XZ and archive guards govern this hosted binding without alteration.",
+  "nativeExporterPrepared": false,
+  "newCodecControls": "No controls are newly defined or replayed. Original XZ code and the prior fixed-tag source/actual-control records remain separately qualified history.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency. The unchanged standard-library lzma helper and fixed hosted /usr/bin/python3 remain subject to future actual capability qualification. No alternate decoder/interpreter or install is selected.",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalDonorEntry": {
+    "bytes": 3904,
+    "sha256": "408db2dc859cfe71d68a137093fef8b4f30e6145ecd18a14e7d84d407f3ff755"
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "scope": "Historical original UNIT7 control lineage only; no current Mac execution or source-parent claim.",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "outerBinding": "No outer is authored here. Root must separately bind and review the existing original hosted UNIT7 supervisor with the genuine new Expat source commit and this profile closed source-peer digest before any actual.",
+  "outerStatus": "NOT_AUTHORED_ROOT_MUST_BIND_EXISTING_ORIGINAL_UNIT7_HOSTED_SUPERVISOR",
+  "packIdentity": null,
+  "plan": {
+    "bytes": 15278,
+    "sha256": "4bb1722ef786165fee4f50004da71f7053ad373ce418edd593c12194439cb357"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "positiveReferenceAuthenticationQualification": "No new hosted authentication is executed; the exact separate r3 saved-data result is historical and is not repeated.",
+  "referenceBindings": {
+    "bytes": 2773,
+    "sha256": "4899d4e6e1df8118d21f809192d38fa55d45ff6ec3b2b08a7230a20cf0e32bf7"
+  },
+  "referenceRecovery": {
+    "allSevenOriginalBodiesExact": true,
+    "freeze": {
+      "bytes": 1035,
+      "sha256": "6490830c8062e7b624a4aebc2dd03dafa82a3f25da071946af38056cbce009bb"
+    },
+    "report": {
+      "bytes": 17810,
+      "sha256": "362155225edee908f56aa4f825d435e9b68c7c5c6dd1749b550df7f7bdca4380"
+    }
+  },
+  "rootDispatchResponsibilities": [
+    "Bind genuine committed source and plan identities.",
+    "Reuse the original UNIT7 outer and fixed process-group lifecycle.",
+    "Establish required exact reference objects locally using root authority; no authentication substitute.",
+    "Qualify fresh admission and interpreter capability before any actual."
+  ],
+  "route": "ROOT_SELECTED_INITIAL_HOSTED_LINUX",
+  "runtimeFiles": [
+    "collect_expat_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schemaVersion": 1,
+  "selectedSourceParentContext": {
+    "commit": "e07382232a75c55cbb11399795e4e63be7996b27",
+    "qualification": "Root-supplied S5/custody assignment snapshot only. Root must freshly verify the actual publication parent and current custody authority. This source-only preparation adds zero rows; the snapshot may become historical."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePeer": "PENDING_DIFFERENT_AUTHOR_REVIEW",
+  "sourcePrefix": "docs/runtime/linux/expat-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_INITIAL_HOSTED_EXPAT_ENTRY_NOT_RUN",
+  "unit": "UNIT7_EXPAT_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "workflowCommit": null
+}

@@ -1,0 +1,84 @@
+{
+  "advisories": [
+    {
+      "binary_or_exploit_validation": "NOT_PERFORMED",
+      "disposition": "SOURCE_APPLICABILITY_SUPPORTED_REFERENCED_REPAIR_ABSENT",
+      "id": "CVE-2026-38753",
+      "new_hunks_present": 0,
+      "old_hunks_uniquely_present": 3,
+      "reason": "The reconstructed awk_sub calls as_regex before strlen/use of the borrowed replacement pointer and has no reference-patch replacement copy. as_regex evaluates its argument. The original AWK feature is enabled.",
+      "reference": "https://lists.busybox.net/pipermail/busybox/2026-June/092352.html",
+      "security_accepted": false,
+      "source_file": "editors/awk.c"
+    },
+    {
+      "binary_or_exploit_validation": "NOT_PERFORMED",
+      "disposition": "REFERENCED_RECURSION_REPAIR_ABSENT_CVE_MAPPING_UNRESOLVED",
+      "id": "CVE-2026-38755",
+      "new_hunks_present": 0,
+      "old_hunks_uniquely_present": 5,
+      "reason": "The referenced patch adds func_depth/MAX_ASH_FUNC_DEPTH protection to evalfun. Its pre-fix contexts are present and repair hunks absent. The retained vendor description instead names a heap overflow in evalcommand, so equivalence of the described flaw and linked patch is not established.",
+      "reference": "https://lists.busybox.net/pipermail/busybox/2026-June/092354.html",
+      "security_accepted": false,
+      "source_file": "shell/ash.c"
+    }
+  ],
+  "configuration": {
+    "CONFIG_ASH": "y",
+    "CONFIG_AWK": "y",
+    "CONFIG_FEATURE_AWK_GNU_EXTENSIONS": "y",
+    "CONFIG_SH_IS_ASH": "y",
+    "actual_binary_configuration_reconstructed": false,
+    "source_config_checksum_verified": true
+  },
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distribution_accepted": false,
+  "guest_execution": false,
+  "initial_extraction_failure": "Retained in initial-probes. Whole-diff rstrip removed a final blank context line; strict hunk counts rejected it. Corrected extraction preserves the original context and the subsequent strict comparison passes.",
+  "input_scope": {
+    "aports_commit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+    "busybox": "1.38.0-r9",
+    "rootfs": "Alpine 3.25.0 aarch64",
+    "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "sbom_sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b"
+  },
+  "native_build": false,
+  "osv_requery": false,
+  "patch_dry_run_interpretation": "NON_DISCRIMINATING_NOT_USED_AS_REPAIR_PRESENCE_PROOF: Apple patch 2.0-12u11-Apple returned zero for both directions, including corrected probes.",
+  "patch_set": {
+    "authenticated_files": 42,
+    "no_package_build": true,
+    "source_files": [
+      {
+        "bytes": 100839,
+        "path": "editors/awk.c",
+        "sha256": "ca0065fb2beffc0936aa33c7a7d16bad75174ebfc5271481fd43314b119f3ba5",
+        "strict_text_model_equals_patch_tool_output": true
+      },
+      {
+        "bytes": 353524,
+        "path": "shell/ash.c",
+        "sha256": "fe4abd14526a85956abd8320fad8dd2104d07f12070eb4f563b93d2ab29245d4",
+        "strict_text_model_equals_patch_tool_output": true
+      }
+    ],
+    "strictly_reconstructed_hunks": 12,
+    "target_affecting_files": 6
+  },
+  "remaining_evidence": [
+    "Resolve or fix the AWK source finding in an approved exact rootfs artifact and validate that binary.",
+    "Obtain an authoritative CVE-2026-38755 defect/reference mapping or assess both descriptions separately.",
+    "Any adopted rootfs update requires new original-source/signature/hash/SBOM/notices and functional/security evidence; current evidence remains bound to the unchanged selected image."
+  ],
+  "security_accepted": false,
+  "status": "SOURCE_DISPOSITION_COMPLETE_SECURITY_GATE_NOT_CLEARED",
+  "upstream_source_archive": {
+    "apkbuild_sha512_verified": true,
+    "body_bytes": 2695723,
+    "body_sha256": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+    "body_sha512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+    "expected_apkbuild_sha512": "ba3866f0a9ceabafe8c4d43afaf031bc5554742903b3d08e59a8592351dc09c6e091bb0cd2852b3ed1e79e841de871bac4dc48d9bb1cef9309c3f8495aba0d00",
+    "url": "https://busybox.net/downloads/busybox-1.38.0.tar.bz2"
+  },
+  "vendor_record_status": "Original exact-version fixed=false states retained; no vendor record was edited or overridden."
+}

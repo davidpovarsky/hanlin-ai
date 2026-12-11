@@ -1,0 +1,294 @@
+{
+  "acceptance": {
+    "decision": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+    "projectionCorrectionRequested": false,
+    "rootCustodyAcceptanceOrNewActualAuthorizationGranted": false,
+    "targetFailureReclassifiedAsSuccess": false
+  },
+  "actions": {
+    "GitNetworkProcessResourceQueries": 0,
+    "ZIPBinaryMemberInventoryNoticePayloadReadsOrHashes": 0,
+    "canonicalOrOriginalMutations": 0,
+    "originalSavedExecutionFilesCompared": 6,
+    "targetImportsTestsValidatorsAuthenticators": 0
+  },
+  "allSixByteEqual": true,
+  "authorCopiesComparedWithOriginalSavedPaths": true,
+  "authorFreeze": {
+    "bytes": 1695,
+    "sha256": "98fe9b63bae6254f94ce8bcdf1d913f76903700f7f39d2d95704a7594dae9d82"
+  },
+  "authorPrivateManifest": {
+    "bytes": 2588,
+    "path": "private/manifest.json",
+    "sha256": "eb95a22a122201c1a6db98a8c18ca9d0b7d00097bbe3ec9861e86ba81b7b295c"
+  },
+  "authorPublicBytes": 60764,
+  "authorPublicFileCount": 4,
+  "authorPublicFiles": [
+    {
+      "bytes": 9365,
+      "path": "outcome.json",
+      "sha256": "a357a4c698dd331118b4847368889f3d63df3792bb5089391d39727b28be02f3"
+    },
+    {
+      "bytes": 47974,
+      "path": "provenance.json",
+      "sha256": "026779344ed84876ae83a59186b65dadd396c4dca00ee826ad8e6304752ad369"
+    },
+    {
+      "bytes": 2815,
+      "path": "pip-retained-opaque-zip-failure-author-review.json",
+      "sha256": "61c3a38a0383c100c80710ebbd853ad16d6dd2f131aacd7dea442fe55929f336"
+    },
+    {
+      "bytes": 610,
+      "path": "manifest.json",
+      "sha256": "0b0d371b04513ca3ba6a957be711f844fd75083badf5e0bc4a84e41c5be19666"
+    }
+  ],
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root handoff only; no ledger or repository query.",
+    "denominator": 266,
+    "legalNativeProductDistributionAcceptance": false,
+    "newRows": 0,
+    "noticeInventoryComplete": false,
+    "qualifiedRows": 238,
+    "remainingRows": 28,
+    "rootIntake": "PENDING",
+    "sourceCustodyQualified": false
+  },
+  "closureAndResourceLimits": {
+    "futureActualRequiresFreshRootAdmission": true,
+    "naturalOwnedLeaderExitRecorded": true,
+    "resourceOrProcessProbePerformed": false,
+    "rootRelease": "RELEASED according to the root-supplied handoff; identifier remains private.",
+    "savedKnownLeaderAndGroupAbsenceObservations": 2,
+    "scope": "The saved absence observations cover only the recorded known leader and process group. No host-wide or complete-descendant closure, cleanup, reclaimed capacity or continuous resource guarantee is inferred.",
+    "signalsDeliveredRecorded": 0,
+    "sourceAndPlanUnchangedRecorded": true
+  },
+  "correspondence": {
+    "additionalPublicNumericTokens": {
+      "rootSuppliedContext": 4,
+      "schemaVersion": 1
+    },
+    "allMappedRawNumberSpellingsAndSourceTargetSpansEqual": true,
+    "derivedNumericResults": 0,
+    "everyCopiedOutcomeLeafMappedExactlyOnce": true,
+    "largeIntegerTokens": {
+      "conversionThroughFloatOrJavaScriptNumber": false,
+      "exactRawToken": "1796875976380872137",
+      "fields": [
+        "mtimeNS",
+        "ctimeNS"
+      ],
+      "originalReceiptAndStdoutOccurrences": 4,
+      "publicMappings": 2,
+      "scope": "Before-only recorded observation of the prior census receipt, not a completed after-check."
+    },
+    "mappedNumericTokens": 53,
+    "nativeNumericCountsByRecord": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 38,
+      "stdout": 39
+    },
+    "originalNativeJSONNumericTokens": 101,
+    "outerStdoutAndEmptyStderrIdentitiesAgree": true,
+    "providerJobReferencesAgreePrivately": true,
+    "providerNestedOutput": {
+      "additionalOriginalRecordRead": false,
+      "allElevenNumericTokensCheckedInOriginalProviderEnvelope": true,
+      "bothPublicEnvelopeSpansMatch": true,
+      "decodedIdentity": {
+        "bytes": 1868,
+        "sha256": "91e4e6b0822a43a101065c824ab4e38aa761ed53799c73f8a205342a6e4bdfb2"
+      },
+      "nestedNumbersMappedPublicly": 2,
+      "numericPairsToPersistedOuter": 11,
+      "originalStringTokenIdentity": {
+        "bytes": 2004,
+        "sha256": "ab283a87b188d8b75fa94a29410310dc9dc466264cf16b3c7e8d4d171c28d351"
+      },
+      "scalarPairsToPersistedOuter": 43
+    },
+    "publicOutcomeNumericTokens": 58,
+    "receiptAndStdout": {
+      "allTypedValuesAndRawScalarSpellingsEqual": true,
+      "distinctOriginalSerializationsPreserved": true,
+      "numericPairs": 38,
+      "scalarPairs": 80,
+      "stdoutAddsOnlyExactReceiptIdentity": true
+    },
+    "rootCloseoutBindsFiveOtherExecutionRecords": true,
+    "typedMappingTypes": {
+      "boolean": 26,
+      "empty-array": 3,
+      "null": 2,
+      "number": 53,
+      "string": 40
+    },
+    "typedMappings": 124
+  },
+  "failureInterpretationLimits": {
+    "afterCheckBoundary": "No completed ZIP or census before/after identity assurance is inferred. The after-results are absent and the recorded verification flag is false.",
+    "automaticGuardRelaxationExceptionRetryOrExpansion": false,
+    "containerAndMemberBoundary": "The recorded first ZIP opening and declared-member metadata are distinct from member-content reads. Zero member reads does not imply that the original opener did no compressed-container identity work.",
+    "emptyMemberRefusal": "The member declares zero bytes, which fails the unchanged positive-size preflight guard. The combined error wording does not establish an oversized or unsafe member.",
+    "noCompletedZIPOrNoticeInspectionClaim": true,
+    "noMissingLicenseInference": true,
+    "noUnsafeContentInference": true,
+    "plannedVersusObserved": "The original two-input request-semantics string remains exact as intended scope. It is explicitly separated from the observed early terminal failure."
+  },
+  "findings": [],
+  "historicalCensusBinding": {
+    "priorFailuresCensusAndOpaqueBytesRewritten": false,
+    "priorFilenameSelectedCandidates": 24,
+    "priorOpaqueCandidates": 2,
+    "priorStrictUTF8Candidates": 22,
+    "recordedReceiptBytes": 17373,
+    "recordedReceiptSHA256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284",
+    "referenceAuthenticationStatus": "NOT_REPLAYED_EXACT_SAVED_CENSUS_BOUND",
+    "scope": "Saved before-binding metadata from the earlier completed census; no census, payload or reference authentication was repeated."
+  },
+  "history": {
+    "authorPendingLabelsAndAllFrozenGenerationsPreserved": true,
+    "noOriginalOperationReplay": true,
+    "originalFailureImmutable": true,
+    "reviewerMetadataStops": 0
+  },
+  "kind": "DifferentAuthorSavedDataPeer",
+  "originalJSONReserializedOrMutated": false,
+  "originalRecordBytes": 13885,
+  "privacy": {
+    "ZIPBinaryMemberInventoryNoticePayloadAccess": false,
+    "completeFourFilePublicCohortChecked": true,
+    "hostPathsArgvEnvironmentProcessJobHostReleaseAndRawURLValuesPublished": false,
+    "nanosecondTimestamps": "Preserved exactly as before-only metadata; no fresh filesystem observation.",
+    "originalCensusDeviceInodeModePublished": false,
+    "rawOriginalSerializationRemainsPrivate": true,
+    "safeRelativeNames": "Only the recorded relative member name and original fixture archive path are retained."
+  },
+  "privateProofBindings": {
+    "capture": {
+      "bytes": 6062,
+      "sha256": "45f1a3857691d5c5f5985f98f26f3ab0bf8b00c8a8e0a6e55b0e008d39943309"
+    },
+    "correspondence": {
+      "bytes": 124944,
+      "sha256": "a71c54844023bb502ec23ea04d4330b8382a8c7c34a3341fb871e23cbb7cadb8"
+    },
+    "manifest": {
+      "bytes": 4914,
+      "sha256": "631381c5624fc2abbb2cdaa3f9d1186bf78ddc8e721bc0f5757ed19471102fbb"
+    }
+  },
+  "pureProjectionHelperReuse": {
+    "allBodiesComparedAsInertSource": true,
+    "definitions": 13,
+    "historicalProjectorOrTargetExecuted": false,
+    "independentMethod": "A separate metadata parser preserves raw numeric spellings and byte spans, cross-checks a standard decoder, and verifies every public mapping and original serialization relationship.",
+    "originalLineageIdentity": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "region": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "terminalLFExcluded": true
+  },
+  "recordedElapsedNumericLexemes": {
+    "embeddedOuterElapsed": "0.216331964940764",
+    "outerElapsed": "0.216331964940764",
+    "providerCreatedAt": "1796878677.6998305",
+    "providerDuration": "0.36",
+    "receiptElapsed": "0.07617581600788981",
+    "receiptWorkElapsed": "0.0757530479459092"
+  },
+  "recordedFailure": {
+    "GETs": 0,
+    "archiveMembersExtracted": 0,
+    "completedMemberIdentities": 0,
+    "currentInputIndex": 0,
+    "currentMember": "licensedist/__init__.py",
+    "currentMemberDeclaredBytes": 0,
+    "diagnosticComplete": false,
+    "diagnosticOnly": true,
+    "exactFailureMessage": "Invalid or oversized original artifact member: licensedist/__init__.py",
+    "failureType": "Refusal",
+    "firstZIPDeclaredMemberCount": 5,
+    "firstZIPOpenedRecorded": true,
+    "installations": 0,
+    "memberIdentityReads": 0,
+    "nativeExecutions": 0,
+    "networkCollectorInvoked": false,
+    "newCustodyRows": 0,
+    "operationMode": "TWO_FIXED_ORIGINAL_OPAQUE_ZIP_INNER_NOTICE_DIAGNOSTIC",
+    "originalZIPInputBeforeAfterVerified": false,
+    "outerTarReadOrParsed": false,
+    "providerAndOuterExitCode": 1,
+    "providerStatus": "failed",
+    "receiptStatus": "FAILED",
+    "recordedCompressionMethod": 0,
+    "redirectsFollowed": 0,
+    "retainedNoticeBytes": 0,
+    "retries": 0,
+    "savedCensusAndZIPAfterResults": "NOT_COMPLETED",
+    "secondFixedZIP": "NOT_OPENED",
+    "selectedNoticePayloadReads": 0,
+    "stage": "MEMBER_PREFLIGHT"
+  },
+  "recordedSourceBindings": {
+    "collectorSHA256": "93975ea43f6105c7fc78c67069c319305d87027097344103445d0ebe8aec72c4",
+    "commit": "665fb785dead2beba02bca70b60fe631095bff40",
+    "planSHA256": "c5f5edcb9a3ece1b0923e840421eb1bd88b981b89de9f891e88490835bf21e5d",
+    "sourcePeerSHA256": "a534787f6d45d4abfd6d23afe909941a53b988e74fb5b2f8ee16280d11a02a5b"
+  },
+  "roles": {
+    "author": "mac2_inventory",
+    "differentAuthorReview": true,
+    "reviewer": "quality_upstream",
+    "rootOwnsSoleCanonicalIntakeAndActuals": true
+  },
+  "schemaVersion": 1,
+  "scope": "Lossless saved-record review of one closed original Pip opaque-ZIP inner-notice failure. The target operation was not repeated and no ZIP/bin/member/inventory/notice payload was read or hashed.",
+  "sixOriginalRecords": [
+    {
+      "bytes": 2499,
+      "id": "provider",
+      "sha256": "beeed6bf0ef3054644f05ce00e3e9d5d68192e359572ac32be896e8bad855753"
+    },
+    {
+      "bytes": 2203,
+      "id": "closeout",
+      "sha256": "097b66caddc25b69d520af707590fb419c2ed3c66fdd8e6db9285fc1a1604d07"
+    },
+    {
+      "bytes": 2029,
+      "id": "outer",
+      "sha256": "d1ec521c0c854258fd3659391f91fcaee5ed17a6ff0a1efd7b40e1e0d0f4657b"
+    },
+    {
+      "bytes": 3463,
+      "id": "stdout",
+      "sha256": "fa945ac13204dd768d4939ed00163137dd581fc3d7d7f9a9b8201a1d079424ae"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3691,
+      "id": "receipt",
+      "sha256": "cf4be5169950fa37546984486ca6846593d9828cd613d976b55cd08b87d374f8"
+    }
+  ],
+  "state": "CLOSED_NO_BLOCKING_SAVED_DATA_FINDINGS"
+}

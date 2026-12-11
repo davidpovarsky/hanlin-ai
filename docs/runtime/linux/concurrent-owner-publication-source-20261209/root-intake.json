@@ -1,0 +1,77 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualAuditPerformed": false,
+  "actualPublicationPerformed": false,
+  "allFourPreviousFailedAuditsRemainFailed": true,
+  "auditTemplateSHA256": "3ef9b3c612be92d9e648a48a49a6405685a0afdd3a7b170440f19575a63780e7",
+  "currentAcceptedCustody": 235,
+  "currentSourceTemplateAuthorizedForExecution": false,
+  "currentTemplateUnchanged": true,
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 2795,
+      "path": "preparation/README.md",
+      "sha256": "1cfcedb4a25bb5eee70512d13a46e59f9acd03004d8e8b13e744f46a15ed68ca"
+    },
+    {
+      "bytes": 1500,
+      "path": "preparation/history.json",
+      "sha256": "28de82ea66a3798ccbf54526abf69c611306bf8a8c038aaed8098feab84b5cff"
+    },
+    {
+      "bytes": 1053,
+      "path": "preparation/manifest.json",
+      "sha256": "3693253bc19e2ce69117dd1d8729aedc3c17508cb8ce26e543fcd812c68683ca"
+    },
+    {
+      "bytes": 3403,
+      "path": "preparation/preparation.json",
+      "sha256": "e07bb64108e48dbe7ec7ce86e4a3b2fc2b7283817676176822a2ed02f5cc1d9c"
+    },
+    {
+      "bytes": 1993,
+      "path": "preparation/source-map.json",
+      "sha256": "55992529f14be660a01b2e70f30216fcd36742ed042f57594ea133def482f1b4"
+    },
+    {
+      "bytes": 2307,
+      "path": "preparation/source-reuse.json",
+      "sha256": "62f924c32efbb0c62ead6432d59a902ff813a7908dc7cc8f26f0b5d90b19e4cc"
+    },
+    {
+      "bytes": 2396,
+      "path": "preparation/validation-boundaries.json",
+      "sha256": "6b8ade0dc38eb81bef81b8d21c9e71a3a41f12ed3589a6335b6163bea764aa4a"
+    },
+    {
+      "bytes": 14732,
+      "path": "source-review/concurrent-owner-publication-source-review.json",
+      "sha256": "42f4170dfe92bbc558564f2a1d36deade62263197de524b41e8261526e9171e9"
+    },
+    {
+      "bytes": 361,
+      "path": "source-review/manifest.json",
+      "sha256": "e099b3300c30944069220b472ce33043faf915b9cbb45f8e713fe0f2cb961d50"
+    }
+  ],
+  "finalBindingsSupplied": false,
+  "fullPRZeroOverlapCondition": false,
+  "independentSourceReviewSHA256": "42f4170dfe92bbc558564f2a1d36deade62263197de524b41e8261526e9171e9",
+  "newCustodyRows": 0,
+  "newRequestsFetchesOrGitRefQueries": 0,
+  "parentRootCommit": "e3b735c3a7bbd0942ccb5955200fa25cfaf0e03b",
+  "payloadBytes": 30540,
+  "payloadFiles": 9,
+  "productMergeAuthorized": false,
+  "publisherTemplateSHA256": "f5eef3031787d1e26a4d036a894b67c16ac293bbe3934bd074f4265f2083e9e4",
+  "rawOperationalSourcesAndReadersExcluded": true,
+  "requiredCorrection": "Replace only final stdout with fixed scalar summary; retain full audit and comparison JSON on disk. Exact bound successor and body need focused independent review.",
+  "retainedUTC": "2026-12-09T09:20:46.301264+00:00",
+  "rootReadCompleteSourceAndPeer": true,
+  "schema": 1,
+  "status": "ADAPTIVE_PUBLICATION_SOURCE_RETAINED_CONDITIONAL_ON_SCALAR_STDOUT_SUCCESSOR_AND_FINAL_REVIEW",
+  "unresolved": 31
+}

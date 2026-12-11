@@ -1,0 +1,56 @@
+{
+  "files": [
+    {
+      "bytes": 736,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+      "sha256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673"
+    },
+    {
+      "bytes": 2898,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/README.md",
+      "sha256": "9052ce7ff5948ab9b5149e85bb157e20b0ce6e2057419f7f3dc17cf9fc982748"
+    },
+    {
+      "bytes": 9737,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/specification.json",
+      "sha256": "05042f64ba82fd0377efce9acaee3fe1a7563de812fe83126176248ace1eb56e"
+    },
+    {
+      "bytes": 10603,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/donor-consumed-identity.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2"
+    },
+    {
+      "bytes": 1852,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/feasibility.json",
+      "sha256": "713d734690746ced56cceb10079b62bc55b5339d932bec931509a59d8aba1be9"
+    },
+    {
+      "bytes": 400,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/manifest-revision.patch",
+      "sha256": "995fe4316840a9f6c71f981be96c59a30d4b978d3682d0bfac665c276ba99a62"
+    },
+    {
+      "bytes": 6944,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/published-assets-closure.json",
+      "sha256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2"
+    },
+    {
+      "bytes": 2379,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/xcodebuild-help.json",
+      "sha256": "9bc2cde2daa07218e28310c0ddbab2a5459fd8defff6c1a56a88a8ab0a21d556"
+    },
+    {
+      "bytes": 24847,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/xcodebuild-help.stderr",
+      "sha256": "4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b"
+    },
+    {
+      "bytes": 0,
+      "path": "docs/runtime/linux/simulator-0804-preparation-20261208/xcodebuild-help.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "schema": 1,
+  "scope": "Original simulator0804 candidate source/plan and read-only input/CLI observations; no native acceptance"
+}

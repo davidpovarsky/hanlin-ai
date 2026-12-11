@@ -1,0 +1,15 @@
+test_an_additional_remote_dependency_is_rejected (__main__.FunctionalCheckTests) ... ok
+test_complete_all_phase_keeps_canonical_incomplete_gate_wording (__main__.FunctionalCheckTests) ... ok
+test_failed_or_duplicate_check_cannot_pass (__main__.FunctionalCheckTests) ... ok
+test_jit_or_wrong_kernel_or_incomplete_barrier_is_not_accepted (__main__.FunctionalCheckTests) ... ok
+test_temporary_manifest_uses_one_local_dependency_and_preserves_products (__main__.FunctionalCheckTests) ... ok
+test_zero_or_partial_checks_cannot_pass (__main__.FunctionalCheckTests) ... ok
+test_all_six_linker_binaries_match_fresh_source_archives (__main__.SourceWrapperTests) ... ok
+test_changed_local_framework_and_cross_run_receipt_are_rejected (__main__.SourceWrapperTests) ... ok
+test_mocked_wrapper_uses_finite_canonical_invocation_and_retains_separate_receipts (__main__.SourceWrapperTests) ... ok
+test_swapped_linker_alias_is_rejected (__main__.SourceWrapperTests) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.042s
+
+OK

@@ -1,0 +1,24 @@
+--- a/docs/runtime/linux/simdutf-gcp-source-20261209/collect_simdutf_source.py
++++ b/docs/runtime/linux/simdutf-mac-source-20261209/collect_simdutf_source.py
+@@ -20,9 +20,9 @@
+ import time
+ 
+ 
+-REPO = Path('/mnt/development/projects/hanlin-linux-simdutf-gcp-source-ff770f81')
+-PREFIX = 'docs/runtime/linux/simdutf-gcp-source-20261209'
+-OUTPUT = Path('/mnt/development/projects/hanlin-linux-simdutf-archive-ff770f81-gcp-r1')
++REPO = Path('/Users/m1/builds/hanlin-linux-simdutf-mac-source-ff770f81')
++PREFIX = 'docs/runtime/linux/simdutf-mac-source-20261209'
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-simdutf-mac-execution-ff770f81-r1')
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+ LEDGER_REFERENCE = '4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5'
+ REF_PREFIX = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/'
+@@ -577,7 +577,7 @@
+     started = time.monotonic()
+     deadline = started + WORK_SECONDS
+     closeout_deadline = started + TOTAL_SECONDS
+-    receipt = {'schema': 1, 'unit': 'UNIT7_SIMDUTF_ORIGINAL_RELEASE_ARCHIVE_GCP_R1', 'startedUTC': utc(),
++    receipt = {'schema': 1, 'unit': 'UNIT7_SIMDUTF_ORIGINAL_RELEASE_ARCHIVE_MAC_R1', 'startedUTC': utc(),
+                'controllerCommit': args.expected_commit, 'status': 'FAILED', 'requestCount': 0,
+                'sourceCustodyQualified': False, 'sourceVersion': ORIGINAL_VERSION,
+                'sourceGitRevision': None, 'archiveGitRevisionAsserted': False,

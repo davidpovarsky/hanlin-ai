@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796777951.3475087,
+    "duration_s": 1.04,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-09T00:59:12.431351+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_fae9b9f0b755",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"actions\": [], \"argv\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/ordinary-local-source-batch-20261209/ncurses/collect_support.py\", \"--execute-authorized-once\", \"--expected-commit\", \"1b41c57d91f5c14eaff36560eb115fe2b5c9c894\", \"--expected-spec-sha256\", \"8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964\"], \"collector.stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"collector.stdout\": {\"bytes\": 528, \"sha256\": \"6e6a328246b107eb534e3077cd3676329ae1ba687479e7bb02fda54cdc8971a9\"}, \"collectorSHA256\": \"694c1759ba50a6d2f7d4744e3c5ff1076473baab801211e8f3a194e709738e95\", \"cwd\": \"/Users/m1/builds/hanlin-linux-ci-controls-ff770f81\", \"elapsedSeconds\": 0.8941680830000001, \"environment\": {\"GIT_CONFIG_GLOBAL\": \"/dev/null\", \"GIT_CONFIG_NOSYSTEM\": \"1\", \"GIT_TERMINAL_PROMPT\": \"0\", \"LANG\": \"C\", \"LC_ALL\": \"C\", \"PATH\": \"/usr/bin:/bin:/usr/sbin:/sbin\", \"PYTHONDONTWRITEBYTECODE\": \"1\", \"PYTHONNOUSERSITE\": \"1\", \"TMPDIR\": \"/Users/m1/builds/hanlin-linux-ncurses-local-inputs-dispatch-ff770f81/tmp\"}, \"exitCode\": 0, \"expectedCommit\": \"1b41c57d91f5c14eaff36560eb115fe2b5c9c894\", \"finishedUTC\": \"2026-12-09T00:59:12.414681+00:00\", \"independentSourceReviewSHA256\": \"b78b0180ca31b460d77cb30278de2d9478aeb16a8cc88307591af2c55be38291\", \"killGraceSeconds\": 5, \"outerProcessDeadlineSeconds\": 600, \"ownedLeaderExited\": true, \"pgid\": 99041, \"pid\": 99041, \"retryCount\": 0, \"schema\": 1, \"sourceUnchangedAfter\": true, \"specSHA256\": \"8f2ef2f6c1e0f19d57732f3dd49dc253004b085ecf68b70e40238a60a9d01964\", \"specUnchangedAfter\": true, \"startedUTC\": \"2026-12-09T00:59:11.520445+00:00\", \"terminationGraceSeconds\": 10, \"unit\": \"ORIGINAL_NCURSES_LOCAL_INPUTS_PROFILE\"}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-09T00:59:11.394697+00:00",
+    "status": "succeeded",
+    "timeout_s": 640,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

@@ -1,0 +1,32 @@
+{
+  "aportsCommit": "670c4c332e98ff2e88db95867c088c82161d1cf5",
+  "collectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+  "controllerCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+  "externalCredentialsUsed": false,
+  "hostFreeBytesAtStart": 43799228416,
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 30,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "proposalSHA256": "0e472eac23bc5784bab858ad645a8a2e23b1b28f18b1d57747ccf3cad14d9abb",
+  "proxyEnvironmentIgnored": true,
+  "purpose": "ordinary-exact-busybox-support-custody-unit2",
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "recipeGitBlob": "3f293eaee4a0dd8af2c30242f17fd08c6985d2a1",
+  "recipeSHA256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff",
+  "runtimeOrTestOrArchiveOrSignatureOrIndexExecution": false,
+  "schema": 1,
+  "sourceShellEvaluation": false,
+  "specSHA256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee",
+  "startedAtUTC": "2026-12-08T21:16:55.953412+00:00",
+  "tlsLibrary": "LibreSSL 2.8.3"
+}

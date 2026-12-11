@@ -1,0 +1,87 @@
+{
+  "controller_revision": "055baeaadf88b07f3c7df575d9128b74872630d2",
+  "files": {
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/host-cpu.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/host-cpu.stdout": {
+      "bytes": 67,
+      "sha256": "61b1c0745df5d67461ae081737a608c94a5620d499c4dfca0dd2bd071f618232"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/memory-pressure.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/memory-pressure.stdout": {
+      "bytes": 110,
+      "sha256": "b1254cc9b464954c5c117735c2a982d2440e4734eed41d3e885541856f1e0673"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/metadata-proof.json": {
+      "bytes": 561,
+      "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/original-input-proof.json": {
+      "bytes": 13884,
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/owned-process-observation.json": {
+      "bytes": 225,
+      "sha256": "93e911eda93fc315c864b2ce601a4d9d74c2db7d46775b769dd0c73f6e92d119"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/preflight.json": {
+      "bytes": 3797,
+      "sha256": "6c32a365f0d3a46280fe16fb87d87c342f5fa0929b20585e8243359ab6a53beb"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-after.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-after.stdout": {
+      "bytes": 77,
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-before.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/swap-before.stdout": {
+      "bytes": 77,
+      "sha256": "ef3bd5cf6788f99f2b74eb796c36882f786c3fe53383189a06b59c9942a46143"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/vm-stat.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/vm-stat.stdout": {
+      "bytes": 1247,
+      "sha256": "5ac08bc9dede1c1d48474696178346214373fe8879fe96d76e795e918c0c2523"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/xcode.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/preflight/xcode.stdout": {
+      "bytes": 33,
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-review/closed/r4-query-scope-review-manifest.json": {
+      "bytes": 493,
+      "sha256": "62c962b00439447a2f17e3d1ea72246057267f9d28017af35316c8a36172a061"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-review/closed/r4-query-scope-source-review.json": {
+      "bytes": 14942,
+      "sha256": "7b9830d857e2cd0eb1cabff1179f48609577434d407ca0491eaea6d7456af965"
+    },
+    "docs/runtime/linux/functional-compatibility-source-20261208/query-r4/source-review/r4-source-read-observations/final-frozen-binding.json": {
+      "bytes": 55902,
+      "sha256": "6bb74c8277d57e888b3091df204c7c39ad46c4c56f26573490a9ce342de2b349"
+    }
+  },
+  "peer_manifest_sha256": "62c962b00439447a2f17e3d1ea72246057267f9d28017af35316c8a36172a061",
+  "peer_review_sha256": "7b9830d857e2cd0eb1cabff1179f48609577434d407ca0491eaea6d7456af965",
+  "preflight_sha256": "6c32a365f0d3a46280fe16fb87d87c342f5fa0929b20585e8243359ab6a53beb",
+  "schema": 1,
+  "spec_sha256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea",
+  "status": "REVIEW_CLOSED_NO_EXECUTION_AUTHORIZATION_INFERRED"
+}

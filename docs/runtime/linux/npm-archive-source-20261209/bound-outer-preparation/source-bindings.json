@@ -1,0 +1,48 @@
+{
+  "collectorSource": {
+    "collector": {
+      "path": "collect_source.py",
+      "sha256": "2acf85476333203911ede437bad4e67b249c11606ee37f05f4e467ed6738245a"
+    },
+    "collectorDelta": {
+      "bytes": 13250,
+      "path": "collector-delta.patch",
+      "sha256": "6f540aebe4cfbc49402b747ea19575b1c3736e99fc817adc8fe23d728d9270fb"
+    },
+    "commit": "b54f5613428022e24e0e7e80e4c987b63d719162",
+    "plan": {
+      "path": "plan.json",
+      "sha256": "fd74487bfa3a19274927cc1f514a79374ad6deeaae3e711aea4e440788349a25"
+    },
+    "prefix": "docs/runtime/linux/npm-archive-source-20261209",
+    "worktree": "/Users/m1/builds/hanlin-linux-npm-archive-source-ff770f81"
+  },
+  "currentRoot222IsSeparateAcceptance": true,
+  "declaredActualDispatch": "/Users/m1/builds/hanlin-linux-npm-archive-dispatch-ff770f81",
+  "declaredActualOutput": "/Users/m1/builds/hanlin-linux-npm-archive-ff770f81-r1",
+  "independentReview": {
+    "byteExactCopy": true,
+    "bytes": 15430,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "originalPath": "/Users/m1/builds/hanlin-linux-npm-archive-source-review-ff770f81/closed/npm-archive-source-review.json",
+    "originalReviewDirectoryUnchanged": true,
+    "privateOperationalCopy": "private/root-review/source-review.json",
+    "sha256": "a2776d8dd03e5326bb53f9b136385e192f88d43787e59a06093a1c54e4758ed7"
+  },
+  "newAcceptedRows": 0,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathsDeclaredNotProbed": true,
+  "preparedOuter": {
+    "bytes": 4376,
+    "path": "private/dispatch.py",
+    "sha256": "e5a58b22e63e1f1ff77d32e799c2f8e54da6b8635e5e963415c71a6295389c79"
+  },
+  "schema": 1,
+  "sourceTimeCustody204Unchanged": true,
+  "status": "BOUND_SOURCE_ONLY_PENDING_ROOT_REVIEW_AND_SEPARATE_AUTHORIZATION"
+}

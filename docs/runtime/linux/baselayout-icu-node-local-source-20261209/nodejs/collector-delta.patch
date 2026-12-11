@@ -1,0 +1,189 @@
+--- 8d0ae363524dfd3f16233b7bad224a4143b963a6:docs/runtime/linux/musl-local-inputs-unit6-20261208/collect_support.py
++++ docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One bounded exact-recipe musl local-input custody operation; never applies or executes source inputs."""
++"""One bounded exact-recipe nodejs local-input custody operation; never applies or executes source inputs."""
+ import argparse
+ import base64
+ import datetime
+@@ -19,17 +19,17 @@
+ import urllib.request
+ 
+ REFERENCE = '24aa7058009ff57c1d0363cb8846a91b1dff87ae'
+-LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/lexical-declarations.json'
+-LEXICAL_SHA = 'd75b09a758aa874289447684a65376b0ebca8a0da4e3649b27266168d68e9298'
+-AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/authenticated-source.json'
+-AUTHENTICATION_SHA = 'fe84e2687d7b94031c56dcb6efb9c48d49f411217935d9f36492ff6f26c0ed7a'
+-RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/22-musl-main/APKBUILD'
+-RECIPE_SHA = '51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06'
+-RECIPE_BLOB = '797dcb613e7adfcb0536edf7c5f84585f8bf0d81'
+-APORTS_COMMIT = '68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac'
+-PREFIX = 'docs/runtime/linux/musl-local-inputs-unit6-20261208'
++LEXICAL_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json'
++LEXICAL_SHA = '5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460'
++AUTHENTICATION_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json'
++AUTHENTICATION_SHA = '9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6'
++RECIPE_PATH = 'docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD'
++RECIPE_SHA = 'e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf'
++RECIPE_BLOB = '0a0f012237fa82d42fe1a08e99d62cab30355d12'
++APORTS_COMMIT = '6bdcbceabf866c50d9253a5294be9cbe946b4288'
++PREFIX = 'docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs'
+ REPOSITORY = Path('/Users/m1/builds/hanlin-linux-ci-controls-ff770f81')
+-OUTPUT = Path('/Users/m1/builds/hanlin-linux-musl-local-inputs-ff770f81-r1')
++OUTPUT = Path('/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1')
+ ORIGIN = 'https://gitlab.alpinelinux.org'
+ API_PREFIX = '/api/v4/projects/alpine%2Faports/repository/files/'
+ MAX_RESPONSE = 2 * 1024**2
+@@ -39,23 +39,24 @@
+ CAMPAIGN_SECONDS = 600
+ WORK_SECONDS = 570
+ REQUEST_SECONDS = 20
+-MAX_REQUESTS = 14
++MAX_REQUESTS = 15
+ WRITER = None
+ ALLOWED_FILES = frozenset((
+-    'handle-aux-at_base.patch',
+-    '0001-add-stub-for-pthread_mutexattr_setprioceiling.patch',
+-    '0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch',
+-    'fix-loongarch64-zero-len-extcontext.patch',
+-    'CVE-2026-6042.patch',
+-    'CVE-2026-40200.patch',
+-    'fstatat-null.patch',
+-    'adjust-paths.patch',
+-    'CVE-2026-107891.patch',
+-    'ldconfig',
+-    '__stack_chk_fail_local.c',
+-    'getconf.c',
+-    'getent.c',
+-    'iconv.c',
++    'remove-unused-openssl-config.patch',
++    'fix-shared-simdutf.patch',
++    'ppc64le-adjust-gcc-toc-flags.patch',
++    'crates-auditable.patch',
++    'install-no-build.patch',
++    'v8-riscv-trap-handler.patch',
++    'v8-no-static-zlib.patch',
++    'v8-disable-trap-handler-on-riscv-sv39.patch',
++    'v8-ppc_vsx-inl.patch',
++    'v8-x86_mm_cvtsi128_si64.patch',
++    'v8-yield-processor.patch',
++    'v8-armhf_fixedtag.patch',
++    'v8-s390x_mmap.patch',
++    'v8-maglev-ir-riscv.patch',
++    'v8-temporal-zoneinfo64-length.patch',
+ ))
+ SAFE_HEADER_NAMES = {
+     'date', 'content-type', 'content-length', 'content-encoding', 'etag', 'last-modified',
+@@ -166,7 +167,7 @@
+     raw = (directory / 'specification.json').read_bytes()
+     require(sha(raw) == args.expected_spec_sha256, 'Specification digest mismatch')
+     spec = unique_json(raw)
+-    require(spec['purpose'] == 'exact-musl-local-input-custody-unit6' and spec['schema'] == 1, 'Wrong unit')
++    require(spec['purpose'] == 'exact-nodejs-local-input-custody-profile' and spec['schema'] == 1, 'Wrong unit')
+     require(spec['collector_sha256'] == sha(Path(__file__).read_bytes()), 'Collector digest mismatch')
+     lexical = unique_json(immutable_blob(LEXICAL_PATH, LEXICAL_SHA, 256 * 1024))
+     recipe = immutable_blob(RECIPE_PATH, RECIPE_SHA, 256 * 1024)
+@@ -174,56 +175,58 @@
+     require(hashlib.sha1(b'blob ' + str(len(recipe)).encode() + b'\0' + recipe).hexdigest() == RECIPE_BLOB,
+             'Retained recipe Git blob mismatch')
+     require(authentication['ref'] == authentication['commit_id'] == APORTS_COMMIT
+-            and authentication['file_path'] == 'main/musl/APKBUILD'
++            and authentication['file_path'] == 'main/nodejs/APKBUILD'
+             and authentication['file_name'] == 'APKBUILD'
+             and authentication['content_sha256'] == authentication['decodedSHA256'] == RECIPE_SHA
+             and authentication['blob_id'] == authentication['computedGitBlob'] == RECIPE_BLOB
+             and authentication['size'] == authentication['decodedBytes'] == len(recipe),
+             'Original retained official recipe identity mismatch')
+     declarations = lexical['declarations']
+-    for name, expected in (('pkgname', 'musl'), ('pkgver', '1.2.6'), ('pkgrel', '7')):
++    for name, expected in (('pkgname', 'nodejs'), ('pkgver', '26.13.1'), ('pkgrel', '1')):
+         values = [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name]
+         require(values == [expected], 'Exact retained literal package identity')
+     source = [d for d in declarations if d['name'] == 'source']
+     require(len(source) == 1 and source[0]['simpleLexicalCaptureComplete'], 'One complete retained source declaration')
+     raw_source = source[0]['rawAssignmentOrFirstLine']
+     require(raw_source in recipe.decode('utf-8'), 'Retained source declaration differs from raw recipe')
+-    lines = raw_source.splitlines()
+-    require(lines[0] == 'source="https://musl.libc.org/releases/musl-$pkgver.tar.gz'
+-            and lines[-1].strip() == '"', 'Original literal declaration boundaries')
+-    source_names = [line.strip() for line in lines[1:-1] if line.strip()]
++    require(raw_source == 'source="https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t"',
++            'Exact complete initial declaration including excluded tokens; no evaluation')
++    source_names = ['remove-unused-openssl-config.patch', 'fix-shared-simdutf.patch', 'ppc64le-adjust-gcc-toc-flags.patch', 'crates-auditable.patch', 'install-no-build.patch', 'v8-riscv-trap-handler.patch', 'v8-no-static-zlib.patch', 'v8-disable-trap-handler-on-riscv-sv39.patch', 'v8-ppc_vsx-inl.patch', 'v8-x86_mm_cvtsi128_si64.patch', 'v8-yield-processor.patch', 'v8-armhf_fixedtag.patch', 'v8-s390x_mmap.patch', 'v8-maglev-ir-riscv.patch', 'v8-temporal-zoneinfo64-length.patch']
+     require(len(source_names) == MAX_REQUESTS and set(source_names) == ALLOWED_FILES,
+-            'Exact14 declared local names; no source URL or shell evaluation')
++            'Exact 15 declared initial local names; no source URL or shell evaluation')
+     pairs = re.findall(r'(?m)^([0-9a-f]{128})  ([^\s]+)\s*$', recipe.decode('utf-8'))
+     checksums = {}
+     for value, filename in pairs:
+         require(filename not in checksums, 'Duplicate recipe checksum filename')
+         checksums[filename] = value
+-    require(len(checksums) == 15 and set(checksums) == ALLOWED_FILES | {'musl-1.2.6.tar.gz'},
+-            'Exact original15 checksum rows; archive is excluded from this unit')
++    require(len(checksums) == 17 and set(checksums) == ALLOWED_FILES | {'node-v26.13.1.tar.gz', 'nodejs.pc.in'},
++            'Exact original 17 checksum rows; fixed excluded declarations cannot be requested')
+     checksum_declarations = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(checksum_declarations) == 1
+             and checksum_declarations[0]['interpretation'] == 'LITERAL_ONLY_NO_SHELL_EVALUATION'
+             and re.findall(r'(?m)^([0-9a-f]{128})  ([^\s]+)\s*$',
+                            checksum_declarations[0]['literalValueIfUnambiguous']) == pairs,
+             'Original lexical checksum ledger differs from raw recipe')
+-    expected_inputs = [{'filename': name, 'path': 'main/musl/' + name,
+-                        'url': url_for('main/musl/' + name, APORTS_COMMIT),
++    expected_inputs = [{'filename': name, 'path': 'main/nodejs/' + name,
++                        'url': url_for('main/nodejs/' + name, APORTS_COMMIT),
+                         'expectedSHA512FromExactRecipe': checksums[name],
+                         'expectedBytes': None, 'expectedSHA256': None, 'status': 'NOT_REQUESTED'}
+                        for name in source_names]
+-    require(spec['inputs'] == expected_inputs, 'Exact frozen14-input scope, recipe order and original SHA512')
++    excluded_inputs = frozenset(('$pkgname.pc.in', 'https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz', 'node-v26.13.1.tar.gz', 'nodejs.pc.in'))
++    require(all(row['filename'] not in excluded_inputs for row in spec['inputs']),
++            'Excluded remote/archive/variable tokens or checksum names cannot be requested')
++    require(spec['inputs'] == expected_inputs, 'Exact frozen 15-input scope, original literal order and SHA512')
+     seen = set()
+     for row in spec['inputs']:
+         filename = row['filename']
+         require(filename in ALLOWED_FILES and filename not in seen, 'Unsupported/duplicate support filename')
+         seen.add(filename)
+-        require(row['path'] == 'main/musl/' + filename and row['url'] == url_for(row['path'], APORTS_COMMIT),
++        require(row['path'] == 'main/nodejs/' + filename and row['url'] == url_for(row['path'], APORTS_COMMIT),
+                 'Only exact official support-file API paths are allowed')
+         require(row['expectedSHA512FromExactRecipe'] == checksums.get(filename), 'Exact recipe SHA512 mismatch')
+         require(row['expectedBytes'] is None and row['expectedSHA256'] is None, 'Do not invent uncaptured file hashes')
+     require(seen == ALLOWED_FILES, 'Full frozen support set required')
+-    limits = {'maximum_requests': 14, 'maximum_response_bytes': MAX_RESPONSE,
++    limits = {'maximum_requests': 15, 'maximum_response_bytes': MAX_RESPONSE,
+               'maximum_decoded_bytes': MAX_DECODED, 'maximum_aggregate_response_bytes': MAX_AGGREGATE,
+               'maximum_aggregate_decoded_bytes': MAX_DECODED_AGGREGATE, 'request_seconds': REQUEST_SECONDS,
+               'campaign_seconds': CAMPAIGN_SECONDS, 'work_seconds': WORK_SECONDS, 'closeout_reserve_seconds': 30,
+@@ -437,7 +440,7 @@
+         for candidate in spec['inputs']:
+             require(time.monotonic() < deadline, 'Campaign work deadline reached before next request')
+             count += 1
+-            row = {'origin': 'musl', 'filename': candidate['filename'],
++            row = {'origin': 'nodejs', 'filename': candidate['filename'],
+                    'expectedPath': candidate['path'], 'expectedAportsCommit': APORTS_COMMIT,
+                    'expectedRecipeSHA512': candidate['expectedSHA512FromExactRecipe'],
+                    'requestNumber': count, 'status': 'REQUEST_STARTED',
+@@ -455,9 +458,9 @@
+                               'requestsCompleted': count, 'aggregateResponseBytes': aggregate[0],
+                               'aggregateDecodedBytes': decoded_aggregate[0]}), flush=True)
+         require(count == MAX_REQUESTS and all(r['status'] == 'AUTHENTICATED_EXACT_RECIPE_SUPPORT_CONTENT' for r in rows),
+-                'Exact14-file completion required')
++                'Exact 15-file completion required')
+         require(time.monotonic() < deadline, 'Campaign deadline reached before acceptance')
+-        status = 'ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED'
++        status = 'ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED'
+     except BaseException as error:
+         status = 'FAILED_STOPPED_NO_RETRY'
+         failure = {'type': type(error).__name__, 'message': str(error)}
+@@ -495,7 +498,7 @@
+                           'aggregateDecodedBytes': decoded_aggregate[0], 'failure': failure,
+                           'summarySHA256': sha((out / 'summary.json').read_bytes())}, sort_keys=True), flush=True)
+         signal.setitimer(signal.ITIMER_REAL, 0)
+-    return 0 if status == 'ALL_14_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED' else 1
++    return 0 if status == 'ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED' else 1
+ 
+ 
+ def main():

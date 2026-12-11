@@ -1,0 +1,71 @@
+{
+  "officialRevision": "fb760e6754e21454952fdfe402861e0d4ec54757",
+  "requests": [
+    {
+      "bytes": 349,
+      "contentType": "application/json; charset=utf-8",
+      "date": "Tue, 08 Dec 2026 17:48:34 GMT",
+      "etag": "W/\"1c43fd467f749e1602f8b97f0e994da7281bae2ad3c7f4f93be332fd32ceedb7\"",
+      "file": "official-main-ref.json",
+      "finalURL": "https://api.github.com/repos/actions/runner-images/git/ref/heads/main",
+      "lastModified": "Tue, 08 Dec 2026 15:21:31 GMT",
+      "requestedURL": "https://api.github.com/repos/actions/runner-images/git/ref/heads/main",
+      "sha256": "68b223a5f838dc85460205b4f3942b4a8bf31b00dc63d14571be215be7cb1e61",
+      "startedAt": "2026-12-08T17:48:34.567908+00:00",
+      "status": 200
+    },
+    {
+      "bytes": 17920,
+      "contentType": "text/plain; charset=utf-8",
+      "date": "Tue, 08 Dec 2026 17:48:35 GMT",
+      "etag": "\"2d0d408b862fe47abea9767aabaaa26df349bb05a44349130e900956a04b65f2\"",
+      "file": "official-arm64-readme.md",
+      "finalURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/images/macos/macos-26-arm64-Readme.md",
+      "lastModified": null,
+      "requestedURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/images/macos/macos-26-arm64-Readme.md",
+      "sha256": "9ace65622e45c3a362761e7092766eebf3f78bf3a2917ba83b171a444116a6e3",
+      "startedAt": "2026-12-08T17:48:34.894264+00:00",
+      "status": 200
+    },
+    {
+      "bytes": 19744,
+      "contentType": "text/plain; charset=utf-8",
+      "date": "Tue, 08 Dec 2026 17:48:35 GMT",
+      "etag": "\"0233065a6ed5f206d04bedc48ee991a4da2abe431a660fee26cb63c41479267c\"",
+      "file": "official-image-labels.md",
+      "finalURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/README.md",
+      "lastModified": null,
+      "requestedURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/README.md",
+      "sha256": "602bdf1fe8f61569c2defb1546e5c59736990493983b920d88fdf08b21489d77",
+      "startedAt": "2026-12-08T17:48:34.894782+00:00",
+      "status": 200
+    },
+    {
+      "bytes": 10655,
+      "contentType": "text/plain; charset=utf-8",
+      "date": "Tue, 08 Dec 2026 17:48:35 GMT",
+      "etag": "\"2b5ccfad08fe7c9440e9d0a65409b0e806ba5433ff7f024c85d7db64d21bbd3e\"",
+      "file": "official-toolset-26.json",
+      "finalURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/images/macos/toolsets/toolset-26.json",
+      "lastModified": null,
+      "requestedURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/images/macos/toolsets/toolset-26.json",
+      "sha256": "4eb720be652b8e010db602e54f9b68a2b7553e423a245f7bc1ebbe205223698f",
+      "startedAt": "2026-12-08T17:48:34.905511+00:00",
+      "status": 200
+    },
+    {
+      "bytes": 1063,
+      "contentType": "text/plain; charset=utf-8",
+      "date": "Tue, 08 Dec 2026 17:48:35 GMT",
+      "etag": "\"e961411ea87a5e51de9ad72dcf861420bd6b4db96877c043021abe94ce2cbfa6\"",
+      "file": "official-license.txt",
+      "finalURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/LICENSE",
+      "lastModified": null,
+      "requestedURL": "https://raw.githubusercontent.com/actions/runner-images/fb760e6754e21454952fdfe402861e0d4ec54757/LICENSE",
+      "sha256": "60eb5d7deb8d13876be870afae1481c3b8a9446f062f0d99fdef38ac0945646a",
+      "startedAt": "2026-12-08T17:48:34.920423+00:00",
+      "status": 200
+    }
+  ],
+  "schema": 1
+}

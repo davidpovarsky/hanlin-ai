@@ -1,0 +1,24 @@
+{
+  "actualOperationReplay": false,
+  "classification": "SOURCE_ONLY_AMBIGUOUS_LITERAL_GUARD_STOP",
+  "disposition": "Initial preparation stopped on an ambiguous filename literal before wrapper output. The successor selects the exact existing delta assignment and leaves the separate copy filename unchanged.",
+  "initialMethod": {
+    "bytes": 18683,
+    "sha256": "09b531d08db8fbb228ed4deb7dc1f0ae382cbe429d446c73caab1bb1c4c0d558"
+  },
+  "initialStop": {
+    "bytes": 444,
+    "sha256": "2d42c32878849267c6169b853d3f6093c0b8006c40123ca95ba7b25c183292ab"
+  },
+  "initialWrapperWritten": false,
+  "methodDelta": {
+    "bytes": 3596,
+    "sha256": "735d5dc2886e6d861d397f7941631301c42a654d02e4be3482af247fe73822e0"
+  },
+  "rawHistoryPrivate": true,
+  "schema": 1,
+  "successorMethod": {
+    "bytes": 20446,
+    "sha256": "bff529f00d1ff6af0d536938c2f0ef252022bcbc83639d3833f6095652b192d8"
+  }
+}

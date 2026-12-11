@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "go",
+    "mod",
+    "verify"
+  ],
+  "cleanupSignals": [],
+  "elapsedSeconds": 0.391922292,
+  "error": "RuntimeError: module-verify-r3 exited 1",
+  "exitCode": 1,
+  "finishedAt": "2026-12-08T14:34:21.241440+00:00",
+  "observations": [
+    {
+      "aggregatePCPU": 0.0,
+      "aggregateRSSBytes": 1032192,
+      "at": "2026-12-08T14:34:20.851361+00:00",
+      "elapsedSeconds": 0.001837749999999999,
+      "freeDiskBytes": 15633317888,
+      "memoryFreePercent": 68,
+      "ownAllocatedStorageBytes": 210665472,
+      "ownedProcesses": [
+        {
+          "command": "go",
+          "pcpu": 0.0,
+          "pgid": 21438,
+          "pid": 21438,
+          "ppid": 21437,
+          "rssBytes": 1032192,
+          "started": "Tue Dec 8 15:34:20 2026",
+          "state": "RNs"
+        }
+      ],
+      "ownerProcessGroup": 21438
+    }
+  ],
+  "pid": 21438,
+  "startedAt": "2026-12-08T14:34:20.849531+00:00",
+  "status": "FAILED",
+  "stderr": {
+    "path": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/receipts/module-verify-r3.stderr.txt",
+    "sha256": "c3bcaf47f5d858302d68e2bfcb0b26c7e6b6c873a7e876ab375b9a933876ca4b"
+  },
+  "stdout": {
+    "path": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/receipts/module-verify-r3.stdout.jsonl",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

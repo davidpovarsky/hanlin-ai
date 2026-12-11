@@ -1,0 +1,66 @@
+{
+  "at": "2026-12-08T16:02:44.165233+00:00",
+  "bounds": {
+    "buildCompilerJobs": 2,
+    "buildTimeoutSeconds": 180,
+    "eachRuntimeTimeoutSeconds": 60,
+    "maximumOwnedAllocatedBytes": 1073741824,
+    "maximumOwnedRSSBytes": 2147483648,
+    "minimumFreeDiskBytes": 6442450944,
+    "nice": 19,
+    "runtimeProcesses": 2
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 65%\n"
+    },
+    {
+      "command": [
+        "/usr/sbin/sysctl",
+        "hw.memsize",
+        "hw.ncpu",
+        "vm.swapusage"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "hw.memsize: 17179869184\nhw.ncpu: 10\nvm.swapusage: total = 2048.00M  used = 1120.62M  free = 927.38M  (encrypted)\n"
+    },
+    {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   340962.\nPages active:                                 145300.\nPages inactive:                               177187.\nPages speculative:                              2950.\nPages throttled:                                   0.\nPages wired down:                             182818.\nPages purgeable:                                 437.\n\"Translation faults\":                    54022484509.\nPages copy-on-write:                      1698725168.\nPages zero filled:                       22641018510.\nPages reactivated:                        3160243333.\nPages purged:                              179691519.\nFile-backed pages:                            222890.\nAnonymous pages:                              102547.\nPages stored in compressor:                   554679.\nPages occupied by compressor:                 165831.\nDecompressions:                           2881020440.\nCompressions:                             4200701141.\nPageins:                                  2677157585.\nPageouts:                                   10854275.\nSwapins:                                    42407066.\nSwapouts:                                   51074441.\n"
+    }
+  ],
+  "freeDiskBytes": 57236455424,
+  "host": "Mac1",
+  "processObservation": {
+    "command": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,pgid=,rss=,pcpu=,comm="
+    ],
+    "exit": 0,
+    "notAJobCountGate": true,
+    "relevantRows": [
+      "77434     1 77434    144   0.0 /usr/libexec/swiftuitraced"
+    ],
+    "stderr": ""
+  },
+  "purpose": "read-only capacity and ownership preflight for one frozen pairing fixture",
+  "pythonExecutable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+  "sourceCommit": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+  "specSHA256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
+  "trackedSourceStatus": "",
+  "workspace": "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81",
+  "workspaceExists": false,
+  "workspaceResolvesExactly": true
+}

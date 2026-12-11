@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "bytes": 14016,
+      "path": "musl-unit5-source-review.json",
+      "sha256": "527fac20ba6ea1d3a937b5092a0610ec9af8e7443a35a82689cc5426b84f95e8"
+    },
+    {
+      "bytes": 8958,
+      "path": "../musl-unit5-source-observations/derive-source-reference-bindings.py",
+      "sha256": "64fc412b36c81c1f572715d49a7a8940d2a06218562d08c2ccde1b78d0c80140"
+    },
+    {
+      "bytes": 439,
+      "path": "../musl-unit5-source-observations/derived-reader-result.json",
+      "sha256": "c46550ea066d8b620ed916b293d4d6ee9b544352b6334b1ec289dce67073211d"
+    },
+    {
+      "bytes": 7267,
+      "path": "../musl-unit5-source-observations/derived-source-reference-bindings.json",
+      "sha256": "ed15e6513d8c9926bcb147618c65f0e78b9782552db1b0f80281d9ba0ae03186"
+    },
+    {
+      "bytes": 79060,
+      "path": "../musl-unit5-source-observations/frozen-baseline-and-original-references.json",
+      "sha256": "e80cd1118e07661397dc7a7fe34073ed782793af34a46fc8682c3accc8bbcdf5"
+    },
+    {
+      "bytes": 93965,
+      "path": "../musl-unit5-source-observations/frozen-source-plan-and-references.json",
+      "sha256": "d1cf76e3858dc0a8d55daf77b3fad1d2a5193b325a00fcb7d6cb42c9a35d3b7b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact attributed UNIT5 source-only review and read-only observations; preserve relative layout and original bytes."
+}

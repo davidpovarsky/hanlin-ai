@@ -1,0 +1,204 @@
+{
+  "baseCommit": "efd7dc9a00fd88c836d8e9f8e8f180705898bc11",
+  "cohorts": [
+    {
+      "activationPerformed": false,
+      "authorSHA256": "70124154812fbda755eb33b753bc94ee5b202f3293ef53b4ff1a68053afa5840",
+      "credentialValuesOrAccessRulesChanged": false,
+      "currentObservedMainCommit": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "currentObservedTrustedConsumerPin": "884c41d039dfbf276af4c12299d84ac4c981e082",
+      "duplicateHelperUnused": true,
+      "exactSecretMetadata404Meaning": "ABSENT_OR_INACCESSIBLE_NOT_PROOF_OF_ABSENCE_OR_RIGHTS",
+      "historicalAuthenticatedTestsAreNotNewRuns": true,
+      "key": "existing-upstream-activation",
+      "mainDedicatedCredentialAndAttemptMappingAlreadyPresent": true,
+      "originalImplementationCommit": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+      "peerSHA256": "42e3a356509a854eda59f0606c87dba530026ccd4d97a20bed6540cecb889f20"
+    },
+    {
+      "UTF8TextAcceptance": false,
+      "arrayLengthDerivations": 6,
+      "key": "node-llhttp-notice-censuses",
+      "laterAcceptingSourceAndActualOutsideThisCohort": true,
+      "llhttpCandidates": 255,
+      "networkGETs": 0,
+      "newCustodyRows": 0,
+      "nodeCandidates": 250,
+      "originalFailedFull32AttemptsPreserved": true,
+      "originalPublicNumericSpans": 113,
+      "outcomeSHA256": "9883c4739817f19dd0d5343b3d60581e4be2ad3a37195ca0a44323c2add214ba",
+      "peerSHA256": "67e3e5af3255ba8ae3a5db2dd8243c60eb0a9f7cfde367fbbec8564e1d574ac8",
+      "privateNumericCatalogue": 244,
+      "retainedNoticePayloadBytes": 0,
+      "status": "COMPLETED_NONACCEPTING_CENSUSES",
+      "typedMappings": 290
+    },
+    {
+      "GETs": 1,
+      "HTTPStatus": 302,
+      "LocationValueFieldCountAndDestination": "UNKNOWN",
+      "archiveChecksumAcceptance": false,
+      "archiveRootObserved": false,
+      "emptyEntityIsRecipeArchive": false,
+      "follows": 0,
+      "key": "c-ares-original-failure",
+      "originalPublicNumericSpans": 27,
+      "outcomeSHA256": "254d8125efe7b469bc33d5f584453057419dd87ac02bdb79b8b66abae8c2ff0c",
+      "peerSHA256": "cad61c29d192baae7c69bb65e681b9983e5a6f95ee13f2046979f8b43e950d69",
+      "privateOriginalNumericTokens": 63,
+      "retries": 0,
+      "savedResourceDriftPrivateNoContinuousQuotaClaim": true,
+      "status": "FAILED",
+      "typedMappings": 98
+    },
+    {
+      "allowanceReduced": false,
+      "authorSHA256": "d51ef6886ab44223a17582196b8b4432be2e158a679db88345b0736af41b1be2",
+      "completeAnonymousExpandedTarStillCreated": true,
+      "freshAdmissionOrPeakMeasurement": false,
+      "key": "full-notice-allocation",
+      "ownDiskMiB": 1856,
+      "peerSHA256": "59589ff878b31834c16ea415d965f9ae9bf45a26ff8d6e0d33c4961f974d9b23",
+      "rootSuppliedRAMMiB": 1024,
+      "sourcePreflightBytes": 1946157056,
+      "status": "RETAIN_ORIGINAL_ALLOWANCES",
+      "wholeOperationHardQuotaClaimed": false
+    }
+  ],
+  "custody": {
+    "authorityBytes": 8510,
+    "authoritySHA256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e",
+    "newCustodyRows": 0,
+    "rowsWithCustody": 238,
+    "totalRecipeRows": 266,
+    "unresolved": 28
+  },
+  "decision": "EVIDENCE_AND_SOURCE_REVIEW_ONLY_NO_CUSTODY_OR_PRODUCT_ACCEPTANCE",
+  "files": [
+    {
+      "bytes": 21550,
+      "path": "docs/runtime/linux/node-llhttp-notice-census-results-20261210/notice-census-outcome.json",
+      "sha256": "9883c4739817f19dd0d5343b3d60581e4be2ad3a37195ca0a44323c2add214ba"
+    },
+    {
+      "bytes": 147902,
+      "path": "docs/runtime/linux/node-llhttp-notice-census-results-20261210/provenance.json",
+      "sha256": "382ea610e20026cbbf92d44ac0cacefec094fa5eed3570dfe99c47a377f7ef1c"
+    },
+    {
+      "bytes": 11298,
+      "path": "docs/runtime/linux/node-llhttp-notice-census-results-20261210/notice-census-author-review.json",
+      "sha256": "e5c2f663fa14b609927969715492c7cd837ad6ae718c14142eb467eab3e6bbc2"
+    },
+    {
+      "bytes": 739,
+      "path": "docs/runtime/linux/node-llhttp-notice-census-results-20261210/manifest.json",
+      "sha256": "effc4ea0f311f27035d33f373dc9b12cae03dab7036d91ecaaf4ee7cc6da4897"
+    },
+    {
+      "bytes": 16031,
+      "path": "docs/runtime/linux/node-llhttp-notice-census-results-peer-20261210/notice-census-saved-data-review.json",
+      "sha256": "67e3e5af3255ba8ae3a5db2dd8243c60eb0a9f7cfde367fbbec8564e1d574ac8"
+    },
+    {
+      "bytes": 339,
+      "path": "docs/runtime/linux/node-llhttp-notice-census-results-peer-20261210/manifest.json",
+      "sha256": "7908967730e4bf171a8f4fcb0b407b472afdfed6ed147f9da2fbcfc93d57cde3"
+    },
+    {
+      "bytes": 8091,
+      "path": "docs/runtime/linux/c-ares-original-gcp-failure-results-20261210/outcome.json",
+      "sha256": "254d8125efe7b469bc33d5f584453057419dd87ac02bdb79b8b66abae8c2ff0c"
+    },
+    {
+      "bytes": 65081,
+      "path": "docs/runtime/linux/c-ares-original-gcp-failure-results-20261210/provenance.json",
+      "sha256": "19224404e44271b224dadf49a480f7ff96ad27f0ebfcd85e8aa67147fdf81fb3"
+    },
+    {
+      "bytes": 9203,
+      "path": "docs/runtime/linux/c-ares-original-gcp-failure-results-20261210/saved-result-author-review.json",
+      "sha256": "7937cd4495e531d1fc18eb3ca816642fc04cacdfc33fd4b8188282515a717888"
+    },
+    {
+      "bytes": 575,
+      "path": "docs/runtime/linux/c-ares-original-gcp-failure-results-20261210/manifest.json",
+      "sha256": "f97a4c6e1ce90a82fcd9f2dc180c269737c05e8b1c54dd7c2c42d221e4820531"
+    },
+    {
+      "bytes": 13296,
+      "path": "docs/runtime/linux/c-ares-original-gcp-failure-results-peer-20261210/c-ares-failed302-saved-data-review.json",
+      "sha256": "cad61c29d192baae7c69bb65e681b9983e5a6f95ee13f2046979f8b43e950d69"
+    },
+    {
+      "bytes": 348,
+      "path": "docs/runtime/linux/c-ares-original-gcp-failure-results-peer-20261210/manifest.json",
+      "sha256": "75d48d8ee39f37bd34032f2e7de16251fa88d4df356b84c6c19d650d3a349c62"
+    },
+    {
+      "bytes": 12150,
+      "path": "docs/runtime/linux/node-llhttp-full-notice-allocation-source-assessment-20261210/node-llhttp-retained-full-notice-allocation-assessment.json",
+      "sha256": "d51ef6886ab44223a17582196b8b4432be2e158a679db88345b0736af41b1be2"
+    },
+    {
+      "bytes": 237,
+      "path": "docs/runtime/linux/node-llhttp-full-notice-allocation-source-assessment-20261210/manifest.json",
+      "sha256": "151e5ff59d2c361636294825696b861ead65e7fefe6c3e27fdfecaa9bad84861"
+    },
+    {
+      "bytes": 14396,
+      "path": "docs/runtime/linux/node-llhttp-full-notice-allocation-source-peer-20261210/node-llhttp-full-notice-allocation-source-review.json",
+      "sha256": "59589ff878b31834c16ea415d965f9ae9bf45a26ff8d6e0d33c4961f974d9b23"
+    },
+    {
+      "bytes": 231,
+      "path": "docs/runtime/linux/node-llhttp-full-notice-allocation-source-peer-20261210/manifest.json",
+      "sha256": "2c5dcdcbb2371dfe0709eeba9fc9ee900c790160133d8ff501b0dcea61a90f75"
+    },
+    {
+      "bytes": 13926,
+      "path": "docs/runtime/linux/existing-upstream-activation-gap-source-assessment-20261210/existing-upstream-activation-gap-assessment.json",
+      "sha256": "70124154812fbda755eb33b753bc94ee5b202f3293ef53b4ff1a68053afa5840"
+    },
+    {
+      "bytes": 226,
+      "path": "docs/runtime/linux/existing-upstream-activation-gap-source-assessment-20261210/manifest.json",
+      "sha256": "bcde1d3c440fe5f9b3434efba4780fbb51e3e608227aed2cbe85c85f1b422ef3"
+    },
+    {
+      "bytes": 14714,
+      "path": "docs/runtime/linux/existing-upstream-activation-gap-source-peer-20261210/existing-upstream-activation-gap-source-review.json",
+      "sha256": "42e3a356509a854eda59f0606c87dba530026ccd4d97a20bed6540cecb889f20"
+    },
+    {
+      "bytes": 229,
+      "path": "docs/runtime/linux/existing-upstream-activation-gap-source-peer-20261210/manifest.json",
+      "sha256": "54f4748d37b25d6951be2507ede0235d6dc2c2f376cdcb3d2868bae7e6b74f1f"
+    }
+  ],
+  "gates": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "engineComparisonAcceptance": false,
+    "legalProductDistributionAcceptance": false,
+    "nativeBinaryBuildOrDeviceAcceptance": false,
+    "signedBuildOrTestFlight": false
+  },
+  "review": {
+    "archivesReopenedForThisIntake": false,
+    "blockingFindings": [],
+    "differentAuthorPeerReportsRead": true,
+    "originalOperationsReplayed": false,
+    "privateSourcePathsAndOriginalOperationalDataExcluded": true,
+    "publicBytesCopiedWithoutReserialization": true,
+    "publicOutcomesAndSourceAssessmentRead": true,
+    "rawOriginalsAndNumericLexemesUnchanged": true,
+    "sourceOrPolicyMutatedByThisIntake": false
+  },
+  "reviewedAtUTC": "2026-12-10T04:25:47.907838+00:00",
+  "rootConversation": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "schemaVersion": 1,
+  "scope": "Four frozen subject cohorts with independent peers: original updater activation gap, two original notice-candidate censuses, original C-ares failed302 actual, and full-notice source allocation. Historical pending/NOT_RUN labels remain byte-exact.",
+  "state": "ACCEPTED_SAFE_EVIDENCE_FOR_CANONICAL_INTAKE"
+}

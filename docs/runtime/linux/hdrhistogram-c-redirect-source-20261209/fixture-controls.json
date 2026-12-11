@@ -1,0 +1,67 @@
+{
+  "acceptance": "A future fixture PASS would not authenticate an upstream archive, add custody, authorize a request or grant legal/product acceptance.",
+  "collectorSHA256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9",
+  "executionAuthorized": false,
+  "fakeDependencies": [
+    "HTTPSConnection",
+    "TLS context",
+    "monotonic clock",
+    "signal.setitimer",
+    "reference authentication",
+    "disk capacity"
+  ],
+  "fixtures": "Owned USTAR/gzip directory plus LICENSE text generated locally only during an explicitly authorized future test.",
+  "futureBudgetIsNotAuthorization": true,
+  "futureBudgetProposalSeconds": 120,
+  "futureExplicitCommand": [
+    "python3",
+    "test_hdr_redirect_transport.py",
+    "--run-controlled-fixtures"
+  ],
+  "limits": "Original target caps remain. The largest negative body fixture is 8 MiB plus one byte; reads stop at the original 8 MiB cap.",
+  "methodCount": 17,
+  "methods": [
+    "test_original_url_direct_200_keeps_checksum_and_inspector",
+    "test_each_exact_allowed_location_reaches_final_digest_and_inspection",
+    "test_nonexact_locations_are_refused_without_normalization_or_connection",
+    "test_missing_duplicate_empty_and_nonascii_location_fields_fail_closed",
+    "test_location_over_cap_retains_only_bounded_identity",
+    "test_other_statuses_do_not_follow_and_keep_original_error_prefix_bound",
+    "test_second_redirect_is_refused_without_a_third_attempt",
+    "test_transport_exception_is_retained_without_retry",
+    "test_shared_deadline_expiry_before_second_connection_stops",
+    "test_second_response_uses_remaining_budget_not_a_fresh_120_seconds",
+    "test_body_read_crossing_shared_deadline_cannot_accept_even_at_eof",
+    "test_declared_compressed_oversize_is_refused_before_body_read",
+    "test_unknown_length_never_reads_past_original_compressed_cap",
+    "test_incomplete_declared_body_is_not_checksummed_or_inspected",
+    "test_recipe_digest_gate_precedes_rename_and_archive_inspection",
+    "test_digest_matching_fixture_with_wrong_root_is_refused_by_original_inspector",
+    "test_original_header_limit_precedes_location_follow"
+  ],
+  "networkRequests": 0,
+  "notExercised": [
+    "main and Git/clean-HEAD admission",
+    "real recipe/API/reference authentication",
+    "actual recipe checksum against an original archive",
+    "original network or DNS",
+    "outer process controls",
+    "actual output directories or host capacity"
+  ],
+  "realCodeWithinFixtures": [
+    "collect finite transport",
+    "digest_file and exact digest comparison against fixture digest",
+    "original unchanged archive/notice inspectors",
+    "owned fixture storage checks"
+  ],
+  "safety": "A socket.create_connection trap rejects unintended real network. Target import requires the future explicit flag and exact adjacent collector SHA. Temporary fixture output is unrelated to either actual r1 or proposed r2.",
+  "schema": 1,
+  "state": "SOURCE_ONLY_NOT_IMPORTED_OR_EXECUTED",
+  "targetImports": 0,
+  "testFile": "test_hdr_redirect_transport.py",
+  "testFileIdentity": {
+    "bytes": 20537,
+    "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+  },
+  "testsRun": 0
+}

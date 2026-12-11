@@ -1,0 +1,25 @@
+{
+  "automaticReplay": false,
+  "blocksDevicePairing": false,
+  "campaignSeconds": 600,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "eligibleToChangeRouting": false,
+  "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+  "formalPhysicalComparisons": [],
+  "invocationSeconds": 45,
+  "mode": "SOURCE_IMPLEMENTATION_NO_EXECUTION_YET",
+  "nativeRoot": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate",
+  "preparedRootReused": false,
+  "purpose": "internal-original-0804-paired-host-comparison",
+  "rawHistoricalLabelsRewritten": false,
+  "rootfsArchive": "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+  "rounds": 35,
+  "schema": 1,
+  "timedPairs": 30,
+  "vmmInputSpec": {
+    "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-spec.json",
+    "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9"
+  },
+  "warmupPairs": 5,
+  "workloadScriptSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2"
+}

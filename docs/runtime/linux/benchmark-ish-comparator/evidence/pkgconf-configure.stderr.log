@@ -1,0 +1,10 @@
+configure: WARNING:
+===================================================================
+Autotools support is deprecated and will be removed in pkgconf 3.1.
+Please migrate to Meson or Muon.
+===================================================================
+
+configure: WARNING: --with-system-libdir is not set, assuming ${exec_prefix}/lib
+configure: WARNING: It is important that this value be properly set for correct behavior!
+configure: WARNING: --with-system-includedir is not set, assuming ${prefix}/include
+configure: WARNING: It is important that this value be properly set for correct behavior!

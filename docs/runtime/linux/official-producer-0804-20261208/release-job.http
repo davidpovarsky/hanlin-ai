@@ -1,0 +1,29 @@
+HTTP/2.0 200 OK
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Cache-Control: private, max-age=60, s-maxage=60
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Tue, 08 Dec 2026 15:05:27 GMT
+Etag: W/"fdf0a5389399642c900d559ed2f6ee98e216c1cd690df1adf899a5fe4d9529d2"
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept, Authorization, Cookie, X-GitHub-OTP,Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Oauth-Scopes: 
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2026-03-10
+X-Github-Edge-Region: switzerlandnorth
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: FEB3:34E333:B516F:128698:6B181CB7
+X-Oauth-Client-Id: 178c6fc778ccc68e1d6a
+X-Oauth-Scopes: gist, read:org, repo, workflow
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 3960
+X-Ratelimit-Reset: 1796742695
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 1040
+X-Xss-Protection: 0
+
+{"id":147472243817,"run_id":48064828297,"workflow_name":"Release","head_branch":"main","run_url":"https://api.github.com/repos/swipt-automation/SwiptermKit/actions/runs/48064828297","run_attempt":1,"node_id":"CR_kwDOVzwi8c8AAAAiVgfcaQ","head_sha":"3e36254af48c34214e739f5b5a0c09ae220a49ca","url":"https://api.github.com/repos/swipt-automation/SwiptermKit/actions/jobs/147472243817","html_url":"https://github.com/swipt-automation/SwiptermKit/actions/runs/48064828297/job/147472243817","status":"completed","conclusion":"success","created_at":"2026-12-08T12:57:00Z","started_at":"2026-12-08T13:07:03Z","completed_at":"2026-12-08T13:08:46Z","name":"release","steps":[{"name":"Set up job","status":"completed","conclusion":"success","number":1,"started_at":"2026-12-08T13:07:03Z","completed_at":"2026-12-08T13:07:04Z"},{"name":"Checkout","status":"completed","conclusion":"success","number":2,"started_at":"2026-12-08T13:07:04Z","completed_at":"2026-12-08T13:07:06Z"},{"name":"Setup Go","status":"completed","conclusion":"success","number":3,"started_at":"2026-12-08T13:07:06Z","completed_at":"2026-12-08T13:07:22Z"},{"name":"Cache Native Build","status":"completed","conclusion":"success","number":4,"started_at":"2026-12-08T13:07:22Z","completed_at":"2026-12-08T13:07:23Z"},{"name":"Build Binary","status":"completed","conclusion":"success","number":5,"started_at":"2026-12-08T13:07:23Z","completed_at":"2026-12-08T13:08:10Z"},{"name":"Download Binary","status":"completed","conclusion":"skipped","number":6,"started_at":"2026-12-08T13:08:10Z","completed_at":"2026-12-08T13:08:10Z"},{"name":"Test Package","status":"completed","conclusion":"success","number":7,"started_at":"2026-12-08T13:08:10Z","completed_at":"2026-12-08T13:08:31Z"},{"name":"Publish Binary","status":"completed","conclusion":"success","number":8,"started_at":"2026-12-08T13:08:31Z","completed_at":"2026-12-08T13:08:36Z"},{"name":"Publish","status":"completed","conclusion":"success","number":9,"started_at":"2026-12-08T13:08:36Z","completed_at":"2026-12-08T13:08:39Z"},{"name":"Post Cache Native Build","status":"completed","conclusion":"success","number":16,"started_at":"2026-12-08T13:08:39Z","completed_at":"2026-12-08T13:08:42Z"},{"name":"Post Setup Go","status":"completed","conclusion":"success","number":17,"started_at":"2026-12-08T13:08:42Z","completed_at":"2026-12-08T13:08:42Z"},{"name":"Post Checkout","status":"completed","conclusion":"success","number":18,"started_at":"2026-12-08T13:08:42Z","completed_at":"2026-12-08T13:08:42Z"},{"name":"Complete job","status":"completed","conclusion":"success","number":19,"started_at":"2026-12-08T13:08:42Z","completed_at":"2026-12-08T13:08:43Z"}],"check_run_url":"https://api.github.com/repos/swipt-automation/SwiptermKit/check-runs/147472243817","labels":["macos-26"],"runner_id":1000001958,"runner_name":"GitHub Actions 1000001958","runner_group_id":0,"runner_group_name":"GitHub Actions"}

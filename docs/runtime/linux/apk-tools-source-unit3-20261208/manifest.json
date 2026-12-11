@@ -1,0 +1,51 @@
+{
+  "entries": [
+    {
+      "bytes": 3980,
+      "gitBlobID": "d95a045f0a807a9f806a5627238deba9bc4c2c67",
+      "path": "README.md",
+      "sha256": "d2e088b3b2927a6a5badbd97e83ba689a9309da356c39a8aeb2b5ffdbd1c3172"
+    },
+    {
+      "bytes": 25381,
+      "gitBlobID": "8d25e1aedf56bc9b422261231aa638634f03f288",
+      "path": "collect_apk_tools_source.py",
+      "sha256": "6e817f9b30604416f945ec2343fb94cc6a4d883e5054e7ad59b976f7cb7f5815"
+    },
+    {
+      "bytes": 427,
+      "gitBlobID": "def814760bd71090c42d53b60fff3f3abe406b67",
+      "path": "collector-correction.diff",
+      "sha256": "de9f3af28eaadb1d26ac1a8e6d1f2c833623d7f4259c6eddf8dc7bc7d38fffe2"
+    },
+    {
+      "bytes": 866,
+      "gitBlobID": "dc5fd1d1cbc4a924142492b9407444fd6cfa6488",
+      "path": "correction.json",
+      "sha256": "54b9985ced487abd5c1a8cd5eb0ca250bc7695d24b91d6f4563bd7feea4d437a"
+    },
+    {
+      "bytes": 4798,
+      "gitBlobID": "c33e9486ad64d7a6c1debeae4630cce17b28b7de",
+      "path": "plan.json",
+      "sha256": "294a0f217421c5e392e75a993574b68b0116fcbb301c042c9a4f0e49bac97d60"
+    },
+    {
+      "bytes": 447,
+      "gitBlobID": "b13c06c3a4c461da8b4b85726db21031c7df923c",
+      "path": "preparation.json",
+      "sha256": "36e498d47adeef9d83fcf10d6abb26e2b98596482ae6209a5365fdb06a5f3464"
+    },
+    {
+      "bytes": 10376,
+      "gitBlobID": "2791728f1361c8d3c5f1eac953a070c476ee63b0",
+      "path": "reference-bindings.json",
+      "sha256": "ddb15f2858a023493a8e702721ccb1c88808b2ad6ce1408f000178c05ec807ea"
+    }
+  ],
+  "excludes": "manifest.json itself",
+  "previousFreezeCommit": "596dea0136837c6a08d590d72b03831da8cbfd65",
+  "schema": 1,
+  "state": "PRE_EXECUTION_SOURCE_FREEZE",
+  "totalBytes": 46275
+}

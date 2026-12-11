@@ -1,0 +1,34 @@
+{
+  "files": [
+    {
+      "bytes": 38906,
+      "path": "closed/attempt-r2-result-review.json",
+      "sha256": "1b5ee4eb0f65893aee1092eb9dcce19045ee1f6e62d4ea0fc5a61ef38e129c33"
+    },
+    {
+      "bytes": 28292,
+      "path": "attempt-r2-read-observations/custody.json",
+      "sha256": "97e305caebdb3872942a648bd5e11f238cd6e95993fd7de6094adb6c90119bff"
+    },
+    {
+      "bytes": 11674,
+      "path": "attempt-r2-read-observations/resource-aggregates.json",
+      "sha256": "264eb336e8d82a0dd8c600fda36ebaba6df0f551da66d0c239ceca2601040d50"
+    },
+    {
+      "bytes": 43628,
+      "path": "attempt-r2-read-observations/resources.json",
+      "sha256": "918e7f735995fed13c46e8e32ea986535d27db513729dd5059ba56bc0ab9af4c"
+    },
+    {
+      "bytes": 11597,
+      "path": "attempt-r2-read-observations/terminal.json",
+      "sha256": "525b7237d68ae8710c8fe7c278e1314339440781881ba1300e0eb8862139b011"
+    }
+  ],
+  "kind": "independent-r2-result-review-retention",
+  "note": "The review and raw observations preserve their actual saved bytes; trailing blank lines are not normalized.",
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "trailingBytesPreserved": true
+}

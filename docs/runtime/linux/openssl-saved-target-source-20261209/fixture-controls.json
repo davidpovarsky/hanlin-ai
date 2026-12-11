@@ -1,0 +1,54 @@
+{
+  "collectorBytes": 43194,
+  "collectorSHA256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb",
+  "exactActualSavedTargetOrExpiryIncluded": false,
+  "executionAuthorization": false,
+  "focus": [
+    "Exact four-file byte/hash and closed-chain identity",
+    "Opaque path/query preservation and authority rejection",
+    "Full120-second window boundary and invalid-clock refusal",
+    "Admission before output access and second check inside original finally",
+    "One controlled GET to saved host/path, original302 refusal and private-marker/receipt boundary"
+  ],
+  "futureInvocation": [
+    "python3",
+    "test_saved_target_binding.py",
+    "--run-controlled-fixtures",
+    "--collector",
+    "EXACT_FROZEN_COLLECTOR_PATH"
+  ],
+  "limitations": [
+    "Local synthetic clocks are not server time or present URL validity.",
+    "A synthetic saved proposal is still not authorization.",
+    "No cryptographic signature validation, live request, real source body/hash/archive acceptance or source-to-binary proof.",
+    "Auth mocked in collect integration; main, root outer, real alarms and process/resource admission are outside these controls."
+  ],
+  "methodCount": 8,
+  "methods": [
+    "test_01_exact_chain_preserves_opaque_path_query_and_safe_identity",
+    "test_02_every_private_record_requires_exact_bytes_and_digest",
+    "test_03_file_type_missing_read_failure_and_cancellation_are_not_accepted",
+    "test_04_hash_bound_records_must_still_form_the_exact_closed_chain",
+    "test_05_exact_fixed_authority_and_byte_identity_reject_alternatives",
+    "test_06_declared_expiry_window_is_strict_and_not_remote_validity",
+    "test_07_expiry_stops_before_allocation_and_is_rechecked_before_request",
+    "test_08_original_collect_uses_one_saved_target_get_and_never_follows"
+  ],
+  "negativeSemanticFixturesKeepDependentHashesConsistent": true,
+  "reusedCoverageOnlyByIdentity": [
+    {
+      "executionRepeated": false,
+      "newBindingCoveredByThatOldResult": false,
+      "resultSHA256": "8442d22316ae4d6ca558aa7a5ca0c84d5dee8f70220ee730996fc2249264e860",
+      "scope": "Existing Location-retention branch8controlled cases"
+    }
+  ],
+  "schema": 1,
+  "sourceAuthoredWithoutTargetImportOrHarnessExecution": true,
+  "state": "NOT_RUN",
+  "syntheticFixturesOnly": true,
+  "temporaryRootResolvedWithinOwnedTemporaryDirectory": true,
+  "testFileBytes": 22329,
+  "testFileSHA256": "302e0f95eb995647bf008b589e418a8345ff90c2a3e2f34c5a93a1c9279bc9d6",
+  "unchangedOriginalAuthTransportArchiveTestsReplayed": false
+}

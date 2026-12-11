@@ -1,0 +1,160 @@
+{
+  "actualAuthorized": false,
+  "admissionBinding": "PENDING_ROOT_HOSTED_RESOURCE_AND_WORKFLOW_QUALIFICATION",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/git-package-source-ci-20261210/collect_git_package_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+  ],
+  "collector": {
+    "bytes": 35357,
+    "sha256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119"
+  },
+  "collectorFilename": "collect_git_package_source.py",
+  "commitBinding": "UNBOUND_PENDING_ROOT_GENUINE_GIT_PACKAGE_SOURCE_COMMIT_GIT_HOSTED_SOURCE",
+  "committedRuntimeFileGuard": "All three runtime inputs must equal genuine Git blobs at the supplied GIT_HOSTED_SOURCE source commit. The unchanged collector also requires a clean checkout and the exact fixed script path.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "externalBoundOwnership": "Root/workflow owns the existing GNU timeout655s TERM plus5s KILL external bound and read-only recorded owned leader/group closure. Source preparation grants no admission.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "UNBOUND_PENDING_ROOT_EXACT_GENUINE_GIT_PACKAGE_PACK",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "referenceBytes": 647032,
+    "syntheticAuthenticationAllowed": false
+  },
+  "historicalPriorUseStatus": "UNKNOWN_NO_EXACT_ACTUAL_STATUS_RECORD_RECOVERED",
+  "historicalProfilesAndAttemptsQualification": "The original GCP Git-package source preparation, prior compatibility blocker and historical Mac-template lineage remain immutable. Historical prior-use status stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever Git package execution claim.",
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "inheritedMacFieldsQualification": "originalMacEntryLineage is retained historical source provenance, not the selected hosted interpreter or an authored new outer.",
+  "inheritedPolicyQualification": "Byte-exact fixed-source-policy.json retains the historical initial GCP rootPolicyAuthority. The selected hosted route is explicit here; the same filename-derived unobserved root policy, original single-GET/HTTP200/zero-follow/zero-retry policy, XZ policy and every guard remain unchanged.",
+  "initialRoute": "INITIAL_HOSTED_ROOT_SELECTED; no automatic fallback",
+  "nativeExporterPrepared": false,
+  "nativeLeafObjectID": null,
+  "nativeObjectCount": null,
+  "newCodecControls": "No controls are defined anew or replayed. The unchanged original XZ source and closed source review remain lineage; root owns any later qualification.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency. The original standard-library lzma helper is reused with the fixed hosted /usr/bin/python3 interpreter; availability and checks remain future-run observations. No install or alternate decoder/interpreter is selected.",
+  "newProfileActualStatus": "NOT_RUN",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalDonorEntry": {
+    "bytes": 3929,
+    "sha256": "ec4dc3d02e6b3c3ecfc2dc3e7d4f43eb68c6643cc4bfe8dab0632c8748d10b18"
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "outerBinding": "No outer is authored here. Root must separately specialize the existing original hosted UNIT7 supervisor, bind genuine GIT_HOSTED_SOURCE and this profile closed source peer, and obtain the existing focused binding review before any actual.",
+  "outerStatus": "NOT_AUTHORED_ROOT_MUST_BIND_EXISTING_ORIGINAL_UNIT7_HOSTED_SUPERVISOR",
+  "packIdentity": null,
+  "plan": {
+    "bytes": 13559,
+    "sha256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "referenceBindings": {
+    "bytes": 2802,
+    "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+  },
+  "referenceRecovery": {
+    "allSevenOriginalBodiesExact": true,
+    "freeze": {
+      "bytes": 2053,
+      "sha256": "dc3d640c5f2049ed88ffcc4efa3acc3741b2846f9b8c6fdc071b588bb9bdbdd4"
+    },
+    "report": {
+      "bytes": 16879,
+      "sha256": "a95fb36ef715a1229d0f0bc4d935725847bb53b29f8257b2b9a85a2cb316931e"
+    }
+  },
+  "rootMustBindBeforeActual": [
+    "Genuine native Git source commit/current parent and seven original reference objects",
+    "Independent source peer and root full review",
+    "Original UNIT7 outer source and exact dependencies",
+    "Fresh root admission using unchanged160MiB/1GiB forecast"
+  ],
+  "runtimeFiles": [
+    "collect_git_package_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "schemaVersion": 1,
+  "selectedSourceParentContext": {
+    "commit": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+    "qualification": "Root-supplied assignment context only. Root must freshly verify the actual canonical parent before any genuine stage. This preparation changes no custody and does not imply the context remains current."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePrefix": "docs/runtime/linux/git-package-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_INITIAL_HOSTED_GIT_PACKAGE_ENTRY_NOT_RUN",
+  "supportFileDisposition": "This operation only; no global missing/absence claim or overwrite of existing custody.",
+  "unit": "UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "workflowCommit": null
+}

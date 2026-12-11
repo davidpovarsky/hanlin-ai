@@ -1,0 +1,43 @@
+{
+  "actualFieldType": "dict",
+  "actualSavedFields": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "literalChecksumRowAccountingOnly": {
+      "acceptedAtSourceFreeze": 201,
+      "conditionalAfterNetbaseAcceptance": 203,
+      "conditionalIfRootSeparatelyAcceptsNode1AndNetbase": 204,
+      "conditionalUnresolvedAfterNetbaseAcceptance": 63,
+      "conditionalUnresolvedIfBothSeparatelyAccepted": 62,
+      "currentRootAcceptedTotalNotAsserted": true,
+      "netbaseAdditionalRows": 2,
+      "separateNode1AddedHere": 0,
+      "total": 266,
+      "withoutReferencedCustodyAtSourceFreeze": 65
+    },
+    "priorSnapshotModified": false
+  },
+  "actualSourcePredicate": "ledger['literalChecksumRowAccountingOnly'] is True",
+  "basis": "Saved record/schema comparison only, independently coincident with parent full-source finding.",
+  "classification": "BLOCKING_PRE_NETWORK_ADMISSION_SCHEMA_MISMATCH",
+  "collectorExecutedToDiagnose": false,
+  "currentSourceRunnableAccepted": false,
+  "effect": "The exact pinned object fails the boolean identity predicate in both profiles before output creation or any request.",
+  "findingID": "GNU12-SOURCE-001",
+  "originalNetbaseTransportPatchExact": false,
+  "pinnedReference": {
+    "bytes": 16546,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/netbase-raw-text-results-20261209/ledger-delta.json",
+    "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+  },
+  "profiles": [
+    "bash9",
+    "readline3"
+  ],
+  "requiredCorrection": "Distinct frozen successor must bind the actual full accounting object and keep the existing 202-to-204 root-intake proof, fail-closed input checks and historical counts unchanged.",
+  "schema": 1,
+  "sourceCommit": "d01f18cb42479c703f76cf66deb6b4cc90527cbe",
+  "sourceFunction": "validate_spec",
+  "sourceLine": 244
+}

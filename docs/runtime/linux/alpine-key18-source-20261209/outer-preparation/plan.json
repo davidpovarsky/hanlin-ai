@@ -1,0 +1,81 @@
+{
+  "KILLGraceSeconds": 5,
+  "SentinelSeconds": 660,
+  "TERMGraceSeconds": 10,
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "distributionAllowed": false,
+    "licenseClearance": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "actualAuthorization": "NOT_PROVIDED",
+  "actualOutputOrOuterCreatedOrProbed": false,
+  "closeoutReserveSeconds": 30,
+  "collector": {
+    "bytes": 41247,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-ff770f81/docs/runtime/linux/alpine-key18-source-20261209/collect_support.py",
+    "sha256": "9b2ed70d10eca8797efad14130d59b965a4bbdbe84049ae3136b7e9177b14bc4"
+  },
+  "expectedControllerCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "fixedSequentialRequests": 18,
+  "freshOutputAbsenceAndCleanSource": "Checked only by the original outer/collector during a separately root-authorized future operation; not probed by this preparation.",
+  "keyBodyReadOrParsingImportSignatureTrustChange": false,
+  "networkRequests": 0,
+  "noRetriesOrAlternateOrRedirect": true,
+  "originalGuardInvoked": false,
+  "outerSeconds": 600,
+  "plannedOriginalArgv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-alpine-key18-source-ff770f81/docs/runtime/linux/alpine-key18-source-20261209/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+    "--expected-spec-sha256",
+    "cc221cd6610e0b657ca07b5ed92fcf58f8e1bf63c08b92ef8d2278a298e0b091"
+  ],
+  "plannedOuterRoot": "/Users/m1/builds/hanlin-linux-alpine-key18-local-inputs-dispatch-ff770f81",
+  "plannedOutputRoot": "/Users/m1/builds/hanlin-linux-alpine-key18-local-inputs-ff770f81-r1",
+  "preparedDispatcher": {
+    "absolutePath": "/Users/m1/builds/hanlin-linux-alpine-key18-outer-preparation-ff770f81/dispatch.py",
+    "bytes": 4195,
+    "path": "dispatch.py",
+    "sha256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6"
+  },
+  "profile": "alpine-key18",
+  "proposedEnvelope": {
+    "actualCapacityObserved": false,
+    "marginBytes": 67108864,
+    "ownedBytes": 67108864,
+    "totalBytes": 134217728
+  },
+  "requestSeconds": 20,
+  "rootMustReconcileActualAcceptedCustodyBeforeResultIntake": true,
+  "rootSoleDispatcher": true,
+  "schema": 1,
+  "sourcePeer": {
+    "bytes": 10177,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/closed/alpine-key18-source-review.json",
+    "sha256": "8e3b964e7e1845c7cbc4f50fb6ee05928aec913ff4ddaf0aab09eec1546b6144"
+  },
+  "sourcePeerManifest": {
+    "bytes": 1514,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-review-ff770f81/closed/manifest.json",
+    "sha256": "979c3091c607869b20a06436b046f52fe616b71067c4083b8c94cd3d8ddeb95d"
+  },
+  "sourcePrefix": "docs/runtime/linux/alpine-key18-source-20261209",
+  "sourceWorktree": "/Users/m1/builds/hanlin-linux-alpine-key18-source-ff770f81",
+  "specification": {
+    "bytes": 16457,
+    "path": "/Users/m1/builds/hanlin-linux-alpine-key18-source-ff770f81/docs/runtime/linux/alpine-key18-source-20261209/specification.json",
+    "sha256": "cc221cd6610e0b657ca07b5ed92fcf58f8e1bf63c08b92ef8d2278a298e0b091"
+  },
+  "status": "SOURCE_PREPARED_ACTUAL_NOT_RUN",
+  "tests": 0,
+  "unit": "UNIT6_ALPINE_KEY18_ORIGINAL_LOCAL_INPUTS",
+  "workSeconds": 570
+}

@@ -1,0 +1,36 @@
+{
+  "freeDiskBytes": 15643234304,
+  "observedAt": "2026-12-08T14:37:52.458936+00:00",
+  "raw": [
+    {
+      "argv": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 68%\n"
+    },
+    {
+      "argv": [
+        "/usr/sbin/sysctl",
+        "vm.swapusage"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "vm.swapusage: total = 2048.00M  used = 1128.62M  free = 919.38M  (encrypted)\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/du",
+        "-sk",
+        "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2"
+      ],
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "205748\t/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2\n"
+    }
+  ],
+  "recordedOwnedIdentitiesChecked": 14,
+  "recordedOwnedIdentitiesStillAlive": []
+}

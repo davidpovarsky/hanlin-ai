@@ -1,0 +1,29 @@
+test_changed_source_head_cannot_enter_controls (__main__.ControlJobTests.test_changed_source_head_cannot_enter_controls) ... ok
+test_exact_read_only_job_captures_source_run_and_raw_suite_evidence (__main__.ControlJobTests.test_exact_read_only_job_captures_source_run_and_raw_suite_evidence) ... ok
+test_failed_suite_retains_raw_failure_and_does_not_run_later_suites (__main__.ControlJobTests.test_failed_suite_retains_raw_failure_and_does_not_run_later_suites) ... ok
+test_missing_required_control_is_a_recorded_failure_without_execution (__main__.ControlJobTests.test_missing_required_control_is_a_recorded_failure_without_execution) ... ok
+test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted (__main__.ControlJobTests.test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted) ... ok
+test_ambiguous_run_is_not_accepted (__main__.DispatcherTests.test_ambiguous_run_is_not_accepted) ... ok
+test_api_failure_does_not_claim_a_successful_dispatch (__main__.DispatcherTests.test_api_failure_does_not_claim_a_successful_dispatch) ... ok
+test_candidate_operations_dispatch_validated_pr_head (__main__.DispatcherTests.test_candidate_operations_dispatch_validated_pr_head) ... ok
+test_candidate_requires_numeric_pr (__main__.DispatcherTests.test_candidate_requires_numeric_pr) ... ok
+test_closed_wrong_base_and_fork_candidates_cannot_dispatch (__main__.DispatcherTests.test_closed_wrong_base_and_fork_candidates_cannot_dispatch) ... ok
+test_invalid_repository_base_or_origin_refuses_before_api (__main__.DispatcherTests.test_invalid_repository_base_or_origin_refuses_before_api) ... ok
+test_missing_correlated_run_has_bounded_observation (__main__.DispatcherTests.test_missing_correlated_run_has_bounded_observation) ... ok
+test_moved_branch_rejected_with_actual_head_receipt (__main__.DispatcherTests.test_moved_branch_rejected_with_actual_head_receipt) ... ok
+test_non_candidate_operations_preserve_base_and_input_receipt (__main__.DispatcherTests.test_non_candidate_operations_preserve_base_and_input_receipt) ... ok
+test_non_candidate_rejects_unexpected_pr (__main__.DispatcherTests.test_non_candidate_rejects_unexpected_pr) ... ok
+test_unreviewed_workflow_refuses_before_dispatch (__main__.DispatcherTests.test_unreviewed_workflow_refuses_before_dispatch) ... ok
+test_branch_operations_select_exactly_one_original_producer (__main__.RoutingTests.test_branch_operations_select_exactly_one_original_producer) ... ok
+test_branch_schedule_retains_original_upstream_path (__main__.RoutingTests.test_branch_schedule_retains_original_upstream_path) ... ok
+test_controls_cannot_route_a_foreign_repository (__main__.RoutingTests.test_controls_cannot_route_a_foreign_repository) ... ok
+test_controls_concurrency_is_separate_and_original_groups_are_unchanged (__main__.RoutingTests.test_controls_concurrency_is_separate_and_original_groups_are_unchanged) ... ok
+test_explicit_controls_select_only_the_read_only_job_on_main_and_branches (__main__.RoutingTests.test_explicit_controls_select_only_the_read_only_job_on_main_and_branches) ... ok
+test_main_manual_operations_run_only_dispatch (__main__.RoutingTests.test_main_manual_operations_run_only_dispatch) ... ok
+test_main_schedule_runs_only_dispatch (__main__.RoutingTests.test_main_schedule_runs_only_dispatch) ... ok
+test_original_source_executor_routing_is_preserved (__main__.RoutingTests.test_original_source_executor_routing_is_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.117s
+
+OK

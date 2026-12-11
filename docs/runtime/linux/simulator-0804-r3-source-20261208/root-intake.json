@@ -1,0 +1,128 @@
+{
+  "actualOperationDispatchedSeparately": "job_6e32b232e219",
+  "actualOutcomeKnownAtIntake": false,
+  "atUTC": "2026-12-08T23:06:00.772542+00:00",
+  "controllerRevision": "ea6c895fca54ada0509859e9acfc695f1d0dde79",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 48084,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "sha256": "7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 11805,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r3.json",
+      "sha256": "7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 3048,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R3.md",
+      "sha256": "fd871693223c5cc80a305bd10ad42d06906825953bef5627ebf0d810b40c6088",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 3301,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/README.md",
+      "sha256": "feb0fc1dd71a2de13fbb8d646483c31baefd75edcfa311beab55120b8cfdc277",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 9236,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/dispatcher-r2-to-r3.diff",
+      "sha256": "65c9d9e93f65fb728c8a59aaeba5861ee6ece3c7b0ecb888ec1c409030b1befb",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 3171,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/manifest.json",
+      "sha256": "3ce60af53bdc8212333ce14db15de7ef586561dd2d964a301973f0b959a3ab33",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 1659,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/review-retention.json",
+      "sha256": "57a0dd70e5a89e6b8624afd74b5b1ee9d82a110384931955e93493e403641112",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 2960,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-qualification.json",
+      "sha256": "91001cdd0b4c3ec344947ebfe945872a93d71e0f1cd932b759dae007226eb3d4",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 2323,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/closed/simulator-0804-r3-source-review-manifest.json",
+      "sha256": "04c2a3ab087219260e23983c9f29795d2e9775abef131a5f598499c566d39e92",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 29396,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/closed/simulator-0804-r3-source-review.json",
+      "sha256": "416f1be42b50d79c169b9be7a83ff598f4d84e19508a06cdf3e67c0643d0db28",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 57558,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/accepted-r2-source-and-unchanged-identities.json",
+      "sha256": "f59d7b4464f8a5cfbfe763b5ee618dddd92ac3ea84d325a9870485ec67dd6a82",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 11474,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/derive-source-delta-bindings.py",
+      "sha256": "9c13d45e68d4fcae2c6a2a2721d6f8538b827aea5da90b6db35ce004b7249cdd",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 437,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/derived-reader-result.json",
+      "sha256": "7683d2dfca1068865eb45d184346b8a8234b370cef4a418261d76bb88a03fabb",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 9340,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/derived-source-delta-bindings.json",
+      "sha256": "5fe79ad1276fd09530ee94ff7691df5f5d857c17766a505c90f767c51450d813",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 3334,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/frozen-prior-diagnosis-inventory.json",
+      "sha256": "b1763832ff33de3f7071f12a2ce469be16eaef8ea456d03036a45c326f1cd7e7",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 55605,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/frozen-prior-diagnosis-text.json",
+      "sha256": "2ca71cf1d2b81b4d9499fa7f96eb5389ebde377602551dcd684f3808b932d452",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 4957,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/frozen-source-inventory.json",
+      "sha256": "a5f521546d750490be147e2d8aaf5fc4a899b1a8c18795d05c3606b5e819b93d",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 56806,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/frozen-source-slice-1.json",
+      "sha256": "2301925de67522ed1283e7236889ee901f2743df71231e679dcc2ab845de41b9",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    },
+    {
+      "bytes": 35101,
+      "path": "docs/runtime/linux/simulator-0804-r3-source-20261208/source-review/simulator-0804-r3-source-observations/frozen-source-slice-2.json",
+      "sha256": "ad9399f21f28c15e8d4b0cb399cdfd1ce8af745ebbc6ae7fab082de343d60f76",
+      "sourceCommit": "aee75dca479b48f1f740c422e7271c1ea529002a"
+    }
+  ],
+  "nativeTestReplay": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "scope": "Exact source and attributed peer intake only; source-review NOT_RUN statements remain historical at their source freeze.",
+  "sourceHead": "aee75dca479b48f1f740c422e7271c1ea529002a"
+}

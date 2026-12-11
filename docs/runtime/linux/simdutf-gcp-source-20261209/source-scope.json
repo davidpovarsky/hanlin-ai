@@ -1,0 +1,89 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualImportsOrTestsOrRequests": 0,
+  "alreadyAcceptedLocalInputsNotRecounted": [],
+  "aportsRevision": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+  "archiveFilename": "simdutf-9.4.0.tar.gz",
+  "archiveFormat": "UNOBSERVED; gzip is a filename hint only",
+  "distributionAllowed": false,
+  "exactRedirectCandidate": "https://codeload.github.com/simdutf/simdutf/tar.gz/refs/tags/v9.4.0",
+  "fixedOriginalURL": "https://github.com/simdutf/simdutf/archive/v9.4.0/simdutf-9.4.0.tar.gz",
+  "installedPackagesInOriginalLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "Apache-2.0 OR MIT",
+      "name": "simdutf",
+      "version": "9.4.0-r0"
+    }
+  ],
+  "literalVersionDeclaration": "pkgver=9.4.0",
+  "literalVersionOccurrencesReplaced": 2,
+  "newBehaviorRequiringIndependentSourceReview": [
+    "Exact simdutf package/API/recipe/one-checksum specialization",
+    "Absence of explicit builddir bound to one fixed unobserved root policy",
+    "One exact unobserved same-repository/tag redirect candidate",
+    "New GCP source/path/unit and success-status identity bindings"
+  ],
+  "newTestsForUnchangedTransport": false,
+  "noticeAndLicenseScope": {
+    "additionalNoticeGuardAdded": false,
+    "declaredLicenseExpression": "Apache-2.0 OR MIT",
+    "licenseClearance": false,
+    "noticeEnumeration": "Unchanged original inspector and limits only; no expected notice filename or completeness assertion.",
+    "originalNoticeMembers": "UNOBSERVED",
+    "recipeLiteralNoticeSourceName": "LICENSE-MIT",
+    "recipeNoticeSourceMemberObserved": false
+  },
+  "originPackage": "simdutf",
+  "productAcceptance": false,
+  "recipe": {
+    "bytes": 1578,
+    "gitBlobID": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/APKBUILD",
+    "sha256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb"
+  },
+  "recipeAuthentication": {
+    "bytes": 1338,
+    "gitBlobID": "d63e28f03f103e07f2b1171487a1d20ae16f9f0a",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/authenticated-source.json",
+    "sha256": "4d7155e6a7dc04e928e619c4b8e0bf42f524b7c0474ef49f2ee3c2ac948233dd"
+  },
+  "recipeBuildAndToolchainDeclarationsRemainUnexecuted": true,
+  "redirectCandidateObserved": false,
+  "remoteImmutableCommitVerified": false,
+  "rootPolicy": {
+    "failClosedEnforcement": "The fixed authenticator requires the pinned recipe to have no explicit builddir and binds ROOT_NAME to simdutf-9.4.0. The unchanged original archive inspector must reject any other top-level root.",
+    "meaning": "Fixed source-policy hypothesis from the simdutf repository name and v9.4.0 tag/version naming convention. No generic evaluator or root discovery is introduced.",
+    "observed": false,
+    "proposedCandidate": "simdutf-9.4.0",
+    "recipeExplicitBuilddir": null,
+    "savedFixed32Candidate": null
+  },
+  "runtimeEngineParserDownloaderAdded": false,
+  "schema": 1,
+  "selectedRowKey": {
+    "declaredSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+    "filename": "simdutf-9.4.0.tar.gz",
+    "originPackage": "simdutf"
+  },
+  "shellEvaluation": false,
+  "sourceCorrespondence": "UNOBSERVED",
+  "sourceSizes": "UNKNOWN",
+  "status": "FIXED_METADATA_QUALIFICATION_SOURCE_ONLY",
+  "successfulReceiptStatus": "ORIGINAL_SIMDUTF_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "wholeChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 68,
+      "declaredSHA512": "5e86ee1664ec9d6116ced0d896d0f9a7579e7ddafd98db11ace23d98f3d761b116203f512df160e6b0a7696d015a4a92e04183f01d4bb55915c2c217685db254",
+      "filename": "simdutf-9.4.0.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    }
+  ],
+  "wholeChecksumUniverseCount": 1,
+  "wholeRawInitialSourceDeclaration": "source=\"https://github.com/simdutf/simdutf/archive/v$pkgver/simdutf-$pkgver.tar.gz\n\t\""
+}

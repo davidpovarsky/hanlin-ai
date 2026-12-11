@@ -1,0 +1,20 @@
+{
+  "kind": "read-only-actual-result-observation",
+  "toolResult": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r6",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_dce2e4ce32af4fedb6b305acfe13f591/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 268, in run_path\n    return _run_module_code(code, init_globals, run_name,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 97, in _run_module_code\n    _run_code(code, mod_globals, init_globals,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/runpy.py\", line 87, in _run_code\n    exec(code, run_globals)\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_dce2e4ce32af4fedb6b305acfe13f591/script.py\", line 81, in <module>\n    assert not mismatches\nAssertionError",
+    "duration": 0.07,
+    "returncode": 1,
+    "hub_request_id": "hreq_c4810fd5207f4bbc"
+  }
+}

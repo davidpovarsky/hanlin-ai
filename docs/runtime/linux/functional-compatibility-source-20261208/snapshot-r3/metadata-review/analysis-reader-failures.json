@@ -1,0 +1,13 @@
+{
+  "scope": "Read-only reviewer parser corrections only; no product, guest, signature or payload action",
+  "r1": {
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8113a0c1c6094deb967f4cb674b8964f/script.py\", line 223, in <module>\n    main()\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_8113a0c1c6094deb967f4cb674b8964f/script.py\", line 159, in main\n    assert row['providerPriority'] == (int(before['k'][0]) if 'k' in before else None), name\nAssertionError: busybox-binsh",
+    "reason": "Catalog providerPriority is a textual numeric value, not necessarily a JSON integer"
+  },
+  "r2": {
+    "exit": 1,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_52c2e616fe61463d88796a6ce3bf6273/script.py\", line 226, in <module>\n    main()\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_52c2e616fe61463d88796a6ce3bf6273/script.py\", line 162, in main\n    assert row['providerPriority'] is None, name\nKeyError: 'providerPriority'",
+    "reason": "No priority field is represented as either absent or null; both correspond to no k field in the original index"
+  }
+}

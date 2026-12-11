@@ -1,0 +1,12 @@
+{"at":"2026-12-08T12:34:06Z","check":"jitless","enabled":false,"prepared":false,"status":"passed"}
+{"at":"2026-12-08T12:34:06Z","check":"rootfs","seconds":0.084333249999999998,"status":"passed"}
+{"at":"2026-12-08T12:34:06Z","check":"native_boot","device_kind":"macOS_host_not_iOS","kernel_mode":"native","seconds":0.20295949999999999,"status":"passed"}
+{"all_ready_before_release":true,"at":"2026-12-08T12:34:06Z","check":"concurrent_process_barrier","count":8,"output":["CONCURRENT_0_OK\r\n","CONCURRENT_1_OK\r\n","CONCURRENT_2_OK\r\n","CONCURRENT_3_OK\r\n","CONCURRENT_4_OK\r\n","CONCURRENT_5_OK\r\n","CONCURRENT_6_OK\r\n","CONCURRENT_7_OK\r\n"],"scope":"one_native_runtime_eight_guest_processes","seconds":0.19868754199999999,"status":"passed"}
+{"at":"2026-12-08T12:34:06Z","check":"process_pty_exit","output":"HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n","seconds":0.13294104200000001,"status":"passed","streams":"combined_pty_not_separate","termination":"exited(7)"}
+{"at":"2026-12-08T12:34:06Z","bytes":29,"check":"file_roundtrip","status":"passed"}
+{"at":"2026-12-08T12:34:07Z","check":"host_mount_boundary","output":"HANLIN_ALLOWED_FIXTURE\r\n\/bin\/sh: line 2: can't create \/mnt\/host-fixture\/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n","status":"passed"}
+{"at":"2026-12-08T12:34:08Z","check":"guest_loopback","host_forwarding_enabled":false,"output":"LOOPBACK_OK\r\n","status":"passed","termination":"exited(0)"}
+{"at":"2026-12-08T12:34:08Z","check":"cancel_process","mechanism":"upstream_process_signal_not_task_cancel","seconds":0.00039354199999999998,"status":"passed","termination":"signaled(SwiptermKit.LinuxSignal(rawValue: 9))"}
+{"at":"2026-12-08T12:34:08Z","check":"suspend_resume","seconds":0.153266333,"status":"passed"}
+{"at":"2026-12-08T12:34:08Z","check":"shutdown","seconds":0.026693874999999999,"status":"passed"}
+{"at":"2026-12-08T12:34:08Z","check":"poc","g0":"blocked_external_license_model","g1":"incomplete_physical_device_and_rebuild","not_claimed":["Hanlin integration","iOS device acceptance","source rebuild reproducibility","performance comparison","separate stdout stderr","outbound network policy"],"status":"passed"}

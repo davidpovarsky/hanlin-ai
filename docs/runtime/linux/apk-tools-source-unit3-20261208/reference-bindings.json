@@ -1,0 +1,207 @@
+{
+  "canonicalReferenceCommit": "fe523a7b137c0f84faa3c6e42e0fc3b23a4220a4",
+  "documents": [
+    {
+      "bytes": 1924,
+      "gitBlobID": "430536bf99d6357c2d787f57ba931b83514caf65",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-aports-reference.json",
+      "sha256": "5bf07dfe73a8cc177f68e90567d85a1d76241b249c16dfdbf0c49d978ffddd70"
+    },
+    {
+      "bytes": 3964,
+      "gitBlobID": "49dd0107064b3a68c01f425a54f304aaec75e172",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools.APKBUILD",
+      "sha256": "eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054"
+    },
+    {
+      "bytes": 5721,
+      "gitBlobID": "dfe0d648650d40551f3a955347e4a7e453fc8564",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools.APKBUILD.api.json",
+      "sha256": "b2f13abc6d1e13f14baa529a1455b030abb5f90ce7bb0e95e22f5166aa910230"
+    },
+    {
+      "bytes": 3276,
+      "gitBlobID": "cdbdd8be52158611108c185a9919911d0a7fc011",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/tag-receipt.json",
+      "sha256": "b10b6d45aee5c318b11aa52eea810f52f07adad1e4d9b6e4e90ae5f26a4df5fd"
+    },
+    {
+      "bytes": 1727,
+      "gitBlobID": "c17fe4c452968dedfa2d984bcf9588e89f1c495f",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/tag.body",
+      "sha256": "b766afee3d411df83b8b79df5e7aae9422323bddd0dbb7bd027f11f29b73186a"
+    },
+    {
+      "bytes": 5863,
+      "gitBlobID": "f04c876d10461d4189a06a416fb2ecdadc6e7bc1",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/file-receipts.json",
+      "sha256": "3f9aaba92c52b41d6ba1e74639ea7bce06536a0e27302093fe84fe7123b72068"
+    },
+    {
+      "bytes": 1856,
+      "gitBlobID": "ff7bcdc1fb2b05b07790be84ba6819ecd3a7eff9",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/license-reference-receipt.json",
+      "sha256": "4f437c56bd710ae63ec8cb99894f38fc5f141c6f35f68caf21553583e4b75c49"
+    },
+    {
+      "bytes": 84267,
+      "gitBlobID": "b633099814d8be1893034dec93f5e44ef66b1857",
+      "path": "docs/runtime/linux/apk-source-recovery-proposal-20261208/proposal.json",
+      "sha256": "0e472eac23bc5784bab858ad645a8a2e23b1b28f18b1d57747ccf3cad14d9abb"
+    }
+  ],
+  "members": [
+    {
+      "bytes": 17622,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/LICENSE",
+      "gitBlobID": "5effc0590a33ad60c1cba6682e347ed6d92b5384",
+      "memberPath": "apk-tools-v3.0.11/LICENSE",
+      "sha256": "b3c87315aae4c9f276c37168f2655dd8bd990544d7a0bbfb929664155c7ab257"
+    },
+    {
+      "bytes": 2699,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/doc/apk-add.8.scd",
+      "gitBlobID": "35df5b87453f1ea9057b0f7af9199f2cc8dbd207",
+      "memberPath": "apk-tools-v3.0.11/doc/apk-add.8.scd",
+      "sha256": "d55e223dca4b2bd5b5b3b067e50d3380a6713788e109cfc24ade845b22c336de"
+    },
+    {
+      "bytes": 1421,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/doc/apk-fetch.8.scd",
+      "gitBlobID": "08c3042f62c1a5faa8a663cdff6942222c1ddd7f",
+      "memberPath": "apk-tools-v3.0.11/doc/apk-fetch.8.scd",
+      "sha256": "489623e5cbd35e8e9561ce1987ec5094297ceacb9d2ec8b9225b3e77650a790c"
+    },
+    {
+      "bytes": 4315,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/doc/apk-query.8.scd",
+      "gitBlobID": "68db7cfb2bd7c28271e08afabb771074d3bbce10",
+      "memberPath": "apk-tools-v3.0.11/doc/apk-query.8.scd",
+      "sha256": "add71c84998d9610b1931fa1f15ad6c40f6c0cbe374eeb7b5ff70ae96d3ea40a"
+    },
+    {
+      "bytes": 4026,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/doc/apk-repositories.5.scd",
+      "gitBlobID": "463953ec641dd963ea7c9f15128660f7bc4885b5",
+      "memberPath": "apk-tools-v3.0.11/doc/apk-repositories.5.scd",
+      "sha256": "ecd00e63949227c94d81c39b77af3462e05bf14d5a7c0a7a034394c435b4b90f"
+    },
+    {
+      "bytes": 555,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/doc/apk-verify.8.scd",
+      "gitBlobID": "dcd7af1c938955e32090f9891c3ef76cb7c7fff9",
+      "memberPath": "apk-tools-v3.0.11/doc/apk-verify.8.scd",
+      "sha256": "e3e725717b86fd7971d02488b4e8b5dd3ae8d1957b866239af25a322f2199717"
+    },
+    {
+      "bytes": 17992,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/doc/apk.8.scd",
+      "gitBlobID": "b73dcd4f97aa11b55e58d9ecf6c50c31f32ef853",
+      "memberPath": "apk-tools-v3.0.11/doc/apk.8.scd",
+      "sha256": "7133bd01121dd11131b299966191162a51aa84dc035687d64d3ab39d9d35f659"
+    },
+    {
+      "bytes": 20699,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/apk.c",
+      "gitBlobID": "88c2e8864b4ce5e997adea6dbfedaee8e99f41fe",
+      "memberPath": "apk-tools-v3.0.11/src/apk.c",
+      "sha256": "929d3ae791aaf8fa7f3ae0881e307822ca0b38bb08a3debc23038d4d7115e5d9"
+    },
+    {
+      "bytes": 11026,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/apk_database.h",
+      "gitBlobID": "af1ded3c397c214050414e687016589cf0af569e",
+      "memberPath": "apk-tools-v3.0.11/src/apk_database.h",
+      "sha256": "c3c62362e1629e4672d44529315cc90356c84184ebddbb01f550907ee076d94e"
+    },
+    {
+      "bytes": 2401,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/apk_extract.h",
+      "gitBlobID": "d44e1514c98c6fea6d11bcda01d31e7a52401546",
+      "memberPath": "apk-tools-v3.0.11/src/apk_extract.h",
+      "sha256": "2c1a940dfc5333e46f3b77601076b72c6d28fa876705b8e96d943f29ad9fa242"
+    },
+    {
+      "bytes": 5607,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/app_add.c",
+      "gitBlobID": "fdcef7ab1978793b894809ab2364d87a5208cdba",
+      "memberPath": "apk-tools-v3.0.11/src/app_add.c",
+      "sha256": "86783ad74977093c756311251296e456e0755625d9bb90cc11a974b081fd7509"
+    },
+    {
+      "bytes": 9162,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/app_fetch.c",
+      "gitBlobID": "bd2796c5aaa946ef9dd8f07e0ca7d9001dcd22e2",
+      "memberPath": "apk-tools-v3.0.11/src/app_fetch.c",
+      "sha256": "12e4a222fbdf1702f469082bfc6b7c280b0d0135cc59c7441ad53621d2ccc8e1"
+    },
+    {
+      "bytes": 581,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/app_query.c",
+      "gitBlobID": "080802026aea86ae22520311942138f90ad3411a",
+      "memberPath": "apk-tools-v3.0.11/src/app_query.c",
+      "sha256": "06113d15a8613c82b3b46ed76ee01eea7ed3d0365db2b1d3c6c61130155a4df6"
+    },
+    {
+      "bytes": 28573,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/commit.c",
+      "gitBlobID": "6f6f313636d0222121d88bd1f5e9bfec6296b2ef",
+      "memberPath": "apk-tools-v3.0.11/src/commit.c",
+      "sha256": "d1ffe78256e6d9b061be8cecee94f3076b665b1de830fbc3156107a8405edd24"
+    },
+    {
+      "bytes": 5460,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/context.c",
+      "gitBlobID": "cd37697a7fa69526e74769b09a42fe407dc60759",
+      "memberPath": "apk-tools-v3.0.11/src/context.c",
+      "sha256": "c1f1ab151ac57d6ea91b4720f9164ea3596f0e239cc8fd79747d842ebb477978"
+    },
+    {
+      "bytes": 106559,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/database.c",
+      "gitBlobID": "5300b6e9cab164b71c98b6bee29029089e5bed80",
+      "memberPath": "apk-tools-v3.0.11/src/database.c",
+      "sha256": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4"
+    },
+    {
+      "bytes": 11980,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/extract_v2.c",
+      "gitBlobID": "3f82ef418a9218119f37f5601ad46ff4dddd2c1b",
+      "memberPath": "apk-tools-v3.0.11/src/extract_v2.c",
+      "sha256": "52e2bf1306cf45d55632742f5a6da96e8d2ede47cb92bee50aecb54df5625e90"
+    },
+    {
+      "bytes": 5367,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/io_url_libfetch.c",
+      "gitBlobID": "2ba37699c0b18aa40408d82489de28d11e367d60",
+      "memberPath": "apk-tools-v3.0.11/src/io_url_libfetch.c",
+      "sha256": "10c9186a10a3810eb89e71f65782161ed420fd399ed614a27a48cffab27b2a11"
+    },
+    {
+      "bytes": 32874,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/package.c",
+      "gitBlobID": "11fe20be7ad5600e9a962871c86c7b838a55fc4d",
+      "memberPath": "apk-tools-v3.0.11/src/package.c",
+      "sha256": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228"
+    },
+    {
+      "bytes": 32079,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/query.c",
+      "gitBlobID": "ff450c6bf22b37ea2f85c0f0f3cb3e01d451e96b",
+      "memberPath": "apk-tools-v3.0.11/src/query.c",
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    {
+      "bytes": 39037,
+      "canonicalPath": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original/src/solver.c",
+      "gitBlobID": "c14567ba7d4c5af04fb4ffbe16696ba8fb89836c",
+      "memberPath": "apk-tools-v3.0.11/src/solver.c",
+      "sha256": "cd58953bb4ee16394c3ff42a98a6148a8ea79a955807fe38d92698b2394053b9"
+    }
+  ],
+  "originalSourceRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "referenceMemberBytes": 360035,
+  "referenceMemberCount": 21,
+  "schema": 1,
+  "scope": "Existing immutable retained references only; no new API lookup, signature verification, archive request or source execution"
+}

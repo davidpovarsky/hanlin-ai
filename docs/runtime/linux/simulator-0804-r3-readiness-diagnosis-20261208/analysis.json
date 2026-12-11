@@ -1,0 +1,331 @@
+{
+  "G0_accepted": false,
+  "G1_accepted": false,
+  "actual_outcome_commit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+  "current_candidate_simulator_acceptance": false,
+  "disposition": "COMMAND_DEADLINE_DURING_REPORTED_SIMULATOR_DATA_MIGRATION; UNDERLYING_MIGRATION_CAUSE_NOT_ESTABLISHED",
+  "distribution_allowed": false,
+  "evidence_limits": [
+    "No original Simulator diagnostic service logs, plugin trace, crash report or live all-services probe was requested or read.",
+    "No conclusion about other owners, total host CPU contention, eventual migration completion, physical-device behavior or product compatibility follows.",
+    "No longer timeout, reset, erase, restart, alternate runtime, privilege or entitlement change, new source version or R4 operation was prepared or executed."
+  ],
+  "next_decision": "Root may separately decide whether any narrowly scoped follow-up observation or operation is warranted. No actual follow-up is authorized or implied here.",
+  "product_acceptance": false,
+  "raw_status_analysis": {
+    "addressbook_migrator_first": {
+      "elapsed": "00:20",
+      "messages": [
+        "Waiting on Data Migration"
+      ],
+      "migration_elapsed": "00:17 seconds",
+      "reason": "Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)",
+      "source_line": 101,
+      "status": "2",
+      "terminal": "NO",
+      "time": "2026-12-08 23:05:28 +0000"
+    },
+    "addressbook_migrator_last": {
+      "elapsed": "01:59",
+      "messages": [
+        "Waiting on Data Migration"
+      ],
+      "migration_elapsed": "01:56 seconds",
+      "reason": "Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)",
+      "source_line": 596,
+      "status": "2",
+      "terminal": "NO",
+      "time": "2026-12-08 23:07:07 +0000"
+    },
+    "addressbook_migrator_record_count": 100,
+    "all_reported_nonterminal": true,
+    "first": {
+      "elapsed": "00:00",
+      "messages": [
+        "Booting"
+      ],
+      "source_line": 3,
+      "status": "0",
+      "terminal": "NO",
+      "time": "2026-12-08 23:05:07 +0000"
+    },
+    "interpretation": "The original tool reported waiting for data migration; these progress records do not trace the plugin implementation, prove deadlock/corruption/permission failure, or predict eventual readiness.",
+    "last": {
+      "elapsed": "01:59",
+      "messages": [
+        "Waiting on Data Migration"
+      ],
+      "migration_elapsed": "01:56 seconds",
+      "reason": "Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)",
+      "source_line": 596,
+      "status": "2",
+      "terminal": "NO",
+      "time": "2026-12-08 23:07:07 +0000"
+    },
+    "line_count": 600,
+    "reason_counts": {
+      "Gathering plugins": 2,
+      "NO_REASON_LINE": 1,
+      "Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)": 15,
+      "Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)": 100,
+      "Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)": 1,
+      "Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic) (Concurrent: Running plugin com.apple.appleaccount.mergebuddyprovisioningresponse.migrator (MergeBuddyProvisioningResponse.migrator, concurrent after com.apple.-0LaunchServicesMigrator))": 1
+    },
+    "state_reason_transitions": [
+      {
+        "elapsed": "00:00",
+        "messages": [
+          "Booting"
+        ],
+        "source_line": 3,
+        "status": "0",
+        "terminal": "NO",
+        "time": "2026-12-08 23:05:07 +0000"
+      },
+      {
+        "elapsed": "00:02",
+        "messages": [
+          "Waiting on Data Migration"
+        ],
+        "migration_elapsed": "00:00 seconds",
+        "reason": "Gathering plugins",
+        "source_line": 6,
+        "status": "2",
+        "terminal": "NO",
+        "time": "2026-12-08 23:05:10 +0000"
+      },
+      {
+        "elapsed": "00:03",
+        "messages": [
+          "Waiting on Data Migration"
+        ],
+        "migration_elapsed": "00:00 seconds",
+        "reason": "Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)",
+        "source_line": 16,
+        "status": "2",
+        "terminal": "NO",
+        "time": "2026-12-08 23:05:11 +0000"
+      },
+      {
+        "elapsed": "00:19",
+        "messages": [
+          "Waiting on Data Migration"
+        ],
+        "migration_elapsed": "00:15 seconds",
+        "reason": "Running plugin com.apple.securityd.KeychainMigrator (KeychainMigrator.migrator, user-agnostic) (Concurrent: Running plugin com.apple.appleaccount.mergebuddyprovisioningresponse.migrator (MergeBuddyProvisioningResponse.migrator, concurrent after com.apple.-0LaunchServicesMigrator))",
+        "source_line": 91,
+        "status": "2",
+        "terminal": "NO",
+        "time": "2026-12-08 23:05:26 +0000"
+      },
+      {
+        "elapsed": "00:19",
+        "messages": [
+          "Waiting on Data Migration"
+        ],
+        "migration_elapsed": "00:16 seconds",
+        "reason": "Running plugin com.apple.managedconfiguration.migrator (MCProfile.migrator, user-agnostic)",
+        "source_line": 96,
+        "status": "2",
+        "terminal": "NO",
+        "time": "2026-12-08 23:05:27 +0000"
+      },
+      {
+        "elapsed": "00:20",
+        "messages": [
+          "Waiting on Data Migration"
+        ],
+        "migration_elapsed": "00:17 seconds",
+        "reason": "Running plugin com.apple.addressbook.migrator (AddressBookLegacy.migrator)",
+        "source_line": 101,
+        "status": "2",
+        "terminal": "NO",
+        "time": "2026-12-08 23:05:28 +0000"
+      }
+    ],
+    "status_counts": {
+      "0": 1,
+      "2": 119
+    },
+    "status_records": 120,
+    "stderr": {
+      "bytes": 0,
+      "outcome_commit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 26170,
+      "outcome_commit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+      "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-readiness.stdout.log",
+      "sha256": "9e9e44ceca8309fbbbc39e95360028436d665aae6169b2582650d766d1482cd3"
+    }
+  },
+  "runtime_scope": {
+    "canonical_swipterm_xctest": "NOT_RUN; the source dispatch stops before its test command.",
+    "current_simulator_compatibility_inferred": false,
+    "engine_crash_inferred": false,
+    "generic_host_or_OS_defect_inferred": false,
+    "guest_boot_checks": "NOT_RUN",
+    "original_dependency_resolution": "Passed separately and retained; not repeated."
+  },
+  "schema": 1,
+  "scope": "One bounded diagnosis of already retained readiness output/device metadata and exact frozen source; no live probe, test or source edit.",
+  "security_clearance": false,
+  "selection_and_identity": {
+    "mechanism": "Frozen prior-fixture exact runtime/model, availability admission, unique absent-before name and UDID, same-owned-device identity checks. No alternate device/runtime fallback.",
+    "model": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+    "readiness_identity_after_success_absent": true,
+    "recorded_identity_transitions": [
+      {
+        "command": {
+          "command": [
+            "/usr/bin/xcrun",
+            "simctl",
+            "list",
+            "-j"
+          ],
+          "exit": 0,
+          "finished_at": "2026-12-08T23:05:07.484150+00:00",
+          "owned_pid": 22334,
+          "seconds": 0.17943249999999988,
+          "started_at": "2026-12-08T23:05:07.304736+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "47cb0f2caa976cccff9a5a49be6655f632fe0352ac4c948b8d84962429390916",
+          "timed_out": false
+        },
+        "exact_owned_device": {
+          "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD/data",
+          "dataPathSize": 18337792,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+          "isAvailable": true,
+          "logPath": "/Users/m1/Library/Logs/CoreSimulator/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD",
+          "name": "HanlinLinuxPOC-0804-ff770f81-3fedf22c4ff2",
+          "runtime_identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+          "state": "Shutdown",
+          "udid": "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD"
+        },
+        "source": {
+          "bytes": 125655,
+          "outcome_commit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+          "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/simulator-created-identity.stdout.log",
+          "sha256": "47cb0f2caa976cccff9a5a49be6655f632fe0352ac4c948b8d84962429390916"
+        },
+        "stage": "simulator-created-identity"
+      },
+      {
+        "command": {
+          "command": [
+            "/usr/bin/xcrun",
+            "simctl",
+            "list",
+            "-j"
+          ],
+          "exit": 0,
+          "finished_at": "2026-12-08T23:07:08.028247+00:00",
+          "owned_pid": 23130,
+          "seconds": 0.28109845800000244,
+          "started_at": "2026-12-08T23:07:07.747183+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "6f93f5c804251dc9908a93822889ccbbd9a70dd3c9432745956ddebdbbd474e2",
+          "timed_out": false
+        },
+        "exact_owned_device": {
+          "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD/data",
+          "dataPathSize": 473858048,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+          "isAvailable": true,
+          "lastUsedAt": "2026-12-08T23:05:07Z",
+          "logPath": "/Users/m1/Library/Logs/CoreSimulator/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD",
+          "logPathSize": 118784,
+          "name": "HanlinLinuxPOC-0804-ff770f81-3fedf22c4ff2",
+          "runtime_identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+          "state": "Booted",
+          "udid": "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD"
+        },
+        "source": {
+          "bytes": 125733,
+          "outcome_commit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+          "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-before.stdout.log",
+          "sha256": "6f93f5c804251dc9908a93822889ccbbd9a70dd3c9432745956ddebdbbd474e2"
+        },
+        "stage": "cleanup-owned-device-before"
+      },
+      {
+        "command": {
+          "command": [
+            "/usr/bin/xcrun",
+            "simctl",
+            "list",
+            "-j"
+          ],
+          "exit": 0,
+          "finished_at": "2026-12-08T23:07:11.655696+00:00",
+          "owned_pid": 23173,
+          "seconds": 0.24904200000000287,
+          "started_at": "2026-12-08T23:07:11.406685+00:00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_sha256": "f2ca45e26aadf25c94e805180a0b03d0d2fd3e763a62b2c6c9b22bafb6bfb838",
+          "timed_out": false
+        },
+        "exact_owned_device": {
+          "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD/data",
+          "dataPathSize": 471875584,
+          "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+          "isAvailable": true,
+          "lastUsedAt": "2026-12-08T23:05:07Z",
+          "logPath": "/Users/m1/Library/Logs/CoreSimulator/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD",
+          "logPathSize": 118784,
+          "name": "HanlinLinuxPOC-0804-ff770f81-3fedf22c4ff2",
+          "runtime_identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+          "state": "Shutdown",
+          "udid": "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD"
+        },
+        "source": {
+          "bytes": 125735,
+          "outcome_commit": "1cedbe7cebc5ad95303f53b5c95ce3073c6a81d0",
+          "path": "docs/runtime/linux/simulator-0804-attempt-r3-20261208/inner/receipts/cleanup-owned-device-after.stdout.log",
+          "sha256": "f2ca45e26aadf25c94e805180a0b03d0d2fd3e763a62b2c6c9b22bafb6bfb838"
+        },
+        "stage": "cleanup-owned-device-after"
+      }
+    ],
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "state_distinction": "The inventory device state and bootstatus readiness/migration completion are separate observations. A Booted inventory state does not substitute for successful bootstatus or XCTest.",
+    "udid": "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD"
+  },
+  "source_supported_timeout_path": {
+    "dispatch": "create_and_boot passes exactly120seconds to guarded; the active deadline cannot expand it. The subsequent ready-identity and original XCTest are reached only after success.",
+    "original_launcher": "run_poc.invoke sets timed_out=true only on subprocess.TimeoutExpired, signals its own process group with SIGKILL and reaps it before recording returncode. The actual timed_out=true/exit\u22129 receipt is consistent with that deadline-enforcement path.",
+    "resource_guard": "The recorded shared-watchdog reason is null and thread_closed=true. The first failed condition is the original command deadline, not a recorded resource-pressure/cancellation stop.",
+    "scope": "This identifies the harness termination condition, not why CoreSimulator data migration did not finish within120seconds."
+  },
+  "unchanged_actual_failure": {
+    "controller_exit": 1,
+    "outer_timed_out": false,
+    "phase": "single-owned-simulator-boot",
+    "ready_command": {
+      "command": [
+        "/usr/bin/nice",
+        "-n",
+        "19",
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD",
+        "-b"
+      ],
+      "duration_seconds": 120.120582875,
+      "exit": -9,
+      "finished_at": "2026-12-08T23:07:07.606127+00:00",
+      "owned_pid": 22343,
+      "owned_process_group": 22343,
+      "started_at": "2026-12-08T23:05:07.485980+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9e9e44ceca8309fbbbc39e95360028436d665aae6169b2582650d766d1482cd3",
+      "timed_out": true,
+      "timeout_seconds": 120
+    },
+    "wrapper_exit": 0
+  }
+}

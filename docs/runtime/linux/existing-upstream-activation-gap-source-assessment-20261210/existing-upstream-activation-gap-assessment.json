@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "recordType": "DERIVED_SAVED_SOURCE_ACTIVATION_GAP_ASSESSMENT",
+  "status": "ORIGINAL_IMPLEMENTATION_IDENTIFIED_CREDENTIAL_READINESS_UNRESOLVED_NOT_ACTIVATED",
+  "sourceOnly": true,
+  "evidenceCutoff": {
+    "metadataObservedAtUTC": "2026-12-10T03:31:59.981901+00:00",
+    "mainWorkflowReadAtUTC": "2026-12-10T03:32:49.833170+00:00",
+    "notLiveFreshness": true
+  },
+  "decision": {
+    "existingOriginalImplementationSufficientForThisSourceGap": true,
+    "boundedOriginalTrustedSourceTarget": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+    "targetBasis": "The saved acceptance manifest identifies this original fix. All four materialized access/checker/consumer/test files exactly match its retained APPLIED source hashes. No new Git object or ancestry check was performed.",
+    "new884cHelperProposal": "REVIEWED_BUT_UNUSED; do not package or deploy the duplicate proposal",
+    "newCodeChangeRequiredByThisAssessment": false,
+    "sourcePinActivationAuthorized": false,
+    "rootOnlyExternalAction": "Securely establish readiness of the existing dedicated read credential, then bind the already reviewed original immutable source through the existing trusted-source variable and original consumer workflow if root authorizes. No action was performed here."
+  },
+  "evidence": {
+    "existingSourceManifest": {
+      "bytes": 1391,
+      "sha256": "0b368b1c4c7b4224d020c9a345c645961fd6f83704cab9a63d7b6f86fc83a142",
+      "materializedHead": "1ecccf490e4ba644207bd91057c861e7910c519a"
+    },
+    "originalAcceptanceManifest": {
+      "bytes": 1015,
+      "sha256": "7b9a13a48ce183fbc53cfbd5970392ec4f9b462cc637f60f8c4087d169778808"
+    },
+    "applied": {
+      "sourcePath": "docs/continuation-20261117/acceptance/upstream-protection-and-handoff-20261119/APPLIED.json",
+      "bytes": 3245,
+      "sha256": "1f3e8f4261540554a48fd0bfd87f0c1b876b036ccb65c33c4775fefffdb14de6"
+    },
+    "historicalReadme": {
+      "bytes": 986,
+      "sha256": "66b827a9468c66a0d422cab820ae304148e6ed49a0e92461ab786a2e557d79c0"
+    },
+    "currentMainWorkflow": {
+      "sourceCommit": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "sourcePath": ".github/workflows/upstream-candidate-proof.yml",
+      "bytes": 2556,
+      "sha256": "a428742fa4ac70c6f395e6231cc0d72697b5c4207767aeeb83c6ca8c2db0c592"
+    },
+    "currentMainWorkflowReadback": {
+      "bytes": 2929,
+      "sha256": "368d9c72942ee7f69616e481acb93d62fdf304def554325f85aa943e648888f0"
+    },
+    "activationMetadataReadback": {
+      "bytes": 40378,
+      "sha256": "49ff4634f9334602ba412f9e601f7e15ddcdadac21aabeba621f5552fd459c9d"
+    },
+    "originalRuntimeFiles": [
+      {
+        "sourcePath": "Scripts/Runtime/upstream-protection-access.mjs",
+        "bytes": 3693,
+        "sha256": "9b72e48be3b43610d9d8d06e1aaf550e939870f2032363da8df01bffc32a224e",
+        "historicalAPPLIEDSHA256": "9b72e48be3b43610d9d8d06e1aaf550e939870f2032363da8df01bffc32a224e"
+      },
+      {
+        "sourcePath": "Scripts/Runtime/check-upstream-merge-gate.mjs",
+        "bytes": 6458,
+        "sha256": "cfceff552f54a9f665d042a99a5d36a777ca2407a5d86484e4c921881a2cb468",
+        "historicalAPPLIEDSHA256": "cfceff552f54a9f665d042a99a5d36a777ca2407a5d86484e4c921881a2cb468"
+      },
+      {
+        "sourcePath": "Scripts/Runtime/consume-upstream-run.mjs",
+        "bytes": 10453,
+        "sha256": "c366cb43d6ba20a1d654662fc38e61f7622c5c501f3efabd28085140f4dcb294",
+        "historicalAPPLIEDSHA256": "c366cb43d6ba20a1d654662fc38e61f7622c5c501f3efabd28085140f4dcb294"
+      },
+      {
+        "sourcePath": "Scripts/Runtime/Tests/upstream-protection-access.test.mjs",
+        "bytes": 7831,
+        "sha256": "481b3c6de2253997b526b185cc67eb49e69ec4fa8242feebd55c1a7959086ba8",
+        "historicalAPPLIEDSHA256": "481b3c6de2253997b526b185cc67eb49e69ec4fa8242feebd55c1a7959086ba8"
+      }
+    ]
+  },
+  "readiness": [
+    {
+      "component": "Original reviewed source",
+      "state": "AVAILABLE_IN_SAVED_EVIDENCE",
+      "detail": "Original ab581 is the bounded activation candidate. Later application/documentation heads are not substituted merely because they are newer."
+    },
+    {
+      "component": "Default-main consumer mapping",
+      "state": "SOURCE_REQUIREMENT_PRESENT",
+      "detail": "Exact main1900 already wires proof_attempt to EXPECTED_PRODUCER_ATTEMPT, trusted immutable SHA checkout and equality, ordinary GitHub token, and the separate dedicated read-secret name. The historical Nov19 mapping gap is not a current missing-source claim."
+    },
+    {
+      "component": "Trusted-source deployment",
+      "state": "ROOT_REPORTS_OLD_884C_PIN_REMAINS",
+      "detail": "Root reports HANLIN_UPSTREAM_TRUSTED_SHA remains 884c41d039dfbf276af4c12299d84ac4c981e082. This assessment did not query or change that variable. Updating canonical documentation to efd7dc9a00fd88c836d8e9f8e8f180705898bc11 does not activate the original fix."
+    },
+    {
+      "component": "Secure dedicated read credential",
+      "state": "UNRESOLVED_ABSENT_OR_INACCESSIBLE",
+      "detail": "The exact repository-secret metadata request returned Not Found. It does not establish whether the credential is absent, inaccessible to that read route, available through organization policy, or effective inside Actions."
+    },
+    {
+      "component": "Live consumer acceptance",
+      "state": "NOT_ESTABLISHED_BY_THIS_ASSESSMENT",
+      "detail": "The successful candidate producer and rejected manual consumer remain distinct retained outcomes. No new consumer run, permission check, protection request, merge, native validation or deployment acceptance occurred."
+    }
+  ],
+  "credentialObservation": {
+    "requestedName": "HANLIN_UPSTREAM_PROTECTION_READ_TOKEN",
+    "requestScope": "Only the named repository-secret metadata endpoint",
+    "savedReturncode": 1,
+    "savedMessage": "Not Found",
+    "rootReportedHTTPStatus": 404,
+    "stdout": {
+      "bytes": 129,
+      "sha256": "3bf889b82ec04eeb00e5b1fa56e0c650891cabd339e29e640a9d40d04f434ccf"
+    },
+    "stderr": {
+      "bytes": 25,
+      "sha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6"
+    },
+    "valueRequested": false,
+    "alternateCredentialAttempted": false,
+    "interpretation": "Absent OR inaccessible to the recorded route; not a definitive missing-secret or token-scope diagnosis.",
+    "environmentScope": "The exact current workflow has no job environment key. It names the dedicated secret through the ordinary repository/organization secrets context; no environment-specific secret is bound by this job.",
+    "unresolved": [
+      "Whether an authorized repository/organization secret is securely configured for this job",
+      "Whether its effective repository Administration:read permission covers the exact protected acceptance base",
+      "Whether organization policy and the actual Actions run permit its use"
+    ],
+    "historicalState": "Nov19 NOT_CONFIGURED/browser-sign-in-required remains historical only."
+  },
+  "existingImplementation": {
+    "accessFile": "Scripts/Runtime/upstream-protection-access.mjs",
+    "repository": "davidpovarsky/hanlin-ai",
+    "scopeGuards": [
+      "Owned repository equality, protected acceptance base predicate and exact 40-character base SHA are required.",
+      "Only exact branch-protection and effective branch-rule GET paths are admitted.",
+      "GraphQL must match the existing protectionQuery and exact owner/name/refs/heads/base variable shape."
+    ],
+    "credentialIsolation": [
+      "Ordinary API, proof download, proof parser and protected merge children receive an environment with the dedicated read credential removed.",
+      "When selected for protection reads, ordinary GitHub/enterprise/Renovate credential keys are removed and only the dedicated token is assigned as GH_TOKEN; GH_HOST is fixed to github.com.",
+      "In GitHub Actions, a missing dedicated credential fails closed. Defined empty, whitespace-altered or newline-bearing values are rejected.",
+      "Read errors retain sanitized message/stdout/stderr/status, without the original cause/output object. Consumer diagnostics also redact the dedicated value."
+    ],
+    "transportScope": "The existing protection reader may select its original REST/GraphQL evidence route; both are supplied by the same narrowly scoped protection access object. No alternate credential is selected after an error.",
+    "proofSemantics": "Original current-head/base/diff, successful producer/attempt, unique unexpired bounded artifact, artifact digest, schema2 original accounting and check lineage remain required. Inaccessible effective rules stay unknown and cannot make a merge eligible.",
+    "writeIdentity": "Ordinary Actions identity remains responsible for proof-check publication and any separately enabled protected merge path. The dedicated credential is confined to protection reads.",
+    "localModeLimit": "The helper's existing non-Actions local-auth mode is not an authorized fallback here and was not invoked."
+  },
+  "originalAcceptanceReuse": {
+    "appliedAt": "2026-11-19T05:38:30.159312+00:00",
+    "packets": [
+      {
+        "directory": "upstream-protection-credential-proposal",
+        "proposalSHA256": "1283042db98a5373710d986c388939e8e6f4aa337dab4f2b6bad867adf9e3bea",
+        "patchSHA256": "bcd786db1184d63759dca537f136001f399621d311822fb7c0cc6d7b1ca839dd",
+        "testLogSHA256": "f8a31b8415252e48c7a115ea78538c83e139139e55d0f268efac6cce5b1199a0",
+        "authenticatedPortableTests": 71,
+        "resultingFilesVerified": true
+      },
+      {
+        "directory": "upstream-automatic-handoff-proposal",
+        "proposalSHA256": "162bf845d6583edf6b84fa96b1b9eff52b9fcac61062b8cfe9a16f7ca0b05c29",
+        "patchSHA256": "8ac84dcaf96ae78a7efb482f8877bd041569f25ca4e8757fbc721d259736f6e2",
+        "testLogSHA256": "96b6a690c1f2b9d2e8fe131cb8ccd41d30412a54489ef8b53954e6c16cfdb95b",
+        "authenticatedPortableTests": 93,
+        "resultingFilesVerified": true
+      }
+    ],
+    "countsNotAddedTogether": true,
+    "interpretation": "The recorded 71-test and later 93-test packet results are historical authenticated portable evidence. They are not new tests, live credential validation, or a cumulative 164-case claim.",
+    "reviewedArchive": {
+      "bytes": 35856,
+      "sha256": "ce94b2fdb4a618ad38cdc959573b91b283d58a120848a6fb6cef7163c26be8fd",
+      "bodyOpened": false,
+      "hashRecomputed": false
+    },
+    "unmodifiedHistoricalStates": [
+      "NOT_ACTIVATED",
+      "actualCredential NOT_CONFIGURED at the historical acceptance date",
+      "actualAutomaticHandoff NOT_RUN in that historical record"
+    ],
+    "newTestsExecuted": 0
+  },
+  "originalActivationEntry": {
+    "workflowID": 423297155,
+    "workflowStateAtSavedObservation": "active",
+    "workflowPath": ".github/workflows/upstream-candidate-proof.yml",
+    "dispatchRef": "main",
+    "sourceSelectionVariable": "HANLIN_UPSTREAM_TRUSTED_SHA",
+    "proposedSourceTarget": "ab581ece28f7ec8120019e4c926d67cd99dfcff6",
+    "immutableCheckoutRequired": true,
+    "inputNames": [
+      "proof_run",
+      "proof_attempt"
+    ],
+    "expectedAttemptEnvironment": "EXPECTED_PRODUCER_ATTEMPT",
+    "dedicatedSecretName": "HANLIN_UPSTREAM_PROTECTION_READ_TOKEN",
+    "ordinaryCredentialMapping": "GH_TOKEN = github.token",
+    "autoMergeVariable": "HANLIN_UPSTREAM_ACCEPTANCE_AUTOMERGE",
+    "autoMergeState": "Root reports false; no change proposed.",
+    "originalCommand": "node Scripts/Runtime/consume-upstream-run.mjs davidpovarsky/hanlin-ai \"$PROOF_RUN\" codex/upstream-acceptance-base-20261119-v3 publish \"$ALLOW_AUTO_MERGE\"",
+    "conditionalReuse": "The existing successful producer may be selected by its exact run and attempt only if root's original current-head/base/lineage/artifact checks still qualify it. No new producer run or replacement proof is prescribed here.",
+    "automaticHandoffBoundary": "The original accepted packet also records producer dispatch/handoff sources. Selecting the trusted consumer source does not by itself alter a candidate producer workflow or establish current automatic delivery. Their recorded identities remain separate from this credential-activation assessment.",
+    "secureExternalBoundary": [
+      "Root or an authorized maintainer must establish the credential through the existing secure secret-management route without exposing its value in chat, logs or this evidence.",
+      "Root must make any trusted-source variable change explicitly to the reviewed immutable source, retain the prior pin and read back the original workflow/source binding.",
+      "Only root may decide whether a new original consumer invocation is necessary after checking existing run/attempt state; no automatic retry or duplicate consumer is authorized.",
+      "Keep the normal Actions write identity and existing automerge setting; no new helper, broader credential, protection relaxation or verifier bypass is required."
+    ]
+  },
+  "limitations": {
+    "sourceAndSavedMetadataOnly": true,
+    "noGitCalls": true,
+    "noNetworkOrAPICalls": true,
+    "noSecretValueRead": true,
+    "noTargetImportsValidatorsOrTests": true,
+    "noArchiveOrPayloadAccess": true,
+    "noResourceOrProcessProbes": true,
+    "noSourceOrCanonicalMutation": true,
+    "activationAuthorized": false,
+    "sourceCustodyRowsAdded": 0,
+    "sourceCustodyAuthorityUnchanged": "238 of 266; 28 unresolved",
+    "productAndDistributionGatesUnchanged": true,
+    "originalFailuresAndAcceptanceRecordsPreserved": true,
+    "readerHistory": "One saved-metadata summary reader assumed request stdout/stderr were strings rather than identity objects. Its stop is retained privately; recovery used the exact already copied source/metadata. No target operation was repeated.",
+    "separateUnusedProposal": "The independently reviewed four-file 884c helper proposal and its 44 planned tests remain unused/NOT_RUN."
+  }
+}

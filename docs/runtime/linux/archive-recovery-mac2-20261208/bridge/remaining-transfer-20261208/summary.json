@@ -1,0 +1,227 @@
+{
+  "schemaVersion": 1,
+  "status": "ALL_FIVE_TRANSFERS_VERIFIED",
+  "owner": "/root",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "startedAtUTC": "2026-12-08T15:38:23.342506+00:00",
+  "sourceHost": "host_4b47bdb65d00e49d",
+  "destinationHost": "host_a7a5c99a2800101b",
+  "bridgeAccount": "ubuntu",
+  "strictHostVerification": true,
+  "destinationPreflight": {
+    "freeBytes": 27160850432,
+    "incomingBytes": 1694710221
+  },
+  "objects": [
+    {
+      "name": "source0804local",
+      "source": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closed-source-0804-1b12fd54.zip",
+      "bytes": 551542117,
+      "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869",
+      "subpath": "hanlin-linux/conv-ff770f81/source-native0804-1b12fd54",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-0804-1b12fd54.zip",
+      "transferVerified": true
+    },
+    {
+      "name": "updateRollback0804",
+      "source": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/closed-update-rollback-7d3fe2d80.zip",
+      "bytes": 157302379,
+      "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a",
+      "subpath": "hanlin-linux/conv-ff770f81/update-rollback-7d3fe2d80",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-update-rollback-7d3fe2d80.zip",
+      "transferVerified": true
+    },
+    {
+      "name": "sourceReachability0804",
+      "source": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/closed-source-reachability-0804-20261208T144512Z.zip",
+      "bytes": 15789315,
+      "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31",
+      "subpath": "hanlin-linux/conv-ff770f81/source-reachability0804-20261208T144512Z",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-reachability-0804-20261208T144512Z.zip",
+      "transferVerified": true
+    },
+    {
+      "name": "node0802",
+      "source": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d.zip",
+      "bytes": 373965935,
+      "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195",
+      "subpath": "hanlin-linux/conv-ff770f81/coexistence-dbcf9637d",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-coexistence-dbcf9637d.zip",
+      "transferVerified": true
+    },
+    {
+      "name": "source0801local",
+      "source": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/closed/closed-source-native-ci3-20261208T131525Z.zip",
+      "bytes": 596110475,
+      "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34",
+      "subpath": "hanlin-linux/conv-ff770f81/source-native-ci3-20261208T131525Z",
+      "destination": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-native-ci3-20261208T131525Z.zip",
+      "transferVerified": true
+    }
+  ],
+  "operations": [
+    {
+      "name": "source0804local",
+      "startedAtUTC": "2026-12-08T15:38:26.518116+00:00",
+      "command": [
+        "scp",
+        "-3",
+        "-B",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "scaleway-mac:/Users/m1/builds/hanlin-linux-native-0804-ff770f81/closed-source-0804-1b12fd54.zip",
+        "scaleway-mac-2:/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-0804-1b12fd54.zip"
+      ],
+      "sourceBefore": {
+        "bytes": 551542117,
+        "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869"
+      },
+      "returncode": 0,
+      "finishedAtUTC": "2026-12-08T15:39:05.329087+00:00",
+      "destinationAfter": {
+        "bytes": 551542117,
+        "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869"
+      },
+      "sourceAfter": {
+        "bytes": 551542117,
+        "sha256": "ff940845e70c281bc56040e8c3142ff0897c41e86d03bd3f2248cdc52b1ed869"
+      },
+      "status": "TRANSFERRED_AND_SHA256_VERIFIED"
+    },
+    {
+      "name": "updateRollback0804",
+      "startedAtUTC": "2026-12-08T15:39:12.733770+00:00",
+      "command": [
+        "scp",
+        "-3",
+        "-B",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "scaleway-mac:/Users/m1/builds/hanlin-linux-rollback-ff770f81/closed-update-rollback-7d3fe2d80.zip",
+        "scaleway-mac-2:/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-update-rollback-7d3fe2d80.zip"
+      ],
+      "sourceBefore": {
+        "bytes": 157302379,
+        "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
+      },
+      "returncode": 0,
+      "finishedAtUTC": "2026-12-08T15:39:27.610618+00:00",
+      "destinationAfter": {
+        "bytes": 157302379,
+        "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
+      },
+      "sourceAfter": {
+        "bytes": 157302379,
+        "sha256": "7b27794c30330318b7c6a35963712b467aaa73f85fa23f7d1a33552542559e2a"
+      },
+      "status": "TRANSFERRED_AND_SHA256_VERIFIED"
+    },
+    {
+      "name": "sourceReachability0804",
+      "startedAtUTC": "2026-12-08T15:39:33.963989+00:00",
+      "command": [
+        "scp",
+        "-3",
+        "-B",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "scaleway-mac:/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/closed-source-reachability-0804-20261208T144512Z.zip",
+        "scaleway-mac-2:/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-reachability-0804-20261208T144512Z.zip"
+      ],
+      "sourceBefore": {
+        "bytes": 15789315,
+        "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31"
+      },
+      "returncode": 0,
+      "finishedAtUTC": "2026-12-08T15:39:40.606381+00:00",
+      "destinationAfter": {
+        "bytes": 15789315,
+        "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31"
+      },
+      "sourceAfter": {
+        "bytes": 15789315,
+        "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31"
+      },
+      "status": "TRANSFERRED_AND_SHA256_VERIFIED"
+    },
+    {
+      "name": "node0802",
+      "startedAtUTC": "2026-12-08T15:39:46.813827+00:00",
+      "command": [
+        "scp",
+        "-3",
+        "-B",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "scaleway-mac:/Users/m1/builds/hanlin-linux-coexistence-ff770f81/closed-coexistence-dbcf9637d.zip",
+        "scaleway-mac-2:/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-coexistence-dbcf9637d.zip"
+      ],
+      "sourceBefore": {
+        "bytes": 373965935,
+        "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195"
+      },
+      "returncode": 0,
+      "finishedAtUTC": "2026-12-08T15:40:17.260070+00:00",
+      "destinationAfter": {
+        "bytes": 373965935,
+        "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195"
+      },
+      "sourceAfter": {
+        "bytes": 373965935,
+        "sha256": "9983d49dff73481f23a80ef244ecde991c5757ba9c5513fa9eb8700739fb3195"
+      },
+      "status": "TRANSFERRED_AND_SHA256_VERIFIED"
+    },
+    {
+      "name": "source0801local",
+      "startedAtUTC": "2026-12-08T15:40:24.045470+00:00",
+      "command": [
+        "scp",
+        "-3",
+        "-B",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "ConnectTimeout=5",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "scaleway-mac:/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/closed/closed-source-native-ci3-20261208T131525Z.zip",
+        "scaleway-mac-2:/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-native-ci3-20261208T131525Z.zip"
+      ],
+      "sourceBefore": {
+        "bytes": 596110475,
+        "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34"
+      },
+      "returncode": 0,
+      "finishedAtUTC": "2026-12-08T15:41:32.865892+00:00",
+      "destinationAfter": {
+        "bytes": 596110475,
+        "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34"
+      },
+      "sourceAfter": {
+        "bytes": 596110475,
+        "sha256": "5625f025bce52aba3d58aaa29d8aab279a3bb22c58b48a4240998876add76d34"
+      },
+      "status": "TRANSFERRED_AND_SHA256_VERIFIED"
+    }
+  ],
+  "archiveUploadPerformed": false,
+  "sourceDeletionPerformed": false,
+  "finishedAtUTC": "2026-12-08T15:41:36.279011+00:00"
+}

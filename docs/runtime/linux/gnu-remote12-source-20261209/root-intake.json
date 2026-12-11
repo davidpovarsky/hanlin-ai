@@ -1,0 +1,540 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "blockedD01FindingPreserved": true,
+  "boundOuterSafeFiles": 10,
+  "boundSuccessorsDoNotMutatePendingOuters": true,
+  "currentCustodyAuthoritySHA256": "d9eb9dc3bb62c3cd965a8af1b3d84b0f22b44d480abc60f94cca6e3d1e573f4f",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 4239,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "2621a2712581303a710f9872fad1d414fff50c52"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/README.md",
+      "sha256": "7d2896123c93af25d746902aa3199b19dd9f36bbcdf0627781c837f37497739b"
+    },
+    {
+      "bytes": 46798,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "86c04df9609044ebba7cbc801778927d9b500dad"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/collect_raw_text.py",
+      "sha256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7"
+    },
+    {
+      "bytes": 61921,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "8fca2f32fd7ca84e2b16f48f79df238d80048be9"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/collector-delta.patch",
+      "sha256": "dd507b5e7786cce4f7493863f7561c6b35e8c5b31de8698d4784dcd478fd7a91"
+    },
+    {
+      "bytes": 8369,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "e86e17876375e4b1b0442f87fb782b6763c3a742"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/ledger-schema-correction.patch",
+      "sha256": "eedaa9e28b923a133f1ddac37d4f9c4c3db63a5b37ae3c342c769bcdef0e2de6"
+    },
+    {
+      "bytes": 14966,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "2b5d6ab2579efa84a314abfa129e2ef268ccec32"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/plan.json",
+      "sha256": "e52bf6a937a8be029bc34edbb26e49edc9e5a6dcfc09bf1948ec0b7139511db1"
+    },
+    {
+      "bytes": 14547,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "f357ab11be80581efc5ca834bdc96c1fd7980903"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/raw-transport-delta.patch",
+      "sha256": "fa7f737a0d919171ac3832f7c8c18ebd6417ffef2c331a68c4ccf951fffa1ea8"
+    },
+    {
+      "bytes": 4264,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "78f5ade46303c4cbadc8bb217ff3f40e84068e8f"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/reference-bindings.json",
+      "sha256": "0d14ac89ceac96bfd3e8c23a70001901c8a783e03725ea316e1614226994395a"
+    },
+    {
+      "bytes": 5731,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "18492ec9107212c8f12a938a72cdb4f3aa9b23ba"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/reuse-analysis.json",
+      "sha256": "9af554be4e53f9e733c43e2564d9b6be477a9b67645f6f7449190ce5be4c55b6"
+    },
+    {
+      "bytes": 16072,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "b08c0fb164e7438fd79e703406b8bd60e9c62cde"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bash9/specification.json",
+      "sha256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+    },
+    {
+      "bytes": 2830,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "f0fbff0cf09bc388a1577661598cfbcf0d1aaa46"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/batch-plan.json",
+      "sha256": "83f7e3742bde1f4f92d30f8bee39b0cf635b6b2ad5f339469c5b5e6251a48ea0"
+    },
+    {
+      "bytes": 2658,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "3dfc93677384e173a13c30427820214e1cff3775"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/current-accepted-custody-reference.json",
+      "sha256": "63d61c42e7837627e1791cea4a2fc690a16735056f6059d5075dc3bb09c5a55f"
+    },
+    {
+      "bytes": 5845,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "595e1b8f411f9ae0b6c13e75f88ff9bda0e3273b"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/ledger-schema-correction.json",
+      "sha256": "56e3d96e6ab82b9029e277a8556f58949a1f44ec7a873a0fd3c3d215d1d1ef4e"
+    },
+    {
+      "bytes": 5827,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "0c23041df3851e6d5e74fb01a92f2f0e3ca802b3"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/manifest.json",
+      "sha256": "bc2c6b175e3cf6f6eb0a2988cc43c3ad45792c70835b3f6757fe3c648f80130d"
+    },
+    {
+      "bytes": 510,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "2147c4d09ff28ab1a2e505686b62ea61ca0b57e3"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification-reference.json",
+      "sha256": "f08c75d0b21d325c9b5e1e03fc2f05e24ffc951dc7b3b8e8f64098a7c8c8ec80"
+    },
+    {
+      "bytes": 43462,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "0eeaae8e598b0e80da8a1ca128f53588e31aadef"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/collect_raw_text.py",
+      "sha256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6"
+    },
+    {
+      "bytes": 58589,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "79771547cc833cda7c944475db5a5e15d835f79e"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/collector-delta.patch",
+      "sha256": "cdf581fbed12f8b3f1a716c8014edd4e7eb5459a8d9a6156b9f22a0069eb97e0"
+    },
+    {
+      "bytes": 8421,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "47e5a08e14a52557f899c5ab658a101b121d433e"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/ledger-schema-correction.patch",
+      "sha256": "548e41d126ab8a46408fc0eca655b2262927b283b1f5527ea5a82c2ead934355"
+    },
+    {
+      "bytes": 11184,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "f5a6a5d0f63d5979bbf1e67f1420fe4f3ff9f3b0"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/plan.json",
+      "sha256": "dd97c6ba7abd47eb1dc3175c16f23d3c680b05cfda0a0dca888cb503c441cb28"
+    },
+    {
+      "bytes": 14551,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "59dc450c69530e6fa2dd5e771a9291d65ec55019"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/raw-transport-delta.patch",
+      "sha256": "36b30a83ed995ac91462e192a27d2e5f21944620640451166d9cd18dc4572b1f"
+    },
+    {
+      "bytes": 4288,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "2ef0f1e2768b82a60046daf65ed05af4b9c1e423"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/reference-bindings.json",
+      "sha256": "7fb2cbe59c5907072e0bf8f5af1fa2e32e88029103e29e6c8efb68d1a92844c2"
+    },
+    {
+      "bytes": 5731,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "bd8e621c709fa0f2395b4df31594f47d1faf2f5b"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/reuse-analysis.json",
+      "sha256": "598ad5760f815c90ca473d3137b1a19f811b6410b2f907b3c78ea82d5d24cad9"
+    },
+    {
+      "bytes": 12230,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "4a024a2bedd487b75b589d7d4c93cbc3ae9db7a4"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/readline3/specification.json",
+      "sha256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+    },
+    {
+      "bytes": 4465,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "d55c8864c008141550c1e4c49a32884583f2a1e5"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/run-control-adaptation.json",
+      "sha256": "b8385741c8592e072ed0642e26d15f7eb32b5b7d722e97def8a946255e54c490"
+    },
+    {
+      "bytes": 785,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "1c9e2a6220600c9b0c8f0ba77377a910875c8fe8"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-preparation.json",
+      "sha256": "ace72b74bd5dd601b640bb1efa020a070c9ae3c63543d9eda62479c23ce6104d"
+    },
+    {
+      "bytes": 1641,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "c09f6bf0cf0c8554898da8dc06e9635bfb36125b"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/static-source-correspondence.json",
+      "sha256": "e482e9dcc13e7c5b90cb7e4856b2a3bfe18f238c2fab6bef93fef4342a3c961f"
+    },
+    {
+      "bytes": 2202,
+      "origin": {
+        "commit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+        "gitBlobID": "413449bb817ff7e57902a41237752f11a463e2dc"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/transport-lineage.json",
+      "sha256": "720781958d9394417e282385ea0f94d8df1ab9600d25f8b8ed2279e3bd71a137"
+    },
+    {
+      "bytes": 7092,
+      "origin": {
+        "safeBundleFile": "source-review/observations/01-frozen-source-custody.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/01-frozen-source-custody.json",
+      "sha256": "01ffd40bb46484ffb1e84f928ec410b077f6df4473d5301c675db14dddb7a019"
+    },
+    {
+      "bytes": 2638,
+      "origin": {
+        "safeBundleFile": "source-review/observations/02-mechanical-source-bindings.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/02-mechanical-source-bindings.json",
+      "sha256": "1d440a5b57c358221c494b8f8ceb62676ec3873ac341b0383ce8b294ab175606"
+    },
+    {
+      "bytes": 1876,
+      "origin": {
+        "safeBundleFile": "source-review/observations/03-blocking-initial-source-finding.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/03-blocking-initial-source-finding.json",
+      "sha256": "15ca5ef4d5034f634b8fc4b18cc2d85af208e790f911c2ca19fae47445bc4933"
+    },
+    {
+      "bytes": 2447,
+      "origin": {
+        "safeBundleFile": "source-review/observations/04-reviewer-history.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/04-reviewer-history.json",
+      "sha256": "986a73202684b0a74d333ab0b8d5dc1d9d568fd7db5eedefb47a6ca3112a96e4"
+    },
+    {
+      "bytes": 4121,
+      "origin": {
+        "safeBundleFile": "source-review/observations/05-inherited-and-changed-control-review.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/05-inherited-and-changed-control-review.json",
+      "sha256": "6844233fdad9097751b3d338033fbb17ead7bf4b6b8a7d5e86f0ade59f850908"
+    },
+    {
+      "bytes": 11161,
+      "origin": {
+        "safeBundleFile": "source-review/observations/06-successor-correction-closed.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/06-successor-correction-closed.json",
+      "sha256": "8051e72cb224c20c9e642b528acacf8e44220f335c0093b653795696737fe634"
+    },
+    {
+      "bytes": 1432,
+      "origin": {
+        "safeBundleFile": "source-review/observations/07-review-method-and-private-custody.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/observations/07-review-method-and-private-custody.json",
+      "sha256": "2f8c571f216eaf73ed24cfce1d09e88936c9eb60e75ce08c1eec7d51da217992"
+    },
+    {
+      "bytes": 9029,
+      "origin": {
+        "safeBundleFile": "source-review/closed/gnu-remote12-source-review.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/closed/gnu-remote12-source-review.json",
+      "sha256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6"
+    },
+    {
+      "bytes": 1682,
+      "origin": {
+        "safeBundleManifest": "source-review/closed/manifest.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/source-review/closed/manifest.json",
+      "sha256": "b4eb251bd4b30458bfe6ebccff9abd2e25ee3317bee12d5edb86f7a6d9bcfb51"
+    },
+    {
+      "bytes": 1835,
+      "origin": {
+        "safeBundleFile": "qualification/README.md"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/README.md",
+      "sha256": "00bcb28806a2e3de5c16ffb91ea4d1dbfa1206fbaedcac29e8f6b04bc0105eb2"
+    },
+    {
+      "bytes": 7946,
+      "origin": {
+        "safeBundleFile": "qualification/canonical-references.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/canonical-references.json",
+      "sha256": "c5333f0384ff1e7f5d389adca1dee15a98a54277c65dc1c86fe3419c677dcfcf"
+    },
+    {
+      "bytes": 15234,
+      "origin": {
+        "safeBundleFile": "qualification/fixed-patch-map.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/fixed-patch-map.json",
+      "sha256": "41b3c05c159d2fee91f54643cf50319ec4bbf927960af2d5137e084fdb9af192"
+    },
+    {
+      "bytes": 11165,
+      "origin": {
+        "safeBundleFile": "qualification/qualification.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/qualification.json",
+      "sha256": "fd47d33851e09d1ad9c40eaa3931d71695b9f7ee1a4b5a7f2ee5a18a43f09aad"
+    },
+    {
+      "bytes": 20568,
+      "origin": {
+        "safeBundleFile": "qualification/recipe-bindings.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/recipe-bindings.json",
+      "sha256": "8a0986b0dce02c29059cbcf484cb05789a2a741840e1416dc08c200e60b39ba3"
+    },
+    {
+      "bytes": 7854,
+      "origin": {
+        "safeBundleFile": "qualification/transport-reuse.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/transport-reuse.json",
+      "sha256": "0b71ef951ea7eaedd3479849320ab01e4144194330c03d1f1522a2ba005663ad"
+    },
+    {
+      "bytes": 1446,
+      "origin": {
+        "safeBundleManifest": "qualification/manifest.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/qualification/manifest.json",
+      "sha256": "09df1219e51abe8bef48b57201d80684b996bfcc4b6ae63ee47a9c17c83e20e2"
+    },
+    {
+      "bytes": 1555,
+      "origin": {
+        "safeBundleFile": "pending-outer-history/README.md"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/pending-outer-history/README.md",
+      "sha256": "0f71739be5b2451471eb8e4b88acccecb0c0bf0034b74a7c7eb4e23679d55ffb"
+    },
+    {
+      "bytes": 8354,
+      "origin": {
+        "safeBundleFile": "pending-outer-history/identity-substitutions.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/pending-outer-history/identity-substitutions.json",
+      "sha256": "e40cf9955d460dc5dd8aebc28269ee27c514c9128dd2d01ed8cdec24f6e83dea"
+    },
+    {
+      "bytes": 2017,
+      "origin": {
+        "safeBundleFile": "pending-outer-history/plan.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/pending-outer-history/plan.json",
+      "sha256": "f32f4602e0d0062e376d1bf6e519ce9b5225f07040be4f511ec7b481bfb96d96"
+    },
+    {
+      "bytes": 3208,
+      "origin": {
+        "safeBundleFile": "pending-outer-history/preparation.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/pending-outer-history/preparation.json",
+      "sha256": "a7dd81d7766eaaac7fb99b13e20bc07b568076d4182946c6479642e39ccd741f"
+    },
+    {
+      "bytes": 1031,
+      "origin": {
+        "safeBundleFile": "pending-outer-history/reuse-proof.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/pending-outer-history/reuse-proof.json",
+      "sha256": "f2ae1f11d060e88fb4be42b4618c23a0f56d636c6a830300a903f45fa59e4788"
+    },
+    {
+      "bytes": 902,
+      "origin": {
+        "safeBundleManifest": "pending-outer-history/manifest.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/pending-outer-history/manifest.json",
+      "sha256": "6c3a28b7f4d853c46f3321942db2acd58f7f973dd24698f04b179dac07a44ec5"
+    },
+    {
+      "bytes": 2563,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/README.md"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/README.md",
+      "sha256": "c443484f1ec02e05aba22dde213aa9037a84651d825a5cb92f29cdd4aa8ab7bf"
+    },
+    {
+      "bytes": 669,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/bash9-identity-delta.patch"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/bash9-identity-delta.patch",
+      "sha256": "5806a96fc8407c91c87c81f400121360902782ded6eeda24264cbfd14b05f692"
+    },
+    {
+      "bytes": 2581,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/identity-substitutions.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/identity-substitutions.json",
+      "sha256": "3db3783ded01003add3a7717be3f7be7c10cccfbdece9fd1fec705df34584494"
+    },
+    {
+      "bytes": 2656,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/plan.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/plan.json",
+      "sha256": "e739567933dbc89a98cb80ecb267576337a24eff531d1e25112132a46242400b"
+    },
+    {
+      "bytes": 4955,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/preparation.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/preparation.json",
+      "sha256": "2be0f0b2cd59d477607370e0df7ce0bdc85f5082ce1947b52846b80bced4e7c5"
+    },
+    {
+      "bytes": 1188,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/privacy-boundary.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/privacy-boundary.json",
+      "sha256": "e4cc84efed4433d4191c421a7d257ab53fc5a55a53b80f7abc5f1fa00227e327"
+    },
+    {
+      "bytes": 677,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/readline3-identity-delta.patch"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/readline3-identity-delta.patch",
+      "sha256": "7134dd76ba960379fb540ad9c21dd0ac724fb1b55d50dc23350240ab95203fb4"
+    },
+    {
+      "bytes": 4330,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/reuse-proof.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/reuse-proof.json",
+      "sha256": "ef152bc42900484efeeef0a95b768d141e86a323ecadbfd64d088cf36f223a1d"
+    },
+    {
+      "bytes": 4343,
+      "origin": {
+        "safeBundleFile": "bound-outer-preparation/source-bindings.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/source-bindings.json",
+      "sha256": "5b7aa25feaed656d2894aebcf6eb6e5a2045775e1bdabaa956de6ae750ab68db"
+    },
+    {
+      "bytes": 1512,
+      "origin": {
+        "safeBundleManifest": "bound-outer-preparation/manifest.json"
+      },
+      "path": "docs/runtime/linux/gnu-remote12-source-20261209/bound-outer-preparation/manifest.json",
+      "sha256": "e2bd3c38791460bf02d2661289aec9f70243c7dcba2047bf6378809724614e07"
+    }
+  ],
+  "fullAncestorIntake": false,
+  "historicalPendingOuterFiles": 6,
+  "historicalSourceTime201202204AndPendingLabelsPreserved": true,
+  "independentSourceReviewFiles": 9,
+  "newCustodyRows": 0,
+  "newNetworkRequests": 0,
+  "originalCollectorImportsOrExecutions": 0,
+  "outerBindings": [
+    {
+      "bytes": 4175,
+      "collectorSHA256": "81592973d0a3e2f0f98d497098407ddde0465cf405dbdbfe6799cdc33c1038d7",
+      "profile": "bash9",
+      "sha256": "244e4a80862351c4f288bfe2e0afbf46195f6540a1350fac5d1ef160f5c1e074",
+      "specificationSHA256": "a6ef850f19b1d1c339f31d27354c910233ef95c1d5409a84c304ced84287c6fe"
+    },
+    {
+      "bytes": 4195,
+      "collectorSHA256": "2ed7ff1c492f0b2a988ca1bde2c591ef0b906440f131c6a912d698338f7f9ff6",
+      "profile": "readline3",
+      "sha256": "188f555749bb1f345917f4d7d918e056b41039e7818f0496d9e28e0b67f0a96c",
+      "specificationSHA256": "0ea052376c1afb7cb855df6d04a516879b559e243dad04575081a2b257fa9426"
+    }
+  ],
+  "parentRootCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+  "payloadBytes": 512193,
+  "payloadFiles": 58,
+  "private48054And67937AncestorsAbsent": true,
+  "privateOperationalSourcesAndPeerReadersExcluded": true,
+  "productAcceptance": false,
+  "qualificationFiles": 7,
+  "referencedCustodyRemains": 222,
+  "retainedUTC": "2026-12-09T06:08:05.817470+00:00",
+  "schema": 1,
+  "sourceCommit": "aafb4ff4dd2a69ae2edc2a00809b7cfdb98ed1a1",
+  "sourceFiles": 26,
+  "sourceOwnerWorktreeModified": false,
+  "sourceReviewSHA256": "884d6bb262aaa99240ce8c88116115f855fcb9f8605bffb558099c17eeb72af6",
+  "status": "ORIGINAL_GNU12_CORRECTED_SOURCE_AND_BOUND_OUTERS_ACCEPTED_NO_NEW_CUSTODY",
+  "unresolvedRemains": 44
+}

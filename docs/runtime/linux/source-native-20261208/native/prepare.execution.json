@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-native-continuation-source-ff770f81/Scripts/Runtime/swipterm-source-poc.py",
+    "prepare",
+    "--stage",
+    "native",
+    "--source",
+    "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/source",
+    "--output",
+    "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2",
+    "--local-spec",
+    "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/local-spec-r2.json"
+  ],
+  "completedAt": "2026-12-08T13:14:16.657598+00:00",
+  "durationSeconds": 1.7524382909999998,
+  "executorKind": "local-native-continuation",
+  "exitCode": 0,
+  "label": "prepare",
+  "observations": [
+    {
+      "aggregatePCPU": 0.0,
+      "aggregateRSSBytes": 1130496,
+      "at": "2026-12-08T13:14:14.909882+00:00",
+      "elapsedSeconds": 0.004732208000000071,
+      "freeDiskBytes": 42497073152,
+      "memoryFreePercent": 72,
+      "ownAllocatedStorageBytes": 344301568,
+      "ownedProcesses": [
+        {
+          "command": "Python",
+          "pcpu": 0.0,
+          "pgid": 51959,
+          "pid": 51959,
+          "ppid": 51928,
+          "rssBytes": 1130496,
+          "started": "Tue Dec 8 14:14:14 2026",
+          "state": "RNs"
+        }
+      ],
+      "ownerProcessGroup": 51959
+    }
+  ],
+  "pid": 51959,
+  "startedAt": "2026-12-08T13:14:14.905217+00:00",
+  "status": "PASS",
+  "stderr": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/prepare.stderr.log",
+  "stdout": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/evidence/native-r2/prepare.stdout.log",
+  "timeoutSeconds": 240
+}

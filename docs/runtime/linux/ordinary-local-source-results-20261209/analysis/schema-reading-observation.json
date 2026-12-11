@@ -1,0 +1,20 @@
+{
+  "collectorOrOperationFailure": false,
+  "disposition": "A read-only schema lookup assumed response.json. The retained capture manifest names response-receipt.json. The mistaken lookup failed before mutation; corrected saved-text reads did not repeat any request, collector, job or process query.",
+  "initialSavedTextReaderResult": {
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2e01e8a4b5fd4945a31785f37c00d74a/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.11,
+    "hub_request_id": "hreq_058ac68145a54881",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_2e01e8a4b5fd4945a31785f37c00d74a/script.py\", line 8, in <module>\n    b=p.read_bytes();assert len(b)<16384\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1249, in read_bytes\n    with self.open(mode='rb') as f:\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1242, in open\n    return io.open(self, mode, buffering, encoding, errors, newline,\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py\", line 1110, in _opener\n    return self._accessor.open(self, flags, mode)\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/hanlin-linux-bzip2-local-inputs-ff770f81-r1/requests/01-bzip2-1.0.4-makefile-CFLAGS.patch/response.json'",
+    "returncode": 1,
+    "sudo": false
+  },
+  "schema": 1
+}

@@ -1,0 +1,72 @@
+{
+  "archiveInspectionReached": false,
+  "canonicalSafeResultIntake": {
+    "bytes": 8377,
+    "gitBlobID": "5c2a96557661205b070534ba0f3495d3a2c55128",
+    "gitCommit": "e2a7e8552a232f33b8450ffed17f03c494b096b8",
+    "path": "docs/runtime/linux/py3-pip-redirect-results-20261209/root-intake.json",
+    "sha256": "cf41f095fd1ba2e465201882fd4487dfd1f90f5fdd92f3493788151d483772af"
+  },
+  "chunkedTransferObservedInClosedRecord": true,
+  "collectorSHA256": "ed43d62bad11d495eb947d4c67d4ef2d643735f5a2e67b30aca72bdfd36414df",
+  "completeBodyEstablished": false,
+  "exactPermittedFollows": 1,
+  "failure": "compressed cap reached without exact declared completion",
+  "historicalOriginalFirst302Accepted": 234,
+  "historicalRedirectSourceAccepted": 235,
+  "httpStatuses": [
+    302,
+    200
+  ],
+  "independentResultPeerSHA256": "648f045cbaea49c908d57e1d203277e01f18cc36e745b524a58f830ecdb57eea",
+  "memberOrNoticeOutput": false,
+  "numericHistory": {
+    "canonicalCorrespondenceIdentity": {
+      "bytes": 65524,
+      "gitCommit": "e2a7e8552a232f33b8450ffed17f03c494b096b8",
+      "path": "docs/runtime/linux/py3-pip-redirect-results-20261209/projection-correspondence.json",
+      "sha256": "f752b29c929928699a165a866c283600569893dba32adac0f3e3fd71211f5314"
+    },
+    "exactOriginalTokenMappings": 6,
+    "notReserializedAsNewRuntimeEvidence": true,
+    "originalNumberTokensUnmodified": true
+  },
+  "originalCaptureIdentity": {
+    "basis": "Inherited identity from the canonically accepted safe private-record index; raw record was not reopened.",
+    "bytes": 3526,
+    "sha256": "134e617ab5ae3d47039428e2124c0dd1d2feb0c97117d6dc2d20f56b1ce54620"
+  },
+  "originalFailuresAndPendingFieldsUnchanged": true,
+  "originalRootCloseoutIdentity": {
+    "basis": "Inherited identity from the canonically accepted safe private-record index; raw record was not reopened.",
+    "bytes": 3272,
+    "sha256": "26fa46b56b0567a506f746cfafaa0b28df382e0b9adefa6899e0b94fc6216cf6"
+  },
+  "planSHA256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1",
+  "priorCertifiPatchRecounted": false,
+  "r2ActualAcceptedAfter": 237,
+  "r2ActualAcceptedBefore": 237,
+  "rawBodyOrOriginalRecordReopened": false,
+  "rawOperationalValuesOrPartialBodyCopiedToNewSource": false,
+  "recipeArchiveSHA512Qualified": false,
+  "requestAttempts": 2,
+  "retainedPrefixIdentity": {
+    "basis": "Inherited original collector identity through the closed safe result; not a complete body or accepted archive identity.",
+    "bytes": 8388608,
+    "sha256": "4286333c8de2d72a8e97a34dd6cb6354bde916e4d7218e7398257707b746a93f"
+  },
+  "retries": 0,
+  "rowsAdded": 0,
+  "safeClosureIdentity": {
+    "bytes": 3128,
+    "gitCommit": "e2a7e8552a232f33b8450ffed17f03c494b096b8",
+    "path": "docs/runtime/linux/py3-pip-redirect-results-20261209/closure.json",
+    "sha256": "9a63aa2d347a01f1e8c14b2a8ff8df52af9fca8267a0e563723806ab864bfcf1"
+  },
+  "schema": 1,
+  "scope": "Reference to already accepted safe r2 failure and its independent peer; no repeated result audit or raw-body access.",
+  "sourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312",
+  "status": "FAILED",
+  "total": 266,
+  "unresolved": 29
+}

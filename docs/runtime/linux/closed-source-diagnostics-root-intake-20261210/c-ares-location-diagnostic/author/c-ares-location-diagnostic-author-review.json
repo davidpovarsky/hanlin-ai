@@ -1,0 +1,153 @@
+{
+  "actions": {
+    "GitNetworkResourceProcessQueries": 0,
+    "LocationURLsFollowed": 0,
+    "canonicalOrOriginalMutations": 0,
+    "metadataOnly": true,
+    "responseBodyArchiveNoticeInventoryOrBinaryPayloadReads": 0,
+    "targetImportsTestsAuthenticatorsOrCollectors": 0
+  },
+  "author": "mac2_inventory",
+  "authorMetadataStops": 1,
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied current custody context; no accepted-set reconstruction or canonical query.",
+    "denominator": 266,
+    "legalNativeProductDistributionAcceptance": false,
+    "newRows": 0,
+    "qualifiedRows": 239,
+    "remainingRows": 27,
+    "rootIntake": "PENDING"
+  },
+  "closure": {
+    "allDescendantsOrHostAbsenceEstablished": false,
+    "cleanupOrReclaimedBytesClaimed": false,
+    "futureCapacityOrAdmissionGranted": false,
+    "savedAbsenceObservations": 2,
+    "scope": "Only the original saved known leader and process group observations.",
+    "signalsDeliveredRecorded": 0
+  },
+  "correspondence": {
+    "additionalNumericTokens": {
+      "rootSuppliedCustodyContext": 4,
+      "schemaVersion": 1
+    },
+    "allCopiedOutcomeLeavesMappedExactlyOnce": true,
+    "allMappedTypedValuesAndRawScalarTokensEqual": true,
+    "mappedNumericTokens": 40,
+    "nestedProviderOutput": {
+      "allNestedNumericEnvelopeSpansVerified": true,
+      "decodedIdentity": {
+        "bytes": 1860,
+        "sha256": "6a0d0b05fd73bc87745c3ea065745e26835c08ca3f919f1a5c5677ee28ece3c9"
+      },
+      "numericPairsToPersistedOuter": 11,
+      "originalStringTokenIdentity": {
+        "bytes": 1996,
+        "sha256": "1d10356427acf33d341d3c93dd99d1aba7d8fc333f971fbfcee9394027e76688"
+      },
+      "publicNestedNumericMappings": 2,
+      "scalarPairsToPersistedOuter": 43
+    },
+    "originalNativeJSONNumericTokens": 75,
+    "originalNumericCountsByRecord": {
+      "closeout": 9,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 25,
+      "stdout": 26
+    },
+    "outerStdoutAndEmptyStderrIdentitiesAgree": true,
+    "publicOutcomeNumericTokens": 45,
+    "receiptAndStdout": {
+      "exactValuesAndLexemesEqual": true,
+      "numericPairs": 25,
+      "originalSerializationsRemainDistinct": true,
+      "scalarPairs": 104,
+      "stdoutAddsOnlyExactReceiptIdentity": true
+    },
+    "rootCloseoutBindsAllFiveOtherExecutionRecords": true,
+    "typedMappingTypes": {
+      "boolean": 31,
+      "empty-array": 3,
+      "null": 3,
+      "number": 40,
+      "string": 48
+    },
+    "typedMappings": 125
+  },
+  "decision": "AUTHOR_CORRESPONDENCE_COMPLETE_NONACCEPTING",
+  "helperReuse": {
+    "closedLibpslPatternPeer": {
+      "bytes": 10753,
+      "sha256": "08eb37b1e991b2273dfe361a25a26e0941a0aa43949c6af8e92bd55c738ad7a2"
+    },
+    "definitionCount": 13,
+    "historicalProjectorTopLevelOrTargetExecuted": false,
+    "originalLineage": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "pureHelperRegionExactInProjector": true,
+    "pureRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "regionTerminalLFExcluded": true
+  },
+  "history": "A metadata-only first projector stopped before any public write because exact_equal correctly distinguishes Num tokens from author-supplied Python integer context. The five new schema/custody literals were explicitly wrapped as Num; no original numeric token or helper changed. The failed source and captured tool response remain private. The initial capture index remains unchanged. Its false Location-read flag predates the separately authorized private anatomy and is qualified by the additive private supplement.",
+  "kind": "AUTHOR_SAVED_DATA_REVIEW",
+  "numericLexemes": {
+    "embeddedOuterElapsed": "0.5176483399700373",
+    "outerElapsed": "0.5176483399700373",
+    "providerCreatedAt": "1796882053.8907142",
+    "providerDuration": "0.65",
+    "receiptElapsed": "0.38581999903544784",
+    "receiptWorkElapsed": "0.3849755810806528"
+  },
+  "originals": {
+    "bytes": 15977,
+    "copiedExactlyBeforeProjection": true,
+    "fileCount": 6,
+    "reserializedOrModified": false
+  },
+  "privacy": {
+    "LocationAndQueryValuesPrivate": true,
+    "allNativeAndNestedNumericIdentifierCoveragePrivate": true,
+    "authorizedPrivateLocationMetadataRead": true,
+    "privateAnatomyIsUnverifiedSyntaxAndSavedClockArithmeticOnly": true,
+    "rawHeadersAndOperationalValuesPrivate": true
+  },
+  "publicFilesBeforeManifest": [
+    {
+      "bytes": 8273,
+      "path": "outcome.json",
+      "sha256": "73734c61932d814a72adea9196c1bd079f64afb42387486eb4578ffb5e7135a7"
+    },
+    {
+      "bytes": 59851,
+      "path": "provenance.json",
+      "sha256": "cf03558c8f091b0bcf79519ada4f447f70614ceff6da57e5998dd72435ddd2c7"
+    }
+  ],
+  "recordedOutcome": {
+    "HTTPStatus": 302,
+    "applicationBodyReadCalls": 0,
+    "archiveCustody": false,
+    "earlierLocation": "UNKNOWN",
+    "newCustodyRows": 0,
+    "originalFailurePreserved": true,
+    "primaryGETs": 1,
+    "productOrDistributionAcceptance": false,
+    "providerStatus": "succeeded",
+    "redirectFollows": 0,
+    "retries": 0,
+    "status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING"
+  },
+  "rootIntakeAndDifferentAuthorPeer": "PENDING",
+  "schemaVersion": 1,
+  "scope": "C-ares original primary Location diagnostic; safe projection of six exact saved execution records, with a separate authorized private header-anatomy supplement.",
+  "state": "FROZEN_PENDING_DIFFERENT_AUTHOR_REVIEW"
+}

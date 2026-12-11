@@ -1,0 +1,16 @@
+{
+  "command": [
+    "xcodebuild",
+    "-resolvePackageDependencies",
+    "-scheme",
+    "HanlinLinuxCoexistencePOC-Package",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/SourcePackages",
+    "-packageCachePath",
+    "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/PackageCache"
+  ],
+  "startedAt": "2026-12-08T12:45:24.462187+00:00",
+  "timeoutSeconds": 240,
+  "ownedPID": 41768,
+  "ownedProcessGroup": 41768
+}

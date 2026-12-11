@@ -1,0 +1,89 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualImportsOrTestsOrRequests": 0,
+  "alreadyAcceptedLocalInputsNotRecounted": [],
+  "aportsRevision": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+  "archiveFilename": "xz-5.8.5.tar.gz",
+  "archiveFormat": "UNOBSERVED; gzip is a filename hint only",
+  "distributionAllowed": false,
+  "exactRedirectCandidate": "https://codeload.github.com/tukaani-project/xz/tar.gz/refs/tags/v5.8.5",
+  "fixedOriginalURL": "https://github.com/tukaani-project/xz/archive/refs/tags/v5.8.5/xz-5.8.5.tar.gz",
+  "installedPackagesInOriginalLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+      "name": "xz-libs",
+      "version": "5.8.5-r0"
+    }
+  ],
+  "literalVersionDeclaration": "pkgver=5.8.5",
+  "literalVersionOccurrencesReplaced": 2,
+  "newBehaviorRequiringIndependentSourceReview": [
+    "Exact xz package/API/recipe/one-checksum specialization",
+    "Absence of explicit builddir bound to one fixed unobserved root policy",
+    "One exact unobserved same-repository/tag redirect candidate",
+    "New GCP source/path/unit and success-status identity bindings"
+  ],
+  "newTestsForUnchangedTransport": false,
+  "noticeAndLicenseScope": {
+    "additionalNoticeGuardAdded": false,
+    "declaredLicenseExpression": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+    "licenseClearance": false,
+    "noticeEnumeration": "Unchanged original inspector and limits only; no expected notice filename or completeness assertion.",
+    "originalNoticeMembers": "UNOBSERVED",
+    "recipeLiteralNoticeSourceName": null,
+    "recipeNoticeSourceMemberObserved": false
+  },
+  "originPackage": "xz",
+  "productAcceptance": false,
+  "recipe": {
+    "bytes": 1571,
+    "gitBlobID": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/APKBUILD",
+    "sha256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147"
+  },
+  "recipeAuthentication": {
+    "bytes": 1328,
+    "gitBlobID": "f1cfa26f61a2262c4fcee7d90dd49a944f1b3c0a",
+    "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/36-xz-main/authenticated-source.json",
+    "sha256": "dc0a89703006e64c23eff22114896e1fc8b0b2f3e1f7f5fc19abe5ebabc81b9d"
+  },
+  "recipeBuildAndToolchainDeclarationsRemainUnexecuted": true,
+  "redirectCandidateObserved": false,
+  "remoteImmutableCommitVerified": false,
+  "rootPolicy": {
+    "failClosedEnforcement": "The fixed authenticator requires the pinned recipe to have no explicit builddir and binds ROOT_NAME to xz-5.8.5. The unchanged original archive inspector must reject any other top-level root.",
+    "meaning": "Fixed source-policy hypothesis from the xz repository name and v5.8.5 tag/version naming convention. No generic evaluator or root discovery is introduced.",
+    "observed": false,
+    "proposedCandidate": "xz-5.8.5",
+    "recipeExplicitBuilddir": null,
+    "savedFixed32Candidate": null
+  },
+  "runtimeEngineParserDownloaderAdded": false,
+  "schema": 1,
+  "selectedRowKey": {
+    "declaredSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+    "filename": "xz-5.8.5.tar.gz",
+    "originPackage": "xz"
+  },
+  "shellEvaluation": false,
+  "sourceCorrespondence": "UNOBSERVED",
+  "sourceSizes": "UNKNOWN",
+  "status": "FIXED_METADATA_QUALIFICATION_SOURCE_ONLY",
+  "successfulReceiptStatus": "ORIGINAL_XZ_RELEASE_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "wholeChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 63,
+      "declaredSHA512": "7b1f6439cf69fac45cc5a70e038a6794eb0cbcbe00717e33da93ba20d01d01339d237dd3a8a6d683ffe111566a4d3d977ba2099ca4c76e7e861651b860252481",
+      "filename": "xz-5.8.5.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    }
+  ],
+  "wholeChecksumUniverseCount": 1,
+  "wholeRawInitialSourceDeclaration": "source=\"https://github.com/tukaani-project/xz/archive/refs/tags/v$pkgver/xz-$pkgver.tar.gz\""
+}

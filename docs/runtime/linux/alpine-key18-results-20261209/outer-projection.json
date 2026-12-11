@@ -1,0 +1,125 @@
+{
+  "actualOutcome": {
+    "actionCount": 0,
+    "actualWindowUTC": {
+      "finish": "2026-12-09T05:29:34.576581+00:00",
+      "start": "2026-12-09T05:29:25.790968+00:00"
+    },
+    "collectorElapsedSecondsExactJSONToken": "8.393995583",
+    "collectorExitCode": 0,
+    "outerElapsedSecondsExactJSONToken": "8.649913709",
+    "outerTimedOut": false,
+    "outputTruncated": false,
+    "ownedLeaderExited": true,
+    "retryCount": 0,
+    "sourceUnchangedAfter": true,
+    "specUnchangedAfter": true,
+    "wrapperExitCode": 0,
+    "wrapperStatus": "succeeded"
+  },
+  "authorization": {
+    "alternateRequests": false,
+    "automaticRetry": false,
+    "fixedSequentialRequests": 18,
+    "keyImportOrSignatureOrTrustStoreChangeAuthorized": false,
+    "orderedLedgerGuardAndAdditiveErratumAccepted": true,
+    "referencedCustodyBefore": 204,
+    "rootCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "rootSoleDispatcher": true,
+    "sourceCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+    "sourceCustodyOnly": true,
+    "sourceFilesRevalidated": 16,
+    "sourceTime201LabelsPreserved": true,
+    "statusAtAuthorization": "ROOT_AUTHORIZED_ONE_ORIGINAL_ALPINE_KEY18_CUSTODY_OPERATION_NOT_YET_EXECUTED"
+  },
+  "exactRawFloatBytesPreserved": true,
+  "numericProjectionPolicy": "Noninteger JSON numeric tokens are retained as strings; original raw files are unchanged.",
+  "operation": "alpine-key18",
+  "originalBounds": {
+    "collector": {
+      "campaign_seconds": 600,
+      "closeout_reserve_seconds": 30,
+      "maximum_aggregate_decoded_bytes": 8388608,
+      "maximum_aggregate_response_bytes": 16777216,
+      "maximum_decoded_bytes": 1048576,
+      "maximum_owned_bytes": 67108864,
+      "maximum_requests": 18,
+      "maximum_response_bytes": 2097152,
+      "minimum_host_free_bytes": 134217728,
+      "request_seconds": 20,
+      "work_seconds": 570
+    },
+    "killGraceSeconds": 5,
+    "outerSeconds": 600,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10
+  },
+  "outerSourceSHA256": "c3af8730f85103d9ccba49c2d010a53e113805567a0ae4ae5c701b469f337ac6",
+  "rawPrivateReferences": [
+    {
+      "bytes": 1497,
+      "logicalRecord": "outer/dispatch-start.json",
+      "publicPayload": false,
+      "sha256": "6bc513d4a0b698a882abb99aec8cd01c6ee96aa93c28d5512cb7527ae6a5f27b"
+    },
+    {
+      "bytes": 1979,
+      "logicalRecord": "outer/dispatch-result.json",
+      "publicPayload": false,
+      "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+    },
+    {
+      "bytes": 2449,
+      "logicalRecord": "outer/sentinel-job.json",
+      "publicPayload": false,
+      "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+    },
+    {
+      "bytes": 996,
+      "logicalRecord": "outer/root-closeout.json",
+      "publicPayload": false,
+      "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+    },
+    {
+      "bytes": 4705,
+      "logicalRecord": "outer/collector.stdout",
+      "publicPayload": false,
+      "sha256": "29bd98271e2f39ba1917059ecd49d03ef2bae310a0928f8f63962f698a212ba5"
+    },
+    {
+      "bytes": 0,
+      "logicalRecord": "outer/collector.stderr",
+      "publicPayload": false,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2126,
+      "logicalRecord": "authorization.json",
+      "publicPayload": false,
+      "sha256": "efecc191d0e83cf8ecb2167be915bff6f5df3e90a3f6a54cd817979df7efea41"
+    }
+  ],
+  "savedCleanup": {
+    "arbitraryDescendantClearanceClaimed": false,
+    "currentHostProcessClearanceClaimed": false,
+    "laterNumericPIDProbeRecordedAbsent": true,
+    "newProcessOrDeviceProbe": false,
+    "normalLeaderReaped": true,
+    "originalCapturePayloadsVerified": 94,
+    "ownedTemporaryDirectoryRecordedEmpty": true,
+    "scope": "Normal leader reap plus a later numeric-PID observation and empty owned tmp. No start-time-bound or arbitrary-descendant clearance is inferred.",
+    "sourceAndSpecUnchanged": true
+  },
+  "savedExecutionBinding": {
+    "actualArgvEqualsFrozenOnceOnlySpecCLI": true,
+    "actualMinimalEnvironmentEqualsFrozenOriginal": true,
+    "rawExecutionFieldsPublic": false,
+    "sameOwnedLeaderAndProcessGroupIdentityRecorded": true
+  },
+  "schema": 1,
+  "scope": "Whitelisted projection of already closed original outer, terminal, authorization and cleanup records.",
+  "sourceControllerCommit": "6153e1a741a0dc55bfa33bed65071bbb2b92360c",
+  "sourcePeerSHA256": "8e3b964e7e1845c7cbc4f50fb6ee05928aec913ff4ddaf0aab09eec1546b6144",
+  "sourceSHA256": "9b2ed70d10eca8797efad14130d59b965a4bbdbe84049ae3136b7e9177b14bc4",
+  "specificationSHA256": "cc221cd6610e0b657ca07b5ed92fcf58f8e1bf63c08b92ef8d2278a298e0b091"
+}

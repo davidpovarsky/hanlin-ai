@@ -1,0 +1,111 @@
+{
+  "files": [
+    {
+      "bytes": 12738,
+      "path": "README.md",
+      "sha256": "0d5f113fb9c23ed2ddae51a61b31c77225d99f587565516d5b28150ad7aee9c8"
+    },
+    {
+      "bytes": 1562,
+      "path": "execution.json",
+      "sha256": "c96c831919111f1dfb8dbdefa92b283d60d7c54ea70c143b8a0ad15ecaffed74"
+    },
+    {
+      "bytes": 8959,
+      "path": "input-manifest.json",
+      "sha256": "bf5b0197ddab3b1f75f2d4c1e43e2e51a99526033cf59628385d4b754b464e29"
+    },
+    {
+      "bytes": 934,
+      "path": "manifest.json",
+      "sha256": "08b883359d6232d6fac7b0b4764c4a6642aee68b8eba311beed4a43a4162fa61"
+    },
+    {
+      "bytes": 45696,
+      "path": "projection.py",
+      "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+    },
+    {
+      "bytes": 1250,
+      "path": "reader-attempts/README.md",
+      "sha256": "f8aca030326770ed21a2c019fb7db9030b32ee7e9e080d4f68dd46fa38c49683"
+    },
+    {
+      "bytes": 604,
+      "path": "reader-attempts/r1/invocation.json",
+      "sha256": "d93023d3c9d7748c6bc6604b7fe5f888d2d76d17171b22d90618f9f3c1388335"
+    },
+    {
+      "bytes": 45583,
+      "path": "reader-attempts/r1/projection.py",
+      "sha256": "141dec2bb089e8d9571f3f805a3089f37a2f3b2714df12e24b047a6c141161ea"
+    },
+    {
+      "bytes": 797,
+      "path": "reader-attempts/r1/projection.stderr",
+      "sha256": "2edc7844093d7ea0baf31bcea69544d707bd517b24f385667b2dfbf94b0c98b2"
+    },
+    {
+      "bytes": 0,
+      "path": "reader-attempts/r1/projection.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 607,
+      "path": "reader-attempts/r2/invocation.json",
+      "sha256": "91aab26b54f4413739ed61a42e9d2d64193178cf2fe8e6ed14f193953b407e80"
+    },
+    {
+      "bytes": 45692,
+      "path": "reader-attempts/r2/projection.py",
+      "sha256": "eb866d36168b5460fe787fa0100048246ad297d137aff7394fb48adf46d41324"
+    },
+    {
+      "bytes": 527,
+      "path": "reader-attempts/r2/projection.stderr",
+      "sha256": "b0330f110f82ecedf5ecf1ee7e89695dc8e83c4ab9457e55efbed5fde084993a"
+    },
+    {
+      "bytes": 0,
+      "path": "reader-attempts/r2/projection.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 607,
+      "path": "reader-attempts/r3/invocation.json",
+      "sha256": "51a82f9bc573c2fcd2af1ed6f5a1c449909275bf51310b5a9266c44a1d19f355"
+    },
+    {
+      "bytes": 45696,
+      "path": "reader-attempts/r3/projection.py",
+      "sha256": "429dd32b6c830b14b9bb17fa7eb98205ae09af1291fb35dd1fff0c799cf5e5ae"
+    },
+    {
+      "bytes": 0,
+      "path": "reader-attempts/r3/projection.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1436,
+      "path": "reader-attempts/r3/projection.stdout",
+      "sha256": "658656d089e847f3aac5c150aa0b08570d69383a637cbff82c87808c2854aa73"
+    },
+    {
+      "bytes": 321447,
+      "path": "runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    {
+      "bytes": 2377,
+      "path": "schema.md",
+      "sha256": "dbb1233b2e0b26654534233948dcbccf62c095a4f775bee404c9eb117e1a3ef7"
+    },
+    {
+      "bytes": 2788,
+      "path": "tooling-assessment.json",
+      "sha256": "2c618bae2beacf0dedab3573bd7e88057fc60712126d92e84422737eae43a842"
+    }
+  ],
+  "schema": 1,
+  "scope": "Docs-only R6 APK projection with unchanged reader failures and tooling assessment; no binary/runtime/source-recovery operation"
+}

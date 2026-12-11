@@ -1,0 +1,9 @@
+python3 - <<'HANLIN_RETAINED_HELPER_NAMES'
+import subprocess,json
+p=subprocess.run(['rg','--files','--hidden','-g','*tooling*','-g','*maintenance*','-g','*install*','-g','!*.zip','-g','!*.tar.*','-g','!**/.git/**','.'],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=8)
+if p.returncode not in (0,1):raise RuntimeError(p.stderr.decode())
+if len(p.stdout)>2000000:raise ValueError('filename query cap')
+paths=p.stdout.decode().splitlines()
+selected=[p for p in paths if any(x in p.lower() for x in ('node','tooling','maintenance'))]
+print(json.dumps({'filenameMatches':len(paths),'selectedCount':len(selected),'selected':selected[:120],'truncated':len(selected)>120}))
+HANLIN_RETAINED_HELPER_NAMES

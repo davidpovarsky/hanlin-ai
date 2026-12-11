@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "expectedAportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+  "expectedPath": "main/libffi/fix-tests-fortify.patch",
+  "expectedRecipeSHA512": "8575b74cca8838a36e7a286d478de5d6c7887fde7a8aacc284ee2754e953122e4558bec1c0c833a448220d1dd1977ebc5991a1c289bbe221197b3f713a05bd2f",
+  "method": "GET",
+  "number": 1,
+  "origin": "libffi",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-09T01:36:48.768957+00:00",
+  "startedMonotonic": 0.395850083,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Flibffi%2Ffix-tests-fortify.patch?ref=aa6e8637fb04989a94a2584544a9a161b17d42a0"
+}

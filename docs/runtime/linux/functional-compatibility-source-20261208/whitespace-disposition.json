@@ -1,0 +1,15 @@
+{
+  "implementationCheck": {
+    "exit": 0,
+    "stderr": "",
+    "stdout": ""
+  },
+  "originalCheck": {
+    "exit": 2,
+    "stderr": "",
+    "stdout": "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db:687: new blank line at EOF.\n"
+  },
+  "rawDatabaseSha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+  "reason": "Original authenticated rootfs installed database ends in a record-separating blank line. Trimming it would invalidate its byte identity.",
+  "scope": "immutable upstream metadata bytes preserved; implementation whitespace check passed"
+}

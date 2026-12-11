@@ -1,0 +1,12 @@
+/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/inspector.test: go1.26.8
+	path	command-line-arguments.test
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	CGO_ENABLED=1
+	build	CGO_CFLAGS=
+	build	CGO_CPPFLAGS=
+	build	CGO_CXXFLAGS=
+	build	CGO_LDFLAGS=
+	build	GOARCH=arm64
+	build	GOOS=darwin
+	build	GOARM64=v8.0

@@ -1,0 +1,555 @@
+{
+  "actions": {
+    "archiveBodyReads": 0,
+    "liveProcessJobCapacityOrDeviceQueries": 0,
+    "requests": 0,
+    "rootOrSourceMutations": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "authorHistory": {
+    "actualDispatchState": "NO_DISPATCH_TEMPORAL_BLOCKER_AT_SOURCE_PREPARATION",
+    "actualOutputOrDispatchProbes": 0,
+    "explicitRootNoDispatchForExactSavedTarget": true,
+    "finalStaticRefinement": "Resolve the owned test temporary root so macOS temporary-directory aliases do not violate the unchanged original parent-path guard; add naive/non-UTC declared-time refusal subcases. No test or target was executed.",
+    "originalCandidatePreservedPrivately": true,
+    "preFreezeStaticRefinement": "Negative semantic fixtures now update dependent record hashes, so their deliberate semantic changes are tested beyond hash admission. This changes only unexecuted test source and dependent metadata; the43194-byte collector remains unchanged.",
+    "privateAuthorRecordsNotPublished": true,
+    "requests": 0,
+    "schema": 1,
+    "sourceAndControlsOnly": true,
+    "stops": [
+      {
+        "effect": "A missing list-comprehension bracket caused SyntaxError before the author script ran or wrote a candidate. The exact failed script/result are private.",
+        "originalCollectorOrTargetInvoked": false,
+        "stage": "author script parsing"
+      }
+    ],
+    "targetImports": 0,
+    "targetRefreshed": false,
+    "testsExecuted": 0
+  },
+  "closedProvenance": {
+    "acceptedSavedAssessment": {
+      "bytes": 11183,
+      "sha256": "5a5c86c130222abcb88a2a4e93741224fda4183507a414a8ab9108c97dd096c7"
+    },
+    "baseCommit": "b13283c817227a6b679132f668e5b32528afc761",
+    "baselineCollector": {
+      "bytes": 33152,
+      "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+      "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+      "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+    },
+    "baselinePlan": {
+      "bytes": 11947,
+      "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+      "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+      "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+      "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+    },
+    "currentAuthority": {
+      "bytes": 10890,
+      "gitCommit": "e8604cd3ba3f335215f6172d72768cad2af3322d",
+      "logicalRecord": "canonical-current-237-authority",
+      "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+      "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+    },
+    "originalClosedSourceReview": {
+      "bytes": 19518,
+      "sha256": "ad7468f103a2466f294a08200090ad3254dfa6ccc16ca84ab7672fc7f7d4d2e0"
+    },
+    "originalReferencesByteIdentical": true,
+    "priorFailureHistoryMutated": false,
+    "rootExplicitSourceSelection": {
+      "actualAuthorizationGrantedByThisDocument": false,
+      "fallbacks": 0,
+      "fixedHost": "release-assets.githubusercontent.com",
+      "fixedSavedWholeTarget": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab",
+      "maximumCompressedMiB": 64,
+      "maximumExpandedMiB": 512,
+      "maximumNewGETs": 1,
+      "maximumOwnedMiB": 768,
+      "redirects": 0,
+      "requestSeconds": 120,
+      "retries": 0
+    },
+    "schema": 1
+  },
+  "conclusion": "The frozen source correctly binds one complete previously saved target to its four exact private records, preserves the original artifact authentication and response/archive controls, and applies the selected finite capacities. The root's separate NO_DISPATCH decision for the elapsed declared window remains operative. This source review authorizes neither a network operation nor a controlled-fixture run.",
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS; EXACT_SAVED_TARGET_NO_DISPATCH_REMAINS",
+  "findings": [],
+  "fixedChainAssessment": [
+    "Each of the four inputs is pinned by absolute private source path, exact byte count and SHA256. The future reader observes a regular nonsymlink path, checks the opened descriptor is regular, reads only the pinned length plus one sentinel byte and admits only an exact match. The path checks are observations at those calls, not a claim of race-free filesystem isolation.",
+    "The proposal remains explicitly PROPOSAL_ONLY_ROOT_DECISION_REQUIRED with actualAuthorization false. It is data/provenance, not a grant. Source selection and any future operation decisions belong to root.",
+    "The trace, prior failed receipt and closeout agree on the original source/plan, single HTTP302, zero follows/retries, one complete private Location, zero custody addition and exact trace/receipt identities.",
+    "The complete 918-byte logical UTF8 target equals the proposal value and the pinned target hash. Only the fixed HTTPS prefix is removed to form the exact 874-byte request path/query, which has its own pinned hash. There is no URL reconstruction, query reordering, decoding or normalization.",
+    "The fixed host is release-assets.githubusercontent.com. ASCII/form guards reject controls, fragments, alternate authorities and extra question marks, while complete byte identity is decisive. These are not generic signed-URL or redirect support.",
+    "Logical getheaders-derived value bytes are bound; this is not a claim of original HTTP wire-header byte preservation.",
+    "The original recipe URL and recipe SHA512 remain provenance and eventual artifact authentication. The old request is not replayed; source permits at most one distinct new GET to the exact saved target, with zero redirect/fallback/retry."
+  ],
+  "frozenSource": {
+    "cleanAtSavedSnapshot": true,
+    "commit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15",
+    "fileCount": 16,
+    "files": [
+      {
+        "bytes": 3931,
+        "gitBlobID": "d14ac948dd4b35bbebe74f123f3061a5a5e29d62",
+        "path": "README.md",
+        "sha256": "74cbb85b73433f682071e53e44ad5a191990a3a4c0cc875f4dfd32ce9ff97e34"
+      },
+      {
+        "bytes": 1208,
+        "gitBlobID": "a9582e69085377beb12dc0a8655692a0bda3af5e",
+        "path": "authoring-history.json",
+        "sha256": "1658f560b051a1b3084a429c98f846c9d6104ba5bbb33cc97dc97763f6f9cb9f"
+      },
+      {
+        "bytes": 43194,
+        "gitBlobID": "a68de9ba1c1844649a409f4eb954fab749313ef2",
+        "path": "collect_openssl_source.py",
+        "sha256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb"
+      },
+      {
+        "bytes": 14467,
+        "gitBlobID": "72f248da678872339c1ee8c3b1a612a547164e3f",
+        "path": "collector-delta.patch",
+        "sha256": "5bff3f1af151b06030d55d6f59a206431763f4a87dd6ab8ecd7f0499f2654206"
+      },
+      {
+        "bytes": 1156,
+        "gitBlobID": "93299fc681869c77f1c14ddd2fb9aefe35758b31",
+        "path": "coverage-assessment.json",
+        "sha256": "cc66321d39a6b0c54610156b6af5511da8b2ac31345493bb639c0e11e0f4027a"
+      },
+      {
+        "bytes": 2540,
+        "gitBlobID": "2ca7edcdbd0c26fcaf3ccbc8b2ff4f9abe3be7b5",
+        "path": "fixture-controls.json",
+        "sha256": "c29283abdbd694032e0156e99c22f3a2502e785b4e8e1baea267e9bd3f426812"
+      },
+      {
+        "bytes": 1922,
+        "gitBlobID": "794ad6311dab950ff4cc6d4dbb4159866acd9e6a",
+        "path": "lineage.json",
+        "sha256": "6c2078e84ca4d26b7d5b5adb88dc9fd60d6f2f0a509955e9842e58501659da8d"
+      },
+      {
+        "bytes": 2415,
+        "gitBlobID": "3cf957c0f9ad20f514158e53db6260bf74f41686",
+        "path": "manifest.json",
+        "sha256": "c9bba1ded6a63c13148b7b99cc9d3fd5f5140223163d3392fc8cfe59ae46e293"
+      },
+      {
+        "bytes": 18823,
+        "gitBlobID": "def4d1bed60f5201413d3dee265839646dc5b891",
+        "path": "plan-delta.patch",
+        "sha256": "9e305df2571c637157415d10378005f7b7a2d0fae7c659859f7655918252743b"
+      },
+      {
+        "bytes": 17975,
+        "gitBlobID": "bf351eb2add27cbb86048b3ce6fea25f2a6a7758",
+        "path": "plan.json",
+        "sha256": "05dbdfbeb9ec9edf8e1b9ea35ef0eaa885f5bce3ec0c62a07f43798944a9b50a"
+      },
+      {
+        "bytes": 2706,
+        "gitBlobID": "3a12c3c536ef8d513d5ad76a217ea8f3131841fc",
+        "path": "reference-bindings.json",
+        "sha256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614"
+      },
+      {
+        "bytes": 2257,
+        "gitBlobID": "79bea186aeef62ac52215323eb37883a00fa3742",
+        "path": "reuse-analysis.json",
+        "sha256": "f8e6a0919cd2be4f9cfec717157f914e5ec1fa22dd5f2e8c696d90dc1ce96c0b"
+      },
+      {
+        "bytes": 3156,
+        "gitBlobID": "b220c445205e98d48bdffbc531c418fe9034464d",
+        "path": "saved-target-chain.json",
+        "sha256": "ac40883bf80f7bc653b723ecf877e409567cfc04cb0a53602b87d66552cbab36"
+      },
+      {
+        "bytes": 2233,
+        "gitBlobID": "80f8c826a6bf9ea12d7c3f4039adce2734d4e66e",
+        "path": "source-scope.json",
+        "sha256": "ef4d1d0ffbc71ed2bcc5dceb4177ccbda280c40b7db7cd3e87d116698486e98d"
+      },
+      {
+        "bytes": 13458,
+        "gitBlobID": "1c246f11e528311199aeb7277de71a65a288c709",
+        "path": "source-transform.json",
+        "sha256": "7288868e2b433e96ff7343471088ff78f81e88ddea2a42a4151190c1888753f0"
+      },
+      {
+        "bytes": 22329,
+        "gitBlobID": "f2be05b5d6655492ec568b9c01b1a22bc104e205",
+        "path": "test_saved_target_binding.py",
+        "sha256": "302e0f95eb995647bf008b589e418a8345ff90c2a3e2f34c5a93a1c9279bc9d6"
+      }
+    ],
+    "parent": "b13283c817227a6b679132f668e5b32528afc761",
+    "prefix": "docs/runtime/linux/openssl-saved-target-source-20261209",
+    "solePrefixChangeAtSavedSnapshot": true,
+    "totalBytes": 153770
+  },
+  "handoff": "Root owns single canonical retention and any distinct offline-control decision. Keep frozen source, old failures, prior NOT_RUN statements and the real-target NO_DISPATCH decision unchanged.",
+  "harnessAssessment": {
+    "coverageLimits": [
+      "No controlled method was executed by author or reviewer; static source review is not a PASS result.",
+      "Integration fixtures mock the original authenticator, capacity observation, HTTPS, clocks and timers. They do not validate original reference authentication, real alarm delivery, real network, current signed-URL usability, archive checksum/inspection success, root main/outer, capacity or product behavior.",
+      "The old eight Location-retention controls are cited by closed identity only and do not prove these new helpers or cases.",
+      "Only root may authorize a future offline harness run. The expired real target remains NO_DISPATCH."
+    ],
+    "fixtureIsolation": "Synthetic records, clocks and temporary output are used. The harness requires an explicit flag and exact43194-byte/dbff1697 collector match before target import. Socket/DNS tripwires are installed in test setup; the source-hash-checked module import occurs before those setup tripwires. Reviewed module top level contains only ordinary imports/constants/definitions and the guarded main entry, with no target request.",
+    "methodCount": 8,
+    "methodScopes": [
+      "Valid four-record chain preserves opaque path/query and limits safe receipt data.",
+      "Each private record requires exact length and digest, including same-length tampering.",
+      "Missing/nonregular/symlink files and reader/cancellation failures are rejected or propagated.",
+      "Semantically inconsistent chains are refused after fixture dependent hashes are updated so those guards are reached.",
+      "Alternate scheme/host/port/userinfo, fragment, control/space/non-ASCII and byte-normalized variants are rejected.",
+      "Synthetic121-second remaining window passes; exact120 and shorter, invalid clocks and invalid/naive/non-UTC timestamp cases refuse.",
+      "Expiry blocks output admission and a second pre-request boundary blocks the GET while preserving original connection/timer cleanup.",
+      "One fake GET uses the saved host and exact path, then exercises original302 refusal and private marker/safe receipt separation without follow."
+    ],
+    "state": "NOT_RUN"
+  },
+  "harnessIdentity": {
+    "authAndIntegrationBoundariesMocked": true,
+    "bytes": 22329,
+    "methodCount": 8,
+    "methods": [
+      "test_01_exact_chain_preserves_opaque_path_query_and_safe_identity",
+      "test_02_every_private_record_requires_exact_bytes_and_digest",
+      "test_03_file_type_missing_read_failure_and_cancellation_are_not_accepted",
+      "test_04_hash_bound_records_must_still_form_the_exact_closed_chain",
+      "test_05_exact_fixed_authority_and_byte_identity_reject_alternatives",
+      "test_06_declared_expiry_window_is_strict_and_not_remote_validity",
+      "test_07_expiry_stops_before_allocation_and_is_rechecked_before_request",
+      "test_08_original_collect_uses_one_saved_target_get_and_never_follows"
+    ],
+    "newCoverageNotTransferredFromOld8": true,
+    "sha256": "302e0f95eb995647bf008b589e418a8345ff90c2a3e2f34c5a93a1c9279bc9d6",
+    "socketTripwiresInSetUp": true,
+    "sourceHashGateBeforeImport": true,
+    "state": "NOT_RUN"
+  },
+  "mechanicalReview": {
+    "all16FrozenTextIdentitiesAndAuthorFreezeMapMatch": true,
+    "all16GitBlobAndWorktreeBindingsPreviouslyChecked": true,
+    "capChanges": {
+      "COMPRESSED_CAP": {
+        "after": 67108864,
+        "before": 8388608
+      },
+      "EXPANDED_CAP": {
+        "after": 536870912,
+        "before": 67108864
+      },
+      "STORAGE_CAP": {
+        "after": 805306368,
+        "before": 100663296
+      }
+    },
+    "definitions": {
+      "changed": [
+        "collect",
+        "main"
+      ],
+      "importsByteASTUnchanged": true,
+      "mainUnitOnly": true,
+      "new": [
+        "qualify_saved_target",
+        "read_saved_binding_record",
+        "require_saved_target_window"
+      ],
+      "originalResponseThroughCleanupTailExact": true,
+      "unchanged": [
+        "Refusal",
+        "require",
+        "utc",
+        "sha",
+        "git_blob",
+        "git",
+        "read_blob",
+        "digest_file",
+        "write_json",
+        "storage_observation",
+        "safe_name",
+        "safe_link",
+        "physical_tar_inventory",
+        "inspect_archive",
+        "authenticate_references"
+      ]
+    },
+    "fullReverse": {
+      "count": 14,
+      "exactBytes": 33152,
+      "forwardAndReverseExact": true,
+      "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d",
+      "steps": [
+        {
+          "afterBytes": 8062,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 47,
+          "label": "bounded-binding-and-time-guards"
+        },
+        {
+          "afterBytes": 1731,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 15,
+          "label": "fixed-private-record-identity-constants"
+        },
+        {
+          "afterBytes": 57,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 45,
+          "label": "unchanged-opaque-request-path-and-query"
+        },
+        {
+          "afterBytes": 89,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 45,
+          "label": "expiry-recheck-inside-original-connection-finally"
+        },
+        {
+          "afterBytes": 84,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 79,
+          "label": "one-static-target-host"
+        },
+        {
+          "afterBytes": 268,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 98,
+          "label": "private-marker-distinguishes-provenance-and-actual-target"
+        },
+        {
+          "afterBytes": 170,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 75,
+          "label": "qualify-closed-chain-before-output-admission"
+        },
+        {
+          "afterBytes": 23,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 22,
+          "label": "owned-storage-cap"
+        },
+        {
+          "afterBytes": 24,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 23,
+          "label": "expanded-cap"
+        },
+        {
+          "afterBytes": 25,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 24,
+          "label": "compressed-cap"
+        },
+        {
+          "afterBytes": 49,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 49,
+          "label": "unit-identity"
+        },
+        {
+          "afterBytes": 79,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 85,
+          "label": "distinct-future-output"
+        },
+        {
+          "afterBytes": 66,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 72,
+          "label": "owned-source-prefix"
+        },
+        {
+          "afterBytes": 81,
+          "afterOccurrenceCount": 1,
+          "beforeBytes": 87,
+          "label": "owned-source-worktree"
+        }
+      ]
+    },
+    "oldReferenceManifestSHA256": "e64b47168a8861fd64f6dceaf93e365ee5e132384a60696c186d5610920ed614",
+    "originalURLSHA512AndAuthenticatorUnchanged": true,
+    "privateChainIdentityOnly": {
+      "absoluteExpiryNotPublished": true,
+      "allSavedRelationshipsMatch": true,
+      "noPresentValidityClaim": true,
+      "records": [
+        {
+          "bytes": 2787,
+          "role": "proposal",
+          "sha256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188"
+        },
+        {
+          "bytes": 1543,
+          "role": "trace",
+          "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+        },
+        {
+          "bytes": 5526,
+          "role": "receipt",
+          "sha256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52"
+        },
+        {
+          "bytes": 2754,
+          "role": "closeout",
+          "sha256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0"
+        }
+      ],
+      "requestPathBytes": 874,
+      "requestPathSHA256": "361a54331e4d4ae70fcae85dec2b20bac1a3f8214d63d6eb57849e5cdfc2b26e",
+      "totalBytes": 12610,
+      "wholeTargetBytes": 918,
+      "wholeTargetSHA256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab"
+    },
+    "sourceSnapshot": {
+      "bytes": 164757,
+      "sha256": "51eead6861259e3619c872fb1b3fa11967991bddcef5f8b34a5065c8e77988cb"
+    },
+    "staticBindingObservation": {
+      "bytes": 8526,
+      "sha256": "0599a5cddbca1a33b799265d1e12ee7a82987cf54becebab1ee35dc464e9651d"
+    }
+  },
+  "originalBaseline": {
+    "bytes": 33152,
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "originalBaselinePlan": {
+    "bytes": 11947,
+    "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+    "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+  },
+  "privacy": {
+    "checkedSourceFiles": 16,
+    "completeTargetQuerySignedValuesAbsoluteExpiryAbsentFromFrozenSource": true,
+    "note": "The future source intentionally writes the complete target only to its owned private marker. Original raw receipts and private traces remain private; no blanket public-safety claim is made for future runtime output.",
+    "rawTargetLocationQueryPathIdentifiersAbsoluteExpiryPrivate": true,
+    "runtimeArgvEnvironmentPIDJobRecordsPublished": false,
+    "safeReportContent": "Logical record roles, byte counts, digests, source identities, constraints and findings only."
+  },
+  "provenanceAndAcceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualExecutionAuthorized": false,
+    "alreadyAcceptedAuxvRecounted": false,
+    "completeCorrespondingSource": false,
+    "currentAuthorityAcceptedRows": 237,
+    "currentUnresolvedRows": 29,
+    "distributionAllowed": false,
+    "historicalFirstFailureAcceptedRows": 235,
+    "historicalStatesPreserved": true,
+    "licenseClearance": false,
+    "newCustodyRows": 0,
+    "noticeInventoryComplete": false,
+    "originalSourceAcceptedRows": 234,
+    "originalSourceUnresolvedRows": 32,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceToBinaryProof": false,
+    "totalRows": 266
+  },
+  "resourceAssessment": {
+    "activeSeconds": 570,
+    "additionalFreeMarginMiB": 64,
+    "closeoutReserveSeconds": 30,
+    "componentCeilingsMiB": 588,
+    "compressedMiB": 64,
+    "expandedMiB": 512,
+    "interpretation": "These are finite policy ceilings and arithmetic, not measured archive sizes, allocation forecasts or current capacity. Root must separately decide any owner/resource admission. No automatic cap expansion or alternate artifact is implemented.",
+    "inventoryMiB": 8,
+    "maximumHeaderAccountingBytes": 65536,
+    "maximumMembersAndPhysicalHeadersEach": 10000,
+    "maximumNotices": 32,
+    "maximumOwnedPaths": 100,
+    "maximumPrivateLocationValueBytes": 8192,
+    "noticeAggregateMiB": 4,
+    "noticeFileKiB": 256,
+    "ownedMiB": 768,
+    "ownedPlusMarginMiB": 832,
+    "remainingInsideOwnedCeilingMiB": 180,
+    "requestSeconds": 120,
+    "totalSeconds": 600
+  },
+  "reviewType": "INDEPENDENT_FROZEN_SOURCE_ONLY",
+  "reviewer": "upstream_gate",
+  "reviewerHistory": {
+    "allFailuresWereReviewerOnly": true,
+    "events": [
+      {
+        "classification": "Reviewer-only static literal reader initially omitted the arithmetic MIB constant from its data map; stopped with KeyError. The corrected reader explicitly evaluates only pinned integer arithmetic, not target code.",
+        "errorTextIdentity": {
+          "bytes": 831,
+          "sha256": "916f81cace017417d82d57a449ef6fa4625da4c3a13f7e5a2c43786b048ccfa8"
+        },
+        "originalTargetInvoked": false,
+        "privateToolResultIdentity": {
+          "bytes": 2691,
+          "sha256": "269f98b1edc50d05324e55a3d3f28c9b51a1baa72b0172e837d4332c8dc1d4e2"
+        },
+        "sourceChanged": false,
+        "stage": "03-independent-static-bindings"
+      },
+      {
+        "classification": "Reviewer-only source-text assertion used a nonexistent local variable name. It was corrected to the frozen collector's actual target variable, without modifying the collector or executing it.",
+        "errorTextIdentity": {
+          "bytes": 417,
+          "sha256": "7caa4ff0266aecbc8de37006f6ce12d31eabb0430aede10fdc42d315269561da"
+        },
+        "originalTargetInvoked": false,
+        "privateToolResultIdentity": {
+          "bytes": 1839,
+          "sha256": "9b9b93e72aa0c51b12cc5f672e4faed86cab5f462917cb682ecccc5281d17f1d"
+        },
+        "sourceChanged": false,
+        "stage": "04-independent-static-bindings"
+      }
+    ],
+    "finalSavedTextValidationPassed": true,
+    "privateHistoryIdentity": {
+      "bytes": 1561,
+      "sha256": "f0085e43d1ddff8d604c067100a9e697d9cec0dfe64324011b48b7ecd6d5f6fc"
+    },
+    "targetOperationsRepeated": 0
+  },
+  "schema": 1,
+  "scope": [
+    "Independent review of commit 88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15 and its 16-file prefix only.",
+    "Read the new binding/time helpers, collect/main delta, complete controlled-fixture source and authored plan/history; compare exact bytes/AST against the already closed Location-retention source.",
+    "Use immutable copied source and saved record snapshots only. Do not rerun original source/reference audits, original controls, requests, jobs or cleanup.",
+    "No live target parsing, refreshing or following; no archive body or actual target process/resource/device observation."
+  ],
+  "temporalAssessment": {
+    "authority": "Root's explicit decision, preserved in frozen author plan/history; reviewer performed no fresh clock or remote-validity observation.",
+    "decision": "NO_DISPATCH_FOR_THIS_EXACT_SAVED_TARGET",
+    "placements": [
+      "At qualification, before OUTPUT path access, storage admission or directory creation.",
+      "Again inside the original connection try/finally immediately before recording and issuing the single GET."
+    ],
+    "sourcePredicates": "The local wall clock must be nonnegative and strictly earlier than the hash-bound earliest declared expiry minus the complete120-second request window.",
+    "timingScope": "The unchanged monotonic/alarm request deadline is bounded by the remaining original work deadline and120 seconds. The recheck does not extend the old operation deadline or create a retry.",
+    "trustLimits": [
+      "The expiry is a previously saved unverified claim, not cryptographic validation of a query token.",
+      "Local clock accuracy, server acceptance and present remote validity are not established.",
+      "The complete target is immutable. This revision contains no fresh initial request, value refresh or live two-hop discovery policy.",
+      "An elapsed window remains a terminal admission blocker even though source and offline controls are reviewable."
+    ]
+  },
+  "title": "Independent source review of the exact saved OpenSSL target"
+}

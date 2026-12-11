@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "status": "EXECUTED_PASS",
+  "kind": "original inventory functional fixture",
+  "scriptSHA256": "98b5dad765cafb49995648025183c11a0926b6a94093d469b009794622d925c6",
+  "sourceSHA": "aff20d91fa0506e545150ac749d973a1503a54d2",
+  "nodeVersion": "24.22.1",
+  "command": [
+    "node",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/Scripts/Runtime/inventory-upstream-dependencies.mjs",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/acceptance/linux-upstream-ff770f81/original-inventory-fixture.json"
+  ],
+  "checks": {
+    "twoOriginalDependencyManifests": true,
+    "nativeLockPreserved": true,
+    "fiveTrackedSources": true,
+    "oneNativeMonitor": true,
+    "distributionNotAdmitted": true,
+    "nativeNotAccepted": true
+  },
+  "nativeExecution": false,
+  "outputSHA256": "759692bd034a3db8680368d387f1fede7efebef72b03b60f20568e311b04a399",
+  "outputBytes": 253179,
+  "inputs": {
+    "Scripts/Runtime/DependencyUpdates/package.json": "566eea21d0be3ca8fd94be21bbe57e27c311f469a3e1986e2e97ca3b7a4eb59d",
+    "Scripts/Runtime/DependencyUpdates/package-lock.json": "fc2d1fd24bbfb6ce887ac668f0dd6f74d78e0ea2f6053f808c8079993f3512d3",
+    "Scripts/Runtime/upstream-sources.json": "1da828b4bbd015d826d1c842bb90daf061fa5f777353f4b63614036716c85cb3",
+    "Scripts/Runtime/UpstreamCandidates/swiptermkit.json": "7b65c0a5fbc6970f201825828a9581d581fc984e37e0beb429d7c7e9dd1681db",
+    "RuntimeDependencies.lock.json": "960182a31c900c8625863f131e57ed03b2725ae4798caf3e357fc776b5d83b9d"
+  }
+}

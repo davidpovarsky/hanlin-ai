@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "atUTC": "2026-12-08T23:58:59.094158+00:00",
+  "scope": "Independent saved-record source-review derivation only; no collector/source import or behavior/test execution, request, archive, signature or native operation",
+  "commit": "8ed5f6372fe27d7bb2a133411232e8a371f5e5a0",
+  "scopedManifestParity": {
+    "files": 33,
+    "bytes": 317413,
+    "allFrozenAndWorkingScopedBytesMatch": true,
+    "rootManifestPayloads": 32,
+    "rootManifestPayloadBytes": 312102
+  },
+  "baselineReviewReused": {
+    "sourceCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+    "sourceSHA256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70",
+    "reviewSHA256": "59229d7bcf63f7c2d19420e5ae3a524e3868d19081947355ae5361179598672a",
+    "newUnchangedParserAnalysis": false
+  },
+  "profiles": [
+    {
+      "profile": "libidn2",
+      "position": 1,
+      "collector": {
+        "bytes": 29775,
+        "sha256": "9b478f0b79ad382f7dec1573b414835ad87757686e585e344401b70ca9987a19"
+      },
+      "plan": {
+        "bytes": 8041,
+        "sha256": "ab7d61a65cb7afd6bf022f94c8965c4e9285ca7fb674f6ea3dffb4794def4ded"
+      },
+      "recipe": {
+        "bytes": 1132,
+        "sha256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a",
+        "gitBlob": "f83f454aa58d2c05fefb0b55f6fe65d5a6765b45"
+      },
+      "aportsRevision": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "archive": "libidn2-2.3.8.tar.gz",
+      "url": "https://ftp.gnu.org/gnu/libidn/libidn2-2.3.8.tar.gz",
+      "SHA512": "4d8427c0f115268132f7544e80a808c883ab1406338f6c529b1a586b016d57aedb0857f66166eb8d9f37d70efc9dccf907b673b43b17bcf258c8797db1e829ce",
+      "archiveVersion": "2.3.8",
+      "expectedRootConstraint": "libidn2-2.3.8",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 1,
+      "excludedOtherInputs": 0,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-libidn2-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    },
+    {
+      "profile": "mpdecimal",
+      "position": 2,
+      "collector": {
+        "bytes": 29895,
+        "sha256": "7f8fc17ca5390e2c9cfb5ed31ca1d39a34b8d461e762077cb61309f16472dd8d"
+      },
+      "plan": {
+        "bytes": 8124,
+        "sha256": "eb06b67da65b3ae113c707ac68b9fba5fd7787c74c6e8de78a32af9f7b359e65"
+      },
+      "recipe": {
+        "bytes": 947,
+        "sha256": "3838e02aad7a5984e8c1296c3741ac4f82e643d24bbc1aade02288b600d62bb7",
+        "gitBlob": "b6ccc73cf45463586ec9e1cd63352f50886de1fc"
+      },
+      "aportsRevision": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-2-Clause",
+          "name": "mpdecimal",
+          "version": "4.0.1-r0"
+        }
+      ],
+      "archive": "mpdecimal-4.0.1.tar.gz",
+      "url": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz",
+      "SHA512": "431fa8ab90d6b8cdecc38b1618fd89d040185dec3c1150203e20f40f10a16160058f6b8abddd000f6ecb74f4dc42d9fef8111444f1496ab34c34f6b814ed32b7",
+      "archiveVersion": "4.0.1",
+      "expectedRootConstraint": "mpdecimal-4.0.1",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 1,
+      "excludedOtherInputs": 0,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-mpdecimal-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    },
+    {
+      "profile": "bzip2",
+      "position": 3,
+      "collector": {
+        "bytes": 30070,
+        "sha256": "daff528a9abec2d286aef21b8d3c8296407e437c4d8a987af743fab8a9198852"
+      },
+      "plan": {
+        "bytes": 8166,
+        "sha256": "2df31441a2f594f0d441ed3fa31d802e20078b1e937235d0115eea2be2365171"
+      },
+      "recipe": {
+        "bytes": 2540,
+        "sha256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+        "gitBlob": "6e5ba04a7413a8b300d0c40d3528496181c219b6"
+      },
+      "aportsRevision": "33283848034c9885d984c8e8697c645c57324938",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "bzip2-1.0.6",
+          "name": "libbz2",
+          "version": "1.0.8-r6"
+        }
+      ],
+      "archive": "bzip2-1.0.8.tar.gz",
+      "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+      "SHA512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+      "archiveVersion": "1.0.8",
+      "expectedRootConstraint": "bzip2-1.0.8",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 7,
+      "excludedOtherInputs": 6,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-bzip2-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    },
+    {
+      "profile": "ncurses",
+      "position": 4,
+      "collector": {
+        "bytes": 30476,
+        "sha256": "c2a01cb0906d3874dbe595ad7d6954d2f23ff7c37ddbf2aaa7fc3f72ab2ae534"
+      },
+      "plan": {
+        "bytes": 8661,
+        "sha256": "06f55c30935f74738d9131768a1e6c8fd5dfb240a7573f3859f9d59f21e3de8f"
+      },
+      "recipe": {
+        "bytes": 4624,
+        "sha256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+        "gitBlob": "22040a534041560838810d4cc04f37d09e280666"
+      },
+      "aportsRevision": "ab3642382454a22a21319ef99ee271d18233b069",
+      "installedPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libncursesw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libpanelw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "ncurses-terminfo-base",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "archive": "ncurses-6.6-20261114.tgz",
+      "url": "https://invisible-mirror.net/archives/ncurses/current/ncurses-6.6-20261114.tgz",
+      "SHA512": "5bb8693961b049a3287d7b422f2021e6b754356507d024a7efd638b7ff46009551cc0d29bb5dcabb87cdd5521d44be9acdef99a0cd616358d3ce82561fa78cd8",
+      "archiveVersion": "6.6-20261114",
+      "expectedRootConstraint": "ncurses-6.6-20261114",
+      "referenceDocuments": 7,
+      "allReferenceIdentitiesAndBindingsPassed": true,
+      "literalChecksumRows": 2,
+      "excludedOtherInputs": 1,
+      "unchangedWholeHelperDefinitions": 14,
+      "changedDefinitions": [
+        "authenticate_references",
+        "collect",
+        "main"
+      ],
+      "changedAssignments": [
+        "APORTS_REVISION",
+        "ARCHIVE_NAME",
+        "EXPECTED_SHA512",
+        "HTTP_PATH",
+        "ORIGINAL_VERSION",
+        "OUTPUT",
+        "PREFIX",
+        "REF_PREFIX",
+        "ROOT_NAME",
+        "URL"
+      ],
+      "boundsEqualReviewedBaseline": true,
+      "perProfileManifestPass": true,
+      "outputDirectory": "/Users/m1/builds/hanlin-linux-ncurses-source-ff770f81-r1",
+      "collection": "NOT_RUN"
+    }
+  ],
+  "fixedBatchPlan": {
+    "order": [
+      "libidn2",
+      "mpdecimal",
+      "bzip2",
+      "ncurses"
+    ],
+    "serialOnly": true,
+    "stopFirstNonaccepting": true,
+    "maximumRequests": 4,
+    "retries": 0,
+    "fourDistinctOutputs": true,
+    "fourDistinctOuterPaths": true,
+    "ownedEnvelopeTotalBytes": 402653184,
+    "initialStorageReservationBytes": 469762048,
+    "sumPotentialOuterDeadlinesSeconds": 2400,
+    "enforcement": "Root-owned original outer, not a newly implemented scheduler or an executed batch; new exact outer bindings still belong to root",
+    "collection": "NOT_RUN"
+  },
+  "scopeLimits": {
+    "installedPackagesBound": 6,
+    "literalChecksumRowsAcrossFourOrigins": 11,
+    "requestedArchiveRows": 4,
+    "excludedRows": 7,
+    "coverageCurrent": 93,
+    "coverageDenominator": 266,
+    "coverageActualDelta": 0,
+    "archiveSizesOrFormatsMeasured": false,
+    "completeCorrespondingSource": false,
+    "noticeInventoryComplete": false,
+    "signatureVerification": false,
+    "securityClearance": false,
+    "licenseClearance": false,
+    "G0Approved": false,
+    "productAcceptance": false,
+    "distributionAllowed": false
+  },
+  "result": "ALL_RETAINED_PROFILE_SOURCE_AND_METADATA_BINDINGS_CONSISTENT"
+}

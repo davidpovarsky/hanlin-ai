@@ -1,0 +1,33 @@
+{
+  "createdAt": "2026-12-08T14:42:23.652673+00:00",
+  "deadlineSeconds": 2400,
+  "decisionBasis": "Previous same original native producer allocated2.173GB and peak1.221GB; reserve3GiB incremental own plus2GiB peer growth and6GiB free disk. The pre-existing12GiB floor is replaced by this measured budget, retaining6GiB own hard cap and6GiB runtime disk floor. No idle-host, build-count or load-average admission gate. Low free-pages alone is not declared exhaustion; resource samples and own hard caps are retained.",
+  "distributionAllowed": false,
+  "expectedNativePeakRSSBudgetBytes": 2147483648,
+  "goParallelism": 2,
+  "historicalOriginalProducerMeasurement": {
+    "maximumOwnAllocatedBytes": 2173042688,
+    "maximumOwnRSSBytes": 1221427200,
+    "minimumMemoryFreePercent": 72,
+    "path": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/outcome-r2.json",
+    "sha256": "7624834b39aa24e8f9167ac7837f4bdecc9e0fd37fa608c1a8bf6110faa39607"
+  },
+  "hostPhysicalMemoryBytes": 17179869184,
+  "minimumRuntimeFreeDiskBytes": 6442450944,
+  "minimumStartFreeDiskBytes": 11811160064,
+  "nativeCProducerParallelism": "unchanged official runtime.NumCPU(); host10",
+  "ownNice": 10,
+  "ownedAllocatedStorageCapBytes": 6442450944,
+  "ownedRSSHardCapBytes": 6442450944,
+  "peer": "source-mode govulncheck original0804, nice19/GOMAXPROCS1/-p1; <=360s",
+  "peerPeakRSSBudgetBytes": 3221225472,
+  "peerRemainingDiskBytes": 2147483648,
+  "physicalDeviceAcceptance": false,
+  "plannedAdditionalOwnDiskBytes": 3221225472,
+  "productAcceptance": false,
+  "reservedDiskBytes": 6442450944,
+  "schemaVersion": 1,
+  "setupObservation": "inspection/isolated-input-setup.json",
+  "sourceControllerBase": "091dd4a154bbb278190870aea7f307a0f0362c41",
+  "status": "FINITE_MEASURED_CAPACITY_PLAN_NOT_EXECUTION"
+}

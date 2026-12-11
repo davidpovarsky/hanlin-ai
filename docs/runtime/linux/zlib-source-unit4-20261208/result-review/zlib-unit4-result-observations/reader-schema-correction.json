@@ -1,0 +1,22 @@
+{
+  "atUTC": "2026-12-08T21:44:55.717422+00:00",
+  "cause": "Collector stdout contains the complete unchanged receipt plus an additional receiptIdentity size/SHA binding. The reviewer initially compared the two whole objects for equality.",
+  "correction": "Check the appended exact receiptIdentity independently, then compare every receipt field. Original raw text and frozen result are unchanged.",
+  "difference": {
+    "differingSharedFields": {},
+    "onlyReceipt": {},
+    "onlyStdout": {
+      "receiptIdentity": {
+        "bytes": 5227,
+        "sha256": "b88d04f500571334cdc24aa5e1d86b02685c658cee2aa833de4ec8aaad487396"
+      }
+    }
+  },
+  "failureReceipt": "derived-record-reader-result.json",
+  "firstReader": {
+    "path": "derive-record-bindings.py",
+    "sha256": "20be81fdf5ef67b5d34a4397285a53d145a2d28b08472773f15b3a7a70a7d9e4"
+  },
+  "schema": 1,
+  "scope": "Reviewer-only local retained-record schema correction; no collection or archive operations."
+}

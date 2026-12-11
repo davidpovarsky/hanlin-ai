@@ -1,0 +1,184 @@
+{
+  "acceptance": {
+    "G0": false,
+    "G1": false,
+    "current0804Simulator": false,
+    "distribution": false,
+    "physicalDevice": false,
+    "product": false,
+    "security": false
+  },
+  "actualCallbackError": "TimeoutExpired: Command '['/usr/bin/du', '-sk', '/Users/m1/Library/Developer/CoreSimulator/Devices/9796432D-E3C2-4C16-B93F-2924DC8F9C28']' timed out after 3 seconds",
+  "actualGeneratedAndSliceAdmissionBound": true,
+  "actualGuardReason": "caller_cancellation_callback_error",
+  "allFrozenTextAndGitParity": true,
+  "atUTC": "2026-12-08T23:50:18.691489+00:00",
+  "commandStreamPairs": 18,
+  "controllerExit": 1,
+  "controllerRevision": "a47de6b69c79f71b592ea8a8fe9b34d2ad4aa14a",
+  "copiedCacheDirectories": 9,
+  "copiedCacheRegularBytes": 2935335,
+  "copiedCacheRegularFiles": 22,
+  "deviceSuccessfulSizeSamples": [
+    {
+      "allocated_bytes": 18341888,
+      "at": "2026-12-08T23:33:47.154667+00:00",
+      "udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28"
+    },
+    {
+      "allocated_bytes": 53256192,
+      "at": "2026-12-08T23:33:56.572301+00:00",
+      "udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28"
+    }
+  ],
+  "eightActualSourceIdentitiesMatchAcceptedFreeze": true,
+  "executionHEAD": "85366b34786cee4fb113a2591061fbfa842662d6",
+  "failedProbePIDDurationAndStreams": "NOT_RETAINED_SEPARATELY; exception text only",
+  "fileCount": 99,
+  "finalDeviceState": "Shutdown",
+  "generatedLockSHA256": "d1676027544bf5f6c8a57386a3a0fa387824f8426c8d5fa2702bb5d1842e06de",
+  "generatedWorkspaceStateSHA256": "61e279d84060b7997fcbc5fd70b707fbd6ea2738471528d2ed1e4cea05be5148",
+  "guardAndFinalCleanupComplete": true,
+  "guardSignals": [
+    {
+      "group": 42800,
+      "signal": 17
+    },
+    {
+      "pid": 42800,
+      "signal": 17,
+      "started": "Wed Dec 9 00:33:46 2026"
+    },
+    {
+      "pid": 42800,
+      "signal": 17,
+      "started": "Wed Dec 9 00:33:46 2026"
+    },
+    {
+      "group": 42800,
+      "signal": 9
+    }
+  ],
+  "innerSeconds": 34.342066042,
+  "innerStatus": "FAILED",
+  "inputBeforeAfterFailureEquality": true,
+  "inputCount": 30,
+  "lastBootReason": "Reason:Running plugin com.apple.-0LaunchServicesMigrator (00LaunchServicesMigrator.migrator, user-agnostic)",
+  "lastBootStatus": "[2026-12-08 23:34:06 +0000] Status=2, isTerminal=NO, Elapsed=00:19.",
+  "observedPIDStartIdentities": [
+    {
+      "pid": 42613,
+      "started": "Wed Dec 9 00:33:42 2026"
+    },
+    {
+      "pid": 42615,
+      "started": "Wed Dec 9 00:33:42 2026"
+    },
+    {
+      "pid": 42685,
+      "started": "Wed Dec 9 00:33:43 2026"
+    },
+    {
+      "pid": 42735,
+      "started": "Wed Dec 9 00:33:44 2026"
+    },
+    {
+      "pid": 42736,
+      "started": "Wed Dec 9 00:33:44 2026"
+    },
+    {
+      "pid": 42800,
+      "started": "Wed Dec 9 00:33:46 2026"
+    }
+  ],
+  "observedStatusNotRootCause": true,
+  "originalSelectedCaptureBytes": 777888,
+  "originalSelectedCaptureFiles": 92,
+  "originalTargetBuild": "NOT_RUN",
+  "originalXCTestAnd11Rows": "NOT_RUN",
+  "outerControllerReaped": 42466,
+  "outerSeconds": 34.424701667,
+  "outerSignals": [],
+  "postShutdownAllocatedBytes": 269488128,
+  "postShutdownDuSeconds": 0.29343604099999965,
+  "publicManifestPayloadCount": 98,
+  "readinessExit": -9,
+  "readinessLimitSeconds": 240,
+  "readinessObservationMeaning": "Five valid host-resource observations across six JSONL rows; the final valid host measurement also records the terminal device callback error. It does not count as successful device measurement or readiness.",
+  "readinessSeconds": 22.017631125,
+  "readinessTimedOut": false,
+  "recordedOwnedDevice": {
+    "name": "HanlinLinuxPOC-0804-ff770f81-18347fd41a48",
+    "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9796432D-E3C2-4C16-B93F-2924DC8F9C28",
+    "runtime": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "udid": "9796432D-E3C2-4C16-B93F-2924DC8F9C28"
+  },
+  "resolverExit": 0,
+  "resolverSeconds": 2.9124420410000003,
+  "resourceStats": {
+    "original-resolver": {
+      "callback_error_rows": [],
+      "guard_reason": null,
+      "guard_thread_closed": true,
+      "jsonl_rows": 3,
+      "max_observed_memory_free_percent": 70,
+      "max_sampled_owned_group_rss_bytes": 30064640,
+      "max_sampled_owned_workspace_allocated_bytes": 126320640,
+      "memory_observation_count": 1,
+      "min_observed_memory_free_percent": 70,
+      "min_sampled_host_free_disk_bytes": 24929787904,
+      "successful_observations": 3,
+      "telemetry_error_rows": []
+    },
+    "simulator-readiness": {
+      "callback_error_rows": [
+        {
+          "at": "2026-12-08T23:34:02.385454+00:00",
+          "error": "TimeoutExpired: Command '['/usr/bin/du', '-sk', '/Users/m1/Library/Developer/CoreSimulator/Devices/9796432D-E3C2-4C16-B93F-2924DC8F9C28']' timed out after 3 seconds"
+        }
+      ],
+      "guard_reason": "caller_cancellation_callback_error",
+      "guard_thread_closed": true,
+      "jsonl_rows": 6,
+      "max_observed_memory_free_percent": 70,
+      "max_sampled_owned_group_rss_bytes": 17235968,
+      "max_sampled_owned_workspace_allocated_bytes": 195940352,
+      "memory_observation_count": 3,
+      "min_observed_memory_free_percent": 67,
+      "min_sampled_host_free_disk_bytes": 24698454016,
+      "successful_observations": 5,
+      "telemetry_error_rows": [
+        {
+          "at": "2026-12-08T23:33:48.271633+00:00",
+          "error": "Command '['/bin/ps', '-axo', 'pid=,ppid=,pgid=,rss=,lstart=,command=']' timed out after 3 seconds"
+        }
+      ]
+    }
+  },
+  "resultCommit": "57c3bb8d1b008d10d187e8fc284b4058b386ced8",
+  "reviewerOperations": {
+    "XCTest": 0,
+    "archive": 0,
+    "binaryHash": 0,
+    "cacheAdmissionReplay": 0,
+    "duProbe": 0,
+    "help": 0,
+    "jobQuery": 0,
+    "liveDeviceProbe": 0,
+    "processProbe": 0,
+    "request": 0,
+    "resolver": 0,
+    "sourceStaticReanalysis": 0,
+    "targetBuild": 0
+  },
+  "schema": 1,
+  "sentinelSeconds": 34.74,
+  "separateFutureDiagnosisReviewed": false,
+  "sourceAndSpecAfterMatch": true,
+  "sourceReviewReusedSHA256": "72d5f67d84290939762835f8dfc0c6ed7b58cb4939d2b3350ba36e17721d2991",
+  "status": "RETAINED_R4_CALLBACK_MEASUREMENT_FAILURE_BINDINGS_CONSISTENT",
+  "successAfterMissingWithoutFabrication": true,
+  "totalBytes": 874433,
+  "underlyingProbeLatencyCause": "NOT_ESTABLISHED",
+  "wrapperExit": 0
+}

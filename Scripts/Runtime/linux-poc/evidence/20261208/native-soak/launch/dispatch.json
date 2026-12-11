@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/builds/hanlin-linux-poc-source-ff770f81/Scripts/Runtime/linux-poc/run_poc.py",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-soak-ff770f81/native",
+    "--phase",
+    "soak",
+    "--soak-seconds",
+    "1800",
+    "--rootfs-archive",
+    "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz"
+  ],
+  "started_at": "2026-12-08T11:50:03.952928+00:00",
+  "runner_pid": 2534,
+  "source_commit": "ee720a30da0a22fce85e33b772de40d8ae80d1de"
+}

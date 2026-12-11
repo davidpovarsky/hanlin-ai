@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_e9696a653f4d",
+    "type": "job_result",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_4b47bdb65d00e49d",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796779144.5291948,
+    "started_at": "2026-12-09T01:19:04.577911+00:00",
+    "finished_at": "2026-12-09T01:19:06.175852+00:00",
+    "duration_s": 1.6,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 240,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"operation\": \"ORIGINAL_NODE_HOST_FUNCTIONAL_FIXTURE\", \"profile\": {\"stem\": \"g4-node-mcp-ordering\", \"file\": \"Tests/mcp-cancellation-ordering.test.mjs\", \"sha256\": \"a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2\", \"expectedPass\": 5, \"names\": [], \"pattern\": null, \"mcpEvidence\": true}, \"startedUTC\": \"2026-12-09T01:19:04.718852+00:00\", \"materializedHostRevision\": \"7b71827eaf285d8550cf5459d013105256fe314c\", \"currentQualifiedHostRevision\": \"d691168fc02e2f658efde5b447ff6c8230d42bc0\", \"hostTree\": \"68c3114d851d281ce67c57e16cb84a2c8d9f69fc\", \"latestSourceReconciliationSHA256\": \"18423edf4f713f1e57703205646542881c0a0cea447f005d052b2704e512620e\", \"sourceManifestSHA256\": \"237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0\", \"actualDesktopNodeVersion\": \"24.22.1\", \"declaredHostNodeVersion\": \"24.5.0\", \"nodeSHA256\": \"6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329\", \"npmInstallOperationSHA256\": \"dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095\", \"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"--test\", \"--test-concurrency=1\", \"--test-reporter=tap\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs\"], \"timeoutSeconds\": 180, \"callerCancellationDeadlineSeconds\": 200, \"initialFreeDiskBytes\": 13942726656, \"initialMemoryFreePercent\": 72, \"automaticRetry\": false, \"sourceTestsModified\": false, \"newTestHarness\": false, \"embeddedNodeMobileOrBrokerOrPhysicalOrProductAcceptance\": false, \"performanceComparisonAcceptance\": false, \"status\": \"ORIGINAL_SELECTED_HOST_FIXTURE_PASS\", \"execution\": {\"command\": [\"/usr/bin/nice\", \"-n\", \"19\", \"/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node\", \"--test\", \"--test-concurrency=1\", \"--test-reporter=tap\", \"/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs\"], \"owned_pid\": 5019, \"owned_process_group\": 5019, \"started_at\": \"2026-12-09T01:19:04.815862+00:00\", \"finished_at\": \"2026-12-09T01:19:06.022708+00:00\", \"duration_seconds\": 1.2069068330000001, \"exit\": 0, \"timed_out\": false, \"timeout_seconds\": 180, \"stdout_sha256\": \"c574804c340bb5a989137ad3203179f57148e8f18e0b58fff1ebc3fdd682a3a4\", \"stderr_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"tapSummary\": {\"tests\": 5, \"suites\": 0, \"pass\": 5, \"fail\": 0, \"cancelled\": 0, \"skipped\": 0, \"todo\": 0}, \"sourceFilesAfterUnchanged\": 162, \"finishedUTC\": \"2026-12-09T01:19:06.168531+00:00\", \"totalSeconds\": 1.453450292, \"g4-node-mcp-ordering.json\": {\"bytes\": 788, \"sha256\": \"8972d94a33fee1f829b50d08bc9f2eeb9f1581f24fa61cf167350158320d9470\"}, \"g4-node-mcp-ordering-resource-summary.json\": {\"bytes\": 3253, \"sha256\": \"2d5991c7fcfda5d01c88f6e8557f417448066c2542fc05c17e214df45d8894fb\"}, \"g4-node-mcp-ordering-resources.jsonl\": {\"bytes\": 3359, \"sha256\": \"0e29060f5d8b3bcf2f452b75d9f84eac5400fe6d471add650eda495638608c46\"}, \"g4-node-mcp-ordering.stdout.log\": {\"bytes\": 1480, \"sha256\": \"c574804c340bb5a989137ad3203179f57148e8f18e0b58fff1ebc3fdd682a3a4\"}, \"g4-node-mcp-ordering.stderr.log\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}}"
+  }
+}

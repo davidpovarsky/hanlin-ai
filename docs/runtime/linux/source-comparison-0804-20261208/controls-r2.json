@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "test_framework_artifact_sections.ObjectFormatControls",
+    "-v"
+  ],
+  "closedOriginalContainerComparison": false,
+  "cwd": "/Users/m1/builds/hanlin-linux-comparator-source-ff770f81",
+  "durationSeconds": 0.049178917,
+  "exit": 0,
+  "finishedAt": "2026-12-08T17:11:16.844427+00:00",
+  "focusedTests": 3,
+  "nativeBuildOrExecution": false,
+  "priorClassesAndHelpersASTUnchanged": true,
+  "schema": 1,
+  "scope": "Only new unknown-format, one-sided-format and explicit symbol-metadata pure controls",
+  "sourceSHA256": {
+    "Scripts/Runtime/Tests/test_framework_artifact_sections.py": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924",
+    "Scripts/Runtime/compare_framework_artifact_sections.py": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+  },
+  "sourceUnchanged": true,
+  "startedAt": "2026-12-08T17:11:16.795086+00:00",
+  "stderrSHA256": "bfcd2a9dbc08c0449ffb19dd8e39bd932d395db1955df497da42b27366303468",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unchangedPriorControlsNotRerun": 21
+}

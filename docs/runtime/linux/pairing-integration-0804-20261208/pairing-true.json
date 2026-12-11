@@ -1,0 +1,41 @@
+{
+  "blocks_device_pairing": true,
+  "cases": [
+    {
+      "case_id": "pairing-0804-ff770f81-r1-true-0",
+      "greeting_hex": "48454c4c4f5f70616972696e672d303830342d66663737306638312d72312d747275652d300a",
+      "kind": "low-forward",
+      "port": 49151,
+      "request_hex": "525050616972696e6748414e4c494e5f434f4d504c4554455f70616972696e672d303830342d66663737306638312d72312d747275652d300a"
+    },
+    {
+      "case_id": "pairing-0804-ff770f81-r1-true-1",
+      "greeting_hex": "48454c4c4f5f70616972696e672d303830342d66663737306638312d72312d747275652d310a",
+      "kind": "high-forward",
+      "port": 49152,
+      "request_hex": "525050616972696e6748414e4c494e5f434f4d504c4554455f70616972696e672d303830342d66663737306638312d72312d747275652d310a"
+    },
+    {
+      "case_id": "pairing-0804-ff770f81-r1-true-2",
+      "greeting_hex": "",
+      "kind": "high-reverse",
+      "port": 49152,
+      "request_hex": "524551554553545f70616972696e672d303830342d66663737306638312d72312d747275652d320a"
+    },
+    {
+      "case_id": "pairing-0804-ff770f81-r1-true-3",
+      "greeting_hex": "",
+      "kind": "high-normal",
+      "port": 49152,
+      "request_hex": "554e52454c415445445f70616972696e672d303830342d66663737306638312d72312d747275652d330a"
+    }
+  ],
+  "purpose": "internal-original0804-pairing-network",
+  "root": "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/guest-root-true",
+  "rootfs": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+  "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+  "run_id": "pairing-0804-ff770f81-r1",
+  "schema": 1,
+  "source_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "source_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca"
+}

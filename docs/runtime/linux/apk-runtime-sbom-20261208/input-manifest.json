@@ -1,0 +1,198 @@
+{
+  "files": [
+    {
+      "bytes": 3873,
+      "gitBlob": "12d31fe1bf3b530005ae4a3a00163c0262d86ac6",
+      "path": "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+      "sha256": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793"
+    },
+    {
+      "bytes": 46074,
+      "gitBlob": "fcb1f8d14db1de02c56b5ad57311989f2eb436df",
+      "path": "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d"
+    },
+    {
+      "bytes": 3110,
+      "gitBlob": "0e03ced91701d10d485c47b252819b995d57a64a",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08"
+    },
+    {
+      "bytes": 27,
+      "gitBlob": "d81d353e3fb8cb0738b05bc0a9d05b8368934f5d",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f"
+    },
+    {
+      "bytes": 175,
+      "gitBlob": "d566652250cf2f7f1cc7426e79768eab46122698",
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba"
+    },
+    {
+      "bytes": 15104,
+      "gitBlob": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "path": "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 27399,
+      "gitBlob": "cc40c41e08a7498e789c91f870825fd9e6e90272",
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9"
+    },
+    {
+      "bytes": 4365,
+      "gitBlob": "053af4d592a91da5348fb36eba4186540cabfe52",
+      "path": "Scripts/Runtime/linux-poc/evidence/20261208/upstream/alpine-rootfs-sbom.json",
+      "sha256": "d63ee8d2c48a0c4e730c87ec439b7d45a876cd9386903733f4f77852d985a42b"
+    },
+    {
+      "bytes": 1443,
+      "gitBlob": "1c6b155afd9058e17951252f6733845f3baaad73",
+      "path": "docs/runtime/linux/busybox-disposition-20261208/http/busybox-source.receipt.json",
+      "sha256": "865a96a67200bd35445f17d78e84f0639a8f8727f7e0087b2b85a25f5964df90"
+    },
+    {
+      "bytes": 24336,
+      "gitBlob": "3f293eaee4a0dd8af2c30242f17fd08c6985d2a1",
+      "path": "docs/runtime/linux/busybox-disposition-20261208/inputs/APKBUILD",
+      "sha256": "cb3b747181db45907d3cbff3f58b7496386f9df92199ae14884cbb884837b0ff"
+    },
+    {
+      "bytes": 12854,
+      "gitBlob": "e285ebef769f27a5fac0e45019588bd1ce1e07f7",
+      "path": "docs/runtime/linux/busybox-disposition-20261208/inputs/checksums.json",
+      "sha256": "aa1d51e57fcc9a8e291e64c6c6d7ff321f9444aec6ce58c4c93e94a05dc76657"
+    },
+    {
+      "bytes": 31640,
+      "gitBlob": "f699deb340c0cb69eef07b4b7586647c971c15a9",
+      "path": "docs/runtime/linux/busybox-disposition-20261208/manifest.json",
+      "sha256": "6de75116f8ac0e28bd64293cdb5ec4927acf83f07bfe6a0f9eb4a3b185af0c5c"
+    },
+    {
+      "bytes": 7926,
+      "gitBlob": "a75afce10c25579e6f2819c4ecc77cea976704ff",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/attempt-summary.json",
+      "sha256": "ba4c58ce8b339bf22ef3c27d78bdb6707aa6b0a99f074d5c9ccfd4edf3e26b82"
+    },
+    {
+      "bytes": 10272,
+      "gitBlob": "288d483e838bec8f35ca8e7963cac644c1cf29eb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/gates/install.request.json",
+      "sha256": "597614ffaf6f8d5697e019cee84d5c7e298e92fea1bc1efe523512c304ee0096"
+    },
+    {
+      "bytes": 171698,
+      "gitBlob": "e676a0a732b67f419b8c11642dbef84a6c022d34",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/manifest.json",
+      "sha256": "0d4699f1cee9ab109d88f41a875357662290e6458ac37632e193ac4f3658c922"
+    },
+    {
+      "bytes": 4698,
+      "gitBlob": "b5496e2dd435aa7c8b36b9a6da393a811eb5c783",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/apk-installed-before.stdout",
+      "sha256": "73509fb3eab139d47f94b3a3319e2931d92dac556e96116154cb628c0604ea34"
+    },
+    {
+      "bytes": 16343,
+      "gitBlob": "8dc47336e5f7888fc6ef1ed9d0d908436fce2555",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/apk-installed.stdout",
+      "sha256": "80aec44c42c8f0dccaad24d653cadc6b274f525e2347d82b6401b847b67fea08"
+    },
+    {
+      "bytes": 19903,
+      "gitBlob": "7c1fa2527745208725714cf0c4428fae45420dcb",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/apk-query.stdout",
+      "sha256": "146b61bcb9ea7d57e4f562f68df389b41ee123bb791865b3ffe33c798b2f0f06"
+    },
+    {
+      "bytes": 290346,
+      "gitBlob": "3e8625843ccf16f79d3d9cc7754a99b7ab69b3ef",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/final-db",
+      "sha256": "a4ebb3fbdb09a892c05580428a4725cdd916ba983e62f4a458ce0e3cf6c296f4"
+    },
+    {
+      "bytes": 15104,
+      "gitBlob": "843130d3093ab6044beeb9c1329c6234d48f25d5",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/raw/initial-db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    {
+      "bytes": 8723,
+      "gitBlob": "8d026378bf9907af32721a084806021e1ab82a6f",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/authenticated-package-payloads.json",
+      "sha256": "49ea442001c4762644620c4572b32776baa28c6c6f25ab07b28a5af6e0717aa3"
+    },
+    {
+      "bytes": 5088,
+      "gitBlob": "30a82c2207692791272183552c3615ce6b03d2cf",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/compatibility-summary.json",
+      "sha256": "f56957342c9747aec6ec4d28dbeb5fa7621873baf4d08115fa1ef1d05a768716"
+    },
+    {
+      "bytes": 13884,
+      "gitBlob": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/inputs-after.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 13884,
+      "gitBlob": "cd6816fcf84e51effa9479754d8311f032971588",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/inputs-before.json",
+      "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930"
+    },
+    {
+      "bytes": 32871,
+      "gitBlob": "6e9715843148408e218eb8488ae96326903446ed",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/original-solver-admission.json",
+      "sha256": "9c5879de5d5be37b288fb9975443f515cf1428730ee65f52027a9f0cb407ec2a"
+    },
+    {
+      "bytes": 2170,
+      "gitBlob": "71687bd2191bb16fb5b5872ba2b4fd85ced12728",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/receipts/tool-results.json",
+      "sha256": "2990d419d5266e6158bcaadd57d9342acc6ba283390ecd97666c03b37feb1ef4"
+    },
+    {
+      "bytes": 158464,
+      "gitBlob": "6cc21f99a1de0b7146abb9b7ebab0baf4870e58a",
+      "path": "docs/runtime/linux/functional-compatibility-run-r6-20261208/review/closed/attempt-r6-result-review.json",
+      "sha256": "5978165544573ada2246b6f22975bc1debd30ba6d2bdb30e58e48f159eab7346"
+    },
+    {
+      "bytes": 1924,
+      "gitBlob": "430536bf99d6357c2d787f57ba931b83514caf65",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-aports-reference.json",
+      "sha256": "5bf07dfe73a8cc177f68e90567d85a1d76241b249c16dfdbf0c49d978ffddd70"
+    },
+    {
+      "bytes": 2095,
+      "gitBlob": "a30f488346d0ec9a8c76c501fa76188bf940f72e",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools-vendor-patch-receipt.json",
+      "sha256": "2d0641ca782660faf61afc84d8d0ffb8da05b099d94b91527b5cee7845e3cea6"
+    },
+    {
+      "bytes": 3964,
+      "gitBlob": "49dd0107064b3a68c01f425a54f304aaec75e172",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/apk-tools.APKBUILD",
+      "sha256": "eff4d1ad46df74b6a87d7c89b597535f01141b41801ebd1487dcfc526b439054"
+    },
+    {
+      "bytes": 1856,
+      "gitBlob": "ff7bcdc1fb2b05b07790be84ba6819ecd3a7eff9",
+      "path": "docs/runtime/linux/functional-compatibility-source-20261208/cli-references/license-reference-receipt.json",
+      "sha256": "4f437c56bd710ae63ec8cb99894f38fc5f141c6f35f68caf21553583e4b75c49"
+    },
+    {
+      "bytes": 1853,
+      "gitBlob": "688520fc265ada4cba24f23f47b74f8e7b381712",
+      "path": "docs/runtime/linux/rootfs-security-20261208/http/busybox-pinned-apkbuild.receipt.json",
+      "sha256": "d5dd7de649b99432b9025f0066452c38cba4aa6002b1e4f65eabef469a65e78f"
+    }
+  ],
+  "schema": 1,
+  "sourceEvidenceGitCommit": "e059cdf1c69c176b98938e343053ac49380461c9"
+}

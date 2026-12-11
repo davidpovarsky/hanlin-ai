@@ -1,0 +1,87 @@
+[
+  {
+    "at" : "2026-12-08T11:21:19Z",
+    "check" : "rootfs_hash",
+    "platform" : "iOS_Simulator_not_physical",
+    "sha256" : "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:19Z",
+    "check" : "jitless",
+    "enabled" : false,
+    "platform" : "iOS_Simulator_not_physical",
+    "prepared" : false,
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:19Z",
+    "check" : "rootfs_install",
+    "platform" : "iOS_Simulator_not_physical",
+    "seconds" : 0.058877167000000001,
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:19Z",
+    "check" : "native_boot",
+    "kernel_mode" : "native",
+    "platform" : "iOS_Simulator_not_physical",
+    "seconds" : 0.111791208,
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:19Z",
+    "check" : "process_pty_exit",
+    "output" : "SIM_STDOUT\r\nSIM_STDERR\r\n6.12.120-swipterm\r\n",
+    "platform" : "iOS_Simulator_not_physical",
+    "status" : "passed",
+    "streams" : "combined_pty",
+    "termination" : "exited(7)"
+  },
+  {
+    "at" : "2026-12-08T11:21:19Z",
+    "bytes" : 29,
+    "check" : "file_roundtrip",
+    "platform" : "iOS_Simulator_not_physical",
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:20Z",
+    "check" : "host_mount_boundary",
+    "output" : "SIM_ALLOWED_FIXTURE\r\n\/bin\/sh: line 2: can't create \/mnt\/host-fixture\/allowed.txt: Read-only file system\r\nSIM_BOUNDARY_OK\r\n",
+    "platform" : "iOS_Simulator_not_physical",
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:20Z",
+    "check" : "cancel_process",
+    "mechanism" : "upstream_process_signal",
+    "platform" : "iOS_Simulator_not_physical",
+    "seconds" : 0.0075275000000000003,
+    "status" : "passed",
+    "termination" : "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+  },
+  {
+    "at" : "2026-12-08T11:21:20Z",
+    "check" : "suspend_resume",
+    "platform" : "iOS_Simulator_not_physical",
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:20Z",
+    "check" : "shutdown",
+    "platform" : "iOS_Simulator_not_physical",
+    "seconds" : 0.0067936660000000003,
+    "status" : "passed"
+  },
+  {
+    "at" : "2026-12-08T11:21:20Z",
+    "check" : "simulator_poc",
+    "g0_accepted" : false,
+    "g1_accepted" : false,
+    "physical_device_acceptance" : false,
+    "platform" : "iOS_Simulator_not_physical",
+    "production_integration" : false,
+    "status" : "passed"
+  }
+]

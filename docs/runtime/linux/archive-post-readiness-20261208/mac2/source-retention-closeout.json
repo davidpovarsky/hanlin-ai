@@ -1,0 +1,68 @@
+{
+  "atUTC": "2026-12-08T16:52:05.257624+00:00",
+  "status": "LOCAL_SOURCES_RETAINED_ARCHIVE_WRITE_BLOCKED",
+  "sources": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-reachability-0804-20261208T144512Z.zip",
+      "bytes": 15789315,
+      "expectedBytes": 15789315,
+      "regular": true,
+      "exists": true,
+      "sha256": "dc0b97801df7ea6925dfe0b523f8ffcd4cf2f1e342ba29b2301adbaa62e99a31"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/hanlin-linux-pairing-0804-closed-ff770f81-r2.zip",
+      "bytes": 18041779,
+      "expectedBytes": 18041779,
+      "regular": true,
+      "exists": true,
+      "postFailureSHA256": "NOT_REHASHED; pre-remote identity and prior transfer proofs retained"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/vmm-0804-r1-closed.zip",
+      "bytes": 112801585,
+      "expectedBytes": 112801585,
+      "regular": true,
+      "exists": true,
+      "postFailureSHA256": "NOT_REHASHED; pre-remote identity and prior transfer proofs retained"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-update-rollback-7d3fe2d80.zip",
+      "bytes": 157302379,
+      "expectedBytes": 157302379,
+      "regular": true,
+      "exists": true,
+      "postFailureSHA256": "NOT_REHASHED; pre-remote identity and prior transfer proofs retained"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-coexistence-dbcf9637d.zip",
+      "bytes": 373965935,
+      "expectedBytes": 373965935,
+      "regular": true,
+      "exists": true,
+      "postFailureSHA256": "NOT_REHASHED; pre-remote identity and prior transfer proofs retained"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-0804-1b12fd54.zip",
+      "bytes": 551542117,
+      "expectedBytes": 551542117,
+      "regular": true,
+      "exists": true,
+      "postFailureSHA256": "NOT_REHASHED; pre-remote identity and prior transfer proofs retained"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/pending-closed-r1/closed-source-native-ci3-20261208T131525Z.zip",
+      "bytes": 596110475,
+      "expectedBytes": 596110475,
+      "regular": true,
+      "exists": true,
+      "postFailureSHA256": "NOT_REHASHED; pre-remote identity and prior transfer proofs retained"
+    }
+  ],
+  "ownedProcessMatches": [],
+  "scope": "Exact post-readiness batch path or archive helper with this conversation; not all host jobs",
+  "additionalUploads": 0,
+  "acceptedOffloads": 0,
+  "acceptedExplicitRestores": 0,
+  "readinessIsNotWriteCapacity": true
+}

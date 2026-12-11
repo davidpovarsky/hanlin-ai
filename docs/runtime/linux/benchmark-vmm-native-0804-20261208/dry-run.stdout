@@ -1,0 +1,65 @@
+{
+  "status": "SOURCE_AND_INPUT_PLAN_ONLY",
+  "nativeLabelDisposition": {
+    "schema": 1,
+    "status": "EXTERNALLY_AUTHENTICATED_0804_WITH_RETAINED_HISTORICAL_LABEL",
+    "rawLabelsRewritten": false,
+    "historicalHarnessRevisionLiteral": "3ddefa0506f162e45c7191497f959726c9530334",
+    "literalOccurrences": [
+      {
+        "line": 201,
+        "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+      },
+      {
+        "line": 273,
+        "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+      },
+      {
+        "line": 377,
+        "text": "            \"upstream_revision\": \"3ddefa0506f162e45c7191497f959726c9530334\","
+      }
+    ],
+    "literalDataflow": [
+      "prepare origin metadata only",
+      "benchmark result metadata only",
+      "separate soak result metadata; mode not invoked"
+    ],
+    "behavioralUseOfRevisionLiteral": false,
+    "actualPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "actualProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "actualRelease": "0.2.2026120804",
+    "binarySHA256": "31a00e9df8a1fee8b842acebdd2709930d4d3d0b10420211f7b750560470f75b",
+    "mainSHA256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+    "consumedReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "selection": "original .native(.swipterm); exact linked bytes, not the historical metadata label",
+    "singleUseRootGuardPreserved": true,
+    "rootfsGuardPreserved": true
+  },
+  "spec": {
+    "automaticReplay": false,
+    "blocksDevicePairing": false,
+    "campaignSeconds": 600,
+    "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+    "eligibleToChangeRouting": false,
+    "expectedOutputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+    "formalPhysicalComparisons": [],
+    "invocationSeconds": 45,
+    "mode": "SOURCE_IMPLEMENTATION_NO_EXECUTION_YET",
+    "nativeRoot": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate",
+    "preparedRootReused": false,
+    "purpose": "internal-original-0804-paired-host-comparison",
+    "rawHistoricalLabelsRewritten": false,
+    "rootfsArchive": "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "rounds": 35,
+    "schema": 1,
+    "timedPairs": 30,
+    "vmmInputSpec": {
+      "path": "/Users/m1/builds/hanlin-linux-vmm-0804-ff770f81/vmm-spec.json",
+      "sha256": "bd33c175faba43747111d60185ffae398a9192c7447d0aaf9e97a536b8bdadf9"
+    },
+    "warmupPairs": 5,
+    "workloadScriptSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2"
+  },
+  "workloadSHA256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+  "noNativeExecution": true
+}

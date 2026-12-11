@@ -1,0 +1,30 @@
+{
+  "actual": {
+    "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+    "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3": "d691168fc02e2f658efde5b447ff6c8230d42bc0"
+  },
+  "command": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+    "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36",
+    "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36"
+  ],
+  "exit": 0,
+  "expected": {
+    "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36": "4ddb6e7da458f265681043c8bdaeb6c837de94fd",
+    "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36": "a1fd228fa409348940cc2ce3d6c700127e7c2f4a",
+    "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3": "7b71827eaf285d8550cf5459d013105256fe314c"
+  },
+  "fetches": 0,
+  "finishedUTC": "2026-12-09T01:08:19.266933+00:00",
+  "schema": 1,
+  "seconds": 0.424611083,
+  "sourceOrOwnerMutation": false,
+  "startedUTC": "2026-12-09T01:08:18.842202+00:00",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "edca9804a2133469cc0ebc79e516ecf7bbb15d751e5754387ed05c20362f3539",
+  "unchanged": false
+}

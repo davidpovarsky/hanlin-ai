@@ -1,0 +1,133 @@
+{
+  "filenameHintOnlyDisposition": {
+    "bzip2_tar": 2,
+    "gzip_tar": 18,
+    "outsideCurrentGzipTarFormat": 14,
+    "xz_tar": 8,
+    "zip": 4
+  },
+  "noCurrentHostOrCapacityClaim": true,
+  "noLargerCapsChosen": true,
+  "noNewParserOrDownloaderAuthored": true,
+  "noticeScope": {
+    "aggregateBytes": 4194304,
+    "completeNoticeInventoryEstablished": false,
+    "maximumFiles": 32,
+    "patterns": [
+      "LICENSE",
+      "COPYING",
+      "NOTICE",
+      "COPYRIGHT",
+      "root README"
+    ],
+    "perFileBytes": 262144
+  },
+  "parser": {
+    "archiveGitPAXCommentsNotGitIdentityProof": true,
+    "compression": "gzip only",
+    "exactFutureRootMustBeQualifiedSeparately": true,
+    "expectedSingleRootIsRequired": true,
+    "physicalHeadersAndLogicalMembersCountedSeparately": true,
+    "safeLinksRecordedNeverFollowed": true,
+    "sourceSHA512VerifiedBeforeParser": true,
+    "tarMode": "non-extracting r: over anonymous bounded expanded temporary storage",
+    "unsafePathsDuplicatesSparseUnsupportedTypesRefused": true
+  },
+  "references": [
+    {
+      "bytes": 30028,
+      "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    {
+      "bytes": 7776,
+      "gitBlobID": "a6be6c321f5f07e0e00b57e57e7fd33547d61c8c",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/plan.json",
+      "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+    },
+    {
+      "bytes": 9897,
+      "gitBlobID": "d4db858fb47fae85f262383bf453c76d93cabc03",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/closure.json",
+      "sha256": "c397a7272667bc6a2671c58e5da6c795a5ce9a312e8bcc4a44361b14104be8d4"
+    },
+    {
+      "bytes": 28883,
+      "gitBlobID": "4bb8234536ff02e426cc6069324f26e0a6cf2fee",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/musl-source-unit5-20261208/collect_musl_source.py",
+      "sha256": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa"
+    },
+    {
+      "bytes": 7208,
+      "gitBlobID": "5a7c5931a9603388e60c9c21bc4fc6896941fcbd",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/musl-source-unit5-20261208/plan.json",
+      "sha256": "195571473feb68b7c1eecb5526c88ff4f6f268c1390e1f1329ac3747a33169c7"
+    },
+    {
+      "bytes": 14485,
+      "gitBlobID": "36bea37a4ff481a6e1a00ee71c0b3829148ceefd",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/ordinary-gzip-source-batch-20261208/batch-plan.json",
+      "sha256": "b6eb4d0fbc614e52240a4d7dcaad2c51884199eec7a1c3fe4215e2a609179750"
+    },
+    {
+      "bytes": 3058,
+      "gitBlobID": "9fde1a82f3c48eef603254ab5f1fa4e80d591272",
+      "gitCommit": "20ae47d8fdddb1935ce3de84bf7d7a0c2d294293",
+      "path": "docs/runtime/linux/ordinary-gzip-source-results-20261209/closure.json",
+      "sha256": "e06351cfd9b82d1b5384930f7ab3635eff072cb65754e7738bddfde9d724b4c1"
+    }
+  ],
+  "requiredBeforeAnyCollection": [
+    "Root selects a fixed unit and original route.",
+    "Exact new source/profile identity and root expectation are reviewed.",
+    "Fresh owner/capacity admission on the host chosen by root.",
+    "One explicit actual-operation authorization; failures remain preserved without fallback/retry."
+  ],
+  "schema": 1,
+  "scope": "Previous reviewed collectors/plans are provenance for a future source specialization, not authorization or a successful compatibility assertion for a new archive.",
+  "status": "EXISTING_SOURCE_LINEAGE_READ_ONLY_NO_NEW_COLLECTOR",
+  "transport": {
+    "alternateURLRequests": 0,
+    "contentEncodingIdentityOnly": true,
+    "expectedStatus": 200,
+    "headersBytesMaximum": 65536,
+    "redirectsFollowed": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "safeHeaderRetentionDoesNotProveRemoteGitIdentity": true,
+    "singleExplicitHTTPSURL": true
+  },
+  "unchangedOriginalPerOperationLimits": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "unknowns": {
+    "all32ActualRootLayoutMembersNotices": true,
+    "all32CompressedSourceBytes": true,
+    "all32ExpandedBytes": true,
+    "all32HTTPStatusRedirectBehaviorAvailability": true
+  }
+}

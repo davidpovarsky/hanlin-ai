@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 2972,
+      "gitBlobID": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/APKBUILD",
+      "sha256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd"
+    },
+    {
+      "bytes": 4394,
+      "gitBlobID": "f9494c7b51e10d10f54cb29a6e12332e6d378b2e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/response.body",
+      "sha256": "4d18c763fd2b65a7a499cdfa820164682950ec595f4ea45f557345b6b5b62bec"
+    },
+    {
+      "bytes": 1920,
+      "gitBlobID": "a4e2818a74848d79913b79c7585f6716ea0451ee",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/response-receipt.json",
+      "sha256": "91c26f22f9ba41891fc85d6f7479f7411e34d51cec9b288c6aa36d94210fd2f8"
+    },
+    {
+      "bytes": 702,
+      "gitBlobID": "1bc740c8d22d3ae15897486fb4c9ed3b4efd716d",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/request.json",
+      "sha256": "6cbf76b1387ee18a5e9bd581d77e0b4cdf97c5c706282307149a5a81f3e4386e"
+    },
+    {
+      "bytes": 1336,
+      "gitBlobID": "6712b1a4da24028874d67f121a5691038a643975",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/authenticated-source.json",
+      "sha256": "9e13158615d28125fd80fc5ea6f1b3823a85d89d09da6118fbe7b48230ef66cf"
+    },
+    {
+      "bytes": 6173,
+      "gitBlobID": "c58f43cb224354f40cb5a9ad438e06a67bf7f98f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/35-sqlite-main/lexical-declarations.json",
+      "sha256": "d285d699763e3fc3db2f4eafe512ca14b60ebc7ee654db32f700552e5fafbffc"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact original retained SQLite recipe/API and original installed source ledger; seven immutable Git blobs only."
+}

@@ -1,0 +1,117 @@
+{
+  "atUTC": "2026-12-08T17:59:32.527592+00:00",
+  "files": [
+    {
+      "bytes": 2458,
+      "path": "README.md",
+      "sha256": "8defbff54e8b1bbc83f4d9dc7a7428f5567158d99ec48de95a4e00c75a05063b"
+    },
+    {
+      "bytes": 265,
+      "path": "help-tree.json",
+      "sha256": "c432959d8bb08e366e355debcec29317de13e68c643a1cd1035b869ac1e12141"
+    },
+    {
+      "bytes": 2112,
+      "path": "pure-controls.json",
+      "sha256": "9fd74cb6c58b2a11434e8a579b2d89d9a4a42b6970abfd1e82b30e5b14f14287"
+    },
+    {
+      "bytes": 1399,
+      "path": "pure-controls.stderr",
+      "sha256": "c98a98b8d436717a3561526a77fcfc44361f6e3280006dfff756573655c280f2"
+    },
+    {
+      "bytes": 0,
+      "path": "pure-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2322,
+      "path": "src/applet.c",
+      "sha256": "d8509c12a07c2344837539dc5e8a1aeebcf74d7abafa13e75600313910d93011"
+    },
+    {
+      "bytes": 5497,
+      "path": "src/genhelp.lua",
+      "sha256": "51b6405b4a84e937a8102306b21bb77b186fb33db72334ac7d4df79252b463bb"
+    },
+    {
+      "bytes": 4066,
+      "path": "src/help/gen_help.lua",
+      "sha256": "a36088ce1f6345a4ec1db0113bc2a5695af74b7d0af29481b8b0019a798b9ee4"
+    },
+    {
+      "bytes": 357,
+      "path": "src/help/meson.build",
+      "sha256": "1339c24117e26406b3fa45b3db7339359e23b24575ac3b4b024f3b7fc2c72dc5"
+    },
+    {
+      "bytes": 3518,
+      "path": "src-applet.c.api.json",
+      "sha256": "92cae17f3d07bf2605b6204dfebb524236ff8d17be01dc4b8888ddfcb9fc492a"
+    },
+    {
+      "bytes": 1857,
+      "path": "src-applet.c.receipt.json",
+      "sha256": "f407ae679f5aff80ae167291e4fb35e10ff2476fe01c12b16b3a8bda5d4a22ff"
+    },
+    {
+      "bytes": 7760,
+      "path": "src-genhelp.lua.api.json",
+      "sha256": "7f14350024b9a280c5bc037c6cc9fae4ba8c12d9a7f63f341b090485003a9681"
+    },
+    {
+      "bytes": 1866,
+      "path": "src-genhelp.lua.receipt.json",
+      "sha256": "4841ef9f1dc1c74efdc1ad68b4b63ccfa6f0f2f817479cb6ea40830c39916e1c"
+    },
+    {
+      "bytes": 5859,
+      "path": "src-help-gen_help.lua.api.json",
+      "sha256": "614089b918f7c04be4b102bfef4f3c6b1643d1c57f0492a665a597f56b41c1da"
+    },
+    {
+      "bytes": 1881,
+      "path": "src-help-gen_help.lua.receipt.json",
+      "sha256": "420d7c990287ad07b225150831adb9e8e5ba242b19b8a4679283f2427dea8390"
+    },
+    {
+      "bytes": 908,
+      "path": "src-help-meson.build.api.json",
+      "sha256": "98c5f7ae070015cb1d258cc6066918517e56c521c01388f7cd850b0dcddc0b25"
+    },
+    {
+      "bytes": 1875,
+      "path": "src-help-meson.build.receipt.json",
+      "sha256": "d43a14ea477944362bc4bb7797f095c6ab873fc12dee35ca2749cba9494302a3"
+    },
+    {
+      "bytes": 12525,
+      "path": "src-tree.json",
+      "sha256": "6990c985a9cd6986df98a817e9d62a3b73905dbc6f8cb531efb5bafbbbd368af"
+    },
+    {
+      "bytes": 2091,
+      "path": "src-tree.receipt.json",
+      "sha256": "49c6783745963e7e5d7a5e2684e9aa8f7dcda5bb8ae4d39a3fddc2499bdeb844"
+    }
+  ],
+  "fixtureCount": 11,
+  "frozenSourceFiles": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "compatibility/catalog.json": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+    "compatibility/fixtures.json": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+    "compatibility/installed-rootfs.db": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+    "compatibility_contract.py": "5f012490fcb5b4bfc855516a479acacc69df7a3c67da9f249aa7216b9c9e625a",
+    "compatibility_driver.py": "bd3dbcbdbd2899c9c8762d991c5b19ea68219bc8970a6acb9bea3108ce706cf4",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "schema": 1,
+  "scope": "source-only narrow help correction; no compiler or guest execution",
+  "specSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b"
+}

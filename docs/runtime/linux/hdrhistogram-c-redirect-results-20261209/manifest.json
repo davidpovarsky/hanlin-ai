@@ -1,0 +1,87 @@
+{
+  "acceptedRowsAdded": 0,
+  "candidateRowsPendingReview": 1,
+  "files": [
+    {
+      "bytes": 2152,
+      "path": "README.md",
+      "sha256": "66b66fc19dbcd5c66ef0a0530953727bb97f4c4bf0456a820abf513ed3accac4"
+    },
+    {
+      "bytes": 5570,
+      "path": "canonical-references.json",
+      "sha256": "28aa824b71fc396517fcacfaaeeeab21610fea25af21782ff3f4a56203a7fe94"
+    },
+    {
+      "bytes": 25751,
+      "path": "capture/members.jsonl",
+      "sha256": "3a6a5f69d02929aa13dfe6386fcb1ca53f93e359536a29fbd184538078b8df4b"
+    },
+    {
+      "bytes": 7048,
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+    },
+    {
+      "bytes": 2208,
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "93a583ec58cd981232ec6fab797ff6f17f350c97b83ae0700b2d9350c91028af"
+    },
+    {
+      "bytes": 3597,
+      "path": "closure.json",
+      "sha256": "b896676bcda68146ec2293cd34ad0dd3eeb4cb7937df3d1f606c69d21fd3cdbf"
+    },
+    {
+      "bytes": 3099,
+      "path": "ledger-delta.json",
+      "sha256": "06ab88f7245ecc144f2c51951aef26722ed6cba34c049188fb8d79d98bbf05b8"
+    },
+    {
+      "bytes": 6374,
+      "path": "private-record-identities.json",
+      "sha256": "e19de2b9f7f40e51e3aca864d5a1fad69f53b6ef5f87ec0361ffc32638591170"
+    },
+    {
+      "bytes": 67169,
+      "path": "projection-correspondence.json",
+      "sha256": "4bba2b354f7f43d956c360124ef8408fc5b00b12a91f125a97992d65802cc5c7"
+    },
+    {
+      "bytes": 2293,
+      "path": "projections/authorization.json",
+      "sha256": "e2bcbad442350ca1bbca864447e2a437543c69db7aef1a8f5d46dd95630ee332"
+    },
+    {
+      "bytes": 797,
+      "path": "projections/outer.json",
+      "sha256": "6a0e2b687f32403a7354e9099c33ae03efa0127797bc6eb49c21a624af268ef5"
+    },
+    {
+      "bytes": 4146,
+      "path": "projections/receipt.json",
+      "sha256": "00723a8aa492b24f3cb61a0d016c4f882aab21bafead956dfa9c6787edd6be02"
+    },
+    {
+      "bytes": 2512,
+      "path": "projections/root-closeout.json",
+      "sha256": "50f6f9aef27a4f1213aea7500a68b6e98ea04a7574ca3d588ac6c76d8f0f2225"
+    },
+    {
+      "bytes": 239,
+      "path": "projections/terminal.json",
+      "sha256": "fa32a16d93f75ffaa8173f1c8268b7ac55a1cd187b8c192088e839639b1ecd37"
+    },
+    {
+      "bytes": 1415,
+      "path": "projections/transport.json",
+      "sha256": "3a84a5d0af9e6db3e15c548c5789ca1559a1f25c120d1862a44a2fb9e33fa47b"
+    }
+  ],
+  "frozenResultBaseCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+  "payloadBytes": 134370,
+  "payloadFiles": 15,
+  "schema": 1,
+  "scope": "Safe original HDR strict-redirect r2 success result only; private raw records and compressed archive excluded.",
+  "sourceCommit": "fd8dfe169f08652a62807e3db80fbb5054a0f4bd"
+}

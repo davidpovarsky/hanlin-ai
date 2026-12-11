@@ -1,0 +1,181 @@
+{
+  "privateFullValuesRetained": true,
+  "profiles": [
+    {
+      "fullPrivateMapping": {
+        "bytes": 2731,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/private/pending-review/bash9/identity-substitutions.json",
+        "sha256": "ef17d287ec33cbeb86613c3abbcf7bf2fc9345f6099fdbe51aea9fa8577b25c9"
+      },
+      "identitySubstitutions": [
+        {
+          "field": "worktree",
+          "newLiteralSHA256": "0d4dfe7d023c4d5da2f258f46700615ca5a7a6b3773b2f71acbdedf83db71be4",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "dccaf218d84e1780506698b56aea1409ad94c1890495aa309e6e0acdaab94fb8"
+        },
+        {
+          "field": "collectorRelativePath",
+          "newLiteralSHA256": "23e3b40ec2fe9cea0387f016411aac58333b47a46a8e97a35d93c1a9168f35af",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "153b148627a1aa79029e41b662b0f5daf9d37478fe0a73c4d0c12213a2d2e47a"
+        },
+        {
+          "field": "independentReviewPath",
+          "newLiteralSHA256": "0021ff3baf62f5be40c8152725788795eb2b538444688c5c48bbb0dc6bbf63f0",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "b7369245fa3ecb4ef64d76b440e4f50b8a20075140ee716eb836b66b0eec768e"
+        },
+        {
+          "field": "expectedControllerCommit",
+          "newLiteralSHA256": "9c05ce64499295104ea8da40876b41f82e616cb5715ebebc1c734c9a048b3f64",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "96cc1011830149acb598a3ce730324f71ea109138508a69219315ab5cc0f8420"
+        },
+        {
+          "field": "expectedCollectorSHA256",
+          "newLiteralSHA256": "58188bc09d1714e19f7b5059da40fd453acab580093a274bdb53e776a915b920",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "16f15ad4b8d0f52b6ddbdbab3cdf27c4764f066674e344076575506e10fe312d"
+        },
+        {
+          "field": "expectedSpecificationSHA256",
+          "newLiteralSHA256": "65b5e35490f729e388e0954900eba4697e21b794f95cb7ffe63054381e68fe69",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "69a1e97c0903c47857e41843472d1a2d821e85f1cefcadb7b679c93338c6a938"
+        },
+        {
+          "field": "expectedIndependentReviewSHA256",
+          "newLiteralSHA256": "5d98f1c6fe58eca3c9ca24e122c766bbd0c4b31f81ffbee16b30e3e9c5fe789d",
+          "newValueClass": "UNBOUND_NON_DIGEST",
+          "occurrences": 1,
+          "oldLiteralSHA256": "52e12d9683f98991154d36d8b554e0621d71275f4e7209bef4a1015ce876badd"
+        },
+        {
+          "field": "collectorOutputRoot",
+          "newLiteralSHA256": "8ce99499644d50509cf154b9bd7fafe67deaeb6b090c020245ccbc7352a86c9e",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "d0d13687a1d9c68d3b774cb1c7291c5397d214fa77bc6dcdddd6e15b338729cd"
+        },
+        {
+          "field": "outerOutputRoot",
+          "newLiteralSHA256": "47f63c07df8e217a67b4b3c00f5c48e46bc26c95d16e406165ce54ec5653f597",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "f28c1172b807a1be470d9a3b1916fc7a7e6dd510bc11a64a141ef03ff743a99f"
+        },
+        {
+          "field": "storageOwnershipText",
+          "newLiteralSHA256": "1dd0d4c0a48802c52d8093263859e87fbd62049ac4bf8b7472b9439c33e30b68",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "84fdd224c9854169b94be9bffab8a752e298c949306d563b167d4fdf858456dc"
+        },
+        {
+          "field": "recordUnit",
+          "newLiteralSHA256": "cb38479af56c94cb90eb3be74b3f1ea835c537632f84337e6c9ab47d728b7e60",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "4173ce31cc38e3317d079b30846a735dc4cb68f7abd48b5c9f120f3fdf1d47a6"
+        }
+      ],
+      "profile": "bash9"
+    },
+    {
+      "fullPrivateMapping": {
+        "bytes": 2755,
+        "path": "/Users/m1/builds/hanlin-linux-gnu-remote12-outer-preparation-ff770f81/private/pending-review/readline3/identity-substitutions.json",
+        "sha256": "e5b36e6df4fd7113b5e51f45b63a9b6409ee7e6f2531de626108e75f86b8db38"
+      },
+      "identitySubstitutions": [
+        {
+          "field": "worktree",
+          "newLiteralSHA256": "0d4dfe7d023c4d5da2f258f46700615ca5a7a6b3773b2f71acbdedf83db71be4",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "dccaf218d84e1780506698b56aea1409ad94c1890495aa309e6e0acdaab94fb8"
+        },
+        {
+          "field": "collectorRelativePath",
+          "newLiteralSHA256": "3fd0de954e2dbe8780b6be45f825a5e8ccbecab096bbb98916adb68c24fb2a70",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "153b148627a1aa79029e41b662b0f5daf9d37478fe0a73c4d0c12213a2d2e47a"
+        },
+        {
+          "field": "independentReviewPath",
+          "newLiteralSHA256": "0021ff3baf62f5be40c8152725788795eb2b538444688c5c48bbb0dc6bbf63f0",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "b7369245fa3ecb4ef64d76b440e4f50b8a20075140ee716eb836b66b0eec768e"
+        },
+        {
+          "field": "expectedControllerCommit",
+          "newLiteralSHA256": "9c05ce64499295104ea8da40876b41f82e616cb5715ebebc1c734c9a048b3f64",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "96cc1011830149acb598a3ce730324f71ea109138508a69219315ab5cc0f8420"
+        },
+        {
+          "field": "expectedCollectorSHA256",
+          "newLiteralSHA256": "c1476d9ee6cd2bee8740149d80fde1d8ef4b365516e6752a5974979c5a9b7a07",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "16f15ad4b8d0f52b6ddbdbab3cdf27c4764f066674e344076575506e10fe312d"
+        },
+        {
+          "field": "expectedSpecificationSHA256",
+          "newLiteralSHA256": "cf25854d54a4c7a9163d1002826fd503f58108ea5401dee2a3beec01dd8b059e",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "69a1e97c0903c47857e41843472d1a2d821e85f1cefcadb7b679c93338c6a938"
+        },
+        {
+          "field": "expectedIndependentReviewSHA256",
+          "newLiteralSHA256": "5d98f1c6fe58eca3c9ca24e122c766bbd0c4b31f81ffbee16b30e3e9c5fe789d",
+          "newValueClass": "UNBOUND_NON_DIGEST",
+          "occurrences": 1,
+          "oldLiteralSHA256": "52e12d9683f98991154d36d8b554e0621d71275f4e7209bef4a1015ce876badd"
+        },
+        {
+          "field": "collectorOutputRoot",
+          "newLiteralSHA256": "88c028db61f37ee6734513ec3c1e234f2faf906e2b55470cef17c797e5d0340a",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "d0d13687a1d9c68d3b774cb1c7291c5397d214fa77bc6dcdddd6e15b338729cd"
+        },
+        {
+          "field": "outerOutputRoot",
+          "newLiteralSHA256": "31ecfbb70a78bdadda28d86b2cf1e0e6feb6ff6b341ced68a8bd73a09e2727a7",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "f28c1172b807a1be470d9a3b1916fc7a7e6dd510bc11a64a141ef03ff743a99f"
+        },
+        {
+          "field": "storageOwnershipText",
+          "newLiteralSHA256": "697b50c918b187b578e1eee45c061d36a779e05361f206b98069a37e9bf3958a",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "84fdd224c9854169b94be9bffab8a752e298c949306d563b167d4fdf858456dc"
+        },
+        {
+          "field": "recordUnit",
+          "newLiteralSHA256": "158575f000de0eadd81d956a06e31ae5e1032e6dbf1a023abed9a5d826cf5999",
+          "newValueClass": "FIXED_PROFILE_IDENTITY",
+          "occurrences": 1,
+          "oldLiteralSHA256": "4173ce31cc38e3317d079b30846a735dc4cb68f7abd48b5c9f120f3fdf1d47a6"
+        }
+      ],
+      "profile": "readline3"
+    }
+  ],
+  "rawEnvironmentArgvAndProcessRecordsPublished": false,
+  "schema": 1
+}

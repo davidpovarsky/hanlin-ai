@@ -1,0 +1,48 @@
+{
+  "baseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "deferredReason": "Execution HEAD and new attributed review hash do not exist before source freeze/review; do not invent them or relabel old approval.",
+  "networkRequests": 0,
+  "newExecutor": false,
+  "outputOrOuterDirectoriesCreated": false,
+  "perProfileOriginalOuterCopyMustBeReviewedBeforeRootDispatch": true,
+  "profiles": [
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "6c1aed8f36dbeae2995aefe6aa1afafbf7daa54f6b2457822ae8b675f5754e79",
+      "expectedSpec": "6aff8c52c095f999c0bd6a6cdd46250f5ecff987504798aec9513837ec0fd6a7",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-npm-local-inputs-ff770f81-r1",
+      "profile": "npm",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/npm-pip-local-source-20261209/npm/collect_support.py",
+      "specPath": "docs/runtime/linux/npm-pip-local-source-20261209/npm/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "b012524dd9b9bb1c47018821f31c1093873646139207e04a364e53a0578b47eb",
+      "expectedSpec": "bac69017a60e6fe5d8a19f244f2fd9fb327a94aef6efca948d0733319d4974f9",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-py3-pip-local-inputs-ff770f81-r1",
+      "profile": "py3-pip",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/collect_support.py",
+      "specPath": "docs/runtime/linux/npm-pip-local-source-20261209/py3-pip/specification.json"
+    }
+  ],
+  "schema": 1,
+  "status": "PREPARED_IDENTITY_MAP_NOT_EXECUTABLE_DISPATCH"
+}

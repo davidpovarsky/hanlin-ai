@@ -1,0 +1,73 @@
+[
+  {
+    "name": "release-job",
+    "endpoint": "/repos/swipt-automation/SwiptermKit/actions/jobs/147472243817",
+    "startedAt": "2026-12-08T15:05:27.125426+00:00",
+    "finishedAt": "2026-12-08T15:05:27.726101+00:00",
+    "exitCode": 0,
+    "stdoutBytes": 4317,
+    "stdoutSha256": "8d63356b06a54f85166a8e2b86e5551990defbd07ee272c42b61237bc5aa3d0e",
+    "stderrBytes": 0,
+    "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "authentication": "existing gh CLI authentication; no token value queried or retained",
+    "statusLine": "HTTP/2.0 200 OK",
+    "body": {
+      "id": 147472243817,
+      "run_id": 48064828297,
+      "run_attempt": 1,
+      "head_sha": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-08T13:07:03Z",
+      "completed_at": "2026-12-08T13:08:46Z",
+      "name": "release",
+      "labels": [
+        "macos-26"
+      ],
+      "runner_id": 1000001958,
+      "runner_name": "GitHub Actions 1000001958",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions",
+      "html_url": "https://github.com/swipt-automation/SwiptermKit/actions/runs/48064828297/job/147472243817"
+    },
+    "stderr": ""
+  },
+  {
+    "name": "attestations-libswipterm",
+    "endpoint": "/repos/swipt-automation/SwiptermKit/attestations/sha256:696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+    "startedAt": "2026-12-08T15:05:27.125692+00:00",
+    "finishedAt": "2026-12-08T15:05:27.696046+00:00",
+    "exitCode": 1,
+    "stdoutBytes": 1369,
+    "stdoutSha256": "23f0bb41d2b24c527f4a67610d07b635684cbbb9b0b57241dceb29d2a65b5c3d",
+    "stderrBytes": 25,
+    "stderrSha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "authentication": "existing gh CLI authentication; no token value queried or retained",
+    "statusLine": "HTTP/2.0 404 Not Found",
+    "body": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/repos/attestations#list-attestations",
+      "status": "404"
+    },
+    "stderr": "gh: Not Found (HTTP 404)\n"
+  },
+  {
+    "name": "attestations-kernel",
+    "endpoint": "/repos/swipt-automation/SwiptermKit/attestations/sha256:b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+    "startedAt": "2026-12-08T15:05:27.127003+00:00",
+    "finishedAt": "2026-12-08T15:05:27.756256+00:00",
+    "exitCode": 1,
+    "stdoutBytes": 1367,
+    "stdoutSha256": "3353a2c8308fab55642cc7b09d065e05cebd8f631d8d2b2dab9dbcf9dec70ae3",
+    "stderrBytes": 25,
+    "stderrSha256": "d2c8985c89b29a842ac4946d13bdbc297709f44f20bb968faf9682664b211db6",
+    "authentication": "existing gh CLI authentication; no token value queried or retained",
+    "statusLine": "HTTP/2.0 404 Not Found",
+    "body": {
+      "message": "Not Found",
+      "documentation_url": "https://docs.github.com/rest/repos/attestations#list-attestations",
+      "status": "404"
+    },
+    "stderr": "gh: Not Found (HTTP 404)\n"
+  }
+]

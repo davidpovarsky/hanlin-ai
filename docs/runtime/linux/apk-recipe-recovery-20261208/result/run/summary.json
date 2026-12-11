@@ -1,0 +1,1091 @@
+{
+  "G0Approved": false,
+  "aggregateResponseBytes": 235345,
+  "alternateRequestsRule": "Explicit404 at exact URL only; fixed declared candidate only",
+  "authenticatedRecipes": 38,
+  "automaticRetries": 0,
+  "collectorSHA256": "e6fe318eed7f86d8aacb52ae70175fa0d2184ccb30b605505e6939d770c04406",
+  "distributionAllowed": false,
+  "durationSeconds": 5.5995371249999994,
+  "failure": null,
+  "finishedAtUTC": "2026-12-08T20:52:04.141718+00:00",
+  "legalClearance": false,
+  "origins": [
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "( Apache-2.0 OR MIT ) AND CC0-1.0",
+          "name": "ada-libs",
+          "version": "4.1.1-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/01-ada-main",
+          "requestNumber": 1,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1809,
+      "decodedSHA256": "6a70e926ebde3997b74980c24fdfacff86e5eb6ee08bd29d86b8fd1ef65353e9",
+      "expectedAportsCommit": "77a44f3806414a82f5ade93b4541a61572c4dccb",
+      "gitBlob": "cd9fe48cf44bb1692899fcb3f0041562f0748130",
+      "origin": "ada",
+      "recipePath": "requests/01-ada-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "alpine-release",
+          "version": "3.25.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/02-alpine-base-main",
+          "requestNumber": 2,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1526,
+      "decodedSHA256": "505180d42f7aceb900fe6f6f7f0063c0d5469b45c6f405dde3d4e7aa34aae666",
+      "expectedAportsCommit": "9ab452d70bdd82da9bb573e02c95d5ef0ba45892",
+      "gitBlob": "22551eb20a62237dede466037e104eb35c02b944",
+      "origin": "alpine-base",
+      "recipePath": "requests/02-alpine-base-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "alpine-baselayout",
+          "version": "3.8.0-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "alpine-baselayout-data",
+          "version": "3.8.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/03-alpine-baselayout-main",
+          "requestNumber": 3,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 8642,
+      "decodedSHA256": "3fe6822a5c196cbd2c9deef7d29a79719e87574fd32b0ddbb9bb45b9936a720f",
+      "expectedAportsCommit": "5b1304f9d08f9bd7f8780f7d0cf47f99518b6a65",
+      "gitBlob": "5eb07ed9670c247267b5ebd5c62401fdff79a97e",
+      "origin": "alpine-baselayout",
+      "recipePath": "requests/03-alpine-baselayout-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "alpine-keys",
+          "version": "2.6-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/04-alpine-keys-main",
+          "requestNumber": 4,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 5259,
+      "decodedSHA256": "cb352e13b9e481b424763bd36d3afdb81ac308e508abed15eb7175530050bd3f",
+      "expectedAportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+      "gitBlob": "ce73c58e12d1687ca50e27c962c159aaf99e6180",
+      "origin": "alpine-keys",
+      "recipePath": "requests/04-alpine-keys-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-3.0-or-later",
+          "name": "bash",
+          "version": "5.3.9-r2"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/05-bash-main",
+          "requestNumber": 5,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 4832,
+      "decodedSHA256": "12d7db1e062ad4e13c39f22bb0566d09d2c2bca90ed1368105dbac064c5717e1",
+      "expectedAportsCommit": "052899da729dfcd14a202ddd63e5d5cc5e2fb533",
+      "gitBlob": "c4ddab566d6429d00afa2a10a8c9204e3b8977a4",
+      "origin": "bash",
+      "recipePath": "requests/05-bash-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "brotli-libs",
+          "version": "1.2.1-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/06-brotli-main",
+          "requestNumber": 6,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2460,
+      "decodedSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+      "expectedAportsCommit": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+      "gitBlob": "fc05f72e7cee892a5696413b25aae0604622e5bc",
+      "origin": "brotli",
+      "recipePath": "requests/06-brotli-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "bzip2-1.0.6",
+          "name": "libbz2",
+          "version": "1.0.8-r6"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/07-bzip2-main",
+          "requestNumber": 7,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2540,
+      "decodedSHA256": "7e046e9c4b1c265af9791a790049ed864c361c0949b9cd68564a48bc0f672de2",
+      "expectedAportsCommit": "33283848034c9885d984c8e8697c645c57324938",
+      "gitBlob": "6e5ba04a7413a8b300d0c40d3528496181c219b6",
+      "origin": "bzip2",
+      "recipePath": "requests/07-bzip2-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "c-ares",
+          "version": "1.34.9-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/08-c-ares-main",
+          "requestNumber": 8,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1288,
+      "decodedSHA256": "c15c4c8efe5fad0961f612cffb05f8ab8848ce1e3c108b65af25377b86807c40",
+      "expectedAportsCommit": "863067b6a03960f8a8c52f4b8f668f71601ea706",
+      "gitBlob": "f3effc25ea65407d517e69bcf6fd835722691425",
+      "origin": "c-ares",
+      "recipePath": "requests/08-c-ares-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MPL-2.0 AND MIT",
+          "name": "ca-certificates",
+          "version": "20261020-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MPL-2.0 AND MIT",
+          "name": "ca-certificates-bundle",
+          "version": "20261020-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/09-ca-certificates-main",
+          "requestNumber": 9,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2520,
+      "decodedSHA256": "7b35fb8e11790105578f47d57a3b22831227b0d8ad7d064e575bad146023f3da",
+      "expectedAportsCommit": "1c5642bff0a86736a8ae3a78f13977867add64ff",
+      "gitBlob": "c76805bafbc2a5867c1fe67aa0437573022a36fd",
+      "origin": "ca-certificates",
+      "recipePath": "requests/09-ca-certificates-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "curl",
+          "name": "libcurl",
+          "version": "8.23.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/10-curl-main",
+          "requestNumber": 10,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 7759,
+      "decodedSHA256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f",
+      "expectedAportsCommit": "b92ab102bb2a752ea3f69911889ebd462b801121",
+      "gitBlob": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+      "origin": "curl",
+      "recipePath": "requests/10-curl-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "libexpat",
+          "version": "2.11.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/11-expat-main",
+          "requestNumber": 11,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2750,
+      "decodedSHA256": "639f1221c09ac2f3598cd8b4497c78be21a9e20ce671b298becf8531473ddf57",
+      "expectedAportsCommit": "17a850105cb64f89503b8f0735b3330a65830387",
+      "gitBlob": "26e072120af3cc5bade88ce27ff73d9d07bd0511",
+      "origin": "expat",
+      "recipePath": "requests/11-expat-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libgcc",
+          "version": "15.2.0-r9"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND LGPL-2.1-or-later",
+          "name": "libstdc++",
+          "version": "15.2.0-r9"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/12-gcc-main",
+          "requestNumber": 12,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 32262,
+      "decodedSHA256": "1a6fee3f636f265e2b978f672558a9abe24d1c4085ce8dde006b7cf0dd099680",
+      "expectedAportsCommit": "21530a8b7b00b34c648a6b3744d461f32203a885",
+      "gitBlob": "8e27e6558695d60f8cdcf69076be611f94f50e93",
+      "origin": "gcc",
+      "recipePath": "requests/12-gcc-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "git",
+          "version": "2.56.1-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "git-init-template",
+          "version": "2.56.1-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/13-git-main",
+          "requestNumber": 13,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 9624,
+      "decodedSHA256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02",
+      "expectedAportsCommit": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+      "gitBlob": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+      "origin": "git",
+      "recipePath": "requests/13-git-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-2-Clause",
+          "name": "hdrhistogram-c",
+          "version": "0.12.1-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/14-hdrhistogram-c-main",
+          "requestNumber": 14,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1107,
+      "decodedSHA256": "0f15c2614cf50d75505f0f82fcc65365d8ada251778f631b290b39985364f4f0",
+      "expectedAportsCommit": "c10cb478eb9b04cdf5162fc9c2f8fa548b6c620f",
+      "gitBlob": "35f34e70f78d20d49b1f3ff72d3d830c69c9cf99",
+      "origin": "hdrhistogram-c",
+      "recipePath": "requests/14-hdrhistogram-c-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "ICU",
+          "name": "icu-data-full",
+          "version": "78.3-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "ICU",
+          "name": "icu-libs",
+          "version": "78.3-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/15-icu-main",
+          "requestNumber": 15,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 5009,
+      "decodedSHA256": "9d61d494a1846e104d5bfdd8b8beb89db085b55fe6a899e3d195af65db9f4a54",
+      "expectedAportsCommit": "272562d96b1c5b44645b90b79985b1e9530fa1e3",
+      "gitBlob": "2d2ceb54ddd9c9badca12d1e46ee8b2f5236524f",
+      "origin": "icu",
+      "recipePath": "requests/15-icu-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "libffi",
+          "version": "3.8.2-r1"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/16-libffi-main",
+          "requestNumber": 16,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1501,
+      "decodedSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+      "expectedAportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+      "gitBlob": "197d9b802b984b91513d7b243e7d39566ac9e3da",
+      "origin": "libffi",
+      "recipePath": "requests/16-libffi-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libidn2",
+          "version": "2.3.8-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/17-libidn2-main",
+          "requestNumber": 17,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1132,
+      "decodedSHA256": "b10c820249ffdf9eea4864bee27618a56163a297f06708362203d553de54a34a",
+      "expectedAportsCommit": "8240e09aa2fdd8f9979b2016be082273965aff0c",
+      "gitBlob": "f83f454aa58d2c05fefb0b55f6fe65d5a6765b45",
+      "origin": "libidn2",
+      "recipePath": "requests/17-libidn2-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "libpsl",
+          "version": "0.21.5-r3"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/18-libpsl-main",
+          "requestNumber": 18,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1146,
+      "decodedSHA256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad",
+      "expectedAportsCommit": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+      "gitBlob": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+      "origin": "libpsl",
+      "recipePath": "requests/18-libpsl-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later OR LGPL-3.0-or-later",
+          "name": "libunistring",
+          "version": "1.4.2-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/19-libunistring-main",
+          "requestNumber": 19,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 926,
+      "decodedSHA256": "897e2505f928b37f16ebae9fa0b31d0ef67a8523f3dd5c4dcebc825c13d2fcfa",
+      "expectedAportsCommit": "30d9f19340385b2cd16eaf1cc6a9a8b30c4afe1c",
+      "gitBlob": "007ad0c05a8c9c7f118f7d4b0dd3797adc5ab452",
+      "origin": "libunistring",
+      "recipePath": "requests/19-libunistring-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "llhttp",
+          "version": "9.4.4-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/20-llhttp-main",
+          "requestNumber": 20,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1054,
+      "decodedSHA256": "759783a4fd17c5af180221f7a47a755cb7e68a1a1f879befeab7ea6e2b3c238c",
+      "expectedAportsCommit": "f8ea0625b480eb7768758762207fdd658f902bb2",
+      "gitBlob": "5df9e330bba972df04e666da4ee70ffb870dc7b6",
+      "origin": "llhttp",
+      "recipePath": "requests/20-llhttp-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-2-Clause",
+          "name": "mpdecimal",
+          "version": "4.0.1-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/21-mpdecimal-main",
+          "requestNumber": 21,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 947,
+      "decodedSHA256": "3838e02aad7a5984e8c1296c3741ac4f82e643d24bbc1aade02288b600d62bb7",
+      "expectedAportsCommit": "c0519b85456e9b838e3142e1d233aab0b433b476",
+      "gitBlob": "b6ccc73cf45463586ec9e1cd63352f50886de1fc",
+      "origin": "mpdecimal",
+      "recipePath": "requests/21-mpdecimal-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "musl",
+          "version": "1.2.6-r7"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT AND BSD-2-Clause AND GPL-2.0-or-later",
+          "name": "musl-utils",
+          "version": "1.2.6-r7"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/22-musl-main",
+          "requestNumber": 22,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 7092,
+      "decodedSHA256": "51df115a8622098ea4123f83bed5738ca62254e149acedb8f1a1095599ccdc06",
+      "expectedAportsCommit": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+      "gitBlob": "797dcb613e7adfcb0536edf7c5f84585f8bf0d81",
+      "origin": "musl",
+      "recipePath": "requests/22-musl-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libncursesw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "libpanelw",
+          "version": "6.6_p20261114-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "X11",
+          "name": "ncurses-terminfo-base",
+          "version": "6.6_p20261114-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/23-ncurses-main",
+          "requestNumber": 23,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 4624,
+      "decodedSHA256": "e1b6ab22668312d3c41b55155a581e52590a6dece0cef5d823cdabfaf114e022",
+      "expectedAportsCommit": "ab3642382454a22a21319ef99ee271d18233b069",
+      "gitBlob": "22040a534041560838810d4cc04f37d09e280666",
+      "origin": "ncurses",
+      "recipePath": "requests/23-ncurses-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "nghttp2-libs",
+          "version": "1.71.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/24-nghttp2-main",
+          "requestNumber": 24,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1909,
+      "decodedSHA256": "4211a7593ef71e0f1461a79e0289856d724174013e1d92c875bb29a2687ab1eb",
+      "expectedAportsCommit": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+      "gitBlob": "4854a8dd12e88a6e6672f663b55b9f31d015a9ac",
+      "origin": "nghttp2",
+      "recipePath": "requests/24-nghttp2-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "nodejs",
+          "version": "26.13.1-r1"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/25-nodejs-main",
+          "requestNumber": 25,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 14119,
+      "decodedSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+      "expectedAportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "gitBlob": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+      "origin": "nodejs",
+      "recipePath": "requests/25-nodejs-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Artistic-2.0",
+          "name": "npm",
+          "version": "12.2.3-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/26-npm-community",
+          "requestNumber": 26,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2979,
+      "decodedSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "expectedAportsCommit": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "gitBlob": "b5d2a4fb98dce46ba1999419f9fb23e0e3317528",
+      "origin": "npm",
+      "recipePath": "requests/26-npm-community/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Apache-2.0",
+          "name": "libcrypto3",
+          "version": "3.5.10-r0"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Apache-2.0",
+          "name": "libssl3",
+          "version": "3.5.10-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/27-openssl-main",
+          "requestNumber": 27,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 7746,
+      "decodedSHA256": "5f4d05b707bfbf6769d8973b6ba9b80a912898ae8897d941baddc3a94e28208c",
+      "expectedAportsCommit": "50ad5d792191f346db948d0ca6614c561e3d3b4b",
+      "gitBlob": "4c399bbf9d8400b6cd0c74f5d658be46dfd1a347",
+      "origin": "openssl",
+      "recipePath": "requests/27-openssl-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-only",
+          "name": "scanelf",
+          "version": "1.3.11-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/28-pax-utils-main",
+          "requestNumber": 28,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1571,
+      "decodedSHA256": "8731be0854ad4a44a34ceeb48adc769b3fa7c7cde001bc240601c5263367affa",
+      "expectedAportsCommit": "b52be3442ea62ff9338745ccac4792fd4c57ab46",
+      "gitBlob": "c06e49c648056caf964a15fdd4a1d3bbbdb3480f",
+      "origin": "pax-utils",
+      "recipePath": "requests/28-pax-utils-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-3-Clause",
+          "name": "pcre2",
+          "version": "10.49-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/29-pcre2-main",
+          "requestNumber": 29,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1871,
+      "decodedSHA256": "49a612c42929ff12532525282be2e7bb2146b40321e170ca8c03ec6824de25be",
+      "expectedAportsCommit": "da48785f59e5dda94cfe8e5017f13499dbde6e8d",
+      "gitBlob": "a6fc029f2fe909470eebfa97a1efe9969b0d4f84",
+      "origin": "pcre2",
+      "recipePath": "requests/29-pcre2-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "py3-pip",
+          "version": "26.2.1-r1"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "MIT",
+          "name": "py3-pip-pyc",
+          "version": "26.2.1-r1"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/30-py3-pip-main",
+          "requestNumber": 30,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 3697,
+      "decodedSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "expectedAportsCommit": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "gitBlob": "613537515239e15dcebcee5236c864f4b19da1f8",
+      "origin": "py3-pip",
+      "recipePath": "requests/30-py3-pip-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "PSF-2.0",
+          "name": "pyc",
+          "version": "3.14.10-r1"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "PSF-2.0",
+          "name": "python3",
+          "version": "3.14.10-r1"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "PSF-2.0",
+          "name": "python3-pyc",
+          "version": "3.14.10-r1"
+        },
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "PSF-2.0",
+          "name": "python3-pycache-pyc0",
+          "version": "3.14.10-r1"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/31-python3-main",
+          "requestNumber": 31,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 8689,
+      "decodedSHA256": "0163243dd05588f9bb74f4c61c8aee0a4b0ae0fab218389d07f0a8009ce07297",
+      "expectedAportsCommit": "576bdecb74452b7f9dbc0b7086d746880bf1afc6",
+      "gitBlob": "67878f566044b54d994ce724643513ee48ad8029",
+      "origin": "python3",
+      "recipePath": "requests/31-python3-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-3.0-or-later",
+          "name": "readline",
+          "version": "8.3.3-r1"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/32-readline-main",
+          "requestNumber": 32,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2415,
+      "decodedSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+      "expectedAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+      "gitBlob": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+      "origin": "readline",
+      "recipePath": "requests/32-readline-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Apache-2.0 OR MIT",
+          "name": "simdjson",
+          "version": "5.2.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/33-simdjson-main",
+          "requestNumber": 33,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1460,
+      "decodedSHA256": "4843a277559184340cf09087cf2e19df0791c306edacb4c118f5aaded4e27af4",
+      "expectedAportsCommit": "b7fade88b70c4cc7f5df2803455a4e8a077b8a90",
+      "gitBlob": "01a6aa2275469b5d22d8d789d36fcfd5cbda9206",
+      "origin": "simdjson",
+      "recipePath": "requests/33-simdjson-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Apache-2.0 OR MIT",
+          "name": "simdutf",
+          "version": "9.4.0-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/34-simdutf-main",
+          "requestNumber": 34,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1578,
+      "decodedSHA256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb",
+      "expectedAportsCommit": "0d437aedc7bf648482e2e693e5e93a4c280bd537",
+      "gitBlob": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+      "origin": "simdutf",
+      "recipePath": "requests/34-simdutf-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "blessing",
+          "name": "sqlite-libs",
+          "version": "3.54.1-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/35-sqlite-main",
+          "requestNumber": 35,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2972,
+      "decodedSHA256": "de648fc75c4ec249f958c9cf557793ab35a5a9e90b7d8758a3ec654f483117bd",
+      "expectedAportsCommit": "f8081b25590214e2695a4faa77c7892bd902a4e8",
+      "gitBlob": "8e8d31c21bb22078a3cce37830d948e212cde0dd",
+      "origin": "sqlite",
+      "recipePath": "requests/35-sqlite-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later",
+          "name": "xz-libs",
+          "version": "5.8.5-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/36-xz-main",
+          "requestNumber": 36,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 1571,
+      "decodedSHA256": "2328ffc23e31def6a60606085e95e09512de755399147ad6215d56a475816147",
+      "expectedAportsCommit": "9d880e4d52b41141cc81ecd3e4ad39d7eb607923",
+      "gitBlob": "82d7e3aa0632d1bc205f0990dde1f073d55fdb61",
+      "origin": "xz",
+      "recipePath": "requests/36-xz-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "Zlib",
+          "name": "zlib",
+          "version": "1.4-r0"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/37-zlib-main",
+          "requestNumber": 37,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 989,
+      "decodedSHA256": "f03e134596ecd53717a25715fd7b7616a0ad42a151246ee9c2a06242370ec51b",
+      "expectedAportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+      "gitBlob": "0a564069962027b16ec48ec2efd4747623be2642",
+      "origin": "zlib",
+      "recipePath": "requests/37-zlib-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    },
+    {
+      "actualInstalledPackages": [
+        {
+          "architecture": "aarch64",
+          "declaredLicenseExpression": "BSD-3-Clause OR GPL-2.0-or-later",
+          "name": "zstd-libs",
+          "version": "1.6.0-r1"
+        }
+      ],
+      "attempts": [
+        {
+          "httpStatus": 200,
+          "path": "requests/38-zstd-main",
+          "requestNumber": 38,
+          "responseReceipt": "response-receipt.json",
+          "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+        }
+      ],
+      "decodedBytes": 2820,
+      "decodedSHA256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+      "expectedAportsCommit": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+      "gitBlob": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+      "origin": "zstd",
+      "recipePath": "requests/38-zstd-main/APKBUILD",
+      "status": "AUTHENTICATED_EXACT_RECIPE_CONTENT"
+    }
+  ],
+  "originsNotStarted": [],
+  "productAcceptance": false,
+  "requestsStarted": 38,
+  "schema": 1,
+  "securityClearance": false,
+  "sourceArchivesFetched": 0,
+  "sourceShellEvaluated": false,
+  "specSHA256": "ce799b2f248404b1609cde8771d5c9fe0871d96e8f3365410b0fd416e12d31b8",
+  "startedAtUTC": "2026-12-08T20:51:58.542000+00:00",
+  "status": "ALL_38_EXACT_RECIPE_CONTENTS_AUTHENTICATED"
+}

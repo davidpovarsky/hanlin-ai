@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 2820,
+      "gitBlobID": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/APKBUILD",
+      "sha256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4"
+    },
+    {
+      "bytes": 4188,
+      "gitBlobID": "df0b027aa2796af25b67c6f87f8190892dd742f7",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/response.body",
+      "sha256": "7483bfc668a31031f7c1c1bb48532175273002ade3aadb8d42799757f3e35eee"
+    },
+    {
+      "bytes": 1916,
+      "gitBlobID": "c7712da24e665c6a92276f4150b1e09e7ae01d6b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/response-receipt.json",
+      "sha256": "d5b878c6d160ab188c25007005729d250a51b22da5f0acee9493a63870356465"
+    },
+    {
+      "bytes": 696,
+      "gitBlobID": "1f495ce5550a95dfc637fd6acc52d32f253e5168",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/request.json",
+      "sha256": "c63120e91d76f7edf7b8acf46c714915b75c01eccc45e821835d2c8eccb13224"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "5d6aabc05832f1b947c06a7e8676dace6c4f416b",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/authenticated-source.json",
+      "sha256": "c5be06578bbfe8b01ee1e7fd8b123fc851112e76570a831b067329b770e319fc"
+    },
+    {
+      "bytes": 6648,
+      "gitBlobID": "487d502423bd1be13976ef6f6d49c4a318f258db",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/38-zstd-main/lexical-declarations.json",
+      "sha256": "6a45faf5059474212403713821fc858a6763c3cd64dc1b95be46c79938d88575"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact retained zstd recipe/API and original installed-ledger Git blobs. Original read_blob contract retained; no recipe execution."
+}

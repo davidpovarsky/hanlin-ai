@@ -1,0 +1,70 @@
+{
+  "allowedChildEnvironment": {
+    "CC": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "CGO_CFLAGS": "-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -fembed-bitcode -mmacosx-version-min=14.0 -arch arm64",
+    "CGO_CXXFLAGS": "-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -fembed-bitcode -mmacosx-version-min=14.0 -arch arm64",
+    "CGO_ENABLED": "1",
+    "CGO_LDFLAGS": "-isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -fembed-bitcode -mmacosx-version-min=14.0 -arch arm64",
+    "CXX": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++",
+    "DARWIN_SDK": "macosx",
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GOARCH": "arm64",
+    "GOAUTH": "off",
+    "GOCACHE": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/go-build",
+    "GOENV": "off",
+    "GOFLAGS": "-mod=readonly -p=1",
+    "GOMAXPROCS": "1",
+    "GOMODCACHE": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/modules",
+    "GOOS": "darwin",
+    "GOPATH": "/Users/m1/builds/hanlin-linux-inspector-0804-ff770f81/run-r2/go",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOVULNDB": "https://vuln.go.dev",
+    "GOWORK": "off",
+    "HOME": "/Users/m1",
+    "LANG": "en_US.UTF-8",
+    "LC_ALL": "en_US.UTF-8",
+    "PATH": "/Users/m1/builds/hanlin-linux-native-ci3-ff770f81/toolchain/go/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/tmp",
+    "XDG_CACHE_HOME": "/Users/m1/builds/hanlin-linux-source-reachability-0804-ff770f81/cache"
+  },
+  "clang": {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "--version"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n"
+  },
+  "credentialVariablesPassed": [],
+  "goVersionEnvironmentOverridePresent": false,
+  "gomobileEnvSourceSHA256": "ab67b7034f5a63036a653e9e07a2132a49a54c216b434a54853c62dcfefd14f7",
+  "homeUnchanged": true,
+  "nativeBuildConfiguration": "Original gomobile macos/arm64 platform flags; local installed Apple SDK identity retained separately",
+  "sdk": {
+    "argv": [
+      "xcrun",
+      "--sdk",
+      "macosx",
+      "--show-sdk-version"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "27.0\n"
+  },
+  "vulnerabilityDatabaseNetworkAllowed": "Only existing official govulncheck query to https://vuln.go.dev; module fetching remains offline",
+  "xcode": {
+    "argv": [
+      "xcodebuild",
+      "-version"
+    ],
+    "exitCode": 0,
+    "stderr": "",
+    "stdout": "Xcode 27.0\nBuild version 27A266a\n"
+  }
+}

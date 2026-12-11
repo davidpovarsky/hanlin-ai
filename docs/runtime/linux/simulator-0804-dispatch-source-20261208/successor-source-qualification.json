@@ -1,0 +1,27 @@
+{
+  "atUTC": "2026-12-08T21:35:03.972676+00:00",
+  "dispatchSpecificationSHA256": "6d8eeca65095d90092dde7413367dd1801f10ba1e12fbb5ea753bce42700a3cd",
+  "dispatcherSHA256": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
+  "finalIndependentSourceReview": "PENDING",
+  "historicalSourceManifestUnchanged": "7f1734c434b10df45cc0c08fca5770728450a276e3e85fe943b9708d20a0515e",
+  "nativeExecution": "NOT_RUN",
+  "qualification": "AST syntax parsing only; no import, behavioural control, native command or test execution",
+  "reviewCorrections": [
+    "Reject tracked changes and all untracked files except exact .storage-pin before importing shared modules; retain the full status.",
+    "After hashing and cleanup, record any received cancellation as FAILED without throwing through cleanup.",
+    "After exact owned-device shutdown, retain a bounded allocated-storage read and reject over-budget/unavailable results."
+  ],
+  "reviewedInitialController": "fbde45f6db15addb78d632673b3b04b85fe364d8",
+  "reviewedInitialDispatcherSHA256": "eb18785d0e5646032329ec795a4534390b2822edc04497ff1651cc469df71187",
+  "schema": 1,
+  "unchangedSourceFiles": {
+    "Scripts/Runtime/linux-poc/candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "Scripts/Runtime/linux-poc/run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  }
+}

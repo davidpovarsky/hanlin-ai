@@ -1,0 +1,60 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualOperation": {
+    "archiveParsed": false,
+    "collectorDurationSeconds": 0.447785,
+    "failure": {
+      "message": "HTTP status refused without retry: 302",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-09T08:02:50.855391+00:00",
+    "httpStatus": 302,
+    "outerDurationSeconds": 0.718853791,
+    "outerExitCode": 1,
+    "recipeArchiveSHA512Verified": false,
+    "redirectLocationValueRetainedOrInferred": false,
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "responseBodyBytes": 0,
+    "retries": 0,
+    "startedUTC": "2026-12-09T08:02:50.010767+00:00",
+    "status": "FAILED",
+    "terminalDurationSeconds": 0.84,
+    "terminalExitCode": 1
+  },
+  "authorPerformedOriginalOperation": false,
+  "custody": {
+    "acceptedAfter": 235,
+    "acceptedBefore": 235,
+    "acceptedRowsAdded": 0,
+    "archiveAccepted": false,
+    "priorAuxvPatchRecounted": false,
+    "unresolvedAfter": 31
+  },
+  "distributionAllowed": false,
+  "executedSourceCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+  "firstOutcomePreserved": true,
+  "productAcceptance": false,
+  "resultParentCommit": "3d62e360a9ff79b9d62c3c3e052c3a57ab4b212e",
+  "reviewStatus": "PENDING_INDEPENDENT_RESULT_REVIEW",
+  "rootOwnsIntakeAndPublication": true,
+  "savedCapture": {
+    "bytes": 15436,
+    "files": 5,
+    "planAndReferenceBytesRetainedCanonically": true,
+    "publicExactArchiveNoticeCopies": 0,
+    "textFilesIndependentlyHashVerifiedByAuthor": 4,
+    "zeroLengthArtifactReopened": false
+  },
+  "schema": 1,
+  "scope": "Saved closed records only; one HTTP302 was refused without follow-up. No archive/member/notice text exists for public retention.",
+  "sourceBinding": {
+    "collectorSHA256": "a0fa30630324899c34903aeeb0e18a8030bfcf03021399efca4d76cd19256f3e",
+    "outerSourceSHA256": "383159fb1f1a167f4c8bff340ecc7ac19ddeae19fe5628765a948479bb57c311",
+    "planSHA256": "732aa6ef89115f16bef4eb61bc8931891655674d440cb2240524dc8549cf55d2",
+    "sourcePeerSHA256": "2089beb495701a32a585f6668df726dd0883cc3c691ca01b082daa7ba049ffa6"
+  },
+  "status": "FIRST_FAILURE_RETAINED_NO_ARCHIVE_ACCEPTANCE"
+}

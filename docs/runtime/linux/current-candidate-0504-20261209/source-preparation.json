@@ -1,0 +1,54 @@
+{
+  "endpointInputSHA256": "f5e99e7bd402b85c1bbb8a4bff0740ff7c8ae7999e562d73e1e92cb8a640f141",
+  "fullNonStringASTEqual": true,
+  "historicalActualRequestExecuted": false,
+  "historicalStatus": "ORIGINAL_METADATA_REFRESH_SOURCE_PREPARED_NOT_EXECUTED",
+  "originalPreparationFiles": [
+    {
+      "bytes": 3704,
+      "logicalRecord": "preparation/capture-source.py",
+      "sha256": "1e1365e041c9723bb6b9cfc96e2433099d04306587888b451de7e475291d5ee5"
+    },
+    {
+      "bytes": 2763,
+      "logicalRecord": "preparation/endpoint-input.json",
+      "sha256": "f5e99e7bd402b85c1bbb8a4bff0740ff7c8ae7999e562d73e1e92cb8a640f141"
+    },
+    {
+      "bytes": 966,
+      "logicalRecord": "preparation/manifest.json",
+      "sha256": "373cbf9358043e0124a58721da50fd463352ba1d2279bcb57e0842fdd753cde3"
+    },
+    {
+      "bytes": 3692,
+      "logicalRecord": "preparation/original-capture-source.py.txt",
+      "sha256": "8364fcac2037815c04db6afccdfd0275a1a00968ba148764dac4649385873749"
+    },
+    {
+      "bytes": 728,
+      "logicalRecord": "preparation/output-path-only.patch",
+      "sha256": "25c854531e3eaef6f91ab9fe5f0796de232dc05db2ef269290ae6023cf32ec0f"
+    },
+    {
+      "bytes": 3382,
+      "logicalRecord": "preparation/prepare-source.py",
+      "sha256": "6aef1ac04145674146acc6017c5ca04c632438e1aa729e6e61c3087abf085967"
+    },
+    {
+      "bytes": 1154,
+      "logicalRecord": "preparation/source-reuse.json",
+      "sha256": "2c7b06258fe6f98e6345d1ddf4ff57bd3594b140e0f2cc9311ccdfedf72361ef"
+    }
+  ],
+  "originalSourceByteReversalEqual": true,
+  "originalSourceSHA256": "8364fcac2037815c04db6afccdfd0275a1a00968ba148764dac4649385873749",
+  "outerTimeoutSeconds": 90,
+  "pathOnlySubstitutions": 1,
+  "perRequestTimeoutSeconds": 8,
+  "rawAPIAndNamesPrivate": true,
+  "schema": 1,
+  "scope": "Hash references and explicitly selected source-reuse facts only; original preparation bytes stay private.",
+  "sourceBytes": 3704,
+  "sourcePreparedUTC": "2026-12-09T05:04:28.454200+00:00",
+  "sourceSHA256": "1e1365e041c9723bb6b9cfc96e2433099d04306587888b451de7e475291d5ee5"
+}

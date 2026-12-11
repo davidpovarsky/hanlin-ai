@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "bytes": 30395,
+      "path": "collector.py",
+      "sha256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04"
+    },
+    {
+      "bytes": 1532,
+      "path": "one-campaign-marker.json",
+      "sha256": "efa48395ef5183d7449dfc5c9a4f102ee7e58717d4fb9ed74d6f7503b064bfe1"
+    },
+    {
+      "bytes": 1584,
+      "path": "requests/01-fix-tests-fortify.patch/authenticated-source.json",
+      "sha256": "98b1a63a397e3c6b58f0a4bdb8ec77293258541803c28521aa547aef72b5e011"
+    },
+    {
+      "bytes": 783,
+      "path": "requests/01-fix-tests-fortify.patch/decoded-source.txt",
+      "sha256": "3b4481a269c79b8e8d89bb5b4c85db622691680d7230361e37f1ee842bbcbe8f"
+    },
+    {
+      "bytes": 866,
+      "path": "requests/01-fix-tests-fortify.patch/request.json",
+      "sha256": "a7f97cee4f83d7230f5b68794be4555750c60fc82595b4dcac70e9ec5a6e9404"
+    },
+    {
+      "bytes": 2121,
+      "path": "requests/01-fix-tests-fortify.patch/response-receipt.json",
+      "sha256": "765064123f8feec25c7943788534e2f5bb88b94a11d870095631ab7d89b8de36"
+    },
+    {
+      "bytes": 1503,
+      "path": "requests/01-fix-tests-fortify.patch/response.body",
+      "sha256": "93487340ca61444751451135f8f42edbe8663b342b1f49e72fbb34585a1b3dc7"
+    },
+    {
+      "bytes": 1727,
+      "path": "requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/authenticated-source.json",
+      "sha256": "43a07f0562439df93b27aecb2d938d8fdb0f21854780f877119feccbab03ed18"
+    },
+    {
+      "bytes": 3805,
+      "path": "requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/decoded-source.txt",
+      "sha256": "adbc6f643e23e0e56fb9f9e98c210b111e8004533c5bf3f205daa7047cd59c58"
+    },
+    {
+      "bytes": 934,
+      "path": "requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/request.json",
+      "sha256": "023ec8e8099d784da051bd32e375112d48e827d2edc276be0a594ed70e599203"
+    },
+    {
+      "bytes": 2231,
+      "path": "requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/response-receipt.json",
+      "sha256": "171b834a6462414cc82ec30e8e34f192ab6b8b1f64d9cef4de509ee8f01d1ea2"
+    },
+    {
+      "bytes": 5606,
+      "path": "requests/02-LoongArch-align-the-by-value-aggregate-arguments-wit.patch/response.body",
+      "sha256": "f003db03e8c9f606783f1be289911ab33f11195f673b3ea690f8943bc777cbac"
+    },
+    {
+      "bytes": 1627,
+      "path": "requests/03-test-cls-struct-overaligned.patch/authenticated-source.json",
+      "sha256": "d67e448259648db1e9da188bef7d1a2be83882c3d3bd46c757f715063bf01b87"
+    },
+    {
+      "bytes": 1105,
+      "path": "requests/03-test-cls-struct-overaligned.patch/decoded-source.txt",
+      "sha256": "1e49289639318513a1af39a0d0aba9f2d88c8b9a086097131fa611bc410f0956"
+    },
+    {
+      "bytes": 886,
+      "path": "requests/03-test-cls-struct-overaligned.patch/request.json",
+      "sha256": "56829b60117c92ab195657aca7352ebc79fac84bf146833e1f9b4bfce43828f8"
+    },
+    {
+      "bytes": 2156,
+      "path": "requests/03-test-cls-struct-overaligned.patch/response-receipt.json",
+      "sha256": "39449d0e8582bb904083d8f97328a69d8d67cb67a4b96834560bd03531e33fb0"
+    },
+    {
+      "bytes": 1956,
+      "path": "requests/03-test-cls-struct-overaligned.patch/response.body",
+      "sha256": "4c1b9682d51556cbe5a804b36fe2b9e88b17f710e32d0fbdbf7ee4230269ece3"
+    },
+    {
+      "bytes": 2478,
+      "path": "specification.json",
+      "sha256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f"
+    },
+    {
+      "bytes": 4134,
+      "path": "summary.json",
+      "sha256": "157749622e779ebe29cdf89b45e6d756ede1188ebff2fdb0766939294ae28f78"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

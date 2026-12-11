@@ -1,0 +1,37 @@
+{
+  "name": "guest-persistence-fresh-process",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build/ish",
+    "-f",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/runs/alpine-3.25.0",
+    "/bin/sh",
+    "-c",
+    "set -e; cat /tmp/hanlin-copy.txt; test -s /tmp/hanlin-utf8.txt"
+  ],
+  "startedAt": "2026-12-08T10:42:39.867995+00:00",
+  "durationSeconds": 0.021817333999999966,
+  "exitCode": 0,
+  "expectedExitCode": 0,
+  "timedOut": false,
+  "assertions": {
+    "exitCode": true,
+    "completedBeforeTimeout": true,
+    "stdoutContains:\u05e9\u05dc\u05d5\u05dd Hanlin\n": true
+  },
+  "status": "PASS",
+  "stdout": {
+    "path": "evidence/guest-persistence-fresh-process.stdout.log",
+    "bytes": 16,
+    "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9"
+  },
+  "stderr": {
+    "path": "evidence/guest-persistence-fresh-process.stderr.log",
+    "bytes": 777,
+    "sha256": "a31fd85b577e55595f8d3e73569bf1d82b1ed99955be4a6d5acc43941c078f33"
+  },
+  "normalizedStdoutSHA256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+  "normalization": "CRLF to LF only for textual assertions; raw streams retained",
+  "measurementScope": "One host CLI invocation including process startup; not repeated or device benchmark evidence"
+}

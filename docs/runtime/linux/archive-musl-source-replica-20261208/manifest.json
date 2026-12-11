@@ -1,0 +1,39 @@
+{
+  "atUTC": "2026-12-08T22:26:17.741127+00:00",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 932,
+      "path": "README.md",
+      "sha256": "44f7d3c90a3b2904818704f43a3bff806e06ed4c71efae539ab29b72a948889f"
+    },
+    {
+      "bytes": 1378,
+      "path": "receipt.json",
+      "sha256": "4afba270ed5304b5e19e779606ccfe21988c3ad6e7b851d454e5f6d7749030da"
+    },
+    {
+      "bytes": 2220,
+      "path": "sentinel-job.json",
+      "sha256": "66143ccdc9fc445be4aa8946c4bb0136e7162618192f0768f4a0775871865032"
+    },
+    {
+      "bytes": 0,
+      "path": "stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3449,
+      "path": "transfer.py",
+      "sha256": "86704af0eea376b3776d13c23c7e8bb5a3e22703bd3242cf015cba91b65d4a8e"
+    }
+  ],
+  "productAcceptance": false,
+  "schema": 1,
+  "scope": "Exact retained existing operation and primary metadata records; no operation replay"
+}

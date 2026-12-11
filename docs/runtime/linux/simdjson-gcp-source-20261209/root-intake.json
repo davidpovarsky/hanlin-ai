@@ -1,0 +1,268 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 4744,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "e25ba2e0fa99ae55f3fa38e187a284634109143c"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/README.md",
+      "sha256": "3450cec33ec9f0d7de5dd4e978e979fcda5c88cf0ee700a5aa3f61aad5a6fa0d"
+    },
+    {
+      "bytes": 9525,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "60a74e717205c6571f63224f39b6e2ea0ee1d6bc"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/authenticator-delta.patch",
+      "sha256": "f164988d763fa367811e4278c871d3104206d41f39e0d5a3e6339ccb2b1ab9e9"
+    },
+    {
+      "bytes": 38085,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "103e462712e69939c65f8f9a3fe4096dd53d110d"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/collect_simdjson_source.py",
+      "sha256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a"
+    },
+    {
+      "bytes": 13709,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "4dec414ac6429585e463ae5a597eac62365a5795"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/collector-delta.patch",
+      "sha256": "14cbba811501469e543c71a5c9f78dd50bedf45a79e532c09b3b5b84e740b92e"
+    },
+    {
+      "bytes": 2740,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "35efa9b831e50329d810838390f52bc0c64fea2b"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/controlled-fixture-reuse.json",
+      "sha256": "88fbe21aaa02d53f303762733c42018f790dc53374338582ec9b5cdb236af9db"
+    },
+    {
+      "bytes": 2308,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "b99258468bca0b11e0b82e45dc8a2ce2a253593b"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/fixed-map-provenance-correction.json",
+      "sha256": "e345d042f910f2bec0109587ff9a3ab1b1e9263c584ae192a984356ffb56e79b"
+    },
+    {
+      "bytes": 2560,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "f312236aceb1a6954c3929f931aeee35bbdd1830"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/fixed-source-policy.json",
+      "sha256": "98eda04f32429aee9f10bf7b25d3d08e55075b63546a6ebe11754eb420a5399e"
+    },
+    {
+      "bytes": 5247,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "ec0c7d9c43b2276dce5662d789c41bdab61c6604"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/historical-metadata.json",
+      "sha256": "d9b4caf6f08f78663363b14e7f99b65579e4c5ec2ad05ba7704f5ffe09f99e85"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 2463,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "76f29bb8f915c3e65090981a18ecea49deaaf8be"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/manifest.json",
+      "sha256": "2ab51bb2265d0d0f2474d368f994eb5eadc156bfc4db4593845e2e9a7ea3aa77"
+    },
+    {
+      "bytes": 8109,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "96e95bd681b66cfb344d355b6c85fd3c51daecf8"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/plan.json",
+      "sha256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f"
+    },
+    {
+      "bytes": 2732,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "a910c46cb3496b288638b5517037d3066c8a3bd2"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/reference-bindings.json",
+      "sha256": "05cd08223d91c070c9c995a25b5586afe8a1159e7a41d243fa4786771cc26bfc"
+    },
+    {
+      "bytes": 5638,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "aee8f81d7995408d58ef7052099ed1c03e9f7cd9"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/source-bindings.json",
+      "sha256": "1acd4f9d351c74357b8d04fbaef2665c1910fa206eb376eee3cb47bf4682b2b2"
+    },
+    {
+      "bytes": 68814,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "772ccddf9ed9003b3acf0a69025e44863ad47405"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/source-reuse-analysis.json",
+      "sha256": "628e7b23c4e98e873a0ae86310e51049782543748e7b07417ef0903f916907de"
+    },
+    {
+      "bytes": 4146,
+      "origin": {
+        "commit": "75614663812151d0a7681b54835ed4534276045a",
+        "gitBlobID": "c5fde961f982f4afebdc352793c6720e268febb3"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/source-scope.json",
+      "sha256": "f9d022079dc5cf270d33914f051b68a772a6a708e5ad8403b249348657f9468e"
+    },
+    {
+      "bytes": 423,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/independent-review/manifest.json",
+      "sha256": "459957a6773e58b41582031db97a6c151175b981c84c976080cdd8f0bdb5c229"
+    },
+    {
+      "bytes": 24791,
+      "origin": {
+        "safeIndependentResultReview": "simdjson-gcp-source-review.json"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/independent-review/simdjson-gcp-source-review.json",
+      "sha256": "4f0ec6bcfb41025d15826e700eb1c26e6aadc86bc81b834a9e33d7dac3cc9e57"
+    },
+    {
+      "bytes": 2930,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/bindings.json",
+      "sha256": "c61a100b3282e44454132633ba52f8e6f6639239e02f2e069a69c3061975dbab"
+    },
+    {
+      "bytes": 1337,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/lineage.json",
+      "sha256": "da9294cc5444a040ad5bf0049b46b3fdbcba24d10ee7cd7d56812854a4f499c7"
+    },
+    {
+      "bytes": 1337,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/manifest.json",
+      "sha256": "11d68809569f13020dcb4b7222bcc56dbc6ba09f0703fe782afd563936489e24"
+    },
+    {
+      "bytes": 437,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/no-run-qualification.json",
+      "sha256": "ab68e3bf36f6b31c991e28152910c9a4735256a4aa36e97ae1685f2847da1559"
+    },
+    {
+      "bytes": 2491,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/plan.json",
+      "sha256": "190ed8e2726cb6a1ac92fff01a2e639bcc998424b92b74bb6f08cc806d627f69"
+    },
+    {
+      "bytes": 429,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/preparation.json",
+      "sha256": "ef859760cf105b24d36cbff3df65f83e4efa22be99a9a619168c31575e519424"
+    },
+    {
+      "bytes": 2093,
+      "origin": {
+        "safeRetainedEvidence": "Original GCP finite outer SOURCE preparation, NOT_RUN"
+      },
+      "path": "docs/runtime/linux/simdjson-gcp-source-20261209/gcp-outer-source/reuse-analysis.json",
+      "sha256": "1711c67185685ea6a8eb10651e61c613f79879bda65c781b3f39a3641e8bccad"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "4f0ec6bcfb41025d15826e700eb1c26e6aadc86bc81b834a9e33d7dac3cc9e57",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "d18704038c9a970b58ee9fbb603b43555c075404",
+  "payloadBytes": 222514,
+  "payloadFiles": 24,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:02:44.366710+00:00",
+  "reviewFindings": [],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualArchiveCollection": "NOT_RUN",
+    "collectorSHA256": "aaa3688d4cc9670d4cd328799ee167680bac34111060227da6768a5535e54b4a",
+    "combinedOuterSourceReviewCanonicalPath": "docs/runtime/linux/ada-gcp-source-20261209/four-profile-outer-review/four-new-gcp-outers-source-review.json",
+    "combinedOuterSourceReviewSHA256": "fca442ede44912019440b39ea9f5565398ac7ca0a757bd5dfaf962568382278b",
+    "fixedEightTipTransferUnchanged": true,
+    "futureGCPAuthorityAndExactPeerStagingStillRequired": true,
+    "metadataAttributionErratum": null,
+    "newCustodyRows": 0,
+    "newOuterSHA256": "28fcff45b74555ef5507687f4852498c798af42d4745a49fd4567dd5c928a295",
+    "offlineReferenceControlsResult": "SEPARATE_RECORD; no execution acceptance conferred by source intake",
+    "originalFailedAndNotRunOperationsUnchanged": true,
+    "originalGCPOuterSHA256": "a146765923a73435f923e85ac450344468058b88cd9de69642e3f3bafc4a10f2",
+    "originalOuterBehaviorUnchanged": true,
+    "originalUNIT7OuterSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "physicalOrDistributionAcceptance": false,
+    "planSHA256": "f1b1424c41be777de1dddcab0d0c657c9a277db0b2fa720e3352443c7136933f",
+    "redirectTargetObserved": false,
+    "rootArchiveHypothesisObserved": false,
+    "scope": "Frozen original-source adaptation and safe independent source review; no collector/archive/transfer execution or new source-custody row",
+    "sourceHead": "75614663812151d0a7681b54835ed4534276045a",
+    "sourceOrigin": "Original strict Pip collector ed43d62b, unchanged transport/inspector helpers with fixed profile authentication and literals",
+    "sourcePeerDisposition": "NO_BLOCKING_SOURCE_FINDINGS_FOR_FROZEN_75614663"
+  },
+  "schema": 1,
+  "sourceCommit": "75614663812151d0a7681b54835ed4534276045a",
+  "sourceDirectParent": "03aa8b886f4fa83816e0b6dbd0a3e6c423b20daf",
+  "sourceFiles": 15,
+  "status": "ROOT_RETAINED_FROZEN_SIMDJSON_SOURCE_AND_ORIGINAL_GCP_OUTER_NOT_EXECUTED",
+  "unresolved": 29
+}

@@ -1,0 +1,160 @@
+{
+  "VMM_acceptance": false,
+  "actual_build_product_frameworks_byte_equal_to_closed_original_slices": true,
+  "automatic_retries": 0,
+  "binary": {
+    "bytes": 35208984,
+    "sha256": "8cadc067f31bda78af3772df5ebba8660b2c34cfd9db37943cc5e44f1a9f5754"
+  },
+  "canonical_suite_replays": 0,
+  "case_count": 8,
+  "cleanup_receipt_sha256": "155650cf24e30e86dbcacfd0cf72fd6ab7dbcc94fb2e33c224d21b79a52558f1",
+  "closed_at": "2026-12-08T16:14:55.671707+00:00",
+  "compiler_parallelism_scope": "swift build -j2 controls build jobs; retained frontend commands include -num-threads10, not a two-core CPU cap.",
+  "distribution_allowed": false,
+  "executor": "local Mac1 standalone native fixture, not a GitHub job",
+  "explicit_read_reset_blocks_observed": 2,
+  "fixture_bind": "127.0.0.1",
+  "fresh_runtime_processes": 2,
+  "iOS_acceptance": false,
+  "metadata": {
+    "codesign_display": {
+      "command": [
+        "/usr/bin/codesign",
+        "-d",
+        "--verbose=4",
+        "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC"
+      ],
+      "exit": 0,
+      "stderr_sha256": "aca184ac094f88fb05a6020dc31d0703965b21660c45f1058b3d6eae2efd5918",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "codesign_verify": {
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=2",
+        "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC"
+      ],
+      "exit": 0,
+      "stderr_sha256": "a779a1acade645825eb4e48247e9b8e9db67d47bb7349567a94af6fe685600cf",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dynamic_dependencies": {
+      "command": [
+        "/usr/bin/otool",
+        "-L",
+        "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81/build/out/Products/Release/HanlinLinuxUpstreamPOC"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6f07ff54e78651893889469aa999ae6166af9b5860eb63693779badad0b2d6aa"
+    },
+    "swift": {
+      "command": [
+        "/usr/bin/xcrun",
+        "swift",
+        "--version"
+      ],
+      "exit": 0,
+      "stderr_sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "stdout_sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    "xcode": {
+      "command": [
+        "/usr/bin/xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    }
+  },
+  "native_framework_producer_rebuilds": 0,
+  "one_consumer_build_seconds": 19.889146584,
+  "operation_finished_at": "2026-12-08T16:07:00.082910+00:00",
+  "operation_started_at": "2026-12-08T16:06:36.345904+00:00",
+  "option_false_all_cases_transferred_exactly": true,
+  "option_true_boundary_forward_and_reverse_signatures_blocked": true,
+  "option_true_lower_port_and_unrelated_bytes_transferred_exactly": true,
+  "original_guest_gateway": "100.115.92.1",
+  "original_inputs_before_after_byte_equal": true,
+  "original_producer_receipt_sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "original_swift_option_and_tcp_handler_boundary_observed": true,
+  "original_swift_wrapper_compiled_as_consumer_dependency": true,
+  "owned_process_and_listener_cleanup_verified": true,
+  "partial_signature_prefix_allowed_by_original_semantics": true,
+  "peer_review_sha256": "65db2007faa2158720d8cb57749edc5ff05c7cb30493fd36592fb1df320197e7",
+  "performance_comparison": false,
+  "physical_device_acceptance": false,
+  "ports": [
+    49151,
+    49152
+  ],
+  "positive_control_cases_passed": 6,
+  "producer_revision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "product_acceptance": false,
+  "profile": "original-0804 local source-built frameworks",
+  "published_binary_equivalence": false,
+  "raw_original_library_builds_field_scope": "The frozen driver zero refers to Go/VMM/kernel framework producer rebuilds; normal compilation of the unchanged original Swift wrapper occurred in the consumer build.",
+  "resource_limit_scope": "Sampled safety observations only; runtime sample counts1 and2 do not establish peak RSS or comparative performance.",
+  "resource_observations": [
+    {
+      "memoryFreePercentSamples": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "minObservedHostFreeDiskBytes": 61446647808,
+      "sampledMaxOwnedAllocatedBytes": 154759168,
+      "sampledMaxOwnedRSSBytes": 770179072,
+      "samples": 19,
+      "stage": "pairing-build"
+    },
+    {
+      "memoryFreePercentSamples": [
+        64
+      ],
+      "minObservedHostFreeDiskBytes": 61515902976,
+      "sampledMaxOwnedAllocatedBytes": 162045952,
+      "sampledMaxOwnedRSSBytes": 32768,
+      "samples": 1,
+      "stage": "pairing-false"
+    },
+    {
+      "memoryFreePercentSamples": [
+        64
+      ],
+      "minObservedHostFreeDiskBytes": 61500862464,
+      "sampledMaxOwnedAllocatedBytes": 190996480,
+      "sampledMaxOwnedRSSBytes": 207159296,
+      "samples": 2,
+      "stage": "pairing-true"
+    }
+  ],
+  "schema": 1,
+  "scope_limits": [
+    "One local macOS native-kernel fixture with unchanged original source-built0804 libraries.",
+    "Two explicit port values and eight case-specific finite TCP payloads; no all-port, UDP, IPv6, real-device or LAN claim.",
+    "This observation does not close source reproduction differences, licensing or existing vulnerability findings.",
+    "Raw request/reply/completion-marker bytes, greeting barrier and exact verbose nc EOF/reset/counters are retained."
+  ],
+  "security_clearance": false,
+  "sentinel_job_id": "job_214f584e0309",
+  "source_commit": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+  "source_files_sha256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+    "vmm_driver.py": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+  },
+  "specification_sha256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
+  "status": "EXECUTED_PASS_EIGHT_OWNED_LOOPBACK_TCP_CASES",
+  "summary_sha256": "3aede564537ed09ccf2aaf01b6d2c690de0ca4ca5b679a8c739f3db675e6e096",
+  "timeout_is_not_accepted_as_a_block": true,
+  "zero_byte_observations_are_not_a_general_guarantee": true
+}

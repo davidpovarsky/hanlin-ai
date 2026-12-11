@@ -1,0 +1,5 @@
++ perf_flags=()
++ '[' false '!=' true ']'
++ [[ HanlinUIPerformanceUITests != *\H\a\n\l\i\n\U\I\P\e\r\f\o\r\m\a\n\c\e\U\I\T\e\s\t\s* ]]
++ python3 Scripts/CI/analyze_performance_results.py --log-dir /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-ldma07t3 --output-json /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-ldma07t3/performance-summary.json --output-markdown /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-ldma07t3/performance-summary.md --github-step-summary /var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/hanlin-perf-wiring-ldma07t3/step-summary.md --xcode-version WORKFLOW_FIXTURE --runner-arch WORKFLOW_FIXTURE --platform 'iOS Simulator SDK WORKFLOW_FIXTURE' --configuration Release
+Performance validation failed on hard regression gates.

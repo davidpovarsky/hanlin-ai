@@ -1,0 +1,8 @@
+test_changed_executable_cannot_be_labeled_as_successfully_executed (__main__.ExecutedBinaryRetentionTests) ... ok
+test_oversized_executable_is_rejected_before_reading_or_copying (__main__.ExecutedBinaryRetentionTests) ... ok
+test_retained_bytes_match_the_pre_execution_fingerprint (__main__.ExecutedBinaryRetentionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.006s
+
+OK

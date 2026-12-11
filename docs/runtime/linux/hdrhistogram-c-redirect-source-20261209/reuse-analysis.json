@@ -1,0 +1,226 @@
+{
+  "allOriginalOtherGlobalStatementsEqual": true,
+  "authenticatorAlsoByteAndASTUnchanged": true,
+  "baseline": {
+    "bytes": 31077,
+    "gitBlobID": "850b9926b78bb9860a6103cc5ac5a919d6dee4d3",
+    "gitCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+    "path": "docs/runtime/linux/hdrhistogram-c-archive-source-20261209/collect_hdrhistogram_c_source.py",
+    "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+  },
+  "changedDefinitions": {
+    "collect": {
+      "after": {
+        "bytes": 10507,
+        "sha256": "9ebf4bdcf65f0761d48c6bda3c5d075c5a7e7c384f2799fdce3ca0346178001c"
+      },
+      "before": {
+        "bytes": 4498,
+        "sha256": "212ea9be9d536172edc1410e7e38df9d33d18617e7816739dcf655f9ab009f5c"
+      }
+    },
+    "main": {
+      "after": {
+        "bytes": 5243,
+        "sha256": "8614e764cb1ed9fc961df8bf01fb8375ec06a7d2d34818992dec731048416fd3"
+      },
+      "before": {
+        "bytes": 4474,
+        "sha256": "c098a2766798d97726e9ab9cde416620c8b5a026c4f5f67b8398995ad656454c"
+      }
+    }
+  },
+  "definitionNamesUnchanged": [
+    "Refusal",
+    "require",
+    "utc",
+    "sha",
+    "git_blob",
+    "git",
+    "read_blob",
+    "digest_file",
+    "write_json",
+    "storage_observation",
+    "safe_name",
+    "safe_link",
+    "physical_tar_inventory",
+    "inspect_archive",
+    "authenticate_references",
+    "collect",
+    "main"
+  ],
+  "fullReverseByteEquality": true,
+  "identityGlobalsChanged": [
+    "OUTPUT",
+    "PREFIX",
+    "REPO"
+  ],
+  "importASTSHA256": "33ae5b67f3ef7442c8fcaea09e817617e6571ae7ac111d46837d0f7e04d17814",
+  "importsEqual": true,
+  "newCollector": {
+    "bytes": 38221,
+    "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+  },
+  "newPolicyGlobals": [
+    "LOCATION_CAP",
+    "MAX_GET_ATTEMPTS",
+    "MAX_REDIRECTS",
+    "REDIRECT_TARGETS"
+  ],
+  "originalArchiveDigestRenameInspectionSuffixEqual": true,
+  "originalCollectOwnershipPrefixEqualExceptMaximumRequests": true,
+  "originalCompressedExpandedMemberStorageNoticeHeaderRequestWorkTotalCapsUnchanged": true,
+  "originalHelperAndClassCount": 14,
+  "originalMainFailureAndCloseoutTailEqual": true,
+  "requests": 0,
+  "restoredCollector": {
+    "bytes": 31077,
+    "sha256": "4f8d9c2816de1b05fa18e27dd423b604c3c1af752971f6f17625f079c14d9f18"
+  },
+  "reverseSteps": [
+    "Restore only collect and main definitions from pinned original.",
+    "Remove four added fixed redirect policy globals.",
+    "Restore three declared source/output identities and descriptive module docstring."
+  ],
+  "schema": 1,
+  "sourceDelta": {
+    "bytes": 17012,
+    "sha256": "931e40ff801538cefa3d088f53df7fbfa7b69c7d630e4fdea5d9f8ebbfec696c"
+  },
+  "structuralTransportAndMainChange": true,
+  "suffixIdentity": {
+    "bytes": 559,
+    "sha256": "fb87dd59b4267b524548dba4126783ce7695a0f17e43ba67a6048da9e7e765cf"
+  },
+  "targetImports": 0,
+  "testsRun": 0,
+  "testsWereOnlyParsedAsSource": true,
+  "transportDelta": {
+    "bytes": 12692,
+    "sha256": "29d2bebcc968bb668a529af3e1d431753bdd5cd4bdc991b91b9c5516a32dd71e"
+  },
+  "unchangedDefinitionCount": 15,
+  "unchangedDefinitions": [
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "72d6fa1250c2dbaf70503a2f870efa2e2f2e3a6680acf919a31e575ca1bc6f99",
+      "byteEqual": true,
+      "bytes": 34,
+      "name": "Refusal",
+      "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "2355e57f6af101b6358245646bd933392a7baada60cba18dfe1c909763a17181",
+      "byteEqual": true,
+      "bytes": 85,
+      "name": "require",
+      "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "96e60e7d63abd59def32dd78e130fbb42bf60a393ad962dc62c0fd6f602deb57",
+      "byteEqual": true,
+      "bytes": 78,
+      "name": "utc",
+      "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "d551688a492a3e6577edc912ccdd132c850adaeb7dfb5b32afeb9a879aafb16d",
+      "byteEqual": true,
+      "bytes": 58,
+      "name": "sha",
+      "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "cd55cc21c94ac1688deffdcb0aec0cb258c76ac15639b407449f2af6ddc1dd57",
+      "byteEqual": true,
+      "bytes": 106,
+      "name": "git_blob",
+      "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "75516c071c290815b157fa98fb3ed9ce8fe164270eb93d97cfb447d526a2f7b2",
+      "byteEqual": true,
+      "bytes": 283,
+      "name": "git",
+      "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "9106c0116ffd39c81bb0720b9fb8eb6bee9b47933b4a6bf2d9d82029ab3d1976",
+      "byteEqual": true,
+      "bytes": 479,
+      "name": "read_blob",
+      "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "0dbaa43cd705035a8a9eca38f161731eabca11f2118fbab8c1f3d41dc5dc7986",
+      "byteEqual": true,
+      "bytes": 443,
+      "name": "digest_file",
+      "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "0ebc7a111be1b2bcc2aa6fc794ecfe342fa58717dc15c007f1ee2047068aba11",
+      "byteEqual": true,
+      "bytes": 305,
+      "name": "write_json",
+      "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "ea4da4072b6a6cad7450a59facef453eeeb0f2501c8a777d053faf6f6e0f3597",
+      "byteEqual": true,
+      "bytes": 809,
+      "name": "storage_observation",
+      "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "d03f736f975c99f85e0449c01845dc24832355a50e2d5f41ef59fe724902b940",
+      "byteEqual": true,
+      "bytes": 520,
+      "name": "safe_name",
+      "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "f5bba78f4eeb23a29e61fd61104da15e5844eeafac57b133fdca5bc984540769",
+      "byteEqual": true,
+      "bytes": 456,
+      "name": "safe_link",
+      "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "2e6bb3950e113201f237c75b9d8161bef9f7bc8811b160cc080a0e53087a2d77",
+      "byteEqual": true,
+      "bytes": 1718,
+      "name": "physical_tar_inventory",
+      "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "de1adf363a98de81d06a0fa8084d94ac1bf038b216b686263e8c1d3e0ff547fa",
+      "byteEqual": true,
+      "bytes": 6060,
+      "name": "inspect_archive",
+      "sha256": "e5a66fc3ba75c583b1f86a7f5561e77ab73767241c01352d14260c6029c6be64"
+    },
+    {
+      "ASTEqual": true,
+      "ASTSHA256": "868c114591af2c6edec7ee38b5bbe77db6975ab64fbefedd9464aaf518d9302b",
+      "byteEqual": true,
+      "bytes": 8446,
+      "name": "authenticate_references",
+      "sha256": "e11be738f57276801c1a0b3117de11d55509dbc3aae34761683538016736d126"
+    }
+  ],
+  "wholeChangeLiteralOnly": false
+}

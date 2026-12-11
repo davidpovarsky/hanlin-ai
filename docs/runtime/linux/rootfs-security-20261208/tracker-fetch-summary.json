@@ -1,0 +1,62 @@
+[
+  {
+    "url": "https://security.alpinelinux.org/",
+    "method": "GET",
+    "request_headers": {
+      "Accept": "application/ld+json",
+      "Accept-Encoding": "identity"
+    },
+    "started_at": "2026-12-08T12:07:54.921685+00:00",
+    "reason": "Tracker documents JSON-LD content negotiation; original HTTP406 retained",
+    "max_body_bytes": 2097152,
+    "http_status": 200,
+    "final_url": "https://security.alpinelinux.org/",
+    "headers": {
+      "Content-Length": "2677",
+      "Content-Type": "application/json",
+      "Date": "Tue, 08 Dec 2026 12:07:54 GMT"
+    },
+    "body_path": "http/tracker-home-jsonld.body",
+    "body_bytes": 2677,
+    "body_sha256": "28e4432c2fa452cd39f3a5ee8279744731ce0bc847746eeb44d9835131ce6563",
+    "status": "FETCHED",
+    "finished_at": "2026-12-08T12:07:54.983202+00:00"
+  },
+  {
+    "url": "https://security.alpinelinux.org/branch/3.25-main",
+    "method": "GET",
+    "request_headers": {
+      "Accept": "application/ld+json",
+      "Accept-Encoding": "identity"
+    },
+    "started_at": "2026-12-08T12:07:54.922055+00:00",
+    "reason": "Tracker documents JSON-LD content negotiation; original HTTP406 retained",
+    "max_body_bytes": 2097152,
+    "http_status": 200,
+    "final_url": "https://security.alpinelinux.org/branch/3.25-main",
+    "headers": {
+      "Content-Length": "1301810",
+      "Content-Type": "application/json",
+      "Date": "Tue, 08 Dec 2026 12:08:00 GMT"
+    },
+    "body_path": "http/tracker-main-jsonld.body",
+    "body_bytes": 1301810,
+    "body_sha256": "107a022d48a6ed26010533de92468254924fe1125311dca63ca3aca2e74808e1",
+    "status": "FETCHED",
+    "finished_at": "2026-12-08T12:08:00.487106+00:00"
+  },
+  {
+    "url": "https://security.alpinelinux.org/branch/3.25-community",
+    "method": "GET",
+    "request_headers": {
+      "Accept": "application/ld+json",
+      "Accept-Encoding": "identity"
+    },
+    "started_at": "2026-12-08T12:07:54.922167+00:00",
+    "reason": "Tracker documents JSON-LD content negotiation; original HTTP406 retained",
+    "max_body_bytes": 2097152,
+    "status": "UNAVAILABLE",
+    "error": "AssertionError: ",
+    "finished_at": "2026-12-08T12:08:15.030950+00:00"
+  }
+]

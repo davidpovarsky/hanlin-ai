@@ -1,0 +1,444 @@
+{
+  "authorActions": {
+    "GitNetworkOperations": 0,
+    "archiveReadsHashesParses": 0,
+    "canonicalMutations": 0,
+    "resourceProcessProbes": 0,
+    "targetImportsAuthenticatorsTests": 0
+  },
+  "authorHistory": {
+    "beforeRemoteDisplayStopCount": 1,
+    "interruptionRecoveryFromExistingCaptures": true,
+    "metadataRegionBoundaryStopCount": 1,
+    "originalOperationsReplayed": false
+  },
+  "kind": "SavedOriginalNoticeCandidateCensusOutcomes",
+  "limitations": {
+    "beforeAfterEqualityDoesNotProveExclusiveLeaseOrNoIntermediateWrites": true,
+    "censusCompletionIsNotFullNoticeInspectionOrCustodyAcceptance": true,
+    "declaredCandidateBytesAreMemberDeclarationsNotRetainedNoticeText": true,
+    "knownLeaderGroupClosureDoesNotProveHostWideOrUnknownDescendantAbsence": true,
+    "laterFullNoticeSuccessorsAndTheirAcceptanceAreOutsideThisCohort": true,
+    "noLegalDistributionProductNativeOrBinaryCorrespondenceAcceptance": true,
+    "noUTF8OrNoticeTextQualificationPerformedByTheseCensuses": true,
+    "observedPAXCommentIsNotAuthenticatedGitRevision": true,
+    "originalFailuresAndHistoricalSourcePendingLabelsUnchanged": true,
+    "providerDurationsAndTerminalIdentitiesAreAttributedToExactRootCloseouts": true,
+    "providerTerminalRawFilesNotReadOrTheirBasenamesInferred": true,
+    "rootOwnsCanonicalIntakeAndAnySubsequentActual": true
+  },
+  "profiles": {
+    "llhttp": {
+      "derivedCounts": {
+        "knownClosureObservationCount": 2,
+        "outerActionCount": 0,
+        "retainedNoticeFileCount": 0
+      },
+      "outer": {
+        "actions": [],
+        "capturedStreams": {
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 6883,
+            "sha256": "830d689009c2fd862e76489128f6d0f9be11eb6c7e037be9a941c824d42a7c31"
+          }
+        },
+        "collectorSHA256": "02af57767c466cf05f68ae3f7171117f03840c472d747ded62a8281255a2c84b",
+        "elapsedSeconds": 22.749402357032523,
+        "exitCode": 0,
+        "expectedCommit": "4687f082ca4f758f3b029a901a92837ff4c0b857",
+        "finishedUTC": "2026-12-10T02:41:43.167587+00:00",
+        "killGraceSeconds": 5,
+        "outerProcessDeadlineSeconds": 600,
+        "ownedLeaderExited": true,
+        "planSHA256": "ac9efe045a6fb76ae3f22cb19944f6573107b9b02f61c6e2e39e03be05280283",
+        "planUnchangedAfter": true,
+        "retryCount": 0,
+        "rootReviewSHA256": "2afc2df594f27f9bb0fc9db12597f5da37eff962d4579d6cd376a09d89a12647",
+        "sourceUnchangedAfter": true,
+        "startedUTC": "2026-12-10T02:41:20.418195+00:00",
+        "terminationGraceSeconds": 10
+      },
+      "qualification": {
+        "acceptingLimitInference": "The original 32-file count is exceeded. Recorded aggregate bytes and largest candidate remain below their original byte limits; this does not authorize accepting inspection or a limit change.",
+        "closureScope": "The outer exited normally with zero recorded actions; root records two observations of the known leader/group only.",
+        "inputIdentityScope": "The saved census records exact retained archive and prior receipt identities before and after. These identities are attributed to the original census, not rehashed by this author.",
+        "providerScope": "Duration and terminal digest are exact fields of the saved root closeout. A terminal filename or raw terminal representation was not inferred.",
+        "sourceAndSuccessorScope": "Only the actual census source binding is included. Later full-notice source preparations, executions and acceptance are outside this outcome.",
+        "statusMeaning": "Completed nonaccepting declared notice-candidate census."
+      },
+      "receipt": {
+        "acceptanceMemberLimit": 56947,
+        "archiveGitRevisionAsserted": false,
+        "archiveGlobalPAXCommentObserved": "e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+        "archiveMembersExtracted": 0,
+        "controllerCommit": "4687f082ca4f758f3b029a901a92837ff4c0b857",
+        "controllerSHA256": "02af57767c466cf05f68ae3f7171117f03840c472d747ded62a8281255a2c84b",
+        "custodyCandidatePendingIndependentReviewAndRoot": false,
+        "diagnosticOnly": true,
+        "distributionAllowed": false,
+        "elapsedSeconds": 22.566026430926286,
+        "expandedBytesIncludingHeadersAndPadding": 750735360,
+        "finishedUTC": "2026-12-10T02:41:43.123219+00:00",
+        "fullInspectionAttempted": false,
+        "fullInspectionComplete": false,
+        "gzipStreamCRCAndLengthChecked": true,
+        "historicalAcceptanceMemberLimit": 10000,
+        "inventoryBytes": 15443629,
+        "linksRecordedWithoutFollowing": 6,
+        "logicalInventoryComplete": true,
+        "logicalMemberCount": 56924,
+        "maximumRedirects": 0,
+        "maximumRequests": 0,
+        "nativeExecutions": 0,
+        "newCustodyRows": 0,
+        "noticeBytes": 0,
+        "noticeCandidateCensus": {
+          "candidateCount": 255,
+          "candidatesOverOriginalPerFileLimit": 0,
+          "declaredCandidateBytes": 861403,
+          "firstOriginalAggregateBytesLimitCrossingOrdinal": null,
+          "firstOriginalCountLimitCrossingOrdinal": 33,
+          "largestDeclaredCandidateBytes": 156386,
+          "noticeContentUTF8Validated": false,
+          "noticePayloadBytesRetained": 0,
+          "originalAcceptanceMaximumNoticeBytes": 4194304,
+          "originalAcceptanceMaximumNoticeFileBytes": 262144,
+          "originalAcceptanceMaximumNoticeFiles": 32,
+          "originalAggregateBytesLimitExceeded": false,
+          "originalCountLimitExceeded": true,
+          "selectionTraversalComplete": true
+        },
+        "noticeCensusAttempted": true,
+        "noticeCensusComplete": true,
+        "noticeContentUTF8ValidationPerformed": false,
+        "noticeFiles": [],
+        "noticeInventoryComplete": false,
+        "noticePayloadRetentionPerformed": false,
+        "noticeRetentionCompleteWithinOriginalSelection": false,
+        "noticeSelectionScope": "Original LICENSE/COPYING/NOTICE/COPYRIGHT basename and root README selector; declared-count/size census only, no text or legal qualification",
+        "packageInstallations": 0,
+        "physicalTar": {
+          "extensionHeaderCount": 23,
+          "physicalHeaderCountIncludingExtensions": 56947
+        },
+        "planSHA256": "ac9efe045a6fb76ae3f22cb19944f6573107b9b02f61c6e2e39e03be05280283",
+        "preexistingMemberComparisons": 0,
+        "productAcceptance": false,
+        "redirectsFollowed": 0,
+        "requestCount": 0,
+        "requestCountSemantics": "Zero network attempts in the fixed retained notice-candidate census mode",
+        "retainedFullInspectionMode": false,
+        "retainedInputAfter": {
+          "archive": {
+            "bytes": 141114614,
+            "sha256": "5afed3b1b00ca9f18b661bd0c699a58cc5b1579adfaeae9f0cd21aff65ccafc4",
+            "sha512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172"
+          },
+          "diagnosticReceipt": {
+            "bytes": 5847,
+            "sha256": "3988eb701d8648b70ef412495941304608f28c735db087a0f155d9e4f26c66a2"
+          },
+          "fullInspectionFailureReceipt": {
+            "bytes": 5747,
+            "sha256": "0132101934989ff59ea0b79d48cce360b52df001911a0a792b83d0a152fcfc19"
+          },
+          "receipt": {
+            "bytes": 7505,
+            "sha256": "91fb3e5eaf7bd09fb7690cd54247019f4703aa3e198db8ab88ab46502a537d92"
+          }
+        },
+        "retainedInputAfterAttempted": true,
+        "retainedInputBefore": {
+          "archive": {
+            "bytes": 141114614,
+            "sha256": "5afed3b1b00ca9f18b661bd0c699a58cc5b1579adfaeae9f0cd21aff65ccafc4",
+            "sha512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172"
+          },
+          "diagnosticReceipt": {
+            "bytes": 5847,
+            "sha256": "3988eb701d8648b70ef412495941304608f28c735db087a0f155d9e4f26c66a2"
+          },
+          "fullInspectionFailureReceipt": {
+            "bytes": 5747,
+            "sha256": "0132101934989ff59ea0b79d48cce360b52df001911a0a792b83d0a152fcfc19"
+          },
+          "receipt": {
+            "bytes": 7505,
+            "sha256": "91fb3e5eaf7bd09fb7690cd54247019f4703aa3e198db8ab88ab46502a537d92"
+          }
+        },
+        "retainedInputBeforeAfterEqual": true,
+        "retainedNoticeCensusMode": true,
+        "retries": 0,
+        "rootCustodyAcceptance": false,
+        "signatureVerified": false,
+        "sourceCustodyQualified": false,
+        "sourceGitRevision": null,
+        "sourceVersion": "9.4.4",
+        "startedUTC": "2026-12-10T02:41:20.557277+00:00",
+        "status": "ORIGINAL_LLHTTP_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_NO_CUSTODY",
+        "substitutions": 0,
+        "workElapsedSeconds": 22.564961756928824,
+        "workFinishedUTC": "2026-12-10T02:41:43.122173+00:00"
+      },
+      "referenceAuthentication": {
+        "aportsRevision": "f8ea0625b480eb7768758762207fdd658f902bb2",
+        "archiveRootAndSubtreeObserved": false,
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "declaredBuildSubtree": "deps/llhttp",
+        "declaredNodeCommitLiteral": "e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+        "exactRecipeSHA256": "759783a4fd17c5af180221f7a47a755cb7e68a1a1f879befeab7ea6e2b3c238c",
+        "expectedArchiveRoot": "node-e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+        "historicalLexerCoversNodeCommit": false,
+        "officialRecipeResponseSHA256": "2813b48932527c551fcc0b951c03fdbbe936ff5b1365c12f70f23f4d30b08049",
+        "otherDeclaredInputCount": 0,
+        "recipeGitBlobID": "5df9e330bba972df04e666da4ee70ffb870dc7b6",
+        "remoteCommitVerified": false,
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "9.4.4",
+        "staticLocalInputCount": 0,
+        "vendorPatchesApplied": false,
+        "wholeNodeSourceArchiveDoesNotEstablishLLHTTPBinaryCorrespondence": true
+      },
+      "rootCloseout": {
+        "acceptedCustody": 238,
+        "exitCode": 0,
+        "knownLeaderAndGroupAbsentTwice": [
+          {
+            "atUTC": "2026-12-10T02:43:07.397381+00:00",
+            "knownPIDOrGroupRows": []
+          },
+          {
+            "atUTC": "2026-12-10T02:43:08.419632+00:00",
+            "knownPIDOrGroupRows": []
+          }
+        ],
+        "newCustodyRowsAcceptedByRoot": 0,
+        "operationReceiptStatus": "ORIGINAL_LLHTTP_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_NO_CUSTODY",
+        "planUnchangedAfter": true,
+        "providerDurationSeconds": 23.03,
+        "providerTerminalSHA256": "acdec0cac19f0395530ad8e1790a3062cb88c6a5989b4cb2ef0b0ee9d64d4122",
+        "remainingCustody": 28,
+        "scope": "Only known leader/group closure; no host-wide or unknown descendant claim. Original failures and retained evidence preserved; no cleanup or reclaimed bytes. Source custody needs separate root acceptance.",
+        "signalsDelivered": 0,
+        "sourceCustodyQualified": false,
+        "sourceUnchangedAfter": true,
+        "status": "LLHTTP-NOTICE-CENSUS_ORIGINAL_OPERATION_COMPLETE_CLOSED",
+        "totalCustody": 266
+      }
+    },
+    "nodejs": {
+      "derivedCounts": {
+        "knownClosureObservationCount": 2,
+        "outerActionCount": 0,
+        "retainedNoticeFileCount": 0
+      },
+      "outer": {
+        "actions": [],
+        "capturedStreams": {
+          "stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "stdout": {
+            "bytes": 9347,
+            "sha256": "654fc4b4c968f77f59d30706dc66818e34622cf66e77b2650a6d70799326be8c"
+          }
+        },
+        "collectorSHA256": "ad451e85bc9d2c475fffbd2741ec4e381d11116f625c1cdc67ff1c6d70f184d5",
+        "elapsedSeconds": 19.250603571068496,
+        "exitCode": 0,
+        "expectedCommit": "5a96396469f093e34579fdf930c7d0220f1adc76",
+        "finishedUTC": "2026-12-10T02:39:13.423097+00:00",
+        "killGraceSeconds": 5,
+        "outerProcessDeadlineSeconds": 600,
+        "ownedLeaderExited": true,
+        "planSHA256": "cc4401e03180b9b418418a98d5710d8db367e3189eac8d33ced3208574d53527",
+        "planUnchangedAfter": true,
+        "retryCount": 0,
+        "rootReviewSHA256": "2afc2df594f27f9bb0fc9db12597f5da37eff962d4579d6cd376a09d89a12647",
+        "sourceUnchangedAfter": true,
+        "startedUTC": "2026-12-10T02:38:54.172501+00:00",
+        "terminationGraceSeconds": 10
+      },
+      "qualification": {
+        "acceptingLimitInference": "The original 32-file count is exceeded. Recorded aggregate bytes and largest candidate remain below their original byte limits; this does not authorize accepting inspection or a limit change.",
+        "closureScope": "The outer exited normally with zero recorded actions; root records two observations of the known leader/group only.",
+        "inputIdentityScope": "The saved census records exact retained archive and prior receipt identities before and after. These identities are attributed to the original census, not rehashed by this author.",
+        "providerScope": "Duration and terminal digest are exact fields of the saved root closeout. A terminal filename or raw terminal representation was not inferred.",
+        "sourceAndSuccessorScope": "Only the actual census source binding is included. Later full-notice source preparations, executions and acceptance are outside this outcome.",
+        "statusMeaning": "Completed nonaccepting declared notice-candidate census."
+      },
+      "receipt": {
+        "acceptanceMemberLimit": 44616,
+        "archiveGitRevisionAsserted": false,
+        "archiveGlobalPAXCommentObserved": null,
+        "archiveMembersExtracted": 0,
+        "controllerCommit": "5a96396469f093e34579fdf930c7d0220f1adc76",
+        "controllerSHA256": "ad451e85bc9d2c475fffbd2741ec4e381d11116f625c1cdc67ff1c6d70f184d5",
+        "custodyCandidatePendingIndependentReviewAndRoot": false,
+        "diagnosticOnly": true,
+        "distributionAllowed": false,
+        "elapsedSeconds": 19.027395981014706,
+        "expandedBytesIncludingHeadersAndPadding": 715325440,
+        "finishedUTC": "2026-12-10T02:39:13.373927+00:00",
+        "fullInspectionAttempted": false,
+        "fullInspectionComplete": false,
+        "gzipStreamCRCAndLengthChecked": true,
+        "historicalAcceptanceMemberLimit": 10000,
+        "inventoryBytes": 10150583,
+        "linksRecordedWithoutFollowing": 0,
+        "logicalInventoryComplete": true,
+        "logicalMemberCount": 42700,
+        "maximumRequests": 0,
+        "nativeExecutions": 0,
+        "newCustodyRows": 0,
+        "noticeBytes": 0,
+        "noticeCandidateCensus": {
+          "candidateCount": 250,
+          "candidatesOverOriginalPerFileLimit": 0,
+          "declaredCandidateBytes": 853708,
+          "firstOriginalAggregateBytesLimitCrossingOrdinal": null,
+          "firstOriginalCountLimitCrossingOrdinal": 33,
+          "largestDeclaredCandidateBytes": 156386,
+          "noticeContentUTF8Validated": false,
+          "noticePayloadBytesRetained": 0,
+          "originalAcceptanceMaximumNoticeBytes": 4194304,
+          "originalAcceptanceMaximumNoticeFileBytes": 262144,
+          "originalAcceptanceMaximumNoticeFiles": 32,
+          "originalAggregateBytesLimitExceeded": false,
+          "originalCountLimitExceeded": true,
+          "selectionTraversalComplete": true
+        },
+        "noticeCensusAttempted": true,
+        "noticeCensusComplete": true,
+        "noticeContentUTF8ValidationPerformed": false,
+        "noticeFiles": [],
+        "noticeInventoryComplete": false,
+        "noticePayloadRetentionPerformed": false,
+        "noticeRetentionCompleteWithinOriginalSelection": false,
+        "noticeSelectionScope": "Original LICENSE/COPYING/NOTICE/COPYRIGHT basename and root README selector; declared-count/size census only, no text or legal qualification",
+        "packageInstallations": 0,
+        "physicalTar": {
+          "extensionHeaderCount": 1916,
+          "physicalHeaderCountIncludingExtensions": 44616
+        },
+        "planSHA256": "cc4401e03180b9b418418a98d5710d8db367e3189eac8d33ced3208574d53527",
+        "preexistingMemberComparisons": 0,
+        "productAcceptance": false,
+        "redirectsFollowed": 0,
+        "requestCount": 0,
+        "requestCountSemantics": "Zero network attempts in the fixed retained notice-candidate census mode",
+        "retainedFullInspectionMode": false,
+        "retainedInputAfter": {
+          "archive": {
+            "bytes": 128969415,
+            "sha256": "60c6cdf11c3e9d5932fccd0eafae77f1152661584e129047684cb8646f228d3e",
+            "sha512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+          },
+          "diagnosticReceipt": {
+            "bytes": 8827,
+            "sha256": "d01bcce60540a4bf0680978bcfb87c232b5280627c173eba2f5243e5f604618f"
+          },
+          "fullInspectionFailureReceipt": {
+            "bytes": 8750,
+            "sha256": "2fe50925c812d74ae327cb7f1e928342628551c50aa94cb37eda2b8942e38d9a"
+          },
+          "receipt": {
+            "bytes": 8690,
+            "sha256": "cf2e2d02f7af1eb217b027fd7da7c022c4488e414033504d202a247ab76c09d8"
+          }
+        },
+        "retainedInputAfterAttempted": true,
+        "retainedInputBefore": {
+          "archive": {
+            "bytes": 128969415,
+            "sha256": "60c6cdf11c3e9d5932fccd0eafae77f1152661584e129047684cb8646f228d3e",
+            "sha512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+          },
+          "diagnosticReceipt": {
+            "bytes": 8827,
+            "sha256": "d01bcce60540a4bf0680978bcfb87c232b5280627c173eba2f5243e5f604618f"
+          },
+          "fullInspectionFailureReceipt": {
+            "bytes": 8750,
+            "sha256": "2fe50925c812d74ae327cb7f1e928342628551c50aa94cb37eda2b8942e38d9a"
+          },
+          "receipt": {
+            "bytes": 8690,
+            "sha256": "cf2e2d02f7af1eb217b027fd7da7c022c4488e414033504d202a247ab76c09d8"
+          }
+        },
+        "retainedInputBeforeAfterEqual": true,
+        "retainedNoticeCensusMode": true,
+        "retries": 0,
+        "rootCustodyAcceptance": false,
+        "signatureVerified": false,
+        "sourceCustodyQualified": false,
+        "sourceGitRevision": null,
+        "sourceVersion": "26.13.1",
+        "startedUTC": "2026-12-10T02:38:54.346564+00:00",
+        "status": "ORIGINAL_NODEJS_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_NO_CUSTODY",
+        "substitutions": 0,
+        "workElapsedSeconds": 19.027091949013993,
+        "workFinishedUTC": "2026-12-10T02:39:13.373613+00:00"
+      },
+      "referenceAuthentication": {
+        "aportsRevision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+        "appendedSourceLoopEvaluated": false,
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "exactRecipeSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+        "fixedParameterizedLocalInputCount": 1,
+        "officialRecipeResponseSHA256": "ac0c52f32fd4ae12de876cb7198deb241f0dd9912cbd3a49ee7e0f16c9af93a2",
+        "otherDeclaredInputCount": 16,
+        "otherInputsNotRecountedByThisOperation": true,
+        "recipeGitBlobID": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "26.13.1",
+        "staticLocalInputCount": 15,
+        "vendorPatchesApplied": false,
+        "wholeLiteralChecksumCount": 17
+      },
+      "rootCloseout": {
+        "acceptedCustody": 238,
+        "exitCode": 0,
+        "knownLeaderAndGroupAbsentTwice": [
+          {
+            "atUTC": "2026-12-10T02:40:21.485559+00:00",
+            "knownPIDOrGroupRows": []
+          },
+          {
+            "atUTC": "2026-12-10T02:40:22.502364+00:00",
+            "knownPIDOrGroupRows": []
+          }
+        ],
+        "newCustodyRowsAcceptedByRoot": 0,
+        "operationReceiptStatus": "ORIGINAL_NODEJS_RETAINED_NOTICE_CANDIDATE_CENSUS_COMPLETE_NO_CUSTODY",
+        "planUnchangedAfter": true,
+        "providerDurationSeconds": 19.58,
+        "providerTerminalSHA256": "32d293cd742eaabd47409c0ddec8768483fd5fcb1ad66d57119677a56aa59537",
+        "remainingCustody": 28,
+        "scope": "Only known leader/group closure; no host-wide or unknown descendant claim. Original failures and retained evidence preserved; no cleanup or reclaimed bytes. Source custody needs separate root acceptance.",
+        "signalsDelivered": 0,
+        "sourceCustodyQualified": false,
+        "sourceUnchangedAfter": true,
+        "status": "NODEJS-NOTICE-CENSUS_ORIGINAL_OPERATION_COMPLETE_CLOSED",
+        "totalCustody": 266
+      }
+    }
+  },
+  "schemaVersion": 1,
+  "scope": "Two closed retained-archive notice-candidate censuses. Exact saved JSON and streams only; no archive, member inventory or notice payload was read by this author.",
+  "sourceCommit": null,
+  "state": "FROZEN_NONACCEPTING_CENSUS_OUTCOMES_PENDING_DIFFERENT_AUTHOR_PEER_AND_ROOT_INTAKE"
+}

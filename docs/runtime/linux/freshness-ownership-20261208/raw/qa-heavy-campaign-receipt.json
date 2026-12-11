@@ -1,0 +1,720 @@
+{
+  "date_utc": "2026-12-08T14:24:08.914482+00:00",
+  "scope": "headless original runtime consumer harnesses on same Mac1 iOS 27.2 simulator, not installed app end-to-end or physical iPad; sequential suites, three warm observations per workload, not independent cold trials; JIT host off in guest, guest V8 default distinct from --jitless; versions differ; shared host load; JSC simulator optimization not transferable to device",
+  "simulator": "52361F16-E962-481F-9B93-44A169C0DD68",
+  "hanlin_app_build": "149203 (app source provenance unavailable; runtime manifest pins retained)",
+  "counts": {
+    "hanlin_python": {
+      "pass": 24,
+      "total": 24
+    },
+    "guest_python": {
+      "pass": 24,
+      "total": 24
+    },
+    "hanlin_node": {
+      "pass": 21,
+      "total": 24
+    },
+    "guest_node": {
+      "pass": 24,
+      "total": 24
+    },
+    "guest_node_jitless": {
+      "pass": 21,
+      "total": 24
+    },
+    "javascriptcore": {
+      "pass": 12,
+      "total": 12
+    },
+    "quickjs": {
+      "pass": 9,
+      "total": 12
+    },
+    "hermes": {
+      "pass": 9,
+      "total": 12
+    },
+    "typescript_hanlin": {
+      "pass": 3,
+      "total": 3
+    },
+    "typescript_guest": {
+      "pass": 3,
+      "total": 3
+    },
+    "typescript_guest_jitless": {
+      "pass": 3,
+      "total": 3
+    }
+  },
+  "stats": {
+    "hanlin_python": {
+      "squares_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.5632130422163755,
+        "outputs": [
+          "333333283333335000000"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.10906270798295736,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sqlite_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.06984383286908269,
+        "outputs": [
+          "287992800040000"
+        ],
+        "errors": []
+      },
+      "zlib_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.044607084011659026,
+        "outputs": [
+          "16777216"
+        ],
+        "errors": []
+      },
+      "sha256_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.09091154090128839,
+        "outputs": [
+          "28137fc6c5b13df48f34fd7800c265213f27423ae7412e3205783cc2557ff6f2"
+        ],
+        "errors": []
+      },
+      "file_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.05089570791460574,
+        "outputs": [
+          "5673abd9d9044951f02f2abefd8bb6386dfe1c6bed483de10731717c329237ec"
+        ],
+        "errors": []
+      },
+      "csv_80K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.054475291864946485,
+        "outputs": [
+          "9599880000"
+        ],
+        "errors": []
+      },
+      "threads_4x1M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.19595916685648263,
+        "outputs": [
+          "1333331333334000000"
+        ],
+        "errors": []
+      }
+    },
+    "guest_python": {
+      "squares_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 13.662178131999998,
+        "outputs": [
+          "333333283333335000000"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 2.1834849589999976,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sqlite_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 2.1285197919999987,
+        "outputs": [
+          "287992800040000"
+        ],
+        "errors": []
+      },
+      "zlib_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.7896359170000053,
+        "outputs": [
+          "16777216"
+        ],
+        "errors": []
+      },
+      "sha256_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.15375579199999834,
+        "outputs": [
+          "28137fc6c5b13df48f34fd7800c265213f27423ae7412e3205783cc2557ff6f2"
+        ],
+        "errors": []
+      },
+      "file_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.050619250000004,
+        "outputs": [
+          "5673abd9d9044951f02f2abefd8bb6386dfe1c6bed483de10731717c329237ec"
+        ],
+        "errors": []
+      },
+      "csv_80K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 1.2131838749999986,
+        "outputs": [
+          "9599880000"
+        ],
+        "errors": []
+      },
+      "threads_4x1M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 4.513880459999996,
+        "outputs": [
+          "1333331333334000000"
+        ],
+        "errors": []
+      }
+    },
+    "hanlin_node": {
+      "loop_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.25099992752075195,
+        "outputs": [
+          "3255935936"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.03600001335144043,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sort_200K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.05800008773803711,
+        "outputs": [
+          "33069,4294956166,2147029275"
+        ],
+        "errors": []
+      },
+      "wasm_1M": {
+        "n": 3,
+        "passed": 0,
+        "median_seconds": null,
+        "outputs": [],
+        "errors": [
+          "RangeError: Maximum call stack size exceeded"
+        ]
+      },
+      "buffer_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.005591084,
+        "outputs": [
+          "33554586"
+        ],
+        "errors": []
+      },
+      "sha256_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.090922875,
+        "outputs": [
+          "20f364a23762cb1a2e4f14f7036e9718ed806447caad2881a27fc4af14050415"
+        ],
+        "errors": []
+      },
+      "zlib_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.04362975,
+        "outputs": [
+          "16777216"
+        ],
+        "errors": []
+      },
+      "file_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.051021334,
+        "outputs": [
+          "d2cda39190220352dcc2f50208c6c16780b07a017eb93c536902b1e84ec9837c"
+        ],
+        "errors": []
+      }
+    },
+    "guest_node": {
+      "loop_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.0279998779296875,
+        "outputs": [
+          "3255935936"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.9150002002716064,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sort_200K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.5829999446868896,
+        "outputs": [
+          "33069,4294956166,2147029275"
+        ],
+        "errors": []
+      },
+      "wasm_1M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.14100003242492676,
+        "outputs": [
+          "1783293664"
+        ],
+        "errors": []
+      },
+      "buffer_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.018969458,
+        "outputs": [
+          "33554586"
+        ],
+        "errors": []
+      },
+      "sha256_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.090658625,
+        "outputs": [
+          "20f364a23762cb1a2e4f14f7036e9718ed806447caad2881a27fc4af14050415"
+        ],
+        "errors": []
+      },
+      "zlib_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.82289675,
+        "outputs": [
+          "16777216"
+        ],
+        "errors": []
+      },
+      "file_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.054617708,
+        "outputs": [
+          "d2cda39190220352dcc2f50208c6c16780b07a017eb93c536902b1e84ec9837c"
+        ],
+        "errors": []
+      }
+    },
+    "guest_node_jitless": {
+      "loop_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 7.453000068664551,
+        "outputs": [
+          "3255935936"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.9470000267028809,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sort_200K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 1.1719999313354492,
+        "outputs": [
+          "33069,4294956166,2147029275"
+        ],
+        "errors": []
+      },
+      "wasm_1M": {
+        "n": 3,
+        "passed": 0,
+        "median_seconds": null,
+        "outputs": [],
+        "errors": [
+          "ReferenceError: WebAssembly is not defined"
+        ]
+      },
+      "buffer_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.020904125,
+        "outputs": [
+          "33554586"
+        ],
+        "errors": []
+      },
+      "sha256_32MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.091816959,
+        "outputs": [
+          "20f364a23762cb1a2e4f14f7036e9718ed806447caad2881a27fc4af14050415"
+        ],
+        "errors": []
+      },
+      "zlib_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.865866042,
+        "outputs": [
+          "16777216"
+        ],
+        "errors": []
+      },
+      "file_16MiB": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.052001125,
+        "outputs": [
+          "d2cda39190220352dcc2f50208c6c16780b07a017eb93c536902b1e84ec9837c"
+        ],
+        "errors": []
+      }
+    },
+    "javascriptcore": {
+      "loop_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.012000083923339844,
+        "outputs": [
+          "3255935936"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.01699995994567871,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sort_200K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.009999990463256836,
+        "outputs": [
+          "33069,4294956166,2147029275"
+        ],
+        "errors": []
+      },
+      "wasm_1M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.003000020980834961,
+        "outputs": [
+          "1783293664"
+        ],
+        "errors": []
+      }
+    },
+    "quickjs": {
+      "loop_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.43899989128112793,
+        "outputs": [
+          "3255935936"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.13199996948242188,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sort_200K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.09200000762939453,
+        "outputs": [
+          "33069,4294956166,2147029275"
+        ],
+        "errors": []
+      },
+      "wasm_1M": {
+        "n": 3,
+        "passed": 0,
+        "median_seconds": null,
+        "outputs": [],
+        "errors": [
+          "ReferenceError: WebAssembly is not defined"
+        ]
+      }
+    },
+    "hermes": {
+      "loop_10M": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.4799997806549072,
+        "outputs": [
+          "3255935936"
+        ],
+        "errors": []
+      },
+      "json_120K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.06999993324279785,
+        "outputs": [
+          "7199940000"
+        ],
+        "errors": []
+      },
+      "sort_200K": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.27300000190734863,
+        "outputs": [
+          "33069,4294956166,2147029275"
+        ],
+        "errors": []
+      },
+      "wasm_1M": {
+        "n": 3,
+        "passed": 0,
+        "median_seconds": null,
+        "outputs": [],
+        "errors": [
+          "ReferenceError: Property 'WebAssembly' doesn't exist"
+        ]
+      }
+    },
+    "typescript_hanlin": {
+      "ts_transpile_1500": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 0.449165083,
+        "outputs": [
+          "eb91360c3f14dbeba698eb154c9e4ad8956c58347fedc94a453e07816195ce47"
+        ],
+        "errors": []
+      }
+    },
+    "typescript_guest": {
+      "ts_transpile_1500": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 1.889920292,
+        "outputs": [
+          "eb91360c3f14dbeba698eb154c9e4ad8956c58347fedc94a453e07816195ce47"
+        ],
+        "errors": []
+      }
+    },
+    "typescript_guest_jitless": {
+      "ts_transpile_1500": {
+        "n": 3,
+        "passed": 3,
+        "median_seconds": 10.874354088,
+        "outputs": [
+          "eb91360c3f14dbeba698eb154c9e4ad8956c58347fedc94a453e07816195ce47"
+        ],
+        "errors": []
+      }
+    }
+  },
+  "native_shell": {
+    "pass": 21,
+    "total": 21,
+    "median_sum_of_command_seconds": 0.15806800033897161,
+    "file_sha256": "b2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f"
+  },
+  "rss_bytes": {
+    "native_python_suite": 127991808,
+    "javascriptcore": 147259392,
+    "quickjs": 77987840,
+    "hermes": 90554368,
+    "ios_system": 80166912,
+    "guest_combined_python_node_shell_suite": 906280960,
+    "guest_typescript_suite": 719257600
+  },
+  "guest_host_cpu_seconds_combined": 122.623823,
+  "guest_practical": [
+    {
+      "jit": false,
+      "kind": "identity",
+      "prepared": false,
+      "scope": "original 0804 simulator framework from Swipterm app build"
+    },
+    {
+      "elapsed": 0.227419792,
+      "kind": "boot"
+    },
+    {
+      "command": "sh /tmp/shell.sh",
+      "elapsed": 8.431160708,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "SAMPLE=1\r\nQA_SHELL_SUM=5000050000\r\n10000\r\n100000\r\nnums\r\nb2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f  nums\r\nb2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f  sorted\r\nSAMPLE=2\r\nQA_SHELL_SUM=5000050000\r\n10000\r\n100000\r\nnums\r\nb2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f  nums\r\nb2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f  sorted\r\nSAMPLE=3\r\nQA_SHELL_SUM=5000050000\r\n10000\r\n100000\r\nnums\r\nb2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f  nums\r\nb2bc7d3f8b652d2ec96865b68ad8f80e22cca174abe1aed7889e242a747d590f  sorted\r\n"
+    },
+    {
+      "command": "python3 /tmp/bench.py",
+      "elapsed": 4.427428208,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "QA_PARALLEL 1 1.268648 333332833333500000\r\nQA_PARALLEL 2 1.285865 666665666667000000\r\nQA_PARALLEL 4 1.316807 1333331333334000000\r\n"
+    },
+    {
+      "command": "node /tmp/bench.js",
+      "elapsed": 1.412046334,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "QA_NODE_CHILD_OK exit=7\r\nQA_NODE_WORKERS 1 0.287 584144992\r\nQA_NODE_WORKERS 2 0.251 584144992,584144992\r\nQA_NODE_WORKERS 4 0.264 584144992,584144992,584144992,584144992\r\n"
+    },
+    {
+      "command": "sh /tmp/pure.js",
+      "elapsed": 4.000911459,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "QA_GIT_OK\r\nQA_NPM_OK\r\n"
+    },
+    {
+      "command": "apk add --no-cache gcc musl-dev py3-pip >/tmp/qa-apk.log 2>&1 && printf \"QA_COMPILER_PACKAGES_OK\\n\" || { tail -12 /tmp/qa-apk.log; exit 1; }",
+      "elapsed": 6.47903425,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "QA_COMPILER_PACKAGES_OK\r\n"
+    },
+    {
+      "command": "printf \"#include <stdio.h>\\nint main(void){unsigned long long s=0;for(unsigned long long i=0;i<10000000;i++)s+=i;printf(\\\"%llu\\\\n\\\",s);return 0;}\\n\" > /tmp/qa.c; gcc -O2 /tmp/qa.c -o /tmp/qa-c && test \"$(/tmp/qa-c)\" = 49999995000000 && echo QA_C_OK",
+      "elapsed": 0.16019225,
+      "exit": 1,
+      "kind": "guest-command",
+      "output": "sh: invalid number ''\r\n/tmp/qa.c: In function 'main':\r\n/tmp/qa.c:2:93: warning: missing terminating \" character\r\n    2 | int main(void){unsigned long long s=0;for(unsigned long long i=0;i<10000000;i++)s+=i;printf(\"0\r\n      |                                                                                             ^\r\n/tmp/qa.c:2:93: error: missing terminating \" character\r\n    2 | int main(void){unsigned long long s=0;for(unsigned long long i=0;i<10000000;i++)s+=i;printf(\"0\r\n      |                                                                                             ^~\r\n/tmp/qa.c:3:1: warning: missing terminating \" character\r\n    3 | \",s);return 0;}\r\n      | ^\r\n/tmp/qa.c:3:1: error: missing terminating \" character\r\n    3 | \",s);return 0;}\r\n      | ^~~~~~~~~~~~~~~\r\n/tmp/qa.c:3:1: error: expected expression at end of input\r\n/tmp/qa.c:3:1: error: expected declaration or statement at end of input\r\n"
+    },
+    {
+      "command": "python3 -m pip --version",
+      "elapsed": 1.576386708,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "pip 26.2.1 from /usr/lib/python3.14/site-packages/pip (python 3.14)\r\n"
+    },
+    {
+      "cpu_seconds": 33.91337,
+      "kind": "resource",
+      "max_rss_bytes": 955351040
+    }
+  ],
+  "guest_followup": [
+    {
+      "jit": false,
+      "kind": "identity",
+      "prepared": false,
+      "scope": "original 0804 simulator framework from Swipterm app build"
+    },
+    {
+      "elapsed": 0.084285,
+      "kind": "boot"
+    },
+    {
+      "command": "sh /tmp/shell.sh",
+      "elapsed": 0.39065325,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "QA_C_COMPILE_EXECUTE_OK\r\n"
+    },
+    {
+      "command": "python3 /tmp/bench.py",
+      "elapsed": 3.440890834,
+      "exit": 0,
+      "kind": "guest-command",
+      "output": "QA_PIP_INSTALL_IMPORT_OK\r\n"
+    },
+    {
+      "cpu_seconds": 4.140872,
+      "kind": "resource",
+      "max_rss_bytes": 519716864
+    }
+  ],
+  "native_wasm_single": {
+    "exit": 0,
+    "stdout": "machine=arm64 bundle=/Users/m1/builds/hanlin-heavy-runtime-qa-20261208/probe.app\nQA_WASM_SINGLE 42\n",
+    "stderr": "",
+    "wall_seconds": 0.4511376250000003
+  },
+  "limitations": [
+    "Full app GUI still not qualified; no physical or integrated PR48 routing acceptance.",
+    "No physical energy/thermal or matched per-engine process RSS for all rows.",
+    "P95 not claimed from 3 samples.",
+    "NativeScript application lifecycle, WebKit browser and remote Piston not benchmarked here.",
+    "Shell initial harness SIGSEGV fixed in test wrapper; C source first attempt quoting error corrected; retained failed raw records.",
+    "Native Node 1M WASM RangeError in mixed sequence, single call succeeds; root cause not proven."
+  ],
+  "comparative_rows_total": 186,
+  "comparative_rows_pass": 174,
+  "evidence_sha256": {
+    "heavy-r1/summary.json": "67f5558323c826e5b5ddab9b3ed517ef3f68a0f1f2635232475e0ce6d42a4910",
+    "heavy-r1/native-python-results.json": "5ce7ac1f84ac0426e757e9c5aa3667e4396f452ad3b99bc8617581df5c59b009",
+    "heavy-r1/native-node.json": "09212f88ccaeb5c8b88b377d6bdcd490aee1c221156d59915c1da21e0c02d1a0",
+    "heavy-r1/guest.json": "95ef3e1848384c3a29e6f97cc82c906f443e9447fd081a8856f611d8cd83e9b6",
+    "extra-r1/jsc.json": "95e1967fd15f6175d77843ee1bd5911a72bf18d171dfd58ecd69b551d942f3f2",
+    "extra-r1/quickjs.json": "61ead6a68c8ad4b8bfeb7b5bf16551ce38affc2bca93ce920054eb976b4a4132",
+    "extra-r1/native-typescript.json": "92022fb2236096e502ff7aec39e50740c5e4386bd8fdfecc3af641b82a197ba4",
+    "extra-r1/guest-typescript.json": "5a2aba585715ff29a06b81a199459a68f5aa4dc038a6f8b744d0312484977167",
+    "extra-r1/native-wasm-single.json": "e90acf2581391c8f5d557f9a6b3fe0d48a5c4096e99f1ce718cef310e077abe4",
+    "hermes-r1/build.log": "004c1f71f3c692576fddcb7ef7e11d4ca69acbc33601ecdee5e1ae94ceff5b1f",
+    "hermes-r2/hermes.json": "09a0042fbf32ee987f3c4a746bbaec3eee1deefa36e5718b0458c679bd7376ff",
+    "hermes-r2/inputs.sha256": "6488bd96aebc801d7b9a394b888a0ef2bc7a8bdf20a682f47a36654434f5827f",
+    "shell-r1/native-shell.json": "a709cedb1cae31b655008c58a1c3f10decd34ba54da28e3b9e24cbc371e200ad",
+    "shell-r2/native-shell.json": "a73266dd0eedf0cd5495a2b3d983ce9c215dae5a573669246f7fb9d1e07cd4d2",
+    "linux-practical-r1/raw.jsonl": "6d0e5dbb0c786b426d53f2ac96a8ebb340bda540dd65d6ff4464739e5a02c6a7",
+    "linux-practical-r1/followup-result.json": "69f93fe6302320737415b5a7f52bf9027f25660b0283ccde7ea31cf21c2fa02c",
+    "fixture-hashes.txt": "ba2dfb8bde9b26eeb77022dd5d25561b5a5808aa5fca5a1ae71cabd2a78f612c",
+    "extra-r1/ts-fixtures.sha256": "4ed07043ab85b5a6b113a47e1d96bcf657f809a355bfaa51aaffb503473797e4"
+  }
+}

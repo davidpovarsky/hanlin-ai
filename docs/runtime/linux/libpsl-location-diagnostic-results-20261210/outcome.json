@@ -1,0 +1,204 @@
+{
+  "authorityContext": {
+    "basis": "Root's explicit authoring handoff; not a new ledger or repository query.",
+    "currentDiagnosticDoesNotRetroactivelyPopulatePriorFailure": true,
+    "newRows": 0,
+    "originalDenominator": 266,
+    "originalPriorFailed302RemainsUnchanged": true,
+    "originalPriorFailureLocation": "UNKNOWN",
+    "qualifiedRows": 238,
+    "remainingRows": 28,
+    "sourceLegalProductAndDistributionGatesRemainOpen": true
+  },
+  "classification": "DIAGNOSTIC_COMPLETE_NONACCEPTING",
+  "executionOutputIdentities": {
+    "collectorStderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collectorStdout": {
+      "bytes": 4399,
+      "sha256": "949485511f7d5920ddfba3bc8164fc9c979a5a79965636cde4394068690b56bd"
+    },
+    "receiptIdentityFromStdout": {
+      "bytes": 4873,
+      "sha256": "5c409f8d82f5c88b10908efe45dba0821472c4f35b18b12f5786c6a08a1ddb44"
+    }
+  },
+  "limits": [
+    "The successful exit describes completion of the primary-header diagnostic. It adds no source-custody row and gives no archive, license, native, legal, product or distribution acceptance.",
+    "The original receipt records one GET and HTTP 302, zero follows/retries and zero application-level response-body read calls. Zero application-level body calls is not a claim about all network framing or provider transport bytes.",
+    "Only the receipt metadata for one privately retained 923-byte Location value is projected. The value, private Location evidence file, response headers, raw URL and operational locators remain private and unread by this author beyond the six allowed JSON/text originals.",
+    "No destination was selected, followed or qualified by this safe evidence projection. No redirect policy or expiry rule is inferred from a Location value.",
+    "The original earlier FAILED302 remains immutable and its unretained Location remains unknown. The later diagnostic is a distinct original operation.",
+    "The reference-authentication metadata preserves its unobserved root-policy and no-signature/no-build-completeness limitations. This author did not replay source authentication.",
+    "Provider, provider-embedded outer, persisted outer, collector receipt and stdout remain distinct original serializations. Raw number tokens are retained, including original nested provider-output tokens.",
+    "The saved two absence observations cover the recorded known leader and process group only. No host-wide or complete-descendant absence, cleanup or reclaimed capacity is inferred.",
+    "Historical storage and closure measurements are not a current resource observation or admission. Root retains sole authority for any next actual.",
+    "This cohort was authored only from six exact saved originals. No private Location file/value, archive, response body or notice payload was opened; no target import, validator/test, Git, network, process/resource query or canonical mutation occurred."
+  ],
+  "originalOuter": {
+    "actions": [],
+    "elapsedSeconds": 0.52009659295436,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-10T04:48:17.221017+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "schema": 1,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T04:48:16.700926+00:00",
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_LIBPSL_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1"
+  },
+  "originalProvider": {
+    "created_at": 1796878096.5616105,
+    "duration_s": 0.65,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T04:48:17.234861+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T04:48:16.585481+00:00",
+    "status": "succeeded",
+    "timeout_s": 660
+  },
+  "originalReceipt": {
+    "archiveGitRevisionAsserted": false,
+    "diagnosticScope": "ORIGINAL_LIBPSL_PRIMARY_RESPONSE_HEADERS_ONLY",
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.37980058894027025,
+    "finishedUTC": "2026-12-10T04:48:17.179110+00:00",
+    "locationDiagnosticComplete": true,
+    "productAcceptance": false,
+    "requestFinishedUTC": "2026-12-10T04:48:17.177398+00:00",
+    "requestStartedUTC": "2026-12-10T04:48:16.967184+00:00",
+    "schema": 1,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceGitRevision": null,
+    "sourceVersion": "0.21.5",
+    "startedUTC": "2026-12-10T04:48:16.799338+00:00",
+    "status": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+    "unit": "UNIT7_LIBPSL_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1",
+    "workElapsedSeconds": 0.379005154944025,
+    "workFinishedUTC": "2026-12-10T04:48:17.178309+00:00"
+  },
+  "primaryResponse": {
+    "archiveCollectionAttempted": false,
+    "maximumRequests": 1,
+    "reason": "Found",
+    "redirectsFollowed": 0,
+    "requestCount": 1,
+    "requestCountSemantics": "One connection/request attempt; server receipt is known only if a response arrives",
+    "responseBodyReadCalls": 0,
+    "retries": 0,
+    "status": 302,
+    "substitutions": 0
+  },
+  "privateLocationMetadata": {
+    "identityBasis": "The saved original receipt records these identities. The private Location evidence file and value were not read, copied or hashed by this author.",
+    "locationValuePublic": false,
+    "newFollowPolicyEstablished": false,
+    "privateEvidenceFileIdentity": {
+      "bytes": 1548,
+      "privateOnly": true,
+      "sha256": "e3948a11f44f482bca6863083e4ee63ae467c37c03116ae726108cfe3585746a"
+    },
+    "savedReceiptSummary": {
+      "completeValueRetained": true,
+      "locationFieldCount": 1,
+      "maximumLocationValueBytes": 8192,
+      "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+      "responseStatus": 302,
+      "singleFieldIdentity": {
+        "bytes": 923,
+        "index": 0,
+        "sha256": "00a9235748993dd74db233d85af3e736fa4add01406756399eba366ad10816ab"
+      }
+    },
+    "targetSelected": false
+  },
+  "providerEmbeddedOuterTiming": {
+    "elapsedSeconds": 0.52009659295436,
+    "exitCode": 0,
+    "finishedUTC": "2026-12-10T04:48:17.221017+00:00",
+    "startedUTC": "2026-12-10T04:48:16.700926+00:00",
+    "unit": "UNIT7_LIBPSL_PRIMARY_LOCATION_DIAGNOSTIC_GCP_R1"
+  },
+  "recordType": "DERIVED_SAFE_PROJECTION_OF_SIX_CLOSED_ORIGINAL_RECORDS",
+  "savedClosure": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "knownProcessScopeSamples": [
+      {
+        "atUTC": "2026-12-10T04:48:45.923504+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T04:48:46.923776+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "newCustodyRows": 0,
+    "nextActualRequiresFreshAdmission": true,
+    "originalFailurePreserved": true,
+    "originalOuterActions": [],
+    "providerExitCode": 0,
+    "providerStatus": "succeeded",
+    "signalsDeliveredByRoot": 0,
+    "status": "CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT"
+  },
+  "savedFinalStorageObservation": {
+    "allocatedBytes": 28672,
+    "logicalBytes": 17604
+  },
+  "savedReferenceAuthentication": {
+    "aportsRevision": "6bd45b53fb316dc01bda59f5feaf1e127eb64f22",
+    "archiveRootObserved": false,
+    "buildInputCompletenessEstablished": false,
+    "conditionalRecipeScopeEvaluated": false,
+    "exactRecipeSHA256": "b68a1b2d744a902cf296a641631f013d172a3dee2ec78c324e9ec73031a7d2ad",
+    "expectedArchiveRoot": "libpsl-0.21.5",
+    "expectedRootPolicyBasis": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+    "fixedBuilddirDeclaration": null,
+    "installedPackagesInClosedLedger": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "libpsl",
+        "version": "0.21.5-r3"
+      }
+    ],
+    "officialRecipeResponseSHA256": "149eac6e99ec55562996d7a70cbae618e854c367fea8c7d1e11ed8112732b2c0",
+    "otherDeclaredInputCount": 0,
+    "otherDeclaredInputsNotCollected": [],
+    "recipeBuilddirDeclared": false,
+    "recipeGitBlobID": "6102c2ba86d7ed7182873631307be5f8501f90ae",
+    "referenceDocuments": 7,
+    "shellEvaluated": false,
+    "signatureVerificationPerformed": false,
+    "sourceGitRevisionAsserted": false,
+    "sourceVersion": "0.21.5",
+    "staticLocalInputCount": 0,
+    "vendorPatchesApplied": false
+  },
+  "schemaVersion": 1,
+  "sourceBindings": {
+    "collectorSHA256": "2ceac05511c5b34faa6a2203aabdddfe90e2bd90dea805a29166e461992783f2",
+    "independentSourceReviewSHA256": "c297276cfd1bedf55eb59e6bdc4855f630f0f2c2593e46c290c10da7387b00c8",
+    "planSHA256": "26287941b414505de6e51439e28044ce0140613bb023dca0518ce04a4d4d502e",
+    "sourceAndPlanUnchanged": true,
+    "sourceCommit": "0f1020094a58ebeb1955b995713e4416cd118d26"
+  },
+  "subject": "Original Libpsl primary Location-header diagnostic",
+  "unchangedNonExecutionClaims": {
+    "archiveMembersExtracted": 0,
+    "nativeExecutions": 0,
+    "packageInstallations": 0
+  }
+}

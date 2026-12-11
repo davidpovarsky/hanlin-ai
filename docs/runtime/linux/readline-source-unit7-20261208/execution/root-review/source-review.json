@@ -1,0 +1,207 @@
+{
+  "actualCollection": "NOT_RUN",
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "collector": {
+    "bytes": 30028,
+    "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+  },
+  "createdUTC": "2026-12-08T23:24:48.993035+00:00",
+  "distributionAllowed": false,
+  "httpRequestsExecuted": 0,
+  "independentBindings": {
+    "allSixLiteralSHA512RowsMatch": true,
+    "archiveVersion": "8.3",
+    "fiveOtherInputsExcluded": true,
+    "installedPackage": "readline 8.3.3-r1 aarch64",
+    "originalAPIBodyRecipeAndLedgerMatch": true,
+    "sevenReferenceBlobsMatch": true,
+    "shellOrAppendLoopEvaluated": false
+  },
+  "licenseClearance": false,
+  "plan": {
+    "bytes": 7776,
+    "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+  },
+  "productAcceptance": false,
+  "qualifications": [
+    "Original recipe checksum authenticates bytes relative to already retained official recipe; no upstream signature verification claimed.",
+    "Actual archive size/format/member count unknown until bounded original collector runs.",
+    "Exactly one new output directory and one original HTTPS endpoint; no retry, redirects, alternate URL, proxy or credential access.",
+    "Final dispatch must bind clean controller HEAD and exact plan plus collector hashes and reuse original bounded outer."
+  ],
+  "referenceDocumentsVerified": [
+    {
+      "bytes": 2415,
+      "gitBlobID": "4e3e8299678264484b5650e7fd2fc18d0f83e2de",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/APKBUILD",
+      "sha256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9"
+    },
+    {
+      "bytes": 3652,
+      "gitBlobID": "a9a04770a64356b53676e4f7f2de829d25303240",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/response.body",
+      "sha256": "6c871902c64d0c74f896481e9c5dffd629216f17391904a59f8a9a916bc9584b"
+    },
+    {
+      "bytes": 1924,
+      "gitBlobID": "b309869bc5104a3c2cb4009de131191d52fd71a6",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/response-receipt.json",
+      "sha256": "ea97c52f888aae5b6996e829cc992befc0cce98b9c7bf43b7ed76bb3ee0b5819"
+    },
+    {
+      "bytes": 707,
+      "gitBlobID": "96cadcd6dc7b5233b0f94fbc7b510faabf2864c8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/request.json",
+      "sha256": "df97f686b5d97d3906b14d83652e54994d996fac1f656d195f63f0c40e087a04"
+    },
+    {
+      "bytes": 1340,
+      "gitBlobID": "2467a19d7c31ebd9fc5726013a970b0f46aa0a01",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/authenticated-source.json",
+      "sha256": "8df6f150be82e3bb577cee7150403e71a53239f22bebfc80bfaf68af4968d2cc"
+    },
+    {
+      "bytes": 7367,
+      "gitBlobID": "e29a177c0352105c8c913cc81501d2a993dc80ec",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/32-readline-main/lexical-declarations.json",
+      "sha256": "cfd0bee9047697e392204607316484cbd226db627d60dcfd7401a895b4a85f90"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "reviewObservations": [
+    "First metadata read returned MCP -32603 Internal error; no action/result claimed.",
+    "One read used Mac2 for a worktree on Mac1 and failed git chdir; no source or workload executed. Correct Mac1 then supplied exact immutable Git blobs.",
+    "Large read display was truncated; complete saved structured output retained locally and missing lines read from that saved output.",
+    "First root review orchestration failed JavaScript parsing before any tool invocation; corrected only source quoting."
+  ],
+  "reviewer": "/root",
+  "schema": 1,
+  "scope": "Original source custody only; no vulnerability or security reproduction, source execution, package installation, runtime, native or device activity.",
+  "securityClearance": false,
+  "sourceCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+  "sourceFiles": {
+    "README.md": {
+      "bytes": 3406,
+      "sha256": "21b263c866cc667f4b94ebfb92b6cd7a2fed5acda8a22a587bfd18e8e52feec5"
+    },
+    "adapt_unit5.py": {
+      "bytes": 26548,
+      "sha256": "cadadd6a1d2e2def701fda124c2933bdf00c4bb1e9eef4ac2ce2466dedfdb138"
+    },
+    "collect_readline_source.py": {
+      "bytes": 30028,
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "collector-delta.patch": {
+      "bytes": 11835,
+      "sha256": "3f1ac338da4090b2a9501768ede4adacfec3b8c2b914a61a977552f26e550634"
+    },
+    "manifest.json": {
+      "bytes": 1598,
+      "sha256": "d4384e5dbbde055fabc5378fe82b3b849e4c3efab638a21110c932c2e37ede3b"
+    },
+    "plan.json": {
+      "bytes": 7776,
+      "sha256": "82ebb7eae4d9bbaab78eea6d8097371c630bce5a2be4d5fdf7e046b8f2077236"
+    },
+    "preparation-observation.json": {
+      "bytes": 570,
+      "sha256": "c8a3ac8869c3684d495f58b814485641c9252d28567c83ef781fb9d98c79bf83"
+    },
+    "reference-bindings.json": {
+      "bytes": 2787,
+      "sha256": "417f1655808dd8b516ac1d903e7f3f05fb07e7ab48f402eb01134647cbf64bb8"
+    },
+    "reuse-analysis.json": {
+      "bytes": 3521,
+      "sha256": "895c2f302af98b0feedda1538432a7dd87eec43a95bf5b53d56ee8da00b13279"
+    },
+    "source-scope.json": {
+      "bytes": 4500,
+      "sha256": "c17566abfcbce51078f3903a133dbf4779c8591f1172b3765cc246b397957481"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 1598,
+    "sha256": "d4384e5dbbde055fabc5378fe82b3b849e4c3efab638a21110c932c2e37ede3b"
+  },
+  "sourcePrefix": "docs/runtime/linux/readline-source-unit7-20261208/",
+  "sourceReuse": {
+    "baseline": {
+      "bytes": 28883,
+      "sha256": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa"
+    },
+    "baselineCommit": "a6f89e41e6eeb4f6cd836cc732110ef781977773",
+    "baselinePath": "docs/runtime/linux/musl-source-unit5-20261208/collect_musl_source.py",
+    "changedDefinitions": [
+      "authenticate_references",
+      "collect",
+      "main"
+    ],
+    "changedTopLevelAssignments": [
+      "APORTS_REVISION",
+      "ARCHIVE_NAME",
+      "EXPECTED_SHA512",
+      "HTTP_PATH",
+      "ORIGINAL_VERSION",
+      "OUTPUT",
+      "PREFIX",
+      "REF_PREFIX",
+      "ROOT_NAME",
+      "URL"
+    ],
+    "collectAndMainOnlyDeclaredIdentitySubstitutions": true,
+    "exactDiffMatchesOwnerReceipt": true,
+    "originalParserAndAllBoundsUnchanged": true,
+    "otherTopLevelASTUnchanged": true,
+    "unchangedDefinitions": [
+      "Refusal",
+      "digest_file",
+      "git",
+      "git_blob",
+      "inspect_archive",
+      "physical_tar_inventory",
+      "read_blob",
+      "require",
+      "safe_link",
+      "safe_name",
+      "sha",
+      "storage_observation",
+      "utc",
+      "write_json"
+    ]
+  },
+  "status": "SOURCE_REVIEW_QUALIFIED_FOR_ONE_ROOT_CONTROLLED_CUSTODY_ATTEMPT",
+  "testsOrCollectorImportsExecuted": 0
+}

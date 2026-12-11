@@ -1,0 +1,5 @@
+# Original HDR Histogram C first failure retained
+
+Root retains fifteen exact safe result files and two independent peer files. The one original request returned HTTP302 and a zero-byte body; the original collector stopped without following the redirect. No archive, archive checksum, member inventory or notice acceptance is established. Location was not retained or inferred. All 163 field mappings and eight original numeric tokens are independently bound to saved originals. Raw records remain private and all historical failure/pending labels are copied byte for byte.
+
+This retention adds zero accepted rows. Canonical 235 of 266 / 31 unresolved is bound to the separately accepted SQLite result. The historical source-time234 remains explicit. No other recipe input or local row is recounted; no archive/request/collector/source audit/process probe was repeated for this intake. Recorded cleanup covers only normal leader reap, one saved numeric-PID absence and empty owned tmp. G0/G1/G6 and legal/security/product/distribution remain open.

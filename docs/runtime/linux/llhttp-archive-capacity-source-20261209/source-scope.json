@@ -1,0 +1,298 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualNewResponseAndArchiveUnobserved": true,
+  "actualOperationAuthorized": false,
+  "actualOutputOrCapacityProbes": 0,
+  "allExistingNumericLimitsUnchangedClaimed": false,
+  "allOtherNumericLimitsUnchanged": true,
+  "archiveBodyReadsHashesOrParses": 0,
+  "archiveCoversWholeNodeTree": true,
+  "archiveSizeAndFormat": {
+    "actualExpandedSize": null,
+    "actualSize": null,
+    "automaticExpansion": false,
+    "compressedCapBytes": 167772160,
+    "expandedCapBytes": 1610612736,
+    "wholeNodeArchiveMayExceedCaps": true
+  },
+  "authenticatorByteAndASTEqualToOriginalLLHTTP": true,
+  "capacityProposal": {
+    "actualOperationAuthorized": false,
+    "automaticCapExpansion": false,
+    "automaticRetry": false,
+    "completionLogicUnchanged": "At the compressed cap, absent exact declared completion, the original refusal remains. No extra probing read or inferred EOF.",
+    "fitGuaranteed": false,
+    "historicalFixedPolicy": {
+      "bytes": 3642,
+      "copiedByteIdentically": true,
+      "oldCapacityFieldsRemainHistorical": true,
+      "onlyTheThreeCapacityValuesAreReplacedByThisProposal": true,
+      "path": "root-policy/llhttp-fixed-redirect-policy.json",
+      "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+    },
+    "rationale": "The accepted r2 response declared 141114614 bytes and was refused under the original 8 MiB cap before body reading. The new capacities are explicit ceilings, not measured complete/expanded sizes, inferred ratios or fit guarantees.",
+    "rootSelectedCapacityConstants": [
+      {
+        "afterBytes": 167772160,
+        "afterMiB": 160,
+        "beforeBytes": 8388608,
+        "beforeMiB": 8,
+        "name": "COMPRESSED_CAP"
+      },
+      {
+        "afterBytes": 1610612736,
+        "afterMiB": 1536,
+        "beforeBytes": 67108864,
+        "beforeMiB": 64,
+        "name": "EXPANDED_CAP"
+      },
+      {
+        "afterBytes": 1879048192,
+        "afterMiB": 1792,
+        "beforeBytes": 100663296,
+        "beforeMiB": 96,
+        "name": "STORAGE_CAP"
+      }
+    ],
+    "rootSeparateAdmission": {
+      "collectorOwnFormulaIsNotAuthorization": true,
+      "currentCapacityObserved": false,
+      "exactInputAndBoundOuterAuthorizationRequired": true,
+      "freshOwnerAndCapacityAdmissionRequired": true,
+      "rootStatedFreeFloor": "18GB floor, as stated by root; a separate root policy, not replaced or reinterpreted by this collector formula."
+    },
+    "schema": 1,
+    "status": "SOURCE_ONLY_ROOT_SELECTED_FINITE_PROPOSAL_NO_ACTUAL_ADMISSION",
+    "storageArithmetic": {
+      "collectorOwnFormulaBytes": 1946157056,
+      "collectorOwnFormulaMiB": 1856,
+      "compressedMiB": 160,
+      "expandedMiB": 1536,
+      "headroomBytes": 88080384,
+      "headroomMiB": 84,
+      "inventoryMiB": 8,
+      "listedComponentsBytes": 1790967808,
+      "listedComponentsMiB": 1708,
+      "noticeAggregateMiB": 4,
+      "ownedBytes": 1879048192,
+      "ownedMiB": 1792,
+      "unchangedAdditionalFreeMarginBytes": 67108864,
+      "unchangedAdditionalFreeMarginMiB": 64
+    },
+    "testsAuthored": 0,
+    "testsExecuted": 0,
+    "unchangedOtherBounds": {
+      "KILLGraceSeconds": 5,
+      "SentinelSeconds": 660,
+      "TERMGraceSeconds": 10,
+      "closeoutSeconds": 30,
+      "collectorAndOuterSeconds": 600,
+      "errorPrefixBytes": 65536,
+      "headerCharacterAccounting": 65536,
+      "locationUTF8Bytes": 8192,
+      "maximumArchivePathUTF8Bytes": 4096,
+      "maximumArchivePhysicalHeadersAndLogicalMembersEach": 10000,
+      "maximumInventoryBytes": 8388608,
+      "maximumNoticeBytes": 4194304,
+      "maximumNoticeFileBytes": 262144,
+      "maximumNoticeFiles": 32,
+      "maximumOwnedOutputPaths": 100,
+      "workSeconds": 570
+    },
+    "unchangedTransport": {
+      "allowedFirstRedirectStatus": 302,
+      "allowedNextLocations": [
+        "https://codeload.github.com/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a"
+      ],
+      "initialURL": "https://github.com/nodejs/node/archive/e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+      "maximumExactFollows": 1,
+      "maximumGETAttempts": 2,
+      "normalizeOrResolveLocation": false,
+      "retries": 0,
+      "secondRedirectAllowed": false,
+      "sharedTransportSeconds": 120
+    },
+    "unknownRemainingBounds": [
+      "Complete response, recipe SHA512 and actual archive format/root.",
+      "Expanded bytes including headers/padding, original member/path/link/type rules.",
+      "Notice count, per-notice and total notice size, inventory and owned allocation.",
+      "Shared request/work deadlines and separate fresh root resource/owner admission."
+    ]
+  },
+  "completeCorrespondingSource": false,
+  "current237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "currentRootAcceptedRows": 237,
+  "currentRootUnresolvedRows": 29,
+  "declaredBuildSubtree": "deps/llhttp",
+  "distributionAllowed": false,
+  "expectedRoot": "node-e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+  "fixedAliasURLBinding": {
+    "downloadAlias": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "exactOccurrences": 2,
+    "fixedToken": "$_nodejs_commit",
+    "fixedURL": "https://github.com/nodejs/node/archive/e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "fixedValue": "e9c277643b0249c50f6e6de5413be8a88ea11b6a",
+    "genericResolverOrShellEvaluation": false,
+    "rawToken": "nodejs-$_nodejs_commit.tar.gz::https://github.com/nodejs/node/archive/$_nodejs_commit.tar.gz"
+  },
+  "fixedDownloadAliasIsLocalOnly": true,
+  "fixedPolicyIsNotObservedLocation": true,
+  "inheritedScopeCopy": {
+    "bytes": 6226,
+    "interpretation": "Immutable predecessor source-time scope; no-redirect and unobserved labels remain historical.",
+    "path": "inherited-source-scope.json",
+    "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+  },
+  "installedPackages": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "llhttp",
+      "version": "9.4.4-r0"
+    }
+  ],
+  "newCustodyRows": 0,
+  "noticeInventoryComplete": false,
+  "onlyThreeCapacityConstantsChanged": true,
+  "originalAuthenticatorCollectHelpersImportsAndTransportUnchanged": true,
+  "originalCustodyScopeIsInherited": true,
+  "originalLedgerOrAcceptedSetReconstructed": false,
+  "originalReferenceAuditReplayed": false,
+  "originalSourceScope": {
+    "bytes": 6226,
+    "gitBlobID": "19075cd7a7e8df3566db71273f7ed879aaabc19f",
+    "gitCommit": "d56aa71a5fa7c4b62d8ff1c74074fad9ef218f14",
+    "path": "docs/runtime/linux/llhttp-archive-source-20261209/source-scope.json",
+    "sha256": "4c73c3cc3e99f4fbd5c4fab10ec677fd3d1d8e63dd753190dcef3070e96db614"
+  },
+  "originalStrictRedirectScope": {
+    "bytes": 4228,
+    "gitBlobID": "450cb19517b060efb7840728d52bbf034c758395",
+    "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "path": "docs/runtime/linux/llhttp-redirect-source-20261209/source-scope.json",
+    "sha256": "d5b7d70d6f7e4602152d75ffbc6b6d3c7d7cb0c4f7c05b19daff8440db83307a"
+  },
+  "originalStrictRedirectSource": {
+    "bytes": 38663,
+    "gitBlobID": "d17bc134708d0852a930617e3120491958fb0d1a",
+    "gitCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "path": "docs/runtime/linux/llhttp-redirect-source-20261209/collect_llhttp_source.py",
+    "sha256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd"
+  },
+  "prior302ResultRemainsFailed": true,
+  "productAcceptance": false,
+  "r2FailureReference": {
+    "archiveInspectionReached": false,
+    "bodyFileCreated": false,
+    "bodyIdentitySynthesized": false,
+    "canonicalRootIntake": {
+      "bytes": 9167,
+      "gitBlobID": "5f63141279b904a9445c450413ae902429d5588e",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/llhttp-redirect-results-20261209/root-intake.json",
+      "sha256": "78b65f419182c208271d530ed28f8b3f24980861bfe4a675c495c73c78221cfc"
+    },
+    "closedSafeLedger": {
+      "bytes": 1312,
+      "gitBlobID": "87ac5ec86d48489aa8c203b9c94e57ab570c21b9",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/llhttp-redirect-results-20261209/ledger-delta.json",
+      "sha256": "191f6b4f1317d3bd378232e49aa05d9180a393caab5b13b85660c0b5b62f9fbf"
+    },
+    "closedSafeOutcome": {
+      "bytes": 2748,
+      "gitBlobID": "6f62cd5c3160ee40b93a97fd7f54fe8f98c87076",
+      "gitCommit": "f16766024dbfb4da8f7339764966d3b7bbfc01f4",
+      "path": "docs/runtime/linux/llhttp-redirect-results-20261209/closure.json",
+      "sha256": "693afed62f7eacbe636fa568f4b7fff0f7a9202c03c661b70109c09e28a83374"
+    },
+    "collectorSHA256": "ecaa47808c58e23fd3cb10c6b30a92ae3819ddaa52252f437d88e6d9b86d89dd",
+    "completeBodyOrRecipeChecksumQualified": false,
+    "declaredContentLengthBytes": 141114614,
+    "declaredLengthIsNotMeasuredReceivedSize": true,
+    "exactPermittedFollows": 1,
+    "failure": {
+      "message": "HTTP archive length outside cap",
+      "type": "Refusal"
+    },
+    "historicalFirstAttemptAccepted": 235,
+    "historicalRedirectSourceAccepted": 235,
+    "httpStatuses": [
+      302,
+      200
+    ],
+    "independentResultPeerSHA256": "d1a832b4b9ceb1908a7d393c65a768e1af3941b045d44dcbde2dbd87fbcc4a28",
+    "memberOrNoticeOutput": false,
+    "originalCompressedCapBytes": 8388608,
+    "originalFailuresAndPendingFieldsUnchanged": true,
+    "originalRuntimeNumericTokens": "Not transcribed or reserialized here; existing safe result remains authoritative.",
+    "planSHA256": "6e061c1e45d252c464a1401f3eb3e8c2bad5d14e35cfc82080f0c358fc1c64e7",
+    "r2ActualAcceptedAfter": 237,
+    "r2ActualAcceptedBefore": 237,
+    "rawRecordsOrBodyReopened": false,
+    "requestAttempts": 2,
+    "responseBodyBytesRead": 0,
+    "retries": 0,
+    "rowsAdded": 0,
+    "schema": 1,
+    "scope": "Already accepted safe r2 header-stage refusal; no raw operation/body or original audit replay.",
+    "sourceCommit": "6c7f4d48f246c6f51ad574dbb2ec7d029933c4d3",
+    "total": 266,
+    "unresolved": 29,
+    "wholeOriginalNodeCommitArchiveRequired": true
+  },
+  "rawBuilddirDeclaration": "builddir=\"$srcdir/node-$_nodejs_commit/deps/llhttp\"",
+  "rawNodeCommitDeclaration": "_nodejs_commit=\"e9c277643b0249c50f6e6de5413be8a88ea11b6a\"",
+  "redirectPolicy": {
+    "bytes": 3642,
+    "path": "root-policy/llhttp-fixed-redirect-policy.json",
+    "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+  },
+  "requests": 0,
+  "schema": 1,
+  "selectedRow": {
+    "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+    "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "originPackage": "llhttp"
+  },
+  "sourceBaseCommit": "68b40977156ad26ad62edefba0be43a6277bfb72",
+  "sourcePreparationLabelsMeaning": "Inherited source-time235 and fixed-policy-unobserved labels remain historical. The accepted r2 two-response header refusal is separately bound. Any future r3 response and archive remain unobserved.",
+  "sourceTimeCustody": {
+    "accepted": 235,
+    "added": 0,
+    "pendingBashAndHDRResultsCounted": false,
+    "total": 266,
+    "unresolved": 31
+  },
+  "sourceToBinaryCorrespondence": false,
+  "status": "FROZEN_SOURCE_PENDING_INDEPENDENT_REVIEW_NO_OPERATION",
+  "subtreeIsNotSeparateArtifact": true,
+  "targetImports": 0,
+  "tests": 0,
+  "transportReuse": {
+    "collectEqualToClosedHDRExceptSuccessLabel": true,
+    "mainEqualToClosedHDRExceptUnitAndFilename": true,
+    "newRuntimeAcceptance": false
+  },
+  "unit": "UNIT7_LLHTTP_STRICT_REDIRECT_CAPACITY_SOURCE_R3",
+  "wholeInitialSourceDeclaration": "source=\"nodejs-$_nodejs_commit.tar.gz::https://github.com/nodejs/node/archive/$_nodejs_commit.tar.gz\"",
+  "wholeLiteralChecksumUniverse": [
+    {
+      "custody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "declarationStartLine": 36,
+      "declaredSHA512": "c571fd3d660f574a410dffd064696f87fbae3a53dfb4ca5171973f75f7c0d6c58dc1e30d16fea1d035d183df669726a6f75028cffca6923cb209e63262a99172",
+      "filename": "nodejs-e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+      "filenameHintOnly": "archive_filename_hint"
+    }
+  ],
+  "wholeNodeCommitArchiveNotNodeReleaseArchive": true,
+  "wholeNodeRootMustNotBeReplacedByLLHTTPSubtree": true
+}

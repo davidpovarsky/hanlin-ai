@@ -1,0 +1,430 @@
+{
+  "acceptance": {
+    "G4Complete": false,
+    "SwiftBrokerAccepted": false,
+    "bothAppsEndToEndAccepted": false,
+    "currentObservation": "NOT_RUN",
+    "embeddedNodeMobileAccepted": false,
+    "exactNode2450Accepted": false,
+    "licensingOrG0Approved": false,
+    "performanceOrRoutingAccepted": false,
+    "physicalMatrixAccepted": false,
+    "securityClearance": false,
+    "sourceQualifiedOnly": true
+  },
+  "assertions": [
+    {
+      "mechanism": "Original fixture holds its own real filesystem spool rm await. Original Host starts a real Worker, real stdout reaches spool, and real loopback HTTP attaches. After actual owner Stop enters stopping/stopped, stream.ended must resolve naturally before the barrier is released; no client abort is used as success. Exact Unicode output and final stopped state are asserted.",
+      "name": "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal"
+    },
+    {
+      "mechanism": "Original fixture holds its own real appendFile completion after persistence. It asserts two genuine stdout frames were observed in one Worker batch, attaches the real event stream, releases the original persistence barrier, then asserts older-spool followed by next-frame output exactly and natural end after Stop.",
+      "name": "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+    }
+  ],
+  "availabilityFromClosedEvidence": {
+    "freshProbePerformed": false,
+    "lockedDependencyCount": 166,
+    "macRoute": "Mac1 existing authenticated desktop staging. No GCP toolchain/staging qualified.",
+    "newDownloadsNeededBySource": false,
+    "nodeAndDependenciesRehashedNow": false,
+    "nodeTypes": "24.5.2",
+    "selectedManifestRecords": [
+      {
+        "bytes": 11584,
+        "gitID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+        "gitMode": "100644",
+        "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/Tests/mcp-event-stream-lifetime.test.mjs"
+      },
+      {
+        "bytes": 45339,
+        "gitID": "0be3b0b7d35b1b4ce0a54f2f2747668188af3428",
+        "gitMode": "100644",
+        "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/host.mjs",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/host.mjs"
+      },
+      {
+        "bytes": 823,
+        "gitID": "2847ee2bf2baaa008085358505565e816c6619e4",
+        "gitMode": "100644",
+        "sha256": "6c558bb28dae24ea4582450a0af7067bbbb7cee9d675e6ccb047ce3140eebffb",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/mcp-framing.mjs",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/mcp-framing.mjs"
+      },
+      {
+        "bytes": 74848,
+        "gitID": "ccea3044b5412094f6305cd1cb93e18116cc3224",
+        "gitMode": "100644",
+        "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/package-lock.json"
+      },
+      {
+        "bytes": 816,
+        "gitID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+        "gitMode": "100644",
+        "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968",
+        "sourcePath": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "sourceRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+        "stagedPath": "Host/package.json"
+      },
+      {
+        "bytes": 11363,
+        "gitID": "9370601ea228d348f9747b0885f2dacf42c81753",
+        "gitMode": "100644",
+        "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+        "sourcePath": "Scripts/Runtime/linux-poc/candidate_identity.py",
+        "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+        "stagedPath": "original-poc/candidate_identity.py"
+      },
+      {
+        "bytes": 18624,
+        "gitID": "51654ca6be91b49cef0c08d6fc41ddcd87bfbbb4",
+        "gitMode": "100644",
+        "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+        "sourcePath": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+        "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+        "stagedPath": "original-poc/rehearsal_driver.py"
+      },
+      {
+        "bytes": 25105,
+        "gitID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+        "gitMode": "100644",
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+        "sourcePath": "Scripts/Runtime/linux-poc/run_poc.py",
+        "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+        "stagedPath": "original-poc/run_poc.py"
+      },
+      {
+        "bytes": 35819,
+        "gitID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+        "gitMode": "100644",
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+        "sourcePath": "Scripts/Runtime/linux-poc/vmm_driver.py",
+        "sourceRevision": "e9feb4fc9df42a106d963e7ff796710518388fbd",
+        "stagedPath": "original-poc/vmm_driver.py"
+      }
+    ],
+    "sourceManifest": {
+      "bytes": 71780,
+      "gitBlobID": "d84da999feeffc4a173fd23a88af1ffae0d7f4d4",
+      "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/source-manifest.json",
+      "ref": "db97a082004248672ec99e5380e43da5590c5527",
+      "sha256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+    },
+    "stagedSourceCount": 162,
+    "stagingSurvivedOriginal13": "Closed original operations record 162 unchanged source files and unchanged installed lock. This is prior custody evidence, not a fresh availability/resource observation.",
+    "typeScript": "6.0.3"
+  },
+  "disposition": "ONE_ORIGINAL_HOST_GROUP_SOURCE_QUALIFIED_FOR_ROOT_REVIEW",
+  "fixtureBoundaries": {
+    "externalNetworkOrDeviceRequired": false,
+    "fixtureAuthoredByMaintainedOriginalSource": true,
+    "fixtureTimings": {
+      "afterHookMilliseconds": 15000,
+      "childExitAttempts": 2,
+      "childExitWaitMilliseconds": 5000,
+      "hostReadyMilliseconds": 15000,
+      "ownerStoppingWaitMilliseconds": 10000,
+      "perTestMilliseconds": 60000,
+      "requestMilliseconds": 20000,
+      "spoolWaitMilliseconds": 15000
+    },
+    "network": "Only explicit selected-fixture URLs are http://127.0.0.1:<actual Host ready port>. Per-fixture random token remains private. No external package install/fetch requested by this fixture. No OS egress-denial guarantee is claimed.",
+    "physicalDeviceRequired": false,
+    "simulatorRequired": false,
+    "sourceUnchanged": true,
+    "successfulFixtureEvidence": "Original TAP assertions and per-test Owned Host fixture closure diagnostics. Successful fixture cleanup removes its temporary root; no complete persisted HTTP/IPC stream transcript is promised.",
+    "temporaryFilesystemHook": "Only inside the owned Host child, targeting the exact private spool root and mcp-output- filenames. It holds original fs calls and observes original MCPLineFrames output; it does not replace HTTP/Worker/lifecycle implementation.",
+    "temporaryRoot": "fs.mkdtemp under os.tmpdir(); future root invocation must bind TMPDIR to its own fresh workspace."
+  },
+  "noRootMutation": true,
+  "noRuntimeOrNetworkOperations": true,
+  "originalMatrix": {
+    "bytes": 588547,
+    "comparisons": 424,
+    "entryMeaning": "Existing benchmark-evidence argument validates/collects saved evidence; it is not a host test command.",
+    "existingEntry": "Scripts/Runtime/run_runtime_tooling_acceptance.py --benchmark-evidence docs/runtime/linux/benchmark-current.json",
+    "gitBlobID": "40be4e8c2ef0e19606c167fffae32bdcd80a2963",
+    "hostEvidenceCannotReplacePhysicalRow": true,
+    "mappingLimit": "The selected original fixture exercises event-stream replay/lifetime aspects only; it does not implement or close the full physical mcp-stream-reconnect workload.",
+    "obligations": 1052,
+    "operatingSystems": [
+      "iPadOS 26",
+      "iPadOS 27"
+    ],
+    "path": "docs/runtime/linux/benchmark-current.json",
+    "plannedEngines": 14,
+    "primaryDevice": "iPad Air M3",
+    "relevantOriginalRows": [
+      "hanlin-ai/hanlin.node/mcp-stream-reconnect/baseline/cold/1",
+      "hanlin-ai/hanlin.node/mcp-stream-reconnect/baseline/warm/1"
+    ],
+    "sha256": "04e6df576fa19312f86830556c4fd1eb9d5c3168a8e9dbc5840887f7b6085c78"
+  },
+  "originalPackageManifest": {
+    "bytes": 816,
+    "gitBlobID": "37a539d83cc91716ea585fd1eb443a987c2b92b4",
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+    "ref": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+  },
+  "originalTestSource": {
+    "bytes": 11584,
+    "gitBlobID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+    "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-event-stream-lifetime.test.mjs",
+    "ref": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756"
+  },
+  "priorCoverage": {
+    "coveredPasses": 13,
+    "excludedOtherWork": [
+      "70 current0804 native/VMM invocations",
+      "70 historical iSH/0801 observations",
+      "ordinary seven-tool guest compatibility",
+      "0801 soak",
+      "Simulator/physical tests"
+    ],
+    "newProposedAssertions": 2,
+    "sameGroupReplayed": false,
+    "scope": "Unexecuted in the retained original desktop Host cohort. No claim is made that the fixture has never been run by any other owner/CI. Existing Simulator heavy-QA receipts are already executed, Simulator-scoped, and excluded.",
+    "selectedFileAbsentFromAllFourPriorCommandArgv": true,
+    "source": [
+      {
+        "bytes": 5399,
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "--test-name-pattern=^(actual Worker interruption retains its cause and full output through reopen|explicit timeout retains partial output and is distinct from user cancellation|explicit cancellation terminates the actual worker and retains partial output)$",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+        ],
+        "gitBlobID": "045c54bf0531617a9abbd6e817175c17ee65d054",
+        "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-lifecycle-operation.json",
+        "ref": "db97a082004248672ec99e5380e43da5590c5527",
+        "sha256": "874d90ec428cdc10705a63fec7c2df1b4e156f8f4a0914985cd7a9b2967dbfd1",
+        "sourceFilesAfterUnchanged": 162,
+        "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+        "tapSummary": {
+          "cancelled": 0,
+          "fail": 0,
+          "pass": 3,
+          "skipped": 0,
+          "suites": 0,
+          "tests": 3,
+          "todo": 0
+        }
+      },
+      {
+        "bytes": 4528,
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs"
+        ],
+        "gitBlobID": "ad30301c4ba2151d4220f9e130e7e5d140c38e8f",
+        "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-mcp-ordering-operation.json",
+        "ref": "db97a082004248672ec99e5380e43da5590c5527",
+        "sha256": "1986d4e117560823b13a8b829855b63c73f7a30f8a4f282b88daf29dc5eaf0c7",
+        "sourceFilesAfterUnchanged": 162,
+        "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+        "tapSummary": {
+          "cancelled": 0,
+          "fail": 0,
+          "pass": 5,
+          "skipped": 0,
+          "suites": 0,
+          "tests": 5,
+          "todo": 0
+        }
+      },
+      {
+        "bytes": 5214,
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "--test-name-pattern=^(actual project compiler preserves >128 argv values, emits files and reports locked compiler identity|compiler diagnostics are preserved with actual failing exit and no emitted JavaScript)$",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/typescript-jobs.test.mjs"
+        ],
+        "gitBlobID": "2c34c04a1a47b649f7e155616478823aa997ae48",
+        "path": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-typescript-operation.json",
+        "ref": "db97a082004248672ec99e5380e43da5590c5527",
+        "sha256": "c1eb1d7860031835f592040760984bce89455024459beebb78235528b9ee5e4c",
+        "sourceFilesAfterUnchanged": 162,
+        "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+        "tapSummary": {
+          "cancelled": 0,
+          "fail": 0,
+          "pass": 2,
+          "skipped": 0,
+          "suites": 0,
+          "tests": 2,
+          "todo": 0
+        }
+      },
+      {
+        "bytes": 7211,
+        "command": [
+          "/usr/bin/nice",
+          "-n",
+          "19",
+          "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-reporter=tap",
+          "--test-name-pattern=^(actual CLI Worker resolves extensionless scripts and directory mains using Node resolution|actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout|CLI cancellation stops the actual main and retains partial output; launch environment is frozen)$",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/cli-entry-resolution.test.mjs",
+          "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/execution-jobs.test.mjs"
+        ],
+        "gitBlobID": "a90f7507089b386ac7b6a22f86214bb063c6ef02",
+        "path": "docs/runtime/linux/g4-original-node-cli-results-20261209/original-receipts/g4-node-cli-alternate-24221-operation.json",
+        "ref": "db97a082004248672ec99e5380e43da5590c5527",
+        "sha256": "98576d995e8b24dac7ad4fcefab6b29292ec20f0af0ae1b6b7a403646c2555e6",
+        "sourceFilesAfterUnchanged": 162,
+        "status": "ORIGINAL_SELECTED_HOST_FIXTURE_PASS",
+        "tapSummary": {
+          "cancelled": 0,
+          "fail": 0,
+          "pass": 3,
+          "skipped": 0,
+          "suites": 0,
+          "tests": 3,
+          "todo": 0
+        }
+      }
+    ]
+  },
+  "readerLimitations": [
+    "No native/helper/test imports or executions occurred.",
+    "All source and receipts came from existing immutable Git objects or the reader's earlier saved matrix copy.",
+    "The initial broad filename-only discovery exceeded a display bound and stopped; a narrower source-only reader followed. One large metadata display was truncated after its complete remote JSON was already retained; no source/operation replay was used to recover that display.",
+    "The large-transport source was inspected as an alternative only; it is not selected or authorized."
+  ],
+  "requiredBeforeRootDispatch": [
+    "Root separately authorizes one execution and creates a fresh owned result/TMPDIR; do not reuse receipt stems or replay prior groups.",
+    "Root binds the actual maintained source/fixture, authenticated Node binary, existing 162-file source manifest, installed lock and reviewed invocation at launch. Fail if input mismatch or missing.",
+    "Root applies measured capacity/ownership checks and the original finite guard; source preparation performs no resource/process/device probe.",
+    "A minimal existing-invocation identity/profile adaptation is still required: new owned paths/stem, this one test file, exact two names/expected count, mcpEvidence=false, no test-name pattern. Existing shared guard and original fixture must remain unchanged.",
+    "Preserve first failure, actual raw stdout/stderr/TAP, original fixture closure diagnostics and source/lock before-after identities. No fallback, toolchain upgrade, source patch or automatic rerun."
+  ],
+  "reuseAndLimits": {
+    "callerCancellationSeconds": 200,
+    "commandSeconds": 180,
+    "existingFreshWorkspaceInvocationSHA256": "ce7f2d98c1860489f8f534639cd045cd9f497b295379153bb2fc2a5ad61c44dd",
+    "existingFreshWorkspaceInvocationSource": "docs/runtime/linux/g4-original-node-cli-results-20261209/original-receipts/g4-node-cli-alternate-24221-invocation.py",
+    "limitCaveat": "Original guard source and cleanup semantics are reused unchanged. Its 16-second thread.join call is not a guarantee that all filesystem accounting has terminated. Sampled process/storage observations are not peak/host-wide clearance.",
+    "maxOwnedAllocatedBytes": 2147483648,
+    "maxOwnedGroupRSSBytes": 4294967296,
+    "maxRawLogBytes": 33554432,
+    "minimumHostFreeDiskBytes": 6442450944,
+    "minimumRuntimeMemoryPressureFreePercent": 20,
+    "noHardObserverJoinClaim": true,
+    "noIdleOrJobCountGate": true,
+    "originalInitialFreeDiskBytes": 8589934592,
+    "originalInitialMemoryPressureFreePercent": 40,
+    "originalInvocationSHA256": "c9b44f59db3e310d0958f6bc60af1d42c9a44e453f4bcee832905a8fb4f07320",
+    "originalInvocationSource": "docs/runtime/linux/g4-original-node-host-results-20261209/original-results/receipts/g4-node-lifecycle-invocation.py",
+    "proposedOuterSeconds": 240,
+    "sampleSeconds": 1,
+    "sharedGuardIdentities": {
+      "Scripts/Runtime/linux-poc/run_poc.py": {
+        "bytes": 25105,
+        "gitBlobID": "37d6f4e1097c59ea011360221f9071fbf0e91eca",
+        "path": "Scripts/Runtime/linux-poc/run_poc.py",
+        "ref": "db97a082004248672ec99e5380e43da5590c5527",
+        "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578"
+      },
+      "Scripts/Runtime/linux-poc/vmm_driver.py": {
+        "bytes": 35819,
+        "gitBlobID": "c2bbc9a105ffe46acb69db9e0265b761e08393b9",
+        "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+        "ref": "db97a082004248672ec99e5380e43da5590c5527",
+        "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+      }
+    }
+  },
+  "schema": 1,
+  "selectedOriginalGroup": {
+    "command": [
+      "/usr/bin/nice",
+      "-n",
+      "19",
+      "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "--test",
+      "--test-concurrency=1",
+      "--test-reporter=tap",
+      "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-event-stream-lifetime.test.mjs"
+    ],
+    "engineID": "hanlin.node",
+    "expectedCancelled": 0,
+    "expectedFail": 0,
+    "expectedPass": 2,
+    "expectedSkipped": 0,
+    "expectedTodo": 0,
+    "file": "Tests/mcp-event-stream-lifetime.test.mjs",
+    "gitBlobID": "dd6fe0d78010f08e2e0e9fba8ec7f823ea64d6d7",
+    "guardModified": false,
+    "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+    "lockedInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+    "mcpEvidence": false,
+    "names": [
+      "pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal",
+      "pending MCP attachment preserves older spool before the next frame in the same Worker batch"
+    ],
+    "newCampaignCreated": false,
+    "newWorkDirectoryCreatedOrProbed": false,
+    "node": {
+      "actualAvailableVersionFromClosedReceipts": "24.22.1",
+      "declaredHostVersion": "24.5.0",
+      "exactDeclaredVersionAcceptance": false,
+      "path": "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+      "sha256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329"
+    },
+    "originalGuard": {
+      "cancellationDeadlineSeconds": 200,
+      "entry": "guarded_invoke",
+      "path": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/original-poc/vmm_driver.py",
+      "proposedOuterSeconds": 240,
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "timeoutSeconds": 180
+    },
+    "originalHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+    "originalSourceRef": "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "pattern": null,
+    "physicalMatrixRowsExecuted": false,
+    "proposedNewOwnedWorkDirectory": "/Users/m1/builds/hanlin-linux-g4-node-mcp-event-stream-lifetime-ff770f81-r1",
+    "proposedReadOnlyStaging": "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1",
+    "proposedStem": "g4-node-mcp-event-stream-lifetime",
+    "rootAloneDispatches": true,
+    "schema": 1,
+    "sha256": "f1d49c40fba7fdd317b13944e6db299da77bbe6b047c3face94bc91938a67756",
+    "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+    "sourceModified": false,
+    "status": "SOURCE_QUALIFIED_PROPOSAL_NOT_EXECUTED_NOT_AUTHORIZED",
+    "testsExecuted": false,
+    "wrapperAdaptationStillRequired": true
+  },
+  "sourceRootSnapshot": "db97a082004248672ec99e5380e43da5590c5527",
+  "status": "SOURCE_ONLY_NO_EXECUTION"
+}

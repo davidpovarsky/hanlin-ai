@@ -1,0 +1,377 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualCollectionAuthorized": false,
+  "actualNghttp2ArchiveNoticeAndOutput": "UNKNOWN_NOT_RUN",
+  "aportsRecipeSHA256": "4211a7593ef71e0f1461a79e0289856d724174013e1d92c875bb29a2687ab1eb",
+  "aportsRevision": "f1de02360edd4c640f0661262a930f4cad6c2c2f",
+  "archiveCollectionAttempted": false,
+  "archiveFilename": "nghttp2-1.71.0.tar.xz",
+  "archiveReadsOrParses": 0,
+  "archiveRootObserved": false,
+  "authenticatorCalls": 0,
+  "bodyReadCalls": 0,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreCapsNotObservedSizes": true,
+  "buildInputCompletenessEstablished": false,
+  "closedNghttp2HostedSourcePeer": {
+    "bytes": 15842,
+    "sha256": "e8df6c1f26068770758f9da7f8b64c97f7737070e6a17ef4aa38a0a4b09065de"
+  },
+  "closedNghttp2OuterPeer": {
+    "bytes": 6530,
+    "scope": "Original GCP UNIT7 identity/lifecycle source review only.",
+    "sha256": "e29c2e76fd999c2b23d3898ab74895da4e07957f9b53db18b68df4faac79ab9a"
+  },
+  "closedNghttp2SourcePeer": {
+    "bytes": 16050,
+    "scope": "Original nghttp2 collector/reference source review only; no hosted execution credit.",
+    "sha256": "f1e9883c0370727d996bec511f495ad740cc25552c061da6587e71a1fbf6aa3f"
+  },
+  "collectorSHA256": "890f30c892463d23ab9d95b4ffd7a2214cd7c1286298741e0b82af53176b2f7f",
+  "completeCorrespondingSource": false,
+  "compositionAuthority": "Root expressly authorized the four exact diagnostic insertions into the complete closed nghttp2 collector; only diagnostic identity/path labels additionally change.",
+  "currentAuthority": {
+    "accepted": 240,
+    "basis": "Root-supplied current task counts only; no current Git or accepted-set query. The donor historical239/27 authority is preserved in private original inputs.",
+    "newRows": 0,
+    "total": 266,
+    "unresolved": 26
+  },
+  "declaredLicenseExpression": "MIT",
+  "declaredLicenseIsClearance": false,
+  "diagnosticMechanism": {
+    "boundEarlyReturn": {
+      "bytes": 597,
+      "sha256": "2f9d307529f177e91d6262f39c86c5e4bc30a90094984e0f3c1c994645136c90"
+    },
+    "cap": {
+      "bytes": 24,
+      "sha256": "72c3995e923e145aa161fae48b6725129099c41579de7b2b32d89888b2f0458d"
+    },
+    "donorCollector": {
+      "bytes": 33877,
+      "sha256": "8a6dd1b3e988a49ce2198a4962e208b12ce9e521523fc9401b1fa1df876ba30e"
+    },
+    "donorPolicy": {
+      "bytes": 1986,
+      "sha256": "2bd860f8a22dc58b79479be0ddd26dfb37d850ab5a47a263f182f7167f8ef123"
+    },
+    "locationBlock": {
+      "bytes": 2118,
+      "sha256": "79a1c24a1c109da0239fa4a483d6fb080423360fe602bfde04a6378184312a15"
+    },
+    "originalEarlyReturn": {
+      "bytes": 596,
+      "sha256": "559a52ac67d0e0bc16f16a19978676c67b256673ac44fff959301d4810fadc09"
+    },
+    "planGuard": {
+      "bytes": 200,
+      "sha256": "d7e27f38cf2f5ffc50a5a460efa22786e1830ab11fd4d7100dd66311dca59724"
+    }
+  },
+  "diagnosticPolicy": {
+    "HTTP200IsNotArchiveAcceptance": true,
+    "actualAuthorized": false,
+    "alternateURLs": 0,
+    "archiveCollectionAttempted": false,
+    "bodyReadCalls": 0,
+    "captureOrHeaderError": "Original error/timeout/closeout behavior remains FAILED; a retained private trace does not make a failed diagnostic accepted.",
+    "completionMeaning": "The diagnostic observed admitted primary headers and original Content-Length field parsing only. Empty/multiple/oversize Location outcomes remain explicit and do not qualify a follow target.",
+    "headerAccounting": "Original sum(len(name)+len(value)+4)<=65536 returned-string accounting units, unchanged; not newly asserted as a raw-wire byte cap.",
+    "maximumGETAttempts": 1,
+    "maximumLocationValueBytes": 8192,
+    "mode": "PRIMARY_RESPONSE_HEADER_OBSERVATION_ONLY",
+    "noCurrentOrPriorDestinationInference": true,
+    "noURLParsingNormalizationDestinationSelectionOrContact": true,
+    "originalURL": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+    "outcomes": [
+      {
+        "completeValueRetained": false,
+        "fieldCount": 0,
+        "outcome": "NO_LOCATION_FIELD"
+      },
+      {
+        "completeValueRetained": true,
+        "fieldCount": "exactly1",
+        "outcome": "SINGLE_COMPLETE_LOCATION_VALUE_RETAINED",
+        "utf8Bytes": "0..8192"
+      },
+      {
+        "completeValueRetained": false,
+        "fieldCount": "exactly1",
+        "outcome": "SINGLE_LOCATION_EXCEEDS_CAP_VALUE_NOT_RETAINED",
+        "utf8Bytes": ">8192"
+      },
+      {
+        "completeValueRetained": false,
+        "fieldCount": ">1",
+        "outcome": "MULTIPLE_LOCATION_FIELDS_VALUES_NOT_RETAINED",
+        "retained": "Ordered index/length/SHA256 identities only"
+      }
+    ],
+    "privateEvidenceFilename": "location-evidence.private.json",
+    "redirects": 0,
+    "retries": 0,
+    "rootOnlyActual": true,
+    "schemaVersion": 1,
+    "sourceCustodyQualified": false,
+    "valueSemantics": "UTF-8 identity of unchanged HTTPResponse.getheaders() values; not raw wire bytes"
+  },
+  "diagnosticPolicySHA256": "89fe13f8d43f128fa4f9d4507eddbc764c71a657bceedd2d48a4bf4f07652673",
+  "distributionAllowed": false,
+  "donorCAresFailureAnd238ContextHistoricalOnly": true,
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "expectedRootDirectory": "nghttp2-1.71.0",
+  "expectedRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+  "expectedSHA512": "3e8702d86ce7fd85e578bf04fcf1283a090d369e9d6530144212726c07c70a5efc53afde16bac877ffc7e8ea7eabc65868e9156e67ce7c424ab5849f4f79cac0",
+  "fixedLiteralSubstitutionCounts": {
+    "pkgverInSelectedURL": 2
+  },
+  "fixedSourcePolicySHA256": "b95cc8a7f5a611d6353438b7106f4ded962743fe53acaff0467269939b77b26e",
+  "frozenNghttp2GCPPreparation": {
+    "collector": {
+      "bytes": 34897,
+      "sha256": "ea16415f60f5723cbdfe5ad868f49985e3751b92b143ae2a98672be65820453d"
+    },
+    "entry": {
+      "bytes": 3841,
+      "sha256": "8478c7867fdda3cbe91b0b1579ff7fe4992fa2a769d28fcda9ddccfa53189257"
+    },
+    "freeze": {
+      "bytes": 4299,
+      "sha256": "b69546d7d06a575a005d391d6ae9b4b3fc586685f2625fa8167b47db768d67df"
+    },
+    "historicalParent": "71b3c8bf19a427573d7b3cde2b2422b1113d8525",
+    "historyPreserved": true,
+    "plan": {
+      "bytes": 7738,
+      "sha256": "4b0a5d6a4d00a3204b48bc53f03c297d99731d0931cf76b195c3c962340e31a3"
+    },
+    "sourceCommit": "91d21879181c82157371ad74d4114de1b00c0238",
+    "stageRecord": {
+      "bytes": 4701,
+      "sha256": "beff5898fc68692d056489405570c09982fd61086eaa9d44ec6db69afcd1a035"
+    }
+  },
+  "futurePaths": "NOT_PROBED_OR_CREATED",
+  "genuineReferenceObjectAvailability": "The original genuine seven-reference/native-read protocol is unchanged. Root must bind the already-existing correct nghttp2 transport to the later diagnostic entry; this source task does not reopen a pack, re-export objects or qualify live availability.",
+  "historicalPriorUseStatus": "UNKNOWN_NO_EXACT_ACTUAL_STATUS_RECORD_RECOVERED",
+  "historicalPublicCommitLookup": {
+    "basis": "Root-reported19:09 official commit lookup, not repeated by this author; no source-absence or permission inference.",
+    "repeated": false,
+    "reportedResult": "422 NoCommit",
+    "sourceCommit": "91d21879181c82157371ad74d4114de1b00c0238"
+  },
+  "hostedBindingMechanismLineage": {
+    "freeze": {
+      "bytes": 5978,
+      "sha256": "d91b52a70841d3b92247ed8c153aab042074d7d9c0f56fc0e36ee89b175ea59b"
+    },
+    "scope": "Closed Curl four-literal hosted profile and original UNIT7 template, following the established Pax mechanism; no Curl archive/runtime acceptance transferred.",
+    "sourcePeer": {
+      "bytes": 18452,
+      "sha256": "2f6b37c84d592276576713d323696004ab152467cc1531a3553a7a42fc12e0fa"
+    }
+  },
+  "hostedInterpreterAndCodecQualification": "No runtime capability or codec action is performed here. The original standard-library lzma import and policy guard stay in source; all XZ/tar/body paths are statically unreachable after the diagnostic return.",
+  "immediateXZDonor": {
+    "closedSourcePeer": {
+      "bytes": 25425,
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    },
+    "collector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "plan": {
+      "bytes": 6661,
+      "sha256": "3d366ffc22fa55c65b003f10726ed4b5bb3e88954f6ba424aa0a55b1ab9317af"
+    }
+  },
+  "inheritedCurrentAuthorityQualification": "The original240/266/26 currentAuthority and241/266/25 rootProvidedCurrentAuthority blocks remain exact historical source-preparation metadata. The separate rootDiagnosticContext records current root-supplied242/266/24 and adds0; no accepted-set query occurred.",
+  "inheritedNghttp2ArchivePlanIsHistorical": true,
+  "inheritedPolicyQualification": "The byte-exact fixed-source-policy retains its historical initial-GCP rootPolicyAuthority. Root selected the same unchanged unobserved filename-derived root and HTTP/XZ policy for this distinct initial hosted profile.",
+  "inheritedSourceTimeFieldsHistoricalOnly": true,
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "MIT",
+      "name": "nghttp2-libs",
+      "version": "1.71.0-r0"
+    }
+  ],
+  "interpreter": "/usr/bin/python3",
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "legalClearance": false,
+  "maximumLocationValueBytes": 8192,
+  "nativeExecutions": 0,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "newProfileActualStatus": "NOT_RUN",
+  "newWorkflowOrJobAuthored": false,
+  "noticeInventoryComplete": false,
+  "originalArchivePolicyRole": "Byte-exact inherited-archive-source-policy.json retains original HTTP200-only archive and XZ/root rules as history and dormant source constraints; it is not changed to accept302 and grants no archive acceptance in this diagnostic.",
+  "originalBuildDirectoryDeclarations": [],
+  "originalCAresDiagnosticPeerBody": "UNAVAILABLE_IN_RECOVERED_SIX_FILES; donor reuse proof and Libpsl peer identity are historical attribution, not a newly read C-ares review.",
+  "originalMacTemplate": {
+    "closedPeer": {
+      "bytes": 18520,
+      "sha256": "ce9f986e9bda81a3b204782923d37993d871ba05d47205e31f4977a396a4b3a7"
+    },
+    "collector": {
+      "bytes": 31938,
+      "sha256": "dcb268ed9bbcf6d5db62c332126c403a90e4a1e6b1dc8f47c55f3e9c8a5c6955"
+    },
+    "plan": {
+      "bytes": 7285,
+      "sha256": "2da79273eae140f59a795d6287b4adb662ad9dc9af4561af97102849e874e632"
+    }
+  },
+  "originalRecordNumericalLexemesPreserved": "All copied original metadata bytes remain unchanged. Six package-specific originals are retained exactly; the complete shared ledger is identified by original bytes/hash/Git binding and is not reopened or reserialized here.",
+  "outerPrepared": false,
+  "outerSourcePreparationState": "NOT_AUTHORED_PENDING_DIAGNOSTIC_SOURCE_PEER_AND_SEPARATE_ROOT_BINDING",
+  "outputDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-location-diagnostic-ci-execution-ff770f81-r1",
+  "packageInstallations": 0,
+  "plannedOwnedStorageAndMarginBytes": 167772160,
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "primaryLocationDiagnosticOnly": true,
+  "priorBlocker": {
+    "bytes": 11826,
+    "preservedUnchanged": true,
+    "resolution": "Root explicitly selected the exact two-token cardinality, fixed unobserved root and initial GCP paths; original missing-profile/prior-use history remains unchanged.",
+    "sha256": "7f1da8f82af4a933ae09370ecfe395223de7ed6da3254656c2059c46d673b325"
+  },
+  "priorNghttp2ActualFailureRecord": "NOT_READ_IN_THIS_SOURCE_TASK; no missing Location, current URL or historical failure content inferred.",
+  "productAcceptance": false,
+  "profile": "nghttp2-primary-location-diagnostic",
+  "proposedOuterDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-location-diagnostic-ci-dispatch-ff770f81-r1",
+  "prospectiveExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-nghttp2-location-diagnostic-ci-bound-ff770f81-r1",
+  "prospectiveExternalSentinelSeconds": 660,
+  "rawBuilddirDeclaration": null,
+  "rawRecipeSourceDeclaration": "source=\"https://github.com/nghttp2/nghttp2/releases/download/v$pkgver/nghttp2-$pkgver.tar.xz\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "780d542f318c71ef4e51227c30decd71c5bcdbb11998b08529e1d11c7b788b94",
+  "referenceBodiesReopenedOrAuthenticatorCalled": false,
+  "remainingRecipeInputsNotCollected": 0,
+  "resourceAdmission": "NOT_GRANTED_BY_SOURCE. Preserve original96MiB owned+64MiB margin/1GiB forecast and570/600/120/10/5/660 controls; fresh root hosted admission remains separate.",
+  "rootDiagnosticContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "accepted": 242,
+    "attribution": "Root-supplied current task context only; not a diagnostic source commit, runtime observation or new ledger.",
+    "newRows": 0,
+    "sourceS4": "deb24fea009211b1a038a1e2128d40b61bda8ec9",
+    "total": 266,
+    "unresolved": 24
+  },
+  "rootProvidedCurrentAuthority": {
+    "accepted": 241,
+    "basis": "Root-supplied current authority only; original GCP240/266/26 annotations stay unchanged.",
+    "newRows": 0,
+    "remainingVector": {
+      "bytes": 4685,
+      "sha256": "bc04a1ca3277a27118f1bdc1fa11bca83db221b92c0d33e5af425cff233937b1"
+    },
+    "total": 266,
+    "unresolved": 25
+  },
+  "rootRAMForecastBytes": 1073741824,
+  "rootSelectionDoesNotAuthorizeActual": true,
+  "routeSelection": "Root selected the existing hosted route for this distinct primary-header diagnostic source. Original archive profiles and any failures remain unchanged; no GCP diagnostic runtime, automatic retry/fallback, new job or second updater is selected.",
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimeSourceCommitBinding": "UNBOUND_PENDING_ROOT_DIAGNOSTIC_SOURCE_PUBLICATION",
+  "schema": 1,
+  "selectedSourceParentContext": {
+    "commit": "59aceaddf36c11e2dec575253ce01d8ec6f8d7f2",
+    "qualification": "Root supplied current Curl source S2 at this assignment. This is historical preparation context only; root must refresh the canonical parent before genuine nghttp2 source publication. The pending Curl workflow candidate is not nghttp2 runtime authority."
+  },
+  "singleRequestFailureDisposition": "The original diagnostic stops after admitted primary headers and original Content-Length multiplicity/integer parsing, for every status including200/302. It never reads an application body, follows, retries, selects a destination or accepts an archive. Header/capture/timeout/closeout errors remain FAILED.",
+  "sourceBaseAuthority": "New diagnostic source/parent/peer remain unbound. Root must qualify and publish genuine diagnostic source separately; existing S3/S4 identities are historical/contextual only.",
+  "sourceBaseCommit": null,
+  "sourceCodeExecuted": false,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourceCustodyQualified": false,
+  "sourceFilename": "collect_nghttp2_source.py",
+  "sourcePrefix": "docs/runtime/linux/nghttp2-location-diagnostic-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "SOURCE_ONLY_ORIGINAL_NGHTTP2_PRIMARY_LOCATION_DIAGNOSTIC_NOT_RUN",
+  "staticLocalInputsNotCollected": 0,
+  "storageDesign": "At most five original bounded JSON outputs: marker, frozen plan, reference bindings, private Location trace and receipt. Original8MiB metadata/file cap,100 owned paths,96MiB owned storage and64MiB free margin remain. No body/archive/tar/member/notice file is opened on the diagnostic path.",
+  "successfulReceiptStatus": "LOCATION_HEADER_DIAGNOSTIC_COMPLETE_NONACCEPTING",
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_NGHTTP2_PRIMARY_LOCATION_DIAGNOSTIC_HOSTED_R1",
+  "unreachableBodyAndCodecSourcePreserved": true,
+  "url": "https://github.com/nghttp2/nghttp2/releases/download/v1.71.0/nghttp2-1.71.0.tar.xz",
+  "wholeChecksumUniverseRows": 1,
+  "xzCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  },
+  "xzControlsExecuted": false,
+  "xzControlsExecutedMeaning": "No codec/control execution occurred in this preparation. The exact unchanged XZ function and closed source/control lineage are reused by identity; GCP controls/runtime proof is separately root-owned."
+}

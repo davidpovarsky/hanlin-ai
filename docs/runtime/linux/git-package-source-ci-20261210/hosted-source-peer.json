@@ -1,0 +1,275 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "allAuthorInputBytesAndStatsUnchanged": true,
+  "authorCorrectionRequested": false,
+  "authorFreeze": {
+    "bytes": 5131,
+    "sha256": "0dbca189e0de82d510a81893e78f0a882fe2373c5945e3a1ff66740e86fe3688"
+  },
+  "authorManifest": {
+    "bytes": 10319,
+    "sha256": "46922d441c8bd162eb61538b05157a29860125cc01c61706563689b620f90c57"
+  },
+  "authorPayloadsVerified": {
+    "bytes": 1246665,
+    "files": 54
+  },
+  "blockingFindings": [],
+  "candidate": {
+    "bytes": 91751,
+    "collector": {
+      "bytes": 35357,
+      "sha256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119"
+    },
+    "contract": {
+      "bytes": 8855,
+      "sha256": "7052790d4758ec86fad278151a8b4db690f5932c4419e1708ba1b7f7797cb34b"
+    },
+    "entry": {
+      "bytes": 7552,
+      "sha256": "df0af6c020fc59d0ebae108f72dd9ef9a96b7463c7e310f249578c37ab17483b"
+    },
+    "files": 11,
+    "plan": {
+      "bytes": 13559,
+      "sha256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+    }
+  },
+  "collectorChanges": [
+    {
+      "new": "'/home/runner/work/hanlin-ai/hanlin-ai'",
+      "old": "'/mnt/development/projects/hanlin-linux-git-package-xz-source-ff770f81'",
+      "sites": 1
+    },
+    {
+      "new": "'docs/runtime/linux/git-package-source-ci-20261210'",
+      "old": "'docs/runtime/linux/git-package-xz-source-20261210'",
+      "sites": 1
+    },
+    {
+      "new": "'/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-execution-ff770f81-r1'",
+      "old": "'/mnt/development/projects/hanlin-linux-git-package-archive-ff770f81-gcp-r1'",
+      "sites": 1
+    },
+    {
+      "new": "'UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1'",
+      "old": "'UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_GCP_R1'",
+      "sites": 1
+    }
+  ],
+  "distributionAllowed": false,
+  "environmentKeys": [
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_TERMINAL_PROMPT",
+    "LANG",
+    "LC_ALL",
+    "PATH",
+    "PYTHONDONTWRITEBYTECODE",
+    "PYTHONNOUSERSITE",
+    "TMPDIR"
+  ],
+  "environmentOnlyChangedValue": "TMPDIR",
+  "fullCollectorInverse": {
+    "bytes": 35383,
+    "sha256": "16ac93621bd806a9a6b004005e83b88cf033cfe23dc846d4131693c928be5bee"
+  },
+  "historical240AuthorityBlockPreservedAndExplicitlyQualified": true,
+  "independentProof": {
+    "bytes": 45184,
+    "path": "private/independent-static-proof.json",
+    "sha256": "09e95b936c78913157fe309086cf968a60af8180db18ff892fd585db27513911"
+  },
+  "metadataInverses": [
+    {
+      "candidate": {
+        "bytes": 13559,
+        "sha256": "edf08200244dc0e91b3a8a1fa04bf58299a54ef5f71293cf5508601a47001de8"
+      },
+      "changes": 34,
+      "file": "plan.json",
+      "fullSerializedForwardAndInverse": true,
+      "original": {
+        "bytes": 8490,
+        "sha256": "2153f61dd1a7332640a2fe597accb3be739db0f91e2a0abac88f5a592a87a575"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 7552,
+        "sha256": "df0af6c020fc59d0ebae108f72dd9ef9a96b7463c7e310f249578c37ab17483b"
+      },
+      "changes": 34,
+      "file": "root-entry-contract.json",
+      "fullSerializedForwardAndInverse": true,
+      "original": {
+        "bytes": 3929,
+        "sha256": "ec4dc3d02e6b3c3ecfc2dc3e7d4f43eb68c6643cc4bfe8dab0632c8748d10b18"
+      }
+    },
+    {
+      "candidate": {
+        "bytes": 8855,
+        "sha256": "7052790d4758ec86fad278151a8b4db690f5932c4419e1708ba1b7f7797cb34b"
+      },
+      "changes": 19,
+      "file": "hosted-binding-contract.json",
+      "fullSerializedForwardAndInverse": true,
+      "original": {
+        "bytes": 8648,
+        "sha256": "f4ff89feac6e24349cf27e0b2cf6d14b3c9e9e5e32c0ed813681811f18cdf075"
+      }
+    }
+  ],
+  "noOperations": {
+    "HTTP": 0,
+    "archive": 0,
+    "authenticator": 0,
+    "codec": 0,
+    "host": 0,
+    "nativeGit": 0,
+    "targetCompiles": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalDefinitionsPreserved": 17,
+  "originalForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "originalImportsPreserved": 18,
+  "originalLimits": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "originalNativeReferenceReadCount": 14,
+  "originalNonStringConstantsPreserved": 236,
+  "originalNumericSpellingsPreserved": 140,
+  "originalPoliciesAndReferenceMapByteExact": true,
+  "productAcceptance": false,
+  "qualifications": [
+    "Git2.56.1 root is a fixed filename-derived UNOBSERVED policy, not an observed archive root or recipe builddir.",
+    "GPL-2.0-only is the recipe declaration; this review grants no legal or distribution clearance.",
+    "The original installed git and git-init-template pair, two support tokens and all three checksums are unchanged. Support-file collection scope is this operation only.",
+    "Compressed8MiB, expanded64MiB,32notices and other original limits are caps, not measured target sizes or a fit claim.",
+    "SAFE_HEADERS still excludes Location values; original non200 body-prefix retention remains. This is not a claim that every response body is secret-free or approval of future artifact exposure.",
+    "Historical GCP/Mac metadata and attempts remain unmodified. This distinct hosted profile is NOT_RUN; historical prior use remains UNKNOWN.",
+    "The original outer is not authored in this cohort and no future runtime path was probed or created."
+  ],
+  "references": [
+    {
+      "bytes": 9624,
+      "gitBlobID": "4c92b895f1d5facd4cbc4d87328ce56158ca8234",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "nativeGitReadPerformed": false,
+      "role": "APKBUILD",
+      "sha256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02"
+    },
+    {
+      "bytes": 13259,
+      "gitBlobID": "3c3f22991a39b0649e09a1a688ae0a19a89d2e8f",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "nativeGitReadPerformed": false,
+      "role": "response.body",
+      "sha256": "c8e2358cb25be56d5153aa55a23f2f730a0f4fa56008fc0708f2f8d4c65b1720"
+    },
+    {
+      "bytes": 1917,
+      "gitBlobID": "4e7b8875fb96191ad1608621a9dcf5ac87ff3138",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "nativeGitReadPerformed": false,
+      "role": "response-receipt.json",
+      "sha256": "2c999a7526dbcba5b1bc37438b7f016390bac8c97d7e3bf1e31aa71281d6211f"
+    },
+    {
+      "bytes": 690,
+      "gitBlobID": "da00e08fd2e5256ac76f51ab6534559a938d28fb",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "nativeGitReadPerformed": false,
+      "role": "request.json",
+      "sha256": "37f04a1b7c710baa72fcef37620d76fe7e4a6b01fd7af34ce314119f8f2bf940"
+    },
+    {
+      "bytes": 1330,
+      "gitBlobID": "8c2c98171e97f5dd37fb24221d996088a3a5b470",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "nativeGitReadPerformed": false,
+      "role": "authenticated-source.json",
+      "sha256": "dda96c877cb2a396ac317b39ab37c935be15af226d0d0c52d87444e59b61f344"
+    },
+    {
+      "bytes": 7151,
+      "gitBlobID": "db1f5397abc6647ec428a7df6ec57559fc47fd27",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "nativeGitReadPerformed": false,
+      "role": "lexical-declarations.json",
+      "sha256": "0bcb69a9bec9c3538228a91767fe9f5c2b09b989c8d819f84f2408ba553a6fb4"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "nativeGitReadPerformed": false,
+      "role": "source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "remainingBindings": [
+    "Freshly verified canonical parent and genuine hosted source commit",
+    "Existing original UNIT7 outer and exact closed peer, followed by focused binding review",
+    "Genuine original reference leaf, object count, pack and offline import qualification",
+    "Existing workflow mapping and original fresh hosted resource admission",
+    "One explicitly selected actual HTTP/archive operation and independent result review"
+  ],
+  "reviewer": "ROOT_DIFFERENT_AUTHOR",
+  "rootContext": {
+    "accepted": 243,
+    "newRows": 0,
+    "remaining": 23,
+    "total": 266
+  },
+  "runtimePlanKeys": [
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url",
+    "xzCodecPolicy"
+  ],
+  "runtimePlanOnlyChangedKey": "outputDirectory",
+  "savedMetadataDoesNotSupplyNativeObjects": true,
+  "schema": 1,
+  "scope": "Source-only four-literal hosted adaptation of the exact closed original Git-package collector. No execution, source-custody, product or distribution acceptance.",
+  "sourceCustodyAccepted": false,
+  "state": "CLOSED_NO_BLOCKING_SOURCE_FINDINGS_FOR_GIT_PACKAGE_HOSTED_BINDING"
+}

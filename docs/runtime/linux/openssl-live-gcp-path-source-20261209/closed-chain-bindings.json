@@ -1,0 +1,70 @@
+{
+  "currentAcceptedRows": 237,
+  "expiredSource": {
+    "collectorSHA256": "dbff16973b5de7db07ce99bc2cc7a7d4a65dc0d3429c60e709ff25a61467d8fb",
+    "decision": "ROOT_NO_DISPATCH",
+    "eightTestsStatus": "NOT_RUN",
+    "gitCommit": "88f2331ba4e3a6d52f4f96aca0f7b1b85d607a15"
+  },
+  "expiredSourcePeer": {
+    "bytes": 25226,
+    "sha256": "aeb4f189d5b073207754273fb0863841db591a7587ab94e5b50ee1060e2ba224"
+  },
+  "newLocationNotRequiredToEqualOldWholeValue": true,
+  "newRowsAdded": 0,
+  "oldPlan": {
+    "bytes": 11947,
+    "gitBlobID": "fc6d06f921fdd2303e31f033a925264c52924b74",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/plan.json",
+    "sha256": "1716513d40b1b9749f1bde6cb6faa45fefc6332bd8673e9d5705f6e1188a2ea1"
+  },
+  "oldSource": {
+    "bytes": 33152,
+    "gitBlobID": "9bef2c9b971ac69871100216e7eb33306e63e603",
+    "gitCommit": "5cac28f1b25ff42db2c3cb0a4fab93401720def5",
+    "gitPath": "docs/runtime/linux/openssl-location-retention-source-20261209/collect_openssl_source.py",
+    "sha256": "6f01a10bdc822a067bdbc2d1d66e104b3c0d1fb0683f3a93137c127da5717c8d"
+  },
+  "onlyPathAndFixedIdentitiesReused": true,
+  "priorFailureRowsAdded": 0,
+  "privateBindingRecords": [
+    {
+      "bytes": 2787,
+      "role": "proposal",
+      "sha256": "dcffed401260c70f7f0656fa6b821d37d4cfc95db52339304c58943538e93188"
+    },
+    {
+      "bytes": 1543,
+      "role": "trace",
+      "sha256": "5a2b9fe8d9a764423c5421c0e309cbaacbebea4b1cabee5cbe3717f01991f9d8"
+    },
+    {
+      "bytes": 5526,
+      "role": "receipt",
+      "sha256": "9430c16f8cf6cbc6e39d5c307fbc989ea2cfab7582c13cd21026c7e3142baf52"
+    },
+    {
+      "bytes": 2754,
+      "role": "closeout",
+      "sha256": "371b87ec03eed39814639c7232771b2bca62c0ac0c2516c978e1291249bae9d0"
+    }
+  ],
+  "privateConstraintAssessmentIdentity": {
+    "bytes": 12534,
+    "sha256": "5f4313156ce0ad547b64ec5566528d9bfc4b4cf48ca72aee1fe8f993758a1b75"
+  },
+  "publicAssessmentIdentity": {
+    "bytes": 11183,
+    "sha256": "5a5c86c130222abcb88a2a4e93741224fda4183507a414a8ab9108c97dd096c7"
+  },
+  "rawTargetAndQueryAndAbsoluteExpiryPublished": false,
+  "runtimeBinding": "Four exact regular-file size/SHA checks precede JSON use; original source/receipt/trace/closed-operation predicates remain explicit. Old expiry is not reapplied as a grant to the NEW operation.",
+  "savedTargetBytes": 918,
+  "savedTargetSHA256": "f71f88ca3d431ec5a077306d02e496b32d216f191d2567f19b8e56eb2d15acab",
+  "schema": 1,
+  "scope": "SAVED_CHAIN_FOR_FIXED_IDENTITIES_NOT_A_REPLAY_OR_OLD_TIME_GRANT",
+  "sourceTime234AndOriginalFailure235RemainHistorical": true,
+  "totalRows": 266,
+  "unresolvedRows": 29
+}

@@ -1,0 +1,20 @@
+{
+  "authorizationOrCookiesSent": false,
+  "candidateOrder": 1,
+  "expectedAportsCommit": "b9f23becced4d7b3ccc0fa0f28530243ccd314a0",
+  "expectedPath": "main/alpine-keys/APKBUILD",
+  "method": "GET",
+  "number": 4,
+  "origin": "alpine-keys",
+  "redirectsAllowed": false,
+  "requestDeadlineSeconds": 20,
+  "requestHeaders": {
+    "Accept": "application/json",
+    "Accept-Encoding": "identity",
+    "User-Agent": "Hanlin-source-custody/1"
+  },
+  "retries": 0,
+  "startedAtUTC": "2026-12-08T20:51:58.993085+00:00",
+  "startedMonotonic": 0.511735583,
+  "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Falpine-keys%2FAPKBUILD?ref=b9f23becced4d7b3ccc0fa0f28530243ccd314a0"
+}

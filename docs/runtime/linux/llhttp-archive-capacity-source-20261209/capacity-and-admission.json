@@ -1,0 +1,103 @@
+{
+  "actualOperationAuthorized": false,
+  "automaticCapExpansion": false,
+  "automaticRetry": false,
+  "completionLogicUnchanged": "At the compressed cap, absent exact declared completion, the original refusal remains. No extra probing read or inferred EOF.",
+  "fitGuaranteed": false,
+  "historicalFixedPolicy": {
+    "bytes": 3642,
+    "copiedByteIdentically": true,
+    "oldCapacityFieldsRemainHistorical": true,
+    "onlyTheThreeCapacityValuesAreReplacedByThisProposal": true,
+    "path": "root-policy/llhttp-fixed-redirect-policy.json",
+    "sha256": "be369ee0996815c5bd2fd8f865058d7a224c7efe1bcab9e0a6478a7e5bf937c2"
+  },
+  "rationale": "The accepted r2 response declared 141114614 bytes and was refused under the original 8 MiB cap before body reading. The new capacities are explicit ceilings, not measured complete/expanded sizes, inferred ratios or fit guarantees.",
+  "rootSelectedCapacityConstants": [
+    {
+      "afterBytes": 167772160,
+      "afterMiB": 160,
+      "beforeBytes": 8388608,
+      "beforeMiB": 8,
+      "name": "COMPRESSED_CAP"
+    },
+    {
+      "afterBytes": 1610612736,
+      "afterMiB": 1536,
+      "beforeBytes": 67108864,
+      "beforeMiB": 64,
+      "name": "EXPANDED_CAP"
+    },
+    {
+      "afterBytes": 1879048192,
+      "afterMiB": 1792,
+      "beforeBytes": 100663296,
+      "beforeMiB": 96,
+      "name": "STORAGE_CAP"
+    }
+  ],
+  "rootSeparateAdmission": {
+    "collectorOwnFormulaIsNotAuthorization": true,
+    "currentCapacityObserved": false,
+    "exactInputAndBoundOuterAuthorizationRequired": true,
+    "freshOwnerAndCapacityAdmissionRequired": true,
+    "rootStatedFreeFloor": "18GB floor, as stated by root; a separate root policy, not replaced or reinterpreted by this collector formula."
+  },
+  "schema": 1,
+  "status": "SOURCE_ONLY_ROOT_SELECTED_FINITE_PROPOSAL_NO_ACTUAL_ADMISSION",
+  "storageArithmetic": {
+    "collectorOwnFormulaBytes": 1946157056,
+    "collectorOwnFormulaMiB": 1856,
+    "compressedMiB": 160,
+    "expandedMiB": 1536,
+    "headroomBytes": 88080384,
+    "headroomMiB": 84,
+    "inventoryMiB": 8,
+    "listedComponentsBytes": 1790967808,
+    "listedComponentsMiB": 1708,
+    "noticeAggregateMiB": 4,
+    "ownedBytes": 1879048192,
+    "ownedMiB": 1792,
+    "unchangedAdditionalFreeMarginBytes": 67108864,
+    "unchangedAdditionalFreeMarginMiB": 64
+  },
+  "testsAuthored": 0,
+  "testsExecuted": 0,
+  "unchangedOtherBounds": {
+    "KILLGraceSeconds": 5,
+    "SentinelSeconds": 660,
+    "TERMGraceSeconds": 10,
+    "closeoutSeconds": 30,
+    "collectorAndOuterSeconds": 600,
+    "errorPrefixBytes": 65536,
+    "headerCharacterAccounting": 65536,
+    "locationUTF8Bytes": 8192,
+    "maximumArchivePathUTF8Bytes": 4096,
+    "maximumArchivePhysicalHeadersAndLogicalMembersEach": 10000,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedOutputPaths": 100,
+    "workSeconds": 570
+  },
+  "unchangedTransport": {
+    "allowedFirstRedirectStatus": 302,
+    "allowedNextLocations": [
+      "https://codeload.github.com/nodejs/node/tar.gz/e9c277643b0249c50f6e6de5413be8a88ea11b6a"
+    ],
+    "initialURL": "https://github.com/nodejs/node/archive/e9c277643b0249c50f6e6de5413be8a88ea11b6a.tar.gz",
+    "maximumExactFollows": 1,
+    "maximumGETAttempts": 2,
+    "normalizeOrResolveLocation": false,
+    "retries": 0,
+    "secondRedirectAllowed": false,
+    "sharedTransportSeconds": 120
+  },
+  "unknownRemainingBounds": [
+    "Complete response, recipe SHA512 and actual archive format/root.",
+    "Expanded bytes including headers/padding, original member/path/link/type rules.",
+    "Notice count, per-notice and total notice size, inventory and owned allocation.",
+    "Shared request/work deadlines and separate fresh root resource/owner admission."
+  ]
+}

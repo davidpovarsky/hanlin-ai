@@ -1,0 +1,70 @@
+{
+  "GCPSourceAndPeerTransfersPerformedHere": false,
+  "actualAuthority": false,
+  "actualDestinationsProbedOrCreated": false,
+  "closedSourcePeer": {
+    "bytes": 24732,
+    "copiedHere": false,
+    "filename": "simdutf-gcp-source-review.json",
+    "manifestSHA256": "01237611f1b416767746d2a75ab1124f24e4ad3da030ced08cee12f305c46d07",
+    "nonRuntimeDescriptiveErratumPreserved": true,
+    "sha256": "fc65125e0a0e329d5ae019a41a11548350f826f873af1368668753f222527d1a"
+  },
+  "embeddedPolicyNeedsNoFourthRuntimeFile": true,
+  "privateFullUnit7Delta": {
+    "bytes": 4536,
+    "gitBlobID": "5b0bbefd05ff158b167f529f0c23888f1e658be5",
+    "sha256": "34ba79ee88d24c1b1cacdc3d93e0cd704ce5c7fbe60fc0ca1a4676bca3e38048"
+  },
+  "privateLiteralDelta": {
+    "bytes": 4192,
+    "gitBlobID": "c9da005333d4353cb44dfe65b40f40f74d83f5c0",
+    "sha256": "1a4a09afd26a98317dc071f4562396b34cf160234c762c2e79071c73cff2a5fb"
+  },
+  "privateOuter": {
+    "bytes": 4514,
+    "gitBlobID": "0f88d873a3e626172a07f01e47a5a7db270fb1c7",
+    "sha256": "db045339e1256130609f6b61dbd19b48d4d4ac33a43354aaf6c76d18408094e7"
+  },
+  "profile": "simdutf",
+  "runtimeInputCount": 3,
+  "schema": 1,
+  "sourceCommit": "469e631adece321619d2235dc88f7c9beaa455d0",
+  "sourceFiles": {
+    "collect_simdutf_source.py": {
+      "bytes": 38059,
+      "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+      "gitBlobID": "57606add4c78d71cb6abacb1553bd2321a2a5dca",
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/collect_simdutf_source.py",
+      "sha256": "79cfa9c3f0fc4c9e225611d531b59dccfc556532cb4e58687a07629d9f9600e8"
+    },
+    "collector-delta.patch": {
+      "bytes": 13681,
+      "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+      "gitBlobID": "e4d20db9cc7e35d9498ac764e1ff3006c089762f",
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/collector-delta.patch",
+      "sha256": "34a6ad2e34660d731ac2e7f8e3a892feb82dbed975d4b9f41b186b76bd0037db"
+    },
+    "plan.json": {
+      "bytes": 8087,
+      "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+      "gitBlobID": "0ab2fd413b81be78bb7036bbf971e8739388a32a",
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/plan.json",
+      "sha256": "4e2a8b4bb06dfaed480936b73859c5604035266ae8fe49d6990c22a7369ea591"
+    },
+    "reference-bindings.json": {
+      "bytes": 2725,
+      "commit": "469e631adece321619d2235dc88f7c9beaa455d0",
+      "gitBlobID": "be3e572633c56792ac42dc8c5c0271246640efe3",
+      "path": "docs/runtime/linux/simdutf-gcp-source-20261209/reference-bindings.json",
+      "sha256": "6cf78ee66b3f09884ae857b9cd8fc9bc6f06fd3f159f270bd62b43a59e670c70"
+    }
+  },
+  "sourceManifest": {
+    "bytes": 2216,
+    "gitBlobID": "e47c62524beecfd4a84e0640842976f00988911a",
+    "sha256": "36fcc430240761787b40feae4057090b088873f3f5bbcfe80c6a34c03295d863"
+  },
+  "sourceOnly": true,
+  "sourcePrefix": "docs/runtime/linux/simdutf-gcp-source-20261209"
+}

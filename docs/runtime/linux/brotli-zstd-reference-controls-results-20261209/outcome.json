@@ -1,0 +1,312 @@
+{
+  "accounting": {
+    "acceptedBefore": 237,
+    "allCountsAreForThisOneSavedInvocation": true,
+    "checkpointGitReads": 20,
+    "newCustodyRows": 0,
+    "outerCustodyAdded": 0,
+    "totalRows": 266,
+    "unresolvedBefore": 29
+  },
+  "cases": [
+    {
+      "afterCheckFailure": null,
+      "authenticatedMetadata": {
+        "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+        "archiveRootObserved": false,
+        "archiveRootPolicyKind": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "exactRecipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29",
+        "expectedArchiveRoot": "brotli-1.2.1",
+        "explicitBuilddirAbsentInPinnedRecipe": true,
+        "officialRecipeResponseSHA256": "e7b706e9bc4ef76921259b29a4de33bacacb0b0e8b133aec17433c808ecf5437",
+        "otherDeclaredInputCount": 2,
+        "otherInputsNotCollectedMeansThisProfileOnly": true,
+        "recipeGitBlobID": "fc05f72e7cee892a5696413b25aae0604622e5bc",
+        "referenceDocuments": 7,
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "1.2.1",
+        "staticLocalInputCount": 2,
+        "vendorPatchesApplied": false
+      },
+      "authenticatorCalled": true,
+      "commit": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03",
+      "elapsedSeconds": 0.290167375,
+      "finishedUTC": "2026-12-09T18:55:21.841218+00:00",
+      "inputCheckpointAfterEqualsBefore": true,
+      "inputCheckpointBefore": {
+        "head": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03",
+        "inputs": [
+          {
+            "bytes": 38769,
+            "gitBlobID": "7d13c71e5b519c7bcd0b1ac0e4d87f92d0f43837",
+            "name": "collect_brotli_source.py",
+            "sha256": "5d20d1d2f7229115451d991815bcc0017a692c0654315978ea695b97564f029b"
+          },
+          {
+            "bytes": 10333,
+            "gitBlobID": "33f9bd14606d0ccf8e6a9f3953960afaa0099b70",
+            "name": "plan.json",
+            "sha256": "f89e9a0af51f28ae1344d66513df03fe65cc85d286ee9c37b7c2f31d4d0ad971"
+          },
+          {
+            "bytes": 2717,
+            "gitBlobID": "7889f42169ada717a91b3da8da87921755fddda5",
+            "name": "reference-bindings.json",
+            "sha256": "1f32b826256edeafd7cf2947d72d5cec888b75f324193a0b067d3d053e74668a"
+          }
+        ],
+        "worktreeClean": true
+      },
+      "originalReferenceGitCalls": 14,
+      "profile": "brotli",
+      "repositoryAssignmentPreservesSameValue": true,
+      "selectedChecksum": {
+        "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+        "filename": "brotli-1.2.1.tar.gz"
+      },
+      "startedUTC": "2026-12-09T18:55:21.551067+00:00",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "summaryEqualsFrozenPlan": true,
+      "wholeChecksumUniverseCount": 3
+    },
+    {
+      "afterCheckFailure": null,
+      "authenticatedMetadata": {
+        "aportsRevision": "feb6f46f38c5a25cb9b9cebb594733e9edea6be1",
+        "archiveRootObserved": false,
+        "archiveRootPolicyKind": "UNOBSERVED_FIXED_SOURCE_POLICY_CANDIDATE",
+        "buildInputCompletenessEstablished": false,
+        "conditionalRecipeScopeEvaluated": false,
+        "exactRecipeSHA256": "418873670324cb2f912852991888a3b834d2cd3717050d9a861b1ce3ec9e28b4",
+        "expectedArchiveRoot": "zstd-1.6.0",
+        "explicitBuilddirAbsentInPinnedRecipe": true,
+        "officialRecipeResponseSHA256": "7483bfc668a31031f7c1c1bb48532175273002ade3aadb8d42799757f3e35eee",
+        "otherDeclaredInputCount": 1,
+        "otherInputsNotCollectedMeansThisProfileOnly": true,
+        "recipeGitBlobID": "cb44eab538e38ea1c42a46b0487c6dab7dce930d",
+        "referenceDocuments": 7,
+        "shellEvaluated": false,
+        "signatureVerificationPerformed": false,
+        "sourceGitRevisionAsserted": false,
+        "sourceVersion": "1.6.0",
+        "staticLocalInputCount": 1,
+        "vendorPatchesApplied": false
+      },
+      "authenticatorCalled": true,
+      "commit": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9",
+      "elapsedSeconds": 0.28604941700000003,
+      "finishedUTC": "2026-12-09T18:55:22.128183+00:00",
+      "inputCheckpointAfterEqualsBefore": true,
+      "inputCheckpointBefore": {
+        "head": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9",
+        "inputs": [
+          {
+            "bytes": 38541,
+            "gitBlobID": "d1c0cfb9bb5956c07b7736481f46e7d6248ee6d9",
+            "name": "collect_zstd_source.py",
+            "sha256": "71b486f1eb7ac77d74cee56e9266420ba8ca482be6aea6165890cb3ae46265db"
+          },
+          {
+            "bytes": 10086,
+            "gitBlobID": "a8db3558f854e489f54fc39ddaf76325f29019a7",
+            "name": "plan.json",
+            "sha256": "87e60dc2e69d8f9093b618ad82e1f1878e460da06ad1f601db83da92591ab4d1"
+          },
+          {
+            "bytes": 2703,
+            "gitBlobID": "1fb1aacee4e75669f7ae438f42db9f18ef878c20",
+            "name": "reference-bindings.json",
+            "sha256": "532b78a64035155c7a8c1a45e445512dae645b665398cf1775d4a16a93e08091"
+          }
+        ],
+        "worktreeClean": true
+      },
+      "originalReferenceGitCalls": 14,
+      "profile": "zstd",
+      "repositoryAssignmentPreservesSameValue": true,
+      "selectedChecksum": {
+        "declaredSHA512": "da2c039eae103c6c4d1be89601af5a097b46d1598d4b749fe10903b78c5eb797c820869eaa2ef4f4694e70d5f01a44621cd2a0a12050ef69b3e0e4b7e3fcc309",
+        "filename": "zstd-1.6.0.tar.gz"
+      },
+      "startedUTC": "2026-12-09T18:55:21.842146+00:00",
+      "status": "ORIGINAL_REFERENCE_AUTHENTICATION_PASS_MAC_REPO_OVERRIDE_ONLY",
+      "summaryEqualsFrozenPlan": true,
+      "wholeChecksumUniverseCount": 2
+    }
+  ],
+  "closure": {
+    "normalLeaderReaped": true,
+    "ownedProcessScopeClosed": true,
+    "physicalClosureScope": "Two observations of only the saved child leader PID and owned process group; no arbitrary descendant-clearance claim",
+    "processObservations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T18:55:22.223982+00:00",
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-09T18:55:23.304815+00:00",
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "temporaryRootEmpty": true,
+    "temporaryRootWasNotAddedToFrozenChildEnvironment": true
+  },
+  "failureInterpretation": {
+    "firstOriginalFailurePreserved": false,
+    "meaning": "False records that this actual run had no first failure. Both original first-failure fields are null; no earlier failed operation or historical label is erased."
+  },
+  "gates": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "actualCollectorAcceptance": false,
+    "distributionAllowed": false,
+    "futureGCPAcceptance": false,
+    "productAcceptance": false
+  },
+  "harness": {
+    "actualCollectorAcceptance": false,
+    "actualHTTPRequests": 0,
+    "archiveBodiesRead": 0,
+    "archiveInspectorCalls": 0,
+    "authenticatorCalls": 2,
+    "collectCalls": 0,
+    "deniedProcessAttempts": 0,
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.578817792,
+    "finishedUTC": "2026-12-09T18:55:22.128981+00:00",
+    "firstFailure": null,
+    "futureGCPAcceptance": false,
+    "gitCalls": 48,
+    "mainCalls": 0,
+    "networkAttempts": 0,
+    "onlyCollectorGlobalOverridden": "REPO",
+    "originalReferenceBytesModified": false,
+    "originalReferenceGitCalls": 28,
+    "passedPositiveChecks": 2,
+    "productAcceptance": false,
+    "requestedPositiveChecks": 2,
+    "schema": 1,
+    "scope": "MAC_OFFLINE_ORIGINAL_REFERENCE_AUTHENTICATION_ONLY",
+    "sourceRecipeAuthenticationMocked": false,
+    "startedUTC": "2026-12-09T18:55:21.550177+00:00",
+    "status": "BOTH_REAL_ORIGINAL_REFERENCES_AUTHENTICATED_OFFLINE",
+    "transportOrParserAcceptanceAdded": false
+  },
+  "kind": "SAFE_ORIGINAL_REFERENCE_CONTROL_OUTCOME",
+  "limitations": [
+    "The result qualifies only the two frozen original-reference authenticator calls on the recorded Mac sources.",
+    "No collector main, transport, archive inspector, archive bytes, checksum over a newly downloaded archive, source-root observation, notice completeness, license/distribution or product acceptance follows.",
+    "Expected archive roots and declared archive checksums remain source-policy and recipe metadata; no archive was requested or inspected.",
+    "Physical closure covers only the saved leader and owned process group at the two recorded observations; it does not establish arbitrary-descendant or host-wide clearance.",
+    "All earlier source-stage NOT_RUN/PENDING labels remain historical and unchanged; this additive result applies only to the two BZ reference controls."
+  ],
+  "outer": {
+    "KILLGraceSeconds": 2,
+    "TERMGraceSeconds": 5,
+    "childWaitAndCleanupBudgetSeconds": 127,
+    "childWaitAndCleanupElapsedSeconds": 0.8827642080000002,
+    "elapsedSeconds": 3.0393763750000002,
+    "finishedUTC": "2026-12-09T18:55:23.315436+00:00",
+    "firstOuterFailure": null,
+    "metadataSamplingAndPhysicalClosureAreOutsideChildWaitBudget": true,
+    "normalLeaderReaped": true,
+    "operation": "BROTLI_ZSTD_REAL_ORIGINAL_REFERENCE_CONTROLS_MAC_R1",
+    "outerWaitSeconds": 120,
+    "returncode": 0,
+    "schema": 1,
+    "signalsSent": [],
+    "sourcePeerSHA256": "ece109533ff2d28f3f719eab0d12810be2900cdd69f82159f105fb99206d8f45",
+    "sourceTips": {
+      "brotli": "6ff964b27e3aaac195b81af6e1ba8ca61b150e03",
+      "zstd": "cddc851f4ead9f43a48f3e1101f2efd71110cbf9"
+    },
+    "startedUTC": "2026-12-09T18:55:20.275900+00:00",
+    "status": "PASS_ORIGINAL_REFERENCE_CONTROLS_ONLY",
+    "timedOut": false
+  },
+  "savedAdmission": {
+    "actualCollectorOperationAuthorized": false,
+    "authorizedOnce": true,
+    "automaticRetryOrFallback": false,
+    "bothRecordedSamplesMeetSavedThresholds": true,
+    "exactInvocationSHA256": "2ec7055a7cbea951c063a276178bd3c05b1ff7d29c6cfdfa6b7a863a150905de",
+    "expiresUTC": "2026-12-09T18:59:27.097391+00:00",
+    "externalSeconds": 210,
+    "harnessPlanSHA256": "13de2bf3c46f31d3524e3d5c261341183e81bbb4b0d8060dd697801daa22cf12",
+    "harnessSHA256": "b812a5b5cb1f3cb9933b6c778e64bd30acbe69283eb8ce53084a2469d04b56f9",
+    "issuedUTC": "2026-12-09T18:54:27.097391+00:00",
+    "networkOperationsAuthorized": 0,
+    "operation": "BROTLI_ZSTD_REAL_ORIGINAL_REFERENCE_CONTROLS_MAC_R1",
+    "outerPlanSHA256": "c0554e89297b720879bef3d54c381925dcee4bd083a4069dc9c7026a62639ead",
+    "pairedDispatchStatus": "ADMITTED",
+    "runnerSHA256": "7f1f6dc44273ebaae2480eb59df9b5976718fae1b32be7cd21c04a84df44ad2a",
+    "sampleTimes": [
+      "2026-12-09T18:55:20.284169+00:00",
+      "2026-12-09T18:55:21.333769+00:00"
+    ],
+    "schema": 1,
+    "scope": "Historical saved authorization and sampled observations only; this result grants no current or future capacity.",
+    "sourcePeerSHA256": "ece109533ff2d28f3f719eab0d12810be2900cdd69f82159f105fb99206d8f45",
+    "status": "AUTHORIZED_FOR_ONE_OFFLINE_REFERENCE_CONTROL"
+  },
+  "schema": 1,
+  "scope": "TWO_MAC_ORIGINAL_REFERENCE_AUTHENTICATORS_ONLY",
+  "sourceAndPreparationCustody": {
+    "allNineAfterIdentitiesEqualBeforeAndPlan": true,
+    "bothCaseInputCheckpointsUnchanged": true,
+    "nineFrozenInputs": [
+      {
+        "bytes": 1770,
+        "role": "README.md",
+        "sha256": "5cb9a6b794da44454599a4e78e69042ff659cff011d9b763cfa392be4eee4aab"
+      },
+      {
+        "bytes": 1941,
+        "role": "exact-invocation.json",
+        "sha256": "2ec7055a7cbea951c063a276178bd3c05b1ff7d29c6cfdfa6b7a863a150905de"
+      },
+      {
+        "bytes": 3852,
+        "role": "freeze.json",
+        "sha256": "45d5e01b31d0668c6287c03dcdc4cfb3cdd853c18d8103688b6d5585b272f2e6"
+      },
+      {
+        "bytes": 1213,
+        "role": "manifest.json",
+        "sha256": "a20de1f11b80da5a433616e534660da9da6170fe6d86a9c1b4453d8ddd032143"
+      },
+      {
+        "bytes": 22060,
+        "role": "offline-authentication-controls.py",
+        "sha256": "b812a5b5cb1f3cb9933b6c778e64bd30acbe69283eb8ce53084a2469d04b56f9"
+      },
+      {
+        "bytes": 21637,
+        "role": "peer/brotli-zstd-reference-controls-source-review.json",
+        "sha256": "ece109533ff2d28f3f719eab0d12810be2900cdd69f82159f105fb99206d8f45"
+      },
+      {
+        "bytes": 328,
+        "role": "peer/manifest.json",
+        "sha256": "2213cf6bfbd14f4316b2afbd6816a3e003792ad90505e54576b3bc3f89a95179"
+      },
+      {
+        "bytes": 26098,
+        "role": "plan.json",
+        "sha256": "13de2bf3c46f31d3524e3d5c261341183e81bbb4b0d8060dd697801daa22cf12"
+      },
+      {
+        "bytes": 4875,
+        "role": "source-preparation.json",
+        "sha256": "2918e2b9481c7c4fff352eae1f55fc38c6bed91a29202b8fbe3e20635f653d3c"
+      }
+    ]
+  }
+}

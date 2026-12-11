@@ -1,0 +1,2067 @@
+{
+  "actualSolverStatus": "NOT_RUN",
+  "catalogConstraints": [
+    "git=2.56.1-r0",
+    "bash=5.3.9-r2",
+    "python3=3.14.10-r1",
+    "nodejs=26.13.1-r1",
+    "npm=12.2.3-r0",
+    "py3-pip=26.2.1-r1",
+    "icu-data-full=78.3-r0"
+  ],
+  "catalogRepositoryCounts": {
+    "community": 1,
+    "installed-rootfs": 16,
+    "main": 39
+  },
+  "catalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+  "distributionAllowed": false,
+  "fullChangedRecords": [
+    {
+      "after": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1+VmrXNHBZ0K0ieYFnuHIETELh78="
+        ],
+        "D": [
+          "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+        ],
+        "I": [
+          "3290744"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker"
+        ],
+        "S": [
+          "1623392"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r1"
+        ],
+        "c": [
+          "b6d503e8da29c5215d709714a656e9915b5a9461"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "p": [
+          "cmd:firecracker=1.18.0-r1 cmd:jailer=1.18.0-r1"
+        ],
+        "t": [
+          "1796748661"
+        ]
+      },
+      "before": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1Zw4lPdCXNY0tl333ulEksUbafNk="
+        ],
+        "D": [
+          "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+        ],
+        "I": [
+          "3225104"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker"
+        ],
+        "S": [
+          "1562663"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r0"
+        ],
+        "c": [
+          "e4673efbf65b45d56a9d3137875f66771f925f65"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "p": [
+          "cmd:firecracker=1.18.0-r0 cmd:jailer=1.18.0-r0"
+        ],
+        "t": [
+          "1794090777"
+        ]
+      },
+      "changedFields": {
+        "C": {
+          "after": [
+            "Q1+VmrXNHBZ0K0ieYFnuHIETELh78="
+          ],
+          "before": [
+            "Q1Zw4lPdCXNY0tl333ulEksUbafNk="
+          ]
+        },
+        "I": {
+          "after": [
+            "3290744"
+          ],
+          "before": [
+            "3225104"
+          ]
+        },
+        "S": {
+          "after": [
+            "1623392"
+          ],
+          "before": [
+            "1562663"
+          ]
+        },
+        "V": {
+          "after": [
+            "1.18.0-r1"
+          ],
+          "before": [
+            "1.18.0-r0"
+          ]
+        },
+        "c": {
+          "after": [
+            "b6d503e8da29c5215d709714a656e9915b5a9461"
+          ],
+          "before": [
+            "e4673efbf65b45d56a9d3137875f66771f925f65"
+          ]
+        },
+        "p": {
+          "after": [
+            "cmd:firecracker=1.18.0-r1 cmd:jailer=1.18.0-r1"
+          ],
+          "before": [
+            "cmd:firecracker=1.18.0-r0 cmd:jailer=1.18.0-r0"
+          ]
+        },
+        "t": {
+          "after": [
+            "1796748661"
+          ],
+          "before": [
+            "1794090777"
+          ]
+        }
+      },
+      "name": "firecracker"
+    },
+    {
+      "after": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q15K68V3McNTMpCGGaH1MXZJbRaUo="
+        ],
+        "I": [
+          "2317169"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker-doc"
+        ],
+        "S": [
+          "1657150"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing (documentation)"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r1"
+        ],
+        "c": [
+          "b6d503e8da29c5215d709714a656e9915b5a9461"
+        ],
+        "i": [
+          "docs firecracker=1.18.0-r1"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "t": [
+          "1796748661"
+        ]
+      },
+      "before": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1Q4Z0CY4OpUuJmktzWNqmwvhUjQo="
+        ],
+        "I": [
+          "2317169"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker-doc"
+        ],
+        "S": [
+          "1657158"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing (documentation)"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r0"
+        ],
+        "c": [
+          "e4673efbf65b45d56a9d3137875f66771f925f65"
+        ],
+        "i": [
+          "docs firecracker=1.18.0-r0"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "t": [
+          "1794090777"
+        ]
+      },
+      "changedFields": {
+        "C": {
+          "after": [
+            "Q15K68V3McNTMpCGGaH1MXZJbRaUo="
+          ],
+          "before": [
+            "Q1Q4Z0CY4OpUuJmktzWNqmwvhUjQo="
+          ]
+        },
+        "S": {
+          "after": [
+            "1657150"
+          ],
+          "before": [
+            "1657158"
+          ]
+        },
+        "V": {
+          "after": [
+            "1.18.0-r1"
+          ],
+          "before": [
+            "1.18.0-r0"
+          ]
+        },
+        "c": {
+          "after": [
+            "b6d503e8da29c5215d709714a656e9915b5a9461"
+          ],
+          "before": [
+            "e4673efbf65b45d56a9d3137875f66771f925f65"
+          ]
+        },
+        "i": {
+          "after": [
+            "docs firecracker=1.18.0-r1"
+          ],
+          "before": [
+            "docs firecracker=1.18.0-r0"
+          ]
+        },
+        "t": {
+          "after": [
+            "1796748661"
+          ],
+          "before": [
+            "1794090777"
+          ]
+        }
+      },
+      "name": "firecracker-doc"
+    },
+    {
+      "after": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1YxsFgJbbnUnH0sOv6K+UKmk5O0w="
+        ],
+        "D": [
+          "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+        ],
+        "I": [
+          "332904"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker-rebase-snap"
+        ],
+        "S": [
+          "150770"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing - rebasing diff snapshot tool"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r1"
+        ],
+        "c": [
+          "b6d503e8da29c5215d709714a656e9915b5a9461"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "p": [
+          "cmd:rebase-snap=1.18.0-r1"
+        ],
+        "t": [
+          "1796748661"
+        ]
+      },
+      "before": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1zW0jJX8pNFX8CJLrYU3L2NhjGdY="
+        ],
+        "D": [
+          "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1"
+        ],
+        "I": [
+          "332904"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker-rebase-snap"
+        ],
+        "S": [
+          "150837"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing - rebasing diff snapshot tool"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r0"
+        ],
+        "c": [
+          "e4673efbf65b45d56a9d3137875f66771f925f65"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "p": [
+          "cmd:rebase-snap=1.18.0-r0"
+        ],
+        "t": [
+          "1794090777"
+        ]
+      },
+      "changedFields": {
+        "C": {
+          "after": [
+            "Q1YxsFgJbbnUnH0sOv6K+UKmk5O0w="
+          ],
+          "before": [
+            "Q1zW0jJX8pNFX8CJLrYU3L2NhjGdY="
+          ]
+        },
+        "S": {
+          "after": [
+            "150770"
+          ],
+          "before": [
+            "150837"
+          ]
+        },
+        "V": {
+          "after": [
+            "1.18.0-r1"
+          ],
+          "before": [
+            "1.18.0-r0"
+          ]
+        },
+        "c": {
+          "after": [
+            "b6d503e8da29c5215d709714a656e9915b5a9461"
+          ],
+          "before": [
+            "e4673efbf65b45d56a9d3137875f66771f925f65"
+          ]
+        },
+        "p": {
+          "after": [
+            "cmd:rebase-snap=1.18.0-r1"
+          ],
+          "before": [
+            "cmd:rebase-snap=1.18.0-r0"
+          ]
+        },
+        "t": {
+          "after": [
+            "1796748661"
+          ],
+          "before": [
+            "1794090777"
+          ]
+        }
+      },
+      "name": "firecracker-rebase-snap"
+    },
+    {
+      "after": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1yisO91XNY4FL51EU2kRuljn7twY="
+        ],
+        "D": [
+          "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1 so:libseccomp.so.2"
+        ],
+        "I": [
+          "660960"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker-seccompiler"
+        ],
+        "S": [
+          "327269"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing - seccompiler"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r1"
+        ],
+        "c": [
+          "b6d503e8da29c5215d709714a656e9915b5a9461"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "p": [
+          "cmd:seccompiler-bin=1.18.0-r1"
+        ],
+        "t": [
+          "1796748661"
+        ]
+      },
+      "before": {
+        "A": [
+          "aarch64"
+        ],
+        "C": [
+          "Q1nEc4ZYJne52ns+qzyOuy21+3b2E="
+        ],
+        "D": [
+          "so:libc.musl-aarch64.so.1 so:libgcc_s.so.1 so:libseccomp.so.2"
+        ],
+        "I": [
+          "660952"
+        ],
+        "L": [
+          "Apache-2.0"
+        ],
+        "P": [
+          "firecracker-seccompiler"
+        ],
+        "S": [
+          "327286"
+        ],
+        "T": [
+          "Secure and fast microVMs for serverless computing - seccompiler"
+        ],
+        "U": [
+          "https://github.com/firecracker-microvm/firecracker"
+        ],
+        "V": [
+          "1.18.0-r0"
+        ],
+        "c": [
+          "e4673efbf65b45d56a9d3137875f66771f925f65"
+        ],
+        "m": [
+          "omni <omni+alpine@hack.org>"
+        ],
+        "o": [
+          "firecracker"
+        ],
+        "p": [
+          "cmd:seccompiler-bin=1.18.0-r0"
+        ],
+        "t": [
+          "1794090777"
+        ]
+      },
+      "changedFields": {
+        "C": {
+          "after": [
+            "Q1yisO91XNY4FL51EU2kRuljn7twY="
+          ],
+          "before": [
+            "Q1nEc4ZYJne52ns+qzyOuy21+3b2E="
+          ]
+        },
+        "I": {
+          "after": [
+            "660960"
+          ],
+          "before": [
+            "660952"
+          ]
+        },
+        "S": {
+          "after": [
+            "327269"
+          ],
+          "before": [
+            "327286"
+          ]
+        },
+        "V": {
+          "after": [
+            "1.18.0-r1"
+          ],
+          "before": [
+            "1.18.0-r0"
+          ]
+        },
+        "c": {
+          "after": [
+            "b6d503e8da29c5215d709714a656e9915b5a9461"
+          ],
+          "before": [
+            "e4673efbf65b45d56a9d3137875f66771f925f65"
+          ]
+        },
+        "p": {
+          "after": [
+            "cmd:seccompiler-bin=1.18.0-r1"
+          ],
+          "before": [
+            "cmd:seccompiler-bin=1.18.0-r0"
+          ]
+        },
+        "t": {
+          "after": [
+            "1796748661"
+          ],
+          "before": [
+            "1794090777"
+          ]
+        }
+      },
+      "name": "firecracker-seccompiler"
+    }
+  ],
+  "gateFiles": [
+    "boot.phase.json",
+    "cli.admission.json",
+    "cli.request.json",
+    "indexes.request.json",
+    "package.phase.json"
+  ],
+  "inputs": {
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/gates/indexes.request.json": {
+      "bytes": 685,
+      "sha256": "ed504dcdc9ac54730f5ebe534130c41e8678b9439283e7ba8c6cfc42f2ac3eea"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/apk-config": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/apk-update.command.json": {
+      "bytes": 1664,
+      "sha256": "57be67199e2ae27c66d59c3cccbbd3b7065c494e5e9a0c9173f62494aa4f8556"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/apk-update.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/apk-update.stdout": {
+      "bytes": 193,
+      "sha256": "f8e9f0efda26ba0929adf4e8ed1622a669cf06e598d723a0b60962fe21a53899"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/cache-update-0.bin": {
+      "bytes": 2498430,
+      "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/cache-update-1.bin": {
+      "bytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/initial-db": {
+      "bytes": 15104,
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/initial-world": {
+      "bytes": 74,
+      "sha256": "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/key-alpine-devel-lists.alpinelinux.org-616ae350.rsa.pub": {
+      "bytes": 800,
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/original-apk": {
+      "bytes": 135248,
+      "sha256": "2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/raw/repositories": {
+      "bytes": 109,
+      "sha256": "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/receipts/compatibility-runtime-resource-summary.json": {
+      "bytes": 2041,
+      "sha256": "fd9cf9fa9e932033823a19006a0eefaea32c8a6eb74df6158004c6d75e77ff2a"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r2/receipts/compatibility-summary.json": {
+      "bytes": 1977,
+      "sha256": "2c08781d957cf77560ab254fe8889875a3767e0c3517d0185d6cc441aaad23c5"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/APKINDEX": {
+      "bytes": 10283182,
+      "sha256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/index.signature": {
+      "bytes": 512,
+      "sha256": "86496bf6dd5167ade298f1aa35c8b118ed84149ee9c7dd77b63cc186c3454ebb"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/index.signed.gz": {
+      "bytes": 2497684,
+      "sha256": "11b3fa8ba071424736849fea1d942b3d9151ee33f498e0ff7815a029f8d5d27f"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/observation.json": {
+      "bytes": 2161,
+      "sha256": "49374b00974bd5febce1c4c5271817cdb63f88342b64bc008f52ec961efdd09e"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/verify.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-index-drift-ff770f81-r2/verify.stdout": {
+      "bytes": 12,
+      "sha256": "80a53f76c7ed6969dade3b6ee47cdb753162db7c00be625448999d08bae77ed8"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/APKINDEX": {
+      "bytes": 10283182,
+      "sha256": "9f225c44cfc9dcc0cee976ab7249c78a42ad599a07ef0cb0a05268f701d14191"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/APKINDEX.tar.gz": {
+      "bytes": 2498435,
+      "sha256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/authentication.json": {
+      "bytes": 2309,
+      "sha256": "3b1b6bc4f7900430056135dc46541237638d38c35440f2e9730893dbf2755ffc"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/index.signature": {
+      "bytes": 512,
+      "sha256": "7858679e7ab93af616b7110c58bd9fb1f5455fabcb268dcdeed2765aae4cb410"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/community/index.signed.gz": {
+      "bytes": 2497691,
+      "sha256": "491c399279e50c2a5c07c6189004787fec2895effd799a7d118381b14b507f22"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX": {
+      "bytes": 2432940,
+      "sha256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/main/APKINDEX.tar.gz": {
+      "bytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    "/Users/m1/builds/hanlin-linux-compatibility-inputs-ff770f81/trusted-rootfs-keys/alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub": {
+      "bytes": 800,
+      "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+    }
+  },
+  "limits": {
+    "archiveBytesFromMetadata": 104857600,
+    "installedBytesFromMetadata": 314572800,
+    "potentialNewPackages": 64
+  },
+  "mainUnchanged": {
+    "archive": {
+      "bytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    "description": "v3.25.0-82-gf9da859990d",
+    "gzipMembers": [
+      {
+        "compressedBytes": 749,
+        "sha256": "59a1c36d5fd1bb06a9f30044c782a762149a7f5337bef688cc53fbff0ea756f8",
+        "uncompressedBytes": 2048
+      },
+      {
+        "compressedBytes": 539110,
+        "sha256": "81b004308cb624426d755291a240a00c5954faa45677214afdc3508f557865d2",
+        "uncompressedBytes": 2435584
+      }
+    ],
+    "plaintextBytes": 2432940,
+    "plaintextSHA256": "695b70bf2c03be3492af6c08e531f5ff0e79041dfb9ad0fde6441a8d84179dd9",
+    "signatureName": ".SIGN.RSA.alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "signatureSHA256": "3495620cba240c07ec93e405e70181f0cf7e8aac34418352c72b4b0526029a10"
+  },
+  "metadataCounts": {
+    "addedIdentities": 4,
+    "changedPackageFamilies": 4,
+    "changedSameIdentity": 0,
+    "main": 6122,
+    "newCommunity": 22402,
+    "oldCommunity": 22402,
+    "removedIdentities": 4,
+    "unchangedCommon": 22398
+  },
+  "newCommunity": {
+    "archive": {
+      "bytes": 2498430,
+      "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    },
+    "description": "v3.25.0-89-gb6d503e8da2",
+    "gzipMembers": [
+      {
+        "compressedBytes": 746,
+        "sha256": "f1ed3d538482c3b62ccdb4a5fb95e9159d088ca6c0c41b26060d7c2dce415134",
+        "uncompressedBytes": 2048
+      },
+      {
+        "compressedBytes": 2497684,
+        "sha256": "11b3fa8ba071424736849fea1d942b3d9151ee33f498e0ff7815a029f8d5d27f",
+        "uncompressedBytes": 10286080
+      }
+    ],
+    "plaintextBytes": 10283182,
+    "plaintextSHA256": "09624a86f5d4e99bea1b4865da931bbb3cccd38b170c43e2af5c6337355eba86",
+    "signatureName": ".SIGN.RSA.alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "signatureSHA256": "86496bf6dd5167ade298f1aa35c8b118ed84149ee9c7dd77b63cc186c3454ebb"
+  },
+  "oldCommunity": {
+    "archive": {
+      "bytes": 2498435,
+      "sha256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948"
+    },
+    "description": "v3.25.0-88-g3368a7e24fb",
+    "gzipMembers": [
+      {
+        "compressedBytes": 744,
+        "sha256": "b7ad7249335992df1f1b8ed97276d45bda4b0f264d0523997a8a59b18930a751",
+        "uncompressedBytes": 2048
+      },
+      {
+        "compressedBytes": 2497691,
+        "sha256": "491c399279e50c2a5c07c6189004787fec2895effd799a7d118381b14b507f22",
+        "uncompressedBytes": 10286080
+      }
+    ],
+    "plaintextBytes": 10283182,
+    "plaintextSHA256": "9f225c44cfc9dcc0cee976ab7249c78a42ad599a07ef0cb0a05268f701d14191",
+    "signatureName": ".SIGN.RSA.alpine-devel@lists.alpinelinux.org-616ae350.rsa.pub",
+    "signatureSHA256": "7858679e7ab93af616b7110c58bd9fb1f5455fabcb268dcdeed2765aae4cb410"
+  },
+  "originalUpdate": {
+    "command": {
+      "argv": [
+        "/sbin/apk",
+        "--repositories-file",
+        "/work/hanlin-compat/repositories",
+        "--cache-dir",
+        "/work/hanlin-compat/cache",
+        "--cache-max-age",
+        "0",
+        "--timeout",
+        "20",
+        "--no-progress",
+        "--no-interactive",
+        "--no-pretty-print",
+        "--no-cache-predownload",
+        "update"
+      ],
+      "id": "apk-update",
+      "timeout_seconds": 45
+    },
+    "environment": {
+      "APK_CONFIG": "/work/hanlin-compat/apk.conf",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HOME": "/work/hanlin-compat/home",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/sbin:/usr/bin:/sbin:/bin",
+      "PIP_CONFIG_FILE": "/dev/null",
+      "PIP_NO_INDEX": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "npm_config_ignore_scripts": "true",
+      "npm_config_offline": "true"
+    },
+    "run_id": "compatibility-0804-ff770f81-r2",
+    "seconds": 2.031462167,
+    "shell_exit": 0,
+    "status_scope": "original shell wait status for the named tool; not a reinterpreted child signal",
+    "stderr": {
+      "bytes": 0,
+      "guest_path": "/work/hanlin-compat/logs/apk-update.stderr",
+      "path": "raw/apk-update.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 193,
+      "guest_path": "/work/hanlin-compat/logs/apk-update.stdout",
+      "path": "raw/apk-update.stdout",
+      "sha256": "f8e9f0efda26ba0929adf4e8ed1622a669cf06e598d723a0b60962fe21a53899"
+    },
+    "termination": "exited(0)",
+    "timed_out": false
+  },
+  "packagePayloadStatus": "NOT_DOWNLOADED",
+  "physicalDeviceAcceptance": false,
+  "potentialAllowlistBudget": {
+    "archiveBytesFromMetadata": 65581656,
+    "installedBytesFromMetadata": 180502413,
+    "potentialNewPackages": 40
+  },
+  "promotionAllowed": false,
+  "retainedCommandFiles": [
+    "apk-help-add.command.json",
+    "apk-help-fetch.command.json",
+    "apk-help-query.command.json",
+    "apk-help-verify.command.json",
+    "apk-help.command.json",
+    "apk-update.command.json",
+    "apk-version.command.json"
+  ],
+  "reviewedAt": "2026-12-08T18:17:40.825476+00:00",
+  "runtimeAcceptance": false,
+  "runtimeResourceReasons": "caller_cancellation_callback_error",
+  "schema": 1,
+  "scope": "Read-only retained metadata and source review; no download, payload, guest, build, test suite, signature command, source mutation or upload",
+  "selectedCatalog": [
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 280275,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q17qeH4v2ai+3OT7w/Akh9MDobhuk=",
+      "installIf": [],
+      "installedBytesFromMetadata": 658520,
+      "name": "ada-libs",
+      "parsedRecordCanonicalSHA256": "42b56fddcccb523768a626c7a94c3247a2f0a77b31a3c3310886504cec6f2730",
+      "provides": [
+        "so:libada.so.4=4.1.1"
+      ],
+      "repository": "main",
+      "version": "4.1.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 8276,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "alpine-baselayout-data=3.8.0-r0",
+        "/bin/sh"
+      ],
+      "indexControlChecksum": "Q1KyT/jApRyHHjD+4127xxNuiepJY=",
+      "installIf": [],
+      "installedBytesFromMetadata": 6552,
+      "name": "alpine-baselayout",
+      "parsedRecordCanonicalSHA256": "a668265083bea725e72b889314f667b93c8afe7a72323059a36444a83b11a357",
+      "provides": [],
+      "repository": "installed-rootfs",
+      "version": "3.8.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 10786,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1H8VfL2mRhEKCU+2/IECB5hX1+R0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 19047,
+      "name": "alpine-baselayout-data",
+      "parsedRecordCanonicalSHA256": "bb98bffbac2893246814e440602b9d6c5f6d8b2838420f87f7832467e2457e86",
+      "provides": [],
+      "repository": "installed-rootfs",
+      "version": "3.8.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 12710,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1UUuhWlgp/S4oXDKL2ye7p0/nDQQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 12510,
+      "name": "alpine-keys",
+      "parsedRecordCanonicalSHA256": "ca218a899be87817b94c5b477993179173c6afba879d5cc75d6f5feddeb07090",
+      "provides": [],
+      "repository": "installed-rootfs",
+      "version": "2.6-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 2077,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "alpine-keys"
+      ],
+      "indexControlChecksum": "Q1B1SYIemipA05tLFpa7nZaUJU/Ws=",
+      "installIf": [],
+      "installedBytesFromMetadata": 343,
+      "name": "alpine-release",
+      "parsedRecordCanonicalSHA256": "e30a7e298004b9d927c2e6cc57290ed52729297099ac185f840ba405ae153f7b",
+      "provides": [],
+      "repository": "installed-rootfs",
+      "version": "3.25.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 56575,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "musl>=1.2.3_git20230424",
+        "libcrypto3>=3.5",
+        "libapk=3.0.11-r0",
+        "ca-certificates-bundle",
+        "so:libapk.so.3.0.0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1i3mUk9VLTSItXSALRRL2QAJVPrs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 135248,
+      "name": "apk-tools",
+      "parsedRecordCanonicalSHA256": "d3787aca899f9eec0e16d6e296fc1a7f7e680c423b024436463b43d1c60e0a24",
+      "provides": [
+        "apk-tools3=3.0.11-r0",
+        "cmd:apk=3.0.11-r0"
+      ],
+      "repository": "installed-rootfs",
+      "version": "3.0.11-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 542094,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "/bin/sh",
+        "so:libc.musl-aarch64.so.1",
+        "so:libreadline.so.8"
+      ],
+      "indexControlChecksum": "Q1qSqGTv5237WXCuw+tr0GAdBIYl0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 3563731,
+      "name": "bash",
+      "parsedRecordCanonicalSHA256": "177bd7fffeb7477dc14251935d515e27f00473961f5b29c0da9746131071986b",
+      "provides": [
+        "cmd:bash=5.3.9-r2"
+      ],
+      "repository": "main",
+      "version": "5.3.9-r2"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 424996,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q18qaoJBfksjHPewwE3DSDToXEimM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 988752,
+      "name": "brotli-libs",
+      "parsedRecordCanonicalSHA256": "ded8b718f0a28c99fdd37b1752a50052f851f3adeb0d656695f939ec72110c07",
+      "provides": [
+        "so:libbrotlicommon.so.1=1.2.1",
+        "so:libbrotlidec.so.1=1.2.1",
+        "so:libbrotlienc.so.1=1.2.1"
+      ],
+      "repository": "main",
+      "version": "1.2.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 527912,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1eXkFWb5gienklJKM9x36Se975vU=",
+      "installIf": [],
+      "installedBytesFromMetadata": 928228,
+      "name": "busybox",
+      "parsedRecordCanonicalSHA256": "18897fe70c91b7b22c80aa79778c2c0e745aeae3ee210d5267354bd94186209b",
+      "provides": [
+        "cmd:busybox=1.38.0-r9"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.38.0-r9"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 1544,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "busybox=1.38.0-r9"
+      ],
+      "indexControlChecksum": "Q1K3kjOU7amtLn4nzxufP07PFIggg=",
+      "installIf": [],
+      "installedBytesFromMetadata": 1,
+      "name": "busybox-binsh",
+      "parsedRecordCanonicalSHA256": "3ae8a8404cc6f87193717c7e0ed1b3b21c71aa1ec5187dee80ed78c7f0d742a0",
+      "provides": [
+        "/bin/sh",
+        "cmd:sh=1.38.0-r9"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.38.0-r9"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 111043,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1YW87AziVwHc/2+cf/r+gcTAH+/I=",
+      "installIf": [],
+      "installedBytesFromMetadata": 263952,
+      "name": "c-ares",
+      "parsedRecordCanonicalSHA256": "0b328c58a917d75c4f0078acc2d4bab9f1c294678d4d6a9704edba914550deec",
+      "provides": [
+        "so:libcares.so.2=2.19.8"
+      ],
+      "repository": "main",
+      "version": "1.34.9-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 130930,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "/bin/sh",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3"
+      ],
+      "indexControlChecksum": "Q1ur8DN7z5G8Vq5thONYF6oFZbnT8=",
+      "installIf": [],
+      "installedBytesFromMetadata": 318601,
+      "name": "ca-certificates",
+      "parsedRecordCanonicalSHA256": "4b4d0fdfbddfcdabe4b9b193513bf3ea9180bc8963ea75bf705742f53a2f433f",
+      "provides": [
+        "cmd:c_rehash=20261020-r0",
+        "cmd:update-ca-certificates=20261020-r0"
+      ],
+      "repository": "main",
+      "version": "20261020-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 107102,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1p/78xCaxIu0cvRqAoLSRsJP/x7M=",
+      "installIf": [],
+      "installedBytesFromMetadata": 178791,
+      "name": "ca-certificates-bundle",
+      "parsedRecordCanonicalSHA256": "969e4f897ac4f1902f92441aa7062cdfe568ceabecd786431750328905f7a2c1",
+      "provides": [
+        "ca-certificates-cacert=20261020-r0"
+      ],
+      "repository": "installed-rootfs",
+      "version": "20261020-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 3771020,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libcurl.so.4",
+        "so:libexpat.so.1",
+        "so:libpcre2-8.so.0",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1laTPQ5DOiYX6Xecoawz6h1ehLH8=",
+      "installIf": [],
+      "installedBytesFromMetadata": 7592096,
+      "name": "git",
+      "parsedRecordCanonicalSHA256": "781dde348d70d50db69839cd9788e4ff720bef8e09b8e1ccd48de4a1d16c9b42",
+      "provides": [
+        "cmd:git-receive-pack=2.56.1-r0",
+        "cmd:git-shell=2.56.1-r0",
+        "cmd:git-upload-archive=2.56.1-r0",
+        "cmd:git-upload-pack=2.56.1-r0",
+        "cmd:git=2.56.1-r0"
+      ],
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 10813,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q17VIM6ndC/CQje5GrUa4JCMhfUWs=",
+      "installIf": [
+        "git=2.56.1-r0"
+      ],
+      "installedBytesFromMetadata": 22490,
+      "name": "git-init-template",
+      "parsedRecordCanonicalSHA256": "af259eb3863ff8f52c8d7924aaa29886c640806eaae0ddb44fb6ae64a10faf98",
+      "provides": [],
+      "repository": "main",
+      "version": "2.56.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 24032,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1ouviD8B7JDgIiHPRKx5bFIfGwnM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67400,
+      "name": "hdrhistogram-c",
+      "parsedRecordCanonicalSHA256": "783cb74949514a73fa35af5652a3b5fbd9f1c670b6904574ccf585a07c1ceb04",
+      "provides": [
+        "so:libhdr_histogram.so.6=6.5.4"
+      ],
+      "repository": "main",
+      "version": "0.12.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 12731144,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1Y9dIq/PCCHFSeMwfTGx6Cbe7x0g=",
+      "installIf": [],
+      "installedBytesFromMetadata": 33107232,
+      "name": "icu-data-full",
+      "parsedRecordCanonicalSHA256": "5a85c333d65c69182498a577598b250e88e7aea2d315ba9ec239700b5e6c738f",
+      "provides": [
+        "icu-data=78.3-r0"
+      ],
+      "repository": "main",
+      "version": "78.3-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 1957353,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "icu-data=78.3-r0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1kyPxycpaxSpOY63p2mSvqG+r2WQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 5184720,
+      "name": "icu-libs",
+      "parsedRecordCanonicalSHA256": "5fd64be7a5794b873a60028c6f25d08d701c4e0cbebb5d8077e96bf3e9dc8af4",
+      "provides": [
+        "so:libicudata.so.78=78.3",
+        "so:libicui18n.so.78=78.3",
+        "so:libicuio.so.78=78.3",
+        "so:libicuuc.so.78=78.3"
+      ],
+      "repository": "main",
+      "version": "78.3-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 142369,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3",
+        "so:libssl.so.3",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1FWaSb89T/gpCEB1S8oUnrD1OEKE=",
+      "installIf": [],
+      "installedBytesFromMetadata": 330488,
+      "name": "libapk",
+      "parsedRecordCanonicalSHA256": "cb65233b0aa6f88a4ec43f72b27eb8da932689686850c4fd9baa6bbd7639a9a0",
+      "provides": [
+        "libapk2=3.0.11-r0",
+        "so:libapk.so.3.0.0=3.0.0"
+      ],
+      "repository": "installed-rootfs",
+      "version": "3.0.11-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 34259,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q14p2p7lLtDiIE0Teq2+XGbjgjpFA=",
+      "installIf": [],
+      "installedBytesFromMetadata": 70320,
+      "name": "libbz2",
+      "parsedRecordCanonicalSHA256": "48e87e02b10976d608b8e1369b517e048054f6119a6950288e75f38b3b9befb7",
+      "provides": [
+        "so:libbz2.so.1=1.0.8"
+      ],
+      "repository": "main",
+      "version": "1.0.8-r6"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 2288414,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1dA/RzO3alHdWYsdbCcscbDvXwtM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 4961766,
+      "name": "libcrypto3",
+      "parsedRecordCanonicalSHA256": "e608dea234f36f876fd10e2a20e7518d67b9d9b24e347e788f0ce3d4cdf043f1",
+      "provides": [
+        "so:libcrypto.so.3=3"
+      ],
+      "repository": "installed-rootfs",
+      "version": "3.5.10-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 365705,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "ca-certificates-bundle",
+        "so:libbrotlidec.so.1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcares.so.2",
+        "so:libcrypto.so.3",
+        "so:libidn2.so.0",
+        "so:libnghttp2.so.14",
+        "so:libpsl.so.5",
+        "so:libssl.so.3",
+        "so:libz.so.1",
+        "so:libzstd.so.1"
+      ],
+      "indexControlChecksum": "Q1fj86YuH3BjY0PnBciSjsMDaqOzE=",
+      "installIf": [],
+      "installedBytesFromMetadata": 791931,
+      "name": "libcurl",
+      "parsedRecordCanonicalSHA256": "3f79afe899f1fc6ab875ce06cd496d8f2c9f23a70422362c3d6fd50ef01dc5eb",
+      "provides": [
+        "so:libcurl.so.4=4.8.0"
+      ],
+      "repository": "main",
+      "version": "8.23.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 65801,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q15J3k0+w+jsuAUyyyGwsle2xjB8s=",
+      "installIf": [],
+      "installedBytesFromMetadata": 198392,
+      "name": "libexpat",
+      "parsedRecordCanonicalSHA256": "57dbe88a4cb99682b8475903d24a16bf2a93a503b83538933254ff6e2f59cf76",
+      "provides": [
+        "so:libexpat.so.1=1.14.0"
+      ],
+      "repository": "main",
+      "version": "2.11.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 19087,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1saSyVlq5XgGzUnXcl1r+deTH3Dk=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67544,
+      "name": "libffi",
+      "parsedRecordCanonicalSHA256": "7905e3ad0a72039b794e5ec9bd6f41f2562282123da0e39a5fe325ac75d7b6f8",
+      "provides": [
+        "so:libffi.so.8=8.5.2"
+      ],
+      "repository": "main",
+      "version": "3.8.2-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 66314,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1NoOJLwMJ47t/Uz+sntRVrfWh5is=",
+      "installIf": [],
+      "installedBytesFromMetadata": 133008,
+      "name": "libgcc",
+      "parsedRecordCanonicalSHA256": "c068fd9b8bc073b332b103feb51dd200fa64a23f0da0dde2520f0bd27cefd5ec",
+      "provides": [
+        "so:libgcc_s.so.1=1"
+      ],
+      "repository": "main",
+      "version": "15.2.0-r9"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 105432,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libunistring.so.5"
+      ],
+      "indexControlChecksum": "Q1hcDnl6HGzHVg2JbeNUiRzieGGLM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 198640,
+      "name": "libidn2",
+      "parsedRecordCanonicalSHA256": "147aa6794f07acd73dd643a9b56868281f75a630c0ec550be01e956735a13b84",
+      "provides": [
+        "so:libidn2.so.0=0.4.0"
+      ],
+      "repository": "main",
+      "version": "2.3.8-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 163842,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "ncurses-terminfo-base=6.6_p20261114-r0",
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q14fF0249DmfIFKeHKIzzcSwUfIgQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 396160,
+      "name": "libncursesw",
+      "parsedRecordCanonicalSHA256": "9b3839be68d39f0ac8cd5b82b53820d309c75d5cbd8e8c47daffa44c0b65e8be",
+      "provides": [
+        "so:libncursesw.so.6=6.6"
+      ],
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 5899,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "ncurses-terminfo-base=6.6_p20261114-r0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libncursesw.so.6"
+      ],
+      "indexControlChecksum": "Q1Ed4tpJqyeY9LnZJ3YVobH+jVdeI=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67168,
+      "name": "libpanelw",
+      "parsedRecordCanonicalSHA256": "0dcfacecb7f4d323fb5e94fdd41c5aee25b607e589133a0e274377664049cb2d",
+      "provides": [
+        "so:libpanelw.so.6=6.6"
+      ],
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 55304,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libidn2.so.0",
+        "so:libunistring.so.5"
+      ],
+      "indexControlChecksum": "Q1UBqIdMGSg6JpxKJhM8mOxwxL4vA=",
+      "installIf": [],
+      "installedBytesFromMetadata": 132936,
+      "name": "libpsl",
+      "parsedRecordCanonicalSHA256": "9869ca4f74990fc1fa0e8bb24fa6af42e727c6c32f34174e715cd68d714c2e46",
+      "provides": [
+        "so:libpsl.so.5=5.3.5"
+      ],
+      "repository": "main",
+      "version": "0.21.5-r3"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 374379,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "libcrypto3=3.5.10-r0",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3"
+      ],
+      "indexControlChecksum": "Q1B5XADnscYAor4OnHRLQfgw+Ks/k=",
+      "installIf": [],
+      "installedBytesFromMetadata": 868240,
+      "name": "libssl3",
+      "parsedRecordCanonicalSHA256": "6abe7eb13029e37d35028216781aa243ed8ff42685eb761a32665da18a9a8340",
+      "provides": [
+        "so:libssl.so.3=3"
+      ],
+      "repository": "installed-rootfs",
+      "version": "3.5.10-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 908698,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1"
+      ],
+      "indexControlChecksum": "Q1ygfrn0wRDiDT1Drf3NgbkjaBEfA=",
+      "installIf": [],
+      "installedBytesFromMetadata": 2820600,
+      "name": "libstdc++",
+      "parsedRecordCanonicalSHA256": "5bf24d22e45e719e3203a7b010e8367335dfb43887ab0255d56f943edf5a8727",
+      "provides": [
+        "so:libstdc++.so.6=6.0.34"
+      ],
+      "repository": "main",
+      "version": "15.2.0-r9"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 746257,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1KrR4eM04gRWbWPqKBA8eFogEZL0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 1967944,
+      "name": "libunistring",
+      "parsedRecordCanonicalSHA256": "3687b8484b587063482cfafac2182163ef725daef2eeeeed46415255f6eaf5f5",
+      "provides": [
+        "so:libunistring.so.5=5.2.1"
+      ],
+      "repository": "main",
+      "version": "1.4.2-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 22646,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1Ok0XIDLbPEqBd3KIMoH5C+B93y0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67240,
+      "name": "llhttp",
+      "parsedRecordCanonicalSHA256": "4dd9b89f1a9f1b255061687e5f0accc11d0b8780670912c6665fc1e11167d25a",
+      "provides": [
+        "so:libllhttp.so.9.4=9.4.4"
+      ],
+      "repository": "main",
+      "version": "9.4.4-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 81033,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1RM3xMeJi9HDFZ2W56S/5mXD9MMQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 266272,
+      "name": "mpdecimal",
+      "parsedRecordCanonicalSHA256": "906aa5f42ab945b2e9ff4debe2e8a6f34684d6f1b3e1d80096f5de66331292d2",
+      "provides": [
+        "so:libmpdec++.so.4=4.0.1",
+        "so:libmpdec.so.4=4.0.1"
+      ],
+      "repository": "main",
+      "version": "4.0.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 417720,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1EVK6a/LfaIEHoluXydk9i7ETVQs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 723480,
+      "name": "musl",
+      "parsedRecordCanonicalSHA256": "f49bf738cff114d7953d0d8f24a9e6eef188fcbcf953d25125c067f6f439637f",
+      "provides": [
+        "so:libc.musl-aarch64.so.1=1"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.2.6-r7"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 17318,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "scanelf",
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1BmdhH6QU+SRWHg40pdRETZqW5Hs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 202550,
+      "name": "musl-utils",
+      "parsedRecordCanonicalSHA256": "7a85a078e6435dce9b1771a749c4d82493e24e7ab2a6506743d009d862ac943d",
+      "provides": [
+        "libc-utils=1.2.6-r7",
+        "cmd:getconf=1.2.6-r7",
+        "cmd:getent=1.2.6-r7",
+        "cmd:iconv=1.2.6-r7",
+        "cmd:ldconfig=1.2.6-r7",
+        "cmd:ldd=1.2.6-r7"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.2.6-r7"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 22566,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1rH5OmSd19OVlp7XiRiydjLl0iG4=",
+      "installIf": [],
+      "installedBytesFromMetadata": 106044,
+      "name": "ncurses-terminfo-base",
+      "parsedRecordCanonicalSHA256": "811e15265ecfd16c56b0a3bee0301cb28f29d358fd7eea76252b2f444da24ff7",
+      "provides": [],
+      "repository": "main",
+      "version": "6.6_p20261114-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 63970,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1If+vMVI1pVsr2VShxY3KQkipbRk=",
+      "installIf": [],
+      "installedBytesFromMetadata": 198456,
+      "name": "nghttp2-libs",
+      "parsedRecordCanonicalSHA256": "ddc626ee7437cdf2664c9cdfba8561c0dca54481695b00880b3f1b1a48932f8d",
+      "provides": [
+        "so:libnghttp2.so.14=14.30.0"
+      ],
+      "repository": "main",
+      "version": "1.71.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 21441791,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "ca-certificates",
+        "/bin/sh",
+        "so:libada.so.4",
+        "so:libbrotlidec.so.1",
+        "so:libbrotlienc.so.1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcares.so.2",
+        "so:libcrypto.so.3",
+        "so:libffi.so.8",
+        "so:libgcc_s.so.1",
+        "so:libhdr_histogram.so.6",
+        "so:libicui18n.so.78",
+        "so:libicuuc.so.78",
+        "so:libllhttp.so.9.4",
+        "so:libnghttp2.so.14",
+        "so:libsimdjson.so.37",
+        "so:libsimdutf.so.38",
+        "so:libsqlite3.so.0",
+        "so:libssl.so.3",
+        "so:libstdc++.so.6",
+        "so:libz.so.1",
+        "so:libzstd.so.1"
+      ],
+      "indexControlChecksum": "Q1xwe8tQV158NjlZmlTRSqsW9E4/M=",
+      "installIf": [],
+      "installedBytesFromMetadata": 58153648,
+      "name": "nodejs",
+      "parsedRecordCanonicalSHA256": "1bfb03f690f799f3f7f3a49a92fdf3af3ee46ec9c3169e41081ccac97542b986",
+      "provides": [
+        "nodejs-lts=26.13.1-r1",
+        "cmd:node=26.13.1-r1"
+      ],
+      "repository": "main",
+      "version": "26.13.1-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 2428162,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "nodejs"
+      ],
+      "indexControlChecksum": "Q1YCRlnFzJ8DWL800XdqB8SGwUdOw=",
+      "installIf": [],
+      "installedBytesFromMetadata": 8833979,
+      "name": "npm",
+      "parsedRecordCanonicalSHA256": "c8a6ea6b153a63efef07f373f0e8252676e006564f920afb176a5bb1ca6f8498",
+      "provides": [
+        "cmd:node-gyp=12.2.3-r0",
+        "cmd:npm=12.2.3-r0",
+        "cmd:npx=12.2.3-r0"
+      ],
+      "repository": "community",
+      "version": "12.2.3-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 320291,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q129qUBDbBx0hWFK0n6rvlIqAZ0rM=",
+      "installIf": [],
+      "installedBytesFromMetadata": 855784,
+      "name": "pcre2",
+      "parsedRecordCanonicalSHA256": "92fb4899b625d8a00c164b16618e709d1005e93622391aff5b2492605ac4b568",
+      "provides": [
+        "so:libpcre2-8.so.0=0.16.1",
+        "so:libpcre2-posix.so.3=3.0.9"
+      ],
+      "repository": "main",
+      "version": "10.49-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 1672644,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "python3",
+        "python3~3.14"
+      ],
+      "indexControlChecksum": "Q1nXs5QxL0DGU6F+7Lt/RIS+2EGPw=",
+      "installIf": [],
+      "installedBytesFromMetadata": 5667068,
+      "name": "py3-pip",
+      "parsedRecordCanonicalSHA256": "97a307993a1719945163345d89f277690b009b13f95b96dc0428ead3db0c4873",
+      "provides": [
+        "py-pip=26.2.1-r1",
+        "cmd:pip3=26.2.1-r1",
+        "cmd:pip=26.2.1-r1",
+        "py3.14:pip=26.2.1-r1"
+      ],
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 2265211,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "python3~3.14"
+      ],
+      "indexControlChecksum": "Q1GbffRfzxr4aqwsqwR7Kfz1JOzNQ=",
+      "installIf": [
+        "py3-pip=26.2.1-r1",
+        "pyc"
+      ],
+      "installedBytesFromMetadata": 5781899,
+      "name": "py3-pip-pyc",
+      "parsedRecordCanonicalSHA256": "e8b181c12a11af78178d564f0d665c754adbe004a30da4526d4b4d95c958d7fe",
+      "provides": [],
+      "repository": "main",
+      "version": "26.2.1-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 1254,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1lHGnEv3V2JkgtMSknH170Vngk4k=",
+      "installIf": [],
+      "installedBytesFromMetadata": 0,
+      "name": "pyc",
+      "parsedRecordCanonicalSHA256": "9869b099c6f49af447de45734ad6a0789f53d25849be9f7eef5969c2546493eb",
+      "provides": [],
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 8394781,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "libssl3>=3.3.0",
+        "libexpat>=2.9.0",
+        "so:libbz2.so.1",
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3",
+        "so:libexpat.so.1",
+        "so:libffi.so.8",
+        "so:liblzma.so.5",
+        "so:libmpdec.so.4",
+        "so:libncursesw.so.6",
+        "so:libpanelw.so.6",
+        "so:libreadline.so.8",
+        "so:libsqlite3.so.0",
+        "so:libssl.so.3",
+        "so:libz.so.1"
+      ],
+      "indexControlChecksum": "Q1F6/etsJ5vkb8vWoiqxwgjH6IcRs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 26403910,
+      "name": "python3",
+      "parsedRecordCanonicalSHA256": "dd407f046bac81e49a980287620f4c54aa4603eaa0e828035a0bcad101d615a0",
+      "provides": [
+        "pythonispython3=3.14.10-r1",
+        "cmd:pydoc3.14=3.14.10-r1",
+        "cmd:pydoc3=3.14.10-r1",
+        "cmd:python3.14=3.14.10-r1",
+        "cmd:python3=3.14.10-r1",
+        "cmd:python=3.14.10-r1",
+        "so:libpython3.14.so.1.0=1.0",
+        "so:libpython3.so=0"
+      ],
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 1317,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "python3-pycache-pyc0=3.14.10-r1",
+        "pyc"
+      ],
+      "indexControlChecksum": "Q1blORY5uPDjD2WtpOB6EeLvOgzQE=",
+      "installIf": [
+        "python3=3.14.10-r1"
+      ],
+      "installedBytesFromMetadata": 0,
+      "name": "python3-pyc",
+      "parsedRecordCanonicalSHA256": "3fd9e756dce9340b6068eac4f970c03389bb644c06e788420a05866e0ed44551",
+      "provides": [
+        "python3-tkinter-pyc=3.14.10-r1"
+      ],
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 4641738,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [],
+      "indexControlChecksum": "Q1iK3ASRuBHmwsLBNzg3ptjsMcap0=",
+      "installIf": [],
+      "installedBytesFromMetadata": 12096172,
+      "name": "python3-pycache-pyc0",
+      "parsedRecordCanonicalSHA256": "b097cda9c17d6c0b8c32609245d1bf11cce1874372ab412aafd938f45604c178",
+      "provides": [],
+      "repository": "main",
+      "version": "3.14.10-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 129706,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libncursesw.so.6"
+      ],
+      "indexControlChecksum": "Q1QXpUotkNNmRE755xRYKAX+nZQMs=",
+      "installIf": [],
+      "installedBytesFromMetadata": 352692,
+      "name": "readline",
+      "parsedRecordCanonicalSHA256": "ab8a160df403700f93b078d3ad5881ad60846e2189266c8c1cc55ab181d8eba4",
+      "provides": [
+        "so:libreadline.so.8=8.3"
+      ],
+      "repository": "main",
+      "version": "8.3.3-r1"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 31832,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1m5d+Cnsi22FEHR+E5J4YppUTvqE=",
+      "installIf": [],
+      "installedBytesFromMetadata": 67424,
+      "name": "scanelf",
+      "parsedRecordCanonicalSHA256": "2f0e8ae4568ebf94eec6d11554312a2630d9d5f0bc79a3dc3497afc2e005090c",
+      "provides": [
+        "cmd:scanelf=1.3.11-r0"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.3.11-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 111185,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q19PO74yqBHq9gGne6/Ae37xkPE/E=",
+      "installIf": [],
+      "installedBytesFromMetadata": 264200,
+      "name": "simdjson",
+      "parsedRecordCanonicalSHA256": "3c9988d316711d8c94f090be591c7ce5b3f1eed93b4428f99a4530fca27985d8",
+      "provides": [
+        "so:libsimdjson.so.37=37.0.0"
+      ],
+      "repository": "main",
+      "version": "5.2.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 135558,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libgcc_s.so.1",
+        "so:libstdc++.so.6"
+      ],
+      "indexControlChecksum": "Q1XcPKiDzGqfQNivFGxiBqUfvLqyQ=",
+      "installIf": [],
+      "installedBytesFromMetadata": 395264,
+      "name": "simdutf",
+      "parsedRecordCanonicalSHA256": "b5a61af939192932350b92edd71b2f08463f05a2b732b106d96d24aa3df4ab3c",
+      "provides": [
+        "so:libsimdutf.so.38=38.0.0"
+      ],
+      "repository": "main",
+      "version": "9.4.0-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 866489,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q19x32bHTtxR3NGqfsVbhP68XTa4g=",
+      "installIf": [],
+      "installedBytesFromMetadata": 1591920,
+      "name": "sqlite-libs",
+      "parsedRecordCanonicalSHA256": "abf4685d42f5b7bbaa6f81216fb1ab874ee9179763466f4544c2d92d7017d4ac",
+      "provides": [
+        "so:libsqlite3.so.0=3.54.1"
+      ],
+      "repository": "main",
+      "version": "3.54.1-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 5073,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1",
+        "so:libcrypto.so.3",
+        "so:libssl.so.3"
+      ],
+      "indexControlChecksum": "Q1Tuem1GrB1JBlCJXKYNYQkoX1d5s=",
+      "installIf": [
+        "busybox=1.38.0-r9",
+        "libssl3"
+      ],
+      "installedBytesFromMetadata": 67472,
+      "name": "ssl_client",
+      "parsedRecordCanonicalSHA256": "711ee3d7c876c824cc56cbb4c4fbaf201cd6184786565ecd4dd3a0363c43893a",
+      "provides": [
+        "cmd:ssl_client=1.38.0-r9"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.38.0-r9"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 122000,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1gs5GLfM45O+wPL5IHfRYXSsmk1M=",
+      "installIf": [],
+      "installedBytesFromMetadata": 263928,
+      "name": "xz-libs",
+      "parsedRecordCanonicalSHA256": "851fa61f329feb39ef28f23bc79507857d4c2b6562f2bd2a9aae19886e43492f",
+      "provides": [
+        "so:liblzma.so.5=5.8.5"
+      ],
+      "repository": "main",
+      "version": "5.8.5-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 55053,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1OHeFdCLsMRwyLt8GTzfKSOXogaE=",
+      "installIf": [],
+      "installedBytesFromMetadata": 133008,
+      "name": "zlib",
+      "parsedRecordCanonicalSHA256": "95007d0c7265efaadaf88bc8eda30757d918554b4595d0544806a730704d5273",
+      "provides": [
+        "so:libz.so.1=1.4"
+      ],
+      "repository": "installed-rootfs",
+      "version": "1.4-r0"
+    },
+    {
+      "allParsedFieldsUnchanged": true,
+      "archiveBytesFromMetadata": 339016,
+      "archiveSHA256": "NOT_DOWNLOADED",
+      "catalogSemanticFieldsMatch": true,
+      "dependencies": [
+        "so:libc.musl-aarch64.so.1"
+      ],
+      "indexControlChecksum": "Q1gZF9kPm31NbtfYWHPqAg90nL0oo=",
+      "installIf": [],
+      "installedBytesFromMetadata": 591800,
+      "name": "zstd-libs",
+      "parsedRecordCanonicalSHA256": "f6aaf716a0a4907b2eecbb65e56ced87527a31ebb9c3ad0344fa701787139253",
+      "provides": [
+        "so:libzstd.so.1=1.6.0"
+      ],
+      "repository": "main",
+      "version": "1.6.0-r1"
+    }
+  ],
+  "signatureScope": "Existing owner RSA/SHA1 verification receipt only; compressed-member/signature/key/plaintext relationship independently rehashed; no signature command rerun",
+  "sourceCommit": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+  "status": "RETAINED_METADATA_REVIEW_CONSISTENT"
+}

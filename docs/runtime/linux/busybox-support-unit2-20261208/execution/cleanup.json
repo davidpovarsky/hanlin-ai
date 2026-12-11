@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/bin/ps",
+    "-p",
+    "40554",
+    "-o",
+    "pid=,ppid=,lstart=,comm="
+  ],
+  "dispatchTempEntries": [],
+  "dispatcherReapedOwnedLeader": true,
+  "exitCode": 1,
+  "observedUTC": "2026-12-08T21:18:56.548622+00:00",
+  "scope": "Only own source-custody leader observed; no foreign process actions, no source text execution, no retry.",
+  "signalsSent": [],
+  "sourceOrNativeProcessesLaunched": false,
+  "stderr": "",
+  "stdout": ""
+}

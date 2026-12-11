@@ -1,0 +1,25 @@
+{
+  "url": "https://secdb.alpinelinux.org/license.txt",
+  "started_at": "2026-12-08T12:06:26.213233+00:00",
+  "method": "GET",
+  "max_body_bytes": 2097152,
+  "timeout_seconds": 20,
+  "TLS": "system certificate verification enabled",
+  "redirect_policy": "HTTPS official Alpine domains only",
+  "http_status": 200,
+  "final_url": "https://secdb.alpinelinux.org/license.txt",
+  "headers": {
+    "Content-Length": "20138",
+    "Content-Type": "text/plain",
+    "Date": "Tue, 08 Dec 2026 12:06:26 GMT",
+    "Etag": "\"60d62da5-4eaa\"",
+    "Last-Modified": "Fri, 25 Jun 2021 19:25:25 GMT",
+    "Server": "nginx/1.29.0"
+  },
+  "body_path": "http/secdb-license.body",
+  "body_bytes": 20138,
+  "body_sha256": "3b2890eacd851373001c4a14623458e3adaf1b1967939aa9c38a318e28d61c00",
+  "status": "FETCHED",
+  "finished_at": "2026-12-08T12:06:26.277320+00:00",
+  "elapsed_seconds": 0.064086958
+}

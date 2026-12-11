@@ -1,0 +1,23 @@
+{
+  "bytes": 1116860,
+  "finishedUTC": "2026-12-09T00:33:32.827486+00:00",
+  "priorUnprivilegedFailurePreservedInHistoricalCheckpoint": true,
+  "schema": 1,
+  "sha256": "714f2e5ad791c73edced99cc24a27b78ce1d887734ba29c9780bab29caa0b527",
+  "sourceCollectedAt": 1796776340,
+  "sourcePath": "/var/lib/project-heartbeat/latest.json",
+  "sourceSchema": null,
+  "startedUTC": "2026-12-09T00:33:32.826530+00:00",
+  "sudoSupportedReadRoute": true,
+  "topKeys": [
+    "schema_version",
+    "collected_at",
+    "hosts",
+    "projects",
+    "conversations",
+    "unlinked_runs_count",
+    "github",
+    "asana",
+    "notes"
+  ]
+}

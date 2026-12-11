@@ -1,0 +1,11 @@
+--- pending-review/gcc-02-dispatch.template.py
++++ bound-review/gcc-02-dispatch.py
+@@ -6,7 +6,7 @@
+ expectedHead='5773ba9be29a93161c055f54b399319abdff7986'
+ expectedSource='3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd'
+ expectedSpec='ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2'
+-expectedReview='PENDING_NEW_ATTRIBUTED_SOURCE_REVIEW_SHA256'
++expectedReview='595326486bc9d23a8df738c17ba65f0a4e18a4012bf419e7c063bd34956042b0'
+ out=pathlib.Path('/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-ff770f81-r1')
+ outer=pathlib.Path('/Users/m1/builds/hanlin-linux-gcc-02-local-inputs-dispatch-ff770f81')
+ assert hashlib.sha256(source.read_bytes()).hexdigest()==expectedSource

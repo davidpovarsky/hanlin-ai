@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "kind": "native-runtime-monitor",
+  "repository": "https://github.com/swipt-automation/SwiptermKit",
+  "sourceRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+  "mode": "monitor-only",
+  "productDependency": false,
+  "automaticPromotion": false,
+  "otaCodeUpdates": false,
+  "release": {
+    "tag": "0.2.2026120802",
+    "revision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+    "binaryTag": "binary.ac4d23dd3c3e",
+    "binaryTagRevision": "7a52d5dc55677c5a41e33265e63a30bd2bd986d6",
+    "immutable": false
+  },
+  "components": [
+    {
+      "id": "runtime-library",
+      "kind": "archive",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.ac4d23dd3c3e/LibSwipterm.xcframework.zip",
+      "sha256": "1dae450aa51a29b36ae74c08282f45301d38ac8bce53854c262cec42ab9b9f19",
+      "sizeBytes": 24421698,
+      "license": "GPL-3.0-or-later; complete dependency closure requires review",
+      "checksumOrigin": "Captured exact0802 package manifest, current official asset digest and independently verified downloaded bytes; see upstream-refresh summary at Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/upstream-refresh-summary.json"
+    },
+    {
+      "id": "kernel-framework",
+      "kind": "archive",
+      "url": "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.ac4d23dd3c3e/LibSwiptermKernel.xcframework.zip",
+      "sha256": "bc50f0f0b4aa5dd27713a70a975c5ba9ceb1c677d41cf0abd039ebd0d4411896",
+      "sizeBytes": 30842705,
+      "license": "Kernel and bundled components retain original licenses; linking review open",
+      "checksumOrigin": "Captured exact0802 package manifest, current official asset digest and independently verified downloaded bytes; see upstream-refresh summary at Scripts/Runtime/linux-poc/evidence/20261208/upstream-refresh/upstream-refresh-summary.json"
+    },
+    {
+      "id": "kernel-source",
+      "kind": "git",
+      "repository": "https://github.com/swipt-automation/swipterm-kernel",
+      "revision": "ace7923618bfcac92416d8a06b207040d9b4451b",
+      "version": "6.12.120",
+      "license": "GPL-2.0-only WITH Linux-syscall-note",
+      "note": "Current original producer7a52d5dc55677c5a41e33265e63a30bd2bd986d6 retains this exact pin; all3candidate kernel ar member payload sets equal the0801 baseline. This is not full candidate producer or distribution acceptance."
+    },
+    {
+      "id": "e2fsprogs",
+      "kind": "unresolved",
+      "version": "1.47.4",
+      "sha256": null,
+      "revision": null,
+      "license": "Dependency license closure NOT_RUN",
+      "reason": "Official1.47.4 archive independently SHA/signature verified in POC evidence, but complete native dependency licensing/source-build admission is pending. No product pin admitted."
+    },
+    {
+      "id": "rootfs",
+      "kind": "unresolved",
+      "sha256": null,
+      "revision": null,
+      "license": "Guest image/package license inventory NOT_RUN",
+      "reason": "No immutable audited rootfs image and complete package manifest admitted for either Hanlin consumer"
+    }
+  ],
+  "gates": {
+    "license": {
+      "status": "BLOCKED",
+      "reason": "No accepted combined distribution model or alternate grant. Root24 and four additional source-version notice inventories are complete within documented scope; complete corresponding-source, kernel/native, archive redistribution and Apple obligations remain open."
+    },
+    "sourceToBinary": {
+      "status": "NOT_RUN",
+      "reason": "No full source chain for exact0802 producer has been admitted. CI2/CI3 validate prior0801 only; original recipes unchanged is not complete input identity."
+    },
+    "nativePOC": {
+      "status": "EXECUTED_PASS",
+      "reason": "Exact0802 original native macOS probe passed all12 records with disabled/unprepared JIT, verified consumed artifacts and unchanged source. This scoped observation does not accept full G1, physical device, either product, security or distribution.",
+      "evidencePath": "Scripts/Runtime/linux-poc/evidence/20261208/candidate-0802/candidate-poc-summary.json",
+      "evidenceSHA256": "44af05943577496c6f6666ead828df596dc80237eea455bd3c0317d1b82eae2d"
+    },
+    "guestBoundaries": {
+      "status": "NOT_RUN",
+      "reason": "Exact0802 original controlled readonly/parent/symlink and loopback fixtures passed in the native probe. Complete hostile-guest, multi-tenant and both-consumer security admission has not run; known advisory findings remain unresolved."
+    },
+    "physicalDevice": {
+      "status": "NOT_RUN",
+      "reason": "No physical iPhone/iPad execution for current0802; both Mac inventories contain0physical devices."
+    },
+    "updateRollback": {
+      "status": "NOT_RUN",
+      "reason": "No native binary/guest-data update and rollback acceptance for current0802; source metadata rollback is insufficient."
+    }
+  },
+  "task": "https://app.asana.com/0/0/1221274717712143",
+  "master": "https://app.asana.com/0/0/1221274717260888"
+}

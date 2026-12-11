@@ -1,0 +1,519 @@
+{
+  "base": "/Users/m1/builds/hanlin-linux-g4-node-results-ff770f81",
+  "manifest": {
+    "bytes": 22609,
+    "keys": [
+      "distributionAllowed",
+      "fileCount",
+      "files",
+      "productAcceptance",
+      "schema",
+      "scope",
+      "totalBytes"
+    ],
+    "sha256": "b084893a0ea760dad51635a93e23aed16d58ea8a2b01d145e0b7bc19d39d5570"
+  },
+  "publicFiles": [
+    {
+      "bytes": 2339,
+      "path": "README.md"
+    },
+    {
+      "bytes": 16305,
+      "path": "analysis/first-reader-failure.json"
+    },
+    {
+      "bytes": 14109,
+      "path": "analysis/retain-original-results.py"
+    },
+    {
+      "bytes": 10412,
+      "path": "closure.json"
+    },
+    {
+      "bytes": 74364,
+      "path": "dependency-staging/installed-lock.snapshot.json"
+    },
+    {
+      "bytes": 0,
+      "path": "dependency-staging/npm-global.config"
+    },
+    {
+      "bytes": 0,
+      "path": "dependency-staging/npm-user.config"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/head-after.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "latest-source-reconciliation/commands/head-after.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/head-before.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "latest-source-reconciliation/commands/head-before.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/incremental-paths.stderr"
+    },
+    {
+      "bytes": 12954,
+      "path": "latest-source-reconciliation/commands/incremental-paths.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/new-host-tree.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "latest-source-reconciliation/commands/new-host-tree.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/new-object-after-fetch.stderr"
+    },
+    {
+      "bytes": 52,
+      "path": "latest-source-reconciliation/commands/new-object-after-fetch.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/new-object-presence.stderr"
+    },
+    {
+      "bytes": 49,
+      "path": "latest-source-reconciliation/commands/new-object-presence.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/old-host-listing.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/old-host-tree-bytes.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/old-host-tree.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "latest-source-reconciliation/commands/old-host-tree.stdout"
+    },
+    {
+      "bytes": 159,
+      "path": "latest-source-reconciliation/commands/one-exact-object-fetch.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/one-exact-object-fetch.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/owned-ref-absence.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/owned-ref-absence.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/owned-ref-after.stderr"
+    },
+    {
+      "bytes": 41,
+      "path": "latest-source-reconciliation/commands/owned-ref-after.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/repository-identity.stderr"
+    },
+    {
+      "bytes": 110,
+      "path": "latest-source-reconciliation/commands/repository-identity.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/selected-0-before.stderr"
+    },
+    {
+      "bytes": 816,
+      "path": "latest-source-reconciliation/commands/selected-0-before.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/selected-1-before.stderr"
+    },
+    {
+      "bytes": 74848,
+      "path": "latest-source-reconciliation/commands/selected-1-before.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/selected-2-before.stderr"
+    },
+    {
+      "bytes": 23830,
+      "path": "latest-source-reconciliation/commands/selected-2-before.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/selected-3-before.stderr"
+    },
+    {
+      "bytes": 17905,
+      "path": "latest-source-reconciliation/commands/selected-3-before.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "latest-source-reconciliation/commands/selected-4-before.stderr"
+    },
+    {
+      "bytes": 7594,
+      "path": "latest-source-reconciliation/commands/selected-4-before.stdout"
+    },
+    {
+      "bytes": 6263,
+      "path": "latest-source-reconciliation/manifest.json"
+    },
+    {
+      "bytes": 43127,
+      "path": "latest-source-reconciliation/reconciliation.json"
+    },
+    {
+      "bytes": 22609,
+      "path": "manifest.json"
+    },
+    {
+      "bytes": 40452,
+      "path": "private-custody-reference.json"
+    },
+    {
+      "bytes": 1396,
+      "path": "receipts/g4-current-source-refs.json"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-current-source-refs.stderr"
+    },
+    {
+      "bytes": 311,
+      "path": "receipts/g4-current-source-refs.stdout"
+    },
+    {
+      "bytes": 3301,
+      "path": "receipts/g4-node-lifecycle-intent.json"
+    },
+    {
+      "bytes": 6176,
+      "path": "receipts/g4-node-lifecycle-invocation.py"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-node-lifecycle-memory.stderr"
+    },
+    {
+      "bytes": 110,
+      "path": "receipts/g4-node-lifecycle-memory.stdout"
+    },
+    {
+      "bytes": 5399,
+      "path": "receipts/g4-node-lifecycle-operation.json"
+    },
+    {
+      "bytes": 2954,
+      "path": "receipts/g4-node-lifecycle-resource-summary.json"
+    },
+    {
+      "bytes": 5546,
+      "path": "receipts/g4-node-lifecycle-resources.jsonl"
+    },
+    {
+      "bytes": 737,
+      "path": "receipts/g4-node-lifecycle-running.json"
+    },
+    {
+      "bytes": 5136,
+      "path": "receipts/g4-node-lifecycle-sentinel-job.json"
+    },
+    {
+      "bytes": 1041,
+      "path": "receipts/g4-node-lifecycle.json"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-node-lifecycle.stderr.log"
+    },
+    {
+      "bytes": 794,
+      "path": "receipts/g4-node-lifecycle.stdout.log"
+    },
+    {
+      "bytes": 2670,
+      "path": "receipts/g4-node-mcp-ordering-intent.json"
+    },
+    {
+      "bytes": 6176,
+      "path": "receipts/g4-node-mcp-ordering-invocation.py"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-node-mcp-ordering-memory.stderr"
+    },
+    {
+      "bytes": 110,
+      "path": "receipts/g4-node-mcp-ordering-memory.stdout"
+    },
+    {
+      "bytes": 4528,
+      "path": "receipts/g4-node-mcp-ordering-operation.json"
+    },
+    {
+      "bytes": 484,
+      "path": "receipts/g4-node-mcp-ordering-running.json"
+    },
+    {
+      "bytes": 4180,
+      "path": "receipts/g4-node-mcp-ordering-sentinel-job.json"
+    },
+    {
+      "bytes": 788,
+      "path": "receipts/g4-node-mcp-ordering.json"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-node-mcp-ordering.stderr.log"
+    },
+    {
+      "bytes": 1480,
+      "path": "receipts/g4-node-mcp-ordering.stdout.log"
+    },
+    {
+      "bytes": 3157,
+      "path": "receipts/g4-node-typescript-intent.json"
+    },
+    {
+      "bytes": 6176,
+      "path": "receipts/g4-node-typescript-invocation.py"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-node-typescript-memory.stderr"
+    },
+    {
+      "bytes": 110,
+      "path": "receipts/g4-node-typescript-memory.stdout"
+    },
+    {
+      "bytes": 5214,
+      "path": "receipts/g4-node-typescript-operation.json"
+    },
+    {
+      "bytes": 2865,
+      "path": "receipts/g4-node-typescript-resource-summary.json"
+    },
+    {
+      "bytes": 3027,
+      "path": "receipts/g4-node-typescript-resources.jsonl"
+    },
+    {
+      "bytes": 692,
+      "path": "receipts/g4-node-typescript-running.json"
+    },
+    {
+      "bytes": 4956,
+      "path": "receipts/g4-node-typescript-sentinel-job.json"
+    },
+    {
+      "bytes": 996,
+      "path": "receipts/g4-node-typescript.json"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-node-typescript.stderr.log"
+    },
+    {
+      "bytes": 635,
+      "path": "receipts/g4-node-typescript.stdout.log"
+    },
+    {
+      "bytes": 3112,
+      "path": "receipts/g4-npm-install-intent.json"
+    },
+    {
+      "bytes": 6302,
+      "path": "receipts/g4-npm-install-invocation.py"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-npm-install-memory.stderr"
+    },
+    {
+      "bytes": 110,
+      "path": "receipts/g4-npm-install-memory.stdout"
+    },
+    {
+      "bytes": 4075,
+      "path": "receipts/g4-npm-install-operation.json"
+    },
+    {
+      "bytes": 527,
+      "path": "receipts/g4-npm-install-r2-correction-decision.json"
+    },
+    {
+      "bytes": 3305,
+      "path": "receipts/g4-npm-install-r2-intent.json"
+    },
+    {
+      "bytes": 7030,
+      "path": "receipts/g4-npm-install-r2-invocation.py"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-npm-install-r2-memory.stderr"
+    },
+    {
+      "bytes": 110,
+      "path": "receipts/g4-npm-install-r2-memory.stdout"
+    },
+    {
+      "bytes": 5832,
+      "path": "receipts/g4-npm-install-r2-operation.json"
+    },
+    {
+      "bytes": 790,
+      "path": "receipts/g4-npm-install-r2-resource-summary.json"
+    },
+    {
+      "bytes": 1329,
+      "path": "receipts/g4-npm-install-r2-resources.jsonl"
+    },
+    {
+      "bytes": 959,
+      "path": "receipts/g4-npm-install-r2-running.json"
+    },
+    {
+      "bytes": 5012,
+      "path": "receipts/g4-npm-install-r2-sentinel-job.json"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-npm-install-r2-toolchain.stderr"
+    },
+    {
+      "bytes": 564,
+      "path": "receipts/g4-npm-install-r2-toolchain.stdout"
+    },
+    {
+      "bytes": 1256,
+      "path": "receipts/g4-npm-install-r2.json"
+    },
+    {
+      "bytes": 545,
+      "path": "receipts/g4-npm-install-r2.stderr.log"
+    },
+    {
+      "bytes": 26,
+      "path": "receipts/g4-npm-install-r2.stdout.log"
+    },
+    {
+      "bytes": 775,
+      "path": "receipts/g4-npm-install-resource-summary.json"
+    },
+    {
+      "bytes": 985,
+      "path": "receipts/g4-npm-install-resources.jsonl"
+    },
+    {
+      "bytes": 827,
+      "path": "receipts/g4-npm-install-running.json"
+    },
+    {
+      "bytes": 4194,
+      "path": "receipts/g4-npm-install-sentinel-job.json"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-npm-install-toolchain.stderr"
+    },
+    {
+      "bytes": 564,
+      "path": "receipts/g4-npm-install-toolchain.stdout"
+    },
+    {
+      "bytes": 1132,
+      "path": "receipts/g4-npm-install.json"
+    },
+    {
+      "bytes": 117,
+      "path": "receipts/g4-npm-install.stderr.log"
+    },
+    {
+      "bytes": 0,
+      "path": "receipts/g4-npm-install.stdout.log"
+    },
+    {
+      "bytes": 11988,
+      "path": "receipts/helper-import-dependencies.json"
+    },
+    {
+      "bytes": 1586,
+      "path": "receipts/package-source-observation.json"
+    },
+    {
+      "bytes": 71780,
+      "path": "receipts/source-manifest.json"
+    },
+    {
+      "bytes": 43267,
+      "path": "receipts/source-staging-plan.json"
+    },
+    {
+      "bytes": 1641,
+      "path": "receipts/source-staging-summary.json"
+    },
+    {
+      "bytes": 1669,
+      "path": "source-qualification/closed/g4-host-source-qualification-manifest.json"
+    },
+    {
+      "bytes": 10895,
+      "path": "source-qualification/closed/g4-host-source-qualification.json"
+    },
+    {
+      "bytes": 44796,
+      "path": "source-qualification/g4-host-source-observations/consumed-source-and-original-guard.json"
+    },
+    {
+      "bytes": 46435,
+      "path": "source-qualification/g4-host-source-observations/eighteen-input-parity.json"
+    },
+    {
+      "bytes": 85975,
+      "path": "source-qualification/g4-host-source-observations/fixture-environment-boundaries.json"
+    },
+    {
+      "bytes": 29660,
+      "path": "source-qualification/g4-host-source-observations/locked-compiler-dependencies.json"
+    },
+    {
+      "bytes": 143078,
+      "path": "source-qualification/g4-host-source-observations/maintained-source-tree-comparison.json"
+    },
+    {
+      "bytes": 22033,
+      "path": "source-qualification/g4-host-source-observations/original-host-environment-assignments.json"
+    }
+  ],
+  "scope": "Frozen public text metadata intake only; no live/runtime/private payload inspection",
+  "topLevelBaseNames": [
+    "private-custody.json",
+    "public"
+  ]
+}

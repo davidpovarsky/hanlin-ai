@@ -1,0 +1,29 @@
+{
+  "attestationScope": "Official HTTPS API byte/content/Git-blob/ref custody; not a signed source attestation or binary reproduction.",
+  "blob_id": "8f62213836c6cfeb6c21bac3fd4323caea231965",
+  "commit_id": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "computedGitBlob": "8f62213836c6cfeb6c21bac3fd4323caea231965",
+  "content_sha256": "f93dacf1044877a7d1a50dd34df00ce982e3599bc37b89c3753111cd9d5a4284",
+  "decodedBytes": 2819,
+  "decodedSHA256": "f93dacf1044877a7d1a50dd34df00ce982e3599bc37b89c3753111cd9d5a4284",
+  "decodedSHA512": "9ef51d5ac37fb24cdd0a86952d88c9f0dcbb318a71762ac0cee44db8c35b5197fd14d5b61059a476d46da79389f002ba29ab5ab2773c4fe256efb1ea6616b448",
+  "encoding": "base64",
+  "execute_filemode": false,
+  "file_name": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+  "file_path": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+  "last_commit_id": "b6a07427d92d25956fb59bbf44cf5f04e24119b0",
+  "matchedSafeIdentityHeaders": {
+    "x-gitlab-blob-id": "8f62213836c6cfeb6c21bac3fd4323caea231965",
+    "x-gitlab-commit-id": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "x-gitlab-content-sha256": "f93dacf1044877a7d1a50dd34df00ce982e3599bc37b89c3753111cd9d5a4284",
+    "x-gitlab-encoding": "base64",
+    "x-gitlab-file-name": "0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+    "x-gitlab-file-path": "main/musl/0001-fix-toctou-race-in-popen-children-s-closing-of-other.patch",
+    "x-gitlab-last-commit-id": "b6a07427d92d25956fb59bbf44cf5f04e24119b0",
+    "x-gitlab-ref": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+    "x-gitlab-size": "2819"
+  },
+  "originalRecipeSHA512Verified": true,
+  "ref": "68e3a21a1aa6cc7d2b493f6dcf2e3489d85bccac",
+  "size": 2819
+}

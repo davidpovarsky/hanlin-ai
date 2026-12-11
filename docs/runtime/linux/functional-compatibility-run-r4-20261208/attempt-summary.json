@@ -1,0 +1,82 @@
+{
+  "allAPKCommands": "NOT_RUN",
+  "automaticPinRefresh": false,
+  "automaticRetries": 0,
+  "binaryBytes": 35461816,
+  "binarySHA256": "63e1017e3dd98205d860e40c44acdff225f2cbe8d96fb037f8114a720ad89e3b",
+  "classification": "The added fixed installed-status command makes17 commands while the unchanged Swift preflight requires16; rejected before root builder and guest boot",
+  "cleanup": {
+    "allObservedOwnedPIDsAbsent": true,
+    "atUTC": "2026-12-08T18:56:16.187296+00:00",
+    "distinctObservedPIDs": 13,
+    "observedIdentityRecords": 58,
+    "receiptSHA256": "9c605bbf7b583e6216c65333fd4879560c77cdbe32bb4454e82b7de7d14a6457",
+    "watchdogThreadClosed": true
+  },
+  "closedAtUTC": "2026-12-08T19:02:48.383530+00:00",
+  "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+  "consumerBuild": {
+    "exit": 0,
+    "seconds": 22.994100125,
+    "status": "PASS"
+  },
+  "controllerRevision": "055baeaadf88b07f3c7df575d9128b74872630d2",
+  "discoveryQuery": "NOT_RUN",
+  "docsOnlyHeadAtExecution": "017ebed1531f65d01e3cff97c1962665b794ba86",
+  "durationSeconds": 25.139499417000003,
+  "finishedAtUTC": "2026-12-08T18:52:14.385730+00:00",
+  "independentOutcomeReviewSHA256": "f36a7c57fef704485f9d15a8f440103f0b99c3af18d0ea53e6cc3b5d2962dcd1",
+  "installedStatusQuery": "NOT_RUN",
+  "nativeExecutablePreflight": {
+    "exit": 1,
+    "seconds": 0.551860542,
+    "status": "EXECUTED_EXIT1_NOT_ADMITTED",
+    "stdoutBytes": 122,
+    "stdoutSHA256": "f012bbecf17b2c6c9457b52d5d43ed3b0c2acc04b43e2f984585869c182c6676"
+  },
+  "originalInputsSuccessPathAfterReceipt": "ABSENT_BECAUSE_FAILURE_EXITED_EARLY",
+  "originalNativeGuestBoot": "NOT_RUN",
+  "originalProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "originalSourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+  "packageInstallation": "NOT_RUN",
+  "rawAndGateDirectoriesEmpty": true,
+  "resourceObservations": {
+    "build": {
+      "maximum_owned_allocated_bytes": 153399296,
+      "maximum_owned_rss_bytes": 972374016,
+      "memory_pressure_observations": 5,
+      "minimum_free_disk_bytes": 27805904896,
+      "minimum_memory_free_percent": 68,
+      "reason": null,
+      "samples": 21,
+      "samples_without_memory_pressure": 16,
+      "thread_closed": true
+    },
+    "runtime": {
+      "maximum_owned_allocated_bytes": 163274752,
+      "maximum_owned_rss_bytes": 32768,
+      "memory_pressure_observations": 1,
+      "minimum_free_disk_bytes": 27795640320,
+      "minimum_memory_free_percent": 68,
+      "reason": null,
+      "samples": 1,
+      "samples_without_memory_pressure": 0,
+      "thread_closed": true
+    }
+  },
+  "rootfsImport": "NOT_RUN",
+  "runtimeResourceStopReason": null,
+  "schema": 1,
+  "scope": "Private macOS original0804 consumer preflight; no engine or package incompatibility conclusion, product, physical-device or distribution acceptance",
+  "sentinelJob": "job_17784d866bba",
+  "separateReadOnlyAfterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "separateReadOnlyAfterFailureReceiptSHA256": "67d865045873c0e501116efb7d48e492b6725f93a98c1237694f59096797c4b0",
+  "sevenToolFixtures": "NOT_RUN",
+  "signedIndexUpdate": "NOT_RUN",
+  "sourceDiagnosisReceiptSHA256": "38a0ed8581bdfa986f8bf90a2e30c0f0642b76f33b4ad7788f7008f087b32740",
+  "specSHA256": "fd6b5ad37b21b7a9b5e7b526b6a5debe88b1394c51d25f60e52365bc8bf369ea",
+  "startedAtUTC": "2026-12-08T18:51:49.246084+00:00",
+  "status": "FAILED_PREBOOT_FIXED_COMMAND_COUNT",
+  "strictAddSimulation": "NOT_RUN",
+  "thirdPartyAPKPayloadDownload": "NOT_RUN"
+}

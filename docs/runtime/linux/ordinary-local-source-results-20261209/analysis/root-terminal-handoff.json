@@ -1,0 +1,44 @@
+{
+  "attempts": [
+    {
+      "captureFiles": 34,
+      "captureManifestSHA": "4439fe765a52b071db0415871f2bfea8b354a6ab69360bca66c6364f4ccaa13f",
+      "closeoutSHA": "24bc4fe842dc516d5f5ebc123056ad5c69241625a705c6372610fc3ba136eda0",
+      "count": 6,
+      "dispatchSHA": "1f575f66c9084f27e582864cd59f34f4c8773e4ad40676321fe51b742aa3adb6",
+      "job": "job_d257c5a6411b",
+      "outerSHA": "d4e2dce481a7d4aa8e98f9e401e2d56b13d32a4ca9188d3434b6d87a3bace46d",
+      "profile": "bzip2",
+      "summarySHA": "cec84ff78cb52f2394c892c1e82916a3df25dc23f4ea1a5c789fbb417c03911d",
+      "terminalSHA": "35858dda07c1cca238d889e851f42d32e699dd7805302c903ebabae6958e8a7e"
+    },
+    {
+      "captureFiles": 9,
+      "captureManifestSHA": "2226e77b6e976ad4920f166ffaf467bf94067dd4e59338d6d21319e76e7f1028",
+      "closeoutSHA": "9f7cc6fc88a943329da11eb947b8fe039490929080e6d06e82feb001af6462a4",
+      "count": 1,
+      "dispatchSHA": "407777607562200a49accc026f45788b222febec6ace4809a57845fdd25f4870",
+      "job": "job_fae9b9f0b755",
+      "outerSHA": "7e63ab1955cd9cb98295e5075af2d81d504ceb4733fb9971fd53bb64c547acc6",
+      "profile": "ncurses",
+      "summarySHA": "014bccb2342b884a4c8f981cfcfaecdeea7e8132027a508b17228bcdaea0e8fa",
+      "terminalSHA": "0139d1c20736915c8542bbfee5059759320c3619afa14ca54e25fc93699c87e2"
+    },
+    {
+      "captureFiles": 14,
+      "captureManifestSHA": "dbb8305e0adfdd58e1eb0f13b3ad09b8b68be3482def98ff263722aed040abec",
+      "closeoutSHA": "fb15baae9105b87b738966a30eb9d35819e172b079782cabca8ad61dc7ba7d17",
+      "count": 2,
+      "dispatchSHA": "e31e4eefcabc582dd0a646219ee30c4591a89b7182556a8bf7d7b4ac523c509b",
+      "job": "job_ff66a517021e",
+      "outerSHA": "a7a50ce4f4ba7be596fa2dd45205993141c5e6694f6d0340cd6b76718843f76e",
+      "profile": "readline",
+      "summarySHA": "6a7379c0bf6578b8d443d72e9c7c73adebaa42624936a598b773d76df65ffd79",
+      "terminalSHA": "ad40bf239cc27a6981aec674c72a83e5c33c9ca05ca2a2ab04c7c97e4c12db6a"
+    }
+  ],
+  "executedControllerCommit": "1b41c57d91f5c14eaff36560eb115fe2b5c9c894",
+  "rootFinalState": "ALL_DONE",
+  "schema": 1,
+  "scope": "Root-provided terminal identities and existing saved text only."
+}

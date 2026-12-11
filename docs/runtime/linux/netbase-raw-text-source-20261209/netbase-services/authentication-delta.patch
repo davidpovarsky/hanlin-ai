@@ -1,0 +1,118 @@
+--- original-unit7/authenticate_references
++++ netbase-services/authenticate_references
+@@ -12,14 +12,15 @@
+         require(row['gitCommit'] == revision, 'fixed reference commit mismatch')
+         docs[row['path']] = read_blob(revision, row['path'], row)
+     ledger = json.loads(docs[LEDGER_PATH])
+-    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'readline']
+-    require(len(origin_rows) == 1, 'one original readline origin required')
++    origin_rows = [row for row in ledger['originGroups'] if row['originPackage'] == 'alpine-baselayout']
++    require(len(origin_rows) == 1, 'one original alpine-baselayout origin required')
+     origin = origin_rows[0]
+     require(origin['aportsCommitDeclared'] == APORTS_REVISION,
+-            'frozen original readline ledger identity mismatch')
++            'frozen original alpine-baselayout ledger identity mismatch')
+     package_identity = {(row['name'], row['version'], row['architecture']) for row in origin['packages']}
+-    require(len(origin['packages']) == 1 and package_identity ==
+-            {('readline', '8.3.3-r1', 'aarch64')}, 'closed installed package identity mismatch')
++    require(len(origin['packages']) == 2 and package_identity ==
++            {('alpine-baselayout', '3.8.0-r0', 'aarch64'),
++             ('alpine-baselayout-data', '3.8.0-r0', 'aarch64')}, 'closed installed package identity mismatch')
+     recipe = docs[REF_PREFIX + 'APKBUILD']
+     api_bytes = docs[REF_PREFIX + 'response.body']
+     api = json.loads(api_bytes)
+@@ -28,7 +29,7 @@
+     auth = json.loads(docs[REF_PREFIX + 'authenticated-source.json'])
+     lexical = json.loads(docs[REF_PREFIX + 'lexical-declarations.json'])
+     require(api['ref'] == api['commit_id'] == APORTS_REVISION, 'aports API revision mismatch')
+-    require(api['file_path'] == 'main/readline/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
++    require(api['file_path'] == 'main/alpine-baselayout/APKBUILD' and api['encoding'] == 'base64', 'wrong recipe API')
+     require(base64.b64decode(api['content'], validate=True) == recipe, 'recipe API bytes mismatch')
+     require(api['content_sha256'] == sha(recipe) and api['blob_id'] == git_blob(recipe)
+             and api['size'] == len(recipe), 'recipe API content identity mismatch')
+@@ -38,7 +39,7 @@
+             and response['decodedRecipeSHA256'] == sha(recipe)
+             and response['decodedRecipeBytes'] == len(recipe), 'retained response binding mismatch')
+     require(request['expectedAportsCommit'] == APORTS_REVISION
+-            and request['expectedPath'] == 'main/readline/APKBUILD'
++            and request['expectedPath'] == 'main/alpine-baselayout/APKBUILD'
+             and request['url'] == response['responseURL'], 'original request binding mismatch')
+     require(auth['ref'] == auth['commit_id'] == APORTS_REVISION
+             and auth['computedGitBlob'] == git_blob(recipe)
+@@ -49,26 +50,20 @@
+     text = recipe.decode('utf-8')
+     declarations = lexical['declarations']
+     require(declarations == origin['rawRecipeDeclarations'], 'retained lexical/ledger parity mismatch')
+-    for name, value in [('pkgname', 'readline'), ('pkgver', '8.3.3'), ('pkgrel', '1')]:
++    for name, value in [('pkgname', 'alpine-baselayout'), ('pkgver', '3.8.0'), ('pkgrel', '0')]:
+         require(text.splitlines().count(name + '=' + value) == 1 and
+                 [d['literalValueIfUnambiguous'] for d in declarations if d['name'] == name] == [value],
+                 'ambiguous literal package identity declaration')
+-    require(text.splitlines().count('_myver=${pkgver%.*}') == 1,
+-            'original archive-version derivation statement mismatch')
+-    literal_pkgver = '8.3.3'
+-    derived_myver = literal_pkgver.rsplit('.', 1)[0]
+-    require(derived_myver == ORIGINAL_VERSION == '8.3', 'fixed archive-version derivation mismatch')
++    require([line for line in text.splitlines() if line.startswith('_nbver=')] == ['_nbver=6.4'],
++            'one exact raw netbase version declaration required; no evaluation')
+     source_rows = [d for d in declarations if d['name'] == 'source']
+     require(len(source_rows) == 1 and source_rows[0]['simpleLexicalCaptureComplete'] is True,
+             'one complete retained initial source declaration required')
+     source_text = source_rows[0]['rawAssignmentOrFirstLine']
+-    require(source_text.startswith('source="https://ftp.gnu.org/gnu/readline/readline-$_myver.tar.gz\n')
+-            and text.count(source_text) == 1, 'original archive URL/source statement mismatch')
+-    local_tokens = [line.strip() for line in source_text.splitlines()[1:-1] if line.strip()]
+-    require(local_tokens == ['fix-ncurses-underlinking.patch', 'inputrc'],
+-            'static local-input declaration boundary mismatch')
+-    require(text.splitlines().count('while [ $_i -le ${pkgver##*.} ]; do') == 1,
+-            'retained appended-source loop statement mismatch')
++    require(source_text == RAW_SOURCE_DECLARATION and text.count(source_text) == 1,
++            'complete original source declaration mismatch')
++    require(source_text.splitlines().count('\t' + RAW_SOURCE_TOKEN) == 1,
++            'one exact original aliased source token required')
+     sum_rows = [d for d in declarations if d['name'] == 'sha512sums']
+     require(len(sum_rows) == 1 and isinstance(sum_rows[0]['literalValueIfUnambiguous'], str)
+             and text.count(sum_rows[0]['rawAssignmentOrFirstLine']) == 1,
+@@ -81,25 +76,27 @@
+                 'unexpected literal checksum row')
+         declared[fields[1]] = fields[0]
+     recorded = {row['filename']: row['declaredSHA512'] for row in origin['literalChecksumRows']}
+-    require(len(origin['literalChecksumRows']) == len(declared) == 6 and recorded == declared,
+-            'complete retained declaration-table parity mismatch')
+-    patch_names = ['readline83-001.patch', 'readline83-002.patch', 'readline83-003.patch']
+-    require(declared.get(ARCHIVE_NAME) == EXPECTED_SHA512 and
+-            set(declared) == {ARCHIVE_NAME, *local_tokens, *patch_names},
+-            'archive/other-input declaration boundary mismatch')
++    require(len(origin['literalChecksumRows']) == len(declared) == 14 and recorded == declared
++            and set(declared) == CHECKSUM_NAMES,
++            'complete original14 checksum universe mismatch')
++    require(declared.get(PAYLOAD_NAME) == EXPECTED_SHA512,
++            'one fixed alias original recipe checksum mismatch')
++    require(PAYLOAD_NAME == 'services-6.4' and URL == 'https://salsa.debian.org/md/netbase/-/raw/v6.4/etc/services'
++            and HTTP_PATH == '/md/netbase/-/raw/v6.4/etc/services' and RAW_SOURCE_TOKEN == 'services-$_nbver::https://salsa.debian.org/md/netbase/-/raw/v$_nbver/etc/services',
++            'fixed literal alias/URL/path mapping changed')
+     return {'exactRecipeSHA256': sha(recipe), 'recipeGitBlobID': git_blob(recipe),
+             'aportsRevision': APORTS_REVISION, 'sourceVersion': ORIGINAL_VERSION,
+             'officialRecipeResponseSHA256': sha(api_bytes), 'referenceDocuments': len(docs),
+             'installedPackagesInClosedLedger': origin['packages'],
+-            'literalSubstitution': {'pkgver': literal_pkgver,
+-                                    'originalAssignment': '_myver=${pkgver%.*}',
+-                                    'derivedMyver': derived_myver, 'resultURL': URL,
+-                                    'shellEvaluated': False},
+-            'otherDeclaredInputsNotCollected': [{'filename': name, 'declaredSHA512': declared[name]}
+-                                                for name in declared if name != ARCHIVE_NAME],
+-            'otherDeclaredInputCount': 5, 'staticLocalInputCount': 2,
+-            'appendedUpstreamPatchChecksumRowsNotCollected': patch_names,
+-            'appendedSourceLoopEvaluated': False, 'vendorPatchesApplied': False,
++            'fixedAliasMapping': {'rawVersionAssignment': '_nbver=6.4',
++                                 'rawSourceToken': RAW_SOURCE_TOKEN, 'alias': PAYLOAD_NAME,
++                                 'resultURL': URL, 'genericExpansion': False, 'shellEvaluated': False},
++            'remoteNamedRef': 'v6.4', 'remoteCommitVerified': False,
++            'otherDeclaredInputsExcludedFromThisOperation':
++                [{'filename': name, 'declaredSHA512': declared[name]}
++                 for name in declared if name != PAYLOAD_NAME],
++            'otherDeclaredInputCount': 13, 'totalOriginalChecksumRows': 14,
++            'sourceOrPatchExecuted': False, 'archiveParsingPerformed': False,
+             'buildInputCompletenessEstablished': False, 'conditionalRecipeScopeEvaluated': False,
+             'shellEvaluated': False, 'sourceGitRevisionAsserted': False,
+             'signatureVerificationPerformed': False}

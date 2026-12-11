@@ -1,0 +1,124 @@
+{
+  "actualOriginalSourceAndPlanUnchanged": "Retained dispatcher before/after identities agree with prior root review and immutable plan.",
+  "all22PublicTextGitBlobsAndHashesMatchManifest": true,
+  "archive": {
+    "bytes": 1507140,
+    "filename": "zlib-1.4.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+  },
+  "archiveIdentityScope": "Consistent owner-produced actual receipt/HTTP/recipe/custody declarations; compressed bytes not reopened by this reviewer.",
+  "blockingFindings": [],
+  "collectorElapsedSeconds": 1.610221917,
+  "collectorSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+  "deadlineSeconds": {
+    "collectorCloseoutReserve": 30,
+    "dispatcherWait": 600,
+    "request": 120,
+    "sentinelSupervisor": 640,
+    "work": 570
+  },
+  "directoryRecords": 39,
+  "dispatcherElapsedSeconds": 1.836544541,
+  "executedRetentionCommit": "06b49894a03d2e3c9d6c217abd531963bb96a702",
+  "ledgerDeltaScope": "One additive source-custody checksum row; 76 to77 referenced rows,190 to189 without custody. Existing40-origin snapshot and full obligation graph not rebuilt.",
+  "logicalMemberRecords": 302,
+  "noticeCandidateRecords": [
+    {
+      "archivePath": "zlib-1.4/LICENSE",
+      "bytes": 1002,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "archivePath": "zlib-1.4/contrib/minizip/LICENSE.Info-Zip",
+      "bytes": 3509,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+    },
+    {
+      "archivePath": "zlib-1.4/README",
+      "bytes": 5287,
+      "retainedPath": "notice-text/0002.txt",
+      "sha256": "5ba0fa00469b780503932c2967d34b857a15ba2354f4f86d6c747bc6646acb65"
+    },
+    {
+      "archivePath": "zlib-1.4/zlib.h",
+      "bytes": 104881,
+      "retainedPath": "notice-text/0003.txt",
+      "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "noticeTextAndMemberRecordHashesConsistent": true,
+  "observedAtUTC": "2026-12-08T21:44:56.027352+00:00",
+  "ownedLeaderReapedAndLaterAbsent": true,
+  "ownedPID": 65298,
+  "planSHA256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f",
+  "privateEntriesNotReopenedByReviewer": [
+    {
+      "allocatedBytes": 4096,
+      "bytes": 126,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/.storage-pin",
+      "path": "capture/.storage-pin",
+      "rawArchive": false,
+      "sha256": "e9a01ef6380743b0b10069ba83603e397d708bb87fcb7f3dcab34ee3cf791aab"
+    },
+    {
+      "allocatedBytes": 1507328,
+      "bytes": 1507140,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+      "path": "capture/zlib-1.4.tar.gz",
+      "rawArchive": true,
+      "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
+    },
+    {
+      "allocatedBytes": 4096,
+      "bytes": 79,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/.storage-pin",
+      "path": "dispatch/.storage-pin",
+      "rawArchive": false,
+      "sha256": "1f3574b41b42b7a5d8f0e4403da6095c38b5d0ac7289fe66a70c652eefc6dc6c"
+    }
+  ],
+  "privateLogicalAndAllocatedBytesScope": "Arithmetic of retained owner custody declaration only; no live allocated-storage remeasurement.",
+  "privateManifestEntries": 21,
+  "privateTextEntriesMatchedToCommittedCopies": [
+    "capture/frozen-plan.json",
+    "capture/members.jsonl",
+    "capture/notice-text/0000.txt",
+    "capture/notice-text/0001.txt",
+    "capture/notice-text/0002.txt",
+    "capture/notice-text/0003.txt",
+    "capture/one-request-marker.json",
+    "capture/receipt.json",
+    "capture/reference-bindings.json",
+    "dispatch/cleanup.json",
+    "dispatch/collector.stderr",
+    "dispatch/collector.stdout",
+    "dispatch/dispatch-result.json",
+    "dispatch/dispatch-start.json",
+    "dispatch/dispatch.py",
+    "dispatch/root-review.json",
+    "dispatch/sentinel-job.json",
+    "dispatch/source-delta.patch"
+  ],
+  "publicBytesIncludingManifest": 251658,
+  "publicFilesIncludingManifest": 23,
+  "recordedExpandedBytesIncludingHeadersAndPadding": 3840000,
+  "recordedFinalMemberPaddedEndOffset": 3832832,
+  "recordedRegularFileBytes": 3613567,
+  "recordedTrailingPaddingBytes": 7168,
+  "referenceDocumentsMatchedToPriorRootReview": 7,
+  "regularFileRecords": 263,
+  "requestSecondsFromRecordedWallTimes": 1.327172,
+  "resultCommit": "1720a5845275112ebffe46b0b8ee45f06c21373a",
+  "schema": 1,
+  "scope": "Derived only from retained frozen UTF8 evidence records. No compressed archive access or archive-parser/hash rerun; root owns independent archive replication hash. No network, collector, test, signature or native action.",
+  "sentinelElapsedSeconds": 1.95,
+  "signalsSent": [],
+  "sourceCommit": "f9ab15731ffd625e7737b189b7d3df91827077f8",
+  "status": "ALL_RETAINED_UNIT4_RECORD_BINDINGS_CONSISTENT",
+  "temporaryNamedTarAndOuterEntriesRemaining": []
+}

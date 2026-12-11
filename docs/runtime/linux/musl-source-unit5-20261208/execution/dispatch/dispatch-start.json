@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/musl-source-unit5-20261208/collect_musl_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "9edf4c18acf78159debb52f1b7441cfd1e228cb1",
+    "--expected-plan-sha256",
+    "195571473feb68b7c1eecb5526c88ff4f6f268c1390e1f1329ac3747a33169c7"
+  ],
+  "collectorSHA256": "9a35af65914d8663180d0d4169cb678ad69914d4831cb068ec37be35cd0ab7aa",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-musl-unit5-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "9edf4c18acf78159debb52f1b7441cfd1e228cb1",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "planSHA256": "195571473feb68b7c1eecb5526c88ff4f6f268c1390e1f1329ac3747a33169c7",
+  "retryCount": 0,
+  "rootReviewSHA256": "527fac20ba6ea1d3a937b5092a0610ec9af8e7443a35a82689cc5426b84f95e8",
+  "schema": 1,
+  "startedUTC": "2026-12-08T22:10:14.616893+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT5_MUSL_ORIGINAL_SOURCE"
+}

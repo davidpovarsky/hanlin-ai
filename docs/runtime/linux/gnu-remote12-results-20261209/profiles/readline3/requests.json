@@ -1,0 +1,265 @@
+{
+  "profile": "readline3",
+  "requests": [
+    {
+      "authentication": {
+        "archiveParsingPerformed": false,
+        "attestationScope": "Exact raw HTTPS entity bytes and retained recipe SHA512 custody only; no upstream Git identity, build correspondence or legal acceptance.",
+        "bytesNormalizedOrRewritten": false,
+        "filename": "readline83-001.patch",
+        "originalRecipeSHA512Verified": true,
+        "rawBytes": 1846,
+        "rawSHA256": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de",
+        "rawSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+        "recipeAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+        "remoteCommitVerified": false,
+        "requestURL": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-001",
+        "sourceOrPatchExecuted": false,
+        "textUTF8ValidatedAfterChecksum": true
+      },
+      "originalFloatTokens": {
+        "authentication": {},
+        "request": {
+          "/requestDeadlineSeconds": "19.9998945"
+        },
+        "response": {
+          "/durationSeconds": "0.33288729199999995"
+        }
+      },
+      "privateRecords": [
+        {
+          "bytes": 875,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/01-readline83-001.patch/request.json",
+          "sha256": "6191faa314c328385198d637ee3d830d8eb8a441af11af565800e783ee78b8b9"
+        },
+        {
+          "bytes": 1186,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/01-readline83-001.patch/response-receipt.json",
+          "sha256": "f7dddf80c6d6434af42f3e3107db386558b406b1c11b574df51ba9870f15a932"
+        },
+        {
+          "bytes": 920,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/01-readline83-001.patch/authenticated-source.json",
+          "sha256": "aa16e2e58b69b9a85aa36ac197782e1431e0523e6b44dfb37167c163f8be4e12"
+        }
+      ],
+      "publicPayload": "payloads/readline3/readline83-001.patch",
+      "request": {
+        "authorizationOrCookiesSent": false,
+        "expectedRecipeSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+        "httpPath": "/gnu/readline/readline-8.3-patches/readline83-001",
+        "localAlias": "readline83-001.patch",
+        "method": "GET",
+        "number": 1,
+        "origin": "readline",
+        "recipeAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 19.9998945,
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T06:12:44.228306+00:00",
+        "url": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-001"
+      },
+      "response": {
+        "aggregateResponseBytesAfter": 1846,
+        "aggregateResponseBytesBefore": 0,
+        "durationSeconds": 0.33288729199999995,
+        "entityBytesOnlyNotHTTPFraming": true,
+        "error": null,
+        "errorBodyIsBoundedPrefix": false,
+        "finishedAtUTC": "2026-12-09T06:12:44.561159+00:00",
+        "httpStatus": 200,
+        "rawBytes": 1846,
+        "rawSHA256": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de",
+        "rawSHA512": "ced50af353ed527f6ec0eac5f65261f2ed208825ec72fe2acf5f0217f34f84f33dcbf01b895325f6b33664b5a426bac99506193e2ddb6eea8c79ccad37364b89",
+        "redirectsFollowed": 0,
+        "remoteCommitVerified": false,
+        "responseBodyBytes": 1846,
+        "responseBodyComplete": true,
+        "responseBodyPath": "readline83-001.patch",
+        "responseBodySHA256": "21f0a03106dbe697337cd25c70eb0edbaa2bdb6d595b45f83285cdd35bac84de",
+        "responseBytesObserved": 1846,
+        "responseRequestedURL": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-001",
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_RAW_TEXT"
+      }
+    },
+    {
+      "authentication": {
+        "archiveParsingPerformed": false,
+        "attestationScope": "Exact raw HTTPS entity bytes and retained recipe SHA512 custody only; no upstream Git identity, build correspondence or legal acceptance.",
+        "bytesNormalizedOrRewritten": false,
+        "filename": "readline83-002.patch",
+        "originalRecipeSHA512Verified": true,
+        "rawBytes": 1613,
+        "rawSHA256": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472",
+        "rawSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+        "recipeAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+        "remoteCommitVerified": false,
+        "requestURL": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-002",
+        "sourceOrPatchExecuted": false,
+        "textUTF8ValidatedAfterChecksum": true
+      },
+      "originalFloatTokens": {
+        "authentication": {},
+        "request": {
+          "/requestDeadlineSeconds": "19.999670541"
+        },
+        "response": {
+          "/durationSeconds": "0.35280616600000003"
+        }
+      },
+      "privateRecords": [
+        {
+          "bytes": 877,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/02-readline83-002.patch/request.json",
+          "sha256": "21fe3aa5c6d38fa5c17b8520395100b46b89eae71c7760fbc3dda28a249d3e67"
+        },
+        {
+          "bytes": 1189,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/02-readline83-002.patch/response-receipt.json",
+          "sha256": "f5e9fc4b09a85b9375d8f09ba9ddffc11272bc3a95740bab34e7c714107e8ff8"
+        },
+        {
+          "bytes": 920,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/02-readline83-002.patch/authenticated-source.json",
+          "sha256": "372839c34d33071731e732fbf73510af98c19f9ace44d5d2c0558131776bfb43"
+        }
+      ],
+      "publicPayload": "payloads/readline3/readline83-002.patch",
+      "request": {
+        "authorizationOrCookiesSent": false,
+        "expectedRecipeSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+        "httpPath": "/gnu/readline/readline-8.3-patches/readline83-002",
+        "localAlias": "readline83-002.patch",
+        "method": "GET",
+        "number": 2,
+        "origin": "readline",
+        "recipeAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 19.999670541,
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T06:12:44.564808+00:00",
+        "url": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-002"
+      },
+      "response": {
+        "aggregateResponseBytesAfter": 3459,
+        "aggregateResponseBytesBefore": 1846,
+        "durationSeconds": 0.35280616600000003,
+        "entityBytesOnlyNotHTTPFraming": true,
+        "error": null,
+        "errorBodyIsBoundedPrefix": false,
+        "finishedAtUTC": "2026-12-09T06:12:44.917601+00:00",
+        "httpStatus": 200,
+        "rawBytes": 1613,
+        "rawSHA256": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472",
+        "rawSHA512": "e45ad6443bd4e271ec8e8ab883de561b6420aec362b0b7f0256086cb5a023d946df55994ed99c76ceb191e8a25e8059ae9b553ef1d546626d671b80af292f04d",
+        "redirectsFollowed": 0,
+        "remoteCommitVerified": false,
+        "responseBodyBytes": 1613,
+        "responseBodyComplete": true,
+        "responseBodyPath": "readline83-002.patch",
+        "responseBodySHA256": "e27364396ba9f6debf7cbaaf1a669e2b2854241ae07f7eca74ca8a8ba0c97472",
+        "responseBytesObserved": 1613,
+        "responseRequestedURL": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-002",
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_RAW_TEXT"
+      }
+    },
+    {
+      "authentication": {
+        "archiveParsingPerformed": false,
+        "attestationScope": "Exact raw HTTPS entity bytes and retained recipe SHA512 custody only; no upstream Git identity, build correspondence or legal acceptance.",
+        "bytesNormalizedOrRewritten": false,
+        "filename": "readline83-003.patch",
+        "originalRecipeSHA512Verified": true,
+        "rawBytes": 2284,
+        "rawSHA256": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29",
+        "rawSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+        "recipeAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "recipeSHA256": "d6ea7771ae1475b0f0843ed543664beba1beea893a99000dbb34ef20878cf4e9",
+        "remoteCommitVerified": false,
+        "requestURL": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-003",
+        "sourceOrPatchExecuted": false,
+        "textUTF8ValidatedAfterChecksum": true
+      },
+      "originalFloatTokens": {
+        "authentication": {},
+        "request": {
+          "/requestDeadlineSeconds": "19.999672167000003"
+        },
+        "response": {
+          "/durationSeconds": "0.33113304099999996"
+        }
+      },
+      "privateRecords": [
+        {
+          "bytes": 883,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/03-readline83-003.patch/request.json",
+          "sha256": "9c16403176950fd2339d583e17a718dbfa22946de32c378d38753af459c1e5cf"
+        },
+        {
+          "bytes": 1189,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/03-readline83-003.patch/response-receipt.json",
+          "sha256": "6b52a7b722dc22911f2f9a45e0b1390d5c0df27b9eb6fec5722f6cf08f70f303"
+        },
+        {
+          "bytes": 920,
+          "classification": "PRIVATE_CAPTURE_PENDING_EXPLICIT_DISPOSITION",
+          "id": "readline3/capture/requests/03-readline83-003.patch/authenticated-source.json",
+          "sha256": "4579d31e5b0660655173cddf7b57ad3592839bb10972c2e8247bd3116e1ad512"
+        }
+      ],
+      "publicPayload": "payloads/readline3/readline83-003.patch",
+      "request": {
+        "authorizationOrCookiesSent": false,
+        "expectedRecipeSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+        "httpPath": "/gnu/readline/readline-8.3-patches/readline83-003",
+        "localAlias": "readline83-003.patch",
+        "method": "GET",
+        "number": 3,
+        "origin": "readline",
+        "recipeAportsCommit": "a854c03acdac188901fb012f7acbee70a36e8041",
+        "redirectsAllowed": false,
+        "requestDeadlineSeconds": 19.999672167000003,
+        "retries": 0,
+        "startedAtUTC": "2026-12-09T06:12:44.920894+00:00",
+        "url": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-003"
+      },
+      "response": {
+        "aggregateResponseBytesAfter": 5743,
+        "aggregateResponseBytesBefore": 3459,
+        "durationSeconds": 0.33113304099999996,
+        "entityBytesOnlyNotHTTPFraming": true,
+        "error": null,
+        "errorBodyIsBoundedPrefix": false,
+        "finishedAtUTC": "2026-12-09T06:12:45.252011+00:00",
+        "httpStatus": 200,
+        "rawBytes": 2284,
+        "rawSHA256": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29",
+        "rawSHA512": "6b3ebffe994d0cd4d3466b15e3aee9a73613109283a4442f3bf10e28edcd1204df824c71356d66d01ac21014a806023a101fedf94526a19f6f590d9ffdc864cd",
+        "redirectsFollowed": 0,
+        "remoteCommitVerified": false,
+        "responseBodyBytes": 2284,
+        "responseBodyComplete": true,
+        "responseBodyPath": "readline83-003.patch",
+        "responseBodySHA256": "72dee13601ce38f6746eb15239999a7c56f8e1ff5eb1ec8153a1f213e4acdb29",
+        "responseBytesObserved": 2284,
+        "responseRequestedURL": "https://ftp.gnu.org/gnu/readline/readline-8.3-patches/readline83-003",
+        "schema": 1,
+        "status": "AUTHENTICATED_EXACT_RECIPE_RAW_TEXT"
+      }
+    }
+  ],
+  "schema": 1,
+  "scope": "Explicit safe field projections; original request/response headers remain private"
+}

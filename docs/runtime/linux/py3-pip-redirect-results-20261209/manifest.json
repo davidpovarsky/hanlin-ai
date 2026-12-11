@@ -1,0 +1,72 @@
+{
+  "acceptedRowsAdded": 0,
+  "candidateRowsPendingReview": 0,
+  "files": [
+    {
+      "bytes": 2313,
+      "path": "README.md",
+      "sha256": "a92a48fd6d4180b08e84cbea3485f5a7a5935c29b1bc24fdc7585b5eed8d7a09"
+    },
+    {
+      "bytes": 6097,
+      "path": "canonical-references.json",
+      "sha256": "f4877224aab7d3a054be13f562d784b20d19e143bd681760795d9fd132207d63"
+    },
+    {
+      "bytes": 3128,
+      "path": "closure.json",
+      "sha256": "9a63aa2d347a01f1e8c14b2a8ff8df52af9fca8267a0e563723806ab864bfcf1"
+    },
+    {
+      "bytes": 1996,
+      "path": "ledger-delta.json",
+      "sha256": "725ca12f97c7fcaa42cea4d4d3c39936d9c27462a6e722677faafe172758c0bf"
+    },
+    {
+      "bytes": 6898,
+      "path": "private-record-identities.json",
+      "sha256": "afb4e616cf98623bd4aac1362e965558ba6541ad84a296dc78f7ad1460531336"
+    },
+    {
+      "bytes": 65524,
+      "path": "projection-correspondence.json",
+      "sha256": "f752b29c929928699a165a866c283600569893dba32adac0f3e3fd71211f5314"
+    },
+    {
+      "bytes": 1634,
+      "path": "projections/authorization.json",
+      "sha256": "2b47d53ab3877c1bfbf39d02963e1b98653e789198f3b1979e00d2420895819d"
+    },
+    {
+      "bytes": 823,
+      "path": "projections/outer.json",
+      "sha256": "7e4834789f20df32d20e81eb4b727feede414f77c8ef5ebb0fa14d7e8c96b512"
+    },
+    {
+      "bytes": 3181,
+      "path": "projections/receipt.json",
+      "sha256": "a2dd0adfa1b33ba3394524dc8091e663badc2f2f4dfe4f8019ed23c10f7a5ca7"
+    },
+    {
+      "bytes": 2462,
+      "path": "projections/root-closeout.json",
+      "sha256": "8ccf5e0372816aad387ceb8f575c9e236693799d79b5dcdcf5212dedfd54e5ab"
+    },
+    {
+      "bytes": 236,
+      "path": "projections/terminal.json",
+      "sha256": "81da973febb27a8065869f4bb11af4a33cdde7567f05df8e7250871e018eb48f"
+    },
+    {
+      "bytes": 1430,
+      "path": "projections/transport.json",
+      "sha256": "ce4cabd7018a20184f5a568d0409a7d17f5436e906f1df9251c4c2f2937f17b2"
+    }
+  ],
+  "frozenResultBaseCommit": "03ef54ebe9456d43b7773c7e0d51ff2276423133",
+  "payloadBytes": 95722,
+  "payloadFiles": 12,
+  "schema": 1,
+  "scope": "Safe original pip strict-redirect r2 failure result only; all raw operational records and partial body excluded.",
+  "sourceCommit": "3cec2cce9af43676f4f7f7fdabd3bca515482312"
+}

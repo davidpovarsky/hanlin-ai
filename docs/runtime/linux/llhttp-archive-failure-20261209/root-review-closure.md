@@ -1,0 +1,5 @@
+# Original llhttp first failure retained
+
+Root retains fifteen exact safe result files and two independent peer files. The one original request returned HTTP302 and a zero-byte body; no redirect was followed. No archive, checksum, member inventory, notice or remote Git identity is accepted. Location was not retained or inferred. All181 mappings (180 direct and one explicitly derived saved-PID observation) and eight original floating-point tokens agree with saved originals. Terminal and outer values and number tokens agree, while their serialization bytes differ. Raw records remain private and original failure/pending labels remain byte-exact.
+
+This retention adds zero rows. Canonical235 of266 /31 unresolved is bound to the accepted SQLite authority, preserving historical234 separately. Source-time235 remains unchanged. The recipe has no other declared input to acquire or recount. No archive/request/collector/source audit/process probe was repeated for this intake. Cleanup claims cover only the saved normal leader reap, one later numeric-PID absence and empty owned temporary directory. G0/G1/G6 and legal/security/product/distribution remain open.

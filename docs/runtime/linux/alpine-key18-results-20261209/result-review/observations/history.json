@@ -1,0 +1,36 @@
+{
+  "initialReviewerStop": {
+    "disposition": "Corrected using the exact retained original qualification-reader serialization, without changing any source or result record.",
+    "failedAssumption": "The historical201 digest was initially compared using the newer result digest encoding.",
+    "originalSerializerEvidence": {
+      "bytes": 18105,
+      "logicalRecord": "06-historical-digest-encoding-source.json",
+      "publicPayload": false,
+      "sha256": "c4c47841e57f2724a1d107e6534930fd0bb66901fdef2f3e18e59632ef78526e"
+    },
+    "privateFailure": {
+      "bytes": 8635,
+      "logicalRecord": "05-outer-ledger-reader-failure.json",
+      "publicPayload": false,
+      "sha256": "61e75832b56b149c132bd16fb8f140bc01fb68c5b26c452b0c5c81b83cacb15b"
+    },
+    "scope": "Saved metadata digest comparison only"
+  },
+  "originalCollectorRequestJobProcessTestArchiveOrKeyOperationRepeated": false,
+  "ownerHistoryPreserved": {
+    "initialEmptyIndexAuthoringStopPreserved": true,
+    "localJavaScriptQuoteStopPreserved": true,
+    "noActualCollectorReplay": true,
+    "orderedLedgerMetadataErratumPreserved": true,
+    "originalSourceLiteralCorrectionAndHistoricalCommitUnchanged": true
+  },
+  "reviewerHistory": {
+    "current204And222Encoding": "sorted arrays, compact ASCII JSON plus LF",
+    "firstSavedRecordReaderStoppedOnHistoricalDigestEncodingAssumption": true,
+    "historical201Encoding": "json.dumps(sorted tuples), indent=2, sort_keys=True, allow_nan=False plus LF",
+    "historicalEncodingSourceSHA256": "8b9cff407838bd80360b68a71db6c7d597937faa245b7fcfddedb0484533b336",
+    "noOriginalOperationRepeated": true,
+    "originalRecordsUnchanged": true
+  },
+  "schema": 1
+}

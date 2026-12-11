@@ -1,0 +1,32 @@
+{
+  "actualAccounting": {
+    "alpine-baselayout": {
+      "total": 14,
+      "uncollectedDeclaredInputs": 2,
+      "withReferencedCustody": 12
+    },
+    "icu": {
+      "total": 8,
+      "uncollectedDeclaredInputs": 4,
+      "withReferencedCustody": 4
+    },
+    "nodejs": {
+      "total": 17,
+      "uncollectedDeclaredInputs": 2,
+      "withReferencedCustody": 15
+    }
+  },
+  "cumulativeAccounting": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 148,
+    "withReferencedCustodyBefore": 117,
+    "withoutReferencedCustodyAfter": 118,
+    "withoutReferencedCustodyBefore": 149
+  },
+  "initialFailureBeforeObservationWrite": true,
+  "rowEquality": true,
+  "rowSetEquality": true
+}

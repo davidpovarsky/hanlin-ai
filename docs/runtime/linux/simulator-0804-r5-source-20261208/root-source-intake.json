@@ -1,0 +1,81 @@
+{
+  "archiveOrAncestorImported": false,
+  "atUTC": "2026-12-09T00:06:28.007812+00:00",
+  "distributionAllowed": false,
+  "executionPeerRetentionCommit": "6f90ae7ffeea94661a6d019f4cfef69b34b6ff5e",
+  "files": [
+    {
+      "bytes": 2159,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/DISPATCH-R5.md",
+      "sha256": "64782af952e9c2fc5f4d92c614eb2d84c1c543a6ab416da64d2d0d096efc2337"
+    },
+    {
+      "bytes": 14969,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification-r5.json",
+      "sha256": "8ebae96babb18c98d0320f9561bf19622aa65a9c1a44905aab66b3a38ceb91f6"
+    },
+    {
+      "bytes": 48500,
+      "path": "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+      "sha256": "a6ec6c697a9733f89ea80639d4e0ebaddc857e5c20528ac7ce60f7b1951155cc"
+    },
+    {
+      "bytes": 1667,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/README.md",
+      "sha256": "39416f8b546d0a420c7844a67e12d0753687d7229be46a1331dfdc8c00d5e124"
+    },
+    {
+      "bytes": 5587,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/dispatcher-r4-to-r5.diff",
+      "sha256": "ff0514f15995cbed8b396e6dde299a97538d9337ee150261f9474ee0f68ccb66"
+    },
+    {
+      "bytes": 596,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/manifest.json",
+      "sha256": "f63edef989cc3ecb13acac8c71cd14947f024c59e304a829dcb3844fed93ca6d"
+    },
+    {
+      "bytes": 4021,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-qualification.json",
+      "sha256": "78e53c544e73bf39b75fd1bd213ab2e61a90ef6f929da9cb51e43529cb27b8d6"
+    },
+    {
+      "bytes": 1192,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-review/closed/simulator-0804-r5-source-review-manifest.json",
+      "sha256": "e3bf38e07813cfd1437c5d48b8ddbeb995fbd63d5d346d1f752bf035bc8ce1f5"
+    },
+    {
+      "bytes": 19572,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-review/closed/simulator-0804-r5-source-review.json",
+      "sha256": "1f014f500922db2de64d4eb119ace02f50e63c98aeaf627b7f84f9c5557addca"
+    },
+    {
+      "bytes": 15802,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-review/simulator-0804-r5-source-observations/focused-functions-and-input-parity.json",
+      "sha256": "aa8565c7628385a39eaa25a2386a2a8000178272387643b8a47b7e9494c4aec0"
+    },
+    {
+      "bytes": 126490,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-review/simulator-0804-r5-source-observations/frozen-source-delta-and-spec.json",
+      "sha256": "dda254285fdec3dd9624c46ac524fc844b5b778cf5fcc076c43472d18270aa9b"
+    },
+    {
+      "bytes": 35325,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-review/simulator-0804-r5-source-observations/recovered-source-plan-and-diff.json",
+      "sha256": "e5cb4fc9954da20e333574740457e77d60bff636b21c6f7f10c294e2d486f78b"
+    },
+    {
+      "bytes": 873,
+      "path": "docs/runtime/linux/simulator-0804-r5-source-20261208/source-review/simulator-0804-r5-source-observations/review-reader-disposition.json",
+      "sha256": "3d7a8f7a64b76e640e1d600014fe63c877020d23d70a078f341f911c68767e54"
+    }
+  ],
+  "peerPaths": 6,
+  "preflightOrActualR5Executed": false,
+  "productAcceptance": false,
+  "schema": 1,
+  "sourceCommit": "f85b80ef69daf6dad2ec0786eb342ce9d08ccefc",
+  "sourceOnly": true,
+  "sourcePaths": 7,
+  "sourceReviewSHA256": "1f014f500922db2de64d4eb119ace02f50e63c98aeaf627b7f84f9c5557addca"
+}

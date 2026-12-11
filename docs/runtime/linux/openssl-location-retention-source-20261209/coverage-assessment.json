@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "case": "No Location field",
+      "execution": "NOT_RUN",
+      "sourceExpected": "Private trace reports NO_LOCATION_FIELD, count0 and no value; existing status/body path continues."
+    },
+    {
+      "case": "Exactly one empty or nonempty value within8192 UTF-8bytes",
+      "execution": "NOT_RUN",
+      "sourceExpected": "Retain the unchanged returned string privately and its exact byte length/digest; no URL parsing or validity conclusion."
+    },
+    {
+      "case": "Exactly one value at8192 versus8193 UTF-8bytes",
+      "execution": "NOT_RUN",
+      "sourceExpected": "Inclusive8192 retention;8193 records identity and explicit oversize omission without truncation or follow."
+    },
+    {
+      "case": "Multiple Location fields, equal or different",
+      "execution": "NOT_RUN",
+      "sourceExpected": "Retain ordered index/byte/digest identities only; explicit ambiguity, no full values and no selection."
+    },
+    {
+      "case": "Non-ASCII and JSON-escaped returned header strings",
+      "execution": "NOT_RUN",
+      "sourceExpected": "Digest UTF-8 of the returned logical string, not wire bytes; private JSON round-trip preserves that string."
+    },
+    {
+      "case": "Header total exceeds original65536 character-accounting cap",
+      "execution": "NOT_RUN",
+      "sourceExpected": "The original refusal happens before Location collection; no promised trace. Original header cap semantics are unchanged."
+    },
+    {
+      "case": "Original302 and original200 response paths",
+      "execution": "NOT_RUN",
+      "sourceExpected": "One unchanged request only;302 still reads its bounded error prefix then refuses;200 proceeds through unchanged length/encoding/body/SHA512/parser guards."
+    },
+    {
+      "case": "Trace write error or cancellation within original deadline",
+      "execution": "NOT_RUN",
+      "sourceExpected": "Existing failure/closeout applies; no retry and no claimed trace identity before a successful write. New evidence I/O uses existing request/work/storage budgets."
+    }
+  ],
+  "existingHDR17TestsTransferredAsCoverage": false,
+  "rootOwnsAnyLaterExecutionDecision": true,
+  "schema": 1,
+  "scope": "Needed new controlled coverage; no harness authored or run here.",
+  "targetImports": 0,
+  "testsExecuted": 0
+}

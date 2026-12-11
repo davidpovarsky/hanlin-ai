@@ -1,0 +1,58 @@
+{
+  "observed_at": "2026-12-08T11:46:44.655068+00:00",
+  "owner": "/root/upstream_gate",
+  "conversation_id": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "source_commit": "ef392744cb03de38e44f01aa975d4436af22d94a",
+  "workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81",
+  "launch_directory": "/Users/m1/builds/hanlin-linux-soak-launch-ff770f81",
+  "rootfs_source": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+  "free_bytes": 61475471360,
+  "load": [
+    1.71630859375,
+    1.744140625,
+    2.36669921875
+  ],
+  "memory_pressure": {
+    "command": [
+      "memory_pressure",
+      "-Q"
+    ],
+    "exit": 0,
+    "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 72%\n",
+    "stderr": ""
+  },
+  "free_memory_percentage": 72,
+  "active_native_processes": [],
+  "storage_plan": {
+    "observed_at": "2026-12-08T11:47:47.779593+00:00",
+    "command": [
+      "/opt/homebrew/bin/mac-storage",
+      "plan",
+      "--workspace",
+      "/Users/m1/builds/hanlin-linux-soak-ff770f81",
+      "--project",
+      "HanlinLinuxSoakPOC",
+      "--dependency-file",
+      "/Users/m1/builds/hanlin-linux-soak-ff770f81/Package.swift"
+    ],
+    "exit": 0,
+    "stdout": "{\n  \"workspace\": \"/Users/m1/builds/hanlin-linux-soak-ff770f81\",\n  \"workspace_lock_key\": \"6db3c32ed2404fcab92ea6ab.workspace.lock\",\n  \"project\": \"HanlinLinuxSoakPOC\",\n  \"profile\": \"default\",\n  \"job_key\": \"196fa7bb4eeb4c87e1031d00\",\n  \"package_key\": \"c52f1aa35dfd48645a9e93e7\",\n  \"derived\": \"/Users/m1/caches/managed/derived/196fa7bb4eeb4c87e1031d00\",\n  \"sources\": \"/Users/m1/caches/managed/sources/196fa7bb4eeb4c87e1031d00\",\n  \"packages\": \"/Users/m1/caches/managed/packages/c52f1aa35dfd48645a9e93e7\"\n}\n",
+    "stderr": "",
+    "native_workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81/native",
+    "native_workspace_must_be_new": true,
+    "manifest_sha256": "b16bbd899f851f66e6cb7b94426b430828278cdb257af871a4a181119b99e450",
+    "plan_scope": "Existing exclusive task container with exact manifest copy; native child and private caches stay inside planned directory.",
+    "prior_setup_constraints_preserved": [
+      "workspace must exist under ~/builds",
+      "dependency file must reside inside that workspace"
+    ]
+  },
+  "native_duration_seconds": 1800,
+  "compiler_jobs": 2,
+  "new_root": true,
+  "single_original_native_runtime": true,
+  "physical_device_acceptance": false,
+  "preflight_passed": true,
+  "native_workspace": "/Users/m1/builds/hanlin-linux-soak-ff770f81/native",
+  "amended_at": "2026-12-08T11:47:47.779593+00:00"
+}

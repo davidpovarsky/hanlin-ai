@@ -1,0 +1,98 @@
+{
+  "official-application-ref": {
+    "receipt": {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/Swipterm/git/ref/heads/main"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T20:26:18.328950+00:00",
+      "startedUTC": "2026-12-08T20:26:17.896774+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 348,
+      "stdoutSHA256": "f5153e4623a52362c806c570dcbe46e18da9133a5aa6adbd298332e692c0eff1"
+    },
+    "value": {
+      "object": {
+        "sha": "bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13",
+        "type": "commit",
+        "url": "https://api.github.com/repos/swipt-automation/Swipterm/git/commits/bf2cbe1f34ac318cd84d72fb3ef45552f42b7a13"
+      },
+      "ref": "refs/heads/main",
+      "url": "https://api.github.com/repos/swipt-automation/Swipterm/git/refs/heads/main"
+    }
+  },
+  "official-kit-latest": {
+    "receipt": {
+      "argv": [
+        "/opt/homebrew/bin/gh",
+        "api",
+        "repos/swipt-automation/SwiptermKit/releases/latest"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T20:26:18.400506+00:00",
+      "startedUTC": "2026-12-08T20:26:17.894096+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 2052,
+      "stdoutSHA256": "4ebbd5532a4549dd09472eb50090c1f1bb8e0678283590c02e9d2e87731f953a"
+    },
+    "value": {
+      "draft": false,
+      "html_url": "https://github.com/swipt-automation/SwiptermKit/releases/tag/0.2.2026120804",
+      "id": 473751750,
+      "prerelease": false,
+      "published_at": "2026-12-08T13:08:39Z",
+      "tag_name": "0.2.2026120804",
+      "target_commitish": "main"
+    }
+  },
+  "official-kit-refs": {
+    "raw": "3e36254af48c34214e739f5b5a0c09ae220a49ca\trefs/heads/main\n12384d711b95fce50da5ec43acba78e3be45c0b6\trefs/tags/0.2.2026120804\n",
+    "receipt": {
+      "argv": [
+        "git",
+        "ls-remote",
+        "https://github.com/swipt-automation/SwiptermKit.git",
+        "refs/heads/main",
+        "refs/tags/0.2.2026120804",
+        "refs/tags/0.2.2026120804^{}"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T20:26:18.248573+00:00",
+      "startedUTC": "2026-12-08T20:26:17.894193+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 123,
+      "stdoutSHA256": "12cb6429ba15cac7c8cf3b4832b965f099c47d3d3ac9bf7ed35b463a104fdc4c"
+    }
+  },
+  "source-refs": {
+    "raw": "b597867b63772a6bf8e691348466bafaf7fbe5b6\trefs/heads/codex/hanlin-app160-original-host-20261208\n4ddb6e7da458f265681043c8bdaeb6c837de94fd\trefs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36\nd5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8\trefs/heads/hanlin/linux-admission-20261208-ff770f81\na1fd228fa409348940cc2ce3d6c700127e7c2f4a\trefs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36\n289b78e94283d254d5403b5d3ed9c2db8f4f4010\trefs/heads/hanlin/miniapp-response-contract-20261208-3be487f3\n",
+    "receipt": {
+      "argv": [
+        "git",
+        "ls-remote",
+        "origin",
+        "refs/heads/codex/hanlin-app160-original-host-20261208",
+        "refs/heads/hanlin/miniapp-response-contract-20261208-3be487f3",
+        "refs/heads/hanlin/apple-data-snapshot-failure-20261208-8c41bf36",
+        "refs/heads/hanlin/main-reviewed-integration-20261208-8c41bf36",
+        "refs/heads/hanlin/linux-admission-20261208-ff770f81"
+      ],
+      "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+      "exitCode": 0,
+      "finishedUTC": "2026-12-08T20:26:18.278639+00:00",
+      "startedUTC": "2026-12-08T20:26:17.893825+00:00",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutBytes": 499,
+      "stdoutSHA256": "7215ae7600b1ce2adcf2d9e517f81d103011ae5c5e8738093a1b11fc94132e14"
+    }
+  }
+}

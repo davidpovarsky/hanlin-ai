@@ -1,0 +1,16 @@
+from pathlib import Path
+import subprocess,os,json,hashlib,ast
+repo="/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81";rev="d51797c9192d1f07e8723fa82b84cd623ffebdd2";prefix="docs/runtime/linux/netbase-raw-text-source-20261209"
+env=dict(os.environ);env["GIT_OPTIONAL_LOCKS"]="0"
+def get(rel):
+ p=subprocess.run(["/usr/bin/git","-C",repo,"show",rev+":"+prefix+"/"+rel],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=10)
+ assert not p.stderr and len(p.stdout)<64*1024
+ return p.stdout
+raw=get("netbase-protocols/collect_raw_text.py")
+assert hashlib.sha256(raw).hexdigest()=="ad570279beecc4cea11717ef456e78fb159bc3ac8ba488eadfbd9084cbd45a7f"
+text=raw.decode();tree=ast.parse(text);lines=text.splitlines(keepends=True)
+parts={}
+for n in tree.body:
+ if isinstance(n,(ast.FunctionDef,ast.ClassDef)):
+  parts[n.name]="".join(lines[n.lineno-1:n.end_lineno])
+print(json.dumps({"sourceSHA256":hashlib.sha256(raw).hexdigest(),"head":"".join(lines[:min(n.lineno for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef)))-1]),"definitions":[{"name":n.name,"firstLine":n.lineno,"lastLine":n.end_lineno} for n in tree.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))],"parts":parts}))

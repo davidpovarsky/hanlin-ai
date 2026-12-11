@@ -1,0 +1,66 @@
+{
+  "allSevenWhitelistedOuterProjectionsComparedToSavedOriginals": true,
+  "canonicalReferenceRows": 28,
+  "commonSourceParent": "5773ba9be29a93161c055f54b399319abdff7986",
+  "exactOriginalSourceAndAPICaptures": 286,
+  "ledger": {
+    "bytes": 76192,
+    "gitBlobID": "90065fcc20eb0cacbec7728fa200f2975f443b1f",
+    "path": "ledger-delta.json",
+    "sha256": "8603514093b190fdbbe70df9bb1231c0ab1e861e1d929aa845e7edefcbf7f43d"
+  },
+  "newCollectorOrRequestOrJobOrProcessOperations": 0,
+  "noCapturedProcessFieldsFoundInPublicDerivedJSON": true,
+  "originalCaptureManifestPayloads": 293,
+  "originalRawEvidenceModified": false,
+  "outerTimedOutDerivation": "Saved zero exit, zero deadline signal actions and elapsed below the unchanged 600-second outer; derived status, not a raw field in the original result.",
+  "outerTimedOutFalseIsDerived": true,
+  "privateOriginalCommit": "48054a37d5c2b184e0407f4e7c0f5b75b6f4b3c0",
+  "privateOriginalIdentities": {
+    "closureSHA256": "247bcdb37b23d0a689c996a9e76637ed7b4949defda1a741cc91a4ea31ce00b1",
+    "custodySHA256": "5fb9acff75e965ae961a6f5812adff3c94f7591ccbf11374a80e7353c9749f6d",
+    "manifestSHA256": "3147cfcf5f7d96b2beb6f98e96632a1462a6d8c9ddb8ec8d948c7fccf016f3cb"
+  },
+  "privatePayloadsIncludedHere": false,
+  "privateRetentionReaderSourceKeptPrivate": true,
+  "publicClosure": {
+    "bytes": 21677,
+    "gitBlobID": "1ea018cb6aee4f279b03d56ae2eb3d6a56ff842c",
+    "path": "closure.json",
+    "sha256": "543dfc00c6d73cd24f56862cf2f542c54b94dbf14b09128c729e58488fdb78d9"
+  },
+  "publicCommitIsSiblingNotDescendantOfPrivateClosure": true,
+  "publicIdentities": {
+    "excludedPrivateRecords": {
+      "bytes": 24979,
+      "gitBlobID": "9b0ad06c0d521d7a6bf4e2bea0cf1a9a94930ba9",
+      "path": "analysis/excluded-private-outer-records.json",
+      "sha256": "d351d4fb6110a911335242a6152d0bcfab52f700f01ee10a61ac2ea396c787f2"
+    },
+    "privateReaderReference": {
+      "bytes": 693,
+      "gitBlobID": "b90c278a883ffb18f5918823fb33d9df10a4f0f2",
+      "path": "analysis/private-retention-reader-reference.json",
+      "sha256": "70a2104a0293c2e8bda0be88f780563a97dcd4d7179b93a5b2e966f2486b0565"
+    },
+    "projectionBindings": {
+      "bytes": 33544,
+      "gitBlobID": "b680a6086cf37062c05f7d8c57edbd85c3b4f4fc",
+      "path": "analysis/public-projection-bindings.json",
+      "sha256": "3fedef3db8baa90b697de61daefc2a27910ff8027a1954aba8a7606b51558377"
+    }
+  },
+  "publicLedgerAndCanonicalReferencesByteExact": true,
+  "publicManifest": {
+    "bytes": 67079,
+    "gitBlobID": "ab4f1c3ffac2f0543561160f04c0d909b6c010d2",
+    "path": "manifest.json",
+    "sha256": "dba43a2d8cc3fa6360a5130afd868c2f31f16a1ac183958dd9c1be654fac32f7"
+  },
+  "publicResultBytes": 1142547,
+  "publicResultFileCount": 306,
+  "rawOuterRecordsKeptPrivate": 42,
+  "reviewedPublicCommit": "421f6eea391d462bfc91a185c9be1880bf649412",
+  "schema": 1,
+  "status": "SAFE_PUBLIC_PROJECTION_CORRESPONDENCE_CONFIRMED"
+}

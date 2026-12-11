@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Users/m1/builds/hanlin-linux-upstream-ff770f81/build/upstream-tooling/node-v24.22.1-darwin-arm64/bin/node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "/Users/m1/builds/hanlin-linux-g4-node-host-ff770f81-r1/Host/Tests/mcp-cancellation-ordering.test.mjs"
+  ],
+  "duration_seconds": 1.2069068330000001,
+  "exit": 0,
+  "finished_at": "2026-12-09T01:19:06.022708+00:00",
+  "owned_pid": 5019,
+  "owned_process_group": 5019,
+  "started_at": "2026-12-09T01:19:04.815862+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "c574804c340bb5a989137ad3203179f57148e8f18e0b58fff1ebc3fdd682a3a4",
+  "timed_out": false,
+  "timeout_seconds": 180
+}

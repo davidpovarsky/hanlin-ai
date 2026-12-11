@@ -1,0 +1,1187 @@
+﻿2026-12-08T14:06:15.0585580Z Current runner version: '2.338.2'
+2026-12-08T14:06:15.0602491Z ##[group]Runner Image Provisioner
+2026-12-08T14:06:15.0603193Z Hosted Compute Agent
+2026-12-08T14:06:15.0603604Z Version: 20261111.635
+2026-12-08T14:06:15.0604399Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-08T14:06:15.0604911Z Build Date: 2026-11-11T01:49:01Z
+2026-12-08T14:06:15.0605408Z Worker ID: {19c6898a-2fcb-4a3f-85a5-a1aaecefb417}
+2026-12-08T14:06:15.0605939Z Region: westus2
+2026-12-08T14:06:15.0606325Z Cloud: Azure
+2026-12-08T14:06:15.0606718Z ##[endgroup]
+2026-12-08T14:06:15.0607750Z ##[group]Operating System
+2026-12-08T14:06:15.0608188Z Ubuntu
+2026-12-08T14:06:15.0608569Z 24.04.5
+2026-12-08T14:06:15.0608931Z LTS
+2026-12-08T14:06:15.0609284Z ##[endgroup]
+2026-12-08T14:06:15.0609698Z ##[group]Runner Image
+2026-12-08T14:06:15.0610129Z Image: ubuntu-24.04-arm
+2026-12-08T14:06:15.0610576Z Version: 20261129.199.1
+2026-12-08T14:06:15.0611535Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-08T14:06:15.0612779Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-08T14:06:15.0613473Z ##[endgroup]
+2026-12-08T14:06:15.0614257Z ##[group]GITHUB_TOKEN Permissions
+2026-12-08T14:06:15.0615697Z Contents: read
+2026-12-08T14:06:15.0616104Z Metadata: read
+2026-12-08T14:06:15.0616503Z ##[endgroup]
+2026-12-08T14:06:15.0617876Z Secret source: Actions
+2026-12-08T14:06:15.0618497Z Cache mode: write
+2026-12-08T14:06:15.0619059Z Prepare workflow directory
+2026-12-08T14:06:15.0948864Z Prepare all required actions
+2026-12-08T14:06:15.0997520Z Getting action download info
+2026-12-08T14:06:15.4580604Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-08T14:06:15.5135711Z Download action repository 'actions/setup-go@v5' (SHA:40f1582b2485089dde7abd97c1529aa768e1baff)
+2026-12-08T14:06:15.7198468Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-08T14:06:15.8374393Z Complete job name: Original SwiptermKit guest source producer
+2026-12-08T14:06:15.8814328Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:15.8814877Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:15.8815597Z [36;1mswipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"[0m
+2026-12-08T14:06:15.8816296Z [36;1mmkdir -p "$swipterm_job_root"[0m
+2026-12-08T14:06:15.8816785Z [36;1m{[0m
+2026-12-08T14:06:15.8817185Z [36;1m  printf 'GOPATH=%s/go\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:15.8817763Z [36;1m  printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:15.8818386Z [36;1m  printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:15.8818971Z [36;1m  printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:15.8819618Z [36;1m  printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"[0m
+2026-12-08T14:06:15.8820174Z [36;1m} >> "$GITHUB_ENV"[0m
+2026-12-08T14:06:15.8839492Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:15.8840150Z env:
+2026-12-08T14:06:15.8840578Z   GOTOOLCHAIN: local
+2026-12-08T14:06:15.8840983Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:15.8841403Z   SOURCE_STAGE: guest
+2026-12-08T14:06:15.8841803Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:15.8842419Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:15.8842866Z ##[endgroup]
+2026-12-08T14:06:15.9076249Z ##[group]Run actions/checkout@v7.0.1
+2026-12-08T14:06:15.9076760Z with:
+2026-12-08T14:06:15.9077177Z   ref: 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:15.9077677Z   path: hanlin
+2026-12-08T14:06:15.9078088Z   sparse-checkout: Scripts/Runtime
+.github/workflows
+
+2026-12-08T14:06:15.9078612Z   persist-credentials: false
+2026-12-08T14:06:15.9079039Z   repository: davidpovarsky/hanlin-ai
+2026-12-08T14:06:15.9082095Z   token: ***
+2026-12-08T14:06:15.9082478Z   ssh-strict: true
+2026-12-08T14:06:15.9082838Z   ssh-user: git
+2026-12-08T14:06:15.9083423Z   clean: true
+2026-12-08T14:06:15.9083806Z   sparse-checkout-cone-mode: true
+2026-12-08T14:06:15.9084250Z   fetch-depth: 1
+2026-12-08T14:06:15.9084628Z   fetch-tags: false
+2026-12-08T14:06:15.9084991Z   show-progress: true
+2026-12-08T14:06:15.9085350Z   lfs: false
+2026-12-08T14:06:15.9085726Z   submodules: false
+2026-12-08T14:06:15.9086132Z   set-safe-directory: true
+2026-12-08T14:06:15.9086602Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:06:15.9087014Z env:
+2026-12-08T14:06:15.9087389Z   GOTOOLCHAIN: local
+2026-12-08T14:06:15.9087798Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:15.9088178Z   SOURCE_STAGE: guest
+2026-12-08T14:06:15.9088600Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:15.9089058Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:15.9089578Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:15.9090248Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:15.9090911Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:15.9091619Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:15.9092417Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:15.9093005Z ##[endgroup]
+2026-12-08T14:06:15.9697068Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-08T14:06:15.9698472Z ##[group]Getting Git version info
+2026-12-08T14:06:15.9699133Z Working directory is '/home/runner/work/hanlin-ai/hanlin-ai/hanlin'
+2026-12-08T14:06:15.9700018Z [command]/usr/bin/git version
+2026-12-08T14:06:15.9768972Z git version 2.56.1
+2026-12-08T14:06:15.9778507Z ##[endgroup]
+2026-12-08T14:06:15.9785487Z Temporarily overriding HOME='/home/runner/work/_temp/5f61545c-79d8-41d1-8d91-d98f083652be' before making global git config changes
+2026-12-08T14:06:15.9786548Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:06:15.9789121Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/hanlin
+2026-12-08T14:06:15.9813505Z ##[group]Determining repository object format
+2026-12-08T14:06:15.9814426Z ##[endgroup]
+2026-12-08T14:06:15.9815040Z ##[group]Initializing the repository
+2026-12-08T14:06:15.9817087Z [command]/usr/bin/git init /home/runner/work/hanlin-ai/hanlin-ai/hanlin
+2026-12-08T14:06:15.9880626Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:06:15.9881989Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:06:15.9884647Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:06:15.9885939Z hint: call:
+2026-12-08T14:06:15.9886485Z hint:
+2026-12-08T14:06:15.9886991Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:06:15.9887554Z hint:
+2026-12-08T14:06:15.9888028Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:06:15.9888952Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:06:15.9889620Z hint:
+2026-12-08T14:06:15.9889979Z hint: 	git branch -m <name>
+2026-12-08T14:06:15.9890397Z hint:
+2026-12-08T14:06:15.9890935Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:06:15.9891785Z Initialized empty Git repository in /home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/
+2026-12-08T14:06:15.9898122Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-08T14:06:15.9927147Z ##[endgroup]
+2026-12-08T14:06:15.9927838Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:06:15.9928853Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:06:15.9968651Z ##[endgroup]
+2026-12-08T14:06:15.9969353Z ##[group]Setting up auth
+2026-12-08T14:06:15.9969795Z Removing SSH command configuration
+2026-12-08T14:06:15.9970427Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:16.0003306Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:16.0218879Z Removing HTTP extra header
+2026-12-08T14:06:16.0221729Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:16.0259590Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:16.0401239Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:16.0402603Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:16.0426581Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:16.0575595Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:06:16.0604655Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path /home/runner/work/_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:16.0630254Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:16.0653325Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/hanlin/.git.path /github/runner_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:16.0674712Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/hanlin/.git/worktrees/*.path /github/runner_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:16.0693578Z ##[endgroup]
+2026-12-08T14:06:16.0694188Z ##[group]Fetching the repository
+2026-12-08T14:06:16.0697976Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:16.4893457Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-08T14:06:16.4894285Z  * branch            08eb5e7c245fa31dfc2050c16def565f97a31599 -> FETCH_HEAD
+2026-12-08T14:06:16.4905024Z [command]/usr/bin/git rev-parse --verify --quiet 08eb5e7c245fa31dfc2050c16def565f97a31599^{object}
+2026-12-08T14:06:16.4921215Z 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:16.4924672Z ##[endgroup]
+2026-12-08T14:06:16.4925593Z ##[group]Determining the checkout info
+2026-12-08T14:06:16.4926485Z ##[endgroup]
+2026-12-08T14:06:16.4927155Z ##[group]Setting up sparse checkout
+2026-12-08T14:06:16.4927746Z [command]/usr/bin/git sparse-checkout set Scripts/Runtime .github/workflows
+2026-12-08T14:06:16.4956965Z ##[endgroup]
+2026-12-08T14:06:16.4957611Z ##[group]Checking out the ref
+2026-12-08T14:06:16.4959643Z [command]/usr/bin/git checkout --progress --force 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:17.1007440Z Note: switching to '08eb5e7c245fa31dfc2050c16def565f97a31599'.
+2026-12-08T14:06:17.1008591Z 
+2026-12-08T14:06:17.1009326Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T14:06:17.1011634Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T14:06:17.1013541Z state without impacting any branches by switching back to a branch.
+2026-12-08T14:06:17.1014612Z 
+2026-12-08T14:06:17.1015340Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T14:06:17.1017015Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T14:06:17.1018001Z 
+2026-12-08T14:06:17.1018413Z   git switch -c <new-branch-name>
+2026-12-08T14:06:17.1019114Z 
+2026-12-08T14:06:17.1019503Z Or undo this operation with:
+2026-12-08T14:06:17.1020269Z 
+2026-12-08T14:06:17.1020629Z   git switch -
+2026-12-08T14:06:17.1021101Z 
+2026-12-08T14:06:17.1021982Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T14:06:17.1023151Z 
+2026-12-08T14:06:17.1023973Z HEAD is now at 08eb5e7 docs(runtime): retain independent 0804 source profile review
+2026-12-08T14:06:17.1027432Z ##[endgroup]
+2026-12-08T14:06:17.1047135Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:06:17.1068936Z 08eb5e7c245fa31dfc2050c16def565f97a31599
+2026-12-08T14:06:17.1074461Z ##[group]Removing auth
+2026-12-08T14:06:17.1075453Z Removing SSH command configuration
+2026-12-08T14:06:17.1077209Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:17.1102303Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:17.1275753Z Removing HTTP extra header
+2026-12-08T14:06:17.1277601Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:17.1302917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:17.1478651Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:17.1480518Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:17.1500538Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path
+2026-12-08T14:06:17.1502688Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.1504393Z includeif.gitdir:/github/workspace/hanlin/.git.path
+2026-12-08T14:06:17.1505837Z includeif.gitdir:/github/workspace/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.1509122Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path
+2026-12-08T14:06:17.1525353Z /home/runner/work/_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:17.1532325Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c8e8074a\-2ed1\-460b\-b805\-139161031a6a\.config
+2026-12-08T14:06:17.1559094Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.1576124Z /home/runner/work/_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:17.1583172Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/hanlin/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c8e8074a\-2ed1\-460b\-b805\-139161031a6a\.config
+2026-12-08T14:06:17.1608384Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/hanlin/.git.path
+2026-12-08T14:06:17.1626235Z /github/runner_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:17.1631059Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/hanlin/.git.path \/github\/runner_temp\/git\-credentials\-c8e8074a\-2ed1\-460b\-b805\-139161031a6a\.config
+2026-12-08T14:06:17.1658246Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/hanlin/.git/worktrees/*.path
+2026-12-08T14:06:17.1679614Z /github/runner_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config
+2026-12-08T14:06:17.1684084Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/hanlin/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c8e8074a\-2ed1\-460b\-b805\-139161031a6a\.config
+2026-12-08T14:06:17.1707951Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:17.1882525Z Removing credentials config '/home/runner/work/_temp/git-credentials-c8e8074a-2ed1-460b-b805-139161031a6a.config'
+2026-12-08T14:06:17.1886389Z ##[endgroup]
+2026-12-08T14:06:17.2011111Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:17.2011963Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:17.2012931Z [36;1mpython3 hanlin/Scripts/Runtime/Tests/test_linux_source_poc.py[0m
+2026-12-08T14:06:17.2014444Z [36;1mpython3 hanlin/Scripts/Runtime/Tests/test_swipterm_local_continuation.py[0m
+2026-12-08T14:06:17.2015930Z [36;1mpython3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_profiles.py[0m
+2026-12-08T14:06:17.2017360Z [36;1mpython3 hanlin/Scripts/Runtime/Tests/test_swipterm_source_smoke.py[0m
+2026-12-08T14:06:17.2018814Z [36;1m(cd hanlin/Scripts/Runtime/linux-poc && python3 -m unittest -v test_rehearsal)[0m
+2026-12-08T14:06:17.2037154Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:17.2038268Z env:
+2026-12-08T14:06:17.2038840Z   GOTOOLCHAIN: local
+2026-12-08T14:06:17.2039471Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:17.2040108Z   SOURCE_STAGE: guest
+2026-12-08T14:06:17.2040815Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:17.2041704Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:17.2042721Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:17.2043913Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:17.2045204Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:17.2046488Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:17.2047808Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:17.2048873Z ##[endgroup]
+2026-12-08T14:06:17.3984134Z test_all_actual_tables_and_unchanged_inputs_are_required (__main__.AarchmrsInputTests.test_all_actual_tables_and_unchanged_inputs_are_required) ... ok
+2026-12-08T14:06:17.3990632Z test_archive_hash_mismatch_writes_nothing (__main__.AarchmrsInputTests.test_archive_hash_mismatch_writes_nothing) ... ok
+2026-12-08T14:06:17.4009847Z test_exact_selected_inputs_stream_to_private_directory (__main__.AarchmrsInputTests.test_exact_selected_inputs_stream_to_private_directory) ... ok
+2026-12-08T14:06:17.4016936Z test_existing_input_directory_is_never_trusted_or_replaced (__main__.AarchmrsInputTests.test_existing_input_directory_is_never_trusted_or_replaced) ... ok
+2026-12-08T14:06:17.4054420Z test_input_sources_survive_missing_generated_tables_without_fake_pass (__main__.AarchmrsInputTests.test_input_sources_survive_missing_generated_tables_without_fake_pass) ... ok
+2026-12-08T14:06:17.4070401Z test_member_count_and_expanded_bounds_are_enforced (__main__.AarchmrsInputTests.test_member_count_and_expanded_bounds_are_enforced) ... ok
+2026-12-08T14:06:17.4096616Z test_missing_real_notice_or_changed_member_hash_is_rejected (__main__.AarchmrsInputTests.test_missing_real_notice_or_changed_member_hash_is_rejected) ... ok
+2026-12-08T14:06:17.4108319Z test_shared_darwin_cache_or_symlink_override_cannot_be_used (__main__.AarchmrsInputTests.test_shared_darwin_cache_or_symlink_override_cannot_be_used) ... ok
+2026-12-08T14:06:17.4162094Z test_traversal_symlinks_and_duplicate_archive_entries_fail_closed (__main__.AarchmrsInputTests.test_traversal_symlinks_and_duplicate_archive_entries_fail_closed) ... ok
+2026-12-08T14:06:17.4166418Z test_changed_executable_cannot_be_labeled_as_successfully_executed (__main__.ExecutedBinaryRetentionTests.test_changed_executable_cannot_be_labeled_as_successfully_executed) ... ok
+2026-12-08T14:06:17.4169112Z test_oversized_executable_is_rejected_before_reading_or_copying (__main__.ExecutedBinaryRetentionTests.test_oversized_executable_is_rejected_before_reading_or_copying) ... ok
+2026-12-08T14:06:17.4171426Z test_retained_bytes_match_the_pre_execution_fingerprint (__main__.ExecutedBinaryRetentionTests.test_retained_bytes_match_the_pre_execution_fingerprint) ... ok
+2026-12-08T14:06:17.4192304Z test_binary_wrong_go_version_changed_checksum_or_replacement_is_rejected (__main__.GoInputRetentionTests.test_binary_wrong_go_version_changed_checksum_or_replacement_is_rejected) ... ok
+2026-12-08T14:06:17.4251626Z test_bootstrap_graph_captures_older_requirements_and_actual_tool_identities_offline (__main__.GoInputRetentionTests.test_bootstrap_graph_captures_older_requirements_and_actual_tool_identities_offline) ... ok
+2026-12-08T14:06:17.4274088Z test_cache_path_symlink_and_unexpected_path_cannot_supply_sources (__main__.GoInputRetentionTests.test_cache_path_symlink_and_unexpected_path_cannot_supply_sources) ... ok
+2026-12-08T14:06:17.4299610Z test_cache_zip_tampering_is_detected_even_when_metadata_and_ziphash_appear_valid (__main__.GoInputRetentionTests.test_cache_zip_tampering_is_detected_even_when_metadata_and_ziphash_appear_valid) ... ok
+2026-12-08T14:06:17.4375586Z test_changed_module_manifest_or_source_pins_fail_closed (__main__.GoInputRetentionTests.test_changed_module_manifest_or_source_pins_fail_closed) ... ok
+2026-12-08T14:06:17.4399117Z test_malformed_module_identity_preserves_explicit_unavailable_receipt (__main__.GoInputRetentionTests.test_malformed_module_identity_preserves_explicit_unavailable_receipt) ... ok
+2026-12-08T14:06:17.4442302Z test_missing_bootstrap_cache_is_partial_without_network_fallback (__main__.GoInputRetentionTests.test_missing_bootstrap_cache_is_partial_without_network_fallback) ... ok
+2026-12-08T14:06:17.4504080Z test_native_failure_still_attempts_bootstrap_retention_and_remains_failed (__main__.GoInputRetentionTests.test_native_failure_still_attempts_bootstrap_retention_and_remains_failed) ... ok
+2026-12-08T14:06:17.4531240Z test_partial_download_retains_valid_source_but_never_reports_complete (__main__.GoInputRetentionTests.test_partial_download_retains_valid_source_but_never_reports_complete) ... ok
+2026-12-08T14:06:17.4558543Z test_root_sources_are_authenticated_and_retained_before_any_producer (__main__.GoInputRetentionTests.test_root_sources_are_authenticated_and_retained_before_any_producer) ... ok
+2026-12-08T14:06:17.4589802Z test_truncated_complete_json_cannot_hide_an_unretained_declared_requirement (__main__.GoInputRetentionTests.test_truncated_complete_json_cannot_hide_an_unretained_declared_requirement) ... ok
+2026-12-08T14:06:17.4608405Z test_zip_expansion_limit_precedes_member_read (__main__.GoInputRetentionTests.test_zip_expansion_limit_precedes_member_read) ... ok
+2026-12-08T14:06:17.4619152Z test_artifact_size_bound_precedes_read (__main__.InputEvidenceTests.test_artifact_size_bound_precedes_read) ... ok
+2026-12-08T14:06:17.4634536Z test_changed_input_bytes_fail_before_any_staging (__main__.InputEvidenceTests.test_changed_input_bytes_fail_before_any_staging) ... ok
+2026-12-08T14:06:17.4654027Z test_exact_four_same_run_outputs_are_staged_and_receipted (__main__.InputEvidenceTests.test_exact_four_same_run_outputs_are_staged_and_receipted) ... ok
+2026-12-08T14:06:17.4667063Z test_existing_native_input_is_never_overwritten (__main__.InputEvidenceTests.test_existing_native_input_is_never_overwritten) ... ok
+2026-12-08T14:06:17.4679700Z test_failed_stage_cannot_qualify_even_with_all_files (__main__.InputEvidenceTests.test_failed_stage_cannot_qualify_even_with_all_files) ... ok
+2026-12-08T14:06:17.4701961Z test_guest_records_actual_e2fsprogs_notice_layout_without_top_level_copying (__main__.InputEvidenceTests.test_guest_records_actual_e2fsprogs_notice_layout_without_top_level_copying) ... ok
+2026-12-08T14:06:17.4720226Z test_input_mutation_between_validation_and_copy_never_qualifies (__main__.InputEvidenceTests.test_input_mutation_between_validation_and_copy_never_qualifies) ... ok
+2026-12-08T14:06:17.4731964Z test_missing_actual_run_identity_is_rejected (__main__.InputEvidenceTests.test_missing_actual_run_identity_is_rejected) ... ok
+2026-12-08T14:06:17.4745812Z test_missing_and_extra_output_inventory_is_rejected (__main__.InputEvidenceTests.test_missing_and_extra_output_inventory_is_rejected) ... ok
+2026-12-08T14:06:17.4760033Z test_missing_last_input_stages_nothing (__main__.InputEvidenceTests.test_missing_last_input_stages_nothing) ... ok
+2026-12-08T14:06:17.4778139Z test_missing_notice_preserves_producer_output_but_cannot_qualify (__main__.InputEvidenceTests.test_missing_notice_preserves_producer_output_but_cannot_qualify) ... ok
+2026-12-08T14:06:17.4796551Z test_missing_uuid_notice_is_not_covered_by_top_level_notice (__main__.InputEvidenceTests.test_missing_uuid_notice_is_not_covered_by_top_level_notice) ... ok
+2026-12-08T14:06:17.4832153Z test_other_source_run_attempt_or_workflow_cannot_qualify (__main__.InputEvidenceTests.test_other_source_run_attempt_or_workflow_cannot_qualify) ... ok
+2026-12-08T14:06:17.4843674Z test_oversized_receipt_is_rejected_without_reading_it (__main__.InputEvidenceTests.test_oversized_receipt_is_rejected_without_reading_it) ... ok
+2026-12-08T14:06:17.4854412Z test_skipped_producer_retains_failure_receipt_without_pass (__main__.InputEvidenceTests.test_skipped_producer_retains_failure_receipt_without_pass) ... ok
+2026-12-08T14:06:17.4864972Z test_symbolic_input_file_is_rejected (__main__.InputEvidenceTests.test_symbolic_input_file_is_rejected) ... ok
+2026-12-08T14:06:17.4878656Z test_explicit_local_handoff_never_starts_hosted_native (__main__.WorkflowRoutingTests.test_explicit_local_handoff_never_starts_hosted_native) ... ok
+2026-12-08T14:06:17.4883728Z test_hosted_read_only_jobs_preserve_original_producer_commands (__main__.WorkflowRoutingTests.test_hosted_read_only_jobs_preserve_original_producer_commands) ... ok
+2026-12-08T14:06:17.4894901Z test_new_operation_cannot_enter_any_existing_mutating_or_shared_mac_path (__main__.WorkflowRoutingTests.test_new_operation_cannot_enter_any_existing_mutating_or_shared_mac_path) ... ok
+2026-12-08T14:06:17.4950472Z test_original_operation_routing_is_preserved (__main__.WorkflowRoutingTests.test_original_operation_routing_is_preserved) ... ok
+2026-12-08T14:06:17.4952317Z test_private_aarchmrs_override_and_preproducer_retention_are_wired (__main__.WorkflowRoutingTests.test_private_aarchmrs_override_and_preproducer_retention_are_wired) ... ok
+2026-12-08T14:06:17.4952900Z 
+2026-12-08T14:06:17.4953062Z ----------------------------------------------------------------------
+2026-12-08T14:06:17.4953427Z Ran 45 tests in 0.102s
+2026-12-08T14:06:17.4953584Z 
+2026-12-08T14:06:17.4953667Z OK
+2026-12-08T14:06:17.5588928Z test_api_digest_artifact_id_name_size_and_repository_must_match (__main__.LocalContinuationTests.test_api_digest_artifact_id_name_size_and_repository_must_match) ... ok
+2026-12-08T14:06:17.5620440Z test_changed_container_is_rejected_even_with_unchanged_selected_payloads (__main__.LocalContinuationTests.test_changed_container_is_rejected_even_with_unchanged_selected_payloads) ... ok
+2026-12-08T14:06:17.5716048Z test_changed_local_run_cannot_reuse_previous_authentication (__main__.LocalContinuationTests.test_changed_local_run_cannot_reuse_previous_authentication) ... ok
+2026-12-08T14:06:17.5806603Z test_changed_semantically_valid_api_bytes_invalidate_frozen_authentication (__main__.LocalContinuationTests.test_changed_semantically_valid_api_bytes_invalidate_frozen_authentication) ... ok
+2026-12-08T14:06:17.5838064Z test_default_ci_identity_still_requires_actual_same_run_environment (__main__.LocalContinuationTests.test_default_ci_identity_still_requires_actual_same_run_environment) ... ok
+2026-12-08T14:06:17.5888956Z test_exact_origin_containers_and_all_four_outputs_are_qualified (__main__.LocalContinuationTests.test_exact_origin_containers_and_all_four_outputs_are_qualified) ... ok
+2026-12-08T14:06:17.5925689Z test_extracted_receipt_and_payload_must_match_the_original_container (__main__.LocalContinuationTests.test_extracted_receipt_and_payload_must_match_the_original_container) ... ok
+2026-12-08T14:06:17.5978552Z test_failed_or_partial_payload_is_rejected_even_if_container_digest_is_reanchored (__main__.LocalContinuationTests.test_failed_or_partial_payload_is_rejected_even_if_container_digest_is_reanchored) ... ok
+2026-12-08T14:06:17.6040799Z test_failed_overall_workflow_does_not_erase_successful_linux_origin (__main__.LocalContinuationTests.test_failed_overall_workflow_does_not_erase_successful_linux_origin) ... ok
+2026-12-08T14:06:17.6126907Z test_frozen_configuration_keeps_real_origin_separate_from_new_local_run (__main__.LocalContinuationTests.test_frozen_configuration_keeps_real_origin_separate_from_new_local_run) ... ok
+2026-12-08T14:06:17.6159781Z test_initial_untracked_or_ignored_source_cannot_be_authenticated (__main__.LocalContinuationTests.test_initial_untracked_or_ignored_source_cannot_be_authenticated) ... ok
+2026-12-08T14:06:17.6193815Z test_later_generated_inputs_are_explicit_and_do_not_allow_new_engine_sources (__main__.LocalContinuationTests.test_later_generated_inputs_are_explicit_and_do_not_allow_new_engine_sources) ... ok
+2026-12-08T14:06:17.6227526Z test_local_receipt_cannot_supply_an_input_from_a_different_ci_attempt (__main__.LocalContinuationTests.test_local_receipt_cannot_supply_an_input_from_a_different_ci_attempt) ... ok
+2026-12-08T14:06:17.6288760Z test_local_staging_records_local_executor_and_keeps_ci_origin_separate (__main__.LocalContinuationTests.test_local_staging_records_local_executor_and_keeps_ci_origin_separate) ... ok
+2026-12-08T14:06:17.6323311Z test_missing_duplicate_failed_or_cross_attempt_linux_job_is_rejected (__main__.LocalContinuationTests.test_missing_duplicate_failed_or_cross_attempt_linux_job_is_rejected) ... ok
+2026-12-08T14:06:17.6371471Z test_missing_input_file_and_symlinked_container_are_rejected (__main__.LocalContinuationTests.test_missing_input_file_and_symlinked_container_are_rejected) ... ok
+2026-12-08T14:06:17.6413765Z test_original_source_archive_must_cover_and_match_actual_official_checkout (__main__.LocalContinuationTests.test_original_source_archive_must_cover_and_match_actual_official_checkout) ... ok
+2026-12-08T14:06:17.6483003Z test_self_consistent_tampered_payload_cannot_change_authenticated_container (__main__.LocalContinuationTests.test_self_consistent_tampered_payload_cannot_change_authenticated_container) ... ok
+2026-12-08T14:06:17.6514600Z test_source_tar_bounds_headers_before_tar_parsing (__main__.LocalContinuationTests.test_source_tar_bounds_headers_before_tar_parsing) ... ok
+2026-12-08T14:06:17.6549153Z test_source_tar_directory_members_count_toward_finite_limit (__main__.LocalContinuationTests.test_source_tar_directory_members_count_toward_finite_limit) ... ok
+2026-12-08T14:06:17.6615588Z test_source_tree_or_controller_hash_drift_is_rejected (__main__.LocalContinuationTests.test_source_tree_or_controller_hash_drift_is_rejected) ... ok
+2026-12-08T14:06:17.6645658Z test_unqualified_input_root_cannot_replace_authenticated_container_inputs (__main__.LocalContinuationTests.test_unqualified_input_root_cannot_replace_authenticated_container_inputs) ... ok
+2026-12-08T14:06:17.6676260Z test_wrong_official_source_api_identity_is_rejected (__main__.LocalContinuationTests.test_wrong_official_source_api_identity_is_rejected) ... ok
+2026-12-08T14:06:17.6711597Z test_wrong_origin_repository_workflow_attempt_head_or_run_is_rejected (__main__.LocalContinuationTests.test_wrong_origin_repository_workflow_attempt_head_or_run_is_rejected) ... ok
+2026-12-08T14:06:17.6753401Z test_wrong_receipt_source_or_ci_identity_cannot_be_reanchored (__main__.LocalContinuationTests.test_wrong_receipt_source_or_ci_identity_cannot_be_reanchored) ... ok
+2026-12-08T14:06:17.6753994Z 
+2026-12-08T14:06:17.6754190Z ----------------------------------------------------------------------
+2026-12-08T14:06:17.6754531Z Ran 25 tests in 0.121s
+2026-12-08T14:06:17.6754665Z 
+2026-12-08T14:06:17.6754788Z OK
+2026-12-08T14:06:17.7872743Z ...............
+2026-12-08T14:06:17.7873695Z ----------------------------------------------------------------------
+2026-12-08T14:06:17.7874163Z Ran 15 tests in 0.053s
+2026-12-08T14:06:17.7874430Z 
+2026-12-08T14:06:17.7874550Z OK
+2026-12-08T14:06:17.8456901Z test_an_additional_remote_dependency_is_rejected (__main__.FunctionalCheckTests.test_an_additional_remote_dependency_is_rejected) ... ok
+2026-12-08T14:06:17.8458029Z test_complete_all_phase_keeps_canonical_incomplete_gate_wording (__main__.FunctionalCheckTests.test_complete_all_phase_keeps_canonical_incomplete_gate_wording) ... ok
+2026-12-08T14:06:17.8462910Z test_failed_or_duplicate_check_cannot_pass (__main__.FunctionalCheckTests.test_failed_or_duplicate_check_cannot_pass) ... ok
+2026-12-08T14:06:17.8463783Z test_jit_or_wrong_kernel_or_incomplete_barrier_is_not_accepted (__main__.FunctionalCheckTests.test_jit_or_wrong_kernel_or_incomplete_barrier_is_not_accepted) ... ok
+2026-12-08T14:06:17.8472694Z test_temporary_manifest_uses_one_local_dependency_and_preserves_products (__main__.FunctionalCheckTests.test_temporary_manifest_uses_one_local_dependency_and_preserves_products) ... ok
+2026-12-08T14:06:17.8473576Z test_zero_or_partial_checks_cannot_pass (__main__.FunctionalCheckTests.test_zero_or_partial_checks_cannot_pass) ... ok
+2026-12-08T14:06:17.8496902Z test_all_six_linker_binaries_match_fresh_source_archives (__main__.SourceWrapperTests.test_all_six_linker_binaries_match_fresh_source_archives) ... ok
+2026-12-08T14:06:17.8553300Z test_changed_local_framework_and_cross_run_receipt_are_rejected (__main__.SourceWrapperTests.test_changed_local_framework_and_cross_run_receipt_are_rejected) ... ok
+2026-12-08T14:06:17.8613035Z test_mocked_wrapper_uses_finite_canonical_invocation_and_retains_separate_receipts (__main__.SourceWrapperTests.test_mocked_wrapper_uses_finite_canonical_invocation_and_retains_separate_receipts) ... ok
+2026-12-08T14:06:17.8633145Z test_swapped_linker_alias_is_rejected (__main__.SourceWrapperTests.test_swapped_linker_alias_is_rejected) ... ok
+2026-12-08T14:06:17.8633524Z 
+2026-12-08T14:06:17.8633690Z ----------------------------------------------------------------------
+2026-12-08T14:06:17.8634064Z Ran 10 tests in 0.018s
+2026-12-08T14:06:17.8634212Z 
+2026-12-08T14:06:17.8634297Z OK
+2026-12-08T14:06:17.9339283Z test_artifact_origin_and_size_bounds_preserved (test_rehearsal.RehearsalControls.test_artifact_origin_and_size_bounds_preserved) ... ok
+2026-12-08T14:06:17.9342904Z test_complete_rows_only_match_expected_generations (test_rehearsal.RehearsalControls.test_complete_rows_only_match_expected_generations) ... ok
+2026-12-08T14:06:18.0163630Z test_dry_run_and_conflicting_cli_do_not_create_workspace (test_rehearsal.RehearsalControls.test_dry_run_and_conflicting_cli_do_not_create_workspace) ... ok
+2026-12-08T14:06:18.0168268Z test_exact_historical_revisions_and_sequence (test_rehearsal.RehearsalControls.test_exact_historical_revisions_and_sequence) ... ok
+2026-12-08T14:06:18.0851388Z test_failed_and_timed_out_commands_keep_owned_process_receipts (test_rehearsal.RehearsalControls.test_failed_and_timed_out_commands_keep_owned_process_receipts) ... ok
+2026-12-08T14:06:18.0853027Z test_fixtures_include_binary_unicode_modes_and_one_update (test_rehearsal.RehearsalControls.test_fixtures_include_binary_unicode_modes_and_one_update) ... ok
+2026-12-08T14:06:18.0855867Z test_implicit_replay_sequence_rejected (test_rehearsal.RehearsalControls.test_implicit_replay_sequence_rejected) ... ok
+2026-12-08T14:06:18.0859521Z test_missing_failed_replayed_or_promoted_rows_cannot_pass (test_rehearsal.RehearsalControls.test_missing_failed_replayed_or_promoted_rows_cannot_pass) ... ok
+2026-12-08T14:06:18.0861050Z test_offline_restore_cannot_claim_a_fourth_runtime (test_rehearsal.RehearsalControls.test_offline_restore_cannot_claim_a_fourth_runtime) ... ok
+2026-12-08T14:06:18.0863214Z test_old_swift_workloads_remain_byte_identical (test_rehearsal.RehearsalControls.test_old_swift_workloads_remain_byte_identical) ... ok
+2026-12-08T14:06:18.0865824Z test_original_candidate_all_mode_remains_supported_and_strict (test_rehearsal.RehearsalControls.test_original_candidate_all_mode_remains_supported_and_strict) ... ok
+2026-12-08T14:06:18.0882861Z test_qualified_inputs_seed_only_private_swiftpm_cache_without_download (test_rehearsal.RehearsalControls.test_qualified_inputs_seed_only_private_swiftpm_cache_without_download) ... ok
+2026-12-08T14:06:18.0888718Z test_receipt_is_create_only (test_rehearsal.RehearsalControls.test_receipt_is_create_only) ... ok
+2026-12-08T14:06:18.0889744Z test_rehearsal_purpose_cannot_enter_all_or_benchmark_mode (test_rehearsal.RehearsalControls.test_rehearsal_purpose_cannot_enter_all_or_benchmark_mode) ... ok
+2026-12-08T14:06:18.0890696Z test_snapshot_copy_checks_hash_symlink_and_overwrite (test_rehearsal.RehearsalControls.test_snapshot_copy_checks_hash_symlink_and_overwrite) ... ok
+2026-12-08T14:06:18.0891449Z test_substitute_revision_rejected (test_rehearsal.RehearsalControls.test_substitute_revision_rejected) ... ok
+2026-12-08T14:06:18.0892285Z test_three_plans_use_distinct_fresh_roots_and_explicit_snapshots (test_rehearsal.RehearsalControls.test_three_plans_use_distinct_fresh_roots_and_explicit_snapshots) ... ok
+2026-12-08T14:06:18.0894110Z test_unbounded_or_symlink_spec_rejected (test_rehearsal.RehearsalControls.test_unbounded_or_symlink_spec_rejected) ... ok
+2026-12-08T14:06:18.0894520Z 
+2026-12-08T14:06:18.0894654Z ----------------------------------------------------------------------
+2026-12-08T14:06:18.0894956Z Ran 18 tests in 0.157s
+2026-12-08T14:06:18.0895087Z 
+2026-12-08T14:06:18.0895147Z OK
+2026-12-08T14:06:18.1090645Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:18.1090902Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:18.1091663Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"[0m
+2026-12-08T14:06:18.1109343Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:18.1109626Z env:
+2026-12-08T14:06:18.1109790Z   GOTOOLCHAIN: local
+2026-12-08T14:06:18.1110018Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:18.1110259Z   SOURCE_STAGE: guest
+2026-12-08T14:06:18.1110484Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:18.1110733Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:18.1111011Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:18.1111460Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:18.1111996Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:18.1112423Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:18.1112823Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:18.1113142Z ##[endgroup]
+2026-12-08T14:06:18.2506786Z ##[group]Run actions/checkout@v7.0.1
+2026-12-08T14:06:18.2507057Z with:
+2026-12-08T14:06:18.2507252Z   repository: swipt-automation/SwiptermKit
+2026-12-08T14:06:18.2507529Z   ref: 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:18.2507835Z   path: swipterm-source
+2026-12-08T14:06:18.2508033Z   persist-credentials: false
+2026-12-08T14:06:18.2510184Z   token: ***
+2026-12-08T14:06:18.2510355Z   ssh-strict: true
+2026-12-08T14:06:18.2510540Z   ssh-user: git
+2026-12-08T14:06:18.2510732Z   clean: true
+2026-12-08T14:06:18.2510924Z   sparse-checkout-cone-mode: true
+2026-12-08T14:06:18.2511197Z   fetch-depth: 1
+2026-12-08T14:06:18.2511371Z   fetch-tags: false
+2026-12-08T14:06:18.2511597Z   show-progress: true
+2026-12-08T14:06:18.2511792Z   lfs: false
+2026-12-08T14:06:18.2512028Z   submodules: false
+2026-12-08T14:06:18.2512235Z   set-safe-directory: true
+2026-12-08T14:06:18.2512442Z   allow-unsafe-pr-checkout: false
+2026-12-08T14:06:18.2512655Z env:
+2026-12-08T14:06:18.2512929Z   GOTOOLCHAIN: local
+2026-12-08T14:06:18.2513110Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:18.2513324Z   SOURCE_STAGE: guest
+2026-12-08T14:06:18.2513537Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:18.2513810Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:18.2514089Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:18.2514447Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:18.2514853Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:18.2515391Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:18.2515804Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:18.2516141Z ##[endgroup]
+2026-12-08T14:06:18.3037759Z Syncing repository: swipt-automation/SwiptermKit
+2026-12-08T14:06:18.3039088Z ##[group]Getting Git version info
+2026-12-08T14:06:18.3043287Z Working directory is '/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source'
+2026-12-08T14:06:18.3068703Z [command]/usr/bin/git version
+2026-12-08T14:06:18.3096911Z git version 2.56.1
+2026-12-08T14:06:18.3106954Z ##[endgroup]
+2026-12-08T14:06:18.3111990Z Temporarily overriding HOME='/home/runner/work/_temp/c51f150f-a8dd-44c3-bc09-c8e830b4fff9' before making global git config changes
+2026-12-08T14:06:18.3112698Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:06:18.3212729Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source
+2026-12-08T14:06:18.3306628Z ##[group]Determining repository object format
+2026-12-08T14:06:18.3307134Z ##[endgroup]
+2026-12-08T14:06:18.3307498Z ##[group]Initializing the repository
+2026-12-08T14:06:18.3307908Z [command]/usr/bin/git init /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source
+2026-12-08T14:06:18.3360432Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-08T14:06:18.3364063Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-08T14:06:18.3364612Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-08T14:06:18.3364974Z hint: call:
+2026-12-08T14:06:18.3365199Z hint:
+2026-12-08T14:06:18.3365465Z hint: 	git config --global init.defaultBranch <name>
+2026-12-08T14:06:18.3365766Z hint:
+2026-12-08T14:06:18.3366066Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-08T14:06:18.3366517Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-08T14:06:18.3366897Z hint:
+2026-12-08T14:06:18.3367114Z hint: 	git branch -m <name>
+2026-12-08T14:06:18.3367360Z hint:
+2026-12-08T14:06:18.3367674Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-08T14:06:18.3368228Z Initialized empty Git repository in /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/
+2026-12-08T14:06:18.3369610Z [command]/usr/bin/git remote add origin https://github.com/swipt-automation/SwiptermKit
+2026-12-08T14:06:18.3462426Z ##[endgroup]
+2026-12-08T14:06:18.3462811Z ##[group]Disabling automatic garbage collection
+2026-12-08T14:06:18.3465085Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-08T14:06:18.3491213Z ##[endgroup]
+2026-12-08T14:06:18.3493896Z ##[group]Setting up auth
+2026-12-08T14:06:18.3494118Z Removing SSH command configuration
+2026-12-08T14:06:18.3497638Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:18.3523083Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:18.3685649Z Removing HTTP extra header
+2026-12-08T14:06:18.3686140Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:18.3715515Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:18.3861213Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:18.3864740Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:18.3894326Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:18.4043037Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-08T14:06:18.4084634Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path /home/runner/work/_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:18.4157705Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:18.4192993Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/swipterm-source/.git.path /github/runner_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:18.4290159Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path /github/runner_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:18.4354605Z ##[endgroup]
+2026-12-08T14:06:18.4354875Z ##[group]Fetching the repository
+2026-12-08T14:06:18.4359241Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:19.0526541Z From https://github.com/swipt-automation/SwiptermKit
+2026-12-08T14:06:19.0526938Z  * branch            3e36254af48c34214e739f5b5a0c09ae220a49ca -> FETCH_HEAD
+2026-12-08T14:06:19.0533677Z [command]/usr/bin/git rev-parse --verify --quiet 3e36254af48c34214e739f5b5a0c09ae220a49ca^{object}
+2026-12-08T14:06:19.0555753Z 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:19.0562631Z ##[endgroup]
+2026-12-08T14:06:19.0562902Z ##[group]Determining the checkout info
+2026-12-08T14:06:19.0563174Z ##[endgroup]
+2026-12-08T14:06:19.0564092Z [command]/usr/bin/git sparse-checkout disable
+2026-12-08T14:06:19.0594210Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-08T14:06:19.0617097Z ##[group]Checking out the ref
+2026-12-08T14:06:19.0619948Z [command]/usr/bin/git checkout --progress --force 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:19.0785426Z Note: switching to '3e36254af48c34214e739f5b5a0c09ae220a49ca'.
+2026-12-08T14:06:19.0785648Z 
+2026-12-08T14:06:19.0785794Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-08T14:06:19.0786382Z changes and commit them, and you can discard any commits you make in this
+2026-12-08T14:06:19.0786729Z state without impacting any branches by switching back to a branch.
+2026-12-08T14:06:19.0786931Z 
+2026-12-08T14:06:19.0787062Z If you want to create a new branch to retain commits you create, you may
+2026-12-08T14:06:19.0787373Z do so (now or later) by using -c with the switch command. Example:
+2026-12-08T14:06:19.0787550Z 
+2026-12-08T14:06:19.0787625Z   git switch -c <new-branch-name>
+2026-12-08T14:06:19.0787741Z 
+2026-12-08T14:06:19.0787809Z Or undo this operation with:
+2026-12-08T14:06:19.0787933Z 
+2026-12-08T14:06:19.0787986Z   git switch -
+2026-12-08T14:06:19.0788068Z 
+2026-12-08T14:06:19.0788214Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-08T14:06:19.0788431Z 
+2026-12-08T14:06:19.0788592Z HEAD is now at 3e36254 Add option to block connections to lockdownd and remotepairingd
+2026-12-08T14:06:19.0790402Z ##[endgroup]
+2026-12-08T14:06:19.0822969Z [command]/usr/bin/git log -1 --format=%H
+2026-12-08T14:06:19.0842506Z 3e36254af48c34214e739f5b5a0c09ae220a49ca
+2026-12-08T14:06:19.0850414Z ##[group]Removing auth
+2026-12-08T14:06:19.0850608Z Removing SSH command configuration
+2026-12-08T14:06:19.0850892Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:06:19.0873331Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:06:19.1014081Z Removing HTTP extra header
+2026-12-08T14:06:19.1017185Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:06:19.1040954Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:06:19.1178841Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:06:19.1182334Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:06:19.1200302Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path
+2026-12-08T14:06:19.1200749Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:19.1201131Z includeif.gitdir:/github/workspace/swipterm-source/.git.path
+2026-12-08T14:06:19.1201450Z includeif.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:19.1208110Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path
+2026-12-08T14:06:19.1225479Z /home/runner/work/_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:19.1231379Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-790f1091\-2ca8\-495a\-bf4d\-7e0f40f861d3\.config
+2026-12-08T14:06:19.1258393Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:19.1276472Z /home/runner/work/_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:19.1285837Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/swipterm-source/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-790f1091\-2ca8\-495a\-bf4d\-7e0f40f861d3\.config
+2026-12-08T14:06:19.1310929Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/swipterm-source/.git.path
+2026-12-08T14:06:19.1333137Z /github/runner_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:19.1336893Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/swipterm-source/.git.path \/github\/runner_temp\/git\-credentials\-790f1091\-2ca8\-495a\-bf4d\-7e0f40f861d3\.config
+2026-12-08T14:06:19.1360673Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path
+2026-12-08T14:06:19.1377441Z /github/runner_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config
+2026-12-08T14:06:19.1382034Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/swipterm-source/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-790f1091\-2ca8\-495a\-bf4d\-7e0f40f861d3\.config
+2026-12-08T14:06:19.1408303Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:06:19.1549584Z Removing credentials config '/home/runner/work/_temp/git-credentials-790f1091-2ca8-495a-bf4d-7e0f40f861d3.config'
+2026-12-08T14:06:19.1578299Z ##[endgroup]
+2026-12-08T14:06:19.1696490Z ##[group]Run actions/setup-go@v5
+2026-12-08T14:06:19.1696694Z with:
+2026-12-08T14:06:19.1696824Z   go-version: 1.26.8
+2026-12-08T14:06:19.1696965Z   cache: false
+2026-12-08T14:06:19.1697094Z   check-latest: false
+2026-12-08T14:06:19.1699166Z   token: ***
+2026-12-08T14:06:19.1699288Z env:
+2026-12-08T14:06:19.1699401Z   GOTOOLCHAIN: local
+2026-12-08T14:06:19.1699540Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:19.1699681Z   SOURCE_STAGE: guest
+2026-12-08T14:06:19.1699833Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:19.1700028Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:19.1700259Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:19.1700763Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:19.1701088Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:19.1701412Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:19.1701791Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:19.1702449Z ##[endgroup]
+2026-12-08T14:06:19.2560365Z Setup go version spec 1.26.8
+2026-12-08T14:06:19.2565558Z Attempting to download 1.26.8...
+2026-12-08T14:06:19.2643868Z (node:2397) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T14:06:19.2644364Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T14:06:19.8249591Z matching 1.26.8...
+2026-12-08T14:06:19.8272246Z Acquiring 1.26.8 from https://github.com/actions/go-versions/releases/download/1.26.8-33583485350/go-1.26.8-linux-arm64.tar.gz
+2026-12-08T14:06:20.4412880Z Extracting Go...
+2026-12-08T14:06:20.4501269Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/5e763b95-928b-4642-93d8-8d46f47bf7d9 -f /home/runner/work/_temp/5739987f-6c52-4339-b077-3185241be956
+2026-12-08T14:06:21.5812953Z Successfully extracted go to /home/runner/work/_temp/5e763b95-928b-4642-93d8-8d46f47bf7d9
+2026-12-08T14:06:21.5813307Z Adding to the cache ...
+2026-12-08T14:06:24.3915522Z Successfully cached go to /opt/hostedtoolcache/go/1.26.8/arm64
+2026-12-08T14:06:24.3916015Z Added go to the path
+2026-12-08T14:06:24.3917735Z Successfully set up Go version 1.26.8
+2026-12-08T14:06:24.4072360Z go version go1.26.8 linux/arm64
+2026-12-08T14:06:24.4072547Z 
+2026-12-08T14:06:24.4072746Z ##[group]go env
+2026-12-08T14:06:24.5009511Z AR='ar'
+2026-12-08T14:06:24.5009743Z CC='gcc'
+2026-12-08T14:06:24.5009888Z CGO_CFLAGS='-O2 -g'
+2026-12-08T14:06:24.5010052Z CGO_CPPFLAGS=''
+2026-12-08T14:06:24.5010195Z CGO_CXXFLAGS='-O2 -g'
+2026-12-08T14:06:24.5010388Z CGO_ENABLED='1'
+2026-12-08T14:06:24.5010523Z CGO_FFLAGS='-O2 -g'
+2026-12-08T14:06:24.5010664Z CGO_LDFLAGS='-O2 -g'
+2026-12-08T14:06:24.5010800Z CXX='g++'
+2026-12-08T14:06:24.5010928Z GCCGO='gccgo'
+2026-12-08T14:06:24.5011060Z GO111MODULE=''
+2026-12-08T14:06:24.5011189Z GOARCH='arm64'
+2026-12-08T14:06:24.5011366Z GOARM64='v8.0'
+2026-12-08T14:06:24.5011494Z GOAUTH='netrc'
+2026-12-08T14:06:24.5011619Z GOBIN=''
+2026-12-08T14:06:24.5011906Z GOCACHE='/home/runner/work/_temp/swipterm-48077466209-1-guest/go-build'
+2026-12-08T14:06:24.5012198Z GOCACHEPROG=''
+2026-12-08T14:06:24.5012328Z GODEBUG=''
+2026-12-08T14:06:24.5012477Z GOENV='/home/runner/.config/go/env'
+2026-12-08T14:06:24.5012648Z GOEXE=''
+2026-12-08T14:06:24.5012772Z GOEXPERIMENT=''
+2026-12-08T14:06:24.5013053Z GOFIPS140='off'
+2026-12-08T14:06:24.5013212Z GOFLAGS='-mod=readonly'
+2026-12-08T14:06:24.5013712Z GOGCCFLAGS='-fPIC -pthread -Wl,--no-gc-sections -fmessage-length=0 -ffile-prefix-map=/tmp/go-build1435433238=/tmp/go-build -gno-record-gcc-switches'
+2026-12-08T14:06:24.5014188Z GOHOSTARCH='arm64'
+2026-12-08T14:06:24.5014327Z GOHOSTOS='linux'
+2026-12-08T14:06:24.5014457Z GOINSECURE=''
+2026-12-08T14:06:24.5014586Z GOMOD='/dev/null'
+2026-12-08T14:06:24.5014854Z GOMODCACHE='/home/runner/work/_temp/swipterm-48077466209-1-guest/modules'
+2026-12-08T14:06:24.5015321Z GONOPROXY=''
+2026-12-08T14:06:24.5015459Z GONOSUMDB=''
+2026-12-08T14:06:24.5015594Z GOOS='linux'
+2026-12-08T14:06:24.5015791Z GOPATH='/home/runner/work/_temp/swipterm-48077466209-1-guest/go'
+2026-12-08T14:06:24.5016023Z GOPRIVATE=''
+2026-12-08T14:06:24.5016207Z GOPROXY='https://proxy.golang.org,direct'
+2026-12-08T14:06:24.5016436Z GOROOT='/opt/hostedtoolcache/go/1.26.8/arm64'
+2026-12-08T14:06:24.5016650Z GOSUMDB='sum.golang.org'
+2026-12-08T14:06:24.5016811Z GOTELEMETRY='local'
+2026-12-08T14:06:24.5016994Z GOTELEMETRYDIR='/home/runner/.config/go/telemetry'
+2026-12-08T14:06:24.5017198Z GOTMPDIR=''
+2026-12-08T14:06:24.5017328Z GOTOOLCHAIN='local'
+2026-12-08T14:06:24.5017556Z GOTOOLDIR='/opt/hostedtoolcache/go/1.26.8/arm64/pkg/tool/linux_arm64'
+2026-12-08T14:06:24.5017937Z GOVCS=''
+2026-12-08T14:06:24.5018064Z GOVERSION='go1.26.8'
+2026-12-08T14:06:24.5018201Z GOWORK=''
+2026-12-08T14:06:24.5018337Z PKG_CONFIG='pkg-config'
+2026-12-08T14:06:24.5018439Z 
+2026-12-08T14:06:24.5018709Z ##[endgroup]
+2026-12-08T14:06:24.5145145Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:24.5145362Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:24.5145542Z [36;1mmkdir -p "evidence/$SOURCE_STAGE"[0m
+2026-12-08T14:06:24.5145827Z [36;1msudo apt-get update 2>&1 | tee "evidence/$SOURCE_STAGE/apt-update.log"[0m
+2026-12-08T14:06:24.5146541Z [36;1msudo apt-get install -y --no-install-recommends bc bison ca-certificates ccache clang curl flex gcc git kmod libc6-dev lld llvm make perl python3 rsync xz-utils 2>&1 | tee "evidence/$SOURCE_STAGE/apt-install.log"[0m
+2026-12-08T14:06:24.5147179Z [36;1mecho '/usr/lib/ccache' >> "$GITHUB_PATH"[0m
+2026-12-08T14:06:24.5147975Z [36;1m{ printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"; uname -a; go version; python3 --version; clang --version; gcc --version; ld.lld --version; llvm-config --version; make --version; xz --version; dpkg-query -W; df -h .; } > "evidence/$SOURCE_STAGE/toolchain.log"[0m
+2026-12-08T14:06:24.5166357Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:24.5166593Z env:
+2026-12-08T14:06:24.5166722Z   GOTOOLCHAIN: local
+2026-12-08T14:06:24.5166867Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:24.5167018Z   SOURCE_STAGE: guest
+2026-12-08T14:06:24.5167170Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:24.5167363Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:24.5167600Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:24.5167921Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:24.5168253Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:24.5168583Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:24.5168935Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:24.5169210Z ##[endgroup]
+2026-12-08T14:06:24.5923230Z Get:1 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-08T14:06:24.6322061Z Get:2 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [833 kB]
+2026-12-08T14:06:24.6446901Z Get:3 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [911 kB]
+2026-12-08T14:06:25.1981394Z Hit:4 http://ports.ubuntu.com/ubuntu-ports noble InRelease
+2026-12-08T14:06:25.3584107Z Get:5 http://ports.ubuntu.com/ubuntu-ports noble-updates InRelease [126 kB]
+2026-12-08T14:06:26.0485446Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble-backports InRelease [126 kB]
+2026-12-08T14:06:26.3240073Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble-security InRelease [126 kB]
+2026-12-08T14:06:26.5786396Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 Packages [1620 kB]
+2026-12-08T14:06:27.3061941Z Get:9 http://ports.ubuntu.com/ubuntu-ports noble-updates/main Translation-en [329 kB]
+2026-12-08T14:06:27.4894359Z Get:10 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe arm64 Packages [1823 kB]
+2026-12-08T14:06:27.7777270Z Get:11 http://ports.ubuntu.com/ubuntu-ports noble-updates/universe Translation-en [363 kB]
+2026-12-08T14:06:27.9574901Z Get:12 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted arm64 Packages [3111 kB]
+2026-12-08T14:06:28.3028512Z Get:13 http://ports.ubuntu.com/ubuntu-ports noble-updates/restricted Translation-en [471 kB]
+2026-12-08T14:06:28.4721380Z Get:14 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse arm64 Packages [95.0 kB]
+2026-12-08T14:06:28.6345656Z Get:15 http://ports.ubuntu.com/ubuntu-ports noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-08T14:06:28.7953110Z Get:16 http://ports.ubuntu.com/ubuntu-ports noble-security/main arm64 Packages [1386 kB]
+2026-12-08T14:06:28.9841036Z Get:17 http://ports.ubuntu.com/ubuntu-ports noble-security/main Translation-en [257 kB]
+2026-12-08T14:06:29.3508288Z Get:18 http://ports.ubuntu.com/ubuntu-ports noble-security/universe arm64 Packages [1383 kB]
+2026-12-08T14:06:29.5403385Z Get:19 http://ports.ubuntu.com/ubuntu-ports noble-security/universe Translation-en [272 kB]
+2026-12-08T14:06:29.7054004Z Get:20 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted arm64 Packages [3001 kB]
+2026-12-08T14:06:30.0308769Z Get:21 http://ports.ubuntu.com/ubuntu-ports noble-security/restricted Translation-en [451 kB]
+2026-12-08T14:06:30.1992639Z Get:22 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse arm64 Packages [99.6 kB]
+2026-12-08T14:06:30.3608340Z Get:23 http://ports.ubuntu.com/ubuntu-ports noble-security/multiverse Translation-en [13.5 kB]
+2026-12-08T14:06:33.6164467Z Fetched 16.8 MB in 6s (2896 kB/s)
+2026-12-08T14:06:34.6336215Z Reading package lists...
+2026-12-08T14:06:34.6619508Z Reading package lists...
+2026-12-08T14:06:34.9575974Z Building dependency tree...
+2026-12-08T14:06:34.9582035Z Reading state information...
+2026-12-08T14:06:35.1282841Z bc is already the newest version (1.07.1-3ubuntu4).
+2026-12-08T14:06:35.1283157Z bc set to manually installed.
+2026-12-08T14:06:35.1283451Z bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.24.04.1).
+2026-12-08T14:06:35.1283764Z curl is already the newest version (8.5.0-2ubuntu10.16).
+2026-12-08T14:06:35.1284030Z flex is already the newest version (2.6.4-8.2build1).
+2026-12-08T14:06:35.1284284Z gcc is already the newest version (4:13.2.0-7ubuntu1).
+2026-12-08T14:06:35.1284562Z git is already the newest version (1:2.56.1-0ppa1~ubuntu24.04.1).
+2026-12-08T14:06:35.1284810Z git set to manually installed.
+2026-12-08T14:06:35.1285031Z kmod is already the newest version (31+20240202-2ubuntu7.2).
+2026-12-08T14:06:35.1285263Z kmod set to manually installed.
+2026-12-08T14:06:35.1285490Z libc6-dev is already the newest version (2.39-0ubuntu8.12).
+2026-12-08T14:06:35.1285731Z libc6-dev set to manually installed.
+2026-12-08T14:06:35.1285961Z make is already the newest version (4.3-4.1build2).
+2026-12-08T14:06:35.1286217Z perl is already the newest version (5.38.2-3.2ubuntu0.7).
+2026-12-08T14:06:35.1286443Z perl set to manually installed.
+2026-12-08T14:06:35.1286673Z python3 is already the newest version (3.12.3-0ubuntu2.1).
+2026-12-08T14:06:35.1286982Z xz-utils is already the newest version (5.6.1+really5.4.5-1ubuntu0.4).
+2026-12-08T14:06:35.1287282Z The following additional packages will be installed:
+2026-12-08T14:06:35.1287530Z   libhiredis1.1.0 llvm-runtime
+2026-12-08T14:06:35.1291271Z Suggested packages:
+2026-12-08T14:06:35.1291450Z   distcc | icecc python3-braceexpand
+2026-12-08T14:06:35.1451578Z The following NEW packages will be installed:
+2026-12-08T14:06:35.1456720Z   ccache clang libhiredis1.1.0 lld llvm llvm-runtime
+2026-12-08T14:06:35.1459435Z The following packages will be upgraded:
+2026-12-08T14:06:35.1464359Z   ca-certificates rsync
+2026-12-08T14:06:35.7849103Z 2 upgraded, 6 newly installed, 0 to remove and 71 not upgraded.
+2026-12-08T14:06:35.7849449Z Need to get 1208 kB of archives.
+2026-12-08T14:06:35.7849714Z After this operation, 1935 kB of additional disk space will be used.
+2026-12-08T14:06:35.7850213Z Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 rsync arm64 3.2.8-0ubuntu0.24.04.1 [474 kB]
+2026-12-08T14:06:36.8160433Z Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+2026-12-08T14:06:37.0077012Z Get:3 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhiredis1.1.0 arm64 1.2.0-6ubuntu3 [40.7 kB]
+2026-12-08T14:06:37.1772856Z Get:4 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 ccache arm64 4.9.1-1 [541 kB]
+2026-12-08T14:06:37.4665930Z Get:5 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 clang arm64 1:18.0-59~exp2 [5854 B]
+2026-12-08T14:06:37.6280428Z Get:6 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 lld arm64 1:18.0-59~exp2 [5494 B]
+2026-12-08T14:06:37.7890811Z Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 llvm-runtime arm64 1:18.0-59~exp2 [5498 B]
+2026-12-08T14:06:37.9495930Z Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 llvm arm64 1:18.0-59~exp2 [4150 B]
+2026-12-08T14:06:38.1193938Z Preconfiguring packages ...
+2026-12-08T14:06:38.3732694Z Fetched 1208 kB in 3s (432 kB/s)
+2026-12-08T14:06:38.4026350Z (Reading database ... 
+2026-12-08T14:06:38.4026610Z (Reading database ... 5%
+2026-12-08T14:06:38.4026790Z (Reading database ... 10%
+2026-12-08T14:06:38.4026964Z (Reading database ... 15%
+2026-12-08T14:06:38.4027126Z (Reading database ... 20%
+2026-12-08T14:06:38.4027282Z (Reading database ... 25%
+2026-12-08T14:06:38.4027433Z (Reading database ... 30%
+2026-12-08T14:06:38.4027591Z (Reading database ... 35%
+2026-12-08T14:06:38.4027744Z (Reading database ... 40%
+2026-12-08T14:06:38.4027899Z (Reading database ... 45%
+2026-12-08T14:06:38.4028576Z (Reading database ... 50%
+2026-12-08T14:06:38.4141132Z (Reading database ... 55%
+2026-12-08T14:06:38.5130401Z (Reading database ... 60%
+2026-12-08T14:06:38.7160655Z (Reading database ... 65%
+2026-12-08T14:06:38.9654422Z (Reading database ... 70%
+2026-12-08T14:06:39.0298246Z (Reading database ... 75%
+2026-12-08T14:06:39.2664846Z (Reading database ... 80%
+2026-12-08T14:06:39.4581220Z (Reading database ... 85%
+2026-12-08T14:06:39.6656479Z (Reading database ... 90%
+2026-12-08T14:06:39.9224745Z (Reading database ... 95%
+2026-12-08T14:06:39.9225003Z (Reading database ... 100%
+2026-12-08T14:06:39.9225270Z (Reading database ... 219969 files and directories currently installed.)
+2026-12-08T14:06:39.9259132Z Preparing to unpack .../0-rsync_3.2.8-0ubuntu0.24.04.1_arm64.deb ...
+2026-12-08T14:06:39.9501599Z Unpacking rsync (3.2.8-0ubuntu0.24.04.1) over (3.2.7-1ubuntu1.5) ...
+2026-12-08T14:06:40.1196905Z Preparing to unpack .../1-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+2026-12-08T14:06:40.1319487Z Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260816ubuntu0.24.04.2) ...
+2026-12-08T14:06:40.2222435Z Selecting previously unselected package libhiredis1.1.0:arm64.
+2026-12-08T14:06:40.2331256Z Preparing to unpack .../2-libhiredis1.1.0_1.2.0-6ubuntu3_arm64.deb ...
+2026-12-08T14:06:40.2344114Z Unpacking libhiredis1.1.0:arm64 (1.2.0-6ubuntu3) ...
+2026-12-08T14:06:40.2524035Z Selecting previously unselected package ccache.
+2026-12-08T14:06:40.2631447Z Preparing to unpack .../3-ccache_4.9.1-1_arm64.deb ...
+2026-12-08T14:06:40.2651431Z Unpacking ccache (4.9.1-1) ...
+2026-12-08T14:06:40.2982696Z Selecting previously unselected package clang.
+2026-12-08T14:06:40.3134660Z Preparing to unpack .../4-clang_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:40.3143404Z Unpacking clang (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.3328197Z Selecting previously unselected package lld:arm64.
+2026-12-08T14:06:40.3452806Z Preparing to unpack .../5-lld_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:40.3460152Z Unpacking lld:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.3622845Z Selecting previously unselected package llvm-runtime:arm64.
+2026-12-08T14:06:40.3701807Z Preparing to unpack .../6-llvm-runtime_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:40.3707597Z Unpacking llvm-runtime:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.3854438Z Selecting previously unselected package llvm.
+2026-12-08T14:06:40.3932811Z Preparing to unpack .../7-llvm_1%3a18.0-59~exp2_arm64.deb ...
+2026-12-08T14:06:40.3958835Z Unpacking llvm (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.4299735Z Setting up lld:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:40.4314415Z Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+2026-12-08T14:06:41.3025200Z Updating certificates in /etc/ssl/certs...
+2026-12-08T14:06:41.6959857Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-08T14:06:41.6987959Z 0 added, 8 removed; done.
+2026-12-08T14:06:41.6988243Z Running hooks in /etc/ca-certificates/update.d...
+2026-12-08T14:06:41.7706699Z /etc/ssl/certs/adoptium/cacerts successfully populated.
+2026-12-08T14:06:41.7708164Z done.
+2026-12-08T14:06:41.7841902Z Setting up clang (1:18.0-59~exp2) ...
+2026-12-08T14:06:41.7969619Z Setting up llvm-runtime:arm64 (1:18.0-59~exp2) ...
+2026-12-08T14:06:41.7982343Z Setting up llvm (1:18.0-59~exp2) ...
+2026-12-08T14:06:41.7994365Z Setting up libhiredis1.1.0:arm64 (1.2.0-6ubuntu3) ...
+2026-12-08T14:06:41.8006651Z Setting up rsync (3.2.8-0ubuntu0.24.04.1) ...
+2026-12-08T14:06:42.2065890Z rsync.service is a disabled or a static unit not running, not starting it.
+2026-12-08T14:06:42.2083414Z Setting up ccache (4.9.1-1) ...
+2026-12-08T14:06:42.2112963Z Updating symlinks in /usr/lib/ccache ...
+2026-12-08T14:06:42.2223266Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-08T14:06:42.3670839Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-08T14:06:42.3687996Z Not building database; man-db/auto-update is not 'true'.
+2026-12-08T14:06:44.8678509Z 
+2026-12-08T14:06:44.8679159Z Running kernel seems to be up-to-date.
+2026-12-08T14:06:44.8679375Z 
+2026-12-08T14:06:44.8679577Z No services need to be restarted.
+2026-12-08T14:06:44.8679757Z 
+2026-12-08T14:06:44.8679994Z No containers need to be restarted.
+2026-12-08T14:06:44.8680131Z 
+2026-12-08T14:06:44.8680235Z No user sessions are running outdated binaries.
+2026-12-08T14:06:44.8680384Z 
+2026-12-08T14:06:44.8680564Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-08T14:06:46.7654087Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:46.7654307Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:46.7655116Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/preflight.log"[0m
+2026-12-08T14:06:46.7673220Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:46.7673454Z env:
+2026-12-08T14:06:46.7673581Z   GOTOOLCHAIN: local
+2026-12-08T14:06:46.7673745Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:46.7673897Z   SOURCE_STAGE: guest
+2026-12-08T14:06:46.7674054Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:46.7674243Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:46.7674477Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:46.7674825Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:46.7675160Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:46.7675488Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:46.7675837Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:46.7676099Z ##[endgroup]
+2026-12-08T14:06:46.9391643Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-08T14:06:46.9392610Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-08T14:06:46.9392794Z 
+2026-12-08T14:06:47.0727778Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-08T14:06:47.2580747Z   0 7165k    0 28941    0     0   211k      0  0:00:33 --:--:--  0:00:33  210k
+2026-12-08T14:06:47.2581117Z 100 7165k  100 7165k    0     0  21.9M      0 --:--:-- --:--:-- --:--:-- 21.9M
+2026-12-08T14:06:47.3240655Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:47.3240871Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:47.3241115Z [36;1mgo mod download -json > "../evidence/$SOURCE_STAGE/go-modules.json"[0m
+2026-12-08T14:06:47.3241461Z [36;1mgo mod verify 2>&1 | tee "../evidence/$SOURCE_STAGE/go-mod-verify.log"[0m
+2026-12-08T14:06:47.3241742Z [36;1mgit diff --exit-code -- go.mod go.sum[0m
+2026-12-08T14:06:47.3258496Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:47.3258722Z env:
+2026-12-08T14:06:47.3258843Z   GOTOOLCHAIN: local
+2026-12-08T14:06:47.3258984Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:47.3259130Z   SOURCE_STAGE: guest
+2026-12-08T14:06:47.3259420Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:47.3259613Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:47.3259845Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:47.3260193Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:47.3260523Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:47.3260852Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:47.3261201Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:47.3261466Z ##[endgroup]
+2026-12-08T14:06:48.2272604Z all modules verified
+2026-12-08T14:06:48.2312736Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:48.2312947Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:48.2313777Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee "evidence/$SOURCE_STAGE/module-retention.log"[0m
+2026-12-08T14:06:48.2329868Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:48.2330096Z env:
+2026-12-08T14:06:48.2330219Z   GOTOOLCHAIN: local
+2026-12-08T14:06:48.2330362Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:48.2330506Z   SOURCE_STAGE: guest
+2026-12-08T14:06:48.2330657Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:48.2330847Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:48.2331076Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:48.2331424Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:48.2331749Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:48.2332139Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:48.2332485Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:48.2332750Z ##[endgroup]
+2026-12-08T14:06:48.5435940Z ##[group]Run set -euo pipefail
+2026-12-08T14:06:48.5436158Z [36;1mset -euo pipefail[0m
+2026-12-08T14:06:48.5436552Z [36;1mgo run "./internal/cmd/build_$SOURCE_STAGE" 2>&1 | tee "../evidence/$SOURCE_STAGE/producer.log"[0m
+2026-12-08T14:06:48.5452962Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:06:48.5453189Z env:
+2026-12-08T14:06:48.5453337Z   GOTOOLCHAIN: local
+2026-12-08T14:06:48.5453479Z   GOFLAGS: -mod=readonly
+2026-12-08T14:06:48.5453622Z   SOURCE_STAGE: guest
+2026-12-08T14:06:48.5453774Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:06:48.5453967Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:06:48.5454196Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:06:48.5454516Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:06:48.5454841Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:06:48.5455206Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:06:48.5455557Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:06:48.5455819Z ##[endgroup]
+2026-12-08T14:06:58.8702898Z checking for __uNN types... using <asm/types.h>
+2026-12-08T14:07:00.7262827Z GL_THREADS_API:
+2026-12-08T14:07:01.3807877Z config.status: creating po/POTFILES
+2026-12-08T14:07:01.3842796Z config.status: creating po/Makefile
+2026-12-08T14:07:01.4082940Z 	CREATE dirpaths.h
+2026-12-08T14:07:01.4086641Z 	CC ../../util/symlinks.c
+2026-12-08T14:07:01.4090635Z 	CC ../../util/subst.c
+2026-12-08T14:07:01.4976187Z 	LD subst
+2026-12-08T14:07:01.5214641Z 	LD symlinks
+2026-12-08T14:07:01.5387012Z 	SUBST lib/dirpaths.h
+2026-12-08T14:07:01.5648080Z config.status: creating ./lib/ext2fs/ext2_types.h
+2026-12-08T14:07:01.5746820Z config.status: creating lib/config.h
+2026-12-08T14:07:01.5800683Z config.status: lib/config.h is unchanged
+2026-12-08T14:07:01.5808784Z config.status: executing po-directories commands
+2026-12-08T14:07:01.6083098Z config.status: creating ./lib/blkid/blkid_types.h
+2026-12-08T14:07:01.6179465Z config.status: creating lib/config.h
+2026-12-08T14:07:01.6234439Z config.status: lib/config.h is unchanged
+2026-12-08T14:07:01.6243161Z config.status: executing po-directories commands
+2026-12-08T14:07:01.6507638Z config.status: creating ./lib/uuid/uuid_types.h
+2026-12-08T14:07:01.6601927Z config.status: creating lib/config.h
+2026-12-08T14:07:01.6657839Z config.status: lib/config.h is unchanged
+2026-12-08T14:07:01.6667366Z config.status: executing po-directories commands
+2026-12-08T14:07:01.6710940Z 	SUBST compile_et
+2026-12-08T14:07:01.6755281Z 	SUBST ext2_err.et
+2026-12-08T14:07:01.6763165Z 	COMPILE_ET ext2_err.et
+2026-12-08T14:07:01.6903650Z 	COMPILE_ET prof_err.et
+2026-12-08T14:07:01.7030028Z making all in lib/et
+2026-12-08T14:07:01.7091483Z 	CC ../../../lib/et/error_message.c
+2026-12-08T14:07:01.7096065Z 	CC ../../../lib/et/et_name.c
+2026-12-08T14:07:01.7096265Z 	CC ../../../lib/et/init_et.c
+2026-12-08T14:07:01.7096460Z 	CC ../../../lib/et/com_err.c
+2026-12-08T14:07:01.7327176Z 	CC ../../../lib/et/com_right.c
+2026-12-08T14:07:01.7716811Z 	GEN_LIB libcom_err.a
+2026-12-08T14:07:01.9936147Z making all in lib/ss
+2026-12-08T14:07:01.9958049Z 	SUBST mk_cmds
+2026-12-08T14:07:01.9972986Z 	COMPILE_ET ss_err.et
+2026-12-08T14:07:01.9975219Z 	MK_CMDS std_rqs.c
+2026-12-08T14:07:01.9983185Z 	COMPILE_ET ss_err.et
+2026-12-08T14:07:02.0108275Z 	CC ss_err.c
+2026-12-08T14:07:02.0125863Z 	CC std_rqs.c
+2026-12-08T14:07:02.0126204Z 	CC ../../../lib/ss/invocation.c
+2026-12-08T14:07:02.0128632Z 	CC ../../../lib/ss/help.c
+2026-12-08T14:07:02.0317884Z 	CC ../../../lib/ss/execute_cmd.c
+2026-12-08T14:07:02.0403223Z 	CC ../../../lib/ss/listen.c
+2026-12-08T14:07:02.0602647Z 	CC ../../../lib/ss/parse.c
+2026-12-08T14:07:02.0763536Z 	CC ../../../lib/ss/error.c
+2026-12-08T14:07:02.0802642Z 	CC ../../../lib/ss/prompt.c
+2026-12-08T14:07:02.0994395Z 	CC ../../../lib/ss/request_tbl.c
+2026-12-08T14:07:02.1046561Z 	CC ../../../lib/ss/list_rqs.c
+2026-12-08T14:07:02.1120125Z 	CC ../../../lib/ss/pager.c
+2026-12-08T14:07:02.1183735Z 	CC ../../../lib/ss/requests.c
+2026-12-08T14:07:02.1443917Z 	CC ../../../lib/ss/data.c
+2026-12-08T14:07:02.1610048Z 	CC ../../../lib/ss/get_readline.c
+2026-12-08T14:07:02.2003674Z 	GEN_LIB libss.a
+2026-12-08T14:07:02.2540923Z making all in lib/e2p
+2026-12-08T14:07:02.2587448Z 	CC ../../../lib/e2p/feature.c
+2026-12-08T14:07:02.2587996Z 	CC ../../../lib/e2p/fgetflags.c
+2026-12-08T14:07:02.2588244Z 	CC ../../../lib/e2p/fsetflags.c
+2026-12-08T14:07:02.2588501Z 	CC ../../../lib/e2p/fgetversion.c
+2026-12-08T14:07:02.3006999Z 	CC ../../../lib/e2p/fsetversion.c
+2026-12-08T14:07:02.3037700Z 	CC ../../../lib/e2p/getflags.c
+2026-12-08T14:07:02.3357090Z 	CC ../../../lib/e2p/getversion.c
+2026-12-08T14:07:02.3375587Z 	CC ../../../lib/e2p/hashstr.c
+2026-12-08T14:07:02.3409439Z 	CC ../../../lib/e2p/iod.c
+2026-12-08T14:07:02.3421743Z 	CC ../../../lib/e2p/ls.c
+2026-12-08T14:07:02.5085467Z 	CC ../../../lib/e2p/ljs.c
+2026-12-08T14:07:02.5880212Z 	CC ../../../lib/e2p/mntopts.c
+2026-12-08T14:07:02.5880689Z 	CC ../../../lib/e2p/parse_num.c
+2026-12-08T14:07:02.6780519Z 	CC ../../../lib/e2p/pe.c
+2026-12-08T14:07:02.6790886Z 	CC ../../../lib/e2p/pf.c
+2026-12-08T14:07:02.6827541Z 	CC ../../../lib/e2p/ps.c
+2026-12-08T14:07:02.7189559Z 	CC ../../../lib/e2p/setflags.c
+2026-12-08T14:07:02.7189940Z 	CC ../../../lib/e2p/setversion.c
+2026-12-08T14:07:02.7368786Z 	CC ../../../lib/e2p/uuid.c
+2026-12-08T14:07:02.7418792Z 	CC ../../../lib/e2p/ostype.c
+2026-12-08T14:07:02.7507106Z 	CC ../../../lib/e2p/percent.c
+2026-12-08T14:07:02.7551152Z 	CC ../../../lib/e2p/crypto_mode.c
+2026-12-08T14:07:02.7772777Z 	CC ../../../lib/e2p/fgetproject.c
+2026-12-08T14:07:02.7803069Z 	CC ../../../lib/e2p/fsetproject.c
+2026-12-08T14:07:02.7895948Z 	CC ../../../lib/e2p/encoding.c
+2026-12-08T14:07:02.7954347Z 	CC ../../../lib/e2p/errcode.c
+2026-12-08T14:07:02.8339409Z 	GEN_LIB libe2p.a
+2026-12-08T14:07:02.8900278Z making all in lib/uuid
+2026-12-08T14:07:02.8921433Z 	CP uuid.h
+2026-12-08T14:07:02.8941427Z 	CC ../../../lib/uuid/clear.c
+2026-12-08T14:07:02.8942331Z 	CC ../../../lib/uuid/compare.c
+2026-12-08T14:07:02.8942631Z 	CC ../../../lib/uuid/copy.c
+2026-12-08T14:07:02.8943374Z 	CC ../../../lib/uuid/gen_uuid.c
+2026-12-08T14:07:02.9206909Z 	CC ../../../lib/uuid/isnull.c
+2026-12-08T14:07:02.9226150Z 	CC ../../../lib/uuid/pack.c
+2026-12-08T14:07:02.9459269Z 	CC ../../../lib/uuid/parse.c
+2026-12-08T14:07:02.9487021Z 	CC ../../../lib/uuid/unpack.c
+2026-12-08T14:07:02.9574245Z 	CC ../../../lib/uuid/unparse.c
+2026-12-08T14:07:02.9763667Z 	CC ../../../lib/uuid/uuid_time.c
+2026-12-08T14:07:03.0170153Z 	GEN_LIB libuuid.a
+2026-12-08T14:07:03.0669582Z 	CC tst_uuid.o
+2026-12-08T14:07:03.0670432Z 	LD uuid_time
+2026-12-08T14:07:03.0681637Z 	SUBST uuid.3
+2026-12-08T14:07:03.0686516Z 	SUBST uuid_clear.3
+2026-12-08T14:07:03.0695428Z 	SUBST uuid_copy.3
+2026-12-08T14:07:03.0699626Z 	SUBST uuid_compare.3
+2026-12-08T14:07:03.0704165Z 	SUBST uuid_generate.3
+2026-12-08T14:07:03.0706914Z 	SUBST uuid_is_null.3
+2026-12-08T14:07:03.0719059Z 	SUBST uuid_parse.3
+2026-12-08T14:07:03.0728236Z 	SUBST uuid_unparse.3
+2026-12-08T14:07:03.0728563Z 	SUBST uuid_time.3
+2026-12-08T14:07:03.1142927Z 	LD tst_uuid
+2026-12-08T14:07:03.1266467Z making all in lib/blkid
+2026-12-08T14:07:03.1289278Z 	CP blkid.h
+2026-12-08T14:07:03.1308757Z 	CC ../../../lib/blkid/cache.c
+2026-12-08T14:07:03.1309213Z 	CC ../../../lib/blkid/dev.c
+2026-12-08T14:07:03.1309882Z 	CC ../../../lib/blkid/devname.c
+2026-12-08T14:07:03.1337531Z 	CC ../../../lib/blkid/devno.c
+2026-12-08T14:07:03.1794257Z 	CC ../../../lib/blkid/getsize.c
+2026-12-08T14:07:03.1851769Z 	CC ../../../lib/blkid/llseek.c
+2026-12-08T14:07:03.1882962Z 	CC ../../../lib/blkid/probe.c
+2026-12-08T14:07:03.2189325Z 	CC ../../../lib/blkid/read.c
+2026-12-08T14:07:03.2222913Z 	CC ../../../lib/blkid/resolve.c
+2026-12-08T14:07:03.2306517Z 	CC ../../../lib/blkid/save.c
+2026-12-08T14:07:03.2766527Z 	CC ../../../lib/blkid/tag.c
+2026-12-08T14:07:03.2807599Z 	CC ../../../lib/blkid/version.c
+2026-12-08T14:07:03.3998453Z 	GEN_LIB libblkid.a
+2026-12-08T14:07:03.4513867Z 	SUBST libblkid.3
+2026-12-08T14:07:03.4529579Z making all in lib/support
+2026-12-08T14:07:03.4554758Z 	CC ../../../lib/support/cstring.c
+2026-12-08T14:07:03.4559905Z 	CC ../../../lib/support/mkquota.c
+2026-12-08T14:07:03.4564309Z 	CC ../../../lib/support/plausible.c
+2026-12-08T14:07:03.4572642Z 	CC ../../../lib/support/profile.c
+2026-12-08T14:07:03.5063405Z 	CC ../../../lib/support/parse_qtype.c
+2026-12-08T14:07:03.5276640Z 	CC ../../../lib/support/print_fs_flags.c
+2026-12-08T14:07:03.5612739Z 	CC ../../../lib/support/profile_helpers.c
+2026-12-08T14:07:03.5732874Z 	CC prof_err.c
+2026-12-08T14:07:03.5832948Z 	CC ../../../lib/support/quotaio.c
+2026-12-08T14:07:03.6172448Z 	CC ../../../lib/support/quotaio_v2.c
+2026-12-08T14:07:03.6195053Z 	CC ../../../lib/support/quotaio_tree.c
+2026-12-08T14:07:03.6242524Z 	CC ../../../lib/support/dict.c
+2026-12-08T14:07:03.6845155Z 	CC ../../../lib/support/devname.c
+2026-12-08T14:07:03.7455181Z 	GEN_LIB libsupport.a
+2026-12-08T14:07:03.7988017Z making all in lib/ext2fs
+2026-12-08T14:07:03.8034582Z 	CC gen_crc32ctable
+2026-12-08T14:07:03.8061714Z 	CC ../../../lib/ext2fs/test_io.c
+2026-12-08T14:07:03.8062183Z 	CC ext2_err.c
+2026-12-08T14:07:03.8064885Z 	CC ../../../lib/ext2fs/alloc.c
+2026-12-08T14:07:03.8362762Z 	CC ../../../lib/ext2fs/alloc_sb.c
+2026-12-08T14:07:03.8447792Z 	CC ../../../lib/ext2fs/alloc_stats.c
+2026-12-08T14:07:03.9042810Z 	CC ../../../lib/ext2fs/alloc_tables.c
+2026-12-08T14:07:03.9155472Z 	CC ../../../lib/ext2fs/atexit.c
+2026-12-08T14:07:03.9192872Z 	CC ../../../lib/ext2fs/badblocks.c
+2026-12-08T14:07:03.9283093Z 	CC ../../../lib/ext2fs/bb_inode.c
+2026-12-08T14:07:03.9904690Z 	CC ../../../lib/ext2fs/bitmaps.c
+2026-12-08T14:07:03.9948207Z 	CC ../../../lib/ext2fs/bitops.c
+2026-12-08T14:07:04.0153028Z 	CC ../../../lib/ext2fs/blkmap64_ba.c
+2026-12-08T14:07:04.0213667Z 	CC ../../../lib/ext2fs/blkmap64_rb.c
+2026-12-08T14:07:04.0552549Z 	CC ../../../lib/ext2fs/blknum.c
+2026-12-08T14:07:04.0690325Z 	CC ../../../lib/ext2fs/block.c
+2026-12-08T14:07:04.1072844Z 	CC ../../../lib/ext2fs/bmap.c
+2026-12-08T14:07:04.1366222Z 	CC ../../../lib/ext2fs/check_desc.c
+2026-12-08T14:07:04.1552509Z 	CC ../../../lib/ext2fs/closefs.c
+2026-12-08T14:07:04.1882811Z 	CC ../../../lib/ext2fs/crc16.c
+2026-12-08T14:07:04.1982411Z 	GEN32CTABLE crc32c_table.h
+2026-12-08T14:07:04.1995274Z 	CC ../../../lib/ext2fs/csum.c
+2026-12-08T14:07:04.2113977Z 	CC ../../../lib/ext2fs/dblist.c
+2026-12-08T14:07:04.2432780Z 	CC ../../../lib/ext2fs/dblist_dir.c
+2026-12-08T14:07:04.2452207Z 	CC ../../../lib/ext2fs/dirblock.c
+2026-12-08T14:07:04.2944321Z 	CC ../../../lib/ext2fs/dirhash.c
+2026-12-08T14:07:04.2961063Z 	CC ../../../lib/ext2fs/dir_iterate.c
+2026-12-08T14:07:04.2962758Z 	CC ../../../lib/ext2fs/expanddir.c
+2026-12-08T14:07:04.3208835Z 	CC ../../../lib/ext2fs/ext_attr.c
+2026-12-08T14:07:04.3596817Z 	CC ../../../lib/ext2fs/extent.c
+2026-12-08T14:07:04.3679333Z 	CC ../../../lib/ext2fs/fallocate.c
+2026-12-08T14:07:04.3786114Z 	CC ../../../lib/ext2fs/fileio.c
+2026-12-08T14:07:04.4851481Z 	CC ../../../lib/ext2fs/finddev.c
+2026-12-08T14:07:04.4963016Z 	CC ../../../lib/ext2fs/flushb.c
+2026-12-08T14:07:04.5412682Z 	CC ../../../lib/ext2fs/freefs.c
+2026-12-08T14:07:04.5492886Z 	CC ../../../lib/ext2fs/gen_bitmap.c
+2026-12-08T14:07:04.5509048Z 	CC ../../../lib/ext2fs/gen_bitmap64.c
+2026-12-08T14:07:04.5573187Z 	CC ../../../lib/ext2fs/get_num_dirs.c
+2026-12-08T14:07:04.5990345Z 	CC ../../../lib/ext2fs/get_pathname.c
+2026-12-08T14:07:04.6082752Z 	CC ../../../lib/ext2fs/getenv.c
+2026-12-08T14:07:04.6564997Z 	CC ../../../lib/ext2fs/getsize.c
+2026-12-08T14:07:04.6637904Z 	CC ../../../lib/ext2fs/getsectsize.c
+2026-12-08T14:07:04.6692859Z 	CC ../../../lib/ext2fs/hashmap.c
+2026-12-08T14:07:04.6812711Z 	CC ../../../lib/ext2fs/i_block.c
+2026-12-08T14:07:04.7044090Z 	CC ../../../lib/ext2fs/icount.c
+2026-12-08T14:07:04.7171687Z 	CC ../../../lib/ext2fs/ind_block.c
+2026-12-08T14:07:04.7223006Z 	CC ../../../lib/ext2fs/initialize.c
+2026-12-08T14:07:04.7373333Z 	CC ../../../lib/ext2fs/inline.c
+2026-12-08T14:07:04.7706738Z 	CC ../../../lib/ext2fs/inline_data.c
+2026-12-08T14:07:04.8045129Z 	CC ../../../lib/ext2fs/inode.c
+2026-12-08T14:07:04.8378625Z 	CC ../../../lib/ext2fs/io_manager.c
+2026-12-08T14:07:04.8412792Z 	CC ../../../lib/ext2fs/ismounted.c
+2026-12-08T14:07:04.8652740Z 	CC ../../../lib/ext2fs/link.c
+2026-12-08T14:07:04.9067860Z 	CC ../../../lib/ext2fs/llseek.c
+2026-12-08T14:07:04.9192484Z 	CC ../../../lib/ext2fs/lookup.c
+2026-12-08T14:07:04.9447579Z 	CC ../../../lib/ext2fs/mkdir.c
+2026-12-08T14:07:04.9602542Z 	CC ../../../lib/ext2fs/mkjournal.c
+2026-12-08T14:07:04.9716037Z 	CC ../../../lib/ext2fs/mmp.c
+2026-12-08T14:07:04.9834754Z 	CC ../../../lib/ext2fs/namei.c
+2026-12-08T14:07:05.0188381Z 	CC ../../../lib/ext2fs/native.c
+2026-12-08T14:07:05.0303472Z 	CC ../../../lib/ext2fs/newdir.c
+2026-12-08T14:07:05.0591217Z 	CC ../../../lib/ext2fs/nls_utf8.c
+2026-12-08T14:07:05.0594296Z 	CC ../../../lib/ext2fs/openfs.c
+2026-12-08T14:07:05.0745835Z 	CC ../../../lib/ext2fs/orphan.c
+2026-12-08T14:07:05.0865039Z 	CC ../../../lib/ext2fs/progress.c
+2026-12-08T14:07:05.1412853Z 	CC ../../../lib/ext2fs/punch.c
+2026-12-08T14:07:05.1499154Z 	CC ../../../lib/ext2fs/qcow2.c
+2026-12-08T14:07:05.1721751Z 	CC ../../../lib/ext2fs/read_bb.c
+2026-12-08T14:07:05.1850715Z 	CC ../../../lib/ext2fs/read_bb_file.c
+2026-12-08T14:07:05.2259141Z 	CC ../../../lib/ext2fs/res_gdt.c
+2026-12-08T14:07:05.2263906Z 	CC ../../../lib/ext2fs/rw_bitmaps.c
+2026-12-08T14:07:05.2282965Z 	CC ../../../lib/ext2fs/sha512.c
+2026-12-08T14:07:05.2422648Z 	CC ../../../lib/ext2fs/swapfs.c
+2026-12-08T14:07:05.2902810Z 	CC ../../../lib/ext2fs/symlink.c
+2026-12-08T14:07:05.2992688Z 	CC ../../../lib/ext2fs/undo_io.c
+2026-12-08T14:07:05.3520955Z 	CC ../../../lib/ext2fs/unix_io.c
+2026-12-08T14:07:05.3562775Z 	CC ../../../lib/ext2fs/sparse_io.c
+2026-12-08T14:07:05.3592300Z 	CC ../../../lib/ext2fs/unlink.c
+2026-12-08T14:07:05.4023478Z 	CC ../../../lib/ext2fs/valid_blk.c
+2026-12-08T14:07:05.4099344Z 	CC ../../../lib/ext2fs/version.c
+2026-12-08T14:07:05.4700764Z 	CC ../../../lib/ext2fs/rbtree.c
+2026-12-08T14:07:05.5097844Z 	CC ../../../lib/ext2fs/crc32c.c
+2026-12-08T14:07:05.6001526Z 	GEN_LIB libext2fs.a
+2026-12-08T14:07:05.6720981Z 	CC ../../e2fsck/unix.c
+2026-12-08T14:07:05.6721323Z 	CC ../../misc/tune2fs.c
+2026-12-08T14:07:05.6721771Z 	CC ../../e2fsck/e2fsck.c
+2026-12-08T14:07:05.6723234Z 	CC ../../e2fsck/super.c
+2026-12-08T14:07:05.6729276Z 	CC ../../misc/util.c
+2026-12-08T14:07:05.6731966Z 	CC ../../misc/../debugfs/journal.c
+2026-12-08T14:07:05.6803100Z 	CC ../../e2fsck/pass1.c
+2026-12-08T14:07:05.6832100Z 	CC ../../misc/../e2fsck/recovery.c
+2026-12-08T14:07:05.8312692Z 	CC ../../e2fsck/pass1b.c
+2026-12-08T14:07:05.8702683Z 	CC ../../misc/../e2fsck/revoke.c
+2026-12-08T14:07:06.0642700Z 	CC ../../e2fsck/pass2.c
+2026-12-08T14:07:06.1063560Z 	CC ../../e2fsck/pass3.c
+2026-12-08T14:07:06.1777785Z 	CC ../../e2fsck/pass4.c
+2026-12-08T14:07:06.2912647Z 	CC ../../e2fsck/pass5.c
+2026-12-08T14:07:06.3222878Z 	CC ../../e2fsck/journal.c
+2026-12-08T14:07:06.3576844Z 	LD tune2fs.static
+2026-12-08T14:07:06.3867379Z /usr/bin/ld: ../lib/libe2p.a(ls.o): in function `list_super2':
+2026-12-08T14:07:06.3892948Z ls.c:(.text.list_super2+0x964): warning: Using 'getgrgid' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+2026-12-08T14:07:06.3922577Z /usr/bin/ld: ../lib/libe2p.a(ls.o): note: the message above does not take linker garbage collection into account
+2026-12-08T14:07:06.3952287Z /usr/bin/ld: tune2fs.o: in function `parse_tune2fs_options':
+2026-12-08T14:07:06.3953154Z tune2fs.c:(.text.parse_tune2fs_options+0x320): warning: Using 'getgrnam' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+2026-12-08T14:07:06.3982224Z /usr/bin/ld: tune2fs.o: note: the message above does not take linker garbage collection into account
+2026-12-08T14:07:06.3999515Z /usr/bin/ld: tune2fs.c:(.text.parse_tune2fs_options+0x690): warning: Using 'getpwnam' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+2026-12-08T14:07:06.4000407Z /usr/bin/ld: tune2fs.o: note: the message above does not take linker garbage collection into account
+2026-12-08T14:07:06.4000874Z /usr/bin/ld: ../lib/libe2p.a(ls.o): in function `list_super2':
+2026-12-08T14:07:06.4010002Z ls.c:(.text.list_super2+0x920): warning: Using 'getpwuid' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+2026-12-08T14:07:06.4194240Z 	CC ../../e2fsck/badblocks.c
+2026-12-08T14:07:06.4632707Z 	CC ../../e2fsck/util.c
+2026-12-08T14:07:06.4846460Z /usr/bin/ld: ../lib/libe2p.a(ls.o): note: the message above does not take linker garbage collection into account
+2026-12-08T14:07:06.4898163Z 	CC ../../e2fsck/dirinfo.c
+2026-12-08T14:07:06.5046742Z 	CC ../../e2fsck/dx_dirinfo.c
+2026-12-08T14:07:06.5713084Z 	CC ../../e2fsck/ehandler.c
+2026-12-08T14:07:06.5772540Z 	CC ../../e2fsck/problem.c
+2026-12-08T14:07:06.5989602Z 	CC ../../e2fsck/message.c
+2026-12-08T14:07:06.6324297Z 	CC ../../e2fsck/quota.c
+2026-12-08T14:07:06.6346010Z 	CC ../../e2fsck/recovery.c
+2026-12-08T14:07:06.6794490Z ../../e2fsck/problem.c: In function ‘fix_problem’:
+2026-12-08T14:07:06.6802949Z ../../e2fsck/problem.c:2533:33: warning: ‘%06x’ directive writing between 6 and 8 bytes into a region of size 7 [-Wformat-overflow=]
+2026-12-08T14:07:06.6842753Z  2533 |                 sprintf(key, "0x%06x", code);
+2026-12-08T14:07:06.6852336Z       |                                 ^~~~
+2026-12-08T14:07:06.6872455Z ../../e2fsck/problem.c:2533:30: note: directive argument in the range [1, 4294967295]
+2026-12-08T14:07:06.6902255Z  2533 |                 sprintf(key, "0x%06x", code);
+2026-12-08T14:07:06.6932109Z       |                              ^~~~~~~~
+2026-12-08T14:07:06.6972467Z In file included from /usr/include/stdio.h:980,
+2026-12-08T14:07:06.6992471Z                  from ../../e2fsck/e2fsck.h:12,
+2026-12-08T14:07:06.6996261Z                  from ../../e2fsck/problem.c:19:
+2026-12-08T14:07:06.6996835Z In function ‘sprintf’,
+2026-12-08T14:07:06.6997291Z     inlined from ‘fix_problem’ at ../../e2fsck/problem.c:2533:3:
+2026-12-08T14:07:06.6997983Z /usr/include/aarch64-linux-gnu/bits/stdio2.h:30:10: note: ‘__builtin___sprintf_chk’ output between 9 and 11 bytes into a destination of size 9
+2026-12-08T14:07:06.6998649Z    30 |   return __builtin___sprintf_chk (__s, __USE_FORTIFY_LEVEL - 1,
+2026-12-08T14:07:06.6999099Z       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T14:07:06.6999499Z    31 |                                   __glibc_objsize (__s), __fmt,
+2026-12-08T14:07:06.6999882Z       |                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2026-12-08T14:07:06.7000242Z    32 |                                   __va_arg_pack ());
+2026-12-08T14:07:06.7000611Z       |                                   ~~~~~~~~~~~~~~~~~
+2026-12-08T14:07:06.7000954Z 	CC ../../e2fsck/region.c
+2026-12-08T14:07:06.7036319Z 	CC ../../e2fsck/revoke.c
+2026-12-08T14:07:06.7147064Z 	CC ../../e2fsck/ea_refcount.c
+2026-12-08T14:07:06.7492608Z 	CC ../../e2fsck/rehash.c
+2026-12-08T14:07:06.7582648Z 	CC ../../e2fsck/logfile.c
+2026-12-08T14:07:06.7852655Z 	CC ../../e2fsck/sigcatcher.c
+2026-12-08T14:07:06.7980524Z 	CC ../../e2fsck/readahead.c
+2026-12-08T14:07:06.8542962Z 	CC ../../e2fsck/extents.c
+2026-12-08T14:07:06.8563059Z 	CC ../../e2fsck/encrypted_files.c
+2026-12-08T14:07:06.9676051Z 	LD e2fsck.static
+2026-12-08T14:07:06.9823630Z /usr/bin/ld: logfile.o: in function `set_up_log_file':
+2026-12-08T14:07:06.9824302Z logfile.c:(.text.set_up_log_file+0x3f4): warning: Using 'getpwuid_r' in statically linked applications requires at runtime the shared libraries from the glibc version used for linking
+2026-12-08T14:07:07.0284507Z /usr/bin/ld: logfile.o: note: the message above does not take linker garbage collection into account
+2026-12-08T14:07:07.3776669Z ##[group]Run python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+2026-12-08T14:07:07.3778042Z [36;1mpython3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"[0m
+2026-12-08T14:07:07.3794228Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-08T14:07:07.3794454Z env:
+2026-12-08T14:07:07.3794585Z   GOTOOLCHAIN: local
+2026-12-08T14:07:07.3794731Z   GOFLAGS: -mod=readonly
+2026-12-08T14:07:07.3794878Z   SOURCE_STAGE: guest
+2026-12-08T14:07:07.3795030Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:07:07.3795220Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:07:07.3795494Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:07:07.3795830Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:07:07.3796157Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:07:07.3796485Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:07:07.3796829Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:07:07.3797102Z   PRODUCER_OUTCOME: success
+2026-12-08T14:07:07.3797259Z ##[endgroup]
+2026-12-08T14:07:07.4364499Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-08T14:07:07.4364708Z with:
+2026-12-08T14:07:07.4364850Z   name: linux-source-guest-48077466209-1
+2026-12-08T14:07:07.4365037Z   path: evidence/guest
+2026-12-08T14:07:07.4365184Z   if-no-files-found: error
+2026-12-08T14:07:07.4365338Z   retention-days: 14
+2026-12-08T14:07:07.4365481Z   compression-level: 0
+2026-12-08T14:07:07.4365619Z   overwrite: false
+2026-12-08T14:07:07.4365925Z   include-hidden-files: false
+2026-12-08T14:07:07.4366088Z   archive: true
+2026-12-08T14:07:07.4366212Z env:
+2026-12-08T14:07:07.4366328Z   GOTOOLCHAIN: local
+2026-12-08T14:07:07.4366470Z   GOFLAGS: -mod=readonly
+2026-12-08T14:07:07.4366613Z   SOURCE_STAGE: guest
+2026-12-08T14:07:07.4366764Z   SWIPTERM_SOURCE_PROFILE: original-0804
+2026-12-08T14:07:07.4366954Z   SWIPTERM_NATIVE_EXECUTOR: hosted
+2026-12-08T14:07:07.4367186Z   GOPATH: /home/runner/work/_temp/swipterm-48077466209-1-guest/go
+2026-12-08T14:07:07.4367519Z   GOMODCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/modules
+2026-12-08T14:07:07.4367856Z   GOCACHE: /home/runner/work/_temp/swipterm-48077466209-1-guest/go-build
+2026-12-08T14:07:07.4368340Z   XDG_CACHE_HOME: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache
+2026-12-08T14:07:07.4368694Z   CCACHE_DIR: /home/runner/work/_temp/swipterm-48077466209-1-guest/cache/ccache
+2026-12-08T14:07:07.4368954Z ##[endgroup]
+2026-12-08T14:07:07.5312153Z With the provided path, there will be 69 files uploaded
+2026-12-08T14:07:07.5317396Z Artifact name is valid!
+2026-12-08T14:07:07.5345146Z Root directory input is valid!
+2026-12-08T14:07:07.8997249Z Uploading artifact: linux-source-guest-48077466209-1.zip
+2026-12-08T14:07:07.9018447Z Beginning upload of artifact content to blob storage
+2026-12-08T14:07:08.9167367Z Uploaded bytes 8388608
+2026-12-08T14:07:09.0076000Z Uploaded bytes 16777216
+2026-12-08T14:07:09.3846266Z Uploaded bytes 23399716
+2026-12-08T14:07:09.4570514Z Finished uploading artifact content to blob storage!
+2026-12-08T14:07:09.4571027Z SHA256 digest of uploaded artifact is 525cf5cc543b2c718741ae5a5148ea083bd3739ccb199b717c1b453cb9912c33
+2026-12-08T14:07:09.4571404Z Finalizing artifact upload
+2026-12-08T14:07:10.0077190Z Artifact linux-source-guest-48077466209-1 successfully finalized. Artifact ID 16175291350
+2026-12-08T14:07:10.0077848Z Artifact linux-source-guest-48077466209-1 has been successfully uploaded! Final size is 23399716 bytes. Artifact ID is 16175291350
+2026-12-08T14:07:10.0079522Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48077466209/artifacts/16175291350
+2026-12-08T14:07:10.0227453Z Post job cleanup.
+2026-12-08T14:07:10.1032418Z (node:15459) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-08T14:07:10.1032981Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-08T14:07:10.1166427Z Post job cleanup.
+2026-12-08T14:07:10.1695073Z [command]/usr/bin/git version
+2026-12-08T14:07:10.1729244Z git version 2.56.1
+2026-12-08T14:07:10.1748597Z Temporarily overriding HOME='/home/runner/work/_temp/10e6fbaa-5d2e-4304-a8f1-510c8671133d' before making global git config changes
+2026-12-08T14:07:10.1749185Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:07:10.1751399Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/swipterm-source
+2026-12-08T14:07:10.1773396Z Removing SSH command configuration
+2026-12-08T14:07:10.1776495Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:07:10.1799657Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:07:10.1966318Z Removing HTTP extra header
+2026-12-08T14:07:10.1970374Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:07:10.1997098Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:07:10.2140922Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:07:10.2144302Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:07:10.2168678Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:07:10.2497680Z Post job cleanup.
+2026-12-08T14:07:10.3034368Z [command]/usr/bin/git version
+2026-12-08T14:07:10.3058761Z git version 2.56.1
+2026-12-08T14:07:10.3077962Z Temporarily overriding HOME='/home/runner/work/_temp/feace80d-f0fe-48be-a4ca-686bb2e92d30' before making global git config changes
+2026-12-08T14:07:10.3078595Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-08T14:07:10.3080657Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai/hanlin
+2026-12-08T14:07:10.3104784Z Removing SSH command configuration
+2026-12-08T14:07:10.3108248Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-08T14:07:10.3132002Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-08T14:07:10.3323483Z Removing HTTP extra header
+2026-12-08T14:07:10.3324862Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-08T14:07:10.3369353Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-08T14:07:10.3552820Z Removing includeIf entries pointing to credentials config files
+2026-12-08T14:07:10.3557191Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-08T14:07:10.3582713Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-08T14:07:10.3859173Z Cleaning up orphan processes
+2026-12-08T14:07:10.4086476Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/setup-go@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

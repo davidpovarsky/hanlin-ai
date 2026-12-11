@@ -1,0 +1,60 @@
+{
+  "collectorTestsRequestsOrActualProbes": 0,
+  "privateRecord": {
+    "bytes": 10632,
+    "sha256": "f9a7d7f4c91c2aa6c3c5cc6f02b7eb766163518218cfd547f56c26b8e02f67f9"
+  },
+  "records": [
+    {
+      "classification": "REVIEWER_METADATA_SERIALIZATION",
+      "correction": "The SAFE_HEADER_NAMES literal set is represented as a sorted JSON array in the display; collector bytes unchanged.",
+      "number": 1,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    },
+    {
+      "classification": "REVIEWER_SAVED_SCHEMA_ASSUMPTION",
+      "correction": "Qualified recipes is a list, not a dictionary; the actual saved shape was read.",
+      "number": 2,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    },
+    {
+      "classification": "REVIEWER_QUALIFIED_FIELD_WRAPPER",
+      "correction": "The qualified initial declaration and append loop wrap their exact strings in rawText fields.",
+      "number": 3,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    },
+    {
+      "classification": "REVIEWER_PLAN_FIELD_NAME",
+      "correction": "The frozen plan uses fixedInputs, not inputs; corrected static reader passed.",
+      "number": 4,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    },
+    {
+      "classification": "CONFIRMED_SOURCE_FINDING",
+      "correction": "This failed comparison independently confirmed GNU12-SOURCE-001; author is producing a distinct source successor.",
+      "number": 5,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    },
+    {
+      "classification": "REVIEWER_SNIPPET_DIFF_RECONSTRUCTION",
+      "correction": "Assumed snippet newline joins did not reproduce the descriptive transport diff; full actual source and authoritative complete UNIT6 delta were read.",
+      "number": 6,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    },
+    {
+      "classification": "REVIEWER_SNIPPET_DIFF_EXTRACTION",
+      "correction": "The descriptive snippet diff joins an old final line lacking LF to a new added line; it is not treated as a directly applicable patch.",
+      "number": 7,
+      "observationCompletedBeforeFailure": false,
+      "sourceImportedOrExecuted": false
+    }
+  ],
+  "schema": 1,
+  "sourceFindingDistinctFromReviewerErrors": true
+}

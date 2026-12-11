@@ -1,0 +1,177 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "currentCandidateSimulatorAcceptance": "NOT_RUN",
+    "distributionAllowed": false,
+    "physicalDeviceAcceptance": false,
+    "productAcceptance": false,
+    "securityClearance": false
+  },
+  "artifacts": [
+    {
+      "archiveBytesInherited": 24422555,
+      "archivePath": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwipterm.xcframework.zip",
+      "archiveSHA256Inherited": "696058db22d4052f45a321d1fd4cdb937f4539b414ef519f2e9b09d4167a61e8",
+      "freshBinaryVerificationPerformedDuringPreparation": false,
+      "name": "LibSwipterm",
+      "simulatorMember": "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm",
+      "simulatorMemberBytesInherited": 18825496,
+      "simulatorMemberSHA256Inherited": "8949e8c4797adebacb27978f0454aba21a1af0f360a24acbd0e11db44dbb4d33"
+    },
+    {
+      "archiveBytesInherited": 30842714,
+      "archivePath": "/Users/m1/builds/hanlin-linux-upstream-0804-assets-ff770f81/archives/LibSwiptermKernel.xcframework.zip",
+      "archiveSHA256Inherited": "b257c5e38fc9f3b4650fcdaede7ef918ab527837d01e2dd4d1153e166cec104b",
+      "freshBinaryVerificationPerformedDuringPreparation": false,
+      "name": "LibSwiptermKernel",
+      "simulatorMember": "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel",
+      "simulatorMemberBytesInherited": 22662576,
+      "simulatorMemberSHA256Inherited": "7002eaf20280187de9eff5a54d7c78e0c98f098cc516f27f9a0209d3226ef037"
+    }
+  ],
+  "baseFixtureSourceSHA256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+  "baselineOwnedUDIDUntouched": "3A73CCDD-42D6-464B-9E94-2C79BBCA23A0",
+  "baselinePackageManifestSHA256": "4ce938aff11bda8c540d5b0354c04955d12ef7ea5f59239b25f304d056775084",
+  "baselineResolvedSHA256": "e4a755e4f3477154bf3444fe00e55d32ff3a3eddada793b3b8b09580c886acfd",
+  "baselineWorkspaceUntouched": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81",
+  "boundsForRootReview": {
+    "compilerJobs": 2,
+    "maximumConcurrentTestDestinations": 1,
+    "maximumOwnedSimulatorAllocatedBytesProposed": 2147483648,
+    "maximumOwnedWorkspaceAllocatedBytesProposed": 2147483648,
+    "minimumHostReserveBytesProposed": 6442450944,
+    "newSimulatorReadinessSecondsProposed": 120,
+    "outerCampaignSecondsProposed": 650,
+    "resolveSecondsProposed": 120,
+    "testOuterSecondsProposed": 300,
+    "wrapper": "Existing shared owned-process/resource watchdog and explicit owned-UDID cleanup; dispatcher implementation remains root-owned",
+    "xctestSecondsUnchanged": 90
+  },
+  "candidate": {
+    "originalManifestSHA256": "442ebf1c2d2fc5efd9f59ae919dc83bc42a55a7ecca902e125aee6d71557b3bf",
+    "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "producerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "publishedAssetClosureSHA256": "7a3ba00d34c5f0f12ab663fa5e06186732ebb464736fae21fa54be7638ea34b2",
+    "publishedBinaryTag": "binary.b5c4478e10b3",
+    "release": "0.2.2026120804"
+  },
+  "candidateManifestPath": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+  "candidateManifestSHA256": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+  "commandsNotExecuted": {
+    "cwd": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81",
+    "resolve": [
+      "/usr/bin/xcodebuild",
+      "-resolvePackageDependencies",
+      "-scheme",
+      "HanlinLinuxSimulatorPOC-Package",
+      "-clonedSourcePackagesDirPath",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81/SourcePackages",
+      "-packageCachePath",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81/PackageCache",
+      "-skipPackageUpdates"
+    ],
+    "test": [
+      "/usr/bin/xcodebuild",
+      "test",
+      "-scheme",
+      "HanlinLinuxSimulatorPOC-Package",
+      "-destination",
+      "platform=iOS Simulator,id={OWNED_NEW_UDID}",
+      "-destination-timeout",
+      "120",
+      "-derivedDataPath",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81/DerivedData",
+      "-clonedSourcePackagesDirPath",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81/SourcePackages",
+      "-packageCachePath",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81/PackageCache",
+      "-disableAutomaticPackageResolution",
+      "-skipPackageUpdates",
+      "-jobs",
+      "2",
+      "-parallel-testing-enabled",
+      "NO",
+      "-maximum-concurrent-test-simulator-destinations",
+      "1",
+      "-only-testing:SwiptermSimulatorTests/NativeRuntimeSimulatorTests/testOriginalJITlessNativeRuntime",
+      "-test-timeouts-enabled",
+      "YES",
+      "-default-test-execution-time-allowance",
+      "90",
+      "-maximum-test-execution-time-allowance",
+      "90",
+      "-resultBundlePath",
+      "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81/Simulator0804.xcresult"
+    ]
+  },
+  "expectedChecks": [
+    "rootfs_hash",
+    "jitless",
+    "rootfs_install",
+    "native_boot",
+    "process_pty_exit",
+    "file_roundtrip",
+    "host_mount_boundary",
+    "cancel_process",
+    "suspend_resume",
+    "shutdown",
+    "simulator_poc"
+  ],
+  "futureDispatcher": "root",
+  "inventoryImpact": {
+    "laterOriginalInventoryRefreshJustifiedAfterIntegration": true,
+    "newGenuineDependencyManifest": "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift",
+    "newPackageResolvedAuthored": false,
+    "priorInventoryRemainsValidForItsOwnRevision": true
+  },
+  "manifestSemanticDelta": {
+    "allOtherManifestBytesUnchanged": true,
+    "newRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+    "oldRevision": "3ddefa0506f162e45c7191497f959726c9530334",
+    "replacementCount": 1
+  },
+  "nativeExecutionAuthorizedByThisFile": false,
+  "newSimulator": {
+    "createBootShutdownDeletePerformedDuringPreparation": false,
+    "currentAvailabilityMustBeVerifiedBeforeDispatch": true,
+    "deviceTypeExpectedFromPriorFixture": "com.apple.CoreSimulator.SimDeviceType.iPhone-17",
+    "namePrefix": "HanlinLinuxPOC-0804-ff770f81",
+    "runtimeIdentifierExpectedFromPriorFixture": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "udid": null
+  },
+  "originalDonor": {
+    "cacheArtifactsPath": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/artifacts",
+    "cacheRepositoriesPath": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/spm-cache/repositories",
+    "checkoutAlternatesAndRemoteOriginPointIntoDonor": true,
+    "checkoutPath": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/build/checkouts/SwiptermKit",
+    "consumedIdentityReceiptPath": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate/receipts/candidate-consumed-identity.json",
+    "consumedIdentityReceiptSHA256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+    "consumerRoot": "/Users/m1/builds/hanlin-linux-rollback-ff770f81/native/packages/candidate",
+    "reuseInPlace": false,
+    "stateContainsAbsoluteArtifactPaths": 2,
+    "workspaceStateSHA256": "e942d557d44a10433060eb97b8341052f7cd831cf3e118fc3977441d869d229c"
+  },
+  "preparationStatus": "SOURCE_FEASIBLE; RESOLVE_BUILD_BOOT_TEST_NOT_RUN",
+  "purpose": "Continue the original11-row standalone Simulator fixture to exact current0804 without changing its workload or upstream engine",
+  "rootfs": {
+    "bytesInherited": 4043683,
+    "futureTargetRelativePath": "Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "path": "/Users/m1/builds/hanlin-linux-poc-ff770f81/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "sha256Inherited": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "testChecksPackagedBytesAgain": true
+  },
+  "schema": 1,
+  "stagingAfterSeparateRootApproval": [
+    "Recheck exact source/spec/donor identities, closed artifact bytes/member hashes and rootfs plus live resources/ownership; require fresh owned workspace.",
+    "Copy this candidate Package.swift to the new workspace root, and copy ONLY the unchanged original Tests/SwiptermSimulatorTests source/resource README plus verified rootfs. No new test source is authored.",
+    "Seed new private PackageCache/artifacts and PackageCache/repositories using private copies of the closed donor cache. Verify actual copied ZIP SHA256 values against official closure. Do not touch donor files or global caches.",
+    "Leave SourcePackages, DerivedData and Package.resolved fresh; do not copy donor workspace-state/checkouts, absolute alternates/origin paths, manifests cache or stale0801 lock.",
+    "Run the original resolver once with -skipPackageUpdates and the private cache. It must generate its own checkout/state/Package.resolved. Cache-only behavior is a setup gate, not a claim already established. Do not authorize a download or fallback merely because cache reuse fails.",
+    "Verify resulting single swiptermkit pin at12384d7, original Package.swift442ebf1c, clean exact checkout and consumed Simulator slices. Retain resolver-generated originHash rather than manufacturing one.",
+    "Create one uniquely named owned Simulator only after resource/owner admission, retain UDID and bound readiness. Do not reuse/mutate the historical UDID or any other owner device.",
+    "Run the unchanged original single XCTest once, default per-target Simulator signing and original resource packaging. First failure stops; no automatic restart, retry, source change or repin.",
+    "Retain actual xcresult/logs/attachment and compare all11 successful rows, exact one-test result, UDID/platform/signatures/source/input identities; shut down only the owned new device."
+  ],
+  "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81"
+}

@@ -1,0 +1,147 @@
+{
+  "currentRootAuthority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "historicalMapPreservedAsData": true,
+  "newCustodyRows": 0,
+  "originalCollectionOrRequestReplayed": false,
+  "originalFixed32MapRow": {
+    "SHA512Guarantee": "Expected byte identity anchored in the exact retained authenticated Alpine recipe; no new body has been received or verified.",
+    "URLFinalPathName": "v1.2.1.tar.gz",
+    "actualContentFormat": "UNOBSERVED",
+    "aportsRevision": "e3aa9d35acbcb4c1f595629ed44299f586ccca59",
+    "blockers": [
+      "NO_OPERATION_AUTHORIZATION_OR_FRESH_CAPACITY_ADMISSION",
+      "RECEIVED_BODY_SHA256_BYTES_FORMAT_ROOT_MEMBERS_AND_NOTICES_UNOBSERVED",
+      "HTTP_STATUS_REDIRECT_BEHAVIOR_AND_AVAILABILITY_UNOBSERVED",
+      "COMPRESSED_AND_EXPANDED_SOURCE_SIZES_UNKNOWN_DO_NOT_USE_APK_PACKAGE_SIZES",
+      "EXACT_FUTURE_PROFILE_AND_NOTICE_SCOPE_REQUIRE_REVIEW",
+      "NO_EXPLICIT_TOP_LEVEL_ROOT_CANDIDATE_QUALIFIED_FROM_RETAINED_BUILDDIR"
+    ],
+    "categoryFromClosedClassification": "OTHER_RELEASE_OR_SOURCE_DISTRIBUTION_ARCHIVE_DECLARATION",
+    "collection": "NOT_RUN",
+    "contentsAndNotices": "UNOBSERVED",
+    "custodyAdded": 0,
+    "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+    "exactRawTokenOccurrences": [
+      {
+        "line": 22,
+        "literalComment": false,
+        "raw": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz"
+      }
+    ],
+    "expectedCompressedBytes": null,
+    "expectedExpandedBytes": null,
+    "expectedSHA256": null,
+    "explicitDownloadAlias": "brotli-1.2.1.tar.gz",
+    "filename": "brotli-1.2.1.tar.gz",
+    "filenameFormatHint": "gzip_tar_filename_hint",
+    "fixedLiteralBindings": [
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 3,
+            "raw": "pkgname=brotli"
+          }
+        ],
+        "fixedValue": "brotli",
+        "name": "pkgname",
+        "shellEvaluated": false
+      },
+      {
+        "allRawColumnZeroAssignments": [
+          {
+            "line": 4,
+            "raw": "pkgver=1.2.1"
+          }
+        ],
+        "fixedValue": "1.2.1",
+        "name": "pkgver",
+        "shellEvaluated": false
+      }
+    ],
+    "fixedURL": "https://github.com/google/brotli/archive/refs/tags/v1.2.1.tar.gz",
+    "installedPackages": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "brotli-libs",
+        "version": "1.2.1-r0"
+      }
+    ],
+    "origin": "brotli",
+    "originalBuildDirectoryDeclarations": [],
+    "originalGzipParserMayBeConsideredOnlyAfterNewProfileReview": true,
+    "originalRecipe": {
+      "bytes": 2460,
+      "gitBlob": "fc05f72e7cee892a5696413b25aae0604622e5bc",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/APKBUILD",
+      "sha256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29"
+    },
+    "originalRecipeAuthentication": {
+      "bytes": 1336,
+      "gitBlob": "b8ee3041abed278cc91bc11fe94a735696fe8444",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/06-brotli-main/authenticated-source.json",
+      "sha256": "312950231e3a64e9b2fc4578641868d68d1aa22293597795a4e1c4dce4c7218e"
+    },
+    "originalTransportPolicy": {
+      "HTTPS": true,
+      "alternateURLs": 0,
+      "firstNon200Stops": true,
+      "maximumRequests": 1,
+      "redirects": 0,
+      "retries": 0
+    },
+    "rawSourceToken": "$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz",
+    "redirectBehavior": "UNOBSERVED",
+    "remoteImmutableCommitVerified": false,
+    "remoteReferenceKind": "NAMED_TAG_ARCHIVE_URL_NOT_REMOTE_VERIFIED",
+    "rowKey": {
+      "declaredSHA512": "460591287d428c8b5a8a2766b5b424d14501fcda12c7118b8f3cc4bfae44b90ac75ca156557f07b6e22542612724d904533e5f70019be07dbbb604c46f03ab69",
+      "filename": "brotli-1.2.1.tar.gz",
+      "originPackage": "brotli"
+    },
+    "sourceCorrespondence": "UNOBSERVED",
+    "specialFixedMappingExplanation": null,
+    "topLevelRootCandidate": null,
+    "unselectedChecksumRows": [
+      {
+        "declaredSHA512": "73b1fc67d7680d9841d90be020d224b158bab047e0641d129ce3f9cafe0d39a375b803ace3b3e0e0dc94b982dc566367b2c1407c120edaa32ab8f3bdf83740d7",
+        "filename": "optimize-mips.patch"
+      },
+      {
+        "declaredSHA512": "6fa19d521a50ba473be2b2cd6b13c3f9b9b988420b51a515823bd61db1b5142b51d2043c394feb815ba3ddab6e6cdc7b9c49acfe6efab59a58714cf29532fe6d",
+        "filename": "fix-lp64.patch"
+      }
+    ],
+    "wholeChecksumUniverseIdentity": {
+      "count": 3,
+      "originMap": "analysis/forty-origin-installed-recipe-checksum-map.json",
+      "recipeSHA256": "f9a8f0e7a72518e32c90098916a889a18469aa0148fa0c088be4e4c5d9473f29"
+    },
+    "wholeInitialSourceDeclarations": [
+      {
+        "endLine": 25,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "source",
+        "rawAssignmentOrFirstLine": "source=\"$pkgname-$pkgver.tar.gz::https://github.com/google/brotli/archive/refs/tags/v$pkgver.tar.gz\n\toptimize-mips.patch\n\tfix-lp64.patch\n\t\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 22
+      }
+    ]
+  },
+  "profile": "brotli",
+  "schema": 1,
+  "selectedArchiveReceived": false,
+  "sourcePolicyChangesDoNotRewriteOriginalHistoricalMapping": true,
+  "sourceTimeAcceptedRows": 237,
+  "sourceTimeUnresolvedRows": 29
+}

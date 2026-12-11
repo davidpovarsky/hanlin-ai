@@ -1,0 +1,43 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "additionalExactOwnerProjectRows": 24,
+  "authoringHistory": "First intake stopped before writes because a generic agent- substring matched ordinary agent-inbox wording. The identifier guard now checks exact hexadecimal identifier syntax. Original records and queries were not replayed.",
+  "currentAcceptedCustody": 235,
+  "custodyAuthority": {
+    "bytes": 11089,
+    "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+    "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+  },
+  "distributionAllowed": false,
+  "inputs": [
+    {
+      "bytes": 10311,
+      "path": "coordination-readiness-observation.json",
+      "sha256": "579ec14d811988bb9d583d2cdfb6b4dd3fa17e17c23d348f8b5dbc38ccd2fdb7"
+    },
+    {
+      "bytes": 345,
+      "path": "manifest.json",
+      "sha256": "2eb3a0d1eeca083d5a3e87ddc3d28decde685c2341d7abfe20a6e857b0ce56c9"
+    }
+  ],
+  "newCustodyRows": 0,
+  "observedUTC": "2026-12-09T09:00:00.014479+00:00",
+  "originalPublicJSONTokensPreservedAsBytes": true,
+  "physicalDeviceAvailableEstablished": false,
+  "privateOriginalsRemainPrivate": true,
+  "resourceWindowGranted": false,
+  "rootBefore": "f2c3b5bc0f5b79b9f09422e27225f7f22e1bffe1",
+  "rootIntakeDoesNotRefreshObservation": true,
+  "rootReadEntireSafeReport": true,
+  "runtimeAccepted": false,
+  "schema": 1,
+  "scope": "Exact safe report and manifest from one closed bounded coordination cohort. No original monitoring, mailbox, host, process, device, job or Git-ref operation replayed.",
+  "selectedSharedInboxRows": 80,
+  "simulatorReadyEstablished": false,
+  "sourceObservationClosedUTC": "2026-12-09T08:46:57.251984+00:00",
+  "status": "SAVED_BOUNDED_COORDINATION_FINDINGS_RETAINED_NO_NEW_READINESS_ESTABLISHED",
+  "unresolved": 31
+}

@@ -1,0 +1,59 @@
+{
+  "currentAccepted": 237,
+  "currentAuthority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "currentUnresolved": 29,
+  "fullLedgerOr237SetReconstructed": false,
+  "newCustodyRows": 0,
+  "newRequests": 0,
+  "originalReviewReplayed": false,
+  "priorNodeSupportInputs": {
+    "authority": {
+      "bytes": 12927,
+      "gitBlobID": "e5cbd34cb1d3ad0c656336948a28f6acdc8a765b",
+      "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/root-intake.json",
+      "sha256": "e61a3c2838621af53393faa828827243a1b6683e670228443e7b566e102f33cc"
+    },
+    "laterTemplateAccepted": true,
+    "priorFixed15Accepted": true,
+    "total16NotRecounted": true
+  },
+  "saved234Count": 234,
+  "saved234Observation": {
+    "bytes": 654854,
+    "sha256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc"
+  },
+  "savedRemaining32Count": 32,
+  "schema": 1,
+  "selectedAbsentFromSaved234": true,
+  "selectedDistinctFromAllThree": true,
+  "selectedIdentity": [
+    "nodejs",
+    "node-v26.13.1.tar.gz",
+    "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+  ],
+  "selectedOccursOnceInSavedRemaining32": true,
+  "subsequentAcceptedArchiveIdentities": [
+    [
+      "sqlite",
+      "sqlite-autoconf-3540100.tar.gz",
+      "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+    ],
+    [
+      "bash",
+      "bash-5.3-1.tar.gz",
+      "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+    ],
+    [
+      "hdrhistogram-c",
+      "HdrHistogram_c-0.12.1.tar.gz",
+      "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+    ]
+  ]
+}

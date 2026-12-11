@@ -1,0 +1,42 @@
+{
+  "aportsCommit": "b2950bb0ed4be3c96c018350a4d1848316bf211c",
+  "archive": {
+    "bytes": 1507140,
+    "filename": "zlib-1.4.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+  },
+  "buildInputCompletenessEstablished": false,
+  "currentCustody": "UNIT4_PRIVATE_ORIGINAL_ARCHIVE_RECIPE_SHA512_VERIFIED",
+  "declaredFilename": "zlib-1.4.tar.gz",
+  "declaredSHA512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859",
+  "distributionAllowed": false,
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 38,
+    "archiveFilenameHintsWithoutCustodyBefore": 39,
+    "total": 266,
+    "withReferencedCustodyAfter": 77,
+    "withReferencedCustodyBefore": 76,
+    "withoutReferencedCustodyAfter": 189,
+    "withoutReferencedCustodyBefore": 190
+  },
+  "noticeInventoryComplete": false,
+  "originPackage": "zlib",
+  "originalSourceLedger": {
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+  "priorSnapshotModified": false,
+  "productAcceptance": false,
+  "receipt": {
+    "bytes": 5227,
+    "path": "capture/receipt.json",
+    "sha256": "b88d04f500571334cdc24aa5e1d86b02685c658cee2aa833de4ec8aaad487396"
+  },
+  "schema": 1,
+  "sourceDeclarationsReparsed": false,
+  "type": "one_additive_custody_row"
+}

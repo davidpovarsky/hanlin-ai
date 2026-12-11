@@ -1,0 +1,12 @@
+from pathlib import Path
+import subprocess,os,hashlib,json
+repo="/Users/m1/builds/hanlin-linux-netbase-raw-source-ff770f81";rev="d51797c9192d1f07e8723fa82b84cd623ffebdd2";prefix="docs/runtime/linux/netbase-raw-text-source-20261209"
+env=dict(os.environ);env["GIT_OPTIONAL_LOCKS"]="0"
+def get(rel):
+ p=subprocess.run(["/usr/bin/git","-C",repo,"show",rev+":"+prefix+"/"+rel],env=env,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True,timeout=10)
+ assert not p.stderr and len(p.stdout)<64*1024
+ return p.stdout
+result={}
+for rel in ["netbase-protocols/plan.json","netbase-services/plan.json","netbase-protocols/original-reuse.json","netbase-protocols/reference-bindings.json","netbase-protocols/source-scope.json","qualification-binding.json","accepted201-baseline.json","analysis/profile-pair-parity.json"]:
+ b=get(rel);result[rel]={"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"object":json.loads(b)}
+print(json.dumps(result))

@@ -1,0 +1,59 @@
+{
+  "actualSolver": "NOT_RUN",
+  "apkUpdate": {
+    "exit": 0,
+    "seconds": 2.031462167,
+    "stderrBytes": 0
+  },
+  "apkVersion": "PASS",
+  "automaticPinRefresh": false,
+  "automaticRetries": 0,
+  "binaryBytes": 35461352,
+  "binarySHA256": "16d85fb6acd7c05b9bb5affbe7c43ac23d98b74d9bc2a38451d83f57ad77fc58",
+  "classification": "Expected controller admission stop on a new official community snapshot; no engine crash or package/tool incompatibility established",
+  "cleanup": {
+    "allObservedOwnedPIDsAbsent": true,
+    "atUTC": "2026-12-08T18:06:11.738181+00:00",
+    "distinctObservedPIDs": 15,
+    "observedIdentityRecords": 72,
+    "receiptSHA256": "6cb69ff11915b2238981cc6a4467cf6976bbf2fe56dfe5b1112ddc6f17d28618",
+    "watchdogCleanupComplete": true
+  },
+  "cliAdmission": "PASS",
+  "closedAtUTC": "2026-12-08T18:13:27.704217+00:00",
+  "cloudArchiveUpload": "NOT_ATTEMPTED_ROOT_OWNS_ARCHIVE",
+  "community": {
+    "frozenBytes": 2498435,
+    "frozenSHA256": "0942772d26bdc531f4b3d7117942736043dae2fc4899e6608f59f6aa78654948",
+    "observedBytes": 2498430,
+    "observedDescription": "v3.25.0-89-gb6d503e8da2",
+    "observedSHA256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5",
+    "oldDescription": "v3.25.0-88-g3368a7e24fb",
+    "separateReadOnlyRSASignatureCheck": "PASS"
+  },
+  "consumerBuild": "PASS",
+  "controllerRevision": "6b4e6f3d34be115c8b59de741a201a50711451b0",
+  "docsOnlyHeadAtExecution": "11a78bac654a3e45a773107118802ab9b9fae440",
+  "exactFiveHelpCommands": "PASS_EXIT1_AND_QUALIFIED_CONTENT",
+  "indexesAdmission": "REJECTED_BEFORE_SOLVER_OR_PAYLOAD",
+  "main": {
+    "bytes": 539859,
+    "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191",
+    "unchanged": true
+  },
+  "originalInputsSuccessPathAfterReceipt": "ABSENT_BECAUSE_FAILURE_EXITED_EARLY",
+  "originalNativeBootJITDisabled": "PASS",
+  "originalProducerRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "packageInstallation": "NOT_RUN",
+  "runtimeExit": -9,
+  "runtimeStopCause": "original shared watchdog rejected caller admission callback and cleaned only owned processes",
+  "schema": 1,
+  "scope": "Private macOS original0804 native fixture; no product, physical-device, distribution or seven-tool acceptance",
+  "sentinelJob": "job_199b97e11f73",
+  "separateReadOnlyAfterFailureInputProofSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+  "separateReadOnlyAfterFailureReceiptSHA256": "d79788616e7d0e59ebd25f2a72107d1e6464772ba4992f18dac2c39638843fd4",
+  "sevenToolFixtures": "NOT_RUN",
+  "specSHA256": "dfb2793687ada434e7a0e049f76333b3d89ee7b5ecaafce4d91ff210b52c796b",
+  "status": "FAILED_CLOSED_ON_AUTHENTICATED_INDEX_DRIFT",
+  "thirdPartyAPKPayloadDownload": "NOT_RUN"
+}

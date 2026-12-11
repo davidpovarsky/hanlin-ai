@@ -1,0 +1,44 @@
+{
+  "actualExecutionAuthorized": false,
+  "files": [
+    {
+      "bytes": 7048,
+      "path": "original-event-invocation.py.txt",
+      "sha256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62"
+    },
+    {
+      "bytes": 7033,
+      "path": "invocation.py",
+      "sha256": "bf6780f06ed84c5ea5fbd8db4bdaf2153bbfcaa863b6b2aa7617fb00aeed2f5f"
+    },
+    {
+      "bytes": 1905,
+      "path": "profile.json",
+      "sha256": "74ade27ce8522893c298e1f2400737ad0278fd08f5f36826ad51b68351484174"
+    },
+    {
+      "bytes": 5177,
+      "path": "invocation-delta.patch",
+      "sha256": "474420bd15161ce7ce81a19a488d4b9efd9b037c34b75f779c2d3d9c93c8412c"
+    },
+    {
+      "bytes": 5695,
+      "path": "reuse-analysis.json",
+      "sha256": "141488ceba2127585aa089df05f60cfdfbadc6a043e69ee3f896c369b0453a2d"
+    },
+    {
+      "bytes": 1575,
+      "path": "input-bindings.json",
+      "sha256": "76bfd6225ee5ef2fe5c69fb388c78151c5ba56eacce9e32cb0b0f94b84425440"
+    },
+    {
+      "bytes": 3366,
+      "path": "PLAN.md",
+      "sha256": "588e8136f61dfe1d554761b283087f934e2f759ef0e33b347f66ccecd07adefd"
+    }
+  ],
+  "payloadBytes": 31799,
+  "rootSoleDispatcher": true,
+  "schema": 1,
+  "status": "SOURCE_PREPARED_NOT_EXECUTED"
+}

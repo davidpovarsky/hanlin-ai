@@ -1,0 +1,19 @@
+{
+  "kind": "read-only-review-tool-observation",
+  "toolResult": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81",
+    "cleanup": true,
+    "command": [
+      "python3",
+      "-c",
+      "import runpy, sys; sys.argv = sys.argv[1:]; runpy.run_path(sys.argv[0], run_name='__main__')",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_dfaf09b8ad254e209623a1305bfa7e87/script.py"
+    ],
+    "output": "{\"scope\":\"Read selected attributed rows and identities only; no index scan\",\"observationSHA256\":\"32d73de0b8695e044307326b1b1ad561cc4d5c77d31486392f377f3f8a2d6264\",\"packageRows\":40,\"firstRowKeys\":[\"alternateProvidedNameCandidates\",\"alternateProvidedNameRecordCount\",\"directNameCandidates\",\"directNameRecordCount\",\"failures\",\"metadataUniqueBeforeBareNameFetch\",\"originalQuery\",\"originalSolverSelection\",\"requestedBareName\",\"samePackageProvidedNameDeclarations\"],\"selectedRows\":[],\"rowNames\":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}",
+    "duration": 0.04,
+    "returncode": 0
+  }
+}

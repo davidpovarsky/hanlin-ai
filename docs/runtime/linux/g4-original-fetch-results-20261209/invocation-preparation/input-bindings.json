@@ -1,0 +1,30 @@
+{
+  "guardSHA256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+  "installedLockSHA256": "b3b2fd4a4582353d26a8afbbff4e7ca83186c20171032dabad51a82c2ec5bcd2",
+  "launcherSHA256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+  "lockedInstallOperationSHA256": "dddfb6147e624f4a56d39122510299b49db5ae2cf39a1c74d6454e11841ae095",
+  "nodeSHA256": "6f32069480ec14d52b6d7b1f3c7124cfbbc46203abf5ddf5c65b127435f3f329",
+  "references": [
+    {
+      "bytes": 15587,
+      "path": "/Users/m1/builds/hanlin-linux-g4-next-host-functional-source-review-ff770f81/closed/qualification.json",
+      "role": "Original immutable Fetch source qualification at2b9",
+      "sha256": "952faa4192e5ecd23ee7d0875fd62608e132fe1896cb623181fbf98887531cd2"
+    },
+    {
+      "bytes": 23383,
+      "path": "/Users/m1/builds/hanlin-linux-custody148-owner-drift-reconciliation-ff770f81-3717/reconciliation.json",
+      "role": "Distinct closed latest3717 reconciliation supplied by root",
+      "sha256": "1608354d19d3ee4ef295af3a83c6b255410ff0d97e413080e8d3b01916aee4e0"
+    },
+    {
+      "bytes": 7048,
+      "path": "/Users/m1/builds/hanlin-linux-g4-mcp-event-stream-result-review-ff770f81/public/invocation-preparation/invocation.py",
+      "role": "Exact just-closed original event invocation",
+      "sha256": "aab92a2907b49de7bb0fa4186c02e2fc7b1b42ca1b44178de684c063f7fb6f62"
+    }
+  ],
+  "runtimeInputsRehashedDuringSourcePreparation": false,
+  "schema": 1,
+  "sourceManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0"
+}

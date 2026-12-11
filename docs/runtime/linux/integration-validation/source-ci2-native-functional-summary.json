@@ -1,0 +1,229 @@
+{
+  "canonicalG0": "blocked_external_license_model",
+  "canonicalG1": "incomplete_physical_device_and_rebuild",
+  "canonicalHarness": {
+    "sha256": "9940e9ea5d81435de2f8e77d43ae274628212d21d441a426a21940f0afd37c75",
+    "sizeBytes": 17567
+  },
+  "canonicalRunner": {
+    "sha256": "d2d2b9c269c2f53f09dd74929590d9df0f44fab678f0814583af786ed407435d",
+    "sizeBytes": 9155
+  },
+  "checks": [
+    {
+      "at": "2026-12-08T11:39:17Z",
+      "check": "jitless",
+      "enabled": false,
+      "prepared": false,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:17Z",
+      "check": "rootfs",
+      "seconds": 0.172922333,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:17Z",
+      "check": "native_boot",
+      "device_kind": "macOS_host_not_iOS",
+      "kernel_mode": "native",
+      "seconds": 0.210243042,
+      "status": "passed"
+    },
+    {
+      "all_ready_before_release": true,
+      "at": "2026-12-08T11:39:18Z",
+      "check": "concurrent_process_barrier",
+      "count": 8,
+      "output": [
+        "CONCURRENT_0_OK\r\n",
+        "CONCURRENT_1_OK\r\n",
+        "CONCURRENT_2_OK\r\n",
+        "CONCURRENT_3_OK\r\n",
+        "CONCURRENT_4_OK\r\n",
+        "CONCURRENT_5_OK\r\n",
+        "CONCURRENT_6_OK\r\n",
+        "CONCURRENT_7_OK\r\n"
+      ],
+      "scope": "one_native_runtime_eight_guest_processes",
+      "seconds": 0.312907334,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:18Z",
+      "check": "process_pty_exit",
+      "output": "HANLIN_POC_STDOUT\r\nHANLIN_POC_STDERR\r\n6.12.120-swipterm\r\n",
+      "seconds": 0.171658291,
+      "status": "passed",
+      "streams": "combined_pty_not_separate",
+      "termination": "exited(7)"
+    },
+    {
+      "at": "2026-12-08T11:39:18Z",
+      "bytes": 29,
+      "check": "file_roundtrip",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:18Z",
+      "check": "host_mount_boundary",
+      "output": "HANLIN_ALLOWED_FIXTURE\r\n/bin/sh: line 2: can't create /mnt/host-fixture/allowed.txt: Read-only file system\r\nBOUNDARIES_OK\r\n",
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:19Z",
+      "check": "guest_loopback",
+      "host_forwarding_enabled": false,
+      "output": "LOOPBACK_OK\r\n",
+      "status": "passed",
+      "termination": "exited(0)"
+    },
+    {
+      "at": "2026-12-08T11:39:19Z",
+      "check": "cancel_process",
+      "mechanism": "upstream_process_signal_not_task_cancel",
+      "seconds": 0.000328625,
+      "status": "passed",
+      "termination": "signaled(SwiptermKit.LinuxSignal(rawValue: 9))"
+    },
+    {
+      "at": "2026-12-08T11:39:20Z",
+      "check": "suspend_resume",
+      "seconds": 0.1735335,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:20Z",
+      "check": "shutdown",
+      "seconds": 0.00931475,
+      "status": "passed"
+    },
+    {
+      "at": "2026-12-08T11:39:20Z",
+      "check": "poc",
+      "g0": "blocked_external_license_model",
+      "g1": "incomplete_physical_device_and_rebuild",
+      "not_claimed": [
+        "Hanlin integration",
+        "iOS device acceptance",
+        "source rebuild reproducibility",
+        "performance comparison",
+        "separate stdout stderr",
+        "outbound network policy"
+      ],
+      "status": "passed"
+    }
+  ],
+  "consumerManifest": {
+    "sha256": "3225d935b3872116301b3058580febcf797c46af10a9bfc7f8153d7e1644cdcc",
+    "sizeBytes": 517
+  },
+  "distributionAllowed": false,
+  "execution": {
+    "GITHUB_REPOSITORY": "davidpovarsky/hanlin-ai",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48047989349",
+    "GITHUB_SHA": "975b2a4e98998bf819fb153a76273a9212cd1726"
+  },
+  "limitation": "The canonical generic G1 wording is retained raw. Source build and functional execution are separate receipts; licensing, physical-device and both-consumer acceptance remain incomplete.",
+  "linkedBinary": {
+    "sha256": "6e05bbee3638bf6a512559b1ac71912d93c8e3f504068cddd4ad5b399a148bc6",
+    "sizeBytes": 34721000
+  },
+  "linkedFrameworks": {
+    "LibSwipterm.xcframework/ios-arm64-simulator/LibSwipterm.framework/LibSwipterm": {
+      "sha256": "d7c3ad06c4f9df089ac6f66a6938223153980164a2c263778396ae54b87f5b6d",
+      "sizeBytes": 18807232
+    },
+    "LibSwipterm.xcframework/ios-arm64/LibSwipterm.framework/LibSwipterm": {
+      "sha256": "5817d697ca52cd882510f615849f5e3b4b1312eb72ce00c7ff6acdf851f6a1d0",
+      "sizeBytes": 18782336
+    },
+    "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/LibSwipterm": {
+      "sha256": "4282d83e0ed2071639e980c5942a73f3c6ee5d86d597b947e63f71b22591007a",
+      "sizeBytes": 18805328
+    },
+    "LibSwiptermKernel.xcframework/ios-arm64-simulator/LibSwiptermKernel.framework/LibSwiptermKernel": {
+      "sha256": "94a42b4b460168e867446d93eda861e2cf44622b66d7d2b7ae12a00c42f79a07",
+      "sizeBytes": 22662608
+    },
+    "LibSwiptermKernel.xcframework/ios-arm64/LibSwiptermKernel.framework/LibSwiptermKernel": {
+      "sha256": "42b665488109f333e18c60eca891a3176fac50394ba3e873dc5a77c4e92b2290",
+      "sizeBytes": 22662400
+    },
+    "LibSwiptermKernel.xcframework/macos-arm64/LibSwiptermKernel.framework/Versions/A/LibSwiptermKernel": {
+      "sha256": "78ea591ec132d419653ff348601b5e907485e742f90067fa53504b0885c797cb",
+      "sizeBytes": 22662344
+    }
+  },
+  "observedJitEnabled": false,
+  "originalProducerManifest": {
+    "sha256": "9214cf93b5e9bde0f5892f4b31dee52020ce89af06db87846a824b35751cfcbc",
+    "sizeBytes": 1142
+  },
+  "performanceAcceptance": false,
+  "phase": "all",
+  "physicalDeviceAcceptance": false,
+  "productAcceptance": false,
+  "requestedJitEnabled": false,
+  "runtime": {
+    "command": [
+      "/usr/bin/time",
+      "-l",
+      "-o",
+      "/Users/runner/work/_temp/swipterm-source-functional/receipts/runtime-time.log",
+      "/Users/runner/work/_temp/swipterm-source-functional/build/arm64-apple-macosx/release/HanlinLinuxUpstreamPOC",
+      "/Users/runner/work/_temp/swipterm-source-functional/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "/Users/runner/work/_temp/swipterm-source-functional/guest-root",
+      "/Users/runner/work/_temp/swipterm-source-functional/host-fixture",
+      "all"
+    ],
+    "duration_seconds": 2.505975250000006,
+    "exit": 0,
+    "finished_at": "2026-12-08T11:39:20.050045+00:00",
+    "started_at": "2026-12-08T11:39:17.544079+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fe077830a4e91bc843de91689bc233b3323f2aacf74e268288c742d8224b0203",
+    "timed_out": false,
+    "timeout_seconds": 60
+  },
+  "runtimeTimeLog": {
+    "sha256": "f31d7c6d036c2c8dd002920e5528e67d885433f253735ccae2d75416cf236313",
+    "sizeBytes": 697
+  },
+  "schemaVersion": 1,
+  "scope": "source-built macOS host native-kernel POC; no iOS or consumer acceptance",
+  "sourceBuildStatus": "BUILT",
+  "sourceRevision": "05619decd1b7af167232d589cbd9081931d2ad51",
+  "status": "PASS",
+  "swiftBuild": {
+    "command": [
+      "xcrun",
+      "swift",
+      "build",
+      "--package-path",
+      "/Users/runner/work/_temp/swipterm-source-functional",
+      "--scratch-path",
+      "/Users/runner/work/_temp/swipterm-source-functional/build",
+      "--cache-path",
+      "/Users/runner/work/_temp/swipterm-source-functional/spm-cache",
+      "--config-path",
+      "/Users/runner/work/_temp/swipterm-source-functional/spm-config",
+      "--security-path",
+      "/Users/runner/work/_temp/swipterm-source-functional/spm-security",
+      "-c",
+      "release",
+      "-j",
+      "4"
+    ],
+    "duration_seconds": 38.358277500000014,
+    "exit": 0,
+    "finished_at": "2026-12-08T11:39:16.737441+00:00",
+    "started_at": "2026-12-08T11:38:38.374871+00:00",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "9795df65a1660e07f7e3b96e205deb293c53a0a72be857b08ddcf9ceca5a949e",
+    "timed_out": false,
+    "timeout_seconds": 180
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "ish-build",
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/tools/bin/ninja",
+    "-C",
+    "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/build",
+    "-j2",
+    "ish",
+    "tools/fakefsify"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81",
+  "startedAt": "2026-12-08T10:40:32.325621+00:00",
+  "durationSeconds": 4.840487542000005,
+  "exitCode": 1,
+  "timedOut": false,
+  "stdout": "ish-build.stdout.log",
+  "stderr": "ish-build.stderr.log",
+  "stdoutSHA256": "d983200f0881fb50a9c2e7f13d361fe66c2c408a8ce41b99f5ed81188170745c",
+  "stdoutBytes": 150215,
+  "stderrSHA256": "0764c782c352192748f364c128f98851386fc2e5b68964177c9b342c89cefd99",
+  "stderrBytes": 777
+}

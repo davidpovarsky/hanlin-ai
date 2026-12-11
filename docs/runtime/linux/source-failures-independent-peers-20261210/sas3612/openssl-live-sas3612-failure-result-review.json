@@ -1,0 +1,373 @@
+{
+  "actions": {
+    "Git": 0,
+    "archiveReadsHashesParses": 0,
+    "canonicalMutation": 0,
+    "network": 0,
+    "originalProjectionExecutions": 0,
+    "resourceOrProcessProbes": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "checks": {
+    "3621Against3612RefusalPreserved": true,
+    "JWT1800AndOrderingQualifiedFromSavedDiagnosisOnly": true,
+    "allFrozenInputIdentitiesMatch": true,
+    "allMappedTypedValuesEqual": true,
+    "allOriginalNumericCatalogueEntriesCompleteAndEqual": true,
+    "allPublicNumericTokensAndUTF8ByteSpansIndependentlyLocated": true,
+    "embeddedAndSavedOuterRawSerializationsRemainDistinct": true,
+    "explicitArrayLengthDerivationsMatch": true,
+    "historical3604RemainsSeparate": true,
+    "liveWindowNotReachedPreserved": true,
+    "naturalExitAndBoundedKnownGroupClosureAgree": true,
+    "noNewMaximumOrRequestProposed": true,
+    "oneGET302ZeroFollowRetryAndCustodyPreserved": true,
+    "providerEmbeddedOuterAllTypedValuesAndNumericTokensEqual": true,
+    "providerTerminalHashExitDurationAndIdentityBoundToRoot": true,
+    "publicPrivacyAndExcludedFieldsChecked": true,
+    "receiptAndStdoutFieldsAndExactNumbersMatchWithReceiptIdentityOnly": true,
+    "savedStreamAndSourcePlanCommitBindingsAgree": true,
+    "thirteenLineageHelpersByteIdentical": true,
+    "threeFinalizerHelpersByteIdenticalToImmediatePredecessor": true,
+    "threeMappingHelpersByteIdenticalToImmediatePredecessor": true
+  },
+  "correspondence": {
+    "allPrivateOriginalNumericTokens": 141,
+    "catalogueChecks": "All original JSON numeric pointers, token spellings and spans are independently enumerated and agree with the complete private catalogue, with no duplicate or missing entries.",
+    "derivations": "The two explicit derived values are the lengths of the one-hop array and the two original closure observations.",
+    "derivedArrayCounts": 2,
+    "directTypedMappings": 198,
+    "embeddedOutput": "The original provider output string decodes to every field and exact numeric token of the saved outer record. The 11 embedded numeric spans and corresponding outer spans match the frozen private catalogue.",
+    "numericMethod": "Raw numeric strings are used in the independent decoder. Original elapsed values are not converted to binary floating point or rounded.",
+    "providerEmbeddedOuterNumericPairs": 11,
+    "publicExactNumericTokens": 65,
+    "rawSerializationLimit": "The provider output and separately saved outer are different byte serializations. Receipt and stdout are likewise distinct; stdout adds only the exact receiptIdentity.",
+    "spanChecks": "Source and destination numeric UTF8 byte spans are independently located and compared to the frozen provenance. Each byte slice equals the recorded raw token.",
+    "typedChecks": "Every selected source and destination pointer has equal JSON type and value. Numbers retain exact original lexical spelling; booleans remain distinct from numbers."
+  },
+  "custody": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "G6Approved": false,
+    "acceptedSetReconstructed": false,
+    "countsAtOriginalOperation": {
+      "accepted": 238,
+      "remaining": 28,
+      "total": 266
+    },
+    "legalProductNativeDistributionOrMergeAcceptance": false,
+    "newRowsAccepted": 0,
+    "rootOwnsAnyCanonicalAcceptance": true,
+    "sourceStagePendingAndNotRunLabelsPreservedHistorically": true
+  },
+  "decision": {
+    "actualOutcomeRemains": "FAILED",
+    "canonicalIntake": "PENDING_ROOT_ONLY",
+    "custodyAdded": 0,
+    "newPolicyOrActualAuthorized": false,
+    "result": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+    "sourceOrResultCorrectionRequested": false,
+    "subject": "The exact four-file OpenSSL live-SAS3612 original failure safe cohort."
+  },
+  "exactElapsedLexemes": [
+    {
+      "lexeme": "0.81",
+      "pointer": "/job/duration_s",
+      "scope": "Original provider duration",
+      "source": "provider-terminal"
+    },
+    {
+      "lexeme": "0.81",
+      "pointer": "/providerDurationSeconds",
+      "scope": "Root-attributed provider duration, exactly equal to provider",
+      "source": "root-closeout"
+    },
+    {
+      "lexeme": "0.6235191479790956",
+      "pointer": "/elapsedSeconds",
+      "scope": "Original outer elapsed time",
+      "source": "outer"
+    },
+    {
+      "lexeme": "0.41687669698148966",
+      "pointer": "/elapsedSeconds",
+      "scope": "Original collector elapsed time",
+      "source": "receipt"
+    },
+    {
+      "lexeme": "0.415836316999048",
+      "pointer": "/workElapsedSeconds",
+      "scope": "Original collector work elapsed time",
+      "source": "receipt"
+    },
+    {
+      "lexeme": "0.23901751905214041",
+      "pointer": "/httpHopSummaries/0/elapsedSeconds",
+      "scope": "Original first-hop elapsed time",
+      "source": "receipt"
+    }
+  ],
+  "frozenSubject": {
+    "authorProjectionProof": {
+      "bytes": 23787,
+      "path": "private/03-projection-validation.private.json",
+      "sha256": "5a1308e6069976b0160f0558866529971add8a753c3f1cbb8083e96593e2a16a"
+    },
+    "freeze": {
+      "bytes": 1625,
+      "sha256": "aeb8c74f1f524eac808e81e7be9cbb05c12dabd49ba66a5ba99105bb0b239ef2"
+    },
+    "originalCohortChanged": false,
+    "privateManifest": {
+      "bytes": 4667,
+      "path": "private/manifest.json",
+      "sha256": "610c56e56de8319c8bf4aaf5a6b41b2f77c226a7090ae9c30935f81e9734b99e"
+    },
+    "publicFileCount": 4,
+    "publicFiles": [
+      {
+        "bytes": 541,
+        "path": "public/manifest.json",
+        "sha256": "7d30ea41ff3500b316b43690100ec5dc5972aec5916a163216317d44dbac2a01"
+      },
+      {
+        "bytes": 12873,
+        "path": "public/openssl-live-sas3612-failure-review.json",
+        "sha256": "ce54ce689e0bf2dafc90dceb683968f5d022f0ab96a6e55c6672930987b0bdad"
+      },
+      {
+        "bytes": 13522,
+        "path": "public/outcome.json",
+        "sha256": "7c7a755bb1e316d15955408ed2d14171ce0ecfe174e7c990f6bd8992981e3fe4"
+      },
+      {
+        "bytes": 75318,
+        "path": "public/provenance.json",
+        "sha256": "7698623340bfb1523f3783d5483eb493091f949246e41e7fd2920c3e47098f9c"
+      }
+    ],
+    "publicTotalBytes": 102254,
+    "sourceCommit": null
+  },
+  "independentEvidence": {
+    "emptyStderrTexts": 1,
+    "frozenInputIndex": {
+      "bytes": 6020,
+      "sha256": "32ebf51447309446020224c8b32c54233da1d19b543b8e9a3057581e26b4d6c5"
+    },
+    "originalJSONBytesPreserved": true,
+    "originalJSONDocuments": 6,
+    "originalRawFilesReserialized": false,
+    "originalRecordBytes": 27475,
+    "originalRecordCount": 7,
+    "originalRecords": [
+      {
+        "bytes": 6969,
+        "kind": "original actual saved JSON text",
+        "label": "receipt",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "88c1873c3b4d7e767cb60ec19767a26714caf1609dee7f89c225510dd5296453"
+      },
+      {
+        "bytes": 1998,
+        "kind": "original actual saved JSON text",
+        "label": "outer",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "98d656d09df4067097691c48bd1232850ed58faf9988effaf4fca4bbfea538f7"
+      },
+      {
+        "bytes": 6145,
+        "kind": "original actual saved JSON text",
+        "label": "stdout",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "3f21d9cb30987681ae831e8a53be69c3dded4fdb5ba7687e710e9c32ce0e73d2"
+      },
+      {
+        "bytes": 0,
+        "kind": "empty stderr text",
+        "label": "stderr",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 1928,
+        "kind": "original actual saved JSON text",
+        "label": "root-closeout",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "2b6b5cfff6165b3a5a13875f85fbfadb7478ced508874d44038117ddb41596e7"
+      },
+      {
+        "bytes": 2468,
+        "kind": "original actual saved JSON text",
+        "label": "provider-terminal",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "9025307d1f08bbab9a8692ac459cdb16c0165d27efa1190cbeeaeb1c5b69d587"
+      },
+      {
+        "bytes": 7967,
+        "kind": "closed saved diagnosis JSON",
+        "label": "diagnosis",
+        "retention": "EXACT_SAVED_BYTES_PRIVATE",
+        "sha256": "3491b2334732e27c3ca0ac5b438d9482e3b28e1b37877f164edc43ce2a86df27"
+      }
+    ],
+    "providerEmbeddedJSONDocuments": 1,
+    "retainedFrozenBytes": 369952,
+    "retainedFrozenFiles": 32,
+    "verificationProof": {
+      "bytes": 6421,
+      "sha256": "7942d61c3d30035c2b2376b9b7e2b36d4b2f160c583106922e1293bb61f80fd0"
+    }
+  },
+  "limitations": [
+    "This is different-author saved-data acceptance within the stated scope, not actual-operation authorization.",
+    "No archive, recipe/reference body, signed Location record or hop trace body was reread.",
+    "The fixed source and policy were not re-audited or executed.",
+    "The failed operation establishes no archive custody, complete notice inventory or product acceptance.",
+    "The observed 3621-second interval does not establish a general provider maximum or justify automatic policy retuning.",
+    "The embedded provider output is another serialization of the same original outer result, not a second operation.",
+    "Root alone decides canonical intake and any later source, policy or actual operation."
+  ],
+  "originalFailure": {
+    "GETAttempts": 1,
+    "JWTConjunctPassed": true,
+    "SASConjunctPassed": false,
+    "activeLiveSASMaximumSeconds": 3612,
+    "archiveAcquisitionChecksumOrInspectionSuccessEstablished": false,
+    "archiveMembersExtracted": 0,
+    "automaticCapExpansion": false,
+    "claimsCryptographicallyAuthenticated": false,
+    "declaredJWTIntervalSeconds": 1800,
+    "declaredJWTMaximumSeconds": 1800,
+    "declaredOrderingPassed": true,
+    "diagnosisAttribution": "These time-claim and reachability facts are qualified from the exact already-closed diagnosis. Raw signed Location or trace bodies were not reopened, decoded or recomputed.",
+    "distributionAllowed": false,
+    "excessSeconds": 9,
+    "exitCode": 1,
+    "failure": {
+      "message": "declared time interval bounds refused",
+      "type": "Refusal"
+    },
+    "headroomQualification": "The saved decimal headroom strings are arithmetic based on the recorded response timestamp. They are not an executed live-window pass.",
+    "historical3604FailurePreservedSeparately": true,
+    "historicalSavedSASIntervalSeconds": 3604,
+    "liveWindowGuardReached": false,
+    "nativeExecutions": 0,
+    "newMaximumProposed": false,
+    "newRequestAuthorized": false,
+    "packageInstallations": 0,
+    "productAcceptance": false,
+    "recordedHTTPStatus": 302,
+    "recordedSASIntervalSeconds": 3621,
+    "redirectsFollowed": 0,
+    "retries": 0,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "status": "FAILED"
+  },
+  "originalHelperReuse": {
+    "currentFinalizer": {
+      "bytes": 13411,
+      "sha256": "f45a3157a93b7519c040e0b3cc58cfd456de4c35f5d25fd2b98cdad1ef04622a"
+    },
+    "currentProjector": {
+      "bytes": 29310,
+      "sha256": "e6291a03cde07c7e20a621484dd90bfab894a889b068a281bcf63e3fcd91a7ac"
+    },
+    "finalizerHelpersByteEqual": [
+      "ident",
+      "save",
+      "serial"
+    ],
+    "immediateFinalizer": {
+      "bytes": 10621,
+      "sha256": "add529dfa802c6b914e7d235f6168f6a67f26bc9ed9bb39a24c07da3a4e9f8cb"
+    },
+    "immediateProjector": {
+      "bytes": 23856,
+      "sha256": "54a562b8ae3d17d47cad363a5bf61a7e77081cb4e99fc2641befa1eb83f92f8e"
+    },
+    "lineageSource": {
+      "bytes": 24288,
+      "sha256": "569622b87b7cb94c58ddace4c4479490c469fcfebb6af3a7c8809befbd68a53d"
+    },
+    "mappingHelpersByteEqual": [
+      "copy_tree",
+      "pick",
+      "resolve"
+    ],
+    "originalProjectorOrFinalizerExecuted": false,
+    "thirteenHelperRegion": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    },
+    "thirteenLineageDefinitionsByteEqual": true
+  },
+  "privacy": {
+    "identityOnlyLocationAndTraceReferences": "Only declared sizes and cryptographic identities are retained in the safe projection; the signed value is not a new request input.",
+    "patternChecks": "Supplementary public pattern checks passed. Exact reviewed field selection and typed correspondence define the disclosure scope.",
+    "providerFieldsRestrictedToReviewedSafeSet": true,
+    "providerIdentifiersAndStreamsPublished": false,
+    "publicFieldSelectionAndExcludedSourceFieldsChecked": true,
+    "rawAbsoluteSignedTimeClaimsPublished": false,
+    "rawOperationalPathsProcessIdentifiersInvocationOrResourceSamplesPublished": false,
+    "rawOriginalsRetainedPrivate": true,
+    "rawSignedLocationQueryJWTSignatureOrHeadersPublished": false
+  },
+  "providerAndClosure": {
+    "allRecordedReceiptOuterStdoutStderrHashesAgree": true,
+    "closureScope": "Only the original recorded owned leader/group observations are qualified. No new process read, host-wide closure, arbitrary-descendant absence, exclusive lease or intermediate-write proof is asserted.",
+    "embeddedOuterIdentity": {
+      "bytes": 1837,
+      "sha256": "60778ffe4bcd002d189b198dc92e21e440f784f23c977d2f5ecc1bc5a241900a"
+    },
+    "outerActionCount": 0,
+    "outerNaturalFailureExit": true,
+    "outerOwnedLeaderExited": true,
+    "providerExitDurationAndRecordIdentityMatch": true,
+    "providerOutputTruncated": false,
+    "providerTerminal": {
+      "bytes": 2468,
+      "sha256": "9025307d1f08bbab9a8692ac459cdb16c0165d27efa1190cbeeaeb1c5b69d587"
+    },
+    "providerTerminalHashBoundByRootCloseout": true,
+    "rootSignalsDelivered": 0,
+    "savedKnownLeaderAndGroupEmptyObservationCount": 2
+  },
+  "recordedSourceBindings": {
+    "agreement": "The original receipt, outer and attributed diagnosis agree on the exact source, collector and plan. The original outer and root closeout record unchanged source and plan at their endpoints.",
+    "closedSourcePeer": {
+      "bytes": 17297,
+      "sha256": "8f8824c738bda8165f18cd33d65919f17b5c25e59046bb031893a9b2545d60f1"
+    },
+    "collector": {
+      "bytes": 62138,
+      "sha256": "555c1c0e7828ef2bb64a008597e3f606d6e06310cde9042dca4528be169fa755"
+    },
+    "plan": {
+      "bytes": 32553,
+      "sha256": "c8cfbb1c40815ad1983a25ad83758e028f33cd14dc6a6062b02db40f4bbed581"
+    },
+    "sourceAuditOrAuthenticatorRepeated": false,
+    "sourceCommit": "95546899297d149b0b6f82dd5aac3c01fec8888d"
+  },
+  "reviewHistory": {
+    "frozenInputCapturePerformedOnce": true,
+    "originalAuthorFreezeAndPendingLabelsUnchanged": true,
+    "originalOperationOrAuthorProjectionReplayed": false,
+    "reviewerSourceOrMetadataStops": 0,
+    "verificationCompletedOnce": true
+  },
+  "reviewRelationship": {
+    "cohortAuthor": "upstream_gate",
+    "cohortAuthoredByReviewer": false,
+    "differentAuthor": true,
+    "method": "A separately written standard JSONDecoder and UTF8-byte-coordinate walk verify the original author projections. The projection helper sources are compared as inert AST/text and are not run.",
+    "priorSameAuthorVerificationReusedAsAcceptance": false,
+    "reviewer": "quality_upstream"
+  },
+  "schema": "opensslSAS3612FailureIndependentSavedDataReviewV1",
+  "state": "CLOSED_DIFFERENT_AUTHOR_SAVED_DATA_PEER",
+  "timingQualification": "The original provider token is exactly 0.81 and agrees with the root closeout. Outer, collector, work and first-hop elapsed tokens describe different recorded scopes. The earlier 0.86 operation is not this result."
+}

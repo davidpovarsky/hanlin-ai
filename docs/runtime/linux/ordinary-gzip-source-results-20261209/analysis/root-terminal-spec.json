@@ -1,0 +1,88 @@
+{
+  "attempts": [
+    {
+      "dispatchIdentity": {
+        "bytes": 1946,
+        "sha256": "6bf52b7cc31c36b44b4737530cd8e150c8e817ba2bfe8ad41cf5887301c414af"
+      },
+      "jobID": "job_33be3342c24b",
+      "profile": "libidn2",
+      "receiptIdentity": {
+        "bytes": 6033,
+        "sha256": "f976126e4716438a368b89f24cf00947fdb59ec21e4f79794245c5fcfca149ef"
+      },
+      "rootCloseoutIdentity": {
+        "bytes": 250,
+        "sha256": "20ca37e39fabd0c934aeac3c62b36d42b817ca616e5adf4bbae78a778045e312"
+      },
+      "terminalIdentity": {
+        "bytes": 2415,
+        "sha256": "d6671c5cab2c748e7c0affb8d5b0826f1064a509d3f8e8d964d34979eaf35271"
+      }
+    },
+    {
+      "dispatchIdentity": {
+        "bytes": 1959,
+        "sha256": "897b1f2a636373ff016ddeb8189ca5fdb53664a1c271267f2647718cc4357fc0"
+      },
+      "jobID": "job_cd63fe079e73",
+      "profile": "mpdecimal",
+      "receiptIdentity": {
+        "bytes": 5893,
+        "sha256": "4c8650e97bbece6798046412044971e9e7a3ccf7ef10b1a6391251d82a2969a7"
+      },
+      "rootCloseoutIdentity": {
+        "bytes": 250,
+        "sha256": "9c9fd62ab411800c66c8235430fe960f6dce18c88c6492b304b643f87440dfe5"
+      },
+      "terminalIdentity": {
+        "bytes": 2428,
+        "sha256": "fdbd800de3e94305c03ee1ab61f097fba7e4f100aadde4fe181fe4af815f034e"
+      }
+    },
+    {
+      "dispatchIdentity": {
+        "bytes": 1947,
+        "sha256": "442404adcb26e96ce054dcf71a2cffa2a61b70e2d36007496073bdb9b08985db"
+      },
+      "jobID": "job_ea519ab9a893",
+      "profile": "bzip2",
+      "receiptIdentity": {
+        "bytes": 6830,
+        "sha256": "0f930976c82f549e74d139ff146b57d66d2d3764186e6d11e8f4ac644235b4fd"
+      },
+      "rootCloseoutIdentity": {
+        "bytes": 250,
+        "sha256": "af45f0c4b094f7dfeb85bd466dfa2b431295ff8dac64dc64da0d21eecd138c2c"
+      },
+      "terminalIdentity": {
+        "bytes": 2416,
+        "sha256": "45dd8f9389f627fd1b852f57f2fd1f8b001fe64690a0945b485aa8e968c2b4db"
+      }
+    },
+    {
+      "dispatchIdentity": {
+        "bytes": 1943,
+        "sha256": "6aa9962c1b95a2695333059281a0f2b55e69915fb1c4f07dfeda5e32315a5957"
+      },
+      "jobID": "job_2c0b984cb478",
+      "profile": "ncurses",
+      "receiptIdentity": {
+        "bytes": 7875,
+        "sha256": "d80da27b0a90b6fd0830ad5bcfe021b22caaba81312628588c8dbf4ad662239e"
+      },
+      "rootCloseoutIdentity": {
+        "bytes": 250,
+        "sha256": "19baacd91102e5d4637a873062c105572255d1d1f41f2125ccc98763e890cb3b"
+      },
+      "terminalIdentity": {
+        "bytes": 2412,
+        "sha256": "3b47a88b6f910cb88ba4056ef17e9d2ce8c2a108aad5b29b747d3f1d0fec5813"
+      }
+    }
+  ],
+  "executionControllerHEAD": "18d1247b321f3ac3c159250cff1b94dea9b760bc",
+  "rootFinalHandoff": "Explicit parent ALL_DONE; no delegated collector or job replay",
+  "rootFinalState": "ALL_DONE",
+  "schema": 1
+}

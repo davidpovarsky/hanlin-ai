@@ -1,0 +1,9 @@
+{
+  "classification": "Reviewer-only retained-manifest schema assumption",
+  "correctedReaderSHA256": "52038d8669cea255143073b9780ebe2e7fc1a8d7034627bb1962418a2ee643d5",
+  "correction": "Read the actual entries array without changing any source, manifest, evidence, or predicate.",
+  "firstFailure": "KeyError files in derivation reader; frozen manifest uses entries",
+  "originalReaderAndFailurePreserved": true,
+  "schema": 1,
+  "sourceOrNativeOrHelpReplay": false
+}

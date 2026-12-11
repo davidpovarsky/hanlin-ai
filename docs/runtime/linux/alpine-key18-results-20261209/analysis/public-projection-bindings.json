@@ -1,0 +1,235 @@
+{
+  "bindings": [
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 2449,
+        "logicalRecord": "outer/sentinel-job.json",
+        "publicPayload": false,
+        "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+      },
+      "sourceJSONPointer": "/job/status",
+      "target": "outer-projection.json/actualOutcome/wrapperStatus"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 2449,
+        "logicalRecord": "outer/sentinel-job.json",
+        "publicPayload": false,
+        "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+      },
+      "sourceJSONPointer": "/job/exit_code",
+      "target": "outer-projection.json/actualOutcome/wrapperExitCode"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 2449,
+        "logicalRecord": "outer/sentinel-job.json",
+        "publicPayload": false,
+        "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+      },
+      "sourceJSONPointer": "/job/output_truncated",
+      "target": "outer-projection.json/actualOutcome/outputTruncated"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 2449,
+        "logicalRecord": "outer/sentinel-job.json",
+        "publicPayload": false,
+        "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+      },
+      "sourceJSONPointer": "/job/started_at",
+      "target": "outer-projection.json/actualOutcome/actualWindowUTC/start"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 2449,
+        "logicalRecord": "outer/sentinel-job.json",
+        "publicPayload": false,
+        "sha256": "52a3275512c3e6d4d946c2a598d3643bb60ccfe3b03b5d427c47253703c3d416"
+      },
+      "sourceJSONPointer": "/job/finished_at",
+      "target": "outer-projection.json/actualOutcome/actualWindowUTC/finish"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/exitCode",
+      "target": "outer-projection.json/actualOutcome/collectorExitCode"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/ownedLeaderExited",
+      "target": "outer-projection.json/actualOutcome/ownedLeaderExited"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/sourceUnchangedAfter",
+      "target": "outer-projection.json/actualOutcome/sourceUnchangedAfter"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/specUnchangedAfter",
+      "target": "outer-projection.json/actualOutcome/specUnchangedAfter"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/retryCount",
+      "target": "outer-projection.json/actualOutcome/retryCount"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/elapsedSeconds",
+      "target": "outer-projection.json/actualOutcome/outerElapsedSecondsExactJSONToken"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/expectedCommit",
+      "target": "outer-projection.json/sourceControllerCommit"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/collectorSHA256",
+      "target": "outer-projection.json/sourceSHA256"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/specSHA256",
+      "target": "outer-projection.json/specificationSHA256"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 1979,
+        "logicalRecord": "outer/dispatch-result.json",
+        "publicPayload": false,
+        "sha256": "c97030bf11ad3638872305ee7fe5f67b4accbb1c2caa8a9ccf69976284027fb4"
+      },
+      "sourceJSONPointer": "/independentSourceReviewSHA256",
+      "target": "outer-projection.json/sourcePeerSHA256"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 996,
+        "logicalRecord": "outer/root-closeout.json",
+        "publicPayload": false,
+        "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+      },
+      "sourceJSONPointer": "/normalLeaderReaped",
+      "target": "outer-projection.json/savedCleanup/normalLeaderReaped"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 996,
+        "logicalRecord": "outer/root-closeout.json",
+        "publicPayload": false,
+        "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+      },
+      "sourceJSONPointer": "/tmpEmpty",
+      "target": "outer-projection.json/savedCleanup/ownedTemporaryDirectoryRecordedEmpty"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 996,
+        "logicalRecord": "outer/root-closeout.json",
+        "publicPayload": false,
+        "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+      },
+      "sourceJSONPointer": "/sourceAndSpecUnchanged",
+      "target": "outer-projection.json/savedCleanup/sourceAndSpecUnchanged"
+    },
+    {
+      "method": "exact-or-whitelisted",
+      "privateSource": {
+        "bytes": 996,
+        "logicalRecord": "outer/root-closeout.json",
+        "publicPayload": false,
+        "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+      },
+      "sourceJSONPointer": "/capturePayloadsVerified",
+      "target": "outer-projection.json/savedCleanup/originalCapturePayloadsVerified"
+    },
+    {
+      "method": "Exact saved exit1/emptystdout/emptystderr projected as true; numeric PID is private.",
+      "privateSource": {
+        "bytes": 996,
+        "logicalRecord": "outer/root-closeout.json",
+        "publicPayload": false,
+        "sha256": "bad54396090e15935289ee6acb761e8f4f5abe88a56f6dd4a0e2b6a0cec13e82"
+      },
+      "sourceJSONPointer": "/laterNumericPIDProbe",
+      "target": "outer-projection.json/savedCleanup/laterNumericPIDProbeRecordedAbsent"
+    }
+  ],
+  "floatPolicy": "Exact original numeric tokens are strings in projections; copied original bytes retain their original JSON number representation.",
+  "normalLeaderNotDescendantClearance": true,
+  "privateCustody": {
+    "bytes": 89252,
+    "sha256": "c2d12f822fff98fa847822b9a001b0c137c5171f0ff783ab3d2d46d975dc9e34"
+  },
+  "privateValidation": {
+    "bytes": 172520,
+    "sha256": "fd65d70749b141df05d63380fd7da8b102168b2ae4d4b9947f7f696e08f5d5da"
+  },
+  "schema": 1
+}

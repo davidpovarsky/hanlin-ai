@@ -1,0 +1,274 @@
+{
+  "canonicalSourceAndSpecReferences": 2,
+  "exactPublicCopiesIncludingOriginalManifest": 7,
+  "noPrivateRecordContentPublished": true,
+  "originalCapturePayloadCount": 9,
+  "privateCheckpoint": {
+    "bytes": 116434,
+    "publicCopyAllowed": false,
+    "sha256": "0d6ae9bc0ef9874c4fb583385cfbcb4dac5006d27755ddb84e63d1122e48c7c9"
+  },
+  "privateFileIdentities": [
+    {
+      "bytes": 0,
+      "inode": "135992652",
+      "mtime_ns": "1796791239795237595",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 505,
+      "inode": "135992651",
+      "mtime_ns": "1796791240412879597",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/collector.stdout",
+      "sha256": "acefa10b5b68a3d08d54ba0d48533d92dcc85998fb7536149f18dd0127bcfa6d"
+    },
+    {
+      "bytes": 1993,
+      "inode": "135992667",
+      "mtime_ns": "1796791240498653402",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch-result.json",
+      "sha256": "ae49b27a2fa2ccad9010fc129ca1426718c231ee9f90dce6c8e1671485527430"
+    },
+    {
+      "bytes": 1512,
+      "inode": "135992650",
+      "mtime_ns": "1796791239795142512",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch-start.json",
+      "sha256": "6047a15f89b22bb1709f8297bb76a4e351fa4be0be6efbd4a0ee89ec70103094"
+    },
+    {
+      "bytes": 4219,
+      "inode": "135992648",
+      "mtime_ns": "1796791239794604847",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/dispatch.py",
+      "sha256": "59380dc67a8907fbf71886c790fceac954504479db5de5bdbe5725cf3c8ae7fe"
+    },
+    {
+      "bytes": 19366,
+      "inode": "135992649",
+      "mtime_ns": "1796791239794772180",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/independent-source-review.json",
+      "sha256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add"
+    },
+    {
+      "bytes": 1002,
+      "inode": "135992877",
+      "mtime_ns": "1796791364066405748",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/root-closeout.json",
+      "sha256": "37de7134fac22ef44b72f9ed7fed0b700f1b9d245ca8f7276519ca381b6a7974"
+    },
+    {
+      "bytes": 2461,
+      "inode": "135992876",
+      "mtime_ns": "1796791364061980969",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-dispatch-ff770f81/sentinel-job.json",
+      "sha256": "b69062bcff5f0d68c6863090c003e126fdeb42fcdf71a77620a8d810970336d3"
+    },
+    {
+      "bytes": 33498,
+      "inode": "135992657",
+      "mtime_ns": "1796791240081476055",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/collector.py",
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    {
+      "bytes": 1657,
+      "inode": "135992666",
+      "mtime_ns": "1796791240412648973",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/manifest.json",
+      "sha256": "25cd582a5e1fa550adb89f806eb1fd77059cd0f7313e95477c42e47296dad48e"
+    },
+    {
+      "bytes": 1541,
+      "inode": "135992655",
+      "mtime_ns": "1796791240081207180",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/one-campaign-marker.json",
+      "sha256": "35524bd351e3971cf2c03f7ffd4bf7b8a9a4f9a0f6e690a993b7f3998b5441f2"
+    },
+    {
+      "bytes": 1540,
+      "inode": "135992663",
+      "mtime_ns": "1796791240406988155",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/requests/01-nodejs.pc.in/authenticated-source.json",
+      "sha256": "90dcceb298143c9592803fe40cf7f7a3d64c3435f74a87b1da8a8be11afe6074"
+    },
+    {
+      "bytes": 208,
+      "inode": "135992662",
+      "mtime_ns": "1796791240406550323",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/requests/01-nodejs.pc.in/decoded-source.txt",
+      "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538"
+    },
+    {
+      "bytes": 844,
+      "inode": "135992660",
+      "mtime_ns": "1796791240084658754",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/requests/01-nodejs.pc.in/request.json",
+      "sha256": "ddb68f866856ac3ebcd1973c5aee6f62ccaeb2c1032af1fcade0364546d3d028"
+    },
+    {
+      "bytes": 2076,
+      "inode": "135992664",
+      "mtime_ns": "1796791240407543487",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/requests/01-nodejs.pc.in/response-receipt.json",
+      "sha256": "b4a5a58e6c278f59275e04febfedd96f9b98d0ee23a2874c9c52759ed8965d4e"
+    },
+    {
+      "bytes": 717,
+      "inode": "135992661",
+      "mtime_ns": "1796791240405381201",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/requests/01-nodejs.pc.in/response.body",
+      "sha256": "a1240c2a2d4a8ff5e3cec9f015da60d36d2387ac41a4a44595b24560be40bdce"
+    },
+    {
+      "bytes": 1753,
+      "inode": "135992656",
+      "mtime_ns": "1796791240081323805",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/specification.json",
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    },
+    {
+      "bytes": 1953,
+      "inode": "135992665",
+      "mtime_ns": "1796791240408114444",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-local-inputs-ff770f81-r1/summary.json",
+      "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+    },
+    {
+      "bytes": 2399,
+      "inode": "135992636",
+      "mtime_ns": "1796791237246054637",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/authorization.json",
+      "sha256": "045b8a41bc59eff4e6cb32d486978f2902a351c48b72d753210bbb718342718e"
+    },
+    {
+      "bytes": 7432,
+      "inode": "135992878",
+      "mtime_ns": "1796791364066584748",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/close-profile.py",
+      "sha256": "8c71d544460f927c491ead3d89bc1f031c9dc3fbe9d5d05cf60e0061c1cdee1b"
+    },
+    {
+      "bytes": 238,
+      "inode": "135992879",
+      "mtime_ns": "1796791364066696622",
+      "path": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/closeout-preparation-history.json",
+      "sha256": "5c98c6d7aef55a9555c6e352f958f74396c560a194cedffd221d5d8a6910251e"
+    }
+  ],
+  "privateMarkerCount": 1,
+  "privateOuterRawCount": 6,
+  "publicFiles": [
+    {
+      "bytes": 2595,
+      "gitBlobID": "1e224292b995761cce53b04eae0da733a8371728",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/README.md",
+      "sha256": "dfc54e95757070d194b1a7d34e5e38c45f1055c5fe992bbaa8709884fde8f082"
+    },
+    {
+      "bytes": 3941,
+      "gitBlobID": "8b9094d842e7d427351d6541dff91e7bc2c21372",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/analysis/excluded-private-records.json",
+      "sha256": "95c4c9f981b82dc5f65cbe2d17969dab63a6e309b7ca0d64bcdae3e7ace61f72"
+    },
+    {
+      "bytes": 1593,
+      "gitBlobID": "30eed11dd91e4a491410179757ea0d23c86a7a5e",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/analysis/history-projection.json",
+      "sha256": "0d1d3c70a2118ba0994e6d7bfb94617b2e7448c5ce55e84cb12477ecdd804a01"
+    },
+    {
+      "bytes": 3290,
+      "gitBlobID": "9f76d5898175e06550e9814f26c2e7f0ae2e6337",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/analysis/public-projection-bindings.json",
+      "sha256": "ae6ebb4be3a578533040f353214b40cc0e1a393f856672c122bf261da8499b08"
+    },
+    {
+      "bytes": 1745,
+      "gitBlobID": "00b8297fdef34a6ff5d04ab94f9d6e759f8ca4a9",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/analysis/retention-method.json",
+      "sha256": "ad0321230461d21a3d2f6b592392916e7d215b432d81ea396fa9b329567cb68d"
+    },
+    {
+      "bytes": 8224,
+      "gitBlobID": "da0a6d429d0ff5a730234ab75004ca2383ac8e2f",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/canonical-input-references.json",
+      "sha256": "ba374c0b061a2171be58973dd417db3228fa3ae60b7f522ffa45c772c62f460b"
+    },
+    {
+      "bytes": 1657,
+      "gitBlobID": "f8dbdd1a45bab58b18a31c948dd079fd65ccadf5",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/manifest.json",
+      "sha256": "25cd582a5e1fa550adb89f806eb1fd77059cd0f7313e95477c42e47296dad48e"
+    },
+    {
+      "bytes": 1540,
+      "gitBlobID": "4da8caf9e39d235f8f41c8fbe21428b76556ada1",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/authenticated-source.json",
+      "sha256": "90dcceb298143c9592803fe40cf7f7a3d64c3435f74a87b1da8a8be11afe6074"
+    },
+    {
+      "bytes": 208,
+      "gitBlobID": "125775525018c58790a35c73739f72270eb5266c",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/decoded-source.txt",
+      "sha256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538"
+    },
+    {
+      "bytes": 844,
+      "gitBlobID": "9bf8adfc4b4c47826e6e3b034e767aeb1a75951e",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/request.json",
+      "sha256": "ddb68f866856ac3ebcd1973c5aee6f62ccaeb2c1032af1fcade0364546d3d028"
+    },
+    {
+      "bytes": 2076,
+      "gitBlobID": "b75709edffce0bc0472ca40da59a9cd9ae66cdcc",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/response-receipt.json",
+      "sha256": "b4a5a58e6c278f59275e04febfedd96f9b98d0ee23a2874c9c52759ed8965d4e"
+    },
+    {
+      "bytes": 717,
+      "gitBlobID": "02bca0af2fec8aff8604a4b0c6d0a7f2d17f5589",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/requests/01-nodejs.pc.in/response.body",
+      "sha256": "a1240c2a2d4a8ff5e3cec9f015da60d36d2387ac41a4a44595b24560be40bdce"
+    },
+    {
+      "bytes": 1953,
+      "gitBlobID": "66f45e9510620af58b599bcd14de612f9e4548c4",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/capture/summary.json",
+      "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+    },
+    {
+      "bytes": 5080,
+      "gitBlobID": "065ab1ce28106834993e0eb067951f0cd3c99f9f",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/closure.json",
+      "sha256": "cfc64f356fb1a0a2afb5d087a9e7058b7f53daf839a13eb73ebca7180174d9ff"
+    },
+    {
+      "bytes": 2407,
+      "gitBlobID": "110c409e92b61d93457713348f6edd4f0ef573f9",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/copy-map.json",
+      "sha256": "43a5a85729c76fe58560f849fa9644e58f094e786b71a7c4cc8d83374fea1df9"
+    },
+    {
+      "bytes": 6097,
+      "gitBlobID": "528d9802e073f8b6f8ae69c5296fc1d432b895d2",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/ledger-delta.json",
+      "sha256": "ca3ca21ed71f9b0bfba9dbe60e093c7938533a9c1243c74968d95b97805f209e"
+    },
+    {
+      "bytes": 3269,
+      "gitBlobID": "7508b6753d3f63f9e5b3de0a5cbb2a43a57af060",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/manifest.json",
+      "sha256": "6f6bc45762231b0a05dd7aecca6539f8f4dc01d6efd38fd5094d23f4fc203f5c"
+    },
+    {
+      "bytes": 5737,
+      "gitBlobID": "0b61844bf6fa01b35326d818332383e4a4d36cf9",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/outer-projection.json",
+      "sha256": "4ff674d004133ad49dbecb591da538986f30e963665d57cfac9dafa70db00e55"
+    }
+  ],
+  "schema": 1,
+  "scope": "Hash binding of saved records only; no original action replay"
+}

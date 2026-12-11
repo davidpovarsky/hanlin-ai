@@ -1,0 +1,51 @@
+{
+  "observations": [
+    {
+      "bytes": 111422,
+      "path": "../attempt-r6-read-observations/actual-package-gates-and-tools-corrected.json",
+      "sha256": "e0a017bc656169ac411e2b1c0ea443b93d0c5c72be351d36282831d7b2f46e97"
+    },
+    {
+      "bytes": 1458,
+      "path": "../attempt-r6-read-observations/actual-package-gates-and-tools.json",
+      "sha256": "07625233397355611ba9cb3a6f32ab5e16d8d778ef8b8a6e4bd19229f2fff0fa"
+    },
+    {
+      "bytes": 5681,
+      "path": "../attempt-r6-read-observations/closed-resource-identity-parity-corrected.json",
+      "sha256": "2b65ce9aeaee89ace453afb024b37c211af6c9ec31302bafed54a4738fd63240"
+    },
+    {
+      "bytes": 1756,
+      "path": "../attempt-r6-read-observations/closed-resource-identity-parity.json",
+      "sha256": "5a94121b09677d8379630e94d4f2a938e166d18fc1fd55844f68ee282a50f3a9"
+    },
+    {
+      "bytes": 2203,
+      "path": "../attempt-r6-read-observations/derived-actual-binding-checks.json",
+      "sha256": "de1baeeb99fed3e74150da997e9751d34dc07c6e808bc4e3895e011c228ac142"
+    },
+    {
+      "bytes": 88141,
+      "path": "../attempt-r6-read-observations/first-result.json",
+      "sha256": "3314d94c845a9f504ad22d5a55aac4440b5d85c6449a03936eeb7370c375d161"
+    },
+    {
+      "bytes": 29912,
+      "path": "../attempt-r6-read-observations/source-inputs-and-cleanup.json",
+      "sha256": "f386d122ca6ff41b49ed250196512de0d664f69d948b233e1127effdaa8a6ed3"
+    }
+  ],
+  "reader": {
+    "bytes": 10461,
+    "path": "../read-r6-closed-evidence.py",
+    "sha256": "77fa7ea63be4099cc1798663afa1c77f6662a50a2dbf95c876ccd2a741c209f6"
+  },
+  "review": {
+    "bytes": 158464,
+    "path": "attempt-r6-result-review.json",
+    "sha256": "5978165544573ada2246b6f22975bc1debd30ba6d2bdb30e58e48f159eab7346"
+  },
+  "schema": 1,
+  "scope": "Independent review of actual R6 closed execution; includes both preserved reviewer-only read failures and their corrections"
+}

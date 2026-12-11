@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "scope": "Static review-reader custody only",
+  "initialResult": "Source-reader completed returncode0; an overly broad changed-class body made the tool response exceed its delivery cap, so the delivered JSON was truncated. The original response/truncation metadata is preserved unchanged.",
+  "recovery": "All seven complete path objects and the full original source diff were recovered from intact JSON segments. A bounded function-only AST/input comparison supplied the missing complete26-function and7-input proof, avoiding class-body output.",
+  "reviewedCodeExecuted": false,
+  "missingBytesInvented": false,
+  "originalFailureBytesPreserved": true,
+  "transportTruncation": {
+    "response_truncated": true,
+    "original_bytes": 137880,
+    "delivered_bytes": 124441,
+    "continuation_available": false,
+    "execution_status": "completed"
+  }
+}

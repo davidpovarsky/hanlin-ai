@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_FEASIBILITY_PREPARED_NOT_EXECUTED",
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "originalSourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+  "originalPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "inspectedParentHead": "9fdf6041ce74704ab9af952e52f501a6f1280bbd",
+  "sourceFiles": {
+    "Sources/SwiptermKit/LinuxRuntime.swift": "0cc73da6149c3f11e9d88dce36da46cc0f7b73830a4d0f83f0c5570625b60616",
+    "libswipterm/network.go": "994c305ccb849546f814f6524d592aa71254112d8f6220bc491f7286d2ce9a7f",
+    "internal/netstack/stack.go": "021665b793abd381c99cbc9ae98a790971accb023995f94a1104131e8295c5a5",
+    "internal/netstack/handler.go": "72108e66fbff771fac090b249fdd8b52e03a7130aa2ca743ed1fb91a27e6bfda",
+    "internal/netstack/device_pairing.go": "ac259c4a2ff4695144afdcbd17bb0a1831a224d5bca880f62469421eda33f467"
+  },
+  "nativeReceipt": {
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/receipt.json",
+    "sha256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "executionKind": "local-native-continuation",
+    "localRunID": "hanlin-local-0804-ff770f81-20261208-02"
+  },
+  "actualLocalArchives": [
+    {
+      "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwipterm.xcframework.zip",
+      "bytes": 24432993,
+      "sha256": "9d53363bfda7854f364ee03a6d8666e3bd60ab841321a84d64ea6a01331c8757"
+    },
+    {
+      "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/payload/build/LibSwiptermKernel.xcframework.zip",
+      "bytes": 30842556,
+      "sha256": "dca7b3abf07bc22df218976b7f4623b1af37b6cd521e7b89c0af0639dbe4369b"
+    }
+  ],
+  "actualGeneratedMacOSHeader": {
+    "archiveMember": "LibSwipterm.xcframework/macos-arm64/LibSwipterm.framework/Versions/A/Headers/Libswipterm.objc.h",
+    "bytes": 5461,
+    "sha256": "3aaa5325325bf73bd1a0224070d29033a63393636dd1f75ffe1b36aa1fb5da3e",
+    "observedConstructor": "LibswiptermCreateNetwork(BOOL blockDevicePairing, NSError** error)",
+    "runtimeWiringAccepted": false
+  },
+  "rootfs": {
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/functional/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "bytes": 4043683,
+    "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
+  },
+  "actualExecutedPriorConsumer": {
+    "path": "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/evidence/native-r2/functional/HanlinLinuxUpstreamPOC",
+    "bytes": 35142120,
+    "sha256": "eb8572f5e29976a5162f50b865d260e7cfa1c11383b082347950b79d0e549c58",
+    "hashSource": "closed native receipt/owner handoff; binary not re-executed"
+  },
+  "singTun": {
+    "version": "v0.9.7-0.20261208115507-8bea429fe24d",
+    "zipSHA256": "cf91a37d0ba1d132f4e9671b6bd1eec1e0615afa7749e430d2a53504cca9730a",
+    "inspectionSource": "stack_go_inspect.go",
+    "inspectionSourceSHA256": "31cd054d08a5f6851484e97933e89ec152778a009d9f9fb44eb89576b4f7da2a",
+    "observation": "InspectContinue returns true, allowing partial prefix forwarding; no zero-byte rejection claim"
+  },
+  "actions": {
+    "compiles": 0,
+    "runtimeInvocations": 0,
+    "networkConnections": 0,
+    "upstreamMutations": 0,
+    "archiveUploads": 0
+  },
+  "plan": {
+    "runtimeProcesses": 2,
+    "runtimesPerProcess": 1,
+    "optionValues": [
+      false,
+      true
+    ],
+    "ports": [
+      49151,
+      49152
+    ],
+    "fixtureBindAddress": "127.0.0.1",
+    "guestDestination": "100.115.92.1",
+    "protocol": "TCP",
+    "integrationCases": 8,
+    "jitEnabled": false,
+    "canonicalSuiteReplayed": false
+  },
+  "accepted": {
+    "handlerPortFilter": false,
+    "swiftOptionBehavior": false,
+    "security": false,
+    "product": false,
+    "physicalDevice": false,
+    "distribution": false
+  },
+  "observedAt": "2026-12-08T15:21:07.140082+00:00"
+}

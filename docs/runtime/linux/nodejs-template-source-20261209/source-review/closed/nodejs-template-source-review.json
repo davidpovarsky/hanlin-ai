@@ -1,0 +1,442 @@
+{
+  "acceptance": {
+    "G0": false,
+    "actualDispatchAuthorizedByReviewer": false,
+    "completeCorrespondingSource": false,
+    "distribution": false,
+    "legalClearance": false,
+    "newPayloadCustody": false,
+    "runtimeProduct": false,
+    "securityClearance": false,
+    "sourceScopeReviewed": true
+  },
+  "actualFrozenInput": {
+    "inputs": [
+      {
+        "expectedBytes": null,
+        "expectedSHA256": null,
+        "expectedSHA512FromExactRecipe": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+        "filename": "nodejs.pc.in",
+        "path": "main/nodejs/nodejs.pc.in",
+        "status": "NOT_REQUESTED",
+        "url": "https://gitlab.alpinelinux.org/api/v4/projects/alpine%2Faports/repository/files/main%2Fnodejs%2Fnodejs.pc.in?ref=6bdcbceabf866c50d9253a5294be9cbe946b4288"
+      }
+    ],
+    "limits": {
+      "campaign_seconds": 600,
+      "closeout_reserve_seconds": 30,
+      "maximum_aggregate_decoded_bytes": 8388608,
+      "maximum_aggregate_response_bytes": 16777216,
+      "maximum_decoded_bytes": 1048576,
+      "maximum_owned_bytes": 67108864,
+      "maximum_requests": 1,
+      "maximum_response_bytes": 2097152,
+      "minimum_host_free_bytes": 134217728,
+      "request_seconds": 20,
+      "work_seconds": 570
+    },
+    "literalTemplateBinding": {
+      "aportsCommit": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+      "expectedSHA512FromExactRecipe": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+      "filename": "nodejs.pc.in",
+      "genericExpansion": false,
+      "literalPackageAssignment": "pkgname=nodejs",
+      "path": "main/nodejs/nodejs.pc.in",
+      "rawSourceToken": "$pkgname.pc.in",
+      "rawTokenLine": "\t$pkgname.pc.in",
+      "recipeEvaluation": false
+    },
+    "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+  },
+  "closedAtUTC": "2026-12-09T04:27:38.253283+00:00",
+  "dispatchConditions": [
+    "Root separately binds exact source/spec/review and the original outer to fresh owned paths.",
+    "Root performs the current capacity/reservation decision and explicitly authorizes one operation.",
+    "First failure is terminal; no retry, alternate request, pin substitution or broad source expansion.",
+    "Only an accepted actual-result custody record may update a later ledger delta."
+  ],
+  "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+  "executionState": {
+    "actualOutputOrOuterProbed": false,
+    "actualPayloadBytes": null,
+    "actualPayloadSHA256": null,
+    "archiveOrSignatureOperations": 0,
+    "collectorExecuted": false,
+    "collectorImported": false,
+    "payloadRequests": 0,
+    "processOrCapacityProbes": 0,
+    "rootOrSharedOwnerWrites": false,
+    "sourceOrRecipeEvaluated": false,
+    "testsRun": false
+  },
+  "findings": [
+    {
+      "evidence": "All 13 files, their source manifest, exact Git blobs and corresponding worktree bytes match. HEAD and parent match; source status was clean in the retained read. The delta is confined to the new source prefix. No historical source or result file changed.",
+      "id": "S1",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Frozen source scope and identity"
+    },
+    {
+      "evidence": "All 18 top-level helper function/class definitions and imports are byte- and AST-equal to original Node15 and UNIT6. Only five top-level assignments change: PREFIX, REPOSITORY, OUTPUT, MAX_REQUESTS and ALLOWED_FILES. All other top-level AST, entry point and helper behavior remain unchanged.",
+      "id": "S2",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Original helper/control reuse"
+    },
+    {
+      "evidence": "The new run() bytes are exactly the old run() bytes with three fixed completion/status string occurrences changed from 15 to 1. Non-string AST is equal. The author correctly documents validate_spec as structural specialization rather than claiming whole-validator literal-only equality.",
+      "id": "S3",
+      "runStringChanges": [
+        {
+          "new": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "old": "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        },
+        {
+          "new": "Exact 1-file completion required",
+          "old": "Exact 15-file completion required"
+        },
+        {
+          "new": "ALL_1_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED",
+          "old": "ALL_15_EXACT_RECIPE_SUPPORT_CONTENTS_AUTHENTICATED"
+        }
+      ],
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Exact run delta"
+    },
+    {
+      "evidence": "The validator retains the exact whole source declaration and requires one literal pkgname=nodejs declaration with complete lexical capture and literal-only interpretation. It requires exactly one raw tab-prefixed $pkgname.pc.in line and compares the frozen literal_template_binding object against one fixed source dictionary. No shell, generic interpolation, dynamic filename discovery or evaluator is introduced.",
+      "id": "S4",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Raw parameterized token is not evaluated"
+    },
+    {
+      "evidence": "The original complete 17-name checksum universe is an explicit independent set, not derived from the shrunken requested allowlist. Raw recipe checksum rows must be unique and equal the retained lexical SHA512 declaration. The exact nodejs.pc.in SHA512 receives an additional fixed equality check; all 17 identities match the closed qualification.",
+      "id": "S5",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Full checksum universe independent of selected allowlist"
+    },
+    {
+      "evidence": "ALLOWED_FILES and source_names are exactly nodejs.pc.in. The expected input list binds its original path/ref/API URL/SHA512; size and SHA256 remain null and status NOT_REQUESTED. The 15 old fixed patch names, archive name and raw remote/variable tokens remain excluded. Duplicate, URL/path, allowlist and full-list equality guards remain.",
+      "id": "S6",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "One input; prior 15/archive exclusions"
+    },
+    {
+      "evidence": "Unchanged authenticate_api retains duplicate-key rejection, strict JSON types, exact ref/commit/file/path, encoded/decoded bounds, strict base64/length/padding, content SHA256, Git blob identity, expected original-recipe SHA512 and safe-header identity checks. UTF-8 and NUL checks remain. This is future HTTPS API/byte custody, not a new signature or complete-source attestation.",
+      "id": "S7",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Inherited actual response custody checks"
+    },
+    {
+      "evidence": "Only maximum_requests decreases from 15 to 1. Existing real deadline/signal control, per-request limit, response/decoded/aggregate/storage bounds, no redirects/proxy use, first-failure closeout and no-retry/no-alternate behavior remain unchanged. Original outer is referenced, not prepared or executed by this source freeze.",
+      "id": "S8",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Finite operation and first-failure behavior"
+    },
+    {
+      "evidence": "The source adds zero custody rows. The 53-result peer/root acceptance is labeled PENDING_AT_SOURCE_PREPARATION as a historical statement. Prospective 201\u2192202 / remaining64 is conditional on baseline acceptance and a successful reviewed future collection. This review does not revise that record or promote the hypothetical classification.",
+      "id": "S9",
+      "status": "CLOSED_NO_FINDING",
+      "subject": "Historical versus future custody"
+    }
+  ],
+  "importsSHA256": "892221b725b552d07942b4394e76dd5eb32a41ee457eaf9e209a6c952540542c",
+  "limits": {
+    "campaignSeconds": 600,
+    "closeoutReserveSeconds": 30,
+    "existingCollectorMinimumHostFreeBytes": 134217728,
+    "freshRootCapacityDecisionStillRequired": true,
+    "maximumAggregateDecodedBytes": 8388608,
+    "maximumAggregateResponseBytes": 16777216,
+    "maximumDecodedFileBytes": 1048576,
+    "maximumOwnedBytes": 67108864,
+    "maximumRequests": 1,
+    "maximumResponseBytes": 2097152,
+    "originalOuterSeconds": 600,
+    "proposedOwnPlusMarginBytes": 134217728,
+    "proposedSentinelSeconds": 660,
+    "requestSeconds": 20,
+    "workSeconds": 570
+  },
+  "mechanicalHelperBindings": [
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 41,
+      "name": "StopOperation",
+      "sha256": "b836e30f3c0a8f17ff2a66da4aeb6dd88a6f874885c4fffe595e128ca9d992fc"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 48,
+      "name": "DeadlineExceeded",
+      "sha256": "035d5e1811633ab00d02bdcec5ec5a6492c7ec01970edbc217aa78ac9eb8ac3b"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 78,
+      "name": "require",
+      "sha256": "2f3ce49d01a24d0adc26599de1cb63028c7772e21ae52aeee941f5c49f4cad80"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 59,
+      "name": "sha",
+      "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 79,
+      "name": "now",
+      "sha256": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 130,
+      "name": "encoded",
+      "sha256": "04bf83f2d4ac5788e7dbce33c3ad7729c8e3ca428a135d5ae07eebb50bb9a525"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 404,
+      "name": "unique_json",
+      "sha256": "4a85eb5f266d5a208af26ab3b087075f9e32be0121a4d48cd1abb881415a76c7"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 713,
+      "name": "EvidenceWriter",
+      "sha256": "619de5759c8ddea9fea233a5a9bb6fbac963edd75bb2ce6ca7b8458e4d28c6d1"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 158,
+      "name": "save",
+      "sha256": "6e9e7229b2ab75207913b26b04073fea5b70ea2d224fcc6e577e9d2389c6b355"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 117,
+      "name": "url_for",
+      "sha256": "f7ed2e658cd2b18abec0b56456ad0e9b372c738c10266b08c01bdb114c7e637b"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 143,
+      "name": "NoRedirect",
+      "sha256": "a3efaac4f8782a98b57262978ea1f5de681e8d50e3e6cc21e4f83165a5c61b06"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 116,
+      "name": "deadline_signal",
+      "sha256": "e04b109db486560cebf13897f0af4c50baee73fb33a723916b5aac5bf8dc9563"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 114,
+      "name": "cancellation_signal",
+      "sha256": "dcf88d9d9b1a11245ed60ca9cf1611e80fff7e9aa62ace8443646106b9202edb"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 234,
+      "name": "arm",
+      "sha256": "62e6829f729aeccf89c50422a0add3b682a58bb95ace7ef3572e1d7ddd33df8a"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 478,
+      "name": "immutable_blob",
+      "sha256": "64011b6987c47e75803ad027bb84253f2ed95bef411f72bafaf74abe1fbd1440"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 4111,
+      "name": "authenticate_api",
+      "sha256": "bc7c9fcae08c7252f01e27059595dcb8a35813bfd30d9d05dc580bc6a1718e3c"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 6708,
+      "name": "request_once",
+      "sha256": "a4d6e76d6bc5b7fee27aa8de59c33c9e1dbd74e98b033f40a48a9105f0ec7239"
+    },
+    {
+      "byteAndASTEqualToNode15AndUnit6": true,
+      "bytes": 455,
+      "name": "main",
+      "sha256": "b571f107b17e3b3eed26e4338ccf6d1d878c49f4f759ae80f46a58356c3aa14a"
+    }
+  ],
+  "mechanicalSourceBindings": [
+    {
+      "bytes": 2598,
+      "gitBlob": "942405d608b4fbebe79def2b9f0b47d7a493ef4a",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/README.md",
+      "sha256": "5207dfd86a7999c31bbd83844d3eec39a32c44fde14c9949af47433d6da9c055",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 947,
+      "gitBlob": "3e81ea93c441e30a911abcb4a3728870293d4289",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/analysis/authoring-history.json",
+      "sha256": "64cf95ecdb9a4ab33634b0045c5f5a0698586362e08b0e60dc7cb269b9bed9b0",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 29760,
+      "gitBlob": "67d7678923cbd31462c60ac08d8efd6b645472e8",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/analysis/prepare-source.py.txt",
+      "sha256": "89582e29f72dce0321024c9fb0dc316b9e48e51a18380c6b952144da76bc7c96",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 33498,
+      "gitBlob": "3704be2f0183fac719ce3a47d23abd9ab2438f22",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/collect_support.py",
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 11343,
+      "gitBlob": "07be0067f0a7ce9531f95ebaa7808aac4a8d6210",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/collector-delta.patch",
+      "sha256": "db6fd575dff4437c7d21495a3b0a7f5240c3d3cdf5ab5de72e65063a10804be7",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 2205,
+      "gitBlob": "a3e7c1adfab57dfc9603335bb9f24be227ade123",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/cumulative-row-binding.json",
+      "sha256": "055fcb766ab4403106c628f6115f6c1a4017d7b1ec71c9af604fa44bcb278944",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 6112,
+      "gitBlob": "6245bedb8d31438ce567b0b97f6d0eb58b2bb943",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/literal-template-binding.json",
+      "sha256": "911b83c3fc34be4620f7f28a5978ca14065778cb8305a0d653f0e9cb7fb50aca",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 6574,
+      "gitBlob": "313530402b8df2f153783f63ae0b15ee5cfdc90b",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/original-reuse.json",
+      "sha256": "04caa617e061793e10616dac247732c6e312042c2046049bd919050ed381cd04",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 5254,
+      "gitBlob": "da461257254717610e7fb11d2338931e1dee9a2e",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/plan.json",
+      "sha256": "d8bbb8b30a1dc9cc2d3452528e3a6e61a752f184bf73a2594c68b16e8c39bb43",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 4882,
+      "gitBlob": "0e69970b8643c75c92633682024d46a5a6f63749",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/reference-bindings.json",
+      "sha256": "8275802590680ef7a7bbf426d8ccd5aee910dcafe56f2461af2aa98d9f6d63c8",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 1753,
+      "gitBlob": "5a8540eec5036bd7a0cc9efb1e31206822b38790",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/specification.json",
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 7941,
+      "gitBlob": "cba9c4d6664ae371b497143e23895383e2656a79",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/validator-delta.patch",
+      "sha256": "bb86ef7c9fbe569f454fd9105f2c39b484875b73b06722879e9421c9540261af",
+      "worktreeEqualsGit": true
+    },
+    {
+      "bytes": 2195,
+      "gitBlob": "920a78f8461f951c7ca78a3fab6bff894351b462",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/manifest.json",
+      "sha256": "9283dd9137dc3f3ffbcaac7a02c321332bf8f679589650e41165dc8dca0b0064",
+      "worktreeEqualsGit": true
+    }
+  ],
+  "readerHistory": {
+    "combinedDisplayTruncated": true,
+    "correctedStaticBindingCompleted": true,
+    "correctionRetained": true,
+    "firstAttemptStoppedBeforeItsObservationWrite": true,
+    "firstMechanicalReaderFieldMismatch": "completeOriginalChecksumUniverse was a reviewer-only guessed name; actual frozen key is entireOriginalChecksumUniverse.",
+    "noCollectorOrRequestReplay": true,
+    "recoveredFromAlreadyStoredStructuredResult": true
+  },
+  "references": {
+    "originalNode15": {
+      "collectorSHA256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+      "commit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6"
+    },
+    "originalUnit6": {
+      "collectorSHA256": "6017fd1cffa47b46995cd72091972c97df38bda3f4cc6e5e14f940075c49d9eb",
+      "commit": "8d0ae363524dfd3f16233b7bad224a4143b963a6"
+    },
+    "qualifiedRecipe": {
+      "manifestSHA256": "81897fe6cd63f3d664e319c2a68b7eabbc7620af65787f0a189f4fb2bf1a207b",
+      "reportSHA256": "d69a47744782da7e1db86c4e64a9469998541e6bd14bb0a91b9f77e9e1ac3c0b",
+      "root": "/Users/m1/builds/hanlin-linux-nodejs-pc-template-source-qualification-ff770f81",
+      "sourceMapSHA256": "7a60a42fe38259dfce8cbac413e4080683a9f2fa878add4045740392942ddfd1"
+    }
+  },
+  "retainedObservations": [
+    {
+      "bytes": 4897,
+      "path": "../observations/01-frozen-source-intake.json",
+      "sha256": "2c0f75ef945ff82666713361f5f20e29a95145153c8fc17d249203c937ec21fe"
+    },
+    {
+      "bytes": 10740,
+      "path": "../observations/02-source-bindings-and-static-parity.json",
+      "sha256": "ff378c9977758d8823f7c3b270c382d353bc330441a899737c7e538611940b00"
+    },
+    {
+      "bytes": 685,
+      "path": "../observations/02a-reader-schema-correction.json",
+      "sha256": "da64849f50200be23e626693df696330d6a46abe9f99fd7a540924e1fbe78d2f"
+    }
+  ],
+  "reviewLimitations": [
+    "Static review is not proof that the endpoint will respond or that the new collector will execute successfully.",
+    "No actual response, payload, generated receipt, current capacity or output-path absence was observed.",
+    "The scoped original helper reuse is independently checked, while historical source/result approvals remain separate.",
+    "No complete corresponding-source, legal, G0, security, runtime/product or distribution acceptance is established."
+  ],
+  "reviewer": "/root/upstream_gate",
+  "schema": 1,
+  "scope": "Independent static review of the frozen one-input Node template collector and specification. No import, test, collector invocation, request, archive/signature/native operation or live output/capacity probe.",
+  "source": {
+    "bytes": 115062,
+    "collector": {
+      "bytes": 33498,
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    "collectorDelta": {
+      "bytes": 11343,
+      "sha256": "db6fd575dff4437c7d21495a3b0a7f5240c3d3cdf5ab5de72e65063a10804be7"
+    },
+    "commit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+    "files": 13,
+    "manifest": {
+      "bytes": 2195,
+      "sha256": "9283dd9137dc3f3ffbcaac7a02c321332bf8f679589650e41165dc8dca0b0064"
+    },
+    "parent": "421f6eea391d462bfc91a185c9be1880bf649412",
+    "plan": {
+      "bytes": 5254,
+      "sha256": "d8bbb8b30a1dc9cc2d3452528e3a6e61a752f184bf73a2594c68b16e8c39bb43"
+    },
+    "prefix": "docs/runtime/linux/nodejs-template-source-20261209",
+    "specification": {
+      "bytes": 1753,
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    },
+    "worktree": "/Users/m1/builds/hanlin-linux-nodejs-template-source-ff770f81"
+  }
+}

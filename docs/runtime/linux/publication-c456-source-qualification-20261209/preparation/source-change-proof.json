@@ -1,0 +1,359 @@
+{
+  "allEightFunctionBodiesByteEqual": true,
+  "auditTemplate": {
+    "bytes": 32606,
+    "sha256": "49f6391b74a10e4c23a4d91110400f6c2405cc253e5f9e0582a04430d17d8af0"
+  },
+  "changeLabels": [
+    {
+      "after": {
+        "bytes": 33,
+        "sha256": "c599c742194a78d53df90b1227236f381e72ba4db772116d3eeadd60f190d920"
+      },
+      "before": {
+        "bytes": 82,
+        "sha256": "822776af383a2e9e1238bc2056129486c1590f199d047b3e133bd5bb446ff952"
+      },
+      "label": "unbound-r3-execution-base",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 35,
+        "sha256": "81ab824c5d2dac84ba7812e5d03b1de9d02b9510576ba610acdfbab78e3a7bbe"
+      },
+      "before": {
+        "bytes": 47,
+        "sha256": "7f332bf64924ce7ab5ba429ad1a467785c8bf256cdb1ea0fe4f730a1d91e047c"
+      },
+      "label": "unbound-final-candidate-head",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 66,
+        "sha256": "ea070374ae8e472ed2aad3201e6580eee28ef4e2ac4e16ec420f19eacd8c4f72"
+      },
+      "before": {
+        "bytes": 31,
+        "sha256": "01b6b5ca1e7567e91229279d3c8d748b2468aca6f41a546497ae9511a922753a"
+      },
+      "label": "unbound-documentationPathCount",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 49,
+        "sha256": "1ec07f918a47bf0ac816a39d6112c084d8dd3057bd29aadaa210c404d02664b3"
+      },
+      "before": {
+        "bytes": 88,
+        "sha256": "a9b7b13e88032a4c800c395d0b7294d57097bd7e1dc34b1bc33f0bff65abfcd0"
+      },
+      "label": "unbound-proposedBodySHA256",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 62,
+        "sha256": "0646880fb6401ca683e8da2973a403a1cb087e51c28406729d4648e2968f679a"
+      },
+      "before": {
+        "bytes": 93,
+        "sha256": "a93caae536fe65b7216b0240b3cfeeea1d80d6f4729061e72760da40922c7c8c"
+      },
+      "label": "unbound-custodyAuthorityPath",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 66,
+        "sha256": "202a40a6c710adcc5b2142011bff47284c6d117a1c3149632dba1c5dd0ef6b1f"
+      },
+      "before": {
+        "bytes": 92,
+        "sha256": "3b60fad62caf96ce7fcb2544397c0c33bb19cd0c486455f3c662ee723010a0f7"
+      },
+      "label": "unbound-custodyAuthoritySHA256",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 51,
+        "sha256": "83fbb9c69ae7a3907c758c02a21887bb10d024a58aa43a8a12b8a64485bd891d"
+      },
+      "before": {
+        "bytes": 24,
+        "sha256": "bb858d40e3158d311da6399088bb9e1ca5d372d59c6838266d6e04786e92cb4b"
+      },
+      "label": "unbound-custodyAccepted",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 55,
+        "sha256": "d2c04c62f7115b5f558166af8f9a500f527bf458aeaa52ce51826cbdae8c23e7"
+      },
+      "before": {
+        "bytes": 25,
+        "sha256": "610f07883959c971db10f40f29705b1e36941c6f3faaa7a6bb539d96ce091e6a"
+      },
+      "label": "unbound-custodyUnresolved",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 221,
+        "sha256": "b9e0d7411b7cd55d7de4482e000f70279bd36c9c4a78915069e5ef83dfcb0ecf"
+      },
+      "before": {
+        "bytes": 72,
+        "sha256": "650bf314b9e24c2dab366e5b42824eaa5cfa3682454e0abaa89e4f7fb4f266fb"
+      },
+      "label": "exact-r3-base-required-before-any-write",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 4196,
+        "sha256": "32c4bdd8a36761b4c87ccf86effec2a8b08f3db73043d37d8d220abe643f0976"
+      },
+      "before": {
+        "bytes": 57,
+        "sha256": "10d7d7231a94d06752b73ce77ce91aa7f66ae44e965589063f15c60bfc08ec3a"
+      },
+      "label": "separate-exact-source-qualification-before-any-write",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 223,
+        "sha256": "7f35a33b3af0b3e5e1462d7833f8b96f9b48f7cd3bc2fe5dcff041e89986fa60"
+      },
+      "before": {
+        "bytes": 87,
+        "sha256": "7414c8a3aee1740b63dcc6b8876cbb04a2008c5fd6121edf8858308f1dbfc099"
+      },
+      "label": "retain-source-qualification-in-actual-audit-evidence",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 87,
+        "sha256": "a3a1a0a77b8d13e853dc1294c1032c25e445accdd2499712fba2fca387bceb8f"
+      },
+      "before": {
+        "bytes": 110,
+        "sha256": "ddd3f92fcbe837019c3568a00a4b73bea4df44b81ddecf07696979ba3556422c"
+      },
+      "label": "source-qualified-ancestry-anchor",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 83,
+        "sha256": "22228351a5172a45711388749c847812b7e7e156d58fd6227e0ae4f7c663b994"
+      },
+      "before": {
+        "bytes": 102,
+        "sha256": "3d5475b042cb79adf91ad5990e9ece15de334a3f9d4757f9d0443324bbfe5781"
+      },
+      "label": "exact-new-source-host-tree",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 170,
+        "sha256": "6d52ad852a54c9a2ff1cd938086e12291fd13f6dc5be7f346563d23cf3173c09"
+      },
+      "before": {
+        "bytes": 63,
+        "sha256": "ba0a3cf63200e5d5c801e86c0ab74e016642f8564288663df8b11d0d8ce32a97"
+      },
+      "label": "distinct-historical-and-qualified-tree-equalities",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 102,
+        "sha256": "c30983d1b702a04735c16f13fcd6e659563969e7ccf9517932b2a12e39471429"
+      },
+      "before": {
+        "bytes": 92,
+        "sha256": "ccb8c073c0218e89d5050abce599904d2f80b9fc747de67f3e5609184f4d317d"
+      },
+      "label": "historical-1f05-root-decision-scope",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 71,
+        "sha256": "35ec0b3a608e138ba5f07ec9fb61e3af0bf6723b4eb2c7bdb9e362fec1db6e72"
+      },
+      "before": {
+        "bytes": 61,
+        "sha256": "d339ee6832db021b2197aace99a1207e717576793ca423460b91796d135b0734"
+      },
+      "label": "historical-1f05-reconciliation-scope",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 165,
+        "sha256": "156e48a442f730d4a32764c95f643bfc61f4ea37834d1b6ea90f27fca676eeee"
+      },
+      "before": {
+        "bytes": 139,
+        "sha256": "cfc68c6517cc04703cb4d9564182a7ca950d50b2f8d00666ef487e857802e94f"
+      },
+      "label": "final-tree-equality-preserves-both-identities",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 139,
+        "sha256": "86e44e2070bacbdb9768e8406ab2327829008ba8ee998eed0ee2ae6ef3bc8220"
+      },
+      "before": {
+        "bytes": 29,
+        "sha256": "9915e40e393c491ebaded189e29c5fa43e34bed3328aaa3b9857a56cf117187b"
+      },
+      "label": "accurate-owner-comparison-tree-fields",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 285,
+        "sha256": "38d7288b7fafc138f52df65ccda7fe9c139b0d31c891551f7ad984a56b5056a7"
+      },
+      "before": {
+        "bytes": 44,
+        "sha256": "433ade751feabb532e580458d123f02fbe45eeb241bd80a3164c666201388282"
+      },
+      "label": "all-six-failed-attempts-remain-failed",
+      "occurrences": 1
+    },
+    {
+      "after": {
+        "bytes": 45,
+        "sha256": "e5714c04d0ecce2e93216b776aadfc8a5ed137e748521e2bdfa4dad8d15b6290"
+      },
+      "before": {
+        "bytes": 29,
+        "sha256": "fc7e259dfc50cf2ebea238a15f58df43c5af26d6a25983b05d20bd0faba8101d"
+      },
+      "label": "accurate-scalar-captured-source-tree-claim",
+      "occurrences": 1
+    }
+  ],
+  "changedSourceClaim": "Original baseline Host tree remains 68c; qualified and captured trees must be exact a044. No comment stripping or arbitrary tree acceptance.",
+  "exactReverseSourceBytes": true,
+  "fixedSourceQualification": {
+    "hostTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+    "miniCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+    "reportManifestSHA256": "eb41c2402fb6073e8cbd4996ab9ba996774e5860e00b74a44701b7e2e02ae406",
+    "reportSHA256": "692d577ab561347729a5d2b4d71d2b82ac5afba987b4fb34b3a1d49245263181",
+    "rootDecision": {
+      "bytes": 1996,
+      "sha256": "cb76c1790fc5c91000ce17f3be68542928a9ca66aa4fc5ec602bdf829ea66e62"
+    }
+  },
+  "importsASTEqual": true,
+  "newR3OutputPathProbedOrCreated": false,
+  "originalFiniteSourceComparison": {
+    "commandCeiling": 13,
+    "oneConditionalExactFetchSeconds": 120,
+    "otherCommandSeconds": 15,
+    "retryCount": 0,
+    "seconds": 240,
+    "timeoutDrainSeconds": 5
+  },
+  "originalGuardSegments": [
+    {
+      "byteEqual": true,
+      "bytes": 3600,
+      "label": "git-inventory-ci-five-product-guards",
+      "sha256": "6324e12fc91dc49ac628aa558fd73eb5e33008bc39536953b46528c815020e5a"
+    },
+    {
+      "byteEqual": true,
+      "bytes": 1300,
+      "label": "bounded-command-helper",
+      "sha256": "346b5a94c0cd45510bddede9147944f4c87d4f07ac70f3b705d9cdb35d46bd3a"
+    },
+    {
+      "byteEqual": true,
+      "bytes": 1652,
+      "label": "whole-path-overlap-and-race-guards",
+      "sha256": "6bc7a336fafa51fa773e1714f7a6a049a45e94f216173521a0cc283bc44984b8"
+    },
+    {
+      "byteEqual": true,
+      "bytes": 2791,
+      "label": "historical-custody-and-workflow-guards",
+      "sha256": "6e6c342b3b338f08918f118f44bb2b3cdaf7b4b85ad3564d0bafdba4580931ed"
+    },
+    {
+      "byteEqual": true,
+      "bytes": 1919,
+      "label": "admission-utf8-secret-pr-body-and-remote-guards",
+      "sha256": "72c62a4b399b984d15a4001e42b235f7a8e5ea1c62fc41846d32bc66cc74463f"
+    }
+  ],
+  "priorAudit": {
+    "bytes": 27769,
+    "sha256": "ca5dc559656431f32e1370c85c12714fc686e0073ea26a26678d35d705cf482e"
+  },
+  "priorPublisher": {
+    "bytes": 3252,
+    "sha256": "0ce7de0c01b9f2661a2515bd344c7b42784b7b91470f67ff8c88e3ba22c8ab62"
+  },
+  "privateAuditDelta": {
+    "bytes": 21527,
+    "sha256": "eb4c8a09601c878d33b52c5ba50c27d9963a64af7e11c845a67e4ead5a347d0e"
+  },
+  "privatePublisherDelta": {
+    "bytes": 699,
+    "sha256": "fa6f32b1615ff089c50f126569216242d1d974f3e10e6c289aa2eaf0d7e1d2dd"
+  },
+  "privateReverseJournal": {
+    "bytes": 10147,
+    "sha256": "4c3f861bf8566df1294217da38265fca655b266badf55e173aa7a42feda07db9"
+  },
+  "publisherNonStringASTEqual": true,
+  "publisherOnlyHeadAndBaseStringsChanged": true,
+  "publisherTemplate": {
+    "bytes": 3191,
+    "sha256": "aa8e035c4df75304a07d3699ce35f1a901957715a4496e94c8896caea2af6f1d"
+  },
+  "rootOrOwnerMutation": false,
+  "schema": 1,
+  "status": "SOURCE_PREPARED_UNBOUND_NOT_EXECUTED",
+  "targetImportsTestsAndAuditExecution": false,
+  "unboundAuditSlots": [
+    "__ROOT_BIND_BODY_SHA256__",
+    "__ROOT_BIND_CANDIDATE_HEAD__",
+    "__ROOT_BIND_CUSTODY_ACCEPTED__",
+    "__ROOT_BIND_CUSTODY_AUTHORITY_PATH__",
+    "__ROOT_BIND_CUSTODY_AUTHORITY_SHA256__",
+    "__ROOT_BIND_CUSTODY_UNRESOLVED__",
+    "__ROOT_BIND_DOCUMENTATION_PATH_COUNT__",
+    "__ROOT_BIND_R3_PREPARATION_BASE__"
+  ],
+  "unboundPublisherSlots": [
+    "__ROOT_BIND_AUDIT_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_BODY_SHA256_AFTER_AUDIT__",
+    "__ROOT_BIND_CANDIDATE_HEAD__",
+    "__ROOT_BIND_R3_PREPARATION_BASE__"
+  ],
+  "unchangedTopLevelFunctions": [
+    "command",
+    "digest",
+    "git",
+    "jsave",
+    "now",
+    "re_hex",
+    "save",
+    "sha"
+  ]
+}

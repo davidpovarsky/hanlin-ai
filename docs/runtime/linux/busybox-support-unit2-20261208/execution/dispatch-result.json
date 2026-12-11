@@ -1,0 +1,54 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/busybox-support-unit2-20261208/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+    "--expected-spec-sha256",
+    "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee"
+  ],
+  "collector.stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "collector.stdout": {
+    "bytes": 6495,
+    "sha256": "16d3ff0d671ed6160fadf24042339ad69633f8dfb611e82ad36e8f84f498977e"
+  },
+  "collectorSHA256": "3b852f8217528f157f383b3537ca27d2a6a78f9690a264026fe396d81e4204d4",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "elapsedSeconds": 12.631548375,
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-busybox-support-unit2-dispatch-ff770f81/tmp"
+  },
+  "exitCode": 0,
+  "expectedCommit": "e36af9fa5cba6bcd6560e8eab0341b7a1b30ce05",
+  "finishedUTC": "2026-12-08T21:17:08.309774+00:00",
+  "independentSourceReviewSHA256": "f0bbf5821006beb1d1d75dcb1ea212c9355c358b6c88acf89cd9ea6e19b612fe",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "ownedLeaderExited": true,
+  "pgid": 40554,
+  "pid": 40554,
+  "retryCount": 0,
+  "schema": 1,
+  "sourceUnchangedAfter": true,
+  "specSHA256": "600e3e689cf36713afbdfc0e2905e66267a72b61ee3036fb828cdc23c36dffee",
+  "specUnchangedAfter": true,
+  "startedUTC": "2026-12-08T21:16:55.677440+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "UNIT2_BUSYBOX_ORDINARY_SUPPORT"
+}

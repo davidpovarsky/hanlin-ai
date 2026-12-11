@@ -1,0 +1,63 @@
+{
+  "basis": [
+    "collect matches the closed HDR function after one success-label reversal.",
+    "All 14 inspector/helper/class definitions match the controlled HDR source.",
+    "Shared deadline, loop bounds, exact membership, private trace and request/error/body/cleanup control are unchanged.",
+    "The new one-entry dictionary and plan equal root policy; no inherited destination is retained.",
+    "Original llhttp authenticator matches its already reviewed predecessor."
+  ],
+  "canonicalMethodResult": {
+    "bytes": 2199,
+    "gitBlobID": "79872f9148890a57df8558b0f9b4ee5e707d6459",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209/method-results.json",
+    "sha256": "ce7a3063056e6aedf2e17ad95b414f830c0aac242050a844a73089cbc61bbc2b"
+  },
+  "closedIndependentResultPeer": {
+    "bytes": 11529,
+    "gitBlobID": "2053dd849c8cc3471d6034699129415166cd0cc2",
+    "gitCommit": "d2367c2b0e7cc0ead661069a66473db665fd14a7",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-controls-20261209/result-review/closed/hdrhistogram-c-redirect-controls-result-review.json",
+    "sha256": "2dde0703a131602777692e9110bc9cbbf89d07acb3cf4d8b8b39a80115e51dcb"
+  },
+  "closedRawResultSHA256": "1b0a166d3281e37c9cbb11e61f81afc11b37fbe26a552eb0e52d6427e148700b",
+  "custodyAdded": 0,
+  "disposition": "INHERITED_CLOSED_TRANSPORT_EVIDENCE_WITH_NEW_PROFILE_STATIC_BINDING",
+  "historicalAcceptanceNotExtended": true,
+  "historicalHDRMethods": 17,
+  "historicalMethodNames": [
+    "test_body_read_crossing_shared_deadline_cannot_accept_even_at_eof",
+    "test_declared_compressed_oversize_is_refused_before_body_read",
+    "test_digest_matching_fixture_with_wrong_root_is_refused_by_original_inspector",
+    "test_each_exact_allowed_location_reaches_final_digest_and_inspection",
+    "test_incomplete_declared_body_is_not_checksummed_or_inspected",
+    "test_location_over_cap_retains_only_bounded_identity",
+    "test_missing_duplicate_empty_and_nonascii_location_fields_fail_closed",
+    "test_nonexact_locations_are_refused_without_normalization_or_connection",
+    "test_original_header_limit_precedes_location_follow",
+    "test_original_url_direct_200_keeps_checksum_and_inspector",
+    "test_other_statuses_do_not_follow_and_keep_original_error_prefix_bound",
+    "test_recipe_digest_gate_precedes_rename_and_archive_inspection",
+    "test_second_redirect_is_refused_without_a_third_attempt",
+    "test_second_response_uses_remaining_budget_not_a_fresh_120_seconds",
+    "test_shared_deadline_expiry_before_second_connection_stops",
+    "test_transport_exception_is_retained_without_retry",
+    "test_unknown_length_never_reads_past_original_compressed_cap"
+  ],
+  "newTargetImports": 0,
+  "newTestMethodsAuthored": 0,
+  "newTestsRun": 0,
+  "notEstablished": [
+    "Real HTTP, DNS, TLS or an upstream archive",
+    "Real recipe/API/reference authentication and original recipe SHA-512",
+    "main, original outer, Git/clean-HEAD admission and process-group controls",
+    "Actual SIGALRM timing, actual output directories or host resource/capacity behavior",
+    "Product, full-suite, controlled-version, source-to-binary, legal, security or distribution acceptance",
+    "Any new llhttp profile execution or provider behavior.",
+    "The fixed new Location being returned by the provider.",
+    "The whole Node archive fitting unchanged compressed, expanded, member or notice caps."
+  ],
+  "productAcceptance": false,
+  "proof": "reuse-analysis.json",
+  "schema": 1
+}

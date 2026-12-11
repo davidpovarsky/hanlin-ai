@@ -1,0 +1,1020 @@
+[
+  {
+    "aggregatePCPU": 0.0,
+    "aggregateRSSBytes": 622592,
+    "at": "2026-12-08T13:14:20.273626+00:00",
+    "elapsedSeconds": 0.001976374999999919,
+    "freeDiskBytes": 42158608384,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 679600128,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 622592,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "RNs"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 13.8,
+    "aggregateRSSBytes": 81412096,
+    "at": "2026-12-08T13:14:25.433469+00:00",
+    "elapsedSeconds": 5.161834708000001,
+    "freeDiskBytes": 42006290432,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 834273280,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 13.8,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 31997952,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "compile",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52285,
+        "ppid": 52033,
+        "rssBytes": 25362432,
+        "started": "Tue Dec 8 14:14:25 2026",
+        "state": "RN"
+      },
+      {
+        "command": "compile",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52286,
+        "ppid": 52033,
+        "rssBytes": 22970368,
+        "started": "Tue Dec 8 14:14:25 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 106.10000000000001,
+    "aggregateRSSBytes": 503185408,
+    "at": "2026-12-08T13:14:30.710433+00:00",
+    "elapsedSeconds": 10.438819916999998,
+    "freeDiskBytes": 41803456512,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1036120064,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 11386880,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 6.7,
+        "pgid": 52031,
+        "pid": 52430,
+        "ppid": 52429,
+        "rssBytes": 43253760,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "RN"
+      },
+      {
+        "command": "Python",
+        "pcpu": 99.4,
+        "pgid": 52031,
+        "pid": 52431,
+        "ppid": 52429,
+        "rssBytes": 415350784,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 466.8000000000001,
+    "aggregateRSSBytes": 1221427200,
+    "at": "2026-12-08T13:14:35.949793+00:00",
+    "elapsedSeconds": 15.678210917,
+    "freeDiskBytes": 41660575744,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1175396352,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 9.1,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 320061440,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52512,
+        "ppid": 52429,
+        "rssBytes": 15794176,
+        "started": "Tue Dec 8 14:14:34 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 83.6,
+        "pgid": 52031,
+        "pid": 52518,
+        "ppid": 52512,
+        "rssBytes": 88539136,
+        "started": "Tue Dec 8 14:14:34 2026",
+        "state": "RN"
+      },
+      {
+        "command": "xcodebuild",
+        "pcpu": 23.5,
+        "pgid": 52031,
+        "pid": 52582,
+        "ppid": 52429,
+        "rssBytes": 114212864,
+        "started": "Tue Dec 8 14:14:34 2026",
+        "state": "UN"
+      },
+      {
+        "command": "SWBBuildService",
+        "pcpu": 36.3,
+        "pgid": 52695,
+        "pid": 52695,
+        "ppid": 52582,
+        "rssBytes": 23412736,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "UN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.6,
+        "pgid": 52031,
+        "pid": 52726,
+        "ppid": 52429,
+        "rssBytes": 15515648,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.4,
+        "pgid": 52031,
+        "pid": 52727,
+        "ppid": 52429,
+        "rssBytes": 15515648,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 58.0,
+        "pgid": 52031,
+        "pid": 52728,
+        "ppid": 52726,
+        "rssBytes": 81772544,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 58.6,
+        "pgid": 52031,
+        "pid": 52729,
+        "ppid": 52727,
+        "rssBytes": 71598080,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 1.6,
+        "pgid": 52031,
+        "pid": 52732,
+        "ppid": 52429,
+        "rssBytes": 15532032,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 46.6,
+        "pgid": 52031,
+        "pid": 52734,
+        "ppid": 52732,
+        "rssBytes": 54837248,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 1.3,
+        "pgid": 52031,
+        "pid": 52735,
+        "ppid": 52429,
+        "rssBytes": 15515648,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "(clang)",
+        "pcpu": 43.8,
+        "pgid": 52031,
+        "pid": 52737,
+        "ppid": 52735,
+        "rssBytes": 58343424,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 1.0,
+        "pgid": 52031,
+        "pid": 52738,
+        "ppid": 52429,
+        "rssBytes": 15515648,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 40.6,
+        "pgid": 52031,
+        "pid": 52740,
+        "ppid": 52738,
+        "rssBytes": 51101696,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 2.1,
+        "pgid": 52031,
+        "pid": 52742,
+        "ppid": 52429,
+        "rssBytes": 15548416,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 20.2,
+        "pgid": 52031,
+        "pid": 52743,
+        "ppid": 52742,
+        "rssBytes": 45219840,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "(clang)",
+        "pcpu": 1.5,
+        "pgid": 52031,
+        "pid": 52744,
+        "ppid": 52429,
+        "rssBytes": 15482880,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 1.4,
+        "pgid": 52031,
+        "pid": 52745,
+        "ppid": 52429,
+        "rssBytes": 15515648,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "(clang)",
+        "pcpu": 17.1,
+        "pgid": 52031,
+        "pid": 52746,
+        "ppid": 52744,
+        "rssBytes": 49086464,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 18.3,
+        "pgid": 52031,
+        "pid": 52747,
+        "ppid": 52745,
+        "rssBytes": 46415872,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 1.2,
+        "pgid": 52031,
+        "pid": 52748,
+        "ppid": 52429,
+        "rssBytes": 15499264,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52749,
+        "ppid": 52748,
+        "rssBytes": 28196864,
+        "started": "Tue Dec 8 14:14:35 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 79.1,
+    "aggregateRSSBytes": 466518016,
+    "at": "2026-12-08T13:14:41.225369+00:00",
+    "elapsedSeconds": 20.953790249999997,
+    "freeDiskBytes": 41585397760,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1318043648,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 320110592,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "gomobile",
+        "pcpu": 1.7,
+        "pgid": 52031,
+        "pid": 53062,
+        "ppid": 52429,
+        "rssBytes": 12517376,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "SN"
+      },
+      {
+        "command": "xcrun",
+        "pcpu": 0.3,
+        "pgid": 52031,
+        "pid": 53079,
+        "ppid": 53062,
+        "rssBytes": 4390912,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "SN"
+      },
+      {
+        "command": "sh",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 53080,
+        "ppid": 53079,
+        "rssBytes": 2490368,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "SN"
+      },
+      {
+        "command": "xcodebuild",
+        "pcpu": 77.0,
+        "pgid": 52031,
+        "pid": 53081,
+        "ppid": 53080,
+        "rssBytes": 93814784,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 105.30000000000001,
+    "aggregateRSSBytes": 480837632,
+    "at": "2026-12-08T13:14:46.505952+00:00",
+    "elapsedSeconds": 26.234410333,
+    "freeDiskBytes": 41570213888,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1338277888,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 320110592,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "gomobile",
+        "pcpu": 0.9,
+        "pgid": 52031,
+        "pid": 53062,
+        "ppid": 52429,
+        "rssBytes": 14925824,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 36.4,
+        "pgid": 52031,
+        "pid": 53369,
+        "ppid": 53062,
+        "rssBytes": 32325632,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "RN"
+      },
+      {
+        "command": "go",
+        "pcpu": 34.6,
+        "pgid": 52031,
+        "pid": 53371,
+        "ppid": 53062,
+        "rssBytes": 32079872,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 33.4,
+        "pgid": 52031,
+        "pid": 53372,
+        "ppid": 53062,
+        "rssBytes": 32178176,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53508,
+        "ppid": 53372,
+        "rssBytes": 0,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "?NE"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53513,
+        "ppid": 53372,
+        "rssBytes": 0,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "?NE"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53515,
+        "ppid": 53371,
+        "rssBytes": 14139392,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "RN"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53518,
+        "ppid": 53369,
+        "rssBytes": 1409024,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "RN"
+      },
+      {
+        "command": "compile",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53519,
+        "ppid": 53371,
+        "rssBytes": 475136,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 78.0,
+    "aggregateRSSBytes": 712278016,
+    "at": "2026-12-08T13:14:51.935529+00:00",
+    "elapsedSeconds": 31.664003707999996,
+    "freeDiskBytes": 41184514048,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1724030976,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 320110592,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "gomobile",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53062,
+        "ppid": 52429,
+        "rssBytes": 14925824,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 19.1,
+        "pgid": 52031,
+        "pid": 53369,
+        "ppid": 53062,
+        "rssBytes": 34668544,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 18.4,
+        "pgid": 52031,
+        "pid": 53371,
+        "ppid": 53062,
+        "rssBytes": 35160064,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 19.4,
+        "pgid": 52031,
+        "pid": 53372,
+        "ppid": 53062,
+        "rssBytes": 35520512,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "RN"
+      },
+      {
+        "command": "compile",
+        "pcpu": 21.1,
+        "pgid": 52031,
+        "pid": 54410,
+        "ppid": 53369,
+        "rssBytes": 97681408,
+        "started": "Tue Dec 8 14:14:51 2026",
+        "state": "RN"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54438,
+        "ppid": 53371,
+        "rssBytes": 35553280,
+        "started": "Tue Dec 8 14:14:51 2026",
+        "state": "RN"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54439,
+        "ppid": 53372,
+        "rssBytes": 34062336,
+        "started": "Tue Dec 8 14:14:51 2026",
+        "state": "RN"
+      },
+      {
+        "command": "compile",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54440,
+        "ppid": 53369,
+        "rssBytes": 34537472,
+        "started": "Tue Dec 8 14:14:51 2026",
+        "state": "RN"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54441,
+        "ppid": 53371,
+        "rssBytes": 19087360,
+        "started": "Tue Dec 8 14:14:51 2026",
+        "state": "RN"
+      },
+      {
+        "command": "(compile)",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54442,
+        "ppid": 53372,
+        "rssBytes": 17776640,
+        "started": "Tue Dec 8 14:14:51 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 18.4,
+    "aggregateRSSBytes": 769294336,
+    "at": "2026-12-08T13:14:57.293331+00:00",
+    "elapsedSeconds": 37.021811291999995,
+    "freeDiskBytes": 40729595904,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 2173042688,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 320110592,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "gomobile",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 53062,
+        "ppid": 52429,
+        "rssBytes": 14925824,
+        "started": "Tue Dec 8 14:14:40 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.7,
+        "pgid": 52031,
+        "pid": 53369,
+        "ppid": 53062,
+        "rssBytes": 34734080,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.8,
+        "pgid": 52031,
+        "pid": 53371,
+        "ppid": 53062,
+        "rssBytes": 35438592,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.9,
+        "pgid": 52031,
+        "pid": 53372,
+        "ppid": 53062,
+        "rssBytes": 35717120,
+        "started": "Tue Dec 8 14:14:46 2026",
+        "state": "SN"
+      },
+      {
+        "command": "cgo",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54736,
+        "ppid": 53369,
+        "rssBytes": 7323648,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54737,
+        "ppid": 54736,
+        "rssBytes": 15564800,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54738,
+        "ppid": 54736,
+        "rssBytes": 15613952,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 11.5,
+        "pgid": 52031,
+        "pid": 54739,
+        "ppid": 54738,
+        "rssBytes": 105857024,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.9,
+        "pgid": 52031,
+        "pid": 54740,
+        "ppid": 54737,
+        "rssBytes": 27115520,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "cgo",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54741,
+        "ppid": 53371,
+        "rssBytes": 7487488,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "cgo",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54742,
+        "ppid": 53372,
+        "rssBytes": 7602176,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "(clang)",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54744,
+        "ppid": 54741,
+        "rssBytes": 15548416,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 54746,
+        "ppid": 54742,
+        "rssBytes": 15400960,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "(clang)",
+        "pcpu": 1.5,
+        "pgid": 52031,
+        "pid": 54748,
+        "ppid": 54744,
+        "rssBytes": 41811968,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 1.4,
+        "pgid": 52031,
+        "pid": 54750,
+        "ppid": 54746,
+        "rssBytes": 26591232,
+        "started": "Tue Dec 8 14:14:56 2026",
+        "state": "SN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54754,
+        "ppid": 54742,
+        "rssBytes": 4456448,
+        "started": "Tue Dec 8 14:14:57 2026",
+        "state": "RN"
+      },
+      {
+        "command": "clang",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 54755,
+        "ppid": 54741,
+        "rssBytes": 4800512,
+        "started": "Tue Dec 8 14:14:57 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  },
+  {
+    "aggregatePCPU": 49.2,
+    "aggregateRSSBytes": 355827712,
+    "at": "2026-12-08T13:15:02.691905+00:00",
+    "elapsedSeconds": 42.420405667,
+    "freeDiskBytes": 40983654400,
+    "memoryFreePercent": 72,
+    "ownAllocatedStorageBytes": 1974583296,
+    "ownedProcesses": [
+      {
+        "command": "time",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52031,
+        "ppid": 51928,
+        "rssBytes": 1081344,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SNs"
+      },
+      {
+        "command": "go",
+        "pcpu": 0.0,
+        "pgid": 52031,
+        "pid": 52033,
+        "ppid": 52031,
+        "rssBytes": 32112640,
+        "started": "Tue Dec 8 14:14:20 2026",
+        "state": "SN"
+      },
+      {
+        "command": "build_libswipterm",
+        "pcpu": 0.1,
+        "pgid": 52031,
+        "pid": 52429,
+        "ppid": 52033,
+        "rssBytes": 320323584,
+        "started": "Tue Dec 8 14:14:28 2026",
+        "state": "SN"
+      },
+      {
+        "command": "ditto",
+        "pcpu": 49.1,
+        "pgid": 52031,
+        "pid": 55016,
+        "ppid": 52429,
+        "rssBytes": 2310144,
+        "started": "Tue Dec 8 14:15:02 2026",
+        "state": "RN"
+      }
+    ],
+    "ownerProcessGroup": 52031
+  }
+]

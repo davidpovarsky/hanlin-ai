@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796771101.2841759,
+    "duration_s": 130.9,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T23:07:12.234417+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_6e32b232e219",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": 1, \"startedUTC\": \"2026-12-08T23:05:01.439255+00:00\", \"finishedUTC\": \"2026-12-08T23:07:12.223823+00:00\", \"elapsedSeconds\": 130.784546041, \"ownedPID\": 22207, \"exitCode\": 1, \"outerTimedOut\": false, \"signalsSent\": [], \"ownedLeaderReaped\": true, \"stdoutSHA256\": \"f0a5d17cf42bd638c4ab4b635ec05e1bc7e26a60df45b4c76db19602975ab45d\", \"stderrSHA256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"sourceSHA256After\": \"7ff3983fc51390488b47846e11f32d4ab5b3cae2ff992328067f8ff77b3d1128\", \"specSHA256After\": \"7a7f15dd1222e459356914587c39a53e5a6ecb837d54bb9a30ebfd2d9f87f3a7\", \"automaticRetry\": false, \"innerSummarySHA256\": \"6af3cf7078c0fa395c590ef5e91f8c7fb7deaaa67d12a2916697d9271db760b6\", \"innerOutcome\": {\"status\": \"FAILED\", \"failed_phase\": \"single-owned-simulator-boot\", \"error\": \"RuntimeError: simulator-readiness failed: exit=-9, timed_out=True; see /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/receipts\", \"duration_seconds\": 130.594563958, \"owned_device\": {\"name\": \"HanlinLinuxPOC-0804-ff770f81-3fedf22c4ff2\", \"path\": \"/Users/m1/Library/Developer/CoreSimulator/Devices/0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD\", \"runtime\": \"com.apple.CoreSimulator.SimRuntime.iOS-27-0\", \"udid\": \"0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD\"}, \"cleanup\": {\"complete\": true, \"delete_erase_or_restart_requested\": false, \"errors\": [], \"final_owned_device_allocated_bytes\": 474611712, \"final_owned_device_state\": \"Shutdown\", \"finished_at\": \"2026-12-08T23:07:12.078842+00:00\", \"observed_owned_identities\": [{\"command\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-package --package-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3 --scratch-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages --cache-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageCache --config-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageConfig --security-path /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/PackageSecurity --manifest-cache local --skip-update --disable-prefetching --disable-netrc --disable-keychain --disable-scm-to-registry-transformation --resolver-fingerprint-checking strict --enable-signature-validation --verbose -j 2 resolve\", \"pgid\": 22242, \"pid\": 22242, \"ppid\": 22207, \"rss_bytes\": 17776640, \"started\": \"Wed Dec 9 00:05:02 2026\"}, {\"command\": \"(hanlin-linux-sim)\", \"pgid\": 22263, \"pid\": 22263, \"ppid\": 22242, \"rss_bytes\": 32768, \"started\": \"Wed Dec 9 00:05:03 2026\"}, {\"command\": \"unzip -t /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/artifacts/swiptermkit/LibSwipterm/LibSwipterm.xcframework.zip\", \"pgid\": 22300, \"pid\": 22300, \"ppid\": 22242, \"rss_bytes\": 2342912, \"started\": \"Wed Dec 9 00:05:05 2026\"}, {\"command\": \"unzip -t /Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r3/SourcePackages/artifacts/swiptermkit/LibSwiptermKernel/LibSwiptermKernel.xcframework.zip\", \"pgid\": 22301, \"pid\": 22301, \"ppid\": 22242, \"rss_bytes\": 2342912, \"started\": \"Wed Dec 9 00:05:05 2026\"}, {\"command\": \"/Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/bin/simctl bootstatus 0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD -b\", \"pgid\": 22343, \"pid\": 22343, \"ppid\": 22207, \"rss_bytes\": 17006592, \"started\": \"Wed Dec 9 00:05:07 2026\"}], \"other_devices_targeted\": false, \"owned_udid\": \"0A12CCBB-B7DB-42F7-9A8E-7A18C38AFDBD\", \"remaining_matching_identities\": [], \"started_at\": \"2026-12-08T23:07:07.747155+00:00\"}, \"executed_test\": null}}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-08T23:05:01.336603+00:00",
+    "status": "succeeded",
+    "timeout_s": 700,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

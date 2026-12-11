@@ -1,0 +1,184 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1Approved": false,
+    "actualCollectionAuthorized": false,
+    "collection": "NOT_RUN_BY_THIS_PROJECTION",
+    "completeCorrespondingSource": false,
+    "completeNoticeInventory": false,
+    "distributionAllowed": false,
+    "freshCapacityClaim": false,
+    "licenseClearance": false,
+    "newCollectorOrDownloaderAuthored": false,
+    "newCustodyRows": 0,
+    "productAcceptance": false,
+    "securityClearance": false,
+    "sourceMetadataQualificationOnly": true
+  },
+  "actions": {
+    "actualOutputOrOuterDirectoryProbes": 0,
+    "archiveBodyReads": 0,
+    "archiveExtractionOrParsing": 0,
+    "archiveRequests": 0,
+    "collectorImportsOrRuns": 0,
+    "hostResourceOrProcessJobProbes": 0,
+    "keyImportOrSignature": 0,
+    "native": 0,
+    "sourceOrPatchExecution": 0,
+    "tests": 0
+  },
+  "author": "/root/mac2_inventory",
+  "authoritativeReferences": {
+    "currentAcceptedRoot": {
+      "bytes": 49097,
+      "gitBlobID": "06a4af623da2eea132c9e596e8268c4fcd00322c",
+      "gitCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+      "path": "docs/runtime/linux/alpine-key18-results-20261209/root-intake.json",
+      "sha256": "d9eb9dc3bb62c3cd965a8af1b3d84b0f22b44d480abc60f94cca6e3d1e573f4f"
+    },
+    "originalInstalledSBOM": {
+      "bytes": 321447,
+      "gitBlobID": "5ddb51051af3b680ad55125c864d165d0dbb2283",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/runtime-apk-sbom.json",
+      "sha256": "ad786157f25cc2ee14245daa1e1b349b02361d8ae297cd5088ddb6913d1ce1b4"
+    },
+    "originalSourceLedger": {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  },
+  "baseline": {
+    "acceptedRows": 222,
+    "asOfRootCommit": "dc0f39119ea3d089b4876a32008c7959a59c6bab",
+    "historical202And204LabelsPreserved": true,
+    "newCustodyRows": 0,
+    "otherRemainingRows": 12,
+    "selectedDistinctAndDisjoint": true,
+    "selectedUnresolvedArchiveRows": 32,
+    "sourceTimeWholeUniverseCustodyLabelsNotRewritten": true,
+    "totalRows": 266,
+    "unresolvedRows": 44
+  },
+  "closedAtUTC": "2026-12-09T06:04:51.749498+00:00",
+  "counts": {
+    "formatHints": {
+      "bzip2_tar_filename_hint": 2,
+      "gzip_tar_filename_hint": 18,
+      "xz_tar_filename_hint": 8,
+      "zip_filename_hint": 4
+    },
+    "icuBinaryData": 2,
+    "icuData": 1,
+    "origins": 28,
+    "otherReleaseOrSourceDistribution": 29,
+    "rows": 32
+  },
+  "disposition": "SAFE_FIXED_32_ARCHIVE_METADATA_PROJECTION_NO_NEW_CUSTODY",
+  "formatAndCapacity": {
+    "APKPackageSizeNotUsedAsSourceSize": true,
+    "actualFormatChecked": false,
+    "currentOriginalGzipParserEligibleForConsideration": 18,
+    "formatHintsOnly": {
+      "bzip2_tar": 2,
+      "gzip_tar": 18,
+      "xz_tar": 8,
+      "zip": 4
+    },
+    "noCurrentHostCapacityMeasured": true,
+    "noLargerLimitsChosen": true,
+    "notSupportedByCurrentGzipParser": 14,
+    "sourceCompressedOrExpandedSizesKnown": false
+  },
+  "hashGuarantee": "Each proposed body must match the exact SHA512 declared in its retained authenticated aports recipe. This qualification has not received a body, computed its SHA256, verified a remote signature or established an immutable upstream archive/Git identity.",
+  "historicalCandidate": {
+    "bytes": 2847,
+    "logicalLabel": "historical next-source-preparation candidate",
+    "sha256": "456d7589daf0242a6956a257b28176f7f08f50d83160236b78e5b9a539cb9ea2",
+    "sourceTimeOnly": true
+  },
+  "mappingRetention": {
+    "currentDisjointness": "analysis/current222-disjointness.json",
+    "fixedMap": "analysis/fixed32-archive-mappings.json",
+    "fortyOriginPrivateLocalPathFieldsOmitted": 118,
+    "fullFixed32BytesExact": true,
+    "historicalArchivePrivatePathFieldsOmitted": 1,
+    "lineage": "analysis/original-lineage-limits-and-gaps.json",
+    "wholeUniverseMap": "analysis/forty-origin-installed-recipe-checksum-map.json"
+  },
+  "materialBlockers": [
+    "All32 archive bodies, compressed and expanded sizes, HTTP status/redirect behavior, layout and notice members remain unobserved.",
+    "Fourteen filename hints are outside the currently reviewed gzip/tar-only parser. No format expansion or larger cap was selected.",
+    "The original strict direct-HTTPS route rejects redirects and non200 status. Exact original URLs must remain unchanged; current redirect behavior is unknown.",
+    "Every eventual archive profile needs exact source identity, expected root and notice qualification plus root review, fresh host admission and one-operation authorization.",
+    "Most URLs name versions/tags or release assets. The llhttp URL embeds a full commit literal, but no remote Git object was verified; its archive declaration covers a Node tree and selected source subtree remains unobserved.",
+    "The ICU data and binary-data archives remain distinct from ICU sources; receipt of data alone would not establish corresponding-source completeness."
+  ],
+  "npmNoticeQualification": {
+    "actualRootUnobserved": true,
+    "installedAPKNotProofOfCompleteBundledNotices": true,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFiles": 32,
+    "originalNoticeLimitsUnchanged": true,
+    "packageRootCandidate": "package",
+    "recipeBuildDirectoryLiteral": "$srcdir/package",
+    "retainedRecipeBehavior": "The retained recipe text moves a top-level LICENSE in package() and declares removal of bundled node_modules license/AUTHORS/README candidates in prepare(); this text was not evaluated or executed.",
+    "scope": "Historical fixed mapping only; later separate root-owned npm source work is outside this projection.",
+    "unknownNoticeCountRequiresFirstFailureOnOverflow": true
+  },
+  "originalLedgerBinding": {
+    "bytes": 529853,
+    "exactAuthenticationObjects": 40,
+    "exactRecipeTextObjects": 40,
+    "installedPackages": 56,
+    "originalMethodOnlyLexicalRecords": 2,
+    "origins": 40,
+    "retainedGitTextObjects": 118,
+    "separateLexicalObjects": 38,
+    "wholeLiteralChecksumRows": 266
+  },
+  "priorOperations": {
+    "GNU12OtherOwnerNotRequalified": true,
+    "nineAlreadyReferencedArchiveRowsExcluded": true,
+    "previousArchiveBodiesNotOpened": true,
+    "previousFailuresUnchanged": true,
+    "rejectedAWKReproducerExcluded": true
+  },
+  "qualificationMethod": {
+    "fixedURLAndAliasTableOnly": true,
+    "literalRecipeAndChecksumIdentityBound": true,
+    "noGeneralShellEvaluation": true,
+    "noLiveTagOrRedirectResolution": true,
+    "noNewArchiveIdentityComputed": true,
+    "noRuntimeEnvironmentValueUsed": true,
+    "rawInitialSourceDeclarationsAndAuxiliaryAssignmentsRetained": true,
+    "sixAuxiliaryMappingCasesExplicit": [
+      "bash",
+      "expat",
+      "gcc",
+      "hdrhistogram-c",
+      "llhttp",
+      "sqlite"
+    ],
+    "wholePerOriginChecksumUniverseRetained": true
+  },
+  "schema": 1,
+  "scope": "Publish only fixed mappings and saved-source provenance for the previously qualified 32 archive declarations. This projection performs no retrieval, parser run, source evaluation, trust operation or new profile authoring.",
+  "sourceAndDataSeparation": {
+    "allArchiveContents": "UNOBSERVED",
+    "binaryDataNotRelabeledAsSource": true,
+    "icuDataDeclarations": 1,
+    "icuPrebuiltBinaryDataDeclarations": 2,
+    "otherReleaseOrSourceDistributionDeclarations": 29,
+    "sourceCorrespondence": "UNOBSERVED"
+  },
+  "sourceQualification": {
+    "bytes": 7358,
+    "closedAtUTC": "2026-12-09T05:35:16.939909+00:00",
+    "disposition": "FIXED_32_ARCHIVE_DECLARATION_METADATA_QUALIFIED_PAYLOADS_UNOBSERVED",
+    "sha256": "2b2cfc1338bb48d1d2ee8d714cfa366ab8504b84f17d00b90246b321fe179c1b"
+  }
+}

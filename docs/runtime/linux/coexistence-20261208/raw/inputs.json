@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+  "upstreamRevision": "9b6bfa2dd81067757c0c2b771ced948a5cda1ec6",
+  "nodeCatalogSHA256": "c43be9d4b0558cac48e460243a696d06edd60c26a6ba427188528ecaa2ea591b",
+  "nodeCatalogRelease": "sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d",
+  "node": {
+    "archive": "NodeMobile.xcframework.zip",
+    "bytes": 62632862,
+    "checksum": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+    "installPath": "Vendor/NodeMobile/NodeMobile.xcframework",
+    "kind": "xcframework",
+    "libraries": [
+      {
+        "architectures": [
+          "arm64"
+        ],
+        "binary": "ios-arm64-simulator/NodeMobile.framework/NodeMobile",
+        "binarySHA256": "353324c68fe2dc42053477277fdc4cc48147a381b8b507f041e64f1201b293f0",
+        "identifier": "ios-arm64-simulator",
+        "platform": "ios",
+        "variant": "simulator"
+      },
+      {
+        "architectures": [
+          "arm64"
+        ],
+        "binary": "ios-arm64/NodeMobile.framework/NodeMobile",
+        "binarySHA256": "ef6d5474b4cabeb359a1a3167a2eadc2218601ea0615e5f77856c28b784a0235",
+        "identifier": "ios-arm64",
+        "platform": "ios",
+        "variant": null
+      }
+    ],
+    "root": "NodeMobile.xcframework",
+    "target": "NodeMobile",
+    "url": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-daa3e80bc593c49502bf9a3bddce895e34b9a4abccb14d1182895f9b270c490d/NodeMobile.xcframework.zip"
+  },
+  "originalSources": {
+    "Package.swift": {
+      "sha256": "ad2caff908adbb2bb26064e8b705c3b536f92ca0df4eb3ff96e6472fe241e7b9",
+      "bytes": 1024,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682"
+    },
+    "Tests/CoexistenceTests/OriginalEngineCoexistenceTests.swift": {
+      "sha256": "44c331a862812b5e0a3d11e1269a80c2a678a92ebfa79ac02724e58e5dc4d5f3",
+      "bytes": 21808,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682"
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Package.swift": {
+      "sha256": "ec559b80d6970b3c9487a7171c752d0c9184efae1dfc0c7b2181c7a23a185e8f",
+      "bytes": 882,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.mm": {
+      "sha256": "6cedab2e09c86ced071553b171baf5ae916c2bc9a3820b3c77ce2b1a5625ed06",
+      "bytes": 3160,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRunner.h": {
+      "sha256": "f6ae805d989dbd8f633360efc4482c936a0ebc4e0a14180934540c1ab23fa876",
+      "bytes": 209,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    },
+    "AI_HLY/Downstream/RuntimeCore/Node/Native/NodeRuntimeBridge.swift": {
+      "sha256": "8f272880dd25ba961714b8520b8bfa979e5863745063f06a7aa034d2b0dea397",
+      "bytes": 949,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    },
+    "Vendor/NodeMobile/Package.swift": {
+      "sha256": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61",
+      "bytes": 342,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    },
+    "Vendor/NodeMobile/LICENSE.md": {
+      "sha256": "2c4a8f4065fc2925786e7791d945336f2d4bdb070cb5f20f9f9abedf844db879",
+      "bytes": 1269,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    },
+    "Vendor/NodeMobile/THIRD_PARTY_NOTICES.md": {
+      "sha256": "c222a36d32d95011ba206960400bf1d66ba4326c25866cb54cef2d7bf4e93cf2",
+      "bytes": 727,
+      "sourceCommit": "337bbd241ebe7115c381bae14c8eb7faf5381682",
+      "unchangedOriginalSource": true
+    }
+  },
+  "hostArchive": {
+    "source": "/Users/m1/builds/hanlin-app160-original-host-8c41bf36/native-source01/build/runtime-host/RuntimeHostResources.zip",
+    "retained": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/inputs/RuntimeHostResources.zip",
+    "sha256": "ca2f2d9744ce3e7d6a44c9bb34168234ebc3b9be206840bc7767eada293d66be",
+    "bytes": 82005404,
+    "sourceIdentity": [
+      16777232,
+      129827469,
+      82005404,
+      1796714188511595522,
+      1796726436698865860
+    ]
+  },
+  "hostSourceFiles": [
+    {
+      "path": "PEGJS-LICENSE.txt",
+      "sha256": "e56890ff38a31e1adc0617f57c23056289dd27a9ff6263eaf6137dacd1253d9d"
+    },
+    {
+      "path": "UNICODE-LICENSE.txt",
+      "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+    },
+    {
+      "path": "apple-type-overlays.mjs",
+      "sha256": "4b85b41438aa30a21c9459c6ed0c67ef7983fcdde596d06f995792f71e9245bd"
+    },
+    {
+      "path": "apply-host-dependency-patches.mjs",
+      "sha256": "ad74dbf9ffdf23d8fe0a75905f11cf52760a0d815e601813fea9bab1aa2d5d96"
+    },
+    {
+      "path": "cli-preload.mjs",
+      "sha256": "f1443f786a3fe2e80c735c819242c311399f666cbaf80c6d89813e2903e5a833"
+    },
+    {
+      "path": "diagnostic-worker.mjs",
+      "sha256": "2b7d4ecd3651521ccef6b3860ca13ba530e03b040e627c96f1e6ec87ffb95ddc"
+    },
+    {
+      "path": "execution-context.mjs",
+      "sha256": "ab9d145b80ffcae8f4e8fccd02e4c8f5db67f15dae57f5cacea49ed84424e4c7"
+    },
+    {
+      "path": "execution-input.mjs",
+      "sha256": "127a06f12bb687736c0e28a7fd0a8f6e060325d4b518e487ed37c0bef8b5c3b0"
+    },
+    {
+      "path": "execution-jobs.mjs",
+      "sha256": "2a0f274b8a7e63512fdd53df3f713abfa717a8e6cec8c373d96ed131d3bb98b6"
+    },
+    {
+      "path": "execution-modules.mjs",
+      "sha256": "3a581b4f68a80b39ae013a0e345d973146533551eb1d6166e09cf970357e0252"
+    },
+    {
+      "path": "execution-worker.mjs",
+      "sha256": "92e0368e0ab09270c8ab3f0a4c989b570c0f7bebb0d2a41fda35b7efb9e993f1"
+    },
+    {
+      "path": "fetch-compatibility.mjs",
+      "sha256": "e1c2bdbe192a2d9b3f0e0aed7141796d91a730d76ce8746015eef1e4a5fff483"
+    },
+    {
+      "path": "global-package-manager.mjs",
+      "sha256": "8a6e55845061cad50c7a8bb8ff4ec98714f83de261c51d1c8bca6d223116c010"
+    },
+    {
+      "path": "global-package-state.mjs",
+      "sha256": "1ec7ffe20def4025cec4d228b8432c9d9950d01ccdf5b076a3c4b92dd3a16a5c"
+    },
+    {
+      "path": "host-dependency-patches.json",
+      "sha256": "adff17c32c653f0e3b99db277f42718218fb1a19c03a0c158079fceee873fba8"
+    },
+    {
+      "path": "host.mjs",
+      "sha256": "a1bf74d62317fcfb96dac86dbd0b1919e0473962d431f08e08aa5f6a718c953f"
+    },
+    {
+      "path": "lifecycle-executor.mjs",
+      "sha256": "f989f12f516ab4e9ef4bc2471ba0603cc566716d746444ab5364c1f415653c92"
+    },
+    {
+      "path": "lifecycle-planner.mjs",
+      "sha256": "7e8937094fed66ae25fbdac8bfc3fd5a91779855a51bbe2f97517d313e137b58"
+    },
+    {
+      "path": "mcp-framing.mjs",
+      "sha256": "6c558bb28dae24ea4582450a0af7067bbbb7cee9d675e6ccb047ce3140eebffb"
+    },
+    {
+      "path": "mcp-package-generations.mjs",
+      "sha256": "67b608d52a7bdc7dea854c50e777ab4d466517958903bcc746a13e98a132d96c"
+    },
+    {
+      "path": "miniapp-assistant-tools.mjs",
+      "sha256": "afde743e5675ce7ad35bb64a686ad599802efcd9ec26af607879cb43a9f19943"
+    },
+    {
+      "path": "miniapp-authoring.mjs",
+      "sha256": "91acc5b9ef6f5dabd5a879173166f972a18da95384115645f22d5727ff591967"
+    },
+    {
+      "path": "miniapp-component-outline.mjs",
+      "sha256": "dca8577d6714a95c56398af188f6b3f2db3e91c16a56a2aa5ad43ac8e1c64145"
+    },
+    {
+      "path": "miniapp-visual-bindings.mjs",
+      "sha256": "fdfa080b6bbf98ba2d8beada557ad2056fb3f77890fe818da3cac956f6cb4f2f"
+    },
+    {
+      "path": "miniapp-visual-composition.mjs",
+      "sha256": "93fa3c7184f71e7979846a0f7ea6d32949730b55772dd41bd7645a86555e7b6c"
+    },
+    {
+      "path": "miniapp-visual-property-insertion.mjs",
+      "sha256": "95c90151842e265940bce99c5d6d26d0f39260dc39a24d829c30513ae75809bc"
+    },
+    {
+      "path": "miniapp-visual-structure.mjs",
+      "sha256": "f16ae1954465c3e8289a8cdc41b8fc8287f450bd78c7fbfacb223678d4a6feb1"
+    },
+    {
+      "path": "miniapp-visual-structured-values.mjs",
+      "sha256": "714dd6ebc8ab0d42a37e250345067d16a6b2ce8b47e3333283edda02f09f9e00"
+    },
+    {
+      "path": "native-commands.mjs",
+      "sha256": "352a093ac98735d06c4b03c8660f7618d04857603b6fb589a062a4441bfa0988"
+    },
+    {
+      "path": "network-diagnostics.mjs",
+      "sha256": "e8cda97ae01cae485138c1f9d01f246935ece9c26da3cfd5f94e09bd08c6bc26"
+    },
+    {
+      "path": "optional-lifecycle.mjs",
+      "sha256": "1f668656e67d4be59536fd606f7ab92ef2587d45d3f9fc1fb509eedd3a8134ba"
+    },
+    {
+      "path": "package-compatibility.mjs",
+      "sha256": "32424b3a6e153d655677c524e85ab6b96a1085941d7d356906cfe3dfd609cd45"
+    },
+    {
+      "path": "package-installer.mjs",
+      "sha256": "fbc7c68aafafdbc8b80a8ff70466ab0d2b780a733975d4442a887cb7a884ee05"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "4a1f2ecaae83c3f68cb02b605c03323260bc4bbb32923865d5c654be5736c7b4"
+    },
+    {
+      "path": "package-validation.mjs",
+      "sha256": "b95da83e38ee55603712c17fed092232c8f23a13ce7c86d3bba1c450d185560c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1794af1338974e7f024e67daceb586fb0b7d897a702ce26ab66b690d41e20968"
+    },
+    {
+      "path": "portable-shell.mjs",
+      "sha256": "2059b49ae6e86d45d8533e2a2bd66e2f9604307c73b3784f04c370f8c87b91f3"
+    },
+    {
+      "path": "runtime-capabilities.mjs",
+      "sha256": "43bd9d0fe8696a9578ec6df30b5c7e86b7f265c77013ee11f1bd28234180b2fa"
+    },
+    {
+      "path": "runtime-command-broker.mjs",
+      "sha256": "4e208da349560179aa791745fa415b077b5e4ea463008154b2f377833036dffc"
+    },
+    {
+      "path": "runtime-command-client.mjs",
+      "sha256": "621af880e349fd99b6ec888e0d8cefa0fa4b447c64d96a7216c4d8d2803d1bc7"
+    },
+    {
+      "path": "runtime-command-resolution.mjs",
+      "sha256": "827f8862daff087ab3526ff713c9014b3f87593a28b987ef072094ba2a540328"
+    },
+    {
+      "path": "runtime-dependency-overrides.json",
+      "sha256": "20f62dcb9696e3c85825bf4297bff5af7527b87dd19bc290daabeea78077dea8"
+    },
+    {
+      "path": "runtime-probe.mjs",
+      "sha256": "8f6c140c337ea0524747450162ce8a712bc9c0142e305ad6fc3c24de2ba442b7"
+    },
+    {
+      "path": "server-worker.mjs",
+      "sha256": "53255b3b3d1cd77671219afa2dde6440636250804b3719e32b2d50e2add8a2d1"
+    },
+    {
+      "path": "typescript-compiler.mjs",
+      "sha256": "5087914fff6d01aa9c264d99c6620aa45f70cf55630261590fc696bb952b95b7"
+    },
+    {
+      "path": "warning-diagnostics.mjs",
+      "sha256": "b2d4111e9f22f2ae9c1ef61716040646b9e1e5aa7f93d4b7fc2a16ae3fe73d08"
+    },
+    {
+      "path": "workspace-types.mjs",
+      "sha256": "ab2fb5e77dff9ebfba65dc211d7183e1b0ffe0f38225e290cc48c87cbdfd8873"
+    }
+  ],
+  "rootfs": {
+    "source": "/Users/m1/builds/hanlin-linux-sim-poc-ff770f81/Tests/SwiptermSimulatorTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "retained": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/package/Tests/CoexistenceTests/Resources/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+    "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "bytes": 4043683,
+    "sourceIdentity": [
+      16777232,
+      129927379,
+      4043683,
+      1796725125470764893,
+      1796728125131721874
+    ]
+  },
+  "upstreamArchives": {
+    "LibSwipterm": {
+      "source": "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native/verified-candidate-inputs/LibSwipterm.xcframework.zip",
+      "retained": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/inputs/LibSwipterm.xcframework.zip",
+      "sha256": "1dae450aa51a29b36ae74c08282f45301d38ac8bce53854c262cec42ab9b9f19",
+      "bytes": 24421698,
+      "sourceIdentity": [
+        16777232,
+        130167526,
+        24421698,
+        1796733224701960371,
+        1796733224701960371
+      ]
+    },
+    "LibSwiptermKernel": {
+      "source": "/Users/m1/builds/hanlin-linux-candidate-0802-ff770f81/native/verified-candidate-inputs/LibSwiptermKernel.xcframework.zip",
+      "retained": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/inputs/LibSwiptermKernel.xcframework.zip",
+      "sha256": "bc50f0f0b4aa5dd27713a70a975c5ba9ceb1c677d41cf0abd039ebd0d4411896",
+      "bytes": 30842705,
+      "sourceIdentity": [
+        16777232,
+        130167527,
+        30842705,
+        1796733225708619475,
+        1796733225708619475
+      ]
+    }
+  },
+  "nodeArchive": {
+    "source": "/Users/m1/builds/hanlin-app160-original-host-8c41bf36/native-input-cache01/catalog/4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597-NodeMobile.xcframework.zip",
+    "retained": "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/inputs/NodeMobile.xcframework.zip",
+    "sha256": "4961d30c9f061d04f6ba7ab02e16505b4e6100a4aedc43a3f27d57fb29ff5597",
+    "bytes": 62632862,
+    "sourceIdentity": [
+      16777232,
+      129827545,
+      62632862,
+      1796707788811880100,
+      1796726442120616608
+    ]
+  },
+  "nodeExpanded": {
+    "members": 20,
+    "expandedBytes": 199527974
+  },
+  "hostExpanded": {
+    "members": 28859,
+    "expandedBytes": 357504530
+  },
+  "freeBytesBefore": 50175627264,
+  "cpythonExecuted": false,
+  "productAcceptance": false
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "xcodebuild",
+    "-resolvePackageDependencies",
+    "-scheme",
+    "HanlinLinuxCoexistencePOC-Package",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/SourcePackages",
+    "-packageCachePath",
+    "/Users/m1/builds/hanlin-linux-coexistence-ff770f81/native/PackageCache"
+  ],
+  "startedAt": "2026-12-08T12:45:24.462187+00:00",
+  "timeoutSeconds": 240,
+  "ownedPID": 41768,
+  "ownedProcessGroup": 41768,
+  "timedOut": false,
+  "finishedAt": "2026-12-08T12:45:36.902472+00:00",
+  "seconds": 12.440346709,
+  "exitCode": 0,
+  "stdoutSHA256": "9b929880176b49ca23653f7f08129d06106bdb13dc249631f526f67679027979",
+  "stderrSHA256": "7e07065649f2fcf4f5ef39ff55fe175c55ecb627214abf26f0d909be62ba7b6c",
+  "stdoutBytes": 1151,
+  "stderrBytes": 146
+}

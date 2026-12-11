@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/check_busybox_hunks.py", line 111, in <module>
+    main()
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/check_busybox_hunks.py", line 97, in main
+    for file in parse(path.read_text()):
+  File "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/check_busybox_hunks.py", line 56, in parse
+    raise ValueError('hunk line counts mismatch: ' + hunk['header'])
+ValueError: hunk line counts mismatch: @@ -2662,6 +2665,7 @@ static int awk_sub(node *rn, const char *repl, int nm, var *src, var *dest /*,in

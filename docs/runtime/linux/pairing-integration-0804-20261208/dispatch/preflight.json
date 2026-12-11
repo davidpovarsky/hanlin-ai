@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-08T16:06:35.782362+00:00",
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/memory_pressure",
+        "-Q"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 64%\n"
+    },
+    {
+      "command": [
+        "/usr/sbin/sysctl",
+        "hw.memsize",
+        "hw.ncpu",
+        "vm.swapusage"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "hw.memsize: 17179869184\nhw.ncpu: 10\nvm.swapusage: total = 2048.00M  used = 1120.62M  free = 927.38M  (encrypted)\n"
+    },
+    {
+      "command": [
+        "/usr/bin/vm_stat"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    96437.\nPages active:                                 130199.\nPages inactive:                               416674.\nPages speculative:                             11648.\nPages throttled:                                   0.\nPages wired down:                             182294.\nPages purgeable:                                 293.\n\"Translation faults\":                    54044065085.\nPages copy-on-write:                      1705110078.\nPages zero filled:                       22642744791.\nPages reactivated:                        3160368889.\nPages purged:                              179692014.\nFile-backed pages:                            481456.\nAnonymous pages:                               77065.\nPages stored in compressor:                   583464.\nPages occupied by compressor:                 177777.\nDecompressions:                           2881056582.\nCompressions:                             4200740526.\nPageins:                                  2681605426.\nPageouts:                                   10854297.\nSwapins:                                    42407066.\nSwapouts:                                   51074441.\n"
+    }
+  ],
+  "controllerPID": 20180,
+  "freeDiskBytes": 61504806912,
+  "memoryBytes": 17179869184,
+  "memoryPressureReportedFreePercent": 64,
+  "nativeExecutionStarted": false,
+  "peerReviewSHA256": "65db2007faa2158720d8cb57749edc5ff05c7cb30493fd36592fb1df320197e7",
+  "sourceCommit": "32d65fb4ca3ddd1893a9b5b59af616e1819285d6",
+  "sourceFilesSHA256": {
+    "Sources/HanlinLinuxUpstreamPOC/main.swift": "4054cb485374c2ba31d71fcb416f61326b894c212953e2baf14acf670f78aaf8",
+    "candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "pairing_driver.py": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+    "rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "run_poc.py": "5df43af7cfd11b240d76f0ceed5ddb446a28462b5feb9239cb1980d16af2934c",
+    "vmm_driver.py": "f6c5d24f8ef24ff0c8e918338b131f236e43c86f6bfb90215b9fba47baa980f3"
+  },
+  "specSHA256": "93a4107d117397e1c787811f73d77d6c0ecc9b10a4da6c13d989d1cb2341c60e",
+  "status": "CAPACITY_AND_IDENTITY_GUARDS_PASSED",
+  "trackedSourceStatus": "",
+  "workspace": "/Users/m1/builds/hanlin-linux-pairing-0804-ff770f81",
+  "workspaceExists": false,
+  "workspaceResolvesExactly": true
+}

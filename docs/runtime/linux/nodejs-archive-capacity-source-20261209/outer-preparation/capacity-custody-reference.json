@@ -1,0 +1,56 @@
+{
+  "authorityReuse": "Previously retained exact authority identity; no authority review or ledger reconstruction was replayed.",
+  "capacityArithmetic": {
+    "additionalFreeMarginBytes": 67108864,
+    "collectorOwnEnvelopePlusMarginBytes": 1946157056,
+    "collectorOwnEnvelopePlusMarginMiB": 1856,
+    "compressedMiB": 160,
+    "expandedMiB": 1536,
+    "inventoryMiB": 8,
+    "listedStorageComponentsSumBytes": 1790967808,
+    "listedStorageComponentsSumMiB": 1708,
+    "noticeAggregateMiB": 4,
+    "originalAdditionalFreeMarginMiB": 64,
+    "ownedCapBytes": 1879048192,
+    "ownedCapMiB": 1792,
+    "remainingWithinOwnedCapBytes": 88080384,
+    "remainingWithinOwnedCapMiB": 84
+  },
+  "capacityObservationPerformed": false,
+  "capacityProposal": {
+    "bytes": 3877,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-archive-capacity-source-ff770f81/docs/runtime/linux/nodejs-archive-capacity-source-20261209/capacity-and-admission.json",
+    "sha256": "ba67c5081f20e5cd045a1cb059912ab856526d5745ab16584546d689272f7f0b"
+  },
+  "collectorChangedCapsAlreadyReviewed": {
+    "compressedMiB": 160,
+    "expandedMiB": 1536,
+    "ownedMiB": 1792
+  },
+  "fitOrSuccessfulCollectionEstablished": false,
+  "historicalCanonical237Authority": {
+    "bytes": 10890,
+    "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+    "gitCommit": "2db52f5ff6862d42e8d82089abd14b350e44bf13",
+    "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+    "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+  },
+  "laterLimitFailureRemainsTerminal": true,
+  "newAuthorizationOrSchedulerMechanismAdded": false,
+  "newCustodyRows": 0,
+  "noSourceCountersRelabeled": true,
+  "oldFirstAttemptFailureAndSourceHistoryUnchanged": true,
+  "outerNumericCapsChanged": false,
+  "schema": 1,
+  "separateRootAdmission": {
+    "collectorOwnSpaceCheckAloneIsNotRootAdmission": true,
+    "currentCapacityObserved": false,
+    "existing18GBHostFreeFloorRetained": true,
+    "floorEnforcementOwner": "Root must retain the existing floor with its original byte interpretation and fresh capacity/other-owner coordination; this source adds no substitute host gate.",
+    "freshInputAndResourceAuthorizationRequired": true,
+    "otherOwnersAndActiveWorkloadMustBeAccountedFor": true,
+    "requiredBeforeAnyActualOperation": true
+  },
+  "sourceTimeAccepted": 237,
+  "sourceTimeUnresolved": 29
+}

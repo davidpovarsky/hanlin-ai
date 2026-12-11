@@ -1,0 +1,2207 @@
+{
+  "mcp": {
+    "false-ack-terminal": {
+      "frames": [
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "d698016d-607a-478f-ba0d-d8a34e5f4bae",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "cd04e855-3ec1-428b-95aa-c5661e2fa576",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "next-4e980f7c-97ac-46fa-8061-187475567743",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        }
+      ],
+      "http": [
+        {
+          "bodyKeys": [
+            "serverID",
+            "packageRoot",
+            "entryPoint",
+            "arguments",
+            "environment"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/3dad5477-6100-49ca-9cd6-84085fcea627/start",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "running"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/3dad5477-6100-49ca-9cd6-84085fcea627/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/41e71975-e57e-49ad-9b40-4b084f27553e",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145645,
+            "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/3dad5477-6100-49ca-9cd6-84085fcea627/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145649,
+            "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [],
+          "method": "POST",
+          "route": "/v1/executions/923e8816-baf9-4f67-80ce-7477d4a35b20/cancel",
+          "status": 200,
+          "value": {
+            "cancelled": false,
+            "resultPresent": false
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145649,
+            "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/3dad5477-6100-49ca-9cd6-84085fcea627/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145653,
+            "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/41e71975-e57e-49ad-9b40-4b084f27553e",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145645,
+            "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145649,
+            "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145653,
+            "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "generation"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/3dad5477-6100-49ca-9cd6-84085fcea627/stop",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "stopped"
+          }
+        }
+      ],
+      "ipcShapes": [
+        {
+          "type": "host-ready",
+          "valueKeys": [
+            "port",
+            "nodeVersion",
+            "protocolVersion",
+            "modulePolicyHooksAvailable"
+          ]
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "restored",
+          "valueKeys": null
+        }
+      ],
+      "journals": [
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145653,
+          "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "382cbfd8-a5f9-409b-b3d7-9bfca2a78c01",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145645,
+          "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "41e71975-e57e-49ad-9b40-4b084f27553e",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145649,
+          "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "923e8816-baf9-4f67-80ce-7477d4a35b20",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        }
+      ],
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrorCount": 0,
+        "generation": 1,
+        "hostKeys": null,
+        "jobsType": "list",
+        "keys": [
+          "serverID",
+          "generation",
+          "node",
+          "host",
+          "jobs",
+          "childExit",
+          "cleanupErrors"
+        ],
+        "serverID": "3dad5477-6100-49ca-9cd6-84085fcea627"
+      }
+    },
+    "header-is-not-submission": {
+      "frames": [
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "72afe852-f3e0-44c4-84d0-9e1b287c4448",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "6b31c47d-85c0-4cb8-bf07-5627fb1df4bd",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        }
+      ],
+      "http": [
+        {
+          "bodyKeys": [
+            "serverID",
+            "packageRoot",
+            "entryPoint",
+            "arguments",
+            "environment"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/7469ca18-139e-41c9-abba-95b118e81932/start",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "running"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/7469ca18-139e-41c9-abba-95b118e81932/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145076,
+            "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/7469ca18-139e-41c9-abba-95b118e81932/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/7469ca18-139e-41c9-abba-95b118e81932/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/8fa7ce11-5837-4638-a025-ca71f09092b8",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145083,
+            "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/6393d2d0-6863-4049-a09e-f997067e9029",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145087,
+            "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145076,
+            "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/6393d2d0-6863-4049-a09e-f997067e9029",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145087,
+            "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/8fa7ce11-5837-4638-a025-ca71f09092b8",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145083,
+            "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "generation"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/7469ca18-139e-41c9-abba-95b118e81932/stop",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "stopped"
+          }
+        }
+      ],
+      "ipcShapes": [
+        {
+          "type": "host-ready",
+          "valueKeys": [
+            "port",
+            "nodeVersion",
+            "protocolVersion",
+            "modulePolicyHooksAvailable"
+          ]
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "armed",
+          "valueKeys": null
+        },
+        {
+          "type": "held-before-stdin",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "restored",
+          "valueKeys": null
+        }
+      ],
+      "journals": [
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145087,
+          "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "6393d2d0-6863-4049-a09e-f997067e9029",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145076,
+          "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "821db45b-d9aa-4e0d-8c6e-a124c731e5a9",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145083,
+          "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "8fa7ce11-5837-4638-a025-ca71f09092b8",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        }
+      ],
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrorCount": 0,
+        "generation": 1,
+        "hostKeys": null,
+        "jobsType": "list",
+        "keys": [
+          "serverID",
+          "generation",
+          "node",
+          "host",
+          "jobs",
+          "childExit",
+          "cleanupErrors"
+        ],
+        "serverID": "7469ca18-139e-41c9-abba-95b118e81932"
+      }
+    },
+    "joined-cancel": {
+      "frames": [
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "f3f8ceb3-13f7-4f0e-bdc8-566121f3df4f",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "sibling-3f2c5ad3-19a2-4b23-b832-7e7d52de5496",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "next-b80715c7-5481-4855-ae6c-c6a4c696671d",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        }
+      ],
+      "http": [
+        {
+          "bodyKeys": [
+            "serverID",
+            "packageRoot",
+            "entryPoint",
+            "arguments",
+            "environment"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/start",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "running"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145262,
+            "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": [],
+          "method": "POST",
+          "route": "/v1/executions/469e543c-7ad9-4167-a39f-20b6b0e9ee23/cancel",
+          "status": 200,
+          "value": {
+            "cancelled": true,
+            "resultPresent": false
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145269,
+            "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/893f4453-9ae8-4934-bb53-226cb044b2cd",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145272,
+            "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "completedAt": 1796779145274,
+            "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+              "exitCode": 1,
+              "wasCancelled": true
+            },
+            "resultPresent": true,
+            "state": "cancelled"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/3b812393-dae9-4382-9510-793f88be49df",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145278,
+            "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145262,
+            "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "completedAt": 1796779145274,
+            "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+              "exitCode": 1,
+              "wasCancelled": true
+            },
+            "resultPresent": true,
+            "state": "cancelled"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145269,
+            "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/893f4453-9ae8-4934-bb53-226cb044b2cd",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145272,
+            "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/3b812393-dae9-4382-9510-793f88be49df",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145278,
+            "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "generation"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/214b58ba-8ab9-4dd3-b26b-85e128b7b724/stop",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "stopped"
+          }
+        }
+      ],
+      "ipcShapes": [
+        {
+          "type": "host-ready",
+          "valueKeys": [
+            "port",
+            "nodeVersion",
+            "protocolVersion",
+            "modulePolicyHooksAvailable"
+          ]
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "armed",
+          "valueKeys": null
+        },
+        {
+          "type": "held-before-stdin",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "restored",
+          "valueKeys": null
+        }
+      ],
+      "journals": [
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145278,
+          "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "3b812393-dae9-4382-9510-793f88be49df",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145262,
+          "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "41c3f5e5-99ab-429e-a7a3-0b593bd271ce",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": true,
+          "completedAt": 1796779145274,
+          "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "469e543c-7ad9-4167-a39f-20b6b0e9ee23",
+            "exitCode": 1,
+            "wasCancelled": true
+          },
+          "resultPresent": true,
+          "state": "cancelled"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145272,
+          "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "893f4453-9ae8-4934-bb53-226cb044b2cd",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145269,
+          "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "95f65341-6e91-40ad-a569-7ae7d21d0cf8",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        }
+      ],
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrorCount": 0,
+        "generation": 1,
+        "hostKeys": null,
+        "jobsType": "list",
+        "keys": [
+          "serverID",
+          "generation",
+          "node",
+          "host",
+          "jobs",
+          "childExit",
+          "cleanupErrors"
+        ],
+        "serverID": "214b58ba-8ab9-4dd3-b26b-85e128b7b724"
+      }
+    },
+    "joined-interrupt": {
+      "frames": [
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "dd3b83de-992e-4f19-83bb-da35194c5470",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "sibling-725e3e84-15f4-4ca9-8413-51c26a87f44b",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "next-12ecbc37-6d99-483e-a6b8-24469f769664",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        }
+      ],
+      "http": [
+        {
+          "bodyKeys": [
+            "serverID",
+            "packageRoot",
+            "entryPoint",
+            "arguments",
+            "environment"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/start",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "running"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145454,
+            "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": [
+            "reason"
+          ],
+          "method": "POST",
+          "route": "/v1/executions/001efea7-e313-4f50-87cf-a0639b5c03ae/interrupt",
+          "status": 200,
+          "value": {
+            "interruptionRequested": true,
+            "resultPresent": false
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+            "interruptionReason": "Original operation owner interrupted",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145461,
+            "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/0bd63283-943f-4a80-80e2-0211ca00b16b",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145465,
+            "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "completedAt": 1796779145467,
+            "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+            "interruptionReason": "Original operation owner interrupted",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+              "exitCode": 1,
+              "wasCancelled": true
+            },
+            "resultPresent": true,
+            "state": "interrupted"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/de56addc-8649-4f2c-b7df-de48464c3a21",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145470,
+            "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145454,
+            "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "completedAt": 1796779145467,
+            "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+            "interruptionReason": "Original operation owner interrupted",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+              "exitCode": 1,
+              "wasCancelled": true
+            },
+            "resultPresent": true,
+            "state": "interrupted"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145461,
+            "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/0bd63283-943f-4a80-80e2-0211ca00b16b",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145465,
+            "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/de56addc-8649-4f2c-b7df-de48464c3a21",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145470,
+            "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "generation"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/5df49aba-0f70-4d6d-9171-c5726f5bc1e3/stop",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "stopped"
+          }
+        }
+      ],
+      "ipcShapes": [
+        {
+          "type": "host-ready",
+          "valueKeys": [
+            "port",
+            "nodeVersion",
+            "protocolVersion",
+            "modulePolicyHooksAvailable"
+          ]
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "armed",
+          "valueKeys": null
+        },
+        {
+          "type": "held-before-stdin",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "restored",
+          "valueKeys": null
+        }
+      ],
+      "journals": [
+        {
+          "cancellationRequested": true,
+          "completedAt": 1796779145467,
+          "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+          "interruptionReason": "Original operation owner interrupted",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "001efea7-e313-4f50-87cf-a0639b5c03ae",
+            "exitCode": 1,
+            "wasCancelled": true
+          },
+          "resultPresent": true,
+          "state": "interrupted"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145465,
+          "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "0bd63283-943f-4a80-80e2-0211ca00b16b",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145461,
+          "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "41461f2e-a3fc-4792-94fe-65a3d2b20a83",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145454,
+          "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "ac7ae9b8-2f2a-4d0b-a68e-b93021a81f54",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145470,
+          "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "de56addc-8649-4f2c-b7df-de48464c3a21",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        }
+      ],
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrorCount": 0,
+        "generation": 1,
+        "hostKeys": null,
+        "jobsType": "list",
+        "keys": [
+          "serverID",
+          "generation",
+          "node",
+          "host",
+          "jobs",
+          "childExit",
+          "cleanupErrors"
+        ],
+        "serverID": "5df49aba-0f70-4d6d-9171-c5726f5bc1e3"
+      }
+    },
+    "missing-and-failed-ack": {
+      "frames": [
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "fd2ccbcc-ffd5-4666-a1f4-96e5eac25fb9",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": null,
+          "method": "notifications/fixture-observed",
+          "requestId": null,
+          "tool": null
+        },
+        {
+          "id": "unaffected-6c5bcb1f-ff8e-431b-b411-08184ad6f695",
+          "method": null,
+          "requestId": null,
+          "tool": null
+        }
+      ],
+      "http": [
+        {
+          "bodyKeys": [
+            "serverID",
+            "packageRoot",
+            "entryPoint",
+            "arguments",
+            "environment"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/1f33174d-8295-4dd1-900b-2bbebaae5234/start",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "running"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/1f33174d-8295-4dd1-900b-2bbebaae5234/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/b717ef96-aee8-4860-9386-36566bd6f20a",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145825,
+            "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/d7eb1cbb-595e-4e06-b223-94618f000a80",
+          "status": 404,
+          "value": {
+            "resultPresent": false
+          }
+        },
+        {
+          "bodyKeys": [],
+          "method": "POST",
+          "route": "/v1/executions/d7eb1cbb-595e-4e06-b223-94618f000a80/cancel",
+          "status": 400,
+          "value": {
+            "resultPresent": false
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/d7eb1cbb-595e-4e06-b223-94618f000a80",
+          "status": 200,
+          "value": {
+            "cancellationRequested": true,
+            "executionID": "d7eb1cbb-595e-4e06-b223-94618f000a80",
+            "memoryOnlyFailure": true,
+            "neverStarted": false,
+            "resultPresent": false,
+            "state": "interrupted"
+          }
+        },
+        {
+          "bodyKeys": [
+            "executionID",
+            "generation",
+            "data",
+            "detached"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/1f33174d-8295-4dd1-900b-2bbebaae5234/stdin",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+            "resultPresent": false,
+            "state": "queued"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/528a05a2-81fa-4d26-b12f-b064633475fa",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145832,
+            "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/b717ef96-aee8-4860-9386-36566bd6f20a",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145825,
+            "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": null,
+          "method": "GET",
+          "route": "/v1/executions/528a05a2-81fa-4d26-b12f-b064633475fa",
+          "status": 200,
+          "value": {
+            "cancellationRequested": false,
+            "completedAt": 1796779145832,
+            "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+            "result": {
+              "didTimeOut": false,
+              "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+              "exitCode": 0,
+              "wasCancelled": false
+            },
+            "resultPresent": true,
+            "state": "completed"
+          }
+        },
+        {
+          "bodyKeys": [
+            "generation"
+          ],
+          "method": "POST",
+          "route": "/v1/servers/1f33174d-8295-4dd1-900b-2bbebaae5234/stop",
+          "status": 200,
+          "value": {
+            "resultPresent": false,
+            "state": "stopped"
+          }
+        }
+      ],
+      "ipcShapes": [
+        {
+          "type": "host-ready",
+          "valueKeys": [
+            "port",
+            "nodeVersion",
+            "protocolVersion",
+            "modulePolicyHooksAvailable"
+          ]
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "terminal-published",
+          "valueKeys": null
+        },
+        {
+          "type": "restored",
+          "valueKeys": null
+        }
+      ],
+      "journals": [
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145832,
+          "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "528a05a2-81fa-4d26-b12f-b064633475fa",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        },
+        {
+          "cancellationRequested": false,
+          "completedAt": 1796779145825,
+          "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+          "result": {
+            "didTimeOut": false,
+            "executionID": "b717ef96-aee8-4860-9386-36566bd6f20a",
+            "exitCode": 0,
+            "wasCancelled": false
+          },
+          "resultPresent": true,
+          "state": "completed"
+        }
+      ],
+      "ownership": {
+        "childExit": {
+          "code": null,
+          "signal": "SIGTERM"
+        },
+        "cleanupErrorCount": 0,
+        "generation": 1,
+        "hostKeys": null,
+        "jobsType": "list",
+        "keys": [
+          "serverID",
+          "generation",
+          "node",
+          "host",
+          "jobs",
+          "childExit",
+          "cleanupErrors"
+        ],
+        "serverID": "1f33174d-8295-4dd1-900b-2bbebaae5234"
+      }
+    }
+  },
+  "scope": "Token-free projection of exact custody-listed MCP semantics; original bodies/authorization/raw commands remain private",
+  "terminalShapes": {
+    "g4-node-lifecycle": {
+      "dictKeys": {
+        "notified": [
+          "telegram",
+          "resend"
+        ],
+        "notify_spec": []
+      },
+      "keys": [
+        "id",
+        "type",
+        "source",
+        "severity",
+        "tool",
+        "host",
+        "status",
+        "exit_code",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "duration_s",
+        "error",
+        "output_truncated",
+        "timeout_s",
+        "read",
+        "notified",
+        "notify_spec",
+        "output"
+      ],
+      "scalarFields": {
+        "created_at": 1796778800.340835,
+        "duration_s": 2.02,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-09T01:13:22.400803+00:00",
+        "host": "host_4b47bdb65d00e49d",
+        "id": "job_6063e702db23",
+        "output_truncated": false,
+        "read": true,
+        "severity": "info",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "started_at": "2026-12-09T01:13:20.385233+00:00",
+        "status": "succeeded",
+        "timeout_s": 240,
+        "tool": "script_run",
+        "type": "job_result"
+      }
+    },
+    "g4-node-mcp-ordering": {
+      "dictKeys": {
+        "notified": [
+          "telegram",
+          "resend"
+        ],
+        "notify_spec": []
+      },
+      "keys": [
+        "id",
+        "type",
+        "source",
+        "severity",
+        "tool",
+        "host",
+        "status",
+        "exit_code",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "duration_s",
+        "error",
+        "output_truncated",
+        "timeout_s",
+        "read",
+        "notified",
+        "notify_spec",
+        "output"
+      ],
+      "scalarFields": {
+        "created_at": 1796779144.5291948,
+        "duration_s": 1.6,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-09T01:19:06.175852+00:00",
+        "host": "host_4b47bdb65d00e49d",
+        "id": "job_e9696a653f4d",
+        "output_truncated": false,
+        "read": true,
+        "severity": "info",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "started_at": "2026-12-09T01:19:04.577911+00:00",
+        "status": "succeeded",
+        "timeout_s": 240,
+        "tool": "script_run",
+        "type": "job_result"
+      }
+    },
+    "g4-node-typescript": {
+      "dictKeys": {
+        "notified": [
+          "telegram",
+          "resend"
+        ],
+        "notify_spec": []
+      },
+      "keys": [
+        "id",
+        "type",
+        "source",
+        "severity",
+        "tool",
+        "host",
+        "status",
+        "exit_code",
+        "created_at",
+        "started_at",
+        "finished_at",
+        "duration_s",
+        "error",
+        "output_truncated",
+        "timeout_s",
+        "read",
+        "notified",
+        "notify_spec",
+        "output"
+      ],
+      "scalarFields": {
+        "created_at": 1796779212.1374612,
+        "duration_s": 1.16,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-09T01:20:13.351460+00:00",
+        "host": "host_4b47bdb65d00e49d",
+        "id": "job_5c2f306aa7ea",
+        "output_truncated": false,
+        "read": true,
+        "severity": "info",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "started_at": "2026-12-09T01:20:12.186529+00:00",
+        "status": "succeeded",
+        "timeout_s": 240,
+        "tool": "script_run",
+        "type": "job_result"
+      }
+    },
+    "g4-npm-install": {
+      "dictKeys": {
+        "notified": [
+          "resend",
+          "telegram"
+        ],
+        "notify_spec": []
+      },
+      "keys": [
+        "created_at",
+        "duration_s",
+        "error",
+        "exit_code",
+        "finished_at",
+        "host",
+        "id",
+        "notified",
+        "notify_spec",
+        "output",
+        "output_truncated",
+        "read",
+        "severity",
+        "source",
+        "started_at",
+        "status",
+        "timeout_s",
+        "tool",
+        "type"
+      ],
+      "scalarFields": {
+        "created_at": 1796778220.2511961,
+        "duration_s": 2.09,
+        "error": null,
+        "exit_code": 1,
+        "finished_at": "2026-12-09T01:03:42.386170+00:00",
+        "host": "host_4b47bdb65d00e49d",
+        "id": "job_21279ff82794",
+        "output_truncated": false,
+        "read": true,
+        "severity": "warning",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "started_at": "2026-12-09T01:03:40.295380+00:00",
+        "status": "failed",
+        "timeout_s": 240,
+        "tool": "script_run",
+        "type": "job_result"
+      }
+    },
+    "g4-npm-install-r2": {
+      "dictKeys": {
+        "notified": [
+          "resend",
+          "telegram"
+        ],
+        "notify_spec": []
+      },
+      "keys": [
+        "created_at",
+        "duration_s",
+        "error",
+        "exit_code",
+        "finished_at",
+        "host",
+        "id",
+        "notified",
+        "notify_spec",
+        "output",
+        "output_truncated",
+        "read",
+        "severity",
+        "source",
+        "started_at",
+        "status",
+        "timeout_s",
+        "tool",
+        "type"
+      ],
+      "scalarFields": {
+        "created_at": 1796778455.7652557,
+        "duration_s": 3.59,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-09T01:07:39.400744+00:00",
+        "host": "host_4b47bdb65d00e49d",
+        "id": "job_ab1879339f37",
+        "output_truncated": false,
+        "read": true,
+        "severity": "info",
+        "source": "script_run@host_4b47bdb65d00e49d",
+        "started_at": "2026-12-09T01:07:35.809178+00:00",
+        "status": "succeeded",
+        "timeout_s": 240,
+        "tool": "script_run",
+        "type": "job_result"
+      }
+    }
+  }
+}

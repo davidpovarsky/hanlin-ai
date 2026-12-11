@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796761881.5144446,
+    "duration_s": 10.23,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T20:31:31.775971+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_3c2def05450b",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receipt\": \"/mnt/development/projects/hanlin-linux-archive-ff770f81/ci183-transfer-20261208/receipt.json\", \"bytes\": 1400, \"sha256\": \"db4f9892edc55b9682e1b81f8530879e0af57a3c1e79acc45274089dac859d53\", \"result\": {\"schema\": 1, \"conversationID\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\", \"startedAtUTC\": \"2026-12-08T20:31:21.669691+00:00\", \"source\": \"/Users/m1/builds/hanlin-linux-ci183-ff770f81/linux-poc-controls-48150539677-1.zip\", \"destination\": \"/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/linux-poc-controls-48150539677-1.zip\", \"expected\": {\"bytes\": 8780, \"sha256\": \"853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68\"}, \"cloudUploadAttempted\": false, \"status\": \"PASS_PRIVATE_REPLICA_HASH_VERIFIED\", \"sourceBefore\": {\"bytes\": 8780, \"sha256\": \"853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68\", \"inode\": 132490226, \"mtime_ns\": 1796760778864598277}, \"destinationPreflight\": {\"freeBefore\": 15189118976, \"reservedNewExclusivePath\": \"/Users/m1/builds/hanlin-linux-archive-recovery-ff770f81/linux-poc-controls-48150539677-1.zip\"}, \"transferPID\": 3167932, \"transferExit\": 0, \"destinationAfter\": {\"bytes\": 8780, \"sha256\": \"853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68\", \"inode\": 41388660, \"mtime_ns\": 1796761888319287840}, \"sourceAfter\": {\"bytes\": 8780, \"sha256\": \"853a0dd8d494f01835c64f2d044394f349acf74751dcf06217d5c9386eddaf68\", \"inode\": 132490226, \"mtime_ns\": 1796760778864598277}, \"finishedAtUTC\": \"2026-12-08T20:31:31.712504+00:00\"}}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-08T20:31:21.541340+00:00",
+    "status": "succeeded",
+    "timeout_s": 240,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}

@@ -1,0 +1,16 @@
+import pathlib,subprocess,json,hashlib,os
+REF="21846dae41dfb38916139ce8aeeed220af8f8cfa";PREFIX="docs/runtime/linux/maintenance-20261208"
+out={"revision":REF,"retainedMetadata":{},"boundedDirectoryNames":{}}
+for name in ("receipt.json","execution-follow-up.json","validation-plan.json"):
+ p=subprocess.run(["git","show",REF+":"+PREFIX+"/"+name],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=8,check=True)
+ if len(p.stdout)>256000:raise ValueError("text bound")
+ o=json.loads(p.stdout);out["retainedMetadata"][name]={"bytes":len(p.stdout),"sha256":hashlib.sha256(p.stdout).hexdigest(),"record":o}
+base=pathlib.Path("/Users/m1/builds/hanlin-linux-upstream-ff770f81")
+for rel in ("build/upstream-tooling",".scratch"):
+ path=base/rel
+ if not path.exists():out["boundedDirectoryNames"][str(path)]={"exists":False};continue
+ if path.is_symlink() or not path.is_dir():raise ValueError("unexpected directory")
+ entries=list(os.scandir(path))
+ if len(entries)>250:raise ValueError("directory name count bound")
+ out["boundedDirectoryNames"][str(path)]={"exists":True,"count":len(entries),"entries":[{"name":e.name,"directory":e.is_dir(follow_symlinks=False),"symlink":e.is_symlink()} for e in sorted(entries,key=lambda e:e.name)]}
+print(json.dumps(out,sort_keys=True))

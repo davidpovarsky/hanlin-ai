@@ -1,0 +1,38 @@
+{
+  "actions": [],
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81/docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "--expected-spec-sha256",
+    "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7"
+  ],
+  "collectorSHA256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+  "cwd": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81/tmp"
+  },
+  "expectedCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "independentSourceReviewSHA256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+  "killGraceSeconds": 5,
+  "outerProcessDeadlineSeconds": 600,
+  "retryCount": 0,
+  "schema": 1,
+  "specSHA256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7",
+  "startedUTC": "2026-12-09T03:04:16.620728+00:00",
+  "terminationGraceSeconds": 10,
+  "unit": "ORIGINAL_NODEJS_LOCAL_INPUTS_PROFILE"
+}

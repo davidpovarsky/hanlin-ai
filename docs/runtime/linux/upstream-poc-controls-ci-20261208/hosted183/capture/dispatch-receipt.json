@@ -1,0 +1,24 @@
+{
+  "command": [
+    "/opt/homebrew/bin/gh",
+    "api",
+    "--method",
+    "POST",
+    "repos/davidpovarsky/hanlin-ai/actions/workflows/check-runtime-dependency-updates.yml/dispatches",
+    "--input",
+    "/Users/m1/builds/hanlin-linux-ci183-ff770f81/dispatch-request.json"
+  ],
+  "dispatchAttempts": 1,
+  "dispatchToken": "hanlin-linux-controls-ff770f81-20261208T200950Z",
+  "exit": 0,
+  "finishedAtUTC": "2026-12-08T20:09:52.217386+00:00",
+  "head": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+  "operation": "linux-poc-controls",
+  "runIdentified": false,
+  "schema": 1,
+  "startedAtUTC": "2026-12-08T20:09:50.640979+00:00",
+  "status": "DISPATCH_ACCEPTED_RUN_IDENTIFICATION_PENDING",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "workflowSHA256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b"
+}

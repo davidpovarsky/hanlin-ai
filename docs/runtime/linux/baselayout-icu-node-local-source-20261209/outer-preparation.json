@@ -1,0 +1,63 @@
+{
+  "baseline": {
+    "bytes": 4117,
+    "gitBlobID": "db16c72c063a963514c42c0f59c2f33ff7c4dac1",
+    "gitCommit": "e18bc0373c4f4316cf3165fa585e91613e584f52",
+    "path": "docs/runtime/linux/musl-local-inputs-unit6-20261208/execution/dispatch/dispatch.py",
+    "sha256": "bc5487757e3d80cdab85af86409acbdcda890513d362f2d711dc18505e3df87e"
+  },
+  "deferredReason": "Execution HEAD and new attributed review hash do not exist before source freeze/review; do not invent them or relabel old approval.",
+  "networkRequests": 0,
+  "newExecutor": false,
+  "outputOrOuterDirectoriesCreated": false,
+  "perProfileOriginalOuterCopyMustBeReviewedBeforeRootDispatch": true,
+  "profiles": [
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38",
+      "expectedSpec": "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-alpine-baselayout-local-inputs-ff770f81-r1",
+      "profile": "alpine-baselayout",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/collect_support.py",
+      "specPath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/alpine-baselayout/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+      "expectedSpec": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-icu-local-inputs-ff770f81-r1",
+      "profile": "icu",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/collect_support.py",
+      "specPath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/icu/specification.json"
+    },
+    {
+      "expectedHead": null,
+      "expectedReview": null,
+      "expectedSource": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+      "expectedSpec": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7",
+      "identityBindingStatus": "PENDING_NEW_FROZEN_HEAD_AND_NEW_ATTRIBUTED_REVIEW",
+      "oldReviewMustNotBeRelabeled": true,
+      "originalControlASTMustRemainUnchanged": true,
+      "outerRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-dispatch-ff770f81",
+      "outputRoot": "/Users/m1/builds/hanlin-linux-nodejs-local-inputs-ff770f81-r1",
+      "profile": "nodejs",
+      "reviewPath": null,
+      "sourcePath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/collect_support.py",
+      "specPath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/nodejs/specification.json"
+    }
+  ],
+  "schema": 1,
+  "status": "PREPARED_IDENTITY_MAP_NOT_EXECUTABLE_DISPATCH"
+}

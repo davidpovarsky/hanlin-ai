@@ -1,0 +1,1185 @@
+{
+  "schema_version": 1,
+  "scan_sha256": "0f382e6a271c8e1e7c9d26547102f5644ea45631b4bde55b36af6993bf5feee4",
+  "scope": "exact prefixes selected by the recorded bounded literal phrase scan",
+  "rows": [
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "README.md",
+      "source_bytes": 777,
+      "source_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+      "retained_path": "inline-notices/0bd01e402c67a00c/README.md.txt",
+      "retained_bytes": 777,
+      "retained_sha256": "a50c4529c2d35cdfb9c76dd07055394c453d7ff143822bdde4315fc0ee4e3c11",
+      "retained_byte_range": [
+        0,
+        777
+      ],
+      "entire_file_retained": true,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winfw/winfw.go",
+      "source_bytes": 9557,
+      "source_sha256": "56d30ce74e3e8d6696fb45896929c8ddd6c6ca7f79f5f789fa885dd965eb9cc5",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winfw/winfw.go.txt",
+      "retained_bytes": 193,
+      "retained_sha256": "07ee00a7666a2330aa14799f366c494887ee147b2180d5bd72848ed62c3f4c0d",
+      "retained_byte_range": [
+        0,
+        193
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/interface_change_handler.go",
+      "source_bytes": 2477,
+      "source_sha256": "f1ae39a34050df34f70b3c847d436d1371e3a2d979ae2b65e5df7463a4c1a801",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/interface_change_handler.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/luid.go",
+      "source_bytes": 12007,
+      "source_sha256": "86c54c2acb15b3bbf8b22d06bfbbf59afc58d4cf2d62ceb880cf24317ffa4291",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/luid.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/mksyscall.go",
+      "source_bytes": 241,
+      "source_sha256": "2a9430884b06d680693b99dbd85416884b6afed8ddf6597fe5304556424b791e",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/mksyscall.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/netsh.go",
+      "source_bytes": 3984,
+      "source_sha256": "9c26e3850de7192b212d614cd1391128e0d889a981c99d472cab1ae48e3ba69f",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/netsh.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/route_change_handler.go",
+      "source_bytes": 2313,
+      "source_sha256": "a5f440b0cce7d3d0c6bd1f03dc1664af9f4941b13d08c4942198c162f7b24dc6",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/route_change_handler.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/types.go",
+      "source_bytes": 41159,
+      "source_sha256": "93a5a7011091f2f041e55f188640e990ed6fd8ff01484ae00170e1a725a55424",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/types.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/types_32.go",
+      "source_bytes": 9197,
+      "source_sha256": "ae1c4552eb963b1e2deeaa04c7a185c612ed5aa4d5de36419082c20678439a22",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/types_32.go.txt",
+      "retained_bytes": 139,
+      "retained_sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab",
+      "retained_byte_range": [
+        0,
+        139
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/types_64.go",
+      "source_bytes": 8900,
+      "source_sha256": "99435f61f7e78bd3d5bae247c6e79c25b66f61d2a12d59151064577f3ac57269",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/types_64.go.txt",
+      "retained_bytes": 143,
+      "retained_sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea",
+      "retained_byte_range": [
+        0,
+        143
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/types_test.go",
+      "source_bytes": 48574,
+      "source_sha256": "c3e63d9aa645c7785562bcc285f62c387d2d9f40e02b9c47801b83dd3139e212",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/types_test.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/types_test_32.go",
+      "source_bytes": 2487,
+      "source_sha256": "37f31364b249ad5d596936b03669ddde45cbf0c13263b86f0c0dfebbacc646ac",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/types_test_32.go.txt",
+      "retained_bytes": 139,
+      "retained_sha256": "b354b139b38bf18157cc61fa3e371f6de6e63645da892a85004001e252a407ab",
+      "retained_byte_range": [
+        0,
+        139
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/types_test_64.go",
+      "source_bytes": 2495,
+      "source_sha256": "2f4c3ef57ef42430a8d1b5fab9cad73e7ebdfbff0976298437da62151fd73c64",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/types_test_64.go.txt",
+      "retained_bytes": 143,
+      "retained_sha256": "4aeecb9ebd491e97b342051a5b3d398cbc71d50f2449b13239418e7def4598ea",
+      "retained_byte_range": [
+        0,
+        143
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/unicast_address_change_handler.go",
+      "source_bytes": 2711,
+      "source_sha256": "b39e86092744a32c36a7380ca74b74d9b38c1634043b73bbe8681a25acfd5015",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/unicast_address_change_handler.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/winipcfg.go",
+      "source_bytes": 8825,
+      "source_sha256": "5c675714824841a4363b34b8186f9f4330096f4547fa5b70bee4cb51dd869a71",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/winipcfg.go.txt",
+      "retained_bytes": 123,
+      "retained_sha256": "da7d46b2b14c86954878cfddbbd8fde8018e68b264dc4f24b7f435e124a3554d",
+      "retained_byte_range": [
+        0,
+        123
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/winipcfg/winipcfg_test.go",
+      "source_bytes": 18045,
+      "source_sha256": "01b62a10645d55eb6587a331e5341934e4bed44ee7570894849d6370348051f8",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/winipcfg/winipcfg_test.go.txt",
+      "retained_bytes": 545,
+      "retained_sha256": "e5d67919d8fec98ffac86b890f00ed0a1d06c8dbcccac11fcd6510f09db005b0",
+      "retained_byte_range": [
+        0,
+        545
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/dll_windows.go",
+      "source_bytes": 1891,
+      "source_sha256": "1a332593019fe17c3d929672cd1e37236c1be88efbafe2cbdcbfcf8e3e615c36",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/dll_windows.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/dll_windows_386.go",
+      "source_bytes": 190,
+      "source_sha256": "cffa15ebcb0265a1cfbbaf2a16f9ae433e18647283e20f922feea6a9372301d5",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/dll_windows_386.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/dll_windows_amd64.go",
+      "source_bytes": 192,
+      "source_sha256": "2510bebfe4eabfdbeddaeece4ed91b53d84950108af6432b8e1c39cef33d1c83",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/dll_windows_amd64.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/dll_windows_arm.go",
+      "source_bytes": 190,
+      "source_sha256": "49ea1b2157c7f577f0a3648afaaae4d34dccf66849cfb1135ece82b78f62c656",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/dll_windows_arm.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/dll_windows_arm64.go",
+      "source_bytes": 192,
+      "source_sha256": "48597e59944801a0bdb22cf919253b0bf5833963915503907ab7434fdb6bb2a1",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/dll_windows_arm64.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows.go",
+      "source_bytes": 26417,
+      "source_sha256": "1387fe82b0d67c3096f5b63951778b9d6a70e7b49263a8616114edea4f8a6f4e",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows_32.go",
+      "source_bytes": 333,
+      "source_sha256": "f5dfbda39decda2491edc0075d0b2f68d24946e2519bbeb7f414d454556b94bc",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows_32.go.txt",
+      "retained_bytes": 152,
+      "retained_sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338",
+      "retained_byte_range": [
+        0,
+        152
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows_386.go",
+      "source_bytes": 168,
+      "source_sha256": "5ecf7a033d81a78866b24e4fc5eea8a38bb8184fa7e28fe927a8868920eb8857",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows_386.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows_64.go",
+      "source_bytes": 857,
+      "source_sha256": "3a193bd70b491fddaf151eb9627fb6fe860599f4697277a63f6a098be3bcb91c",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows_64.go.txt",
+      "retained_bytes": 156,
+      "retained_sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e",
+      "retained_byte_range": [
+        0,
+        156
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows_amd64.go",
+      "source_bytes": 169,
+      "source_sha256": "0e8e4864a554a907e7f28916796ad3bac915a032bfc1391686d16b57f32e86f3",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows_amd64.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows_arm.go",
+      "source_bytes": 169,
+      "source_sha256": "07fa0e4cc17688f40b39ab85350e0cf4112a777c759e73eb7f0197fb9121f601",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows_arm.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/memmod_windows_arm64.go",
+      "source_bytes": 169,
+      "source_sha256": "9669c70c1890fa9316f1bd0c51fbe43c87b1f36adeeff220d6390fce9fe2276a",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/memmod_windows_arm64.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/syscall_windows.go",
+      "source_bytes": 15387,
+      "source_sha256": "d22098a12af7b5effd84763779a4b1ddbdd90f9a9ac9f9246ec268dd1991e512",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/syscall_windows.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/syscall_windows_32.go",
+      "source_bytes": 3869,
+      "source_sha256": "0161982002d9f2ce65f6b07b0f56e6685da9f182b896d4c31e1569371cce25bc",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/syscall_windows_32.go.txt",
+      "retained_bytes": 152,
+      "retained_sha256": "f821c26314ddaa69dafe051a8696e920157049971da42893a833d646cb0b1338",
+      "retained_byte_range": [
+        0,
+        152
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/memmod/syscall_windows_64.go",
+      "source_bytes": 3845,
+      "source_sha256": "236d97e309a2f99d6d328af648908eba85b81018dd4f248536e6d8467eaf2a6a",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/memmod/syscall_windows_64.go.txt",
+      "retained_bytes": 156,
+      "retained_sha256": "c50ff118ab639a3d511be28ed00a17d0c58f2c948d59ed9b861597e3ddc3657e",
+      "retained_byte_range": [
+        0,
+        156
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/session_windows.go",
+      "source_bytes": 2726,
+      "source_sha256": "57db55a5a7633843c5a6746201f5f19b61ee39813b8122140275c17f1222ec65",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/session_windows.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "internal/wintun/wintun_windows.go",
+      "source_bytes": 3319,
+      "source_sha256": "b20c036332f305d8a6e207becd05b9763a8868e78682101922e388111cceb985",
+      "retained_path": "inline-notices/0bd01e402c67a00c/internal/wintun/wintun_windows.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "1e9dda78f85e8c3dabaafc112c42e0c88985c9b94d55356ce9bb1c32a1b39213",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "stack_gvisor_tcpbuf_default.go",
+      "source_bytes": 437,
+      "source_sha256": "3f355daa293370a3f349fe7573b4533e2760e4ba150a1dd33d259f2025a4ee05",
+      "retained_path": "inline-notices/0bd01e402c67a00c/stack_gvisor_tcpbuf_default.go.txt",
+      "retained_bytes": 115,
+      "retained_sha256": "46f455899b86c79ca9956d561eb2ac9cfd5592a67647c7c1bf49fca144bcb156",
+      "retained_byte_range": [
+        0,
+        115
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "stack_gvisor_tcpbuf_ios.go",
+      "source_bytes": 611,
+      "source_sha256": "eb51fdd6eafcfbf4354e2b8090f3075b5b427a341b48dbb7530ec9e4186d0e52",
+      "retained_path": "inline-notices/0bd01e402c67a00c/stack_gvisor_tcpbuf_ios.go.txt",
+      "retained_bytes": 107,
+      "retained_sha256": "14ece8efdbe6be054c889029b6663dbe4483a11b489aa0991da2c75876c13ff4",
+      "retained_byte_range": [
+        0,
+        107
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/sing-tun",
+      "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8",
+      "source_path": "tun_offload_linux.go",
+      "source_bytes": 30728,
+      "source_sha256": "e139e10f9614be93c41795b298545850c46acf82d20f986690ccc180454e29df",
+      "retained_path": "inline-notices/0bd01e402c67a00c/tun_offload_linux.go.txt",
+      "retained_bytes": 103,
+      "retained_sha256": "9e228851fd98857aa859125c014821b704e72fcba87350445a9b9ba0493d95dd",
+      "retained_byte_range": [
+        0,
+        103
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/fsnotify/fsnotify",
+      "version": "v1.9.0",
+      "source_path": "internal/ztest/diff.go",
+      "source_bytes": 17021,
+      "source_sha256": "1d519057d156dee021dbc93a0c07fd11656983fb7b4e5002a5dd505d3b6cd959",
+      "retained_path": "inline-notices/378f777c98af074f/internal/ztest/diff.go.txt",
+      "retained_bytes": 1813,
+      "retained_sha256": "3781e2b72c9835039836599e1052e52be43769ba9d6a3a0351e8bbbf417c6a38",
+      "retained_byte_range": [
+        0,
+        1813
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/go-ole/go-ole",
+      "version": "v1.3.0",
+      "source_path": "_example/libreoffice/libreoffice.go",
+      "source_bytes": 6078,
+      "source_sha256": "5d0146421e1febf1097545b7ed983f442116751d83d012061859fd15e33e18a3",
+      "retained_path": "inline-notices/4dbe05cbdb75cb34/_example/libreoffice/libreoffice.go.txt",
+      "retained_bytes": 1495,
+      "retained_sha256": "859b19368a88d2332dc47e05296e97e17ab227423884e82591efee5c3c880f5a",
+      "retained_byte_range": [
+        0,
+        1495
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "github.com/sagernet/gvisor",
+      "version": "v0.0.0-20260727.0-sing-box-mod.1",
+      "source_path": "pkg/safecopy/memcpy_amd64.s",
+      "source_bytes": 5878,
+      "source_sha256": "06c8027196cccae951e497b7139a82d85a9475c11cd7f6f6d89e5a67e0eeee24",
+      "retained_path": "inline-notices/4262d0dce5e02de8/pkg/safecopy/memcpy_amd64.s.txt",
+      "retained_bytes": 1320,
+      "retained_sha256": "9104a5209d78e0f5596d3970a5be892fe214e72d40bbc5ee8e63512889c2e356",
+      "retained_byte_range": [
+        0,
+        1320
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/binary-tree-freelist.go",
+      "source_bytes": 3500,
+      "source_sha256": "0d5b90f6d369ba491f8debafdcf2626e38f614d5f3f58feb6284e75f6dfc3e99",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/binary-tree-freelist.go.txt",
+      "retained_bytes": 1742,
+      "retained_sha256": "4571f4dd1e989dec4470dddca5e7f1ea4e881c3c1ee3d266b85f928fa4ec8149",
+      "retained_byte_range": [
+        0,
+        1742
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/binary-tree.c",
+      "source_bytes": 4376,
+      "source_sha256": "d4428932d5ca9fdca492a7a00c3152bb9e3fd567c119775a743d065c38f69db7",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/binary-tree.c.txt",
+      "retained_bytes": 1832,
+      "retained_sha256": "d55b5066a5afb3297166f867463f20d5a29ae299f87806dbd33fcae69e817290",
+      "retained_byte_range": [
+        0,
+        1832
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/binary-tree.go",
+      "source_bytes": 2943,
+      "source_sha256": "020aaeb7f06fc49792a9186c7cf6d98edf1ec5367d08fccdef2cef58f3470b40",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/binary-tree.go.txt",
+      "retained_bytes": 1742,
+      "retained_sha256": "4571f4dd1e989dec4470dddca5e7f1ea4e881c3c1ee3d266b85f928fa4ec8149",
+      "retained_byte_range": [
+        0,
+        1742
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/chameneosredux.c",
+      "source_bytes": 7603,
+      "source_sha256": "237ee9aa27e8ffbe045f03dc5be9164dee060bd3aec8e4a6d31b2a56da79ff57",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/chameneosredux.c.txt",
+      "retained_bytes": 1760,
+      "retained_sha256": "ed508072363b231484a5934ff450c65fcf564848ee5da5683255726ee9117d99",
+      "retained_byte_range": [
+        0,
+        1760
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/chameneosredux.go",
+      "source_bytes": 5239,
+      "source_sha256": "e8642862073c5989f7ab2b14891d18e06975f518d18f29d1280cc40d67f3788f",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/chameneosredux.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/fannkuch-parallel.go",
+      "source_bytes": 4705,
+      "source_sha256": "2b3488756011496277d213c0cf296732483d4289b727ee557f1c77733fa37edd",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/fannkuch-parallel.go.txt",
+      "retained_bytes": 1746,
+      "retained_sha256": "84f52ed6d0141064c7929b126542c1c3dce6a3c0e3bd11ec0c583ae1cfbe10a9",
+      "retained_byte_range": [
+        0,
+        1746
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/fannkuch.c",
+      "source_bytes": 3541,
+      "source_sha256": "61312e2d5218ba6ae4325a70f4bc702f61818158a9fa14f6300ebf83e5a9e385",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/fannkuch.c.txt",
+      "retained_bytes": 1780,
+      "retained_sha256": "41a5e84db6a21d2f0a8175e9953b4514ca5d2f253e8ebf7c1e304c88dbabc4ed",
+      "retained_byte_range": [
+        0,
+        1780
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/fannkuch.go",
+      "source_bytes": 3108,
+      "source_sha256": "a34d341149e44e6e3c30a6cea2b81cd453a095bd779637af5c8840bc9ba1b225",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/fannkuch.go.txt",
+      "retained_bytes": 1747,
+      "retained_sha256": "169f3cf774719a5ce373b05dffe7fb6a8cbd413d03b576e97bb5cdd1099b16cd",
+      "retained_byte_range": [
+        0,
+        1747
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/fasta.c",
+      "source_bytes": 6008,
+      "source_sha256": "32a102f786a61ebab49eb1aea0eef5b867c2ea664cd4c27db77fbe98a72b90b6",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/fasta.c.txt",
+      "retained_bytes": 1777,
+      "retained_sha256": "be6a1ce96854bf8a2059982919cdcef30ad99ec7956840a3a9b39f91f9d6583f",
+      "retained_byte_range": [
+        0,
+        1777
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/fasta.go",
+      "source_bytes": 4745,
+      "source_sha256": "f891ec268364241e1a9d302c136d8253cd37f514b0f415ee7b483f144ae935aa",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/fasta.go.txt",
+      "retained_bytes": 1751,
+      "retained_sha256": "5dbafdc136ad59d6c48dc62e711e0be1577a04529d1c9d03c724974e428518bb",
+      "retained_byte_range": [
+        0,
+        1751
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/k-nucleotide-parallel.go",
+      "source_bytes": 4036,
+      "source_sha256": "89440fdb3b7926f69b86c50311d962c17542c6a2331fa8f737b75dc279aba142",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/k-nucleotide-parallel.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/k-nucleotide.c",
+      "source_bytes": 5603,
+      "source_sha256": "dddcd121430d2337b82c7bf49a21408e5cb0df669ca0fa4a3838c6b8e576b0ec",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/k-nucleotide.c.txt",
+      "retained_bytes": 1565,
+      "retained_sha256": "e3cae7e85c67292b261cb25aca1ad97657dc77e2fcd4cd55428c50efc2271631",
+      "retained_byte_range": [
+        0,
+        1565
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/k-nucleotide.go",
+      "source_bytes": 3637,
+      "source_sha256": "7aa21bfcfcf65894fc358b1b796fb80175411996fc7056a84c382d9a5626a1f9",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/k-nucleotide.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/mandelbrot.c",
+      "source_bytes": 2979,
+      "source_sha256": "588541b050e5d979b95f68de45ac8d6a3c5e4cc03025259308f82cc329a7116d",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/mandelbrot.c.txt",
+      "retained_bytes": 2979,
+      "retained_sha256": "588541b050e5d979b95f68de45ac8d6a3c5e4cc03025259308f82cc329a7116d",
+      "retained_byte_range": [
+        0,
+        2979
+      ],
+      "entire_file_retained": true,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/mandelbrot.go",
+      "source_bytes": 2703,
+      "source_sha256": "13182b6cdf88644727eafb5175bb3c2f5afd7b864b499d2763d47a90b55a93c1",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/mandelbrot.go.txt",
+      "retained_bytes": 1758,
+      "retained_sha256": "56a582a504b6dca5678c6e885e8ff29fecd748a419de8e5198077174b10a5534",
+      "retained_byte_range": [
+        0,
+        1758
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/meteor-contest.c",
+      "source_bytes": 19973,
+      "source_sha256": "f1c5f3958afe0a0aabcb3d358ea1036d248687f144652f24b4ea6d2558e7fa1d",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/meteor-contest.c.txt",
+      "retained_bytes": 1688,
+      "retained_sha256": "0d67ff103235b3fd27f48d126c40005d38a6ae5f2e51771e1ce7cf3a72847830",
+      "retained_byte_range": [
+        0,
+        1688
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/meteor-contest.go",
+      "source_bytes": 17981,
+      "source_sha256": "142bc9d758ee163541767cb82698edb427cd3b7373abaa4ad1a948462d5f83f4",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/meteor-contest.go.txt",
+      "retained_bytes": 1754,
+      "retained_sha256": "d633fd63e0bb735ef9b5dc44fd9f5310e0a2cdf59704b4d14569a2c4c0538e15",
+      "retained_byte_range": [
+        0,
+        1754
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/nbody.c",
+      "source_bytes": 5338,
+      "source_sha256": "feb12f8876ece40b7088fd0c1c53e55f3ecf39fa7f14c46eaf7d04eac2ba3910",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/nbody.c.txt",
+      "retained_bytes": 1691,
+      "retained_sha256": "3dfa905d3226a7b15f22db982f6e210d2c81223e4a478de2a37ac61b96c02c53",
+      "retained_byte_range": [
+        0,
+        1691
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/nbody.go",
+      "source_bytes": 5045,
+      "source_sha256": "0eee2651400afc7320b074c2663af091166b6297796652197d594dd5bfaedb8e",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/nbody.go.txt",
+      "retained_bytes": 1745,
+      "retained_sha256": "6a759379a6172751843ff527bc61decb52642b1e85119bcdcd744573b767d50f",
+      "retained_byte_range": [
+        0,
+        1745
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/pidigits.c",
+      "source_bytes": 3330,
+      "source_sha256": "702bb2023f6f603810b2d9e00ce92e70111aae02d370109896366d2cd1f99bca",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/pidigits.c.txt",
+      "retained_bytes": 1724,
+      "retained_sha256": "0478ad8ae180d5c03b50d52f5f79a232b969f0944b70e77900479000433f717e",
+      "retained_byte_range": [
+        0,
+        1724
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/pidigits.go",
+      "source_bytes": 3379,
+      "source_sha256": "803e38eb3462e29d0d055685af1fda2ab700ca2671eb12e0b9bb2c4bf8361ec9",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/pidigits.go.txt",
+      "retained_bytes": 1814,
+      "retained_sha256": "2f38ede2bf50d6705fb1667b00ac39029b8d2eace1f025f03de4a000acd40bdd",
+      "retained_byte_range": [
+        0,
+        1814
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/regex-dna-parallel.go",
+      "source_bytes": 3398,
+      "source_sha256": "d7022b65d0cfc318313801de31d4b2b9688c8ae26258727572759717e497c09d",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/regex-dna-parallel.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/regex-dna.c",
+      "source_bytes": 4946,
+      "source_sha256": "9620ec065c8c5ae585610c116c49d72238ec9500429909dab57a23a15d62e75f",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/regex-dna.c.txt",
+      "retained_bytes": 1822,
+      "retained_sha256": "e8736b65e98363daed76c463f163909d638bd8ebe32fc44ea9738fb4a489b019",
+      "retained_byte_range": [
+        0,
+        1822
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/regex-dna.go",
+      "source_bytes": 3109,
+      "source_sha256": "3a32d80e9cf6afbba62726ac4d1fda832c3bdc1f266f05c391226baeb26815d8",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/regex-dna.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/reverse-complement.c",
+      "source_bytes": 4212,
+      "source_sha256": "c555ae77abe60eb27a44a22529b6df0f841d223ef379826b97ee918d8982615c",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/reverse-complement.c.txt",
+      "retained_bytes": 1678,
+      "retained_sha256": "d6957a5f34dd99343df897dc096fc1ce2193f1186dd8d27d12c6e683862f5fa6",
+      "retained_byte_range": [
+        0,
+        1678
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/reverse-complement.go",
+      "source_bytes": 3064,
+      "source_sha256": "aa43914a1eb7724b9eb76b62ba6f407a863dec9a19440156b4cd38ae2ddbfceb",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/reverse-complement.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/spectral-norm-parallel.go",
+      "source_bytes": 3038,
+      "source_sha256": "96d3d411bcf295bafec4d963be899dda6209f4898fe0532c4868dc822ae3f517",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/spectral-norm-parallel.go.txt",
+      "retained_bytes": 1752,
+      "retained_sha256": "505a7b03f7f21a6d77857c188c706fcccc8aefe1a7ea28cc61a682b6bc1ad834",
+      "retained_byte_range": [
+        0,
+        1752
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/spectral-norm.c",
+      "source_bytes": 2654,
+      "source_sha256": "2b7a5ef679e6292ebea1e599cdb994faec8628c725571f560936fe8fd7be0d39",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/spectral-norm.c.txt",
+      "retained_bytes": 1708,
+      "retained_sha256": "573a6411bac1e595b663624ee9d919608f57e5ff20442fef491d049b62116e1a",
+      "retained_byte_range": [
+        0,
+        1708
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/spectral-norm.go",
+      "source_bytes": 2641,
+      "source_sha256": "3caf8b5c78526c0f44212039f31dc5cfd8ad40c82077b2a78b8fcdebfeb9c784",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/spectral-norm.go.txt",
+      "retained_bytes": 1752,
+      "retained_sha256": "505a7b03f7f21a6d77857c188c706fcccc8aefe1a7ea28cc61a682b6bc1ad834",
+      "retained_byte_range": [
+        0,
+        1752
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/threadring.c",
+      "source_bytes": 3342,
+      "source_sha256": "ef7fc1016c1f921137933b81baf8678f785fca05b5a661e054035e816b03c951",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/threadring.c.txt",
+      "retained_bytes": 1681,
+      "retained_sha256": "f877a77be3dc3906768aee063aac69a3a40458b0ff65f305718b045ebff382f5",
+      "retained_byte_range": [
+        0,
+        1681
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/exp",
+      "version": "v0.0.0-20250711185948-6ae5c78190dc",
+      "source_path": "shootout/threadring.go",
+      "source_bytes": 2252,
+      "source_sha256": "e5d5be1cd8432245c4ecddfcd9bcb48034267455e07a8ca4f9e35a8ed3e52773",
+      "retained_path": "inline-notices/52da72f7ded38455/shootout/threadring.go.txt",
+      "retained_bytes": 1704,
+      "retained_sha256": "82ddc05b7d8c314ac923b93b3864907f318a37d7ed554794c321a39466d8da73",
+      "retained_byte_range": [
+        0,
+        1704
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/net",
+      "version": "v0.57.0",
+      "source_path": "html/testdata/html5lib-tests/README",
+      "source_bytes": 1352,
+      "source_sha256": "5603c30efb3cb0f041ab599d808b2a110646f71ed6a89c6ffa4f79e261dbe3cf",
+      "retained_path": "inline-notices/249afe93c89fea27/html/testdata/html5lib-tests/README.txt",
+      "retained_bytes": 1352,
+      "retained_sha256": "5603c30efb3cb0f041ab599d808b2a110646f71ed6a89c6ffa4f79e261dbe3cf",
+      "retained_byte_range": [
+        0,
+        1352
+      ],
+      "entire_file_retained": true,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/tools",
+      "version": "v0.40.0",
+      "source_path": "cmd/goyacc/yacc.go",
+      "source_bytes": 71472,
+      "source_sha256": "30b4a688128138b64855725aaa58809effa47e61b586702ca95c19719439e5c9",
+      "retained_path": "inline-notices/b694a842e1e1ec0a/cmd/goyacc/yacc.go.txt",
+      "retained_bytes": 2122,
+      "retained_sha256": "712f7ef7effaae40fc2a3e023ec3c3257fda2ed894f435d0154298fbef69efba",
+      "retained_byte_range": [
+        0,
+        2122
+      ],
+      "entire_file_retained": false,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    },
+    {
+      "module": "golang.org/x/tools",
+      "version": "v0.40.0",
+      "source_path": "internal/mcp/create-repo.sh",
+      "source_bytes": 3034,
+      "source_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+      "retained_path": "inline-notices/b694a842e1e1ec0a/internal/mcp/create-repo.sh.txt",
+      "retained_bytes": 3034,
+      "retained_sha256": "f34d1fba8f17c494e92d6fab7c85f1d0c643e9dd8fb1bf57d7a6fc305ba6c1fc",
+      "retained_byte_range": [
+        0,
+        3034
+      ],
+      "entire_file_retained": true,
+      "scope": "exact source prefix; applicability assessed separately; no code executed"
+    }
+  ],
+  "files_retained": 73,
+  "bytes_retained": 71518,
+  "original_hash_implementation": {
+    "module": "golang.org/x/mod",
+    "version": "v0.31.0",
+    "path": "sumdb/dirhash/hash.go",
+    "retained_path": "tools/original-xmod-dirhash.go.txt",
+    "bytes": 4094,
+    "sha256": "24de6a735c1605e39b6381e6962787faa5c59adab896fb66dbc1ac8b6afcb297"
+  }
+}

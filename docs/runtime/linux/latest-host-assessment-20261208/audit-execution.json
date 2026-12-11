@@ -1,0 +1,25 @@
+{
+  "auditor": "audit_latest_host_scope.py",
+  "auditor_sha256": "005e62dc6a2db549d5360f31ecbd62f79fd29462af50868621e163a3cd915a97",
+  "native_build_stage_or_execution": false,
+  "runs": [
+    {
+      "finished_at": "2026-12-08T13:25:57.554278+00:00",
+      "host": "host_4b47bdb65d00e49d",
+      "mode": "git",
+      "result": "latest-host-git-assessment.json",
+      "result_sha256": "a0fdd67f55983a8d1964e67e9439e9754c8526875799bc04f603fb486b96fcf8",
+      "started_at": "2026-12-08T13:25:56.918204+00:00"
+    },
+    {
+      "finished_at": "2026-12-08T13:25:52.892500+00:00",
+      "host": "host_a7a5c99a2800101b",
+      "mode": "host",
+      "result": "latest-host-host-assessment.json",
+      "result_sha256": "3958cbb249da5706642d8c5e6295d09af4406006832517fd0e6eedc93196d28c",
+      "started_at": "2026-12-08T13:25:50.202336+00:00"
+    }
+  ],
+  "schema_version": 1,
+  "transport": "SentinelX sentinel_script_run, interpreter python3"
+}

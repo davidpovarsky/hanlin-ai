@@ -1,0 +1,34 @@
+{
+  "allSixPriorStoppedAuditsRemainFailed": true,
+  "authority": "Explicit parent /root instruction after full reading of the pinned c456 reconciliation; this file records that instruction and is not an execution authorization.",
+  "commentStrippingAllowed": false,
+  "docsOnly": true,
+  "executionAuthorized": false,
+  "fifthFailureCloseoutSHA256": "e03b4ba97f9cff22956080d383dd65fa36d60a149a3e9d5113f9f153fe148879",
+  "finalCandidateBodyCountCustodyAndR3DestinationUnbound": true,
+  "historicalConsumedInputCount": 162,
+  "historicalConsumedManifestSHA256": "237859874da49ceec0197cb6063077ea9a003ed52cca4b8c5077f79727c475a0",
+  "historicalExecutedAcceptanceExtended": false,
+  "historicalExecutedCaseCount": 19,
+  "historicalExecutedHostTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "historicalQualifiedMiniCommit": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "newRuntimeOrNativeAcceptance": false,
+  "noArbitraryTreeAcceptance": true,
+  "priorAuditSHA256": "ca5dc559656431f32e1370c85c12714fc686e0073ea26a26678d35d705cf482e",
+  "publicationAuthorized": false,
+  "qualification": "Exactly one generated Host module has only its first-line provenance-comment digest changed; both digests match the original generator input sequence. The exported declaration bytes and other Host files remain equal.",
+  "qualifiedHostTree": "a044cfd504fa8f6fd44d5217129c5a7d46934d7f",
+  "qualifiedMiniCommit": "c45647429f16ad77da8a307c3bd3cd4af4678040",
+  "schema": 1,
+  "sixthFailureComparisonSHA256": "6fe4f03b29b24c9f7a20c51ffadf6261b8c27e0a7267d49f4d18614619ad8e4f",
+  "sixthStoppedCaptureSHA256": "fdacb84cfeccfedcfd9459f6ba71e392e11f26bd349398cb4e56369c2d13d3d6",
+  "sourceReport": {
+    "bytes": 28167,
+    "sha256": "692d577ab561347729a5d2b4d71d2b82ac5afba987b4fb34b3a1d49245263181"
+  },
+  "sourceReportManifest": {
+    "bytes": 261,
+    "sha256": "eb41c2402fb6073e8cbd4996ab9ba996774e5860e00b74a44701b7e2e02ae406"
+  },
+  "status": "ROOT_SOURCE_IDENTITY_QUALIFIED_FOR_DOCUMENTATION_AUDIT_ONLY"
+}

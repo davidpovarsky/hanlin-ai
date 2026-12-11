@@ -1,6 +1,7 @@
 """Exercise the real main dispatcher without credentials or live GitHub calls."""
 
 import base64
+import ast
 import contextlib
 import hashlib
 import io
@@ -30,14 +31,18 @@ def job_body(source, name):
                     maxsplit=1, flags=re.MULTILINE)[0]
 
 
-def dispatcher_code(source):
-    body = job_body(source, 'dispatch').split('        run: |\n', 1)[1]
+def embedded_python(source, job):
+    body = job_body(source, job).split('        run: |\n', 1)[1]
     lines = []
     for line in body.splitlines():
         if line and not line.startswith('          '):
             break
         lines.append(line[10:])
-    return compile('\n'.join(lines), str(WORKFLOW) + ':dispatch', 'exec')
+    return '\n'.join(lines)
+
+
+def dispatcher_code(source):
+    return compile(embedded_python(source, 'dispatch'), str(WORKFLOW) + ':dispatch', 'exec')
 
 
 class DispatchHarness:
@@ -114,19 +119,100 @@ class DispatchHarness:
 
 
 class RoutingTests(unittest.TestCase):
-    def selected_jobs(self, ref, operation, event='workflow_dispatch'):
+    def selected_jobs(self, ref, operation, event='workflow_dispatch', executor='hosted', repository='davidpovarsky/hanlin-ai', attempt='1'):
         source = WORKFLOW.read_text()
-        context = {'github': SimpleNamespace(repository='davidpovarsky/hanlin-ai',
-                                            ref_name=ref, event_name=event),
-                   'inputs': SimpleNamespace(operation=operation)}
+        context = {'github': SimpleNamespace(repository=repository,
+                                            ref_name=ref, event_name=event, run_attempt=attempt),
+                   'inputs': SimpleNamespace(operation=operation, source_native_executor=executor)}
         selected = []
-        for name in ('dispatch', 'update-and-verify', 'upstream', 'swiftpm'):
+        for name in ('dispatch', 'update-and-verify', 'upstream', 'swiftpm', 'linux-source',
+                     'linux-source-native', 'linux-poc-controls', 'linux-source-archive'):
             guard = re.search(r'^    if: (.+)$', job_body(source, name), re.MULTILINE).group(1)
             # These job predicates use only boolean operators and string comparisons.
             expression = guard.replace('&&', ' and ').replace('||', ' or ')
             if eval(expression, {'__builtins__': {}}, context):
                 selected.append(name)
         return selected
+
+    def test_archive_operation_selects_only_fixed_branch_job(self):
+        for ref in (BASES[0], 'hanlin/linux-admission-20261208-ff770f81'):
+            for executor in ('hosted', 'local'):
+                with self.subTest(ref=ref, executor=executor):
+                    self.assertEqual(self.selected_jobs(ref, 'linux-source-archive', executor=executor),
+                                     ['linux-source-archive'])
+
+    def test_archive_operation_refuses_main_foreign_repository_and_nonmanual_events(self):
+        for ref in ('main', BASES[0]):
+            with self.subTest(ref=ref, repository='fork/hanlin-ai'):
+                self.assertEqual(self.selected_jobs(ref, 'linux-source-archive',
+                                                    repository='fork/hanlin-ai'), [])
+        self.assertEqual(self.selected_jobs('main', 'linux-source-archive'), [])
+        for event in ('schedule', 'workflow_call', 'push', 'workflow_run'):
+            for ref in ('main', BASES[0]):
+                with self.subTest(ref=ref, event=event):
+                    self.assertEqual(self.selected_jobs(ref, 'linux-source-archive', event=event), [])
+
+    def test_archive_rerun_cannot_repeat_collector_and_other_operations_are_unchanged(self):
+        for attempt in ('2', '3', '10'):
+            with self.subTest(attempt=attempt):
+                self.assertEqual(self.selected_jobs(BASES[0], 'linux-source-archive', attempt=attempt), [])
+        for operation in OPERATIONS:
+            expected = ('update-and-verify' if operation == 'native-candidate' else
+                        'swiftpm' if operation.startswith('swiftpm-') else 'upstream')
+            with self.subTest(operation=operation):
+                self.assertEqual(self.selected_jobs(BASES[0], operation, attempt='2'), [expected])
+                self.assertEqual(self.selected_jobs('main', operation, attempt='2'), ['dispatch'])
+        self.assertEqual(self.selected_jobs(BASES[0], 'linux-poc-controls', attempt='2'),
+                         ['linux-poc-controls'])
+        self.assertEqual(self.selected_jobs(BASES[0], 'linux-source-poc', attempt='2'),
+                         ['linux-source', 'linux-source-native'])
+
+    def test_archive_job_preserves_fixed_read_only_two_commit_setup(self):
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        self.assertIn('permissions:\n      contents: read', job)
+        self.assertIn('runs-on: ubuntu-24.04', job)
+        self.assertIn('timeout-minutes: 15', job)
+        self.assertEqual(job.count('uses: actions/checkout@v7.0.1'), 2)
+        self.assertEqual(job.count('persist-credentials: false'), 2)
+        self.assertEqual(job.count('fetch-depth: 1'), 2)
+        refs = re.findall(r'^          ref: (.+)$', job, re.MULTILINE)
+        self.assertEqual(refs[0], '${{ github.sha }}')
+        self.assertEqual(len(refs), 2)
+        self.assertRegex(refs[1], r'^[0-9a-f]{40}$')
+        source_literals = re.findall(r"SOURCE_COMMIT = '([0-9a-f]{40})'", job)
+        self.assertTrue(source_literals)
+        self.assertEqual(set(source_literals), {refs[1]})
+        self.assertEqual(job.count('            docs/runtime/linux/pax-utils-source-ci-20261210'), 2)
+        self.assertNotIn('${{ inputs.', job)
+        self.assertNotRegex(job, r'secrets\.|contents: write|actions: write|GH_TOKEN:|GITHUB_TOKEN:')
+        self.assertNotRegex(job, r'actions/cache@|git push|gh release|apt-get|pip install|setup-go|setup-python')
+        self.assertEqual(job.count("['/usr/bin/git', 'index-pack', '--stdin']"), 1)
+        self.assertIn("timeout=10, check=False", job)
+        self.assertIn("'GIT_ALLOW_PROTOCOL': ''", job)
+        self.assertIn("'GIT_NO_LAZY_FETCH': '1'", job)
+        self.assertIn("'GIT_NO_REPLACE_OBJECTS': '1'", job)
+        self.assertIn("'GIT_OPTIONAL_LOCKS': '0'", job)
+        invocation = job.split('      - name: Invoke the original bounded outer once\n', 1)[1]
+        invocation = invocation.split('      - name:', 1)[0]
+        for name in ('GIT_ALLOW_PROTOCOL', 'GIT_NO_LAZY_FETCH', 'GIT_NO_REPLACE_OBJECTS', 'GIT_OPTIONAL_LOCKS'):
+            self.assertNotIn(name, invocation)
+        self.assertEqual(invocation.count('/usr/bin/timeout --signal=TERM --kill-after=5s 655s'), 1)
+        self.assertNotIn('--preserve-status', invocation)
+        self.assertIn('exit "$external_status"', invocation)
+        self.assertNotIn('--execute-authorized-once', job)
+
+    def test_archive_metadata_steps_parse_without_executing_their_commands(self):
+        job = job_body(WORKFLOW.read_text(), 'linux-source-archive')
+        blocks = job.split('        shell: /usr/bin/python3 {0}\n        run: |\n')[1:]
+        self.assertEqual(len(blocks), 4)
+        for number, block in enumerate(blocks):
+            lines = []
+            for line in block.splitlines():
+                if line and not line.startswith('          '):
+                    break
+                lines.append(line[10:] if line.startswith('          ') else line)
+            with self.subTest(block=number):
+                self.assertIsInstance(ast.parse('\n'.join(lines)), ast.Module)
 
     def test_main_schedule_runs_only_dispatch(self):
         self.assertEqual(self.selected_jobs('main', '', 'schedule'), ['dispatch'])
@@ -145,6 +231,194 @@ class RoutingTests(unittest.TestCase):
 
     def test_branch_schedule_retains_original_upstream_path(self):
         self.assertEqual(self.selected_jobs(BASES[0], '', 'schedule'), ['upstream'])
+
+    def test_explicit_controls_select_only_the_read_only_job_on_main_and_branches(self):
+        for ref in ('main', BASES[0], 'hanlin/linux-admission-20261208-ff770f81'):
+            with self.subTest(ref=ref):
+                self.assertEqual(self.selected_jobs(ref, 'linux-poc-controls'), ['linux-poc-controls'])
+
+    def test_controls_cannot_route_a_foreign_repository(self):
+        for ref in ('main', BASES[0]):
+            with self.subTest(ref=ref):
+                self.assertEqual(self.selected_jobs(ref, 'linux-poc-controls', repository='fork/hanlin-ai'), [])
+
+    def test_original_source_executor_routing_is_preserved(self):
+        self.assertEqual(self.selected_jobs(BASES[0], 'linux-source-poc'), ['linux-source', 'linux-source-native'])
+        self.assertEqual(self.selected_jobs(BASES[0], 'linux-source-poc', executor='local'), ['linux-source'])
+        self.assertEqual(self.selected_jobs('main', 'linux-source-poc'), [])
+
+    def test_controls_concurrency_is_separate_and_original_groups_are_unchanged(self):
+        source = WORKFLOW.read_text()
+        expression = re.search(r'^  group: \$\{\{ (.+) \}\}$', source, re.MULTILINE).group(1)
+        expression = expression.replace('&&', ' and ').replace('||', ' or ')
+        def group(ref, operation):
+            context = {'github': SimpleNamespace(ref_name=ref, ref='refs/heads/' + ref),
+                       'inputs': SimpleNamespace(operation=operation),
+                       'format': lambda template, value: template.format(value)}
+            return eval(expression, {'__builtins__': {}}, context)
+        for ref in ('main', BASES[0]):
+            self.assertEqual(group(ref, 'linux-source-archive'), 'linux-source-archive-refs/heads/' + ref)
+            self.assertEqual(group(ref, 'linux-poc-controls'), 'linux-poc-controls-refs/heads/' + ref)
+            self.assertEqual(group(ref, 'linux-source-poc'), 'linux-source-poc-refs/heads/' + ref)
+            for operation in ('',) + OPERATIONS:
+                self.assertEqual(group(ref, operation), 'upstream-default-dispatcher' if ref == 'main' else
+                                 'runtime-core-update-check-refs/heads/' + ref)
+
+
+class ControlJobHarness:
+    """Execute the real workflow receipt code with synthetic suite processes only."""
+    def __init__(self, mode='pass'):
+        self.mode = mode
+        self.calls = []
+        self.receipt = None
+        self.raw = {}
+
+    def execute(self):
+        source = WORKFLOW.read_text()
+        code = embedded_python(source, 'linux-poc-controls')
+        tree = ast.parse(code)
+        required = next(ast.literal_eval(node.value) for node in tree.body
+                        if isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id == 'SOURCE_FILES' for t in node.targets))
+        def git(argv, **kwargs):
+            self.assert_git_contract(argv, kwargs)
+            if argv[1:] == ['rev-parse', 'HEAD']:
+                return ('b' * 40 if self.mode == 'moved' else HEAD) + '\n'
+            if argv[1] == 'status':
+                return ''
+            return 'c' * 40 + '\n'
+        def suite(argv, **kwargs):
+            if argv[-1] == 'Scripts/Runtime/Tests/test_updater_dispatcher.py':
+                name, count = 'dispatcher', 24
+            elif argv[1:5] == ['-m', 'unittest', '-v', 'test_vmm']:
+                assert argv[5:] == ['test_vmm_benchmark', 'test_pairing'], argv
+                name, count = 'poc', 91
+            elif argv[-1] == 'Scripts/Runtime/Tests/test_framework_artifact_sections.py':
+                name, count = 'framework-identity', 24
+            elif argv[1:] == ['-m', 'unittest', '-v', 'test_compatibility']:
+                name, count = 'compatibility', 43 if self.mode == 'compatibility-undercount' else 44
+            else:
+                raise AssertionError('Unexpected configured child: ' + repr(argv))
+            assert kwargs['timeout'] == 120 and kwargs['check'] is False
+            self.calls.append(name)
+            kwargs['stdout'].write(('synthetic control stdout: ' + name + '\n').encode())
+            ending = 'FAILED (failures=1)' if self.mode == 'failed-suite' and name == 'poc' else (
+                'OK (skipped=1)' if self.mode == 'skipped' and name == 'poc' else 'OK')
+            kwargs['stderr'].write(('synthetic control stderr\n\nRan %d tests in 0.001s\n\n%s\n' % (count, ending)).encode())
+            return SimpleNamespace(returncode=1 if ending.startswith('FAILED') else 0)
+        previous = Path.cwd()
+        with tempfile.TemporaryDirectory(prefix='hanlin-poc-ci-control-') as tmp:
+            root = Path(tmp)
+            for name in required:
+                if self.mode == 'missing' and name.endswith('/test_compatibility.py'):
+                    continue
+                if self.mode == 'missing-fetch-binding' and name.endswith('/fetch-name-bindings.json'):
+                    continue
+                path = root / name; path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(source if name == '.github/workflows/check-runtime-dependency-updates.yml' else
+                                'synthetic input for receipt-controller test\n')
+            try:
+                os.chdir(root)
+                environment = {'GITHUB_SHA': HEAD, 'GITHUB_RUN_ID': '54321', 'GITHUB_RUN_ATTEMPT': '2',
+                               'GITHUB_REF': 'refs/heads/owned-ci-controls',
+                               'GITHUB_WORKFLOW_REF': 'davidpovarsky/hanlin-ai/.github/workflows/check-runtime-dependency-updates.yml@refs/heads/owned-ci-controls'}
+                with patch.dict(os.environ, environment, clear=True), \
+                        patch('platform.platform', return_value='synthetic-ci-fixture'), \
+                        patch('platform.machine', return_value='synthetic-architecture'), \
+                        patch('subprocess.check_output', side_effect=git), \
+                        patch('subprocess.run', side_effect=suite), contextlib.redirect_stdout(io.StringIO()):
+                    exec(compile(code, str(WORKFLOW) + ':linux-poc-controls', 'exec'), {'__name__': '__main__'})
+            finally:
+                output = root / 'build/upstream-updates/linux-poc-controls'
+                if (output / 'receipt.json').exists():
+                    self.receipt = json.loads((output / 'receipt.json').read_text())
+                self.raw = {p.name: p.read_bytes() for p in output.glob('*.log')}
+                os.chdir(previous)
+
+    @staticmethod
+    def assert_git_contract(argv, kwargs):
+        assert argv[0] == 'git' and kwargs['text'] is True and kwargs['timeout'] == 15
+        assert argv[1] in ('rev-parse', 'status'), argv
+
+
+class ControlJobTests(unittest.TestCase):
+    def test_exact_read_only_job_captures_source_run_and_raw_suite_evidence(self):
+        body = job_body(WORKFLOW.read_text(), 'linux-poc-controls')
+        self.assertIn('    permissions:\n      contents: read\n', body)
+        self.assertIn('    runs-on: ubuntu-24.04\n', body)
+        self.assertIn('          ref: ${{ github.sha }}\n', body)
+        self.assertIn('            Scripts/CI\n', body)
+        self.assertIn('        if: always()\n        uses: actions/upload-artifact@v7.0.2\n', body)
+        self.assertNotIn('npm ', body)
+        self.assertNotIn('setup-go', body)
+        h = ControlJobHarness(); h.execute()
+        self.assertEqual(h.calls, ['dispatcher', 'poc', 'framework-identity', 'compatibility'])
+        self.assertEqual(h.receipt['status'], 'PASS')
+        self.assertEqual(h.receipt['executedSuites'][-1]['reportedTestCount'], 44)
+        self.assertEqual(h.receipt['executedSuites'][-1]['minimumTests'], 44)
+        self.assertEqual(h.receipt['sourceFilesSHA256'][
+            'Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json'],
+            hashlib.sha256(b'synthetic input for receipt-controller test\n').hexdigest())
+        self.assertEqual(len(h.receipt['sourceFilesSHA256']), 39)
+        self.assertEqual(h.receipt['sourceSHA'], HEAD)
+        self.assertEqual((h.receipt['runID'], h.receipt['runAttempt']), ('54321', '2'))
+        self.assertIs(h.receipt['runtimeAcceptance'], False)
+        self.assertIs(h.receipt['physicalDeviceAcceptance'], False)
+        self.assertEqual(h.receipt['sourceFilesSHA256']['.github/workflows/check-runtime-dependency-updates.yml'],
+                         hashlib.sha256(WORKFLOW.read_bytes()).hexdigest())
+        for row in h.receipt['executedSuites']:
+            self.assertEqual(row['status'], 'PASS')
+            for reference in row['raw'].values():
+                self.assertEqual(reference['sha256'], hashlib.sha256(h.raw[reference['path']]).hexdigest())
+                self.assertEqual(reference['bytes'], len(h.raw[reference['path']]))
+
+    def test_failed_suite_retains_raw_failure_and_does_not_run_later_suites(self):
+        h = ControlJobHarness('failed-suite')
+        with self.assertRaises(SystemExit) as result: h.execute()
+        self.assertEqual(result.exception.code, 1)
+        self.assertEqual(h.calls, ['dispatcher', 'poc'])
+        self.assertEqual(h.receipt['status'], 'FAILED')
+        self.assertEqual(h.receipt['executedSuites'][-1]['status'], 'FAILED')
+        self.assertIn(b'FAILED (failures=1)', h.raw['poc.stderr.log'])
+        self.assertIn('controller-error.log', h.raw)
+
+    def test_missing_required_control_is_a_recorded_failure_without_execution(self):
+        h = ControlJobHarness('missing')
+        with self.assertRaises(SystemExit): h.execute()
+        self.assertEqual(h.calls, [])
+        self.assertEqual(h.receipt['status'], 'FAILED')
+        self.assertIn('Required control input missing', h.receipt['error'])
+        self.assertEqual(h.receipt['executedSuites'], [])
+
+        h = ControlJobHarness('missing-fetch-binding')
+        with self.assertRaises(SystemExit): h.execute()
+        self.assertEqual(h.calls, [])
+        self.assertEqual(h.receipt['status'], 'FAILED')
+        self.assertIn('Required control input missing', h.receipt['error'])
+        self.assertIn('fetch-name-bindings.json', h.receipt['error'])
+        self.assertEqual(h.receipt['executedSuites'], [])
+
+    def test_changed_source_head_cannot_enter_controls(self):
+        h = ControlJobHarness('moved')
+        with self.assertRaises(SystemExit): h.execute()
+        self.assertEqual(h.calls, [])
+        self.assertEqual(h.receipt['status'], 'FAILED')
+        self.assertIn('Checkout is not the dispatched source SHA', h.receipt['error'])
+
+    def test_zero_exit_with_skipped_or_insufficient_controls_is_not_accepted(self):
+        h = ControlJobHarness('skipped')
+        with self.assertRaises(SystemExit): h.execute()
+        self.assertEqual(h.calls, ['dispatcher', 'poc'])
+        self.assertEqual(h.receipt['status'], 'FAILED')
+        self.assertIn(b'OK (skipped=1)', h.raw['poc.stderr.log'])
+
+        h = ControlJobHarness('compatibility-undercount')
+        with self.assertRaises(SystemExit): h.execute()
+        self.assertEqual(h.calls, ['dispatcher', 'poc', 'framework-identity', 'compatibility'])
+        self.assertEqual(h.receipt['status'], 'FAILED')
+        row = h.receipt['executedSuites'][-1]
+        self.assertEqual((row['exitCode'], row['reportedTestCount'], row['minimumTests']), (0, 43, 44))
+        self.assertEqual(row['status'], 'FAILED')
+        self.assertIn(b'Ran 43 tests', h.raw['compatibility.stderr.log'])
 
 
 class DispatcherTests(unittest.TestCase):

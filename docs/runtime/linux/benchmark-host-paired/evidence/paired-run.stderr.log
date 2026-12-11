@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/commands/run-same-host-benchmark.py", line 289, in <module>
+    main()
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/commands/run-same-host-benchmark.py", line 248, in main
+    observed = conditions(round_index)
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/commands/run-same-host-benchmark.py", line 67, in conditions
+    processes = capture(['/bin/ps', '-A', '-o', 'comm='])
+  File "/Users/m1/builds/hanlin-linux-ish-comparator-ff770f81/host-paired-benchmark/commands/run-same-host-benchmark.py", line 56, in capture
+    result = subprocess.run(argv, capture_output=True, text=True, timeout=10)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 507, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1134, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1980, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 1178, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/bin/ps', '-A', '-o', 'comm=']' timed out after 10 seconds

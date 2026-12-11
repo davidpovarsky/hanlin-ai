@@ -1,0 +1,892 @@
+{
+  "actualOperationReplay": false,
+  "derivedFields": [
+    "schema labels",
+    "logical record identities",
+    "canonical reference identities",
+    "payload paths and hashes cross-checked against exact received bytes",
+    "cleanup scope statement",
+    "14-row and conditional global accounting"
+  ],
+  "fieldCorrespondence": [
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/unit",
+      "sourcePointer": "/unit",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/sourceInputKind",
+      "sourcePointer": "/sourceInputKind",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/sourceVersion",
+      "sourcePointer": "/sourceVersion",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/alias",
+      "sourcePointer": "/alias",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/url",
+      "sourcePointer": "/url",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/controllerCommit",
+      "sourcePointer": "/controllerCommit",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/controllerSHA256",
+      "sourcePointer": "/controllerSHA256",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/requestStartedUTC",
+      "sourcePointer": "/requestStartedUTC",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/requestFinishedUTC",
+      "sourcePointer": "/requestFinishedUTC",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/workFinishedUTC",
+      "sourcePointer": "/workFinishedUTC",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/workElapsedSeconds",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/requestCount",
+      "sourcePointer": "/requestCount",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/maximumRequests",
+      "sourcePointer": "/maximumRequests",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/requestCountSemantics",
+      "sourcePointer": "/requestCountSemantics",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/responseBodyComplete",
+      "sourcePointer": "/responseBodyComplete",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/retries",
+      "sourcePointer": "/retries",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/substitutions",
+      "sourcePointer": "/substitutions",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/recipePayloadSHA512Verified",
+      "sourcePointer": "/recipePayloadSHA512Verified",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/textUTF8ValidatedAfterChecksum",
+      "sourcePointer": "/textUTF8ValidatedAfterChecksum",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/bytesNormalizedOrRewritten",
+      "sourcePointer": "/bytesNormalizedOrRewritten",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/sourceCustodyQualified",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/remoteNamedRef",
+      "sourcePointer": "/remoteNamedRef",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/remoteCommitVerified",
+      "sourcePointer": "/remoteCommitVerified",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/sourceGitRevision",
+      "sourcePointer": "/sourceGitRevision",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/signatureVerified",
+      "sourcePointer": "/signatureVerified",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/archiveParsingPerformed",
+      "sourcePointer": "/archiveParsingPerformed",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/sourceOrPatchExecuted",
+      "sourcePointer": "/sourceOrPatchExecuted",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/nativeExecutions",
+      "sourcePointer": "/nativeExecutions",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/packageInstallations",
+      "sourcePointer": "/packageInstallations",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/http/status",
+      "sourcePointer": "/http/status",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/http/reason",
+      "sourcePointer": "/http/reason",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/http/redirectsFollowed",
+      "sourcePointer": "/http/redirectsFollowed",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourcePointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/payload/bytes",
+      "sourcePointer": "/receivedBodyIdentity/bytes",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/payload/sha256",
+      "sourcePointer": "/receivedBodyIdentity/sha256",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/result.json",
+      "outputPointer": "/payload/sha512",
+      "sourcePointer": "/receivedBodyIdentity/sha512",
+      "sourceRecord": "protocols/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/unit",
+      "sourcePointer": "/unit",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/expectedCommit",
+      "sourcePointer": "/expectedCommit",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/collectorSHA256",
+      "sourcePointer": "/collectorSHA256",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/rootReviewSHA256",
+      "sourcePointer": "/rootReviewSHA256",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/sourceUnchangedAfter",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/planUnchangedAfter",
+      "sourcePointer": "/planUnchangedAfter",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/retryCount",
+      "sourcePointer": "/retryCount",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/outerProcessDeadlineSeconds",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminationGraceSeconds",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/killGraceSeconds",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/ownedLeaderExited",
+      "sourcePointer": "/ownedLeaderExited",
+      "sourceRecord": "protocolsOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/status",
+      "sourcePointer": "/job/status",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/exit_code",
+      "sourcePointer": "/job/exit_code",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/started_at",
+      "sourcePointer": "/job/started_at",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/finished_at",
+      "sourcePointer": "/job/finished_at",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/error",
+      "sourcePointer": "/job/error",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/output_truncated",
+      "sourcePointer": "/job/output_truncated",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/terminal/timeout_s",
+      "sourcePointer": "/job/timeout_s",
+      "sourceRecord": "protocolsOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/cleanup/closedUTC",
+      "sourcePointer": "/closedUTC",
+      "sourceRecord": "protocolsOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/cleanup/acceptedForSerialNextDecision",
+      "sourcePointer": "/acceptedForSerialNextDecision",
+      "sourceRecord": "protocolsOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/cleanup/normalLeaderReaped",
+      "sourcePointer": "/normalLeaderReaped",
+      "sourceRecord": "protocolsOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/cleanup/tmpEmpty",
+      "sourcePointer": "/tmpEmpty",
+      "sourceRecord": "protocolsOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/cleanup/sourceAndPlanUnchanged",
+      "sourcePointer": "/sourceAndPlanUnchanged",
+      "sourceRecord": "protocolsOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-protocols/outer-projection.json",
+      "outputPointer": "/cleanup/arbitraryDescendantClearanceClaimed",
+      "sourcePointer": "/arbitraryDescendantClearanceClaimed",
+      "sourceRecord": "protocolsOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/unit",
+      "sourcePointer": "/unit",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/status",
+      "sourcePointer": "/status",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/sourceInputKind",
+      "sourcePointer": "/sourceInputKind",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/sourceVersion",
+      "sourcePointer": "/sourceVersion",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/alias",
+      "sourcePointer": "/alias",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/url",
+      "sourcePointer": "/url",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/controllerCommit",
+      "sourcePointer": "/controllerCommit",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/controllerSHA256",
+      "sourcePointer": "/controllerSHA256",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/requestStartedUTC",
+      "sourcePointer": "/requestStartedUTC",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/requestFinishedUTC",
+      "sourcePointer": "/requestFinishedUTC",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/workFinishedUTC",
+      "sourcePointer": "/workFinishedUTC",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/workElapsedSeconds",
+      "sourcePointer": "/workElapsedSeconds",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/requestCount",
+      "sourcePointer": "/requestCount",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/maximumRequests",
+      "sourcePointer": "/maximumRequests",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/requestCountSemantics",
+      "sourcePointer": "/requestCountSemantics",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/responseBodyComplete",
+      "sourcePointer": "/responseBodyComplete",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/retries",
+      "sourcePointer": "/retries",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/substitutions",
+      "sourcePointer": "/substitutions",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/recipePayloadSHA512Verified",
+      "sourcePointer": "/recipePayloadSHA512Verified",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/textUTF8ValidatedAfterChecksum",
+      "sourcePointer": "/textUTF8ValidatedAfterChecksum",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/bytesNormalizedOrRewritten",
+      "sourcePointer": "/bytesNormalizedOrRewritten",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/sourceCustodyQualified",
+      "sourcePointer": "/sourceCustodyQualified",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/remoteNamedRef",
+      "sourcePointer": "/remoteNamedRef",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/remoteCommitVerified",
+      "sourcePointer": "/remoteCommitVerified",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/sourceGitRevision",
+      "sourcePointer": "/sourceGitRevision",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/signatureVerified",
+      "sourcePointer": "/signatureVerified",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/archiveParsingPerformed",
+      "sourcePointer": "/archiveParsingPerformed",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/sourceOrPatchExecuted",
+      "sourcePointer": "/sourceOrPatchExecuted",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/nativeExecutions",
+      "sourcePointer": "/nativeExecutions",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/packageInstallations",
+      "sourcePointer": "/packageInstallations",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/productAcceptance",
+      "sourcePointer": "/productAcceptance",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/distributionAllowed",
+      "sourcePointer": "/distributionAllowed",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/http/status",
+      "sourcePointer": "/http/status",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/http/reason",
+      "sourcePointer": "/http/reason",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/http/redirectsFollowed",
+      "sourcePointer": "/http/redirectsFollowed",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourcePointer": "/http/entityBytesOnlyNotHTTPFraming",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/payload/bytes",
+      "sourcePointer": "/receivedBodyIdentity/bytes",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/payload/sha256",
+      "sourcePointer": "/receivedBodyIdentity/sha256",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/result.json",
+      "outputPointer": "/payload/sha512",
+      "sourcePointer": "/receivedBodyIdentity/sha512",
+      "sourceRecord": "services/receipt.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/unit",
+      "sourcePointer": "/unit",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/exitCode",
+      "sourcePointer": "/exitCode",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/startedUTC",
+      "sourcePointer": "/startedUTC",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/finishedUTC",
+      "sourcePointer": "/finishedUTC",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/elapsedSeconds",
+      "sourcePointer": "/elapsedSeconds",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/expectedCommit",
+      "sourcePointer": "/expectedCommit",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/collectorSHA256",
+      "sourcePointer": "/collectorSHA256",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/planSHA256",
+      "sourcePointer": "/planSHA256",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/rootReviewSHA256",
+      "sourcePointer": "/rootReviewSHA256",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/sourceUnchangedAfter",
+      "sourcePointer": "/sourceUnchangedAfter",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/planUnchangedAfter",
+      "sourcePointer": "/planUnchangedAfter",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/retryCount",
+      "sourcePointer": "/retryCount",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/outerProcessDeadlineSeconds",
+      "sourcePointer": "/outerProcessDeadlineSeconds",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminationGraceSeconds",
+      "sourcePointer": "/terminationGraceSeconds",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/killGraceSeconds",
+      "sourcePointer": "/killGraceSeconds",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/ownedLeaderExited",
+      "sourcePointer": "/ownedLeaderExited",
+      "sourceRecord": "servicesOuter/dispatch-result.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/status",
+      "sourcePointer": "/job/status",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/exit_code",
+      "sourcePointer": "/job/exit_code",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/started_at",
+      "sourcePointer": "/job/started_at",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/finished_at",
+      "sourcePointer": "/job/finished_at",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/duration_s",
+      "sourcePointer": "/job/duration_s",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/error",
+      "sourcePointer": "/job/error",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/output_truncated",
+      "sourcePointer": "/job/output_truncated",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/terminal/timeout_s",
+      "sourcePointer": "/job/timeout_s",
+      "sourceRecord": "servicesOuter/sentinel-job.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/cleanup/closedUTC",
+      "sourcePointer": "/closedUTC",
+      "sourceRecord": "servicesOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/cleanup/acceptedForSerialNextDecision",
+      "sourcePointer": "/acceptedForSerialNextDecision",
+      "sourceRecord": "servicesOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/cleanup/normalLeaderReaped",
+      "sourcePointer": "/normalLeaderReaped",
+      "sourceRecord": "servicesOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/cleanup/tmpEmpty",
+      "sourcePointer": "/tmpEmpty",
+      "sourceRecord": "servicesOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/cleanup/sourceAndPlanUnchanged",
+      "sourcePointer": "/sourceAndPlanUnchanged",
+      "sourceRecord": "servicesOuter/root-closeout.json"
+    },
+    {
+      "output": "profiles/netbase-services/outer-projection.json",
+      "outputPointer": "/cleanup/arbitraryDescendantClearanceClaimed",
+      "sourcePointer": "/arbitraryDescendantClearanceClaimed",
+      "sourceRecord": "servicesOuter/root-closeout.json"
+    }
+  ],
+  "method": "Explicit field allowlist from exact privately retained raw records. Payloads are exact original bytes; projections are newly serialized and are not raw receipt copies.",
+  "schema": 1,
+  "sourceReviewRepeated": false
+}

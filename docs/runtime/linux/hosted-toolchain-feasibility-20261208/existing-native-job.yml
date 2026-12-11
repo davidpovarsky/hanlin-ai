@@ -1,0 +1,128 @@
+  linux-source-native:
+    name: Original SwiptermKit hosted Apple source producer
+    if: github.repository == 'davidpovarsky/hanlin-ai' && github.ref_name != 'main' && github.event_name == 'workflow_dispatch' && inputs.operation == 'linux-source-poc' && (inputs.source_native_executor == '' || inputs.source_native_executor == 'hosted')
+    needs: linux-source
+    permissions:
+      contents: read
+      actions: read
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      GOTOOLCHAIN: local
+      GOFLAGS: -mod=readonly
+      SOURCE_STAGE: native
+      SWIPTERM_SOURCE_PROFILE: ${{ inputs.source_profile || 'original-0801' }}
+      SWIPTERM_NATIVE_EXECUTOR: ${{ inputs.source_native_executor || 'hosted' }}
+    steps:
+      - name: Initialize isolated source producer paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          swipterm_job_root="$RUNNER_TEMP/swipterm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$SOURCE_STAGE"
+          mkdir -p "$swipterm_job_root"
+          {
+            printf 'GOPATH=%s/go\n' "$swipterm_job_root"
+            printf 'GOMODCACHE=%s/modules\n' "$swipterm_job_root"
+            printf 'GOCACHE=%s/go-build\n' "$swipterm_job_root"
+            printf 'XDG_CACHE_HOME=%s/cache\n' "$swipterm_job_root"
+            printf 'CCACHE_DIR=%s/cache/ccache\n' "$swipterm_job_root"
+            printf 'AARCHMRS_DIR=%s/aarchmrs\n' "$swipterm_job_root"
+          } >> "$GITHUB_ENV"
+      - name: Checkout reviewed Hanlin evidence controls
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: hanlin
+          sparse-checkout: Scripts/Runtime
+          persist-credentials: false
+      - name: Select and receipt the immutable source profile before upstream checkout
+        id: source-profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py profile --stage "$SOURCE_STAGE" --source swipterm-source --output "evidence/$SOURCE_STAGE" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Checkout the exact official binary producer source
+        uses: actions/checkout@v7.0.1
+        with:
+          repository: swipt-automation/SwiptermKit
+          ref: ${{ steps.source-profile.outputs.source_revision }}
+          path: swipterm-source
+          persist-credentials: false
+      - name: Set up the original exact Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26.8'
+          cache: false
+      - name: Capture actual hosted Apple toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/native
+          {
+            printf 'Hosted image: %s %s\n' "${ImageOS:-unknown}" "${ImageVersion:-unknown}"
+            sw_vers; uname -m; go version; python3 --version
+            xcode-select -p; xcodebuild -version; xcrun clang --version; xcrun swift --version
+            xcodebuild -showsdks
+            for sdk in macosx iphoneos iphonesimulator; do
+              printf 'Selected SDK: %s\n' "$sdk"
+              xcrun --sdk "$sdk" --show-sdk-path
+              xcrun --sdk "$sdk" --show-sdk-version
+              xcrun --sdk "$sdk" --show-sdk-build-version
+            done
+            df -h .
+          } > evidence/native/toolchain.log
+      - name: Validate immutable source and retain original source notices
+        id: prepared
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py prepare --stage native --source swipterm-source --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee evidence/native/preflight.log
+      - name: Download same-run original guest output
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-guest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/guest
+      - name: Download same-run original kernel outputs
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: linux-source-kernel-${{ github.run_id }}-${{ github.run_attempt }}
+          path: incoming/kernel
+      - name: Authenticate and stage all four inputs before native execution
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py verify-inputs --stage native --source swipterm-source --incoming incoming --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Authenticate the original Go dependency graph
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download -json > ../evidence/native/go-modules.json
+          go mod verify 2>&1 | tee ../evidence/native/go-mod-verify.log
+          git diff --exit-code -- go.mod go.sum
+      - name: Retain authenticated original Go sources before execution
+        if: always() && steps.prepared.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 hanlin/Scripts/Runtime/swipterm-source-poc.py retain-modules --stage native --source swipterm-source --output evidence/native --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR" 2>&1 | tee evidence/native/module-retention.log
+      - name: Run the original native producer with staged inputs
+        id: producer
+        working-directory: swipterm-source
+        shell: bash
+        run: |
+          set -euo pipefail
+          go run ./internal/cmd/build_libswipterm 2>&1 | tee ../evidence/native/producer.log
+      - name: Retain rebuilt archives, exact sources and comparison hashes
+        if: always() && steps.prepared.outcome == 'success'
+        env:
+          PRODUCER_OUTCOME: ${{ steps.producer.outcome }}
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py record --stage native --source swipterm-source --output evidence/native --outcome "$PRODUCER_OUTCOME" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Execute canonical JIT-disabled POC against the freshly rebuilt frameworks
+        run: python3 hanlin/Scripts/Runtime/swipterm-source-poc.py smoke --stage native --source swipterm-source --output evidence/native --workspace "$RUNNER_TEMP/swipterm-source-functional" --profile "$SWIPTERM_SOURCE_PROFILE" --native-executor "$SWIPTERM_NATIVE_EXECUTOR"
+      - name: Retain raw source build evidence without publishing a release
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: linux-source-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/native
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

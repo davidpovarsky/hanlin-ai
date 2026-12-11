@@ -1,0 +1,240 @@
+{
+  "schema": "upstreamRetentionCIIndependentSavedResultReviewV1",
+  "state": "CLOSED_NO_BLOCKING_SAVED_RECORD_FINDINGS",
+  "reviewerRole": "Independent peer of the already-frozen safe result cohort; not the cohort author and not an actual CI executor.",
+  "sourceCommit": null,
+  "subject": {
+    "runID": "48453771163",
+    "runAttemptToken": "1",
+    "workflowID": "310046367",
+    "head": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "authorFreeze": {
+      "bytes": 1886,
+      "sha256": "d410d886f0c757153effb45fe70e8ada300e024395b9781c0cbc6cfb0e299fbd"
+    },
+    "authorCohortFiles": 4,
+    "authorCohortBytes": 151473
+  },
+  "reviewedSafeFiles": [
+    {
+      "name": "manifest.json",
+      "bytes": 548,
+      "sha256": "922cb274edff76fd88188c4b541a2e64ee9ecdb1732e939167ef5f42bd31ac8b"
+    },
+    {
+      "name": "outcome.json",
+      "bytes": 20627,
+      "sha256": "36ac2916e92738f10389dbcb64c9846dc0d0381bcae1691a10b63ec8f7befc81"
+    },
+    {
+      "name": "provenance.json",
+      "bytes": 117020,
+      "sha256": "6b2bd92beb090e92a3f2459b0b74c5f9f09ea2986b8278249e77adfb064fc28f"
+    },
+    {
+      "name": "upstream-retention-ci-saved-result-review.json",
+      "bytes": 13278,
+      "sha256": "f9d927e21d71adaa534c1f95edeed44aee54908e117e73404336a0a1b16c554c"
+    }
+  ],
+  "originalEvidence": {
+    "records": 8,
+    "JSONRecords": 6,
+    "textRecords": 2,
+    "bytes": 79237,
+    "identities": [
+      {
+        "label": "readback",
+        "bytes": 20347,
+        "sha256": "a86f481df046574ccc2767b4c97cf96d5ac57e378aece31b5ca37d39f21bb101"
+      },
+      {
+        "label": "artifacts",
+        "bytes": 1577,
+        "sha256": "1b12f472939642c70783b9dc14c1c0a36c7d4ba8da485e34c49c09ac59a350f4"
+      },
+      {
+        "label": "guards",
+        "bytes": 5380,
+        "sha256": "a078cccd0e35327acd5325e0824bd33a0286b093cb2999145dfcea128b76790c"
+      },
+      {
+        "label": "dispatch",
+        "bytes": 639,
+        "sha256": "b46a3546281bf15fa08f3c6ee220b1cdd665ddab512fad4399cb0278411ae3e6"
+      },
+      {
+        "label": "run",
+        "bytes": 14996,
+        "sha256": "da13bb764b26d76b4bb902188e7d39925a37ed3e734f5c92a1d3aed85a2346f8"
+      },
+      {
+        "label": "jobs",
+        "bytes": 36199,
+        "sha256": "5dde5079b39da4a92522d9212db913b1ca97f9ae425756a032581e43fcb4f7a4"
+      },
+      {
+        "label": "log-stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "log-stderr",
+        "bytes": 99,
+        "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+      }
+    ],
+    "exactCopiesRemainPrivate": true,
+    "originalBytesReserialized": false,
+    "originalRecordSourceIndexesBound": true,
+    "rawRunAndJobsIdentitiesMatchRootReadback": true
+  },
+  "correspondence": {
+    "independentMethod": "Exact byte/hash comparison of the frozen cohort and saved original copies; independently parsed typed JSON pointers and number lexemes; source/destination UTF8 byte spans checked without float conversion; no author projector or original target executed.",
+    "exactTypedMappings": 360,
+    "exactOriginalNumericMappings": 103,
+    "completeOriginalNumericCatalogue": 283,
+    "derivedJobAndGuardCounts": 7,
+    "derivedTextByteLengths": 2,
+    "duplicateDestinationPointers": 0,
+    "allTypedValuesEqual": true,
+    "allNumericSourceAndDestinationSlicesEqual": true,
+    "allOriginalNumberCataloguePointersAndSpansEqual": true,
+    "exactGuardElapsedLexeme": "0.035575625",
+    "readbackSummaryMatchesRawAPI": "Every selected root run/job summary field is a typed subset match to the corresponding raw API record. This is not full-object equality or a claim that every API field is public.",
+    "countsAndLengthsAreDerivedNotOriginalTokens": true
+  },
+  "correctedGuardOutcome": {
+    "sourceCommit": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "callerSHA256": "fde88a06cf15f24018e6f47984565f71d73f6992cd723273ece6a5adaa0792d1",
+    "guardProgramSHA256": "92955032ea398645f3e5af6e111d47d98bf7c2d84677a7775b1d95604aab91f6",
+    "guardProgramBytes": 1686,
+    "cases": 10,
+    "passed": 10,
+    "expectedAcceptanceCases": 1,
+    "expectedRefusalCases": 9,
+    "allActualExitTokensEqualExpected": true,
+    "elapsedSecondsOriginalToken": "0.035575625",
+    "qualification": "The ten corrected local selector-guard cases are distinct from historical nine-case controls and from the later CI. Expected refusal exits are passing guard cases. No guard execution or source-control review was repeated."
+  },
+  "ciOutcome": {
+    "status": "completed",
+    "conclusion": "success",
+    "recordedRunAttempts": 1,
+    "rootRecordedPOSTInvocations": 1,
+    "rootRecordedDispatchRetries": 0,
+    "uniqueRecordedJobs": 32,
+    "successfulJobs": 3,
+    "skippedJobs": 29,
+    "otherConclusions": 0,
+    "allJobsSameRunHeadAndAttempt": true,
+    "successfulJobIdentities": [
+      {
+        "id": "148836335403",
+        "name": "Plan affected validation and tests"
+      },
+      {
+        "id": "148836488489",
+        "name": "Run split RuntimeCore bundle pipeline / Plan immutable runtime bundle"
+      },
+      {
+        "id": "148836609812",
+        "name": "Run split RuntimeCore bundle pipeline / Retain verified locked RuntimeCore release"
+      }
+    ],
+    "createdAt": "2026-12-10T02:06:06Z",
+    "updatedAt": "2026-12-10T02:07:25Z",
+    "timesQualification": "Original timestamps are preserved; no synthetic duration or inferred native test count is added.",
+    "titleQualification": "The workflow title names an unsigned IPA. The safe result does not claim an IPA build, product build, device test, distribution, or comprehensive native validation.",
+    "skippedJobsAreNotPasses": true
+  },
+  "artifactMetadata": {
+    "count": 2,
+    "sameRunAndHead": true,
+    "items": [
+      {
+        "id": "16357976853",
+        "name": "hanlin-runtime-bundle-2ac91db28c0bee53ae53afae8e30a934e7a23d5c706cc321f7c91cbc68523194",
+        "sizeBytesToken": "86265663",
+        "reportedDigest": "sha256:4726438a9dcc523244b5fd2180532ca11446ce5d97347780027c89c8a3d2f90a",
+        "expiredAtObservation": false,
+        "expiresAt": "2026-12-24T02:07:16Z"
+      },
+      {
+        "id": "16357943252",
+        "name": "ci-validation-plan",
+        "sizeBytesToken": "2543",
+        "reportedDigest": "sha256:509fd77274b4c7e8c805c9b0ed07138c8ac4e4e35c786333762644385c6bd5e7",
+        "expiredAtObservation": false,
+        "expiresAt": "2026-12-24T02:06:24Z"
+      }
+    ],
+    "metadataOnly": true,
+    "artifactPayloadReadOrHashedOrParsedByReviewer": false,
+    "artifactContentsAccepted": false,
+    "currentAvailabilityQueried": false,
+    "qualification": "These are exact saved service-reported names, sizes, digests and expiry fields. They do not authenticate the artifact payload or establish a current candidate proof. Root's no-download statement is explicitly attributed, not inferred from API metadata."
+  },
+  "preservedHistory": {
+    "originalDispatchStatus": "DISPATCH_ACCEPTED_RUN_PENDING_READBACK",
+    "laterSuccessfulRunIsAdditive": true,
+    "authorPendingRootIntakeLabelsUntouched": true,
+    "logDisplay": {
+      "state": "CLI_DISPLAY_REFUSED_TERMINAL_ESCAPE_SEQUENCES",
+      "stdoutBytes": 0,
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrBytes": 99,
+      "stderrSHA256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467",
+      "returnCode": null,
+      "HTTPStatus": null,
+      "notCIExecutionFailure": true,
+      "zeroStdoutDoesNotMeanEmptyCILogs": true,
+      "summaryAbsenceBasis": "Root attribution only; no absence probe."
+    },
+    "authorMetadataStop": {
+      "count": 1,
+      "kind": "KeyError during metadata projector helper lookup",
+      "correction": "Retained source __file__ binding; exact unchanged projector and saved inputs reused.",
+      "rawStopAndCorrectionRetainedPrivate": true,
+      "notATargetOrCIReplay": true
+    },
+    "peerReaderStops": 0,
+    "candidateProducer": "ROOT_ATTRIBUTED_NOT_RUN_AT_COHORT_CAPTURE",
+    "candidateConsumer": "ROOT_ATTRIBUTED_NOT_RUN_AT_COHORT_CAPTURE",
+    "candidateScopeNotFreshlyQueried": true
+  },
+  "privacy": {
+    "exactPrivateOriginalsPublished": false,
+    "rawAPIBodiesPublished": false,
+    "rawLogsPublished": false,
+    "artifactPayloadPresent": false,
+    "reviewedPublicProjectionExcludes": [
+      "Actor/private identity fields",
+      "Runner names and runtime allocation fields",
+      "Raw argv/environment",
+      "Private absolute execution paths",
+      "Raw API/download endpoints"
+    ],
+    "checkedFixedPrivateMarkersAbsent": true,
+    "selectedPublicRunJobAndArtifactFieldsOnly": true
+  },
+  "reviewBoundary": {
+    "GitCalls": 0,
+    "networkOrAPIQueries": 0,
+    "targetImports": 0,
+    "targetTests": 0,
+    "CIOrGuardExecutions": 0,
+    "artifactOrArchivePayloadReadsHashesParses": 0,
+    "resourceOrProcessProbes": 0,
+    "canonicalOrAuthorChanges": 0,
+    "newCustodyCredit": 0,
+    "originalProjectionHelperAuditRepeated": false,
+    "projectionLineageDisposition": "The already-bound original helper provenance is retained. The independent data comparisons establish the requested result correspondence without rerunning the author projector or re-auditing closed source logic.",
+    "original153CandidateProofEstablished": false,
+    "deviceLegalDistributionOrNativeBenchmarkAcceptance": false,
+    "rootOwnsCanonicalIntakeAndAnyNextActual": true
+  },
+  "findings": [],
+  "disposition": "NO_BLOCKING_SAVED_RECORD_OR_PROJECTION_INCONSISTENCY",
+  "requestedSourceOrResultCorrections": []
+}

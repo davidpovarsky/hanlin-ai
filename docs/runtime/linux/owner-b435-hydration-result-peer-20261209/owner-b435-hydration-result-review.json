@@ -1,0 +1,121 @@
+{
+  "closedSourcePeerIdentity": {
+    "bytes": 11693,
+    "sha256": "b84b44f62f2374970cb6462e823e93513ed0237ba7cf33f170224ffc4af56e07"
+  },
+  "disposition": "SAVED_GIT_RESULT_CONSISTENT_WITH_EXPLICIT_LATE_COORDINATION_LIMITATION",
+  "findings": [],
+  "gitOutcome": "EXACT_QUALIFIED_AUTHORITY_HYDRATED",
+  "lateCoordinationLimitation": {
+    "attribution": "Root supplied later coordination information after the operation; the reviewer did not query the inbox, resources or owner state.",
+    "effectOnGitEvidence": "The 21 recorded expected exits and exact Git/source bindings remain factual. This resource limitation does not rewrite the operation or promote any publication, custody or product gate.",
+    "historicalAuthorizationUnchanged": true,
+    "interpretation": "The immutable historical authorization is evidence of what was authorized then, not proof of a comprehensive or atomic owner inventory or complete capacity fit. Prior reserves are not silently relabeled to cover the later claim.",
+    "materialIssue": "An additional owner claim was created after the earlier resource/ledger snapshot and before hydration. Root reports that it was not an explicit entry in the then-known ledger, although prior uncertainty allowances remained.",
+    "nextDecision": "Root retains the forecast-release report separately and requires fresh coordination and capacity before any next dispatch.",
+    "resourceFitOrCurrentAdmissionApprovedByReviewer": false
+  },
+  "originalAuthorizationIdentity": {
+    "bytes": 2296,
+    "sha256": "962c79df2abe618f6f467bcce133dd772c05e8d1dadea27adf1310c35ab6ec62"
+  },
+  "originalRootCloseoutIdentity": {
+    "bytes": 13564,
+    "sha256": "0362822bdbe4be4466a2b9a45cd36f3e3e7c263bed38576a187c84ffd5d228fa"
+  },
+  "originalSavedRecordsAndInputs": {
+    "bytes": 131462,
+    "commandRecords": 21,
+    "files": 71,
+    "otherPinnedSourcePlanPeerAndControlRecords": 6,
+    "stdinFiles": 2,
+    "stdoutAndStderrFiles": 42
+  },
+  "originalTerminalIdentity": {
+    "bytes": 1600,
+    "sha256": "d62937640d895c65882caa063152c19c464905a3a271fd77c436d7fad22e3ff8"
+  },
+  "outcomeIdentity": {
+    "bytes": 18263,
+    "sha256": "43b4a54ed1d674df5a9f5d411e58a40b1a576f980effa7b4abc8307608c5e1f6"
+  },
+  "privacyBoundary": {
+    "PIDOrHostAbsenceDetailsPublished": false,
+    "originalJSONOrRawStreamsCopiedPublicly": false,
+    "ownerPathBodiesPublished": false,
+    "rawCommandArgumentsPublished": false,
+    "rawRepositoryMessagesPublished": false,
+    "rawResourceOrCoordinationRecordsPublished": false,
+    "rawWorkingDirectoriesPublished": false
+  },
+  "privateCorrespondenceIdentity": {
+    "bytes": 70190,
+    "sha256": "5f51e45ebd706a775be670cb1c321b5bb4432e74febae0fb71f3d0e459b3c551"
+  },
+  "privateCustodyIdentity": {
+    "bytes": 22008,
+    "sha256": "3e50bd8bb39d169935db5246ba0d6e986fe7c52e3210e3bda4fbfa8251cafd7d"
+  },
+  "privateProofIndexIdentity": {
+    "bytes": 16083,
+    "sha256": "8d52559f75f4ad08edfae2792a3c40cdcddf98f53106b2ef2bce8fbfd03b51cd"
+  },
+  "projectionMappings": {
+    "exactOriginalNumberTokens": 21,
+    "explicitDerived": 48,
+    "parentAttributedSubset": 4,
+    "typed": 185
+  },
+  "resourceDisposition": "HISTORICAL_SAVED_ADMISSION_WITH_EXPLICIT_LATER_OWNER_DELTA_LIMITATION",
+  "reviewKind": "INDEPENDENT_SAVED_RESULT_REVIEW_AND_SAFE_PROJECTION",
+  "reviewer": "/root/upstream_gate",
+  "reviewerActions": {
+    "GitCommands": 0,
+    "archiveReads": 0,
+    "liveResourceOrProcessQueries": 0,
+    "networkOperations": 0,
+    "sourceOrCanonicalEdits": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "reviewerHistory": [
+    {
+      "classification": "REVIEWER_ONLY_SAVED_LOGICAL_PATH_ASSUMPTION",
+      "description": "An initial metadata reader expected absolute stream paths; the original records use exact commands/ relative logical paths. It was corrected against already retained bytes.",
+      "historyIdentity": {
+        "bytes": 464,
+        "sha256": "d2dc2b4b39e3ecedb7156bc70a5cdfde0130d580ce5b74ef90a14e4712bfac1b"
+      }
+    },
+    {
+      "classification": "REVIEWER_ONLY_SAVED_BATCH_OUTPUT_SHAPE_ASSUMPTION",
+      "description": "The next metadata reader expected a two-field batch-check result; the original normal result includes object name, type and size. It was corrected using the retained output, with no Git or hydration replay.",
+      "historyIdentity": {
+        "bytes": 466,
+        "sha256": "ca35c059195283953c824bd3008de3650a7e8b9334161ef06d86eba331506dd0"
+      }
+    }
+  ],
+  "rootOwnsCanonicalIntakeAndAnyLaterDecision": true,
+  "schema": 1,
+  "scopeLimits": {
+    "custodyAndProduct": "Archive custody added zero. The continuing 237/29 checkpoint and G0/G1/G6 open status are unchanged. No runtime, test, product or distribution acceptance is added.",
+    "deadlines": "The original shared command window and per-command waits remain source-qualified. Capture caps are post-capture checks, not streaming memory/disk quotas; cleanup and evidence writes are not a hard kernel wall limit.",
+    "fixedTargetOnly": true,
+    "freshCoordinationOrCapacityClaim": false,
+    "latestRemoteReferenceClaim": false,
+    "noFullFilesystemEquality": "Recorded root allowed-clean-state and HEAD checks do not establish byte equality of every filesystem path.",
+    "normalDispatcherZero": "Parent/root reported natural dispatcher exit zero. The reviewer independently verified the saved success terminal and all 21 command records without a job query.",
+    "publication": "All original publication audits, race checks and other gates remain required. No publication was performed or authorized by this peer.",
+    "release": "The forecast release at 16:42 UTC is attributed to the parent handoff, not an independent resource or mailbox observation."
+  },
+  "verifiedGitResult": [
+    "The exact source, plan, closed source peer, authorization, terminal and root closeout identities agree. This review reuses the closed source qualification and does not re-audit the original publication or source code.",
+    "All 21 command records and their 42 stdout/stderr streams match the saved root closeout. Both original batch-check stdin files are retained and bound. Fourteen commands exited zero and seven expected negative checks exited one; none timed out.",
+    "Exactly one ordinary fixed-target fetch is recorded. Its original duration token is 1.218862625. Every one of the 21 duration number lexemes is retained exactly as a string in the safe outcome and unchanged in the private original JSON.",
+    "Saved before/after evidence retains the fixed root HEAD and original allowed clean-state policy. Initial branch/origin, target-missing precondition, absent owned observation ref and post-fetch exact commit/ref all match the fixed plan.",
+    "The qualified ancestor, exact Host tree, complete 70,070-byte raw delta and exact three-commit parent chain match the pinned qualification. The raw delta contains 305 entries: 290 additions and 15 modifications. Owner path bodies remain private.",
+    "All six forbidden-ancestor exclusions returned the required exit one; exit 128 was not accepted. No owner changes were checked out or integrated, and no publication guard was bypassed.",
+    "Normal communicate completion reaped the recorded direct children. The source did not record PIDs or make physical-absence observations; this peer makes no descendant, service or whole-host clearance claim."
+  ]
+}

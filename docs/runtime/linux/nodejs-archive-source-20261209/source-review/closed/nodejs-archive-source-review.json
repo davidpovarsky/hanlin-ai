@@ -1,0 +1,524 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "blockingFindings": [],
+  "closedSelectionEvidence": {
+    "fixed32MapSHA256": "966de16bca7ce8df29db76f6d2dbe04d1d8266a333fe38e38c62798c6dd3f571",
+    "liveDiscoveryAvailabilityOrSizeQueries": 0,
+    "selectedRowEqualsSavedMap": true
+  },
+  "conclusion": "The frozen Node.js profile is a finite specialization of the original UNIT7 collector. Its full original inverse, helper/import parity, complete ordered checksum/source bindings and saved current-membership proof are consistent. Root may consider these exact bytes for a separately authorized original bounded operation; this review authorizes no operation and establishes no archive acceptance.",
+  "custodyScope": {
+    "all16OtherNodeInputsAlreadyInClosed234": true,
+    "full237SetReconstructed": false,
+    "historical202204234235236AndCurrent237NotRelabeled": true,
+    "newCustodyRows": 0,
+    "other16InputNamesNotRequestedOrRecounted": [
+      "remove-unused-openssl-config.patch",
+      "fix-shared-simdutf.patch",
+      "ppc64le-adjust-gcc-toc-flags.patch",
+      "crates-auditable.patch",
+      "install-no-build.patch",
+      "v8-riscv-trap-handler.patch",
+      "v8-no-static-zlib.patch",
+      "v8-disable-trap-handler-on-riscv-sv39.patch",
+      "v8-ppc_vsx-inl.patch",
+      "v8-x86_mm_cvtsi128_si64.patch",
+      "v8-yield-processor.patch",
+      "v8-armhf_fixedtag.patch",
+      "v8-s390x_mmap.patch",
+      "v8-maglev-ir-riscv.patch",
+      "v8-temporal-zoneinfo64-length.patch",
+      "nodejs.pc.in"
+    ],
+    "prior15AndNodeTemplateAuthority": {
+      "bytes": 12927,
+      "gitBlobID": "e5cbd34cb1d3ad0c656336948a28f6acdc8a765b",
+      "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+      "path": "docs/runtime/linux/nodejs-template-results-20261209/root-intake.json",
+      "sha256": "e61a3c2838621af53393faa828827243a1b6683e670228443e7b566e102f33cc"
+    },
+    "priorFailedAttemptsAndNotRunPendingRecordsUnmodified": true,
+    "saved234ObservationSHA256": "35a407b0dc47b3def8037be4f1f3d4d62c5ac793d01f3b0bef5995fafa3709dc",
+    "selectedAbsentFromClosed234": true,
+    "selectedDistinctFromEachAddition": true,
+    "selectedIdentity": [
+      "nodejs",
+      "node-v26.13.1.tar.gz",
+      "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+    ],
+    "selectedPresentExactlyOnceInClosedRemaining32": true,
+    "sourceTimeAccepted": 237,
+    "sourceTimeTotal": 266,
+    "sourceTimeUnresolved": 29,
+    "threeAdditiveIdentityAndHashLinksMatched": true,
+    "threeClosedAdditiveAuthorities": [
+      {
+        "bytes": 11089,
+        "gitBlobID": "2a1b467d09ddaeda0d80a76005e4e6a025f6d571",
+        "gitCommit": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+        "path": "docs/runtime/linux/sqlite-archive-results-20261209/root-intake.json",
+        "sha256": "2a6e7ace0ab2df3357deb5b63924006471410bf8c30a419d6734c3c56d6ef214"
+      },
+      {
+        "bytes": 11744,
+        "gitBlobID": "4c24ccc8a2bc78bd9d17c383c0f0205618b4ed62",
+        "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+        "path": "docs/runtime/linux/bash-archive16-results-20261209/root-intake.json",
+        "sha256": "e79e40b12f2a76bada71d40b6bad3a75128368fd94251e17b13583751dcb58f1"
+      },
+      {
+        "bytes": 10890,
+        "gitBlobID": "df242fa7c66e864cfa56864fa2a5e1bf6c186d65",
+        "gitCommit": "400810b1f21e6021be2df85722b42e242cfc5237",
+        "path": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+        "sha256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437"
+      }
+    ],
+    "threeLaterAcceptedIdentities": [
+      [
+        "sqlite",
+        "sqlite-autoconf-3540100.tar.gz",
+        "3df4348f54f5cd0554eec6d91e1d08a70535b7b78f497b2c6f24910b5087f6ef70483c9e35fa388bd8f38483cb8d1cb84e98ccdd58b9f525a10e0cf48c8c6742"
+      ],
+      [
+        "bash",
+        "bash-5.3-1.tar.gz",
+        "426702c8b0fb9e0c9956259973ce5b657890fd47f4f807a64febf20077bb48d0b91474ed6e843d2ef277186b46c5fffa79b808da9b48d4ec027d5e2de1b28ed8"
+      ],
+      [
+        "hdrhistogram-c",
+        "HdrHistogram_c-0.12.1.tar.gz",
+        "742b0ac20acd83a74f1dd0e28b021407d34989917618fb7cb7a16fd6c947e2093057b2e8b4d6cc37e4412ae070d649850e41002020db2d5788b135ed772da8f8"
+      ]
+    ]
+  },
+  "distributionAllowed": false,
+  "limitations": [
+    "The original fixed17 table establishes declared byte identities and scope; it does not establish complete corresponding source or the patched installed build.",
+    "The15 patches and one support template are already custodied separately and remain unexecuted by this profile.",
+    "No new archive observation, legal/security/distribution clearance, complete notice inventory or product acceptance is supplied."
+  ],
+  "pinnedOriginalReferences": [
+    {
+      "bytes": 14119,
+      "gitBlobID": "0a0f012237fa82d42fe1a08e99d62cab30355d12",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/APKBUILD",
+      "sha256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf"
+    },
+    {
+      "bytes": 19259,
+      "gitBlobID": "d377f6ccc195f7f1957399adbbdb0de6250825e4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/response.body",
+      "sha256": "ac0c52f32fd4ae12de876cb7198deb241f0dd9912cbd3a49ee7e0f16c9af93a2"
+    },
+    {
+      "bytes": 1925,
+      "gitBlobID": "52fe4479a4b1e99a485e55dbfa586de814ea14e8",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/response-receipt.json",
+      "sha256": "c4d8dd82eeb0a5d0fb010b1d5d97cf08da96ba7647117968c1bbafbc4ff69382"
+    },
+    {
+      "bytes": 700,
+      "gitBlobID": "c87018e2622a3ffe6bb6e6ba5027284d7332c571",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/request.json",
+      "sha256": "306fb2211e84e5bdd5ed10070c8703a292fabc30fec3ef304de3973cd5b20cdb"
+    },
+    {
+      "bytes": 1339,
+      "gitBlobID": "db95f59eae3d23dbba93f227008c539c97003477",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/authenticated-source.json",
+      "sha256": "9ad7daabac9bc26facca1a3ad2a5f60f66f68057c438240bafcf3877be2d98d6"
+    },
+    {
+      "bytes": 13618,
+      "gitBlobID": "e93fd1faa393ee7d9130cd99c2e06b7117a52987",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/25-nodejs-main/lexical-declarations.json",
+      "sha256": "5efb982d32b461df1cfaa6ac371cd50099ceed829a2707f653ddba27cc00b460"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "privateEvidence": {
+    "manifestBytes": 4211,
+    "manifestSHA256": "e3e5f1791f6a0c392010c51dfc434b0c269dabbee96d1946b51a2353de040f96",
+    "payloadBytes": 2869312,
+    "payloadFiles": 24,
+    "rawInputsReadersAndOperationalLocationsRemainPrivate": true,
+    "readerErrors": 1,
+    "readerHistoryScope": "One report-writer field-location assumption stopped after completed checks; source-scope and preparation supply the import count. No target operation."
+  },
+  "productAcceptance": false,
+  "remainingPrerequisites": [
+    "Root separately accepts exact source and peer, binds and reviews the original outer, and decides any fresh resource/ownership admission and dispatch.",
+    "A future original response may be refused by status, compressed size or later original bounds; no successful fit or provider behavior is established.",
+    "Actual body identity, checksum outcome, archive root, inventory, notices and cleanup must come from an independently reviewed actual result."
+  ],
+  "reviewIsActualAuthorization": false,
+  "reviewedAtUTC": "2026-12-09T11:15:56.128221+00:00",
+  "reviewer": "quality_upstream",
+  "schema": 1,
+  "selectedArtifact": {
+    "architecture": "aarch64",
+    "archiveFilename": "node-v26.13.1.tar.gz",
+    "declaredRootIsExpectationNotObservedArchiveRoot": true,
+    "distinctFromLLHTTP": "The Node.js 26.13.1 release archive has a different declared artifact and recipe checksum from the llhttp origin whole-Node commit archive. Neither substitutes for the other.",
+    "expectedRootDirectory": "node-v26.13.1",
+    "expectedSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+    "installedVersion": "26.13.1-r1",
+    "origin": "nodejs",
+    "originalVersion": "26.13.1",
+    "remoteImmutableCommitOrPAXIdentityEstablished": false,
+    "subtreeOrAlternateArtifactSubstitution": false,
+    "url": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+    "wholeOriginalReleaseArchiveOnly": true
+  },
+  "sourceLineage": {
+    "authenticationDeltaActualBaseline": "Original UNIT7 authenticate_references function; the filename does not imply an executed template.",
+    "authenticationDeltaReconstructedExactly": true,
+    "changedGlobalAssignments": [
+      "REPO",
+      "PREFIX",
+      "OUTPUT",
+      "REF_PREFIX",
+      "URL",
+      "HTTP_PATH",
+      "ARCHIVE_NAME",
+      "ROOT_NAME",
+      "ORIGINAL_VERSION",
+      "APORTS_REVISION",
+      "EXPECTED_SHA512"
+    ],
+    "collectDifference": "Two exact strings only: official host nodejs.org and the Node.js success label.",
+    "collectMainNonStringASTEqual": true,
+    "completeDeltaReconstructedExactly": true,
+    "completeOriginalRemainingBytesAndEntrypointRecovered": true,
+    "importsByteAndASTEqual": true,
+    "mainDifference": "Two controller filename occurrences and one unit string only.",
+    "newFunctionsClassesImports": 0,
+    "newGlobalAssignments": 0,
+    "original14HelperClassDefinitions": [
+      {
+        "bytes": 35,
+        "name": "Refusal",
+        "sha256": "ffdaea78740b4ea2c06964a49578c226e9f2493be3419252eacc1eeef392edb4"
+      },
+      {
+        "bytes": 86,
+        "name": "require",
+        "sha256": "b60c0712f1beb03d63e1a9db6ab8c12f36125ad7f71d6dfee42299395cfa81fb"
+      },
+      {
+        "bytes": 79,
+        "name": "utc",
+        "sha256": "e0e287a5ee080554e5d0e78243f02318cf7e7869747b7a06df07aac357183046"
+      },
+      {
+        "bytes": 59,
+        "name": "sha",
+        "sha256": "4e627faf4b903521e935f7c6f3ae93545856f821d0e2565ba7ea6cf97d3d0e6c"
+      },
+      {
+        "bytes": 107,
+        "name": "git_blob",
+        "sha256": "601f7de2b7ee3ce251de3632471e0c4461f61d6182d7501527275947f2a4e156"
+      },
+      {
+        "bytes": 284,
+        "name": "git",
+        "sha256": "9e4f8e9494830988e37b01565c7ae764162e301042179eb43143451ff943409f"
+      },
+      {
+        "bytes": 480,
+        "name": "read_blob",
+        "sha256": "78499c7ebaaaec41f27ef81e72f3011f2a829f546fa8a742dc4660c959610e79"
+      },
+      {
+        "bytes": 444,
+        "name": "digest_file",
+        "sha256": "ddcb11c8a16a971379a5ba1adb3eea3755a8f6ce5705c6be71251c90ef3fa866"
+      },
+      {
+        "bytes": 306,
+        "name": "write_json",
+        "sha256": "afcfd432552930e9e1cc8429b7214e704f8addcf9c75e04cfb3dc916d2f70eb0"
+      },
+      {
+        "bytes": 810,
+        "name": "storage_observation",
+        "sha256": "dda65f7f4307ec761519d751c043862045667a1c4108300553ac6101e79d3aee"
+      },
+      {
+        "bytes": 521,
+        "name": "safe_name",
+        "sha256": "5cb8b780b0d7d82dfa922a1cf062b4a0048338783f16a24dce82df8b7ee2c990"
+      },
+      {
+        "bytes": 457,
+        "name": "safe_link",
+        "sha256": "91d751a45610b93b7d4496aade39f4ec73d232fbce4680fe2ab12620f7c0475a"
+      },
+      {
+        "bytes": 1719,
+        "name": "physical_tar_inventory",
+        "sha256": "6236d7c6eb19be22420cc5d1201122fb7b79be508689dae7f9c9c00cef95e11d"
+      },
+      {
+        "bytes": 6061,
+        "name": "inspect_archive",
+        "sha256": "b35a093c73ee521a78017b868c45fdf2d5870aa7d64758743f170c08dd0d618d"
+      }
+    ],
+    "originalCollector": {
+      "bytes": 30028,
+      "gitBlobID": "3a51c5ba20d37f49a7fb4347628287435721eacd",
+      "gitCommit": "579a452ef1b8d75661f8226527f3373d410ff212",
+      "path": "docs/runtime/linux/readline-source-unit7-20261208/collect_readline_source.py",
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    },
+    "unchangedGlobalAssignments": [
+      "REFERENCE",
+      "LEDGER_REFERENCE",
+      "LEDGER_PATH",
+      "MIB",
+      "COMPRESSED_CAP",
+      "EXPANDED_CAP",
+      "STORAGE_CAP",
+      "METADATA_CAP",
+      "NOTICE_CAP",
+      "NOTICE_FILE_CAP",
+      "MAX_MEMBERS",
+      "MAX_NOTICE_FILES",
+      "TOTAL_SECONDS",
+      "WORK_SECONDS",
+      "REQUEST_SECONDS",
+      "SAFE_HEADERS"
+    ],
+    "wholeOriginalInverse": {
+      "byteEqual": true,
+      "bytes": 30028,
+      "sha256": "b7a4fcc314dcccd6f15a73fbb82a9fd874bc796cdbf5c2bcbde8823bc8517a70"
+    }
+  },
+  "sourceOnly": true,
+  "specializedAuthentication": {
+    "all17MatchStaticLiteralRecipeLexicalLedgerAndPlanScope": true,
+    "aportsRevision": "6bdcbceabf866c50d9253a5294be9cbe946b4288",
+    "completeUniqueChecksumCount": 17,
+    "definitionBytes": 12783,
+    "definitionSHA256": "fb9fe71d846b9822dd6187d3bb60db841b757c18a549703f55c5a9a5b8423ca3",
+    "definitionScope": "AST definition lines including final LF; excludes separating blank lines.",
+    "exactGitCommitPathBlobSHA256AndBytesMatched": true,
+    "exactPackageLiteralAssignments": {
+      "pkgname": "nodejs",
+      "pkgrel": "1",
+      "pkgver": "26.13.1"
+    },
+    "fixedSevenReferenceDocumentSet": true,
+    "fixedSupportNameMapping": {
+      "filename": "nodejs.pc.in",
+      "onlyThisTuple": true,
+      "pkgname": "nodejs",
+      "rawToken": "$pkgname.pc.in"
+    },
+    "fixedURLMapping": {
+      "fixedValue": "26.13.1",
+      "genericEvaluation": false,
+      "occurrences": 2,
+      "rawToken": "https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz",
+      "result": "https://nodejs.org/dist/v26.13.1/node-v26.13.1.tar.gz",
+      "token": "$pkgver"
+    },
+    "fullInitialSourceDeclaration": "source=\"https://nodejs.org/dist/v$pkgver/node-v$pkgver.tar.gz\n\tremove-unused-openssl-config.patch\n\tfix-shared-simdutf.patch\n\tppc64le-adjust-gcc-toc-flags.patch\n\tcrates-auditable.patch\n\tinstall-no-build.patch\n\tv8-riscv-trap-handler.patch\n\tv8-no-static-zlib.patch\n\tv8-disable-trap-handler-on-riscv-sv39.patch\n\tv8-ppc_vsx-inl.patch\n\tv8-x86_mm_cvtsi128_si64.patch\n\tv8-yield-processor.patch\n\tv8-armhf_fixedtag.patch\n\tv8-s390x_mmap.patch\n\tv8-maglev-ir-riscv.patch\n\tv8-temporal-zoneinfo64-length.patch\n\t$pkgname.pc.in\n\t\"",
+    "generalShellEvaluationOrDynamicArtifactSelection": false,
+    "installedIdentity": [
+      {
+        "architecture": "aarch64",
+        "declaredLicenseExpression": "MIT",
+        "name": "nodejs",
+        "version": "26.13.1-r1"
+      }
+    ],
+    "notClaimedByteEqualToOriginalAuthenticator": true,
+    "originalAPIRefCommitPathBase64ContentSHA256GitBlobAndSizeChecksPreserved": true,
+    "originalReferenceQualificationNotReplayedAsAnOperation": true,
+    "rawBuilddirDeclaration": "builddir=\"$srcdir/node-v$pkgver\"",
+    "rawSourceDeclarationExactEquality": true,
+    "recipeSHA256": "e005df019a21702a058973e320c3df792c62d1703ccaa50633b2dbe527aeffaf",
+    "retainedRequestResponseAndAuthenticationRecordBindingsMatch": true,
+    "sourceToChecksumBoundary": "One selected archive followed by fifteen literal support filenames and the single fixed nodejs.pc.in mapping.",
+    "structuralSpecializationExplicitlyReviewed": true,
+    "whole17OrderedChecksumRows": [
+      {
+        "declaredSHA512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d",
+        "filename": "node-v26.13.1.tar.gz"
+      },
+      {
+        "declaredSHA512": "f538042ce7830792c4aeb56e65a81c61a0accbb41794187548da40d654e284526683d920789fe88be4e57e6e61444349f42a617f0def05dd70f2394c1e64ff3b",
+        "filename": "remove-unused-openssl-config.patch"
+      },
+      {
+        "declaredSHA512": "6888cacd31c479d4adc219f025bc012f4890d1fdd6a9cc93cc8b3af1bf9211f53eb9d851f621b7f8fe92e94e507358831ab6104b96ff7f8ebfb60e1208a97b47",
+        "filename": "fix-shared-simdutf.patch"
+      },
+      {
+        "declaredSHA512": "c41118cae1f2d0e1ad405e6220b8722b46de2a02641722109d30286a886be39b7d3529c61b04ef42164024e4abbe8a37badd6999f170f7115c64f496e1254890",
+        "filename": "ppc64le-adjust-gcc-toc-flags.patch"
+      },
+      {
+        "declaredSHA512": "c0ae4ca099132c6c166a8dc76a80b95300341e6e252990387ba9e6d905351e40e9626fe76a9a004f7eaafb1525772159ac9bc80c6647bf30f25741188ca25293",
+        "filename": "crates-auditable.patch"
+      },
+      {
+        "declaredSHA512": "0bfd7cded28cd76cd71d6bbe6949244a3694abbaef910a5c4b1616414979f95ea71bc47018b16794081d26321d2e4e4f0a957ed6170fdf319efa424d909c15e8",
+        "filename": "install-no-build.patch"
+      },
+      {
+        "declaredSHA512": "4ad794959735ad46653496e6026e6404356237a5b7c1911a5897dea6c9e1b5989e8506f0dcfc2d237f9d8d15938d6a20c05b018ccef78da043b92755b8911d10",
+        "filename": "v8-riscv-trap-handler.patch"
+      },
+      {
+        "declaredSHA512": "5cf9198a9c391248241aeb681e682d07e47500f30fd41f54970f49acbc096fdc25419f2a07d28bd701d227fd437ad669baa9d80cddf8aa5e69541697cf5b2496",
+        "filename": "v8-no-static-zlib.patch"
+      },
+      {
+        "declaredSHA512": "be11f111280f2f8af99dfdd56d23a5929bc77a19575d6166847ef31af9c1c79f65ba591644e15b95a35ff8dc763486d63b64825be71eb455eb0c90830a0c8092",
+        "filename": "v8-disable-trap-handler-on-riscv-sv39.patch"
+      },
+      {
+        "declaredSHA512": "fb91dfcbc255af41c8a7a7da19f95c8b183b785ab96157940f959a688a36773922596aad789854071c1fa9608f815be8ae8259c58e1763455249038d868530be",
+        "filename": "v8-ppc_vsx-inl.patch"
+      },
+      {
+        "declaredSHA512": "080b511466e3b5132c0ccc8b014af94e7535bdf4ee37a1e8618d955f732c5dd170b5672ebdfdfeae6e19befe9002fd586ff44cbbf8dc5b2ecbbd339749cffa03",
+        "filename": "v8-x86_mm_cvtsi128_si64.patch"
+      },
+      {
+        "declaredSHA512": "452a0ed29a7449cb7b71e40441e8e0109613740333b3ad2449d45b491a51277bd4353d06b117640faa5fd43763cb3a803d4e163b576cc9ad63baa3f3e1e0625e",
+        "filename": "v8-yield-processor.patch"
+      },
+      {
+        "declaredSHA512": "3c10cea0a415d68702d2307112c7d2ac683e1f9b2a6080fa816e8bb7db98240efe8f23b2f360372b8d6c0f050f01df1300629bd66e4d6b9a0ed19d6ea38e680c",
+        "filename": "v8-armhf_fixedtag.patch"
+      },
+      {
+        "declaredSHA512": "3eb297664df47a7ff2e22b73d12889e484f4a0bea27dd79ad3996e1684921e4e5ca06c04fbbdfb3a9e736b125d4233706113304cc78c42c1f72d0cbe686d05f3",
+        "filename": "v8-s390x_mmap.patch"
+      },
+      {
+        "declaredSHA512": "64d27443aea29f2d7a7588e31e1d2721c918f7c55281da7cd0501e92aec17720622f92a4c5921874c115cd9effe5d50fef9c744fb7f10cd251bbed19537bf348",
+        "filename": "v8-maglev-ir-riscv.patch"
+      },
+      {
+        "declaredSHA512": "124b499706553a1f6c5bb1954e67cbe04498a932600e0f27e895235ab4d80b7ff82c27f13cf3cfcafcb214bddfe9fa36b4e65ef8c4efc65d3fea1d6c91f002ae",
+        "filename": "v8-temporal-zoneinfo64-length.patch"
+      },
+      {
+        "declaredSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+        "filename": "nodejs.pc.in"
+      }
+    ]
+  },
+  "status": "NO_BLOCKING_SOURCE_FINDING_ON_FROZEN_NODEJS_ORIGINAL_GZIP_PROFILE",
+  "subject": {
+    "authenticationDelta": {
+      "bytes": 13650,
+      "gitBlobID": "3811d24b2a608c564fd4cb0824788301c402745e",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "name": "authentication-template-delta.patch",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/authentication-template-delta.patch",
+      "sha256": "0c9085b9fa1d6a714aaba9655d9af850167ef8933277546bd495371346e5c197"
+    },
+    "bytes": 124237,
+    "collector": {
+      "bytes": 35260,
+      "gitBlobID": "1a79c591d79d74ca98826440401263bf0733206f",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "name": "collect_nodejs_source.py",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/collect_nodejs_source.py",
+      "sha256": "d1c0248f856f34798133d503a12e528a3d7ff2d4974ae5e74e4970e3d1c0cd1b"
+    },
+    "commit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+    "completeDelta": {
+      "bytes": 17803,
+      "gitBlobID": "33391b8512dfd4e0448933989701333fd891b101",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "name": "collector-delta.patch",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/collector-delta.patch",
+      "sha256": "776af307c66e5e36ab4db9c5c62e10315bfd056703b0b1fe4026f4f722da85a3"
+    },
+    "files": 13,
+    "manifest": {
+      "bytes": 1931,
+      "gitBlobID": "af711f399f391de9fd371096f8ad9ff523ed63b5",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "name": "manifest.json",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/manifest.json",
+      "sha256": "6d1504f61e55d6da3cb77b50519b37bf13b2044b2fcaeefd74d016510ccadc0e"
+    },
+    "parent": "400810b1f21e6021be2df85722b42e242cfc5237",
+    "plan": {
+      "bytes": 12269,
+      "gitBlobID": "86f8bebd25141f26eec666a0455289eb573525ea",
+      "gitCommit": "3023121cb119e82b8e883c7d0196e4170ae63afa",
+      "name": "plan.json",
+      "path": "docs/runtime/linux/nodejs-archive-source-20261209/plan.json",
+      "sha256": "c64d70315627479875dbe528455249ffcab21c07bdc066c4a89a2db9927d0bd2"
+    },
+    "prefix": "docs/runtime/linux/nodejs-archive-source-20261209"
+  },
+  "unchangedTransportAndInspectionLimits": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "firstNon200ResponseRefused": true,
+    "freeMarginBytes": 67108864,
+    "gzipHeaderCRCMemberNoticeAndActualSizeEvidence": "UNOBSERVED",
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "noOriginalFailureRelaxationOrRuntimeAcceptanceTransfer": true,
+    "noRedirectRetryAlternateOrCapExpansion": true,
+    "oneOriginalHTTPSGETOnly": true,
+    "originalAnonymousTemporaryTarCleanupPreserved": true,
+    "originalRecipeDigestGzipPhysicalLogicalTarPathLinkStorageAndNoticeGatesPreserved": true,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "wholeNodeArchiveCanExceedUnchangedCaps": true,
+    "workDeadlineSeconds": 570
+  },
+  "verificationScope": {
+    "actualOutputOrOuterPathProbes": 0,
+    "archiveBodyReadsHashesOrParses": 0,
+    "liveGitRefsFetchesDeviceProcessJobOrCapacityQueries": 0,
+    "networkRequests": 0,
+    "originalCollectorOrFixtureReplays": 0,
+    "rootOrSourceWorktreeMutations": 0,
+    "sourceASTAndExactDiffOnly": true,
+    "sourcePatchContentsExecutedOrApplied": 0,
+    "targetExecutions": 0,
+    "targetImports": 0,
+    "tests": 0
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "allThreeTerminalHandoffsRequiredBeforeReader": true,
+  "attempts": [
+    {
+      "canonicalOuterPath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/alpine-baselayout-dispatch.py",
+      "captureFiles": 64,
+      "captureManifestSHA": "e1fe87c87c1761a90203fac1ef1e7bd6daa7b773de0e1db33b8e6cb895b71401",
+      "closeoutSHA": "6fe340afa85e6c002606d8b9e6b24982bc2b0bd285f8565d789167905b79d710",
+      "count": 12,
+      "dispatchSHA": "4d8f513623ad2b2731e59005e8c5db7ff54b5b03fb10a0b4110908210b62df78",
+      "job": "job_a3fb4872fa54",
+      "outerSHA": "85712a448b096ad145b21d23a3085f70db4a8350c65a98c716cf2319e42907f4",
+      "outerUnit": "ORIGINAL_ALPINE-BASELAYOUT_LOCAL_INPUTS_PROFILE",
+      "profile": "alpine-baselayout",
+      "summarySHA": "3a78a392fef7f8f81a65342fb8ef0abbb400ec0e7f55ded0a6771d77f3ac2de2",
+      "terminalSHA": "04318d9cbd6afe1c09399b8deba6a59baf5625565a112e99de78e2e7c75297ad"
+    },
+    {
+      "canonicalOuterPath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/icu-dispatch.py",
+      "captureFiles": 24,
+      "captureManifestSHA": "11b0767ddce98dd7d70634bebe4eb1435c8836132dfaa7110ae3c7fa66c73afe",
+      "closeoutSHA": "9675ab5d3fbbee1cb63ab28d9937b6bc565c0f3f14b73e481a3f9943768fc46d",
+      "count": 4,
+      "dispatchSHA": "772e13ab5ecc4fdb581f5d6e6ab1fd0b7ba9a2235844a51216761d1dfe71deb7",
+      "job": "job_514dcb738dfe",
+      "outerSHA": "e805ca25ae234ce1aabd90dcea7fbe5d9cb8e8c11f482e722f8a1acdc5c2ec25",
+      "outerUnit": "ORIGINAL_ICU_LOCAL_INPUTS_PROFILE",
+      "profile": "icu",
+      "summarySHA": "3be6e12def3ef5c4e3940e094b5a18b96095b1eb34dd954c1ff619f7563ac980",
+      "terminalSHA": "50ab8507155c973c0d6fea49c87f88b8e7a3725cda4b74fc21a122fe7d140d78"
+    },
+    {
+      "canonicalOuterPath": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/outer-preparation/bound-review/nodejs-dispatch.py",
+      "captureFiles": 79,
+      "captureManifestSHA": "ae75d28043d5322c0480f34e02e5c218f595dc892d2101c07a29db89e9992a10",
+      "closeoutSHA": "cb041cdebd7608e2649aea766376e7fee6ee969da38cd851a4d7b7cc4579d2f3",
+      "count": 15,
+      "dispatchSHA": "4197b54f6b1052528acd7c79d7c792d49de39f6998c0fef7d2a8bd6a0427558e",
+      "job": "job_ff29b56999a2",
+      "outerSHA": "241248bab1f1197d722e07c1c2ad547c6e7bd7275e13acce48dff1b22fb5e8b2",
+      "outerUnit": "ORIGINAL_NODEJS_LOCAL_INPUTS_PROFILE",
+      "profile": "nodejs",
+      "summarySHA": "906ebfa447fb869a21bdeb855e3af712fd6d812e1033bab01cb765e778a3a13c",
+      "terminalSHA": "d27920db37573a686317d78dcb4e869bd4296b6ca6c726569bc9605ca2c2b95f"
+    }
+  ],
+  "executedControllerCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "rootFinalState": "ALL_DONE",
+  "schema": 1,
+  "scope": "Root-provided actual terminal identities and saved text only."
+}

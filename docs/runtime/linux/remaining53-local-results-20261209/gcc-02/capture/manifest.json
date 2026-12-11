@@ -1,0 +1,401 @@
+{
+  "files": [
+    {
+      "bytes": 39080,
+      "path": "collector.py",
+      "sha256": "3b2fb566eb2ebb550edc660bb00be7d49e46dc32da77b3362e08d932f45640cd"
+    },
+    {
+      "bytes": 1533,
+      "path": "one-campaign-marker.json",
+      "sha256": "d0daf5511e89324bb93390181441c20c2c56c0b513f8dc700f7154d65420fa7c"
+    },
+    {
+      "bytes": 1738,
+      "path": "requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/authenticated-source.json",
+      "sha256": "086100b3b4cd5d50fd9542c3bdfef1207ef361d9cbcd0d76b8566276e01bc9c1"
+    },
+    {
+      "bytes": 941,
+      "path": "requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/decoded-source.txt",
+      "sha256": "e338ea3906c22671cbcce334d26edae80ea5fbce416de13dbd9cbe153152ef8b"
+    },
+    {
+      "bytes": 937,
+      "path": "requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/request.json",
+      "sha256": "0ef58121264453557c67d0d3c8bdc15094ae3b5dd964c126933c4ce8f621fa94"
+    },
+    {
+      "bytes": 2227,
+      "path": "requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/response-receipt.json",
+      "sha256": "4cfef4f907b747f62349e3b7b696368305d48b137be6540a6af90d8e4f98d4d6"
+    },
+    {
+      "bytes": 1792,
+      "path": "requests/01-0031-libstdc-do-not-throw-exceptions-for-non-C-locales-on.patch/response.body",
+      "sha256": "2be29244654472ceed3d2243206eac976a821128966255dcf6ab1705dfec3eb6"
+    },
+    {
+      "bytes": 1738,
+      "path": "requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/authenticated-source.json",
+      "sha256": "af6d9cb2aa548114f19b6e77b8acc6b1ee1aa51ced11dfd2535399a1230d49f7"
+    },
+    {
+      "bytes": 827,
+      "path": "requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/decoded-source.txt",
+      "sha256": "de4217bc5b6a357e1c539bb31cc63c7525d32aeb32383fe09f695080501566cc"
+    },
+    {
+      "bytes": 937,
+      "path": "requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/request.json",
+      "sha256": "fefd74d6e5678eaa24f4d9c2818af5deb98168d79718bc49d71c309418690ea4"
+    },
+    {
+      "bytes": 2238,
+      "path": "requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/response-receipt.json",
+      "sha256": "b9241f4ad32e10eca90ba51d2c063e9fbd7674db18d507deb800ba99da098b54"
+    },
+    {
+      "bytes": 1640,
+      "path": "requests/02-0032-gdc-unconditionally-link-libgphobos-against-libucont.patch/response.body",
+      "sha256": "707d02a7b650e1bc55ee602b10ee92ce93f0b957f12d1aaa3ffdba0684d7597c"
+    },
+    {
+      "bytes": 1733,
+      "path": "requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/authenticated-source.json",
+      "sha256": "18ad13dc34b9c57cb63b3ffb74ae8bf06b25f457674f328be6dcdce13bfca955"
+    },
+    {
+      "bytes": 2056,
+      "path": "requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/decoded-source.txt",
+      "sha256": "d4ad893f9fbcf1188725b05f0d74cdd048adc5f7593df08381d1347f3d5243b0"
+    },
+    {
+      "bytes": 933,
+      "path": "requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/request.json",
+      "sha256": "4fde169e52638daf979da48a54283a34056b3602e355525dd578822c39ebbe0f"
+    },
+    {
+      "bytes": 2234,
+      "path": "requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/response-receipt.json",
+      "sha256": "ffe825ec9fcb1e195d16d411cd6bec47919950910f73fcc070c3de72166b874f"
+    },
+    {
+      "bytes": 3277,
+      "path": "requests/03-0033-druntime-link-against-libucontext-on-all-platforms.patch/response.body",
+      "sha256": "e1717064ceae2f6a395d0a9faf03946895d3beabee2f2cc1b9030239d4a7f8fb"
+    },
+    {
+      "bytes": 1706,
+      "path": "requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/authenticated-source.json",
+      "sha256": "a51637b07acaff15024b01fc53525ddd0296be4c8271dbce4f7618f9e4e61bef"
+    },
+    {
+      "bytes": 851,
+      "path": "requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/decoded-source.txt",
+      "sha256": "ac043f2500ad3ec79f11e3efd5f627289d1f64dffb88fbb11ba40d88a73cd807"
+    },
+    {
+      "bytes": 921,
+      "path": "requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/request.json",
+      "sha256": "2c24e3e9bba4fa49a77a5adc5f6041eba3f0dba340655c3ff7747d7d402d07c2"
+    },
+    {
+      "bytes": 2214,
+      "path": "requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/response-receipt.json",
+      "sha256": "df28bf0337decfa3f3c8dde74ddc55af04c1c04c86c5b30c0be0f8fd5f939291"
+    },
+    {
+      "bytes": 1656,
+      "path": "requests/04-0034-libgnat-time_t-is-always-64-bit-on-musl-libc.patch/response.body",
+      "sha256": "6e10f9103e461b87255f81327650b9b87062b6cb0b401f9c527abccbc6c8099d"
+    },
+    {
+      "bytes": 1669,
+      "path": "requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/authenticated-source.json",
+      "sha256": "1b9df3a105750cbc26b4ea906e047d1c157c4ab4c4453dafc9d08a856c435c4d"
+    },
+    {
+      "bytes": 1081,
+      "path": "requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/decoded-source.txt",
+      "sha256": "62cb57a3d33912b1fbc1ab80ce57b1625a93fe8cbcb1c814985d11d8c5384106"
+    },
+    {
+      "bytes": 901,
+      "path": "requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/request.json",
+      "sha256": "4d4e2ec5433e596c3cd9582caf4b5d4c33968796312e1606b437f3a24a63075a"
+    },
+    {
+      "bytes": 2179,
+      "path": "requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/response-receipt.json",
+      "sha256": "6d009375f08977d7331f5bedd61fb4e2d03451ac7ae65a1976771d40eba8494a"
+    },
+    {
+      "bytes": 1945,
+      "path": "requests/05-0035-libphobos-do-not-use-LFS64-symbols.patch/response.body",
+      "sha256": "2d844feecaaa37c69d861ec301723623e76f2719eab6c6b0203d55d17be73ae0"
+    },
+    {
+      "bytes": 1609,
+      "path": "requests/06-0036-libgo-fix-lfs64-use.patch/authenticated-source.json",
+      "sha256": "b310f79dec047d907cd15cf5bc5bdc32b2bdecbb6dc2349538fc4c96dec7d34d"
+    },
+    {
+      "bytes": 6724,
+      "path": "requests/06-0036-libgo-fix-lfs64-use.patch/decoded-source.txt",
+      "sha256": "b0650eae7315da9afa11c7e2813ec3991ba07d79f30adf1c8a9c3479e5db7488"
+    },
+    {
+      "bytes": 871,
+      "path": "requests/06-0036-libgo-fix-lfs64-use.patch/request.json",
+      "sha256": "f04431862ce773e2114fca816193fd6f9d9813613da369592a908305fbd3c7f3"
+    },
+    {
+      "bytes": 2143,
+      "path": "requests/06-0036-libgo-fix-lfs64-use.patch/response-receipt.json",
+      "sha256": "41181409f4077823d3d424d51cb8e8604ceeab6060191fc8279a74261f98567d"
+    },
+    {
+      "bytes": 9439,
+      "path": "requests/06-0036-libgo-fix-lfs64-use.patch/response.body",
+      "sha256": "8fcae3d76ba70a6bf14b0f31418d8adf576d9150f190691636f15c2ec6fabbaa"
+    },
+    {
+      "bytes": 1669,
+      "path": "requests/07-0037-loongarch-disable-multilib-support.patch/authenticated-source.json",
+      "sha256": "82262e4f50dc6a70335394b19a3aff07e1d8e5813797751d4647e77434d2c5f6"
+    },
+    {
+      "bytes": 1227,
+      "path": "requests/07-0037-loongarch-disable-multilib-support.patch/decoded-source.txt",
+      "sha256": "e5c508cfdebfc73c19e21979e604f65010692e69e5f90ba06fdf20e8d688d4ff"
+    },
+    {
+      "bytes": 901,
+      "path": "requests/07-0037-loongarch-disable-multilib-support.patch/request.json",
+      "sha256": "db4aed221adbea6d4543229bbe2fdd980348636c6411b94b5317eb0482674197"
+    },
+    {
+      "bytes": 2188,
+      "path": "requests/07-0037-loongarch-disable-multilib-support.patch/response-receipt.json",
+      "sha256": "f255a390203b3a123fe9a1f15d19bcd2a33c98fdb96c30001ba0be1c28ce32b3"
+    },
+    {
+      "bytes": 2137,
+      "path": "requests/07-0037-loongarch-disable-multilib-support.patch/response.body",
+      "sha256": "817eb77229f4765620ddb76753530b634d68fd77604d7f0d3513f79f16b3bb9f"
+    },
+    {
+      "bytes": 1705,
+      "path": "requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/authenticated-source.json",
+      "sha256": "c45cf149172a55c54431d0c653d0aa746eb3413803737e95d539bedfa0d01b49"
+    },
+    {
+      "bytes": 4030,
+      "path": "requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/decoded-source.txt",
+      "sha256": "07d87bb9aea8eecf86c6ea74f0a7d8a89c17afd12ebfea73c2977cbe84af0124"
+    },
+    {
+      "bytes": 919,
+      "path": "requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/request.json",
+      "sha256": "51ad4527aa0534b4ddaa1998941a5becce25453bb616df071e80d21df11fbaf7"
+    },
+    {
+      "bytes": 2215,
+      "path": "requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/response-receipt.json",
+      "sha256": "b00b03bbcf20ce82afc1bfecdb7c8af3dd435f7976fa5206e959859420684a07"
+    },
+    {
+      "bytes": 5895,
+      "path": "requests/08-0038-static-PIE-ensure-static-reaches-the-linker.patch/response.body",
+      "sha256": "6ffdcd9402a1b301c6fba505f7895742cb9bad8d6a095968a4e146ee92294026"
+    },
+    {
+      "bytes": 1741,
+      "path": "requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/authenticated-source.json",
+      "sha256": "d2f66a7373efdea5334d2310c2a9a98ed1607172393086de3722016a13b10f28"
+    },
+    {
+      "bytes": 2830,
+      "path": "requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/decoded-source.txt",
+      "sha256": "f271babf2a4413e2eef9f5922cf53db4b93ff0b89a03375da7874e36d323a0fb"
+    },
+    {
+      "bytes": 937,
+      "path": "requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/request.json",
+      "sha256": "69f7932b6fd7d955af8b7af3eb212bc56b26ee9c52d295ef109c0636f6ce4e9f"
+    },
+    {
+      "bytes": 2242,
+      "path": "requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/response-receipt.json",
+      "sha256": "840765e1e2e588edac522ce1753e712031fb0df060fad997c7c50365e8035f8c"
+    },
+    {
+      "bytes": 4313,
+      "path": "requests/09-0039-except-Don-t-use-the-cached-value-of-the-gcc_except_.patch/response.body",
+      "sha256": "7f408805609fb37be72a680c46b61af253fc957c97c6956d4d8d8ce183e92b78"
+    },
+    {
+      "bytes": 1737,
+      "path": "requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/authenticated-source.json",
+      "sha256": "037cfb082e0930e848ccccb03b727c1ddbc73f000b39d652ebac819f860014db"
+    },
+    {
+      "bytes": 7320,
+      "path": "requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/decoded-source.txt",
+      "sha256": "ea960840a7a751e9be4c82c478cf25c1af7ad42b9f80a09a831f038a0dbf6484"
+    },
+    {
+      "bytes": 936,
+      "path": "requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/request.json",
+      "sha256": "fae377cf8b8df6099d9f34b3eef59a2d8788403699a9fab5df3951194c1bc428"
+    },
+    {
+      "bytes": 2242,
+      "path": "requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/response-receipt.json",
+      "sha256": "0f342cc404e6358bf5fd9badf7d0e37d77229f7dbacc0605d8d9e295fd166100"
+    },
+    {
+      "bytes": 10295,
+      "path": "requests/10-0040-ada-libgnat-use-stub-symbolic-module-name-functions.patch/response.body",
+      "sha256": "01e2beb5eb8e50fc6d121254cf9b32a803cec846b7eb25bfdfddf4827feef20b"
+    },
+    {
+      "bytes": 1738,
+      "path": "requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/authenticated-source.json",
+      "sha256": "30f63ac93e0dc5f45f31c4655d8813b60047f0923fce5af4371fc28310c6e7de"
+    },
+    {
+      "bytes": 817,
+      "path": "requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/decoded-source.txt",
+      "sha256": "6e9c993a1ccf88762453b4686c7a01eadfdfb4958e796b8c2049e0f05432205c"
+    },
+    {
+      "bytes": 938,
+      "path": "requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/request.json",
+      "sha256": "7008df9c76791a2e6122bccad3dd39c04298866c8c0d707b820eedef1be44d33"
+    },
+    {
+      "bytes": 2240,
+      "path": "requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/response-receipt.json",
+      "sha256": "b4b817e2e5145292a13f48953379b6c2df200ebb2feacfc5f70166ba396b2c54"
+    },
+    {
+      "bytes": 1628,
+      "path": "requests/11-0041-ada-libgnat-recognize-linux-musleabi-and-linux-muslg.patch/response.body",
+      "sha256": "cbbf025142eab9679bbae521ed1bb80ac56a31360ea4d3b8731a870304d07dc9"
+    },
+    {
+      "bytes": 1665,
+      "path": "requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/authenticated-source.json",
+      "sha256": "e80912e5a2342ca4439c90295c0c6b184726a93c9317becc5f619b0bedb73c7d"
+    },
+    {
+      "bytes": 1345,
+      "path": "requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/decoded-source.txt",
+      "sha256": "de29cfa21663011718cebca12b41d0a24759fb18a3176f513928255c9d26ce74"
+    },
+    {
+      "bytes": 898,
+      "path": "requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/request.json",
+      "sha256": "afc955bb3dcb256f7e69478a472999740760d9b3f9908a34acee9d8121710ea7"
+    },
+    {
+      "bytes": 2185,
+      "path": "requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/response-receipt.json",
+      "sha256": "bb23c7125a205ee264348e0ffde6181c68dedb73e631478c81d5c53d8b00e849"
+    },
+    {
+      "bytes": 2295,
+      "path": "requests/12-0042-libsanitizer-struct_sock_fprog_sz.patch/response.body",
+      "sha256": "c3694a37c005bea339661662f2fac0ca85b43ddc47130eb6e85364f9505783d2"
+    },
+    {
+      "bytes": 1741,
+      "path": "requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/authenticated-source.json",
+      "sha256": "82839bc8067341fb1a58d6c3ba7d06a04eeeb6538f8ab87e9530ebe3e83103a6"
+    },
+    {
+      "bytes": 2443,
+      "path": "requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/decoded-source.txt",
+      "sha256": "bc85f45c975ad6a1879eddf0a95f63d30f77f84ab8d901626d68367f6ba5660a"
+    },
+    {
+      "bytes": 938,
+      "path": "requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/request.json",
+      "sha256": "e7df1517f4c7b28ad3836572375a7e0441784166eb34633a96ae19fd7c4e98a4"
+    },
+    {
+      "bytes": 2234,
+      "path": "requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/response-receipt.json",
+      "sha256": "d5171f39bc6451bfd4844ac054f0e03b6a806373fdaca15896a5c681c2466cd0"
+    },
+    {
+      "bytes": 3797,
+      "path": "requests/13-0043-libsanitizer-Fix-up-build-against-latest-kernel-head.patch/response.body",
+      "sha256": "c6fe8365d519b9730aa7478567c29952f68b53588f14bea62fe89aaccb004dcf"
+    },
+    {
+      "bytes": 1741,
+      "path": "requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/authenticated-source.json",
+      "sha256": "87391894a950e0418f04f5ac4d04fdd0fd05a1cadd313c60c940ce5a8bb5cf7b"
+    },
+    {
+      "bytes": 2397,
+      "path": "requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/decoded-source.txt",
+      "sha256": "a32d3f77984c4a551e3b6ef95559e85057dd3202906651a76ac1077ff13917f8"
+    },
+    {
+      "bytes": 938,
+      "path": "requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/request.json",
+      "sha256": "97daa65d459e531f4e41715a6b113e04bf04f017c556e388718f9e2e93b8dc47"
+    },
+    {
+      "bytes": 2242,
+      "path": "requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/response-receipt.json",
+      "sha256": "f4e41d43f378cc97d6a2ea861e957290080a7a2ad2ee49a233d587e4132c06fc"
+    },
+    {
+      "bytes": 3733,
+      "path": "requests/14-0001-tree-object-size.cc-Fix-assert-constant-offset-in-ch.patch/response.body",
+      "sha256": "48f894b190aa5fdc0b758bf4b16e1fffe8c6945a693922519058d4fe9c683957"
+    },
+    {
+      "bytes": 1741,
+      "path": "requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/authenticated-source.json",
+      "sha256": "f37d32b571ff3109c19a6af29b2327958717e265579b92352b92937d281c4649"
+    },
+    {
+      "bytes": 4028,
+      "path": "requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/decoded-source.txt",
+      "sha256": "cacd4041f1a0d7fcc74a13323b30b0e0c879adb90bc3642fa43fc53c85e20b5a"
+    },
+    {
+      "bytes": 936,
+      "path": "requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/request.json",
+      "sha256": "e18f95b639df7b2ef0b1cfd58b89dc2391a403f9ce40f35bf135ae9850c53777"
+    },
+    {
+      "bytes": 2242,
+      "path": "requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/response-receipt.json",
+      "sha256": "e4863365b29a32c050337d4fd008069393d444d1c7c35ddbbb43f15c5a13c029"
+    },
+    {
+      "bytes": 5909,
+      "path": "requests/15-0001-LoongArch-Only-allow-valid-binary-op-when-optimize-c.patch/response.body",
+      "sha256": "901fceb4389acbf8675d0d96b4a5b95f786cedb9c3069be0fcdd6a45291f45e6"
+    },
+    {
+      "bytes": 10378,
+      "path": "specification.json",
+      "sha256": "ecda786254d762ef4ec74a21770ee28666514661cd7264ed89438ca9619b55c2"
+    },
+    {
+      "bytes": 17565,
+      "path": "summary.json",
+      "sha256": "5bc4c476a421d5e6f7139b89e73d2a5c0bcb52511b422108970fe73743da4fb2"
+    }
+  ],
+  "schema": 1,
+  "scope": "Exact declared local source text/API custody only; no patch application, behavior test, archive fetch or execution"
+}

@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "git",
+    "rev-parse",
+    "82b6bdcf6409d5d0fe02392e15fc3fe54c810959:AI_HLY/Downstream/RuntimeCore/Node/Host"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.011830000000000007,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.689367+00:00",
+  "startedUTC": "2026-12-09T01:42:17.677554+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/new-host-tree.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 41,
+    "path": "commands/new-host-tree.stdout",
+    "sha256": "8d5ce059e9c0684c00284d4303d3cf6dc5ea119617fe37efa94d24c8379ea590"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

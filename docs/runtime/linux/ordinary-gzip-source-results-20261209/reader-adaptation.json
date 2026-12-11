@@ -1,0 +1,24 @@
+{
+  "actualReader": {
+    "bytes": 12183,
+    "path": "analysis/read_closed_records.py",
+    "sha256": "4d93f2b31f8c471f5aa4d97f495993bda95e39aa8da9488afafea8f9d318901d"
+  },
+  "archiveParses": 0,
+  "archivePayloadReads": 0,
+  "liveProcessOrJobQueries": 0,
+  "originalCollectorOrOuterReexecutions": 0,
+  "originalUNIT7Closure": {
+    "path": "readline-unit7-close-result.py",
+    "sha256": "779082305fa3d3588533f8dfae7fdd482ad33fc5317a68dcd0f1ceea0e48927a"
+  },
+  "preExecutionAdaptation": "Bind the actual root-closeout.json field names, and compare the saved outer interval ordering. The earlier prepared reader was never invoked.",
+  "preparedReaderNotInvoked": {
+    "bytes": 11534,
+    "sha256": "3b58946a94ead8c56c39786ce90bdcb67ac17df7432f6b7fe592ae7f3cb89618"
+  },
+  "readerInvocations": 1,
+  "requests": 0,
+  "schema": 1,
+  "tests": 0
+}

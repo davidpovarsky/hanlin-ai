@@ -1,0 +1,7 @@
+{
+  "status": "FAILED_SELF_PROCESS_SUBSTRING_FILTER",
+  "observedProcessID": 63802,
+  "explanation": "The first read-only closeout used a substring filter and matched its own Python argv containing the exact batch source. It did not observe a live archive helper. The corrected closeout checks executable/script argument positions and excludes its own PID/parent.",
+  "archiveTransferRetried": false,
+  "sourceOrEvidenceDeletion": false
+}

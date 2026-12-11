@@ -1,0 +1,93 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+bc is already the newest version (1.07.1-3ubuntu4).
+bc set to manually installed.
+bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.24.04.1).
+curl is already the newest version (8.5.0-2ubuntu10.16).
+flex is already the newest version (2.6.4-8.2build1).
+gcc is already the newest version (4:13.2.0-7ubuntu1).
+git is already the newest version (1:2.56.1-0ppa1~ubuntu24.04.1).
+git set to manually installed.
+kmod is already the newest version (31+20240202-2ubuntu7.2).
+kmod set to manually installed.
+libc6-dev is already the newest version (2.39-0ubuntu8.12).
+libc6-dev set to manually installed.
+make is already the newest version (4.3-4.1build2).
+perl is already the newest version (5.38.2-3.2ubuntu0.7).
+perl set to manually installed.
+python3 is already the newest version (3.12.3-0ubuntu2.1).
+xz-utils is already the newest version (5.6.1+really5.4.5-1ubuntu0.4).
+The following additional packages will be installed:
+  libhiredis1.1.0 llvm-runtime
+Suggested packages:
+  distcc | icecc python3-braceexpand
+The following NEW packages will be installed:
+  ccache clang libhiredis1.1.0 lld llvm llvm-runtime
+The following packages will be upgraded:
+  ca-certificates rsync
+2 upgraded, 6 newly installed, 0 to remove and 71 not upgraded.
+Need to get 1208 kB of archives.
+After this operation, 1935 kB of additional disk space will be used.
+Get:1 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 rsync arm64 3.2.8-0ubuntu0.24.04.1 [474 kB]
+Get:2 http://ports.ubuntu.com/ubuntu-ports noble-updates/main arm64 ca-certificates all 20261130ubuntu0.24.04.1 [131 kB]
+Get:3 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 libhiredis1.1.0 arm64 1.2.0-6ubuntu3 [40.7 kB]
+Get:4 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 ccache arm64 4.9.1-1 [541 kB]
+Get:5 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 clang arm64 1:18.0-59~exp2 [5854 B]
+Get:6 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 lld arm64 1:18.0-59~exp2 [5494 B]
+Get:7 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 llvm-runtime arm64 1:18.0-59~exp2 [5498 B]
+Get:8 http://ports.ubuntu.com/ubuntu-ports noble/universe arm64 llvm arm64 1:18.0-59~exp2 [4150 B]
+Preconfiguring packages ...
+Fetched 1208 kB in 3s (432 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 219969 files and directories currently installed.)
+Preparing to unpack .../0-rsync_3.2.8-0ubuntu0.24.04.1_arm64.deb ...
+Unpacking rsync (3.2.8-0ubuntu0.24.04.1) over (3.2.7-1ubuntu1.5) ...
+Preparing to unpack .../1-ca-certificates_20261130ubuntu0.24.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.24.04.1) over (20260816ubuntu0.24.04.2) ...
+Selecting previously unselected package libhiredis1.1.0:arm64.
+Preparing to unpack .../2-libhiredis1.1.0_1.2.0-6ubuntu3_arm64.deb ...
+Unpacking libhiredis1.1.0:arm64 (1.2.0-6ubuntu3) ...
+Selecting previously unselected package ccache.
+Preparing to unpack .../3-ccache_4.9.1-1_arm64.deb ...
+Unpacking ccache (4.9.1-1) ...
+Selecting previously unselected package clang.
+Preparing to unpack .../4-clang_1%3a18.0-59~exp2_arm64.deb ...
+Unpacking clang (1:18.0-59~exp2) ...
+Selecting previously unselected package lld:arm64.
+Preparing to unpack .../5-lld_1%3a18.0-59~exp2_arm64.deb ...
+Unpacking lld:arm64 (1:18.0-59~exp2) ...
+Selecting previously unselected package llvm-runtime:arm64.
+Preparing to unpack .../6-llvm-runtime_1%3a18.0-59~exp2_arm64.deb ...
+Unpacking llvm-runtime:arm64 (1:18.0-59~exp2) ...
+Selecting previously unselected package llvm.
+Preparing to unpack .../7-llvm_1%3a18.0-59~exp2_arm64.deb ...
+Unpacking llvm (1:18.0-59~exp2) ...
+Setting up lld:arm64 (1:18.0-59~exp2) ...
+Setting up ca-certificates (20261130ubuntu0.24.04.1) ...
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+0 added, 8 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+/etc/ssl/certs/adoptium/cacerts successfully populated.
+done.
+Setting up clang (1:18.0-59~exp2) ...
+Setting up llvm-runtime:arm64 (1:18.0-59~exp2) ...
+Setting up llvm (1:18.0-59~exp2) ...
+Setting up libhiredis1.1.0:arm64 (1.2.0-6ubuntu3) ...
+Setting up rsync (3.2.8-0ubuntu0.24.04.1) ...
+rsync.service is a disabled or a static unit not running, not starting it.
+Setting up ccache (4.9.1-1) ...
+Updating symlinks in /usr/lib/ccache ...
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.

@@ -1,0 +1,10 @@
+import subprocess,json,hashlib
+REF="21846dae41dfb38916139ce8aeeed220af8f8cfa"
+pattern="SHASUMS256|node-v24[.]22[.]1|nodejs[.]org/dist"
+p=subprocess.run(["git","grep","-l","-I","-E",pattern,REF,"--","Scripts/Runtime","docs/runtime/linux/maintenance-20261208"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10)
+if p.returncode not in (0,1):raise RuntimeError(p.stderr.decode())
+if len(p.stdout)>64000:raise ValueError("filename query bound")
+paths=p.stdout.decode().splitlines()
+q=subprocess.run(["git","ls-tree","-r","--name-only",REF,"--","docs/runtime/linux/maintenance-20261208"],stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=10,check=True)
+if len(q.stdout)>64000:raise ValueError("maintenance list bound")
+print(json.dumps({"revision":REF,"query":{"kind":"git grep -l","pattern":pattern,"paths":["Scripts/Runtime","docs/runtime/linux/maintenance-20261208"],"exit":p.returncode},"matchingFiles":paths,"maintenanceFiles":q.stdout.decode().splitlines(),"noSourceOrInstallerExecution":True},sort_keys=True))

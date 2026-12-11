@@ -1,0 +1,27 @@
+# Simulator 0804 R2: original SwiftPM resolver
+
+This is a source-prepared, separately reviewed second operation. Root must authorize and dispatch it once. The first operation, its extra outer Seatbelt profile, source revisions and failed receipts remain unchanged in history. R2 uses the same dispatcher, exact candidate manifest and unchanged original XCTest; it adds no runtime or dependency manager.
+
+The R1 resolver returned 74 while reporting `sandbox_apply: Operation not permitted`. Original Xcode package-manifest compilation was attempted; target/library/test compilation, Simulator creation and XCTest were not reached. The exact nested sandbox callsite was not traced. R2 removes only the additional outer Seatbelt wrapper and leaves original SwiftPM/Apple sandboxing enabled. There is no `--disable-sandbox` argument or automatic fallback.
+
+## Exact proposed operation
+
+Use `dispatch-specification-r2.json` and the frozen controller revision with the existing `dispatch.py --execute` entry point. The workspace is exactly `/Users/m1/builds/hanlin-linux-sim-0804-ff770f81-r2`, initially absent. Root supplies the outer owned-process deadline and receives the one result. The dispatcher is not run during source preparation or peer review.
+
+One original `xcrun swift package resolve` uses the documented `--manifest-cache local`, owned `SourcePackages` scratch and `PackageCache`, `PackageConfig` and `PackageSecurity` paths. The two configuration/security directories start empty. Netrc/keychain credential lookup and SCM-to-registry transformation are disabled for this SwiftPM invocation. The original HOME remains unchanged; the minimal child environment excludes inherited token, proxy and signing variables, and disables child Git global/system configuration without modifying any user configuration. The copied original bare-cache configuration is also hash bound. No new token, credential, mirror, registry or helper is provided.
+
+The resolver can use normal network availability for the exact original GitHub repository and the two original artifact URLs listed in the spec, including provider redirects necessary for those resources. `--skip-update` skips dependency updates; it does not enforce offline operation. The dispatcher supplies the already authenticated cache copies first, but does not assume cache hits. There is no OS endpoint firewall or HTTP interception in R2. The original manifest hash, single generated lock pin, exact source checkout and consumed Simulator slices must all match before a device is created. Unknown redirects or transport internals are not claimed to be measured merely from these checks; the one original resolver log is retained, and the harness never retries or chooses another route.
+
+The original resolver must create its own `Package.resolved` and `originHash`, private checkout and `workspace-state.json`. The donor's checkout, lock, workspace state, absolute alternates and manifest cache are never transplanted. Before and after the test, the unchanged consumed-byte checks bind both original Simulator slices to their authenticated published hashes. The registry-signature option remains enabled; it is not presented as an XCFramework signature or distribution approval.
+
+The same original Xcode test argv is used after resolution, with every output/cache path rebound to R2. Its explicit owned `DerivedData` and `SourcePackages` paths, disabled automatic package resolution and skipped package updates remain. Later Xcode incidental manifest diagnostics, temporary paths and system-service activity are not claimed to be completely private. No shared cache is scanned, deleted or reconfigured.
+
+## Unchanged limits and outcome
+
+The active campaign is at most 600 seconds with up to 45 seconds for cleanup inside the 650-second operation. Resolver/readiness/test bounds remain 120/120/300 seconds, the single unchanged XCTest allowance remains 90 seconds, and compiler jobs remain two. Workspace allocation is capped at 2 GiB, the sole newly created Simulator at 2 GiB, owned process RSS at 4 GiB, and the free-disk reserve at 6 GiB. Entry requires the existing measured memory and 10 GiB storage envelope. CPU load and unrelated job count are observations, not idle gates.
+
+The exact original shared watchdog, owned-UDID selection/shutdown, final device allocation, cancellation, matching PID/start cleanup, one-test/11-row oracle, copied-input checks and default per-target Simulator signing are unchanged. First failure is terminal. There is no retry, switch to another manifest-cache mode, package repin, alternative engine, device reuse or library producer rebuild. Current candidate Simulator acceptance is still NOT_RUN for R2; physical-device, product, G0, G1, security and distribution acceptance remain false.
+
+## Documentation custody
+
+The installed global-help observation was saved directly on 2026-12-08 at 22:05:51 UTC, before reporting. Its stdout SHA256 matches the earlier observed but not durably retained response. The earlier rejected transcription is explicitly not admitted as raw output. The already matching resolve-help bytes are reused without a second invocation. Exact source documentation, timing, argv, exit and byte hashes are under `docs/runtime/linux/simulator-0804-r2-source-20261208/help/`. Only help was invoked for documentation recovery; no R2 package resolution, build, boot or test has occurred.

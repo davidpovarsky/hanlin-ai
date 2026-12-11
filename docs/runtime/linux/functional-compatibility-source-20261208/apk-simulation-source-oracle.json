@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08 17:30:20 UTC",
+  "disposition": "ORIGINAL_CLI_SEMANTICS_SUPPORTED_WITH_EXPLICIT_PRECONDITIONS",
+  "sourceReference": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+  "upstreamVersion": "apk-tools3.0.11",
+  "sourceLocation": "/Users/m1/builds/hanlin-linux-compatibility-source-ff770f81/docs/runtime/linux/functional-compatibility-source-20261208/cli-references/original",
+  "scope": "Source-only oracle review of intended pre-payload query and strict add simulation; not final frozen compatibility harness review, package admission or runtime execution.",
+  "sources": [
+    {
+      "path": "src/database.c",
+      "sha256": "73a53770f5e330295a9c0a3be74565b4e2dd259c6e4353e2f9cd882cb8fc21d4",
+      "facts": [
+        {
+          "lines": "1651–1700",
+          "fact": "A remote repository index loaded from cache is not added to available_repos when APK_NO_NETWORK is set; local repositories are a separate availability path."
+        },
+        {
+          "lines": "1564–1572",
+          "fact": "Index auto-update requires WRITE and absence of NO_AUTOUPDATE. With READ and an existing cache file, is_index_stale returnsfalse."
+        },
+        {
+          "lines": "1950–1974",
+          "fact": "An explicit existing cache directory enables package caching; absence of an explicitly selected cache is an error."
+        },
+        {
+          "lines": "2342–2343",
+          "fact": "SIMULATE returns before writing package database/world configuration."
+        }
+      ]
+    },
+    {
+      "path": "src/apk_database.h",
+      "sha256": "c3c62362e1629e4672d44529315cc90356c84184ebddbb01f550907ee076d94e",
+      "facts": [
+        {
+          "lines": "300–302",
+          "fact": "apk_db_pkg_available is the package-repository/available-repository bitmask intersection."
+        }
+      ]
+    },
+    {
+      "path": "src/solver.c",
+      "sha256": "cd58953bb4ee16394c3ff42a98a6148a8ea79a955807fe38d92698b2394053b9",
+      "facts": [
+        {
+          "lines": "218–226",
+          "fact": "Selectability requires available or cached/explicit-file/nonrepository-cache/zero-installed-size/already-installed exceptions. SIMULATE does not exempt a new remote-only uncached payload."
+        }
+      ]
+    },
+    {
+      "path": "src/query.c",
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a",
+      "facts": [
+        {
+          "lines": "561–564",
+          "fact": "Recursive query initializes solver flags with IGNORE_CONFLICT; it cannot qualify the strict installation transaction and remains subject to selectability."
+        }
+      ]
+    },
+    {
+      "path": "src/app_add.c",
+      "sha256": "86783ad74977093c756311251296e456e0755625d9bb90cc11a974b081fd7509",
+      "facts": [
+        {
+          "lines": "119,177,191",
+          "fact": "add copies the existing world, adds requested dependencies and calls apk_solver_commit(db,0,world), without query IGNORE_CONFLICT."
+        }
+      ]
+    },
+    {
+      "path": "src/apk.c",
+      "sha256": "929d3ae791aaf8fa7f3ae0881e307822ca0b38bb08a3debc23038d4d7115e5d9",
+      "facts": [
+        {
+          "lines": "49,111–113,374–383",
+          "fact": "cache-predownload is a boolean option; --no-cache-predownload explicitly assigns APK_NO."
+        },
+        {
+          "lines": "524–525",
+          "fact": "APK_CONFIG is opened as a path. ENOENT falls back to /lib/apk/config, so an empty-string/nonexistent value does not establish an empty configuration."
+        },
+        {
+          "lines": "577–579",
+          "fact": "Configuration loads before the final CLI option parse; explicit CLI overrides config."
+        },
+        {
+          "lines": "259–260",
+          "fact": "simulate sets APK_SIMULATE."
+        }
+      ]
+    },
+    {
+      "path": "src/context.c",
+      "sha256": "c1f1ab151ac57d6ea91b4720f9164ea3596f0e239cc8fd79747d842ebb477978",
+      "facts": [
+        {
+          "lines": "65–68",
+          "fact": "SIMULATE clears CREATE and WRITE and enables READ before database open."
+        }
+      ]
+    },
+    {
+      "path": "src/commit.c",
+      "sha256": "d1ffe78256e6d9b061be8cecee94f3076b665b1de830fbc3156107a8405edd24",
+      "facts": [
+        {
+          "lines": "973–977",
+          "fact": "Strict solver success precedes changeset commit; solver failure returns failure."
+        },
+        {
+          "lines": "470–473",
+          "fact": "Predownload depends on cache_predownload and cache activity, without its own SIMULATE guard; explicitfalse is necessary."
+        },
+        {
+          "lines": "284",
+          "fact": "Commit hooks return before execution under SIMULATE."
+        },
+        {
+          "lines": "490–491",
+          "fact": "Payload installation is skipped under SIMULATE."
+        },
+        {
+          "lines": "319",
+          "fact": "Disk sync is skipped under SIMULATE."
+        }
+      ]
+    },
+    {
+      "path": "src/package.c",
+      "sha256": "5dc45af4d061dc3d90a14d2f80525ebc707a606791231972c1f92186008dd228",
+      "facts": [
+        {
+          "lines": "761",
+          "fact": "Package/trigger scripts return under SIMULATE before memfd/directory preparation or script execution."
+        }
+      ]
+    },
+    {
+      "path": "doc/apk.8.scd",
+      "sha256": "7133bd01121dd11131b299966191162a51aa84dc035687d64d3ab39d9d35f659",
+      "facts": [
+        {
+          "lines": "330–334",
+          "fact": "Original documentation describes simulation as read-only without index auto-updates."
+        }
+      ]
+    }
+  ],
+  "conclusions": [
+    "The original --no-network pre-payload approach cannot qualify expected new remote-only packages merely from cached signed indexes. Both query and simulation must preserve ordinary repository availability before those payloads exist.",
+    "Original add --simulate with ordinary availability, explicit --no-cache-predownload, existing authenticated private index caches and existing owned empty config is a supported strict transaction-planning route without payload install, DB/world writes or hook/trigger execution.",
+    "Query remains metadata/dependency discovery only because IGNORE_CONFLICT is explicit. Strict simulation is independently required before actual installation.",
+    "Ordinary repository availability is not a general network-confinement proof. A cache miss is outside the qualified present-cache premise and must fail the owner guard."
+  ],
+  "requiredFrozenImplementationPredicates": [
+    "APK_CONFIG points to an existing owned zero-byte file; hash and existence are retained. No nonexistent or empty-string fallback.",
+    "Both exact expected signed index files exist under the intended cache names and match authenticated hashes before query/simulation and again before payload fetch.",
+    "Explicit --no-cache-predownload is present; no forced broken-world/overwrite/untrusted flags.",
+    "Pre-payload query and add simulation do not inherit --no-network; subsequent offline execution can require cached/local authenticated APK payloads.",
+    "Exact requested pins, root world/database identity, command argv, status/output and the no-payload state are retained; failures do not trigger automatic replay."
+  ],
+  "authenticityScope": "Owner retained official source/API/blob receipts at the exact reference; this reviewer independently read and hashed the listed file contents without duplicating external retrieval.",
+  "codeFrozen": false,
+  "actualCLIExecuted": false,
+  "downloadsByReviewer": false,
+  "testsByReviewer": false,
+  "nativeExecution": false,
+  "packageInstallation": false,
+  "fullHarnessApproved": false,
+  "securityAccepted": false,
+  "distributionAllowed": false,
+  "actionableRemainingCLIFindings": []
+}
+

@@ -1,0 +1,100 @@
+{
+  "entries": [
+    {
+      "bytes": 3219,
+      "gitBlobID": "83fa854352143c5041a37e4c7c14bb3077702669",
+      "path": "README.md",
+      "sha256": "6a0a3716c3cb661ca289deda6f05737714242287bab4187e44aac5651d51d36d"
+    },
+    {
+      "bytes": 743,
+      "gitBlobID": "56cd5e57966d8ea7d58f2ed17736e67478f2d70b",
+      "path": "cleanup.json",
+      "sha256": "c3585789ac28e2fc1cc5a385dbe567c35a3bda5032ea52a3b030074ebf2fea9d"
+    },
+    {
+      "bytes": 2934,
+      "gitBlobID": "c01879218ca8bc5ac4a5d3f27b97669a8ad041eb",
+      "path": "closure.json",
+      "sha256": "1f002b980e81444e7518d4331d364679262240e818ba1a7ac71a37bc2c84896d"
+    },
+    {
+      "bytes": 0,
+      "gitBlobID": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4534,
+      "gitBlobID": "3e17df0f260b9db6837f640c98b907728a2e36b4",
+      "path": "collector.stdout",
+      "sha256": "20500b245eea71d9a3f0d161230e555114c57cae0e7eaaa5303f271de4539f17"
+    },
+    {
+      "bytes": 5868,
+      "gitBlobID": "8b160c7553aa067d26eb29dc56ae5aed54347836",
+      "path": "custody-manifest.json",
+      "sha256": "551dd00d50883d14f7293c3987420144bb091ad16d9537600a9e3884a900ae14"
+    },
+    {
+      "bytes": 1943,
+      "gitBlobID": "c8cab463267550576a42a7966aabf15c78e6fec5",
+      "path": "dispatch-result.json",
+      "sha256": "9eb054eff14050a18cede08e4fe671c57fb33c8efed8078f478d0f937f38296e"
+    },
+    {
+      "bytes": 1461,
+      "gitBlobID": "9f6718ddd4a1f61ca7e78b6761f1c48ea2aa5de2",
+      "path": "dispatch-start.json",
+      "sha256": "81b88de4825f52a6058efa56b69eb9778f0cea839ac12a9a59a6ab6449d540b8"
+    },
+    {
+      "bytes": 4348,
+      "gitBlobID": "990c6208aaad4800dd4e5561bf5ed12866cff791",
+      "path": "dispatch.py",
+      "sha256": "4c50e797ba27308868ec40880895c8c4fa397ae042152067126d444a205c7a75"
+    },
+    {
+      "bytes": 100111,
+      "gitBlobID": "2c7fa6584c5495d677a41bee1c02f8b205b9cb3b",
+      "path": "members.jsonl",
+      "sha256": "f4a88907b1317884f80d061859c2fa1981c7e7fadb21ce633deb0fd59cce6671"
+    },
+    {
+      "bytes": 248,
+      "gitBlobID": "88a12bb1a52b42519f3324aba452be384f8a38e3",
+      "path": "one-request-marker.json",
+      "sha256": "3e86d25d9096c8233e4595b5b276fc564493982ec4fdf2ee9ad13b2d547b2b97"
+    },
+    {
+      "bytes": 5138,
+      "gitBlobID": "d46e61709d47ab69eed3766b9c40fbf70404abe3",
+      "path": "receipt.json",
+      "sha256": "6a6e2e691b648139a0da9d3e9af0703f9d55390cfdf3b23c8347b63e87cc4948"
+    },
+    {
+      "bytes": 2079,
+      "gitBlobID": "655ec4a4adabcbc0adbdb756468cf777e6c2b994",
+      "path": "root-review.json",
+      "sha256": "f4b2fc1e6e0fcde842b024036cd082748e3bed89bcc43aa95eae6cf671f31e77"
+    },
+    {
+      "bytes": 2560,
+      "gitBlobID": "76330447242ae299c5819497a54e269e473dba63",
+      "path": "sentinel-job.json",
+      "sha256": "957a0909f5ea7d8f8b673dbfb8fa6547d886bb740599e5338c5c1f438a75d262"
+    },
+    {
+      "bytes": 427,
+      "gitBlobID": "def814760bd71090c42d53b60fff3f3abe406b67",
+      "path": "source-delta.patch",
+      "sha256": "de9f3af28eaadb1d26ac1a8e6d1f2c833623d7f4259c6eddf8dc7bc7d38fffe2"
+    }
+  ],
+  "excludes": "manifest.json itself",
+  "executedController": "06b029c46b85ee8beb28ff09cbd7e830a134c157",
+  "jobID": "job_9ce2631ddddc",
+  "schema": 1,
+  "scope": "Public text evidence only; archive remains in exact private custody",
+  "totalBytes": 135613
+}

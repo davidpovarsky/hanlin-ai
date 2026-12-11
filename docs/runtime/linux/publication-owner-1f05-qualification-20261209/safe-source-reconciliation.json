@@ -1,0 +1,169 @@
+{
+  "allOriginalFilesUnchanged": true,
+  "allSixSelectedSourcesByteEqual": true,
+  "capturedMiniCumulativePathCount": 915,
+  "capturedMiniIncrementalPathCount": 75,
+  "capturedOwnerRevision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+  "capturedRefObservedUTC": "2026-12-09T07:44:19.083588+00:00",
+  "capturedRefReceiptSHA256": "e157f644a0fd63c33c6783184ba834ea2f925423c9c3ba41546a772ffc4cca1f",
+  "capturedRefSHA256": "64e871a925e5c9f63baddd3c51aa7c41a4b96e97a3afde5c5b7038516f120dd4",
+  "conditionalExactObjectFetches": 1,
+  "finishedUTC": "2026-12-09T08:05:19.598412+00:00",
+  "historicalSharedFullPRWorkflow": [
+    ".github/workflows/build-ios26-unsigned-ipa.yml"
+  ],
+  "liveRefQueries": 0,
+  "newRuntimeOrCIOrDeviceAcceptance": false,
+  "originalFrozenDocumentationIncrementPathCount": 418,
+  "originalFrozenDocumentationOverlap": [],
+  "originalFrozenRootComparison": "68b3b909664bf64ef8a9bf586905b20fb2787e2f",
+  "originalMiniRevision": "7b71827eaf285d8550cf5459d013105256fe314c",
+  "originalTenDesktopPassesRemainHistorical": true,
+  "previousQualifiedOwnerRevision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+  "publicationExecuted": false,
+  "rawCommandStreamsEnvironmentProcessAndOperationalPathsExcluded": true,
+  "rootObservedDuringOriginalComparison": "b830c294d8c3d02058ee0aa5046da374a14cb71f",
+  "rootWasUnchangedDuringSourceObservation": true,
+  "runtimeOrTestsExecuted": 0,
+  "schema": 1,
+  "selectedSources": [
+    {
+      "byteEqual": true,
+      "new": {
+        "bytes": 23830,
+        "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+      },
+      "old": {
+        "bytes": 23830,
+        "gitID": "81cc8b3bfc98c4df177dfabc23cf469f732bad67",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "sha256": "6278094d448ab43c5f8bfdbd80dcc8f98ebd7d803892778878b54ae227bcc9fa"
+      },
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/execution-jobs.test.mjs",
+      "role": "executed-worker-fixture"
+    },
+    {
+      "byteEqual": true,
+      "new": {
+        "bytes": 17905,
+        "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+      },
+      "old": {
+        "bytes": 17905,
+        "gitID": "2c8e2c7d462839a04dc62346db9149c30e2609b3",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "sha256": "a8c75fbe1a6464c692f413f93c178471baedd8abf0f45bc6716d583828aebac2"
+      },
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/mcp-cancellation-ordering.test.mjs",
+      "role": "executed-mcp-fixture"
+    },
+    {
+      "byteEqual": true,
+      "new": {
+        "bytes": 7594,
+        "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+      },
+      "old": {
+        "bytes": 7594,
+        "gitID": "0858df1e4af693f0801dbc53cae8c146aec20f30",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "sha256": "a96406171b1ec35e06be5abe6b9772b5eb9501b883b9295d48d068686228203c"
+      },
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/typescript-jobs.test.mjs",
+      "role": "executed-typescript-fixture"
+    },
+    {
+      "byteEqual": true,
+      "new": {
+        "bytes": 1726,
+        "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+      },
+      "old": {
+        "bytes": 1726,
+        "gitID": "6f2b2dad8f39416b8666280264aab8a202f008ef",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "sha256": "c425716dad74710ae6d914ac54f2269ed8df11229beaf30272fc5a9088cc2ebc"
+      },
+      "path": "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs",
+      "role": "proposed-cli-fixture"
+    },
+    {
+      "byteEqual": true,
+      "new": {
+        "bytes": 228739,
+        "gitID": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+      },
+      "old": {
+        "bytes": 228739,
+        "gitID": "750ece5d2c3b6a602c00120898df0b0d65e680aa",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "sha256": "e4ecf61235f78dfec8dff2a687d650d144c17b361af27597c876a47d9d032b96"
+      },
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "role": "ios-build-workflow"
+    },
+    {
+      "byteEqual": true,
+      "new": {
+        "bytes": 28769,
+        "gitID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "1f05e66d2d8a3cc2d4e8499eac516070a8dd3227",
+        "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+      },
+      "old": {
+        "bytes": 28769,
+        "gitID": "eddb821de8ea50c18f594f2e89738093de65db7c",
+        "gitMode": "100644",
+        "present": true,
+        "revision": "b4f82c2e981882056aa0c1df8a41323673d33480",
+        "sha256": "eff917fbe6a4adaf6209ab35f538273322f028f3abcc5bf80b883207ff154c92"
+      },
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "role": "runtime-update-workflow"
+    }
+  ],
+  "sourceManifestIdentity": {
+    "bytes": 22626,
+    "sha256": "269633c7ca7cfb828034e29d37c714acf2cd6ac23e1ae44aae8f510d9dff764f"
+  },
+  "sourceReportIdentity": {
+    "bytes": 165144,
+    "sha256": "af431eae3cbbe9d35d8c11764a0bdc6d2dbcd5547d57acf89ec2e4fb8f073c27"
+  },
+  "sourceTree": "68c3114d851d281ce67c57e16cb84a2c8d9f69fc",
+  "startedUTC": "2026-12-09T08:05:18.638126+00:00",
+  "status": "CLOSED_CAPTURED_OWNER_SOURCE_COMPARISON_NO_RUNTIME_ACCEPTANCE",
+  "wholeHostTreeEqual": true
+}

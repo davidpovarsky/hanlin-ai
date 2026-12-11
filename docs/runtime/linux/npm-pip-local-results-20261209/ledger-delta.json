@@ -1,0 +1,140 @@
+{
+  "buildInputCompletenessEstablished": false,
+  "completeCorrespondingSource": false,
+  "declaredRecipeRowCoverageAfterThisLocalInputCustody": {
+    "npm": {
+      "missingArchiveRows": 1,
+      "total": 3,
+      "withReferencedCustody": 2
+    },
+    "py3-pip": {
+      "missingArchiveRows": 1,
+      "total": 2,
+      "withReferencedCustody": 1
+    }
+  },
+  "distributionAllowed": false,
+  "excludedUncollectedArchiveCount": 2,
+  "excludedUncollectedArchives": [
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+      "filename": "npm-12.2.3.tgz",
+      "originPackage": "npm",
+      "originalSourceFirstLine": "source=\"https://registry.npmjs.org/npm/-/npm-$pkgver.tgz",
+      "referencedCustodyEstablished": false
+    },
+    {
+      "archivePayloadOpened": false,
+      "archiveRequestPrepared": false,
+      "declaredSHA512": "03a00bdc4387a4e7e4e54672e9198893500d279912ece4cd144f015c568c974ecc2c3c7bd6abf108df852302ddd49468ef0bc514ca4323ee037d754e2fbfaee0",
+      "filename": "pip-26.2.1.tar.gz",
+      "originPackage": "py3-pip",
+      "originalSourceFirstLine": "source=\"https://github.com/pypa/pip/archive/$pkgver/pip-$pkgver.tar.gz",
+      "referencedCustodyEstablished": false
+    }
+  ],
+  "literalChecksumRowAccountingOnly": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 117,
+    "withReferencedCustodyBefore": 114,
+    "withoutReferencedCustodyAfter": 149,
+    "withoutReferencedCustodyBefore": 152
+  },
+  "newDistinctRows": 3,
+  "noticeInventoryComplete": false,
+  "originalSourceLedger": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "originalUnresolvedRowsMatchedExactly": true,
+  "precedingAdditiveDelta": {
+    "bytes": 13194,
+    "gitBlobID": "f615c9cde2290b02e49305c8e0b33254613fc275",
+    "gitCommit": "964d79ac701676fb11605236c7fb8b24806e3b09",
+    "path": "docs/runtime/linux/libffi-python-brotli-results-20261209/ledger-delta.json",
+    "sha256": "fc738e1bc54a16c51f1e5ca199e21c80a6e93b0346793e822120978beaf1137b"
+  },
+  "previousFullCustodyBinding": {
+    "bytes": 16931,
+    "gitBlobID": "8d99ac14c1d00243836e546047003b9a05c6275a",
+    "gitCommit": "a69f2a2c34c51d64daaf2e19266d7e105434c39c",
+    "path": "docs/runtime/linux/npm-pip-local-source-20261209/cumulative-custody-binding.json",
+    "sha256": "7cb3f76b320be72ccfa10f5f50149216215e1af99006d5796117f976f4290e1c"
+  },
+  "priorSnapshotModified": false,
+  "productAcceptance": false,
+  "rows": [
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "bytes": 564,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "dont-check-for-last-version.patch",
+      "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+      "gitBlob": "69a9121013131b6e1b1508097165383ea88ccbaa",
+      "originPackage": "npm",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "retainedAuthentication": "npm/capture/requests/01-dont-check-for-last-version.patch/authenticated-source.json",
+      "retainedDecodedText": "npm/capture/requests/01-dont-check-for-last-version.patch/decoded-source.txt",
+      "sha256": "1ceded195a8149360249ee5e8628a56931e529d542f29cf3afc1c3d8e6bf7b1a",
+      "summary": {
+        "bytes": 2931,
+        "path": "npm/capture/summary.json",
+        "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "1f81e150c97ef27dfe07a8739fc128dc3bdab4c9",
+      "bytes": 95,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "npmrc",
+      "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+      "gitBlob": "31d30af64a31937eecdf62edcb8594ee73864189",
+      "originPackage": "npm",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "851e0cd22771c614c86d3f1ecc27c2e07c8d89d10aeec916f0f6f26253aaf0e8",
+      "retainedAuthentication": "npm/capture/requests/02-npmrc/authenticated-source.json",
+      "retainedDecodedText": "npm/capture/requests/02-npmrc/decoded-source.txt",
+      "sha256": "07eeaa08fe4fe4104b8c526ca0d5396b7a5b469da36c26b9c691e61ff7aa5433",
+      "summary": {
+        "bytes": 2931,
+        "path": "npm/capture/summary.json",
+        "sha256": "1b8378f4c96a9539ba2731dd100c43f5eb2b6db627255f6da4025946783a2e18"
+      }
+    },
+    {
+      "actualHTTPStatus": 200,
+      "aportsRevision": "f9fb1b13f5dc2c04ee1f4659ca2600393581a6f0",
+      "bytes": 14603,
+      "currentCustody": "ORIGINAL_LOCAL_TEXT_API_AND_RECIPE_SHA512_VERIFIED",
+      "declaredFilename": "certifi-cacert-2026.10.23.patch",
+      "declaredSHA512": "4798cd3d7195a1caff90333de0562d8e5865e575d8166160b7bbe5313065670b582cdf42a7c2f498ca7adc405b990d96a03701fcb2c8eb727f32968544e9a6b4",
+      "gitBlob": "0175695fab53a7cc4d63199c52364f9ee60f708e",
+      "originPackage": "py3-pip",
+      "previousCustody": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+      "recipeSHA256": "37a2fcae59156f5bd448d739a6a21f9c2f49385667a59825ff961a801b66b745",
+      "retainedAuthentication": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/authenticated-source.json",
+      "retainedDecodedText": "py3-pip/capture/requests/01-certifi-cacert-2026.10.23.patch/decoded-source.txt",
+      "sha256": "caf29ad5bc9d3fb7cf0494ce297e87578dac50c18c0acade6b69cca62b41428c",
+      "summary": {
+        "bytes": 2037,
+        "path": "py3-pip/capture/summary.json",
+        "sha256": "a70eb5767c25c929377d6f5ad2dfde84b237481e6c01b94644477a0cb864633c"
+      }
+    }
+  ],
+  "schema": 1,
+  "sourceCodeBehaviorAnalyzed": false,
+  "sourceDeclarationsReparsedOrEvaluated": false,
+  "type": "three_additive_original_npm_pip_local_source_custody_rows"
+}

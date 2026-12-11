@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-comparator-analysis-ff770f81/time.log",
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/hanlin-linux-comparator-source-ff770f81/Scripts/Runtime/compare_framework_artifact_sections.py",
+    "--prior-report",
+    "/Users/m1/builds/hanlin-linux-comparator-source-ff770f81/docs/runtime/linux/source-native-0804-20261208/raw/comparison/local-native-artifact-comparison.json",
+    "--prior-report-sha256",
+    "d164876b3848c70b8e24846add5c4b24f1d5db56d902f85b61726b462c8f8fa8",
+    "--output-dir",
+    "/Users/m1/builds/hanlin-linux-comparator-analysis-ff770f81/analysis-r1",
+    "--maximum-seconds",
+    "120"
+  ],
+  "cliBudgetSeconds": 120,
+  "cwd": "/Users/m1/builds/hanlin-linux-comparator-source-ff770f81",
+  "environmentKeys": [
+    "PATH",
+    "LANG",
+    "LC_ALL",
+    "PYTHONDONTWRITEBYTECODE"
+  ],
+  "executedControllerCommit": "e963164ec459722731803cf19ca8a85765fee0c2",
+  "outerProcessTimeoutSeconds": 150,
+  "outerSentinelTimeoutSeconds": 175,
+  "sourceSHA256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5"
+}

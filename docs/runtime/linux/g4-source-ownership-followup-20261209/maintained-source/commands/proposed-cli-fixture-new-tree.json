@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "ls-tree",
+    "82b6bdcf6409d5d0fe02392e15fc3fe54c810959",
+    "--",
+    "AI_HLY/Downstream/RuntimeCore/Node/Host/Tests/cli-entry-resolution.test.mjs"
+  ],
+  "cwd": "/Users/m1/builds/hanlin-linux-admission-ff770f81",
+  "durationSeconds": 0.009564832999999995,
+  "exit": 0,
+  "finishedUTC": "2026-12-09T01:42:17.879549+00:00",
+  "startedUTC": "2026-12-09T01:42:17.870003+00:00",
+  "stderr": {
+    "bytes": 0,
+    "path": "commands/proposed-cli-fixture-new-tree.stderr",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 129,
+    "path": "commands/proposed-cli-fixture-new-tree.stdout",
+    "sha256": "1a2e5e14a1c20d5d49c2a1be33241fc1374b0d0c3a4062362f010cd03825b473"
+  },
+  "timedOut": false,
+  "timeoutSeconds": 15
+}

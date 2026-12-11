@@ -1,0 +1,91 @@
+{
+  "explicitDeltaFromPreparation": [
+    "The original resolver argv now explicitly supplies the same owned DerivedData as the XCTest.",
+    "The original resolver is prefixed by the frozen task-local sandbox-exec profile; default signing and the original XCTest remain unchanged.",
+    "The actual dispatcher uses 600 seconds for active work and reserves up to45 seconds for bounded cleanup inside the650-second campaign.",
+    "Runtime support, cache-only resolution and current simulator availability are actual first-failure setup gates, not source-review results."
+  ],
+  "freshnessAndCustody": {
+    "actualSliceChecks": "Read and hash the actual two iOS-arm64-simulator static binaries in newly generated SourcePackages before and after the XCTest.",
+    "baselinePackageAndLockAreUnmodified": true,
+    "candidateLockAuthored": false,
+    "cleanup": "Only newly created unique named/UDID-matched simulator may be shut down. No delete/erase/restart or other existing simulator actions. Shared guard handles actual owned ancestry/process groups; final matching PID/start identities are checked.",
+    "inheritedAcceptance": "All G0,G1,physical-device,product,security and distribution acceptance stay false.",
+    "originalTestSHA256": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+    "privateBareRepositoryCopyLimitBytes": 33554432,
+    "privateBareRepositoryFileLimit": 1024,
+    "runtimeResultBinding": "Require one current Passed XCTest, exact new UDID and current attachment manifest,11 expected rows and their result interval, binary hash, platform and code-sign display/verification.",
+    "sourceAndDonorAfterChecks": "Rehash copied original input files and fixed staged workload sources; writable private resolver cache is not called immutable."
+  },
+  "limits": {
+    "active_seconds": 600,
+    "campaign_seconds": 650,
+    "cleanup_seconds": 45,
+    "host_free_disk_bytes": 6442450944,
+    "jobs": 2,
+    "owned_group_rss_bytes": 4294967296,
+    "readiness_seconds": 120,
+    "resolver_seconds": 120,
+    "simulator_allocated_bytes": 2147483648,
+    "test_seconds": 300,
+    "workspace_allocated_bytes": 2147483648,
+    "xctest_seconds": 90
+  },
+  "nativeDispatcher": "root",
+  "nativeExecutionStatus": "NOT_RUN",
+  "networkScope": {
+    "failurePolicy": "An unavailable, refused or nested-incompatible sandbox/resolve stage is terminal. No unsandboxed retry, repin, new download route or fallback.",
+    "narrowerFetchScopeIfRootLaterReviewsAnAlternative": {
+      "artifactURLs": [
+        "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwipterm.xcframework.zip",
+        "https://github.com/swipt-automation/SwiptermKit/releases/download/binary.b5c4478e10b3/LibSwiptermKernel.xcframework.zip"
+      ],
+      "authorization": "NOT_AUTHORIZED_BY_THIS_PLAN",
+      "exactCommit": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+      "limit": "Only original exact source/declared artifacts with the already bound identities; no automatic alternative operation is implemented.",
+      "sourceRepository": "https://github.com/swipt-automation/SwiptermKit.git"
+    },
+    "notClaimed": [
+      "Restrictions on pre-existing XPC/system services",
+      "Product or later XCTest/guest network confinement",
+      "Successful nested SwiftPM sandbox application before the actual operation"
+    ],
+    "profileStatus": "SOURCE_PREPARED_NOT_APPLIED",
+    "resolver": "OS Seatbelt deny network* applies to sandbox-exec target and its inherited descendants. No proxies or global Git/network configuration are altered."
+  },
+  "packageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "preparationSpecificationSHA256": "05042f64ba82fd0377efce9acaee3fe1a7563de812fe83126176248ace1eb56e",
+  "purpose": "root-owned-original-simulator-0804-dispatch",
+  "resolverProfileSHA256": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
+  "resourceReadmeSHA256": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+  "reviewCorrections": [
+    "Reject tracked changes and all untracked files except exact .storage-pin before importing shared modules; retain the full status.",
+    "After hashing and cleanup, record any received cancellation as FAILED without throwing through cleanup.",
+    "After exact owned-device shutdown, retain a bounded allocated-storage read and reject over-budget/unavailable results."
+  ],
+  "rootCommandTemplate": [
+    "python3",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py",
+    "--spec",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch-specification.json",
+    "--controller-revision",
+    "{FROZEN_CONTROLLER_COMMIT}",
+    "--workspace",
+    "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81",
+    "--execute"
+  ],
+  "schema": 1,
+  "sourceFiles": {
+    "Scripts/Runtime/linux-poc/candidate_identity.py": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+    "Scripts/Runtime/linux-poc/rehearsal_driver.py": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+    "Scripts/Runtime/linux-poc/run_poc.py": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/NativeRuntimeSimulatorTests.swift": "70f5faaa48e7258d749f66448f58475156a31411f283678c9fe7d86b7c88f21d",
+    "Scripts/Runtime/linux-poc/simulator/Tests/SwiptermSimulatorTests/Resources/README.md": "beb1c8c96aefc21b2d0e13cfbf931f459dc5d4b285f4518618a4100ce1fe77e7",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/Package.swift": "b40051dbb11a868a24c3b998a69c1bfbff9af950f21304434241ce0449d35673",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/dispatch.py": "2ceeae831875cba217a9eff9559520ed1ea104d6cdc1bec738f8e551e1806f07",
+    "Scripts/Runtime/linux-poc/simulator/candidate-0804/resolver-network-denied.sb": "64bebbbd52bbee4aa7a1db38390e9512804c2dbd140d863c97526d0f9e457a65",
+    "Scripts/Runtime/linux-poc/vmm_driver.py": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4"
+  },
+  "sourcePreparationAloneAuthorizesExecution": false,
+  "workspace": "/Users/m1/builds/hanlin-linux-sim-0804-ff770f81"
+}

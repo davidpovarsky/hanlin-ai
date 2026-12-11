@@ -1,0 +1,206 @@
+{
+  "consumer": {
+    "allReturnedStepsSuccessful": true,
+    "attempt": 1,
+    "conclusion": "success",
+    "event": "workflow_run",
+    "runID": 48629234585,
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48629234585",
+    "savedJobCount": 1,
+    "savedStepCount": 10,
+    "status": "completed",
+    "workflowHead": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+    "workflowID": 423297155
+  },
+  "disposition": "NO_BLOCKING_SAVED_RESULT_FINDINGS_FOR_CURL_CONSUMER_NOT_APPLICABLE_RETENTION",
+  "historicalAdmissionAndPreparation": {
+    "combinedDisplayTruncationQualifiedFromCompleteCachedReaderOutput": true,
+    "continuousResourceGuarantee": false,
+    "currentCapacityEstablished": false,
+    "originalPreparationAndRootPeerPendingLabelsPreserved": true,
+    "originalPreparationStopPreserved": true,
+    "preparationStopDescription": "A bare run-ID inverse preparation was ambiguous because its successor also occurred in the filename. The original metadata verifier stopped before a write or native call; the final journal uses the complete runID field.",
+    "reviewerMetadataAssertionStops": 0,
+    "snapshotArithmeticMatchesPreparation": true,
+    "standingScopeCountedOnceAsOriginallyAttributed": true,
+    "twoSavedSamplesAndOriginalCommitJoined": true
+  },
+  "limits": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "consumerProofAccepted": false,
+    "currentCustodyAtAssignment": 241,
+    "custodyDelta": 0,
+    "foreignOrFullDescendantAbsenceClaimed": false,
+    "independentProcessAbsence": "NOT_ESTABLISHED",
+    "legalOrDistributionRightsEstablished": false,
+    "mergeAccepted": false,
+    "nativePIDPGIDRecorded": false,
+    "newArchiveCustodyAccepted": false,
+    "priorProtection403Cleared": false,
+    "productionAdapterApproved": false,
+    "remainingAtAssignment": 25,
+    "totalLedgerRows": 266,
+    "trustedPinActivationEstablished": false
+  },
+  "memberReview": {
+    "embeddedProviderDataTypedAndNumericEqual": true,
+    "memberBytes": 15613,
+    "memberHashesAndCRCsMatchSavedRecords": true,
+    "receiptReadbackBytesExact": true,
+    "recordedOriginalOuterZIPOpens": 1,
+    "reviewerZIPOpens": 0
+  },
+  "numericAndTextCustody": {
+    "allSelectedOriginalBytesUnchangedBeforeAfter": true,
+    "downloadReceiptNumericPairs": 11,
+    "embeddedNumberTokens": 46,
+    "embeddedProviderJSONStrings": 7,
+    "originalJSONRecords": 15,
+    "originalNumberTokens": 122,
+    "privateProof": "Original UTF-8 copies, number lexemes and byte offsets are retained separately; plain service status strings and normalized request labels are not converted into raw API evidence.",
+    "receiptProducerIDPreservedAsString": true
+  },
+  "originalRecords": {
+    "consumerAPI": {
+      "bytes": 13162,
+      "sha256": "48ad4a2311afa4eeece26b29faa63f448e1f528464d6b0a5cb5387c9d9a0ec82"
+    },
+    "consumerArtifactsAPI": {
+      "bytes": 733,
+      "sha256": "8b31647aca32f8758106f4b60bcc12a655c07a7eb4a1b3824271cedf711e24e4"
+    },
+    "consumerJobsAPI": {
+      "bytes": 2711,
+      "sha256": "8633d1188f951d798cebc2ddd09ea9efdf3b06aec1c168e33e95e9ae128a96c1"
+    },
+    "consumerReceipt": {
+      "bytes": 406,
+      "sha256": "3334dea1e89b0b1051b786f107bcc1dbb8e0c5e77c3fca733716b674fb53e3cd"
+    },
+    "donorDownloaderSource": {
+      "bytes": 1980,
+      "sha256": "e42c6e5bfc730f46645fa2bef8250e86fed9455fbe8ff14aae30dfc604aa5d06"
+    },
+    "downloadResult": {
+      "bytes": 827,
+      "sha256": "cc31ad1e1e4e52fc7436194e7736ec3656e44e55eeef1a3487a107c19069bde6"
+    },
+    "downloaderSource": {
+      "bytes": 1971,
+      "sha256": "4979d06a4e641342549bea8fd37f9f68fc6368a66cefb3702b5ea1dfa1c7a667"
+    },
+    "originalEnvelopeRetention": {
+      "bytes": 730,
+      "sha256": "137a9560b39c7d3b8af4f0f8aed3a8ffb3be6e837fb522a20e54ff67ccbdbc54"
+    },
+    "producerOriginalRun": {
+      "bytes": 15207,
+      "sha256": "edbe8c6fc89de4befe53ca13e786ee898ea64a852b8172011bbc1c278084d8c1"
+    },
+    "rawDownloadProvider": {
+      "bytes": 1779,
+      "sha256": "8a1ad678d8c9ff1918b024c78c0b8b54e925ae3409b9bf4a30c4d05d67a16d5c"
+    },
+    "rootReview": {
+      "bytes": 4006,
+      "sha256": "a31f3b5c3d09a11e562f16d627f8f3aab362a594d3868d761607034ab515c99f"
+    }
+  },
+  "producer": {
+    "archiveResultReview": "SEPARATE_EXISTING_SCOPE_NOT_REPEATED",
+    "attempt": 1,
+    "conclusion": "success",
+    "receiptRunID": "48629167242",
+    "receiptRunIDType": "string",
+    "runID": 48629167242,
+    "runURL": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48629167242",
+    "status": "completed",
+    "workflowHead": "6d565c172a8e395eb7da1ec0220b1d5aac96240a",
+    "workflowID": 423297153
+  },
+  "recordedApplicability": {
+    "actions": [],
+    "allowedBase": "codex/upstream-acceptance-base-20261119-v3",
+    "baseMatchesAllowedBase": false,
+    "evaluatedAt": "2026-12-10T19:32:07.883Z",
+    "mergePerformed": false,
+    "mode": "publish",
+    "proofVerified": false,
+    "qualification": "The peer confirms the saved receipt and its identity joins. The saved associated PR base corroborates the stated result. No fresh PR enumeration or protected-setting check was made.",
+    "reason": "No open current-head PR on the explicitly protected acceptance base",
+    "savedAssociatedPR": 48,
+    "savedAssociatedPRBase": "codex/hanlin-app160-original-host-20261208",
+    "status": "NOT_APPLICABLE"
+  },
+  "retainedMembers": [
+    {
+      "bytes": 406,
+      "crcComputedFromRetainedMember": 158672051,
+      "name": "consumer-receipt.json",
+      "recordedZIPCRC32": 158672051,
+      "sha256": "3334dea1e89b0b1051b786f107bcc1dbb8e0c5e77c3fca733716b674fb53e3cd"
+    },
+    {
+      "bytes": 15207,
+      "crcComputedFromRetainedMember": 247047314,
+      "name": "original-run.json",
+      "recordedZIPCRC32": 247047314,
+      "sha256": "edbe8c6fc89de4befe53ca13e786ee898ea64a852b8172011bbc1c278084d8c1"
+    }
+  ],
+  "reviewOwnership": {
+    "author": "root",
+    "reviewer": "upstream_gate",
+    "rootAcceptanceAndPublication": "SEPARATE_ROOT_OWNED"
+  },
+  "reviewerActions": {
+    "archiveOpens": 0,
+    "hostOrNetworkCalls": 0,
+    "nativeOrGitCalls": 0,
+    "resourceOrProcessProbes": 0,
+    "savedMetadataOnly": true,
+    "sourceMutations": 0,
+    "targetExecutions": 0,
+    "targetImports": 0,
+    "testReplays": 0
+  },
+  "schema": 1,
+  "scope": "Different-author independent review of the closed Curl consumer artifact retention, using saved metadata and the two already retained JSON members only.",
+  "state": "CLOSED",
+  "subject": {
+    "authorFreeze": {
+      "bytes": 307,
+      "sha256": "8877782c21df681b6a27c17d58ec3eeb19833a1b53bce832ac94ad5e5acc5841"
+    },
+    "authorManifest": {
+      "bytes": 3839,
+      "sha256": "41a9785a8c4bc0315e3eff65ca47b1688002bad8be822e602684f52bae271e1f"
+    },
+    "authorPayloadBytes": 80448,
+    "authorPayloadFiles": 23,
+    "selectedMetadataBytes": 78611,
+    "selectedMetadataFilesIncludingFreezeAndManifest": 23
+  },
+  "transfer": {
+    "artifactID": 16446468518,
+    "artifactName": "upstream-consumer-48629234585",
+    "bytes": 2563,
+    "downloadReturncode": 0,
+    "fileSizeHardLimitBytes": 4194304,
+    "limitation": "Archive identity is joined from the original API, downloader, readback and retention records. Neither the ZIP nor its base64 body was read, reopened or decoded by this peer.",
+    "managedTimeoutSeconds": 60,
+    "nativeGHInvocations": 1,
+    "nativeTimeoutSeconds": 30,
+    "providerDurationSecondsLexeme": "1.21",
+    "recordedStderrBytes": 0,
+    "recordedUnexpiredAtObservation": true,
+    "retries": 0,
+    "sha256": "5e1a88435d27a3a3ae07260307b858eecc5bde7f800d40522496105fa707f367",
+    "sourceAndRequestCorrespondence": "EXACT_BYTES",
+    "sourceInverseClasses": 8,
+    "sourceInverseExact": true,
+    "sourceInverseSites": 10
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "command": [
+    "/usr/bin/xcodebuild",
+    "-help"
+  ],
+  "finishedAtUTC": "2026-12-08T21:07:27.064506+00:00",
+  "purpose": "Read-only CLI option qualification; no package resolution/build/test/boot/signature command",
+  "returncode": 0,
+  "schema": 1,
+  "selectedHelpLines": {
+    "-clonedSourcePackagesDirPath": [
+      "xcodebuild -resolvePackageDependencies [-project <projectname>|-workspace <workspacename>] -clonedSourcePackagesDirPath <path>",
+      "-clonedSourcePackagesDirPath PATH                        specifies the directory to which remote source packages are fetch or expected to be found"
+    ],
+    "-disableAutomaticPackageResolution": [
+      "-disableAutomaticPackageResolution                       prevents packages from automatically being resolved to versions other than those recorded in the `Package.resolved` file"
+    ],
+    "-jobs": [
+      "-jobs NUMBER                                             specify the maximum number of concurrent build operations"
+    ],
+    "-maximum-test-execution-time-allowance": [
+      "-maximum-test-execution-time-allowance SECONDS           the maximum execution time an individual test is given to execute, regardless of the test's preferred allowance"
+    ],
+    "-packageCachePath": [
+      "-packageCachePath                                        path of caches used for package support"
+    ],
+    "-parallel-testing-enabled": [
+      "-parallel-testing-enabled YES|NO                         overrides the per-target setting in the scheme"
+    ],
+    "-resolvePackageDependencies": [
+      "xcodebuild -resolvePackageDependencies [-project <projectname>|-workspace <workspacename>] -clonedSourcePackagesDirPath <path>",
+      "-resolvePackageDependencies                              resolves any Swift package dependencies referenced by the project or workspace"
+    ],
+    "-skipPackageUpdates": [
+      "-skipPackageUpdates                                      Skip updating package dependencies from their remote"
+    ],
+    "-test-timeouts-enabled": [
+      "-test-timeouts-enabled YES|NO                            enable or disable test timeout behavior"
+    ]
+  },
+  "startedAtUTC": "2026-12-08T21:07:25.950919+00:00",
+  "stderrSHA256": "4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b",
+  "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

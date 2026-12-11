@@ -1,0 +1,73 @@
+{
+  "files": [
+    {
+      "bytes": 4412,
+      "path": "README.md",
+      "sha256": "f77ba1301764144c413db660fbaa9125f9f11709e990c19ca4a87c6f28064926"
+    },
+    {
+      "bytes": 9486,
+      "path": "authenticator-delta.patch",
+      "sha256": "cfd3e017966434c20a585399c7b6cf127bb9dbe15eb1268fd7c3febcdb1c48e0"
+    },
+    {
+      "bytes": 38004,
+      "path": "collect_xz_source.py",
+      "sha256": "4c1ea2cdc035c0118e7c36d96942e58573987a9d232d127c91bcc389795839bb"
+    },
+    {
+      "bytes": 13616,
+      "path": "collector-delta.patch",
+      "sha256": "9b25506257772906c2129c77dab71561794747b6935c0b8de6353c7260cbce6d"
+    },
+    {
+      "bytes": 2722,
+      "path": "controlled-fixture-reuse.json",
+      "sha256": "cca4704ea147540d64f61a20d219300860b9e0d5d4453b13f99539eccf25fa85"
+    },
+    {
+      "bytes": 2530,
+      "path": "fixed-source-policy.json",
+      "sha256": "ac9399310c5f0c55f567cd1a4209096bdf08d496647eac6fcef3569ed0ef88ba"
+    },
+    {
+      "bytes": 5266,
+      "path": "historical-metadata.json",
+      "sha256": "8a801ed8b115579409fe360e45a0d6f9db45e50a4e1d0a90d7ae1c9084bb8009"
+    },
+    {
+      "bytes": 15426,
+      "path": "inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 8088,
+      "path": "plan.json",
+      "sha256": "ae3afe87fe48e41da34fec4a03f01053de24a33b65b459344c55bf7a3743e638"
+    },
+    {
+      "bytes": 2690,
+      "path": "reference-bindings.json",
+      "sha256": "ad674bfd2710152629e4c0ff99deeeff9247002ede1799b7ead29cba9a847a61"
+    },
+    {
+      "bytes": 5441,
+      "path": "source-bindings.json",
+      "sha256": "7f4df53a7761af90ecd83171bfa04470063caa27c93e9b416341447291d7635b"
+    },
+    {
+      "bytes": 68720,
+      "path": "source-reuse-analysis.json",
+      "sha256": "7d12965e683678a61e6c7388035bd35401564ad44afcf48e509a717da9dbd0ed"
+    },
+    {
+      "bytes": 4311,
+      "path": "source-scope.json",
+      "sha256": "c95ea8a5e71632b5d6dbf43f6adafb2ac9665d92b133716b9911d987a5ae771c"
+    }
+  ],
+  "schema": 1,
+  "scope": "XZ_ORIGINAL_STRICT_GCP_SOURCE_ONLY",
+  "selfExcluded": true,
+  "sourceBaseCommit": "5dcff5c1e6e59957beb0ce730124f8f101958163"
+}

@@ -1,0 +1,211 @@
+{
+  "authorityContext": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root's explicit closed-record handoff; no fresh ledger query.",
+    "newRows": 0,
+    "originalDenominator": 266,
+    "qualifiedRows": 238,
+    "remainingRows": 28
+  },
+  "classification": "CLOSED_FAILED_AT_ORIGINAL_EMPTY_MEMBER_PREFLIGHT_GUARD",
+  "declaredRequestScope": {
+    "originalText": "Zero new GET attempts, redirects and retries. Exactly two fixed opaque candidates; one ZIP opening per candidate, original member identity reads and a second bounded read only for selected strict UTF8 notices.",
+    "qualification": "This unchanged string states intended two-input scope. It does not assert that both ZIPs opened or any member/notice payload read completed; observedProgress records the earlier failure."
+  },
+  "executionOutputIdentities": {
+    "collectorStderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "collectorStdout": {
+      "bytes": 3463,
+      "sha256": "fa945ac13204dd768d4939ed00163137dd581fc3d7d7f9a9b8201a1d079424ae"
+    },
+    "receiptIdentityFromStdout": {
+      "bytes": 3691,
+      "sha256": "cf4be5169950fa37546984486ca6846593d9828cd613d976b55cd08b87d374f8"
+    }
+  },
+  "limits": [
+    "This is one closed FAILED diagnostic. Successful source review and correct refusal behavior do not turn its result into a completed inner-notice inspection.",
+    "The first fixed ZIP is recorded as opened with five declared members. Preflight stops at the zero-byte licensedist/__init__.py before any member identity read or selected-notice payload read. The second ZIP was not opened.",
+    "ZIP opening and declared-member metadata are distinct from inner member-content inspection. Zero member reads does not mean the original ZIP opener performed no compressed-file identity work.",
+    "The empty-member guard supplies no conclusion about missing licenses, unsafe contents, successful ZIP membership or notice completeness. No guard expansion, exception, retry or new actual is authorized.",
+    "After-checks did not complete. The source is read-only toward original inputs, but this record does not assert an unperformed after-identity comparison.",
+    "The original failed receipts, complete census and opaque payloads remain preserved. Earlier 24/22/2 census counts are historical before-binding data and add no custody.",
+    "All raw number tokens, including the large nanosecond timestamp integers and nested provider-output numbers, remain exact. Provider, outer, receipt and stdout serializations remain distinct private originals.",
+    "Two saved absence observations cover only the recorded known leader and process group; no live probe, host-wide absence, full descendant closure, cleanup or reclaimed capacity is inferred.",
+    "Only six saved JSON/text originals were read for this authoring. No ZIP, binary, member, inventory or notice payload was opened or hashed; no target import/test, Git/network, resource/process query or canonical change occurred.",
+    "Root retains sole intake, admission and actual authority. Source custody, complete notice inventory, legal clearance, product acceptance and distribution permission are not granted."
+  ],
+  "nonacceptingAndNonExecution": {
+    "archiveMembersExtracted": 0,
+    "nativeExecutions": 0,
+    "noticeInventoryComplete": false,
+    "originalCensusAndFailuresRewritten": false,
+    "originalOpaqueBytesAreLicenseText": false,
+    "packageInstallations": 0
+  },
+  "observedProgress": {
+    "afterCheckBoundary": "Original ZIP and saved-census after-checks did not complete; corresponding after-results are absent. No full before/after input-identity assurance is inferred.",
+    "containersRecorded": [
+      {
+        "ZIPOpened": true,
+        "bytes": 1789,
+        "completedMemberIdentities": 0,
+        "inputIndex": 0,
+        "inspectionComplete": false,
+        "memberCountDeclared": 5,
+        "originalArchivePath": "pip-26.2.1/tests/data/packages/license.dist-0.1-py2.py3-none-any.whl",
+        "sha256": "30142fba5d2f66fac0340263180b5baed529a9f8358e46c8766fed916b85764e"
+      }
+    ],
+    "currentZIPInputIndex": 0,
+    "currentZIPMember": {
+      "bytes": 0,
+      "compressionMethod": 0,
+      "inputIndex": 0,
+      "path": "licensedist/__init__.py",
+      "stage": "MEMBER_PREFLIGHT"
+    },
+    "failureMeaning": "The recorded member declares zero bytes, which fails the unchanged positive-size guard. The combined refusal wording is not a finding that it was oversized or unsafe.",
+    "noticeBytes": 0,
+    "noticeFiles": [],
+    "originalZIPInputBeforeAfterVerified": false,
+    "secondFixedInput": "NOT_OPENED: root-supplied execution interpretation agrees with the single recorded input 0 and terminal preflight failure.",
+    "selectedNoticePayloadReads": 0,
+    "zipMemberIdentityReads": 0
+  },
+  "originalOuter": {
+    "actions": [],
+    "elapsedSeconds": 0.216331964940764,
+    "exitCode": 1,
+    "finishedUTC": "2026-12-10T04:57:58.065780+00:00",
+    "killGraceSeconds": 5,
+    "outerProcessDeadlineSeconds": 600,
+    "ownedLeaderExited": true,
+    "planUnchangedAfter": true,
+    "retryCount": 0,
+    "schema": 1,
+    "sourceUnchangedAfter": true,
+    "startedUTC": "2026-12-10T04:57:57.849453+00:00",
+    "terminationGraceSeconds": 10,
+    "unit": "UNIT7_PY3_PIP_FIXED_OPAQUE_ZIP_NOTICE_INSPECTION_GCP_R1"
+  },
+  "originalProvider": {
+    "created_at": 1796878677.6998305,
+    "duration_s": 0.36,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-10T04:57:58.079932+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-10T04:57:57.722689+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  },
+  "originalReceipt": {
+    "archiveGitRevisionAsserted": false,
+    "diagnosticComplete": false,
+    "diagnosticOnly": true,
+    "distributionAllowed": false,
+    "elapsedSeconds": 0.07617581600788981,
+    "failure": {
+      "message": "Invalid or oversized original artifact member: licensedist/__init__.py",
+      "type": "Refusal"
+    },
+    "finishedUTC": "2026-12-10T04:57:58.045025+00:00",
+    "newCustodyRows": 0,
+    "operationMode": "TWO_FIXED_ORIGINAL_OPAQUE_ZIP_INNER_NOTICE_DIAGNOSTIC",
+    "productAcceptance": false,
+    "schema": 1,
+    "signatureVerified": false,
+    "sourceCustodyQualified": false,
+    "sourceGitRevision": null,
+    "sourceVersion": "26.2.1",
+    "startedUTC": "2026-12-10T04:57:57.968875+00:00",
+    "status": "FAILED",
+    "unit": "UNIT7_PY3_PIP_FIXED_OPAQUE_ZIP_NOTICE_INSPECTION_GCP_R1",
+    "workElapsedSeconds": 0.0757530479459092,
+    "workFinishedUTC": "2026-12-10T04:57:58.044594+00:00"
+  },
+  "providerEmbeddedOuterTiming": {
+    "elapsedSeconds": 0.216331964940764,
+    "exitCode": 1,
+    "finishedUTC": "2026-12-10T04:57:58.065780+00:00",
+    "startedUTC": "2026-12-10T04:57:57.849453+00:00",
+    "unit": "UNIT7_PY3_PIP_FIXED_OPAQUE_ZIP_NOTICE_INSPECTION_GCP_R1"
+  },
+  "recordType": "DERIVED_SAFE_PROJECTION_OF_SIX_CLOSED_ORIGINAL_RECORDS",
+  "savedCensusBefore": {
+    "filenameSelectedCandidates": 24,
+    "opaqueCandidates": 2,
+    "receiptFileObservation": {
+      "bytes": 17373,
+      "ctimeNS": 1796875976380872137,
+      "mtimeNS": 1796875976380872137
+    },
+    "receiptIdentity": {
+      "bytes": 17373,
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    },
+    "scope": "A before-only observation of the prior census receipt. These 24/22/2 counts belong to the earlier complete census, not a new acceptance or repeated census.",
+    "strictUTF8Candidates": 22
+  },
+  "savedClosure": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "knownProcessScopeSamples": [
+      {
+        "atUTC": "2026-12-10T04:58:50.300367+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      },
+      {
+        "atUTC": "2026-12-10T04:58:51.300554+00:00",
+        "knownLeaderPresent": false,
+        "knownProcessGroupPresent": false
+      }
+    ],
+    "newCustodyRows": 0,
+    "nextActualRequiresFreshAdmission": true,
+    "originalFailurePreserved": true,
+    "originalOuterActions": [],
+    "providerExitCode": 1,
+    "providerStatus": "failed",
+    "signalsDeliveredByRoot": 0,
+    "status": "CLOSED_TERMINAL_AND_KNOWN_PROCESS_SCOPE_ABSENT"
+  },
+  "savedFinalStorageObservation": {
+    "allocatedBytes": 24576,
+    "logicalBytes": 15747
+  },
+  "savedReferenceBinding": {
+    "censusReceiptIdentity": {
+      "bytes": 17373,
+      "sha256": "74601f82541a208831f76a1f2a98ceed5521f99520ca81061043fb1bc749c284"
+    },
+    "status": "NOT_REPLAYED_EXACT_SAVED_CENSUS_BOUND"
+  },
+  "schemaVersion": 1,
+  "sourceBindings": {
+    "collectorSHA256": "93975ea43f6105c7fc78c67069c319305d87027097344103445d0ebe8aec72c4",
+    "independentSourceReviewSHA256": "a534787f6d45d4abfd6d23afe909941a53b988e74fb5b2f8ee16280d11a02a5b",
+    "planSHA256": "c5f5edcb9a3ece1b0923e840421eb1bd88b981b89de9f891e88490835bf21e5d",
+    "sourceAndPlanUnchanged": true,
+    "sourceCommit": "665fb785dead2beba02bca70b60fe631095bff40"
+  },
+  "subject": "Original fixed Pip opaque-ZIP inner-notice diagnostic",
+  "transport": {
+    "maximumRedirects": 0,
+    "maximumRequests": 0,
+    "networkCollectorInvoked": false,
+    "outerTarReadOrParsed": false,
+    "redirectsFollowed": 0,
+    "requestCount": 0,
+    "retries": 0,
+    "substitutions": 0
+  }
+}

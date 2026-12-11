@@ -1,0 +1,164 @@
+{
+  "collector": {
+    "XZBodyASTSpan": {
+      "bytes": 3207,
+      "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+    },
+    "authenticatorBodyByteExact": true,
+    "changedStringASTConstants": 4,
+    "collectBodyByteExact": true,
+    "fullForwardAndInverse": true,
+    "gitBodyByteExact": true,
+    "hosted": {
+      "bytes": 34881,
+      "sha256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4"
+    },
+    "imports": 18,
+    "importsExact": true,
+    "literalSites": 4,
+    "nonStringASTExactAfterFourStringNormalization": true,
+    "nonStringConstants": 236,
+    "numericTokenSpellings": 140,
+    "numericTokenSpellingsExact": true,
+    "onlyChangedDefinition": "main",
+    "original": {
+      "bytes": 34906,
+      "sha256": "35a59ed7c379820ff422bce00a5b73cc6be35fa99301d4305b8417b7737d5656"
+    },
+    "unchangedTopLevelDefinitions": [
+      {
+        "bytes": 34,
+        "name": "Refusal",
+        "sha256": "a83dac95a08b7a634a47ab3f1fc5e06ceb369cda7f37a773927df61391a156ec"
+      },
+      {
+        "bytes": 85,
+        "name": "require",
+        "sha256": "ea8b7dc2b3fabf97bd6a5e45333b5b7fcb94a891ba5059027c8f1391abb4ae61"
+      },
+      {
+        "bytes": 78,
+        "name": "utc",
+        "sha256": "0259c3fd12d9fd5d90946b8332083e089094e394260439c4e3bce02f9dfa8d48"
+      },
+      {
+        "bytes": 58,
+        "name": "sha",
+        "sha256": "fc33541dab55897936faef1ad2869e455cbd6942f02508b99b41efdccc29be21"
+      },
+      {
+        "bytes": 106,
+        "name": "git_blob",
+        "sha256": "a8a557e8cdb4d6170b4ceed91d070d73a74ce452311660a2b0c9b70596c9fa34"
+      },
+      {
+        "bytes": 283,
+        "name": "git",
+        "sha256": "f5911e48bf5a5035d8e7421b6a7131e9cbd258f4a0d2a53cbb48b10313e51d1d"
+      },
+      {
+        "bytes": 479,
+        "name": "read_blob",
+        "sha256": "ed4a6ca1767454377194ecaa5eee2adf88816ee6e53ce51120496bb941dcfc6f"
+      },
+      {
+        "bytes": 443,
+        "name": "digest_file",
+        "sha256": "85f9cd3a815f84da15c7248d861903fd002fae76742318e4b304accc21377e41"
+      },
+      {
+        "bytes": 305,
+        "name": "write_json",
+        "sha256": "c3d1bfa65267ef57f39560553a5f97f6b22940da88949a76ded68482007b2632"
+      },
+      {
+        "bytes": 809,
+        "name": "storage_observation",
+        "sha256": "678276bb57d74e160f29bd3d84b02ed85cd1a98c9ebd8fd2dba8da01905d1b74"
+      },
+      {
+        "bytes": 520,
+        "name": "safe_name",
+        "sha256": "153e9c06387ae0bf31a5756218fcbe7a4a978f964bfdf5f08433bbb2b4084480"
+      },
+      {
+        "bytes": 456,
+        "name": "safe_link",
+        "sha256": "8a22202f63272ad2d21cff5e894bd825fd68466af081a729509ccdbc2a92f281"
+      },
+      {
+        "bytes": 1718,
+        "name": "physical_tar_inventory",
+        "sha256": "e1ea154e5e6e142ae82b15712a263cd3938fc7d6fdc751a281b5064c0b33504f"
+      },
+      {
+        "bytes": 3207,
+        "name": "expand_fixed_xz",
+        "sha256": "4a3f7daf69540e1ce64412f7efd01bf400181876584bd0183302b7b17519796d"
+      },
+      {
+        "bytes": 5597,
+        "name": "inspect_archive",
+        "sha256": "02ae683d4a18f37f84510ad88f7a1bc6ab68e517e96b081386d35222e3401d40"
+      },
+      {
+        "bytes": 8544,
+        "name": "authenticate_references",
+        "sha256": "2ff9820f233090291c9f141d2de6c9b4a6298f958cc23512facb23068314e017"
+      },
+      {
+        "bytes": 4502,
+        "name": "collect",
+        "sha256": "96b328702c1e2cf4c28d4cb1c265869ade4e524c9590c6862654ce7fac469ab2"
+      }
+    ]
+  },
+  "dataInverseFiles": [
+    "plan.json",
+    "root-entry-contract.json"
+  ],
+  "entry": {
+    "genuineCommitAndHostedPeerPending": true,
+    "nineEnvironmentKeysExact": true,
+    "onlyChangedEnvironmentValue": "TMPDIR",
+    "originalForecastAndDeadlinesExact": true,
+    "runtimeFileVectorExact": true,
+    "separateExpectedCommitOptionRetained": true
+  },
+  "newCustodyRows": 0,
+  "rawReferenceAndPolicyFiles": [
+    {
+      "byteExact": true,
+      "bytes": 2759,
+      "name": "reference-bindings.json",
+      "sha256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c"
+    },
+    {
+      "byteExact": true,
+      "bytes": 2096,
+      "name": "fixed-source-policy.json",
+      "sha256": "e5f30ecdb37df7b8d16bfb612ee70b2f3d882e0f43a2bc708301b541675d9cfc"
+    },
+    {
+      "byteExact": true,
+      "bytes": 853,
+      "name": "xz-codec-policy.json",
+      "sha256": "08c82d66a48d4303df8451af0f55db4487cbdfa9931c9fb3cc60834eb40c68df"
+    }
+  ],
+  "runtimePlan": {
+    "allOriginalBoundsExact": true,
+    "keys": [
+      "expectedSHA512",
+      "outputDirectory",
+      "referenceBindingsSHA256",
+      "url",
+      "xzCodecPolicy"
+    ],
+    "onlyChangedKey": "outputDirectory"
+  },
+  "schemaVersion": 1,
+  "scope": "INERT_SOURCE_AND_SAVED_METADATA_ONLY_NO_TARGET_IMPORT_OR_EXECUTION",
+  "sourceCommit": null,
+  "targetOperations": 0
+}

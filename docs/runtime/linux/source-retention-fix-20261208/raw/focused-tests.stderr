@@ -1,0 +1,13 @@
+test_changed_source_between_observation_and_copy_is_not_qualified (test_linux_source_poc.GeneratedTableRetentionTests) ... ok
+test_existing_generated_evidence_is_never_overwritten (test_linux_source_poc.GeneratedTableRetentionTests) ... ok
+test_invalid_table_name_or_size_fails_before_copy (test_linux_source_poc.GeneratedTableRetentionTests) ... ok
+test_missing_last_observed_file_cannot_leave_partial_retention (test_linux_source_poc.GeneratedTableRetentionTests) ... ok
+test_symlinked_source_and_destination_cannot_escape_owned_output (test_linux_source_poc.GeneratedTableRetentionTests) ... ok
+test_all_actual_tables_and_unchanged_inputs_are_required (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_input_sources_survive_missing_generated_tables_without_fake_pass (test_linux_source_poc.AarchmrsInputTests) ... ok
+test_copy_mutation_preserves_partial_receipt_without_recorded_success (test_linux_source_poc.AarchmrsInputTests) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.047s
+
+OK

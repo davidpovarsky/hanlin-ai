@@ -1,0 +1,20 @@
+{
+  "job": {
+    "duration_s": 0.82,
+    "exit_code": 1,
+    "finished_at": "2026-12-09T06:16:09.828834+00:00",
+    "output_truncated": false,
+    "started_at": "2026-12-09T06:16:09.009164+00:00",
+    "status": "failed",
+    "timeout_s": 660
+  },
+  "schema": 1,
+  "scope": "Original terminal status and timing only; host/job identifiers and output stay private.",
+  "sourceRecord": {
+    "bytes": 2412,
+    "logicalLabel": "sentinel-job.json",
+    "sha256": "0d4ce35738ff01ede0e214f2af6f71262fa5d3c503e5561aa8168eea53f714de"
+  },
+  "terminalOutputEqualsEntireSavedDispatchJSON": true,
+  "terminalOutputPublished": false
+}

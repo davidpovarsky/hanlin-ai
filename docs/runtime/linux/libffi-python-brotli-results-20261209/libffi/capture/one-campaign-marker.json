@@ -1,0 +1,33 @@
+{
+  "aportsCommit": "aa6e8637fb04989a94a2584544a9a161b17d42a0",
+  "collectorSHA256": "ea3678c7be4ffc181c1688d47599d96518c90ff6288b72f4bf3eb735c8ceff04",
+  "controllerCommit": "a70850fdfa4d77ee3cad01a12575507ffcd1d0f8",
+  "externalCredentialsUsed": false,
+  "hostFreeBytesAtStart": 14659485696,
+  "lexicalDeclarationsSHA256": "26e6f9f0fcc24889a02ec2e67ce814fbc1420184c5ddb478640c788af0285bd6",
+  "limits": {
+    "campaign_seconds": 600,
+    "closeout_reserve_seconds": 30,
+    "maximum_aggregate_decoded_bytes": 8388608,
+    "maximum_aggregate_response_bytes": 16777216,
+    "maximum_decoded_bytes": 1048576,
+    "maximum_owned_bytes": 67108864,
+    "maximum_requests": 3,
+    "maximum_response_bytes": 2097152,
+    "minimum_host_free_bytes": 134217728,
+    "request_seconds": 20,
+    "work_seconds": 570
+  },
+  "proxyEnvironmentIgnored": true,
+  "purpose": "exact-libffi-local-input-custody-profile",
+  "pythonVersion": "3.9.6 (default, Aug 25 2026, 21:26:21) \n[Clang 21.0.0 (clang-2100.3.34.2)]",
+  "recipeAuthenticationSHA256": "6ba0732a98517826117f4b9876e1e8b45ec6c4dd1317b1084832609c0789dc64",
+  "recipeGitBlob": "197d9b802b984b91513d7b243e7d39566ac9e3da",
+  "recipeSHA256": "7617e4bfccd3eb287d097e8e0c46950547156b43d6a4819ac2e6c09b304e2c1f",
+  "runtimeOrTestOrArchiveOrSignatureOrIndexExecution": false,
+  "schema": 1,
+  "sourceShellEvaluation": false,
+  "specSHA256": "e70e2c0c517a18c0878dd2e5c7d0c87f1ffc1a6fd660a1ab9fe26f0bcebc4c0f",
+  "startedAtUTC": "2026-12-09T01:36:48.598306+00:00",
+  "tlsLibrary": "LibreSSL 2.8.3"
+}

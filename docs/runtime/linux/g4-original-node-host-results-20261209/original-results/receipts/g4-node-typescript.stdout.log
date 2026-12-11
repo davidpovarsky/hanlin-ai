@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: actual project compiler preserves >128 argv values, emits files and reports locked compiler identity
+ok 1 - actual project compiler preserves >128 argv values, emits files and reports locked compiler identity
+  ---
+  duration_ms: 350.829084
+  type: 'test'
+  ...
+# Subtest: compiler diagnostics are preserved with actual failing exit and no emitted JavaScript
+ok 2 - compiler diagnostics are preserved with actual failing exit and no emitted JavaScript
+  ---
+  duration_ms: 342.072542
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 745.825166

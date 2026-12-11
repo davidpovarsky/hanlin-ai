@@ -1,0 +1,138 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "childArgvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/pax-utils-source-ci-20261210/collect_pax_utils_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6"
+  ],
+  "collectorDelta": {
+    "bytes": 1446,
+    "sha256": "5887f67c9b1bbe3985bcf6fb85da157a00380aea79eb3c48ab3459ce3150f22d"
+  },
+  "currentReadiness": {
+    "actualAuthorized": false,
+    "genuineReferencePackBound": false,
+    "hostedInterpreterQualified": false,
+    "hostedSourcePeerClosed": false,
+    "outerFinalBinding": false,
+    "resourceAdmission": false,
+    "sourceCommitBound": false
+  },
+  "external660EnforcementAndPhysicalClosure": "Root/workflow responsibility. The unchanged outer records direct leader exit; it does not independently prove all descendants absent or enforce external660.",
+  "fixedExternalBindingDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1",
+  "fixedExternalFiles": {
+    "boundOuter": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/dispatch.py",
+    "closedHostedSourcePeer": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/hosted-source-peer.json",
+    "collectorDelta": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-bound-ff770f81-r1/collector-delta.patch"
+  },
+  "genuineReferenceQualification": {
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "hostedObjectPresenceEstablished": false,
+    "packIdentity": null,
+    "rootAttributedObservation": "Root reported exact commits and ledger blob present in the original bare authority. This author did not query Git or infer hosted presence.",
+    "rootOwnsPackCreationAndImport": true,
+    "unchangedDocuments": 7,
+    "unchangedNativeReads": 14
+  },
+  "hostedSourcePeer": null,
+  "lateBinding": [
+    {
+      "placeholder": "ROOT_BOUND_NEW_COMMIT",
+      "requiredValue": "Exact genuine hosted source commit S, not parent d63 and not a value inferred only from current HEAD.",
+      "textSites": 1
+    },
+    {
+      "placeholder": "ROOT_BOUND_HOSTED_SOURCE_PEER_SHA256",
+      "requiredValue": "Exact SHA256 of the closed different-author hosted profile and outer-template peer.",
+      "textSites": 2
+    }
+  ],
+  "lateBindingMustReceiveFocusedPeer": true,
+  "newCustodyRows": 0,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalOuterDeltaJoinPreserved": "review.parent / absolute delta path remains absolute and value-preserving; no path-resolution logic changed.",
+  "originalSelfCopyPreserved": "__file__ is copied by the original supervisor; the bound dispatcher is staged outside the clean source checkout.",
+  "outerAndChildEnvironment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-pax-utils-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "outerTemplate": {
+    "bytes": 4359,
+    "sha256": "30c90235e7356b3e7a354e262d64697047d9282de7d29b3f4fa6d6f621933ff8"
+  },
+  "resourceForecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "rootSelectedParentContext": "d63d74715790e3521036fee14ecbfa066659cddf",
+  "rootSelectedWorkflowSequence": [
+    "Stage and commit the exact runtime profile as genuine source commit S.",
+    "Only after S and the closed hosted source peer exist, bind the two original outer literal classes and freeze that bound outer for focused review.",
+    "Commit the workflow and reviewed bound outer as W with immutable S, body hashes, and exact paths; no arbitrary ref or code inputs.",
+    "The workflow checks out W with persist-credentials:false and copies the exact outer, peer, delta, and root-qualified genuine reference pack to the fixed sibling binding directory.",
+    "The workflow checks out fixed S in the same repository path and imports the root-qualified genuine reference pack once.",
+    "The original outer runs with expectedHead=S, checks genuine HEAD, clean checkout, exact collector/plan/peer/delta identities, and invokes the unchanged collector entry."
+  ],
+  "runtimeProfile": {
+    "collector": {
+      "bytes": 34881,
+      "sha256": "cdb3eb7f48b46403bc77ed32e717b1b122e8ee8a222465b7f89500c8f92086d4"
+    },
+    "entry": {
+      "bytes": 5463,
+      "sha256": "3ad6d0a8f31fbf96fcfb5daa82247abdbbb86278bf1603fb4dc428b7b7c37172"
+    },
+    "plan": {
+      "bytes": 10833,
+      "sha256": "39410f9545768c22ca19edb8b303e1b1c2097bf674080e07453cd14b7833b0b6"
+    },
+    "prefix": "docs/runtime/linux/pax-utils-source-ci-20261210",
+    "referenceBindings": {
+      "bytes": 2759,
+      "sha256": "4c958878b68bcee9db5e489e4fb29a2506b914924fffb0f7f98c472af2f3f52c"
+    },
+    "repository": "/home/runner/work/hanlin-ai/hanlin-ai",
+    "runtimeFiles": [
+      "collect_pax_utils_source.py",
+      "plan.json",
+      "reference-bindings.json"
+    ]
+  },
+  "schemaVersion": 1,
+  "sourceCommitAndWorkflowCommitAreDistinct": true,
+  "sourceCommitS": null,
+  "state": "SOURCE_ONLY_INITIAL_HOSTED_FIXED_BINDING_CONTRACT_NOT_RUN",
+  "workflowAndBoundOuterCommitW": null,
+  "workflowAndTestOwnership": "upstream_gate and root; no workflow or test is authored or run by this cohort."
+}

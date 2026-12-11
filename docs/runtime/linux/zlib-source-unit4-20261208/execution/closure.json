@@ -1,0 +1,207 @@
+{
+  "G0Approved": false,
+  "HTTPStatus": 200,
+  "alternateURLs": 0,
+  "archive": {
+    "bytes": 1507140,
+    "filename": "zlib-1.4.tar.gz",
+    "privatePath": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/zlib-1.4.tar.gz",
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "sha512": "13f02285da85956ff722d814695b96807aff7a511ebf4b6d98cf708c353920666093cc18b6653cd7992c8e75c103f7b4baf2de3a105c2db9dcd62bab2c940859"
+  },
+  "archiveGitRevisionAsserted": false,
+  "archiveMembersExtracted": 0,
+  "cleanupEvidence": "dispatch/cleanup.json",
+  "collectorElapsedSeconds": 1.610221917,
+  "collectorSHA256": "5c864cc069743013c236289a466452d7e0c1bc855bbf057adfa74faf931a08c5",
+  "copiedTextEvidence": [
+    {
+      "bytes": 6955,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/custody-manifest.json",
+      "path": "capture/custody-manifest.json",
+      "sha256": "7a6d7dc61b8534565acc1182c376bfc61f73c0c0ab282692dcd0062bee34e2ea"
+    },
+    {
+      "bytes": 5737,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/frozen-plan.json",
+      "path": "capture/frozen-plan.json",
+      "sha256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f"
+    },
+    {
+      "bytes": 60067,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/members.jsonl",
+      "path": "capture/members.jsonl",
+      "sha256": "9d006c606567040b1c2c02d41efb12e9c4b27e1d7cc63fd886ad8d6522fb7ffe"
+    },
+    {
+      "bytes": 1002,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/notice-text/0000.txt",
+      "path": "capture/notice-text/0000.txt",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "bytes": 3509,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/notice-text/0001.txt",
+      "path": "capture/notice-text/0001.txt",
+      "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+    },
+    {
+      "bytes": 5287,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/notice-text/0002.txt",
+      "path": "capture/notice-text/0002.txt",
+      "sha256": "5ba0fa00469b780503932c2967d34b857a15ba2354f4f86d6c747bc6646acb65"
+    },
+    {
+      "bytes": 104881,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/notice-text/0003.txt",
+      "path": "capture/notice-text/0003.txt",
+      "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801"
+    },
+    {
+      "bytes": 198,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/one-request-marker.json",
+      "path": "capture/one-request-marker.json",
+      "sha256": "83fda39ebd045e4e0bed63695eba6ad3f24b89f5daf3d46dd23982df48e8d634"
+    },
+    {
+      "bytes": 5227,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/receipt.json",
+      "path": "capture/receipt.json",
+      "sha256": "b88d04f500571334cdc24aa5e1d86b02685c658cee2aa833de4ec8aaad487396"
+    },
+    {
+      "bytes": 2736,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/reference-bindings.json",
+      "path": "capture/reference-bindings.json",
+      "sha256": "774c3441a24821621db0e9dacc06e7cc4bf7af4d3e421397f2ee02680a511f69"
+    },
+    {
+      "bytes": 528,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/cleanup.json",
+      "path": "dispatch/cleanup.json",
+      "sha256": "23a049341e72aadb02269cbc6771723a6366b63ee2ddc285b2dccb9a87b6f837"
+    },
+    {
+      "bytes": 0,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/collector.stderr",
+      "path": "dispatch/collector.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4729,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/collector.stdout",
+      "path": "dispatch/collector.stdout",
+      "sha256": "8e231cf4c26bd4dbd3fccb891dbf56ccdbe739074f72421b7febcd0eeaea618b"
+    },
+    {
+      "bytes": 1923,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/dispatch-result.json",
+      "path": "dispatch/dispatch-result.json",
+      "sha256": "cd036982d74cb077b9a96f80d64711a2ad23879aab5a94f379678f5d0c18461c"
+    },
+    {
+      "bytes": 1441,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/dispatch-start.json",
+      "path": "dispatch/dispatch-start.json",
+      "sha256": "44b8fa44024d5a9fa84bb6e1a0c24c4dba08abdaf5ebbf5ca777134314244e67"
+    },
+    {
+      "bytes": 4318,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/dispatch.py",
+      "path": "dispatch/dispatch.py",
+      "sha256": "cd790c088ef426a0940a8641c1f5f5e8113827f830ee43bacc0b7d8c0f2145cf"
+    },
+    {
+      "bytes": 4444,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/root-review.json",
+      "path": "dispatch/root-review.json",
+      "sha256": "8a87f2c3c02c14bd571dd70d3e76988b8a36358d01b811843f87461dc91ffb1d"
+    },
+    {
+      "bytes": 2540,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/sentinel-job.json",
+      "path": "dispatch/sentinel-job.json",
+      "sha256": "449465525a4a90c194ad36122844e34d85f3ce642d8e38ff208322f07117ca74"
+    },
+    {
+      "bytes": 16053,
+      "origin": "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81/source-delta.patch",
+      "path": "dispatch/source-delta.patch",
+      "sha256": "7097839a7282fa9393aa83713ac2c7029fe48420677e27d9f982a805e6d75b43"
+    }
+  ],
+  "directoryMembers": 39,
+  "dispatcherElapsedSeconds": 1.836544541,
+  "distributionAllowed": false,
+  "executedControllerCommit": "06b49894a03d2e3c9d6c217abd531963bb96a702",
+  "expandedBytesIncludingHeaders": 3840000,
+  "jobID": "job_fd22c7643195",
+  "legalClearance": false,
+  "links": 0,
+  "logicalMembers": 302,
+  "noticeBytes": 114679,
+  "noticeCandidates": [
+    {
+      "archivePath": "zlib-1.4/LICENSE",
+      "bytes": 1002,
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+    },
+    {
+      "archivePath": "zlib-1.4/contrib/minizip/LICENSE.Info-Zip",
+      "bytes": 3509,
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "fc686023047ce5ce3a18a9b8a777156f0e475929d3de06bac279f3c025d2b2ca"
+    },
+    {
+      "archivePath": "zlib-1.4/README",
+      "bytes": 5287,
+      "retainedPath": "notice-text/0002.txt",
+      "sha256": "5ba0fa00469b780503932c2967d34b857a15ba2354f4f86d6c747bc6646acb65"
+    },
+    {
+      "archivePath": "zlib-1.4/zlib.h",
+      "bytes": 104881,
+      "retainedPath": "notice-text/0003.txt",
+      "sha256": "2c404dcaa08709c2a129aea18f3dad4fb5acc5cb52ef12b6223bf8e78c195801"
+    }
+  ],
+  "noticeInventoryComplete": false,
+  "ownedLeaderAbsentAtObservation": true,
+  "ownedLeaderReaped": true,
+  "packageOrNativeExecutions": 0,
+  "peakOwnedAllocatedBytes": 5550080,
+  "physicalHeaders": 302,
+  "planSHA256": "dd700bfe62745adc7576aa5a69636cb648f645950ce084763d5afabc4870a75f",
+  "privateCustodyManifest": {
+    "bytes": 6955,
+    "fileCount": 21,
+    "logicalBytesExcludingManifestItself": 1731965,
+    "path": "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1/custody-manifest.json",
+    "sha256": "7a6d7dc61b8534565acc1182c376bfc61f73c0c0ab282692dcd0062bee34e2ea"
+  },
+  "privateRootsReadOnlyAndPinned": [
+    "/Users/m1/builds/hanlin-linux-zlib-source-ff770f81-r1",
+    "/Users/m1/builds/hanlin-linux-zlib-unit4-dispatch-ff770f81"
+  ],
+  "productAcceptance": false,
+  "rawArchivePublishedToGit": false,
+  "receiptSHA256": "b88d04f500571334cdc24aa5e1d86b02685c658cee2aa833de4ec8aaad487396",
+  "redirects": 0,
+  "regularFileMembers": 263,
+  "requestCount": 1,
+  "requestFinishedUTC": "2026-12-08T21:38:21.959654+00:00",
+  "requestStartedUTC": "2026-12-08T21:38:20.632482+00:00",
+  "retries": 0,
+  "reviewedSourceCommit": "f9ab15731ffd625e7737b189b7d3df91827077f8",
+  "rootOwnsArchiveReplicationAndPublication": true,
+  "rootReviewSHA256": "8a87f2c3c02c14bd571dd70d3e76988b8a36358d01b811843f87461dc91ffb1d",
+  "schema": 1,
+  "securityClearance": false,
+  "sentinelElapsedSeconds": 1.95,
+  "signalsSent": [],
+  "sourceAndPlanUnchanged": true,
+  "sourceShellEvaluated": false,
+  "status": "ONE_ORIGINAL_ZLIB_SOURCE_CUSTODY_OPERATION_CLOSED",
+  "timingScope": "Custody operation elapsed observations, not a runtime performance measurement"
+}

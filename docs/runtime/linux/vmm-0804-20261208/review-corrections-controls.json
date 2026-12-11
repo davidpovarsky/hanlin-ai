@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-08T15:30:44Z",
+  "argv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-m",
+    "unittest",
+    "-v",
+    "test_vmm.ReceiptControls",
+    "test_vmm.CleanupControls"
+  ],
+  "rc": 0,
+  "seconds": 0.08886981010437012,
+  "stdoutSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderrSha256": "0546199db3dc07cd481ff654e225ca0239d739834d7dfde094e75da4c803b312",
+  "sourceFiles": [
+    {
+      "path": "vmm/Package.swift",
+      "sha256": "c30a442a54e1fee21bffe4ebc8e77b0d9b98434b720e3bd1fc73373e667b5da7"
+    },
+    {
+      "path": "vmm/Sources/HanlinLinuxVMMPOC/main.swift",
+      "sha256": "cb61b05a60762cd5b7aa898449f98cb802e9d749066553ef85ffe3d301d39359"
+    },
+    {
+      "path": "run_poc.py",
+      "sha256": "006b858ad2f1795b7697b04c2763a4b1a7c807649da375a7045ff45e66c9467a"
+    },
+    {
+      "path": "vmm_driver.py",
+      "sha256": "592234f843f44b9eb5b0d29ccd01655a4399bc3adfc1bf519925933517cf0f31"
+    },
+    {
+      "path": "test_vmm.py",
+      "sha256": "d5d53e0542690c78bce5c7b6d184808fc05779d72c0c632f4ad33846edae8333"
+    }
+  ],
+  "reusedVerifiedPass": {
+    "priorCommit": "9ddd2787ba3d44c125b6605688e036793a3b6888",
+    "priorRawReceipt": "pure-controls.stderr",
+    "count": 5,
+    "group": "test_vmm.OwnershipControls",
+    "scope": "unchanged test functions, fixture helper, ancestry implementation and original launcher hook; same host/Python/tooling, no new operation invoked",
+    "unchangedDefinitions": [
+      {
+        "path": "test_vmm.py",
+        "definition": "OwnershipControls",
+        "unchangedAstSha256": "4d47b4544a6859eb2bbdbc10e5fe733c1c85905ee428a50e09a2d064f58d5d51"
+      },
+      {
+        "path": "test_vmm.py",
+        "definition": "process",
+        "unchangedAstSha256": "e99d09800144443312d2ab9fdd3e6eefbfd01c4d851ac9f178491fc41b45919c"
+      },
+      {
+        "path": "vmm_driver.py",
+        "definition": "owned_descendants",
+        "unchangedAstSha256": "c7e945263c21c5676390dd8149c998e706bd5768bcc6e76c31f97049aef68523"
+      },
+      {
+        "path": "run_poc.py",
+        "definition": "invoke",
+        "unchangedAstSha256": "94471bf7f7fb4ea2ebdb1e1b0f2a17a063aeb06c074ef38f75c51670d9e8f935"
+      }
+    ]
+  },
+  "noNativeExecution": true
+}

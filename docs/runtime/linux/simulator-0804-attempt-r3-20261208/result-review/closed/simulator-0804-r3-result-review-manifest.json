@@ -1,0 +1,95 @@
+{
+  "createdAtUTC": "2026-12-08T23:23:55.889754+00:00",
+  "files": [
+    {
+      "bytes": 34491,
+      "path": "simulator-0804-r3-result-review.json",
+      "sha256": "140108a5cce1a83fcce2b427821bdc5728f2bb8b6f0ad3f652423242d86a45f9"
+    },
+    {
+      "bytes": 36153,
+      "path": "../simulator-0804-r3-result-observations/actual-plan-and-inherited-provenance.json",
+      "sha256": "727327f92c17b5092c8ec231346e42cf9ae8e202aac5d00bfcf6c4b95fa3178e"
+    },
+    {
+      "bytes": 33750,
+      "path": "../simulator-0804-r3-result-observations/cache-resolver-generated-state-text.json",
+      "sha256": "d347cdd86daf942b7ea34acf5e5d66107d7910924f7cc8eb1daebd36867c7546"
+    },
+    {
+      "bytes": 63067,
+      "path": "../simulator-0804-r3-result-observations/compact-recorded-resources-commands-and-preflight.json",
+      "sha256": "60524adb5579a1a9f3be62ce50332e40774225043f677bce22b557912ba07d59"
+    },
+    {
+      "bytes": 23021,
+      "path": "../simulator-0804-r3-result-observations/derive-r3-result-bindings-r2.py",
+      "sha256": "7485ce0e079ab3bff0ebfd0ef833ac98ad739f323f1fb0f165177932c200e43a"
+    },
+    {
+      "bytes": 22848,
+      "path": "../simulator-0804-r3-result-observations/derive-r3-result-bindings.py",
+      "sha256": "13f613775b4f0322a01011c44c938ce12eaf6e4b18f0a0ff7bf709bd324e94c9"
+    },
+    {
+      "bytes": 5129,
+      "path": "../simulator-0804-r3-result-observations/derived-r3-result-bindings.json",
+      "sha256": "8dff40c7af933f8967032265fd690824ca97351bf12e6a4c3c59a0c138eee857"
+    },
+    {
+      "bytes": 450,
+      "path": "../simulator-0804-r3-result-observations/derived-reader-result-r2.json",
+      "sha256": "bb954c6176fcdd0b9c2d83178bd249cf71d471f07e1a26594596c4656332be68"
+    },
+    {
+      "bytes": 452,
+      "path": "../simulator-0804-r3-result-observations/derived-reader-result.json",
+      "sha256": "f39ec5df5ccf6aad37e74d16aeea7407aef76a6493796b782432be61e8e17a17"
+    },
+    {
+      "bytes": 15443,
+      "path": "../simulator-0804-r3-result-observations/device-resource-command-text.json",
+      "sha256": "9aae56a334b2896b0807c4d0d449a2f4a5c5f180ecf37df15008f41c664b031d"
+    },
+    {
+      "bytes": 36223,
+      "path": "../simulator-0804-r3-result-observations/execution-source-and-cleanup-text.json",
+      "sha256": "c9b4321216e8110886774f22bf7fe85abdb4db52f1e7f6b21b01f356e9782d4a"
+    },
+    {
+      "bytes": 38969,
+      "path": "../simulator-0804-r3-result-observations/frozen-inventory-and-outcome.json",
+      "sha256": "0f78457d8cf5b882549845018996e4f56986735d149688541dc4a01b8d62c9f8"
+    },
+    {
+      "bytes": 38148,
+      "path": "../simulator-0804-r3-result-observations/frozen-retention-mapping.json",
+      "sha256": "2424b91c0626b57f53c564fda71e94ff8563105fab621bca9e6965eeed7779a6"
+    },
+    {
+      "bytes": 32170,
+      "path": "../simulator-0804-r3-result-observations/manifests-and-reader-history.json",
+      "sha256": "378c4c417661fef6112ef00cc2b5dcdd53570d945dbc9ed4c945ce5cefc61108"
+    },
+    {
+      "bytes": 37330,
+      "path": "../simulator-0804-r3-result-observations/original-input-custody-text.json",
+      "sha256": "e26c61002418997870c0e5c976a390abedd4721ffa331d513a626fd2f42a9472"
+    },
+    {
+      "bytes": 16206,
+      "path": "../simulator-0804-r3-result-observations/resource-schema-and-owned-device-text-projection.json",
+      "sha256": "b790144d3e1c04689e6264f93587da1503616624c223bb8ecd777629f817729c"
+    },
+    {
+      "bytes": 1508,
+      "path": "../simulator-0804-r3-result-observations/reviewer-notification-label-correction.json",
+      "sha256": "57e33eee1177a685999f7c29771906c18162481292446fb410df19847b4ecc47"
+    }
+  ],
+  "manifestExcludesItself": true,
+  "payloadBytes": 435358,
+  "payloadFiles": 17,
+  "purpose": "Exact independent R3 actual-result review with relative observation layout; no operation replay.",
+  "schema": 1
+}

@@ -1,0 +1,2968 @@
+{
+  "summary": {
+    "runID": 48047989349,
+    "changedDebugStringMembers": 246,
+    "distinctReplacements": [
+      {
+        "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+        "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source",
+        "count": 246
+      }
+    ],
+    "scope": "Exact __DWARF,__debug_str entry comparisons. Does not compare all Mach-O metadata, imply whole-binary identity or assert complete causation of other DWARF/index deltas."
+  },
+  "members": [
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "fdt.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "gicv2.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "machine.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "native.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "pl011.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "rtc_pl031.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "timer.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "cpu_exec.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "cpu_fp_simd.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "cpu_jit_memory.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "cpu_ldst.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "cpu_pool.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "cpu_sysreg.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "archive_import.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "archive_stream.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "boot_resolver.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "ext4_reader.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "ext4_writer.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "module_index.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "network.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "root_export.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "vmm_api.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "mmu.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "virtio_balloon_rng.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "virtio_blk.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "virtio_fs.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "virtio_mmio.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "virtio_net.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "virtio_vsock.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "debug.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "entropy_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "error_private.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "fse_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "xxhash.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "zstd_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "huf_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "zstd_ddict.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "zstd_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "zstd_decompress_block.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "tuklib_cpucores.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "check.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "crc32_fast.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "crc64_fast.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "sha256.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "alone_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "auto_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "block_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "block_header_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "block_util.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "filter_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "filter_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "filter_flags_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "hardware_cputhreads.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "index.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "index_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "index_hash.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "outqueue.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "stream_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "stream_decoder_mt.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "stream_flags_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "stream_flags_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "vli_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "vli_size.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "delta_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "delta_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "lz_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "lzma2_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "lzma_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "arm.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "arm64.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "armthumb.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "ia64.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "powerpc.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "riscv.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "simple_coder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "simple_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "sparc.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "macos-arm64",
+      "member": "x86.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "fdt.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "gicv2.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "machine.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "native.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "pl011.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "rtc_pl031.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "timer.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "cpu_exec.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "cpu_fp_simd.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "cpu_jit_memory.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "cpu_ldst.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "cpu_pool.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "cpu_sysreg.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "archive_import.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "archive_stream.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "boot_resolver.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "ext4_reader.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "ext4_writer.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "module_index.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "network.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "root_export.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "vmm_api.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "mmu.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "virtio_balloon_rng.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "virtio_blk.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "virtio_fs.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "virtio_mmio.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "virtio_net.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "virtio_vsock.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "debug.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "entropy_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "error_private.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "fse_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "xxhash.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "zstd_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "huf_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "zstd_ddict.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "zstd_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "zstd_decompress_block.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "tuklib_cpucores.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "check.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "crc32_fast.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "crc64_fast.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "sha256.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "alone_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "auto_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "block_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "block_header_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "block_util.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "filter_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "filter_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "filter_flags_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "hardware_cputhreads.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "index.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "index_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "index_hash.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "outqueue.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "stream_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "stream_decoder_mt.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "stream_flags_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "stream_flags_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "vli_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "vli_size.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "delta_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "delta_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "lz_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "lzma2_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "lzma_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "arm.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "arm64.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "armthumb.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "ia64.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "powerpc.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "riscv.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "simple_coder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "simple_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "sparc.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64",
+      "member": "x86.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "fdt.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "gicv2.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "machine.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "native.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "pl011.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "rtc_pl031.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "timer.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "cpu_exec.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "cpu_fp_simd.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "cpu_jit_memory.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "cpu_ldst.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "cpu_pool.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "cpu_sysreg.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "archive_import.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "archive_stream.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "boot_resolver.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "ext4_reader.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "ext4_writer.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "module_index.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "network.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "root_export.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "vmm_api.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "mmu.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "virtio_balloon_rng.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "virtio_blk.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "virtio_fs.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "virtio_mmio.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "virtio_net.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "virtio_vsock.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "debug.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "entropy_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "error_private.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "fse_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "xxhash.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "zstd_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "huf_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "zstd_ddict.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "zstd_decompress.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "zstd_decompress_block.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "tuklib_cpucores.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "check.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "crc32_fast.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "crc64_fast.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "sha256.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "alone_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "auto_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "block_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "block_header_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "block_util.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "filter_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "filter_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "filter_flags_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "hardware_cputhreads.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "index.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "index_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "index_hash.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "outqueue.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "stream_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "stream_decoder_mt.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "stream_flags_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "stream_flags_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "vli_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "vli_size.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "delta_common.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "delta_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "lz_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "lzma2_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "lzma_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "arm.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "arm64.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "armthumb.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "ia64.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "powerpc.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "riscv.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "simple_coder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "simple_decoder.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "sparc.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwipterm",
+      "slice": "ios-arm64-simulator",
+      "member": "x86.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "slice": "macos-arm64",
+      "member": "runtime.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "slice": "macos-arm64",
+      "member": "image.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "slice": "ios-arm64",
+      "member": "runtime.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "slice": "ios-arm64",
+      "member": "image.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "slice": "ios-arm64-simulator",
+      "member": "runtime.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    },
+    {
+      "library": "LibSwiptermKernel",
+      "slice": "ios-arm64-simulator",
+      "member": "image.c.o",
+      "changes": [
+        {
+          "index": 4,
+          "published": "/Users/runner/work/SwiptermKit/SwiptermKit",
+          "rebuilt": "/Users/runner/work/hanlin-ai/hanlin-ai/swipterm-source"
+        }
+      ]
+    }
+  ]
+}

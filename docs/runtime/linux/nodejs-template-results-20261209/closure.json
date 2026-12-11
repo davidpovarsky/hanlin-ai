@@ -1,0 +1,125 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "actualCustody": {
+    "alternateRequests": 0,
+    "authenticatedInputs": 1,
+    "collectorSecondsDecimal": "0.42940716700000003",
+    "decodedBytes": 208,
+    "decodedSHA256": "acf7d542e578e56417758890316854dd8d92cedbf85426e09cb076aeb0e7d538",
+    "decodedSHA512": "f908fa93f6194ec4f6c5e9d76ed7c918721c7f5d46afcc12de1f84683c185401a27a174b7a7c6a76085a4d0826f964e7088bf5596d4e6901a15bf751846299a6",
+    "gitBlobID": "125775525018c58790a35c73739f72270eb5266c",
+    "httpRequests": 1,
+    "httpStatus": 200,
+    "rawResponseBytes": 717,
+    "redirects": 0,
+    "retries": 0
+  },
+  "archiveOperations": 0,
+  "collectorOrRequestReplays": 0,
+  "completeCorrespondingSource": false,
+  "deviceAcceptance": false,
+  "distributionAllowed": false,
+  "exactPublicSourceAPICopiesIncludingManifest": 7,
+  "executedControllerCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+  "independentResultReviewAndRootIntake": "PENDING",
+  "jobOrProcessQueries": 0,
+  "ledger": {
+    "NodeArchiveStillUncollected": true,
+    "acceptedBefore": 201,
+    "newDistinctRows": 1,
+    "previous15NodeInputsAlreadyCustodied": true,
+    "proposedAfterPeerAndIntake": 202,
+    "remainingAfterPeerAndIntake": 64,
+    "total": 266
+  },
+  "licenseClearance": false,
+  "originalCaptureManifest": {
+    "bytes": 1657,
+    "sha256": "25cd582a5e1fa550adb89f806eb1fd77059cd0f7313e95477c42e47296dad48e"
+  },
+  "originalCapturePayloadsVerified": 9,
+  "originalEvidenceUnchanged": true,
+  "outerProjection": {
+    "bytes": 5737,
+    "path": "outer-projection.json",
+    "sha256": "4ff674d004133ad49dbecb591da538986f30e963665d57cfac9dafa70db00e55"
+  },
+  "privateCaptureMarkerCount": 1,
+  "privateCustody": {
+    "bytes": 7084,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-preparation-ff770f81/private-custody.json",
+    "sha256": "b7c502f6b8257a887e34d7201b9714f4f8d6395316e6aeecf2fb4b37371257ae"
+  },
+  "privateObservedIdentifiersOrRawOuterPayloadsPublished": false,
+  "privateOld48054MustNotBeAncestor": true,
+  "privateOuterRawFileCount": 6,
+  "privateRawGitCommitCreated": false,
+  "privateValidation": {
+    "bytes": 8123,
+    "path": "/Users/m1/builds/hanlin-linux-nodejs-template-result-preparation-ff770f81/private-validation.json",
+    "sha256": "406349ad32e359e925e13e5e6ddbf62b08f80c2565d99528b7e793f9f5b68c2a"
+  },
+  "productAcceptance": false,
+  "publicBase": "05196b9e80ab58835b1232cb5db2c62870404142",
+  "rootAuthorization": {
+    "bytes": 2399,
+    "privatePath": "/Users/m1/builds/hanlin-linux-nodejs-template-root-intake-ff770f81/authorization.json",
+    "sha256": "045b8a41bc59eff4e6cb32d486978f2902a351c48b72d753210bbb718342718e"
+  },
+  "safeSavedCleanup": {
+    "arbitraryDescendantOrHostClearanceClaimed": false,
+    "newProcessQueries": 0,
+    "normalLeaderReaped": true,
+    "oneLaterNumericPIDObservedAbsent": true,
+    "ownedTemporaryDirectoryEmpty": true
+  },
+  "schema": 1,
+  "securityClearance": false,
+  "source": {
+    "collector": {
+      "bytes": 33498,
+      "gitBlobID": "3704be2f0183fac719ce3a47d23abd9ab2438f22",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/collect_support.py",
+      "sha256": "48946f3832a048ebe86933e37094510c611409c78c4d7f712d425f899cc6b865"
+    },
+    "literalTemplateBinding": {
+      "bytes": 6112,
+      "gitBlobID": "6245bedb8d31438ce567b0b97f6d0eb58b2bb943",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/literal-template-binding.json",
+      "sha256": "911b83c3fc34be4620f7f28a5978ca14065778cb8305a0d653f0e9cb7fb50aca"
+    },
+    "plan": {
+      "bytes": 5254,
+      "gitBlobID": "da461257254717610e7fb11d2338931e1dee9a2e",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/plan.json",
+      "sha256": "d8bbb8b30a1dc9cc2d3452528e3a6e61a752f184bf73a2594c68b16e8c39bb43"
+    },
+    "specification": {
+      "bytes": 1753,
+      "gitBlobID": "5a8540eec5036bd7a0cc9efb1e31206822b38790",
+      "gitCommit": "50e3ad1d00186ee1352b26899f11b6e7c7ad2113",
+      "path": "docs/runtime/linux/nodejs-template-source-20261209/specification.json",
+      "sha256": "db4312b5835445558d86fb630e3723c2d5fb7efc2772a128192013bd69faea3e"
+    }
+  },
+  "sourceAndSpecificationReferencedInsteadOfDuplicated": 2,
+  "sourceEvaluation": 0,
+  "sourceReview": {
+    "bytes": 19366,
+    "gitBlobID": "45ea37b127863b31c03df854a8ccfd99f0fff56d",
+    "gitCommit": "05196b9e80ab58835b1232cb5db2c62870404142",
+    "path": "docs/runtime/linux/nodejs-template-source-20261209/source-review/closed/nodejs-template-source-review.json",
+    "sha256": "d9a901d1c79d8339d729ab2966594182ad8b1240e7601a6380b18cb4321f0add"
+  },
+  "sourceToBinaryCorrespondence": false,
+  "status": "ONE_ORIGINAL_NODE_TEMPLATE_SAVED_RESULT_BOUND_SAFE_PUBLIC_PROJECTION",
+  "summary": {
+    "bytes": 1953,
+    "sha256": "1f5aa37be9030fa95843e49999417c3578cc23329a58973e3e6ecc4dfd772249"
+  },
+  "tests": 0
+}

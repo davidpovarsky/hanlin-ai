@@ -1,0 +1,389 @@
+{
+  "acceptance": {
+    "G0Approved": false,
+    "G1CorrespondenceComplete": false,
+    "buildInputCompleteness": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "exactOriginalLocalInputCustodySupported": true,
+    "legalClearance": false,
+    "newRowsSupported": 31,
+    "noticeInventoryComplete": false,
+    "productAcceptance": false,
+    "runtimeOrFunctionalTestResult": false,
+    "securityClearance": false,
+    "sourceToBinaryCorrespondence": false
+  },
+  "actualProfiles": [
+    {
+      "arbitraryDescendantClearance": false,
+      "authenticatedInputs": 12,
+      "capturePayloadBytes": 146435,
+      "capturePayloads": 64,
+      "cleanup": {
+        "bytes": 1003,
+        "gitBlobID": "e1789b283da8836843b7d94b830db0bf4f71539b",
+        "path": "alpine-baselayout/dispatch/root-closeout.json",
+        "sha256": "6fe340afa85e6c002606d8b9e6b24982bc2b0bd285f8565d789167905b79d710"
+      },
+      "collectorSeconds": 4.144359875,
+      "decodedBytes": 14615,
+      "dispatch": {
+        "bytes": 2004,
+        "gitBlobID": "f1c1fbe76d2419339a0eda9cec71a915e640257f",
+        "path": "alpine-baselayout/dispatch/dispatch-result.json",
+        "sha256": "4d8f513623ad2b2731e59005e8c5db7ff54b5b03fb10a0b4110908210b62df78"
+      },
+      "jobID": "job_a3fb4872fa54",
+      "laterNumericPIDAbsentRecorded": true,
+      "normalLeaderReaped": true,
+      "outerFinishedUTC": "2026-12-09T03:02:02.143875+00:00",
+      "outerSeconds": 4.5063015,
+      "outerStartedUTC": "2026-12-09T03:01:57.637345+00:00",
+      "profile": "alpine-baselayout",
+      "responseBytes": 24838,
+      "rootClosedUTC": "2026-12-09T03:03:15.695931+00:00",
+      "sentinelSeconds": 5.12,
+      "signalActions": [],
+      "sourceSHA256": "6897c49e06931bb7fd9889194862d228066770ad68321639f2037795b485dc38",
+      "specSHA256": "376a47a3370435a0a92fb874a78b75a979b28d33cd917d0e22545a9170c01e0c",
+      "summary": {
+        "bytes": 12404,
+        "gitBlobID": "48b0318906db3277298084aa6e5f4856132d41c4",
+        "path": "alpine-baselayout/capture/summary.json",
+        "sha256": "3a78a392fef7f8f81a65342fb8ef0abbb400ec0e7f55ded0a6771d77f3ac2de2"
+      },
+      "terminal": {
+        "bytes": 2474,
+        "gitBlobID": "37ef5efe21dc44acd64718970587891c53d6fd1d",
+        "path": "alpine-baselayout/dispatch/sentinel-job.json",
+        "sha256": "04318d9cbd6afe1c09399b8deba6a59baf5625565a112e99de78e2e7c75297ad"
+      },
+      "tmpEmptyRecorded": true
+    },
+    {
+      "arbitraryDescendantClearance": false,
+      "authenticatedInputs": 4,
+      "capturePayloadBytes": 73363,
+      "capturePayloads": 24,
+      "cleanup": {
+        "bytes": 993,
+        "gitBlobID": "769002a3493b663961b45ccd8442e088893648dc",
+        "path": "icu/dispatch/root-closeout.json",
+        "sha256": "9675ab5d3fbbee1cb63ab28d9937b6bc565c0f3f14b73e481a3f9943768fc46d"
+      },
+      "collectorSeconds": 1.2943632919999999,
+      "decodedBytes": 5439,
+      "dispatch": {
+        "bytes": 1971,
+        "gitBlobID": "bacaad1b0dc4d62b17b5b6089c8ae8c3a92bd5b2",
+        "path": "icu/dispatch/dispatch-result.json",
+        "sha256": "772e13ab5ecc4fdb581f5d6e6ab1fd0b7ba9a2235844a51216761d1dfe71deb7"
+      },
+      "jobID": "job_514dcb738dfe",
+      "laterNumericPIDAbsentRecorded": true,
+      "normalLeaderReaped": true,
+      "outerFinishedUTC": "2026-12-09T03:03:30.904902+00:00",
+      "outerSeconds": 1.5448765420000001,
+      "outerStartedUTC": "2026-12-09T03:03:29.359884+00:00",
+      "profile": "icu",
+      "responseBytes": 9055,
+      "rootClosedUTC": "2026-12-09T03:04:05.900466+00:00",
+      "sentinelSeconds": 1.78,
+      "signalActions": [],
+      "sourceSHA256": "9e391b13a309007cb021a7211bf7f8cb815c282d31f9e2b2854d5cbe15b74207",
+      "specSHA256": "463a4b16419a1f65b94a03da4b0d801fa78da0123d4b9e50b986f6257d79532e",
+      "summary": {
+        "bytes": 4852,
+        "gitBlobID": "ea2107a24467f91e42caeafa4414ba59ba4ae4ff",
+        "path": "icu/capture/summary.json",
+        "sha256": "3be6e12def3ef5c4e3940e094b5a18b96095b1eb34dd954c1ff619f7563ac980"
+      },
+      "terminal": {
+        "bytes": 2441,
+        "gitBlobID": "17acd57b08f2af8eff5c3b977462a5f8992caf8c",
+        "path": "icu/dispatch/sentinel-job.json",
+        "sha256": "50ab8507155c973c0d6fea49c87f88b8e7a3725cda4b74fc21a122fe7d140d78"
+      },
+      "tmpEmptyRecorded": true
+    },
+    {
+      "arbitraryDescendantClearance": false,
+      "authenticatedInputs": 15,
+      "capturePayloadBytes": 178181,
+      "capturePayloads": 79,
+      "cleanup": {
+        "bytes": 999,
+        "gitBlobID": "926643093ad19ebcc52786fef50e2eb9a6033f5e",
+        "path": "nodejs/dispatch/root-closeout.json",
+        "sha256": "cb041cdebd7608e2649aea766376e7fee6ee969da38cd851a4d7b7cc4579d2f3"
+      },
+      "collectorSeconds": 2.6093246249999997,
+      "decodedBytes": 18585,
+      "dispatch": {
+        "bytes": 1973,
+        "gitBlobID": "9bd6369f871b1153305c7f0c71f83f0e12ebc4e2",
+        "path": "nodejs/dispatch/dispatch-result.json",
+        "sha256": "4197b54f6b1052528acd7c79d7c792d49de39f6998c0fef7d2a8bd6a0427558e"
+      },
+      "jobID": "job_ff29b56999a2",
+      "laterNumericPIDAbsentRecorded": true,
+      "normalLeaderReaped": true,
+      "outerFinishedUTC": "2026-12-09T03:04:19.496960+00:00",
+      "outerSeconds": 2.876066458,
+      "outerStartedUTC": "2026-12-09T03:04:16.620728+00:00",
+      "profile": "nodejs",
+      "responseBytes": 31806,
+      "rootClosedUTC": "2026-12-09T03:04:54.115991+00:00",
+      "sentinelSeconds": 3.09,
+      "signalActions": [],
+      "sourceSHA256": "bbecafe4d07f2a91326d180224b692245ed96229b952571335d56d18b816d496",
+      "specSHA256": "5046bdadf64ef44ca86b792343ac70011ec2758db6eb7a189a8c6b87c23cf8e7",
+      "summary": {
+        "bytes": 15924,
+        "gitBlobID": "d26641f3caaf57d0a51428d77f14dfc067083999",
+        "path": "nodejs/capture/summary.json",
+        "sha256": "906ebfa447fb869a21bdeb855e3af712fd6d812e1033bab01cb765e778a3a13c"
+      },
+      "terminal": {
+        "bytes": 2443,
+        "gitBlobID": "919e8635f9dbd979b5f6091f3cc384012a01dc5d",
+        "path": "nodejs/dispatch/sentinel-job.json",
+        "sha256": "d27920db37573a686317d78dcb4e869bd4296b6ca6c726569bc9605ca2c2b95f"
+      },
+      "tmpEmptyRecorded": true
+    }
+  ],
+  "artifactPath": "/Users/m1/builds/hanlin-linux-baselayout-icu-node-result-review-ff770f81/closed/baselayout-icu-node-result-review.json",
+  "blockingFindings": [],
+  "cleanup": {
+    "arbitraryDescendantClearance": false,
+    "currentCapacityOrProcessStateClaimed": false,
+    "hostWideClearance": false,
+    "newProcessQueryByReviewer": false,
+    "scope": "Saved normal leader reap, one later numeric PID-absence observation and empty owned temporary directory for each profile.",
+    "signalsRecorded": 0,
+    "startTimeQualifiedAbsenceEstablished": false,
+    "threeLaterNumericPIDAbsencesRecorded": true,
+    "threeNormalLeaderReapsRecorded": true,
+    "threeTmpEmptyRecords": true
+  },
+  "closedAtUTC": "2026-12-09T03:15:27.089708+00:00",
+  "custodyAccounting": {
+    "archiveFilenameHintsWithoutCustodyAfter": 32,
+    "archiveFilenameHintsWithoutCustodyBefore": 32,
+    "originalFrozenWithReferencedCustody": 76,
+    "total": 266,
+    "withReferencedCustodyAfter": 148,
+    "withReferencedCustodyBefore": 117,
+    "withoutReferencedCustodyAfter": 118,
+    "withoutReferencedCustodyBefore": 149
+  },
+  "disposition": "ALL_31_ORIGINAL_LOCAL_INPUT_RECORDS_CONSISTENT",
+  "evidence": [
+    {
+      "bytes": 645458,
+      "path": "../observations/01-frozen-payload-map.json",
+      "sha256": "86874b559b74fc505f730dbb672315ab15c867f0af53bb1babba25284957c246"
+    },
+    {
+      "bytes": 67283,
+      "path": "../observations/02-record-schema-and-manifest-parity.json",
+      "sha256": "a1f7e9bc229885c3145d2104655166658bd331977c8ec58f614f3cdfe8aa4951"
+    },
+    {
+      "bytes": 239287,
+      "path": "../observations/03-canonical-and-source-binding.json",
+      "sha256": "69f88d844d1bb4df265a32a81d2ad347968fe115d7c47e6c1e9415dee8dc5640"
+    },
+    {
+      "bytes": 30229,
+      "path": "../observations/04-actual-record-bindings.json",
+      "sha256": "f2db9409addc5ad30708083006f28755e60a3aeb975a9052544a4581f795250f"
+    }
+  ],
+  "exclusions": {
+    "archiveFilenameHintCountAfter": 32,
+    "archiveFilenameHintCountBefore": 32,
+    "archiveHintsAreNotRecoveredArchiveObjects": true,
+    "categories": {
+      "archives": 5,
+      "externalNonArchiveSupport": 2,
+      "variableDerivedLocal": 1
+    },
+    "count": 8,
+    "filenamesByOrigin": {
+      "alpine-baselayout": [
+        "protocols-6.4",
+        "services-6.4"
+      ],
+      "icu": [
+        "icu4c-78.3-sources.tgz",
+        "icu4c-78.3-data.zip",
+        "icu4c-78.3-data-bin-b.zip",
+        "icu4c-78.3-data-bin-l.zip"
+      ],
+      "nodejs": [
+        "node-v26.13.1.tar.gz",
+        "nodejs.pc.in"
+      ]
+    },
+    "requestedOrCredited": false
+  },
+  "findings": [
+    {
+      "detail": "The three saved job results, dispatch-start/result records, one-campaign markers, summaries, and complete progress/final JSONL streams agree. Every saved request has HTTP200, the exact fixed requested filename, no redirect, no retry and no alternate request. No actual collection failure is reported or hidden by the later reader.",
+      "scope": "Original single-attempt execution",
+      "status": "CONSISTENT"
+    },
+    {
+      "detail": "For all31 retained records, strict decoding of the saved API base64 content equals the retained original text bytes. Decoded size, SHA256, Git blob identity, API file path/ref/commit, safe identity headers, response body digest and original recipe SHA512 agree with the frozen expected input and actual authentication receipt.",
+      "scope": "Payload and API identity",
+      "status": "CONSISTENT"
+    },
+    {
+      "detail": "Actual order and filenames equal the already reviewed12/4/15 specifications. Exact recipe hash, aports commit and captured collector/spec identities bind the one-campaign markers. No original source declaration or shell fragment was evaluated by this reviewer.",
+      "scope": "Exact original input selection",
+      "status": "CONSISTENT"
+    },
+    {
+      "detail": "Every recorded request and collector/outer duration is within the original bound. Each predecessor's saved root closeout precedes the next profile's saved start. Root's publication/readback authorization predates these starts.",
+      "scope": "Finite timing and serial ownership",
+      "status": "CONSISTENT"
+    },
+    {
+      "detail": "The complete saved117-row prior set was reconstructed from the already accepted original76 plus eight distinct additive deltas. All31 actual rows equal the previously qualified unresolved selection, have no overlap with the117, and bind their exact actual response/text/summary records. The result is148/266 referenced custody rows and118 unresolved.",
+      "scope": "Custody mapping",
+      "status": "CONSISTENT"
+    },
+    {
+      "detail": "The eight exact excluded declarations,32 archive filename hints and prior source-only status documents are unchanged. The source author's earlier predicate mistake and prior metadata-reader histories remain attributed to their own events; the current owner's retained-result reader records one successful attempt and no failure.",
+      "scope": "Immutable history and exclusions",
+      "status": "CONSISTENT"
+    }
+  ],
+  "limitations": [
+    "API/file/recipe content identity is supported by the retained official HTTPS records and independently reconciled hashes; it is not a signed source attestation.",
+    "Retained text custody and preservation of original headers are not complete corresponding-source, build-recipe, notice, licensing or distribution clearance.",
+    "Guest Node26.13.1-r1 source is distinct from desktop Node versions and NodeMobile.",
+    "The time and size figures describe these custody operations; they are not runtime performance results or current host telemetry.",
+    "Root owns canonical retention, ledger intake and publication. No additional collection is authorized or performed by this review."
+  ],
+  "originalAuthorization": {
+    "actualOutcomeProvidedByLaterDistinctReceipts": true,
+    "authorizedUTC": "2026-12-09T03:00:24.992607+00:00",
+    "bytes": 1263,
+    "canonicalRootCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+    "publicationBoundary": {
+      "head": "db97a082004248672ec99e5380e43da5590c5527",
+      "readbackVerified": true,
+      "terminalSHA256": "cc3207566821df5dee2b671c7e45cf442f07e9c27393648ebc357128830b555a"
+    },
+    "sha256": "8c849664de1ce80acff47d6dcfdecc6e73e1ae66e61b9a54e37f0daa1e2ff696",
+    "sourceTimeStatusPreserved": "AUTHORIZED_ONCE_NOT_YET_EXECUTED"
+  },
+  "originalBounds": {
+    "closeoutReserveSeconds": 30,
+    "collectorCampaignSeconds": 600,
+    "killGraceSeconds": 5,
+    "maximumAggregateDecodedPerProfile": 8388608,
+    "maximumAggregateResponsePerProfile": 16777216,
+    "maximumDecodedPerFile": 1048576,
+    "maximumOwnedBytesPerProfile": 67108864,
+    "maximumResponsePerFile": 2097152,
+    "originalProfilesSerial": true,
+    "outerSeconds": 600,
+    "requestSeconds": 20,
+    "sentinelSeconds": 660,
+    "terminationGraceSeconds": 10,
+    "workSeconds": 570
+  },
+  "priorSourceReview": {
+    "bytes": 26477,
+    "canonicalRootCommit": "f1b17fbda8cd0deace0afbb67cbe88f783ec4953",
+    "originalSourceReviewUnchanged": true,
+    "path": "docs/runtime/linux/baselayout-icu-node-local-source-20261209/source-review/closed/baselayout-icu-node-source-review.json",
+    "sha256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+    "sourceReviewRepeated": false
+  },
+  "readerHistory": {
+    "displayNote": "One human-facing metadata display exceeded the display token budget; its complete parsed result and on-host observation had already been saved. Missing display fields were inspected from saved records, without replaying the collector or original source audit.",
+    "historicalErrorsReattributedToCollection": false,
+    "ownerCurrentReaderAttempt": 1,
+    "ownerCurrentReaderFailure": false,
+    "reviewVerificationFailure": false
+  },
+  "recordCustody": {
+    "canonicalOuterReferences": 3,
+    "canonicalSourceReviewBundleRecopiedAsNewApproval": false,
+    "canonicalSourceReviewReferences": 3,
+    "captureCollectorAndSpecCopiesResolvedThroughCanonicalReferences": 6,
+    "capturePayloadCountsByProfile": {
+      "alpine-baselayout": 64,
+      "icu": 24,
+      "nodejs": 79
+    },
+    "copyMapAdditionalReaderSourceFile": "analysis/retain-result-text.py",
+    "originalFrozenSourceAndResultFilesModified": false,
+    "privateCaptureEqualityScope": "The original capture manifests and saved closure identities bind private captured copies to canonical payloads. This review validates those records and immutable Git references without reopening the live private collection directories.",
+    "rawCopyCount": 182,
+    "resultFilesIncludingManifest": 192,
+    "resultManifestPayloads": 191
+  },
+  "relativeLayout": "Preserve closed/ plus ../observations and ../readers. Root owns the one canonical retention.",
+  "reviewKind": "INDEPENDENT_RETAINED_ACTUAL_RECORD_REVIEW",
+  "reviewMethod": {
+    "archivePayloadReads": 0,
+    "canonicalPrivateCapturedPayloadsReread": false,
+    "collectorImports": 0,
+    "collectorInvocations": 0,
+    "decodedSourceSemanticOrSecurityAnalysis": false,
+    "exactResultManifestAndCopyMapChecked": true,
+    "fiveNewCanonicalRootTextBlobsRead": true,
+    "fixedCommitUTF8TextAndGitBlobReads": true,
+    "nativeOrRuntimeOperations": 0,
+    "newJobQueries": 0,
+    "newNetworkRequests": 0,
+    "newProcessQueries": 0,
+    "note": "The owner's historical reader states it did not decode API base64 again. This independent retained-record review did perform bounded offline base64/hash reconciliation; it did not invoke the collector or make a request.",
+    "originalSourceAuditRepeated": false,
+    "retainedAPIBase64AndDigestReconciliation": true,
+    "signaturesOrFullIndexScans": 0,
+    "sourcePeerAndEightSavedSourceBlobsReused": true,
+    "tests": 0
+  },
+  "reviewedFreeze": {
+    "all191ManifestPayloadsMatchedGitBlobs": true,
+    "bytes": 556596,
+    "closure": {
+      "bytes": 11751,
+      "sha256": "c07d11ad03d5b41a4bf4365f6c0702515666955bca68918b43587e8edfd25770"
+    },
+    "commit": "b8b14d4c57571406a65121ca63f596809ca3d45e",
+    "ledger": {
+      "bytes": 42304,
+      "sha256": "4ee7e2d3422be298d5dd266e5d05714fa2237fb7b68db836e2473173893789ec"
+    },
+    "manifest": {
+      "bytes": 37920,
+      "sha256": "010a749aae4b0519f9d6e314422a80bdf1cd92fbe4d34ccbeea7a1a2d7be12ea"
+    },
+    "parentSourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+    "prefix": "docs/runtime/linux/baselayout-icu-node-local-results-20261209",
+    "repository": "/Users/m1/builds/hanlin-linux-ci-controls-ff770f81",
+    "textFiles": 192
+  },
+  "reviewer": "/root/quality_upstream",
+  "schema": 1,
+  "totals": {
+    "additionalSavedReaderSourceCopy": 1,
+    "canonicalReferenceRows": 12,
+    "decodedOriginalTextBytes": 38639,
+    "distinctHTTP200Records": 31,
+    "originalCapturePayloads": 167,
+    "profiles": 3,
+    "publicOriginalRawCopies": 182,
+    "rawAPIResponseBodyBytes": 65699,
+    "uniqueCanonicalRecords": 13
+  }
+}

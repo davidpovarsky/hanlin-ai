@@ -1,0 +1,120 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "acceptedScope": "Only exact safe evidence for four closed actual failures: Node full32, llhttp full32, earlier OpenSSL disposition, and later OpenSSL SAS3612. No target rerun or source custody acceptance.",
+  "actualStatuses": [
+    "FAILED",
+    "FAILED",
+    "FAILED",
+    "FAILED"
+  ],
+  "automaticCapExpansion": false,
+  "canonicalGitCommit": "PENDING_ROOT_NORMAL_GIT",
+  "custody": {
+    "acceptedAfter": 238,
+    "acceptedBefore": 238,
+    "authorityPath": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+    "authoritySHA256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e",
+    "delta": 0,
+    "remaining": 28,
+    "total": 266
+  },
+  "historicalPendingAndNOT_RUNLabelsPreserved": true,
+  "inputFilesCopiedByteExactly": [
+    {
+      "bytes": 544,
+      "path": "docs/runtime/linux/openssl-live-disposition-failure-results-20261210/manifest.json",
+      "sha256": "2443492cd8df2f3448a10b2f18ebf91477ea65a6cf2ac55975c40dcb5791757e"
+    },
+    {
+      "bytes": 10329,
+      "path": "docs/runtime/linux/openssl-live-disposition-failure-results-20261210/openssl-live-disposition-failure-review.json",
+      "sha256": "af410879cee50dd8c94bee031d8453587530c77b0f5d38045e4af7bde4c77cf2"
+    },
+    {
+      "bytes": 10740,
+      "path": "docs/runtime/linux/openssl-live-disposition-failure-results-20261210/outcome.json",
+      "sha256": "8aad8352742ff35a078356f67d81ac68f310b0957ea24ef9fe5d0b71ef2b96f6"
+    },
+    {
+      "bytes": 60522,
+      "path": "docs/runtime/linux/openssl-live-disposition-failure-results-20261210/provenance.json",
+      "sha256": "122f59f7e01bcb0a708785dfe540ef2ebe8c884dc0dd250bb46a73ecc082af07"
+    },
+    {
+      "bytes": 540,
+      "path": "docs/runtime/linux/node-llhttp-full32-failure-results-20261210/manifest.json",
+      "sha256": "ceaf3ede4b5c78249bd7e2da252be1a1f2621987001c47cca68f476842555910"
+    },
+    {
+      "bytes": 15428,
+      "path": "docs/runtime/linux/node-llhttp-full32-failure-results-20261210/node-llhttp-full32-failure-review.json",
+      "sha256": "35a01ad3e150e432f4a966b6641013dd05639d9ccc0e2990d25ae1445554c154"
+    },
+    {
+      "bytes": 21000,
+      "path": "docs/runtime/linux/node-llhttp-full32-failure-results-20261210/outcome.json",
+      "sha256": "b292f9953cb4f4fae4c4bae6ef1c8708a995a1352eefb5607f7da16ea50df23a"
+    },
+    {
+      "bytes": 109929,
+      "path": "docs/runtime/linux/node-llhttp-full32-failure-results-20261210/provenance.json",
+      "sha256": "937c930b8c117c44ec4345b1bd8276bd171d00b185657466ebc04ab00a37256c"
+    },
+    {
+      "bytes": 541,
+      "path": "docs/runtime/linux/openssl-live-sas3612-failure-results-20261210/manifest.json",
+      "sha256": "7d30ea41ff3500b316b43690100ec5dc5972aec5916a163216317d44dbac2a01"
+    },
+    {
+      "bytes": 12873,
+      "path": "docs/runtime/linux/openssl-live-sas3612-failure-results-20261210/openssl-live-sas3612-failure-review.json",
+      "sha256": "ce54ce689e0bf2dafc90dceb683968f5d022f0ab96a6e55c6672930987b0bdad"
+    },
+    {
+      "bytes": 13522,
+      "path": "docs/runtime/linux/openssl-live-sas3612-failure-results-20261210/outcome.json",
+      "sha256": "7c7a755bb1e316d15955408ed2d14171ce0ecfe174e7c990f6bd8992981e3fe4"
+    },
+    {
+      "bytes": 75318,
+      "path": "docs/runtime/linux/openssl-live-sas3612-failure-results-20261210/provenance.json",
+      "sha256": "7698623340bfb1523f3783d5483eb493091f949246e41e7fd2920c3e47098f9c"
+    },
+    {
+      "bytes": 23107,
+      "path": "docs/runtime/linux/source-failures-independent-peers-20261210/earlier/closed-failure-projections-independent-review.json",
+      "sha256": "2e885bd4ac46ab31bcbe844ea73d6be4ca20ea9a6f0d1f1b2ba1c8710a87405b"
+    },
+    {
+      "bytes": 251,
+      "path": "docs/runtime/linux/source-failures-independent-peers-20261210/earlier/manifest.json",
+      "sha256": "22b5d5fbf99e5e73ab734ad358a8bbaf493857dcd5c1824d1d45d0778297debc"
+    },
+    {
+      "bytes": 15506,
+      "path": "docs/runtime/linux/source-failures-independent-peers-20261210/sas3612/openssl-live-sas3612-failure-result-review.json",
+      "sha256": "ecc4133e4feadc84ff430fb2dda496481c3a99ba2d7c1ee43e3bde31a221aaab"
+    },
+    {
+      "bytes": 370,
+      "path": "docs/runtime/linux/source-failures-independent-peers-20261210/sas3612/manifest.json",
+      "sha256": "8a5ddb15114fea98349edee9ddba73370bad479be0e7e3fe6ce9ec3146165f8b"
+    }
+  ],
+  "legalProductNoticeCompletenessDistributionOrMergeApproval": false,
+  "newPolicyOrRequestAuthorized": false,
+  "originalNumericTokensAndDistinctDurationScopesPreserved": true,
+  "rawSignedAndOperationalRecordsRemainPrivate": true,
+  "recordedUTC": "2026-12-10T02:26:18.979776+00:00",
+  "rootDecisionSeparateFromHistoricalSourceLabels": true,
+  "rootReviewedDifferentAuthorReports": [
+    "2e885bd4ac46ab31bcbe844ea73d6be4ca20ea9a6f0d1f1b2ba1c8710a87405b",
+    "ecc4133e4feadc84ff430fb2dda496481c3a99ba2d7c1ee43e3bde31a221aaab"
+  ],
+  "schema": 1,
+  "sourceBaseCommit": "83d60a59e859e9cf61c9ccf7482815f19d69758b",
+  "sourceJSONReserialized": false,
+  "status": "ROOT_ACCEPTED_EXACT_SAFE_FAILURE_EVIDENCE_ONLY"
+}

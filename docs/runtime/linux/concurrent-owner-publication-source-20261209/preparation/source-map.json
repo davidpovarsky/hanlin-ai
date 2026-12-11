@@ -1,0 +1,55 @@
+{
+  "audit": {
+    "bytes": 26205,
+    "sha256": "3ef9b3c612be92d9e648a48a49a6405685a0afdd3a7b170440f19575a63780e7"
+  },
+  "auditDelta": {
+    "bytes": 24775,
+    "sha256": "de89c1bd04fc0eeaccf11cadcb7e1241a2576adfa19b208a34a7387e4f10a11c"
+  },
+  "canonicalHistoricalInputs": [
+    {
+      "path": "docs/runtime/linux/publication-owner-1f05-qualification-20261209/root-scope-decision.json",
+      "sha256": "8cd6abdd5fc7f6753ed98ca020fd2030293b3a7920f4bbf83f245687e80d3086"
+    },
+    {
+      "path": "docs/runtime/linux/publication-owner-1f05-qualification-20261209/safe-source-reconciliation.json",
+      "sha256": "c9b560fc2fc1d1ef123be47f0405974d52f7706ce5ca17c803dbde984b99164b"
+    },
+    {
+      "path": "docs/runtime/linux/r5-cohort-original-inventory-20261209/verify_final_inventory.py",
+      "sha256": "fb32400fa871acaf1f1615ff754d10e890d20998b1edad953a1557676c676b5c"
+    }
+  ],
+  "originalAudit": {
+    "bytes": 15802,
+    "sha256": "5e6aaefd1458df8eae029594fe22a4689b861651f409606880ed56a8fc8eca98"
+  },
+  "originalPublicationSourcePeer": {
+    "bytes": 19095,
+    "scope": "Prior frozen235/1f05 source only; not approval of this enhancement.",
+    "sha256": "34b91ea0f698f2aa01112c75b137536384a90d3fbfe6726e4886996ff793c3f3"
+  },
+  "originalPublisher": {
+    "bytes": 3253,
+    "sha256": "366aeb8a5348cc49b6599cf9d801b7e002a4eec8a8daeb06b0d9e0467eabe50d"
+  },
+  "originalReconciler": {
+    "bytes": 18097,
+    "sha256": "9a93aefae47f185b7d5908a2a3e892e3fd6aab4d7e5dfc761ac15927ab05855a"
+  },
+  "publisher": {
+    "bytes": 3237,
+    "sha256": "f5eef3031787d1e26a4d036a894b67c16ac293bbe3934bd074f4265f2083e9e4"
+  },
+  "reuseProof": {
+    "bytes": 2307,
+    "sha256": "62f924c32efbb0c62ead6432d59a902ff813a7908dc7cc8f26f0b5d90b19e4cc"
+  },
+  "schema": 1,
+  "scope": "Immutable source and saved-record identities; no runtime record publication.",
+  "sourceReplacementMap": {
+    "bytes": 16274,
+    "sha256": "903bca25e4e5bf89e478c3476ed7596e178cc0a393a7089bd254ff0d48d76ed1"
+  }
+}

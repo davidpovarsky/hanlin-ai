@@ -1,0 +1,73 @@
+{
+  "baseCommit": "d11136678a56c45ec71e14081eda566601cd4a82",
+  "executedSourceCommit": "d51797c9192d1f07e8723fa82b84cd623ffebdd2",
+  "files": [
+    {
+      "bytes": 3853,
+      "path": "README.md",
+      "sha256": "60d22a9827ebdcdb4c8d8b75a346382fd4ea829f39f96c008c075006fe3c24ba"
+    },
+    {
+      "bytes": 9144,
+      "path": "canonical-references.json",
+      "sha256": "6c3095d361714c9c9b252c80630f8f8f7f215ffac8a01409ace74d4c2769d08a"
+    },
+    {
+      "bytes": 5029,
+      "path": "closure.json",
+      "sha256": "db294c1c2a4b2aee9d47e26d06e797d2f0700dbb4a0f32a02e9f7aeee0bae83a"
+    },
+    {
+      "bytes": 16546,
+      "path": "ledger-delta.json",
+      "sha256": "e950aeef11ac77c2032180f8289f67f22dfb959e5be2c5c0588badc07ab0330f"
+    },
+    {
+      "bytes": 3144,
+      "path": "payloads/protocols-6.4",
+      "sha256": "4959498abbadaa1e50894a266f8d0d94500101cfe5b5f09dcad82e9d5bdfab46"
+    },
+    {
+      "bytes": 12813,
+      "path": "payloads/services-6.4",
+      "sha256": "f6183055fd949f9c53d49ee620f85d0150123ea691d25ed1bba0c641b4ee2f48"
+    },
+    {
+      "bytes": 7128,
+      "path": "private-record-identities.json",
+      "sha256": "4c603d13bf05f755be472e3a1a04ec3597174ca0f34abf1aefaad2b9794e1806"
+    },
+    {
+      "bytes": 2845,
+      "path": "profiles/netbase-protocols/outer-projection.json",
+      "sha256": "3e6dba209823b406d69fe7eaba82b52ac642c61d13b7b888dcb43daee1a6374c"
+    },
+    {
+      "bytes": 3346,
+      "path": "profiles/netbase-protocols/result.json",
+      "sha256": "b447639f95f270a004a6511e45a4f30b573e192ab7cfef8f61dfd7aafda7a42b"
+    },
+    {
+      "bytes": 2838,
+      "path": "profiles/netbase-services/outer-projection.json",
+      "sha256": "573983a4ed0e22bc51089538eaee8bd27cb50bd606ae6d1d9d7f0499a6e62249"
+    },
+    {
+      "bytes": 3351,
+      "path": "profiles/netbase-services/result.json",
+      "sha256": "415131310a138df24fcf59554de4050e63f1199a6299172e64a29f1902faa5a2"
+    },
+    {
+      "bytes": 31986,
+      "path": "projection-bindings.json",
+      "sha256": "a15c1fc4a81b8e7ad258d43e49c49c3726c49414ba39a5d3dab2f1b16b676307"
+    }
+  ],
+  "independentResultReview": "PENDING",
+  "payloadBytes": 102023,
+  "payloadFiles": 12,
+  "rawPrivateRecordsIncluded": false,
+  "rootAcceptance": "PENDING",
+  "schema": 1,
+  "scope": "Safe Netbase result only: two exact raw-text payloads and whitelisted evidence projections; private originals excluded."
+}

@@ -1,0 +1,55 @@
+{
+  "documents": [
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    },
+    {
+      "bytes": 1578,
+      "gitBlobID": "6ff1e045a0965c19994abc5f1bc39bde2c881f59",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/APKBUILD",
+      "sha256": "074c5beb8b4b33dfd518b64bd4f0e61b70c984e31f4260c1d7f09f14acade4bb"
+    },
+    {
+      "bytes": 2535,
+      "gitBlobID": "fe17aac9ba257eaec039ade3e8a347a3dcf43b9d",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/response.body",
+      "sha256": "c7477aed2b23ecc327e07c39717a61869adbb07e2285fe1562cdbb7d7f605f3d"
+    },
+    {
+      "bytes": 1922,
+      "gitBlobID": "fba0a83912e3b0fca42050d40acb76660073b748",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/response-receipt.json",
+      "sha256": "f8594f0e6c4a6118e2125b8e3a8d10c58d25a9a1975e3bcd9ec8164980d056ea"
+    },
+    {
+      "bytes": 704,
+      "gitBlobID": "701996bb1034441e427b91d587e82a0c96b276d5",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/request.json",
+      "sha256": "d240bb13d9941d6caf896a83fd8e9690329b80a745297b5958ab2b403ed11cef"
+    },
+    {
+      "bytes": 1338,
+      "gitBlobID": "d63e28f03f103e07f2b1171487a1d20ae16f9f0a",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/authenticated-source.json",
+      "sha256": "4d7155e6a7dc04e928e619c4b8e0bf42f524b7c0474ef49f2ee3c2ac948233dd"
+    },
+    {
+      "bytes": 5500,
+      "gitBlobID": "707d8881cbf5c9648266c4000bc9113c539c66a4",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/34-simdutf-main/lexical-declarations.json",
+      "sha256": "b7ca9414336e73d2fcf7759d0552ae89515d98a81b514b7d2145b9714324d179"
+    }
+  ],
+  "schema": 1,
+  "scope": "Seven exact retained simdutf recipe/API and original installed-ledger Git blobs. Unchanged original read_blob contract; no recipe execution."
+}

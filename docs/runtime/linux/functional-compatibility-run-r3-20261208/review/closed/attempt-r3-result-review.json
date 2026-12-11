@@ -1,0 +1,1095 @@
+{
+  "schema": 1,
+  "kind": "independent-read-only-compatibility-attempt-result-review",
+  "reviewer": "/root/quality_upstream",
+  "reviewedAtUTC": "2026-12-08 18:31:28 UTC",
+  "disposition": "FIRST_FAILURE_EVIDENCE_CONSISTENT",
+  "actualAttemptStatus": "FAILED",
+  "firstFailureClassification": "HARNESS_DISCOVERY_REQUESTED_INSTALLED_ONLY_STATUS_FOR_NEW_PACKAGES",
+  "blockingEvidenceContradictions": [],
+  "attribution": "Attributed read-only agent review, not a cryptographic signature or another runtime invocation.",
+  "runID": "compatibility-0804-ff770f81-r3",
+  "sentinelJobID": "job_64eb9a873634",
+  "workspace": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3",
+  "dispatcherWorkspace": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3",
+  "controllerRevision": "038f28a63079389f24a5dd3be88e75bd04020863",
+  "docsOnlyLaunchHead": "73dd5b5b813cbcd981e05e3f8ac320b6159028ca",
+  "specificationSHA256": "8f30f00d2da6d83d6295d803eac4b2b515d42fc648b1f66fb6ee6a5a5724bb8d",
+  "phaseSpecificationSHA256": "5b2875e691e1e8de67b08c66e665a2c6e26d77bf065b1c6d77825d26661e6008",
+  "priorSourceReviewSHA256": "5d06c8a9c8bff4585dc9dec41b613c8dbb85a0ae0d7be938bd17a0e26bbff156",
+  "execution": {
+    "terminal": {
+      "bytes": 456,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3/terminal.json",
+      "sha256": "f39b488fdca35a1683d69d365ae9217bd299cc5fc82033fa0aa10788d41529dd",
+      "value": {
+        "automaticRetries": 0,
+        "controllerRevision": "038f28a63079389f24a5dd3be88e75bd04020863",
+        "endedAtUTC": "2026-12-08T18:26:11.776876+00:00",
+        "returncode": 1,
+        "seconds": 34.140295832999996,
+        "startedAtUTC": "2026-12-08T18:25:37.636378+00:00",
+        "stderrSHA256": "8558c00534566678cdc8f6e57b9fdc299bd8db72de673d1a40899ce2024f9f45",
+        "stdoutSHA256": "771d1c1eec15fdb26fb540104f189a886e47bcb0bdf84e24c25ce35e1d26e044",
+        "supervisorTimeout": false
+      }
+    },
+    "summary": {
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-summary.json",
+      "bytes": 1973,
+      "sha256": "f12044f1067582f4d1170d17b63bbb0602b5907fc1c6efb9d1fdc267f2a7565a"
+    },
+    "consumerBuild": {
+      "receipt": {
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-build.json",
+        "bytes": 1062,
+        "sha256": "7bf2a675a74a4c596a1f3d5d15654a881c5f3af626e751f0afbd2809b44ee713"
+      },
+      "exit": 0,
+      "seconds": 22.030615542
+    },
+    "runtime": {
+      "receipt": {
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-runtime.json",
+        "bytes": 729,
+        "sha256": "e3d2a03a21be00be755ecbb7873169d10a615dc19c5dc4e44771d931600d675c"
+      },
+      "exit": 1,
+      "seconds": 10.544421292,
+      "timedOut": false,
+      "timeoutSeconds": 330
+    },
+    "originalNativeFreshRoot": true,
+    "jitEnabled": false,
+    "jitPrepared": false,
+    "automaticRetries": 0,
+    "supervisorTimeout": false,
+    "runtimeGuardReason": null,
+    "interpretation": "The fresh consumer and original native runtime started successfully. CLI and frozen-index admissions passed. The original discovery query returned exit 1 after emitting a complete JSON array; the unchanged fixture rejected that nonzero status and exited normally. The shared guard recorded no cancellation, timeout or resource-limit trigger. No engine crash or package dependency conflict is established by this outcome."
+  },
+  "stageDisposition": [
+    {
+      "stage": "consumer-build",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "stage": "original-native-fresh-root-boot",
+      "status": "OBSERVED"
+    },
+    {
+      "stage": "original-apk-version-and-five-exact-help-commands",
+      "status": "EXECUTED_PASS"
+    },
+    {
+      "stage": "cli-admission",
+      "status": "ADMITTED",
+      "receiptSHA256": "deaa0c62f3b5b5b60eb24f6cd934135feef62e435d8ef7372c02da4ab6217639"
+    },
+    {
+      "stage": "original-apk-update",
+      "status": "EXECUTED_PASS",
+      "exit": 0,
+      "seconds": 1.952469459
+    },
+    {
+      "stage": "frozen-index-admission",
+      "status": "ADMITTED",
+      "receiptSHA256": "01c8be424076e084b7a8f98c72f95a7abf994dae4bdee9f4431e6afb5ee72cf5"
+    },
+    {
+      "stage": "original-discovery-query",
+      "status": "EXECUTED_EXIT_1_REJECTED",
+      "jsonRecords": 56,
+      "seconds": 1.53902125
+    },
+    {
+      "stage": "strict-original-add-simulation",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "payload-fetch-control-identity-and-signature-verification",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "local-package-installation",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "seven-tool-functional-fixtures",
+      "status": "NOT_RUN"
+    },
+    {
+      "stage": "complete-admission",
+      "status": "NOT_RUN"
+    }
+  ],
+  "rawCommandReview": {
+    "actualCommands": [
+      {
+        "bytes": 1382,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "add",
+            "--help"
+          ],
+          "id": "apk-help-add",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-help-add",
+        "path": "raw/apk-help-add.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 0.057031041,
+        "sha256": "9bc72de1668f00e9e57a3874b0dfadbb667d338fc3944036e22ab77c812f9fc9",
+        "shellExit": 1,
+        "streams": [
+          {
+            "bytes": 5461,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-help-add.stdout",
+            "sha256": "88d8f0132ee7a17ddc5459adc7b2c5fdb89629a2329559168bc9253c7571bb72"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-help-add.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "bytes": 1394,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "fetch",
+            "--help"
+          ],
+          "id": "apk-help-fetch",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-help-fetch",
+        "path": "raw/apk-help-fetch.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 0.058458292,
+        "sha256": "4ec95e21aa791593fdb752ef296dc29403d2a0ada1f058d510678d99af597384",
+        "shellExit": 1,
+        "streams": [
+          {
+            "bytes": 6278,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-help-fetch.stdout",
+            "sha256": "79b7330d0612e9c03e7a80fddfa5fcedfd6e2fcf61640cf7547fab8a6f323a18"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-help-fetch.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "bytes": 1385,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "query",
+            "--help"
+          ],
+          "id": "apk-help-query",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-help-query",
+        "path": "raw/apk-help-query.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 0.060912041,
+        "sha256": "9a6c3de359a5d9f5f6ed40c9cc1119cc9202110fbea97547426e68fcdf5d8f83",
+        "shellExit": 1,
+        "streams": [
+          {
+            "bytes": 5486,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-help-query.stdout",
+            "sha256": "cd60c83ebd76bb17ca8bdf2d2dc703946ba4114f3c6ff17c46580736f99953a3"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-help-query.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "bytes": 1391,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "verify",
+            "--help"
+          ],
+          "id": "apk-help-verify",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-help-verify",
+        "path": "raw/apk-help-verify.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 0.013875083,
+        "sha256": "c02f3c1e8c6ee004f9c778bc32b8ccb23789a23304d5ca540d6e9b696901a4c8",
+        "shellExit": 1,
+        "streams": [
+          {
+            "bytes": 4248,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-help-verify.stdout",
+            "sha256": "c006cdd4dd5224ace70784925c7d6b7356ea477b74b94dcf3dd55e210080e37d"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-help-verify.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "bytes": 1349,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "--help"
+          ],
+          "id": "apk-help",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-help",
+        "path": "raw/apk-help.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 0.054665666,
+        "sha256": "234e87109b2c7f319c2d558fe57daf549d995790b6e33566b239237a362f60ca",
+        "shellExit": 1,
+        "streams": [
+          {
+            "bytes": 1847,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-help.stdout",
+            "sha256": "cb79b11f5b2f486b5f5b6b6d0e5afdab8a0345b25b1e156525daaa04a4dd196a"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-help.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "bytes": 2000,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "--repositories-file",
+            "/work/hanlin-compat/repositories",
+            "--cache-dir",
+            "/work/hanlin-compat/cache",
+            "--cache-max-age",
+            "999999",
+            "--timeout",
+            "20",
+            "--no-progress",
+            "--no-interactive",
+            "--no-pretty-print",
+            "--no-cache-predownload",
+            "query",
+            "--world",
+            "--format",
+            "json",
+            "--fields",
+            "name,version,arch,license,origin,commit,file-size,installed-size,download-url,status",
+            "git=2.56.1-r0",
+            "bash=5.3.9-r2",
+            "python3=3.14.10-r1",
+            "nodejs=26.13.1-r1",
+            "npm=12.2.3-r0",
+            "py3-pip=26.2.1-r1",
+            "icu-data-full=78.3-r0"
+          ],
+          "id": "apk-query",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-query",
+        "path": "raw/apk-query.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 1.53902125,
+        "sha256": "3648d2cffafdb87fbc17cab3e854c379bc1acd515af184c4e1890e8711242e3e",
+        "shellExit": 1,
+        "streams": [
+          {
+            "bytes": 20559,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-query.stdout",
+            "sha256": "e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-query.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(1)",
+        "timedOut": false
+      },
+      {
+        "bytes": 1657,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "--repositories-file",
+            "/work/hanlin-compat/repositories",
+            "--cache-dir",
+            "/work/hanlin-compat/cache",
+            "--cache-max-age",
+            "0",
+            "--timeout",
+            "20",
+            "--no-progress",
+            "--no-interactive",
+            "--no-pretty-print",
+            "--no-cache-predownload",
+            "update"
+          ],
+          "id": "apk-update",
+          "timeout_seconds": 45
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-update",
+        "path": "raw/apk-update.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 1.952469459,
+        "sha256": "6f6a183c300b98ca337bc445fe44ba024c8d84b7cb2743997e0edb34110c323f",
+        "shellExit": 0,
+        "streams": [
+          {
+            "bytes": 193,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-update.stdout",
+            "sha256": "f8e9f0efda26ba0929adf4e8ed1622a669cf06e598d723a0b60962fe21a53899"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-update.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(0)",
+        "timedOut": false
+      },
+      {
+        "bytes": 1353,
+        "command": {
+          "argv": [
+            "/sbin/apk",
+            "--version"
+          ],
+          "id": "apk-version",
+          "timeout_seconds": 30
+        },
+        "commandMatchesPhase": true,
+        "environmentMatchesPhase": true,
+        "id": "apk-version",
+        "path": "raw/apk-version.command.json",
+        "runIDMatchesPhase": true,
+        "seconds": 0.052287,
+        "sha256": "748c65c696cc33874ff98957b5341735c3bca937317b065062d8847ed3301058",
+        "shellExit": 0,
+        "streams": [
+          {
+            "bytes": 43,
+            "kind": "stdout",
+            "matchesReference": true,
+            "path": "raw/apk-version.stdout",
+            "sha256": "0189b0c7bfbfb49413075ebd098d945e698505f776db7bb3ffa82f22911c1de1"
+          },
+          {
+            "bytes": 0,
+            "kind": "stderr",
+            "matchesReference": true,
+            "path": "raw/apk-version.stderr",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "termination": "exited(0)",
+        "timedOut": false
+      }
+    ],
+    "allEightExactArgvEnvironmentAndRunBindingsMatch": true,
+    "allDeclaredStreamBytesAndHashesMatch": true,
+    "fiveHelpOutputHashesEqualPreviouslyQualifiedR2Bytes": true,
+    "queryCommandReceiptSHA256": "3648d2cffafdb87fbc17cab3e854c379bc1acd515af184c4e1890e8711242e3e",
+    "queryStdout": {
+      "bytes": 20559,
+      "sha256": "e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8"
+    },
+    "queryStderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "originalExitOneRemainsRejected": true,
+    "queryOutputReclassifiedAsSuccess": false
+  },
+  "sourceBoundDiagnosis": {
+    "originalAPKRevision": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+    "installedAPKVersion": "3.0.11-r0",
+    "queryC": {
+      "path": "cli-references/original/src/query.c",
+      "bytes": 32079,
+      "sha256": "0eefb3339d1fcd3b257b619f034493d3cbe80aec93963fd6554932ca045e945a"
+    },
+    "queryHeader": {
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-query-diagnosis-ff770f81-r3/apk_query.h",
+      "bytes": 4624,
+      "sha256": "fe5227a3b368c6805ed85a12411162573c2e06966c4f865395f086b9329ee6fb",
+      "gitBlobSHA1": "968b2642c029d37de15f7478e01c68fbd4293165"
+    },
+    "headerAPIReceipt": {
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-query-diagnosis-ff770f81-r3/apk_query.receipt.json",
+      "bytes": 1865,
+      "sha256": "7b67f11d7eaeb4bfabaa8a2a23a6826abf0aa61afa7866a7fff1e398b96251f1"
+    },
+    "headerAPIContentIdentityChecks": {
+      "apiBlobMatchesComputed": true,
+      "apiCommit": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+      "apiRef": "06d2fcf249ff45257f695d422c00aca108c4fb23",
+      "headerAPIContentMatchesRetainedHeader": true,
+      "headerContentHashMatchesAPI": true
+    },
+    "chain": [
+      "The actual frozen discovery argv includes status in its requested fields and includes newly requested packages.",
+      "Original apk_query.h lines 86-88 include APK_Q_FIELD_STATUS in APK_Q_FIELDS_ONLY_IPKG.",
+      "Original query.c lines 445-448 set return 1 when a selected package lacks installed-package state and the requested field set contains an installed-only field.",
+      "Original apk_query_run lines 982-992 still serializes the array and propagates serializer return 1.",
+      "Original apk_query_main returns that result and prints its query-error diagnostic only for a negative result, explaining this positive exit with empty stderr.",
+      "The actual array contains 16 initially installed records with status=['installed'] and 40 new records without status. This matches the documented source path that produces return 1."
+    ],
+    "actualOutputObservation": {
+      "allNewRecordsOmitStatus": true,
+      "catalogSHA256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+      "exitStillNonzero": true,
+      "kind": "read-only-actual-query-output-observation-not-an-admission",
+      "knownInstalledCount": 16,
+      "metadataFieldDifferences": [],
+      "namesEqualCatalog": true,
+      "newRecordCount": 40,
+      "numericZeroOmissions": [
+        {
+          "expectedValue": 0,
+          "field": "installed-size",
+          "name": "pyc"
+        },
+        {
+          "expectedValue": 0,
+          "field": "installed-size",
+          "name": "python3-pyc"
+        }
+      ],
+      "querySHA256": "e13d367b41bef5145484140c6e42b80f2f1bb297eccd901b66ce39c9f4b64cb8",
+      "records": 56,
+      "recordsWithInstalledStatus": [
+        {
+          "name": "alpine-baselayout",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "alpine-baselayout-data",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "alpine-keys",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "alpine-release",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "apk-tools",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "busybox",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "busybox-binsh",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "ca-certificates-bundle",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "libapk",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "libcrypto3",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "libssl3",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "musl",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "musl-utils",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "scanelf",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "ssl_client",
+          "status": [
+            "installed"
+          ]
+        },
+        {
+          "name": "zlib",
+          "status": [
+            "installed"
+          ]
+        }
+      ],
+      "strictSimulationExecuted": false,
+      "uniqueNames": 56
+    },
+    "numericZeroHandling": "The actual pyc/python3-pyc rows omit installed-size=0. Existing qualify_solver already defaults omitted numeric zero to 0; no numeric-zero repair is required by this observation.",
+    "dependencyResolutionLimit": "This was an actual original --world discovery query, including its original package-selection path. Its nonzero exit was rejected. A strict original add --simulate transaction was not executed, so this output cannot establish successful dependency installation or absence of conflicts.",
+    "priorReviewLimit": "The earlier frozen successor review verified that the field selection and behavior were unchanged; it did not establish actual correctness of a mixed installed/new status projection. This first execution exposed that original-CLI semantic mismatch. Earlier reviews and raw attempts remain unchanged.",
+    "sourceRepairOrReplayPerformedByReviewer": false
+  },
+  "gateAndInputCustody": {
+    "gateChecks": [
+      {
+        "bytes": 161,
+        "gatePath": "gates/boot.phase.json",
+        "phaseHashMatches": true,
+        "references": [],
+        "requestSHA256Matches": null,
+        "runIDMatchesPhase": true,
+        "sha256": "969d629005d32d306506249994ec8995021bb6b0de9d3a6dfe73cfabf9a22d07"
+      },
+      {
+        "bytes": 303,
+        "gatePath": "gates/cli.admission.json",
+        "phaseHashMatches": true,
+        "references": [],
+        "requestSHA256Matches": true,
+        "runIDMatchesPhase": true,
+        "sha256": "deaa0c62f3b5b5b60eb24f6cd934135feef62e435d8ef7372c02da4ab6217639"
+      },
+      {
+        "bytes": 1974,
+        "gatePath": "gates/cli.request.json",
+        "phaseHashMatches": true,
+        "references": [
+          {
+            "bytes": 800,
+            "matchesReference": true,
+            "path": "raw/key-alpine-devel-lists.alpinelinux.org-616ae350.rsa.pub",
+            "sha256": "d11f6b21c61b4274e182eb888883a8ba8acdbf820dcc7a6d82a7d9fc2fd2836d"
+          },
+          {
+            "bytes": 451,
+            "matchesReference": true,
+            "path": "raw/key-alpine-devel-lists.alpinelinux.org-58199dcc.rsa.pub",
+            "sha256": "73867d92083f2f8ab899a26ccda7ef63dfaa0032a938620eda605558958a8041"
+          },
+          {
+            "bytes": 135248,
+            "matchesReference": true,
+            "path": "raw/original-apk",
+            "sha256": "2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca"
+          },
+          {
+            "bytes": 0,
+            "matchesReference": true,
+            "path": "raw/apk-config",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 15104,
+            "matchesReference": true,
+            "path": "raw/initial-db",
+            "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792"
+          },
+          {
+            "bytes": 74,
+            "matchesReference": true,
+            "path": "raw/initial-world",
+            "sha256": "bf2e4562deee401d11a98d9873fc6823e963b2fc5833df25302682701feb8869"
+          },
+          {
+            "bytes": 109,
+            "matchesReference": true,
+            "path": "raw/repositories",
+            "sha256": "3897f083b3eb170e25083c833baf5e7764431579c98131084f4eb8ae7439db2c"
+          }
+        ],
+        "requestSHA256Matches": null,
+        "runIDMatchesPhase": true,
+        "sha256": "f376375e7fa03771e8ca065c13029ad56566bd14ba23a1d531fff5df1e3efb18"
+      },
+      {
+        "bytes": 307,
+        "gatePath": "gates/indexes.admission.json",
+        "phaseHashMatches": true,
+        "references": [],
+        "requestSHA256Matches": true,
+        "runIDMatchesPhase": true,
+        "sha256": "01c8be424076e084b7a8f98c72f95a7abf994dae4bdee9f4431e6afb5ee72cf5"
+      },
+      {
+        "bytes": 685,
+        "gatePath": "gates/indexes.request.json",
+        "phaseHashMatches": true,
+        "references": [
+          {
+            "bytes": 2498430,
+            "matchesReference": true,
+            "path": "raw/cache-update-0.bin",
+            "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+          },
+          {
+            "bytes": 539859,
+            "matchesReference": true,
+            "path": "raw/cache-update-1.bin",
+            "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+          }
+        ],
+        "requestSHA256Matches": null,
+        "runIDMatchesPhase": true,
+        "sha256": "7caaad1943431535e551e5650401bf1c5e76c9c2cf7f884f04667918d5b50a0a"
+      },
+      {
+        "bytes": 164,
+        "gatePath": "gates/package.phase.json",
+        "phaseHashMatches": true,
+        "references": [],
+        "requestSHA256Matches": null,
+        "runIDMatchesPhase": true,
+        "sha256": "7e9a8b64edae9cfb023d08f6f951e739f16f4d74fdc511364686f75d3fa5ef0c"
+      }
+    ],
+    "allRequestPhaseRunAndAdmissionHashesMatch": true,
+    "admittedMain": {
+      "bytes": 539859,
+      "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+    },
+    "admittedCommunity": {
+      "bytes": 2498430,
+      "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+    },
+    "inputClosureSHA256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+    "actualMetadataBeforeSHA256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2",
+    "originalAPKHash": "2e91fc38c6409730c340d7979104cde549f6171b09fc0c159487d1ada06d4bca",
+    "emptyPrivateAPKConfigCaptured": true,
+    "originalRootfsKeysInitialDatabaseWorldAndRepositoryFileReferencesMatch": true,
+    "consumedFiles": [
+      {
+        "bytes": 35461352,
+        "identityPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+        "sha256": "1860b50d2fdc86b0052eaf0b1d542b1fa78f1f3b47429554fa5bf8c5d9712e3e",
+        "value": null
+      },
+      {
+        "bytes": 79643,
+        "identityPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/Sources/HanlinLinuxUpstreamPOC/main.swift",
+        "sha256": "0e8e5dd5801e436c676dec7a7bc3ca4aedc84e644d0139187bd736780596b859",
+        "value": null
+      },
+      {
+        "bytes": 529,
+        "identityPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/Package.swift",
+        "sha256": "2a4943aadd98a088826430b4e26876e573ef6626a154900c0c9add91dc7ff9f6",
+        "value": null
+      },
+      {
+        "bytes": 13884,
+        "identityPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/inputs-before.json",
+        "sha256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+        "value": null
+      },
+      {
+        "bytes": 561,
+        "identityPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/metadata-before.json",
+        "sha256": "513d34e3e351dc45a2fa82b47220ebdcad8d501b7f9181bfa3f601c5a70302d2",
+        "value": {
+          "index_archives": {
+            "community": {
+              "bytes": 2498430,
+              "sha256": "2ec0ed465d00bd863eeb4a7174f6e7f285517fad0f7817f8e264bc861c6686a5"
+            },
+            "main": {
+              "bytes": 539859,
+              "sha256": "e35bba8d209f28d517ca8b4e991c282d2d7d9c05a30a11d9203cdd039bcd6191"
+            }
+          },
+          "initial_database_sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+          "input_closure_sha256": "0d36e42fde8f23e89ef7b3693280f6839f81179899cd9c1e95e3662208155c3d",
+          "original_apk_solver_executed": false,
+          "package_payloads_downloaded": false
+        }
+      }
+    ],
+    "actualBinaryMatchesSummary": true,
+    "actualSwiftMatchesFrozenSource": true,
+    "originalSourceReceiptSHA256": "630e275875626bf2ed1e96b0e260419ee98acc29e1ed9b232746f3c40fbcdb09",
+    "originalSourceRevision": "3e36254af48c34214e739f5b5a0c09ae220a49ca",
+    "separateAfterFailureInputReceipt": {
+      "bytes": 14755,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3/closeout-original-inputs.json",
+      "sha256": "b0e6acdf5e5cd4d7b51a0302c8ddedeab99c74afd81de489ef414afe9f9586fe",
+      "value": {
+        "beforeEqualInnerKeys": [
+          "inputs"
+        ],
+        "beforeSHA256": "14be98be3cd150752e5284af403e2c79fd8a663bf66a6d3e458c37fd06d81930",
+        "endedAtUTC": "2026-12-08T18:30:08.091896+00:00",
+        "kind": "separate read-only post-failure original-input verification, not historical success-path inputs-after",
+        "runtimeExecuted": false,
+        "startedAtUTC": "2026-12-08T18:30:07.708491+00:00"
+      }
+    },
+    "separateAfterFailureInputsEqualEntireBeforeObject": true,
+    "successPathInputsAfterPresent": false,
+    "noIndependentSignatureReplay": true
+  },
+  "resourcesAndCleanup": {
+    "phaseAggregates": [
+      {
+        "actualTimeoutSeconds": 180,
+        "first": "2026-12-08T18:25:38.662861+00:00",
+        "knownDescendantIdentities": [
+          {
+            "pid": 5582,
+            "started": "Tue Dec 8 19:25:38 2026"
+          },
+          {
+            "pid": 5609,
+            "started": "Tue Dec 8 19:25:39 2026"
+          },
+          {
+            "pid": 5619,
+            "started": "Tue Dec 8 19:25:40 2026"
+          },
+          {
+            "pid": 5648,
+            "started": "Tue Dec 8 19:25:43 2026"
+          },
+          {
+            "pid": 5649,
+            "started": "Tue Dec 8 19:25:43 2026"
+          },
+          {
+            "pid": 5672,
+            "started": "Tue Dec 8 19:25:44 2026"
+          },
+          {
+            "pid": 5673,
+            "started": "Tue Dec 8 19:25:44 2026"
+          },
+          {
+            "pid": 5682,
+            "started": "Tue Dec 8 19:25:45 2026"
+          },
+          {
+            "pid": 5683,
+            "started": "Tue Dec 8 19:25:45 2026"
+          },
+          {
+            "pid": 5703,
+            "started": "Tue Dec 8 19:25:51 2026"
+          },
+          {
+            "pid": 5728,
+            "started": "Tue Dec 8 19:25:59 2026"
+          },
+          {
+            "pid": 5746,
+            "started": "Tue Dec 8 19:25:59 2026"
+          }
+        ],
+        "last": "2026-12-08T18:26:00.067252+00:00",
+        "maxAllocatedBytes": 153440256,
+        "maxOwnedRSSBytes": 952975360,
+        "memoryObservations": [
+          [
+            "2026-12-08T18:25:38.662861+00:00",
+            68
+          ],
+          [
+            "2026-12-08T18:25:44.501597+00:00",
+            68
+          ],
+          [
+            "2026-12-08T18:25:50.502018+00:00",
+            68
+          ],
+          [
+            "2026-12-08T18:25:56.486262+00:00",
+            68
+          ]
+        ],
+        "minHostFreeDiskBytes": 30179151872,
+        "phase": "build",
+        "sampleBytes": 144405,
+        "sampleCount": 19,
+        "sampleErrors": [],
+        "samplePath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-build-resources.jsonl",
+        "sampleSHA256": "77b24c698f2a11e1d012c59ac49dbd2feb27375d03a8b4ddaf6a31b061879ef1",
+        "summaryCountMatches": true,
+        "summaryReason": null,
+        "summarySHA256": "34d24dfa6bd400effa127f399d2136efdcc5f75ff426a55c1aecdeeeccf0ad80",
+        "summarySampleHashMatches": true,
+        "threadClosed": true
+      },
+      {
+        "actualTimeoutSeconds": 330,
+        "first": "2026-12-08T18:26:01.401831+00:00",
+        "knownDescendantIdentities": [],
+        "last": "2026-12-08T18:26:11.595117+00:00",
+        "maxAllocatedBytes": 185024512,
+        "maxOwnedRSSBytes": 253706240,
+        "memoryObservations": [
+          [
+            "2026-12-08T18:26:01.401831+00:00",
+            68
+          ],
+          [
+            "2026-12-08T18:26:07.057423+00:00",
+            65
+          ]
+        ],
+        "minHostFreeDiskBytes": 30146613248,
+        "phase": "runtime",
+        "sampleBytes": 6315,
+        "sampleCount": 10,
+        "sampleErrors": [],
+        "samplePath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-runtime-resources.jsonl",
+        "sampleSHA256": "a73ab0d128474eefd8bea4ce14458749523981028f5d9b915191578c9db32dc8",
+        "summaryCountMatches": true,
+        "summaryReason": null,
+        "summarySHA256": "c2d69c5907fdc0cd725e9fde17dbcc5ae7fb7e98fa6d854240644bab31f5a641",
+        "summarySampleHashMatches": true,
+        "threadClosed": true
+      }
+    ],
+    "retainedStreamHashChecks": [
+      {
+        "bytes": 646,
+        "matchesCommandReceipt": true,
+        "sha256": "98ccf0d8dfce32622aa7e8b7ad567f6fcc2ae8daad844b0b7fb070226dfcbf59",
+        "streamPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-build.stdout.log"
+      },
+      {
+        "bytes": 0,
+        "matchesCommandReceipt": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streamPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-build.stderr.log"
+      },
+      {
+        "bytes": 3100,
+        "matchesCommandReceipt": true,
+        "sha256": "d9e3cb12e1b06079338f86af15d3e609c5f928b5b13e1521efdf995d29fe6a69",
+        "streamPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-runtime.stdout.log"
+      },
+      {
+        "bytes": 0,
+        "matchesCommandReceipt": true,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "streamPath": "/Users/m1/builds/hanlin-linux-compatibility-0804-ff770f81-r3/receipts/compatibility-runtime.stderr.log"
+      },
+      {
+        "bytes": 135,
+        "matchesTerminal": true,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3/controller.stdout",
+        "sha256": "771d1c1eec15fdb26fb540104f189a886e47bcb0bdf84e24c25ce35e1d26e044"
+      },
+      {
+        "bytes": 141,
+        "matchesTerminal": true,
+        "path": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3/controller.stderr",
+        "sha256": "8558c00534566678cdc8f6e57b9fdc299bd8db72de673d1a40899ce2024f9f45"
+      }
+    ],
+    "absenceReceipt": {
+      "bytes": 466,
+      "path": "/Users/m1/builds/hanlin-linux-compatibility-dispatch-ff770f81-r3/process-absence.json",
+      "sha256": "89780532bd94ab0d29571b64990f2b9537edb808027631d624aeac0d5e6bdab5",
+      "value": {
+        "allObservedOwnedPIDsAbsent": true,
+        "atUTC": "2026-12-08T18:30:07.673656+00:00",
+        "controllerPID": 5566,
+        "distinctObservedPIDs": 15,
+        "observedIdentityRecords": 68,
+        "observedMatches": [],
+        "pids": [
+          5566,
+          5576,
+          5582,
+          5609,
+          5619,
+          5648,
+          5649,
+          5672,
+          5673,
+          5682,
+          5683,
+          5703,
+          5728,
+          5746,
+          5767
+        ],
+        "scope": "read-only final absence for observed owned r3 process identities; no process signals"
+      }
+    },
+    "countReconciliation": {
+      "identityPIDsPlusControllerMatchAbsence": true,
+      "identityUnionWithoutControllerCount": 14,
+      "receiptRepeatedCount": 68,
+      "repeatCountMatchesSamplesAndSummaries": true,
+      "sampleIdentityRecords": 54,
+      "samplePlusSummaryRecords": 68,
+      "separateRunningLeaderAndControllerReferences": 3,
+      "summaryIdentityRecords": 14
+    },
+    "distinctObservedPIDStartIdentities": 14,
+    "plusControllerPID": 5566,
+    "finalDistinctOwnedPIDs": 15,
+    "repeatedSampleAndSummaryIdentityRecords": 68,
+    "countScopeNote": "The final receipt counts 54 sample identity entries plus 14 summary entries (68 repeated records). The earlier reviewer observation also included two running-leader references and one controller reference, producing 71 references. Those three do not represent extra distinct processes; the final 15-PID set matches the same union plus controller.",
+    "absenceScope": "Retained owner read-only observation at 18:30:07.673656 UTC; the reviewer reconciled its set to the recorded identities and performed no new live process probe.",
+    "sampledMaxOwnedRSSBytes": 952975360,
+    "sampledMaxOwnedAllocatedBytes": 185024512,
+    "minimumObservedHostFreeDiskBytes": 30146613248,
+    "memoryPressureRangePercent": [
+      65,
+      68
+    ],
+    "memoryPressureObservationCount": 6,
+    "sampledMeasurementNotExactPeak": true,
+    "resourceLimitFailure": false,
+    "bothWatchdogThreadsClosed": true,
+    "runtimeGuardCancellationObserved": false,
+    "deadlineMetadataNote": "Shared resource-summary defaults include runtime_deadline_seconds=180; actual runtime-running/command receipts specify 330 seconds. Neither fired."
+  },
+  "preservedAcceptanceLimits": {
+    "r1AndR2FailuresPreserved": true,
+    "r3FailurePreserved": true,
+    "queryExitRelaxed": false,
+    "automaticPinRefresh": false,
+    "automaticRetry": false,
+    "generalCompatibilityPassed": false,
+    "strictTransactionPassed": false,
+    "payloadAdmissionPassed": false,
+    "productAcceptance": false,
+    "physicalDeviceAcceptance": false,
+    "distributionAllowed": false,
+    "packageLicenseOrSecurityClearance": false,
+    "furtherExecutionAuthorizedByThisReview": false
+  },
+  "reviewerActions": {
+    "readOnlySourceAndResultAnalysis": true,
+    "testsRun": 0,
+    "nativeBuilds": 0,
+    "guestRuns": 0,
+    "packageCommands": 0,
+    "signatureCommands": 0,
+    "networkDownloads": 0,
+    "liveProcessProbes": 0,
+    "signalsSent": 0,
+    "archiveUploads": 0,
+    "originalFileMutations": 0
+  },
+  "observationFiles": [
+    "../attempt-r3-read-observations/first-result.json",
+    "../attempt-r3-read-observations/actual-custody.json",
+    "../attempt-r3-read-observations/resources.json",
+    "../attempt-r3-read-observations/final-cleanup-and-source.json",
+    "../attempt-r3-read-observations/query-semantics.json"
+  ]
+}
+

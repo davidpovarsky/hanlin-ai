@@ -1,0 +1,21 @@
+{
+  "JIT": false,
+  "arguments": [
+    "-c",
+    "set -eu\nsum=0\nindex=1\nwhile [ \"$index\" -le 10000 ]; do\n    sum=$((sum + index))\n    index=$((index + 1))\ndone\nprintf 'HANLIN_SHARED_SHELL_SUM=%s\\n' \"$sum\"\n"
+  ],
+  "blocksDevicePairing": false,
+  "environment": {
+    "HOME": "/root",
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/sbin:/usr/bin:/sbin:/bin"
+  },
+  "executable": "/bin/sh",
+  "externalNetworkRequestedByWorkload": false,
+  "fixtureTCPUDP38465Forwarding": false,
+  "terminal": {
+    "columns": 100,
+    "rows": 24
+  },
+  "workingDirectory": "/"
+}

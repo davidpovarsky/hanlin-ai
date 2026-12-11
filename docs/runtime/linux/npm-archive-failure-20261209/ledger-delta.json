@@ -1,0 +1,73 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "GNU12AndOtherPendingOperationsNotCounted": true,
+  "acceptedCheckpoint": {
+    "after": 222,
+    "authority": {
+      "bytes": 7575,
+      "gitBlobID": "9fd7cdc53a6fc61ec13dac157f455ad1ed31b519",
+      "gitCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+      "path": "docs/runtime/linux/npm-archive-source-20261209/root-intake.json",
+      "sha256": "030853df656d9a14d5fb65a2bb9b938fb99b0c6691bd4f6307ccbcbe782136bd"
+    },
+    "before": 222,
+    "rootCommit": "3273cb164ab4b8a555d2757e80f51dd11a6608e5",
+    "totalLiteralRows": 266,
+    "unresolvedAfter": 44,
+    "unresolvedBefore": 44
+  },
+  "completeCorrespondingSource": false,
+  "completeNoticeInventory": false,
+  "distributionAllowed": false,
+  "historicalSourceTime204AndPendingPlanLabelsUnchanged": true,
+  "licenseClearance": false,
+  "newAcceptedRows": 0,
+  "npmOriginalThreeLiteralRows": [
+    {
+      "declaredSHA512": "b5c25a015c2a38a6a4cad7081c7c42d063fee19a59bbfb8063fe184d14297ec30eda7907a6d101b190213ab7bfd7e962fb884c2048c9e2a8536e804c210db5f3",
+      "evidence": {
+        "bytes": 6661,
+        "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+        "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+      },
+      "filename": "dont-check-for-last-version.patch",
+      "origin": "npm",
+      "status": "PREVIOUSLY_ACCEPTED_LOCAL_INPUT_NOT_RECOUNTED"
+    },
+    {
+      "declaredSHA512": "e92d222af8d406cc3974f7360fad881fb8ddeb838256dc6baf9343f61df30a6fc02ff59f9c06027a7eb663d7322bcf05087622607523d6edafa2c7d20cf557e4",
+      "evidence": {
+        "bytes": 6661,
+        "gitBlobID": "115b950facb81ffb587ca1d5a2af41b3972ec93c",
+        "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+        "path": "docs/runtime/linux/npm-pip-local-results-20261209/ledger-delta.json",
+        "sha256": "8dd33e54dd835e175d3e978d501b989288b47f0c0a1c485b7dc70962ed50874c"
+      },
+      "filename": "npmrc",
+      "origin": "npm",
+      "status": "PREVIOUSLY_ACCEPTED_LOCAL_INPUT_NOT_RECOUNTED"
+    },
+    {
+      "acceptedRowAdded": false,
+      "declaredSHA512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5",
+      "filename": "npm-12.2.3.tgz",
+      "origin": "npm",
+      "receivedBodyIdentity": {
+        "bytes": 3072353,
+        "sha256": "fa0711dd513fa1386bbad3962a292cb813461cb57dedf07d6eb7efe76dffe897",
+        "sha512": "a2f98d4517bbe89bdca7513a88e78f43a1fd66be1730eaea81f69e18d86d46f3f75d29762e8fdaf42d4de7f8d194b2ebb2a09e9bfa268067591e96796baca7d5"
+      },
+      "sourceCustodyQualified": false,
+      "status": "BODY_CHECKSUM_MATCHED_IN_FAILED_OPERATION_NOT_ADMITTED"
+    }
+  ],
+  "priorTwoLocalRowsNotRecounted": true,
+  "productAcceptance": false,
+  "rootLicenseGuardReached": false,
+  "schema": 1,
+  "scope": "Failure-only accounting; no accepted source-custody delta.",
+  "securityClearance": false
+}

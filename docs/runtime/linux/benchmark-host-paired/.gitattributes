@@ -1,0 +1,4 @@
+# Preserve immutable evidence bytes, including original PTY CRLF output.
+* -text
+**/*.log -diff
+**/*.bin -diff

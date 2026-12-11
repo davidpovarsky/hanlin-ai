@@ -1,0 +1,34 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "authorizedBy": "/root under explicit execution-owner authorization",
+  "authorizedUTC": "2026-12-09T03:00:24.992607+00:00",
+  "automaticRetry": false,
+  "conversationID": "conv-ff770f81be75451e8b0afb40f1d7e7da",
+  "distributionAllowed": false,
+  "eachOriginalOuterSeconds": 600,
+  "freeDiskBytes": 12539150336,
+  "maximumTotalRequests": 31,
+  "noArchiveOrPatchExecution": true,
+  "order": [
+    "alpine-baselayout",
+    "icu",
+    "nodejs"
+  ],
+  "outerManifestSHA256": "b25436ba592fd880aa0f68c6c741357bee9039fe5b9dcdd8137f354c3560c4a9",
+  "ownedEnvelopeBytes": 268435456,
+  "publicationBoundary": {
+    "head": "db97a082004248672ec99e5380e43da5590c5527",
+    "readbackVerified": true,
+    "terminalSHA256": "cc3207566821df5dee2b671c7e45cf442f07e9c27393648ebc357128830b555a"
+  },
+  "rootAloneDispatchesIndividually": true,
+  "rootRequiredFreeBytesIncludingEnvelope": 6710886400,
+  "schema": 1,
+  "sentinelTimeoutSeconds": 660,
+  "signalHandlingUnchanged": true,
+  "sourceCommit": "d30e9ee98b56263bf6fdc29b8bd4020cae36b6d6",
+  "sourceReviewSHA256": "97d6e09a84a8c083b3a4e8887afd09db6c882a9a30cf5fa65db16fa55a650408",
+  "status": "AUTHORIZED_ONCE_NOT_YET_EXECUTED",
+  "stopAfterFirstNonAcceptingOrUnknown": true
+}

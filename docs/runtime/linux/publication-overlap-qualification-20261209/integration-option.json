@@ -1,0 +1,64 @@
+{
+  "MiniInsertions": [
+    {
+      "baseInsertionIndex": 803,
+      "beforeOriginalLine": 804,
+      "bytes": 609,
+      "lineCount": 13,
+      "owner": "mini_current",
+      "sha256": "ce1f1cbd6c2f10f136689f3d8c2507d39c7f8be89060a995492170f9aa251cc2",
+      "text": "      - name: Set up pinned Node for Expo operation contract tests\n        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}\n        uses: actions/setup-node@v7.1.0\n        with:\n          node-version: 24.5.0\n\n      - name: Test Expo operation audit contracts\n        if: ${{ steps.plan.outputs.run_ci_router == 'true' || steps.plan.outputs.run_full_validation == 'true' }}\n        run: |\n          set -euo pipefail\n          node --test Scripts/Audit/Tests/expo-operation-contract.test.mjs \\\n            2>&1 | tee expo-operation-contract-tests.log\n\n"
+    },
+    {
+      "baseInsertionIndex": 811,
+      "beforeOriginalLine": 812,
+      "bytes": 46,
+      "lineCount": 1,
+      "owner": "mini_current",
+      "sha256": "2eddb3d5c317266e5b4cee43910bc3e125d8fc8ecbefcdc6983b3a2e16cec310",
+      "text": "            expo-operation-contract-tests.log\n"
+    }
+  ],
+  "applied": false,
+  "candidateIdentityOnly": {
+    "bytes": 229003,
+    "notWrittenAsWorkflow": true,
+    "sha256": "8f76a6b8b6f0174e40da4468688035c9c4cbb1bcf8679338d9e90bf8f1da19d3"
+  },
+  "existingRootTextPreserved": true,
+  "fixtureDifference": {
+    "bytes": 3768,
+    "path": "expo-fixture-source-difference.patch",
+    "sha256": "95bdeefa41d017e8ecb71802b12811e2652c9c9365c8017733680aa9ccb19c83"
+  },
+  "fullMiniCoverageEstablished": false,
+  "insertionsDisjoint": true,
+  "proposedPatch": {
+    "bytes": 1202,
+    "path": "proposed-additive-workflow.patch",
+    "sha256": "e1d029e7aaab0e3daf480d47944cbe471951935e60c18ec2d823f8eb9c89dad9"
+  },
+  "publicationAuthorized": false,
+  "rootInsertions": [
+    {
+      "baseInsertionIndex": 3273,
+      "beforeOriginalLine": 3274,
+      "bytes": 117,
+      "lineCount": 1,
+      "owner": "root",
+      "sha256": "a99996bffbea9994de78ae97006a0c2fef692dd82ecf34a3eda2668f256086d2",
+      "text": "            perf_flags+=(\"--unselected-reason\" \"Affected validation did not select the canonical performance suite\")\n"
+    },
+    {
+      "baseInsertionIndex": 3281,
+      "beforeOriginalLine": 3282,
+      "bytes": 147,
+      "lineCount": 2,
+      "owner": "root",
+      "sha256": "1f212abbe5fa4a3c93183260361acc690c328470a679c254fd30c47a3b892360",
+      "text": "            --platform \"iOS Simulator SDK ${{ steps.simulator-toolchain.outputs.simulator-sdk }}\" \\\n            --configuration \"$CONFIGURATION\" \\\n"
+    }
+  ],
+  "schema": 1,
+  "sourceOnly": true
+}

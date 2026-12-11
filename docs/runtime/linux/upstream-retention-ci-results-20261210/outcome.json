@@ -1,0 +1,601 @@
+{
+  "artifacts": {
+    "availabilityQualification": "expired=false and expiration timestamps are the saved observation only; no fresh availability check occurred.",
+    "items": [
+      {
+        "created_at": "2026-12-10T02:07:19Z",
+        "digest": "sha256:4726438a9dcc523244b5fd2180532ca11446ce5d97347780027c89c8a3d2f90a",
+        "expired": false,
+        "expires_at": "2026-12-24T02:07:16Z",
+        "id": 16357976853,
+        "name": "hanlin-runtime-bundle-2ac91db28c0bee53ae53afae8e30a934e7a23d5c706cc321f7c91cbc68523194",
+        "size_in_bytes": 86265663,
+        "updated_at": "2026-12-10T02:07:19Z",
+        "workflow_run": {
+          "head_branch": "codex/upstream-runtime-retention-20261210-ff770f81",
+          "head_repository_id": 1295277723,
+          "head_sha": "6f73c1948878dd6de95112147235c8ad52f99737",
+          "id": 48453771163,
+          "repository_id": 1295277723
+        }
+      },
+      {
+        "created_at": "2026-12-10T02:06:25Z",
+        "digest": "sha256:509fd77274b4c7e8c805c9b0ed07138c8ac4e4e35c786333762644385c6bd5e7",
+        "expired": false,
+        "expires_at": "2026-12-24T02:06:24Z",
+        "id": 16357943252,
+        "name": "ci-validation-plan",
+        "size_in_bytes": 2543,
+        "updated_at": "2026-12-10T02:06:25Z",
+        "workflow_run": {
+          "head_branch": "codex/upstream-runtime-retention-20261210-ff770f81",
+          "head_repository_id": 1295277723,
+          "head_sha": "6f73c1948878dd6de95112147235c8ad52f99737",
+          "id": 48453771163,
+          "repository_id": 1295277723
+        }
+      }
+    ],
+    "payloadDownloadedByRootAtEvidenceCapture": false,
+    "payloadDownloadedByRootScopeBasis": "Root task attribution, retained separately from original API results.",
+    "payloadDownloadedByThisPreparation": false,
+    "payloadIndependentlyVerifiedByThisPreparation": false,
+    "qualification": "Exact service-reported artifact metadata for this run. Payloads were not downloaded by root for this evidence and were not opened, hashed or inspected by this preparation. The reported digest and artifact-name hash are not independent verification of the retained payload.",
+    "recordedTotal": 2
+  },
+  "dispatch": {
+    "POSTInvocations": 1,
+    "finishedUTC": "2026-12-10T02:06:07.010646+00:00",
+    "head": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "requestSHA256": "dece8256eb37ac09c7f5eefaf19d0e50e0fa2020283cc3bf6801b815ed1e7d1a",
+    "retryCount": 0,
+    "returncode": 0,
+    "schema": 1,
+    "startedUTC": "2026-12-10T02:06:05.416356+00:00",
+    "status": "DISPATCH_ACCEPTED_RUN_PENDING_READBACK",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "workflowID": 310046367
+  },
+  "failedLogObservation": {
+    "HTTPStatus": null,
+    "HTTPStatusInferred": false,
+    "exactErrorTextPreservedPrivately": true,
+    "logDisplayRetriedByThisPreparation": false,
+    "normalizedObservationSummaryProduced": false,
+    "reason": "TERMINAL_ESCAPE_SEQUENCES_REFUSED",
+    "returnCode": null,
+    "returnCodeAvailableInBoundRecords": false,
+    "scope": "A separate refusal to display log data. The successful CI result is established by its run/jobs records. Zero-byte log stdout is not evidence of empty CI logs.",
+    "state": "CLI_DISPLAY_REFUSED",
+    "stderrIdentity": {
+      "bytes": 99,
+      "sha256": "8b6407b2fdbca54bf3d53fb93e79a3560dbe59567fa5044cfee4bed1b5b6e467"
+    },
+    "stdoutIdentity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "summaryAbsenceBasis": "Root reported stopping at the return-code assertion before writing a summary; no absence probe was performed.",
+    "workflowFailureInferred": false
+  },
+  "jobCounts": {
+    "otherConclusions": 0,
+    "recordedTotal": 32,
+    "skipped": 29,
+    "succeeded": 3
+  },
+  "jobs": [
+    {
+      "completed_at": "2026-12-10T02:06:28Z",
+      "conclusion": "success",
+      "id": 148836335403,
+      "name": "Plan affected validation and tests",
+      "started_at": "2026-12-10T02:06:11Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836336867,
+      "name": "Read installed stable simulator environment only",
+      "started_at": "2026-12-10T02:06:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337190,
+      "name": "Compile reusable presentation on iOS 27 and test isolated state",
+      "started_at": "2026-12-10T02:06:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337222,
+      "name": "focused-diagnostics-capture-tests",
+      "started_at": "2026-12-10T02:06:08Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337309,
+      "name": "Verify whole Composer and UIKit components on iOS 27",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337320,
+      "name": "Verify original media lifecycle controls on current native sources",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337432,
+      "name": "Resolve exact SDK producer in all six existing Apple package graphs",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337539,
+      "name": "Exact original Motion UI with full header hit region",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337541,
+      "name": "focused-code-fence-webkit-tests",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337550,
+      "name": "Resolve original Yams in the actual app graph only",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337557,
+      "name": "focused-markdown-renderer-tests",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337567,
+      "name": "Exact-source Agent SDK Apple tests",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337653,
+      "name": "Two frozen Composer metadata queries only",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337657,
+      "name": "Inspect existing native failure evidence only",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337889,
+      "name": "One SDK-explicit eligibility-gated frozen Composer diagnostic",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337899,
+      "name": "Probe pinned NativeScript SDK metadata",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836337987,
+      "name": "One guarded native hosted Composer component diagnostic",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836338133,
+      "name": "inputs.target_validation_group != 'product_split_integration' && 'Verify exact-pin A2UI on macOS 27' || 'Verify MiniApps provider and focused tests on iOS 27'",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836338268,
+      "name": "focused-scripting-package-tests",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836338289,
+      "name": "Actual compiled Swift Mini App UI on iPhone and iPad 27",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:08Z",
+      "conclusion": "skipped",
+      "id": 148836338452,
+      "name": "upload-chavrusachat-to-testflight",
+      "started_at": "2026-12-10T02:06:09Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:44Z",
+      "conclusion": "success",
+      "id": 148836488489,
+      "name": "Run split RuntimeCore bundle pipeline / Plan immutable runtime bundle",
+      "started_at": "2026-12-10T02:06:31Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:28Z",
+      "conclusion": "skipped",
+      "id": 148836489723,
+      "name": "Build unsigned IPA with Xcode 26",
+      "started_at": "2026-12-10T02:06:28Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:28Z",
+      "conclusion": "skipped",
+      "id": 148836490122,
+      "name": "Validate baseline, contracts, tests, and iOS compilation",
+      "started_at": "2026-12-10T02:06:28Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:28Z",
+      "conclusion": "skipped",
+      "id": 148836490472,
+      "name": "Launch full app on iPad Simulator",
+      "started_at": "2026-12-10T02:06:28Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:28Z",
+      "conclusion": "skipped",
+      "id": 148836491076,
+      "name": "Verify provider conformance test summary",
+      "started_at": "2026-12-10T02:06:29Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:07:24Z",
+      "conclusion": "success",
+      "id": 148836609812,
+      "name": "Run split RuntimeCore bundle pipeline / Retain verified locked RuntimeCore release",
+      "started_at": "2026-12-10T02:06:48Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:44Z",
+      "conclusion": "skipped",
+      "id": 148836612384,
+      "name": "Run split RuntimeCore bundle pipeline / build-node-${{ matrix.artifact_suffix }}",
+      "started_at": "2026-12-10T02:06:44Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:44Z",
+      "conclusion": "skipped",
+      "id": 148836612890,
+      "name": "Run split RuntimeCore bundle pipeline / assemble-runtime-bundle",
+      "started_at": "2026-12-10T02:06:44Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:44Z",
+      "conclusion": "skipped",
+      "id": 148836612909,
+      "name": "Run split RuntimeCore bundle pipeline / prepare-runtime-host",
+      "started_at": "2026-12-10T02:06:44Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:44Z",
+      "conclusion": "skipped",
+      "id": 148836613165,
+      "name": "Run split RuntimeCore bundle pipeline / prepare-python-runtime",
+      "started_at": "2026-12-10T02:06:44Z",
+      "status": "completed"
+    },
+    {
+      "completed_at": "2026-12-10T02:06:44Z",
+      "conclusion": "skipped",
+      "id": 148836613521,
+      "name": "Run split RuntimeCore bundle pipeline / publish-runtime-release",
+      "started_at": "2026-12-10T02:06:44Z",
+      "status": "completed"
+    }
+  ],
+  "readback": {
+    "atUTC": "2026-12-10T02:09:49.412375+00:00",
+    "newDispatches": 0,
+    "schema": 1,
+    "totalJobs": 32
+  },
+  "run": {
+    "conclusion": "success",
+    "created_at": "2026-12-10T02:06:06Z",
+    "display_title": "Build iOS 26 Unsigned IPA",
+    "event": "workflow_dispatch",
+    "head_branch": "codex/upstream-runtime-retention-20261210-ff770f81",
+    "head_sha": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "html_url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48453771163",
+    "id": 48453771163,
+    "name": "Build iOS 26 Unsigned IPA",
+    "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+    "run_attempt": 1,
+    "run_number": 1611,
+    "run_started_at": "2026-12-10T02:06:06Z",
+    "status": "completed",
+    "updated_at": "2026-12-10T02:07:25Z",
+    "workflow_id": 310046367
+  },
+  "schema": 2,
+  "scope": {
+    "GitCommands": 0,
+    "archivePayloadReadsHashesOrParses": 0,
+    "artifactContentsIndependentlyAccepted": false,
+    "candidateStageBasis": "Explicit root task attribution; these stages are not established by this retention CI result.",
+    "canonicalMutation": false,
+    "completeNativeValidationPassClaimed": false,
+    "deviceValidationPassClaimed": false,
+    "historicalSourceAndFailedObservationRecordsPreserved": true,
+    "jobTitleIsNotWholeProductAcceptance": true,
+    "legalAcceptanceClaimed": false,
+    "nativeBenchmarkPassClaimed": false,
+    "networkRequests": 0,
+    "newSourceCustodyCredit": 0,
+    "newWorkflowOrUpdaterCreated": false,
+    "oneOriginalWorkflowDispatchAndAttemptQualified": true,
+    "original153CandidateConsumerStage": "NOT_RUN",
+    "original153CandidateProducerStage": "NOT_RUN",
+    "originalGuardOrCIReplayed": false,
+    "resourceOrProcessProbes": 0,
+    "rootOwnsCanonicalIntakeAndAnySubsequentActual": true,
+    "savedRecordProjectionOnly": true,
+    "skippedJobNamesAreNotPassClaims": true,
+    "targetImports": 0,
+    "testsRunByThisPreparation": 0,
+    "threeSucceededJobsAndTwentyNineSkippedQualified": true
+  },
+  "selectorGuard": {
+    "atUTC": "2026-12-10T02:04:33.727109+00:00",
+    "callerSHA256": "fde88a06cf15f24018e6f47984565f71d73f6992cd723273ece6a5adaa0792d1",
+    "caseCounts": {
+      "expectedAccepted": 1,
+      "expectedRefused": 9,
+      "passed": 10,
+      "total": 10
+    },
+    "cases": [
+      {
+        "actualExit": 0,
+        "case": "valid-exact-retention-target",
+        "expectedExit": 0,
+        "inputChanges": {},
+        "passed": true,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "empty-target-refused",
+        "expectedExit": 1,
+        "inputChanges": {
+          "target_validation_group": ""
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 68,
+          "sha256": "782658e76b3a5a6eae001d860df829ac28de6816eae3f4d884b116437b57f259"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "legacy-runtime-target-refused",
+        "expectedExit": 1,
+        "inputChanges": {
+          "target_validation_group": "runtimecore_bundle"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 68,
+          "sha256": "782658e76b3a5a6eae001d860df829ac28de6816eae3f4d884b116437b57f259"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "missing-runtime-only",
+        "expectedExit": 1,
+        "inputChanges": {
+          "runtime_bundle_only": "false"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 62,
+          "sha256": "2664ddd2dbbe8013d2b5e60f7b5818b3524582e137470bc4bd2694be18177e48"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "mixed-testflight",
+        "expectedExit": 1,
+        "inputChanges": {
+          "testflight_upload": "true"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 85,
+          "sha256": "1c4fe95f557a8365d20442fd44abec77950ebdae14b62135981e132a46388925"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "mixed-diagnostic-target",
+        "expectedExit": 1,
+        "inputChanges": {
+          "target_validation_group": "native_result_inspection"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 68,
+          "sha256": "782658e76b3a5a6eae001d860df829ac28de6816eae3f4d884b116437b57f259"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "conflicting-full-validation",
+        "expectedExit": 1,
+        "inputChanges": {
+          "full_validation": "true"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 83,
+          "sha256": "b4e6fc5484b19c8b770a81839d311f1c4cf6ad94ebd0cef444515ceac688772f"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "conflicting-release-publication",
+        "expectedExit": 1,
+        "inputChanges": {
+          "runtime_publish_release": "true"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 67,
+          "sha256": "193f0015f2995e2d249d10b2a22e124026dfa1521c0918c3cff0adb8772da7f5"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "conflicting-runtime-reuse",
+        "expectedExit": 1,
+        "inputChanges": {
+          "runtime_reuse_artifacts_run_id": "42926628418"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 102,
+          "sha256": "bf9f32dfbb034fa78ddc9d291dfa09bc0a00f504b2228bd44369ee1146449d3c"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "actualExit": 1,
+        "case": "conflicting-exact-selector",
+        "expectedExit": 1,
+        "inputChanges": {
+          "exact_test_selector": "HanlinAgentCoreTests"
+        },
+        "passed": true,
+        "stderr": {
+          "bytes": 91,
+          "sha256": "4070f92886c26bf2eabf8296291a064524fa5268e704e88044e4c63eef3fcd67"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "elapsedSeconds": 0.035575625,
+    "executedRealUnmodifiedGuardBody": true,
+    "guardProgramBytes": 1686,
+    "guardProgramSHA256": "92955032ea398645f3e5af6e111d47d98bf7c2d84677a7775b1d95604aab91f6",
+    "nativeRuns": 0,
+    "network": 0,
+    "notGitHubRoutingOrArchiveOrCIProof": true,
+    "originalYAMLRunIndentRemovedOnly": true,
+    "qualification": "Ten cases of the corrected exact guard body are recorded PASS. Expected refusals are successful guard cases, not failed CI jobs. This local guard result explicitly does not establish GitHub routing, archive or CI proof; the later CI records are qualified separately.",
+    "schema": 1,
+    "sourceCommit": "6f73c1948878dd6de95112147235c8ad52f99737",
+    "sourceUnchangedAfter": true,
+    "stagerSyntaxRerun": false,
+    "status": "PASS",
+    "unchangedStagerSyntaxReusedFromSHA256": "10538502097b1b64fd665e96b6181e96d46a6b0038458b2ef7029f0de8767db4"
+  },
+  "state": "CLOSED_SUCCESSFUL_RETENTION_CI_SAFE_EVIDENCE_PENDING_ROOT_INTAKE"
+}

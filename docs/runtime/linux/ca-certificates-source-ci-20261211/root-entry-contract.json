@@ -1,0 +1,199 @@
+{
+  "actualAuthorized": false,
+  "additionalRecipeScopeQualification": {
+    "GPLScriptComment": "# There is a GPL-2.0-or-later script inside the source but it is not shipped",
+    "GPLScriptCommentQualification": "Original recipe statement only. No member inspection, binary composition proof, exemption, exclusion or notice suppression follows.",
+    "ancillaryDeclarations": {
+      "install": {
+        "endLine": 17,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "install",
+        "rawAssignmentOrFirstLine": "install=\"$pkgname.post-deinstall\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 17
+      },
+      "subpackages": {
+        "endLine": 13,
+        "interpretation": "COMPUTED_OR_UNRESOLVED_NOT_EVALUATED",
+        "literalValueIfUnambiguous": null,
+        "name": "subpackages",
+        "rawAssignmentOrFirstLine": "subpackages=\"$pkgname-doc $pkgname-bundle::noarch\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 13
+      },
+      "triggers": {
+        "endLine": 16,
+        "interpretation": "LITERAL_ONLY_NO_SHELL_EVALUATION",
+        "literalValueIfUnambiguous": "ca-certificates.trigger=/usr/share/ca-certificates:/usr/local/share/ca-certificates:/etc/ssl/certs:/etc/ca-certificates/update.d",
+        "name": "triggers",
+        "rawAssignmentOrFirstLine": "triggers=\"ca-certificates.trigger=/usr/share/ca-certificates:/usr/local/share/ca-certificates:/etc/ssl/certs:/etc/ca-certificates/update.d\"",
+        "scopeAnalysis": "NOT_PERFORMED; occurrences are lexical, including any unindented function-local assignment",
+        "simpleLexicalCaptureComplete": true,
+        "startLine": 16
+      }
+    },
+    "archiveCustodyQualification": "One shared archive/origin. Two installed tuples confer no automatic two-row custody credit.",
+    "buildInputCompletenessEstablished": false,
+    "completeCorrespondingSource": false,
+    "distributionAllowed": false,
+    "installedTupleQualification": "Use the two exact aarch64 ledger tuples. Do not recompute their architecture from the unevaluated ::noarch subpackage declaration.",
+    "legalClearance": false,
+    "noticeInventoryComplete": false,
+    "sourceAndChecksumBoundary": "The original zero local-source and other-checksum counts apply only to the complete source= token list and checksum universe. They do not establish all recipe inputs, ancillary file custody or complete corresponding source.",
+    "sourceGitRevisionAsserted": false
+  },
+  "admissionBinding": "PENDING_ROOT_ORIGINAL_HOSTED_ENTRY_AND_RESOURCE_QUALIFICATION",
+  "archiveRootObservation": "UNOBSERVED",
+  "argvTemplate": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/python3",
+    "/home/runner/work/hanlin-ai/hanlin-ai/docs/runtime/linux/ca-certificates-source-ci-20261211/collect_ca_certificates_source.py",
+    "--execute-authorized-once",
+    "--expected-commit",
+    "ROOT_BOUND_NEW_COMMIT",
+    "--expected-plan-sha256",
+    "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053"
+  ],
+  "collector": {
+    "bytes": 41740,
+    "sha256": "a75ad4bcf1362b5dee0b067639a92698a5e79bbb5ef46840ec32ddb4000afdea"
+  },
+  "collectorFilename": "collect_ca_certificates_source.py",
+  "commitBinding": "UNBOUND_PENDING_ROOT_GENUINE_CA_CERTIFICATES_HOSTED_SOURCE",
+  "committedRuntimeFileGuard": "Exactly three runtime files must match genuine Git blobs at the later literal CA_CERTIFICATES_HOSTED_SOURCE commit, with the original clean checkout and fixed script path checks.",
+  "environment": {
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_TERMINAL_PROMPT": "0",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "PATH": "/usr/bin:/bin:/usr/sbin:/sbin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "TMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-dispatch-ff770f81-r1/tmp"
+  },
+  "executionAuthorized": false,
+  "externalBoundOwnership": "Root/workflow owns the existing GNU timeout655s TERM plus5s KILL external bound and read-only recorded owned leader/group closure. Source preparation grants no admission.",
+  "fixedTMPDIR": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-dispatch-ff770f81-r1/tmp",
+  "forecast": {
+    "admissionGranted": false,
+    "hardQuota": false,
+    "marginDiskBytes": 67108864,
+    "ownedDiskBytes": 100663296,
+    "rootRAMBytes": 1073741824,
+    "totalOwnDiskAndMarginBytes": 167772160
+  },
+  "futureOuter": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-dispatch-ff770f81-r1",
+  "futureOutput": "/home/runner/work/hanlin-ai/hanlin-linux-ca-certificates-ci-execution-ff770f81-r1",
+  "futurePathsProbed": false,
+  "genuineReferenceProtocol": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "UNBOUND_PENDING_ROOT_EXACT_GENUINE_CA_CERTIFICATES_PACK",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "referenceBytes": 630378,
+    "syntheticAuthenticationAllowed": false
+  },
+  "historicalOriginalMacEntryQualification": "The original Mac entry lineage is retained historical provenance only. No private Mac outer or host is selected, and no new outer source is authored.",
+  "historicalProfilesAndAttemptsQualification": "The original CA_CERTIFICATES unbound profile, initial compatibility gap, root narrow semantic authorization, closed package peer and earlier codec history remain immutable. Prior package use stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever package execution claim.",
+  "hostedPeer": "PENDING_DIFFERENT_AUTHOR_SOURCE_REVIEW",
+  "inheritedPolicyQualification": "The byte-exact source-policy.json and BZIP2 policy retain their original unbound/historical annotations. This hosted plan and entry declare only the selected fixed source paths and interpreter. Root expectation, HTTP200-only single request, zero follow/retry, BZIP2 selection and every guard remain unchanged; no runtime acceptance or capability observation is inherited.",
+  "initialRoute": "INITIAL_HOSTED_ROOT_SELECTED; no automatic fallback",
+  "nativeExporterPrepared": false,
+  "nativeLeafObjectID": null,
+  "nativeObjectCount": null,
+  "newCodecControls": "No codec/control definitions or execution added here. Root-attributed isolated BZIP2 controls remain prior evidence only and are not CA_CERTIFICATES acceptance.",
+  "newCustodyRows": 0,
+  "newDependency": "No new dependency. Exact original function-local bz2 and top-level lzma remain required by the declared /usr/bin/python3. Availability is unobserved; no alternate decoder/interpreter or install is authorized.",
+  "noAlternateInterpreterOrPackageInstall": true,
+  "originalDeadlines": {
+    "KILLSeconds": 5,
+    "TERMSeconds": 10,
+    "closeoutReserveSeconds": 30,
+    "externalSeconds": 660,
+    "outerWaitSeconds": 600,
+    "requestSeconds": 120,
+    "workSeconds": 570
+  },
+  "originalDonorEntry": {
+    "bytes": 7250,
+    "sha256": "c6af68330c6d64e7a95c1c584520f060e6663cfdf6b789d1fca4130472db81cf"
+  },
+  "originalMacEntryLineage": {
+    "bytes": 4493,
+    "path": "private/inputs/original-libpsl-mac-dispatch.py",
+    "sha256": "9cb6f2ff2c8739bba4bcb9cdb6eab69664c32ef48aead49fde96594d27d5c9e3"
+  },
+  "outerBinding": "No outer is authored. Root must separately bind and review the original UNIT7 hosted supervisor, genuine CA_CERTIFICATES_HOSTED_SOURCE and the future closed hosted source peer.",
+  "outerStatus": "NOT_AUTHORED_ROOT_MUST_BIND_EXISTING_ORIGINAL_UNIT7_HOSTED_SUPERVISOR",
+  "packIdentity": null,
+  "plan": {
+    "bytes": 20077,
+    "sha256": "2cb286c7fa2242c815a18058114f08d3c33b1abff346ee6b730017969bf61053"
+  },
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "readiness": "UNSATISFIED. Fixed hosted path/interpreter declarations are prepared; genuine source commit, source peer, reference objects, original outer/workflow, capability and fresh resource qualification remain root-owned requirements.",
+  "referenceBindings": {
+    "bytes": 2789,
+    "sha256": "acab042b678230f769dcc7867d72d608368f9451898d71fd9709e87ce0364b91"
+  },
+  "requiredSourceBindingPlaceholders": [
+    "ROOT_BOUND_NEW_COMMIT"
+  ],
+  "rootExpectation": "ca-certificates-20261020",
+  "rootPolicy": "EXACT_FILENAME_DERIVED_EXPECTATION",
+  "runtimeArgv": null,
+  "runtimeFiles": [
+    "collect_ca_certificates_source.py",
+    "plan.json",
+    "reference-bindings.json"
+  ],
+  "runtimeHost": null,
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimeInputQualification": "The original collector checks exactly the three committed files listed. Additional policy/proof files are source documentation, not silently added runtime inputs.",
+  "runtimeInterpreter": null,
+  "runtimePlanKeys": [
+    "bzip2CodecPolicy",
+    "expectedSHA512",
+    "outputDirectory",
+    "referenceBindingsSHA256",
+    "url"
+  ],
+  "schemaVersion": 1,
+  "selectedRuntimeEnvironment": null,
+  "selectedSourceParentContext": {
+    "commit": "0d1dd6b0ca27caa8c62c9b0f393f4a8e733d2fc8",
+    "qualification": "Root-attributed source and custody context only; root must freshly bind the actual parent and runtime commit. No branch read, runtime qualification or authority update occurs here."
+  },
+  "sourceBaseCommit": null,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourcePeer": null,
+  "sourcePrefix": "docs/runtime/linux/ca-certificates-source-ci-20261211",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "DATA_ONLY_CA_CERTIFICATES_BZIP2_INITIAL_HOSTED_ENTRY_NOT_RUN",
+  "unit": "UNIT7_CA_CERTIFICATES_ORIGINAL_BZIP2_SOURCE_ARCHIVE_HOSTED_R1",
+  "workflowCommit": null
+}

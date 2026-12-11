@@ -1,0 +1,33 @@
+{
+  "archiveBytes": 64626620,
+  "archiveSHA256": "a012b25b571bd0138a03dcd25375ceba866fe5ca822f426d2c66a4de56fd3f4b",
+  "goEnvironment": [
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/toolchain/go",
+    "/Users/m1/builds/hanlin-linux-native-0804-ff770f81/toolchain/go/pkg/tool/darwin_arm64",
+    "go1.26.8"
+  ],
+  "sourceURL": "https://go.dev/dl/go1.26.8.darwin-arm64.tar.gz",
+  "status": "VERIFIED",
+  "tools": {
+    "go/bin/go": {
+      "sha256": "2ebc27dd4e38e9b86a9f41df0307785f4f7e2997e4be761a7b4af04b41a0de57",
+      "sizeBytes": 14516816
+    },
+    "go/pkg/tool/darwin_arm64/asm": {
+      "sha256": "d9a49598f845e30cce806a9a58075f95488edf3a4d4513906920a1bf702ed9a1",
+      "sizeBytes": 4919904
+    },
+    "go/pkg/tool/darwin_arm64/cgo": {
+      "sha256": "cd472ee5d49f8fe1142946f05719ba1efdb97899bd0d16a24f37efd3d1a2b9f0",
+      "sizeBytes": 4251072
+    },
+    "go/pkg/tool/darwin_arm64/compile": {
+      "sha256": "3013d3cbd249ede5612a4591a1d82ffab791249aeff55d80b43a56df90a40bf8",
+      "sizeBytes": 24625360
+    },
+    "go/pkg/tool/darwin_arm64/link": {
+      "sha256": "deb7bc21e9eb8343fa2ab50d518be2561d6b5a14d3425c4412ec6a03fd555df5",
+      "sizeBytes": 6335152
+    }
+  }
+}

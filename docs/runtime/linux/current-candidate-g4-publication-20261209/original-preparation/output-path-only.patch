@@ -1,0 +1,9 @@
+--- original-capture-source.py
++++ capture-source.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,subprocess,hashlib,datetime
+-root=pathlib.Path('/Users/m1/builds/hanlin-linux-admission-ff770f81');out=pathlib.Path('/Users/m1/builds/hanlin-linux-current-gates-r5-ff770f81');assert not out.exists();out.mkdir(mode=0o700)
++root=pathlib.Path('/Users/m1/builds/hanlin-linux-admission-ff770f81');out=pathlib.Path('/Users/m1/builds/hanlin-linux-current-g4-publication-ff770f81');assert not out.exists();out.mkdir(mode=0o700)
+ (out/'capture-source.py').write_bytes(pathlib.Path(__file__).read_bytes())
+ def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
+ def sha(b):return hashlib.sha256(b).hexdigest()

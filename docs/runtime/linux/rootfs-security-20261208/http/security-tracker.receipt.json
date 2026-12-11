@@ -1,0 +1,22 @@
+{
+  "url": "https://security.alpinelinux.org/",
+  "started_at": "2026-12-08T12:06:26.185589+00:00",
+  "method": "GET",
+  "max_body_bytes": 2097152,
+  "timeout_seconds": 20,
+  "TLS": "system certificate verification enabled",
+  "redirect_policy": "HTTPS official Alpine domains only",
+  "http_status": 406,
+  "final_url": "https://security.alpinelinux.org/",
+  "headers": {
+    "Content-Length": "359",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Tue, 08 Dec 2026 12:06:26 GMT"
+  },
+  "body_path": "http/security-tracker.body",
+  "body_bytes": 359,
+  "body_sha256": "7b24e3e99f0042a3e38fa869b79baa2feb127488529fbc96027bb92e4fb8953c",
+  "status": "HTTP_NON_200",
+  "finished_at": "2026-12-08T12:06:26.245164+00:00",
+  "elapsed_seconds": 0.059574583000000014
+}

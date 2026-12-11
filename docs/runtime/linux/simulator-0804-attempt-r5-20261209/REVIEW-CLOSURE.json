@@ -1,0 +1,123 @@
+{
+  "actualOutcomeCommit": "9f0343230f7f6e7f5c74640dd8c497061b7c67cd",
+  "actualResult": "FAILED_AT240_SECOND_READINESS_BEFORE_TARGET_BUILD_OR_XCTEST",
+  "additionalRuntimeOperation": false,
+  "atUTC": "2026-12-09T00:37:23.247185+00:00",
+  "diagnosisCommit": "f5584da3ca3939e625c7c440d1c8171a3ecb9368",
+  "diagnosisPayloadBytes": 114180,
+  "diagnosisPayloadFiles": 8,
+  "diagnosisSHA256": "f776cbe07a743ab5799942375549cfe49782e581bbc3005489bce27ee6a65e83",
+  "distributionAllowed": false,
+  "files": [
+    {
+      "bytes": 2464,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/closed/simulator-0804-r5-result-review-manifest.json",
+      "sha256": "941b3cb02366b8f3faf393ee4a8a13d2c7ab7701e758f04dc149336435dfcac9"
+    },
+    {
+      "bytes": 38145,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/closed/simulator-0804-r5-result-review.json",
+      "sha256": "ef71d63c7b428f53f60f52cc9f0850a14b7296669260f28cbf6442b9cbfac96a"
+    },
+    {
+      "bytes": 9840,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/close-r5-result-review.py",
+      "sha256": "84a5f2e2f393a059020fec0de77e09a4c3c6ac348df3726974c3e3c0c7cbdc4e"
+    },
+    {
+      "bytes": 621,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/derivation-execution.json",
+      "sha256": "e7caf7ca43798a522179f00078e01cb54d61a565644a0a639dbb5f5f2f674bc2"
+    },
+    {
+      "bytes": 13894,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/derive-r5-result-bindings.py",
+      "sha256": "9f4d1493acf5b8db2cac6410cfb8db04d254f2137bbba8141d3ba4f7d4b8eee1"
+    },
+    {
+      "bytes": 30437,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/derived-r5-result-bindings.json",
+      "sha256": "d0fa207d15909850312259864783d3dde2f1a8beaff02445d8435c8870ea9710"
+    },
+    {
+      "bytes": 50278,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/frozen-core-command-and-cleanup-records.json",
+      "sha256": "f1177b3fecd38167eda58eaa1c6b0e06a97747c8c0e1832ae33408645a4813e8"
+    },
+    {
+      "bytes": 60322,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/frozen-generated-state-spec-and-retention.json",
+      "sha256": "e44bb8857165cfb128c57782a36e689eed5f2c074a44429a539d188f7b9d2ca6"
+    },
+    {
+      "bytes": 57551,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/frozen-inputs-resource-schema-and-command-streams.json",
+      "sha256": "3cf0c97fc443f540eb7ff60eda98cfe8a35e9e2555b062df2722ad1a05c91ca0"
+    },
+    {
+      "bytes": 76526,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/frozen-inventory-and-outcome.json",
+      "sha256": "f5c1e7afd1d3330be418c4e4c6343bb9e8e1d49c9354fac4f38135f75039e1d5"
+    },
+    {
+      "bytes": 27453,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/frozen-resource-device-and-log-derivation.json",
+      "sha256": "7f597dae17071ec275283f197af257ab3873c525a4f30c0167d6618f31b01388"
+    },
+    {
+      "bytes": 423,
+      "path": "docs/runtime/linux/simulator-0804-attempt-r5-20261209/result-review/simulator-0804-r5-result-observations/initial-reader-interruption.json",
+      "sha256": "b44fb52660205c180e361d68318511e9801d0cd0a0fccbb05b8291e7151451a6"
+    },
+    {
+      "bytes": 4494,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/README.md",
+      "sha256": "d802a75cb48d18844fd5e8da1ef6a5de477ccb08047732d15d0719fc40965290"
+    },
+    {
+      "bytes": 46382,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/analysis.json",
+      "sha256": "f776cbe07a743ab5799942375549cfe49782e581bbc3005489bce27ee6a65e83"
+    },
+    {
+      "bytes": 4254,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/apply_saved_telemetry_addendum.py",
+      "sha256": "8b81c6ab86ad9431c9dba7449ed6acb5034e3b9d419c3a27e14f46f9c32aa492"
+    },
+    {
+      "bytes": 19743,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/derive_saved_readiness.py",
+      "sha256": "3799cc2f535a0e61012c5a0bf2384c757f1a5c3a593748c8749f4137f84a0444"
+    },
+    {
+      "bytes": 21971,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/frozen-control-excerpts.json",
+      "sha256": "69eadf27c517b5f92aa88551f961e605ca78efd1b83d5814225d9878b66065c2"
+    },
+    {
+      "bytes": 1236,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/manifest.json",
+      "sha256": "587b299d5998ff03bef28c66af11947e9d4844a541cc6e3403b95dd2d22944cb"
+    },
+    {
+      "bytes": 1587,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/projection-correction.json",
+      "sha256": "a35e0d02d920fb01b91f5b09131a05327c3e10f5211204e67099c8ac9cd86574"
+    },
+    {
+      "bytes": 14513,
+      "path": "docs/runtime/linux/simulator-r3-r5-readiness-diagnosis-20261209/retained-inputs.json",
+      "sha256": "54f03ed408c322bc41190b12d8d90ec7cbd2b1f154c3ab93474d3ec9cfaf948b"
+    }
+  ],
+  "initialIntakePendingAndRawFailureUnchanged": true,
+  "peerManifestSHA256": "941b3cb02366b8f3faf393ee4a8a13d2c7ab7701e758f04dc149336435dfcac9",
+  "peerPayloadBytes": 367954,
+  "peerPayloadFiles": 12,
+  "peerSHA256": "ef71d63c7b428f53f60f52cc9f0850a14b7296669260f28cbf6442b9cbfac96a",
+  "productAcceptance": false,
+  "recordConsistencyReview": "CLOSED_NO_MATERIAL_RETAINED_RECORD_INCONSISTENCY",
+  "rootBefore": "21846dae41dfb38916139ce8aeeed220af8f8cfa",
+  "schema": 1,
+  "underlyingCause": "NOT_ESTABLISHED"
+}

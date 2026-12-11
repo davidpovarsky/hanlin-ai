@@ -1,0 +1,7 @@
+# R2 private Git cache layout diagnosis
+
+This additive read-only observation follows the immutable R2 first-outcome freeze. The original donor contains refs, its empty heads/tags directories, and empty objects/info. Both actual R2 copied repositories omit those four directories. Their HEAD, config and packed-refs bytes match the donor; all file paths/sizes match. Raw file-mode differences are preserved as additional copy-fidelity observations, not silently omitted.
+
+Six bounded original Git identity reads accepted the donor as a bare repository at the exact pinned commit and rejected both R2 copies with exit128. No resolver, compiler, Simulator, network request, source archive or runtime was invoked; no repository or global configuration was modified. The existing staging implementation creates parents only while copying files, so it omits empty directory subtrees and does not validate the completed private bare repository before invoking SwiftPM.
+
+The minimal proposed R3 change is confined to the existing staging path: preserve bounded validated directory topology, keep the same byte-verified regular-file copy, and perform original local Git bare/commit/manifest admission before the unchanged resolver. Use a new reviewed R3 workspace and preserve both failed workspaces. Root has authorized source preparation only; a corrected original resolver/Simulator result is not yet established.

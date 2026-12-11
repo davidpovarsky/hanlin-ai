@@ -1,0 +1,308 @@
+{
+  "G0": "OPEN",
+  "G1": "OPEN",
+  "G6": "OPEN",
+  "acceptanceScope": "Exactly one original literal Node archive/checksum identity is accepted as limited source custody under the existing root-owned intake mechanism. This does not accept all Node inputs or legal, build, runtime, product or distribution gates.",
+  "acceptedIdentity": [
+    "nodejs",
+    "node-v26.13.1.tar.gz",
+    "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+  ],
+  "archiveGitRevisionAsserted": false,
+  "archiveIdentity": {
+    "bytes": 128969415,
+    "sha256": "60c6cdf11c3e9d5932fccd0eafae77f1152661584e129047684cb8646f228d3e",
+    "sha512": "0e29dabf41d531efb0f35b751c1afeee1b1a7d5711f6bbc3f482b348287c30f87e6e7cb60864a715751a2e850cdc349571d25795aa48addb82006ca0c329a56d"
+  },
+  "baseCommit": "3cf58166771b111944f96caeb6daa22a105c4f55",
+  "buildInputCompletenessAccepted": false,
+  "closedIndependentPeer": {
+    "bytes": 11693,
+    "sha256": "52b08c625375cc312ebe4402227d6d6150fac7606e17e2332b0fb5e2c6603c0c",
+    "state": "CLOSED_NO_BLOCKING_SAVED_DATA_FINDINGS"
+  },
+  "completeCorrespondingSource": false,
+  "currentAcceptedCustody": 239,
+  "custodyAfter": 239,
+  "custodyBefore": 238,
+  "diagnosticCohorts": [
+    {
+      "custodyDelta": 0,
+      "key": "pip-notice-census",
+      "opaqueCandidates": 2,
+      "outcomeSHA256": "41436234c76869bb7bddbcab29e74a3ed62fe35922ceea0ec10b66d9304246b2",
+      "peerSHA256": "6a01dbc0418885acdcadd98b627f67ae8ba5f5620a1897366d73772a3f9f648e",
+      "result": "DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "selectedCandidates": 24,
+      "strictUTF8Candidates": 22
+    },
+    {
+      "GETs": 1,
+      "HTTPStatus": 302,
+      "LocationValueRemainsPrivate": true,
+      "applicationBodyReads": 0,
+      "custodyDelta": 0,
+      "earlierFailureLocationStillUnknown": true,
+      "follows": 0,
+      "key": "libpsl-location",
+      "outcomeSHA256": "793ffb32f7348b9f6d6c0cfe47bf69163fdd9a5af28afcc784d3d74c68e5dbc6",
+      "peerSHA256": "08eb37b1e991b2273dfe361a25a26e0941a0aa43949c6af8e92bd55c738ad7a2",
+      "result": "DIAGNOSTIC_COMPLETE_NONACCEPTING",
+      "retries": 0
+    },
+    {
+      "afterChecksCompleted": false,
+      "custodyDelta": 0,
+      "declaredBytes": 0,
+      "input": 0,
+      "key": "pip-opaque-zip",
+      "member": "licensedist/__init__.py",
+      "memberIdentityReads": 0,
+      "newSourceOrRetryAuthorizedByIntake": false,
+      "noticeReads": 0,
+      "outcomeSHA256": "a357a4c698dd331118b4847368889f3d63df3792bb5089391d39727b28be02f3",
+      "peerSHA256": "a43e69b0ab7d46f0c2877e263768531ae4055b63f991f0ec95211e5f7fcb5b2b",
+      "result": "FAILED",
+      "secondZIPOpened": false,
+      "stage": "MEMBER_PREFLIGHT"
+    }
+  ],
+  "distributionAllowed": false,
+  "engineBenchmarkAcceptance": false,
+  "existingEnginesAnd1935Selector39CIInputsFiveProductScopesUnchanged": true,
+  "files": [
+    {
+      "bytes": 66298,
+      "path": "docs/runtime/linux/nodejs-full-notice-results-20261210/outcome.json",
+      "sha256": "d3a284dec3361de13b2ded35af6050cf4e91df5714907ae8b8ce955c30c193be"
+    },
+    {
+      "bytes": 311658,
+      "path": "docs/runtime/linux/nodejs-full-notice-results-20261210/provenance.json",
+      "sha256": "50b33bcb3cf8f7e3ba5cef0b05fc5075aad08cf1964479d8203173a00f5f24bc"
+    },
+    {
+      "bytes": 6323,
+      "path": "docs/runtime/linux/nodejs-full-notice-results-20261210/nodejs-full-notice-author-review.json",
+      "sha256": "891e763761446fb27870c0191dfb6290b4bb6fd21bca7a3c542d661eb1b9f60c"
+    },
+    {
+      "bytes": 584,
+      "path": "docs/runtime/linux/nodejs-full-notice-results-20261210/manifest.json",
+      "sha256": "64f71ccaaa5d1f52e08449086b0507ad7870787961fc4aaece15eacf60018268"
+    },
+    {
+      "bytes": 11693,
+      "path": "docs/runtime/linux/nodejs-full-notice-results-peer-20261210/nodejs-full-notice-independent-review.json",
+      "sha256": "52b08c625375cc312ebe4402227d6d6150fac7606e17e2332b0fb5e2c6603c0c"
+    },
+    {
+      "bytes": 274,
+      "path": "docs/runtime/linux/nodejs-full-notice-results-peer-20261210/manifest.json",
+      "sha256": "9b6e6c5018aa1184b67cd92ad1db2827b8fd10242063f57740808628f73f1dfd"
+    },
+    {
+      "bytes": 20129,
+      "path": "docs/runtime/linux/pip-notice-census-results-20261210/outcome.json",
+      "sha256": "41436234c76869bb7bddbcab29e74a3ed62fe35922ceea0ec10b66d9304246b2"
+    },
+    {
+      "bytes": 95446,
+      "path": "docs/runtime/linux/pip-notice-census-results-20261210/provenance.json",
+      "sha256": "dfb6d0e0f2d548103b20d71b9c66112187309ada43c91ba54a56d74deb82c701"
+    },
+    {
+      "bytes": 3480,
+      "path": "docs/runtime/linux/pip-notice-census-results-20261210/pip-notice-census-author-review.json",
+      "sha256": "0fd799bc2e069e362dbb59815cc71c145be931e63e287136d290cb3156ddf231"
+    },
+    {
+      "bytes": 649,
+      "path": "docs/runtime/linux/pip-notice-census-results-20261210/manifest.json",
+      "sha256": "2171ecc5b5b66d23d1515201139bc7af859eb43dc2f2fee3063ad02fdc8a9302"
+    },
+    {
+      "bytes": 16496,
+      "path": "docs/runtime/linux/pip-notice-census-results-peer-20261210/pip-notice-census-saved-data-review.json",
+      "sha256": "6a01dbc0418885acdcadd98b627f67ae8ba5f5620a1897366d73772a3f9f648e"
+    },
+    {
+      "bytes": 272,
+      "path": "docs/runtime/linux/pip-notice-census-results-peer-20261210/manifest.json",
+      "sha256": "452924ec003b4ef8f8e2f97d69ee31b730b1fd18e0adaedad16c7987dfb2bdba"
+    },
+    {
+      "bytes": 8980,
+      "path": "docs/runtime/linux/libpsl-location-diagnostic-results-20261210/outcome.json",
+      "sha256": "793ffb32f7348b9f6d6c0cfe47bf69163fdd9a5af28afcc784d3d74c68e5dbc6"
+    },
+    {
+      "bytes": 45156,
+      "path": "docs/runtime/linux/libpsl-location-diagnostic-results-20261210/provenance.json",
+      "sha256": "8be2e6e2bea40b0713e3c27e90b08868ab4e9ecd70c2f23a6a65d32b901e9c8b"
+    },
+    {
+      "bytes": 2803,
+      "path": "docs/runtime/linux/libpsl-location-diagnostic-results-20261210/libpsl-location-diagnostic-author-review.json",
+      "sha256": "042e63c0ae31156dfae4f91c6c1f601296d0b515d1db40465b9eada4b91ab3e3"
+    },
+    {
+      "bytes": 605,
+      "path": "docs/runtime/linux/libpsl-location-diagnostic-results-20261210/manifest.json",
+      "sha256": "5e00df0792a891adcbc403bfe9f24c6383deb1b75a3f84f8c9afff08fbc21d82"
+    },
+    {
+      "bytes": 10753,
+      "path": "docs/runtime/linux/libpsl-location-diagnostic-results-peer-20261210/libpsl-location-diagnostic-independent-review.json",
+      "sha256": "08eb37b1e991b2273dfe361a25a26e0941a0aa43949c6af8e92bd55c738ad7a2"
+    },
+    {
+      "bytes": 282,
+      "path": "docs/runtime/linux/libpsl-location-diagnostic-results-peer-20261210/manifest.json",
+      "sha256": "9005d82d27a7725183e1216d636ec8244e9daf516279f96775b2d83f41c9caaa"
+    },
+    {
+      "bytes": 9365,
+      "path": "docs/runtime/linux/pip-retained-opaque-zip-failure-results-20261210/outcome.json",
+      "sha256": "a357a4c698dd331118b4847368889f3d63df3792bb5089391d39727b28be02f3"
+    },
+    {
+      "bytes": 47974,
+      "path": "docs/runtime/linux/pip-retained-opaque-zip-failure-results-20261210/provenance.json",
+      "sha256": "026779344ed84876ae83a59186b65dadd396c4dca00ee826ad8e6304752ad369"
+    },
+    {
+      "bytes": 2815,
+      "path": "docs/runtime/linux/pip-retained-opaque-zip-failure-results-20261210/pip-retained-opaque-zip-failure-author-review.json",
+      "sha256": "61c3a38a0383c100c80710ebbd853ad16d6dd2f131aacd7dea442fe55929f336"
+    },
+    {
+      "bytes": 610,
+      "path": "docs/runtime/linux/pip-retained-opaque-zip-failure-results-20261210/manifest.json",
+      "sha256": "0b0d371b04513ca3ba6a957be711f844fd75083badf5e0bc4a84e41c5be19666"
+    },
+    {
+      "bytes": 11415,
+      "path": "docs/runtime/linux/pip-retained-opaque-zip-failure-results-peer-20261210/pip-retained-opaque-zip-failure-independent-review.json",
+      "sha256": "a43e69b0ab7d46f0c2877e263768531ae4055b63f991f0ec95211e5f7fcb5b2b"
+    },
+    {
+      "bytes": 287,
+      "path": "docs/runtime/linux/pip-retained-opaque-zip-failure-results-peer-20261210/manifest.json",
+      "sha256": "b83dd8b62a97c2e3ed2047c3394174e9d9e4f99527a0a2bce767347e37c7d2e0"
+    },
+    {
+      "bytes": 2496,
+      "path": "docs/runtime/linux/nodejs-single-row-custody-proposal-20261210/nodejs-single-row-custody-findings.md",
+      "sha256": "26497da473e9fb5c337599c9a0ef057fc162d62e8a5ee41dae4e1debd515aaf7"
+    },
+    {
+      "bytes": 214,
+      "path": "docs/runtime/linux/nodejs-single-row-custody-proposal-20261210/manifest.json",
+      "sha256": "b239de6aa024816c99cf92fe3927829b4f2e7fe6204dba7eafaa125cb42e8682"
+    },
+    {
+      "bytes": 5061,
+      "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/remaining27-identities.json",
+      "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050"
+    }
+  ],
+  "legalClearance": false,
+  "newDistinctCustodyRows": 1,
+  "noticeInventoryComplete": false,
+  "noveltyProof": {
+    "exactTupleOccurrence": 1,
+    "full238SetReconstructed": false,
+    "olderMissingCustodyLabelNotUsedAsCurrentAbsenceProof": true,
+    "pointer": "/16",
+    "remaining28Bytes": 4658,
+    "remaining28SHA256": "0772341c6302f0ee094110c9a8f8c6a3ee1ba8b515b1883233d05f82965f57c7",
+    "rootQueueDecisionBytes": 2900,
+    "rootQueueDecisionSHA256": "af3e850a0412d64bdfe9d12e7f4caae04dcad8de783b4bc3cdd014232ad67f22"
+  },
+  "originalLedger": {
+    "bytes": 613061,
+    "declarationStartLine": 440,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "historicalCustodyLabel": "NOT_ESTABLISHED_IN_REFERENCED_RECOVERY_EVIDENCE",
+    "historicalLabelIsNotCurrentAbsenceProof": true,
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "pointer": "/originGroups/26/literalChecksumRows/0",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "otherNodeInputsExcluded": 16,
+  "packaging": {
+    "exactFrozenSafeMetadataBytes": 677057,
+    "exactFrozenSafeMetadataFiles": 26,
+    "historicalPendingAndFailureLabelsCopiedUnchanged": true,
+    "originalInventoryAnd250NoticePayloadsRemainRetainedOnExecutionHost": true,
+    "payloadsCopiedIntoCanonical": false,
+    "priorAdaPackagingDifferenceDisclosed": true,
+    "rawOperationalRecordsExcluded": true
+  },
+  "previousCustodyAuthority": {
+    "bytes": 8510,
+    "path": "docs/runtime/linux/ada-retained-notice-results-20261209/root-intake.json",
+    "sha256": "77e768ec82535d8f3db8cda4849a8874c3555464f1d8ebfc1ee6ad43c607745e"
+  },
+  "privateProposalIdentity": {
+    "bytes": 13209,
+    "sha256": "4855326f1f3153585522b74218577a82034819c488389de00e78528783f36610"
+  },
+  "productAcceptance": false,
+  "receipt": {
+    "bytes": 70237,
+    "sha256": "a5b933e29bebf11106af39b084cfb1a832b2a559a0aacfd5c791b9f503c1374a"
+  },
+  "recordedArchiveMembersExtracted": 0,
+  "recordedFullInspectionComplete": true,
+  "recordedGzipCRCAndLengthChecked": true,
+  "recordedInspection": {
+    "expandedBytes": 715325440,
+    "extensionHeaders": 1916,
+    "inventoryBytes": 10150583,
+    "logicalMembers": 42700,
+    "physicalHeadersIncludingExtensions": 44616,
+    "selectedNoticeBytes": 853708,
+    "selectedNotices": 250
+  },
+  "recordedNoticeRetentionCompleteWithinOriginalSelection": true,
+  "recordedOriginalGETs": 0,
+  "recordedRedirects": 0,
+  "recordedRetainedInputBeforeAfterEqual": true,
+  "recordedRetries": 0,
+  "remainingVector": {
+    "bytes": 5061,
+    "derivation": "Remove exactly the accepted Node tuple from the unchanged root-accepted remaining28 vector; preserve all other ordered tuples.",
+    "path": "docs/runtime/linux/nodejs-retained-full-notice-root-intake-20261210/remaining27-identities.json",
+    "sha256": "38cfdff9ee6b39047310456b61403b1f47739a11c35197bc6eed3ed76adb4050"
+  },
+  "reviewedAtUTC": "2026-12-10T05:28:28.908301+00:00",
+  "rootReview": {
+    "archiveInventoryOrNoticePayloadReopenedByIntake": false,
+    "authorAndDifferentAuthorPeerRead": true,
+    "blockingFindings": [],
+    "currentAuthorityAndProposalRead": true,
+    "originalJSONOrNumericLexemesReserialized": false,
+    "originalOperationRepeated": false,
+    "safeOutcomeMetadataRead": true,
+    "savedCurrentRemainingVectorBoundAtIntake": true
+  },
+  "runtimeAcceptance": false,
+  "schemaVersion": 1,
+  "securityClearance": false,
+  "signatureVerified": false,
+  "signedBuildOrTestFlight": false,
+  "sourceBindings": {
+    "closedSourcePeerSHA256": "7f94f35bdf6c4dafe7c4dfcee1a0e52498afecafa6608373521ad751016a6870",
+    "collectorSHA256": "363f62e7760537bf7055651f1126fba0e02f954c467f84779166303d1c4d48b0",
+    "commit": "def5909635b3e8b9811c335bda5f3fb90a48c795",
+    "planSHA256": "dbf4edf8a7385414039a2cbd91b491a418f253f1af5dac689434999ab02c3cd3"
+  },
+  "sourceToInstalledBuildCorrespondence": false,
+  "state": "ORIGINAL_NODEJS_RETAINED_ARCHIVE_SINGLE_ADDITIVE_CUSTODY_ACCEPTED",
+  "totalLiteralRows": 266,
+  "unresolved": 27,
+  "unresolvedBefore": 28
+}

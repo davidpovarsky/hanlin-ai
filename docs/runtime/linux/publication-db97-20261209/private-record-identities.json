@@ -1,0 +1,183 @@
+{
+  "closureObservations": [
+    {
+      "bytes": 16404,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-db97-publication-closure-ff770f81/private-observations/01-schema-and-identity.json",
+      "sha256": "ed3951406a414b69e8d86bf8a5d45120d67ff6f577672c538693e516f575af17"
+    },
+    {
+      "bytes": 18187,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-db97-publication-closure-ff770f81/private-observations/02-operation-and-audit-projection.json",
+      "sha256": "84ae35ceb1c1cbca4d9636bc20f9d81b1ac53f1d0d90feb744f72c8f27c1aa2b"
+    },
+    {
+      "bytes": 150509,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-db97-publication-closure-ff770f81/private-observations/03-preserved-audit-chain-records.json",
+      "sha256": "17eb5bbd6d16e4ebc99fb6f78b8111f93c6a9ab641e05da79e450493d10e5668"
+    },
+    {
+      "bytes": 16740,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-db97-publication-closure-ff770f81/private-observations/04-saved-publication-consistency.json",
+      "sha256": "fcc41332b303d1b15d4718312d772356cf8272a697021c9b417ef60d118c1949"
+    }
+  ],
+  "kind": "SAFE_IDENTITY_REFERENCES_WITHOUT_RAW_BODIES",
+  "originalJobsOrQueriesRepeated": false,
+  "originalRecordsUnchanged": true,
+  "rawBodiesAndMachineIdentifiersExcluded": true,
+  "rawInputs": [
+    {
+      "bytes": 286676,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/publication-audit-g4-cohort.json",
+      "role": "audit",
+      "sha256": "0b1959013e9c8ee90edacab99af8283e4ba8bb7061def07182677e59b44dfd55"
+    },
+    {
+      "bytes": 534,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/terminal.json",
+      "role": "executionTerminal",
+      "sha256": "cc3207566821df5dee2b671c7e45cf442f07e9c27393648ebc357128830b555a"
+    },
+    {
+      "bytes": 1472,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-dispatch-ff770f81-2b9/sentinel-job.json",
+      "role": "sentinelTerminal",
+      "sha256": "e68d1909ee1a304123c9b6024fb03e027268493ee1094aec5b5ae8a9ef67bc77"
+    },
+    {
+      "bytes": 682,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-dispatch-ff770f81-2b9/binding.json",
+      "role": "dispatchBinding",
+      "sha256": "97b801934a4107a48d9c4249388a0b1ed7ed95054c3fa7a152e91d471a7b8571"
+    },
+    {
+      "bytes": 3761,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/preparation-history/source-reuse-disposition.json",
+      "role": "sourceReuse",
+      "sha256": "a39864fd30ed908d22e1bbbef55714cff3e7b4ce660348d8456fa42c643b23b9"
+    },
+    {
+      "bytes": 33263,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/preparation-history/current-owner-comparison.json",
+      "role": "ownerComparison",
+      "sha256": "650bfb7f84e3372ebfcb729c19dc9113194e2d6e877196c8236824584f19f862"
+    },
+    {
+      "bytes": 2900,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/preparation-history/owner-ref-capture-reuse.json",
+      "role": "captureReuse",
+      "sha256": "19378c0fef28e4e5e4a67a8cb7af0f4957603e4fbedb418edc92122fbf154ddb"
+    },
+    {
+      "bytes": 21866,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reader-preparation-ff770f81-2b9/sentinel-job.json",
+      "role": "preservedAuditChain",
+      "sha256": "9c2faf37e61e6d2aa5d0f5de4f1afd8e180cd152b34ed64286c2570208180a80"
+    },
+    {
+      "bytes": 19192,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/manifest.json",
+      "role": "preservedAuditChain",
+      "sha256": "d78d9876db98ce6bb58a3550c0f2b545fba00972dbc10c6c8f0a71d92f7493bd"
+    },
+    {
+      "bytes": 27330,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-owner-drift-reconciliation-ff770f81-2b9/reconciliation.json",
+      "role": "preservedAuditChain",
+      "sha256": "c3be96541b9254133410cc34e333876f9b259a6622feb46a1acfa7f76d956e19"
+    },
+    {
+      "bytes": 35969,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81-2b9/sentinel-job.json",
+      "role": "preservedAuditChain",
+      "sha256": "85864fae769aa5763a43bb97deaef7ca2810fc6b002262bdab6bb77e6da6efca"
+    },
+    {
+      "bytes": 0,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81-2b9/stderr",
+      "role": "preservedAuditChain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34128,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81-2b9/stdout",
+      "role": "preservedAuditChain",
+      "sha256": "15d3b7de53c06adde3f1ebf8bf2e4eabcb9ea0f69f072c09a40ee799a9c7bde7"
+    },
+    {
+      "bytes": 394,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81-2b9/terminal.json",
+      "role": "preservedAuditChain",
+      "sha256": "93156a83a053840fb5bdaef8be1ed8e1b816c6aeb3af1169a00b3c404835ddfc"
+    },
+    {
+      "bytes": 1133,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/sentinel-job.json",
+      "role": "preservedAuditChain",
+      "sha256": "25f493352b7094a0d40f2edf9c387c977f7db374cf3437ce71789609a15b5f44"
+    },
+    {
+      "bytes": 233,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/stderr",
+      "role": "preservedAuditChain",
+      "sha256": "f1fa2b8cad59d4dad6d60f227869ec60636720a16bc58ee8b9e9e07145297cee"
+    },
+    {
+      "bytes": 0,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/stdout",
+      "role": "preservedAuditChain",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 394,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-audit-dispatch-ff770f81/terminal.json",
+      "role": "preservedAuditChain",
+      "sha256": "570df43433297bcb73fb4b89a162d53d94bfaf4e3d7bf12f50f562fec20c524a"
+    },
+    {
+      "bytes": 23144,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/pr-before.stdout",
+      "role": "rawPRBefore",
+      "sha256": "e5ed3c2fe946a642ec84d327835fb90884fae3d773250efbcd756ae55e699e27"
+    },
+    {
+      "bytes": 22483,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/execution/pr-readback.stdout",
+      "role": "rawPRAfter",
+      "sha256": "ac1215c7b6b7f53c6f7c1e6c886544d21adf4851669069e431287eea9fac8afd"
+    },
+    {
+      "bytes": 5938,
+      "contentsKeptPrivate": true,
+      "path": "/Users/m1/builds/hanlin-linux-g4-publication-preparation-ff770f81-2b9/pr-body-g4-cohort.md",
+      "role": "preparedPRBody",
+      "sha256": "c595669c1895a84914bd54659c06e4202cf88a22740b7a0d6906fbf195b9b854"
+    }
+  ],
+  "schema": 1,
+  "sourceArchiveOrBinaryPayloadRead": false
+}

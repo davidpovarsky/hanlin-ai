@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "state": "FROZEN_CANDIDATE_PASS_AND_CONSUMER_REJECTION_PENDING_DIFFERENT_AUTHOR_PEER",
+  "sourceCommit": null,
+  "scope": "Saved original candidate proof and consumer outcomes; no actual rerun or archive opening.",
+  "candidate": {
+    "run": {
+      "id": 48457914031,
+      "run_attempt": 1,
+      "head_sha": "c80f620ba8ed28243922728e00acffcdd439cc12",
+      "head_branch": "codex/renovate/2f561a5c9c1c/semver-7.x",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 423297153,
+      "created_at": "2026-12-10T02:37:02Z",
+      "run_started_at": "2026-12-10T02:37:02Z",
+      "updated_at": "2026-12-10T02:40:11Z",
+      "path": ".github/workflows/check-runtime-dependency-updates.yml"
+    },
+    "originalProofReader": {
+      "returncode": 0,
+      "elapsedSeconds": 0.03195104200131027,
+      "sourceSHA256": "7ca5d74b148a8aaff20238724b46cfed978ebf8f236281068e89bba51100685f",
+      "artifactSHA256": "fed0f9dd57aeac3a1a1315734135d2237f789ede382e9132d75c5fc1b8797820",
+      "artifactBytes": 360237,
+      "stdoutBytes": 27916,
+      "stdoutSHA256": "f60d249570b5ab11c4580c86434b1ef18a1416a1ebac20feadb6768d7760f9d2",
+      "stderrBytes": 0,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Original bounded proof-member reader only; no Host test, native run, extraction, trusted merge consumer or workflow rerun"
+    },
+    "proofArtifact": {
+      "id": 16360580852,
+      "name": "upstream-proof-48457914031",
+      "size_in_bytes": 360237,
+      "digest": "sha256:fed0f9dd57aeac3a1a1315734135d2237f789ede382e9132d75c5fc1b8797820",
+      "expired": false,
+      "created_at": "2026-12-10T02:39:59Z",
+      "expires_at": "2026-12-24T02:39:58Z",
+      "run": {
+        "id": 48457914031,
+        "head_sha": "c80f620ba8ed28243922728e00acffcdd439cc12"
+      }
+    },
+    "originalArtifactDigestVerified": true,
+    "originalReaderExecutedOnce": true,
+    "rootRetentionReplayedReader": false,
+    "originalHostFetchPolicyUnchanged": true,
+    "newCustodyRows": 0,
+    "producerReceipt": {
+      "schemaVersion": 2,
+      "repository": "davidpovarsky/hanlin-ai",
+      "pullRequest": 15,
+      "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+      "base": "d6e2e3f062633fe7a55c0f44b922c5b3321aaf4a",
+      "changedPaths": [
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json",
+        "AI_HLY/Downstream/RuntimeCore/Node/Host/package.json",
+        "RuntimeDependencies.lock.json"
+      ],
+      "impact": "runtime-host",
+      "updateType": "patch",
+      "status": "EXECUTED_PASS"
+    },
+    "hostAccounting": {
+      "schemaVersion": 1,
+      "accepted": true,
+      "status": "EXECUTED_PASS",
+      "reasons": [],
+      "origin": {
+        "status": "EXECUTED_PASS",
+        "stage": "native-origin",
+        "run": {
+          "repository": "davidpovarsky/hanlin-ai",
+          "runId": "48457914031",
+          "attempt": "1",
+          "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+          "job": "upstream"
+        },
+        "counts": {
+          "tests": 153,
+          "pass": 152,
+          "fail": 0,
+          "skipped": 1
+        },
+        "logSHA256": "546c600f7a38aac76706a572f8cc017d0d3bf228c383a4853240af3e80684217",
+        "archiveSHA256": "1b580304120bd511fe1f30f672c5b61c9f44478cde8298625ba1b6ed5b3870e0",
+        "sourceInputsHash": "a4a9b76fc104ef316477bbb0249ca443699539fd2e47feee71df043ec94c9cb4",
+        "platform": {
+          "platform": "darwin",
+          "arch": "arm64"
+        },
+        "nodeVersion": "24.5.0",
+        "callerRepositoryCredentialsPresent": true,
+        "environmentScope": "Derived by the fingerprinted prepare-runtime-host.sh; not a claim that the caller environment equals the child environment",
+        "testDurationMillisecondsLexeme": "72387.439375",
+        "durationUnit": "milliseconds; explicit original duration_ms log label"
+      },
+      "directHostStage": {
+        "status": "REUSED_VERIFIED_PASS",
+        "testsExecutedHere": false,
+        "source": {
+          "run": {
+            "repository": "davidpovarsky/hanlin-ai",
+            "runId": "48457914031",
+            "attempt": "1",
+            "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+            "job": "upstream"
+          },
+          "stage": "native-origin",
+          "logSHA256": "546c600f7a38aac76706a572f8cc017d0d3bf228c383a4853240af3e80684217"
+        },
+        "recordedReuseLine": "Reusing verified current RuntimeHostResources.zip and its completed Host/JITless checks.",
+        "additionalTestsCount": 0
+      },
+      "repositoryCredentialFreeHostTests": "NOT_RUN",
+      "crossRunReuse": "NOT_ACCEPTED_WITHOUT_A_SEPARATE_AUTHENTICATED_ORIGIN_AND_COMPLETE_UNCHANGED_INPUT_CLOSURE"
+    },
+    "captures": {
+      "nativeOrigin": {
+        "capturedAt": "2026-12-10T02:38:19.515Z",
+        "callerRepositoryCredentialsPresent": true
+      },
+      "laterHost": {
+        "capturedAt": "2026-12-10T02:39:53.722Z",
+        "callerRepositoryCredentialsPresent": false
+      }
+    },
+    "verificationScope": "Current-run authenticated execution origin is in hostAccounting; direct Host-stage reuse is reported separately; no iOS UI/native binary rebuild claim"
+  },
+  "automaticParentConsumer": {
+    "run": {
+      "id": 48457942036,
+      "run_attempt": 1,
+      "head_sha": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "head_branch": "main",
+      "event": "workflow_run",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 423297155,
+      "created_at": "2026-12-10T02:37:14Z",
+      "updated_at": "2026-12-10T02:37:34Z"
+    },
+    "recordedDisposition": {
+      "status": "NOT_APPLICABLE",
+      "pullRequest": null,
+      "head": null,
+      "mergePerformed": false
+    },
+    "evaluatedProducerRun": "48457894416"
+  },
+  "manualConsumer": {
+    "run": {
+      "id": 48460042378,
+      "run_attempt": 1,
+      "head_sha": "1900ede53a731848c2984ba8affa5ce2b2035e57",
+      "head_branch": "main",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-10T02:53:03Z",
+      "updated_at": "2026-12-10T02:53:28Z"
+    },
+    "readbackAtUTC": "2026-12-10T02:54:03.382150+00:00",
+    "autoMergeConfiguredAtReadback": false,
+    "producerReplayedByRoot": false,
+    "receipt": {
+      "schemaVersion": 1,
+      "repository": "davidpovarsky/hanlin-ai",
+      "runID": "48457914031",
+      "allowedBase": "codex/upstream-acceptance-base-20261119-v3",
+      "mode": "publish",
+      "evaluatedAt": "2026-12-10T02:53:17.826Z",
+      "status": "REJECTED",
+      "actions": [
+        {
+          "kind": "create-proof-check",
+          "checkID": 148857937088,
+          "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+          "appID": 15368
+        },
+        {
+          "kind": "complete-proof-check",
+          "checkID": 148857937088,
+          "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+          "conclusion": "failure"
+        }
+      ],
+      "mergePerformed": false,
+      "proofVerified": false,
+      "pullRequest": 15,
+      "head": "c80f620ba8ed28243922728e00acffcdd439cc12",
+      "baseSHA": "d6e2e3f062633fe7a55c0f44b922c5b3321aaf4a",
+      "producerAttempt": 1
+    },
+    "recordedLineage": {
+      "status": "VERIFIED_GITHUB_RUN_ATTEMPT_LINEAGE",
+      "producerMatchesProof": true,
+      "producer": {
+        "runID": 48457914031,
+        "attempt": 1,
+        "checkID": 148850629426,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    },
+    "artifact": {
+      "id": 16359843282,
+      "name": "upstream-consumer-48460042378",
+      "size_in_bytes": 6452,
+      "digest": "sha256:43679c19643bd7feb7e92a96d8d1910912813eae810f3ada44aeeb9a707dbccd",
+      "expired": false,
+      "created_at": "2026-12-10T02:53:24Z",
+      "expires_at": "2026-12-24T02:53:23Z"
+    },
+    "originalArtifactDigestVerified": true,
+    "rootRetentionReplayedOperation": false,
+    "rootRetentionChangedCredentialsOrAccess": false,
+    "newCustodyRows": 0,
+    "diagnostic": {
+      "checkerStop": "Canonical evidence checker produced no report (exit 1)",
+      "restProtection": "REST protection HTTP403",
+      "graphqlAccess": "Resource not accessible by integration",
+      "classification": "Recorded protection-read failure prevented a trusted checker report",
+      "sourceCredentialOrEntitlementCause": "UNRESOLVED_BY_THIS_SAVED_COHORT",
+      "noMissingSecretOrTokenScopeInferred": true
+    }
+  },
+  "limitations": {
+    "producerProofIsDistinctFromTrustedConsumerAcceptance": true,
+    "nativeOriginIsTheRecordedStageOfHostExecutionNotANewNativeBinaryBuildClaim": true,
+    "credentialFreeHostTestsNotInferredFromLaterCredentialFreeCallerCapture": true,
+    "callerEnvironmentIsNotAssertedEqualToHostChildEnvironment": true,
+    "originalArchiveIdentitiesAndDigestVerificationInheritedFromSavedRecords": true,
+    "noProofZIPOrHostArchiveOpenedHashedOrParsedByThisAuthor": true,
+    "noLegalProductDistributionMergeOrSourceCustodyAcceptanceAdded": true,
+    "noCurrentConsumerAbsenceOrFreshnessClaim": true,
+    "noSecretValueOrEntitlementConclusion": true,
+    "historicalPendingSourceAndDispatchLabelsUnchanged": true,
+    "rootOwnsCanonicalIntakeAndAnyNextAction": true
+  },
+  "authorActions": {
+    "GitNetworkAPITargetImportsValidatorsTests": 0,
+    "archivesOpenedHashedParsedExtracted": 0,
+    "resourceProcessProbes": 0,
+    "canonicalChanges": 0
+  },
+  "authorHistory": {
+    "savedReaderStopCount": 1,
+    "stopScope": "Assumed manifest.json basename; root supplied manifest.original.json. Stopped before evidence copy. No original operation replay."
+  }
+}

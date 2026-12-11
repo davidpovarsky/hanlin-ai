@@ -1,0 +1,309 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "currentCustodyAuthorityPath": "docs/runtime/linux/hdrhistogram-c-redirect-results-20261209/root-intake.json",
+  "currentCustodyAuthoritySHA256": "e026841d464d66c00ac73f01dfe978c7e7670caf74368f7198c04bf11ea95437",
+  "custodyAccepted": 237,
+  "custodyTotal": 266,
+  "distributionAllowed": false,
+  "exactPrefixBlobIntakeOnly": true,
+  "existing1935Selector39CIInputsAndFiveProductScopesUnchangedByThisIntake": true,
+  "files": [
+    {
+      "bytes": 1702,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "18173b3c42868c8f4aedb1b8c1ee9adfacd5da91"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/README.md",
+      "sha256": "de8d2a64eabfabcb0738954c4e7b34fb5b2d3b9ddaec09bc436a086d09f59eff"
+    },
+    {
+      "bytes": 38224,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "a5110dae102d63a9cd8db02467ea26981913f0f3"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/collect_ada_source.py",
+      "sha256": "9fdca0135c436419100a07270a10bef84e0b809a0d5cdfac1512fce4296709fc"
+    },
+    {
+      "bytes": 1422,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "150f8a238094d7d2a3796840596ec8acdb63e927"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/collector-delta.patch",
+      "sha256": "281d46b3e79e07e1b55814f01040bab294558e32358de131309532833b3d35d1"
+    },
+    {
+      "bytes": 2524,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "f2e83e49194bdcf640131dfe5252425bab9e94d5"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/fixed-source-policy.json",
+      "sha256": "46aed1cfe3e74b0d26653f1a849cd35cc9bf974e7c0c87949353ba24eaaafdb3"
+    },
+    {
+      "bytes": 9254,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "0bc43dfa5387b8265c89a15399e293cd13cb4e65"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/historical-gcp-plan.json",
+      "sha256": "1f11465cf5032612a62011c54c07c618f98d026b7e77173d16991ae6f1d1d697"
+    },
+    {
+      "bytes": 6857,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "c4841664b7e07fd05fe68bb56f9ddfbec7ed56f2"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/historical-metadata.json",
+      "sha256": "168cc743a7df1e3a4b17d5d7e6b8f1560f4f337ee40dda3c625d13024ddd5f51"
+    },
+    {
+      "bytes": 15426,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "062fc065610d57899b672698883852467ad14603"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/inherited-strict-plan.json",
+      "sha256": "6e7f3ef6988529f982b94ab65c15f58ac2ce623ad7ab9332c5a7dcd85ed138e1"
+    },
+    {
+      "bytes": 3081,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "e6f65b301a33cf0a30ea0ec140d344b846ffc409"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/manifest.json",
+      "sha256": "42177e04a3cafff97d33a4b1b747e1be8c0c69e4b9fe950f2946a57427d5592f"
+    },
+    {
+      "bytes": 5442,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "43fccb8fadd1c674dfd1e26d72db2703ec83290c"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/plan-delta.patch",
+      "sha256": "b18df43db6086462dec65094a2aae66ec96e237ee8f19ce377621414df603395"
+    },
+    {
+      "bytes": 10078,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "734372e56f2ab836f7c36f809e5059486f5706a6"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/plan.json",
+      "sha256": "9b8937a778bafe973fba8ecc74a11eb4e693d542e971f4509dd418c35c22bef8"
+    },
+    {
+      "bytes": 2697,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "eb3ae95998bb5f2a1e0f3c601fcd6180b44ca091"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/reference-bindings.json",
+      "sha256": "5c5fe0cead56a98867819c3e34fbf9a26eb1f5803022dd486e92253f3c91a9ec"
+    },
+    {
+      "bytes": 3525,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "888ac60bd8517f657a59768663f7fc3add0b59c6"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/source-bindings.json",
+      "sha256": "5c2790bf15a80449758a822aa087d0bb9c0f19ed401d5150c3d5cfdf77e72d12"
+    },
+    {
+      "bytes": 9083,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "73ac8b5993791750dcdc3be23ba83462845443d2"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/source-reuse-analysis.json",
+      "sha256": "da8dc0646d4b60c7658300c0206f78f006a0de118ef3fd1ce4df0f1ce02b56f9"
+    },
+    {
+      "bytes": 2540,
+      "origin": {
+        "commit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+        "gitBlobID": "829a839f7ba9d46a44b6d05cda265afce7efaac6"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/source-scope.json",
+      "sha256": "10323848981f05d19d089360d2dc2319e59afd1c267b65f75ec3a322856d705c"
+    },
+    {
+      "bytes": 20327,
+      "origin": {
+        "safeIndependentResultReview": "ada-mac-source-review.json"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/independent-review/ada-mac-source-review.json",
+      "sha256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+    },
+    {
+      "bytes": 311,
+      "origin": {
+        "safeIndependentResultReview": "manifest.json"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/independent-review/manifest.json",
+      "sha256": "296a3d7ae4bb1e5b4a22a76583bdb45159ffaf4084a1f595f6f708efb9771784"
+    },
+    {
+      "bytes": 1678,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/README.md",
+      "sha256": "776cf56d0bfaef5151d2362341cebb7be16c7d94f6c7bad40eb978d47e56f6dc"
+    },
+    {
+      "bytes": 1757,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/execution-boundary.json",
+      "sha256": "3b2b51be5fead92a9df585232f55a18d81e9b3c917760cbb2e1a9330062c699e"
+    },
+    {
+      "bytes": 4048,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/literal-change-summary.json",
+      "sha256": "c6f474f30d77ca859f4cff8ae7dc15b5d68409df49dfd65d1df6d0f1e1857d5f"
+    },
+    {
+      "bytes": 1213,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/manifest.json",
+      "sha256": "4be1d11906d7821b3b896be787cba5f1190dea3a7c29623e20d11fae4bfa1862"
+    },
+    {
+      "bytes": 937,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/preparation.json",
+      "sha256": "06bd260281678d142f1cc9555f839e3ed7dcd4e780af91e4fb8ec8044c8185f8"
+    },
+    {
+      "bytes": 913,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/private-file-identities.json",
+      "sha256": "92780011f3d0a235b071df48989bcd28c18a718c6ff5ded0da7965b986777e00"
+    },
+    {
+      "bytes": 1518,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/reuse-proof.json",
+      "sha256": "18253735d5fc14b4052ad99b00e9715d3e2cf3251f9b8d9820830c4fdf6325d8"
+    },
+    {
+      "bytes": 1550,
+      "origin": {
+        "safeRetainedEvidence": "Original pre-execution safe Mac outer source preparation; historical NOT_RUN labels retained"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-source/source-bindings.json",
+      "sha256": "e23a4f870d7cd40d825ff0480894dc2cbfd50e1cd5c1acaae5843f5f8941107a"
+    },
+    {
+      "bytes": 11416,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-independent-review/ada-mac-outer-source-review.json",
+      "sha256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c"
+    },
+    {
+      "bytes": 328,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent original Mac outer source review"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/mac-outer-independent-review/manifest.json",
+      "sha256": "47e9f5f4ece222742e42539ef84cbc711f3834986b363fa14f92a0d64206ebb9"
+    },
+    {
+      "bytes": 8760,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent first FAILED actual result with exact safe projection and original numeric tokens"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/first-failed-result/ada-mac-result-review.json",
+      "sha256": "3c6576b3ab3cc93827a3505d3add59147a4dc9eea963d3443f8bae15e9a2c2eb"
+    },
+    {
+      "bytes": 489,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent first FAILED actual result with exact safe projection and original numeric tokens"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/first-failed-result/manifest.json",
+      "sha256": "56c06b3bf3209f6667cb0be47709c3aa8c51b59b9a8545bc879984a7881a2c65"
+    },
+    {
+      "bytes": 37558,
+      "origin": {
+        "safeRetainedEvidence": "Closed independent first FAILED actual result with exact safe projection and original numeric tokens"
+      },
+      "path": "docs/runtime/linux/ada-mac-source-20261209/first-failed-result/outcome.json",
+      "sha256": "e5ef0ed59a6ac504fe5648fcee762db4e7905cdb9a2a65e024d558d102c99277"
+    }
+  ],
+  "freshNetworkDeviceProcessOrArchiveBodyRequests": 0,
+  "full237SetReconstructed": false,
+  "fullAncestorIntake": false,
+  "historicalLabelsUnmodified": true,
+  "independentPeerSHA256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c",
+  "independentReviewFiles": 2,
+  "newCustodyRows": 0,
+  "originalOperationsOrTestsReplayed": false,
+  "parentRootCommit": "6d8733e119f54f19b6205859ab4ac4eb12f08dc9",
+  "payloadBytes": 204658,
+  "payloadFiles": 29,
+  "private48054And67937AncestorsAbsent": true,
+  "productAcceptance": false,
+  "retainedUTC": "2026-12-09T17:44:58.667147+00:00",
+  "reviewFindings": [
+    {
+      "classification": "ACTUAL_FAILED_ORIGINAL_NOTICE_GATE",
+      "finding": "The one original Mac Ada archive actual completed its response and recipe SHA512 qualification but refused the original notice selector. Independent saved-result review found no record inconsistencies. This intake adds zero custody; it does not assert archive notice absence. The later saved-inventory filename diagnosis and any separately reviewed retained-archive successor remain distinct."
+    }
+  ],
+  "rootCanonicalAdmissionStatusUnchanged": true,
+  "rootReadChangedSourcePlanPeerAndRetainedEvidenceComplete": true,
+  "savedOutcome": {
+    "actualStatus": "FAILED",
+    "archiveBytesInheritedFromOriginal": 624569,
+    "failure": "no original notice/header candidates found in qualified release archive",
+    "newCustodyRows": 0,
+    "originalNumericTokenMappingsPreserved": 11,
+    "originalOuterResultSHA256": "3a911a3861441abad7ab3930f16931202fce78a22165beeedfbede9f0b83894a",
+    "originalReceiptSHA256": "434e6a8111ae483aecf29f72123eff9fe7ddca61b36a0a7472bcce4ae865d2c7",
+    "outerPeerSHA256": "1d43b0022c9e649d102272538bfbce97843bdb55d3e536d54f5080e124ed9a4c",
+    "physicalClosureSHA256": "dd9ec3a9bc7de03aca15f8326f437f605d73695aa83351a25f9ff9bc81c3f218",
+    "recipeSHA512QualifiedByOriginal": true,
+    "resultPeerSHA256": "3c6576b3ab3cc93827a3505d3add59147a4dc9eea963d3443f8bae15e9a2c2eb",
+    "retainedArchiveSuccessorNotExecutedByThisIntake": true,
+    "rootSavedInventoryDiagnosisSeparate": true,
+    "safeOutcomeSHA256": "e5ef0ed59a6ac504fe5648fcee762db4e7905cdb9a2a65e024d558d102c99277",
+    "scope": "Original source, source peers and first failed actual safe evidence",
+    "signatureVerified": false,
+    "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+    "sourceCustodyQualified": false,
+    "sourcePeerSHA256": "c253bf06a704209774eb70f9365f7f0934ced2aa31d12daf53e8fd1b7014f75c"
+  },
+  "schema": 1,
+  "sourceCommit": "1f30468252461d3b233dd2ecc66a44902c63eeb1",
+  "sourceDirectParent": "5dcff5c1e6e59957beb0ce730124f8f101958163",
+  "sourceFiles": 14,
+  "status": "ROOT_RETAINED_ORIGINAL_ADA_MAC_SOURCE_AND_FIRST_FAILED_RESULT_ZERO_CUSTODY",
+  "unresolved": 29
+}

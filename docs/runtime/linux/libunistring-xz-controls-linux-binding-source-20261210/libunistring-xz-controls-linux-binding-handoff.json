@@ -1,0 +1,148 @@
+{
+  "actionsByAuthor": {
+    "GitNetworkResourceProcessOrFuturePathProbes": 0,
+    "codecOrFixtureGeneration": 0,
+    "targetCompilation": 0,
+    "targetImports": 0,
+    "tests": 0
+  },
+  "baselineMacDriver": {
+    "bytes": 35938,
+    "sha256": "18d7f6a0e7c1b33b4ef5059ac8c30ec9b8611a17e4306f69cbab0b00ac4a1e01"
+  },
+  "baselineMacFreeze": {
+    "bytes": 6388,
+    "sha256": "8b57fc2e34db6ccef941b7f0bc637c1e5bee8e26b44c030ce12019a5c39c1454"
+  },
+  "candidateBytes": 117161,
+  "candidateFiles": 13,
+  "candidateManifest": {
+    "bytes": 1971,
+    "path": "candidate/manifest.json",
+    "sha256": "2e5b1fb150037269da3365793955b594ccc1f328dfc85ad02e033d608b44412f"
+  },
+  "dependentMetadataJournal": {
+    "bytes": 45855,
+    "path": "private/03-dependent-metadata-journal.json",
+    "sha256": "24479daa0780d5312cd149b4b82bbd52e3f792004e43488b3ffd78eebca5041d"
+  },
+  "driver": {
+    "bytes": 35977,
+    "path": "candidate/offline-xz-controls.py",
+    "sha256": "d06fd3ab999e360cefd7909e498e9d7fc07444c9aa07402695baeca4cd9ffea2"
+  },
+  "entry": {
+    "bytes": 4180,
+    "path": "candidate/exact-invocation.json",
+    "sha256": "c0a14a03d5dbe355d8b0f52ff69f4c38c4673187bfc237e207543e39507ddc92"
+  },
+  "gates": [
+    "G0 OPEN",
+    "G1 OPEN",
+    "G6 OPEN"
+  ],
+  "kind": "PortableLinuxBindingOfFrozenOriginalXZControls",
+  "literalBinding": {
+    "allNonStringASTExact": true,
+    "changedDefinition": "main, only two string constants",
+    "completeInverseToFrozenMacDriver": true,
+    "count": 4,
+    "importsExact": 19,
+    "newFunctionsClassesFlagsOrRuntimeMechanism": false,
+    "nonStringConstantsExact": 224,
+    "sites": [
+      "preparation path",
+      "output path",
+      "exact interpreter path",
+      "corresponding interpreter refusal text"
+    ],
+    "unchangedDefinitions": 23,
+    "versionGuard": "None existed; none added. Root-supplied3.12.16 is a declared identity, while the original exact interpreter-path guard remains."
+  },
+  "newCustodyRows": 0,
+  "plan": {
+    "bytes": 8436,
+    "path": "candidate/plan.json",
+    "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+  },
+  "reviewOwnership": {
+    "LinuxBinding": "Ready for Gate focused delta review after baseline peer; no peer acceptance claimed.",
+    "baseline": "Gate source peer, separately owned."
+  },
+  "rootAttributedCustody": {
+    "accepted": 239,
+    "remaining": 27,
+    "total": 266
+  },
+  "rootOnlyStagingAdmissionInvocationAndClosure": true,
+  "runtimeQualification": {
+    "LinuxLzmaAndIntegrityChecks": "Unknown until root actual; optional unavailable checks remain capability gaps, not invented PASS.",
+    "LinuxPython3_12_16": "Root-selected identity only; all local actual controls remain NOT_RUN.",
+    "MacPinnedXcodeCompatibility": "NOT_RUN independently, even if future Linux controls pass.",
+    "newPositiveReferenceAuthentication": "NOT_RUN",
+    "noRealArchiveOrHTTPOrTarInspection": true,
+    "rootReportedDiskObservation": "Retained privately as a root-supplied snapshot, not an admission or current-author capacity probe."
+  },
+  "schemaVersion": 1,
+  "sourceBaseCommit": "64be999747d2c9cf547f97235b06fdbf7316c040",
+  "sourceCommit": null,
+  "sourceDelta": {
+    "bytes": 1513,
+    "path": "candidate/driver-delta.patch",
+    "sha256": "cdfc0864e4c56ac81776f26395d2451ed6c738035a24fecb346b85c1a1bec55c"
+  },
+  "sourceJournal": {
+    "bytes": 2939,
+    "path": "private/01-four-literal-transformation-journal.json",
+    "sha256": "eb64eb4b67bc67df001629b952a8f372ff332e137d36a4aa5813be4d94513d75"
+  },
+  "sourceProof": {
+    "bytes": 7486,
+    "path": "candidate/source-reuse-analysis.json",
+    "sha256": "a01fee24e17f9250b050a543b2ae3ddd3e5e807c895210fb52bc3a5ecb82960c"
+  },
+  "state": "FROZEN_SOURCE_ONLY_ALL_CONTROLS_NOT_RUN",
+  "unchangedCollector": {
+    "bytes": 34853,
+    "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+  },
+  "unchangedFunctionSpan": {
+    "boundary": "Selected peer line-bounded definition, exactly one terminal LF.",
+    "bytes": 3208,
+    "sha256": "f17165d96c7735b59057f4e40104a5ffa4db128587feb8129fd85d467f918771"
+  },
+  "unchangedScopes": {
+    "RAMForecastBytes": 1073741824,
+    "RAMIsNotHardQuotaOrProvenCAllocatorCeiling": true,
+    "caseCount": 16,
+    "caseSpecificationsAndFourInputs": true,
+    "diskMarginBytes": 67108864,
+    "firstFailureTerminalNoRetry": true,
+    "networkAndProcessTripwires": true,
+    "noOuterAuthoredOrBound": true,
+    "onlyCollectorGlobalOverride": "OUTPUT, restored by unchanged original code",
+    "original13HelperDefinitions": true,
+    "originalCollectorLifecycleNotExercised": [
+      570,
+      600,
+      10,
+      5,
+      660
+    ],
+    "ownedDiskBytes": 100663296,
+    "productionNumericGlobals": true,
+    "proposalGroups": 11,
+    "separateOriginalOuterProposal": {
+      "KILLSeconds": 2,
+      "TERMSeconds": 5,
+      "externalEnvelopeSeconds": 210,
+      "maximumChildEnvelopeSeconds": 127,
+      "waitSeconds": 120
+    },
+    "workCloseoutTotalSeconds": [
+      90,
+      30,
+      120
+    ]
+  }
+}

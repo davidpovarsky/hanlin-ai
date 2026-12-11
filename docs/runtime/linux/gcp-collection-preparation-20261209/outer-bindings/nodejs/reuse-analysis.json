@@ -1,0 +1,48 @@
+{
+  "allNonStringASTNumericControlValuesUnchanged": true,
+  "argvOnlyInterpreterLiteralChanged": true,
+  "argvStructureAndNiceUnchanged": true,
+  "bindingRoles": [
+    "source worktree",
+    "collector path",
+    "source commit",
+    "collector digest",
+    "plan digest",
+    "output identity",
+    "outer identity",
+    "closed peer path",
+    "source delta path",
+    "closed peer digest",
+    "source delta digest",
+    "unit identity",
+    "Linux interpreter literal"
+  ],
+  "fixedStringClasses": 13,
+  "fullInverseToOriginalProfile": {
+    "allNonStringASTEqual": true,
+    "fixedStringClasses": 13,
+    "fullByteInverse": true,
+    "literalSites": 14,
+    "originalBytes": 4567,
+    "originalSHA256": "47880993a6ce1514b254721dda0acb67a5554ef77d36e27951c5bc592b17bda4",
+    "restoredBytes": 4567,
+    "restoredSHA256": "47880993a6ce1514b254721dda0acb67a5554ef77d36e27951c5bc592b17bda4"
+  },
+  "fullInverseToOriginalUNIT7": {
+    "allNonStringASTEqual": true,
+    "fixedStringClasses": 13,
+    "fullByteInverse": true,
+    "literalSites": 14,
+    "originalBytes": 4355,
+    "originalSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55",
+    "restoredBytes": 4355,
+    "restoredSHA256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "importsEnvironmentByteEqual": true,
+  "literalSites": 14,
+  "newRunnerIntroduced": false,
+  "privateOperationalValuesPublished": false,
+  "schema": 1,
+  "sourceOnly": true,
+  "wholeProcessCleanupSuffixByteEqual": true
+}

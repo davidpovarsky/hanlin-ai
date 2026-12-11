@@ -1,0 +1,28 @@
+{
+  "atUTC": "2026-12-09T00:38:05.271152+00:00",
+  "correctedSelectionSHA256": "7dcaa5624651ff1860596fcf63073c69a0cca4687836e961d35eba786dc19b5f",
+  "correction": "Original selector included canonical project IDs only. Saved raw already contained own latest report under project-name alias equal to canonical UUID. Include observed alias IDs in offline selection and deduplicate agent/run; no live capture repeated.",
+  "firstSelectionSHA256": "f9d1df933bfa8be2362462fc07448202275bc2999ec597c4dbebf12daab3f683",
+  "otherOwnersOrConfigurationChanged": false,
+  "result": "One fresh Linux reporter and three MiniApps reporters at saved capture; release none under600s does not establish stopped work.",
+  "schema": 1,
+  "selfReportRouteCorrection": {
+    "atUTC": "2026-12-09T00:36:51.440107+00:00",
+    "results": [
+      {
+        "exit": 0,
+        "project": "ab08f0b45c8143ea95e4494f746bcbcf",
+        "state": "stopped",
+        "stderr": "",
+        "stdout": "{\"project\": \"ab08f0b45c8143ea95e4494f746bcbcf\", \"project_id\": \"f81f3964da3221d9a2af15f7854215c8\", \"run\": \"chat-2554058e46e5470c9b09d7cc67d7d734\", \"state\": \"stopped\", \"stage\": \"Own report route corrected to canonical Hanlin AI; execution continues\", \"evidence\": \"CLI --project uses the name; only this run alias retired, no config or other-agent changes.\", \"at\": 1796776611, \"conversation_id\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\", \"agent_id\": \"agent-a4b425662a294f3ca79451d7597b6ff7\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO\", \"first_at\": 1796728406}\n"
+      },
+      {
+        "exit": 0,
+        "project": "Hanlin AI",
+        "state": "working",
+        "stderr": "",
+        "stdout": "{\"project\": \"Hanlin AI\", \"project_id\": \"ab08f0b45c8143ea95e4494f746bcbcf\", \"run\": \"chat-2554058e46e5470c9b09d7cc67d7d734\", \"state\": \"working\", \"stage\": \"R5 peer closed; original inventory1934+native lock PASS;97 source rows and23 private replicas\", \"evidence\": \"Root21846dae; R5 actual240s readiness timeout before XCTest, peer ef71d63c; next owned draft PR update. G0/G1/G6 open.\", \"at\": 1796776611, \"conversation_id\": \"conv-ff770f81be75451e8b0afb40f1d7e7da\", \"agent_id\": \"agent-a4b425662a294f3ca79451d7597b6ff7\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"HANLIN-LINUX-UPSTREAM-INTEGRATION-PRO\", \"first_at\": 1796724787}\n"
+      }
+    ]
+  }
+}

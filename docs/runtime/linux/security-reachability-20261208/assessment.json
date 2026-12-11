@@ -1,0 +1,1251 @@
+{
+  "actualBinarySBOM": {
+    "go_version": "go1.26.8",
+    "modules": [
+      {
+        "path": "github.com/swipt-automation/SwiptermKit",
+        "version": "(devel)"
+      },
+      {
+        "path": "github.com/google/btree",
+        "version": "v1.1.3"
+      },
+      {
+        "path": "github.com/miekg/dns",
+        "version": "v1.1.72"
+      },
+      {
+        "path": "github.com/sagernet/gomobile",
+        "version": "v0.1.13"
+      },
+      {
+        "path": "github.com/sagernet/sing",
+        "version": "v0.9.7-0.20261110095940-27b73774b240"
+      },
+      {
+        "path": "github.com/sagernet/sing-tun",
+        "version": "v0.9.7-0.20261204115249-8b7d7d5de8e8"
+      },
+      {
+        "path": "go4.org/netipx",
+        "version": "v0.0.0-20231129151722-fdeea329fbba"
+      },
+      {
+        "path": "golang.org/x/net",
+        "version": "v0.57.0"
+      },
+      {
+        "path": "golang.org/x/sys",
+        "version": "v0.47.0"
+      },
+      {
+        "path": "stdlib",
+        "version": "go1.26.8"
+      }
+    ],
+    "roots": [
+      "github.com/swipt-automation/SwiptermKit"
+    ]
+  },
+  "affectedSemanticsMatchCurrentRetainedOSVForAllRuntimeIDs": true,
+  "callReachabilityProven": false,
+  "classificationCounts": {
+    "module": 4,
+    "not-reported-in-runtime-scan": 16,
+    "package": 1,
+    "symbol": 11
+  },
+  "distributionAllowed": false,
+  "limits": [
+    "Symbol presence is not caller reachability or exploitation.",
+    "JSON-mode exit zero is not a clean scan.",
+    "R5 published-framework consumer evidence does not qualify differently rebuilt CI binaries.",
+    "No main-module vulnerability version can be inferred from the recorded (devel) marker.",
+    "No kernel/rootfs/C/Apple/product/physical-device acceptance is implied."
+  ],
+  "mainModuleVersionKnownToScanner": false,
+  "messageCounts": {
+    "SBOM": 1,
+    "config": 1,
+    "finding": 841,
+    "osv": 231,
+    "progress": 3
+  },
+  "originalAdvisorySummarySHA256": "1bb3afc31f96e90b0167b826d34b0bb4787d2730c2719f50a6043266cff9445f",
+  "pocExecuted": false,
+  "rawOutputSHA256": "ef1a6b7b125ec82e2aeda800e46e9c3a8da5e54512a6451f84ad62abf509d5d2",
+  "rows": [
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "0.40.0"
+          ],
+          "installed": "0.31.0",
+          "module": "golang.org/x/mod",
+          "packages": [
+            "golang.org/x/mod/sumdb/tlog"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.40.0"
+          ],
+          "installed": "0.27.0",
+          "module": "golang.org/x/mod",
+          "packages": [
+            "golang.org/x/mod/sumdb/tlog"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6179",
+      "packages": [],
+      "remainingScope": "x/mod absent from this runtime module metadata; original root/bootstrap build-tool use remains unassessed",
+      "retainedOSVSHA256": "8806fbff8ff64a2eb3445fa78cf168a57481bff9ae69129b3cfcb251913416d5",
+      "rootOSVModified": "2026-08-19T12:25:40.780492871Z",
+      "summary": "Fix transparency log tile verification bypass in golang.org/x/mod/sumdb/tlog",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "0.40.0"
+          ],
+          "installed": "0.31.0",
+          "module": "golang.org/x/mod",
+          "packages": [
+            "golang.org/x/mod/sumdb"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.40.0"
+          ],
+          "installed": "0.27.0",
+          "module": "golang.org/x/mod",
+          "packages": [
+            "golang.org/x/mod/sumdb"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6180",
+      "packages": [],
+      "remainingScope": "x/mod absent from this runtime module metadata; original root/bootstrap build-tool use remains unassessed",
+      "retainedOSVSHA256": "69c1d1b80b0bc166d2d7c6a0e410504dbdf75b7a9e074badab8acebcd6a73192",
+      "rootOSVModified": "2026-08-19T12:25:49.995487491Z",
+      "summary": "Ignore unrelated, unauthenticated hashes in Lookup in golang.org/x/mod/sumdb",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "html/template"
+          ]
+        }
+      ],
+      "binaryEvidence": "module",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 1,
+      "id": "GO-2026-6599",
+      "packages": [],
+      "retainedOSVSHA256": "82a604752307e836264fd9ab3e38de06628e5537165f65a5fb1e4e314e1d7464",
+      "rootOSVModified": "2026-11-23T21:12:28.554776644Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Reset context tracking on consecutive template expressions in html/template",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "html/template"
+          ]
+        }
+      ],
+      "binaryEvidence": "module",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 1,
+      "id": "GO-2026-6600",
+      "packages": [],
+      "retainedOSVSHA256": "82875931a2b9b6b1af0f04618029d83a38afef5a834a9ca78afa48fb7f8fa8e2",
+      "rootOSVModified": "2026-11-25T10:42:41.066275144Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Recognize yield as regexp preceder keyword in html/template",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6601",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "7e39766997d98a6f018800948a78751f5c4f2540a0fb582efc55a61c0c052f93",
+      "rootOSVModified": "2026-11-23T21:12:29.851261638Z",
+      "summary": "Checksum bypass for golang.org/fips140 in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6602",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "c2166e6676dffdf3c6bd17a179921e96dd8623036c9f78010818cdfd744f8549",
+      "rootOSVModified": "2026-11-23T21:12:29.783487193Z",
+      "summary": "Checksum database bypass for golang.org/toolchain in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.60.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/http2"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 177,
+      "id": "GO-2026-6603",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "f3871358dc4a452fcbd7712ae1063e4b60dcd9d55bc04d7afdfa672f4a60aea3",
+      "rootOSVModified": "2026-12-04T10:27:31.338876789Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "HTTP/2 server memory exhaustion due to Trailer headers in net/http",
+      "symbolExamples": [
+        {
+          "function": "WriteString",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "stringWriter",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "RoundTripOpt",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "http2Transport",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Cookies",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Response",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 172
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "os",
+            "internal/syscall/windows"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6604",
+      "packages": [],
+      "remainingScope": "Retained advisory imports are Windows-only; inspected executable explicitly records GOOS=darwin",
+      "retainedOSVSHA256": "a266037fc72a3022564119b5e0b0329e1b2cef1d0864c9aec0cc394d930d7f45",
+      "rootOSVModified": "2026-10-16T09:55:42.275912220Z",
+      "summary": "Root.Mkdir(All) can follow junctions out of the root on Windows in os",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http",
+            "net/http/httputil"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 4,
+      "id": "GO-2026-6605",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "6a1a83112f2634bd657d13ab43522c3bcc84de61ea159b2d5c197a94f6b59cc9",
+      "rootOSVModified": "2026-11-23T21:12:29.041759435Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "HTTP/1 client connection desynchronization after CONNECT rejection in net/http",
+      "symbolExamples": [
+        {
+          "function": "Do",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Client",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "RoundTrip",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 2
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "crypto/tls"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 7,
+      "id": "GO-2026-6607",
+      "packages": [
+        "crypto/tls"
+      ],
+      "retainedOSVSHA256": "f02688fd4c559bfd4515650e48804cb67f71090c4c0f781dbc3142f9d450630f",
+      "rootOSVModified": "2026-12-04T10:27:31.422734995Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Reject malformed ECH outer extension references in crypto/tls",
+      "symbolExamples": [
+        {
+          "function": "Write",
+          "module": "stdlib",
+          "package": "crypto/tls",
+          "receiver": "Conn",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "HandshakeContext",
+          "module": "stdlib",
+          "package": "crypto/tls",
+          "receiver": "Conn",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Read",
+          "module": "stdlib",
+          "package": "crypto/tls",
+          "receiver": "Conn",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 5
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/textproto",
+            "mime/multipart"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 4,
+      "id": "GO-2026-6608",
+      "packages": [
+        "mime/multipart",
+        "net/textproto"
+      ],
+      "retainedOSVSHA256": "6e4ffaeaa4616e380da03ab732cd8a48a84b914bf80241b96b47fd6c9d70b119",
+      "rootOSVModified": "2026-12-04T10:27:31.302622764Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Memory limit bypass when parsing MIME headers in net/textproto, mime/multipart",
+      "symbolExamples": [
+        {
+          "function": "ReadMIMEHeader",
+          "module": "stdlib",
+          "package": "net/textproto",
+          "receiver": "Reader",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 1
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        }
+      ],
+      "binaryEvidence": "package",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 2,
+      "id": "GO-2026-6609",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "57410b0bdfe41521c8ff7f34d8a0b08821618791204911374cd7cac2e20c3e6e",
+      "rootOSVModified": "2026-12-04T10:27:30.913992640Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Lack of limit on size of parsed Range headers in net/http",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.60.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/http2"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 25,
+      "id": "GO-2026-6610",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "8268df52534cf0a00bebcbca81c24a5e6b76ff17eb7484405e1054887ce1da63",
+      "rootOSVModified": "2026-12-03T10:27:22.293635566Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "HTTP/2 transport accepts malformed framing-related headers in net/http",
+      "symbolExamples": [
+        {
+          "function": "RoundTrip",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "http2noDialH2RoundTripper",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "NewClientConn",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "http2noDialH2RoundTripper",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "RoundTrip",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 20
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.60.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/http2"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 177,
+      "id": "GO-2026-6611",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "11a29c9b6e27e75738d7761da8ad0faea0ce959a3bd8d63ae6c5f7eac4113c66",
+      "rootOSVModified": "2026-12-08T03:42:33.079742424Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Excessive CPU consumption from repeated initial window changes in net/http",
+      "symbolExamples": [
+        {
+          "function": "Read",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "body",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Error",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "http2duplicatePseudoHeaderError",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "String",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "http2FrameType",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 172
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.60.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/http2"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 177,
+      "id": "GO-2026-6612",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "95a913aaa27b16748bee4e19da0feb3ef12a921bf4d9bf16f3bdc4f925e68fff",
+      "rootOSVModified": "2026-11-23T21:12:28.295006823Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "Double flow control refund on HTTP/2 server streams in net/http",
+      "symbolExamples": [
+        {
+          "function": "Clone",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "GetClientConn",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "http2noDialClientConnPool",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Read",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "bodyEOFSignal",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 172
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 42,
+      "id": "GO-2026-6613",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "da1e6ed0855a2d53deebb02d2d548569dc62d453b5396c4339fd8d6f17243847",
+      "rootOSVModified": "2026-11-23T21:12:29.108905196Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "HTTP/1 server connection desynchronization after 2xx CONNECT response in net/http",
+      "symbolExamples": [
+        {
+          "function": "WriteString",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "stringWriter",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Read",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "gzipReader",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "String",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "connectMethodKey",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 40
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.9"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        },
+        {
+          "fixedForThisRange": [
+            "0.60.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/http2"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 177,
+      "id": "GO-2026-6617",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "3bcdae584885df689cdb771753d60ae43f2e222ad3bd942d3d68bed93222a766",
+      "rootOSVModified": "2026-11-23T21:12:28.960393562Z",
+      "scannerRecordModified": "2026-10-08T22:31:09Z",
+      "summary": "HTTP/2 server crash due to HPACK encoder race in net/http",
+      "symbolExamples": [
+        {
+          "function": "CancelRequest",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Get",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Header",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Read",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "bodyLocked",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 172
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.10"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "crypto/x509"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 3,
+      "id": "GO-2026-6809",
+      "packages": [
+        "crypto/x509"
+      ],
+      "retainedOSVSHA256": "f670d0395197b447a1cca9e50e92f7b9cb663c3707f596a2f1f4bf8a0d80d6f1",
+      "rootOSVModified": "2026-12-02T10:27:29.867790205Z",
+      "scannerRecordModified": "2026-10-21T00:27:29Z",
+      "summary": "Distrust compromised intermediate certificates in crypto/x509",
+      "symbolExamples": [
+        {
+          "function": "Verify",
+          "module": "stdlib",
+          "package": "crypto/x509",
+          "receiver": "Certificate",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 1
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go",
+            "cmd/compile"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6848",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "08826c28999b9910705dd5f453ada16d0d2cc2a077a8d97e90dcdc47b35c13a3",
+      "rootOSVModified": "2026-11-27T06:56:01.611581909Z",
+      "summary": "Unexpected code execution via escaped quotes in //go:cgo_ldflag in cmd/go and cmd/compile",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/cgo",
+            "cmd/compile",
+            "cmd/link"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6849",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "b7ad470d945812dd2a565c5391d917ff36d42b201d487f58e23334baacc38462",
+      "rootOSVModified": "2026-11-25T10:42:40.349011213Z",
+      "summary": "Linker flag injection via cgo_import_dynamic and PE DLL names in cmd/cgo, cmd/compile, and cmd/link",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/compile",
+            "cmd/link"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6850",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "60a644abaed3e6f98d3e096007c51879818ad46b2869fc8488a854baf5e77c97",
+      "rootOSVModified": "2026-11-25T10:42:40.764428210Z",
+      "summary": "Host linker flag injection via //go:cgo_* directives in cmd/compile and cmd/link",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go",
+            "cmd/link"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6851",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "403694f67a757a09a8635c9c9ef582965d2b4dbad576e904cda5ef487b3e7736",
+      "rootOSVModified": "2026-11-25T10:42:40.330940429Z",
+      "summary": "Cgo directive injection via .syso files disguised as Go object files in cmd/go and cmd/link",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6852",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "515cb034814965a0afc2312b2276e93b689ac8912db60e056930d45ad8d4278e",
+      "rootOSVModified": "2026-11-27T06:56:07.171404694Z",
+      "summary": "Flag sanitization bypass via \"#cgo pkg-config:\" directives in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6853",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "6c968ec46f8d51dccddbbc18a8d107245be534854d8e6b86cd9f60495c79cdb0",
+      "rootOSVModified": "2026-11-27T06:55:51.201742235Z",
+      "summary": "Arbitrary code execution via crafted .syso files and cgo linker input files in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6854",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "1839393db9dea834563a4e7de621e91ebb87a7d34cfd0aac2ae53163d0828bdc",
+      "rootOSVModified": "2026-11-27T06:56:08.449176851Z",
+      "summary": "Linker script injection via split -Wl, flags and Darwin or symbol linker flags in cgo in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6855",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "320e838e89685610303d898ea9b440e20f660471af532dc3bc289c72667e1c2f",
+      "rootOSVModified": "2026-11-27T06:55:56.208280660Z",
+      "summary": "Arbitrary code execution during build on darwin via \"-l to_library\" in cgo in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6856",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "af7bc1742b6665f43a145e3767974f1aadfd30c66bbed5cac5f19c7781a219e1",
+      "rootOSVModified": "2026-11-27T06:56:07.788420559Z",
+      "summary": "Unexpected code execution and arbitrary file write via Clang -gen-* and GCC -gnat* flags in cgo in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6857",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "e3e7a1dfc684b57c3a32ad1a6d3fb6307641862917c47f9c4f9cc54d444bc498",
+      "rootOSVModified": "2026-11-27T06:56:12.290098358Z",
+      "summary": "Arbitrary command execution via GCC spec files in cgo linker search directories in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "toolchain",
+          "packages": [
+            "cmd/go"
+          ]
+        }
+      ],
+      "binaryEvidence": "not-reported-in-runtime-scan",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 0,
+      "id": "GO-2026-6858",
+      "packages": [],
+      "remainingScope": "Original Go compiler/build-toolchain advisory; inspecting the runtime executable does not assess it",
+      "retainedOSVSHA256": "1948eb53131e6dacd6cd5fe1a781e2127bdccc6121c419c0b750d1ff025fa538",
+      "rootOSVModified": "2026-11-27T06:55:51.271877962Z",
+      "summary": "Unexpected code execution via --sysroot, -target, -isysroot, -Wl,-syslibroot, and -x cgo flags in cmd/go",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "1.26.11"
+          ],
+          "installed": "1.26.8",
+          "module": "stdlib",
+          "packages": [
+            "net/http"
+          ]
+        }
+      ],
+      "binaryEvidence": "symbol",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 42,
+      "id": "GO-2026-6859",
+      "packages": [
+        "net/http"
+      ],
+      "retainedOSVSHA256": "894b562e3d4d9e96b6e123dbd996716d528bc568c870ebcabfe6a95c237230ae",
+      "rootOSVModified": "2026-11-27T06:55:58.276140706Z",
+      "scannerRecordModified": "2026-11-11T02:51:11Z",
+      "summary": "HTTP/1 server crash due to MaxBytesReader header race in net/http",
+      "symbolExamples": [
+        {
+          "function": "CancelRequest",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "RoundTrip",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        },
+        {
+          "function": "Clone",
+          "module": "stdlib",
+          "package": "net/http",
+          "receiver": "Transport",
+          "version": "v1.26.8"
+        }
+      ],
+      "symbolMessages": 40
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "0.62.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/html"
+          ]
+        }
+      ],
+      "binaryEvidence": "module",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 1,
+      "id": "GO-2026-6860",
+      "packages": [],
+      "retainedOSVSHA256": "ef7d736ed003b6d54a9014fb82b2a187643b3956cc234cc7bd8083e3a15eafa9",
+      "rootOSVModified": "2026-12-08T03:42:32.982878199Z",
+      "scannerRecordModified": "2026-10-27T21:16:18Z",
+      "summary": "Avoid quadratic complexity when coalescing text nodes in html in golang.org/x/net",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    },
+    {
+      "affectedSemanticsMatchCurrentRetainedOSV": true,
+      "applicableVersionRanges": [
+        {
+          "fixedForThisRange": [
+            "0.62.0"
+          ],
+          "installed": "0.57.0",
+          "module": "golang.org/x/net",
+          "packages": [
+            "golang.org/x/net/html"
+          ]
+        }
+      ],
+      "binaryEvidence": "module",
+      "callReachabilityProven": false,
+      "exploitationProven": false,
+      "findingMessages": 1,
+      "id": "GO-2026-6866",
+      "packages": [],
+      "retainedOSVSHA256": "b1f3bb87aef858b61fb345700d0f637291712835bcc45431d6a30a84bbfa51c5",
+      "rootOSVModified": "2026-10-27T21:45:08.978077289Z",
+      "scannerRecordModified": "2026-10-27T21:16:18Z",
+      "summary": "Check all ancestor namespace transitions when rendering raw text in html in golang.org/x/net",
+      "symbolExamples": [],
+      "symbolMessages": 0
+    }
+  ],
+  "scannerConfig": {
+    "db": "https://vuln.go.dev",
+    "db_last_modified": "2026-12-04T21:12:45Z",
+    "protocol_version": "v1.0.0",
+    "scan_level": "symbol",
+    "scan_mode": "binary",
+    "scanner_name": "govulncheck",
+    "scanner_version": "v1.10.0"
+  },
+  "schemaVersion": 1,
+  "securityAcceptance": false,
+  "sourceCallgraphRun": false,
+  "status": "EXECUTED_BINARY_SYMBOL_ASSESSMENT",
+  "uniqueRuntimeAdvisoryIDs": 16
+}

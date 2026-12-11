@@ -1,0 +1,82 @@
+[
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--forward",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38753.patch"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+    "diff_sha256": "b747e937e603cb1e8b316a04b007c03af69b42a19d6e65533c125d2ea799a97e",
+    "direction": "forward",
+    "exit_code": 0,
+    "id": "CVE-2026-38753",
+    "scope": "Source patch applicability only; dry run does not apply the advisory repair or execute BusyBox",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+  },
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--reverse",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38753.patch"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+    "diff_sha256": "b747e937e603cb1e8b316a04b007c03af69b42a19d6e65533c125d2ea799a97e",
+    "direction": "reverse",
+    "exit_code": 0,
+    "id": "CVE-2026-38753",
+    "scope": "Source patch applicability only; dry run does not apply the advisory repair or execute BusyBox",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "60353f0158abb185752ec3cce6bfe455a4f1797f5758c9bdaeb015089c8b5de0"
+  },
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--forward",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38755.patch"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+    "diff_sha256": "467613365c18524a107ea17586220ab327e6b8140a47990df73fc3e5d0d0f973",
+    "direction": "forward",
+    "exit_code": 0,
+    "id": "CVE-2026-38755",
+    "scope": "Source patch applicability only; dry run does not apply the advisory repair or execute BusyBox",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+  },
+  {
+    "command": [
+      "/usr/bin/patch",
+      "--dry-run",
+      "--batch",
+      "--fuzz=0",
+      "--reverse",
+      "-p1",
+      "-i",
+      "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/advisory-patches/CVE-2026-38755.patch"
+    ],
+    "cwd": "/Users/m1/builds/hanlin-linux-benchmark-ff770f81/docs/runtime/linux/busybox-disposition-20261208/packaged",
+    "diff_sha256": "467613365c18524a107ea17586220ab327e6b8140a47990df73fc3e5d0d0f973",
+    "direction": "reverse",
+    "exit_code": 0,
+    "id": "CVE-2026-38755",
+    "scope": "Source patch applicability only; dry run does not apply the advisory repair or execute BusyBox",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "54846a5dfe9e60b254497028cb6392a1524ea3540ddc262123406c0a85873773"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "additionalInstallScriptContentsQualified": false,
+  "archiveBodyRead": false,
+  "archiveReparsed": false,
+  "memberTextParsingOnly": true,
+  "noticeInventoryComplete": false,
+  "noticeSelectionScope": "LICENSE/COPYING/NOTICE/COPYRIGHT basenames and root README; candidate text, not legal clearance",
+  "patchedInstalledArtifactCorrespondenceEstablished": false,
+  "recordedMemberTypeCounts": {
+    "0": 1569,
+    "5": 34
+  },
+  "safeMemberFieldWhitelist": [
+    "path",
+    "type",
+    "bytes",
+    "mode",
+    "offset",
+    "payloadOffset",
+    "sha256"
+  ],
+  "savedInventory": {
+    "bytes": 326401,
+    "publicPath": "capture/members.jsonl",
+    "rows": 1603,
+    "sha256": "029a67ae60b8f00f81377bdd6336ff05dda29cd397b24e95354a33f7153b6383"
+  },
+  "savedNotices": [
+    {
+      "archivePath": "bash-5.3/README",
+      "bytes": 4848,
+      "publicPath": "capture/notice-text/0000.txt",
+      "retainedPath": "notice-text/0000.txt",
+      "sha256": "0dda3f5817ac4d88c4cc17ecbe42f05223db368fb353d88e01fcb7259a50fe07"
+    },
+    {
+      "archivePath": "bash-5.3/COPYING",
+      "bytes": 35147,
+      "publicPath": "capture/notice-text/0001.txt",
+      "retainedPath": "notice-text/0001.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "archivePath": "bash-5.3/lib/readline/COPYING",
+      "bytes": 35147,
+      "publicPath": "capture/notice-text/0002.txt",
+      "retainedPath": "notice-text/0002.txt",
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    {
+      "archivePath": "bash-5.3/examples/shellmath/LICENSE",
+      "bytes": 35281,
+      "publicPath": "capture/notice-text/0003.txt",
+      "retainedPath": "notice-text/0003.txt",
+      "sha256": "5908bd3b6f430bffa4f8a20290eebdd933b62e2213908b83da1230355f3e9c1a"
+    },
+    {
+      "archivePath": "bash-5.3/tests/COPYRIGHT",
+      "bytes": 367,
+      "publicPath": "capture/notice-text/0004.txt",
+      "retainedPath": "notice-text/0004.txt",
+      "sha256": "e649815d1b6becdc545dda87c91f1b65497ddf6461240b904b2d8511a63476fb"
+    }
+  ],
+  "schema": 1,
+  "totalNoticeBytes": 110790
+}

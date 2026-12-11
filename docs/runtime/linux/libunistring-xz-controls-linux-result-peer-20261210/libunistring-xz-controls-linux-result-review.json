@@ -1,0 +1,693 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualEvidence": {
+    "childResult": {
+      "bytes": 11106,
+      "sha256": "c94e8cbf9594161a23dc52860eb248c27f37035c059ec834fd8c5a27d679224c"
+    },
+    "outerResult": {
+      "bytes": 11306,
+      "sha256": "507ff786aa8590dd6cb47500cbbc54cb25f7817821cba0dec5c97ce2d9e5658a"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 228,
+      "sha256": "308009f26197984a0c2640435f1ebb1170bbb453bf4f55e047a1d486d67b6b52"
+    }
+  },
+  "actualStatus": "PASS_PORTABLE_CODEC_CONTROLS_ONLY",
+  "codecStatus": "XZ_CONTROLS_PASS_FOR_FIXED_SYNTHETIC_CASES",
+  "criticalBoundaries": {
+    "boundedDrainBytesOriginalToken": "131073",
+    "boundedDrainWritesOriginalToken": "3",
+    "decoderMemoryLimitError": "Memory usage limit exceeded",
+    "decoderMemoryLimitOriginalToken": "67108864",
+    "exactExpandedCapOriginalToken": "67108864",
+    "fixturePayloadIndependentlyOpenedByReviewer": false,
+    "maximumWriteBytesOriginalToken": "65536",
+    "oneOverLogicalOriginalToken": "67108865",
+    "oneOverRefusal": "expanded bytes including headers exceed cap",
+    "oneOverRetainedPrefixOriginalToken": "67108864",
+    "strictCheckNoneRefusedBeforeWrites": true
+  },
+  "decision": "NO_BLOCKING_SAVED_DATA_FINDINGS",
+  "distributionAllowed": false,
+  "historicalSourceLabelsPreserved": "Exact static case specifications and plan still say NOT_RUN. This new actual result is separate and does not rewrite them.",
+  "inputAndClosure": {
+    "beforeAfterEqualityLimit": "Does not prove exclusive access or absence of intermediate writes.",
+    "childTemporaryRootEmptyReported": true,
+    "closureScope": "Two observations of only the saved child leader PID and owned process group; no arbitrary descendant-clearance claim",
+    "fourChildInputsBeforeAfterExact": true,
+    "noFreshReviewerProcessOrFilesystemProbe": true,
+    "normalLeaderReaped": true,
+    "originalNumericCapsModified": false,
+    "originalOutputRestored": true,
+    "ownedProcessObservations": [
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-10T08:29:10.619349+00:00",
+        "ownedProcessGroupAbsent": true
+      },
+      {
+        "leaderAbsent": true,
+        "observedUTC": "2026-12-10T08:29:11.619679+00:00",
+        "ownedProcessGroupAbsent": true
+      }
+    ],
+    "signalsSent": [],
+    "sixteenOriginalNanosecondTokensPreservedPrivately": true,
+    "temporaryRootEmptyReported": true,
+    "tenOuterInputsBeforeAfterExact": true,
+    "timedOut": false
+  },
+  "kind": "IndependentSavedPortableLinuxXZControlsResultReview",
+  "newCustodyRows": 0,
+  "productAcceptance": false,
+  "provenance": {
+    "numericCatalogueIdentity": {
+      "bytes": 75163,
+      "sha256": "2c88042135a08d9ca1a314961d480d5a5291c618a5b14c7bbc78a91ad87b903d"
+    },
+    "numericRendering": "Reported original numeric facts are token strings taken from raw JSON, with source pointer/byte spans retained privately.",
+    "originalNumericTokens": 509,
+    "privateOmissions": [
+      "Operational paths and interpreter-module location",
+      "Filesystem identifiers and raw nanosecond values",
+      "Exception tracebacks",
+      "Raw argv/environment"
+    ],
+    "rawInputs": [
+      {
+        "bytes": 11306,
+        "role": "outer",
+        "sha256": "507ff786aa8590dd6cb47500cbbc54cb25f7817821cba0dec5c97ce2d9e5658a"
+      },
+      {
+        "bytes": 11106,
+        "role": "child",
+        "sha256": "c94e8cbf9594161a23dc52860eb248c27f37035c059ec834fd8c5a27d679224c"
+      },
+      {
+        "bytes": 1605,
+        "role": "case-01",
+        "sha256": "c79b9e9999384d81e8c1dedc49587912cddc38673328cfb8a9da2d123be8eaca"
+      },
+      {
+        "bytes": 1605,
+        "role": "case-02",
+        "sha256": "85fdf65551f506a2172eee07555685e64646f3b42d64baeb23b531229e0974c0"
+      },
+      {
+        "bytes": 1608,
+        "role": "case-03",
+        "sha256": "e9055026ad2a1884d096399244a3f7f69c1825f3867ffd309e1836c670f1522a"
+      },
+      {
+        "bytes": 2634,
+        "role": "case-04",
+        "sha256": "5c37566c56ed8d9ac365345b34b1d0ae4e58d2ce3f6544a6a6a9ee057f7cd1c8"
+      },
+      {
+        "bytes": 2694,
+        "role": "case-05",
+        "sha256": "18d1e576693543e64acbef8450b5d1e5dfbec119cf8853d939c3f36aeb242583"
+      },
+      {
+        "bytes": 2459,
+        "role": "case-06",
+        "sha256": "678a230d916a2debd61f249acee596c68e8b56a4fc5a641cc2f8a68abbec63e0"
+      },
+      {
+        "bytes": 2693,
+        "role": "case-07",
+        "sha256": "ab4496fb9ff9d2eed291e364d97d331ed6b98983000ff06b0f727870ea5b4116"
+      },
+      {
+        "bytes": 2704,
+        "role": "case-08",
+        "sha256": "26917cdf305cf47087d5ecbc2cba249582133acc59c3c878e5c446c18b61980d"
+      },
+      {
+        "bytes": 2793,
+        "role": "case-09",
+        "sha256": "5bf3f44589c0916770221d73aee2ef6ab36eed1896d9a260cad6fb7906f216f8"
+      },
+      {
+        "bytes": 2483,
+        "role": "case-10",
+        "sha256": "f219fa03137906db0baf521c953355846c1401cad30d33c54d3c76ab9ed7d9de"
+      },
+      {
+        "bytes": 1639,
+        "role": "case-11",
+        "sha256": "db58e63ac97ef744cebb3b014912ed6f9ce6b5ad181e8b0dccbdac6d16af1399"
+      },
+      {
+        "bytes": 2667,
+        "role": "case-12",
+        "sha256": "9e6563bbf95025d0cf056164bdbeb60a3ec1aaab1920298191c5daa276fa7561"
+      },
+      {
+        "bytes": 1618,
+        "role": "case-13",
+        "sha256": "b4076ae0b8038a971802a3526c2fc6ec36aea365342c8b3e48aff060d733f10d"
+      },
+      {
+        "bytes": 2504,
+        "role": "case-14",
+        "sha256": "79bac36172cc80a87cfbd7dc5b312ed98eae3b02604b4845dac9b327db736f06"
+      },
+      {
+        "bytes": 2552,
+        "role": "case-15",
+        "sha256": "034e8f07c04e1dc8ff5741dea03741c1ab8845cf157ca02d0ca9fdb84a214bd9"
+      },
+      {
+        "bytes": 2557,
+        "role": "case-16",
+        "sha256": "e3d73a915ded9710ff23ad436079eaf7f6913f2c0e8ef9dec96acc59940a5a04"
+      },
+      {
+        "bytes": 8436,
+        "role": "plan",
+        "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+      },
+      {
+        "bytes": 4180,
+        "role": "entry",
+        "sha256": "c0a14a03d5dbe355d8b0f52ff69f4c38c4673187bfc237e207543e39507ddc92"
+      },
+      {
+        "bytes": 6676,
+        "role": "case-specifications",
+        "sha256": "a74877d00f4c5c3bf04addfc6878f7b7cf92ceb21ae3afce0a8dd8d98652c821"
+      },
+      {
+        "bytes": 0,
+        "role": "stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 228,
+        "role": "stdout.txt",
+        "sha256": "308009f26197984a0c2640435f1ebb1170bbb453bf4f55e047a1d486d67b6b52"
+      }
+    ],
+    "rootDurablePacket": "Root reports the separately retained original92-file packet and manifest a8a9ad79; no ZIP or fixture in that packet was opened by reviewer.",
+    "savedCorrespondenceProofIdentity": {
+      "bytes": 16805,
+      "sha256": "e4d603c8b8fcd18d63bf983d2adfe82e864bff1406b1d46c308e41e43e0a3aea"
+    }
+  },
+  "results": {
+    "afterCheckFailure": null,
+    "cases": [
+      {
+        "case": "crc32",
+        "compressedBytesReadOriginalToken": "188",
+        "elapsedSecondsOriginalToken": "0.0028681080002570525",
+        "exception": null,
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 1605,
+          "sha256": "c79b9e9999384d81e8c1dedc49587912cddc38673328cfb8a9da2d123be8eaca"
+        },
+        "singleStreamVerified": true,
+        "sourcePointers": {
+          "caseIdentity": "/cases/0/resultIdentity",
+          "caseResultRole": "case-01",
+          "outerValidation": "/harnessResultValidation/caseRecords/0"
+        },
+        "stage": "COMPLETE",
+        "status": "EXPECTED_SINGLE_STREAM_SUCCESS",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "crc64",
+        "compressedBytesReadOriginalToken": "192",
+        "elapsedSecondsOriginalToken": "0.0017056999931810424",
+        "exception": null,
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 1605,
+          "sha256": "85fdf65551f506a2172eee07555685e64646f3b42d64baeb23b531229e0974c0"
+        },
+        "singleStreamVerified": true,
+        "sourcePointers": {
+          "caseIdentity": "/cases/1/resultIdentity",
+          "caseResultRole": "case-02",
+          "outerValidation": "/harnessResultValidation/caseRecords/1"
+        },
+        "stage": "COMPLETE",
+        "status": "EXPECTED_SINGLE_STREAM_SUCCESS",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "sha256",
+        "compressedBytesReadOriginalToken": "216",
+        "elapsedSecondsOriginalToken": "0.0019978729978902265",
+        "exception": null,
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 1608,
+          "sha256": "e9055026ad2a1884d096399244a3f7f69c1825f3867ffd309e1836c670f1522a"
+        },
+        "singleStreamVerified": true,
+        "sourcePointers": {
+          "caseIdentity": "/cases/2/resultIdentity",
+          "caseResultRole": "case-03",
+          "outerValidation": "/harnessResultValidation/caseRecords/2"
+        },
+        "stage": "COMPLETE",
+        "status": "EXPECTED_SINGLE_STREAM_SUCCESS",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "check-none",
+        "compressedBytesReadOriginalToken": "184",
+        "elapsedSecondsOriginalToken": "0.0039649179961998016",
+        "exception": {
+          "message": "XZ integrity check is outside the fixed allowed set",
+          "type": "Refusal"
+        },
+        "expandedBytesOriginalToken": "0",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "0",
+        "rawIdentity": {
+          "bytes": 2634,
+          "sha256": "5c37566c56ed8d9ac365345b34b1d0ae4e58d2ce3f6544a6a6a9ee057f7cd1c8"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/3/resultIdentity",
+          "caseResultRole": "case-04",
+          "outerValidation": "/harnessResultValidation/caseRecords/3"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "0"
+      },
+      {
+        "case": "truncated-footer",
+        "compressedBytesReadOriginalToken": "187",
+        "elapsedSecondsOriginalToken": "0.0029010380094405264",
+        "exception": {
+          "message": "truncated XZ stream before complete EOF",
+          "type": "Refusal"
+        },
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 2694,
+          "sha256": "18d1e576693543e64acbef8450b5d1e5dfbec119cf8853d939c3f36aeb242583"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/4/resultIdentity",
+          "caseResultRole": "case-05",
+          "outerValidation": "/harnessResultValidation/caseRecords/4"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "corrupt-footer",
+        "compressedBytesReadOriginalToken": "188",
+        "elapsedSecondsOriginalToken": "0.00350108600105159",
+        "exception": {
+          "message": "Corrupt input data",
+          "type": "LZMAError"
+        },
+        "expandedBytesOriginalToken": "0",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "0",
+        "rawIdentity": {
+          "bytes": 2459,
+          "sha256": "678a230d916a2debd61f249acee596c68e8b56a4fc5a641cc2f8a68abbec63e0"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/5/resultIdentity",
+          "caseResultRole": "case-06",
+          "outerValidation": "/harnessResultValidation/caseRecords/5"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "0"
+      },
+      {
+        "case": "concatenated",
+        "compressedBytesReadOriginalToken": "376",
+        "elapsedSecondsOriginalToken": "0.003251117988838814",
+        "exception": {
+          "message": "concatenated XZ stream or trailing compressed bytes refused",
+          "type": "Refusal"
+        },
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 2693,
+          "sha256": "ab4496fb9ff9d2eed291e364d97d331ed6b98983000ff06b0f727870ea5b4116"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/6/resultIdentity",
+          "caseResultRole": "case-07",
+          "outerValidation": "/harnessResultValidation/caseRecords/6"
+        },
+        "stage": "SINGLE_STREAM_TERMINATION_CHECK",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "trailing-buffered",
+        "compressedBytesReadOriginalToken": "189",
+        "elapsedSecondsOriginalToken": "0.0029453559982357547",
+        "exception": {
+          "message": "concatenated XZ stream or trailing compressed bytes refused",
+          "type": "Refusal"
+        },
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 2704,
+          "sha256": "26917cdf305cf47087d5ecbc2cba249582133acc59c3c878e5c446c18b61980d"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/7/resultIdentity",
+          "caseResultRole": "case-08",
+          "outerValidation": "/harnessResultValidation/caseRecords/7"
+        },
+        "stage": "SINGLE_STREAM_TERMINATION_CHECK",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "trailing-unread",
+        "compressedBytesReadOriginalToken": "188",
+        "elapsedSecondsOriginalToken": "0.0030056169925956056",
+        "exception": {
+          "message": "unread trailing bytes after the single XZ stream refused",
+          "type": "Refusal"
+        },
+        "expandedBytesOriginalToken": "10240",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "10240",
+        "rawIdentity": {
+          "bytes": 2793,
+          "sha256": "5bf3f44589c0916770221d73aee2ef6ab36eed1896d9a260cad6fb7906f216f8"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/8/resultIdentity",
+          "caseResultRole": "case-09",
+          "outerValidation": "/harnessResultValidation/caseRecords/8"
+        },
+        "stage": "SINGLE_STREAM_TERMINATION_CHECK",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1"
+      },
+      {
+        "case": "decoder-memory-limit",
+        "compressedBytesReadOriginalToken": "84",
+        "elapsedSecondsOriginalToken": "0.19713490300637204",
+        "exception": {
+          "message": "Memory usage limit exceeded",
+          "type": "LZMAError"
+        },
+        "expandedBytesOriginalToken": "0",
+        "logicalInputBytesOriginalToken": "32",
+        "maximumWriteBytesOriginalToken": "0",
+        "rawIdentity": {
+          "bytes": 2483,
+          "sha256": "f219fa03137906db0baf521c953355846c1401cad30d33c54d3c76ab9ed7d9de"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/9/resultIdentity",
+          "caseResultRole": "case-10",
+          "outerValidation": "/harnessResultValidation/caseRecords/9"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "0"
+      },
+      {
+        "case": "expanded-exact-cap",
+        "compressedBytesReadOriginalToken": "9892",
+        "elapsedSecondsOriginalToken": "0.7752717310067965",
+        "exception": null,
+        "expandedBytesOriginalToken": "67108864",
+        "logicalInputBytesOriginalToken": "67108864",
+        "maximumWriteBytesOriginalToken": "65536",
+        "rawIdentity": {
+          "bytes": 1639,
+          "sha256": "db58e63ac97ef744cebb3b014912ed6f9ce6b5ad181e8b0dccbdac6d16af1399"
+        },
+        "singleStreamVerified": true,
+        "sourcePointers": {
+          "caseIdentity": "/cases/10/resultIdentity",
+          "caseResultRole": "case-11",
+          "outerValidation": "/harnessResultValidation/caseRecords/10"
+        },
+        "stage": "COMPLETE",
+        "status": "EXPECTED_SINGLE_STREAM_SUCCESS",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1024"
+      },
+      {
+        "case": "expanded-one-over",
+        "compressedBytesReadOriginalToken": "9892",
+        "elapsedSecondsOriginalToken": "0.752421017998131",
+        "exception": {
+          "message": "expanded bytes including headers exceed cap",
+          "type": "Refusal"
+        },
+        "expandedBytesOriginalToken": "67108864",
+        "logicalInputBytesOriginalToken": "67108865",
+        "maximumWriteBytesOriginalToken": "65536",
+        "rawIdentity": {
+          "bytes": 2667,
+          "sha256": "9e6563bbf95025d0cf056164bdbeb60a3ec1aaab1920298191c5daa276fa7561"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/11/resultIdentity",
+          "caseResultRole": "case-12",
+          "outerValidation": "/harnessResultValidation/caseRecords/11"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "1024"
+      },
+      {
+        "case": "bounded-drain",
+        "compressedBytesReadOriginalToken": "148",
+        "elapsedSecondsOriginalToken": "0.003442928005824797",
+        "exception": null,
+        "expandedBytesOriginalToken": "131073",
+        "logicalInputBytesOriginalToken": "131073",
+        "maximumWriteBytesOriginalToken": "65536",
+        "rawIdentity": {
+          "bytes": 1618,
+          "sha256": "b4076ae0b8038a971802a3526c2fc6ec36aea365342c8b3e48aff060d733f10d"
+        },
+        "singleStreamVerified": true,
+        "sourcePointers": {
+          "caseIdentity": "/cases/12/resultIdentity",
+          "caseResultRole": "case-13",
+          "outerValidation": "/harnessResultValidation/caseRecords/12"
+        },
+        "stage": "COMPLETE",
+        "status": "EXPECTED_SINGLE_STREAM_SUCCESS",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "3"
+      },
+      {
+        "case": "wrong-lzma-alone",
+        "compressedBytesReadOriginalToken": "148",
+        "elapsedSecondsOriginalToken": "0.0034004939952865243",
+        "exception": {
+          "message": "Input format not supported by decoder",
+          "type": "LZMAError"
+        },
+        "expandedBytesOriginalToken": "0",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "0",
+        "rawIdentity": {
+          "bytes": 2504,
+          "sha256": "79bac36172cc80a87cfbd7dc5b312ed98eae3b02604b4845dac9b327db736f06"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/13/resultIdentity",
+          "caseResultRole": "case-14",
+          "outerValidation": "/harnessResultValidation/caseRecords/13"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "0"
+      },
+      {
+        "case": "wrong-gzip",
+        "compressedBytesReadOriginalToken": "185",
+        "elapsedSecondsOriginalToken": "0.002453460998367518",
+        "exception": {
+          "message": "Input format not supported by decoder",
+          "type": "LZMAError"
+        },
+        "expandedBytesOriginalToken": "0",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "0",
+        "rawIdentity": {
+          "bytes": 2552,
+          "sha256": "034e8f07c04e1dc8ff5741dea03741c1ab8845cf157ca02d0ca9fdb84a214bd9"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/14/resultIdentity",
+          "caseResultRole": "case-15",
+          "outerValidation": "/harnessResultValidation/caseRecords/14"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "0"
+      },
+      {
+        "case": "wrong-raw",
+        "compressedBytesReadOriginalToken": "10240",
+        "elapsedSecondsOriginalToken": "0.0032010020076995715",
+        "exception": {
+          "message": "Input format not supported by decoder",
+          "type": "LZMAError"
+        },
+        "expandedBytesOriginalToken": "0",
+        "logicalInputBytesOriginalToken": "10240",
+        "maximumWriteBytesOriginalToken": "0",
+        "rawIdentity": {
+          "bytes": 2557,
+          "sha256": "e3d73a915ded9710ff23ad436079eaf7f6913f2c0e8ef9dec96acc59940a5a04"
+        },
+        "singleStreamVerified": false,
+        "sourcePointers": {
+          "caseIdentity": "/cases/15/resultIdentity",
+          "caseResultRole": "case-16",
+          "outerValidation": "/harnessResultValidation/caseRecords/15"
+        },
+        "stage": "BOUNDED_XZ_DECODE",
+        "status": "EXPECTED_ORIGINAL_REFUSAL",
+        "temporaryClosed": true,
+        "writeCountOriginalToken": "0"
+      }
+    ],
+    "childWaitAndCleanupElapsedSecondsOriginalToken": "1.873847968003247",
+    "codecCallsOriginalToken": "16",
+    "controlGroupsOriginalToken": "11",
+    "elapsedSecondsOriginalToken": "1.8044439229997806",
+    "expectedRefusalCountDerived": 11,
+    "firstFailure": null,
+    "firstOriginalFailurePreservedFalseMeaning": "No unexpected first failure occurred. Eleven expected codec exceptions are preserved in the original case records; no older history is erased.",
+    "optionalChecksNotRunOriginalToken": "0",
+    "outerElapsedSecondsOriginalToken": "2.8852034699957585",
+    "passedCasesOriginalToken": "16",
+    "positiveCaseCountDerived": 5,
+    "returnCodeOriginalToken": "0",
+    "unexpectedFailure": false
+  },
+  "reviewerActions": {
+    "GitOrNetworkQueries": 0,
+    "canonicalMutation": false,
+    "codecOrTestRuns": 0,
+    "fixtureOrArchiveOrNoticePayloadReads": 0,
+    "resourceOrProcessProbes": 0,
+    "targetImportCompile": 0
+  },
+  "rootAttributedCustody": {
+    "accepted": 239,
+    "remaining": 27,
+    "total": 266
+  },
+  "runtimeQualification": {
+    "CRC32Supported": true,
+    "CRC64Supported": true,
+    "MacPinnedXcodeCompatibility": "NOT_RUN",
+    "SHA256Supported": true,
+    "deniedProcessAttemptsOriginalToken": "0",
+    "forecastsAreNotHardQuotas": true,
+    "linuxOnly": true,
+    "networkAttemptsOriginalToken": "0",
+    "originalReferenceAuthentication": false,
+    "productionCollectorAcceptance": false,
+    "pythonVersion": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "realArchiveOrTarInspection": false,
+    "sharedGCPOrMacReservationUsed": false
+  },
+  "schemaVersion": 1,
+  "scope": "One original portable Linux synthetic XZ control execution; no target replay by reviewer.",
+  "scopeLimits": [
+    "No real archive/reference authentication, HTTP, tar parsing or custody acceptance.",
+    "No unsupported-check-ID or no-progress fault injection.",
+    "No compressed8MiB crossing or exhaustive corruption coverage.",
+    "No execution of production collector main570/600 or forced timeout/TERM/KILL path.",
+    "No Mac pinned-Xcode compatibility transfer.",
+    "RAM forecast is not an RSS measurement or hard quota; no new resource fit claim.",
+    "Before/after equality does not establish exclusive access or absence of intermediate writes."
+  ],
+  "sourceBindings": {
+    "baselineSourcePeerSHA256": "3e8ac35544cc2142b83fe1452f58b8dda6aa5d25bc6ec2b72a5517fc2941b887",
+    "driver": {
+      "bytes": 35977,
+      "sha256": "d06fd3ab999e360cefd7909e498e9d7fc07444c9aa07402695baeca4cd9ffea2"
+    },
+    "entry": {
+      "bytes": 4180,
+      "sha256": "c0a14a03d5dbe355d8b0f52ff69f4c38c4673187bfc237e207543e39507ddc92"
+    },
+    "outerSourceAndPeer": "Root-attributed closed outer deec6180 / plan3cc74f6f / peer582c416d, not re-audited here.",
+    "plan": {
+      "bytes": 8436,
+      "sha256": "e1a8c767e82c051fb468e8fa34efbc8ddd1b8609e944d2be9f2a532486d46f24"
+    },
+    "portableSourcePeerSHA256": "d8cee11f49b003d8eaaa1da93400205bd6f3f4467c5f2839add2c0295c02fe95",
+    "rootAdmissionIdentity": {
+      "bytes": 1471,
+      "scope": "Identity compared with root handoff; no new admission made.",
+      "sha256": "deb0fbd04d31edb9817bb23dee15c97aa278ddf11a328679bceea249ceddfedd"
+    },
+    "wholeOriginalCollector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    }
+  },
+  "sourceCommit": null,
+  "state": "CLOSED_SAVED_DATA_ONLY_PEER"
+}

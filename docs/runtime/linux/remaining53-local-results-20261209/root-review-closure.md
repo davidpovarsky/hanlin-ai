@@ -1,0 +1,7 @@
+# Root acceptance of 53 original local source records
+
+The frozen306-file safe actual-result tranche and seven-file safe independent review are retained byte-for-byte. All53 source records have saved API/Git/recipe-hash consistency, and the accepted referenced source count advances from148 to201 of266. The65 unresolved rows,32 archive filename hints and15 excluded declarations remain explicit. GCC30+15 selections are disjoint and their shared excluded archive is counted once. Previous snapshots and source-time authorization remain unchanged.
+
+The public sibling is not descended from private48054. It preserves286 exact source/API captures and seven reviewed whitelisted projections. All42 outer raw records, private retention-reader source and the private peer directory remain private. The published outerTimedOut=false values are expressly derived from saved success, empty deadline actions and elapsed time below the original bound. No original failure or pending label is overwritten.
+
+This intake made no network request and repeated no collector or functional test. G0/G1/G6, complete corresponding source, licensing, source-to-binary correspondence, security, physical device and both-product acceptance remain open. Seventeen original desktop Host fixtures have passed with closed independent reviews. The prior8a1 publication closure was already canonical; a new fresh publication audit is still required.

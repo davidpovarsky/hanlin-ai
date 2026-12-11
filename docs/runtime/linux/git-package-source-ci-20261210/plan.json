@@ -1,0 +1,285 @@
+{
+  "G0Approved": false,
+  "G1Approved": false,
+  "G6Approved": false,
+  "actualCollectionAuthorized": false,
+  "aportsRecipeSHA256": "a15eca3af0e6ae396dbff7e3ba96374f1225d889a3e45c91c3742da5fe07fc02",
+  "aportsRevision": "f2a107417b574d025cbde2a6631fbc54017d6a85",
+  "archiveFilename": "git-2.56.1.tar.xz",
+  "archiveFitWithinOriginalCapsEstablished": false,
+  "archiveReadsOrParses": 0,
+  "archiveRootObserved": false,
+  "authenticatorCalls": 0,
+  "bounds": {
+    "alternateURLs": 0,
+    "closeoutReserveSeconds": 30,
+    "errorResponsePrefixBytes": 65536,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytesIncludingAllHeadersAndPadding": 67108864,
+    "maximumHTTPHeaderBytes": 65536,
+    "maximumHTTPRequests": 1,
+    "maximumInventoryBytes": 8388608,
+    "maximumNoticeBytes": 4194304,
+    "maximumNoticeFileBytes": 262144,
+    "maximumNoticeFiles": 32,
+    "maximumOwnedStorageBytes": 100663296,
+    "maximumPhysicalHeadersAndLogicalMembersEach": 10000,
+    "outerTotalDeadlineSeconds": 600,
+    "redirects": 0,
+    "requestDeadlineSeconds": 120,
+    "retries": 0,
+    "workDeadlineSeconds": 570
+  },
+  "boundsAreCapsNotObservedSizes": true,
+  "buildInputCompletenessEstablished": false,
+  "closedOriginalGitPackageSource": {
+    "collector": {
+      "bytes": 35383,
+      "sha256": "16ac93621bd806a9a6b004005e83b88cf033cfe23dc846d4131693c928be5bee"
+    },
+    "entry": {
+      "bytes": 3929,
+      "sha256": "ec4dc3d02e6b3c3ecfc2dc3e7d4f43eb68c6643cc4bfe8dab0632c8748d10b18"
+    },
+    "plan": {
+      "bytes": 8490,
+      "sha256": "2153f61dd1a7332640a2fe597accb3be739db0f91e2a0abac88f5a592a87a575"
+    },
+    "referenceBindings": {
+      "bytes": 2802,
+      "sha256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5"
+    },
+    "sourcePeer": {
+      "bytes": 17551,
+      "sha256": "d7e664b63dbac8c006147332afb770050e3658b0d335545b9f997e592f90dcd5"
+    }
+  },
+  "collectorSHA256": "d884813bcb94c0b4b2d8964cda424abcacafe5056182365bb64814355cda1119",
+  "completeCorrespondingSource": false,
+  "currentAuthority": {
+    "accepted": 240,
+    "basis": "Root-supplied current task context; no current Git/accepted-set query. Historical donor authority remains unchanged in original inputs.",
+    "newRows": 0,
+    "total": 266,
+    "unresolved": 26
+  },
+  "declaredLicenseExpression": "GPL-2.0-only",
+  "declaredLicenseIsClearance": false,
+  "distributionAllowed": false,
+  "exactReferenceRecovery": {
+    "bytes": 647032,
+    "completeBodiesAvailableLocally": true,
+    "currentTransportDoesNotReexecuteAuthenticator": true,
+    "documents": 7,
+    "freeze": {
+      "bytes": 2053,
+      "sha256": "dc3d640c5f2049ed88ffcc4efa3acc3741b2846f9b8c6fdc071b588bb9bdbdd4"
+    },
+    "report": {
+      "bytes": 16879,
+      "sha256": "a95fb36ef715a1229d0f0bc4d935725847bb53b29f8257b2b9a85a2cb316931e"
+    }
+  },
+  "expectedArchiveBytes": null,
+  "expectedArchiveSHA256": null,
+  "expectedExpandedBytes": null,
+  "expectedRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "expectedRootDirectory": "git-2.56.1",
+  "expectedRootQualification": "UNOBSERVED_FIXED_FILENAME_DERIVED_POLICY",
+  "expectedSHA512": "61b657e0b852f4e0a6a84af77d1e296b60bd6308a75014fc49fc83fda17052143d05bb4bfb521b3aceca7aa32a2f3a98cee6b4852c8dcc7ae481645480671a4c",
+  "fixedLiteralSubstitutionCounts": {
+    "pkgverInSelectedURL": 1
+  },
+  "fixedSourcePolicySHA256": "cb6988611c172ba5265d34e24943453a46ec67e294763f3759642ce15cccdb32",
+  "futurePaths": "NOT_PROBED_OR_CREATED",
+  "genuineReferenceLeafObjectID": null,
+  "genuineReferenceObjectAvailability": "UNBOUND. Complete saved metadata is not a substitute for the exact native Git objects required by the unchanged fourteen reference reads.",
+  "genuineReferenceObjectPayloadBytes": null,
+  "genuineReferencePackIdentity": null,
+  "genuineReferencePackObjectCount": null,
+  "historicalPriorUseStatus": "UNKNOWN_NO_EXACT_ACTUAL_STATUS_RECORD_RECOVERED",
+  "historicalProfilesAndAttemptsQualification": "The original GCP Git-package source preparation, prior compatibility blocker and historical Mac-template lineage remain immutable. Historical prior-use status stays UNKNOWN; this distinct hosted profile is NOT_RUN. No automatic retry or fallback and no first-ever Git package execution claim.",
+  "hostedBindingMechanismLineage": {
+    "fourLiteralJournal": {
+      "bytes": 2381,
+      "sha256": "5df1f4b9354a9bdf340bb47fd717ca60eec6659d4c30e400f420a54e6363ee4d"
+    },
+    "freeze": {
+      "bytes": 5023,
+      "sha256": "42f49d2f37a7fbe4f783890ba02ca8f17bca61bc80e469e40dee9bf34fd8e05e"
+    },
+    "scope": "Closed fixed hosted namespace/interpreter/entry adaptation only; no current runtime or archive acceptance.",
+    "sourcePeer": {
+      "bytes": 16968,
+      "sha256": "9b73974445d2f6fe0ee49ee46161fabcf5f9d314a907d0acc565c6f6ff905a37"
+    }
+  },
+  "hostedInterpreterAndCodecQualification": "UNKNOWN for the future selected hosted Git package run. Closed historical XZ controls and other package executions do not assert this profile ran.",
+  "immediateXZDonor": {
+    "closedSourcePeer": {
+      "bytes": 25425,
+      "sha256": "9bd9a66b7f26ee59d390031fe944351cd1c138170d0ff1e7a7965ec71b09b348"
+    },
+    "collector": {
+      "bytes": 34853,
+      "sha256": "4abb4f515fca377b79b8de3f6ed84fa4601f8fcc2fb7f07b80f5f27cd9b9465c"
+    },
+    "plan": {
+      "bytes": 6661,
+      "sha256": "3d366ffc22fa55c65b003f10726ed4b5bb3e88954f6ba424aa0a55b1ab9317af"
+    }
+  },
+  "inheritedCurrentAuthorityQualification": "The byte-exact currentAuthority block is historical donor context at240/266/26. It is not current authority for this hosted preparation. The separate rootAssignmentContext records the root-supplied243/266/23 assignment only; this source preparation accepts0 rows.",
+  "inheritedMacFieldsQualification": "originalMacTemplate remains byte-exact historical donor provenance. The original GCP profile and its statements are historical; sourceRepository, expectedRepository and runtimeHostSelection govern the newly selected hosted profile.",
+  "inheritedPolicyQualification": "Byte-exact fixed-source-policy.json retains the historical initial GCP rootPolicyAuthority. The selected hosted route is explicit here; the same filename-derived unobserved root policy, original single-GET/HTTP200/zero-follow/zero-retry policy, XZ policy and every guard remain unchanged.",
+  "inheritedPreparationCountersQualification": "Original preparation counters and numerical-lexeme text describe their frozen donor scope. Current retained copies are exact saved bytes; no original authentication or native export is replayed.",
+  "installedPackagesInClosedLedger": [
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "git",
+      "version": "2.56.1-r0"
+    },
+    {
+      "architecture": "aarch64",
+      "declaredLicenseExpression": "GPL-2.0-only",
+      "name": "git-init-template",
+      "version": "2.56.1-r0"
+    }
+  ],
+  "interpreter": "/usr/bin/python3",
+  "ledgerReference": {
+    "bytes": 613061,
+    "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+    "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+    "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+    "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+  },
+  "legalClearance": false,
+  "nativeExporterPrepared": false,
+  "networkRequestsExecuted": 0,
+  "newCustodyRows": 0,
+  "newProfileActualStatus": "NOT_RUN",
+  "noticeInventoryComplete": false,
+  "originalBuildDirectoryDeclarations": [],
+  "originalMacTemplate": {
+    "closedPeer": {
+      "bytes": 18520,
+      "sha256": "ce9f986e9bda81a3b204782923d37993d871ba05d47205e31f4977a396a4b3a7"
+    },
+    "collector": {
+      "bytes": 31938,
+      "sha256": "dcb268ed9bbcf6d5db62c332126c403a90e4a1e6b1dc8f47c55f3e9c8a5c6955"
+    },
+    "plan": {
+      "bytes": 7285,
+      "sha256": "2da79273eae140f59a795d6287b4adb662ad9dc9af4561af97102849e874e632"
+    }
+  },
+  "originalRecordNumericalLexemesPreserved": "Exact original six metadata bodies and shared ledger identities remain unchanged; no export/read/authenticator replay in this preparation.",
+  "otherInputCustodyScope": "This operation only; no global missing/absence claim or overwrite of existing custody.",
+  "otherInputsNotCollectedByThisOperation": [
+    {
+      "declaredSHA512": "89528cdd14c51fd568aa61cf6c5eae08ea0844e59f9af9292da5fc6c268261f4166017d002d494400945e248df6b844e2f9f9cd2d9345d516983f5a110e4c42a",
+      "filename": "git-daemon.initd",
+      "priorCustody": "NOT_REASSESSED"
+    },
+    {
+      "declaredSHA512": "fbf1f425206a76e2a8f82342537ed939ff7e623d644c086ca2ced5f69b36734695f9f80ebda1728f75a94d6cd2fcb71bf845b64239368caab418e4d368c141ec",
+      "filename": "git-daemon.confd",
+      "priorCustody": "NOT_REASSESSED"
+    }
+  ],
+  "outerPrepared": false,
+  "outerSourcePreparationState": "NOT_AUTHORED_IN_THIS_PROFILE; root must separately reuse and bind the existing original UNIT7 hosted supervisor.",
+  "outputDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-execution-ff770f81-r1",
+  "plannedOwnedStorageAndMarginBytes": 167772160,
+  "positiveReferenceAuthentication": "NOT_RUN",
+  "priorBlocker": {
+    "bytes": 14457,
+    "preservedUnchanged": true,
+    "resolution": "Root selected only the exact installed-set2, local-token-vector2 and checksum-table3 metadata changes plus fixed unobserved root and initial GCP identity bindings.",
+    "sha256": "b1ffa5cc70f640979b652808b19ddf7c21f63a28f315f4487205a9085ecff1c2"
+  },
+  "productAcceptance": false,
+  "proposedOuterDirectory": "/home/runner/work/hanlin-ai/hanlin-linux-git-package-ci-dispatch-ff770f81-r1",
+  "prospectiveExternalSentinelSeconds": 660,
+  "rawBuilddirDeclaration": null,
+  "rawRecipeSourceDeclaration": "source=\"https://www.kernel.org/pub/software/scm/git/git-$pkgver.tar.xz\n\tgit-daemon.initd\n\tgit-daemon.confd\n\t\"",
+  "recipeEvidenceCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+  "referenceBindingsSHA256": "51a6ce8238c81baba18cbcfb1049435e92d4a477873f086e24b1776408550dd5",
+  "remainingRecipeInputsNotCollected": 2,
+  "resourceAdmission": "NOT_GRANTED_BY_SOURCE. Original fixed96MiB owned+64MiB margin/1GiB forecast and root admission policy unchanged.",
+  "rootAssignmentContext": {
+    "accepted": 243,
+    "basis": "Root-supplied assignment context; no new accepted-set query or decision.",
+    "newRows": 0,
+    "qualification": "This context may become historical while root completes independent intake.",
+    "total": 266,
+    "unresolved": 23
+  },
+  "rootRAMForecastBytes": 1073741824,
+  "rootSelectionDoesNotAuthorizeActual": true,
+  "routeSelection": "Root explicitly selected this separate Git package hosted profile from the closed original Git package collector and closed hosted binding mechanism. Source preparation alone grants no actual operation.",
+  "runtimeHostSelection": {
+    "initialRoute": true,
+    "interpreter": "/usr/bin/python3",
+    "provider": "GitHub Actions hosted Linux",
+    "readinessEstablished": false,
+    "reservationCreated": false,
+    "resourceAdmissionGranted": false,
+    "runnerLabel": "ubuntu-24.04"
+  },
+  "runtimeSourceCommitBinding": "UNBOUND_GIT_HOSTED_SOURCE",
+  "schema": 1,
+  "selectedSourceParentContext": {
+    "commit": "cd77d76632486db6da6a53f5e1809f29abcf9efa",
+    "qualification": "Root-supplied assignment context only. Root must freshly verify the actual canonical parent before any genuine stage. This preparation changes no custody and does not imply the context remains current."
+  },
+  "sourceBaseAuthority": "Runtime source commit GIT_HOSTED_SOURCE and its actual publication parent remain UNBOUND until root genuine publication. Preparation context is not runtime HEAD authority.",
+  "sourceBaseCommit": null,
+  "sourceCodeExecuted": false,
+  "sourceCommit": null,
+  "sourceCustodyAccepted": false,
+  "sourceFilename": "collect_git_package_source.py",
+  "sourcePrefix": "docs/runtime/linux/git-package-source-ci-20261210",
+  "sourceRepository": "/home/runner/work/hanlin-ai/hanlin-ai",
+  "state": "SOURCE_ONLY_GIT_PACKAGE_INITIAL_HOSTED_PROFILE_NOT_RUN",
+  "staticLocalInputsNotCollected": 2,
+  "targetImports": 0,
+  "testsExecuted": 0,
+  "unit": "UNIT7_GIT_PACKAGE_ORIGINAL_SOURCE_ARCHIVE_HOSTED_R1",
+  "url": "https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz",
+  "wholeChecksumUniverseRows": 3,
+  "workflowCommit": null,
+  "xzCodecPolicy": {
+    "allowedIntegrityChecks": [
+      "CRC32",
+      "CRC64",
+      "SHA256"
+    ],
+    "alternateCodecOrAutomaticFallback": false,
+    "anyTrailingBytesAllowed": false,
+    "checkNoneAllowed": false,
+    "codecActualAndControls": "NOT_RUN",
+    "concatenatedStreamsAllowed": false,
+    "decoder": "lzma.LZMADecompressor",
+    "decoderMemoryLimitBytes": 67108864,
+    "decoderMemoryLimitIsProcessRSSQuota": false,
+    "expandedOverflowProbeBytes": 1,
+    "format": "FORMAT_XZ",
+    "inputChunkBytes": 65536,
+    "integrityCheckMustBeSupportedByRuntime": true,
+    "maximumCompressedBytes": 8388608,
+    "maximumExpandedBytes": 67108864,
+    "maximumOutputChunkBytes": 65536,
+    "originalSignalsAndDeadlineEnvelopeUnchanged": true,
+    "rawXZHeaderParser": false,
+    "schemaVersion": 1,
+    "singleStreamRequired": true,
+    "truncationAllowed": false,
+    "unknownOrUnsupportedChecksAllowed": false
+  },
+  "xzControlsExecuted": false,
+  "xzControlsExecutedMeaning": "No controls were executed or replayed in this preparation. Byte-identical original XZ source and its closed source review are retained."
+}

@@ -1,0 +1,132 @@
+{
+  "argv": [
+    "/usr/bin/nice",
+    "-n",
+    "19",
+    "/usr/bin/time",
+    "-l",
+    "-o",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/receipts/mac1-0804-warmup-01-native.time.log",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/native-retained/build/out/Products/Release/HanlinLinuxUpstreamPOC",
+    "benchmark",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/active-roots/mac1-0804-warmup-01-native",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/workload.sh",
+    "/Users/m1/builds/hanlin-linux-benchmark-0804-ff770f81/expected.txt"
+  ],
+  "authenticatedPackageRevision": "12384d711b95fce50da5ec43acba78e3be45c0b6",
+  "bootMs": 252.87579100000002,
+  "clock": "monotonic",
+  "clockImplementation": "original run_poc.invoke time.monotonic around Popen/wait; post-launcher watchdog reconciliation excluded",
+  "concurrency": 1,
+  "conditions": {
+    "batteryPercent": null,
+    "cacheState": "warm",
+    "hostSnapshot": {
+      "bytes": 1457,
+      "path": "receipts/conditions/conditions-01.json",
+      "sha256": "9b0564a1a27bbbccbd2247d6f078a96d76f53b45bc8301da92eaa6c11656855a"
+    },
+    "lowPowerMode": false,
+    "networkState": "Offline arithmetic workload; network and egress policy not exercised",
+    "powerState": "Now drawing from 'AC Power'",
+    "thermalState": "UNAVAILABLE: pmset reports no recorded thermal telemetry"
+  },
+  "cpuMs": 700.0000000000001,
+  "engine": "native",
+  "executionError": null,
+  "historicalLabelMatchesFrozenSource": true,
+  "hostExitCode": 0,
+  "invocationID": "mac1-0804-warmup-01-native",
+  "nativeLabelBinding": {
+    "bytes": 1440,
+    "path": "receipts/native-harness-label-binding.json",
+    "sha256": "e3e5127d824ead7f1ce48c7e014ee3868376f97259f6d9fe1cd60598dd917e88"
+  },
+  "nativeTime": {
+    "bytes": 777,
+    "path": "receipts/mac1-0804-warmup-01-native.time.log",
+    "sha256": "67d73eb8a7ebc6ee6945f5da986d1658f114d2b74ccf51e5c65c6997966b1da6"
+  },
+  "orderInPair": 1,
+  "originalReceipt": {
+    "at": "2026-12-08T16:51:16Z",
+    "boot_seconds": 0.252875791,
+    "check": "benchmark",
+    "device_kind": "macOS_host_not_iOS",
+    "drain_limit_seconds": 2,
+    "drain_poll_interval_seconds": 0.001,
+    "expected_output_sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+    "fixed_drain_delay_seconds": 0,
+    "guest_exit_status": 0,
+    "jit_enabled": false,
+    "jit_prepared": false,
+    "kernel_mode": "native",
+    "output_drain_seconds": 0.000113375,
+    "output_normalization": "CRLF to LF only",
+    "output_normalized_lf": "HANLIN_SHARED_SHELL_SUM=50005000\n",
+    "output_normalized_sha256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+    "output_raw_base64": "SEFOTElOX1NIQVJFRF9TSEVMTF9TVU09NTAwMDUwMDANCg==",
+    "output_raw_sha256": "5c66646f8d9caf897e5e57fc706181006b8d6e6d5d020b92829a699e667db162",
+    "process_seconds": 0.629508542,
+    "rootfs_sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672",
+    "script_sha256": "fc1681f5034b253cfcaf5003542ef1cb631637a956dfb3ad6cc4b59f3fb35aa2",
+    "shutdown_seconds": 0.011520458,
+    "status": "passed",
+    "streams": "combined_pty",
+    "terminal_setup_seconds": 0.000221292,
+    "termination": "exited(0)",
+    "total_runtime_seconds": 0.894241583,
+    "total_scope": "boot through shutdown; excludes image preparation, clone, process launch and JSON serialization",
+    "unique_writable_root_claimed": true,
+    "upstream_revision": "3ddefa0506f162e45c7191497f959726c9530334"
+  },
+  "outputSHA256": "49243f242cd150e49d7da8faa9adf1037810079151dfb30e15ec164047de4d0e",
+  "parseError": null,
+  "peakRSSBytes": 178176000,
+  "phase": "warmup",
+  "physicalFootprintBytes": 152405024,
+  "rawOriginalLabelRewritten": false,
+  "requiredTimeMetricUnavailable": false,
+  "rootStorageAfter": {
+    "allocatedBytes": 14438400,
+    "logicalBytes": 68719477105,
+    "regularFiles": 5
+  },
+  "rootStorageBefore": {
+    "allocatedBytes": 14331904,
+    "logicalBytes": 68719477069,
+    "regularFiles": 4
+  },
+  "rootfsBytes": 4043683,
+  "rootfsBytesScope": "same authenticated compressed archive input",
+  "roundID": "round-01",
+  "rowID": "native-0804-host-shell-sum10000",
+  "sampleID": "mac1-0804-warmup-01-native",
+  "sequence": 3,
+  "startedAt": "2026-12-08T16:51:16.036797+00:00",
+  "status": "passed",
+  "stderr": {
+    "bytes": 0,
+    "path": "receipts/mac1-0804-warmup-01-native.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1392,
+    "path": "receipts/mac1-0804-warmup-01-native.stdout.log",
+    "sha256": "183504faa36b08b01a3b7da9d143fe6ca50f39027dd0a517fd964a519b16f718"
+  },
+  "storageBytes": 14438400,
+  "storageScope": "post-invocation private root st_blocks*512; includes APFS shared extents, not exclusive disk usage",
+  "timeRealSeconds": 0.9,
+  "timeSystemSeconds": 0.02,
+  "timeUserSeconds": 0.68,
+  "unavailableMetrics": {
+    "cancelMs": "Success arithmetic workload; no cancellation requested",
+    "energyJoules": "No common energy measurement in the retained native benchmark CLI",
+    "installMs": "Original preparation and clones outside timing",
+    "ipaBytes": "Host standalone consumers; no IPA measured",
+    "networkMs": "Arithmetic workload requests no network",
+    "uiHitchMs": "No product UI/physical device"
+  },
+  "wallMs": 1097.7664580000023
+}

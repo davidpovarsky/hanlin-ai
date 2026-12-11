@@ -1,0 +1,223 @@
+{
+  "actions": {
+    "GitNetworkResourceProcessQueries": 0,
+    "authorSourceOrCanonicalMutations": 0,
+    "binaryArchiveMemberNoticePayloadReads": 0,
+    "projectionReexecuted": false,
+    "targetImportsTestsAuthenticators": 0
+  },
+  "author": "quality_upstream",
+  "authorFreeze": {
+    "bytes": 2279,
+    "sha256": "2e5b744eec5a578ceac6c1cca6b89f0c868e63069a9cac7e2802c025cab15eb7"
+  },
+  "authorPrivateManifest": {
+    "bytes": 3697,
+    "path": "private/manifest.json",
+    "sha256": "d82fb144607ea476a62b4bcd28d430940a3fe45bbf42f99b47ea4accb3aa3676"
+  },
+  "authorPublicBytes": 182769,
+  "authorPublicFileCount": 4,
+  "authorPublicFiles": [
+    {
+      "bytes": 20747,
+      "path": "outcome.json",
+      "sha256": "c491f5fff0b1b0a5724326d63f1e29e91cadbaf8ca095e73893bb60397e380ae"
+    },
+    {
+      "bytes": 156969,
+      "path": "provenance.json",
+      "sha256": "c73b9a30813336c963096f2e47abc17323f0a0bea2e137645bf7e1827cf599d1"
+    },
+    {
+      "bytes": 4447,
+      "path": "pip-empty-module-failure-author-review.json",
+      "sha256": "6f20d2a9a092daa39ded02b6e1d7a47df4115acaff62e4d9cf71041b256585ce"
+    },
+    {
+      "bytes": 606,
+      "path": "manifest.json",
+      "sha256": "9eab31c6fd33e539b7de9573c97344ffaacabb697633f99912da84d56220a2c0"
+    }
+  ],
+  "authority": {
+    "G0": "OPEN",
+    "G1": "OPEN",
+    "G6": "OPEN",
+    "basis": "Root-supplied context only",
+    "denominator": 266,
+    "legalCustodyNativeOrProductAcceptanceGranted": false,
+    "newRows": 0,
+    "qualifiedRows": 239,
+    "remainingRows": 27,
+    "rootIntake": "PENDING"
+  },
+  "correspondence": {
+    "allMappedTypedValuesAndScalarTokensEqual": true,
+    "allPublicFilesPrivacyChecked": true,
+    "beforeAfterCensusAndPriorFailureExact": true,
+    "declaredBytesPerContainer": [
+      1058,
+      1024
+    ],
+    "derivedMetadataOperations": 7,
+    "derivedNumericalTokens": 9,
+    "emptyModuleIdentities": 2,
+    "exactLargeNanosecondPublicMappings": 4,
+    "executionNumericTokens": 257,
+    "generatedInventoryRows": 10,
+    "inventoryIdentityLengthToken": 1,
+    "inventoryNumericTokens": 80,
+    "memberRowsPerContainer": [
+      5,
+      5
+    ],
+    "nativeOriginalTokens": 337,
+    "nativeScalarCoverage": 652,
+    "nestedProviderEnvelopeNumbers": 11,
+    "numericCountsBySource": {
+      "closeout": 9,
+      "inventory": 80,
+      "outer": 11,
+      "provider": 4,
+      "receipt": 116,
+      "stdout": 117
+    },
+    "numericMappings": 190,
+    "originalInputAfterIdentityBindingsAgree": true,
+    "providerOuterScalarPairs": 43,
+    "publicOutcomeNumericTokens": 205,
+    "receiptStdoutNumericPairs": 116,
+    "receiptStdoutScalarPairs": 213,
+    "recordedContainers": 2,
+    "rootContextAndSchemaTokens": 5,
+    "rootFileBindings": 5,
+    "selectedNoticeRows": 0,
+    "typedMappingTypes": {
+      "boolean": 57,
+      "empty-array": 3,
+      "null": 2,
+      "number": 190,
+      "string": 92
+    },
+    "typedMappings": 344
+  },
+  "decision": {
+    "blockingFindings": 0,
+    "rootOwnsSoleIntakeAndActual": true,
+    "sourceOrProjectionCorrectionRequested": false
+  },
+  "elapsedNumericLexemes": {
+    "embeddedOuterElapsed": "0.21624742995481938",
+    "outerElapsed": "0.21624742995481938",
+    "providerCreatedAt": "1796881838.102204",
+    "providerDuration": "0.35",
+    "receiptElapsed": "0.06368272798135877",
+    "receiptWorkElapsed": "0.06324084894731641"
+  },
+  "findings": [],
+  "helperReuse": {
+    "authorProjectorTopLevelExecuted": false,
+    "definitionCount": 13,
+    "identicalPureMetadataHelpers": true,
+    "originalOperationReplayed": false,
+    "region": {
+      "bytes": 3347,
+      "sha256": "4a67b70a49a1b778877e0c2427191d2002e4f9e6a55deb08167de128288dc0e1"
+    }
+  },
+  "history": {
+    "authorHistoricalLabelsAndFreezeUnchanged": true,
+    "existingDifferentAuthorPeerBoundInKnownManifest": false,
+    "reviewerMetadataStops": 0
+  },
+  "interpretation": [
+    "Both original five-member container inspections completed; the overall actual still failed because no original inner notice/header candidates were selected.",
+    "The two empty-module identities and other member hashes are recorded original observations, not payloads independently read or authenticated by this review.",
+    "The generated inventory names METADATA, RECORD, RECORD.jws, WHEEL and the exact empty Python module. No licensing-content absence or legal exemption is inferred from unselected member names.",
+    "Archive-relative tests/data/packages placement supports a fixture-path role only. The two opaque candidates are not promoted to license text.",
+    "Historical source-stage input hypotheses, previous UTF8 and empty-member failures, original census and binary inputs remain unchanged; the newer completed identities are a separate observation.",
+    "Saved before/after equality flags and equal census/prior-failure objects do not establish an exclusive lease or absence of intervening changes.",
+    "Two saved known leader/group absence observations and zero recorded root signals do not establish all-descendant or host-wide closure, cleanup, reclaimed bytes or future capacity."
+  ],
+  "kind": "DIFFERENT_AUTHOR_SAVED_DATA_PEER",
+  "originalSavedMetadata": [
+    {
+      "bytes": 2564,
+      "id": "provider",
+      "sha256": "88de671300b9def21f151860b87c4a5c50249cc2805a676562f95440eb05ca8e"
+    },
+    {
+      "bytes": 2269,
+      "id": "closeout",
+      "sha256": "ef5cf472b7cd4d9421c5a92dc5a5eae2bbec9837104fb2ce8bdc97bd038d13fe"
+    },
+    {
+      "bytes": 2096,
+      "id": "outer",
+      "sha256": "a89d5c83c7d41fedfe7a8ec129d080eaf38f39467af77d7b915cb7b37c7d6b29"
+    },
+    {
+      "bytes": 8938,
+      "id": "stdout",
+      "sha256": "03f4bd78f1b136ec00330bd607c75860fc42cd691234887fa047f4f46b02fa70"
+    },
+    {
+      "bytes": 0,
+      "id": "stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 10145,
+      "id": "receipt",
+      "sha256": "afbb4a1d22469e424b676f3fd6a5fe647bb5c946369d73555d48717d80c69843"
+    },
+    {
+      "bytes": 3840,
+      "id": "inventory",
+      "sha256": "10df82794aeff9328e88cc13b3142f36036dd3c50f379ae912890a3c1cf02b01"
+    }
+  ],
+  "privacy": {
+    "binaryZIPMemberArchiveNoticePayloadsReadOrRehashed": false,
+    "generatedInventoryMetadataOnlyRead": true,
+    "largeNumericTokensNeverConvertedThroughFloatingPoint": true,
+    "operationalPathsArgvEnvironmentProcessJobReleaseIdentifiersPublished": false,
+    "originalSerializationsPrivate": true
+  },
+  "privateProof": {
+    "bytes": 343187,
+    "sha256": "48386d0a9a460a619faca914e4a7d5bee38c984746c9911d74657222f6620816"
+  },
+  "recordedOutcome": {
+    "GETs": 0,
+    "completedMemberIdentities": 10,
+    "diagnosticComplete": false,
+    "emptyModuleIdentities": 2,
+    "exitCode": 1,
+    "failureMessage": "no original inner notice/header candidates found in fixed ZIP inputs",
+    "failureType": "Refusal",
+    "fixedContainersOpened": 2,
+    "nativeProductOrDistributionAcceptance": false,
+    "newCustodyRows": 0,
+    "noticeInventoryComplete": false,
+    "providerStatus": "failed",
+    "receiptStatus": "FAILED",
+    "redirectFollows": 0,
+    "retries": 0,
+    "selectedNoticePayloadReads": 0,
+    "selectedNotices": 0,
+    "sourceCustodyQualified": false
+  },
+  "reviewer": "mac2_inventory",
+  "schemaVersion": 1,
+  "scope": "Frozen Pip fixed opaque-ZIP empty-module failure projection; six saved execution metadata records and one explicitly allowed generated inventory only.",
+  "sourceBindings": {
+    "collectorSHA256": "de6bc2bdcdd7a601cea142974e5fb96e324a3ce024f3d003250d56cd87dc1ca4",
+    "independentSourceReviewSHA256": "2d5898e0d8dab089a1ba91cf1e1f9b323880aafceac6881f2a690e31342d37b4",
+    "planSHA256": "b2effd279ea345d95f965d69e57911e29d3265f06b98d2b88735de94ff50b532",
+    "sourceAndPlanUnchanged": true,
+    "sourceCommit": "1a4f831817e02aaa4d3471dc723d6a32831e458e"
+  },
+  "state": "CLOSED_NO_BLOCKING_SAVED_DATA_FINDINGS"
+}

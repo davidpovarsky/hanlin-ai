@@ -1,0 +1,126 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<HTML>
+ <HEAD>
+   <TITLE> [PATCH] ash: fix stack overflow in evalfun()
+   </TITLE>
+   <LINK REL="Index" HREF="index.html" >
+   <LINK REL="made" HREF="mailto:busybox%40busybox.net?Subject=Re:%20Re%3A%20%5BPATCH%5D%20ash%3A%20fix%20stack%20overflow%20in%20evalfun%28%29&In-Reply-To=%3C20260616031928.1182292-1-sanghyun.park.cnu%40gmail.com%3E">
+   <META NAME="robots" CONTENT="index,nofollow">
+   <style type="text/css">
+       pre {
+           white-space: pre-wrap;       /* css-2.1, curent FF, Opera, Safari */
+           }
+   </style>
+   <META http-equiv="Content-Type" content="text/html; charset=us-ascii">
+   <LINK REL="Previous"  HREF="092359.html">
+   <LINK REL="Next"  HREF="092357.html">
+ </HEAD>
+ <BODY BGCOLOR="#ffffff">
+   <H1>[PATCH] ash: fix stack overflow in evalfun()</H1>
+    <B>Sanghyun Park</B> 
+    <A HREF="mailto:busybox%40busybox.net?Subject=Re:%20Re%3A%20%5BPATCH%5D%20ash%3A%20fix%20stack%20overflow%20in%20evalfun%28%29&In-Reply-To=%3C20260616031928.1182292-1-sanghyun.park.cnu%40gmail.com%3E"
+       TITLE="[PATCH] ash: fix stack overflow in evalfun()">sanghyun.park.cnu at gmail.com
+       </A><BR>
+    <I>Tue Jun 16 03:19:27 UTC 2026</I>
+    <P><UL>
+        <LI>Previous message (by thread): <A HREF="092359.html">[PATCH] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+        <LI>Next message (by thread): <A HREF="092357.html">[PATCH v2] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#92354">[ date ]</a>
+              <a href="thread.html#92354">[ thread ]</a>
+              <a href="subject.html#92354">[ subject ]</a>
+              <a href="author.html#92354">[ author ]</a>
+         </LI>
+       </UL>
+    <HR>  
+<!--beginarticle-->
+<PRE>Recursive shell functions can repeatedly enter evalfun() until the
+process stack is exhausted. Track active shell function calls and raise a
+normal shell error when the recursion limit is reached.
+
+The counter is decremented through the existing funcdone cleanup path so
+errors raised from inside the function body unwind it correctly.
+
+Signed-off-by: Sanghyun Park &lt;<A HREF="https://lists.busybox.net/mailman/listinfo/busybox">sanghyun.park.cnu at gmail.com</A>&gt;
+---
+ shell/ash.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/shell/ash.c b/shell/ash.c
+index cda6c85..2e319cc 100644
+--- a/shell/ash.c
++++ b/shell/ash.c
+@@ -481,6 +481,7 @@ struct globals_misc {
+ 	int shlvl;
+ #define rootshell (!shlvl)
+ 	int errlinno;
++	unsigned func_depth;
+ 
+ 	char *minusc;  /* argument to -c option */
+ 
+@@ -588,6 +589,7 @@ extern struct globals_misc *BB_GLOBAL_CONST ash_ptr_to_globals_misc;
+ #define rootpid     (G_misc.rootpid    )
+ #define shlvl       (G_misc.shlvl      )
+ #define errlinno    (G_misc.errlinno   )
++#define func_depth  (G_misc.func_depth )
+ #define minusc      (G_misc.minusc     )
+ #define curdir      (G_misc.curdir     )
+ #define physdir     (G_misc.physdir    )
+@@ -10321,6 +10323,10 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)
+ 	int savefuncline;
+ 	char *savefuncname;
+ 	char *savetrap = NULL;
++	enum { MAX_ASH_FUNC_DEPTH = 1000 };
++
++	if (func_depth &gt;= MAX_ASH_FUNC_DEPTH)
++		ash_msg_and_raise_error(&quot;function recursion limit exceeded&quot;);
+ 
+ 	if (!Eflag) {
+ 		savetrap = trap[NTRAP_ERR];
+@@ -10339,6 +10345,7 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)
+ 	exception_handler = &jmploc;
+ 	shellparam.malloced = 0;
+ 	func-&gt;count++;
++	func_depth++;
+ 	funcname = func-&gt;n.ndefun.text;
+ 	funcline = func-&gt;n.ndefun.linno;
+ 	INTON;
+@@ -10360,6 +10367,7 @@ evalfun(struct funcnode *func, int argc, char **argv, int flags)
+ 	}
+ 	funcline = savefuncline;
+ 	lineno = savelineno;
++	func_depth--;
+ 	freefunc(func);
+ 	freeparam(&amp;shellparam);
+ 	shellparam = saveparam;
+-- 
+2.48.1
+</PRE>
+
+
+
+
+
+
+<!--endarticle-->
+    <HR>
+    <P><UL>
+        <!--threads-->
+	<LI>Previous message (by thread): <A HREF="092359.html">[PATCH] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+	<LI>Next message (by thread): <A HREF="092357.html">[PATCH v2] ash: fix out-of-bounds read in ifsbreakup()
+</A></li>
+         <LI> <B>Messages sorted by:</B> 
+              <a href="date.html#92354">[ date ]</a>
+              <a href="thread.html#92354">[ thread ]</a>
+              <a href="subject.html#92354">[ subject ]</a>
+              <a href="author.html#92354">[ author ]</a>
+         </LI>
+       </UL>
+
+<hr>
+<a href="https://lists.busybox.net/mailman/listinfo/busybox">More information about the busybox
+mailing list</a><br>
+</body></html>

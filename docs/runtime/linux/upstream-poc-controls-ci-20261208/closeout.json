@@ -1,0 +1,36 @@
+{
+  "actualChildSuitesExecutedByThisLane": 0,
+  "baseCommit": "3249fce8570743688401efe39b93789e90bd996c",
+  "closedAt": "2026-12-08T17:44:15.896746+00:00",
+  "dispatcherTestSHA256": "7b32d55c836cc086d9bb12b0d4751b273225490252b56e692571db084cc6361e",
+  "distributionAllowed": false,
+  "embeddedControllerSHA256": "240c7c176179e6cc7fd9073c573495bf32049d388167a0e01c9256d754bd976c",
+  "hostedCIStatus": "NOT_RUN",
+  "jobTimeoutMinutes": 10,
+  "localEvidence": {
+    "postTestNormalization": "Exact controller and test AST preserved; source-scope and formatting guards subsequently pass",
+    "r1": "24 executed;19 PASS,5 synthetic platform fixture FAIL retained",
+    "r2": "Only affected5 rerun PASS after fixture correction",
+    "r3": "Only affected5 rerun PASS after mandatory compatibility integration",
+    "unchangedPreviouslyPassing19ASTs": true
+  },
+  "physicalDeviceAcceptance": false,
+  "requiredFileCount": 38,
+  "requiredFinalIntegratedPrerequisites": {
+    "comparator": "e963164ec459722731803cf19ca8a85765fee0c2",
+    "compatibility": "181dd383930693f38ac7d0f995324f30c1f72f63"
+  },
+  "requiredSuiteMinimums": {
+    "compatibility": 31,
+    "dispatcher": 24,
+    "framework-identity": 24,
+    "poc": 91
+  },
+  "runtimeAcceptance": false,
+  "schema": 1,
+  "sourceScope": "SOURCE_SCOPE_MATCH",
+  "status": "SOURCE_AND_FOCUSED_CONTROLS_READY_FOR_ROOT_INTEGRATION",
+  "suiteTimeoutSeconds": 120,
+  "totalMinimum": 170,
+  "workflowSHA256": "02c01bc3922c60f52cc261086ab7365f6411db4d4790a5852bcff80e74daa501"
+}

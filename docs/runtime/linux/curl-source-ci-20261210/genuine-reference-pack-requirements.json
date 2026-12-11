@@ -1,0 +1,138 @@
+{
+  "documents": [
+    {
+      "bytes": 7759,
+      "gitBlobID": "925998a08d860b6b8e85d568776c5a6ced0754ae",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/APKBUILD",
+      "sha256": "13e89ad8f7bcf78396b626a0dd38e307a347a0680aae3b58600009ba00d86a3f"
+    },
+    {
+      "bytes": 10776,
+      "gitBlobID": "0456fe4c1f66180ddcadef0ae731c78c624cc9b7",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/response.body",
+      "sha256": "6d0db57c4aa31d45dc7b139d30fe214ca969085b9e0763962d9b3b1d8d812713"
+    },
+    {
+      "bytes": 1908,
+      "gitBlobID": "900b86f9837dd30d4e2ca18f3963de0bcdc90636",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/response-receipt.json",
+      "sha256": "209b5970d6712a0091d6897a45bc2fc8481c9fa4f4db22409896cbc721578dd7"
+    },
+    {
+      "bytes": 696,
+      "gitBlobID": "02231703112124033c72ae948a3b5f4ac0164c2e",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/request.json",
+      "sha256": "d39150f39874da658dfbcd49a6f96c8d5355eb676517b7b7f522cd9eb13a383d"
+    },
+    {
+      "bytes": 1332,
+      "gitBlobID": "b27d1c615d9ff0d2a3f621f499bf0ff16eeb75fa",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/authenticated-source.json",
+      "sha256": "ba9c958c0dca1e5bd7f93e4f7f96ad7061fd172aacb4925c0e7a3591469f980f"
+    },
+    {
+      "bytes": 6934,
+      "gitBlobID": "bd2bc686ea6301a420ed75efccb8aad8b6b93260",
+      "gitCommit": "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "path": "docs/runtime/linux/apk-recipe-recovery-20261208/result/run/requests/10-curl-main/lexical-declarations.json",
+      "sha256": "a8a82a3b38c882f2ddb893ca4884b05ef1a0fa157d697ced8245a43e7de8fd26"
+    },
+    {
+      "bytes": 613061,
+      "gitBlobID": "965e7628836e00c6701be858451e58509774c03d",
+      "gitCommit": "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5",
+      "path": "docs/runtime/linux/apk-runtime-sbom-20261208/source-recovery-ledger/result/source-coverage.json",
+      "sha256": "daba8e818b02fe6f0e61bd12fbe91337372347451574bd7cd9a3637d6117349b"
+    }
+  ],
+  "nativeExecutionOccurred": false,
+  "newCustodyRows": 0,
+  "noCopiedJSONOrMockReferenceAuthentication": true,
+  "originalRuntimeReads": {
+    "documents": 7,
+    "exactCommits": [
+      "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+      "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+    ],
+    "objectAvailability": "PENDING_ROOT_CURL_PACK_QUALIFICATION",
+    "operationsPerDocument": [
+      "git cat-file -s",
+      "git cat-file blob"
+    ],
+    "originalGitHelperUnchanged": true,
+    "perReadTimeoutSeconds": 10,
+    "reads": 14,
+    "syntheticAuthenticationAllowed": false
+  },
+  "packBytes": null,
+  "packCreatedOrImportedByThisPreparation": false,
+  "packCreationOwner": "ROOT_GENUINE_NATIVE_GIT_ONLY",
+  "packGitBlobID": null,
+  "packSHA256": null,
+  "packTrailerSHA1": null,
+  "pathTreeObjectIDs": null,
+  "paxPackIsCurlReferenceAuthority": false,
+  "prospectiveCommittedPackPath": "docs/runtime/linux/curl-source-ci-20261210/curl-source-objects.pack",
+  "prospectiveExternalPackPath": "/home/runner/work/hanlin-ai/hanlin-linux-curl-ci-bound-ff770f81-r1/curl-source-objects.pack",
+  "referenceBindings": {
+    "bytes": 2772,
+    "sha256": "7e8d61b60c00a6a082b78e2472f43167cfbcb0350c3cf7d9e4822d5686ab0aa6"
+  },
+  "referenceBytes": 642466,
+  "referenceCount": 7,
+  "requiredBlobObjectIDs": [
+    "925998a08d860b6b8e85d568776c5a6ced0754ae",
+    "0456fe4c1f66180ddcadef0ae731c78c624cc9b7",
+    "900b86f9837dd30d4e2ca18f3963de0bcdc90636",
+    "02231703112124033c72ae948a3b5f4ac0164c2e",
+    "b27d1c615d9ff0d2a3f621f499bf0ff16eeb75fa",
+    "bd2bc686ea6301a420ed75efccb8aad8b6b93260",
+    "965e7628836e00c6701be858451e58509774c03d"
+  ],
+  "requiredCommitObjectIDs": [
+    "24aa7058009ff57c1d0363cb8846a91b1dff87ae",
+    "4dbcbe5d5768fdf8b0b5c0458aa2e01fc280e2d5"
+  ],
+  "requiredPathTreeClosure": "Root must bind the genuine native commit objects and every tree along each exact commit:path before one fixed pack import. No tree object IDs, pack bytes, object count or full parent ancestry are invented here.",
+  "schemaVersion": 1,
+  "setupContract": {
+    "alternateFlagsOrCredentialRouteAllowed": false,
+    "callTimeoutSeconds": 10,
+    "environment": {
+      "GIT_ALLOW_PROTOCOL": "",
+      "GIT_CONFIG_GLOBAL": "/dev/null",
+      "GIT_CONFIG_NOSYSTEM": "1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_NO_REPLACE_OBJECTS": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_TERMINAL_PROMPT": "0",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin:/usr/sbin:/sbin"
+    },
+    "fullParentAncestryClosureClaimed": false,
+    "noCollectorEnvironmentChanges": true,
+    "oneImport": [
+      "git",
+      "index-pack",
+      "--stdin"
+    ],
+    "requireExactObjectsTypesLengthsHashesAndSevenCommitPathJoins": true,
+    "retryAllowed": false,
+    "selectedExistingGit": "/usr/bin/git"
+  },
+  "sharedLedgerQualification": "Only the exact ledger identity is visibly common to the preserved reference vectors. The six Curl recipe/API blobs and their exact paths must be supplied and qualified; the Pax pack is not assumed sufficient.",
+  "state": "FIXED_SEVEN_REFERENCE_REQUIREMENTS_PACK_NOT_CREATED",
+  "transportLineage": {
+    "qualification": "Prior LOCAL native Pax pack smoke only, not this Curl pack or hosted repository acceptance.",
+    "savedSuccessfulEntry": {
+      "bytes": 2929,
+      "sha256": "1188482d0d729db9780f2c28b582c20bae185c843bcb7e5400a1d4b43305f1f7"
+    }
+  }
+}

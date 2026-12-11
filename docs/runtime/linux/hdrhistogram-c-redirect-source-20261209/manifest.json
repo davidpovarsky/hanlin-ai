@@ -1,0 +1,84 @@
+{
+  "baseCommit": "4b3de0c664f08e1e6a5e7579367f5fa4c1860b77",
+  "files": [
+    {
+      "bytes": 4800,
+      "path": "README.md",
+      "sha256": "a198eb0b0916b581c79eb54b845afda3fd1fa9a4bbe6087289a70d241a3c593f"
+    },
+    {
+      "bytes": 38221,
+      "path": "collect_hdrhistogram_c_source.py",
+      "sha256": "446c6dd9c9fd72ee86b26c790222bc0e7cc066a3d2a33f143a415da486346ad9"
+    },
+    {
+      "bytes": 17012,
+      "path": "collector-delta.patch",
+      "sha256": "931e40ff801538cefa3d088f53df7fbfa7b69c7d630e4fdea5d9f8ebbfec696c"
+    },
+    {
+      "bytes": 3194,
+      "path": "fixture-controls.json",
+      "sha256": "d2c8491845f9a6a0e686a8d69219ded52f7fa84c4f908c34e570bec8557e26e4"
+    },
+    {
+      "bytes": 5399,
+      "path": "lineage.json",
+      "sha256": "d38973b83fb4201da23a3775f280e4b1af2a398e0294b06ca7266a051a6d54af"
+    },
+    {
+      "bytes": 14489,
+      "path": "plan.json",
+      "sha256": "43924ce8cfa277001d4ebdb6f243477e2949aa820bc7eff3c05c424fac1be8f4"
+    },
+    {
+      "bytes": 2060,
+      "path": "preparation.json",
+      "sha256": "365415d4295defcf110dbefd7be645fd661daf8faaaa7c1af65f85a190152ab2"
+    },
+    {
+      "bytes": 2722,
+      "path": "reference-bindings.json",
+      "sha256": "b535e05c26ac385952c0841999ddc56079492cdecff235bf101f9ad30469b41e"
+    },
+    {
+      "bytes": 7388,
+      "path": "reuse-analysis.json",
+      "sha256": "b6f007ff038a2ea021aacc09df624125325accdda824a22d50142a41347201dc"
+    },
+    {
+      "bytes": 3549,
+      "path": "root-policy/fixed-redirect-policy.json",
+      "sha256": "6fb7746a88cf48ad4af04c3d4488c64d361a97a28607cc74b5f15ab0a872a54f"
+    },
+    {
+      "bytes": 196,
+      "path": "root-policy/manifest.json",
+      "sha256": "54babacdb2c13adcf2233194f86814d0556d0fdbc5236ac209c1718ceca35a5e"
+    },
+    {
+      "bytes": 3108,
+      "path": "source-scope.json",
+      "sha256": "5606e33d4ad0663b3217e96820bcb2847b143ee4b6e9027188aaf1ac4b5093ed"
+    },
+    {
+      "bytes": 20537,
+      "path": "test_hdr_redirect_transport.py",
+      "sha256": "746b18dc17a39f40ef74ca5d76bde33dcd850baf6e8ea9ba3bbc4c11bbb01805"
+    },
+    {
+      "bytes": 12692,
+      "path": "transport-delta.patch",
+      "sha256": "29d2bebcc968bb668a529af3e1d431753bdd5cd4bdc991b91b9c5516a32dd71e"
+    }
+  ],
+  "newCustodyRows": 0,
+  "payloadBytes": 135367,
+  "payloadFiles": 14,
+  "rawObservedRecordsPublished": false,
+  "requests": 0,
+  "schema": 1,
+  "scope": "SAFE_SOURCE_ONLY_HDR_STRICT_REDIRECT_R2_NO_OPERATION",
+  "targetImports": 0,
+  "testsRun": 0
+}

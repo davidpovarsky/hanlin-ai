@@ -1,0 +1,252 @@
+{
+  "actualNewTests": 0,
+  "assessedHead": "e45a85847f8648fe17aaee104a78262b8da9230c",
+  "atUTC": "2026-12-08T23:51:46.176911+00:00",
+  "attempt": 1,
+  "distributionAllowed": false,
+  "executedCIHead": "d5a4d78471cb4c4f7ab1e4e213a7ddc6222832d8",
+  "productAcceptance": false,
+  "receiptPath": "docs/runtime/linux/upstream-poc-controls-ci-20261208/hosted183/capture/artifact/receipt.json",
+  "receiptSHA256": "8d873bf81e00dbf92cb8a65767086816fc7b516ae7252df25c4f280b17ffc8f3",
+  "reuse": "Only183previously executed pure controls with these39unchanged explicit consumed inputs. No CI rerun and no currentR3/R4candidate/native/product coverage.",
+  "runID": 48150539677,
+  "schema": 1,
+  "sourceFiles": [
+    {
+      "bytes": 53797,
+      "path": ".github/workflows/check-runtime-dependency-updates.yml",
+      "sha256": "fdd22ed0dbb40a8b894c5cdcbed4e31de2da3443016fcfc45aac340fc04aa28b",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 19952,
+      "path": "Scripts/CI/analyze_performance_results.py",
+      "sha256": "0540477d27d9ee0c2259f2e2a2180c88cee586a5e2e8c43761c98ec59cb54b91",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 18544,
+      "path": "Scripts/Runtime/Tests/test_framework_artifact_sections.py",
+      "sha256": "305195d3d8b5fa081da143f2b1275588555af9ff9f7594d6b838ce87046f5924",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 23276,
+      "path": "Scripts/Runtime/Tests/test_updater_dispatcher.py",
+      "sha256": "2b424e5fd697726ec346cdd30269653f13e4babdfcb1472ee2cb1fc39f6e39c7",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 20779,
+      "path": "Scripts/Runtime/compare_framework_artifact_sections.py",
+      "sha256": "414816fe5fd57e2ccf3e2391c5ac42c1d670cd9b62106afc06dc7490031b85b5",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 80140,
+      "path": "Scripts/Runtime/linux-poc/Sources/HanlinLinuxUpstreamPOC/main.swift",
+      "sha256": "4b800f1f7921b6704e15d0a8a4b7a9d05a8a8b283530ee91c502e2d5037f42f0",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 11363,
+      "path": "Scripts/Runtime/linux-poc/candidate_identity.py",
+      "sha256": "5927ca0d8a0efb3d3b7d63960d2f1a4388aa45fff95463c5ec4fd6421959d3d6",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 3873,
+      "path": "Scripts/Runtime/linux-poc/compatibility/author_fixtures.py",
+      "sha256": "ab8d5c96d12fb27597f4265a0e8e8e7320e53dad24e4c254115ace5d6c55f793",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 46074,
+      "path": "Scripts/Runtime/linux-poc/compatibility/catalog.json",
+      "sha256": "fd4fc0ddc8075ad307cb0b568687ec48f2177b938aefb46a656c7e69455fb48d",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 28884,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fetch-name-bindings.json",
+      "sha256": "b8bde241f099096f4732970542e4c359a4b58b087847a4146d4f78a9f616dbb6",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 3110,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures.json",
+      "sha256": "5cb73ba7b4aae55016271568cd50b0cc39a475dffe33fc8a949fb462d5deed08",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 304,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/bash.sh",
+      "sha256": "54bdebcf9ebed7980c5847a4c7bd5429a7fbd4a2744100fe81e2580583dfb33b",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 590,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/git.sh",
+      "sha256": "7904cea878a31818ab8dcd3c19d7cc876b1e9c8edb2b3ece07f88d9471e12059",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 1207,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hanlin_compat_fixture-1.0.0-py3-none-any.whl",
+      "sha256": "f9731e460f4157613ef6187857e5b0db2d7131ea0517929fb00b53831f50d416",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 16,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/hello.txt",
+      "sha256": "986b9856741f0a06e54437566858361755f453c9be18e75a9a58ded8fdb5c4e9",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 818,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/node.js",
+      "sha256": "8a8eefc39f6e5b7b2253b746bff22fcac2cda8cc9169a7a1ba7a8802a3f18491",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 27,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/index.js",
+      "sha256": "799baeedcabc69993d4b0ddd77fdab972ddca4b9636f3538dfa36796c7d1d09f",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 175,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm-package/package.json",
+      "sha256": "a7f7faa37ec2dca709a5c74332635d153215e4412db5c13a3ca251ddcd59ddba",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 734,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/npm.sh",
+      "sha256": "a2cac71342896cb7acbc45655803f2ebdd5741039365fd3401294750f4cd5c3a",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 557,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/pip.sh",
+      "sha256": "80a03ab167ced8bd85cd305e95e5d001f796fa151ee4a41bcb506a312273a179",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 649,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/python.py",
+      "sha256": "c4f957af53c53ee2fd07f9e7d0bc49974045f1b292d096b690b802a38bd1c405",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 222,
+      "path": "Scripts/Runtime/linux-poc/compatibility/fixtures/sh.sh",
+      "sha256": "2cdb628d9e44ac493ee815427c239fee63d3972ec0f3eb233e00205d27104fc0",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 15104,
+      "path": "Scripts/Runtime/linux-poc/compatibility/installed-rootfs.db",
+      "sha256": "3f2dc44df77d221b0c2ddb47fc4df82524d27770aab1ea94074a4697eaed7792",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 27399,
+      "path": "Scripts/Runtime/linux-poc/compatibility_contract.py",
+      "sha256": "01c5b31085a1cd61aa692e9388507e44bf2e8739c1de7e193ed8b40cbc6ef4f9",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 22550,
+      "path": "Scripts/Runtime/linux-poc/compatibility_driver.py",
+      "sha256": "00433f31ec9939450d5f7456c60f2779ef8a6b10ba02174244108187238f3eb2",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 30532,
+      "path": "Scripts/Runtime/linux-poc/pairing_driver.py",
+      "sha256": "b807027b873843529a210c5a2fa0049e22ad12d85d0d90eddfaebfd6d45fda54",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 18624,
+      "path": "Scripts/Runtime/linux-poc/rehearsal_driver.py",
+      "sha256": "c0d0231b3354164bfb489184c6661a96a8096e492dfc0c360dcf75471ac15cea",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 25105,
+      "path": "Scripts/Runtime/linux-poc/run_poc.py",
+      "sha256": "aa218760f02ca270c516123f373e2ec737c13bc6c00895db7574593c274b0578",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 40352,
+      "path": "Scripts/Runtime/linux-poc/test_compatibility.py",
+      "sha256": "b110827b28eb9ba48cadd96919f173fb5b1909a4c62ffdde17ff6596bdc73599",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 14271,
+      "path": "Scripts/Runtime/linux-poc/test_pairing.py",
+      "sha256": "82e0b57c18a562cb52029a22c83b18b47ca8e4a98c94c61453d11afce9063db2",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 16428,
+      "path": "Scripts/Runtime/linux-poc/test_vmm.py",
+      "sha256": "dacd1c0ca0e5767279d7604758219801f3284a66f9655f28e52d85dd4bb56cac",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 18319,
+      "path": "Scripts/Runtime/linux-poc/test_vmm_benchmark.py",
+      "sha256": "b01cb73dde9f26f2914d8de92abe77d65a026cf9c7be80252a236814a33e7606",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 1342,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/candidate-spec.json",
+      "sha256": "c12b9974f6ab706321b3c56d3888067dfb9f84664643f9cbe2870d8d697a19c6",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 10603,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/consumed.json",
+      "sha256": "0c7d20c2cac34d16fa187b3a151260ec68b2d55f93427b0a2fe640db464108a2",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 43368,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/main.swift",
+      "sha256": "e7a7c5f3e4dde5f08cc8457ba9ac617ffd5ca4a36156a3c9700fc575cdc0128c",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 371,
+      "path": "Scripts/Runtime/linux-poc/testdata/benchmark-0804-native/resolved.json",
+      "sha256": "ab35c9530ae29dee6ab4def3261f846e79456ab851d67d5c1d0cde9ad7b2799b",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 43613,
+      "path": "Scripts/Runtime/linux-poc/vmm_benchmark_driver.py",
+      "sha256": "917f7b69e3a7bbf4fe23b7d738712033209f9b5a54056c43b7f5519cef549dcb",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 35819,
+      "path": "Scripts/Runtime/linux-poc/vmm_driver.py",
+      "sha256": "69c32d2871d39ba9d1397d8da4ae8bfcf1d9cdde52eb7bb2623556a6059787b4",
+      "unchangedFromExecutedHead": true
+    },
+    {
+      "bytes": 22691,
+      "path": "Scripts/Runtime/runtime_benchmark_evidence.py",
+      "sha256": "25c26b84d364882c36ed06b125852a99907902013fd36482d10917df0ef7aa51",
+      "unchangedFromExecutedHead": true
+    }
+  ],
+  "sourcePaths": 39,
+  "wholeScriptsRuntimeTreeUnchangedClaim": false
+}

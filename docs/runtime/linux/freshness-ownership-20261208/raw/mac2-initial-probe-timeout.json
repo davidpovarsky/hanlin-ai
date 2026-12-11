@@ -1,0 +1,26 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"ok\":false,\"interpreter\":\"python3\",\"sudo\":false,\"cwd\":null,\"cleanup\":true,\"command\":[\"python3\",\"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c0d95a5bae734197b4a71f1d3c167f4d/script.py\"],\"output\":\"⏱️ Timeout\",\"duration\":32.66,\"returncode\":-1,\"timed_out\":true,\"guidance\":\"This operation timed out and the process was killed. For long-running work, retry with background=true: the call returns immediately with a job_id, the work runs asynchronously (ceiling 3600s), and the result lands in the notifications pool -- read it with notifications_check. Add notify_telegram=true (or notify_resend=true) to be pushed a message when it finishes. Do not simply retry with a longer timeout.\",\"hub_request_id\":\"hreq_409d264e6a8842f2\"}"
+    }
+  ],
+  "structuredContent": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c0d95a5bae734197b4a71f1d3c167f4d/script.py"
+    ],
+    "output": "⏱️ Timeout",
+    "duration": 32.66,
+    "returncode": -1,
+    "timed_out": true,
+    "guidance": "This operation timed out and the process was killed. For long-running work, retry with background=true: the call returns immediately with a job_id, the work runs asynchronously (ceiling 3600s), and the result lands in the notifications pool -- read it with notifications_check. Add notify_telegram=true (or notify_resend=true) to be pushed a message when it finishes. Do not simply retry with a longer timeout.",
+    "hub_request_id": "hreq_409d264e6a8842f2"
+  },
+  "isError": false
+}

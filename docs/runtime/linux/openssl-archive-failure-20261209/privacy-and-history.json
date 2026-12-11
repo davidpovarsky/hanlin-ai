@@ -1,0 +1,58 @@
+{
+  "originalFailureProjectionLineage": {
+    "byteIdenticalProjectionHelpers": [
+      {
+        "bytes": 93,
+        "name": "encoded",
+        "sha256": "5203cb69e1a21d0c430c6d283099e58f6b238c1e74db85e5c3e4a1eebd916aa1"
+      },
+      {
+        "bytes": 91,
+        "name": "identity",
+        "sha256": "3c7b64f3f717ec32e035dbdd57dc6d1c1be01fb705325560ea4c352a05b15126"
+      },
+      {
+        "bytes": 60,
+        "name": "source_identity",
+        "sha256": "834508d85afc4afcdbf76f1c459a8e371599d5ab44abade451452148b2d9b840"
+      },
+      {
+        "bytes": 43,
+        "name": "addj",
+        "sha256": "6052db83e4e67b2948e5972da417cb0f2c97a2bbf0416672063d364c88a206ce"
+      },
+      {
+        "bytes": 438,
+        "name": "project",
+        "sha256": "feb22a7c5a126fa9551b1631ccae4ee685c86dd3c5c494128d78ac180b013a2a"
+      }
+    ],
+    "patternSHA256": "52d352c7e6355246c4f078c7349161ca2ab0239e9893d4337c13787e2e003562"
+  },
+  "originalRecordsChanged": false,
+  "privacyBoundary": "All observed headers, runtime versions, capacity, command/environment/process/job identifiers, raw terminal/streams/markers and readers remain private. Only explicit safe fields and cryptographic identities are published.",
+  "privateRawGitAncestorCreated": false,
+  "publicExactArchiveOrNoticeBodies": 0,
+  "publicZeroBodyArtifact": false,
+  "redirectDestination": "Location value was not retained and was not requested, discovered or inferred.",
+  "resultAuthoringStops": [],
+  "rootAuthorizationHistoryRetainedPrivately": true,
+  "rootOwnsSoleCanonicalIntake": true,
+  "savedRecordValidation": {
+    "bytes": 1830,
+    "sha256": "096122afb9a5f0e4079cfd7d467d2e049a1652fe6251154d99766dea0ada69b1"
+  },
+  "schema": 1,
+  "sourcePreparationHistory": {
+    "canonicalRecord": {
+      "bytes": 896,
+      "executedSourceCommit": "c1137cb81dfab203834797eefcb6953ef8f885f3",
+      "gitBlobID": "9ed4c826456ca2b8d0d0a1043fd90b6805ce9926",
+      "gitCommit": "3d62e360a9ff79b9d62c3c3e052c3a57ab4b212e",
+      "path": "docs/runtime/linux/openssl-archive-source-20261209/preparation.json",
+      "sha256": "2b2452ae52e8d8b2506df4c2e2a5a30d13a60adf91e556d91e3c076423b81c39"
+    },
+    "originalSourceCompositionAndPlanCountHistoryPreserved": true,
+    "originalSourceHistoryReplayed": false
+  }
+}

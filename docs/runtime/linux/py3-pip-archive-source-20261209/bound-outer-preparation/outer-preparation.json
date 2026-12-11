@@ -1,0 +1,84 @@
+{
+  "acceptedRowsAdded": 0,
+  "boundOuter": {
+    "bytes": 4508,
+    "privateLogicalPath": "private/dispatch.py",
+    "sha256": "28193e660b3f0fe0c1d1612733b683310f67e12f8aaff400f612369a8a86277d"
+  },
+  "currentRootCustodyRecomputedOrRelabeled": false,
+  "executionStatus": "NOT_RUN",
+  "historicalSourceAcceptedRows": 234,
+  "independentSourceReview": {
+    "actualCollectionAuthorized": false,
+    "bytes": 20883,
+    "disposition": "NO_BLOCKING_SOURCE_FINDINGS",
+    "logicalName": "py3-pip-archive-source-review.json",
+    "manifest": {
+      "bytes": 495,
+      "sha256": "72f514080697e2f58785d3bfc885c1b13cbc44ee9f73498ee9da6336a1300b7b"
+    },
+    "sha256": "3aa68dc84af103094f6cdbf08cdd95ef345bdf77225d21322dec5378e0c44e2e"
+  },
+  "originalControlsPreserved": true,
+  "originalOuter": {
+    "bytes": 4355,
+    "gitCommit": "c72fa741fe2cc56d751c397896116cc0a60536b1",
+    "path": "docs/runtime/linux/readline-source-unit7-20261208/execution/dispatch/dispatch.py",
+    "sha256": "e3c160a6d2970b6df2ca573862d13c4423c24120562a37238be31e4844011c55"
+  },
+  "pathBindingScope": "Exact source-owned repository and plan-declared fresh output/outer paths are held in private bindings. They were not probed or created. The source delta uses one absolute fixed operand in the original Path join expression.",
+  "pipBoundary": {
+    "allSourceAndNoticeObligationsEstablished": false,
+    "previouslyAcceptedCertifiPatchExcludedAndNotRecounted": true,
+    "singleDeclaredArchiveOnly": true,
+    "sourceNotImportedBuiltInstalledOrExecuted": true
+  },
+  "preparedAtUTC": "2026-12-09T07:11:58.080595+00:00",
+  "rootOwnsFutureAdmissionDispatchAndPublication": true,
+  "schema": 1,
+  "sourceBaseCommit": "77a3319fa8baa93f14e4e993acba8fa5058242cd",
+  "sourceCommit": "e728b6a3b2ede5b3aae723d485433a7c6c83dac0",
+  "sourceReferences": {
+    "collect_py3_pip_source.py": {
+      "bytes": 30789,
+      "gitBlobID": "96eb11cfcd78a63399c12ef068f039dc4316e189",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-source-20261209/collect_py3_pip_source.py",
+      "sha256": "75475db751863f29a974374827e0add1df2f51ce102ddda3ffbe5b350f6254cb"
+    },
+    "collector-delta.patch": {
+      "bytes": 13604,
+      "gitBlobID": "a0d233bc9c550ed1482d45cf9acc2220e7983692",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-source-20261209/collector-delta.patch",
+      "sha256": "b1ab5c8f5819a652f8352fec9a3be37956ca4ec848acdf7b047a40f23b819385"
+    },
+    "manifest.json": {
+      "bytes": 1799,
+      "gitBlobID": "5628479bb990a586751ac2ca0504cc62755f0cee",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-source-20261209/manifest.json",
+      "sha256": "348a6900694c594f3dde082ffeeac4c259661359fe5c7021a213d6f3899852c0"
+    },
+    "plan.json": {
+      "bytes": 9223,
+      "gitBlobID": "6589a6b410d57cb362531846b1f7eead1975caca",
+      "logicalPath": "docs/runtime/linux/py3-pip-archive-source-20261209/plan.json",
+      "sha256": "3456600361aae1ff1083318e6ef2399d95953ce9c4fdb0a3da5c86e47aacd457"
+    }
+  },
+  "state": "BOUND_SOURCE_PREPARATION_ONLY_ROOT_AUTHORIZATION_REQUIRED",
+  "storagePlan": {
+    "additionalFreeMarginBytes": 67108864,
+    "futureRootAdmissionTotalBytes": 167772160,
+    "liveCapacityObserved": false,
+    "maximumOwnedBytes": 100663296
+  },
+  "timeBoundsSeconds": {
+    "collectorCloseoutReserve": 30,
+    "collectorWork": 570,
+    "killGrace": 5,
+    "outerWait": 600,
+    "request": 120,
+    "requiredExternalSentinelTimeout": 660,
+    "terminationGrace": 10
+  },
+  "unit": "UNIT7_PY3_PIP_ORIGINAL_SOURCE"
+}
