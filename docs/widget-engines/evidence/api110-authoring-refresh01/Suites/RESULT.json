@@ -1,0 +1,45 @@
+{
+  "status": "FAIL",
+  "root": "/mnt/development/projects/shortcuts-api110-original-suites-20261211-0736-3be487f3",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "suiteClosureGit": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+  "actualGenerationReceipt": "168bec9aff2880251f640caf45dfc044e5661bc0",
+  "startedAt": "2026-12-11T07:34:10.177135+00:00",
+  "inputCount": 82,
+  "inputBytes": 1861917,
+  "toolchain": {
+    "node": "v24.22.0",
+    "python": "Python 3.12.3",
+    "typescript": "6.0.3"
+  },
+  "compilerPath": "/mnt/development/projects/evidence/itorah-shortcuts-presentation-3be487f3/tooling/typescript-6.0.3/lib/typescript.js",
+  "dependencyFiles": 112,
+  "steps": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "pid": 1056305,
+      "pgid": 1056305,
+      "exitCode": 0,
+      "seconds": 8.72900136897806,
+      "timedOut": false,
+      "actions": [],
+      "processGroupAbsent": true,
+      "summary": {},
+      "stdoutBytes": 3194,
+      "stderrBytes": 0,
+      "stdoutSHA256": "da4e69ee60eb7ef1217c2658d0f74cfd05b2b2d277d1ed51dee9003820bc1b2d",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrExcerpt": "",
+      "failureExcerpt": ""
+    }
+  ],
+  "error": {
+    "type": "AssertionError",
+    "message": "{'argv': ['/usr/local/bin/node', '--test', 'Scripts/MiniApps/Tests/scriptwidget-services.test.mjs'], 'pid': 1056305, 'pgid': 1056305, 'exitCode': 0, 'seconds': 8.72900136897806, 'timedOut': False, 'actions': [], 'processGroupAbsent': True, 'summary': {}, 'stdoutBytes': 3194, 'stderrBytes': 0, 'stdoutSHA256': 'da4e69ee60eb7ef1217c2658d0f74cfd05b2b2d277d1ed51dee9003820bc1b2d', 'stderrSHA256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', 'stderrExcerpt': '', 'failureExcerpt': ''}"
+  },
+  "finishedAt": "2026-12-11T07:34:18.906807+00:00"
+}

@@ -1,0 +1,125 @@
+{
+  "status": "PASS_ORIGINAL_SERVICE_AND_MANIFEST_SUITES",
+  "root": "/mnt/development/projects/shortcuts-api110-original-suites-20261211-0736-3be487f3",
+  "startedAt": "2026-12-11T07:37:40.481080+00:00",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "suiteClosureGit": "d48d766288e07d390f42eac0bf9dbf98dff304ac",
+  "actualGenerationReceipt": "168bec9aff2880251f640caf45dfc044e5661bc0",
+  "toolchain": {
+    "node": "v24.22.0",
+    "python": "Python 3.12.3",
+    "typescript": "6.0.3"
+  },
+  "dependencyFiles": 112,
+  "inputs": {
+    "files": 82,
+    "bytes": 1861917
+  },
+  "priorCollectorFailure": {
+    "resultSHA256": "3571f5037ad58c8f08a81734d5faacc8ecd3d54b89da567273c09c7123885aed",
+    "reason": "Original service command exited0 with33PASS. Outer collector expected TAP summaries but genuineNode24 emitted default spec reporter. Original RESULT retained unchanged; no source/test/CLI rerun or weakening. This completion parser reads the actual spec summary and resumes only pending original manifest suite."
+  },
+  "steps": [
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-services.test.mjs"
+      ],
+      "pid": 1056305,
+      "pgid": 1056305,
+      "exitCode": 0,
+      "seconds": 8.72900136897806,
+      "timedOut": false,
+      "actions": [],
+      "processGroupAbsent": true,
+      "summary": {
+        "tests": "33",
+        "suites": "0",
+        "pass": "33",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "8665.207503"
+      },
+      "stdoutBytes": 3194,
+      "stderrBytes": 0,
+      "stdoutSHA256": "da4e69ee60eb7ef1217c2658d0f74cfd05b2b2d277d1ed51dee9003820bc1b2d",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrExcerpt": "",
+      "failureExcerpt": "",
+      "topLevelTests": [
+        "generated API inventory agrees with actual installed native exports and original catalog provenance",
+        "real TypeScript accepts typed original services, nullable results, native await and JSX",
+        "real TypeScript reports wrong native options, nullable results, unsupported Promise APIs and missing methods",
+        "a new original native method cannot silently receive a fabricated result schema",
+        "actual presentation bindings preserve native context, regions, action values and diagnostics",
+        "freshly generated action parameters retain the real JSON typing contract",
+        "native action parameter bindings reject conversion, payload and registration drift",
+        "the original compiler checks explicit snippet results in both original engine surfaces",
+        "generated original context and public native context agree for Share without widening to arbitrary surfaces",
+        "new native surface kinds cannot silently leave exported authoring declarations stale",
+        "published ScriptWidget native selection example passes the original strict TypeScript compiler",
+        "OpenUI declarations preserve legacy widget typing and narrow the original shared manifest",
+        "OpenUI manifest typing rejects ambiguous engines and incomplete or unknown declarations",
+        "OpenUI documentation metadata is accepted by the original strict TypeScript compiler",
+        "file JSON reads preserve native undefined results",
+        "unrefined optional synchronous native results require an explicit result schema",
+        "runtime 1.10 exports preserve native settings, audio nullability and catalog availability",
+        "runtime 1.10 types reject settings mutation, fabricated device fields and unchecked audio",
+        "settings declarations reject drift in the original lazy readonly resolver"
+      ]
+    },
+    {
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/scriptwidget-manifest.test.mjs"
+      ],
+      "pid": 1057749,
+      "pgid": 1057749,
+      "exitCode": 0,
+      "seconds": 4.57743677101098,
+      "timedOut": false,
+      "actions": [],
+      "processGroupAbsent": true,
+      "summary": {
+        "tests": "44",
+        "suites": "0",
+        "pass": "44",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "4507.43329"
+      },
+      "topLevelTests": [
+        "manifest declarations/schema match the installed original source and provenance",
+        "genuine action references, legacy controls and nullable optional fields validate",
+        "installed network declarations preserve the generated wildcard and reject malformed hosts",
+        "deep original package paths preserve traversal and NAME_MAX boundaries",
+        "original semantic and JSON shape errors include precise manifest locations",
+        "build keeps exact root widget.json, original JSX, declared assets and preview in a real archive",
+        "original JSX semantic errors use the actual TypeScript compiler even with checkJs disabled in project config",
+        "manifest declarations reject incorrect control shapes in the authoring type environment",
+        "changed original semantic rules cannot silently publish a stale authoring validator",
+        "original Settings 1.0 and Bluetooth manifests work through the existing authoring route",
+        "original settings validation rejects invalid defaults, bounds, fields and permission versions",
+        "new original Settings semantic changes still stop manifest generation"
+      ],
+      "stdoutBytes": 2620,
+      "stderrBytes": 0,
+      "stdoutSHA256": "59cdac4a925b32ee1fc9844797647c890e205c4472d635be9ce214e7be31186a",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrExcerpt": "",
+      "failureExcerpt": ""
+    }
+  ],
+  "topLevelTests": 31,
+  "actualNodeTestCases": 77,
+  "immutableInputsUnchanged": true,
+  "toolchainBytesAndPhysicalIdentitiesUnchanged": true,
+  "tempRemainingFiles": [],
+  "finishedAt": "2026-12-11T07:37:46.131286+00:00"
+}

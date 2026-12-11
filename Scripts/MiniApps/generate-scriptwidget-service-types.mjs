@@ -41,7 +41,9 @@ async function catalogAt(root) {
       throw new Error('Original ScriptWidget catalog changed without provenance: ' + file.local);
   const {dataAPICatalog} = await import(pathToFileURL(path.join(directory, 'dataAPICatalog.js')).href);
   const {storageAPICatalog} = await import(pathToFileURL(path.join(directory, 'storageAPICatalog.js')).href);
-  return {methods: new Map([...dataAPICatalog, ...storageAPICatalog].map(item => [item.id, item])), provenance};
+  const {scriptWidgetAPI} = await import(pathToFileURL(path.join(directory, 'scriptWidgetAPI.js')).href);
+  return {methods: new Map([...dataAPICatalog, ...storageAPICatalog].map(item => [item.id, item])),
+    globals: scriptWidgetAPI.functions, provenance};
 }
 
 export async function generateScriptWidgetServiceTypes({root = repositoryRoot, output = path.join(root, 'Scripts/MiniApps/scriptwidget'), check = false} = {}) {
@@ -64,7 +66,7 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
   }
   // Result nullability and native validation rules reside here in addition to protocols.
   await read(originalRoot + '/Common/ScriptWidgetCloudJSON.swift');
-  const {methods: catalog, provenance} = await catalogAt(root);
+  const {methods: catalog, globals: catalogGlobals, provenance} = await catalogAt(root);
   const installStart = runtime.indexOf('func installBaseAPIs()');
   const installEnd = runtime.indexOf('private func packagePreflightError', installStart);
   if (installStart < 0 || installEnd < 0) throw new Error('Original native API installation function was not found.');
@@ -113,11 +115,16 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
       else valueType = primitive(swiftReturn);
       const returnType = async ? 'ScriptWidgetNativePromise<' + valueType + '>' : valueType;
       const parametersText = signatureParameters.map(parameter => parameter.name + (parameter.optional ? '?' : '') + ': ' + parameter.type).join(', ');
-      const details = metadata?.documentation ?? (metadata ? 'Original catalog: ' + id + (metadata.minimumRuntimeVersion ? '; runtime ' + metadata.minimumRuntimeVersion : '') + '.' : '');
+      const details = metadata?.documentation ?? metadata?.notes ?? (metadata ? 'Original catalog: ' + id + (metadata.minimumRuntimeVersion ? '; runtime ' + metadata.minimumRuntimeVersion : '') + '.' : '');
+      const availability = metadata && Object.fromEntries(['platforms', 'minimumRuntimeVersion', 'authorization', 'operation']
+        .filter(key => metadata[key] !== undefined).map(key => [key, metadata[key]]));
+      if (availability?.platforms) outputLines.push('  /** Original catalog platforms: ' + availability.platforms.join(', ') +
+        '; availability and package permissions must still be checked at runtime. */');
       if (details) outputLines.push('  /** ' + details.replaceAll('*/', '* /') + ' */');
       outputLines.push('  ' + name + '(' + parametersText + '): ' + returnType + ';');
       methods.push({name, parameters: signatureParameters, returnType, nativeSignature: method[0].trim(), asynchronous: async,
-        resultAuthority: resultTypes[id] ? 'native semantic refinement' : metadata && 'value' in metadata ? 'original editor catalog, primitive values widened' : 'original native Swift type'});
+        resultAuthority: resultTypes[id] ? 'native semantic refinement' : metadata && 'value' in metadata ? 'original editor catalog, primitive values widened' : 'original native Swift type',
+        ...(availability && Object.keys(availability).length ? {availability} : {})});
     }
     if (!methods.length) throw new Error('Original native object has no parsed callable methods: ' + global);
     if (global === '$storage') {
@@ -130,6 +137,31 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
   }
   for (const name of Object.keys(argumentTypes)) if (!usedArguments.has(name)) throw new Error('Native argument refinement no longer matches an installed API: ' + name);
   for (const name of Object.keys(resultTypes)) if (!usedResults.has(name)) throw new Error('Native result refinement no longer matches an installed API: ' + name);
+
+  const valueBindings = [];
+  const settingsMetadata = catalogGlobals?.$settings;
+  const settingsInstalled = runtime.includes('WidgetPackageSettings.resolve(');
+  if (Boolean(settingsMetadata) !== settingsInstalled) throw new Error('Original settings catalog/native binding mismatch.');
+  if (settingsInstalled) {
+    const settingsPath = originalRoot + '/Common/ScriptMetadata.swift';
+    const settingsSource = await read(settingsPath);
+    const valueCases = settingsSource.match(/enum WidgetSettingValue[^\{]*\{([\s\S]*?)\n\}/)?.[1];
+    const kinds = [...(valueCases ?? '').matchAll(/^    case (\w+)\((\w+)\)$/gm)].map(match => match[1] + '(' + match[2] + ')');
+    if (JSON.stringify(kinds) !== JSON.stringify(['bool(Bool)', 'number(Double)', 'string(String)']) ||
+        settingsMetadata.minimumRuntimeVersion !== '1.7' || settingsMetadata.returns !== 'json' ||
+        !settingsSource.includes('static func resolve(_ declarations: [WidgetPackageSetting]?, saved: Any?) -> [String: Any]') ||
+        !settingsSource.includes('case "place":') || !settingsSource.includes('Set(place.keys).isSubset(of: ["name", "latitude", "longitude"])') ||
+        !runtime.includes('WidgetPackageSettings.resolve(declarations, saved: saved)') ||
+        !runtime.includes('Object.defineProperty(globalThis, "$settings", { configurable: false, enumerable: false, get() {') ||
+        !runtime.includes('if (cached === undefined)') || !runtime.includes('Object.freeze(values[key])') ||
+        !runtime.includes('cached = Object.freeze(values);') || !runtime.includes('delete globalThis.$settings_resolve;'))
+      throw new Error('Original settings value or read-only lazy binding changed.');
+    outputLines.push('/** ' + settingsMetadata.documentation.replaceAll('*/', '* /') + ' */',
+      'declare const $settings: ScriptWidgetSettings;', '');
+    valueBindings.push({global: '$settings', source: originalRoot + '/Widget/Runtime/ScriptWidgetRuntime.swift',
+      semanticSource: settingsPath, returnType: 'ScriptWidgetSettings', readOnly: true, lazy: true,
+      minimumRuntimeVersion: settingsMetadata.minimumRuntimeVersion});
+  }
 
   const hostGlobalsInstalled = [];
   const assertBlock = (name, signature) => {
@@ -206,10 +238,10 @@ export async function generateScriptWidgetServiceTypes({root = repositoryRoot, o
   for (const name of ['$gradient', '$animation', '$json', '$type_of_object'])
     if (!util.includes('function ' + name + '(')) throw new Error('Declared original utility does not exist: ' + name);
   if (!util.includes('const $xml = Object.freeze(')) throw new Error('Original XML utility was not found.');
-  const globals = [...new Set([...hostGlobalsInstalled, ...inventory.map(item => item.global),
+  const globals = [...new Set([...hostGlobalsInstalled, ...valueBindings.map(item => item.global), ...inventory.map(item => item.global),
     ...[...hostGlobals.matchAll(/declare\s+(?:function|const|class)\s+([$\w]+)/g)].map(match => match[1])])].sort();
   const manifest = {schemaVersion: 1, globals, nativeObjectCount: inventory.length,
-    nativeMethodCount: inventory.reduce((sum, item) => sum + item.methods.length, 0), bindings: inventory,
+    nativeMethodCount: inventory.reduce((sum, item) => sum + item.methods.length, 0), bindings: inventory, valueBindings,
     sources: [...sources.values()].sort((a, b) => a.path.localeCompare(b.path)),
     originalCatalog: provenance, nativeAwaitable: 'then(resolve,reject) returns void; await works; no native catch/finally/chaining',
     unavailableOriginalRendererGlobals: ['$component', '$dynamic_island'].filter(name => !hostGlobalsInstalled.includes(name)),

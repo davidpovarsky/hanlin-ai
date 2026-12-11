@@ -1,0 +1,200 @@
+{
+  "scope": "Independent review of actual original API1.10 generated outputs",
+  "reviewer": "/root/presentation_sdk",
+  "verdict": "CLEAR_ACTUAL_ORIGINAL_GENERATION_AND_OUTPUT_SOURCE_JOIN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "sourceCommit": "457f9202488acc54f914d7513b21c25b665907d0",
+  "upstreamCommit": "632ed5bc1e8f1b8447a0f6b8299ca04e3915434b",
+  "priorSourcePeer": {
+    "gitBlob": "672d1f5e0c6e08a227d9fb0add1ac2b5c7f333d4",
+    "bytes": 13995,
+    "sha256": "42ee3e778d216d47f4be9d040a21ffd0de915a4430a8e01f43f938fef715d4a9",
+    "scope": "Seven source candidates, final packet membership, inverses and native semantic contracts. Its earlier execution-pending snapshot remains unchanged."
+  },
+  "actualEvidence": [
+    {
+      "role": "Root publication",
+      "gitBlob": "211e383b56e05e5f9af7d72bfbf9a866e02fab6d",
+      "bytes": 3983,
+      "sha256": "295be32835835605383c59bc47e34ffa9652e88bcc2b78ca5fb5ea55d363a741",
+      "independentFullReadbackExact": true
+    },
+    {
+      "role": "Original generation result",
+      "gitBlob": "168bec9aff2880251f640caf45dfc044e5661bc0",
+      "bytes": 5891,
+      "sha256": "4a10b5a2f97ac23810298464aed6d5a87bc09599866778616ebd2484729cd824",
+      "independentFullReadbackExact": true
+    },
+    {
+      "role": "Original generator closure",
+      "gitBlob": "b7ec3f4b1448c5a5901e274d7310943cc69f5a49",
+      "bytes": 24971,
+      "sha256": "031f45507b1cc5795dfcfd247c9a086b48087e11f8614eadea9e0178cc6d4902",
+      "inputs": {
+        "count": 61,
+        "bytes": 1347099
+      }
+    }
+  ],
+  "generatedOutputs": [
+    {
+      "path": "Scripts/MiniApps/scriptwidget/original-api.d.ts",
+      "bytes": 70881,
+      "sha256": "bb3704a063f905dd5b73202181ce8068be4539303aec7e8f1a22f537a79affe1",
+      "gitBlob": "70bda2655831ca38ccc700cf7a02babb178194cb",
+      "independentFullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/native-api.json",
+      "bytes": 101587,
+      "sha256": "4910ef5d75ae9253d120276a5cffd6453a964b51b9bd46fb6af2d6b476391353",
+      "gitBlob": "f13b18f4830a802cacb5e261c8ff958fda8fd5e6",
+      "independentFullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.d.ts",
+      "bytes": 2616,
+      "sha256": "17b4d863d29b55f47e7caff0854363de4a27a7122d5e3e845048382685b36a42",
+      "gitBlob": "20aaab30b1d159b4064201ad5ba2c47488ca0000",
+      "independentFullReadbackExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/scriptwidget/widget-manifest.schema.json",
+      "bytes": 16073,
+      "sha256": "332b4aa376ed3f212e4d8bbb2bd83f1bb6d40167270f0e66f137745a1cfc074b",
+      "gitBlob": "9564aae30277b52138363d0680eb80db3d3a1135",
+      "independentFullReadbackExact": true
+    }
+  ],
+  "generatedOutputTotalBytes": 191157,
+  "recordedExecution": {
+    "status": "PASS_ORIGINAL_GENERATION_AND_CHECK",
+    "startedAt": "2026-12-11T07:26:28.307404+00:00",
+    "finishedAt": "2026-12-11T07:26:28.866762+00:00",
+    "steps": [
+      {
+        "step": 1,
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs"
+        ],
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 0.1549074089853093,
+        "actions": [],
+        "recordedPID": 1052445,
+        "recordedPGID": 1052445,
+        "recordedGroupAbsent": true,
+        "stderrEmpty": true
+      },
+      {
+        "step": 2,
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-manifest.mjs"
+        ],
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 0.13569872500374913,
+        "actions": [],
+        "recordedPID": 1052458,
+        "recordedPGID": 1052458,
+        "recordedGroupAbsent": true,
+        "stderrEmpty": true
+      },
+      {
+        "step": 3,
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-service-types.mjs",
+          "--check"
+        ],
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 0.13822933100163937,
+        "actions": [],
+        "recordedPID": 1052469,
+        "recordedPGID": 1052469,
+        "recordedGroupAbsent": true,
+        "stderrEmpty": true
+      },
+      {
+        "step": 4,
+        "argv": [
+          "/usr/local/bin/node",
+          "Scripts/MiniApps/generate-scriptwidget-manifest.mjs",
+          "--check"
+        ],
+        "returncode": 0,
+        "timedOut": false,
+        "seconds": 0.11064400698523968,
+        "actions": [],
+        "recordedPID": 1052480,
+        "recordedPGID": 1052480,
+        "recordedGroupAbsent": true,
+        "stderrEmpty": true
+      }
+    ],
+    "rawStreamJoin": "All eight published stream rows match the original RESULT byte-for-byte. Their three unique Git bodies were independently fully fetched and hashed; duplicate paths are joined by immutable blob identity.",
+    "immutableInputsUnchanged": true,
+    "checkDidNotChangeGeneratedBytes": true,
+    "custodyLimit": "Execution and process facts are attributed to Root's actual saved result. This reviewer made no host call, rerun or independent physical process observation."
+  },
+  "independentOutputChecks": {
+    "computedInventory": {
+      "globals": 43,
+      "nativeObjects": 25,
+      "nativeMethods": 125
+    },
+    "preserved": {
+      "oldNativeObjects": 24,
+      "oldMethods": 118,
+      "oldSignaturesExactIgnoringNewAvailabilityMetadata": 118,
+      "oldNonCommentDeclarationCodeLinesRetained": 179,
+      "removedGlobals": []
+    },
+    "addedMethods": [
+      "$bluetooth.isAvailable",
+      "$bluetooth.authorizationStatus",
+      "$bluetooth.devices",
+      "$system.cpuUsage",
+      "$system.networkThroughput",
+      "$system.audioOutput",
+      "$system.supports"
+    ],
+    "addedGlobals": [
+      "$bluetooth",
+      "$settings"
+    ],
+    "all46NativeSourceRowsMatchAuthenticatedGeneratorClosure": true,
+    "settings": "The actual inventory describes one readonly, lazy value binding, not a callable object. original-api.d.ts references the exact reviewed service-types.d.ts and declares ScriptWidgetSettings, whose values include null, undefined and readonly place objects. Native first-read resolution/freeze behavior remains the source contract.",
+    "bluetooth": "Actual declarations expose only isAvailable, authorizationStatus and native-awaitable devices. The reviewed native semantic type is status ok, battery.level and nullable charging; upstream preview/cross-platform prose does not enlarge that native payload. Inventory availability is macOS/minimum1.9/bluetoothRead.",
+    "system": "cpuUsage and networkThroughput retain synchronous native return signatures and macOS/minimum1.8 availability. supports takes any string and returns boolean.",
+    "audio": "audioOutput returns ScriptWidgetAudioOutput|null, with nullable volume/muted, current native kinds and iOS/macOS minimum1.10 metadata. Null denotes a normal no-output result; native unsupported/read errors are not recast as successful null. No device, mutation or AVAudioSession activation claim is made.",
+    "schemaChangedPaths": [
+      "/$defs/WidgetPackagePermission/enum",
+      "/$defs/WidgetPackageManifest/properties/settings",
+      "/$defs/WidgetSettingValue",
+      "/$defs/WidgetPackageSettingOption",
+      "/$defs/WidgetPackageSetting",
+      "/x-original-contract/nativeRuntimeVersion",
+      "/x-original-contract/validationSHA256",
+      "/x-original-contract/sources"
+    ],
+    "schemaPreservation": "The complete parsed old/new schema differs only at the eight listed paths: Bluetooth permission, Settings property/definitions, native version and source/fingerprint provenance. Existing manifest/control/network/path structures are unchanged.",
+    "semanticFingerprint": {
+      "parts": 11,
+      "bytes": 33301,
+      "sha256": "4bf4507a5ddfd9769b5cf58eae68e0537d611eeb91900646d518c211d71cfb9f"
+    },
+    "nativeProvenance": "The three schema source rows match the exact current Metadata, Package and Fetch bodies and actual upstream632. runtimeVersion remains1.0; nativeRuntimeVersion is1.10.",
+    "semanticValidationBoundary": "Generated JSON Schema describes source declarations. The existing reviewed manifest validator separately enforces native semantic constraints, including comparison-only NFC choice equality and raw-value preservation."
+  },
+  "disposition": {
+    "correctionRequired": false,
+    "original31Tests": "Not assessed by this output review; Root is executing and will provide separate actual evidence.",
+    "nativeDeviceUIAndFullStageAcceptance": "NOT_RUN / not granted by generation",
+    "actionsByReviewer": "Git full-body retrieval plus pure in-memory metadata comparisons only; no executable source import, generator/test replay, host, compiler, native, ref or source mutation."
+  }
+}
