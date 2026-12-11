@@ -33,7 +33,7 @@ English | [中文](README_CN.md)
 
 Hanlin AI and external SwiftUI hosts consume one canonical `HanlinSDK` package graph. It exposes the original full application, headless agent engine, chat and Composer components, tool activity, rich UI, A2UI, scripting runtimes and original app extensions as selectable public products. The original implementation and resources remain in one source location.
 
-Start with the [SDK product and integration guide](Docs/SDK/README.md), then follow the [canonical installer](docs/agent-sdk/SDK_INSTALLATION.md). The full original application targets iOS/iPadOS 27; the selected manifest declares Swift tools 6.2 and the applicable Apple platforms. Native distribution and acceptance have their own explicit gates; source extraction alone is not a released SDK.
+Start with the [SDK product and integration guide](docs/SDK/README.md), then follow the [canonical installer](docs/agent-sdk/SDK_INSTALLATION.md). The full original application targets iOS/iPadOS 27; the selected manifest declares Swift tools 6.2 and the applicable Apple platforms. Native distribution and acceptance have their own explicit gates; source extraction alone is not a released SDK.
 
 ## ✨ Features
 

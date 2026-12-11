@@ -77,7 +77,7 @@ def descriptor_fixture(root):
 
 class GenuineShortcutMigrationTests(unittest.TestCase):
     def test_actual_current_metadata_and_controlled_old_shape_are_distinct(self):
-        current = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        current = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         old = copy.deepcopy(current)
         old["actions"]["HanlinRunMiniAppShortcutIntent"]["parameters"] = [
             row for row in old["actions"]["HanlinRunMiniAppShortcutIntent"]["parameters"]
@@ -89,7 +89,7 @@ class GenuineShortcutMigrationTests(unittest.TestCase):
         self.assertEqual(before["originalParameters"], after["originalParameters"])
 
     def test_actual_old_input_alternative_permutation_preserves_complete_metadata(self):
-        current = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        current = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         after = contract.metadata_contract(current, "current")["originalParameters"]
         before = copy.deepcopy(after)
         # Exact complete input alternatives from the genuine f45 actionsdata:
@@ -107,7 +107,7 @@ class GenuineShortcutMigrationTests(unittest.TestCase):
         self.assertEqual((before, after), retained)
 
     def test_metadata_comparison_rejects_missing_duplicate_changed_and_other_order_drift(self):
-        current = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        current = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         original = contract.metadata_contract(current, "current")["originalParameters"]
         for mutation in ("missing", "duplicate", "changed-alternative", "other-array", "other-field"):
             changed = copy.deepcopy(original)
@@ -126,12 +126,12 @@ class GenuineShortcutMigrationTests(unittest.TestCase):
                 self.assertFalse(contract.original_parameters_equal(original, changed))
 
     def test_current_product_cannot_substitute_for_old_baseline(self):
-        current = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        current = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         with self.assertRaises(ValueError):
             contract.metadata_contract(current, "old")
 
     def test_wrong_or_duplicate_original_parameter_is_rejected(self):
-        current = json.loads((Path(__file__).parent / "fixtures/native_lists_actionsdata.json").read_text())
+        current = json.loads((Path(__file__).parent / "Fixtures/native_lists_actionsdata.json").read_text())
         parameters = current["actions"]["HanlinRunMiniAppShortcutIntent"]["parameters"]
         old_rows = [row for row in parameters if row["name"] in contract.PARAMETERS]
         for replacement in ("differentAction", "input"):
