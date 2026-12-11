@@ -559,7 +559,7 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
   return hashes;
 }
 
-async function copyResources(input, root, didCopy, excludedRoot = root) {
+async function copyResources(input, root, didCopy, excludedRoot = root, outputOwners) {
   const outputRoot = await fs.realpath(excludedRoot);
   const copy = async (relative, ancestors = new Set()) => {
     const actual = await fs.realpath(child(input.sourceRoot, relative));
@@ -577,6 +577,12 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
     if (!info.isFile()) throw new Error('Resource must be a regular file or directory: ' + relative);
     const bytes = await fs.readFile(actual);
     const target = child(root, relative);
+    if (outputOwners?.has(target)) throw Object.assign(
+      new Error('Resource ' + JSON.stringify(relative) + ' would overwrite an emitted runtime module: '
+        + slash(path.relative(root, target)) + '.'), {
+        miniAppCode: 'MINIAPP_RESOURCE_OUTPUT_COLLISION', filename: path.join(input.sourceRoot, relative),
+        remediation: 'Move this resource to a path that does not replace an emitted runtime module, then build again.'
+      });
     await fs.mkdir(path.dirname(target), {recursive: true});
     await fs.writeFile(target, bytes);
     didCopy?.(relative, bytes);
@@ -885,7 +891,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
       runtimeVersion: sdkEngine.packageVersions?.['@nativescript/ios'] ?? sdkEngine.packageVersions?.['@nativescript/core'],
       plugins: {...input.pkg.hanlinNativeScript?.plugins, ...dependencies.nativePlugins}},
   });
-  await copyResources(input, modules, undefined, stage);
+  await copyResources(input, modules, undefined, stage, outputOwners);
   for (const tool of input.assistantTools) {
     const toolRoot = path.dirname(child(stage, tool.sourcePath));
     if (inside(app, toolRoot) || inside(toolRoot, app)) throw new Error('Assistant program must have a separate prepared folder.');
