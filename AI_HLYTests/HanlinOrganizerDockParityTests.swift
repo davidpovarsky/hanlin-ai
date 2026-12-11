@@ -18,6 +18,7 @@ import HanlinAgentCore
 import HanlinChatCore
 #endif
 @testable import AI_Hanlin
+@testable import HanlinChatUI
 
 @Suite("Composer live refresh identity")
 struct ComposerRefreshIdentityTests {
