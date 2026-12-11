@@ -302,9 +302,12 @@ def original_result(request):
         return dict(state="OK", value=observer.collect_public_snapshot(request, api=api))
     except observer.MetadataTransition as error:
         state, message = "RETRY", str(error)
+        metadata_failure = observer.public_metadata_failure_from_error(error)
     except BaseException as error:
         state, message = "ABORT", repr(error)
+        metadata_failure = observer.public_metadata_failure_from_error(error)
     return dict(state=state, error=message,
+                publicMetadataFailure=metadata_failure,
                 apiTraceTail=observer.sanitized_api_trace(observer._API_TRACE_TAIL),
                 apiTraceTransport=observer.api_trace_transport_status(observer._API_TRACE_TRANSPORT),
                 childStages=observer.sanitized_child_stages(observer._CHILD_STAGE_MEMORY),

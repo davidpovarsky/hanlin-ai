@@ -1,0 +1,7 @@
+{
+  "originalBroadCheckExit": 2,
+  "onlyAffectedPath": "MetadataCoherence/DIAGNOSTIC-ONLY.diff",
+  "reason": "The authenticated unified diff preserves one leading context space on blank context lines. It is raw evidence, not production source. No raw bytes were normalized.",
+  "subsequentCheck": "git diff --cached --check -- . :(exclude)**/*.diff",
+  "sourceAndAllOtherMetadataRemainChecked": true
+}

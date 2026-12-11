@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-11T14:59:40.397817+00:00",
+  "base": "10b10e32d952b935ed3ab45e616c8d4ff55ca433",
+  "scope": "Diagnostic-only; original guard ASTs, collector, OwnedScope and transport/custody decisions unchanged. No tests or Mac action.",
+  "helperSHA256": "593b6900130f22d5849e77a0d492ed2f0f9dafadc672f775857f287fd2014e08",
+  "warmSHA256": "26fe2e6a0547f3f892a6ea10e11b002b6c797dc93501eba075ad31bde9ed01a2",
+  "diffSHA256": "5fbda4961579015c74d90bcc709d458aea0b63c7a1d627c68a4f29e4f0e551a9",
+  "changedHelperDefinitions": [
+    "checked_public_detail",
+    "public_snapshot_request",
+    "public_snapshot_child",
+    "snapshot_for_tick",
+    "main"
+  ],
+  "changedWarmDefinitions": [
+    "original_result"
+  ],
+  "originalCheckedPublicGuardASTsIdentical": true,
+  "allExistingTestsUnchanged": true,
+  "nativeStatus": "NOT_RUN",
+  "existingTestFiles": {
+    "Verification/NotebookNativeMedia59ObserverV11/test_api_trace.py": "2ac1a9e7b9fe7a2a9a55708b16c92f52d06648de01755fc4fde3d6c93b35bcba",
+    "Verification/NotebookNativeMedia59ObserverV11/test_child_startup.py": "a7a8a40e11f7ba9cd848fe2433aecb45f9e577f95796ad713b2425f5655bf641",
+    "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py": "600a84bf8d142a94b4b3cc7b8c8264f8599ed2b3a262f87357f1099af2e1de94",
+    "Verification/NotebookNativeMedia59ObserverV11/test_owned_rss_observer.py": "96460b35630d73cf44eac42a0ca47da49d245e16762af7c96f9e545264cd972b",
+    "Verification/NotebookNativeMedia59ObserverV11/test_public_census_exit.py": "423d7836d91fb3e715758cc91909e0011e3d3e4a95f7b57142fb668ebe1986ae",
+    "Verification/NotebookNativeMedia59ObserverV11/test_public_old_zombie.py": "de99549d9187dc75a7420fc4773630f14210b49a7297ef49ad82e8fc7a92e279",
+    "Verification/NotebookNativeMedia59ObserverV11/test_public_terminal_libproc.py": "dc76faa5ca11189f54c2baf85d01ed1334e5da9c76b0a3716277d79ae552b8a8",
+    "Verification/NotebookNativeMedia59ObserverV11/test_request_deadline_drain.py": "1e61b925ac0caae2dd4bb53346f6ddc09cec4983c659da7f2fd23b0878df86c8",
+    "Verification/NotebookNativeMedia59ObserverV11/test_retained_terminal_graph.py": "adba52d6e674eff2578c3646c6d0f4ca4026e572187c654e4800ecb67c99af5d",
+    "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_retry_trace.py": "a90686329f9df92f939723f2e8982daa79a51fa7537daa125c667726b0b1b37a",
+    "Verification/NotebookNativeMedia59ObserverV11/test_snapshot_timeout.py": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+    "Verification/NotebookNativeMedia59ObserverV11/test_terminal_reap_retry.py": "6c7f2521e41322bbe96a905d84f9d09e9435dcacc9dffcc9f434eb6a20fad1a1",
+    "Verification/NotebookNativeMedia59ObserverV11/test_warm_snapshot_worker.py": "652b86c1be0df40a629f0c0f5336810916c32ff92382624f076e48d2f0ed7259"
+  },
+  "existingTestFileCount": 13,
+  "scopeNote": "Thirteen existing current files = twelve pre-retained files plus the accepted retained-terminal test; all unchanged."
+}

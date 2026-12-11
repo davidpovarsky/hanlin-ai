@@ -740,6 +740,62 @@ def parse_public_argv(raw):
     return shlex.join(arguments)
 
 
+
+def sanitized_public_metadata_failure(value):
+    """Bounded public scalar identities only; never argv, paths or environment."""
+    if (not isinstance(value, dict)
+            or value.get("stage") not in ("census-to-detail", "precise-reread")
+            or type(value.get("fullDetail")) is not bool
+            or type(value.get("pid")) is not int or not 0 < value["pid"] < 2 ** 31):
+        return {}
+    result = {key: value[key] for key in ("stage", "fullDetail", "pid")}
+    for key in ("snapshotStartedEpoch", "observedEpoch"):
+        number = value.get(key)
+        if type(number) not in (int, float) or not 0 < number < float("inf"):
+            return {}
+        result[key] = number
+    for name in ("census", "detail", "second", "latest"):
+        row = value.get(name)
+        if row is None:
+            result[name] = None
+            continue
+        if not isinstance(row, dict):
+            return {}
+        clean = {}
+        for key in ("pid", "ppid", "pgid", "resourceStartAbsoluteTime"):
+            number = row.get(key)
+            if number is not None:
+                if type(number) is not int or not 0 <= number < 2 ** 64:
+                    return {}
+                clean[key] = number
+        number = row.get("birthEpoch")
+        if number is not None:
+            if type(number) not in (int, float) or not 0 < number < float("inf"):
+                return {}
+            clean["birthEpoch"] = number
+        for key, limit in (("comm", 64), ("birthIdentity", 40)):
+            text = row.get(key)
+            if text is not None:
+                if type(text) is not str or len(text) > limit:
+                    return {}
+                clean[key] = text
+        result[name] = clean
+    return result
+
+
+def public_metadata_failure_from_error(error):
+    seen = set()
+    for _ in range(8):
+        if error is None or id(error) in seen:
+            break
+        seen.add(id(error))
+        value = sanitized_public_metadata_failure(
+            getattr(error, "public_metadata_failure", None))
+        if value:
+            return value
+        error = error.__cause__ or error.__context__
+    return {}
+
 def same_process_metadata(first, second):
     return all(first[key] == second[key] for key in ("pid", "ppid", "pgid", "comm"))
 
@@ -750,12 +806,22 @@ def checked_public_detail(api, pid, first, started, full=False):
     if (detail["pid"] != pid or not same_process_metadata(first, detail)
             or not same_process_metadata(first, second)
             or detail["birthEpoch"] > started):
-        raise MetadataTransition("process identity changed across public snapshots: %s" % pid)
+        error = MetadataTransition("process identity changed across public snapshots: %s" % pid)
+        error.public_metadata_failure = sanitized_public_metadata_failure(dict(
+            stage="census-to-detail", fullDetail=full, pid=pid,
+            snapshotStartedEpoch=started, observedEpoch=time.time(),
+            census=first, detail=detail, second=second, latest=None))
+        raise error
     # A second birth read closes reuse between detail and the short metadata read.
     latest = api.bsd(pid)
     if (latest["birthIdentity"] != detail["birthIdentity"]
             or not same_process_metadata(detail, latest)):
-        raise MetadataTransition("process birth changed across public snapshots: %s" % pid)
+        error = MetadataTransition("process birth changed across public snapshots: %s" % pid)
+        error.public_metadata_failure = sanitized_public_metadata_failure(dict(
+            stage="precise-reread", fullDetail=full, pid=pid,
+            snapshotStartedEpoch=started, observedEpoch=time.time(),
+            census=first, detail=detail, second=second, latest=latest))
+        raise error
     return detail
 
 
@@ -945,6 +1011,7 @@ def public_snapshot_request(request):
             raise failure from error
     if result.get("state") == "RETRY":
         failure = MetadataTransition(result["error"])
+        failure.public_metadata_failure = sanitized_public_metadata_failure(result.get("publicMetadataFailure"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
         failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
         failure.public_child_stages = sanitized_child_stages(result.get("childStages", []))
@@ -952,6 +1019,7 @@ def public_snapshot_request(request):
         raise failure
     if result.get("state") != "OK":
         failure = ObservationError(result.get("error", "public snapshot has no complete result"))
+        failure.public_metadata_failure = sanitized_public_metadata_failure(result.get("publicMetadataFailure"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
         failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
         failure.public_child_stages = sanitized_child_stages(result.get("childStages", []))
@@ -983,12 +1051,14 @@ def public_snapshot_child():
         result = dict(state="OK", value=value)
     except MetadataTransition as error:
         result = dict(state="RETRY", error=str(error),
+                      publicMetadataFailure=public_metadata_failure_from_error(error),
                       apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL),
                       apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT),
                       childStages=sanitized_child_stages(_CHILD_STAGE_MEMORY),
                       childStageTransport=api_trace_transport_status(_CHILD_STAGE_COUNTS))
     except BaseException as error:
         result = dict(state="ABORT", error=repr(error),
+                      publicMetadataFailure=public_metadata_failure_from_error(error),
                       apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL),
                       apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT),
                       childStages=sanitized_child_stages(_CHILD_STAGE_MEMORY),
@@ -1294,6 +1364,7 @@ def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
             remaining = deadline - time.monotonic()
             metadata_transitions.append(dict(
                 at=utc(), attempt=metadata_attempt + 1, error=str(error),
+                publicMetadataFailure=public_metadata_failure_from_error(error),
                 remainingOriginalMetadataSeconds=remaining))
             # Same bounded parent-reap opportunity as the accepted b482 app
             # observer. Preserve four attempts and the original 8s freshness
@@ -1466,6 +1537,7 @@ def main():
                        warmWorkerClosureError=worker_close_error,
                        warmSnapshotRequestFailure=parent_request_diagnostics_from_error(error),
                        snapshotMetadataTransitions=getattr(error, "snapshot_metadata_transitions", []),
+                       publicMetadataFailure=public_metadata_failure_from_error(error),
                        publicAPITraceTail=api_trace_from_error(error),
                        publicSnapshotChildStages=child_stages_from_error(error),
                        firstSnapshotTimeoutChildStages=child_stages_from_error(error, first_snapshot_timeout=True),
