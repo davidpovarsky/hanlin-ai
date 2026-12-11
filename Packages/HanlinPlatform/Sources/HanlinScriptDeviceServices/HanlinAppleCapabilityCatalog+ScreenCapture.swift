@@ -16,7 +16,7 @@ extension HanlinAppleCapabilityCatalog {
             "showsMicrophoneControl": ["type": "boolean", "default": false],
             "allowsBackgroundCapture": ["type": "boolean", "default": false],
             "previousFrameSHA256": ["type": "string", "pattern": "^[0-9a-f]{64}$"],
-            "recognitionLanguages": ["type": "array", "items": ["type": "string", "minLength": 1], "minItems": 1],
+            "recognitionLanguages": ["type": "array", "items": ["type": "string", "minLength": 1], "minItems": 1, "uniqueItems": true],
             "recognitionLevel": ["type": "string", "enum": ["accurate", "fast"]], "usesLanguageCorrection": boolean,
             "typeIdentifier": ["type": "string", "minLength": 1], "videoCodec": ["type": "string", "minLength": 1],
             "mixesAudioWithMicrophone": ["type": "boolean", "default": true],
