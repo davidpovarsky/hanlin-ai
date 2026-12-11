@@ -535,7 +535,7 @@ async function retainSources(input, stage, parsed, nativePrograms = []) {
   return hashes;
 }
 
-async function copyResources(input, root, didCopy, excludedRoot = root) {
+async function copyResources(input, root, didCopy, excludedRoot = root, outputOwners) {
   const outputRoot = await fs.realpath(excludedRoot);
   const copy = async (relative, ancestors = new Set()) => {
     const actual = await fs.realpath(child(input.sourceRoot, relative));
@@ -553,6 +553,12 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
     if (!info.isFile()) throw new Error('Resource must be a regular file or directory: ' + relative);
     const bytes = await fs.readFile(actual);
     const target = child(root, relative);
+    if (outputOwners?.has(target)) throw Object.assign(
+      new Error('Resource ' + JSON.stringify(relative) + ' would overwrite an emitted runtime module: '
+        + slash(path.relative(root, target)) + '.'), {
+        miniAppCode: 'MINIAPP_RESOURCE_OUTPUT_COLLISION', filename: path.join(input.sourceRoot, relative),
+        remediation: 'Move this resource to a path that does not replace an emitted runtime module, then build again.'
+      });
     await fs.mkdir(path.dirname(target), {recursive: true});
     await fs.writeFile(target, bytes);
     didCopy?.(relative, bytes);
@@ -560,10 +566,12 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
   for (const resource of input.author.resources ?? []) await copy(resource);
 }
 
+const emittedModuleSpecifier = value => value.split('/').map(encodeURIComponent).join('/');
+
 function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
   return context => {
-    const rewrite = (specifier, sourceFile) => {
-      if (!ts.isStringLiteral(specifier)) return specifier;
+    const rewrite = (specifier, sourceFile, dynamic = false) => {
+      if (!ts.isStringLiteralLike(specifier)) return specifier;
       const resolved = parsed.compilerHost.resolveModuleNames([specifier.text], sourceFile.fileName)[0];
       if (!resolved || !inside(input.sourceRoot, resolved.resolvedFileName) || resolved.resolvedFileName.endsWith('.d.ts')) return specifier;
       const importerOutput = sourceOutputs.get(path.resolve(sourceFile.fileName));
@@ -571,7 +579,10 @@ function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
       const relative = targetOutput && importerOutput
         ? slash(path.relative(path.dirname(importerOutput), targetOutput))
         : slash(path.relative(path.dirname(sourceFile.fileName), resolved.resolvedFileName));
-      return ts.factory.createStringLiteral(relative.startsWith('.') ? relative : './' + relative);
+      const specifierPath = relative.startsWith('./') || relative.startsWith('../') ? relative : './' + relative;
+      // Static CommonJS imports keep filesystem paths; dynamic import always uses a URL.
+      return ts.factory.createStringLiteral(dynamic || importerOutput?.endsWith('.mjs')
+        ? emittedModuleSpecifier(specifierPath) : specifierPath);
     };
     return sourceFile => {
       const visit = node => {
@@ -580,7 +591,7 @@ function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
         if (ts.isExportDeclaration(node) && node.moduleSpecifier)
           return ts.factory.updateExportDeclaration(node, node.modifiers, node.isTypeOnly, node.exportClause, rewrite(node.moduleSpecifier, sourceFile), node.attributes);
         if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length)
-          return ts.factory.updateCallExpression(node, node.expression, node.typeArguments, [rewrite(node.arguments[0], sourceFile), ...node.arguments.slice(1)]);
+          return ts.factory.updateCallExpression(node, node.expression, node.typeArguments, [rewrite(node.arguments[0], sourceFile, true), ...node.arguments.slice(1)]);
         return ts.visitEachChild(node, visit, context);
       };
       return ts.visitNode(sourceFile, visit);
@@ -734,6 +745,25 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   if (planning.diagnostics.some(item => item.category === ts.DiagnosticCategory.Error))
     return planning.diagnostics.map(item => normalizedDiagnostic(ts, item, input.sourceRoot));
 
+  const outputOwners = new Map();
+  for (const [file, output] of moduleOutputs) {
+    const destination = path.resolve(output);
+    const original = path.resolve(file);
+    const owner = outputOwners.get(destination);
+    if (owner && owner !== original) {
+      const sources = [...sourceOutputs]
+        .filter(([, target]) => path.resolve(target) === destination)
+        .map(([name]) => slash(path.relative(input.sourceRoot, name))).sort();
+      const identities = sources.length ? sources
+        : [owner, original].map(name => slash(path.relative(modules, name)));
+      return [finding('MINIAPP_EMITTED_OUTPUT_COLLISION',
+        'Modules ' + identities.map(name => JSON.stringify(name)).join(' and ')
+          + ' emit to the same runtime path: ' + slash(path.relative(app, destination)) + '.',
+        sources[0], 'Use distinct module names so each authored module has its own emitted runtime path.')];
+    }
+    outputOwners.set(destination, original);
+  }
+
   const pending = [];
   const emittedSources = [];
   const emitted = program.emit(undefined, (file, text) => {
@@ -756,7 +786,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   if (!entryOutput) throw new Error('The compiler did not emit the NativeScript entry module.');
   const entry = slash(path.relative(modules, entryOutput));
   await fs.mkdir(app, {recursive: true});
-  await fs.writeFile(path.join(app, 'bundle.mjs'), 'import ' + JSON.stringify('./modules/' + entry) + ';\n');
+  await fs.writeFile(path.join(app, 'bundle.mjs'), 'import ' + JSON.stringify(emittedModuleSpecifier('./modules/' + entry)) + ';\n');
   const dependencies = await copyNativeScriptDependencies(ts, input, parsed, app, emittedSources);
   await writeJSON(path.join(app, 'package.json'), {
     ...input.pkg, dependencies: {...input.pkg.dependencies, ...dependencies.directVersions,
@@ -765,7 +795,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
       runtimeVersion: sdkEngine.packageVersions?.['@nativescript/ios'] ?? sdkEngine.packageVersions?.['@nativescript/core'],
       plugins: {...input.pkg.hanlinNativeScript?.plugins, ...dependencies.nativePlugins}},
   });
-  await copyResources(input, modules, undefined, stage);
+  await copyResources(input, modules, undefined, stage, outputOwners);
   for (const tool of input.assistantTools) {
     const toolRoot = path.dirname(child(stage, tool.sourcePath));
     if (inside(app, toolRoot) || inside(toolRoot, app)) throw new Error('Assistant program must have a separate prepared folder.');
@@ -773,7 +803,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
     const toolOutput = sourceOutputs.get(path.resolve(tool.sourceFile));
     if (!toolOutput) throw new Error('The compiler did not emit the dedicated NativeScript assistant module: ' + tool.id);
     const toolEntry = slash(path.relative(modules, toolOutput));
-    await fs.writeFile(path.join(toolRoot, 'bundle.mjs'), assistantToolWrapper(tool, './modules/' + toolEntry, 'nativescript'));
+    await fs.writeFile(path.join(toolRoot, 'bundle.mjs'), assistantToolWrapper(tool, emittedModuleSpecifier('./modules/' + toolEntry), 'nativescript'));
   }
   // The native importer discovers widget sources at the package root. Keep
   // the original module resources as well for the foreground NativeScript app.

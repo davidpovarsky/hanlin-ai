@@ -622,3 +622,199 @@ test('authoring build receipt success agrees with the returned package and survi
   assert.deepEqual(revalidated.diagnostics, []);
   assert.equal(revalidated.sdk.compilerVersion, ts.version);
 });
+
+test('NativeScript keeps dot-prefixed authored modules relative in emitted imports', async t => {
+  const f = await fixture(t);
+  await fs.writeFile(f.entry, 'import {answer} from "./.helper";\n'
+    + 'export {answer} from "./.helper";\n'
+    + 'export const later = () => import("./.helper");\n'
+    + 'export const doubled = answer * 2;\n');
+  await fs.writeFile(path.join(f.project, '.helper.ts'), 'export const answer: number = 21;\n');
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const app = path.join(report.preparedPackagePath, 'nativescript/app');
+  const emitted = await fs.readFile(path.join(app, 'modules/index.mjs'), 'utf8');
+  assert.match(emitted, /import \{ answer \} from "\.\/\.helper\.mjs"/);
+  assert.match(emitted, /export \{ answer \} from "\.\/\.helper\.mjs"/);
+  assert.match(emitted, /import\("\.\/\.helper\.mjs"\)/);
+  assert.ok((await fs.stat(path.join(app, 'modules/.helper.mjs'))).isFile());
+  const module = await import(pathToFileURL(path.join(app, 'modules/index.mjs')).href);
+  assert.equal(module.answer, 21);
+  assert.equal(module.doubled, 42);
+  assert.equal((await module.later()).answer, 21);
+});
+
+test('NativeScript rewrites constant-template dynamic imports to emitted modules', async t => {
+  const f = await fixture(t);
+  const source = 'export const later = () => import(`./helper`);\n';
+  const helperSource = 'export const answer: number = 42;\n';
+  const authored = ts.createSourceFile('index.ts', source, ts.ScriptTarget.ES2022, true, ts.ScriptKind.TS);
+  const dynamicArguments = [];
+  const visit = node => {
+    if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword)
+      dynamicArguments.push(node.arguments[0]);
+    ts.forEachChild(node, visit);
+  };
+  visit(authored);
+  assert.equal(dynamicArguments.length, 1);
+  assert.ok(ts.isNoSubstitutionTemplateLiteral(dynamicArguments[0]));
+
+  await fs.writeFile(f.entry, source);
+  await fs.writeFile(path.join(f.project, 'helper.ts'), helperSource);
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const stage = report.preparedPackagePath;
+  assert.equal(await fs.readFile(path.join(stage, 'source/index.ts'), 'utf8'), source);
+  assert.equal(await fs.readFile(path.join(stage, 'source/helper.ts'), 'utf8'), helperSource);
+  const entry = path.join(stage, 'nativescript/app/modules/index.mjs');
+  const emitted = await fs.readFile(entry, 'utf8');
+  assert.match(emitted, /import\("\.\/helper\.mjs"\)/);
+  const module = await import(pathToFileURL(entry).href);
+  assert.equal((await module.later()).answer, 42);
+});
+
+test('NativeScript preserves URL-sensitive authored filenames in emitted module imports', async t => {
+  const f = await fixture(t);
+  const sources = new Map([
+    ['entry#main.ts', 'import {answer} from "./helper#part";\n'
+      + 'export {answer} from "./helper#part";\n'
+      + 'export const doubled = answer * 2;\n'
+      + 'export const later = () => import("./helper%23part");\n'],
+    ['helper#part.ts', 'export const answer: number = 21;\n'],
+    ['helper%23part.ts', 'export const answer: number = 22;\nexport function echo() { return answer; }\n']
+  ]);
+  await fs.rm(f.entry);
+  for (const [name, source] of sources) await fs.writeFile(path.join(f.project, name), source);
+  const authorPath = path.join(f.project, 'hanlin.authoring.json');
+  const author = JSON.parse(await fs.readFile(authorPath, 'utf8'));
+  author.entry = 'entry#main.ts';
+  author.assistantTools = {'url-tool': 'helper%23part.ts'};
+  await fs.writeFile(authorPath, JSON.stringify(author));
+  const scriptPath = path.join(f.project, 'script.json');
+  const script = JSON.parse(await fs.readFile(scriptPath, 'utf8'));
+  script.entrypoints.push({id: 'url-tool', kind: 'assistantTool', sourcePath: 'assistant/url/bundle.mjs',
+    assistantTool: {title: 'URL tool', summary: 'Preserve the dedicated source filename', actions: [
+      {id: 'echo', title: 'Echo', summary: 'Return the authored value', inputSchema: {type: 'object'}}
+    ]}});
+  await fs.writeFile(scriptPath, JSON.stringify(script));
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const stage = report.preparedPackagePath;
+  for (const [name, source] of sources)
+    assert.equal(await fs.readFile(path.join(stage, 'source', name), 'utf8'), source);
+  const app = path.join(stage, 'nativescript/app');
+
+  // Load the actual generated entry first, so raw "#" fails as a module URL.
+  await import(pathToFileURL(path.join(app, 'bundle.mjs')).href);
+  const module = await import(pathToFileURL(path.join(app, 'modules/entry#main.mjs')).href);
+  assert.equal(module.answer, 21);
+  assert.equal(module.doubled, 42);
+  assert.equal((await module.later()).answer, 22);
+  assert.equal(await fs.readFile(path.join(app, 'bundle.mjs'), 'utf8'),
+    'import "./modules/entry%23main.mjs";\n');
+  const emitted = await fs.readFile(path.join(app, 'modules/entry#main.mjs'), 'utf8');
+  assert.match(emitted, /import \{ answer \} from "\.\/helper%23part\.mjs"/);
+  assert.match(emitted, /export \{ answer \} from "\.\/helper%23part\.mjs"/);
+  assert.match(emitted, /import\("\.\/helper%2523part\.mjs"\)/);
+  const toolBundle = await fs.readFile(path.join(stage, 'assistant/url/bundle.mjs'), 'utf8');
+  assert.ok(toolBundle.startsWith('import * as tool from "./modules/helper%2523part.mjs";\n'));
+  assert.ok((await fs.stat(path.join(stage, 'assistant/url/modules/helper%23part.mjs'))).isFile());
+});
+
+test('NativeScript rejects colliding remapped module outputs before publication', async t => {
+  const {root, project, run} = await fixture(t);
+  const firstSource = 'export const answer = 21;\n';
+  const secondSource = 'export const answer = 22;\n';
+  await fs.writeFile(path.join(project, 'index.ts'), firstSource);
+  await fs.writeFile(path.join(project, 'index.mts'), secondSource);
+  const configPath = path.join(project, 'tsconfig.json');
+  const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
+  delete config.include;
+  config.files = ['index.ts', 'index.mts'];
+  await fs.writeFile(configPath, JSON.stringify(config));
+
+  const collisionOutput = path.join(root, 'collision-output');
+  const collision = await run('build', {outputDirectory: collisionOutput});
+  assert.equal(collision.succeeded, false, JSON.stringify(collision));
+  const errors = collision.diagnostics.filter(item => item.category === 'error');
+  assert.deepEqual(errors.map(item => item.code), ['MINIAPP_EMITTED_OUTPUT_COLLISION']);
+  assert.match(errors[0].message, /index\.ts/);
+  assert.match(errors[0].message, /index\.mts/);
+  assert.match(errors[0].message, /modules\/index\.mjs/);
+  assert.equal(Object.hasOwn(collision, 'preparedPackagePath'), false);
+  await assert.rejects(fs.stat(collisionOutput), {code: 'ENOENT'});
+  assert.equal(await fs.readFile(path.join(project, 'index.ts'), 'utf8'), firstSource);
+  assert.equal(await fs.readFile(path.join(project, 'index.mts'), 'utf8'), secondSource);
+
+  // A distinct destination remains valid: mixed source extensions are supported.
+  await fs.rename(path.join(project, 'index.mts'), path.join(project, 'secondary.mts'));
+  config.files = ['index.ts', 'secondary.mts'];
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const controlOutput = path.join(root, 'noncolliding-output');
+  const control = await run('build', {outputDirectory: controlOutput});
+  assert.equal(control.succeeded, true, JSON.stringify(control));
+  assert.equal(control.preparedPackagePath, controlOutput);
+  assert.equal(await fs.readFile(path.join(controlOutput, 'source/index.ts'), 'utf8'), firstSource);
+  assert.equal(await fs.readFile(path.join(controlOutput, 'source/secondary.mts'), 'utf8'), secondSource);
+  const modules = path.join(controlOutput, 'nativescript/app/modules');
+  const first = await import(pathToFileURL(path.join(modules, 'index.mjs')).href);
+  const second = await import(pathToFileURL(path.join(modules, 'secondary.mjs')).href);
+  assert.equal(first.answer, 21);
+  assert.equal(second.answer, 22);
+});
+
+test('NativeScript resources cannot replace emitted entry modules', async t => {
+  const {root, project, run} = await fixture(t);
+  const source = 'export const answer = 21;\n';
+  const resource = 'export const answer = 99;\n';
+  await fs.writeFile(path.join(project, 'index.ts'), source);
+  await fs.writeFile(path.join(project, 'index.mjs'), resource);
+  const configPath = path.join(project, 'tsconfig.json');
+  const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
+  delete config.include;
+  config.files = ['index.ts'];
+  await fs.writeFile(configPath, JSON.stringify(config));
+  const authoringPath = path.join(project, 'hanlin.authoring.json');
+  const authoring = JSON.parse(await fs.readFile(authoringPath, 'utf8'));
+  authoring.resources = ['index.mjs'];
+  await fs.writeFile(authoringPath, JSON.stringify(authoring));
+  const inputs = new Map();
+  for (const name of ['index.ts', 'index.mjs', 'tsconfig.json', 'hanlin.authoring.json'])
+    inputs.set(name, await fs.readFile(path.join(project, name), 'utf8'));
+
+  const collisionOutput = path.join(root, 'resource-collision-output');
+  const collision = await run('build', {outputDirectory: collisionOutput});
+  let emittedAnswer;
+  if (collision.succeeded) {
+    const emitted = await import(pathToFileURL(path.join(collision.preparedPackagePath,
+      'nativescript/app/modules/index.mjs')).href);
+    emittedAnswer = emitted.answer;
+  }
+  assert.equal(collision.succeeded, false, JSON.stringify({report: collision, emittedAnswer}));
+  const errors = collision.diagnostics.filter(item => item.category === 'error');
+  assert.deepEqual(errors.map(item => item.code), ['MINIAPP_RESOURCE_OUTPUT_COLLISION']);
+  assert.equal(errors[0].file, 'index.mjs');
+  assert.match(errors[0].message, /Resource "index\.mjs"/);
+  assert.match(errors[0].message, /runtime module: index\.mjs/);
+  assert.ok(errors[0].remediation.includes('resource'));
+  assert.equal(Object.hasOwn(collision, 'preparedPackagePath'), false);
+  await assert.rejects(fs.stat(collisionOutput), {code: 'ENOENT'});
+  for (const [name, bytes] of inputs)
+    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);
+
+  // Executable-looking resources remain supported at unowned destinations.
+  await fs.mkdir(path.join(project, 'assets'));
+  await fs.rename(path.join(project, 'index.mjs'), path.join(project, 'assets/payload.mjs'));
+  authoring.resources = ['assets/payload.mjs'];
+  await fs.writeFile(authoringPath, JSON.stringify(authoring));
+  const controlOutput = path.join(root, 'resource-control-output');
+  const control = await run('build', {outputDirectory: controlOutput});
+  assert.equal(control.succeeded, true, JSON.stringify(control));
+  assert.equal(control.preparedPackagePath, controlOutput);
+  assert.equal(await fs.readFile(path.join(controlOutput, 'source/index.ts'), 'utf8'), source);
+  assert.equal(await fs.readFile(path.join(controlOutput, 'source/assets/payload.mjs'), 'utf8'), resource);
+  const modules = path.join(controlOutput, 'nativescript/app/modules');
+  assert.equal(await fs.readFile(path.join(modules, 'assets/payload.mjs'), 'utf8'), resource);
+  const emitted = await import(pathToFileURL(path.join(modules, 'index.mjs')).href);
+  assert.equal(emitted.answer, 21);
+});
