@@ -15,7 +15,7 @@ import HanlinLocalization
 
     static let names: Set<String> = [
         "MotionNumber","MotionGauge","MotionTicker","MotionBars","MotionLine",
-        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs"
+        "MotionRating","MotionCheck","MotionBoard","MotionMorphText","MotionDownload","MotionFan","MotionProgressRing","MotionStudyCard","MotionToggle","MotionConfirm","MotionTabs","MotionScratch"
     ]
 
     private var p: [String: PresentationValue] { element.properties }
@@ -138,6 +138,45 @@ import HanlinLocalization
                     }), items: items, color: .accentColor)
                     .disabled(!element.isEnabled)
                 } else { unavailable }
+            case "MotionScratch":
+                if let card = scratchConfiguration {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: card.label).font(HanlinTypography.subheadline)
+                        Group {
+                            if card.revealed {
+                                scratchAnswer(card.answer)
+                            } else {
+                                scratchAnswer(card.answer)
+                                    .scratchToReveal(Color.accentColor, onReveal: revealScratch)
+                            }
+                        }
+                        // Only the original ephemeral cover/answer subtree is
+                        // recreated. The message's shared field owner survives.
+                        .id(ScratchIdentity(revealed: card.revealed, resetRevision: card.resetRevision))
+                        .clipShape(RoundedRectangle(cornerRadius: 14))
+                        .allowsHitTesting(element.isEnabled)
+                    }
+                    .accessibilityRepresentation {
+                        if card.revealed {
+                            Text(verbatim: card.label)
+                                .accessibilityValue(Text(verbatim: card.answer))
+                                .accessibilityIdentifier("hanlin-motion-scratch-\(element.id)")
+                        } else {
+                            Button(action: revealScratch) {
+                                Text(verbatim: card.label)
+                            }
+                            .disabled(!element.isEnabled)
+                            .accessibilityIdentifier("hanlin-motion-scratch-\(element.id)")
+                        }
+                    }
+                    .disabled(!element.isEnabled)
+                    .transaction { transaction in
+                        if reduceMotion {
+                            transaction.disablesAnimations = true
+                            transaction.animation = nil
+                        }
+                    }
+                } else { unavailable }
             case "MotionCheck":
                 if let checked = p["checked"]?.bool {
                     HStack(spacing: 12) {
@@ -224,6 +263,48 @@ import HanlinLocalization
             default: unavailable
             }
         }
+    }
+
+    private struct ScratchIdentity: Hashable {
+        let revealed: Bool
+        let resetRevision: Int
+    }
+
+    private struct ScratchConfiguration {
+        let label: String
+        let answer: String
+        let revealed: Bool
+        let resetRevision: Int
+    }
+
+    private var scratchConfiguration: ScratchConfiguration? {
+        guard let name = text("name", maxLength: 80), !name.isEmpty,
+              let label = text("label"), !label.isEmpty,
+              let answer = text("answer", maxLength: 1000), !answer.isEmpty,
+              let resetRevision = integer(p["scratchResetRevision"]?.number, 0...9_007_199_254_740_991),
+              p["defaultValue"] == nil || p["defaultValue"] == .null
+                  || p["defaultValue"]?.bool != nil,
+              p["currentValue"] == nil || p["currentValue"] == .null
+                  || p["currentValue"]?.bool != nil else { return nil }
+        let current = actions.value(fallback: p["currentValue"])
+        guard current == nil || current == .null || current?.bool != nil else { return nil }
+        return ScratchConfiguration(label: label, answer: answer,
+                                    revealed: current?.bool ?? p["defaultValue"]?.bool ?? false,
+                                    resetRevision: resetRevision)
+    }
+
+    // The original ScratchModifier.onReveal and the accessible reveal Button
+    // share this production callback; neither owns a second application value.
+    private func revealScratch() {
+        guard element.typeName == "MotionScratch", element.isEnabled,
+              let card = scratchConfiguration, !card.revealed else { return }
+        actions.setValue(.bool(true))
+    }
+
+    private func scratchAnswer(_ answer: String) -> some View {
+        Text(verbatim: answer).font(HanlinTypography.body)
+            .padding(16).frame(maxWidth: .infinity, minHeight: 120)
+            .background(.quaternary)
     }
 
     private var tabItems: [BouncyTabBar.Item]? {

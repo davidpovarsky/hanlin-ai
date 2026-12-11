@@ -1,6 +1,15 @@
 import { defineComponent, action, reactive } from '@openuidev/react-lang';
 import { z } from 'zod';
 
+// The same original Zod schema is used by registration and invalid-input tests.
+export const motionScratchProps = z.object({
+  name: z.string().min(1).max(80),
+  label: z.string().min(1).max(160),
+  answer: z.string().min(1).max(1000),
+  defaultValue: z.boolean().optional(),
+  value: reactive(z.boolean().optional()),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -36,6 +45,12 @@ export const motionV3Definitions = [
       defaultValue: z.number().int().min(0).max(4).optional(),
       value: reactive(z.number().int().min(0).max(4).optional()),
     }),
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionScratch',
+    description: 'Original MotionLibrary Scratch Card. Supply a visible localized reveal instruction and a text answer. The original scratch callback writes true to the shared Boolean field; stored or bound false wins over a default true. An admitted original Reset of that field also recreates only the ephemeral scratch cover, even while the Boolean is already false; unrelated fields and normal hydration keep their identities. A localized accessible reveal action uses the same callback and hides the answer from accessibility until revealed. This is a study presentation, not secret storage.',
+    props: motionScratchProps,
     component: () => null,
   }),
 ];

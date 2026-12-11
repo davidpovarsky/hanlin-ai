@@ -54,6 +54,8 @@ export class NativeRuntime {
     };
     this.evalContext = { ctx: this.context, library, store: this.store };
     this.lastState = {};
+    // Ephemeral rendering identity, never a second field-value owner.
+    this.scratchResetRevisions = new Map();
     this.subscriptions = [
       this.store.subscribe(() => {
         const state = this.store.getSnapshot();
@@ -148,7 +150,7 @@ export class NativeRuntime {
         this.actions.set(id, { action: undefined, formName: form, label: el.props.label ?? '',
           primaryButton: (el.props.variant ?? 'primary') === 'primary' });
       }
-      const fieldTypes = ['Input', 'TextArea', 'Select', 'DatePicker', 'Slider', 'CheckBoxGroup', 'RadioGroup', 'SwitchGroup', 'Chips', 'OptionCards', 'EditableTable', 'MotionRating', 'MotionStudyCard', 'MotionToggle', 'MotionTabs'];
+      const fieldTypes = ['Input', 'TextArea', 'Select', 'DatePicker', 'Slider', 'CheckBoxGroup', 'RadioGroup', 'SwitchGroup', 'Chips', 'OptionCards', 'EditableTable', 'MotionRating', 'MotionStudyCard', 'MotionToggle', 'MotionTabs', 'MotionScratch'];
       if (fieldTypes.includes(el.typeName)) {
         const field = resolveStateField(el.props.name ?? id, el.props.value, this.store, this.context,
           name => unwrap(form ? this.store.get(form)?.[name] : this.store.get(name)),
@@ -172,8 +174,15 @@ export class NativeRuntime {
             field.value = defaultValue;
           }
         }
+        const scratchResetTarget = el.typeName === 'MotionScratch'
+          ? field.isReactive ? el.props.value.target : form ?? field.name
+          : undefined;
         this.fields.set(id, { ...field, formName: form, rules: parseStructuredRules(el.props.rules),
-          selectionType, selectionDefault: defaultValue });
+          selectionType, selectionDefault: defaultValue,
+          ...(scratchResetTarget === undefined ? {} : { scratchResetTarget }) });
+        if (scratchResetTarget !== undefined) {
+          props.scratchResetRevision = this.scratchResetRevisions.get(scratchResetTarget) ?? 0;
+        }
         props.currentValue = field.value ?? el.props.defaultValue ?? null;
         props.validationError = this.errors.get(id) ?? null;
       }
@@ -279,7 +288,17 @@ export class NativeRuntime {
         case 'open_url': await emit(step.type, { url: step.url }); break;
         case 'custom_action': await emit(step.name, step.params); break;
         case 'set': if (step.valueAST) this.store.set(step.target, evaluate(step.valueAST, this.context)); break;
-        case 'reset': for (const target of step.targets) this.store.set(target, this.result.stateDeclarations?.[target] ?? null, { pristine: true }); break;
+        case 'reset':
+          for (const target of step.targets) {
+            this.store.set(target, this.result.stateDeclarations?.[target] ?? null, { pristine: true });
+            if ([...this.fields.values()].some(field => field.scratchResetTarget === target)) {
+              this.scratchResetRevisions.set(target, (this.scratchResetRevisions.get(target) ?? 0) + 1);
+              // An equal-value Reset has no store notification. Its actual
+              // admitted intent still resets this original ephemeral cover.
+              this.schedule();
+            }
+          }
+          break;
       }
     }
   }
@@ -287,6 +306,6 @@ export class NativeRuntime {
   dispose() {
     this.disposed = true;
     for (const unsubscribe of this.subscriptions) unsubscribe();
-    this.queries.dispose(); this.store.dispose();
+    this.queries.dispose(); this.store.dispose(); this.scratchResetRevisions.clear();
   }
 }
