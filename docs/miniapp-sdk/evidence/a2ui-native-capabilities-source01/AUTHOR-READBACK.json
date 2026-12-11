@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "status": "AUTHOR_FULL_GIT_READBACK_AND_WHOLE_INVERSES_VERIFIED",
+  "manifest": {
+    "bytes": 4858,
+    "sha256": "805594ca7850509ffe36d9e47138eede0f41ad8c2b9c69c686a3f799a5bb02bb",
+    "gitBlob": "ffe833dbab2573aa9fcdee157bd3abdcb7c7a6b1"
+  },
+  "payloadCount": 11,
+  "payloadBytes": 111546,
+  "manifestPlusPayloads": {
+    "objects": 12,
+    "bytes": 116404
+  },
+  "files": [
+    {
+      "path": "Source/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254",
+      "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "completeReadback": true
+    },
+    {
+      "path": "Source/AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "bytes": 21664,
+      "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122",
+      "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342",
+      "completeReadback": true
+    },
+    {
+      "path": "Source/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+      "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "completeReadback": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "bytes": 6779,
+      "sha256": "a7cb027ad8cddf9684bd02432b612acb6768676b9b01b9c0b309e0aef243b12f",
+      "gitBlob": "7a7b311d2753137778d838c58715ee436e0b6574",
+      "completeReadback": true
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "bytes": 7407,
+      "sha256": "31ef876e434327b6d8492ae9a60021466740f227a56d7a979a641bf1e813b3b8",
+      "gitBlob": "f4cc10fdfbe0564dcc8c9bea88528813ba6c610d",
+      "completeReadback": true
+    },
+    {
+      "path": "READSET.json",
+      "bytes": 14163,
+      "sha256": "cc2978766f6877dd2f176c9871ab27159f470e3769e47c0c2c7dd235db8b335c",
+      "gitBlob": "a81f526bb7c497f77ca92ec2595bdda90f8cadaa",
+      "completeReadback": true
+    },
+    {
+      "path": "CALLER-CENSUS.json",
+      "bytes": 7579,
+      "sha256": "2d2aae881c93f20bafcb693ac8af0086747277122b2f1db77d1eaafaff6dc839",
+      "gitBlob": "f2a4db060182652c064d4f8a4a54fb7639240680",
+      "completeReadback": true
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "bytes": 4313,
+      "sha256": "c7c5ce1dea6a34c6c5ca26d421bd0ef2243cad1694db5c87b74a5df61d492955",
+      "gitBlob": "1ad00f4defb9b3425a2ab39b80f20603db42b2fc",
+      "completeReadback": true
+    },
+    {
+      "path": "CONTRACT.json",
+      "bytes": 5943,
+      "sha256": "568d3d0bd6648f4fd0cfcb4e79600b5f589fa7183742f5fb450aba95bad4ab27",
+      "gitBlob": "7004a7de0c919b00223352677bb135574e343669",
+      "completeReadback": true
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "bytes": 5780,
+      "sha256": "84c34ac1af67359eeae92613cf463fafd9f4ee56da2471fc0baff4c51fb48347",
+      "gitBlob": "63bacf4784332811f05205ec359a74b62a306e0b",
+      "completeReadback": true
+    },
+    {
+      "path": "README.md",
+      "bytes": 2017,
+      "sha256": "d8e2cf0fa5eec5cb687d83baf08e31668ce0c2f030a681ba948676480182a281",
+      "gitBlob": "c186fc656fbe0550081f51705f03d085fc312e40",
+      "completeReadback": true
+    }
+  ],
+  "checks": {
+    "allPayloadFullFetchesExact": true,
+    "manifestFullFetchExact": true,
+    "fetchedInverseJSONReparsed": true,
+    "allThreeFetchedCandidateBodiesReverseToWholeOriginals": true,
+    "allThreePreimagesAtAc1Exact": true,
+    "wholeLegacyAdmissionTestExact": true
+  },
+  "runtime": "All compile/test/native outcomes remain NOT_RUN; no code was imported or invoked.",
+  "qualification": "This is author custody of immutable source objects, not an independent peer or runtime acceptance. No new branch/ref/commit or GCP project files were created."
+}

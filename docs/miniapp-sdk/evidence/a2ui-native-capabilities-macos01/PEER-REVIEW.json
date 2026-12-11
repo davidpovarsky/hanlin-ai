@@ -1,0 +1,233 @@
+{
+  "reviewer": "/root/presentation_sdk",
+  "status": "ACCEPT_ACTUAL_MACOS_SELECTED_PACKAGE_SUITE_WITH_EXPLICIT_LIMITS",
+  "repository": "davidpovarsky/hanlin-ai",
+  "pullRequest": 50,
+  "reviewedHead": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+  "baseCommit": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "sourceAndEvidenceOwner": "SQC; Root recovered the existing owner files read-only. This reviewer used Git and in-memory checks only.",
+  "evidence": [
+    {
+      "role": "completeNativeLog",
+      "git": "c03089f79924dfbb95a8269401576ec9bf6a3558",
+      "bytes": 17623,
+      "sha256": "34cfb2e581ca931c9f279d8ede6714d1882acf5547d52cc086c61a9f937f3fe3"
+    },
+    {
+      "role": "twelveOriginalSupportFiles",
+      "git": "8cafd89c4813cc24db9a834aa1a9ff5ec01d467f",
+      "bytes": 26934,
+      "sha256": "44893c987c0a02bfb56c652d8141dd3856af7228ccf6a611676991e15d0ac915"
+    },
+    {
+      "role": "generatedPackageManifestResolvedAndCurrentPathObservation",
+      "git": "8828d23c9246a0db93662efc2bc3400cd6654a18",
+      "bytes": 13017,
+      "sha256": "99a4ecc1d07d90f88fc213b403ec91db0e7b6b739b50e8c7f65776cdf3eb2df3"
+    }
+  ],
+  "rawValidation": "All three complete Git bodies match Git/byte/SHA identities. Every one of the 15 embedded text files independently matches its declared bytes/SHA without newline conversion. Provider raw strings are retained; physical nanosecond integers were not reserialized.",
+  "privateProfile": {
+    "path": "/Users/m1/builds/sqc-pr50-059263eb/private",
+    "lockSHA256": "37aba09b6003cfd10a7ea867b01ddba3ee9abcdfad2842791deb4c0645a2d8bc",
+    "revision": "d32e74e286ef136ffb614d37ed524b3773ecfc63",
+    "products": [
+      "HanlinA2UI"
+    ],
+    "includeTestTargets": [
+      "HanlinTaskVisualizationUITests"
+    ],
+    "generatedFiles": [
+      {
+        "name": "Package.swift",
+        "bytes": 4407,
+        "sha256": "75646721b40ae3cc2449ff77393570fe3c53851287cf4a1a28d1d4c5af8647c4"
+      },
+      {
+        "name": "docs/agent-sdk/unified-package-manifest.json",
+        "bytes": 3004,
+        "sha256": "a775ca3fe4442551cef612b05301bfc2db5cdae03460831b4a59e57043036c5c"
+      },
+      {
+        "name": "Package.resolved",
+        "bytes": 4235,
+        "sha256": "4705688e15d3a4f5e1ca1762139e2fec569b2a02b7f48d8b71daad7187379626"
+      }
+    ],
+    "targets": [
+      "HanlinPlatformContracts",
+      "HanlinLocalization",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinChatUI",
+      "HanlinA2UI",
+      "HanlinTaskVisualizationUI",
+      "HanlinTaskVisualizationUITests"
+    ],
+    "directRemoteProductsUnchanged": true,
+    "publicBoundary": "The sole exported product remains HanlinA2UI. The original optional adapter/test targets carry TaskVisualizationKit; no mandatory TaskViz edge was added to the core HanlinA2UI target. Eight targets, no application module or binary targets.",
+    "originalMechanism": "Existing default-profile generate_manifest.py --products HanlinA2UI --include-test-target HanlinTaskVisualizationUITests, forwarded by the original installer. The proof's generator argv is reconstructed from its lock, not a record of the native launch command."
+  },
+  "membership": {
+    "sourceReadset": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Package.swift",
+        "git": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310"
+      },
+      {
+        "path": "Scripts/SDK/generate_manifest.py",
+        "git": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd"
+      },
+      {
+        "path": "Scripts/SDK/install.py",
+        "git": "586300f213d332fe0401a6e05743872d0a54e934"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "git": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UISession.swift",
+        "git": "308fff21307b6e526248f6ab5fe0a1161d16fda0"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceCatalog.swift",
+        "git": "8d5176203537940ab16c15b520334cc01316d4d5"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinTaskWorkspaceSource.swift",
+        "git": "001b6a377aee27b6e9e4a3f9ba7c36270d6962ce"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinTaskVisualizationUI/HanlinA2UITaskWorkspaceView.swift",
+        "git": "4ea8933ef66056e4d6cd6878d0e148b853df0416"
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "git": "afdfb43af9376056918b8ddc598ca723037e2509"
+      }
+    ],
+    "sourceTestBytes": 29838,
+    "sourceTestSHA256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+    "canonicalManifestInputSHA256": "a103f41c3a8432320b40fde08a2dc55c0c9658f7a5d16379571eaed6209e1586",
+    "proofBeforeAfterByteExact": true,
+    "installAndCheckByteExact": true,
+    "originalProofSourceSHA256": "16b76f6207a76026c12427084e92f6b0ff9edb7daf9fcb5b781836a7be057a07",
+    "proofMeaning": "The original proof.py validates selected tracked file bodies against Git HEAD and checks each resolved checkout HEAD plus tracked cleanliness. Its complete equal before/after output records 550 source files / 27,960,861 bytes and 16 resolved heads. P independently joined the exact relevant canonical files and complete proof source; P did not repeat a 550-file host census or claim absence of untracked files.",
+    "resolvedPinCount": 16,
+    "resolvedOriginHashMatchesGeneratedPackage": true,
+    "allSixteenPinRevisionsMatchBeforeAndAfterProof": true,
+    "pinnedCoreA2UI": "3ed9601862ecc78027e20ac80ad8b1b98a5d9079",
+    "pinnedTaskVisualizationKit": "c26ea9b07345e0950d2849830bb6e8883016d626",
+    "taskVizManifest": "e06cce25d517dc301648d4713617b01cf90ef1bf",
+    "taskVizThreePinnedDependenciesMatch": true
+  },
+  "actualResult": {
+    "nativeExitRaw": "0\n",
+    "buildCompletion": "Build complete! (178,82 secs)",
+    "suite": "Original A2UI TaskWorkspace adapter",
+    "suiteSeconds": 0.39,
+    "methods": 15,
+    "concreteInvocations": 28,
+    "parameterizedArgumentStarts": 17,
+    "methodTerminalCounts": [
+      {
+        "method": "originalSchemaAndNativeBuilderRequireExplicitInstallation",
+        "cases": 1
+      },
+      {
+        "method": "advertisedCatalogsMatchNativeBuildersWhileLegacyAdmissionIsPreserved",
+        "cases": 1
+      },
+      {
+        "method": "originalValidatorRejectsUndeclaredShapes",
+        "cases": 6
+      },
+      {
+        "method": "originalModeBindingUpdatesBothWaysWithoutDomainOrRendererEvents",
+        "cases": 1
+      },
+      {
+        "method": "invalidResolvedValuesAndUnknownWorkspacesCannotDispatch",
+        "cases": 1
+      },
+      {
+        "method": "retainedActionCannotAdoptAnotherSourceOrLeaf",
+        "cases": 6
+      },
+      {
+        "method": "retainedBindingCannotWriteAfterPathOrWorkspaceReplacement",
+        "cases": 1
+      },
+      {
+        "method": "originalRetirementPreventsFutureWorkAndKeepsIdenticalIDsIsolated",
+        "cases": 3
+      },
+      {
+        "method": "originalDisplayStateBindingTracksHostChangesAndSnapshotRefresh",
+        "cases": 1
+      },
+      {
+        "method": "retiredMountLeaseCannotReviveModeDisplayOrActionCallbacks",
+        "cases": 2
+      },
+      {
+        "method": "nativeActionWaitsForTheOriginalHostCommitAcknowledgment",
+        "cases": 1
+      },
+      {
+        "method": "actualHostFailureIsPropagatedWithoutReportingACommit",
+        "cases": 1
+      },
+      {
+        "method": "cancellationPropagatesToTheWaitingHostAndPreventsFutureWork",
+        "cases": 1
+      },
+      {
+        "method": "acknowledgedCommitSurvivesLaterRetirementAndCallerCancellation",
+        "cases": 1
+      },
+      {
+        "method": "alreadyCancelledCallerNeverEntersTheOriginalHandler",
+        "cases": 1
+      }
+    ],
+    "allDeclaredArgumentsAndMethodNamesMatchCurrentSource": true,
+    "failures": 0,
+    "timeLogUTC": {
+      "start": "2026-12-11 02:12:20 UTC",
+      "end": "2026-12-11 02:15:30 UTC"
+    },
+    "logPlatformText": "arm64e-apple-macos14.0",
+    "testingLibraryVersion": "2084",
+    "toolchainQualification": "Owner reported Mac1 Xcode27.0/27A266a and Swift6.4. The retained log reports the Testing Library platform/version; exact native argv and a standalone tool-selection receipt have not been recovered here.",
+    "warningsRetained": [
+      "One NativeOpenUINode.swift:539 implicit-strong-capture diagnostic, repeated in its source annotation; no failure.",
+      "resolve.log retains the deprecated --skip-update warning."
+    ]
+  },
+  "acceptedScope": [
+    "Actual macOS build and execution of the original selected HanlinTaskWorkspaceCatalogTests suite at PR50 d32 with pinned TaskVisualizationKit c26.",
+    "The new public renderer capability regression passes both inline modes, platform-native catalog membership, semantic inline-schema equality and unchanged legacy Media wire admission on macOS.",
+    "The suite's original schema validation, mode/display bindings, stale identity/lease retirement, pre-cancellation and async host-acknowledgment fixture checks pass.",
+    "No blocking source/profile/dependency integration defect was found; the existing original optional test-selection mechanism is sufficient."
+  ],
+  "limits": [
+    "No same-test failing PR50 baseline was executed or inferred.",
+    "The iOS-specific branch, unconditional generic iOS Simulator build in run_presentation_sdk.sh, app-hosted capability test and full package CI remain NOT_RUN by this evidence.",
+    "Surface.render returns a native builder in the fixture; this is not mounted UI interaction or visual acceptance.",
+    "The test Host/CommitGate are explicit boundaries. They do not prove real app persistence, external task commits, Share, Shortcuts or rich Snippet acceptance.",
+    "Exact native launch argv, original native PID/PGID and retrospective independent process closure remain unknown pending owner records. No replacement runner is inferred.",
+    "The 03:13:00.123726 UTC read found zero current command lines under the exact SQC root. It is only a current path observation and is not known-PID closure.",
+    "The private generated graph and its source checks do not change canonical manifests, refs or default host linkage."
+  ],
+  "reviewerDiagnostic": "Initial unanchored target-name expression also matched dependency references. Anchoring exact top-level multiline declarations yields the eight original targets; no source or evidence changed.",
+  "operations": {
+    "hostCalls": 0,
+    "nativeReruns": 0,
+    "compilerCalls": 0,
+    "sourceEdits": 0,
+    "refChanges": 0,
+    "onlyUnreferencedReviewBlob": true
+  }
+}

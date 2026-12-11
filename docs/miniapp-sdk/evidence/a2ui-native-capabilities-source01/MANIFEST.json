@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_PROPOSAL_COMPILE_AND_NATIVE_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "proposedEvidencePrefix": "docs/miniapp-sdk/evidence/a2ui-native-capabilities-source01",
+  "baseCommit": "ea02c10eac5ea3dbf374be573404c968febe2771",
+  "currentOwnedHeadWithExactPreimages": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "productFiles": 3,
+  "payloadCountExcludingManifest": 11,
+  "payloadBytesExcludingManifest": 111546,
+  "files": [
+    {
+      "path": "Source/Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "role": "product",
+      "repoPath": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+      "bytes": 6063,
+      "sha256": "f251de358dd1f118dc094910c1320f4f0e0c13e4a6e1db3d7e16ab4af4897254",
+      "gitBlob": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+      "original": {
+        "bytes": 5858,
+        "sha256": "e6c7388e97ec1e9baaa441f017c042990d593e615a3fd22003e6617ebf3035a8",
+        "gitBlob": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24"
+      }
+    },
+    {
+      "path": "Source/AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "role": "appTests",
+      "repoPath": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+      "bytes": 21664,
+      "sha256": "8d3b43931b54dd7bcb8c2b72a2b5be21156e9f0c09a444e82b505d25d2a0d122",
+      "gitBlob": "31902294afb6d07d9f3538c8056ecd676bccf342",
+      "original": {
+        "bytes": 21568,
+        "sha256": "2a843a871d9ab1e4e4d4a4039d4a609ffd26000de3f3bd0ad5f999b83d373f55",
+        "gitBlob": "4d1296628d4c19b485f796f953508970ebd597ac"
+      }
+    },
+    {
+      "path": "Source/Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "role": "consumerTests",
+      "repoPath": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+      "bytes": 29838,
+      "sha256": "4deec078339b66f4c689dd8f1d156706f13b9143c7d2c4d3999cfca5f8cface2",
+      "gitBlob": "afdfb43af9376056918b8ddc598ca723037e2509",
+      "original": {
+        "bytes": 27260,
+        "sha256": "bdf30bd308cc339980d96325fb42b160ecd759db88c10e43a88437c623c19bd0",
+        "gitBlob": "e26be5c54765b0495b1fc5dc6b516fcb68441f36"
+      }
+    },
+    {
+      "path": "SOURCE.patch",
+      "role": "patch",
+      "bytes": 6779,
+      "sha256": "a7cb027ad8cddf9684bd02432b612acb6768676b9b01b9c0b309e0aef243b12f",
+      "gitBlob": "7a7b311d2753137778d838c58715ee436e0b6574"
+    },
+    {
+      "path": "WHOLE-SOURCE-INVERSES.json",
+      "role": "inverse",
+      "bytes": 7407,
+      "sha256": "31ef876e434327b6d8492ae9a60021466740f227a56d7a979a641bf1e813b3b8",
+      "gitBlob": "f4cc10fdfbe0564dcc8c9bea88528813ba6c610d"
+    },
+    {
+      "path": "READSET.json",
+      "role": "readset",
+      "bytes": 14163,
+      "sha256": "cc2978766f6877dd2f176c9871ab27159f470e3769e47c0c2c7dd235db8b335c",
+      "gitBlob": "a81f526bb7c497f77ca92ec2595bdda90f8cadaa"
+    },
+    {
+      "path": "CALLER-CENSUS.json",
+      "role": "census",
+      "bytes": 7579,
+      "sha256": "2d2aae881c93f20bafcb693ac8af0086747277122b2f1db77d1eaafaff6dc839",
+      "gitBlob": "f2a4db060182652c064d4f8a4a54fb7639240680"
+    },
+    {
+      "path": "SOURCE-CHECKS.json",
+      "role": "checks",
+      "bytes": 4313,
+      "sha256": "c7c5ce1dea6a34c6c5ca26d421bd0ef2243cad1694db5c87b74a5df61d492955",
+      "gitBlob": "1ad00f4defb9b3425a2ab39b80f20603db42b2fc"
+    },
+    {
+      "path": "CONTRACT.json",
+      "role": "contract",
+      "bytes": 5943,
+      "sha256": "568d3d0bd6648f4fd0cfcb4e79600b5f589fa7183742f5fb450aba95bad4ab27",
+      "gitBlob": "7004a7de0c919b00223352677bb135574e343669"
+    },
+    {
+      "path": "TEST-PLAN.json",
+      "role": "testplan",
+      "bytes": 5780,
+      "sha256": "84c34ac1af67359eeae92613cf463fafd9f4ee56da2471fc0baff4c51fb48347",
+      "gitBlob": "63bacf4784332811f05205ec359a74b62a306e0b"
+    },
+    {
+      "path": "README.md",
+      "role": "readme",
+      "bytes": 2017,
+      "sha256": "d8e2cf0fa5eec5cb687d83baf08e31668ce0c2f030a681ba948676480182a281",
+      "gitBlob": "c186fc656fbe0550081f51705f03d085fc312e40"
+    }
+  ],
+  "sourceScope": {
+    "productionMethodReplacements": 1,
+    "existingAppExpectedIDExpressions": 2,
+    "newOriginalPackageTestMethods": 1,
+    "wholeInverseFiles": 3,
+    "wholeInverseGroups": 4
+  },
+  "runtime": {
+    "SwiftCompile": "NOT_RUN",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "Mac": "NOT_RUN",
+    "nativeRender": "NOT_RUN"
+  },
+  "ownershipRequest": "msg-35303d15bc0548179b13ea792cff867b",
+  "rootReviewAndIntegration": "SEPARATE",
+  "scope": "Existing single inclusive GCP16MiB disk/128MiB RAM metadata. Only unreferenced Git blobs are authored; no project filesystem, checkout or ref mutation."
+}

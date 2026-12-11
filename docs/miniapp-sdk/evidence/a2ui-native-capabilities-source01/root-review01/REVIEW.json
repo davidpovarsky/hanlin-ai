@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "kind": "ROOT_INDEPENDENT_A2UI_SOURCE_REVIEW",
+  "reviewer": "/root",
+  "agentID": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "repository": "davidpovarsky/hanlin-ai",
+  "base": "ac1f71d3f0941c2b833245877288389b8966695d",
+  "status": "SOURCE_CANDIDATE_REVIEWED_APPLE_AND_OWNER_ACCEPTANCE_OPEN",
+  "manifest": {
+    "gitBlob": "ffe833dbab2573aa9fcdee157bd3abdcb7c7a6b1",
+    "sha256": "805594ca7850509ffe36d9e47138eede0f41ad8c2b9c69c686a3f799a5bb02bb"
+  },
+  "authorReadback": {
+    "gitBlob": "c0185283e08e176f624fef9d01d7f68075511bd2",
+    "sha256": "682ebc40d6ede0a0097f0ccb0cb6ab6bc7d5e962e220591e7ba1e72cfafeb410"
+  },
+  "scope": {
+    "productionPaths": 1,
+    "testPaths": 2,
+    "fullPayloads": 11,
+    "payloadBytes": 111546,
+    "allPayloadBytesAndSHA256AndGitIDsIndependentlyMatched": true,
+    "allThreeCurrentPreimagesVerifiedInImmutableAc1Trees": true,
+    "refOrMainMergeAuthorizedByThisReview": false
+  },
+  "wholeInverses": {
+    "status": "PASS_SOURCE_TEXT_ONLY",
+    "files": [
+      {
+        "path": "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UICatalogConfiguration.swift",
+        "groups": 1,
+        "candidate": "a7e1af84a7893f7e8bbc533cd33b25034e1bd1d1",
+        "original": "181a6511b49ee6d6c89daa0e3c01b50d50fd7d24",
+        "wholeOriginalExact": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinA2UICatalogConfigurationTests.swift",
+        "groups": 2,
+        "candidate": "31902294afb6d07d9f3538c8056ecd676bccf342",
+        "original": "4d1296628d4c19b485f796f953508970ebd597ac",
+        "wholeOriginalExact": true
+      },
+      {
+        "path": "Packages/HanlinPresentationSDK/Tests/HanlinTaskVisualizationUITests/HanlinTaskWorkspaceCatalogTests.swift",
+        "groups": 1,
+        "candidate": "afdfb43af9376056918b8ddc598ca723037e2509",
+        "original": "e26be5c54765b0495b1fc5dc6b516fcb68441f36",
+        "wholeOriginalExact": true
+      }
+    ],
+    "groups": 4,
+    "censusRawExact": true,
+    "legacyMethodAndSeparatorExact": true,
+    "native": "NOT_RUN",
+    "compile": "NOT_RUN"
+  },
+  "semanticReview": [
+    "Public configuration capabilities now come from the exact native catalog list used by the existing native Surface. Unsupported Media is omitted from that structured capability output on non-iOS.",
+    "The old temporary Session wrapper is replaced by one temporary original MessageProcessor. No new processor implementation, renderer, catalog, JSON filter, state store or engine is introduced.",
+    "The original initializer accepts CatalogProtocol and erases native ComponentImplementation to the original API fields. Basic and Hanlin Media builders wrap the original component APIs; native builders are not invoked by capability serialization.",
+    "The upstream capability serializer uses registered catalogs and options, validates existing function caller constraints, and serializes original schemas. The scratch default validation/handler differences do not process content or change live Session settings.",
+    "Session's capability serializer is internal. The reviewed immutable-ac1 census identifies the App host and mounted MediaReplay fixture as callers of the public configuration API. The old wrapper is the only production Session-helper caller.",
+    "Legacy catalogIDs/schemaCatalogs/ingress/live-history Session, pinned dependencies and the original admission test are unchanged. Whole original methods and fixture are preserved.",
+    "The new original package test covers both inline modes, platform Media membership, semantic inline schema equality, legacy admission and no host/event effects. It is an authored regression, not an executed result."
+  ],
+  "evidenceRead": {
+    "upstreamMessageProcessor": "dbc5972980885dfa07712c27bb6f84d32e887ca7",
+    "catalogErasure": "77e7c71183644764970ba0ab9a4e6c1d7d1126a2",
+    "componentAPI": "281b8c0aa96421c380bbfc43140c7e554e6082cc",
+    "basicNative": "82e56bca3f706dcd83d4f42f688b9304c5cfe217",
+    "mediaNative": "561b8c28609b7ed4e2d1b00b46e2e0d50bb4a551",
+    "v10Functions": "08848b1741163c96b3c8607eb7eb20ebd68b8c1b",
+    "appCaller": "711d3039483c5ffcf9aafd11b035b3026c513d8c",
+    "package": "9b4474bb1db7bf979898a2fad3b2daf6b1feb310",
+    "census": "f2a4db060182652c064d4f8a4a54fb7639240680",
+    "censusReviewedNotReexecuted": true
+  },
+  "runtime": {
+    "SwiftParse": "NOT_RUN",
+    "SwiftCompile": "NOT_RUN",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "nativeRender": "NOT_RUN",
+    "fullApp": "NOT_RUN"
+  },
+  "ownership": {
+    "exactRequest": "msg-35303d15bc0548179b13ea792cff867b",
+    "concreteSourceHandoff": "msg-c56d42c2789948db89a15c2ff06ad4ff",
+    "replyToExactCapabilityRequest": "NOT_OBSERVED",
+    "mode": "Publish a separate draft review candidate on a new owned branch; current integration refs and main remain untouched. Await source-owner review and genuine Apple gates before integration."
+  },
+  "limitations": [
+    "The current App's separate Media guidance prose is unchanged; no claim is made about a future non-iOS App port.",
+    "Rich-Snippet projection remains open.",
+    "The original test runner's unconditional generic iOS Simulator build and original budgets remain requirements.",
+    "Source review does not establish Apple compatibility or authorize execution."
+  ],
+  "findings": [],
+  "metadataDiagnostics": [
+    {
+      "kind": "Read-only metadata parsing error",
+      "detail": "Root's initial GitHub contents-file inspection expected JSON metadata; the fetch returned the actual Package.swift source. The raw response was retained and subsequently hashed/read directly. No source, runtime or Git mutation resulted."
+    }
+  ]
+}
