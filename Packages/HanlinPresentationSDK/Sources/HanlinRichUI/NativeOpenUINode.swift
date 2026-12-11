@@ -139,7 +139,9 @@ struct NativeOpenUINode: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
         Group {
-            if type == "MotionParallaxPhotos" {
+            if type == "MotionLoopGallery" {
+                loopGallery
+            } else if type == "MotionParallaxPhotos" {
                 parallaxPhotos
             } else if HanlinMotionOriginalNode.names.contains(type) {
                 HanlinMotionOriginalNode(element: .init(id: id, typeName: type, properties: props, isEnabled: enabled),
@@ -867,6 +869,47 @@ struct NativeOpenUINode: View {
         return result
     }
 
+    @ViewBuilder private var loopGallery: some View {
+        let entries = parallaxEntries
+        let suppliedHeight = props["height"]
+        let height = suppliedHeight?.number ?? 220
+        let validHeight = suppliedHeight == nil || suppliedHeight == .null
+            || suppliedHeight?.number != nil
+        if !entries.isEmpty, entries.count == array("items").count,
+           entries.allSatisfy({ !$0.alt.isEmpty }), validHeight,
+           height.isFinite, (140...360).contains(height) {
+            // Preserve the original local paging owner. Only ordered image
+            // membership changes remount it; hydration, caption and URL changes
+            // with the same IDs do not manufacture a new selection.
+            LoopingCarousel(entries, autoplay: nil) { entry in
+                depthImage(entry, entries: entries)
+                    .frame(height: CGFloat(height))
+                    .clipped()
+                    .clipShape(RoundedRectangle(cornerRadius: 14))
+            }
+            .id(entries.map(\.id))
+            .frame(height: CGFloat(height))
+            .allowsHitTesting(enabled)
+            .disabled(!enabled)
+            .accessibilityElement(children: .contain)
+            .sheet(item: $photoInspection) { request in
+                HanlinPhotoInspection(request: request, configuration: configuration) {
+                    photoInspection = nil
+                }
+            }
+            .onChange(of: entries.map { [$0.id, $0.url, $0.alt] }) { _, _ in
+                photoInspection = nil
+            }
+            .onChange(of: configuration.policy) { _, _ in photoInspection = nil }
+            .onChange(of: enabled) { _, current in
+                if !current { photoInspection = nil }
+            }
+        } else {
+            Text("Preview unavailable", bundle: HanlinLocalization.bundle)
+                .foregroundStyle(.secondary)
+        }
+    }
+
     @State private var centeredPhotoID: String?
     @State private var depthPresentation = HanlinDepthPhotoPresentation()
     private var parallaxEntries: [HanlinPhotoInspectionEntry] {
@@ -935,6 +978,7 @@ struct NativeOpenUINode: View {
     }
     private func depthButton(_ loaded:Image,entry:HanlinPhotoInspectionEntry,entries:[HanlinPhotoInspectionEntry])->some View {
         Button {
+            guard type != "MotionLoopGallery" || enabled else { return }
             let pages=entries.map{current in
                 HanlinPhotoInspectionEntry(id:current.id,url:current.url,alt:current.alt,loaded:current.id==entry.id ? loaded:current.loaded)
             }
@@ -954,7 +998,7 @@ struct NativeOpenUINode: View {
                 content.accessibilityIdentifier("hanlin-editorial-photo")
             } else if type == "MotionStudyCard" {
                 content.accessibilityIdentifier("hanlin-study-card")
-            } else if type == "MotionParallaxPhotos" {
+            } else if type == "MotionParallaxPhotos" || type == "MotionLoopGallery" {
                 content.accessibilityElement(children: .contain)
             } else {
                 content.accessibilityIdentifier("openui-native-\(type)-\(name)")

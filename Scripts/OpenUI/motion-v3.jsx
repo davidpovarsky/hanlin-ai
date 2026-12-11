@@ -19,6 +19,18 @@ export const motionPullCordProps = z.object({
   value: reactive(z.boolean().optional()),
 });
 
+
+// This reuses the existing MotionParallaxPhotos image-array and height bounds.
+// Nonempty localized alt text gives each real image a usable accessible name.
+export const motionLoopGalleryProps = z.object({
+  items: z.array(z.object({
+    id: z.string().min(1).max(80),
+    src: z.string().url().max(2048),
+    alt: z.string().min(1).max(160),
+  })).min(1).max(10),
+  height: z.number().min(140).max(360).optional(),
+});
+
 // Native-only registration over the original parser and reactive store.
 // LiquidToggleStyle remains the provenance-pinned SwiftUI implementation.
 export const motionV3Definitions = [
@@ -66,6 +78,12 @@ export const motionV3Definitions = [
     name: 'MotionPullCord',
     description: 'Original MotionLibrary Pull Cord Boolean control. Supply a visible localized label and localized on/off accessibility values. A tap, a threshold pull, or the original accessible action toggles the existing shared Boolean owner; a stored or bound false wins over a default true. Original Reset and hydration update that same value. The original cord owns only its temporary stretch/swing, which returns when the gesture ends. Disabled or streaming controls cannot receive pointer gestures or write their Boolean. Use for a local Boolean preference, not an implicit host or device command.',
     props: motionPullCordProps,
+    component: () => null,
+  }),
+  defineComponent({
+    name: 'MotionLoopGallery',
+    description: 'Original MotionLibrary Looping Carousel for 1..10 real photos. Supply stable unique image IDs, real HTTPS sources or trusted host-owned preview sources, and localized alt text. Drag to browse cyclically and activate a loaded photo to use the existing full-size image inspector. Autoplay is disabled. Paging is local to the original component: it exposes no selected-index binding or implicit host action. The same ordered IDs retain local paging through hydration or caption/source updates; changing ordered membership recreates only the carousel. Original Set/Reset may update the image data through the existing shared owner. Local preview never acquires a model-supplied remote image.',
+    props: motionLoopGalleryProps,
     component: () => null,
   }),
 ];

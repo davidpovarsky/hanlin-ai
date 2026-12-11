@@ -7207,7 +7207,12 @@
           "sourceRecordMatched": true
         }
       ],
-      "openUIStatus": "unmapped"
+      "openUIStatus": "unmapped",
+      "openUIV3Types": [
+        "MotionLoopGallery"
+      ],
+      "openUIV3Status": "sourceOnly",
+      "openUIV3Notes": "Original MIT LoopingCarousel with the existing Hanlin photo acquisition and full-size inspection, 1..10 stable unique image IDs and original local paging; no selected-index binding or implicit host effect, autoplay nil. Only ordered membership changes recreate the local carousel; hydration and caption/source updates preserve its identity. Original JS/generator, hosted image activation, looping/disabled drag, policy, RTL, VoiceOver and Reduce Motion acceptance are pending."
     },
     {
       "id": "ML-206",
