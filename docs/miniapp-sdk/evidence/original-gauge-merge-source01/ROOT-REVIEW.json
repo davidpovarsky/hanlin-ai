@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "sourceReceipt": "7e699a2fb7f7e1dacd38f40e4ba311b64b038f28",
+  "parent": "b26a51716b220906cdae2f212ba145c41f17fcd7",
+  "root": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "wholeInverses": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "groups": 1,
+      "wholeExact": true
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "groups": 1,
+      "wholeExact": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+      "groups": 1,
+      "wholeExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "groups": 5,
+      "wholeExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "groups": 1,
+      "wholeExact": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "groups": 2,
+      "wholeExact": true
+    }
+  ],
+  "manifestChanges": [
+    {
+      "path": "/files/22/commit",
+      "before": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "after": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9"
+    },
+    {
+      "path": "/files/22/upstreamBlob",
+      "before": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "after": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd"
+    },
+    {
+      "path": "/files/22/localSHA256",
+      "before": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+      "after": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1"
+    },
+    {
+      "path": "/files/22/adaptation",
+      "before": "Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added.",
+      "after": "Swift 6 MainActor isolation; preserve original numeric/string system Gauge values while rejecting nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regressions retained."
+    }
+  ],
+  "peer": "c63e59f7e481391ff4513feb2be2824c064b1e6f",
+  "portableActual": "18e1ab015df3874fc3227e3bf8dc4f9af9976732",
+  "native": "NOT_RUN"
+}

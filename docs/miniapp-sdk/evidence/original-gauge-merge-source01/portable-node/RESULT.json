@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "sourceReceipt": "7e699a2fb7f7e1dacd38f40e4ba311b64b038f28",
+  "root": "/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3",
+  "uid": 999,
+  "startedAt": "2026-12-11T04:43:25.965891+00:00",
+  "freeBefore": 6073712640,
+  "versions": {
+    "node": "v24.22.0",
+    "git": "git version 2.43.0",
+    "python": "Python 3.12.3"
+  },
+  "runs": [
+    {
+      "role": "baseline",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/upstream-resolution.test.mjs"
+      ],
+      "cwd": "/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline",
+      "startedAt": "2026-12-11T04:43:28.242841+00:00",
+      "durationSeconds": 0.2710541430860758,
+      "returncode": 1,
+      "stdout": "\u2714 Expo uses its published coherent matrix rather than unrelated latest React or Worklets (2.345201ms)\n\u2714 a package publication must contain its original integrity (0.366023ms)\n\u2714 native source identity changes for native versions, installed graph, Xcode, and producer (1.280292ms)\n\u2714 generated runtime metadata uses exact native and original ScriptWidget identities (0.939161ms)\n\u2714 three-way native refresh preserves host adaptations and applies upstream changes (22.709947ms)\n\u2716 conflicting native changes produce a repair diff and fail instead of discarding adaptations (12.360649ms)\n\u2714 original widget imports use the existing unified widget target namespace (2.992636ms)\n\u2714 actual native host ABI metadata changes with the original React Native and Hermes graph (0.757352ms)\n\u2714 prepared widget namespace keeps original universal layout without importing the React Yoga hook (0.744717ms)\n\u2714 public Native API metadata uses the same real Worklets and React Native versions (1.00055ms)\n\u2714 React declaration resolution intersects original Expo and RN ranges including disjunctions (1.879243ms)\n\u2714 an unconstrained original NativeScript compiler peer preserves the verified per-engine toolchains (0.286189ms)\n\u2714 SlotView refresh preserves native children and upstream changes without a React shadow hook (17.960388ms)\n\u2139 tests 13\n\u2139 suites 0\n\u2139 pass 12\n\u2139 fail 1\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 203.303758\n\n\u2716 failing tests:\n\ntest at Scripts/MiniApps/Tests/upstream-resolution.test.mjs:43:1\n\u2716 conflicting native changes produce a repair diff and fail instead of discarding adaptations (12.360649ms)\n  Error: ENOENT: no such file or directory, open '/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline/tmp/hanlin-original-conflict-FoKI6q/merge-d25c6cd01d6eb6c65f315399b44af98c9497f3f9f0bc5beb3c7ae173a996e6b7/inputs.json'\n      at async open (node:internal/fs/promises:1345:25)\n      at async readFile (node:internal/fs/promises:2003:14)\n      at async TestContext.<anonymous> (file:///mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline/Scripts/MiniApps/Tests/upstream-resolution.test.mjs:54:29)\n      at async Test.run (node:internal/test_runner/test:1409:7)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {\n    errno: -2,\n    code: 'ENOENT',\n    syscall: 'open',\n    path: '/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/baseline/tmp/hanlin-original-conflict-FoKI6q/merge-d25c6cd01d6eb6c65f315399b44af98c9497f3f9f0bc5beb3c7ae173a996e6b7/inputs.json'\n  }\n",
+      "stderr": "",
+      "inputs": [
+        {
+          "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+          "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+          "bytes": 11302,
+          "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+        },
+        {
+          "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+          "gitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+          "bytes": 30118,
+          "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515"
+        },
+        {
+          "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+          "gitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+          "bytes": 31046,
+          "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987"
+        },
+        {
+          "path": "Scripts/MiniApps/upstream-fetch.mjs",
+          "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+          "bytes": 2220,
+          "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+          "bytes": 9828,
+          "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+        },
+        {
+          "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+          "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+          "bytes": 1220,
+          "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747"
+        }
+      ],
+      "tmpRemaining": []
+    },
+    {
+      "role": "candidate",
+      "argv": [
+        "/usr/local/bin/node",
+        "--test",
+        "Scripts/MiniApps/Tests/upstream-resolution.test.mjs"
+      ],
+      "cwd": "/mnt/development/projects/shortcuts-gauge-source-20261211-0443-3be487f3/candidate",
+      "startedAt": "2026-12-11T04:43:29.336020+00:00",
+      "durationSeconds": 0.24686121800914407,
+      "returncode": 0,
+      "stdout": "\u2714 Expo uses its published coherent matrix rather than unrelated latest React or Worklets (2.059809ms)\n\u2714 a package publication must contain its original integrity (0.359451ms)\n\u2714 native source identity changes for native versions, installed graph, Xcode, and producer (1.239929ms)\n\u2714 generated runtime metadata uses exact native and original ScriptWidget identities (0.863989ms)\n\u2714 three-way native refresh preserves host adaptations and applies upstream changes (21.241645ms)\n\u2714 conflicting native changes produce a repair diff and fail instead of discarding adaptations (18.88166ms)\n\u2714 original widget imports use the existing unified widget target namespace (0.95444ms)\n\u2714 actual native host ABI metadata changes with the original React Native and Hermes graph (0.584326ms)\n\u2714 prepared widget namespace keeps original universal layout without importing the React Yoga hook (0.647816ms)\n\u2714 public Native API metadata uses the same real Worklets and React Native versions (0.73804ms)\n\u2714 React declaration resolution intersects original Expo and RN ranges including disjunctions (0.55907ms)\n\u2714 an unconstrained original NativeScript compiler peer preserves the verified per-engine toolchains (0.2538ms)\n\u2714 SlotView refresh preserves native children and upstream changes without a React shadow hook (14.817992ms)\n\u2139 tests 13\n\u2139 suites 0\n\u2139 pass 13\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 182.920078\n",
+      "stderr": "",
+      "inputs": [
+        {
+          "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+          "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+          "bytes": 11302,
+          "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+        },
+        {
+          "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+          "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+          "bytes": 30267,
+          "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+        },
+        {
+          "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+          "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+          "bytes": 32038,
+          "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+        },
+        {
+          "path": "Scripts/MiniApps/upstream-fetch.mjs",
+          "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+          "bytes": 2220,
+          "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+        },
+        {
+          "path": "Scripts/Expo/build-original-expo-source.mjs",
+          "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+          "bytes": 9828,
+          "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+        },
+        {
+          "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+          "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+          "bytes": 1220,
+          "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747"
+        }
+      ],
+      "tmpRemaining": []
+    }
+  ],
+  "completedAt": "2026-12-11T04:43:29.583464+00:00",
+  "freeAfter": 6073413632,
+  "ownedBytes": 176670
+}

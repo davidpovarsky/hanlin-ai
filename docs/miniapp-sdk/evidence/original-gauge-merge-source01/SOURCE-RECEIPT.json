@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "kind": "ORIGINAL_GAUGE_UPSTREAM_REBASE_AND_FAILURE_EVIDENCE",
+  "status": "SOURCE_ONLY_NOT_EXECUTED",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "sourceOwner": "/root/shortcuts_source",
+  "integrationAndExecutionOwner": "/root",
+  "files": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "mode": "100644",
+      "gitBlob": "ee6ca7a4a4e26f8fae5792fd88c46c1f8bfda2ee",
+      "bytes": 8334,
+      "sha256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1",
+      "preimage": "0b68e0188ca44b06863f7898c443efb9cd777949",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "gitBlob": "de8fe2f6570163925f34b3a99e99e2ca40467a0a",
+      "bytes": 259207,
+      "sha256": "aa2fcf56cfc481781122a9e4400daaa035c6e4c3dd3b73c5bd229d7334eb2a33",
+      "preimage": "b2f713eff066d75d4ac906d4025d6451190b4265",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+      "mode": "100644",
+      "gitBlob": "69d2674a347dc53c299b5903cccd66e537bc69a9",
+      "bytes": 19018,
+      "sha256": "eac8841828aa1a2082e7cfc1a3ed8b4c3ec6a5872124abd67bd59ed6414292d5",
+      "preimage": "58028c645216e07a43e47918f32691c04226689a",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "mode": "100644",
+      "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+      "bytes": 32038,
+      "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200",
+      "preimage": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "mode": "100644",
+      "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+      "bytes": 30267,
+      "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3",
+      "preimage": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+      "created": true,
+      "fullReadback": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "mode": "100644",
+      "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+      "bytes": 11302,
+      "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616",
+      "preimage": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+      "created": true,
+      "fullReadback": true
+    }
+  ],
+  "productFileCount": 6,
+  "productBytes": 360166,
+  "patch": {
+    "gitBlob": "7e5e94c65df1bb2caee7d796e671b53eecb932d7",
+    "bytes": 13187,
+    "sha256": "7d9389d142b65fb89ce3290461729794f3d4fe679646a839b8c66dd51c8bf26f",
+    "strictWholeApplication": true,
+    "hunks": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+        "hunks": 1
+      },
+      {
+        "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+        "hunks": 1
+      },
+      {
+        "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+        "hunks": 1
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "hunks": 5
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "hunks": 1
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "hunks": 2
+      }
+    ]
+  },
+  "failedRun": {
+    "url": "https://github.com/davidpovarsky/hanlin-ai/actions/runs/48712239622",
+    "runID": 48712239622,
+    "sourceCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+    "failureAtReportedByRoot": "2026-12-11T04:20:29Z",
+    "artifactEvidence": "Root actually retrieved the original run artifacts; Source did not download or execute them.",
+    "artifact": {
+      "id": 16486157341,
+      "bytes": 1896,
+      "sha256": "1ae295e66d3e45b863faebf504c73526d7e8eac64193350d50f8b4d9daa3b963",
+      "membersReportedByRoot": "empty miniapp-upstream-inputs.patch; 591-byte failed-resolution JSON checkedAt 2026-12-11T04:20:28.453Z; 840-byte three-line stack; no conflict.diff or resolved upstream commit"
+    },
+    "logArtifact": {
+      "id": 16486825428,
+      "bytes": 47047,
+      "fullSHA256": null,
+      "conflictMemberRetained": false
+    },
+    "label": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift <- Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
+    "labelSHA256": "faf39b868293791681208cb17dfab74cedf93479c971f82df2303b6180488333",
+    "hashMeaning": "SHA256(label) only, not commit/content; independently recomputed from exact paths",
+    "failedUpstreamCommit": null,
+    "failedUpstreamBody": null,
+    "identityLimitation": "The failed run's original next bytes cannot be authenticated from these artifacts. This packet does not substitute any current HEAD for that missing identity."
+  },
+  "freshCandidate": {
+    "repository": "everettjf/scriptwidget",
+    "path": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
+    "previous": {
+      "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "gitBlob": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "bytes": 7858,
+      "sha256": "660a69edc149997e0823d27d6fc1dc07bac88cccfea28ff89f2ab0b56e89b825"
+    },
+    "current": {
+      "commit": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9",
+      "gitBlob": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd",
+      "bytes": 7917,
+      "sha256": "57c68dbdb944cdde863386197dca3807fc293cf1846ef2a4e3ec2d337a8824aa"
+    },
+    "upstreamCommitDate": "2026-12-09T20:52:58Z",
+    "upstreamCommitSubject": "Honor numeric values in native system gauges",
+    "selectedBy": "Immutable current upstream file history, then exact commit/path and full-body reads",
+    "representsFailedRun": false,
+    "fullPreviousToFreshChange": {
+      "beforeGit": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "afterGit": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd",
+      "completeSingleGroup": true,
+      "before": "        let value = Double(element.getPropString(\"value\") ?? \"0.6\") ?? 0.6\n",
+      "after": "        let requestedValue = element.getPropDouble(\"value\") ?? 0.6\n        let value = requestedValue.isFinite ? requestedValue : 0.6\n",
+      "deltaBytes": 59
+    }
+  },
+  "semanticDecision": {
+    "parser": "Use the original getPropDouble which accepts native Double and numeric String; preserve the existing default 0.6 for missing/unparseable input.",
+    "nonfinite": "Retain the original Hanlin finite/nonnegative diagnostic guard. Do not adopt upstream's nonfinite-to-0.6 fallback, which conflicts with the existing originalGaugeRejectsUnsafeNumbersAndPreservesValidNeedle test.",
+    "preserved": "Every other local Gauge byte, public/source API, @MainActor, original angle/thickness/sections guards and native drawing body remain unchanged.",
+    "localIntroductionCommit": "e020ee11c8230d28448fd1eb69bccdccc218cc36",
+    "localIntroductionSubject": "fix(widgets): reject unsafe original Gauge geometry before native conversion",
+    "completeAccounting": {
+      "wholeFixedMinusHostIsolationAndAllExistingGuardsEqualsWholeFreshWithDeclaredNonfinitePolicyAndExistingTrailingWhitespaceNormalization": true,
+      "guardStrings": [
+        "        guard value.isFinite, value >= 0 else { return AnyView(Text(\"Invalid gauge value\")) }\n",
+        "        guard angle.isFinite, angle >= 0 else { return AnyView(Text(\"Invalid gauge angle\")) }\n",
+        "        guard thickness > 0 else { return AnyView(Text(\"Invalid gauge thickness\")) }\n",
+        "                        // Preserve the original valid builder while rejecting\n                        // Int overflow/NaN and negative ClosedRange trim inputs.\n                        guard value.isFinite, (0...1).contains(value) else {\n                            return AnyView(Text(\"Invalid gauge sections\"))\n                        }\n"
+      ],
+      "nonfinitePolicy": "The original Hanlin diagnostic remains; upstream's nonfinite-to-default fallback is intentionally not adopted."
+    },
+    "manifest": "Only /files/22 commit, upstreamBlob, localSHA256 and adaptation change. All 258 other rows and top-level nativeLinkStatus/schemaVersion remain exact.",
+    "manifestChangedLeaves": [
+      {
+        "path": "/files/22/commit",
+        "before": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+        "after": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9"
+      },
+      {
+        "path": "/files/22/upstreamBlob",
+        "before": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+        "after": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd"
+      },
+      {
+        "path": "/files/22/localSHA256",
+        "before": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+        "after": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1"
+      },
+      {
+        "path": "/files/22/adaptation",
+        "before": "Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added.",
+        "after": "Swift 6 MainActor isolation; preserve original numeric/string system Gauge values while rejecting nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regressions retained."
+      }
+    ]
+  },
+  "failureEvidence": {
+    "existingEngine": "mergeOriginal uses original git merge-file --diff3 -p and maxBuffer 16 MiB; nonzero status still throws. Equality shortcuts, projection, success cleanup and root apply/rollback behavior remain unchanged.",
+    "retainedDirectory": "path.join(path.dirname(report), 'merge-conflicts', 'merge-'+sha(label))",
+    "defaultRetainedDirectory": "build/acceptance/miniapp-upstreams/merge-conflicts/merge-<label SHA256>",
+    "files": [
+      "local",
+      "previous",
+      "upstream",
+      "conflict.diff",
+      "inputs.json"
+    ],
+    "identity": "Capture old repository/commit/path or npm publication before any entry relocation; capture resolved next immutable identity plus raw source byte/hash/Git identity. The four retained files record actual merge bytes after original host projection, with byte count/SHA256/Git identity.",
+    "existingArtifact": {
+      "workflowBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "workflowRef": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "workflowBytes": 229248,
+      "workflowSHA256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "pathAlreadyIncluded": "build/acceptance/miniapp-upstreams",
+      "alwaysUpload": true,
+      "workflowChanged": false
+    },
+    "failureBehavior": "If writing diagnostic evidence fails, the operation still fails; no conflict is accepted and no native build is authorized."
+  },
+  "inverses": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "before": {
+        "gitBlob": "0b68e0188ca44b06863f7898c443efb9cd777949",
+        "bytes": 8351,
+        "sha256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8"
+      },
+      "after": {
+        "gitBlob": "ee6ca7a4a4e26f8fae5792fd88c46c1f8bfda2ee",
+        "bytes": 8334,
+        "sha256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "offsetUTF8": 1207,
+          "offsetUTF16": 1207,
+          "before": "        let value = Double(element.getPropString(\"value\") ?? \"0.6\") ?? 0.6\n",
+          "after": "        let value = element.getPropDouble(\"value\") ?? 0.6\n",
+          "beforeWholeSHA256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+          "afterWholeSHA256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1"
+        }
+      ],
+      "wholeForwardAndReverse": true
+    },
+    {
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "before": {
+        "gitBlob": "b2f713eff066d75d4ac906d4025d6451190b4265",
+        "bytes": 259141,
+        "sha256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244"
+      },
+      "after": {
+        "gitBlob": "de8fe2f6570163925f34b3a99e99e2ca40467a0a",
+        "bytes": 259207,
+        "sha256": "aa2fcf56cfc481781122a9e4400daaa035c6e4c3dd3b73c5bd229d7334eb2a33"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "offsetUTF8": 17897,
+          "offsetUTF16": 17897,
+          "before": "    {\n      \"repository\": \"everettjf/scriptwidget\",\n      \"commit\": \"4da256d58247bbafb9a5cd443a285250b97b3c4b\",\n      \"upstream\": \"Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift\",\n      \"upstreamBlob\": \"19533fb8da6946e83a0ceab8c9d1959c9c52c07d\",\n      \"local\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift\",\n      \"localSHA256\": \"f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8\",\n      \"byteIdentical\": false,\n      \"adaptation\": \"Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added.\"\n    }",
+          "after": "    {\n      \"repository\": \"everettjf/scriptwidget\",\n      \"commit\": \"1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9\",\n      \"upstream\": \"Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift\",\n      \"upstreamBlob\": \"5ee69c50f1c6a95e380e5c44932a16a61d5665fd\",\n      \"local\": \"Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift\",\n      \"localSHA256\": \"0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1\",\n      \"byteIdentical\": false,\n      \"adaptation\": \"Swift 6 MainActor isolation; preserve original numeric/string system Gauge values while rejecting nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regressions retained.\"\n    }",
+          "beforeWholeSHA256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244",
+          "afterWholeSHA256": "aa2fcf56cfc481781122a9e4400daaa035c6e4c3dd3b73c5bd229d7334eb2a33"
+        }
+      ],
+      "wholeForwardAndReverse": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+      "before": {
+        "gitBlob": "58028c645216e07a43e47918f32691c04226689a",
+        "bytes": 17461,
+        "sha256": "dad830f5257f7394955c7e0f8e5375af343924e6d2ca828b63e03e3caad1cb01"
+      },
+      "after": {
+        "gitBlob": "69d2674a347dc53c299b5903cccd66e537bc69a9",
+        "bytes": 19018,
+        "sha256": "eac8841828aa1a2082e7cfc1a3ed8b4c3ec6a5872124abd67bd59ed6414292d5"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "offsetUTF8": 2644,
+          "offsetUTF16": 2644,
+          "before": "",
+          "after": "    @Test func systemGaugePreservesNumericAndStringValues() throws {\n        let context = try context()\n        var numericRasters: [Data] = []\n        for value in [0.2, 0.8] {\n            let numeric = ScriptWidgetRuntimeElement(tagString: \"gauge\", props: [\n                \"type\": \"system\", \"style\": \"circular\", \"current\": \"75\", \"value\": value\n            ], children: [])\n            let string = ScriptWidgetRuntimeElement(tagString: \"gauge\", props: [\n                \"type\": \"system\", \"style\": \"circular\", \"current\": \"75\", \"value\": String(value)\n            ], children: [])\n            let actual = try raster(element: frozenElement(numeric).nativeElement(), context: context)\n            let expected = try raster(element: frozenElement(string).nativeElement(), context: context)\n            #expect(actual == expected, \"Numeric system Gauge input must match its original string value: \\(value)\")\n            numericRasters.append(actual)\n        }\n        #expect(numericRasters[0] != numericRasters[1], \"Distinct numeric values must move the system Gauge marker\")\n\n        let negative = ScriptWidgetRuntimeElement(tagString: \"gauge\", props: [\"type\": \"system\", \"value\": -0.2], children: [])\n        let actual = try raster(element: frozenElement(negative).nativeElement(), context: context)\n        let expected = try raster(element: .init(tagString: \"text\", props: nil, children: [\"Invalid gauge value\"]), context: context)\n        #expect(actual == expected, \"Numeric system Gauge input must retain the native invalid-value diagnostic\")\n    }\n\n",
+          "beforeWholeSHA256": "dad830f5257f7394955c7e0f8e5375af343924e6d2ca828b63e03e3caad1cb01",
+          "afterWholeSHA256": "eac8841828aa1a2082e7cfc1a3ed8b4c3ec6a5872124abd67bd59ed6414292d5"
+        }
+      ],
+      "wholeForwardAndReverse": true
+    },
+    {
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "before": {
+        "gitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+        "bytes": 31046,
+        "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987"
+      },
+      "after": {
+        "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+        "bytes": 32038,
+        "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "offsetUTF8": 1378,
+          "offsetUTF16": 1378,
+          "before": "export async function mergeOriginal({local,previous,next,cache,label,target}) {",
+          "after": "export async function mergeOriginal({local,previous,next,cache,label,target,sourceIdentity=null}) {",
+          "beforeWholeSHA256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+          "afterWholeSHA256": "de240fe64a756edd6ec715826179ebeb730be7601040ed1c0bba0c69c2fc7c8d"
+        },
+        {
+          "index": 2,
+          "offsetUTF8": 2295,
+          "offsetUTF16": 2295,
+          "before": "    const conflict=path.join(directory,'conflict.diff');await writeFile(conflict,result.stdout??Buffer.alloc(0));\n    throw new Error(",
+          "after": "    const conflict=path.join(directory,'conflict.diff'),conflictBytes=result.stdout??Buffer.alloc(0);await writeFile(conflict,conflictBytes);\n    const inputs=[['local',local],['previous',previous],['upstream',next],['conflict.diff',conflictBytes]]\n      .map(([file,bytes])=>({file,bytes:bytes.length,sha256:sha(bytes),gitBlob:blob(bytes)}));\n    await writeFile(path.join(directory,'inputs.json'),pretty({schemaVersion:1,label,target:target??null,sourceIdentity,inputs,mergeExitCode:result.status,signal:result.signal??null,error:result.error?String(result.error):null}));\n    throw new Error(",
+          "beforeWholeSHA256": "de240fe64a756edd6ec715826179ebeb730be7601040ed1c0bba0c69c2fc7c8d",
+          "afterWholeSHA256": "5cb423649f7312f7773c95bd27fdd815e9a359c24010bff423463e5986e37061"
+        },
+        {
+          "index": 3,
+          "offsetUTF8": 14974,
+          "offsetUTF16": 14974,
+          "before": "export async function refreshOriginalSources({root,cache,publications,archives}) {",
+          "after": "export async function refreshOriginalSources({root,cache,publications,archives,mergeCache=cache}) {",
+          "beforeWholeSHA256": "5cb423649f7312f7773c95bd27fdd815e9a359c24010bff423463e5986e37061",
+          "afterWholeSHA256": "695f9ab323caf828bc93d0ffbd09dfb8332b0e7234da8f1581fbaa488f487cbe"
+        },
+        {
+          "index": 4,
+          "offsetUTF8": 16216,
+          "offsetUTF16": 16216,
+          "before": "  for(const entry of manifest.files) {\n    const full=path.join(root,entry.local);",
+          "after": "  for(const entry of manifest.files) {\n    const previousIdentity=entry.upstreamPublication?{...entry.upstreamPublication}:{repository:entry.repository,commit:entry.commit,path:entry.upstream};\n    const full=path.join(root,entry.local);",
+          "beforeWholeSHA256": "695f9ab323caf828bc93d0ffbd09dfb8332b0e7234da8f1581fbaa488f487cbe",
+          "afterWholeSHA256": "db637f96c8520b799fce344000ea76d7dc34d9f995ad87a4305e0be3791d4c5d"
+        },
+        {
+          "index": 5,
+          "offsetUTF8": 20243,
+          "offsetUTF16": 20243,
+          "before": "    const merged=await mergeOriginal({local:mergeLocal,previous:mergePrevious,next:mergeNext,cache,label:entry.local+' <- '+entry.upstream,target:entry.local});",
+          "after": "    const sourceIdentity={\n      local:{path:entry.local,bytes:local.length,sha256:sha(local),gitBlob:blob(local)},\n      previous:{identity:previousIdentity,bytes:previous.length,sha256:sha(previous),gitBlob:blob(previous)},\n      upstream:{identity,bytes:next.length,sha256:sha(next),gitBlob:blob(next)}\n    };\n    const merged=await mergeOriginal({local:mergeLocal,previous:mergePrevious,next:mergeNext,cache:mergeCache,label:entry.local+' <- '+entry.upstream,target:entry.local,sourceIdentity});",
+          "beforeWholeSHA256": "db637f96c8520b799fce344000ea76d7dc34d9f995ad87a4305e0be3791d4c5d",
+          "afterWholeSHA256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+        }
+      ],
+      "wholeForwardAndReverse": true
+    },
+    {
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "before": {
+        "gitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+        "bytes": 30118,
+        "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515"
+      },
+      "after": {
+        "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+        "bytes": 30267,
+        "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "offsetUTF8": 25141,
+          "offsetUTF16": 25141,
+          "before": "  const sourceUpdate=await refreshOriginalSources({root,cache,publications,archives});",
+          "after": "  // Keep rejected merge inputs beside the report retained by the existing CI artifact.\n  const sourceUpdate=await refreshOriginalSources({root,cache,publications,archives,mergeCache:path.join(path.dirname(report),'merge-conflicts')});",
+          "beforeWholeSHA256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+          "afterWholeSHA256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+        }
+      ],
+      "wholeForwardAndReverse": true
+    },
+    {
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "before": {
+        "gitBlob": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+        "bytes": 9882,
+        "sha256": "2b8ab415f6343b2cdf33cf9029aa5b39f52b5a9959f6d52dd31a3fd7e3cea16e"
+      },
+      "after": {
+        "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+        "bytes": 11302,
+        "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+      },
+      "groups": [
+        {
+          "index": 1,
+          "offsetUTF8": 30,
+          "offsetUTF16": 30,
+          "before": "import assert from 'node:assert/strict';\n",
+          "after": "import assert from 'node:assert/strict';\nimport {createHash} from 'node:crypto';\n",
+          "beforeWholeSHA256": "2b8ab415f6343b2cdf33cf9029aa5b39f52b5a9959f6d52dd31a3fd7e3cea16e",
+          "afterWholeSHA256": "6a0f557fa3e656107ef68aabf685a970a7c97bacf11811416346f18541c2936e"
+        },
+        {
+          "index": 2,
+          "offsetUTF8": 3757,
+          "offsetUTF16": 3757,
+          "before": "test('conflicting native changes produce a repair diff and fail instead of discarding adaptations',async()=>{\n  const cache=await mkdtemp(path.join(tmpdir(),'hanlin-original-conflict-'));\n  try {await assert.rejects(mergeOriginal({local:Buffer.from('host\\n'),previous:Buffer.from('original\\n'),next:Buffer.from('upstream\\n'),cache,label:'Component.swift'}),/three-way conflict/);}\n  finally {await rm(cache,{recursive:true,force:true});}\n});",
+          "after": "test('conflicting native changes produce a repair diff and fail instead of discarding adaptations',async()=>{\n  const cache=await mkdtemp(path.join(tmpdir(),'hanlin-original-conflict-'));\n  const local=Buffer.from('host\\n'),previous=Buffer.from('original\\n'),next=Buffer.from('upstream\\n');\n  const sourceIdentity={\n    local:{path:'Host/Component.swift'},\n    previous:{identity:{repository:'fixture/original',commit:'1'.repeat(40),path:'Component.swift'}},\n    upstream:{identity:{repository:'fixture/original',commit:'2'.repeat(40),path:'Component.swift'}}\n  };\n  try {\n    await assert.rejects(mergeOriginal({local,previous,next,cache,label:'Component.swift',sourceIdentity}),/three-way conflict/);\n    const directory=path.join(cache,'merge-'+createHash('sha256').update('Component.swift').digest('hex'));\n    const record=JSON.parse(await readFile(path.join(directory,'inputs.json'),'utf8'));\n    assert.equal(record.mergeExitCode,1);assert.equal(record.signal,null);\n    assert.deepEqual(record.sourceIdentity,sourceIdentity);\n    assert.deepEqual(record.inputs.map(item=>item.file),['local','previous','upstream','conflict.diff']);\n    const expected=new Map([['local',local],['previous',previous],['upstream',next]]);\n    for(const item of record.inputs) {\n      const bytes=await readFile(path.join(directory,item.file));\n      assert.equal(item.bytes,bytes.length);\n      assert.equal(item.sha256,createHash('sha256').update(bytes).digest('hex'));\n      assert.equal(item.gitBlob,createHash('sha1').update(`blob ${bytes.length}\\0`).update(bytes).digest('hex'));\n      if(expected.has(item.file))assert.deepEqual(bytes,expected.get(item.file));\n      else {assert.match(bytes.toString(),/<<<<<<< /);assert.match(bytes.toString(),/upstream/);}\n    }\n  } finally {await rm(cache,{recursive:true,force:true});}\n});",
+          "beforeWholeSHA256": "6a0f557fa3e656107ef68aabf685a970a7c97bacf11811416346f18541c2936e",
+          "afterWholeSHA256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+        }
+      ],
+      "wholeForwardAndReverse": true
+    }
+  ],
+  "sourceChecks": {
+    "wholeInverseGroups": 11,
+    "strictPatchHunks": 11,
+    "fullWholeInverseAndForward": true,
+    "fullPriorNativeTestRestoredByRemovingInsertion": true,
+    "nativeOriginalNamedTests": 6,
+    "nativeNewNamedTests": 1,
+    "oldNodeDeclarationNamesPreserved": true,
+    "nodeDeclarationCount": 13,
+    "currentLocalGaugeMinus17Bytes": true,
+    "upstreamWholeSingleGroupPlus59Bytes": true,
+    "mergeDirectoryHashRecomputed": true,
+    "importsOrASTExecuted": false
+  },
+  "portableTestPlan": {
+    "status": "NOT_RUN",
+    "command": [
+      "node",
+      "--test",
+      "Scripts/MiniApps/Tests/upstream-resolution.test.mjs"
+    ],
+    "workingDirectory": "Root-owned isolated directory preserving these original relative paths",
+    "fileCount": 6,
+    "sourceBytes": 86875,
+    "files": [
+      {
+        "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+        "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+        "bytes": 11302,
+        "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616"
+      },
+      {
+        "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+        "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+        "bytes": 30267,
+        "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3"
+      },
+      {
+        "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+        "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+        "bytes": 32038,
+        "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200"
+      },
+      {
+        "path": "Scripts/MiniApps/upstream-fetch.mjs",
+        "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+        "bytes": 2220,
+        "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743"
+      },
+      {
+        "path": "Scripts/Expo/build-original-expo-source.mjs",
+        "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+        "bytes": 9828,
+        "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03"
+      },
+      {
+        "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+        "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+        "bytes": 1220,
+        "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747"
+      }
+    ],
+    "nodeExpectation": {
+      "version": "24.5.0",
+      "basis": "Existing native build workflow's pinned RuntimeCore host Node at lines 1341-1346 and 2260-2265; actual available binary must be qualified by Root"
+    },
+    "requiredExternalExecutable": [
+      "git (merge-file --diff3 -p)"
+    ],
+    "npmInstall": false,
+    "packageLockRead": false,
+    "reason": "All imports resolve to Node built-ins and the five local dependencies/fixture listed. Both buildOriginalExpoSource and resolveUpstreams have guarded CLI entrypoints; tests call pure exported helpers and mergeOriginal only.",
+    "realEffects": "Original test runner creates/removes per-case temporary directories; original merge tests launch git merge-file. No network fetch, npm resolution, CocoaPods, Xcode or Swift command is invoked by these tests.",
+    "tempRequirement": "Bind TMPDIR to a Root-owned disposable location under the admitted source acceptance scope.",
+    "count": 13,
+    "changedTest": "Existing conflicting-native-changes case now also verifies failure identity and all retained bytes/hash identities; its assert.rejects remains.",
+    "limits": "This source packet grants no resource budget or process authority. Root supplies the original finite run/closure route and actual binary identity."
+  },
+  "nativeTestPlan": {
+    "status": "NOT_RUN",
+    "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+    "suite": "HanlinOriginalScriptWidgetRenderingTests",
+    "newMethod": "systemGaugePreservesNumericAndStringValues",
+    "positiveValues": [
+      0.2,
+      0.8
+    ],
+    "negativeValue": -0.2,
+    "originalHelpers": "context/frozenElement/raster; real ScriptWidgetElementView and ImageRenderer",
+    "existingInvalidCases": "All 12 original malformed-input cases, including system nan string, remain unchanged.",
+    "assertions": "Each numeric raster matches the original numeric-string raster; two distinct numeric values differ; negative numeric system Gauge renders the same diagnostic as original text.",
+    "notCoveredByPortableNode": "This is Swift/SwiftUI rendering and requires an original Apple test route; Node success would not establish it."
+  },
+  "originalReadset": [
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "0b68e0188ca44b06863f7898c443efb9cd777949",
+      "bytes": 8351,
+      "sha256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "b2f713eff066d75d4ac906d4025d6451190b4265",
+      "bytes": 259141,
+      "sha256": "b3ee81caddf4afcdf772f193625a19a9cfd9c65b0f3c1f0350410231868ac244",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "58028c645216e07a43e47918f32691c04226689a",
+      "bytes": 17461,
+      "sha256": "dad830f5257f7394955c7e0f8e5375af343924e6d2ca828b63e03e3caad1cb01",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "fb0a196f446632c28a0bbd3a371aaa798eee72a8",
+      "bytes": 31046,
+      "sha256": "2c05b6b7273e13fac12c520e3e33659c2ba67c572bc50d884e2d897911cf6987",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "fa3d873abd8dd1f851e9fb198bbd9e69749db963",
+      "bytes": 30118,
+      "sha256": "2e2c0e7673d4d360e0b874fcc8eb50609a0dda554d37b1657bf282060bad8515",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "561d96b99e2ee37f36bfb97f46281dcc107ed098",
+      "bytes": 9882,
+      "sha256": "2b8ab415f6343b2cdf33cf9029aa5b39f52b5a9959f6d52dd31a3fd7e3cea16e",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/ScriptWidgetRuntimeElement.swift",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "2575d8fc0f23f7d0d5e2ac9ceeb28a56b893da16",
+      "bytes": 7415,
+      "sha256": "01700ef51410fbb254fe2d44267c15e1c0e1bd19cbeea6be55807504f722de87",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/upstream-fetch.mjs",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "fa754ceaa8b1b310aeedbe35c5744373d72e8f9a",
+      "bytes": 2220,
+      "sha256": "762ec94347f12c2ae7cc8bf3b6f4296d5d730c6980b8689f67abf8427df59743",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/Expo/build-original-expo-source.mjs",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "2da5e7edded32c1fc672c675560cfef62fba77aa",
+      "bytes": 9828,
+      "sha256": "855a9a79f1c27a2ba2f3796cf784ebb66a4a48df928b2ea8f6ca1ffd9e886c03",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/MiniApps/Tests/Fixtures/expo-ui-58.0.29/SlotView.swift",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "f6645b2990a7cfd6a8cee8aeee20e671744ff556",
+      "bytes": 1220,
+      "sha256": "cdaa678a318b3a57c40305235feaa5c1a50e052179f2900a335cafced9772747",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/Expo/package.json",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "902a4f2edda773a296f860abb46bac1ca5a51b6f",
+      "bytes": 1759,
+      "sha256": "fe71727b4bb3a28f73238ed1381190ef6de3541af323efb1f443ed2a7c685563",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": "Scripts/NativeScript/package.json",
+      "ref": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+      "gitBlob": "aba15c8760c59aa95e438620612d36df11f267dc",
+      "bytes": 851,
+      "sha256": "08fc03bfa87cd78f4f21f80e9324a4840061105f6e9ab081ed794c569ca7324b",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "ref": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "gitBlob": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "bytes": 7858,
+      "sha256": "660a69edc149997e0823d27d6fc1dc07bac88cccfea28ff89f2ab0b56e89b825",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "everettjf/scriptwidget",
+      "path": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "ref": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9",
+      "gitBlob": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd",
+      "bytes": 7917,
+      "sha256": "57c68dbdb944cdde863386197dca3807fc293cf1846ef2a4e3ec2d337a8824aa",
+      "fullBodyRead": true
+    },
+    {
+      "repository": "davidpovarsky/hanlin-ai",
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "readFor": "Existing report artifact destination, original Node pin and failure capture boundary"
+    }
+  ],
+  "operations": {
+    "actualUnreferencedGitObjectsCreated": true,
+    "allProductFullReadback": true,
+    "pureJSHashInverseAndPatchChecks": true,
+    "codeImported": false,
+    "ASTParsed": false,
+    "NodeTestsRun": false,
+    "nativeTestsRun": false,
+    "hostActions": false,
+    "GCPActions": false,
+    "workflowDispatched": false,
+    "refsChanged": false,
+    "frozenNativeControlsChanged": false
+  }
+}

@@ -223,13 +223,13 @@
     },
     {
       "repository": "everettjf/scriptwidget",
-      "commit": "4da256d58247bbafb9a5cd443a285250b97b3c4b",
+      "commit": "1bc8d280eaa0ed4c36be9baeb3fcd87f1c7c3ec9",
       "upstream": "Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift",
-      "upstreamBlob": "19533fb8da6946e83a0ceab8c9d1959c9c52c07d",
+      "upstreamBlob": "5ee69c50f1c6a95e380e5c44932a16a61d5665fd",
       "local": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
-      "localSHA256": "f6b9151db2099ee7e17a32155a6c96402144ed6a6c09929d6e0ce62fb65107d8",
+      "localSHA256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1",
       "byteIdentical": false,
-      "adaptation": "Swift 6 MainActor isolation; reject nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regression added."
+      "adaptation": "Swift 6 MainActor isolation; preserve original numeric/string system Gauge values while rejecting nonfinite/negative values and angles, zero/negative thickness and invalid fractional sections before native Int/ClosedRange geometry. Original valid builder and source ABI preserved; native negative/positive raster regressions retained."
     },
     {
       "repository": "everettjf/scriptwidget",

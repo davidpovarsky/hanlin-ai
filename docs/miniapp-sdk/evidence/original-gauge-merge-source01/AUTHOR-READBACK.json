@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "kind": "AUTHOR_FULL_READBACK",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedCommit": "c6e31273e35a139acedb69edefcee00bbfe16c9f",
+  "sourceReceipt": "7e699a2fb7f7e1dacd38f40e4ba311b64b038f28",
+  "files": [
+    {
+      "kind": "fixGauge",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift",
+      "gitBlob": "ee6ca7a4a4e26f8fae5792fd88c46c1f8bfda2ee",
+      "bytes": 8334,
+      "sha256": "0bd15e9071ed8932b7b9218e49728b8eebd620aad0727c7c4132a7d2e6023ee1",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "fixManifest",
+      "path": "docs/widget-engines/UPSTREAM_SOURCE_MANIFEST.json",
+      "gitBlob": "de8fe2f6570163925f34b3a99e99e2ca40467a0a",
+      "bytes": 259207,
+      "sha256": "aa2fcf56cfc481781122a9e4400daaa035c6e4c3dd3b73c5bd229d7334eb2a33",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "fixNativeTest",
+      "path": "Packages/HanlinPlatform/Tests/HanlinScriptExtensionsTests/HanlinOriginalScriptWidgetRenderingTests.swift",
+      "gitBlob": "69d2674a347dc53c299b5903cccd66e537bc69a9",
+      "bytes": 19018,
+      "sha256": "eac8841828aa1a2082e7cfc1a3ed8b4c3ec6a5872124abd67bd59ed6414292d5",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "fixRefresh",
+      "path": "Scripts/MiniApps/refresh-original-sources.mjs",
+      "gitBlob": "7bffc33d32eaa5bf5e7fe0a5549f719172210c65",
+      "bytes": 32038,
+      "sha256": "3d80062086b9cc9df96d89f2c4370d1b47f3e1abdd233dca27a84d177300c200",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "fixResolver",
+      "path": "Scripts/MiniApps/resolve-upstreams.mjs",
+      "gitBlob": "7d946a889d54c91a9b08ae4cd0def5a4dc92ddb9",
+      "bytes": 30267,
+      "sha256": "1e18935b5c9719ce9aceece1ad135e67dd7807dd2c792a35e93e978defcdcca3",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "fixNodeTest",
+      "path": "Scripts/MiniApps/Tests/upstream-resolution.test.mjs",
+      "gitBlob": "f06465ead79403b70547b8d29fe1036d2ce072b0",
+      "bytes": 11302,
+      "sha256": "9d046b0dfd87c01649f59c8bdf35bc56da7091eac8517ff9bd91032103760616",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "patch",
+      "path": null,
+      "gitBlob": "7e5e94c65df1bb2caee7d796e671b53eecb932d7",
+      "bytes": 13187,
+      "sha256": "7d9389d142b65fb89ce3290461729794f3d4fe679646a839b8c66dd51c8bf26f",
+      "created": true,
+      "fullFetchExact": true
+    },
+    {
+      "kind": "receipt",
+      "path": null,
+      "gitBlob": "7e699a2fb7f7e1dacd38f40e4ba311b64b038f28",
+      "bytes": 38112,
+      "sha256": "ad80a6a4c2dc37c0084750479b0085f17c81e9732d471dfc5830a4941a9ef4ab",
+      "created": true,
+      "fullFetchExact": true
+    }
+  ],
+  "payloadCount": 8,
+  "payloadBytes": 411465,
+  "verification": "Every full UTF-8 body was created via Git blob API then independently fetched; exact text, UTF-8 bytes, SHA256 and Git object identity match. All eleven whole forwards/reversals and strict patch applications were pure JavaScript data checks. No product code or tests were executed.",
+  "sourceOnly": true,
+  "failedRunUpstreamKnown": false,
+  "refsChanged": false
+}
