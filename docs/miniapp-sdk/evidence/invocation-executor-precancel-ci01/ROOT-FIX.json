@@ -1,0 +1,49 @@
+{
+  "sourceBefore": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "failedRun": 48705475602,
+  "failedJob": 149715422971,
+  "workflowGit": "d9774602b7b49fde12db60dd70cfc76ce20bd3bb",
+  "runnerGroup": "GitHub Actions",
+  "runner": "GitHub Actions 1000031252",
+  "toolchain": {
+    "xcode": "27.2",
+    "build": "27B52",
+    "swift": "6.4.2"
+  },
+  "nodeTests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "swift": {
+    "status": "BUILD_FAILED_BEFORE_FOCUSED_TESTS",
+    "diagnostic": "HanlinMiniAppActionChannel.swift:24:47: cannot convert [String:HanlinJSONValue] to HanlinObject<HanlinJSONValue>",
+    "focusedTestExecution": "NOT_RUN"
+  },
+  "fix": {
+    "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+    "beforeGit": "e3276433a393bc3844c5446d7f351bb40a7f771e",
+    "afterGit": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+    "beforeSHA256": "91997bcf2f94d0ef76e1b0ed61e2f1da73101947c21c47ff2efdd0308d1940e6",
+    "afterSHA256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce",
+    "deltaBytes": 4,
+    "before": "var object: [String: HanlinJSONValue] = [",
+    "after": "var object: HanlinObject<HanlinJSONValue> = [",
+    "wholeInverseExact": true
+  },
+  "originalContractsGit": "1a5a14591a84228a6890c6f6e1e0fb23658f28ad",
+  "unchangedTestsGit": "3e14c3beb7e1e46aeabb4145f8a0285e6ba16824",
+  "peer": {
+    "agent": "agent-ba2fd4f17e2148db9585aa5634288be4",
+    "scope": "Independent full source/contract/test read and whole inverse; SOURCE_CLEAR. Existing literal init and mutable key subscript support all five fixed ASCII keys.",
+    "nativeExecution": false
+  },
+  "retained": [
+    "javaScriptBinary64 numeric rejection",
+    "canonicalJSONData(.unbounded)",
+    "all request/transport/queue/action/cancellation behavior",
+    "all 12 original channel test methods, including 3 wire serialization paths",
+    "two PR53 executor regression parameterizations unchanged"
+  ],
+  "nextGate": "Original hosted widget-package workflow, focused filter for executor pre-cancellation plus unchanged HanlinMiniAppActionChannelTests; no full app/simulator/upload.",
+  "currentFixNativeStatus": "NOT_RUN"
+}
