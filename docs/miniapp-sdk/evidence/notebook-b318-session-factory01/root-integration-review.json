@@ -1,0 +1,87 @@
+{
+  "schema": 1,
+  "kind": "ROOT_NOTEBOOK_FOUR_PATH_INTEGRATION_REVIEW",
+  "status": "CLEAR_SOURCE_ONLY_NATIVE_NOT_RUN",
+  "base": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "baseTree": "191e546648975f640a6bb904dcf2c7b283fe5c5a",
+  "root": "agent-d14b8a6f85cc47e1a22c53d1d47477a3",
+  "authorization": "msg-45410e1e0b0e43c6988018dbcd03f2a8: Root sole four-path isolated candidate writer; no live tree/consumer pin/profile changes",
+  "sourcePacket": "2f239feb5eecb46174c44f9673eeccdeb55751e4",
+  "independentPeer": "5a6395066117b10c2dd0f33e9a962b61d828a097",
+  "wholeRootByteChecks": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "before": {
+        "gitBlob": "4f5806217d368be21667b23a80b3976dd3023c5a",
+        "bytes": 194610,
+        "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      },
+      "after": {
+        "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+        "bytes": 202736,
+        "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b"
+      },
+      "groups": 27,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "before": {
+        "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+        "bytes": 10013,
+        "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+      },
+      "after": {
+        "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+      },
+      "groups": 1,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "before": {
+        "gitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+        "bytes": 19617,
+        "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+      },
+      "after": {
+        "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+        "bytes": 21778,
+        "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+      },
+      "groups": 10,
+      "wholeForward": true,
+      "wholeReverse": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "before": {
+        "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "bytes": 23420,
+        "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+      },
+      "after": {
+        "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+        "bytes": 43265,
+        "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+      },
+      "groups": 7,
+      "wholeForward": true,
+      "wholeReverse": true
+    }
+  ],
+  "totalSequentialGroups": 45,
+  "semanticReview": "Original owner-backed session factory and catalog/service state; independent presentation callbacks; original transfer, dismissal, operation and queue ownership; exact original external generation/request identity and cancellation hunks. No second store, runtime or foreground continuation.",
+  "testSource": "13 old composition methods preserved and 10 original factory methods reused; 23 methods/one two-argument case is only source count, not discovery. Original separate CrossApp12 and older action channel preserved.",
+  "remaining": [
+    "Genuine composed-producer original export/profile and selected app/runtime/Metro resources",
+    "Native compilation, discovery and exact original native59/Factory10 gates; separately authorized CrossApp selection",
+    "Original device/resource/ownership admission and actual results",
+    "Owner acceptance before any Notebook consumer repin"
+  ],
+  "notClaimed": "No native tests, installed profile, SDK locks, consumer changes, current-latest-runtime equivalence, Mac or CI allocation."
+}

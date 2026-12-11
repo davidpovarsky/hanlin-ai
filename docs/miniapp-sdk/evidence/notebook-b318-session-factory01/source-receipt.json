@@ -1,0 +1,2200 @@
+{
+  "schema": "original-notebook-four-path-producer-composition-source-v1",
+  "status": "SOURCE_CANDIDATE_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_NATIVE_ACCEPTANCE",
+  "author": "/root/shortcuts_source",
+  "repository": "davidpovarsky/hanlin-ai",
+  "requestedBy": "/root",
+  "authorization": {
+    "soleIntegrationWriter": "/root",
+    "ownerDelegationMessage": "msg-45410e1e0b0e43c6988018dbcd03f2a8",
+    "laterImmutableRefMessage": "msg-aa0d72efcadf43b9a559797ca9fc10cb",
+    "scope": "Only the four listed original source paths; immutable blobs, no refs, host, installer, compiler, fixture production or native dispatch.",
+    "outsideFourPathsChanged": false
+  },
+  "base": {
+    "commit": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+    "tree": "191e546648975f640a6bb904dcf2c7b283fe5c5a",
+    "parent": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+    "candidateCommit": null,
+    "candidateTree": null
+  },
+  "sourceLineage": [
+    {
+      "role": "selectedBase",
+      "commit": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "tree": "191e546648975f640a6bb904dcf2c7b283fe5c5a",
+      "parents": [
+        "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa"
+      ]
+    },
+    {
+      "role": "handoff",
+      "commit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+      "tree": "b95ad8b47488c62eb999f294b2666a1851295b6d",
+      "parents": [
+        "bf19614c6929aab47ded99d29e50d984379b45d6"
+      ]
+    },
+    {
+      "role": "cancelledCaller",
+      "commit": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "tree": "ffc2978717e9acacc01d665736361cbd617ed8d3",
+      "parents": [
+        "5522d91ab5dc7e5027977e97e1bd115937861859"
+      ]
+    },
+    {
+      "role": "factory",
+      "commit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+      "tree": "2e26104f780caa96d11c8fdedfc1963e6636a532",
+      "parents": [
+        "047b54c15cda38ba85f1850792b3b1f1a624468b"
+      ]
+    },
+    {
+      "role": "planner",
+      "commit": "74b3e7962410c37db88dde05fc59afed0d0c539e",
+      "tree": "905a80234984ca4a7047f20f07f19f0f6f6b6b1a",
+      "parents": [
+        "fec268dad45fee37b28c07a69240bbc1c8afcea1"
+      ]
+    },
+    {
+      "role": "factoryUnion",
+      "commit": "9e0e2dcc34a9c4ebc7b04295ab9e067745f109d8",
+      "tree": "d148efac7e68efe782f431c5e03ec3e106cab9dc",
+      "parents": [
+        "74b3e7962410c37db88dde05fc59afed0d0c539e",
+        "2aae6add681965db0d03fed5c6da608e669ffa13"
+      ]
+    },
+    {
+      "role": "factoryEvidenceSuccessor",
+      "commit": "e5d707201f42dad3d69fff70f5cf51ec924c4d3c",
+      "tree": "18670eba398e60b99bdfc02c7e7959586ac8ee00",
+      "parents": [
+        "9e0e2dcc34a9c4ebc7b04295ab9e067745f109d8"
+      ]
+    }
+  ],
+  "ancestryBoundary": {
+    "b318VersusFactoryBase": "Git compare reports diverged, ahead 291 / behind 109, merge base e414788966becca0d0f5565b7ac23aac7a473cf0.",
+    "scope": "The compare's truncated commit/file listing is not a complete source census. Composition is derived from exact full original source bodies and original commits' scoped patch hunks."
+  },
+  "composition": {
+    "paths": 4,
+    "baseBytes": 247660,
+    "candidateBytes": 277866,
+    "deltaBytes": 30206,
+    "oneNewSourceBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+    "threeExactPreviouslyPublishedBodies": [
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+        "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+        "bytes": 21778,
+        "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+        "bytes": 43265,
+        "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+      }
+    ],
+    "selection": "All 27 original fec268 platform hunks, one provider hunk and seven test hunks apply by unique complete old-context equality on b318. ExternalSession applies the original eight 7c7c handoff hunks, one c67 cancelled-caller hunk and one fec268 factory hunk in that order.",
+    "unrelatedPlatformDeltaNotTransplanted": {
+      "factoryParent": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "factoryPlatform": "d1803aa831e5e313ed95178904473cfa74499924",
+      "bytesNotImported": 8065,
+      "examples": [
+        "Later rich OpenUI input/output/schema contracts and their direct-call validation changes.",
+        "The later direct pre-enqueue Task.checkCancellation in the separate public platform route."
+      ],
+      "reason": "Those changes are not the requested session-factory delta. Retain b318's source outside the exact authenticated hunks; this proposal makes no current-latest-runtime equivalence claim."
+    }
+  },
+  "exactBaseTreeRows": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "containingTree": "fe0954a79d22f6aef2450e0b67f18fed143c31b9",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "4f5806217d368be21667b23a80b3976dd3023c5a",
+      "bytes": 194610
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "containingTree": "fe0954a79d22f6aef2450e0b67f18fed143c31b9",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+      "bytes": 10013
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "containingTree": "fe0954a79d22f6aef2450e0b67f18fed143c31b9",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+      "bytes": 19617
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "containingTree": "85077531be2c154da51877e94767ce270d984b80",
+      "mode": "100644",
+      "type": "blob",
+      "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+      "bytes": 23420
+    }
+  ],
+  "candidateRows": [
+    {
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "4f5806217d368be21667b23a80b3976dd3023c5a",
+        "bytes": 194610,
+        "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      },
+      "candidate": {
+        "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+        "bytes": 202736,
+        "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b"
+      },
+      "actualImmutableGitBlob": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+        "bytes": 10013,
+        "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+      },
+      "candidate": {
+        "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+      },
+      "actualImmutableGitBlob": true
+    },
+    {
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+        "bytes": 19617,
+        "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+      },
+      "candidate": {
+        "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+        "bytes": 21778,
+        "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+      },
+      "actualImmutableGitBlob": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "bytes": 23420,
+        "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+      },
+      "candidate": {
+        "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+        "bytes": 43265,
+        "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+      },
+      "actualImmutableGitBlob": true
+    }
+  ],
+  "patch": {
+    "gitBlob": "4b548266e24483dc736bdb368ae6d8ef9ae4333c",
+    "bytes": 55321,
+    "sha256": "ff53002323a17f71cfd6dfd2e1c89bd65ff41436276715853648693b2a558aba",
+    "fullReadbackExact": true,
+    "files": 4,
+    "strictHunks": 46,
+    "checks": [
+      {
+        "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+        "hunks": [
+          {
+            "oldStart": 42,
+            "newStart": 42,
+            "oldCount": 7,
+            "newCount": 7,
+            "header": "@@ -43,7 +43,7 @@",
+            "oldBytes": 281,
+            "newBytes": 288
+          },
+          {
+            "oldStart": 168,
+            "newStart": 168,
+            "oldCount": 7,
+            "newCount": 14,
+            "header": "@@ -169,7 +169,14 @@",
+            "oldBytes": 298,
+            "newBytes": 628
+          },
+          {
+            "oldStart": 204,
+            "newStart": 211,
+            "oldCount": 7,
+            "newCount": 8,
+            "header": "@@ -205,7 +212,8 @@",
+            "oldBytes": 449,
+            "newBytes": 491
+          },
+          {
+            "oldStart": 268,
+            "newStart": 276,
+            "oldCount": 7,
+            "newCount": 11,
+            "header": "@@ -269,7 +277,11 @@",
+            "oldBytes": 420,
+            "newBytes": 609
+          },
+          {
+            "oldStart": 276,
+            "newStart": 288,
+            "oldCount": 6,
+            "newCount": 7,
+            "header": "@@ -277,6 +289,7 @@",
+            "oldBytes": 200,
+            "newBytes": 288
+          },
+          {
+            "oldStart": 292,
+            "newStart": 305,
+            "oldCount": 12,
+            "newCount": 30,
+            "header": "@@ -293,12 +306,30 @@",
+            "oldBytes": 595,
+            "newBytes": 1483
+          },
+          {
+            "oldStart": 306,
+            "newStart": 337,
+            "oldCount": 6,
+            "newCount": 19,
+            "header": "@@ -307,6 +338,19 @@",
+            "oldBytes": 391,
+            "newBytes": 1160
+          },
+          {
+            "oldStart": 320,
+            "newStart": 364,
+            "oldCount": 6,
+            "newCount": 7,
+            "header": "@@ -321,6 +365,7 @@",
+            "oldBytes": 364,
+            "newBytes": 403
+          },
+          {
+            "oldStart": 377,
+            "newStart": 422,
+            "oldCount": 11,
+            "newCount": 11,
+            "header": "@@ -378,11 +423,11 @@",
+            "oldBytes": 554,
+            "newBytes": 564
+          },
+          {
+            "oldStart": 391,
+            "newStart": 436,
+            "oldCount": 6,
+            "newCount": 31,
+            "header": "@@ -392,6 +437,31 @@",
+            "oldBytes": 308,
+            "newBytes": 1459
+          },
+          {
+            "oldStart": 421,
+            "newStart": 491,
+            "oldCount": 6,
+            "newCount": 21,
+            "header": "@@ -422,6 +492,21 @@",
+            "oldBytes": 238,
+            "newBytes": 1062
+          },
+          {
+            "oldStart": 450,
+            "newStart": 535,
+            "oldCount": 7,
+            "newCount": 30,
+            "header": "@@ -451,7 +536,30 @@",
+            "oldBytes": 257,
+            "newBytes": 1429
+          },
+          {
+            "oldStart": 458,
+            "newStart": 566,
+            "oldCount": 13,
+            "newCount": 11,
+            "header": "@@ -459,13 +567,11 @@",
+            "oldBytes": 815,
+            "newBytes": 571
+          },
+          {
+            "oldStart": 581,
+            "newStart": 687,
+            "oldCount": 28,
+            "newCount": 39,
+            "header": "@@ -582,28 +688,39 @@",
+            "oldBytes": 1106,
+            "newBytes": 1606
+          },
+          {
+            "oldStart": 726,
+            "newStart": 843,
+            "oldCount": 6,
+            "newCount": 10,
+            "header": "@@ -727,6 +844,10 @@",
+            "oldBytes": 269,
+            "newBytes": 400
+          },
+          {
+            "oldStart": 736,
+            "newStart": 857,
+            "oldCount": 6,
+            "newCount": 10,
+            "header": "@@ -737,6 +858,10 @@",
+            "oldBytes": 392,
+            "newBytes": 526
+          },
+          {
+            "oldStart": 747,
+            "newStart": 872,
+            "oldCount": 11,
+            "newCount": 12,
+            "header": "@@ -748,11 +873,12 @@",
+            "oldBytes": 484,
+            "newBytes": 546
+          },
+          {
+            "oldStart": 778,
+            "newStart": 904,
+            "oldCount": 6,
+            "newCount": 7,
+            "header": "@@ -779,6 +905,7 @@",
+            "oldBytes": 433,
+            "newBytes": 490
+          },
+          {
+            "oldStart": 855,
+            "newStart": 982,
+            "oldCount": 7,
+            "newCount": 10,
+            "header": "@@ -856,7 +983,10 @@",
+            "oldBytes": 371,
+            "newBytes": 574
+          },
+          {
+            "oldStart": 885,
+            "newStart": 1015,
+            "oldCount": 18,
+            "newCount": 24,
+            "header": "@@ -886,18 +1016,24 @@",
+            "oldBytes": 728,
+            "newBytes": 968
+          },
+          {
+            "oldStart": 908,
+            "newStart": 1044,
+            "oldCount": 6,
+            "newCount": 10,
+            "header": "@@ -909,6 +1045,10 @@",
+            "oldBytes": 218,
+            "newBytes": 350
+          },
+          {
+            "oldStart": 1234,
+            "newStart": 1374,
+            "oldCount": 6,
+            "newCount": 17,
+            "header": "@@ -1235,6 +1375,17 @@",
+            "oldBytes": 214,
+            "newBytes": 712
+          },
+          {
+            "oldStart": 1241,
+            "newStart": 1392,
+            "oldCount": 7,
+            "newCount": 7,
+            "header": "@@ -1242,7 +1393,7 @@",
+            "oldBytes": 330,
+            "newBytes": 311
+          },
+          {
+            "oldStart": 1258,
+            "newStart": 1409,
+            "oldCount": 7,
+            "newCount": 7,
+            "header": "@@ -1259,7 +1410,7 @@",
+            "oldBytes": 347,
+            "newBytes": 328
+          },
+          {
+            "oldStart": 1274,
+            "newStart": 1425,
+            "oldCount": 7,
+            "newCount": 7,
+            "header": "@@ -1275,7 +1426,7 @@",
+            "oldBytes": 371,
+            "newBytes": 358
+          },
+          {
+            "oldStart": 1392,
+            "newStart": 1543,
+            "oldCount": 7,
+            "newCount": 9,
+            "header": "@@ -1393,7 +1544,9 @@",
+            "oldBytes": 271,
+            "newBytes": 345
+          },
+          {
+            "oldStart": 2066,
+            "newStart": 2219,
+            "oldCount": 7,
+            "newCount": 18,
+            "header": "@@ -2067,7 +2220,18 @@",
+            "oldBytes": 390,
+            "newBytes": 1053
+          },
+          {
+            "oldStart": 2617,
+            "newStart": 2781,
+            "oldCount": 6,
+            "newCount": 10,
+            "header": "@@ -2618,6 +2782,10 @@",
+            "oldBytes": 173,
+            "newBytes": 305
+          },
+          {
+            "oldStart": 2631,
+            "newStart": 2799,
+            "oldCount": 6,
+            "newCount": 7,
+            "header": "@@ -2632,6 +2800,7 @@",
+            "oldBytes": 258,
+            "newBytes": 315
+          },
+          {
+            "oldStart": 3164,
+            "newStart": 3333,
+            "oldCount": 7,
+            "newCount": 7,
+            "header": "@@ -3165,7 +3334,7 @@",
+            "oldBytes": 343,
+            "newBytes": 372
+          }
+        ],
+        "fullForward": true,
+        "fullReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+        "hunks": [
+          {
+            "oldStart": 209,
+            "newStart": 209,
+            "oldCount": 7,
+            "newCount": 8,
+            "header": "@@ -210,7 +210,8 @@",
+            "oldBytes": 201,
+            "newBytes": 275
+          }
+        ],
+        "fullForward": true,
+        "fullReverse": true
+      },
+      {
+        "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+        "hunks": [
+          {
+            "oldStart": 53,
+            "newStart": 53,
+            "oldCount": 29,
+            "newCount": 69,
+            "header": "@@ -54,29 +54,69 @@",
+            "oldBytes": 1301,
+            "newBytes": 2726
+          },
+          {
+            "oldStart": 87,
+            "newStart": 127,
+            "oldCount": 10,
+            "newCount": 7,
+            "header": "@@ -88,10 +128,7 @@",
+            "oldBytes": 549,
+            "newBytes": 406
+          },
+          {
+            "oldStart": 98,
+            "newStart": 135,
+            "oldCount": 9,
+            "newCount": 7,
+            "header": "@@ -99,9 +136,7 @@",
+            "oldBytes": 363,
+            "newBytes": 299
+          },
+          {
+            "oldStart": 118,
+            "newStart": 153,
+            "oldCount": 6,
+            "newCount": 11,
+            "header": "@@ -119,6 +154,11 @@",
+            "oldBytes": 232,
+            "newBytes": 455
+          },
+          {
+            "oldStart": 137,
+            "newStart": 177,
+            "oldCount": 13,
+            "newCount": 14,
+            "header": "@@ -138,13 +178,14 @@",
+            "oldBytes": 762,
+            "newBytes": 878
+          },
+          {
+            "oldStart": 209,
+            "newStart": 250,
+            "oldCount": 6,
+            "newCount": 11,
+            "header": "@@ -210,6 +251,11 @@",
+            "oldBytes": 260,
+            "newBytes": 447
+          },
+          {
+            "oldStart": 226,
+            "newStart": 272,
+            "oldCount": 7,
+            "newCount": 14,
+            "header": "@@ -227,7 +273,14 @@",
+            "oldBytes": 381,
+            "newBytes": 692
+          },
+          {
+            "oldStart": 247,
+            "newStart": 300,
+            "oldCount": 10,
+            "newCount": 12,
+            "header": "@@ -248,10 +301,12 @@",
+            "oldBytes": 453,
+            "newBytes": 559
+          }
+        ],
+        "fullForward": true,
+        "fullReverse": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+        "hunks": [
+          {
+            "oldStart": 0,
+            "newStart": 0,
+            "oldCount": 4,
+            "newCount": 7,
+            "header": "@@ -1,4 +1,7 @@",
+            "oldBytes": 120,
+            "newBytes": 189
+          },
+          {
+            "oldStart": 133,
+            "newStart": 136,
+            "oldCount": 6,
+            "newCount": 322,
+            "header": "@@ -134,6 +137,322 @@",
+            "oldBytes": 254,
+            "newBytes": 18191
+          },
+          {
+            "oldStart": 346,
+            "newStart": 665,
+            "oldCount": 6,
+            "newCount": 27,
+            "header": "@@ -347,6 +666,27 @@",
+            "oldBytes": 342,
+            "newBytes": 1427
+          },
+          {
+            "oldStart": 396,
+            "newStart": 736,
+            "oldCount": 6,
+            "newCount": 8,
+            "header": "@@ -397,6 +737,8 @@",
+            "oldBytes": 278,
+            "newBytes": 394
+          },
+          {
+            "oldStart": 407,
+            "newStart": 749,
+            "oldCount": 9,
+            "newCount": 13,
+            "header": "@@ -408,9 +750,13 @@",
+            "oldBytes": 543,
+            "newBytes": 662
+          },
+          {
+            "oldStart": 447,
+            "newStart": 793,
+            "oldCount": 7,
+            "newCount": 7,
+            "header": "@@ -448,7 +794,7 @@",
+            "oldBytes": 121,
+            "newBytes": 137
+          },
+          {
+            "oldStart": 476,
+            "newStart": 822,
+            "oldCount": 3,
+            "newCount": 23,
+            "header": "@@ -477,3 +823,23 @@",
+            "oldBytes": 18,
+            "newBytes": 521
+          }
+        ],
+        "fullForward": true,
+        "fullReverse": true
+      }
+    ]
+  },
+  "inverseConvention": "45 sequential original-hunk-derived groups. Each complete old/new replacement is trimmed only by its identical prefix and suffix. UTF-8 offsets refer to that group's before body; UTF-16 offsets support direct JavaScript readback. To reverse, process groups in reverse order using the same offset and swap from/to. Whole before/after byte counts, SHA256 and Git blob identities are recorded for every intermediate body.",
+  "fullInverses": [
+    {
+      "key": "platform",
+      "path": "AI_HLY/Downstream/ScriptingPlatform/HanlinScriptingPlatform.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "4f5806217d368be21667b23a80b3976dd3023c5a",
+        "bytes": 194610,
+        "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+      },
+      "candidate": {
+        "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+        "bytes": 202736,
+        "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b"
+      },
+      "sequentialInverse": [
+        {
+          "sequence": 1,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 1,
+          "originHunkHeader": "@@ -43,7 +43,7 @@ extension HanlinScriptingApplicationServices {",
+          "offsetUTF8": 1383,
+          "offsetUTF16": 1383,
+          "from": "a",
+          "to": "currentA",
+          "before": {
+            "gitBlob": "4f5806217d368be21667b23a80b3976dd3023c5a",
+            "bytes": 194610,
+            "sha256": "602db4d9f44cc2a86e797ce4574334a27ab09d7676adbe90ff21f11aa494ee51"
+          },
+          "after": {
+            "gitBlob": "59eeb5186374d2726f7d889f1fb08093cf7cab72",
+            "bytes": 194617,
+            "sha256": "753b8d4dd160cecf2cebaa54ce358afde7f7fe2ca8aaee73553fc8e85c2c2eb8"
+          }
+        },
+        {
+          "sequence": 2,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 2,
+          "originHunkHeader": "@@ -169,7 +169,14 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 6777,
+          "offsetUTF16": 6777,
+          "from": "(set) var installedPackages: [HanlinStoredPackageSnapshot] = []",
+          "to": " var ownedInstalledPackages: [HanlinStoredPackageSnapshot] = []\n    private(set) var installedPackages: [HanlinStoredPackageSnapshot] {\n        get { miniAppSessionOwner?.installedPackages ?? ownedInstalledPackages }\n        set {\n            if let miniAppSessionOwner { miniAppSessionOwner.installedPackages = newValue }\n            else { ownedInstalledPackages = newValue }\n        }\n    }",
+          "before": {
+            "gitBlob": "59eeb5186374d2726f7d889f1fb08093cf7cab72",
+            "bytes": 194617,
+            "sha256": "753b8d4dd160cecf2cebaa54ce358afde7f7fe2ca8aaee73553fc8e85c2c2eb8"
+          },
+          "after": {
+            "gitBlob": "73a73c4fe361adeda5981e4afe68f619ee0b48b0",
+            "bytes": 194947,
+            "sha256": "800c34ad4bf1eca607d91cf87c6ca5e484a9167d25cb7098929f2ce7f366d94b"
+          }
+        },
+        {
+          "sequence": 3,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 3,
+          "originHunkHeader": "@@ -205,7 +212,8 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 9048,
+          "offsetUTF16": 9048,
+          "from": "",
+          "to": "miniAppSessionOwner == nil,\n              ",
+          "before": {
+            "gitBlob": "73a73c4fe361adeda5981e4afe68f619ee0b48b0",
+            "bytes": 194947,
+            "sha256": "800c34ad4bf1eca607d91cf87c6ca5e484a9167d25cb7098929f2ce7f366d94b"
+          },
+          "after": {
+            "gitBlob": "beb29c0aec7d27743c41b35f260466b387cbda68",
+            "bytes": 194989,
+            "sha256": "33f8a3c8ef43cb68c67a6fde47dcda0708010178c063cbcf1fb1b9086bda8459"
+          }
+        },
+        {
+          "sequence": 4,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 4,
+          "originHunkHeader": "@@ -269,14 +277,19 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 12829,
+          "offsetUTF16": 12829,
+          "from": "extensionStore: HanlinScriptExtensionStore?\n    private var invocationExecutor: HanlinInvocationExecutor?\n    /// Supplied by the owning MiniApps scene; never a process-global current request.\n    var externalMiniAppOperation: HanlinMiniAppExternalOperation?\n    var externalMiniAppCanLaunch: (@MainActor @Sendable () -> Bool)?\n\n    func requireLaunchAdmission() throws {\n        try Task.checkCancellation()",
+          "to": "ownedExtensionStore: HanlinScriptExtensionStore?\n    private var extensionStore: HanlinScriptExtensionStore? {\n        if let miniAppSessionOwner { return miniAppSessionOwner.extensionStore }\n        return ownedExtensionStore\n    }\n    private var invocationExecutor: HanlinInvocationExecutor?\n    /// Supplied by the owning MiniApps scene; never a process-global current request.\n    var externalMiniAppOperation: HanlinMiniAppExternalOperation?\n    var externalMiniAppCanLaunch: (@MainActor @Sendable () -> Bool)?\n\n    func requireLaunchAdmission() throws {\n        try Task.checkCancellation()\n        guard !isTransferringProductData else { throw HanlinProductTransferError.busy }",
+          "before": {
+            "gitBlob": "beb29c0aec7d27743c41b35f260466b387cbda68",
+            "bytes": 194989,
+            "sha256": "33f8a3c8ef43cb68c67a6fde47dcda0708010178c063cbcf1fb1b9086bda8459"
+          },
+          "after": {
+            "gitBlob": "bb28319e2be2b674a4be971161a2f4f1d88ebcbb",
+            "bytes": 195266,
+            "sha256": "9fa9921b42df4c5352ab5ac22a219b0fd7426ef980ffbcbdf3c7c66b37ab78a3"
+          }
+        },
+        {
+          "sequence": 5,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 5,
+          "originHunkHeader": "@@ -293,12 +306,30 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 14285,
+          "offsetUTF16": 14285,
+          "from": "(set) var isTransferringProductData = false\n    private var activeStoreOperations = 0\n    private var scriptingStorageCheckpoint: UUID?\n    // Native engine teardown can finish on another thread.\n    // A fresh process gives transfer an observable quiescence boundary.\n    private var needsFreshProcessForTransfer = false",
+          "to": " var localProductTransferActive = false\n    private(set) var isTransferringProductData: Bool {\n        get { miniAppSessionOwner?.isTransferringProductData ?? localProductTransferActive }\n        set { localProductTransferActive = newValue }\n    }\n    private var localActiveStoreOperations = 0\n    private var activeStoreOperations: Int {\n        get { miniAppSessionOwner?.activeStoreOperations ?? localActiveStoreOperations }\n        set {\n            if let miniAppSessionOwner { miniAppSessionOwner.activeStoreOperations = newValue }\n            else { localActiveStoreOperations = newValue }\n        }\n    }\n    private var scriptingStorageCheckpoint: UUID?\n    // Native engine teardown can finish on another thread.\n    // A fresh process gives transfer an observable quiescence boundary.\n    private var localNeedsFreshProcessForTransfer = false\n    private var needsFreshProcessForTransfer: Bool {\n        get { miniAppSessionOwner?.needsFreshProcessForTransfer ?? localNeedsFreshProcessForTransfer }\n        set {\n            if let miniAppSessionOwner { miniAppSessionOwner.needsFreshProcessForTransfer = newValue }\n            else { localNeedsFreshProcessForTransfer = newValue }\n        }\n    }",
+          "before": {
+            "gitBlob": "bb28319e2be2b674a4be971161a2f4f1d88ebcbb",
+            "bytes": 195266,
+            "sha256": "9fa9921b42df4c5352ab5ac22a219b0fd7426ef980ffbcbdf3c7c66b37ab78a3"
+          },
+          "after": {
+            "gitBlob": "47bfac59217bc1195911bfc306767517baeb6fdd",
+            "bytes": 196154,
+            "sha256": "5cacfb5cc6e29d8dd3d58c828533492f13bcd21fd6239dfb4f77d60980517fac"
+          }
+        },
+        {
+          "sequence": 6,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 6,
+          "originHunkHeader": "@@ -307,6 +338,19 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 16015,
+          "offsetUTF16": 16015,
+          "from": "",
+          "to": "// Only the composition owner configures application services and owns the\n    // durable foreground queue. A presentation session follows current service\n    // replacement/revocation without retaining an obsolete configuration.\n    private let miniAppSessionOwner: HanlinScriptingPlatform?\n    private final class MiniAppSessionReference {\n        weak var platform: HanlinScriptingPlatform?\n        init(_ platform: HanlinScriptingPlatform) { self.platform = platform }\n    }\n    private var miniAppSessions: [MiniAppSessionReference] = []\n    private var currentApplicationServices: (any HanlinScriptingApplicationServices)? {\n        if let miniAppSessionOwner { return miniAppSessionOwner.currentApplicationServices }\n        return applicationServices\n    }\n    ",
+          "before": {
+            "gitBlob": "47bfac59217bc1195911bfc306767517baeb6fdd",
+            "bytes": 196154,
+            "sha256": "5cacfb5cc6e29d8dd3d58c828533492f13bcd21fd6239dfb4f77d60980517fac"
+          },
+          "after": {
+            "gitBlob": "5ee41341fe645e4c158078b3574ab434b1d84a83",
+            "bytes": 196923,
+            "sha256": "71a4b0c1a6092435f2971384e939b8e8ff6e1068f5b5e7aee6e91ad6d5d4a2d6"
+          }
+        },
+        {
+          "sequence": 7,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 7,
+          "originHunkHeader": "@@ -321,6 +365,7 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 17623,
+          "offsetUTF16": 17623,
+          "from": "",
+          "to": "miniAppSessionOwner = nil\n        self.",
+          "before": {
+            "gitBlob": "5ee41341fe645e4c158078b3574ab434b1d84a83",
+            "bytes": 196923,
+            "sha256": "71a4b0c1a6092435f2971384e939b8e8ff6e1068f5b5e7aee6e91ad6d5d4a2d6"
+          },
+          "after": {
+            "gitBlob": "cc1c80a8b426b4005fa90d5e5c79e7bfe7fdf418",
+            "bytes": 196962,
+            "sha256": "e76fc47b882b5fe4186d97e146a2816840d71b97d64b8b9aa6914247f67d93b7"
+          }
+        },
+        {
+          "sequence": 8,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 8,
+          "originHunkHeader": "@@ -378,11 +423,11 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 20837,
+          "offsetUTF16": 20837,
+          "from": "extensionStore = sharedStore\n                invocationExecutor = HanlinInvocationExecutor(store: sharedStore)\n            } catch {\n                Self.logger.warning(\"extension_unavailable: App Group extension store unavailable: \\(Self.safeMessage(error), privacy: .public)\")\n                e",
+          "to": "ownedExtensionStore = sharedStore\n                invocationExecutor = HanlinInvocationExecutor(store: sharedStore)\n            } catch {\n                Self.logger.warning(\"extension_unavailable: App Group extension store unavailable: \\(Self.safeMessage(error), privacy: .public)\")\n                ownedE",
+          "before": {
+            "gitBlob": "cc1c80a8b426b4005fa90d5e5c79e7bfe7fdf418",
+            "bytes": 196962,
+            "sha256": "e76fc47b882b5fe4186d97e146a2816840d71b97d64b8b9aa6914247f67d93b7"
+          },
+          "after": {
+            "gitBlob": "2024198dab3e1099e756571f415e54fb384813cd",
+            "bytes": 196972,
+            "sha256": "9b620feab8d47ae5a7a5593ed9ad35db082781aa416d8058af41b4720ba88417"
+          }
+        },
+        {
+          "sequence": 9,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 9,
+          "originHunkHeader": "@@ -392,6 +437,31 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 21380,
+          "offsetUTF16": 21380,
+          "from": "",
+          "to": "/// A note or external invocation owns its controllers and callbacks while\n    /// retaining the original configured store and application lifetime.\n    func makeMiniAppSession() -> HanlinScriptingPlatform {\n        let owner = miniAppSessionOwner ?? self\n        let session = HanlinScriptingPlatform(miniAppSessionOwner: owner)\n        owner.miniAppSessions.removeAll { $0.platform == nil }\n        owner.miniAppSessions.append(MiniAppSessionReference(session))\n        return session\n    }\n\n    private init(miniAppSessionOwner owner: HanlinScriptingPlatform) {\n        miniAppSessionOwner = owner\n        initialization = owner.initialization\n        actionPresentationAllowed = owner.actionPresentationAllowed\n        registersForegroundContinuation = false\n        analyzer = owner.analyzer\n        bundler = owner.bundler\n        store = owner.store\n        stagingRoot = owner.stagingRoot\n        installedRoot = owner.installedRoot\n        bootstrapError = owner.bootstrapError\n        // Do not construct another store, executor, engine or foreground\n        // registration. The original launch methods create this session's UI.\n    }\n\n    ",
+          "before": {
+            "gitBlob": "2024198dab3e1099e756571f415e54fb384813cd",
+            "bytes": 196972,
+            "sha256": "9b620feab8d47ae5a7a5593ed9ad35db082781aa416d8058af41b4720ba88417"
+          },
+          "after": {
+            "gitBlob": "fcc6b5aaac392be406fa6dc66e9f4978f1030388",
+            "bytes": 198123,
+            "sha256": "0fe8886dd9e43d218ac0686cb47dd9180a38c5d674ba475760e1db0e216a0658"
+          }
+        },
+        {
+          "sequence": 10,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 10,
+          "originHunkHeader": "@@ -422,6 +492,21 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 23903,
+          "offsetUTF16": 23903,
+          "from": "",
+          "to": "Read-only identity and accounting for the original shared store lifetime.\n    var miniAppSessionStorageState: (\n        storeIdentity: ObjectIdentifier?, activeOperations: Int, requiresFreshProcess: Bool,\n        pendingNotificationEventIDs: Set<UUID>, ownsInvocationExecutor: Bool,\n        transferPresentationsIdle: Bool\n    ) {\n        (store.map { ObjectIdentifier($0) }, activeStoreOperations, needsFreshProcessForTransfer,\n         Set(pendingNotificationEvents.keys), invocationExecutor != nil,\n         (miniAppSessionOwner ?? self).productTransferPresentationsAreIdle)\n    }\n\n    /// The actual runtime reference lets native acceptance observe shutdown;\n    /// tests cannot install a substitute session or controller through this seam.\n    var miniAppActiveExpoSession: HanlinExpoSession? { expoSession }\n\n    /// ",
+          "before": {
+            "gitBlob": "fcc6b5aaac392be406fa6dc66e9f4978f1030388",
+            "bytes": 198123,
+            "sha256": "0fe8886dd9e43d218ac0686cb47dd9180a38c5d674ba475760e1db0e216a0658"
+          },
+          "after": {
+            "gitBlob": "47854a4e27de6272ed8c019f4073872a15953bce",
+            "bytes": 198947,
+            "sha256": "ec64a95e6638222fd0a56e0fcf940658c34c3e0b45f4569f621ee615787fe3bf"
+          }
+        },
+        {
+          "sequence": 11,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 11,
+          "originHunkHeader": "@@ -451,21 +536,42 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 26546,
+          "offsetUTF16": 26546,
+          "from": "private func beginProductTransfer() throws {\n        try HanlinMiniAppHost.shared.validateVisibilityStorage()\n        guard !needsFreshProcessForTransfer else { throw HanlinProductTransferError.restartRequired }\n        let idle: Bool\n        switch activity {\n        case .idle, .failed: idle = true\n        case .importing, .previewReady, .installing: idle = false\n        }\n        guard idle, !isTransferringProductData, activeStoreOperations == 0,\n              !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,\n              !HanlinScriptingApplicationSession.hasPendingDisposals,\n              !isLaunching, !isExecutingHeadlessNativeScriptAction, !isProcessingResumeCommands,\n              queuedNativeScriptAdmissions.isEmpty, activeApplicationID == nil, shortcutPresentation == nil,\n              applicationSession == nil, !hasNativeScriptApplicationSession, expoSession == nil,\n              systemUIContinuation == nil",
+          "to": "/// The original local transfer lifetime applies to every live presentation,\n    /// including a completed import whose preview remains open after its await.\n    private var localProductTransferPresentationIsIdle: Bool {\n        let idle: Bool\n        switch activity {\n        case .idle, .failed: idle = true\n        case .importing, .previewReady, .installing: idle = false\n        }\n        return idle && !isLaunching && !isExecutingHeadlessNativeScriptAction\n            && !isProcessingResumeCommands && queuedNativeScriptAdmissions.isEmpty\n            && activeApplicationID == nil && shortcutPresentation == nil\n            && applicationSession == nil && !hasNativeScriptApplicationSession\n            && expoSession == nil && systemUIContinuation == nil\n    }\n\n    private var productTransferPresentationsAreIdle: Bool {\n        localProductTransferPresentationIsIdle && miniAppSessions.allSatisfy {\n            $0.platform?.localProductTransferPresentationIsIdle ?? true\n        }\n    }\n\n    private func beginProductTransfer() throws {\n        // Presentation sessions cannot transfer the composition owner's store.\n        guard miniAppSessionOwner == nil else { throw HanlinProductTransferError.busy }\n        try HanlinMiniAppHost.shared.validateVisibilityStorage()\n        guard !needsFreshProcessForTransfer else { throw HanlinProductTransferError.restartRequired }\n        let idle: Bool\n        switch activity {\n        case .idle, .failed: idle = true\n        case .importing, .previewReady, .installing: idle = false\n        }\n        miniAppSessions.removeAll { $0.platform == nil }\n        guard productTransferPresentationsAreIdle,\n              !isTransferringProductData, activeStoreOperations == 0,\n              !HanlinMiniAppSystemEntrypoints.shared.hasPendingWork,\n              !HanlinScriptingApplicationSession.hasPendingDisposals",
+          "before": {
+            "gitBlob": "47854a4e27de6272ed8c019f4073872a15953bce",
+            "bytes": 198947,
+            "sha256": "ec64a95e6638222fd0a56e0fcf940658c34c3e0b45f4569f621ee615787fe3bf"
+          },
+          "after": {
+            "gitBlob": "a6ef04800a7d754681589ee6140dea25bafb2779",
+            "bytes": 199875,
+            "sha256": "529e53cdb5a5b6a4870130ca548270ee5c6389c570c406cb455f7b66032ac99b"
+          }
+        },
+        {
+          "sequence": 12,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 12,
+          "originHunkHeader": "@@ -582,28 +688,39 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 34078,
+          "offsetUTF16": 34078,
+          "from": "#if DEBUG || HANLIN_TESTING\n        trace(\"notification-events.persist.begin\")\n        #endif\n        persistPendingNotificationEvents()\n        #if DEBUG || HANLIN_TESTING\n        trace(\"notification-events.persist.end\")\n        #endif\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            #if DEBUG || HANLIN_TESTING\n            trace(\"grant-store.bind.begin\")\n            #endif\n            await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)\n            #if DEBUG || HANLIN_TESTING\n            trace(\"grant-store.bind.end\")\n            trace(\"package-store.restore.begin\")\n            #endif\n            installedPackages = try await store.restore()\n            #if DEBUG || HANLIN_TESTING\n            trace(\"package-store.restore.end\")",
+          "to": "if miniAppSessionOwner == nil {\n            #if DEBUG || HANLIN_TESTING\n            trace(\"notification-events.persist.begin\")\n            #endif\n            persistPendingNotificationEvents()\n            #if DEBUG || HANLIN_TESTING\n            trace(\"notification-events.persist.end\")\n            #endif\n        }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            if miniAppSessionOwner == nil {\n                #if DEBUG || HANLIN_TESTING\n                trace(\"grant-store.bind.begin\")\n                #endif\n                await HanlinHostCapabilityAuthority.shared.usePackageGrantStore(store)\n                #if DEBUG || HANLIN_TESTING\n                trace(\"grant-store.bind.end\")\n                #endif\n            }\n            #if DEBUG || HANLIN_TESTING\n            trace(\"package-store.restore.begin\")\n            #endif\n            installedPackages = try await store.restore()\n            #if DEBUG || HANLIN_TESTING\n            trace(\"package-store.restore.end\")\n            #endif\n            // Restoring a note's catalog is not foreground-queue admission.\n            // Snapshot publication and durable queue draining stay with owner.\n            guard miniAppSessionOwner == nil else { return }\n            #if DEBUG || HANLIN_TESTING",
+          "before": {
+            "gitBlob": "a6ef04800a7d754681589ee6140dea25bafb2779",
+            "bytes": 199875,
+            "sha256": "529e53cdb5a5b6a4870130ca548270ee5c6389c570c406cb455f7b66032ac99b"
+          },
+          "after": {
+            "gitBlob": "961b80857e367206572204527a76e4291561202b",
+            "bytes": 200375,
+            "sha256": "b9e41ca0dcc420333b4007eda0d88c6c18e8d70368991b7de270a1b5c445f36a"
+          }
+        },
+        {
+          "sequence": 13,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 13,
+          "originHunkHeader": "@@ -727,6 +844,10 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 42255,
+          "offsetUTF16": 42255,
+          "from": "",
+          "to": "if let miniAppSessionOwner {\n            try miniAppSessionOwner.submitResumeCommand(command)\n            return\n        }\n        ",
+          "before": {
+            "gitBlob": "961b80857e367206572204527a76e4291561202b",
+            "bytes": 200375,
+            "sha256": "b9e41ca0dcc420333b4007eda0d88c6c18e8d70368991b7de270a1b5c445f36a"
+          },
+          "after": {
+            "gitBlob": "f60058190f7524663d1d29ec3b03312511a70029",
+            "bytes": 200506,
+            "sha256": "6a1728c71e5c0eb7c716a8186bf034959b687439b4733c2f70a4c630474b1755"
+          }
+        },
+        {
+          "sequence": 14,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 14,
+          "originHunkHeader": "@@ -737,6 +858,10 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 42991,
+          "offsetUTF16": 42991,
+          "from": "",
+          "to": "miniAppSessionOwner {\n            try miniAppSessionOwner.receiveNotificationEvent(event)\n            return\n        }\n        if let ",
+          "before": {
+            "gitBlob": "f60058190f7524663d1d29ec3b03312511a70029",
+            "bytes": 200506,
+            "sha256": "6a1728c71e5c0eb7c716a8186bf034959b687439b4733c2f70a4c630474b1755"
+          },
+          "after": {
+            "gitBlob": "6bdf6c656714dcdbe18b003d3758d442894ce102",
+            "bytes": 200640,
+            "sha256": "c11c5a1b3040bbaa9cc61a8fc7e64aa156b3739c3f19afc4f3ccf65b076dd0b5"
+          }
+        },
+        {
+          "sequence": 15,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 15,
+          "originHunkHeader": "@@ -748,11 +873,12 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 43677,
+          "offsetUTF16": 43677,
+          "from": "!pendingNotificationEvents.isEmpty, !isTransferringProductData else { return }\n        if extensionStore == nil {\n            do {\n                let sharedStore = try initialization.makeExtensionStore()\n                e",
+          "to": "miniAppSessionOwner == nil else { return }\n        guard !pendingNotificationEvents.isEmpty, !isTransferringProductData else { return }\n        if extensionStore == nil {\n            do {\n                let sharedStore = try initialization.makeExtensionStore()\n                ownedE",
+          "before": {
+            "gitBlob": "6bdf6c656714dcdbe18b003d3758d442894ce102",
+            "bytes": 200640,
+            "sha256": "c11c5a1b3040bbaa9cc61a8fc7e64aa156b3739c3f19afc4f3ccf65b076dd0b5"
+          },
+          "after": {
+            "gitBlob": "7f575ea9d9447b3858a4ba2de6d69c905062feb0",
+            "bytes": 200702,
+            "sha256": "c8de7619e781de1d9de8a2ac33cf80cff51f8d9148e328f0bc068620dda328d3"
+          }
+        },
+        {
+          "sequence": 16,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 16,
+          "originHunkHeader": "@@ -779,6 +905,7 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 45432,
+          "offsetUTF16": 45432,
+          "from": "",
+          "to": "miniAppSessionOwner == nil else { return }\n        guard ",
+          "before": {
+            "gitBlob": "7f575ea9d9447b3858a4ba2de6d69c905062feb0",
+            "bytes": 200702,
+            "sha256": "c8de7619e781de1d9de8a2ac33cf80cff51f8d9148e328f0bc068620dda328d3"
+          },
+          "after": {
+            "gitBlob": "ac5d7022f31cf1493449cdbd7fd96315728c93d3",
+            "bytes": 200759,
+            "sha256": "fa9e6a7ba745bf2e5f454cb91fd97154f6016244265d54836b3f560d9297efb8"
+          }
+        },
+        {
+          "sequence": 17,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 17,
+          "originHunkHeader": "@@ -857,7 +984,10 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 49843,
+          "offsetUTF16": 49843,
+          "from": "guard",
+          "to": "// The original Shortcuts provider owns its own durable lease. A note's\n        // presentation session is never another executor for that global queue.\n        guard miniAppSessionOwner == nil,\n             ",
+          "before": {
+            "gitBlob": "ac5d7022f31cf1493449cdbd7fd96315728c93d3",
+            "bytes": 200759,
+            "sha256": "fa9e6a7ba745bf2e5f454cb91fd97154f6016244265d54836b3f560d9297efb8"
+          },
+          "after": {
+            "gitBlob": "e85cea35b365cb50f4513d71625171e1845d732e",
+            "bytes": 200962,
+            "sha256": "6fe33597fab153f64c9a057a2427ac1bedf9255e8d00227027cee6c5caeb4cb2"
+          }
+        },
+        {
+          "sequence": 18,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 18,
+          "originHunkHeader": "@@ -887,18 +1017,24 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 51563,
+          "offsetUTF16": 51563,
+          "from": "guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }\n        _ = try extensionStore.requestCancellation(id)\n        try reloadPendingResumeCommands()\n    }\n\n    private func reloadPendingResumeCommands() throws {\n        let scan = try extensionStore?.scanPendingCommands(limit: 128)\n        pendingResumeCommands = scan?.commands ?? []\n        resumeCommandRejections = scan?.rejections ?? []\n    }\n\n    func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {",
+          "to": "if let miniAppSessionOwner {\n            try miniAppSessionOwner.cancelResumeCommand(id)\n            return\n        }\n        guard let extensionStore else { throw HanlinScriptExtensionStoreError.appGroupUnavailable }\n        _ = try extensionStore.requestCancellation(id)\n        try reloadPendingResumeCommands()\n    }\n\n    private func reloadPendingResumeCommands() throws {\n        guard miniAppSessionOwner == nil else { return }\n        let scan = try extensionStore?.scanPendingCommands(limit: 128)\n        pendingResumeCommands = scan?.commands ?? []\n        resumeCommandRejections = scan?.rejections ?? []\n    }\n\n    func configure(applicationServices: (any HanlinScriptingApplicationServices)?) {\n        guard miniAppSessionOwner == nil else { return }",
+          "before": {
+            "gitBlob": "e85cea35b365cb50f4513d71625171e1845d732e",
+            "bytes": 200962,
+            "sha256": "6fe33597fab153f64c9a057a2427ac1bedf9255e8d00227027cee6c5caeb4cb2"
+          },
+          "after": {
+            "gitBlob": "50189fe90e11507e15248ae944a36ce2fdb6b081",
+            "bytes": 201202,
+            "sha256": "16b3a05f6b4b3d168e975fc094f38a5cd358b76c64261a54c2029877bd52c607"
+          }
+        },
+        {
+          "sequence": 19,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 19,
+          "originHunkHeader": "@@ -910,6 +1046,10 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 52841,
+          "offsetUTF16": 52841,
+          "from": "",
+          "to": "if let miniAppSessionOwner {\n            miniAppSessionOwner.acknowledgeResumeCommand(command)\n            return\n        }\n        ",
+          "before": {
+            "gitBlob": "50189fe90e11507e15248ae944a36ce2fdb6b081",
+            "bytes": 201202,
+            "sha256": "16b3a05f6b4b3d168e975fc094f38a5cd358b76c64261a54c2029877bd52c607"
+          },
+          "after": {
+            "gitBlob": "5d61ce783388f04b9938f89da5fa939c96e2ca9b",
+            "bytes": 201334,
+            "sha256": "fbbad3b858540431d925ceacaaa0e43ec0c33a6685a7148e4295fd9cc0f45740"
+          }
+        },
+        {
+          "sequence": 20,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 20,
+          "originHunkHeader": "@@ -1236,14 +1376,25 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 69367,
+          "offsetUTF16": 69367,
+          "from": "func uninstall(_ id: HanlinInstalledPackageID) async {\n        guard !isTransferringProductData else { return }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            try invalidateExtensionWidgets(for: id)\n            if activeApplicationID == id { dismissActiveApplication() }",
+          "to": "private func dismissInstalledPackagePresentations(_ id: HanlinInstalledPackageID) {\n        let owner = miniAppSessionOwner ?? self\n        if owner.activeApplicationID == id { owner.dismissActiveApplication() }\n        owner.miniAppSessions.removeAll { $0.platform == nil }\n        for reference in owner.miniAppSessions {\n            if let platform = reference.platform, platform.activeApplicationID == id {\n                platform.dismissActiveApplication()\n            }\n        }\n    }\n\n    func uninstall(_ id: HanlinInstalledPackageID) async {\n        guard !isTransferringProductData else { return }\n        activeStoreOperations += 1\n        defer { activeStoreOperations -= 1 }\n        guard let store else { return }\n        do {\n            try invalidateExtensionWidgets(for: id)\n            dismissInstalledPackagePresentations(id)",
+          "before": {
+            "gitBlob": "5d61ce783388f04b9938f89da5fa939c96e2ca9b",
+            "bytes": 201334,
+            "sha256": "fbbad3b858540431d925ceacaaa0e43ec0c33a6685a7148e4295fd9cc0f45740"
+          },
+          "after": {
+            "gitBlob": "da883ef05b13ba7dd0392e00f4fe97f261568755",
+            "bytes": 201813,
+            "sha256": "514935ceef494b698e84c0c9b8fa65755f9cf8eb2087de4e73513c08b65268b8"
+          }
+        },
+        {
+          "sequence": 21,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 21,
+          "originHunkHeader": "@@ -1260,7 +1411,7 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 70843,
+          "offsetUTF16": 70843,
+          "from": "if activeApplicationID == id { dismissActiveApplication() }",
+          "to": "dismissInstalledPackagePresentations(id)",
+          "before": {
+            "gitBlob": "da883ef05b13ba7dd0392e00f4fe97f261568755",
+            "bytes": 201813,
+            "sha256": "514935ceef494b698e84c0c9b8fa65755f9cf8eb2087de4e73513c08b65268b8"
+          },
+          "after": {
+            "gitBlob": "185fac2c3861239f87ab22cf82af1c54bb78bf2a",
+            "bytes": 201794,
+            "sha256": "0f788f22bcca2fa6e583e0f8fdc99a05bc321f702610c584b8e33106806eac07"
+          }
+        },
+        {
+          "sequence": 22,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 22,
+          "originHunkHeader": "@@ -1276,7 +1427,7 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 71489,
+          "offsetUTF16": 71489,
+          "from": ", activeApplicationID == id { dismissActiveApplication(",
+          "to": " { dismissInstalledPackagePresentations(id",
+          "before": {
+            "gitBlob": "185fac2c3861239f87ab22cf82af1c54bb78bf2a",
+            "bytes": 201794,
+            "sha256": "0f788f22bcca2fa6e583e0f8fdc99a05bc321f702610c584b8e33106806eac07"
+          },
+          "after": {
+            "gitBlob": "ac45388625ccc6b99ea70fc5ab9858d2188cfe52",
+            "bytes": 201781,
+            "sha256": "258f5945d5a253f4631f4c3522de73b148be844474b852d91364152711d439f1"
+          }
+        },
+        {
+          "sequence": 23,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 23,
+          "originHunkHeader": "@@ -1394,7 +1545,9 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 77025,
+          "offsetUTF16": 77025,
+          "from": "defer {",
+          "to": "activeStoreOperations += 1\n        defer {\n            activeStoreOperations -= 1",
+          "before": {
+            "gitBlob": "ac45388625ccc6b99ea70fc5ab9858d2188cfe52",
+            "bytes": 201781,
+            "sha256": "258f5945d5a253f4631f4c3522de73b148be844474b852d91364152711d439f1"
+          },
+          "after": {
+            "gitBlob": "4d06b4bb02b8818bb30e5e1707871eee690e626e",
+            "bytes": 201855,
+            "sha256": "41679e0ea63badfdaa08cfc02464a27712a7654f28ebc0d7af348315ca1139e9"
+          }
+        },
+        {
+          "sequence": 24,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 24,
+          "originHunkHeader": "@@ -2077,7 +2230,18 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 110783,
+          "offsetUTF16": 110783,
+          "from": ",",
+          "to": " else { return }\n        if let miniAppSessionOwner {\n            // A session can mutate the original catalog through the existing\n            // install/capability APIs. Publish its current authoritative store\n            // through the composition owner, never from a stale session copy.\n            miniAppSessionOwner.installedPackages = try await store.snapshots()\n            try await miniAppSessionOwner.refreshExtensionSnapshot()\n            widgetPublicationDiagnostics = miniAppSessionOwner.widgetPublicationDiagnostics\n            lastWidgetStorageDiagnostic = miniAppSessionOwner.lastWidgetStorageDiagnostic\n            return\n        }\n        guard",
+          "before": {
+            "gitBlob": "4d06b4bb02b8818bb30e5e1707871eee690e626e",
+            "bytes": 201855,
+            "sha256": "41679e0ea63badfdaa08cfc02464a27712a7654f28ebc0d7af348315ca1139e9"
+          },
+          "after": {
+            "gitBlob": "ae1fbee3a2d5e6bb4d839406ea8319a1cbcf3cb5",
+            "bytes": 202518,
+            "sha256": "bdc2b697df1dd9296c0550849d8eb0702f816ffc47d76798137e964c3902ef3d"
+          }
+        },
+        {
+          "sequence": 25,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 25,
+          "originHunkHeader": "@@ -2668,6 +2832,10 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 143751,
+          "offsetUTF16": 143751,
+          "from": "",
+          "to": "if let miniAppSessionOwner {\n            await miniAppSessionOwner.publishCompactAgentConfig()\n            return\n        }\n        ",
+          "before": {
+            "gitBlob": "ae1fbee3a2d5e6bb4d839406ea8319a1cbcf3cb5",
+            "bytes": 202518,
+            "sha256": "bdc2b697df1dd9296c0550849d8eb0702f816ffc47d76798137e964c3902ef3d"
+          },
+          "after": {
+            "gitBlob": "6bd3d4aefb2d9e2191baab06cbd6c91fb5d971ab",
+            "bytes": 202650,
+            "sha256": "5a4af5ced7a0a95ff8a80fe2c38f5e1b37066b9dfefd7fd9fa2ff018a3d7b8ba"
+          }
+        },
+        {
+          "sequence": 26,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 26,
+          "originHunkHeader": "@@ -2682,6 +2850,7 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 144510,
+          "offsetUTF16": 144510,
+          "from": "",
+          "to": "miniAppSessionOwner == nil else { return }\n        guard ",
+          "before": {
+            "gitBlob": "6bd3d4aefb2d9e2191baab06cbd6c91fb5d971ab",
+            "bytes": 202650,
+            "sha256": "5a4af5ced7a0a95ff8a80fe2c38f5e1b37066b9dfefd7fd9fa2ff018a3d7b8ba"
+          },
+          "after": {
+            "gitBlob": "b28671049f8d70b7e8809f3ffab8a0ce3ecb0571",
+            "bytes": 202707,
+            "sha256": "d32e37c215ba1a57da1f74497438940c91a9dfd10a6083e1bc08b0e9640fe842"
+          }
+        },
+        {
+          "sequence": 27,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 27,
+          "originHunkHeader": "@@ -3295,7 +3464,7 @@ final class HanlinScriptingPlatform {",
+          "offsetUTF8": 173696,
+          "offsetUTF16": 173696,
+          "from": "",
+          "to": "= currentApplicationServices ",
+          "before": {
+            "gitBlob": "b28671049f8d70b7e8809f3ffab8a0ce3ecb0571",
+            "bytes": 202707,
+            "sha256": "d32e37c215ba1a57da1f74497438940c91a9dfd10a6083e1bc08b0e9640fe842"
+          },
+          "after": {
+            "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+            "bytes": 202736,
+            "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b"
+          }
+        }
+      ],
+      "completeForward": true,
+      "completeReverse": true
+    },
+    {
+      "key": "provider",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinMiniAppsProvider.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+        "bytes": 10013,
+        "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+      },
+      "candidate": {
+        "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+        "bytes": 10087,
+        "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+      },
+      "sequentialInverse": [
+        {
+          "sequence": 1,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 1,
+          "originHunkHeader": "@@ -210,7 +210,8 @@ public extension HanlinMiniAppsServices {",
+          "offsetUTF8": 9498,
+          "offsetUTF16": 9498,
+          "from": "",
+          "to": "\n            platform: HanlinScriptingPlatform.shared.makeMiniAppSession()",
+          "before": {
+            "gitBlob": "8e2014c313f316438c60ea337a1d0d68dbd4ff4e",
+            "bytes": 10013,
+            "sha256": "416b7a39e1a2ccd11c2761639ace808d731edd5ec25b6725e69ed1cd9ce3bd67"
+          },
+          "after": {
+            "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+            "bytes": 10087,
+            "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278"
+          }
+        }
+      ],
+      "completeForward": true,
+      "completeReverse": true
+    },
+    {
+      "key": "externalSession",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+        "bytes": 19617,
+        "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+      },
+      "candidate": {
+        "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+        "bytes": 21778,
+        "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+      },
+      "sequentialInverse": [
+        {
+          "sequence": 1,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 1,
+          "originHunkHeader": "@@ -54,13 +54,54 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 1972,
+          "offsetUTF16": 1972,
+          "from": "func load() async {\n        guard request == nil, !loading else { return }\n        loading = true\n        let generation = UUID()\n        loadGeneration = generation\n        var ownedPlatform: HanlinScriptingPlatform?\n        defer { if loadGeneration == generation { loading = false }",
+          "to": "private typealias LoadOrigin = (generation: UUID, requestID: UUID)\n\n    func beginLoad() -> UUID? {\n        guard request == nil, !loading else { return nil }\n        loading = true\n        let generation = UUID()\n        loadGeneration = generation\n        return generation\n    }\n\n    func endLoad(_ generation: UUID) {\n        if loadGeneration == generation { loading = false }\n    }\n\n    func discardCancelledLoad(_ generation: UUID) {\n        guard loadGeneration == generation else { return }\n        if result == nil { request = nil }\n        provider = nil\n        platform = nil\n    }\n\n    func makeLoadCallbacks(for generation: UUID) -> (\n        operation: HanlinMiniAppExternalOperation,\n        complete: @MainActor @Sendable (HanlinValue) async throws -> Void\n    ) {\n        let origin: LoadOrigin = (generation, requestID)\n        return (\n            operation: { [weak self] operation, payload in\n                guard let self else { throw CancellationError() }\n                return try await self.perform(operation, payload: payload, origin: origin)\n            },\n            complete: { [weak self] value in\n                guard let self else { throw CancellationError() }\n                try await self.complete(value, origin: origin)\n            }\n        )\n    }\n\n    private func requireCurrentLoad(_ origin: LoadOrigin?) throws {\n        guard let origin else { return }\n        guard loadGeneration == origin.generation, requestID == origin.requestID,\n              request?.id == origin.requestID else { throw CancellationError() }\n    }\n\n    func load() async {\n        guard let generation = beginLoad() else { return }\n        var ownedPlatform: HanlinScriptingPlatform?\n        defer { endLoad(generation)",
+          "before": {
+            "gitBlob": "9700d15bd7effbd377772963e2e873b3b93f1b87",
+            "bytes": 19617,
+            "sha256": "2c76e63f5f4edf7499a9fcb9a3368e77ec3ca0dabf594f4c72666422e0c7095f"
+          },
+          "after": {
+            "gitBlob": "d92fd0ad94027f8c39307f3c04cb6296cfced4b1",
+            "bytes": 21074,
+            "sha256": "e1a407fe403b156673fb96eb54c017da470c52110bf1212f806d524d103be07a"
+          }
+        },
+        {
+          "sequence": 2,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 2,
+          "originHunkHeader": "@@ -73,10 +114,8 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 4338,
+          "offsetUTF16": 4338,
+          "from": "platform.externalMiniAppOperation = { [weak self] operation, payload in\n                guard let self else { throw CancellationError() }\n                return try await self.perform(operation, payload: payload)\n            }",
+          "to": "let callbacks = makeLoadCallbacks(for: generation)\n            platform.externalMiniAppOperation = callbacks.operation",
+          "before": {
+            "gitBlob": "d92fd0ad94027f8c39307f3c04cb6296cfced4b1",
+            "bytes": 21074,
+            "sha256": "e1a407fe403b156673fb96eb54c017da470c52110bf1212f806d524d103be07a"
+          },
+          "after": {
+            "gitBlob": "9b4d076f3a7a07d940399a01a216ecfab446b37b",
+            "bytes": 20966,
+            "sha256": "0c47ec73b27d0e51b0a645d683ea62c756d7c27d24fadcbd157e739432e1b022"
+          }
+        },
+        {
+          "sequence": 3,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 3,
+          "originHunkHeader": "@@ -88,20 +127,15 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 5175,
+          "offsetUTF16": 5175,
+          "from": "{ [weak self] value in\n                    guard let self else { throw CancellationError() }\n                    try await self.complete(value)\n                })\n            try Task.checkCancellation()\n            guard loadGeneration == generation, result == nil else { throw CancellationError() }\n            view = launchedView\n        } catch {\n            ownedPlatform?.dismissActiveApplication()\n            guard loadGeneration == generation else { return }\n            if error is CancellationError {\n                if result == nil { request = nil }\n                provider = nil\n                platform = nil",
+          "to": "callbacks.complete)\n            try Task.checkCancellation()\n            guard loadGeneration == generation, result == nil else { throw CancellationError() }\n            view = launchedView\n        } catch {\n            ownedPlatform?.dismissActiveApplication()\n            guard loadGeneration == generation else { return }\n            if error is CancellationError {\n                discardCancelledLoad(generation)",
+          "before": {
+            "gitBlob": "9b4d076f3a7a07d940399a01a216ecfab446b37b",
+            "bytes": 20966,
+            "sha256": "0c47ec73b27d0e51b0a645d683ea62c756d7c27d24fadcbd157e739432e1b022"
+          },
+          "after": {
+            "gitBlob": "53240ce69bc0751222bfa014fda31fc90f356530",
+            "bytes": 20759,
+            "sha256": "c9b8f8adceae30840faba522b0eae403e0ff5644bf3a83c8b4f34764c254aad1"
+          }
+        },
+        {
+          "sequence": 4,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 4,
+          "originHunkHeader": "@@ -119,6 +153,11 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 6301,
+          "offsetUTF16": 6301,
+          "from": "",
+          "to": "try await perform(operation, payload: payload, origin: nil)\n    }\n\n    private func perform(_ operation: String, payload: String, origin: LoadOrigin?) async throws -> String {\n        try requireCurrentLoad(origin)\n        ",
+          "before": {
+            "gitBlob": "53240ce69bc0751222bfa014fda31fc90f356530",
+            "bytes": 20759,
+            "sha256": "c9b8f8adceae30840faba522b0eae403e0ff5644bf3a83c8b4f34764c254aad1"
+          },
+          "after": {
+            "gitBlob": "c7dca6d87d778b18035bbe8b015b03688f383f88",
+            "bytes": 20982,
+            "sha256": "592f26f53f2ca35e4532bbc114dc072062e3620af6a88b03ec9dd76c557b20d8"
+          }
+        },
+        {
+          "sequence": 5,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 5,
+          "originHunkHeader": "@@ -138,13 +177,14 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 7856,
+          "offsetUTF16": 7856,
+          "from": ")\n            return #\"{\"ok\":true}\"#\n        case \"miniapps.cancel\":\n            try await finish(MiniAppResult(requestID: request.id, status: .cancelled), returnsToSource: false)\n            return #\"{\"ok\":true}\"#\n        case \"miniapps.return\":\n            let outcome = await returnToSource(",
+          "to": ", origin: origin)\n            return #\"{\"ok\":true}\"#\n        case \"miniapps.cancel\":\n            try await finish(MiniAppResult(requestID: request.id, status: .cancelled),\n                             returnsToSource: false, origin: origin)\n            return #\"{\"ok\":true}\"#\n        case \"miniapps.return\":\n            let outcome = try await returnToSource(validating: { try self.requireCurrentLoad(origin) }",
+          "before": {
+            "gitBlob": "c7dca6d87d778b18035bbe8b015b03688f383f88",
+            "bytes": 20982,
+            "sha256": "592f26f53f2ca35e4532bbc114dc072062e3620af6a88b03ec9dd76c557b20d8"
+          },
+          "after": {
+            "gitBlob": "8ef14747322850f130d1ba18da59b6e66f7c2773",
+            "bytes": 21098,
+            "sha256": "7034142a80a1be255d81b8d6390a81ac0ec41109d9b6a5d54b0eccdfcf1314f0"
+          }
+        },
+        {
+          "sequence": 6,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 6,
+          "originHunkHeader": "@@ -210,6 +250,11 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 10531,
+          "offsetUTF16": 10531,
+          "from": "",
+          "to": "await returnToSource(validating: {})\n    }\n\n    private func returnToSource(validating validate: () throws -> Void) async rethrows -> SourceReturnOutcome {\n        try validate()\n        ",
+          "before": {
+            "gitBlob": "8ef14747322850f130d1ba18da59b6e66f7c2773",
+            "bytes": 21098,
+            "sha256": "7034142a80a1be255d81b8d6390a81ac0ec41109d9b6a5d54b0eccdfcf1314f0"
+          },
+          "after": {
+            "gitBlob": "624f1cdb07ee60dbc9a21086a09032f3cd02576f",
+            "bytes": 21285,
+            "sha256": "cdda130bc7f0a80f9504e87a71035b556f105e9968c11f0f61af80da67b0c173"
+          }
+        },
+        {
+          "sequence": 7,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 7,
+          "originHunkHeader": "@@ -227,7 +272,14 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 11457,
+          "offsetUTF16": 11414,
+          "from": "JSON(_ data: Data, returnsToSource: Bool = true) async throws {",
+          "to": "(_ value: HanlinValue, origin: LoadOrigin) async throws {\n        try requireCurrentLoad(origin)\n        try await completeJSON(value.jsonValue().canonicalJSONData(), origin: origin)\n    }\n\n    private func completeJSON(_ data: Data, returnsToSource: Bool = true,\n                              origin: LoadOrigin? = nil) async throws {\n        try requireCurrentLoad(origin)",
+          "before": {
+            "gitBlob": "624f1cdb07ee60dbc9a21086a09032f3cd02576f",
+            "bytes": 21285,
+            "sha256": "cdda130bc7f0a80f9504e87a71035b556f105e9968c11f0f61af80da67b0c173"
+          },
+          "after": {
+            "gitBlob": "d97faa65d37a4503bd4b9e8dd38a8d20586869c1",
+            "bytes": 21596,
+            "sha256": "5d429028e7973e9e03b66a86c968c44781ad0cc4313732bcd70831c8b64d9112"
+          }
+        },
+        {
+          "sequence": 8,
+          "originCommit": "7c7c9dfd67f838625e998c13dbc74ece23ccdbda",
+          "originLabel": "original load ownership handoff",
+          "originHunkIndex": 8,
+          "originHunkHeader": "@@ -248,10 +300,12 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 13209,
+          "offsetUTF16": 13166,
+          "from": ")\n    }\n\n    private func finish(_ receipt: MiniAppResult, returnsToSource: Bool = true) async throws {",
+          "to": ", origin: origin)\n    }\n\n    private func finish(_ receipt: MiniAppResult, returnsToSource: Bool = true,\n                        origin: LoadOrigin? = nil) async throws {\n        try requireCurrentLoad(origin)",
+          "before": {
+            "gitBlob": "d97faa65d37a4503bd4b9e8dd38a8d20586869c1",
+            "bytes": 21596,
+            "sha256": "5d429028e7973e9e03b66a86c968c44781ad0cc4313732bcd70831c8b64d9112"
+          },
+          "after": {
+            "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+            "bytes": 21702,
+            "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213"
+          }
+        },
+        {
+          "sequence": 9,
+          "originCommit": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+          "originLabel": "original cancelled-bound-caller guard",
+          "originHunkIndex": 1,
+          "originHunkHeader": "@@ -96,6 +96,7 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 3541,
+          "offsetUTF16": 3541,
+          "from": "",
+          "to": "    try Task.checkCancellation()\n    ",
+          "before": {
+            "gitBlob": "b08e5574aefeacabc5f7d3180368238c69ae826b",
+            "bytes": 21702,
+            "sha256": "28e760cb64a67f024c9e4c721e373a1ad2d88be61be4e5f702550160e79d3213"
+          },
+          "after": {
+            "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+            "bytes": 21739,
+            "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516"
+          }
+        },
+        {
+          "sequence": 10,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory",
+          "originHunkIndex": 1,
+          "originHunkHeader": "@@ -106,9 +106,9 @@ final class HanlinExternalMiniAppSession {",
+          "offsetUTF8": 3917,
+          "offsetUTF16": 3917,
+          "from": ". The installed\n            // package registry and canonical discovery remain shared.\n            let platform = HanlinScriptingPlatform",
+          "to": " while retaining\n            // the original configured services, store and foreground queue owner.\n            let platform = HanlinScriptingPlatform.shared.makeMiniAppSession",
+          "before": {
+            "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+            "bytes": 21739,
+            "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516"
+          },
+          "after": {
+            "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+            "bytes": 21778,
+            "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+          }
+        }
+      ],
+      "completeForward": true,
+      "completeReverse": true
+    },
+    {
+      "key": "compositionTests",
+      "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+      "mode": "100644",
+      "original": {
+        "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+        "bytes": 23420,
+        "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+      },
+      "candidate": {
+        "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+        "bytes": 43265,
+        "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+      },
+      "sequentialInverse": [
+        {
+          "sequence": 1,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 1,
+          "originHunkHeader": "@@ -1,4 +1,7 @@",
+          "offsetUTF8": 31,
+          "offsetUTF16": 31,
+          "from": "",
+          "to": "ExpoRuntime\nimport HanlinMiniAppCore\nimport Observation\nimport Hanlin",
+          "before": {
+            "gitBlob": "92fa1a5990b7ec49dbd60bc84fe129b00603a521",
+            "bytes": 23420,
+            "sha256": "4c94196ad2340896d0b8c5b1995b79bc33d8b96c94b14a1b93b9b2fb477514d7"
+          },
+          "after": {
+            "gitBlob": "9979d98628a7533b4e1679f653214e08ab84184c",
+            "bytes": 23489,
+            "sha256": "bb28cfb9953ac96b3699bd1eee3f4980ed3a757f804c0b2fec81b05ffe4d868e"
+          }
+        },
+        {
+          "sequence": 2,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 2,
+          "originHunkHeader": "@@ -134,6 +137,322 @@ struct HanlinScriptingPlatformCompositionTests {",
+          "offsetUTF8": 6181,
+          "offsetUTF16": 6181,
+          "from": "",
+          "to": "iniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication() async throws {\n        let (root, owner, queue) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let original = RecordingServices()\n        owner.configure(applicationServices: original)\n        let first = owner.makeMiniAppSession()\n        let second = owner.makeMiniAppSession()\n        #expect(first !== owner && second !== owner && first !== second)\n        #expect(queue.pending.count == 1)\n        _ = try await first.performAssistant(.init(kind: .streaming, prompt: \"first note\"))\n        _ = try await second.performAssistant(.init(kind: .streaming, prompt: \"second note\"))\n        #expect(original.requests.map(\\.prompt) == [\"first note\", \"second note\"])\n\n        let replacement = RecordingServices()\n        owner.configure(applicationServices: replacement)\n        _ = try await first.performAssistant(.init(kind: .streaming, prompt: \"current configuration\"))\n        #expect(original.requests.count == 2)\n        #expect(replacement.requests.map(\\.prompt) == [\"current configuration\"])\n        owner.configure(applicationServices: nil)\n        try await expectUnavailable(first)\n        try await expectUnavailable(second)\n        queue.drain()\n        #expect(original.publicationCount == 0 && replacement.publicationCount == 0)\n    }\n\n    @Test func miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner() async throws {\n        let (root, owner, queue) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let configured = RecordingServices()\n        let unrelated = RecordingServices()\n        owner.configure(applicationServices: configured)\n        let session = owner.makeMiniAppSession()\n        session.configure(applicationServices: unrelated)\n        #expect(queue.pending.count == 1)\n        _ = try await session.performAssistant(.init(kind: .streaming, prompt: \"owner configuration\"))\n        #expect(configured.requests.count == 1 && unrelated.requests.isEmpty)\n        await session.publishCompactAgentConfig()\n        #expect(configured.publicationCount == 1 && unrelated.publicationCount == 0)\n        owner.configure(applicationServices: nil)\n        await session.publishCompactAgentConfig()\n        queue.drain()\n        #expect(configured.publicationCount == 1 && unrelated.publicationCount == 0)\n        try await expectUnavailable(session)\n    }\n\n    @Test func miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting() async throws {\n        let (root, owner, _) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let first = owner.makeMiniAppSession()\n        let second = first.makeMiniAppSession()\n        let originalStore = try #require(owner.miniAppSessionStorageState.storeIdentity)\n        #expect(first.miniAppSessionStorageState.storeIdentity == originalStore)\n        #expect(second.miniAppSessionStorageState.storeIdentity == originalStore)\n        #expect(!owner.miniAppSessionStorageState.requiresFreshProcess)\n        do {\n            _ = try await first.withAssistantToolExecution {\n                #expect(owner.miniAppSessionStorageState.activeOperations == 1)\n                #expect(second.miniAppSessionStorageState.activeOperations == 1)\n                return try await second.withAssistantToolExecution {\n                    #expect(owner.miniAppSessionStorageState.activeOperations == 2)\n                    throw FixtureFailure.loading\n                }\n            }\n            Issue.record(\"Expected the original operation failure\")\n        } catch FixtureFailure.loading {}\n        #expect(owner.miniAppSessionStorageState.activeOperations == 0)\n        #expect(first.miniAppSessionStorageState.activeOperations == 0)\n        #expect(second.miniAppSessionStorageState.activeOperations == 0)\n        first.recordCompiledMiniAppStorageUse()\n        #expect(owner.miniAppSessionStorageState.requiresFreshProcess)\n        #expect(second.miniAppSessionStorageState.requiresFreshProcess)\n    }\n\n    @Test func miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease() async throws {\n        let (root, owner, _) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        var session: HanlinScriptingPlatform? = owner.makeMiniAppSession()\n        weak var releasedSession = session\n        let archive = try originalExpoArchive()\n        #expect(owner.miniAppSessionStorageState.transferPresentationsIdle)\n        await session?.importPackage(from: archive)\n        try #require(session?.activity == .previewReady)\n        try #require(session?.preview != nil)\n        #expect(owner.activity == .idle)\n        #expect(owner.miniAppSessionStorageState.activeOperations == 0)\n        #expect(!owner.miniAppSessionStorageState.requiresFreshProcess)\n        // This is the exact predicate used by the original transfer admission,\n        // after the real import worker has returned and its counter is balanced.\n        #expect(!owner.miniAppSessionStorageState.transferPresentationsIdle)\n        session?.discardPreview()\n        #expect(session?.activity == .idle)\n        #expect(owner.miniAppSessionStorageState.transferPresentationsIdle)\n        // A weak owner must also release a still-open preview, not merely an\n        // already-idle child. Reuse the actual original inspection path.\n        await session?.importPackage(from: archive)\n        try #require(session?.activity == .previewReady)\n        #expect(!owner.miniAppSessionStorageState.transferPresentationsIdle)\n        session = nil\n        #expect(releasedSession == nil)\n        #expect(owner.miniAppSessionStorageState.transferPresentationsIdle)\n    }\n\n    @Test func miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations() async throws {\n        let (root, owner, _) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let first = owner.makeMiniAppSession()\n        let second = owner.makeMiniAppSession()\n        let archive = try originalExpoArchive()\n        await first.importPackage(from: archive)\n        try #require(first.canInstallPreview)\n        guard case let .installed(id) = await first.installPreview() else {\n            Issue.record(\"The original fixture must install through the original store\")\n            return\n        }\n        let package = try #require(second.installedPackages.first { $0.record.installedPackageID == id })\n        let entry = try #require(package.entrypoints.first { $0.kind == .app })\n        #expect(owner.installedPackages.contains { $0.record.installedPackageID == id })\n        #expect(second.resolveResourceURL(packageID: package.record.packageID,\n                                          relativePath: entry.sourcePath) != nil)\n\n        let observation = MiniAppCatalogObservationProbe()\n        withObservationTracking {\n            _ = second.installedPackages\n        } onChange: {\n            observation.recordChange()\n        }\n        await owner.setEnabled(false, for: id)\n        let disabled = try #require(try await owner.assistantToolPackages().first { $0.record.installedPackageID == id })\n        #expect(!disabled.enabled)\n        #expect(observation.changeCount == 1)\n        #expect(first.installedPackages.first { $0.record.installedPackageID == id }?.enabled == false)\n        #expect(second.installedPackages.first { $0.record.installedPackageID == id }?.enabled == false)\n        #expect(second.resolveResourceURL(packageID: package.record.packageID,\n                                          relativePath: entry.sourcePath) == nil)\n\n        await first.setEnabled(true, for: id)\n        let enabled = try #require(try await owner.assistantToolPackages().first { $0.record.installedPackageID == id })\n        #expect(enabled.enabled)\n        #expect(owner.installedPackages.first { $0.record.installedPackageID == id }?.enabled == true)\n        #expect(second.installedPackages.first { $0.record.installedPackageID == id }?.enabled == true)\n        #expect(second.resolveResourceURL(packageID: package.record.packageID,\n                                          relativePath: entry.sourcePath) != nil)\n        #expect(owner.activity == .idle && second.activity == .idle)\n    }\n\n    @Test(.timeLimit(.minutes(4)))\n    func disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions() async throws {\n        let (root, owner, _) = makePlatform(expoRuntimeRegistration: {\n            HanlinExpoSession.ensureAppDefinesLoaded()\n        })\n        let first = owner.makeMiniAppSession()\n        let second = owner.makeMiniAppSession()\n        defer {\n            first.dismissActiveApplication()\n            second.dismissActiveApplication()\n            try? FileManager.default.removeItem(at: root)\n        }\n        await owner.importPackage(from: try originalExpoArchive())\n        try #require(owner.canInstallPreview)\n        guard case let .installed(id) = await owner.installPreview() else {\n            Issue.record(\"The actual Metro fixture must install before native session acceptance\")\n            return\n        }\n        let package = try #require(owner.installedPackages.first { $0.record.installedPackageID == id })\n        await first.launch(id)\n        await second.launch(id)\n        let firstRuntime = try #require(first.miniAppActiveExpoSession)\n        let secondRuntime = try #require(second.miniAppActiveExpoSession)\n        #expect(firstRuntime !== secondRuntime && firstRuntime.sessionID != secondRuntime.sessionID)\n        try #require(firstRuntime.isActive && secondRuntime.isActive)\n        let firstController = try #require(first.activeExpoController)\n        let secondController = try #require(second.activeExpoController)\n        #expect(firstController !== secondController)\n        let firstID = UUID(), secondID = UUID()\n        let firstReply = try await originalExpoEcho(first, targetAppID: package.appID,\n                                                    id: firstID, payload: .object([\"ordinal\": .integer(19)]))\n        let secondReply = try await originalExpoEcho(second, targetAppID: package.appID,\n                                                     id: secondID, payload: .object([\"ordinal\": .integer(41)]))\n        guard case let .object(firstValue) = firstReply, case let .object(secondValue) = secondReply else {\n            Issue.record(\"Both installed Hermes handlers must return their actual replies\")\n            return\n        }\n        #expect(firstValue[\"id\"] == .string(firstID.uuidString) && firstValue[\"computed\"] == .integer(20))\n        #expect(secondValue[\"id\"] == .string(secondID.uuidString) && secondValue[\"computed\"] == .integer(42))\n\n        await owner.setEnabled(false, for: id)\n        #expect(!firstRuntime.isActive && !secondRuntime.isActive)\n        #expect(first.activeApplicationID == nil && second.activeApplicationID == nil)\n        #expect(first.activeExpoController == nil && second.activeExpoController == nil)\n        #expect(first.miniAppActiveExpoSession == nil && second.miniAppActiveExpoSession == nil)\n        #expect(owner.installedPackages.first { $0.record.installedPackageID == id }?.enabled == false)\n        do {\n            _ = try await originalExpoEcho(first, targetAppID: package.appID, id: UUID(), payload: .null)\n            Issue.record(\"A disabled package must not reopen a closed original runtime\")\n        } catch HanlinMiniAppRequestError.routeNotFound {}\n    }\n\n    @Test func miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched() async throws {\n        let (root, owner, _) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let queue = HanlinScriptExtensionStore(root: root.appending(path: \"UnitExtensions\"))\n        let command = HanlinScriptResumeCommand(\n            createdAt: .now.addingTimeInterval(-172_800),\n            invocation: .init(identity: .init(\n                installedPackageID: try .init(validating: \"installed.session\"),\n                packageID: try .init(validating: \"test.session\"), generation: 1,\n                entrypointID: \"app.intent\"), entityID: \"probe\", continueInForeground: true))\n        try queue.enqueue(command)\n        let original = try #require(try queue.receipt(for: command.id))\n        #expect(original.status == .queued)\n        let first = owner.makeMiniAppSession()\n        let second = owner.makeMiniAppSession()\n        await first.restore()\n        await second.restore()\n        await first.resumePendingInvocations()\n        first.dismissActiveApplication()\n        await Task.yield()\n        #expect(try queue.command(for: command.id) == command)\n        #expect(try queue.receipt(for: command.id) == original)\n        #expect(first.pendingResumeCommands.isEmpty && second.pendingResumeCommands.isEmpty)\n        // Positive control: the original owner's executor must still reach the\n        // real queue and expire this command without invoking a package engine.\n        await owner.restore()\n        #expect(try queue.receipt(for: command.id)?.status == .expired)\n    }\n\n    @Test func miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore() async throws {\n        let availability = ExtensionStoreAvailability()\n        let (root, owner, _) = makePlatform(beforeExtensionStoreOpen: {\n            if !availability.isAvailable { throw HanlinScriptExtensionStoreError.appGroupUnavailable }\n        })\n        defer { try? FileManager.default.removeItem(at: root) }\n        let queue = HanlinScriptExtensionStore(root: root.appending(path: \"UnitExtensions\"))\n        let session = owner.makeMiniAppSession()\n        let event = try HanlinNotificationEvent(\n            id: UUID(), createdAt: .now.addingTimeInterval(-7_200),\n            expiresAt: .now.addingTimeInterval(-3_600),\n            appID: .init(validating: \"notification.session\"),\n            identity: .init(installedPackageID: .init(validating: \"installed.session\"),\n                            packageID: .init(validating: \"test.session\"), generation: 1,\n                            entrypointID: \"app.intent\"),\n            actionID: .init(validating: \"probe\"), parameters: .object([\"source\": .string(\"notification\")]))\n        try session.receiveNotificationEvent(event)\n        #expect(owner.miniAppSessionStorageState.pendingNotificationEventIDs == [event.id])\n        #expect(session.miniAppSessionStorageState.pendingNotificationEventIDs.isEmpty)\n        #expect(!owner.miniAppSessionStorageState.ownsInvocationExecutor)\n        #expect(!session.miniAppSessionStorageState.ownsInvocationExecutor)\n        #expect(try queue.receipt(for: event.id) == nil)\n\n        await session.restore()\n        await session.resumePendingInvocations()\n        session.dismissActiveApplication()\n        await Task.yield()\n        #expect(owner.miniAppSessionStorageState.pendingNotificationEventIDs == [event.id])\n        #expect(session.miniAppSessionStorageState.pendingNotificationEventIDs.isEmpty)\n        #expect(try queue.receipt(for: event.id) == nil)\n        #expect(session.pendingResumeCommands.isEmpty)\n\n        // Only the original owner recovers the store and commits the real\n        // notification. Expiry produces a durable receipt without an engine.\n        availability.isAvailable = true\n        await owner.restore()\n        let receipt = try #require(try queue.receipt(for: event.id))\n        #expect(receipt.status == .expired)\n        #expect(try queue.command(for: event.id) == HanlinNotificationInvocation.command(for: event))\n        #expect(owner.miniAppSessionStorageState.pendingNotificationEventIDs.isEmpty)\n        #expect(owner.miniAppSessionStorageState.ownsInvocationExecutor)\n        #expect(!session.miniAppSessionStorageState.ownsInvocationExecutor)\n        #expect(try session.resumeReceipt(event.id) == receipt)\n        #expect(session.miniAppSessionStorageState.activeOperations == 0)\n    }\n\n    @Test func miniAppSessionCreationPreservesTheExistingForegroundContinuation() async {\n        let (root, owner, _) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let store = HanlinScriptExtensionStore(root: root.appending(path: \"UnitExtensions\"))\n        let probe = ForegroundContinuationProbe()\n        HanlinWidgetHostActionContinuation.register(owner: owner, storeRoot: store.root) {\n            probe.resumes += 1\n        }\n        let first = owner.makeMiniAppSession()\n        let second = owner.makeMiniAppSession()\n        await HanlinWidgetHostActionContinuation.resume(storeRoot: store.root)\n        #expect(probe.resumes == 1)\n        #expect(first !== second)\n    }\n\n    @Test func miniAppSessionAdmissionAndCallbacksStayIndependent() async throws {\n        let (root, owner, _) = makePlatform()\n        defer { try? FileManager.default.removeItem(at: root) }\n        let first = owner.makeMiniAppSession()\n        let second = owner.makeMiniAppSession()\n        first.externalMiniAppCanLaunch = { false }\n        second.externalMiniAppCanLaunch = { true }\n        first.externalMiniAppOperation = { _, _ in \"first\" }\n        second.externalMiniAppOperation = { _, _ in \"second\" }\n        #expect(throws: CancellationError.self) { try first.requireLaunchAdmission() }\n        try second.requireLaunchAdmission()\n        let secondOperation = try #require(second.externalMiniAppOperation)\n        #expect(try await secondOperation(\"fixture\", \"{}\") == \"second\")\n        first.dismissActiveApplication()\n        try second.requireLaunchAdmission()\n        #expect(try await secondOperation(\"fixture\", \"{}\") == \"second\")\n        #expect(owner.externalMiniAppOperation == nil && owner.externalMiniAppCanLaunch == nil)\n    }\n\n    @MainActor\n    private final class ExtensionStoreAvailability {\n        var isAvailable = false\n    }\n\n    @MainActor\n    private final class ForegroundContinuationProbe {\n        var resumes = 0\n    }\n\n    @Test func m",
+          "before": {
+            "gitBlob": "9979d98628a7533b4e1679f653214e08ab84184c",
+            "bytes": 23489,
+            "sha256": "bb28cfb9953ac96b3699bd1eee3f4980ed3a757f804c0b2fec81b05ffe4d868e"
+          },
+          "after": {
+            "gitBlob": "1057c431cad07712745ca5b07b9495b63a19c8cf",
+            "bytes": 41426,
+            "sha256": "f8c8880dc512b3a5a2db101b8c958cad034e9ae99a9887d1d97bedfbc227e7c1"
+          }
+        },
+        {
+          "sequence": 3,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 3,
+          "originHunkHeader": "@@ -347,6 +666,27 @@ struct HanlinScriptingPlatformCompositionTests {",
+          "offsetUTF8": 35957,
+          "offsetUTF16": 35957,
+          "from": "",
+          "to": "Echo(_ platform: HanlinScriptingPlatform, targetAppID: HanlinAppID,\n                                  id: UUID, payload: HanlinValue) async throws -> HanlinValue {\n        // Match the original HostServices acceptance's 60-second reply bound.\n        // Structured cancellation joins the original channel request on failure.\n        try await withThrowingTaskGroup(of: HanlinValue.self) { group in\n            group.addTask { @MainActor in\n                try await platform.executeHeadlessAction(\n                    caller: .init(validating: \"hanlin.host\"), targetAppID: targetAppID,\n                    action: .init(validating: \"hostServicesEcho\"),\n                    capability: .init(validating: \"inter-app.share\"),\n                    payload: payload, invocationID: id)\n            }\n            group.addTask {\n                try await Task.sleep(for: .seconds(60))\n                throw FixtureFailure.runtimeTimeout\n            }\n            defer { group.cancelAll() }\n            return try #require(try await group.next())\n        }\n    }\n\n    private func originalExpo",
+          "before": {
+            "gitBlob": "1057c431cad07712745ca5b07b9495b63a19c8cf",
+            "bytes": 41426,
+            "sha256": "f8c8880dc512b3a5a2db101b8c958cad034e9ae99a9887d1d97bedfbc227e7c1"
+          },
+          "after": {
+            "gitBlob": "54f1af8a990133b1a550fd4d7a0dd09ad15ee630",
+            "bytes": 42511,
+            "sha256": "15cac06cca6c2e2b64fce4afd4e95a1b23b85a08a7b82572e8a78a43f3c30b88"
+          }
+        },
+        {
+          "sequence": 4,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 4,
+          "originHunkHeader": "@@ -397,6 +737,8 @@ struct HanlinScriptingPlatformCompositionTests {",
+          "offsetUTF8": 39044,
+          "offsetUTF16": 39044,
+          "from": "",
+          "to": "expoRuntimeRegistration: (() -> Void)? = nil,\n        beforeExtensionStoreOpen: (() throws -> Void)? = nil,\n        ",
+          "before": {
+            "gitBlob": "54f1af8a990133b1a550fd4d7a0dd09ad15ee630",
+            "bytes": 42511,
+            "sha256": "15cac06cca6c2e2b64fce4afd4e95a1b23b85a08a7b82572e8a78a43f3c30b88"
+          },
+          "after": {
+            "gitBlob": "068a0b7367aaf89972c5119a2dea0fa5f242489b",
+            "bytes": 42627,
+            "sha256": "78235c0fee91307b1682f501db3b0d69d9a086334e0d0fc35a5724b6140bc5b2"
+          }
+        },
+        {
+          "sequence": 5,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 5,
+          "originHunkHeader": "@@ -408,9 +750,13 @@ struct HanlinScriptingPlatformCompositionTests {",
+          "offsetUTF8": 39898,
+          "offsetUTF16": 39898,
+          "from": " expoRegistrationCount += 1 },\n            makeExtensionStore: {\n                storeConstructionCount += 1",
+          "to": "\n                expoRegistrationCount += 1\n                expoRuntimeRegistration?()\n            },\n            makeExtensionStore: {\n                storeConstructionCount += 1\n                try beforeExtensionStoreOpen?()",
+          "before": {
+            "gitBlob": "068a0b7367aaf89972c5119a2dea0fa5f242489b",
+            "bytes": 42627,
+            "sha256": "78235c0fee91307b1682f501db3b0d69d9a086334e0d0fc35a5724b6140bc5b2"
+          },
+          "after": {
+            "gitBlob": "f9110df634d65bfb862e02635a0f098672b4d239",
+            "bytes": 42746,
+            "sha256": "3b8e1143991a63df6af1f5bbb994c5bb6f72edb88ffcd1bbea6058f318e86bc0"
+          }
+        },
+        {
+          "sequence": 6,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 6,
+          "originHunkHeader": "@@ -448,7 +794,7 @@ struct HanlinScriptingPlatformCompositionTests {",
+          "offsetUTF8": 41647,
+          "offsetUTF16": 41647,
+          "from": "",
+          "to": ", runtimeTimeout",
+          "before": {
+            "gitBlob": "f9110df634d65bfb862e02635a0f098672b4d239",
+            "bytes": 42746,
+            "sha256": "3b8e1143991a63df6af1f5bbb994c5bb6f72edb88ffcd1bbea6058f318e86bc0"
+          },
+          "after": {
+            "gitBlob": "73b8775810c3c0a62dc7c18139f6efb9d352d7fa",
+            "bytes": 42762,
+            "sha256": "2cd59941fb0382a700b8b302db852843221e0f0f95bae9aaafcd97fe28476719"
+          }
+        },
+        {
+          "sequence": 7,
+          "originCommit": "fec268dad45fee37b28c07a69240bbc1c8afcea1",
+          "originLabel": "original factory tests",
+          "originHunkIndex": 7,
+          "originHunkHeader": "@@ -477,3 +823,23 @@ struct HanlinScriptingPlatformCompositionTests {",
+          "offsetUTF8": 42762,
+          "offsetUTF16": 42762,
+          "from": "",
+          "to": "\n\n// Observation callbacks may arrive outside MainActor; this probe records only\n// invalidation of the real owner-backed catalog, without replacing its storage.\nprivate final class MiniAppCatalogObservationProbe: @unchecked Sendable {\n    private let lock = NSLock()\n    private var changes = 0\n\n    func recordChange() {\n        lock.lock()\n        changes += 1\n        lock.unlock()\n    }\n\n    var changeCount: Int {\n        lock.lock()\n        defer { lock.unlock() }\n        return changes\n    }\n}\n",
+          "before": {
+            "gitBlob": "73b8775810c3c0a62dc7c18139f6efb9d352d7fa",
+            "bytes": 42762,
+            "sha256": "2cd59941fb0382a700b8b302db852843221e0f0f95bae9aaafcd97fe28476719"
+          },
+          "after": {
+            "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+            "bytes": 43265,
+            "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911"
+          }
+        }
+      ],
+      "completeForward": true,
+      "completeReverse": true
+    }
+  ],
+  "preservedPlatformMethods": [
+    {
+      "name": "commitCompactAgentConfig",
+      "bytes": 339,
+      "sha256": "321394f9c109b2e6739e4039554514f6de12531bc11db026a8e300376b38e3d4",
+      "fullOriginalSpanFound": true,
+      "offsetUTF16": 136052,
+      "candidateExact": true
+    },
+    {
+      "name": "dismissActiveApplication",
+      "bytes": 1930,
+      "sha256": "dfe7596cc11536452ce4941a3a4ac702637d9cf1c94a2162e1cde618202063d4",
+      "fullOriginalSpanFound": true,
+      "offsetUTF16": 83619,
+      "candidateExact": true
+    },
+    {
+      "name": "executeHeadlessAction",
+      "bytes": 9733,
+      "sha256": "ce5921bc3579b90de16c4b5f8c425b6f86fd30f949a79fb777ac078230c8257b",
+      "fullOriginalSpanFound": true,
+      "offsetUTF16": 85551,
+      "candidateExact": true
+    },
+    {
+      "name": "withAssistantToolExecution",
+      "bytes": 346,
+      "sha256": "63e78f6850e23fcbe745f081b903fb383e45159da26c275ed671a9da5f0a3814",
+      "fullOriginalSpanFound": true,
+      "offsetUTF16": 31118,
+      "candidateExact": true
+    },
+    {
+      "name": "recordCompiledMiniAppStorageUse",
+      "bytes": 94,
+      "sha256": "bc6c75a0abb314d28112ab6cdab0ee65e6bfe8932ff4e3bbbd2a92bd8f48dfc9",
+      "fullOriginalSpanFound": true,
+      "offsetUTF16": 20254,
+      "candidateExact": true
+    },
+    {
+      "name": "dispatchResumeCommand",
+      "bytes": 9715,
+      "sha256": "c09ee6949f0f680de9243c9b792ae8438882460d8e8743287d8de126923917a5",
+      "fullOriginalSpanFound": true,
+      "offsetUTF16": 140863,
+      "candidateExact": true
+    }
+  ],
+  "factoryTests": {
+    "path": "AI_HLYTests/HanlinScriptingPlatformCompositionTests.swift",
+    "originalMethods": 13,
+    "newMethods": 10,
+    "totalMethodDeclarations": 23,
+    "allOriginalMethodBodiesExact": [
+      {
+        "name": "unconfiguredAssistantIsExplicitlyUnavailable",
+        "peerBytes": 292,
+        "peerSHA": "11fd2004b56a83a4afb651cabad067916abaf0b7539e115c4c01bc5aff2c77fc",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "requestChunksAndStreamFailureAreForwardedUnchanged",
+        "peerBytes": 1850,
+        "peerSHA": "eaf45231ad319d29963c41e316f6ab6c8b33715d953275d91c248e2cb15c0897",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "loaderFailureIsNotTranslated",
+        "peerBytes": 563,
+        "peerSHA": "8862ecd3635fb56c5825247656cc417b6e0b701374397772300d13e02064698f",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "removingServicesDoesNotPublishOrClearTheirConfiguration",
+        "peerBytes": 710,
+        "peerSHA": "e3bc230e3177ebaa670920054502f6e54958b5eb56f124fbcb88df0fdbecb578",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "publicationFailureDoesNotDiscardTheAssistantService",
+        "peerBytes": 631,
+        "peerSHA": "a7f5b341004bbceb626ca726000d00de2e5c5cf3cc1fd9049ae4a2724185a357",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "platformInstancesDoNotShareApplicationServices",
+        "peerBytes": 648,
+        "peerSHA": "e86b61435498c09ff41296f39156d64bdbe35977ee3a4afa393db00440291346",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "queuedPublicationIsRevokedWhenServicesAreRemoved",
+        "peerBytes": 515,
+        "peerSHA": "15936202a9e68f69d8d460ce219db10b12fc2c2af39254cda4e8f6cd4d78877c",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "replacingServicesPublishesOnlyTheCurrentConfigurationOnce",
+        "peerBytes": 585,
+        "peerSHA": "5c244017993596104c3ab01c77428d751a470f5c680a8fdf21be7635c59997d1",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "malformedImportedArchiveRetainsOriginalAndStructuredDiagnostic",
+        "peerBytes": 1421,
+        "peerSHA": "ba0e7368f29bef7c2960855d25ef3695822b704f67bdb4e65639a1e49f7dc756",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "installingAttemptRetainsItsInputsAndCannotConsumeIdenticalNewPreview",
+        "peerBytes": 3279,
+        "peerSHA": "4e5d9501ac46b523979d55cc6c8fc026430f728f16bc8f6cdef72b292e1ed929",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "olderInstallationCannotClearNewerMalformedPackageDiagnostic",
+        "peerBytes": 3239,
+        "peerSHA": "866777070434c8e622ba46b13808eabd98030114de3ec15837cb4da018fac524",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "dismissingAndCancellingInstallCallerRetainsInputsUntilWorkerTerminates",
+        "peerBytes": 1730,
+        "peerSHA": "330d7058ac89b5a35d339d115cf3046e2e60185ccd985c9f283cc943f25cf6e0",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true
+      },
+      {
+        "name": "supersededInspectionCleansOnlyItsOwnInputsAfterActualTermination",
+        "peerBytes": 2147,
+        "peerSHA": "9ec2d051782a16b1720c2de9e7bc88a1427bd9906caa7c1304f561f222e32611",
+        "locatedExactSpan": true,
+        "candidateIncludesExactSpan": true,
+        "spanIncludesOriginalArgumentAttribute": true
+      }
+    ],
+    "selectedTen": [
+      "miniAppSessionsFollowCurrentServicesWithoutQueuingAnotherPublication",
+      "miniAppSessionCannotReplaceOwnerConfigurationAndPublishesThroughOwner",
+      "miniAppSessionsShareTheOriginalStoreAndBalancedTransferAccounting",
+      "miniAppPreviewKeepsOriginalTransferLifetimeUntilDiscardAndSessionRelease",
+      "miniAppSessionsObserveOriginalStoreInstallAndEnablementMutations",
+      "disablingOriginalExpoPackageShutsDownBothLiveMiniAppSessions",
+      "miniAppSessionRestoreAndDismissLeaveTheOwnersDurableQueueUntouched",
+      "miniAppNotificationIngressStaysWithOwnerAcrossUnavailableStorageAndChildRestore",
+      "miniAppSessionCreationPreservesTheExistingForegroundContinuation",
+      "miniAppSessionAdmissionAndCallbacksStayIndependent"
+    ],
+    "selectionSuite": "AI_HLYTests/HanlinScriptingPlatformCompositionTests",
+    "nativeStatus": "NOT_RUN",
+    "realFixture": "Original HostServicesProbe.bundle / ExpoSwiftUIProbeA.hanlinExpo, produced by the chosen coherent producer's original Metro/runtime preparation, is required.",
+    "limits": "Original 240-second real Expo test and 60-second request/reply helper are unchanged. The timeout child cancels and joins through the original channel. No saved factory-native result or historical fixture is reused.",
+    "moduleBoundary": "These are original application-hosted AI_HLYTests methods. Root Package.swift does not declare this application test suite as a standalone Swift package test target."
+  },
+  "cancellationAndCrossApp": {
+    "session": {
+      "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "bytes": 21778,
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1"
+    },
+    "composedGuard": "requireCurrentLoad first matches generation/request identity and then calls Task.checkCancellation before bound operations, completion, result publication or source return.",
+    "legacyDirectBoundary": "The original nil-origin compatibility path is retained exactly.",
+    "existingTrackedTest": {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "gitBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+      "methods": 12,
+      "unchanged": true
+    },
+    "laterTest": {
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "methods": 20,
+      "notApplied": true
+    },
+    "addition": {
+      "bytes": 22904,
+      "gitBlob": "55c49cbb5915e0206c16b61ceec305afc5868a5a",
+      "offsetUTF8": 17660,
+      "old12PrefixAndSuffixExact": true,
+      "names": [
+        "testRetiredLoadOperationCannotAffectReloadedPendingInvocation",
+        "testRetiredNativeCompletionCannotPublishForReloadedInvocation",
+        "testUICancelAndCloseInvalidateEscapedLoadCallbacks",
+        "testCurrentLoadCallbacksPreserveExactRetryAndReturnAcknowledgement",
+        "testBoundCancelKeepsOriginalGenerationAndTerminalContract",
+        "testSynchronousSourceOpenReentrancyPreservesCommittedWinner",
+        "testAwaitedSourceOpenAfterClosePreservesCommittedWinner",
+        "testCancelledBoundCallerCannotMutateCurrentInvocationAndCanRetry"
+      ]
+    },
+    "dependencyFinding": "All eight later methods call the composed session load/callback/cancellation APIs plus bridge/store operations already present in b318. MiniAppBridgeStore 97837373 and MiniAppContracts b9ecd557 are whole-byte exact at b318 and c67. No additional product-source dependency outside the four paths was demonstrated by this focused check.",
+    "futureScope": "If the later eight cases must be tracked in the producer, Root must obtain the specifically identified fifth test-path authorization. This packet does not change that test file or claim native59/CrossApp20/Factory10 acceptance."
+  },
+  "focusedDependencyReview": {
+    "originalStoreAndCapabilityAuthority": "The original atomic store a20d066a, capability authority 45a2ed81 and real Expo acceptance fixture helper 136298d2 match the factory originals. No substitute store, executor, runtime or fixture is introduced.",
+    "foregroundContinuation": {
+      "anchor": "public enum HanlinWidgetHostActionContinuation {",
+      "originalLine": 238,
+      "bytes": 1203,
+      "sha256": "adb949884066a215f8a3b54a0d3979b0bc400edad2855d53d2567696dbb66bd9",
+      "factoryTailExact": true,
+      "detail": "The original weak-owner, store-root-keyed registration and resume implementation is exact at b318 and factory. The sole unrelated 32-byte richPresentation admission change elsewhere in its source is not imported."
+    },
+    "originalMiniAppHost": "The original launch/broker route remains b318 d08395c6. Its later 035411e0 differences add output-schema validation; the four-file delta does not reference those later ResponseValidator or expectedAction additions.",
+    "actionChannel": "The b318 a2aa64e9 channel retains invoke, next, complete, close and the original cancellation handler used by the existing Expo fixture. The later 11afb601 deliveryID/nextForRuntime/acknowledgeCompletion protocol is not imported or claimed. Neither this four-file candidate nor its ten factory tests references those newer APIs. Genuine selected-producer native preparation and execution still must qualify the resulting original runtime.",
+    "applicationProduct": "The unchanged b318 Package.swift exposes HanlinApplication -> AI_Hanlin and already lists all three product-source paths plus HanlinExpoRuntime and HanlinMiniAppCore dependencies. Observation is an Apple framework import. No product, package, generated project, pin or selected installed profile is changed.",
+    "mediaAndProcess": "The selected b318 RichDocument View/Editor configuration(mediaPolicy: .bundledOnly), source/resources, React/runtime graph, process bootstrap and NoteDocument/atomic-save authority remain outside the four edits. Six specifically identified platform method bodies (including execution, dismissal, compact-config commit and durable dispatch) are byte-exact.",
+    "notACompileClaim": true
+  },
+  "originalExportBoundary": {
+    "priorFeasibility": "e3ca8f65def2e287e08a55018e36673cb70716cd",
+    "ownerProvenanceAddendum": "49830cf0ba86816819b2e3471f5b15efe770fca7",
+    "products": "Keep all ten original owner union407178 products. Exporting connectedToHanlin requires the existing HanlinApplication/AI_Hanlin application closure; no new lean adapter product is added.",
+    "pipeline": "After an accepted immutable composition commit exists, use the original selected-products generator/installer and process preparation contracts already documented in those two receipts. The installed union10 alone has no application adapter. This source packet creates no profile, installed export, runtime archive or owner lock.",
+    "consumer": "Notebook's independent UI/public consumer and atomic NoteDocument save authority remain untouched. No consumer repin is authorized by source composition alone."
+  },
+  "readset": [
+    {
+      "key": "Notebook4_b318_bridgeStore",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_c67_bridgeStore",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "978373738af860d57132de7a98c1b6ab850b8053",
+      "bytes": 11787,
+      "sha256": "223f857f3467377bbf5e64f15b8bdc92783688af81f96de671fa8494b8fec64d",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_bridgeContracts",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_c67_bridgeContracts",
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "b9ecd557d14a1248faa1be84d2fe0ac842c1b972",
+      "bytes": 9297,
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_ActionChannel",
+      "path": "Packages/HanlinPlatform/Sources/HanlinMiniAppCore/HanlinMiniAppActionChannel.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "a2aa64e90c91ec70aa16a520f446400c81f56838",
+      "bytes": 5359,
+      "sha256": "6b759f6c21148cd3b0678b8f32e4c4e04c913aa0d646f2a2e705eb103f8de98e",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_factoryActionChannel",
+      "path": null,
+      "ref": null,
+      "gitBlob": "11afb60199e29a8c88d5cedf782bfe6ea9454800",
+      "bytes": 8682,
+      "sha256": "a544e891aa747e36892530b4e1447e4b429983d0fced8425e7a49ae2c5477cce",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_HanlinAtomicScriptStore",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptStore/HanlinAtomicScriptStore.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "a20d066aaaff53be71652a79a12160274aea2784",
+      "bytes": 40516,
+      "sha256": "7402b0237d625ad1c0f920b2a2b1824d488ab99896eb3393a25b73ded11fe78d",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_HanlinHostCapabilityAuthority",
+      "path": "AI_HLY/Downstream/HostServices/Capabilities/HanlinHostCapabilityAuthority.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "45a2ed81868b2611f7bdc9758009051cc0e1be0b",
+      "bytes": 3782,
+      "sha256": "6f372d9093da79833936db07e72b33a806f5ab43a59338c938f4424ec9ce70bf",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_HanlinExpoHostServicesAcceptanceTests",
+      "path": "AI_HLYTests/HanlinExpoHostServicesAcceptanceTests.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "136298d243a36274977f58f93a822417ecd555db",
+      "bytes": 18534,
+      "sha256": "b9d463b6fdddd37feb857a077d739ea87ff668be7f2e28b57c8bd557609ec0f0",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_HanlinWidgetHostAction",
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetHostAction.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "41a89b031766e6f24734a771a597db301b183d0e",
+      "bytes": 15045,
+      "sha256": "f8d8ee315d7af478129a32cbd653a21cd76c7a5ba839985d09d469b6bc5664ad",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_factoryWidgetHostAction",
+      "path": null,
+      "ref": null,
+      "gitBlob": "19ee4c67491ff3be061f85b551306473b06a786f",
+      "bytes": 15077,
+      "sha256": "be6dc05655572a282c60899858208fd49756473595de2852f274a8be3763625b",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_HanlinMiniAppHost",
+      "path": "AI_HLY/Downstream/MiniApps/HanlinMiniAppHost.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "d08395c6c41e3b7b7ee0017bbe1f3f4d1442f88c",
+      "bytes": 21984,
+      "sha256": "0f19aee0d55b90cc3d38eecbb50b64357d3ec5968ca198ebec5825f85ef339ea",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_factoryMiniAppHost",
+      "path": null,
+      "ref": null,
+      "gitBlob": "035411e01503547e7aa0506ac8286b4795a227fd",
+      "bytes": 23337,
+      "sha256": "0e97b458e753dfaad9ccdcd03300fe6a6278cdb31160264c10b868ab23b4cd07",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318_RootPackage",
+      "path": "Package.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "14b6d5774b84f52389ee85c20432ea1205c4c2cb",
+      "bytes": 103253,
+      "sha256": "c02935d93f271f1846a67d08bac20344e25fe98b94738f48ce12add805b803d5",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_b318CrossApp",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+      "gitBlob": "4b44fc27cd82646fb07c6c8e37e5e3896d987209",
+      "bytes": 17662,
+      "sha256": "836ae3bbd6fe646b74a43eb420f1296140b2e9c09ff7c50e229f8ab5fcfbf718",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_CrossApp11e100",
+      "path": null,
+      "ref": null,
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_factoryParentPlatform",
+      "path": null,
+      "ref": null,
+      "gitBlob": "3c397a868a3590f48e96e1855f912267e4d65b6a",
+      "bytes": 202675,
+      "sha256": "9d08ce8b522327244072216f091a5d49119e6683a376b32533630b53d078813c",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_factoryParentExternal",
+      "path": null,
+      "ref": null,
+      "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_cancelPlatform",
+      "path": null,
+      "ref": null,
+      "gitBlob": "524b03a0e61a7a887a7c2a9d086de36352e0dfd1",
+      "bytes": 202638,
+      "sha256": "c8bf269f360c8c8665f3fa11dd3dc9973ac43a9a66b37d42c4bcd7686a9df5fb",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_cancelExternal",
+      "path": "AI_HLY/Downstream/ProductSplitIntegration/HanlinExternalMiniAppSession.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "1ec453c931f1f93ce2e4fdb1734fdf1a54b8273b",
+      "bytes": 21739,
+      "sha256": "225ec7b31515f28350589237db295d488ea3aa193660267d4154e26985a15516",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "key": "Notebook4_cancelCrossApp",
+      "path": "HanlinMiniAppsTests/CrossAppInvocationTests.swift",
+      "ref": "c67f58355e63eb28428c6443ee2bb1e2a116081c",
+      "gitBlob": "fe4b69244e7fa39658804d24c358a270c421ecd3",
+      "bytes": 40566,
+      "sha256": "11e10021a0361fceec66d9190139ef828ccd242a84733cd00175d0e4c41f04af",
+      "fullBodyFetchedAndHashVerified": true
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinChatUI/HanlinRichDocumentView.swift",
+      "gitBlob": "732970b239ab289748c3cc3df9027beafba2cf0d",
+      "bytes": 28577,
+      "sha256": "ba05fcd4d1c6a5314ef86cb2f9dc4acc2100e9d11ace43e97c99eaf1c2f31d79",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    },
+    {
+      "path": "Packages/HanlinPresentationSDK/Sources/HanlinRichUI/OpenUIRendererConfiguration.swift",
+      "gitBlob": "00fbca108c635987822cf2203715e2368b5c2888",
+      "bytes": 4913,
+      "sha256": "2aa38a3c541441d8c787c2cc83cacdf9b9db84d6a65276411b4dfcdc9ac12c82",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    },
+    {
+      "path": "Scripts/SDK/generate_manifest.py",
+      "gitBlob": "64082e5c9d42031335e609381aee48f329b3671c",
+      "bytes": 27167,
+      "sha256": "9a7dd1f7f4d8ac3cb1234299a8cd02d0ca196025023bdaf542a5c88dccab3448",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    },
+    {
+      "path": "Scripts/SDK/install.py",
+      "gitBlob": "019f556042a1bc44a934657a7def750649e7022d",
+      "bytes": 27917,
+      "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationContext.swift",
+      "gitBlob": "b20f68b4c52592fff8b04988e76b9d1e093ed4e2",
+      "bytes": 22611,
+      "sha256": "75843da438fd01a8a816a64c33f68efcb2164075b630c427359f33a48f6d9d88",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    },
+    {
+      "path": "AI_HLY/Downstream/SDK/HanlinApplicationLifecycle.swift",
+      "gitBlob": "64f0a800069ad664376f48968aa794f8466ba0e1",
+      "bytes": 3852,
+      "sha256": "c048fc2fff8707940b105686bed6c95e21959d99d8af1862a8c3e0d5b6eaae32",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    },
+    {
+      "path": "AI_HLY/Downstream/RuntimeCore/Core/HanlinApplicationRuntimeConfiguration.swift",
+      "gitBlob": "a71c1c7fa0ebdc3a357d3c0038db183283208231",
+      "bytes": 8570,
+      "sha256": "3f99953ec857cd7209a1532f1dcb8e54b15e832fc2eacfa611f2e272b5eec897",
+      "priorFullReadbackSource": "e3ca8f65def2e287e08a55018e36673cb70716cd"
+    }
+  ],
+  "historicalSourcePeer": {
+    "repository": "davidpovarsky/hanlin-ai",
+    "gitBlob": "3800df35e618faaa3f24d5344e84e35fe5a5a6a6",
+    "bytes": 20403,
+    "sha256": "faf41e272a9b85ca438f3dcfa6549f38bd3eb60327090fe46ed9246ba8a1cd82",
+    "status": "Earlier fec268 source peer; supporting findings reused only where independently joined to b318. Not a peer of this new 24e405 platform body."
+  },
+  "observations": {
+    "sourceCodeExecuted": false,
+    "astOrCompilerExecuted": false,
+    "testsExecuted": false,
+    "hostActions": 0,
+    "refsWritten": 0,
+    "worktreesChanged": 0,
+    "installedSDKChanged": false,
+    "grantsIssued": false,
+    "producerFixtureCreated": false,
+    "newSourceBlobsCreated": 1,
+    "patchCreated": true,
+    "nativeAcceptance": false
+  },
+  "remainingGates": [
+    "Independent review of these exact four bodies and complete patch/inverses.",
+    "Root's authorized composition integration to a new immutable producer identity.",
+    "Original selected-product/profile/runtime/Metro preparation for that identity, preserving the selected b318 media and process contracts.",
+    "Original native59/Factory10 and the separately authorized CrossApp test selection, with genuine discovery/results; no old-vector promotion.",
+    "Only after the owner acceptance gates may Root coordinate a Notebook consumer repin."
+  ],
+  "diagnosticBoundaries": [
+    "One speculative bridge path under Packages/HanlinMiniAppsSDK returned 404; the actual unchanged Package.swift and directory metadata identified Packages/HanlinMiniAppsBridge and both exact bodies were then fetched.",
+    "A broad recursive root-tree request had a connector Transport closed error; scoped actual root and untruncated AI_HLY/AI_HLYTests/HanlinMiniAppsTests subtree reads supplied all four exact path/mode/hash joins.",
+    "Initial preservation lookup for the parameterized thirteenth old test omitted its original @Test(arguments:) prefix; including that exact prefix independently matched the recorded complete 2147-byte span. No source correction resulted."
+  ]
+}

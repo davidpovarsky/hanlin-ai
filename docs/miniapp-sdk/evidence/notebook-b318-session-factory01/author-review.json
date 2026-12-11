@@ -1,0 +1,81 @@
+{
+  "schema": "original-notebook-four-path-author-readback-v1",
+  "status": "SOURCE_ONLY_PENDING_INDEPENDENT_REVIEW",
+  "repository": "davidpovarsky/hanlin-ai",
+  "author": "/root/shortcuts_source",
+  "baseCommit": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "baseTree": "191e546648975f640a6bb904dcf2c7b283fe5c5a",
+  "payloads": [
+    {
+      "role": "platform",
+      "gitBlob": "24e405b0a4dce807d14b4e052172b1b7c029222e",
+      "bytes": 202736,
+      "sha256": "6c4997501a31fb442b1de51303c04beb5ef427b375a97b58d044ddc7b752462b",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "provider",
+      "gitBlob": "c36f436651a4058454f848407c0334694e9b3796",
+      "bytes": 10087,
+      "sha256": "29855b4e9d3e908219829654255e40bed2d16d83e7199a38c78951e64f3bb278",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "externalSession",
+      "gitBlob": "fcb5ad403391661e8ddf75152c20e5d17b5a12eb",
+      "bytes": 21778,
+      "sha256": "85abc7918f9e6078e84d6855f9bed5f729b35ba489499d366370b4cc4559ddb1",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "compositionTests",
+      "gitBlob": "e5ede47880e38693fa628ad345c7a4a63e22b513",
+      "bytes": 43265,
+      "sha256": "733c6d2aab6480364b3515ddaa32c17da61fa56b1f407bfb9dde829518502911",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "patch",
+      "gitBlob": "4b548266e24483dc736bdb368ae6d8ef9ae4333c",
+      "bytes": 55321,
+      "sha256": "ff53002323a17f71cfd6dfd2e1c89bd65ff41436276715853648693b2a558aba",
+      "fullReadbackExact": true
+    },
+    {
+      "role": "source-receipt",
+      "gitBlob": "2f239feb5eecb46174c44f9673eeccdeb55751e4",
+      "bytes": 129380,
+      "sha256": "d4cff5ded5c3fa06fb15e7c0c3679eda3b0ca33d1ea0c4b07af0662e9f4fafdc",
+      "fullReadbackExact": true
+    }
+  ],
+  "payloadCount": 6,
+  "payloadBytes": 462567,
+  "allFullRemoteBodiesExact": true,
+  "verification": {
+    "fourExactBasePathModeBlobJoins": true,
+    "sequentialOriginalHunkGroups": 45,
+    "strictPatchHunks": 46,
+    "allFourWholeForwardAndReverse": true,
+    "all13OriginalCompositionMethodsExact": true,
+    "tenOriginalFactoryMethodsReusedExactly": true,
+    "c67BoundCallerGuardAndHandoffIncluded": true,
+    "old12CrossAppMethodsUnchanged": true,
+    "laterEightCrossAppMethodsNotApplied": true
+  },
+  "scope": {
+    "candidateCommit": null,
+    "candidateTree": null,
+    "sourcePathsChanged": 4,
+    "packageOrProfileChanged": false,
+    "consumerPinChanged": false,
+    "installedSDKChanged": false,
+    "producerFixtureGenerated": false,
+    "hostActions": 0,
+    "testsRun": 0,
+    "refsWritten": 0,
+    "nativeAcceptance": false,
+    "grants": false
+  },
+  "nextOwner": "Root reviews and chooses integration; no independent peer verdict is inferred by this author snapshot."
+}

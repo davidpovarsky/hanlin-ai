@@ -210,7 +210,8 @@ public extension HanlinMiniAppsServices {
     /// Reuses its catalog, grants, installed registry and launch implementation.
     @MainActor
     static func connectedToHanlin() -> Self {
-        .connected(to: HanlinMiniAppsProvider())
+        .connected(to: HanlinMiniAppsProvider(
+            platform: HanlinScriptingPlatform.shared.makeMiniAppSession()))
     }
 }
 
