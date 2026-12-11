@@ -28,4 +28,4 @@ This document outlines the automated and manual verification procedures for the 
    - Verify task completion gating (tasks without physical device proof remain open).
 
 ## 3. Branch Diagnostic Tool
-Run `tools/ai-team/ensure-team.ps1 -Check` to verify configuration integrity on any branch.
+Run `Tools/ai-team/ensure-team.ps1 -Check` to verify configuration integrity on any branch.

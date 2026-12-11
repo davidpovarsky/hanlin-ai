@@ -26,4 +26,4 @@
 - `gemini/prompt-01`
 
 ## Future Branch Inheritance
-All future branches created from `codex/agent-skills-embedded-results` or `main` automatically inherit this configuration. Older branches can be checked with `tools/ai-team/ensure-team.ps1 -Check`.
+All future branches created from `codex/agent-skills-embedded-results` or `main` automatically inherit this configuration. Older branches can be checked with `Tools/ai-team/ensure-team.ps1 -Check`.

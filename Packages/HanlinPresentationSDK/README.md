@@ -23,7 +23,7 @@ network backend. The original Hanlin app imports these canonical implementations
   rich media; see [the A2UI entry points below](#original-a2ui-and-rich-media).
 - `HanlinMiniAppsUI`: the original independent `HanlinMiniAppsLibrary` and
   `HanlinMiniAppsServices`. The current rich catalog and runtime-aware companion
-  composition belong to `HanlinApplication`; see [the MiniApps guide](../../Docs/SDK/HanlinMiniAppsSourceOwnership.md).
+  composition belong to `HanlinApplication`; see [the MiniApps guide](../../docs/SDK/HanlinMiniAppsSourceOwnership.md).
 
 Hanlin imports the canonical `HanlinMarkdownView`, A2UI renderer and rich-result
 owners from these products. Its former UI implementation paths are aliases or
