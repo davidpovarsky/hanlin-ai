@@ -46,6 +46,19 @@ extension HanlinAppleCapabilityCatalog {
             var request = object(fields, required: required)
             if operation == .requestSelection {
                 request["dependentRequired"] = ["width": ["height"], "height": ["width"]]
+                request["if"] = [
+                    "properties": ["backend": ["const": "replayKit"]],
+                    "required": ["backend"]
+                ] as [String: Any]
+                request["then"] = [
+                    "properties": [
+                        "source": ["const": "currentApplication"],
+                        "allowsBackgroundCapture": ["const": false],
+                        "capturesAudio": ["const": false],
+                        "showsMicrophoneControl": ["const": false]
+                    ],
+                    "not": ["anyOf": [["required": ["width"]], ["required": ["height"]]]]
+                ] as [String: Any]
             }
             var responseFields: [String: Any] = ["operation": constant, "status": ["$ref": "#/$defs/HanlinScreenCaptureStatus"]]
             var responseRequired = ["operation", "status"]
