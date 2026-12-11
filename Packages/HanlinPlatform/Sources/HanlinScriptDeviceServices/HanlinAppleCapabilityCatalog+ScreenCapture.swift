@@ -43,7 +43,10 @@ extension HanlinAppleCapabilityCatalog {
             if operation == .requestSelection { required.append("source") }
             if ![.capabilities, .requestSelection, .status].contains(operation) { required.append("sessionID") }
             if operation == .exportClip { required.append("durationSeconds") }
-            let request = object(fields, required: required)
+            var request = object(fields, required: required)
+            if operation == .requestSelection {
+                request["dependentRequired"] = ["width": ["height"], "height": ["width"]]
+            }
             var responseFields: [String: Any] = ["operation": constant, "status": ["$ref": "#/$defs/HanlinScreenCaptureStatus"]]
             var responseRequired = ["operation", "status"]
             if operation == .capabilities {
