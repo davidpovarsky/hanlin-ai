@@ -1,0 +1,930 @@
+{
+  "kind": "OriginalShareSystemLabCoherentSDKProfileSourceReceipt",
+  "schemaVersion": 1,
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedHanlinBase": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+  "canonicalSDKCommit": "580beb56669020ad9771ee669d3dd78df8c791a9",
+  "author": {
+    "task": "/root/miniapps_share",
+    "mode": "SUBAGENT"
+  },
+  "scope": "Two original source files only; no host, import, AST, test, CI, checkout, tree, commit or ref operation.",
+  "sourceStatus": "SOURCE_ONLY_NOT_RUN",
+  "finding": "The original adapter rejects canonical SDK580 because its generator and project SHA values differ from the sole supported1f1 seven-input profile. It rejects before output writes.",
+  "change": "Keep the complete original SDK_INPUTS unchanged, add one complete profile for the exact current generator/project pair, and require all seven fields of any single profile. Preserve full checkout HEAD/Git-byte/mode validation and every later input/output/producer gate.",
+  "products": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+      "original": {
+        "gitBlob": "990cc77e026d5d26ebf72cb676a376569d478598",
+        "bytes": 14873,
+        "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9"
+      },
+      "candidate": {
+        "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+        "bytes": 15397,
+        "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+      },
+      "fullReadbackExact": true
+    },
+    {
+      "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "original": {
+        "gitBlob": "4bc3da95ba5954341e259674d3ae708e7f69c3be",
+        "bytes": 30449,
+        "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c"
+      },
+      "candidate": {
+        "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+        "bytes": 43798,
+        "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+      },
+      "fullReadbackExact": true
+    }
+  ],
+  "patch": {
+    "gitBlob": "b2964acaa33fd222cec0a2cdc5b016a20861edcd",
+    "bytes": 16561,
+    "sha256": "5cfefb0a26edec5d10157f20f37fcf5b0ba3690162e2dcc33849ea9359434668"
+  },
+  "inverse": {
+    "encoding": "UTF-8; original texts are ASCII so offsets also equal byte offsets",
+    "order": "For each file remove/replace groups in descending afterOffset; restores exact original body. Forward uses descending beforeOffset.",
+    "groups": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+        "before": {
+          "gitBlob": "990cc77e026d5d26ebf72cb676a376569d478598",
+          "bytes": 14873,
+          "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9"
+        },
+        "after": {
+          "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+          "bytes": 15397,
+          "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+        },
+        "edits": [
+          {
+            "beforeOffset": 1793,
+            "afterOffset": 1793,
+            "beforeText": "",
+            "afterText": "# Match one complete original input profile; never combine hashes across releases.\n# The second profile is canonical SDK580beb56669020ad9771ee669d3dd78df8c791a9.\nSDK_INPUT_PROFILES = (\n    SDK_INPUTS,\n    {\n        **SDK_INPUTS,\n        \"Examples/ActionsLab/generate.py\": \"94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b\",\n        \"Examples/ActionsLab/project.yml\": \"a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185\",\n    },\n)\n"
+          },
+          {
+            "beforeOffset": 6412,
+            "afterOffset": 6872,
+            "beforeText": "    for relative, expected in SDK_INPUTS.items():\n        if sdk_inputs.get(relative, {}).get(\"sha256\") != expected:\n            raise ValueError(\"Unsupported or missing original SDK input: \" + relative)\n",
+            "afterText": "    if not any(\n        all(sdk_inputs.get(relative, {}).get(\"sha256\") == expected\n            for relative, expected in profile.items())\n        for profile in SDK_INPUT_PROFILES\n    ):\n        raise ValueError(\"Unsupported or incomplete original SDK input profile\")\n"
+          }
+        ]
+      },
+      {
+        "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+        "before": {
+          "gitBlob": "4bc3da95ba5954341e259674d3ae708e7f69c3be",
+          "bytes": 30449,
+          "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c"
+        },
+        "after": {
+          "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+          "bytes": 43798,
+          "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+        },
+        "edits": [
+          {
+            "beforeOffset": 16797,
+            "afterOffset": 16797,
+            "beforeText": "",
+            "afterText": "# Exact changed inputs from canonical SDK580; the other five match SDK1f1.\n# These are inert source data, used only in the existing temporary Git fixtures.\nSDK580_PREPARATION_FIXTURE = {\n    **SDK_PREPARATION_FIXTURE,\n    'Examples/ActionsLab/generate.py': r'''#!/usr/bin/env python3\nfrom pathlib import Path\nimport shutil, subprocess, sys\nimport json, re\n\ndef read_catalog(path):\n    # The canonical catalogs use this finite quoted-row grammar, also covered\n    # by the original host-install resource tests.\n    translations = {}\n    for number, line in enumerate(path.read_text(encoding=\"utf-8\").splitlines(), 1):\n        if not line.strip():\n            continue\n        row = re.fullmatch(r'^(\"(?:[^\"\\\\]|\\\\.)*\")\\s*=\\s*(\"(?:[^\"\\\\]|\\\\.)*\");$', line)\n        if row is None:\n            raise ValueError(f\"{path}:{number}: malformed localization row\")\n        key, value = (json.loads(token) for token in row.groups())\n        if key in translations:\n            raise ValueError(f\"{path}:{number}: duplicate localization key {key!r}\")\n        translations[key] = value\n    return translations\n\nhere=Path(__file__).resolve().parent\nintegration=here.parent.parent/'HostIntegration'\n# Validate and encode the complete host catalog before any Generated mutation.\ntranslations = read_catalog(\n    here.parent.parent / \"Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings\"\n)\nfor key, value in read_catalog(integration / \"Localization/he.lproj/Localizable.strings\").items():\n    if key in translations and translations[key] != value:\n        raise ValueError(f\"conflicting localization key {key!r}\")\n    translations[key] = value\nlocalization = \"\".join(\n    json.dumps(key, ensure_ascii=False) + \" = \" + json.dumps(value, ensure_ascii=False) + \";\\n\"\n    for key, value in translations.items()\n).encode(\"utf-8\")\ng=here/'Generated'\nextensions = [\n ('ComposeShare','AIComposeShareViewController.swift','ComposeShare-Info.plist'),\n ('ComposeAction','AIComposeActionViewController.swift','ComposeAction-Info.plist'),\n ('SpotlightPreview','SpotlightPreviewViewController.swift','SpotlightPreview-Info.plist')]\n# Preflight every additional generated destination before the host installer\n# writes any bindings. Keep the original installer's path-alias refusal.\ndirectories = [g, g/'Host', *(g/module for module,_,_ in extensions), g/'Host'/'he.lproj']\nfiles = [\n path for module,template,_ in extensions\n for path in (g/module/template, g/module/'Info.plist')\n] + [g/'Host'/'he.lproj'/'Localizable.strings']\nfor path in directories + files:\n absolute = path.absolute()\n for component in reversed((absolute, *absolute.parents)):\n  if component.is_symlink():\n   raise SystemExit(\"Refusing a symlink in an ActionsLab generated destination: \" + str(component))\n if path.exists():\n  if path in directories and not path.is_dir():\n   raise SystemExit(\"Refusing a non-directory ActionsLab generated destination: \" + str(path))\n  if path in files and not path.is_file():\n   raise SystemExit(\"Refusing a non-regular ActionsLab generated output: \" + str(path))\nsubprocess.run([sys.executable,str(integration/'install.py'),str(g/'Host'),'--modules','all'],check=True)\nfor module,template,info in extensions:\n out=g/module\n out.mkdir(parents=True,exist_ok=True)\n shutil.copyfile(integration/'Extensions'/(template+'.template'),out/template)\n shutil.copyfile(integration/'Extensions'/info,out/'Info.plist')\nloc=g/'Host'/'he.lproj'\nloc.mkdir(parents=True,exist_ok=True)\n(loc/'Localizable.strings').write_bytes(localization)\nsubprocess.run(['xcodegen','generate','--spec',str(here/'project.yml')],cwd=here,check=True)\n''',\n    'Examples/ActionsLab/project.yml': r'''name: iTorahActionsLab\noptions:\n  bundleIdPrefix: com.itorah\n  deploymentTarget:\n    iOS: \"27.0\"\npackages:\n  iTorahShortcutsKit:\n    path: ../..\nsettings:\n  base:\n    SWIFT_VERSION: \"5.0\"\n    TARGETED_DEVICE_FAMILY: \"1,2\"\n    MARKETING_VERSION: \"0.2.0\"\n    CURRENT_PROJECT_VERSION: \"1\"\n    ITORAH_APP_GROUP: group.com.itorah.shortcuts.kit.actions.qa\n    ITORAH_HOST_NAMESPACE: com.itorah.shortcuts.kit.actionslab\ntargets:\n  ActionsLab:\n    type: application\n    platform: iOS\n    sources: [Sources, Generated/Host]\n    dependencies:\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsKit\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsActions\n      - target: ComposeShare\n      - target: ComposeAction\n      - target: SpotlightPreview\n    scheme:\n      testTargets: [ActionsSystemTests]\n      environmentVariables:\n        ITORAH_ACTIONS_TEST_BUNDLE_IDENTIFIER: \"$(PRODUCT_BUNDLE_IDENTIFIER)\"\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab\n        PRODUCT_NAME: ActionsLab\n        INFOPLIST_FILE: Info.plist\n        GENERATE_INFOPLIST_FILE: YES\n        INFOPLIST_KEY_UILaunchScreen_Generation: YES\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\n  ActionsSecondHost:\n    type: application\n    platform: iOS\n    sources: [Sources, Generated/Host]\n    dependencies:\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsKit\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsActions\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionssecondhost\n        PRODUCT_NAME: ActionsSecondHost\n        ITORAH_HOST_NAMESPACE: com.itorah.shortcuts.kit.actionssecondhost\n        INFOPLIST_FILE: Info.plist\n        GENERATE_INFOPLIST_FILE: YES\n        INFOPLIST_KEY_UILaunchScreen_Generation: YES\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\n  ComposeShare:\n    type: app-extension\n    platform: iOS\n    sources: [Generated/ComposeShare]\n    dependencies:\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsActions\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.ComposeShare\n        INFOPLIST_FILE: Generated/ComposeShare/Info.plist\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\n        APPLICATION_EXTENSION_API_ONLY: YES\n  ComposeAction:\n    type: app-extension\n    platform: iOS\n    sources: [Generated/ComposeAction]\n    dependencies:\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsActions\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.ComposeAction\n        INFOPLIST_FILE: Generated/ComposeAction/Info.plist\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\n        APPLICATION_EXTENSION_API_ONLY: YES\n  SpotlightPreview:\n    type: app-extension\n    platform: iOS\n    sources: [Generated/SpotlightPreview]\n    dependencies:\n      - package: iTorahShortcutsKit\n        product: iTorahShortcutsActions\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.SpotlightPreview\n        INFOPLIST_FILE: Generated/SpotlightPreview/Info.plist\n        CODE_SIGN_ENTITLEMENTS: Group.entitlements\n        APPLICATION_EXTENSION_API_ONLY: YES\n  ActionsSystemTests:\n    type: bundle.ui-testing\n    platform: iOS\n    sources: [SystemTests]\n    dependencies:\n      - target: ActionsLab\n    settings:\n      base:\n        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.tests\n        GENERATE_INFOPLIST_FILE: YES\n        TEST_TARGET_NAME: ActionsLab\n        FRAMEWORK_SEARCH_PATHS: \"$(inherited) $(PLATFORM_DIR)/Developer/Library/Frameworks\"\n        OTHER_LDFLAGS: \"$(inherited) -framework AppIntentsTesting\"\n''',\n}\n\n\n"
+          },
+          {
+            "beforeOffset": 30401,
+            "afterOffset": 37815,
+            "beforeText": "",
+            "afterText": "\n    def commit_sdk_inputs(self, arguments, replacements):\n        sdk = arguments[\"sdk_root\"]\n        for name, text in replacements.items():\n            path = sdk / name\n            if text is None:\n                path.unlink()\n            else:\n                path.write_bytes(text.encode())\n        subprocess.run([\"git\", \"-C\", str(sdk), \"add\", \"--all\"], check=True)\n        subprocess.run([\n            \"git\", \"-C\", str(sdk), \"-c\", \"user.name=Fixture\",\n            \"-c\", \"user.email=fixture@example.invalid\", \"-c\", \"commit.gpgsign=false\",\n            \"commit\", \"-qm\", \"Exact SDK preparation profile\",\n        ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)\n        arguments[\"sdk_revision\"] = self.adapter.git(sdk, \"rev-parse\", \"HEAD\").decode().strip()\n\n    def test_optional_preparation_accepts_complete_sdk580_profile(self):\n        arguments = self.make_fixture()\n        self.commit_sdk_inputs(arguments, SDK580_PREPARATION_FIXTURE)\n        sdk = arguments[\"sdk_root\"]\n        hanlin = arguments[\"hanlin_root\"]\n        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))\n        receipt = self.adapter.prepare_actions_lab(**arguments)\n        output = arguments[\"output\"]\n        self.assertEqual(receipt[\"sdkRevision\"], arguments[\"sdk_revision\"])\n        self.assertEqual(\n            {name: row[\"sha256\"] for name, row in receipt[\"sdkInputs\"].items()},\n            {name: hashlib.sha256(text.encode()).hexdigest()\n             for name, text in SDK580_PREPARATION_FIXTURE.items()},\n        )\n        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)\n        self.assertEqual(receipt, json.loads((output / \"PREPARATION.json\").read_text()))\n        self.assertFalse(receipt[\"producerExecuted\"])\n        self.assertFalse(receipt[\"buildExecuted\"])\n        self.assertFalse(receipt[\"systemTestsExecuted\"])\n        self.assertEqual(hashlib.sha256((output / \"ActionsLabApp.swift\").read_bytes()).hexdigest(),\n                         \"edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557\")\n        overlay = json.loads((output / \"project.json\").read_text())\n        lab = sdk / \"Examples/ActionsLab\"\n        self.assertEqual(overlay[\"include\"],\n                         [{\"path\": str(lab / \"project.yml\"), \"relativePaths\": True}])\n        self.assertEqual(receipt[\"commands\"][2:],\n                         [{\"argv\": [sys.executable, str(lab / \"generate.py\")], \"cwd\": str(lab)},\n                          {\"argv\": [\"xcodegen\", \"generate\", \"--spec\", str(output / \"project.json\"),\n                                    \"--project\", str(lab)], \"cwd\": str(lab)}])\n        self.assertFalse((output / \"Vendor\").exists())\n        self.assertFalse(arguments[\"native_cache\"].exists())\n        self.assertFalse((lab / \"Generated/Host\").exists())\n\n    def test_optional_preparation_rejects_mixed_sdk_profiles_before_writes(self):\n        for changed in (\"Examples/ActionsLab/generate.py\", \"Examples/ActionsLab/project.yml\"):\n            with self.subTest(changed=changed):\n                arguments = self.make_fixture()\n                self.commit_sdk_inputs(arguments, {changed: SDK580_PREPARATION_FIXTURE[changed]})\n                before = (self.tracked_bytes(arguments[\"sdk_root\"]),\n                          self.tracked_bytes(arguments[\"hanlin_root\"]))\n                with self.assertRaises(ValueError):\n                    self.adapter.prepare_actions_lab(**arguments)\n                self.assertEqual((self.tracked_bytes(arguments[\"sdk_root\"]),\n                                  self.tracked_bytes(arguments[\"hanlin_root\"])), before)\n                self.assertFalse(arguments[\"output\"].exists())\n                self.assertFalse((arguments[\"sdk_root\"] / \"Examples/ActionsLab/Generated\").exists())\n\n    def test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles(self):\n        for profile_name, profile in ((\"SDK1f1\", SDK_PREPARATION_FIXTURE),\n                                      (\"SDK580\", SDK580_PREPARATION_FIXTURE)):\n            for missing in profile:\n                with self.subTest(profile=profile_name, missing=missing):\n                    arguments = self.make_fixture()\n                    self.commit_sdk_inputs(arguments, {**profile, missing: None})\n                    before = (self.tracked_bytes(arguments[\"sdk_root\"]),\n                              self.tracked_bytes(arguments[\"hanlin_root\"]))\n                    with self.assertRaises(ValueError):\n                        self.adapter.prepare_actions_lab(**arguments)\n                    self.assertEqual((self.tracked_bytes(arguments[\"sdk_root\"]),\n                                      self.tracked_bytes(arguments[\"hanlin_root\"])), before)\n                    self.assertFalse(arguments[\"output\"].exists())\n                    self.assertFalse((arguments[\"sdk_root\"] / \"Examples/ActionsLab/Generated\").exists())\n        for dirty in (\"Examples/ActionsLab/generate.py\", \"Examples/ActionsLab/project.yml\"):\n            with self.subTest(profile=\"SDK580\", dirty=dirty):\n                arguments = self.make_fixture()\n                self.commit_sdk_inputs(arguments, SDK580_PREPARATION_FIXTURE)\n                path = arguments[\"sdk_root\"] / dirty\n                path.write_bytes(path.read_bytes() + b\"\\n# uncommitted profile change\\n\")\n                before = (self.tracked_bytes(arguments[\"sdk_root\"]),\n                          self.tracked_bytes(arguments[\"hanlin_root\"]))\n                with self.assertRaisesRegex(ValueError, \"Source differs from the requested revision\"):\n                    self.adapter.prepare_actions_lab(**arguments)\n                self.assertEqual((self.tracked_bytes(arguments[\"sdk_root\"]),\n                                  self.tracked_bytes(arguments[\"hanlin_root\"])), before)\n                self.assertFalse(arguments[\"output\"].exists())\n                self.assertFalse((arguments[\"sdk_root\"] / \"Examples/ActionsLab/Generated\").exists())\n\n"
+          }
+        ]
+      }
+    ],
+    "wholeReverseExact": true,
+    "strictPatchHunks": 4,
+    "strictPatchForwardExact": true
+  },
+  "authenticatedSDKProfiles": {
+    "originalRepository": "davidpovarsky/iTorahShortcutsKit",
+    "originalCommit": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+    "currentCommit": "580beb56669020ad9771ee669d3dd78df8c791a9",
+    "sevenExactFixtureBodiesPerProfile": true,
+    "rows": [
+      {
+        "path": "Package.swift",
+        "original": {
+          "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+          "bytes": 539,
+          "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"
+        },
+        "current": {
+          "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+          "bytes": 539,
+          "sha256": "4ec9bd793dcf3fca0e1a79dff942cb578f5b6a81c19418cfb34cd8a42cd5375e"
+        },
+        "changed": false
+      },
+      {
+        "path": "HostIntegration/install.py",
+        "original": {
+          "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+          "bytes": 1994,
+          "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e"
+        },
+        "current": {
+          "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+          "bytes": 1994,
+          "sha256": "948c5bdf21c78ec057040411617487a0bfddeafbc805e873bc4f060287c7d45e"
+        },
+        "changed": false
+      },
+      {
+        "path": "Examples/ActionsLab/generate.py",
+        "original": {
+          "gitBlob": "d8f19d9609dac0a0660d0217d30776cda50be1d9",
+          "bytes": 2381,
+          "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704"
+        },
+        "current": {
+          "gitBlob": "25f1a6d68f80364df2c49502d567f3d771391627",
+          "bytes": 3344,
+          "sha256": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b"
+        },
+        "changed": true
+      },
+      {
+        "path": "Examples/ActionsLab/project.yml",
+        "original": {
+          "gitBlob": "540f0b736dfb9a8fa3a2cc52d563e2c906bb2318",
+          "bytes": 3646,
+          "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe"
+        },
+        "current": {
+          "gitBlob": "419e8cdd953aedc7d6df6beb85d5ab1cb3d2d935",
+          "bytes": 3752,
+          "sha256": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185"
+        },
+        "changed": true
+      },
+      {
+        "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+        "original": {
+          "gitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491",
+          "bytes": 2051,
+          "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b"
+        },
+        "current": {
+          "gitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491",
+          "bytes": 2051,
+          "sha256": "413773b8d29eb45db9935dde92cc26584142c7c7dbaaa60f71c8856d7f8b889b"
+        },
+        "changed": false
+      },
+      {
+        "path": "Examples/ActionsLab/Info.plist",
+        "original": {
+          "gitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+          "bytes": 1161,
+          "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7"
+        },
+        "current": {
+          "gitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+          "bytes": 1161,
+          "sha256": "29fa63d5d8051c34afd5716c20383a73c69230ab7671d8d3bbe1efb8648666d7"
+        },
+        "changed": false
+      },
+      {
+        "path": "Examples/ActionsLab/Group.entitlements",
+        "original": {
+          "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+          "bytes": 296,
+          "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+        },
+        "current": {
+          "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+          "bytes": 296,
+          "sha256": "fafc2ed1ace17c13faa3bc7938a00ac3e6579093918c95143087b8a41f3011ad"
+        },
+        "changed": false
+      }
+    ]
+  },
+  "actualSDKTree": {
+    "repository": "davidpovarsky/iTorahShortcutsKit",
+    "commit": "580beb56669020ad9771ee669d3dd78df8c791a9",
+    "api": "https://api.github.com/repos/davidpovarsky/iTorahShortcutsKit/git/trees/580beb56669020ad9771ee669d3dd78df8c791a9?recursive=1",
+    "truncated": false,
+    "selectedFiles": 44,
+    "selectedBytes": 288418,
+    "selectors": [
+      "Package.swift",
+      "Sources",
+      "HostIntegration",
+      "Examples/ActionsLab"
+    ],
+    "files": [
+      {
+        "path": "Examples/ActionsLab/Group.entitlements",
+        "gitMode": "100644",
+        "gitBlob": "3c6c91362e29af0add8950a92f3a67fb5f1c5403",
+        "bytes": 296
+      },
+      {
+        "path": "Examples/ActionsLab/Info.plist",
+        "gitMode": "100644",
+        "gitBlob": "be7e9fd74be7317e792562e72cb8b06816d23d9b",
+        "bytes": 1161
+      },
+      {
+        "path": "Examples/ActionsLab/Sources/ActionsChecks.swift",
+        "gitMode": "100644",
+        "gitBlob": "97799a9d4b5deca15de36032570e74f9f91afea9",
+        "bytes": 33650
+      },
+      {
+        "path": "Examples/ActionsLab/Sources/ActionsLabApp.swift",
+        "gitMode": "100644",
+        "gitBlob": "dbf720edc909f87d6af34ce4397d9c0a68a1f491",
+        "bytes": 2051
+      },
+      {
+        "path": "Examples/ActionsLab/SystemTests/ActionsSystemTests.swift",
+        "gitMode": "100644",
+        "gitBlob": "1ae89e79458f059445704327f8795cb03ce152de",
+        "bytes": 4657
+      },
+      {
+        "path": "Examples/ActionsLab/generate.py",
+        "gitMode": "100644",
+        "gitBlob": "25f1a6d68f80364df2c49502d567f3d771391627",
+        "bytes": 3344
+      },
+      {
+        "path": "Examples/ActionsLab/project.yml",
+        "gitMode": "100644",
+        "gitBlob": "419e8cdd953aedc7d6df6beb85d5ab1cb3d2d935",
+        "bytes": 3752
+      },
+      {
+        "path": "HostIntegration/Compose.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "65222b8a8a5badc9771cde2764207e3ce5e0148d",
+        "bytes": 1878
+      },
+      {
+        "path": "HostIntegration/Devices.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "1b3c5eca205824b52f02c450ff603a97637eaad5",
+        "bytes": 4875
+      },
+      {
+        "path": "HostIntegration/Diagnostics.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "1d20fda04d3596b18c25be45f8069b10683cc21b",
+        "bytes": 1101
+      },
+      {
+        "path": "HostIntegration/Extensions/AIComposeActionViewController.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "eca1e32193126a3b1aa12c5c2722c910a5de2a06",
+        "bytes": 7481
+      },
+      {
+        "path": "HostIntegration/Extensions/AIComposeShareViewController.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "aa9b13e4712361912b7400fc5fd20355edaeae14",
+        "bytes": 2415
+      },
+      {
+        "path": "HostIntegration/Extensions/ComposeAction-Info.plist",
+        "gitMode": "100644",
+        "gitBlob": "acf6a80a413f4c32bf61916ef1bdcae617204b2b",
+        "bytes": 1921
+      },
+      {
+        "path": "HostIntegration/Extensions/ComposeShare-Info.plist",
+        "gitMode": "100644",
+        "gitBlob": "f4485e8819b4b70e0efaebe6a6f35dda839db6ab",
+        "bytes": 1916
+      },
+      {
+        "path": "HostIntegration/Extensions/SpotlightPreview-Info.plist",
+        "gitMode": "100644",
+        "gitBlob": "87fca085e9ec6c0439a427d5e2e2995cc6b515bb",
+        "bytes": 1444
+      },
+      {
+        "path": "HostIntegration/Extensions/SpotlightPreviewViewController.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "3a6e745e7120d8ee40d7da859879e9ecca84c83a",
+        "bytes": 2446
+      },
+      {
+        "path": "HostIntegration/HostBindings.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "25025c00e20403f24e8d0545288a55b9f120735d",
+        "bytes": 28571
+      },
+      {
+        "path": "HostIntegration/Localization/he.lproj/Localizable.strings",
+        "gitMode": "100644",
+        "gitBlob": "5d9bcec12e80c5d566b3dfd134d1d7a7f64a02a0",
+        "bytes": 4086
+      },
+      {
+        "path": "HostIntegration/NativeData.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "fefc7fc2c7cd539f70d5710d8d8d46c83e1c2c76",
+        "bytes": 5026
+      },
+      {
+        "path": "HostIntegration/Pickers.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "a6fd096d7c9ef132394c3c496ac69518cd7e0e39",
+        "bytes": 9559
+      },
+      {
+        "path": "HostIntegration/Snippets.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "46ad85c6a1626a45671031e0a7ebb1da101d7648",
+        "bytes": 4693
+      },
+      {
+        "path": "HostIntegration/Spotlight.swift.template",
+        "gitMode": "100644",
+        "gitBlob": "b615aa027c35f19877b67538a5359dadfd768a5c",
+        "bytes": 1185
+      },
+      {
+        "path": "HostIntegration/install.py",
+        "gitMode": "100644",
+        "gitBlob": "526c6ded500150988cb556b817f1931b8a890b08",
+        "bytes": 1994
+      },
+      {
+        "path": "Package.swift",
+        "gitMode": "100644",
+        "gitBlob": "3bbef116b038d81a7a5550fa6fe35db09e3a7e13",
+        "bytes": 539
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/AIComposeInputController.swift",
+        "gitMode": "100644",
+        "gitBlob": "7809c9fb52950cf7a2a255fde7eecac735137a2b",
+        "bytes": 12248
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/ActionDiagnostics.swift",
+        "gitMode": "100644",
+        "gitBlob": "c4b923a23f8c2d00a4a010db0f43a7d0c57e6a08",
+        "bytes": 2300
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/ActionStorage.swift",
+        "gitMode": "100644",
+        "gitBlob": "4bb0e58ed5a27967a3b5d74f90c1650344e1aada",
+        "bytes": 8427
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/ConnectedDeviceCollector.swift",
+        "gitMode": "100644",
+        "gitBlob": "ffa88b008606d49f2cbff6b65b8bd4b7bb2ee734",
+        "bytes": 11682
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/ConnectedDeviceRecord.swift",
+        "gitMode": "100644",
+        "gitBlob": "a256f30c019e9f13ce40cd53e3513e1042f59ed6",
+        "bytes": 1929
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/MixedMenuIconRenderer.swift",
+        "gitMode": "100644",
+        "gitBlob": "dba002da46e445ba20a1355abc62838c1b789f02",
+        "bytes": 2910
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/MixedMenuParser.swift",
+        "gitMode": "100644",
+        "gitBlob": "a605dd23dd2ec8e677a2deb33c08966a5400cd8e",
+        "bytes": 7687
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/MixedMenuVCardBuilder.swift",
+        "gitMode": "100644",
+        "gitBlob": "ebf3c9862a309697de2c6bcb05b76b26780a628a",
+        "bytes": 3030
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/NativeData.swift",
+        "gitMode": "100644",
+        "gitBlob": "e8ab8fa1b60715c2a97c9c724d02f0263e661d5d",
+        "bytes": 7654
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/PickerEngine.swift",
+        "gitMode": "100644",
+        "gitBlob": "7afd4174ca1c4e445c856aab7a989934d0baf423",
+        "bytes": 8762
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/Presentation.swift",
+        "gitMode": "100644",
+        "gitBlob": "dee72369c41494c29227a84cd29339d3ac141c55",
+        "bytes": 4437
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/SharedComposeStore.swift",
+        "gitMode": "100644",
+        "gitBlob": "50b30c3fc8439a93e21d8d466220c87d5cef15eb",
+        "bytes": 9493
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/Spotlight.swift",
+        "gitMode": "100644",
+        "gitBlob": "deffb04f0e5964614f5107c165f2d637486941f9",
+        "bytes": 4237
+      },
+      {
+        "path": "Sources/iTorahShortcutsActions/UnifiedPickerParser.swift",
+        "gitMode": "100644",
+        "gitBlob": "9e0e6cad5024f2ef51d16365600f4adc4af029b8",
+        "bytes": 10689
+      },
+      {
+        "path": "Sources/iTorahShortcutsKit/Bridge.swift",
+        "gitMode": "100644",
+        "gitBlob": "ebdf90cd76108f74f53c5b4f09bf95472ab8c737",
+        "bytes": 16657
+      },
+      {
+        "path": "Sources/iTorahShortcutsKit/DiagnosticsView.swift",
+        "gitMode": "100644",
+        "gitBlob": "5ea581b0ffea248a5266ba5c42840a1dbef46683",
+        "bytes": 3733
+      },
+      {
+        "path": "Sources/iTorahShortcutsKit/Models.swift",
+        "gitMode": "100644",
+        "gitBlob": "2af862d86864316eaab0653e897372d71eaa7665",
+        "bytes": 14332
+      },
+      {
+        "path": "Sources/iTorahShortcutsKit/Resources/en.lproj/Localizable.strings",
+        "gitMode": "100644",
+        "gitBlob": "6868f0c07e380bf41a6af0f307120f4f5370b469",
+        "bytes": 8276
+      },
+      {
+        "path": "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings",
+        "gitMode": "100644",
+        "gitBlob": "57b4754b5bcf235d4ec398de0a48982a10900b5d",
+        "bytes": 9629
+      },
+      {
+        "path": "Sources/iTorahShortcutsKit/Storage.swift",
+        "gitMode": "100644",
+        "gitBlob": "73b008d651e8c976bc678d96e65a4eae12299da4",
+        "bytes": 10265
+      }
+    ],
+    "evidenceLimit": "Complete Git membership/mode/byte-count response read. Seven compatibility bodies fully fetched/hash-verified; no claim that all44 bodies were newly materialized or executed."
+  },
+  "compatibilityReview": {
+    "generator": {
+      "original": {
+        "repository": "davidpovarsky/iTorahShortcutsKit",
+        "path": "Examples/ActionsLab/generate.py",
+        "ref": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+        "gitBlob": "d8f19d9609dac0a0660d0217d30776cda50be1d9",
+        "bytes": 2381,
+        "sha256": "d093200aafa579bde9ef909eec96bd13e1dc33a27de01b9e1d98487fe3bfb704"
+      },
+      "current": {
+        "repository": "davidpovarsky/iTorahShortcutsKit",
+        "ref": "580beb56669020ad9771ee669d3dd78df8c791a9",
+        "path": "Examples/ActionsLab/generate.py",
+        "gitBlob": "25f1a6d68f80364df2c49502d567f3d771391627",
+        "bytes": 3344,
+        "sha256": "94835eac6651603893b4b25064da655a0d30924914129b73ba87eadca6afd25b"
+      },
+      "unchangedPrefixBeforeG": {
+        "bytes": 1560,
+        "sha256": "aceb3fb95b4231099315b98da8270fb17282c4bb02da1ce3a5b077b9ef11628c"
+      },
+      "delta": "Adds all generated directory/file/parent-symlink preflight before original HostIntegration install. Catalog parser/merge/encoding prefix, installer argv, extension list/copied source names, localization output and XcodeGen argv remain original.",
+      "currentSourceExecuted": false
+    },
+    "project": {
+      "original": {
+        "repository": "davidpovarsky/iTorahShortcutsKit",
+        "path": "Examples/ActionsLab/project.yml",
+        "ref": "1f1d8cdc7523b12baec3f85fc6c159535cb4e7b8",
+        "gitBlob": "540f0b736dfb9a8fa3a2cc52d563e2c906bb2318",
+        "bytes": 3646,
+        "sha256": "ae9a07730d2af59ff43f27cba01d3d1bf484851e55d4b3f33fd5e9d4e711fabe"
+      },
+      "current": {
+        "repository": "davidpovarsky/iTorahShortcutsKit",
+        "ref": "580beb56669020ad9771ee669d3dd78df8c791a9",
+        "path": "Examples/ActionsLab/project.yml",
+        "gitBlob": "419e8cdd953aedc7d6df6beb85d5ab1cb3d2d935",
+        "bytes": 3752,
+        "sha256": "a3ca5277087c1625d4fa9147aedf611fab1aad33c61605113e1d5fc841342185"
+      },
+      "onlyInsertion": "      environmentVariables:\n        ITORAH_ACTIONS_TEST_BUNDLE_IDENTIFIER: \"$(PRODUCT_BUNDLE_IDENTIFIER)\"\n",
+      "insertionBytes": 106,
+      "wholeRemovalRestoresOriginal": true,
+      "implication": "Original ActionsLab scheme passes its PRODUCT_BUNDLE_IDENTIFIER to its existing ActionsSystemTests. AppGroup, namespace, product bundle IDs, entitlement path and original targets remain exact. The adapter's separate HanlinShareSystemLab scheme still selects only HanlinShareSystemTests."
+    },
+    "unchangedSharedConfiguration": {
+      "appGroup": "group.com.itorah.shortcuts.kit.actions.qa",
+      "namespace": "SystemShareQA/3be487f3",
+      "hostBundle": "com.itorah.shortcuts.kit.actionslab",
+      "extensionBundle": "com.itorah.shortcuts.kit.actionslab.hanlinshare",
+      "uiTestBundle": "com.itorah.shortcuts.kit.actionslab.shareuitests",
+      "entitlements": "Examples/ActionsLab/Group.entitlements"
+    },
+    "futureQAIdentity": "Do not reuse or overwrite SDK6e592/0ea712 freshQA identity derivative. This source profile uses canonical580/project419 with its original app identities; future device/container ownership must be admitted separately."
+  },
+  "preservation": {
+    "originalSDKInputsExact": true,
+    "originalTestBytesPreservedByTwoInsertions": 30449,
+    "oldPortableMethodNames": [
+      "test_optional_adapter_has_one_shipping_owner",
+      "test_original_extension_generator_is_idempotent",
+      "test_stale_plain_share_dependency_is_rejected",
+      "test_adding_adapter_to_legacy_share_or_main_app_is_rejected",
+      "test_duplicate_adapter_declaration_is_rejected",
+      "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "test_optional_preparation_binds_original_targets_storage_and_producers",
+      "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+      "test_optional_preparation_refuses_occupied_or_overlapping_outputs"
+    ],
+    "currentPortableMethodCount": 12,
+    "originalMainFooterExact": true,
+    "allExistingSwiftFixturesUnchanged": true,
+    "originalUIAssertionsAnd11MethodsUnchanged": true,
+    "rawCheckoutValidationUnchanged": true,
+    "validationBeforeFirstWriteUnchanged": true,
+    "exclusiveOutputAndCacheRulesUnchanged": true,
+    "allFourOriginalProducerCommandsUnchanged": true,
+    "currentAPISourceReadset": [
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+        "path": "Packages/HanlinAppExtensionsSDK/Package.swift",
+        "gitBlob": "5d6981e20ffb710ef2610d767dc599dd75552a07",
+        "bytes": 4990,
+        "sha256": "d2ce9ce9ca4c7c824d4e77fa5dc21a2ec78d691f25b0133a8561f15643f348bd"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinPrepareMiniAppShareIntent.swift",
+        "gitBlob": "c50c7e53644f25f6d60d15004b495e98516a928a",
+        "bytes": 3758,
+        "sha256": "0125101e1ebebda11aee69f1e974d59f3eb34d2cbdb0eb06aed77a58deab7880"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareViewController.swift",
+        "gitBlob": "de877baa299240b2cb3511f2968ff813af2a7491",
+        "bytes": 10334,
+        "sha256": "29436a297e5ff84914ecf02783b4f51e1007f485285cdce3bd712b33566796ba"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinMiniAppShareUI/HanlinMiniAppShareSession.swift",
+        "gitBlob": "4e76d5603d33c8de7dddc57797b9233af3bec857",
+        "bytes": 8946,
+        "sha256": "247116ecc053640d68d3d683b79c58b4aef9beba17cea151a64c8870372e6531"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinGetInvocationResultIntent.swift",
+        "gitBlob": "d2206718f08267023b95dc0ddebfc6acd56bda2d",
+        "bytes": 1461,
+        "sha256": "8f47ea294eacad902e605bade8f4d24b1a4ebf2721d888ea73a107b6973fc891"
+      },
+      {
+        "repository": "davidpovarsky/hanlin-ai",
+        "ref": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinInvocationResultFile.swift",
+        "gitBlob": "96ff0d2f6f71c7d251f8a94ccf2a6f9ee765793e",
+        "bytes": 3619,
+        "sha256": "1b3e58a2a1612eb9f0bdbd39bc2182b99225419a5ca93c0057f3c8678d66a97a"
+      }
+    ],
+    "relationToPriorRoute": "All four protected Swift/plist fixture inputs and five Prepare/GetResult/Share production source bodies are byte-identical to the prior34d route reportf949. No invocation identity, commit acknowledgment, cancellation or foreground behavior changed by this patch."
+  },
+  "testPlan": {
+    "status": "NOT_RUN",
+    "entrypoint": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+    "class": "OptionalSystemSharePreparationTests",
+    "argv": [
+      "<qualified Python3.10+>",
+      "-B",
+      "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+      "OptionalSystemSharePreparationTests",
+      "-v"
+    ],
+    "cwd": "isolated source root",
+    "originalMethods": [
+      "test_optional_preparation_preserves_sources_and_exact_original_app_switch",
+      "test_optional_preparation_binds_original_targets_storage_and_producers",
+      "test_optional_preparation_rejects_stale_missing_or_ambiguous_sources",
+      "test_optional_preparation_refuses_occupied_or_overlapping_outputs"
+    ],
+    "newMethods": [
+      "test_optional_preparation_accepts_complete_sdk580_profile",
+      "test_optional_preparation_rejects_mixed_sdk_profiles_before_writes",
+      "test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles"
+    ],
+    "selectedMethodCount": 7,
+    "newDeclaredCases": {
+      "completeCurrent": 1,
+      "hybridPairs": 2,
+      "missingMemberAcrossTwoProfiles": 14,
+      "uncommittedCurrentFiles": 2,
+      "total": 19
+    },
+    "baselineExpected": "Same final test source with original990cc producer: completeSDK580 method raises original unsupported-input ValueError; six other selected methods expected to pass. Source inference only; retain any genuine different outcome.",
+    "candidateExpected": "Same final tests with d49bd producer: all seven selected methods pass, including old1f1 preparation and all new negative cases. This remains unexecuted.",
+    "actualBaseline": null,
+    "actualCandidate": null,
+    "fixtureSemantics": "Exact authentic seven-file source profiles are committed in the existing TemporaryDirectory Git fixture. The fixture's actual full commit is passed to the unchanged HEAD/ls-tree/cat-file checks. It is not labeled as the full original SDK commit and does not run the embedded generator or XcodeGen.",
+    "imports": {
+      "direct": [
+        "update_project",
+        "miniapps_extensions",
+        "project_graph",
+        "extension_inventory"
+      ],
+      "effect": "Top-level code defines original constants/functions/classes and adjusts sys.path; no installer, Swift, XcodeGen, native main or test class setup executes on import. The selected Optional class imports the original preparation module through its existing importlib loader. The separate five project-graph methods are not selected, so AI_HLY.xcodeproj/project.pbxproj is not required for this focused command."
+    },
+    "processEffects": "Original prepare/fixture code invokes actual local Git init/add/commit/rev-parse/ls-tree/cat-file only; all writes are original owned TemporaryDirectory paths and the preparation output. Existing Git subprocess calls have no new per-call timeout; use Root's existing finite outer route and preserve its process/resource controls.",
+    "toolRequirements": [
+      "Installed Python3.10+ and its standard library (extension_inventory uses native union annotations)",
+      "Existing Git accessible through the original subprocess route",
+      "Owned writable TMPDIR and disabled bytecode; no network, package install, compiler or Xcode dependency"
+    ],
+    "inputs": {
+      "originalReadset": [
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+          "gitBlob": "990cc77e026d5d26ebf72cb676a376569d478598",
+          "bytes": 14873,
+          "sha256": "0128ab8d3034ec16e8753ad8499d0d1b3c5e66b59046a44c4198fd211886fdb9"
+        },
+        {
+          "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+          "gitBlob": "4bc3da95ba5954341e259674d3ae708e7f69c3be",
+          "bytes": 30449,
+          "sha256": "e8f63a7ea76964d3cceee95d7c7a66bb7799512bb70c6f01739eb6395a0c4c2c"
+        },
+        {
+          "path": "Scripts/SDK/update_project.py",
+          "gitBlob": "0a920bd9d3a11027db7566a9d2456c450f970cc7",
+          "bytes": 57398,
+          "sha256": "7bdf045f2f998d7e2b4912d777c3680a556fb9bf01ad84c491e9a0d05690236b"
+        },
+        {
+          "path": "Scripts/ProductSplit/miniapps_extensions.py",
+          "gitBlob": "09e05621651e6d3fd74e8c3fa83fa0a80836f39f",
+          "bytes": 9346,
+          "sha256": "f36059adddbfed78c83153a4aec9f87bc526995591ff65883e66d48e0b341ec3"
+        },
+        {
+          "path": "Scripts/CI/IntegrationValidation/project_graph.py",
+          "gitBlob": "8cf7524183075b34a82b4fd64fdf59d989474a53",
+          "bytes": 27514,
+          "sha256": "93482ac56e1d6ace5e9773ee998d3522c996b3b8578318a1e306e9d027780586"
+        },
+        {
+          "path": "Scripts/ProductSplit/extension_inventory.py",
+          "gitBlob": "f13116eae553fe5bca6ed98bd12dbf8b6c0588d0",
+          "bytes": 4427,
+          "sha256": "020031dea84ec3e5b5f09e399807b9fc1ea594c5bc0b7053b1fcade17cf4e3b0"
+        },
+        {
+          "path": "Scripts/SDK/install.py",
+          "gitBlob": "586300f213d332fe0401a6e05743872d0a54e934",
+          "bytes": 29635,
+          "sha256": "18042aa82f029cfbb4fd3aba7972a96dfdf589e877e103c8c6d34f92703a08a5"
+        },
+        {
+          "path": "Scripts/SDK/generate_manifest.py",
+          "gitBlob": "4ce7600dd04db2e1dd859d73adcc0d57db2379dd",
+          "bytes": 31443,
+          "sha256": "1ab2d1c9d3ace5f9aad739d2bda09f3cdf355931f2faf52d7b6608907dacd0be"
+        },
+        {
+          "path": "Scripts/SDK/native_artifacts.py",
+          "gitBlob": "d81e2d35c85ad410c56fb45e0852378d8601d98a",
+          "bytes": 55791,
+          "sha256": "2e608da621da4205e738d75bd9143ef1164183db85acf4220bdd099603cd6570"
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinSystemShareLab.swift",
+          "gitBlob": "2c122ac586a42703b5a9ef134e4d1b62a809263b",
+          "bytes": 20612,
+          "sha256": "49b3eefad98e2a08c5a5eec90e88884ec322a3dba0532a7c96c4058486d11ff5"
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/HanlinSystemShareViewController.swift",
+          "gitBlob": "f803669558956cdb7a5e4acc1fab4d1c27cb1e91",
+          "bytes": 7403,
+          "sha256": "6d586d003330e0fb3101596765e0c52011916126f33e679038d31add0813106b"
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinMiniAppsQA/Info.plist",
+          "gitBlob": "670a5714ca21df86605001138f080272e9b1cf51",
+          "bytes": 1540,
+          "sha256": "93c710f586418b1ac0b08fa53a9efa4b7fa71b7e340231b1642b2ae6f209625c"
+        },
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/HanlinShareSystemTests/HanlinShareSystemTests.swift",
+          "gitBlob": "1f0cf3e0a0eba834652b1af1ddf745c07d106756",
+          "bytes": 20009,
+          "sha256": "0cb68d313705c8d4adb2889553576abddd61a950537d02b3e478e1644438a633"
+        }
+      ],
+      "readsetRepository": "davidpovarsky/hanlin-ai",
+      "readsetCommit": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+      "baselineOverlays": [
+        {
+          "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+          "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+          "bytes": 43798,
+          "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+        }
+      ],
+      "candidateOverlays": [
+        {
+          "path": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py",
+          "gitBlob": "d49bd63954ae4b842105a994287f90ac29f0d38d",
+          "bytes": 15397,
+          "sha256": "553ebc02ed24308bd364e2ef6539b2ffe675fdb474bb16a40a2584b6184f4f54"
+        },
+        {
+          "path": "Scripts/SDK/tests/test_miniapp_share_adapter.py",
+          "gitBlob": "e3fb3a11e3a08c4856ff2bb030f915ae5dd1280a",
+          "bytes": 43798,
+          "sha256": "77cf95aba5225e8fabdb0bb30eca694abac99bf08d68236517d143ab82a4e3bb"
+        }
+      ],
+      "filesPerArm": 13,
+      "baselineBytes": 323789,
+      "candidateBytes": 324313,
+      "onlyArmDelta": "Packages/HanlinAppExtensionsSDK/Tests/HanlinMiniAppShareUITests/SystemFixtures/prepare_actions_lab.py"
+    },
+    "fullModuleBoundary": "Running all12 portable methods additionally needs the authentic current checked-in project.pbxproj. That full graph route is distinct and is not necessary to demonstrate this compatibility seam."
+  },
+  "operationalFollowup": {
+    "originalRouteReport": {
+      "gitBlob": "f9490b6fad5fea7f2b4b5583e0853f69c3588f91",
+      "bytes": 34033,
+      "sha256": "7adbc16dce6f42ebd934bf4bad3c13ace1b7ea3e20236c4430dfee7a7b4a886d"
+    },
+    "originalControlsRecovery": {
+      "gitBlob": "e88797737e02d71d1474af55ebdb351ba73e3a00",
+      "bytes": 16845,
+      "sha256": "57b458dc0a8bbc2c717e5f6acc0f5583e5476bca6928fc34a294e8ff37e24bf4"
+    },
+    "genuineSourcePair": {
+      "sdkCommit": "580beb56669020ad9771ee669d3dd78df8c791a9",
+      "hanlinBase": "d03b313a30893135ddbb0a2e791c6dbfd0e70134",
+      "hanlinIntegratedSuccessor": null,
+      "reason": "The source-only adapter object is not a new Git commit. After Root integration, use actual checkout HEAD/body matching the genuine successor; never call a modified producer/source tree unchanged d03."
+    },
+    "originalProducts": [
+      "HanlinExtensionContracts",
+      "HanlinPlatformContracts",
+      "HanlinScriptContracts",
+      "HanlinScriptExtensions",
+      "HanlinScriptStore",
+      "HanlinTranslationUI",
+      "HanlinMiniAppShareUI"
+    ],
+    "lockTemplate": {
+      "revision": null,
+      "products": [
+        "HanlinExtensionContracts",
+        "HanlinPlatformContracts",
+        "HanlinScriptContracts",
+        "HanlinScriptExtensions",
+        "HanlinScriptStore",
+        "HanlinTranslationUI",
+        "HanlinMiniAppShareUI"
+      ]
+    },
+    "currentProfileStatus": "NOT_GENERATED. Use original586300 installer/4ce760 manifest producer and original native_artifacts path; capture actual selected target/dependency/source closure and lock/resolution. Old24-target/5-remote/1257-file38073635B/e959 profile figures are historical and must not be reassigned to the current source.",
+    "retainedFamily": {
+      "generationController": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "90c95aea1397b92fc298218df1f11feb9493e99c",
+        "bytes": 26546,
+        "sha256": "cc1a72ce1f59f18c30a33c53e1543c0850558cf8dfe96c9512cf04e5ff5e49ce"
+      },
+      "generationConfig": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "e547a5ae9d55d1182447b3f33b403d1e229e4c2d",
+        "bytes": 3913,
+        "sha256": "432b76d3b3bfe8bedd5a9977453563317b01863751d64892e6a7b7a4ff7fce8b"
+      },
+      "nativeController": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "ed47859a418ed5a4e99107ac4e3152ac14e7c450",
+        "bytes": 40023,
+        "sha256": "0537b4f74994d6bd1f128cc05e787ad8fe8af0266114fdf0a4c305edcd3b9e83"
+      },
+      "nativeConfig": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "3ba9f2c26e4b4712654e37c7f9c2d92215ae7e92",
+        "bytes": 5605,
+        "sha256": "d687a495da7b3efc3fb81f4e3022c6dcf648bc6051542c381235b3e9493ac6ec"
+      },
+      "buildRunner": {
+        "repository": "davidpovarsky/hanlin-ai",
+        "gitBlob": "72c143a63e19e50e94b13d04586778ba38bee2cd",
+        "bytes": 5908,
+        "sha256": "2af12c7ea801d6639bb840233f91f84375c32048486bbba39fb008747cd15721"
+      }
+    },
+    "requiredDisabledDataBindings": [
+      "Keep sourceCommit=canonicalSDK580 and set hanlinCommit only to the authentic integrated successor. No old1f1/e959 source bodies relabeled as current.",
+      "Replace sourceClosure/sourceManifest/sourcePacket/profilePacket hashes/counts only after genuine original preparation/installation output. They remain pending, not historical acceptance.",
+      "Use a new owned namespace; retain original source/profile/physical identity assertions and the immutable prepared subtree. Review data/hash successors in the existing generation, overlay and build controllers after actual inputs exist.",
+      "Keep all generate/overlay/share-build and native/test/runtime authority flags false and receipt/root-acceptance fields null until Root provides genuine current stage/qualification/manual/generation/overlay/cache/materialization receipts.",
+      "Keep original generation57/60/100s and native child360+10+10/guardian597/600/jobs2 controls and original resource/device gates; this source packet supplies no host, cache, resource or device grant.",
+      "The original generator-prefix output calculation remains source-compatible because all bytes before g= are unchanged. Bind the new generator/full source identities; do not ignore its new preflight or repeat the installer from the controller.",
+      "After original build-for-testing, bind actual ActionsLab/extension/test product identities, xctestrun, resolved packages, Xcode/SDK/Swift identities, signing/AppGroup entitlements and owned device. Current products/xctestrun are absent from this source packet."
+    ],
+    "nativeAndOS": {
+      "all11Methods": "NOT_RUN",
+      "directShareResult": "The original14-action Shortcuts fixture retains command.id before Share and retrieves the exact durable result via GetResult; a UIActivityViewController return item count is not that durable result.",
+      "noForeground": "Existing native/UI assertions and original Shortcuts route are retained, but no current real OS roundtrip/no-foreground acceptance is claimed.",
+      "physicalDevice": null,
+      "productAcceptance": null,
+      "xctestrun": null,
+      "existingNativeUI": {
+        "count": 11,
+        "selectors": [
+          "HanlinShareSystemTests/HanlinShareSystemTests/testSystemShareConfirmsInteractiveOutputAndUsesExactResultInNextStep",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testSystemShareCancelWaitsForExactCancelledReceipt",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testOrdinaryJSONStillUsesOriginalShareInbox",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testShortcutsApplicationIsAvailableAndCapturesRealSystemUI",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testInspectActualNewShortcutEditorForOriginalMiniAppActions",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testDurableConfirmationWinsOverLateSystemCancellation",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testSystemCancellationWinsBeforeNativeConfirmation",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testOriginalTombstonePersistenceFailureDoesNotBecomeCancellationSuccess",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testCurrentOriginalNativeActionKeepsItsAccessibilityIdentityAndResult",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testInspectOriginalMiniAppActionsInActualShortcutsEditor",
+          "HanlinShareSystemTests/HanlinShareSystemTests/testOperateObservedSignedShortcutRoute"
+        ],
+        "existingSuccessAssertion": "Choose value twice -> Count 2 -> Done -> host label COMPLETE count=2 next=20 receipt=succeeded.",
+        "limitsOfSuccessAssertion": "The host's completion handler calls real Get in process and computes next=count*10. This is real result retrieval but not execution of a subsequent Apple Shortcuts action.",
+        "existingCancellationAssertion": "Retain the original Sharing UUID, cancel after one choice, require exact cancelled receipt before activity callback; the original share chooser is then dismissed.",
+        "otherAssertions": "Ordinary JSON follows original Inbox; durable confirmation/early cancellation/persistence-failure winners and original accessibility action identity are retained.",
+        "diagnosticInput": {
+          "name": "QA_SIGNED_SHORTCUT_UI_STEPS",
+          "shape": "JSON array of 1..16 original observed string-dictionary steps",
+          "seed": "Optional QA_SEED_ORIGINAL_CATALOG=1",
+          "supportedApps": [
+            "com.apple.mobilesafari",
+            "com.apple.DocumentsApp",
+            "com.apple.springboard",
+            "com.apple.shortcuts",
+            "com.itorah.shortcuts.kit.actionslab"
+          ],
+          "semantics": "Existing activate/foreground checks, inspect and unique-element actions only. Explicit expected result/state assertions are needed for product acceptance; a diagnostic inspection pass is insufficient."
+        }
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "scope": "metadata-only author string construction",
+      "message": "Initial .replace replacement-string expansion of $ apostrophe in inert generator source made a draft forward comparison fail before any object creation. Rebuilt via positional slices; no product execution."
+    },
+    {
+      "scope": "test authoring before publication",
+      "message": "Rejection assertions use ValueError without the new message, so the baseline is not penalized merely for a diagnostic wording change. Uncommitted-current tests keep the unchanged original Git error assertion."
+    },
+    {
+      "scope": "read-only dependency locator",
+      "message": "Two guessed module paths returned no body; original update_project sys.path identified the exact Scripts/CI/IntegrationValidation/project_graph.py and Scripts/ProductSplit/miniapps_extensions.py paths, subsequently fully fetched and joined. No source or runtime action followed the failed reads."
+    }
+  ]
+}

@@ -389,6 +389,193 @@ import iTorahShortcutsActions
 
 
 
+# Exact changed inputs from canonical SDK580; the other five match SDK1f1.
+# These are inert source data, used only in the existing temporary Git fixtures.
+SDK580_PREPARATION_FIXTURE = {
+    **SDK_PREPARATION_FIXTURE,
+    'Examples/ActionsLab/generate.py': r'''#!/usr/bin/env python3
+from pathlib import Path
+import shutil, subprocess, sys
+import json, re
+
+def read_catalog(path):
+    # The canonical catalogs use this finite quoted-row grammar, also covered
+    # by the original host-install resource tests.
+    translations = {}
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        row = re.fullmatch(r'^("(?:[^"\\]|\\.)*")\s*=\s*("(?:[^"\\]|\\.)*");$', line)
+        if row is None:
+            raise ValueError(f"{path}:{number}: malformed localization row")
+        key, value = (json.loads(token) for token in row.groups())
+        if key in translations:
+            raise ValueError(f"{path}:{number}: duplicate localization key {key!r}")
+        translations[key] = value
+    return translations
+
+here=Path(__file__).resolve().parent
+integration=here.parent.parent/'HostIntegration'
+# Validate and encode the complete host catalog before any Generated mutation.
+translations = read_catalog(
+    here.parent.parent / "Sources/iTorahShortcutsKit/Resources/he.lproj/Localizable.strings"
+)
+for key, value in read_catalog(integration / "Localization/he.lproj/Localizable.strings").items():
+    if key in translations and translations[key] != value:
+        raise ValueError(f"conflicting localization key {key!r}")
+    translations[key] = value
+localization = "".join(
+    json.dumps(key, ensure_ascii=False) + " = " + json.dumps(value, ensure_ascii=False) + ";\n"
+    for key, value in translations.items()
+).encode("utf-8")
+g=here/'Generated'
+extensions = [
+ ('ComposeShare','AIComposeShareViewController.swift','ComposeShare-Info.plist'),
+ ('ComposeAction','AIComposeActionViewController.swift','ComposeAction-Info.plist'),
+ ('SpotlightPreview','SpotlightPreviewViewController.swift','SpotlightPreview-Info.plist')]
+# Preflight every additional generated destination before the host installer
+# writes any bindings. Keep the original installer's path-alias refusal.
+directories = [g, g/'Host', *(g/module for module,_,_ in extensions), g/'Host'/'he.lproj']
+files = [
+ path for module,template,_ in extensions
+ for path in (g/module/template, g/module/'Info.plist')
+] + [g/'Host'/'he.lproj'/'Localizable.strings']
+for path in directories + files:
+ absolute = path.absolute()
+ for component in reversed((absolute, *absolute.parents)):
+  if component.is_symlink():
+   raise SystemExit("Refusing a symlink in an ActionsLab generated destination: " + str(component))
+ if path.exists():
+  if path in directories and not path.is_dir():
+   raise SystemExit("Refusing a non-directory ActionsLab generated destination: " + str(path))
+  if path in files and not path.is_file():
+   raise SystemExit("Refusing a non-regular ActionsLab generated output: " + str(path))
+subprocess.run([sys.executable,str(integration/'install.py'),str(g/'Host'),'--modules','all'],check=True)
+for module,template,info in extensions:
+ out=g/module
+ out.mkdir(parents=True,exist_ok=True)
+ shutil.copyfile(integration/'Extensions'/(template+'.template'),out/template)
+ shutil.copyfile(integration/'Extensions'/info,out/'Info.plist')
+loc=g/'Host'/'he.lproj'
+loc.mkdir(parents=True,exist_ok=True)
+(loc/'Localizable.strings').write_bytes(localization)
+subprocess.run(['xcodegen','generate','--spec',str(here/'project.yml')],cwd=here,check=True)
+''',
+    'Examples/ActionsLab/project.yml': r'''name: iTorahActionsLab
+options:
+  bundleIdPrefix: com.itorah
+  deploymentTarget:
+    iOS: "27.0"
+packages:
+  iTorahShortcutsKit:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ITORAH_APP_GROUP: group.com.itorah.shortcuts.kit.actions.qa
+    ITORAH_HOST_NAMESPACE: com.itorah.shortcuts.kit.actionslab
+targets:
+  ActionsLab:
+    type: application
+    platform: iOS
+    sources: [Sources, Generated/Host]
+    dependencies:
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsKit
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsActions
+      - target: ComposeShare
+      - target: ComposeAction
+      - target: SpotlightPreview
+    scheme:
+      testTargets: [ActionsSystemTests]
+      environmentVariables:
+        ITORAH_ACTIONS_TEST_BUNDLE_IDENTIFIER: "$(PRODUCT_BUNDLE_IDENTIFIER)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab
+        PRODUCT_NAME: ActionsLab
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_ENTITLEMENTS: Group.entitlements
+  ActionsSecondHost:
+    type: application
+    platform: iOS
+    sources: [Sources, Generated/Host]
+    dependencies:
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsKit
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsActions
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionssecondhost
+        PRODUCT_NAME: ActionsSecondHost
+        ITORAH_HOST_NAMESPACE: com.itorah.shortcuts.kit.actionssecondhost
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_ENTITLEMENTS: Group.entitlements
+  ComposeShare:
+    type: app-extension
+    platform: iOS
+    sources: [Generated/ComposeShare]
+    dependencies:
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsActions
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.ComposeShare
+        INFOPLIST_FILE: Generated/ComposeShare/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Group.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+  ComposeAction:
+    type: app-extension
+    platform: iOS
+    sources: [Generated/ComposeAction]
+    dependencies:
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsActions
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.ComposeAction
+        INFOPLIST_FILE: Generated/ComposeAction/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Group.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+  SpotlightPreview:
+    type: app-extension
+    platform: iOS
+    sources: [Generated/SpotlightPreview]
+    dependencies:
+      - package: iTorahShortcutsKit
+        product: iTorahShortcutsActions
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.SpotlightPreview
+        INFOPLIST_FILE: Generated/SpotlightPreview/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Group.entitlements
+        APPLICATION_EXTENSION_API_ONLY: YES
+  ActionsSystemTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [SystemTests]
+    dependencies:
+      - target: ActionsLab
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.itorah.shortcuts.kit.actionslab.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: ActionsLab
+        FRAMEWORK_SEARCH_PATHS: "$(inherited) $(PLATFORM_DIR)/Developer/Library/Frameworks"
+        OTHER_LDFLAGS: "$(inherited) -framework AppIntentsTesting"
+''',
+}
+
+
 class OptionalSystemSharePreparationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -610,6 +797,100 @@ class OptionalSystemSharePreparationTests(unittest.TestCase):
                     self.assertTrue(original_output.is_symlink())
                 else:
                     self.assertFalse(original_output.exists())
+
+
+    def commit_sdk_inputs(self, arguments, replacements):
+        sdk = arguments["sdk_root"]
+        for name, text in replacements.items():
+            path = sdk / name
+            if text is None:
+                path.unlink()
+            else:
+                path.write_bytes(text.encode())
+        subprocess.run(["git", "-C", str(sdk), "add", "--all"], check=True)
+        subprocess.run([
+            "git", "-C", str(sdk), "-c", "user.name=Fixture",
+            "-c", "user.email=fixture@example.invalid", "-c", "commit.gpgsign=false",
+            "commit", "-qm", "Exact SDK preparation profile",
+        ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        arguments["sdk_revision"] = self.adapter.git(sdk, "rev-parse", "HEAD").decode().strip()
+
+    def test_optional_preparation_accepts_complete_sdk580_profile(self):
+        arguments = self.make_fixture()
+        self.commit_sdk_inputs(arguments, SDK580_PREPARATION_FIXTURE)
+        sdk = arguments["sdk_root"]
+        hanlin = arguments["hanlin_root"]
+        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))
+        receipt = self.adapter.prepare_actions_lab(**arguments)
+        output = arguments["output"]
+        self.assertEqual(receipt["sdkRevision"], arguments["sdk_revision"])
+        self.assertEqual(
+            {name: row["sha256"] for name, row in receipt["sdkInputs"].items()},
+            {name: hashlib.sha256(text.encode()).hexdigest()
+             for name, text in SDK580_PREPARATION_FIXTURE.items()},
+        )
+        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)
+        self.assertEqual(receipt, json.loads((output / "PREPARATION.json").read_text()))
+        self.assertFalse(receipt["producerExecuted"])
+        self.assertFalse(receipt["buildExecuted"])
+        self.assertFalse(receipt["systemTestsExecuted"])
+        self.assertEqual(hashlib.sha256((output / "ActionsLabApp.swift").read_bytes()).hexdigest(),
+                         "edc6ea451102d358b8c23f0559a075185a1a1ac8b07b82fc81bbfadc57157557")
+        overlay = json.loads((output / "project.json").read_text())
+        lab = sdk / "Examples/ActionsLab"
+        self.assertEqual(overlay["include"],
+                         [{"path": str(lab / "project.yml"), "relativePaths": True}])
+        self.assertEqual(receipt["commands"][2:],
+                         [{"argv": [sys.executable, str(lab / "generate.py")], "cwd": str(lab)},
+                          {"argv": ["xcodegen", "generate", "--spec", str(output / "project.json"),
+                                    "--project", str(lab)], "cwd": str(lab)}])
+        self.assertFalse((output / "Vendor").exists())
+        self.assertFalse(arguments["native_cache"].exists())
+        self.assertFalse((lab / "Generated/Host").exists())
+
+    def test_optional_preparation_rejects_mixed_sdk_profiles_before_writes(self):
+        for changed in ("Examples/ActionsLab/generate.py", "Examples/ActionsLab/project.yml"):
+            with self.subTest(changed=changed):
+                arguments = self.make_fixture()
+                self.commit_sdk_inputs(arguments, {changed: SDK580_PREPARATION_FIXTURE[changed]})
+                before = (self.tracked_bytes(arguments["sdk_root"]),
+                          self.tracked_bytes(arguments["hanlin_root"]))
+                with self.assertRaises(ValueError):
+                    self.adapter.prepare_actions_lab(**arguments)
+                self.assertEqual((self.tracked_bytes(arguments["sdk_root"]),
+                                  self.tracked_bytes(arguments["hanlin_root"])), before)
+                self.assertFalse(arguments["output"].exists())
+                self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
+
+    def test_optional_preparation_rejects_incomplete_or_dirty_sdk_profiles(self):
+        for profile_name, profile in (("SDK1f1", SDK_PREPARATION_FIXTURE),
+                                      ("SDK580", SDK580_PREPARATION_FIXTURE)):
+            for missing in profile:
+                with self.subTest(profile=profile_name, missing=missing):
+                    arguments = self.make_fixture()
+                    self.commit_sdk_inputs(arguments, {**profile, missing: None})
+                    before = (self.tracked_bytes(arguments["sdk_root"]),
+                              self.tracked_bytes(arguments["hanlin_root"]))
+                    with self.assertRaises(ValueError):
+                        self.adapter.prepare_actions_lab(**arguments)
+                    self.assertEqual((self.tracked_bytes(arguments["sdk_root"]),
+                                      self.tracked_bytes(arguments["hanlin_root"])), before)
+                    self.assertFalse(arguments["output"].exists())
+                    self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
+        for dirty in ("Examples/ActionsLab/generate.py", "Examples/ActionsLab/project.yml"):
+            with self.subTest(profile="SDK580", dirty=dirty):
+                arguments = self.make_fixture()
+                self.commit_sdk_inputs(arguments, SDK580_PREPARATION_FIXTURE)
+                path = arguments["sdk_root"] / dirty
+                path.write_bytes(path.read_bytes() + b"\n# uncommitted profile change\n")
+                before = (self.tracked_bytes(arguments["sdk_root"]),
+                          self.tracked_bytes(arguments["hanlin_root"]))
+                with self.assertRaisesRegex(ValueError, "Source differs from the requested revision"):
+                    self.adapter.prepare_actions_lab(**arguments)
+                self.assertEqual((self.tracked_bytes(arguments["sdk_root"]),
+                                  self.tracked_bytes(arguments["hanlin_root"])), before)
+                self.assertFalse(arguments["output"].exists())
+                self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
 
 
 if __name__ == "__main__":
