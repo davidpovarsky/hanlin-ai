@@ -1,0 +1,45 @@
+{
+  "repo": "davidpovarsky/hanlin-ai",
+  "run": 48878622324,
+  "job": 150313930354,
+  "head": "2aa25b2182455c22522e241fa133ac0a2bcbf285",
+  "artifact": {
+    "id": 16571680888,
+    "name": "runtime-host-validation-48878622324-1",
+    "size_in_bytes": 86463616,
+    "url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16571680888",
+    "archive_download_url": "https://api.github.com/repos/davidpovarsky/hanlin-ai/actions/artifacts/16571680888/zip",
+    "expired": false,
+    "created_at": "2026-12-11T21:27:47Z",
+    "expires_at": "2026-12-25T21:27:46Z",
+    "updated_at": "2026-12-11T21:27:47Z",
+    "digest": "sha256:0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0",
+    "workflow_run": {
+      "id": 48878622324,
+      "repository_id": 1295277723,
+      "head_repository_id": 1295277723,
+      "head_branch": "fix/coherent-widget-runtime-20261211-3be487f3",
+      "head_sha": "2aa25b2182455c22522e241fa133ac0a2bcbf285"
+    }
+  },
+  "root": "/dev/shm/shortcuts-host48878622324-custody-3be487f3-01",
+  "expectedPaths": [
+    "build/runtime-host/RuntimeHostResources.zip",
+    "build/runtime-host/host-metadata.json",
+    "build/runtime-host/runtime-host.sha256",
+    "build/runtime-host-validation/actual-source-commit.txt",
+    "build/runtime-host-validation/disk-usage.txt",
+    "build/runtime-host-validation/documentation-check.log",
+    "build/runtime-host-validation/input-hashes.txt",
+    "build/runtime-host-validation/miniapp-documentation-snippets.json",
+    "build/runtime-host-validation/node-version.txt",
+    "build/runtime-host-validation/npm-version.txt",
+    "build/runtime-host-validation/prepare-host.log",
+    "build/runtime-host-validation/run-identity.txt",
+    "build/runtime-host-validation/source-changes.patch",
+    "Scripts/Expo/node_modules/.hanlin-miniapp-install.json",
+    "build/runtime-host-validation/source-status.txt",
+    "build/acceptance/expo-type-declarations/corrections.json",
+    "Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json"
+  ]
+}

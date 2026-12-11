@@ -1,0 +1,859 @@
+﻿2026-12-11T21:23:07.4482772Z Current runner version: '2.338.2'
+2026-12-11T21:23:07.4505864Z ##[group]Runner Image Provisioner
+2026-12-11T21:23:07.4506640Z Hosted Compute Agent
+2026-12-11T21:23:07.4507139Z Version: 20261111.635
+2026-12-11T21:23:07.4507764Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T21:23:07.4508370Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T21:23:07.4509422Z Worker ID: {de8a72f5-638a-458f-a21e-3da1691672c8}
+2026-12-11T21:23:07.4510111Z Region: centralus
+2026-12-11T21:23:07.4510739Z Cloud: Azure
+2026-12-11T21:23:07.4511411Z ##[endgroup]
+2026-12-11T21:23:07.4512641Z ##[group]Operating System
+2026-12-11T21:23:07.4513445Z Ubuntu
+2026-12-11T21:23:07.4514067Z 26.04.1
+2026-12-11T21:23:07.4514617Z LTS
+2026-12-11T21:23:07.4515111Z ##[endgroup]
+2026-12-11T21:23:07.4515571Z ##[group]Runner Image
+2026-12-11T21:23:07.4516099Z Image: ubuntu-26.04
+2026-12-11T21:23:07.4516664Z Version: 20261129.15.1
+2026-12-11T21:23:07.4517713Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-11T21:23:07.4519238Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-11T21:23:07.4520063Z ##[endgroup]
+2026-12-11T21:23:07.4521069Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T21:23:07.4523554Z Contents: read
+2026-12-11T21:23:07.4524066Z Metadata: read
+2026-12-11T21:23:07.4524557Z ##[endgroup]
+2026-12-11T21:23:07.4526983Z Secret source: Actions
+2026-12-11T21:23:07.4527776Z Cache mode: write
+2026-12-11T21:23:07.4528665Z Prepare workflow directory
+2026-12-11T21:23:07.4830764Z Prepare all required actions
+2026-12-11T21:23:07.4887321Z Getting action download info
+2026-12-11T21:23:07.8122755Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-11T21:23:07.8970777Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-11T21:23:07.9858004Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-11T21:23:08.1433466Z Complete job name: Validate current Host and shipping SDK documentation
+2026-12-11T21:23:08.2150408Z ##[group]Run actions/checkout@v7.0.1
+2026-12-11T21:23:08.2151085Z with:
+2026-12-11T21:23:08.2151479Z   ref: 2aa25b2182455c22522e241fa133ac0a2bcbf285
+2026-12-11T21:23:08.2151969Z   persist-credentials: false
+2026-12-11T21:23:08.2152419Z   repository: davidpovarsky/hanlin-ai
+2026-12-11T21:23:08.2155482Z   token: ***
+2026-12-11T21:23:08.2155834Z   ssh-strict: true
+2026-12-11T21:23:08.2156188Z   ssh-user: git
+2026-12-11T21:23:08.2156528Z   clean: true
+2026-12-11T21:23:08.2156890Z   sparse-checkout-cone-mode: true
+2026-12-11T21:23:08.2157311Z   fetch-depth: 1
+2026-12-11T21:23:08.2157665Z   fetch-tags: false
+2026-12-11T21:23:08.2158028Z   show-progress: true
+2026-12-11T21:23:08.2158390Z   lfs: false
+2026-12-11T21:23:08.2158721Z   submodules: false
+2026-12-11T21:23:08.2159209Z   set-safe-directory: true
+2026-12-11T21:23:08.2159622Z   allow-unsafe-pr-checkout: false
+2026-12-11T21:23:08.2160239Z ##[endgroup]
+2026-12-11T21:23:08.4423710Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-11T21:23:08.4425176Z ##[group]Getting Git version info
+2026-12-11T21:23:08.4425741Z Working directory is '/home/runner/work/hanlin-ai/hanlin-ai'
+2026-12-11T21:23:08.4456840Z [command]/usr/bin/git version
+2026-12-11T21:23:08.4542090Z git version 2.56.1
+2026-12-11T21:23:08.4558629Z ##[endgroup]
+2026-12-11T21:23:08.4576115Z Temporarily overriding HOME='/home/runner/work/_temp/fcc5e491-de70-4e85-ac28-a3a85b5522b1' before making global git config changes
+2026-12-11T21:23:08.4577913Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:23:08.4581258Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T21:23:08.4640960Z Deleting the contents of '/home/runner/work/hanlin-ai/hanlin-ai'
+2026-12-11T21:23:08.4649485Z ##[group]Determining repository object format
+2026-12-11T21:23:08.4651001Z ##[endgroup]
+2026-12-11T21:23:08.4652481Z ##[group]Initializing the repository
+2026-12-11T21:23:08.4653608Z [command]/usr/bin/git init /home/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T21:23:08.4753144Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T21:23:08.4754634Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T21:23:08.4756272Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T21:23:08.4757265Z hint: call:
+2026-12-11T21:23:08.4757852Z hint:
+2026-12-11T21:23:08.4758658Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T21:23:08.4759705Z hint:
+2026-12-11T21:23:08.4760529Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T21:23:08.4761811Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T21:23:08.4762823Z hint:
+2026-12-11T21:23:08.4763393Z hint: 	git branch -m <name>
+2026-12-11T21:23:08.4764059Z hint:
+2026-12-11T21:23:08.4764957Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T21:23:08.4783546Z Initialized empty Git repository in /home/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-12-11T21:23:08.4810442Z [command]/usr/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-11T21:23:08.4874653Z ##[endgroup]
+2026-12-11T21:23:08.4875849Z ##[group]Disabling automatic garbage collection
+2026-12-11T21:23:08.4877294Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-11T21:23:08.4928529Z ##[endgroup]
+2026-12-11T21:23:08.4930088Z ##[group]Setting up auth
+2026-12-11T21:23:08.4930853Z Removing SSH command configuration
+2026-12-11T21:23:08.4931885Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:23:08.4977222Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:23:08.5435376Z Removing HTTP extra header
+2026-12-11T21:23:08.5440497Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:23:08.5468908Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:23:08.5710036Z Removing includeIf entries pointing to credentials config files
+2026-12-11T21:23:08.5715811Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:23:08.5747174Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:23:08.5990046Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T21:23:08.6024129Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git.path /home/runner/work/_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:08.6052828Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:08.6085280Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:08.6113824Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:08.6140201Z ##[endgroup]
+2026-12-11T21:23:08.6140814Z ##[group]Fetching the repository
+2026-12-11T21:23:08.6144711Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 2aa25b2182455c22522e241fa133ac0a2bcbf285
+2026-12-11T21:23:15.7983216Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-11T21:23:15.7984713Z  * branch              2aa25b2182455c22522e241fa133ac0a2bcbf285 -> FETCH_HEAD
+2026-12-11T21:23:15.8000706Z [command]/usr/bin/git rev-parse --verify --quiet 2aa25b2182455c22522e241fa133ac0a2bcbf285^{object}
+2026-12-11T21:23:15.8020074Z 2aa25b2182455c22522e241fa133ac0a2bcbf285
+2026-12-11T21:23:15.8025242Z ##[endgroup]
+2026-12-11T21:23:15.8026262Z ##[group]Determining the checkout info
+2026-12-11T21:23:15.8027880Z ##[endgroup]
+2026-12-11T21:23:15.8028733Z [command]/usr/bin/git sparse-checkout disable
+2026-12-11T21:23:15.8077783Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T21:23:15.8107675Z ##[group]Checking out the ref
+2026-12-11T21:23:15.8111898Z [command]/usr/bin/git checkout --progress --force 2aa25b2182455c22522e241fa133ac0a2bcbf285
+2026-12-11T21:23:16.8431271Z Updating files:  41% (11767/28148)
+2026-12-11T21:23:16.8649223Z Updating files:  42% (11823/28148)
+2026-12-11T21:23:16.8903263Z Updating files:  43% (12104/28148)
+2026-12-11T21:23:16.9134839Z Updating files:  44% (12386/28148)
+2026-12-11T21:23:16.9385423Z Updating files:  45% (12667/28148)
+2026-12-11T21:23:17.0587639Z Updating files:  46% (12949/28148)
+2026-12-11T21:23:17.0825440Z Updating files:  47% (13230/28148)
+2026-12-11T21:23:17.1061660Z Updating files:  48% (13512/28148)
+2026-12-11T21:23:17.1303939Z Updating files:  49% (13793/28148)
+2026-12-11T21:23:17.1470373Z Updating files:  50% (14074/28148)
+2026-12-11T21:23:17.1597230Z Updating files:  51% (14356/28148)
+2026-12-11T21:23:17.1854983Z Updating files:  52% (14637/28148)
+2026-12-11T21:23:17.2035907Z Updating files:  53% (14919/28148)
+2026-12-11T21:23:17.2294667Z Updating files:  54% (15200/28148)
+2026-12-11T21:23:17.2476473Z Updating files:  55% (15482/28148)
+2026-12-11T21:23:17.2604753Z Updating files:  56% (15763/28148)
+2026-12-11T21:23:17.2966647Z Updating files:  57% (16045/28148)
+2026-12-11T21:23:17.3239477Z Updating files:  58% (16326/28148)
+2026-12-11T21:23:17.3404586Z Updating files:  59% (16608/28148)
+2026-12-11T21:23:17.3552821Z Updating files:  60% (16889/28148)
+2026-12-11T21:23:17.4141948Z Updating files:  61% (17171/28148)
+2026-12-11T21:23:17.4337524Z Updating files:  62% (17452/28148)
+2026-12-11T21:23:17.4631273Z Updating files:  63% (17734/28148)
+2026-12-11T21:23:17.4827279Z Updating files:  64% (18015/28148)
+2026-12-11T21:23:17.5294036Z Updating files:  65% (18297/28148)
+2026-12-11T21:23:17.5392681Z Updating files:  66% (18578/28148)
+2026-12-11T21:23:17.5480193Z Updating files:  67% (18860/28148)
+2026-12-11T21:23:17.5619216Z Updating files:  68% (19141/28148)
+2026-12-11T21:23:17.5889483Z Updating files:  69% (19423/28148)
+2026-12-11T21:23:17.6106960Z Updating files:  70% (19704/28148)
+2026-12-11T21:23:17.6463888Z Updating files:  71% (19986/28148)
+2026-12-11T21:23:17.6860071Z Updating files:  72% (20267/28148)
+2026-12-11T21:23:17.7204765Z Updating files:  73% (20549/28148)
+2026-12-11T21:23:17.7685371Z Updating files:  74% (20830/28148)
+2026-12-11T21:23:17.8258320Z Updating files:  75% (21111/28148)
+2026-12-11T21:23:17.8413890Z Updating files:  76% (21393/28148)
+2026-12-11T21:23:17.8614503Z Updating files:  76% (21509/28148)
+2026-12-11T21:23:17.8877434Z Updating files:  77% (21674/28148)
+2026-12-11T21:23:17.9171474Z Updating files:  78% (21956/28148)
+2026-12-11T21:23:17.9357365Z Updating files:  79% (22237/28148)
+2026-12-11T21:23:17.9511911Z Updating files:  80% (22519/28148)
+2026-12-11T21:23:17.9786245Z Updating files:  81% (22800/28148)
+2026-12-11T21:23:17.9948387Z Updating files:  82% (23082/28148)
+2026-12-11T21:23:18.0117542Z Updating files:  83% (23363/28148)
+2026-12-11T21:23:18.0509536Z Updating files:  84% (23645/28148)
+2026-12-11T21:23:18.0650422Z Updating files:  85% (23926/28148)
+2026-12-11T21:23:18.0798660Z Updating files:  86% (24208/28148)
+2026-12-11T21:23:18.1029489Z Updating files:  87% (24489/28148)
+2026-12-11T21:23:18.1352593Z Updating files:  88% (24771/28148)
+2026-12-11T21:23:18.1747305Z Updating files:  89% (25052/28148)
+2026-12-11T21:23:18.2134635Z Updating files:  90% (25334/28148)
+2026-12-11T21:23:18.2646631Z Updating files:  91% (25615/28148)
+2026-12-11T21:23:18.5280049Z Updating files:  92% (25897/28148)
+2026-12-11T21:23:18.5593605Z Updating files:  93% (26178/28148)
+2026-12-11T21:23:18.5694882Z Updating files:  94% (26460/28148)
+2026-12-11T21:23:18.5815851Z Updating files:  95% (26741/28148)
+2026-12-11T21:23:18.5984489Z Updating files:  96% (27023/28148)
+2026-12-11T21:23:18.6175776Z Updating files:  97% (27304/28148)
+2026-12-11T21:23:18.6403637Z Updating files:  98% (27586/28148)
+2026-12-11T21:23:18.6727938Z Updating files:  99% (27867/28148)
+2026-12-11T21:23:18.6728376Z Updating files: 100% (28148/28148)
+2026-12-11T21:23:18.6729225Z Updating files: 100% (28148/28148), done.
+2026-12-11T21:23:18.7032841Z Note: switching to '2aa25b2182455c22522e241fa133ac0a2bcbf285'.
+2026-12-11T21:23:18.7033094Z 
+2026-12-11T21:23:18.7033305Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-11T21:23:18.7033809Z changes and commit them, and you can discard any commits you make in this
+2026-12-11T21:23:18.7034176Z state without impacting any branches by switching back to a branch.
+2026-12-11T21:23:18.7034389Z 
+2026-12-11T21:23:18.7034536Z If you want to create a new branch to retain commits you create, you may
+2026-12-11T21:23:18.7034885Z do so (now or later) by using -c with the switch command. Example:
+2026-12-11T21:23:18.7035080Z 
+2026-12-11T21:23:18.7035168Z   git switch -c <new-branch-name>
+2026-12-11T21:23:18.7035320Z 
+2026-12-11T21:23:18.7035404Z Or undo this operation with:
+2026-12-11T21:23:18.7035535Z 
+2026-12-11T21:23:18.7035613Z   git switch -
+2026-12-11T21:23:18.7035710Z 
+2026-12-11T21:23:18.7035881Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-11T21:23:18.7036111Z 
+2026-12-11T21:23:18.7036301Z HEAD is now at 2aa25b21 Prevent Expo resources from replacing generated bundle outputs
+2026-12-11T21:23:18.7156908Z ##[endgroup]
+2026-12-11T21:23:18.7204624Z [command]/usr/bin/git log -1 --format=%H
+2026-12-11T21:23:18.7232235Z 2aa25b2182455c22522e241fa133ac0a2bcbf285
+2026-12-11T21:23:18.7240022Z ##[group]Removing auth
+2026-12-11T21:23:18.7240337Z Removing SSH command configuration
+2026-12-11T21:23:18.7243433Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:23:18.7272101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:23:18.7558804Z Removing HTTP extra header
+2026-12-11T21:23:18.7562249Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:23:18.7592380Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:23:18.7882220Z Removing includeIf entries pointing to credentials config files
+2026-12-11T21:23:18.7885348Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:23:18.7908736Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-11T21:23:18.7909516Z includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-11T21:23:18.7910088Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T21:23:18.7910558Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T21:23:18.7916950Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-11T21:23:18.7938061Z /home/runner/work/_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:18.7946017Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-5d2ea78c\-a637\-441e\-918b\-14e88b78d07d\.config
+2026-12-11T21:23:18.7981922Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-11T21:23:18.8001776Z /home/runner/work/_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:18.8008350Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-5d2ea78c\-a637\-441e\-918b\-14e88b78d07d\.config
+2026-12-11T21:23:18.8037978Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T21:23:18.8059974Z /github/runner_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:18.8075746Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-5d2ea78c\-a637\-441e\-918b\-14e88b78d07d\.config
+2026-12-11T21:23:18.8108259Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T21:23:18.8129905Z /github/runner_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config
+2026-12-11T21:23:18.8135467Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-5d2ea78c\-a637\-441e\-918b\-14e88b78d07d\.config
+2026-12-11T21:23:18.8163964Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:23:18.8454635Z Removing credentials config '/home/runner/work/_temp/git-credentials-5d2ea78c-a637-441e-918b-14e88b78d07d.config'
+2026-12-11T21:23:18.8455677Z ##[endgroup]
+2026-12-11T21:23:18.8649368Z ##[group]Run echo "node_version=$(node -p 'require("./RuntimeDependencies.lock.json").node.version')" >> "$GITHUB_OUTPUT"
+2026-12-11T21:23:18.8650079Z [36;1mecho "node_version=$(node -p 'require("./RuntimeDependencies.lock.json").node.version')" >> "$GITHUB_OUTPUT"[0m
+2026-12-11T21:23:18.8683204Z shell: /usr/bin/bash -e {0}
+2026-12-11T21:23:18.8683421Z ##[endgroup]
+2026-12-11T21:23:19.0217482Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-11T21:23:19.0217726Z with:
+2026-12-11T21:23:19.0217893Z   node-version: 24.5.0
+2026-12-11T21:23:19.0218084Z   check-latest: false
+2026-12-11T21:23:19.0220547Z   token: ***
+2026-12-11T21:23:19.0220738Z   package-manager-cache: true
+2026-12-11T21:23:19.0220940Z ##[endgroup]
+2026-12-11T21:23:19.1241965Z Attempting to download 24.5.0...
+2026-12-11T21:23:19.8733293Z Acquiring 24.5.0 - x64 from https://github.com/actions/node-versions/releases/download/24.5.0-16666195981/node-24.5.0-linux-x64.tar.gz
+2026-12-11T21:23:20.3588127Z Extracting ...
+2026-12-11T21:23:20.3696557Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/ef0d0ef4-f806-4c73-9ba0-d3ab8d5c2655 -f /home/runner/work/_temp/45a1e4c2-af24-4903-9ea6-8e6ac3f6de09
+2026-12-11T21:23:21.0256664Z Adding to the cache ...
+2026-12-11T21:23:24.3773261Z ##[group]Environment details
+2026-12-11T21:23:24.6067102Z node: v24.5.0
+2026-12-11T21:23:24.6067464Z npm: 11.5.1
+2026-12-11T21:23:24.6067639Z yarn: 1.22.22
+2026-12-11T21:23:24.6068074Z ##[endgroup]
+2026-12-11T21:23:24.6252230Z ##[group]Run set -euo pipefail
+2026-12-11T21:23:24.6252509Z [36;1mset -euo pipefail[0m
+2026-12-11T21:23:24.6252746Z [36;1mmkdir -p build/runtime-host-validation[0m
+2026-12-11T21:23:24.6253117Z [36;1m# This job restores no prepared archive. Require a fresh producer output.[0m
+2026-12-11T21:23:24.6253447Z [36;1mtest ! -e build/runtime-host[0m
+2026-12-11T21:23:24.6253855Z [36;1mbash Scripts/Runtime/prepare-runtime-host.sh 2>&1 | tee build/runtime-host-validation/prepare-host.log[0m
+2026-12-11T21:23:24.6288956Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:23:24.6289417Z ##[endgroup]
+2026-12-11T21:23:24.6681377Z [MiniApps] Preparing original npm inputs: No verified original npm installation receipt. Run Scripts/MiniApps/install-tooling.mjs for /home/runner/work/hanlin-ai/hanlin-ai/Scripts/Expo
+2026-12-11T21:23:25.2194661Z npm warn ERESOLVE overriding peer dependency
+2026-12-11T21:23:25.2196995Z npm warn While resolving: @babel/plugin-transform-arrow-functions@7.29.7
+2026-12-11T21:23:25.2197589Z npm warn Found: @babel/core@7.29.7
+2026-12-11T21:23:25.2197985Z npm warn node_modules/@babel/core
+2026-12-11T21:23:25.2198491Z npm warn   dev @babel/core@"^7.26.0" from the root project
+2026-12-11T21:23:25.2199264Z npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+2026-12-11T21:23:25.2199716Z npm warn
+2026-12-11T21:23:25.2200043Z npm warn Could not resolve dependency:
+2026-12-11T21:23:25.2200470Z npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-arrow-functions@7.29.7
+2026-12-11T21:23:25.2200951Z npm warn node_modules/@babel/plugin-transform-arrow-functions
+2026-12-11T21:23:25.2201504Z npm warn   @babel/plugin-transform-arrow-functions@"^7.27.1" from react-native-worklets@0.13.0
+2026-12-11T21:23:25.2202022Z npm warn   node_modules/react-native-worklets
+2026-12-11T21:23:25.2343139Z npm warn ERESOLVE overriding peer dependency
+2026-12-11T21:23:25.2343866Z npm warn While resolving: @babel/plugin-transform-shorthand-properties@7.29.7
+2026-12-11T21:23:25.2344380Z npm warn Found: @babel/core@7.29.7
+2026-12-11T21:23:25.2344638Z npm warn node_modules/@babel/core
+2026-12-11T21:23:25.2344931Z npm warn   dev @babel/core@"^7.26.0" from the root project
+2026-12-11T21:23:25.2345314Z npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+2026-12-11T21:23:25.2345606Z npm warn
+2026-12-11T21:23:25.2345815Z npm warn Could not resolve dependency:
+2026-12-11T21:23:25.2346238Z npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-shorthand-properties@7.29.7
+2026-12-11T21:23:25.2346730Z npm warn node_modules/@babel/plugin-transform-shorthand-properties
+2026-12-11T21:23:25.2347254Z npm warn   @babel/plugin-transform-shorthand-properties@"^7.27.1" from react-native-worklets@0.13.0
+2026-12-11T21:23:25.2347710Z npm warn   node_modules/react-native-worklets
+2026-12-11T21:23:25.2438406Z npm warn ERESOLVE overriding peer dependency
+2026-12-11T21:23:25.2439226Z npm warn While resolving: @babel/plugin-transform-template-literals@7.29.7
+2026-12-11T21:23:25.2439620Z npm warn Found: @babel/core@7.29.7
+2026-12-11T21:23:25.2439874Z npm warn node_modules/@babel/core
+2026-12-11T21:23:25.2440179Z npm warn   dev @babel/core@"^7.26.0" from the root project
+2026-12-11T21:23:25.2440652Z npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+2026-12-11T21:23:25.2440941Z npm warn
+2026-12-11T21:23:25.2441163Z npm warn Could not resolve dependency:
+2026-12-11T21:23:25.2441591Z npm warn peer @babel/core@"^7.0.0-0" from @babel/plugin-transform-template-literals@7.29.7
+2026-12-11T21:23:25.2442063Z npm warn node_modules/@babel/plugin-transform-template-literals
+2026-12-11T21:23:25.2442573Z npm warn   @babel/plugin-transform-template-literals@"^7.27.1" from react-native-worklets@0.13.0
+2026-12-11T21:23:25.2443025Z npm warn   node_modules/react-native-worklets
+2026-12-11T21:23:25.3723307Z npm warn ERESOLVE overriding peer dependency
+2026-12-11T21:23:25.3724444Z npm warn While resolving: @babel/preset-typescript@7.29.7
+2026-12-11T21:23:25.3725449Z npm warn Found: @babel/core@7.29.7
+2026-12-11T21:23:25.3726171Z npm warn node_modules/@babel/core
+2026-12-11T21:23:25.3726871Z npm warn   dev @babel/core@"^7.26.0" from the root project
+2026-12-11T21:23:25.3727710Z npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+2026-12-11T21:23:25.3728336Z npm warn
+2026-12-11T21:23:25.3728859Z npm warn Could not resolve dependency:
+2026-12-11T21:23:25.3729921Z npm warn peer @babel/core@"^7.0.0-0" from @babel/preset-typescript@7.29.7
+2026-12-11T21:23:25.3730748Z npm warn node_modules/@babel/preset-typescript
+2026-12-11T21:23:25.3731601Z npm warn   @babel/preset-typescript@"^7.23.0" from babel-preset-expo@58.0.26
+2026-12-11T21:23:25.3732386Z npm warn   node_modules/babel-preset-expo
+2026-12-11T21:23:25.3733339Z npm warn   1 more (react-native-worklets)
+2026-12-11T21:23:25.9508940Z npm warn ERESOLVE overriding peer dependency
+2026-12-11T21:23:25.9509658Z npm warn While resolving: react-native-worklets@0.13.0
+2026-12-11T21:23:25.9510170Z npm warn Found: @babel/core@7.29.7
+2026-12-11T21:23:25.9510536Z npm warn node_modules/@babel/core
+2026-12-11T21:23:25.9511042Z npm warn   dev @babel/core@"^7.26.0" from the root project
+2026-12-11T21:23:25.9511660Z npm warn   59 more (@babel/helper-create-class-features-plugin, ...)
+2026-12-11T21:23:25.9512111Z npm warn
+2026-12-11T21:23:25.9512457Z npm warn Could not resolve dependency:
+2026-12-11T21:23:25.9513026Z npm warn peer @babel/core@"*" from react-native-worklets@0.13.0
+2026-12-11T21:23:25.9513571Z npm warn node_modules/react-native-worklets
+2026-12-11T21:23:25.9514130Z npm warn   react-native-worklets@"0.13.0" from the root project
+2026-12-11T21:23:25.9514808Z npm warn   3 more (@expo/ui, @nativescript/react-native, expo-modules-core)
+2026-12-11T21:23:26.0325279Z npm warn ERESOLVE overriding peer dependency
+2026-12-11T21:23:26.0325899Z npm warn While resolving: react-native-worklets@0.13.0
+2026-12-11T21:23:26.0326432Z npm warn Found: @react-native/metro-config@0.88.1
+2026-12-11T21:23:26.0326940Z npm warn node_modules/@react-native/metro-config
+2026-12-11T21:23:26.0327542Z npm warn   dev @react-native/metro-config@"0.88.1" from the root project
+2026-12-11T21:23:26.0328080Z npm warn   1 more (@react-native/community-cli-plugin)
+2026-12-11T21:23:26.0328339Z npm warn
+2026-12-11T21:23:26.0328556Z npm warn Could not resolve dependency:
+2026-12-11T21:23:26.0329120Z npm warn peer @react-native/metro-config@"*" from react-native-worklets@0.13.0
+2026-12-11T21:23:26.0329555Z npm warn node_modules/react-native-worklets
+2026-12-11T21:23:26.0329897Z npm warn   react-native-worklets@"0.13.0" from the root project
+2026-12-11T21:23:26.0330315Z npm warn   3 more (@expo/ui, @nativescript/react-native, expo-modules-core)
+2026-12-11T21:23:33.5184087Z 
+2026-12-11T21:23:33.5184673Z added 688 packages in 9s
+2026-12-11T21:23:36.4813537Z {"status":"installed","toolingRoot":"/home/runner/work/hanlin-ai/hanlin-ai/Scripts/Expo","files":19598,"packages":645}
+2026-12-11T21:23:36.5152486Z [MiniApps] Preparing original npm inputs: No verified original npm installation receipt. Run Scripts/MiniApps/install-tooling.mjs for /home/runner/work/hanlin-ai/hanlin-ai/Scripts/NativeScript
+2026-12-11T21:23:37.3307995Z npm warn deprecated source-map-resolve@0.6.0: See https://github.com/lydell/source-map-resolve#deprecated
+2026-12-11T21:23:39.3201882Z 
+2026-12-11T21:23:39.3202582Z added 205 packages in 3s
+2026-12-11T21:23:40.1895838Z {"status":"installed","toolingRoot":"/home/runner/work/hanlin-ai/hanlin-ai/Scripts/NativeScript","files":5969,"packages":142}
+2026-12-11T21:23:43.7635160Z PASS: five exact pinned declaration-file corrections; no skipLibCheck or runtime changes.
+2026-12-11T21:23:43.8284776Z ScriptWidget catalog: 29 component declarations generated from original source.
+2026-12-11T21:23:44.8933660Z Wrote source inventory: 104 sources, 223 local public exports; E2E not inferred.
+2026-12-11T21:23:45.3069678Z PASS: SDK source inventory matches 104 sources and 223 local public exports.
+2026-12-11T21:23:49.9826537Z Wrote 100 canonical Host-runtime reachability cells plus separate original-library and local-presentation records; no physical/E2E pass inferred.
+2026-12-11T21:23:54.6561870Z PASS: 100 unique source-backed reachability cells; no E2E pass inferred.
+2026-12-11T21:23:55.0663414Z 
+2026-12-11T21:23:55.0664057Z added 1 package in 267ms
+2026-12-11T21:24:06.1420278Z {"output":"/home/runner/work/_temp/hanlin-runtime-host.CJWh1E3V/MiniAppSDK","inputSHA256":"afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0","files":25759,"engines":["expo","nativescript","scriptwidget"]}
+2026-12-11T21:24:07.3377351Z npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+2026-12-11T21:24:07.6186793Z 
+2026-12-11T21:24:07.6187416Z added 166 packages in 1s
+2026-12-11T21:24:07.7133471Z {"package":"@yarnpkg/shell","version":"4.1.3","files":5}
+2026-12-11T21:24:08.0582366Z {"unicode":"16.0","patterns":3,"comparedPerPattern":1114112,"ranges":736,"upstreamSHA256":"1847afd90236234c0797bd072647aca486a027c6ff696029e294b742985b57fb","patchedSHA256":"35d8582e121e974a0bd611fd2e628f5ea7c992ada05fc584b8eb1be57c575e85"}
+2026-12-11T21:24:08.1398204Z {"compiler":"0.10.0","originalParserReproduced":true,"grammarSHA256":"7471bb6efa3ffc8cafeeb73ae5443121d8f98fd55c12e04e3d2595f3ff25024f","parserSHA256":"cc894ae3938649fc62037e0a574ad3cded99c9771e4e042a2d893185789a47ef"}
+2026-12-11T21:24:08.2182794Z 
+2026-12-11T21:24:08.2183449Z > hanlin-runtime-host@2.0.0 test
+2026-12-11T21:24:08.2183949Z > node --test Tests/*.test.mjs
+2026-12-11T21:24:08.2184188Z 
+2026-12-11T21:24:11.4531934Z ✔ original compiler accepts the real custom runtime import and retains typed output (3147.409565ms)
+2026-12-11T21:24:12.4891084Z ✔ original strict diagnostics still reject incompatible native parameters and results (1031.873352ms)
+2026-12-11T21:24:12.5010604Z ✔ type overlays are virtual, content-addressed and tied to the actual SDK module (1.752253ms)
+2026-12-11T21:24:12.5040005Z ✔ JavaScriptCore type overlay preserves synchronous native results (0.269115ms)
+2026-12-11T21:24:12.7395060Z ✔ real archive inventory exceeds former file/size caps with bounded I/O and preserves caller budgets (4343.65212ms)
+2026-12-11T21:24:12.7401773Z ✔ actual CLI Worker resolves extensionless scripts and directory mains using Node resolution (135.384553ms)
+2026-12-11T21:24:12.7426308Z ✔ runtime probe retries opaque Worker exits and loader diagnostics from stderr (1.25944ms)
+2026-12-11T21:24:12.7429306Z ✔ unused client stdio and cross-spawn code do not reject the selected server path (74.315334ms)
+2026-12-11T21:24:12.7430668Z ✔ direct-blocked may import child_process without executing it (48.518151ms)
+2026-12-11T21:24:12.7432029Z ✔ esm-import-only may import child_process without executing it (65.350215ms)
+2026-12-11T21:24:12.7433198Z ✔ transitive-blocked may import child_process without executing it (79.710596ms)
+2026-12-11T21:24:12.7434373Z ✔ commonjs-blocked may import child_process without executing it (51.196292ms)
+2026-12-11T21:24:12.7435424Z ✔ dynamic-blocked may import child_process without executing it (50.115045ms)
+2026-12-11T21:24:12.7436479Z ✔ get-builtin-blocked may import child_process without executing it (55.091997ms)
+2026-12-11T21:24:12.7437594Z ✔ spawn-call is rejected when subprocess execution is attempted (46.267556ms)
+2026-12-11T21:24:12.7450200Z ✔ exec-call is rejected when subprocess execution is attempted (43.339947ms)
+2026-12-11T21:24:12.7460109Z ✔ exec-file-call is rejected when subprocess execution is attempted (50.19376ms)
+2026-12-11T21:24:12.7466223Z ✔ fork-call is rejected when subprocess execution is attempted (43.127375ms)
+2026-12-11T21:24:12.7467298Z ✔ spawn-sync-call is rejected when subprocess execution is attempted (40.899173ms)
+2026-12-11T21:24:12.7468456Z ✔ exec-sync-call is rejected when subprocess execution is attempted (46.326092ms)
+2026-12-11T21:24:12.7469856Z ✔ exec-file-sync-call is rejected when subprocess execution is attempted (51.293275ms)
+2026-12-11T21:24:12.7470987Z ✔ child-process-bypass is rejected when subprocess execution is attempted (53.937688ms)
+2026-12-11T21:24:12.7472397Z ✔ fork-child-call is rejected when subprocess execution is attempted (43.346386ms)
+2026-12-11T21:24:12.7473486Z ✔ commonjs-spawn-call is rejected when subprocess execution is attempted (43.584346ms)
+2026-12-11T21:24:12.7474552Z ✔ get-builtin-call is rejected when subprocess execution is attempted (53.747784ms)
+2026-12-11T21:24:12.7475778Z ✔ transitive-call is rejected when subprocess execution is attempted (50.206129ms)
+2026-12-11T21:24:12.7476774Z ✔ cluster-blocked is rejected by the Worker runtime policy (48.146675ms)
+2026-12-11T21:24:12.7477912Z ✔ binding-blocked is rejected by the Worker runtime policy (46.322527ms)
+2026-12-11T21:24:12.7478904Z ✔ process-wrap-blocked is rejected by the Worker runtime policy (45.702506ms)
+2026-12-11T21:24:12.7480827Z ✔ unreachable native build material is inventory, not an execution-path rejection (49.386515ms)
+2026-12-11T21:24:12.7481983Z ✔ bounded concurrent archive scanning preserves serial safety results (2.793442ms)
+2026-12-11T21:24:12.7483330Z ✔ only the selected reachable TypeScript entry is compiled by the Worker loader (358.390723ms)
+2026-12-11T21:24:12.7484439Z ✔ a native addon actually resolved by the selected entry is rejected (70.74011ms)
+2026-12-11T21:24:12.7485593Z ✔ archive safety rejects a symlink that escapes packageRoot (12.84492ms)
+2026-12-11T21:24:12.7486839Z ✔ canonical parent aliases do not make a contained entry point appear to escape (334.672362ms)
+2026-12-11T21:24:12.7487893Z ✔ execution-path analysis requires an explicit selected entry point (1.319818ms)
+2026-12-11T21:24:12.7488867Z ✔ runtime probe bounds forced shutdown after MCP protocol success (1051.211016ms)
+2026-12-11T21:24:12.7490330Z ✔ the production installer rejects executed child_process and preserves the prior package (473.793031ms)
+2026-12-11T21:24:12.8212792Z ✔ MCP probe forwards explicitly supplied paths and credentials after bootstrap without argv caps (79.585088ms)
+2026-12-11T21:24:14.1245319Z ✔ owned UTF-8 input remains strict without ICU TextDecoder, including scalar splits and BOM (35.205589ms)
+2026-12-11T21:24:14.1246778Z ✔ actual authenticated HTTP control executes >32MiB Unicode input with exact durable hashes and no replay (1353.001383ms)
+2026-12-11T21:24:14.1374557Z ✔ wrong digest, size, identity and invalid UTF8 preserve failed input without executing its source (12.867073ms)
+2026-12-11T21:24:14.2120815Z ✔ interruption during claimed input preparation settles the original ID without a Worker or later replay (74.64175ms)
+2026-12-11T21:24:14.2174649Z ✔ never-started receipts and nonregular inbox paths cannot be claimed as fresh execution (5.387145ms)
+2026-12-11T21:24:14.2998904Z ✔ actual process termination during preflight recovers the claimed input as interrupted without source replay (81.598861ms)
+2026-12-11T21:24:14.3070647Z ✔ ordinary cancellation before POST persists the first cause and prevents delayed file or Host operation side effects (6.863763ms)
+2026-12-11T21:24:14.3133964Z ✔ cancelling an unregistered pre-existing journal never overwrites or classifies its history as never-started (7.238433ms)
+2026-12-11T21:24:14.8738005Z ✔ Host-generated child job identity reaches input validation and its durable receipt (71.946457ms)
+2026-12-11T21:24:14.8740070Z ✔ actual Worker interruption retains its cause and full output through reopen (48.885429ms)
+2026-12-11T21:24:14.8742421Z ✔ late Host operation completion cannot erase an already requested system interruption (53.14141ms)
+2026-12-11T21:24:14.8743790Z ✔ interruption before POST or during journal creation cannot start or replay side effects (119.272049ms)
+2026-12-11T21:24:14.8745141Z ✔ esm resolves workspace modules and local exports before pinned global packages (85.694849ms)
+2026-12-11T21:24:14.8746625Z ✔ commonjs resolves workspace modules and local exports before pinned global packages (120.231108ms)
+2026-12-11T21:24:14.8748320Z ✔ managed CLI preload does not configure or leak its private bootstrap into nested Workers (72.341367ms)
+2026-12-11T21:24:14.8750342Z ✔ Host command wait wakes for actual requests and aborts without cancelling the execution (262.536448ms)
+2026-12-11T21:24:14.8751144Z ✔ full stdout and stderr survive preview limits and store reopen with verified hashes (1254.080704ms)
+2026-12-11T21:24:15.0381293Z ✔ ordinary event-loop work finishes after module evaluation without being terminated early (163.656099ms)
+2026-12-11T21:24:16.5427214Z ✔ explicit timeout retains partial output and is distinct from user cancellation (1505.526913ms)
+2026-12-11T21:24:16.5925628Z ✔ explicit cancellation terminates the actual worker and retains partial output (49.327136ms)
+2026-12-11T21:24:16.5936545Z ﹣ actual Node job crosses 300 seconds with no hidden deadline (0.085095ms) # SKIP
+2026-12-11T21:24:16.6361363Z ✔ a later nonzero exit cannot be hidden by an earlier successful module export (43.183606ms)
+2026-12-11T21:24:16.6973092Z ✔ user worker messages cannot hide the final module result (61.518386ms)
+2026-12-11T21:24:16.7126340Z ✔ a restored job with no opened streams has an empty lossless output page (12.568104ms)
+2026-12-11T21:24:16.9484374Z ✔ actual CommonJS CLI main preserves argv, cwd, environment, binary stdin and late stdout (238.81804ms)
+2026-12-11T21:24:17.0238068Z ✔ actual ESM CLI errors and exit status are retained without interpreting user messages as results (75.145856ms)
+2026-12-11T21:24:17.0604767Z ✔ CLI cancellation stops the actual main and retains partial output; launch environment is frozen (36.508034ms)
+2026-12-11T21:24:17.1235410Z ✔ user PATH HOME and NODE_OPTIONS apply to the job without reconfiguring Worker bootstrap (63.16847ms)
+2026-12-11T21:24:17.1651148Z ✔ approved Skill job does not inherit host secrets and keeps its explicit environment (40.206647ms)
+2026-12-11T21:24:17.1910315Z ✔ Fetch transport follows actual WebAssembly availability (0.849288ms)
+2026-12-11T21:24:17.1921505Z ✔ real JITless Node supports Fetch request, streaming, clone, redirects, gzip, multipart and abort (263.086006ms)
+2026-12-11T21:24:17.1923180Z ✔ native Fetch reference proves TLS, SRI and actual controlled Proxy routing (440.171763ms)
+2026-12-11T21:24:17.1924561Z ✔ Host readiness and unauthorized requests do not initialize optional package or shell modules (227.704307ms)
+2026-12-11T21:24:17.1926056Z ✔ A delayed package import leaves health responsive and then runs original package and capability routes (1255.660592ms)
+2026-12-11T21:24:17.1927499Z ✔ A durable install is admitted and cancellable while its original package module is still loading (396.323435ms)
+2026-12-11T21:24:17.1928888Z ✔ An optional module initialization failure settles its admitted job and preserves the ready Host (125.644543ms)
+2026-12-11T21:24:17.1930304Z ✔ Install HTTP progress uses the admitted journal identity: generated (185.218922ms)
+2026-12-11T21:24:17.1931439Z ✔ Install HTTP progress uses the admitted journal identity: uppercase (114.821348ms)
+2026-12-11T21:24:17.1932515Z ✔ Execution HTTP requires a declared workspace: omitted (104.316916ms)
+2026-12-11T21:24:17.1933426Z ✔ Execution HTTP requires a declared workspace: empty (245.303698ms)
+2026-12-11T21:24:17.1934366Z ✔ Execution HTTP requires a declared workspace: null (97.905452ms)
+2026-12-11T21:24:17.1935272Z ✔ Execution HTTP requires a declared workspace: array (93.493009ms)
+2026-12-11T21:24:17.1936338Z ✔ Execution HTTP keeps explicit external, relative and linked workspaces available (293.457886ms)
+2026-12-11T21:24:17.1937608Z ✔ actual published Yarn patch is idempotent and refuses changed bytes or versions (115.416086ms)
+2026-12-11T21:24:17.1939206Z ✔ Host operation survives observer loss and retains complete progress, UTF8 previews, digests and reopen (21.907935ms)
+2026-12-11T21:24:17.1940535Z ✔ Host cancellation stays requested until the real asynchronous operation drains (10.795119ms)
+2026-12-11T21:24:17.1941867Z ✔ a real Host journal failure aborts extraction and exposes failed in-memory status with partial output (8.236981ms)
+2026-12-11T21:24:17.1943367Z ✔ Host operation claims real oversized owned inputs before invoking the existing callback and never replays (243.758223ms)
+2026-12-11T21:24:17.1945243Z ✔ Host operation ingress rejects changed input identity without executing its callback and retains the real bytes (67.112554ms)
+2026-12-11T21:24:17.1946642Z ✔ Host operation callback receives its reserved journal identity: generated (7.372371ms)
+2026-12-11T21:24:17.1947815Z ✔ Host operation callback receives its reserved journal identity: uppercase (4.671818ms)
+2026-12-11T21:24:17.1949281Z ✔ Host operation callback receives its reserved journal identity: artifact (251.781209ms)
+2026-12-11T21:24:25.5099891Z ✔ worker stdin and stdout remain isolated for multiple servers (57.340624ms)
+2026-12-11T21:24:25.5101057Z ✔ lifecycle scripts retain native execution metadata while incompatible engines remain rejected (0.908805ms)
+2026-12-11T21:24:25.5101866Z ✔ integrity mismatch fails closed (0.924788ms)
+2026-12-11T21:24:25.5102707Z ✔ install cancellation aborts work (0.259512ms)
+2026-12-11T21:24:25.5103451Z ✔ multiple package bins are listed and an explicit path preserves its bin name (0.677045ms)
+2026-12-11T21:24:25.5104423Z ✔ unknown legacy transactions preserve both the installed package and its backup (6.058731ms)
+2026-12-11T21:24:25.5105368Z ✔ host redirects npm state before preview and install modules initialize (9977.378279ms)
+2026-12-11T21:24:25.5302047Z ✔ worker terminal status is observable only after its actual atomic journal rename (62.883656ms)
+2026-12-11T21:24:25.5302762Z ✔ operation terminal status is observable only after its actual atomic journal rename (11.863479ms)
+2026-12-11T21:24:25.5303457Z ✔ a real Host POST header alone does not order an unentered stdin job before a later cancellation (311.256253ms)
+2026-12-11T21:24:25.5304207Z ✔ joined original cancel ACK prevents a post-header/pre-stdin request from arriving after its cancellation (293.047063ms)
+2026-12-11T21:24:25.5305025Z ✔ joined original interrupt ACK prevents a post-header/pre-stdin request from arriving after its cancellation (262.340021ms)
+2026-12-11T21:24:25.5305795Z ✔ false original cancellation ACK is resolved by the exact already-completed terminal journal (362.952049ms)
+2026-12-11T21:24:25.5306529Z ✔ an unknown status and failed original cancellation persistence do not create a usable terminal receipt (442.662831ms)
+2026-12-11T21:24:25.5307196Z ✔ pending MCP replay reaches natural HTTP EOF when Stop overlaps spool removal (211.367807ms)
+2026-12-11T21:24:25.5308094Z ℹ Owned Host fixture closure: {"pid":3046,"signals":[{"signal":"SIGTERM","accepted":true}],"exit":{"code":null,"signal":"SIGTERM"},"spawnError":null,"closed":true,"forced":false}
+2026-12-11T21:24:25.5308908Z ✔ pending MCP attachment preserves older spool before the next frame in the same Worker batch (126.407264ms)
+2026-12-11T21:24:25.5310105Z ℹ Owned Host fixture closure: {"pid":3069,"signals":[{"signal":"SIGTERM","accepted":true}],"exit":{"code":null,"signal":"SIGTERM"},"spawnError":null,"closed":true,"forced":false}
+2026-12-11T21:24:25.5311055Z ✔ actual MCP installation executes lifecycle before initialize/tools-list and preserves the prior server after failure (2969.267273ms)
+2026-12-11T21:24:50.7886458Z ✔ actual MCP tools/list above the former one-MiB probe cap passes by default (123.907937ms)
+2026-12-11T21:24:50.7888389Z ✔ ordinary installation probes a real >one-MiB schema after the former thirty-second deadline and journals exact output (31433.481009ms)
+2026-12-11T21:24:51.9521326Z ✔ a stopped probe cancels its actual Worker without waiting for a protocol timeout (1162.78503ms)
+2026-12-11T21:24:51.9969960Z ✔ exit zero without a protocol response fails promptly instead of waiting forever (44.489783ms)
+2026-12-11T21:24:52.0465450Z ✔ complete protocol reply immediately followed by exit zero remains a valid probe (50.955581ms)
+2026-12-11T21:24:52.1032238Z ✔ a caller-selected probe byte budget is honored without a hidden minimum (56.644482ms)
+2026-12-11T21:24:52.1187138Z ✔ real MCP HTTP transport retains >eight-MiB disconnected frames, accepts owned >ten-MiB input, and binds generation (2033.113896ms)
+2026-12-11T21:24:52.1211073Z ✔ cancelling an actual pending MCP startup settles the managed job and permits a clean later generation (3275.355558ms)
+2026-12-11T21:24:52.1231097Z ✔ MCP generations retain actual late Worker imports across commit, rollback and process-style reopen (46.673997ms)
+2026-12-11T21:24:52.1232060Z ✔ both engines require dedicated source declarations and a real optional renderer ID (2.106385ms)
+2026-12-11T21:24:52.1232919Z ✔ malformed IDs, action schemas and renderer metadata cannot become attachable capabilities (0.486525ms)
+2026-12-11T21:24:52.1233780Z ✔ case-distinct assistant action IDs dispatch separately through both generated wrappers (13.979719ms)
+2026-12-11T21:24:52.1234667Z ✔ configuration validates nested catalogs, unique keys and geographic bounds (0.357305ms)
+2026-12-11T21:24:52.1235843Z ✔ generated NativeScript wrapper registers only declared actions and preserves separate configuration (2.554573ms)
+2026-12-11T21:24:52.1237450Z ✔ missing exports remain error handlers and non-JSON output is rejected (2.157009ms)
+2026-12-11T21:24:52.1239222Z ✔ public and canonical JSON schemas share the exact assistant configuration contract (1.356573ms)
+2026-12-11T21:24:52.1240508Z ✔ native temporal composer defaults survive both engine declarations without timezone normalization (0.629715ms)
+2026-12-11T21:24:52.1242042Z ✔ temporal inputs reject invalid dates, hidden suffixes, missing zones and reversed ranges (0.382482ms)
+2026-12-11T21:24:52.1243527Z ✔ duration preserves caller bounds without a product maximum (0.187405ms)
+2026-12-11T21:24:52.1244758Z ✔ Swift, authoring types and both published schemas expose the same temporal kinds (2.590435ms)
+2026-12-11T21:24:52.2014647Z ✔ real TypeScript reports semantic errors with original source locations (1231.288281ms)
+2026-12-11T21:24:52.2018403Z ✔ validation uses actual original package declarations from the supplied SDK (1304.612025ms)
+2026-12-11T21:24:52.2020057Z ✔ NativeScript package emits a runnable ESM graph and retains exact editable sources (1810.9989ms)
+2026-12-11T21:24:52.2021360Z ✔ NativeScript preserves authored CommonJS JavaScript and its source-map mode (1611.000967ms)
+2026-12-11T21:24:52.2022525Z ✔ import rechecks retained source and ignores a stale successful report (2363.113218ms)
+2026-12-11T21:24:52.2023644Z ✔ ScriptWidget keeps original source and its explicit ABI declaration (858.765416ms)
+2026-12-11T21:24:52.2024534Z ✔ failed typecheck emits no package (764.556061ms)
+2026-12-11T21:24:52.2025396Z ✔ a requested existing output directory is preserved (1011.573108ms)
+2026-12-11T21:24:52.2026418Z ✔ SDK discovery reads its real manifest and requested documentation (11.053006ms)
+2026-12-11T21:24:52.2027482Z ✔ bundle-only imports do not receive a fabricated source typecheck pass (3.67594ms)
+2026-12-11T21:24:52.2028662Z ✔ modified compiled output is rejected even when retained TypeScript is still valid (2413.63433ms)
+2026-12-11T21:24:52.2030124Z ✔ the real CLI archives and revalidates retained source, diagnostics and output identity (5599.815699ms)
+2026-12-11T21:24:52.2031501Z ✔ compiler-used sources named build or dist survive source retention and archive revalidation (2149.749505ms)
+2026-12-11T21:24:52.2032955Z ✔ NativeScript preserves the original npm runtime package rather than leaving an unresolved bare import (2464.992878ms)
+2026-12-11T21:24:52.2034474Z ✔ dedicated assistant build preserves the app entry without executing it and validates named exports (2581.967266ms)
+2026-12-11T21:25:01.1961125Z ✔ widget Host metadata validates both app engines and preserves ordinary JSON or explicit null through build (8993.962192ms)
+2026-12-11T21:25:17.8231064Z ✔ invalid widget Host declarations return structured diagnostics and never create a package (16626.381764ms)
+2026-12-11T21:25:21.9326362Z ✔ the exported system-surface declaration is checked by the real TypeScript compiler (4110.781747ms)
+2026-12-11T21:25:23.6936416Z ✔ prepared capture and Spotlight actions validate against each containing app engine (1758.652049ms)
+2026-12-11T21:25:29.8442092Z ✔ invalid prepared capture actions stop packaging with actionable source diagnostics (6152.748088ms)
+2026-12-11T21:25:30.8645815Z ✔ system native presentations require keyboard and notification source declarations (1019.876374ms)
+2026-12-11T21:25:33.6943898Z ✔ custom output inside the source project is excluded from retained authoring sources (2829.862398ms)
+2026-12-11T21:25:34.6201085Z ✔ retained source rejects a link outside the authored project and cleans only its new output (918.162133ms)
+2026-12-11T21:25:36.5881057Z ✔ retained source materializes internal relative links without collecting aliased build output (1975.496507ms)
+2026-12-11T21:25:38.5034901Z ✔ resource selection excludes the whole canonical package output from source and runtime resources (1915.246808ms)
+2026-12-11T21:25:39.4853095Z ✔ authoring build receipt failure cannot publish success or keep its partial package (981.768827ms)
+2026-12-11T21:25:41.6063044Z ✔ authoring build receipt success agrees with the returned package and survives revalidation (2120.237528ms)
+2026-12-11T21:25:45.5767101Z ✔ OpenUI native presentations preserve original source and exact profile through authoring (3970.596496ms)
+2026-12-11T21:26:07.0764682Z ✔ OpenUI native declarations reject invalid profile pins and widget-only fields (21499.792688ms)
+2026-12-11T21:26:15.7991345Z ✔ OpenUI native sources retain original path containment and reject invalid text envelopes (8720.092604ms)
+2026-12-11T21:26:21.6051923Z ✔ native widget presentation discriminators preserve legacy declarations and reject unknown types (5807.318063ms)
+2026-12-11T21:26:29.0092046Z ✔ OpenUI package copies refuse generated files and directory or ancestor conflicts (7405.171114ms)
+2026-12-11T21:26:37.1701025Z ✔ OpenUI package copies preserve retained sources and future authoring receipts (8152.112673ms)
+2026-12-11T21:26:39.3065186Z ✔ OpenUI final resource copying cannot replace a prepared package manifest (2145.203944ms)
+2026-12-11T21:26:41.9751752Z ✔ OpenUI copies preserve identical resources and ordinary sibling names (2668.381475ms)
+2026-12-11T21:26:49.5528211Z ✔ OpenUI protected paths use the original archive collision identity (7577.559887ms)
+2026-12-11T21:26:52.4280519Z ✔ OpenUI archive identity comparison preserves raw ordinary sibling paths (2875.420764ms)
+2026-12-11T21:26:54.4497784Z ✔ NativeScript ignores local require bindings without hiding unbound packages in another emitted file (2020.11633ms)
+2026-12-11T21:26:56.3964396Z ✔ NativeScript retains undeclared packages loaded by a genuine createRequire binding (1946.76788ms)
+2026-12-11T21:26:58.2792470Z ✔ NativeScript retains packages loaded through a renamed createRequire binding (1883.252241ms)
+2026-12-11T21:27:00.2070053Z ✔ NativeScript retains packages loaded through an alias of a genuine loader (1928.170177ms)
+2026-12-11T21:27:02.0074649Z ✔ NativeScript retains packages resolved through a genuine runtime loader (1800.46894ms)
+2026-12-11T21:27:04.8810498Z ✔ NativeScript includes explicit SDK declaration roots for ESM and CommonJS types (2873.582759ms)
+2026-12-11T21:27:09.7113263Z ✔ Expo resources cannot replace generated bundles or source maps (4822.76192ms)
+2026-12-11T21:27:09.9155753Z ✔ outline navigates nested original components without evaluating source (2768.649472ms)
+2026-12-11T21:27:09.9157046Z ✔ outline retains verified descendants when a local wrapper is not from the SDK (415.234128ms)
+2026-12-11T21:27:09.9158567Z ✔ outline delegates spread and callback eligibility to original visual authority (373.535266ms)
+2026-12-11T21:27:09.9162372Z ✔ outline NativeScript assignments preserve original read-only properties (523.175638ms)
+2026-12-11T21:27:09.9163390Z ✔ outline source IDs and caret ranges preserve exact Unicode bytes and UTF-16 (674.08049ms)
+2026-12-11T21:27:09.9164329Z ✔ outline does not accept absent SDK package-version provenance (369.415099ms)
+2026-12-11T21:27:09.9165155Z ✔ outline is opt-in and runtime source never claims MiniApp component support (761.661247ms)
+2026-12-11T21:27:09.9165734Z ✔ outline rejects malformed opt-in instead of silently treating it as a request (3.85838ms)
+2026-12-11T21:27:09.9166856Z ✔ outline authenticates every repeated component and records query cost (440.191564ms)
+2026-12-11T21:27:09.9167456Z ℹ {"componentCount":41,"elapsedMilliseconds":436.25079300000016,"compiler":"6.0.3"}
+2026-12-11T21:27:09.9168054Z ✔ outline omits incomplete original inspections while preserving valid descendants (751.270789ms)
+2026-12-11T21:27:09.9168674Z ✔ original TypeScript supplies member completion and declaration documentation (686.387413ms)
+2026-12-11T21:27:09.9169632Z ✔ original TypeScript provides active parameter hints and UTF-16 positions (448.065039ms)
+2026-12-11T21:27:09.9170421Z ✔ unsaved overlay diagnostics use canonical strict compiler and never rewrite source (381.802282ms)
+2026-12-11T21:27:09.9170987Z ✔ editor refuses cursor and project path escapes, including symlinks (9.995968ms)
+2026-12-11T21:27:09.9171730Z ✔ original runtime editor completes catalog operation IDs, parameters and results (207.346051ms)
+2026-12-11T21:27:09.9172342Z ✔ original MiniApp facade receives generated native parameter and result help (367.831823ms)
+2026-12-11T21:27:09.9172953Z ✔ same source revision receives fresh completions when native catalog bytes change (157.082049ms)
+2026-12-11T21:27:09.9173544Z ✔ JavaScriptCore completion follows the existing synchronous Apple global (103.360136ms)
+2026-12-11T21:27:09.9174120Z ✔ visual Expo literals come from the original checker and exact SDK declaration (141.584977ms)
+2026-12-11T21:27:09.9174775Z ✔ visual Expo proposal preserves UTF-16 surroundings and validates through the original compiler (529.972994ms)
+2026-12-11T21:27:09.9175454Z ✔ visual NativeScript assignment uses its actual class and round-trips a numeric setter (333.647345ms)
+2026-12-11T21:27:09.9176071Z ✔ visual original literal enum rejects values that are absent from its declaration (453.537039ms)
+2026-12-11T21:27:09.9176657Z ✔ visual edit rejects stale source versions and equal-version changed bytes (298.86718ms)
+2026-12-11T21:27:09.9177220Z ✔ visual edit rejects changed original SDK and native declaration identities (264.76384ms)
+2026-12-11T21:27:09.9177779Z ✔ visual JSX spreads and dynamic callbacks never authorize literal rewrites (170.776539ms)
+2026-12-11T21:27:09.9178407Z ✔ visual NativeScript readonly and nonliteral properties remain explicit unsupported nodes (449.92756ms)
+2026-12-11T21:27:09.9179213Z ✔ visual local components cannot impersonate this engine original SDK declarations (103.634964ms)
+2026-12-11T21:27:09.9179882Z ✔ visual implicit boolean insertion is AST-bounded and validates without rewriting its neighbors (320.205698ms)
+2026-12-11T21:27:09.9180496Z ✔ visual requests cannot supply their own spans or nonfinite numeric values (306.03513ms)
+2026-12-11T21:27:09.9181125Z ✔ visual declaration revision changes retire old property identities without a fabricated edit (215.516695ms)
+2026-12-11T21:27:09.9181805Z ✔ visual declaration symlinks outside the original SDK never expose editable provenance (96.065795ms)
+2026-12-11T21:27:09.9182360Z ✔ visual provenance rejects both missing version authority (142.314997ms)
+2026-12-11T21:27:09.9182809Z ✔ visual provenance rejects empty version authority (106.90607ms)
+2026-12-11T21:27:09.9183253Z ✔ visual provenance rejects whitespace version authority (92.198374ms)
+2026-12-11T21:27:09.9183700Z ✔ visual provenance rejects padded version authority (162.927658ms)
+2026-12-11T21:27:09.9184208Z ✔ visual provenance rejects missing manifest entry version authority (129.489772ms)
+2026-12-11T21:27:09.9184750Z ✔ visual provenance rejects inherited manifest entry version authority (136.657326ms)
+2026-12-11T21:27:09.9185304Z ✔ visual provenance rejects inherited package field version authority (140.429832ms)
+2026-12-11T21:27:09.9185940Z ✔ canonical module and type references use the supplied SDK while retaining its nested dependency (1380.767338ms)
+2026-12-11T21:27:09.9186743Z ✔ NativeScript emission and copied bodies agree with canonical types and preserve project aliases and extra dependencies (2093.022473ms)
+2026-12-11T21:27:09.9187654Z ✔ missing canonical exports, configs and SDK dependencies never resolve from ancestor packages (2055.783563ms)
+2026-12-11T21:27:09.9188263Z ✔ bindings use original concrete types for values and event handlers (764.795459ms)
+2026-12-11T21:27:09.9188866Z ✔ bindings exclude any, unknown, nested any, type-only imports and unsafe lexical values (495.189575ms)
+2026-12-11T21:27:09.9189962Z ✔ bindings accept destructured state and current dynamic references without declaring state (360.879788ms)
+2026-12-11T21:27:09.9191204Z ✔ binding proposal preserves UTF16 bytes, unrelated diagnostics, original snapshot and saved source (2117.027635ms)
+2026-12-11T21:27:09.9192250Z ✔ binding proposal rejects new identical errors at a different original compiler span (2466.214963ms)
+2026-12-11T21:27:09.9193323Z ✔ binding proposal reauthenticates source revision, SDK manifest and Apple types (2667.799223ms)
+2026-12-11T21:27:09.9194597Z ✔ binding proposal rechecks an imported project value when its type changes on disk (1139.93549ms)
+2026-12-11T21:27:09.9195683Z ✔ NativeScript bindings retain original writable-property policy and assignment printer (3490.884198ms)
+2026-12-11T21:27:09.9196613Z ✔ binding inspection preserves spread, duplicate and non-MiniApp rejection (1070.370513ms)
+2026-12-11T21:27:09.9197674Z ✔ binding candidate IDs reject arbitrary code and malformed or combined edit requests (1475.108486ms)
+2026-12-11T21:27:09.9198772Z ✔ binding collection is opt-in and component outline never enumerates binding candidates (1104.52861ms)
+2026-12-11T21:27:09.9200090Z ✔ a failed original proposal analysis restores source and snapshot generation before disposal (1701.457316ms)
+2026-12-11T21:27:09.9201000Z ✔ catalog and import enumeration are opt-in and use original public JSX exports only (1730.044446ms)
+2026-12-11T21:27:09.9202214Z ✔ original import producer and JSX factory compose a typed Unicode child without writing the project (3465.18743ms)
+2026-12-11T21:27:09.9203151Z ✔ existing aliases and namespaces preserve nested children and require no import mutation (5932.555695ms)
+2026-12-11T21:27:09.9204377Z ✔ original import actions can add a public SDK module and can edit imports following the selected parent (6371.630796ms)
+2026-12-11T21:27:09.9205540Z ✔ required handlers and objects use safe original bindings including imported project values (3667.051676ms)
+2026-12-11T21:27:09.9206637Z ✔ required text children are explicit and unsupported required values remain unavailable (5348.552218ms)
+2026-12-11T21:27:09.9207684Z ✔ void, explicit, spread, duplicate, incomplete and foreign parents cannot accept a child edit (3154.737153ms)
+2026-12-11T21:27:09.9208917Z ✔ name collisions, type-only imports and foreign original import edits cannot introduce unrelated code (4634.88668ms)
+2026-12-11T21:27:09.9210240Z ✔ composition rejects malformed, stale and incomplete requests before proposing source (6202.047956ms)
+2026-12-11T21:27:09.9211472Z ✔ combined import and child edits preserve shifted diagnostics and reject newly unused expect-error directives (5732.600096ms)
+2026-12-11T21:27:09.9212877Z ✔ temporary import and proposal programs restore source and versions on success and compiler failure (3719.347451ms)
+2026-12-11T21:27:09.9214282Z ✔ composition remains unavailable for non-JSX original runtimes without creating a substitute runtime (403.71675ms)
+2026-12-11T21:27:09.9215566Z ✔ original NativeScript unions expose all three length records despite many scalar and template arms (1127.21677ms)
+2026-12-11T21:27:09.9216758Z ✔ explicit alternative edits preserve Unicode and every byte outside the authenticated RHS (3837.008684ms)
+2026-12-11T21:27:09.9217994Z ✔ an original scalar opening permits only an explicit complete alternative and carries no number implicitly (4421.964822ms)
+2026-12-11T21:27:09.9219192Z ✔ declared homogeneous arrays reuse the original ordered value policy and factory (3097.400941ms)
+2026-12-11T21:27:09.9219944Z ✔ original writable property and receiver authorities reject readonly private getter and foreign targets (3669.045635ms)
+2026-12-11T21:27:09.9220881Z ✔ bindings calls shorthand spreads accessors computed keys and ambiguous literal openings remain read-only (5652.07332ms)
+2026-12-11T21:27:09.9221642Z ✔ runtime class objects and unsupported original record shapes never become constructor surrogates (4294.722229ms)
+2026-12-11T21:27:09.9222413Z ✔ the original aggregate schema budget allows nine alternatives and visibly rejects exhaustion without truncation (990.990823ms)
+2026-12-11T21:27:09.9223178Z ✔ ordered exact keys and selected schemas reject duplicate unsafe missing and cross-alternative values (6839.475511ms)
+2026-12-11T21:27:09.9223920Z ✔ Apply reauthenticates exact source SDK target and alternative identities and rejects combined requests (4861.488803ms)
+2026-12-11T21:27:09.9224720Z ✔ original comments and diagnostic multiplicity survive accepted edits and reject newly introduced identical errors (5690.411053ms)
+2026-12-11T21:27:09.9225661Z ✔ the same original service restores exact source and version after accepted failed and cancelled proposal analysis (5208.875197ms)
+2026-12-11T21:27:09.9226444Z ✔ native enumeration is explicitly opt-in and never queries binding candidates or executes authored source (1301.839643ms)
+2026-12-11T21:27:09.9227279Z ✔ the affected original Expo consumer retains insertion replacement and ordered values after exact policy extraction (6322.905787ms)
+2026-12-11T21:27:09.9228070Z ✔ missing properties come from original props and omit existing attributes, children and unresolved types (1030.610884ms)
+2026-12-11T21:27:09.9228833Z ✔ literal insertion uses the original attribute factory for Unicode strings, numbers, booleans and enums (9332.381182ms)
+2026-12-11T21:27:09.9229736Z ✔ named property insertion reuses imported aliases, handler assignability and safe lexical candidates (5491.623865ms)
+2026-12-11T21:27:09.9230444Z ✔ one zero-length attribute insertion preserves both JSX forms, whitespace and child content (7384.869799ms)
+2026-12-11T21:27:09.9231163Z ✔ missing required property can be explicitly added and original diagnostics are restored after analysis (2549.403268ms)
+2026-12-11T21:27:09.9231948Z ✔ property creation preserves rejection for spreads, duplicate attributes, incomplete JSX and local components (2276.362184ms)
+2026-12-11T21:27:09.9232695Z ✔ property insertion rejects malformed requests, unsupported values and arbitrary candidate source (3862.590556ms)
+2026-12-11T21:27:09.9233401Z ✔ insertion reauthenticates source revision, exact bytes, SDK and still-missing property identity (3791.036142ms)
+2026-12-11T21:27:09.9234146Z ✔ zero-span proposals preserve unrelated shifted diagnostics and reject a new identical error at another span (5739.439608ms)
+2026-12-11T21:27:09.9234885Z ✔ insertion restores original source and snapshot generation when original proposal analysis fails (1830.41414ms)
+2026-12-11T21:27:09.9235609Z ✔ missing-property enumeration is opt-in, absent from outline, and unavailable for NativeScript (1387.619783ms)
+2026-12-11T21:27:09.9236373Z ✔ structure is opt-in and shares exactly one original canonical outline per explicit request (2311.366571ms)
+2026-12-11T21:27:09.9237059Z ✔ move up and down preserve exact Unicode child bytes, bindings, separators and surrounding source (5645.954429ms)
+2026-12-11T21:27:09.9237754Z ✔ removal deletes only the authenticated direct child and never evaluates or saves project source (2447.160897ms)
+2026-12-11T21:27:09.9238512Z ✔ comments, dynamic expressions, fragments, text and unverified components are visible direct-child barriers (1014.250921ms)
+2026-12-11T21:27:09.9239460Z ✔ ambiguous, incomplete, void and unresolved original parents do not expose structural actions (3089.9154ms)
+2026-12-11T21:27:09.9240574Z ✔ empty parents and direct-child boundaries remain truthful while each existing child can be removed (3476.90329ms)
+2026-12-11T21:27:09.9241931Z ✔ source, SDK, canonical identities, action and adjacent-neighbor request guards reject stale or forged edits (5426.862317ms)
+2026-12-11T21:27:09.9243454Z ✔ the original compiler rejects removal of a required last child and identical-source swaps are not reported as edits (3584.766255ms)
+2026-12-11T21:27:09.9244856Z ✔ whole-program diagnostics preserve shifted identical errors and reject a newly duplicated unused directive (4645.524639ms)
+2026-12-11T21:27:09.9246181Z ✔ the same original service restores its opening source and revision after a proposal or compiler exception (3716.262948ms)
+2026-12-11T21:27:09.9247479Z ✔ existing alias and namespace components retain original identities when reordered without import changes (4761.699357ms)
+2026-12-11T21:27:09.9248677Z ✔ request exclusivity and original runtime boundaries remain enforced before any structural action (360.296786ms)
+2026-12-11T21:27:12.3851594Z ✔ original schemas expose mixed scalar kinds, optional opaque branches and exact source member order (1110.288078ms)
+2026-12-11T21:27:12.3854227Z ✔ array record edits preserve number versus string, Unicode and every byte outside the original JSX span (3504.492211ms)
+2026-12-11T21:27:12.3855962Z ✔ missing arrays and records are inserted as one original attribute with explicit typed values (7913.879217ms)
+2026-12-11T21:27:12.3857406Z ✔ bound values, calls, spreads, accessors and nonliteral members are preserved as read-only (5009.068734ms)
+2026-12-11T21:27:12.3858901Z ✔ unsupported original shapes and exact row, depth, member and byte budgets decline visibly (4338.811613ms)
+2026-12-11T21:27:12.3860809Z ✔ ordered input rejects exact and canonical duplicate keys, prototype names, missing fields and invalid scalar kinds (6437.837982ms)
+2026-12-11T21:27:12.3862337Z ✔ record enum choices, unchanged values and unknown targets cannot introduce source (2593.107053ms)
+2026-12-11T21:27:12.3863672Z ✔ exact source revisions and original SDK revisions are reauthenticated at Apply (3223.364042ms)
+2026-12-11T21:27:12.3865289Z ✔ original component authentication rejects spreads, duplicate attributes, incomplete JSX and local components (1756.496514ms)
+2026-12-11T21:27:12.3867055Z ✔ original factory keeps comments for value edits and declines structural changes in commented literals (3529.724606ms)
+2026-12-11T21:27:12.3869511Z ✔ required structured creation preserves original diagnostic multiplicity and restores source after a proposal (4859.984849ms)
+2026-12-11T21:27:14.0050448Z ✔ the same original service restores exact source and revision after proposal-analysis failure (1619.884095ms)
+2026-12-11T21:27:15.3242007Z ✔ structured enumeration is opt-in, does not collect bindings and never evaluates the authored source (1319.249065ms)
+2026-12-11T21:27:15.4717968Z ✔ explicit esm native command module executes a real CLI and retains complete binary streams (464.936003ms)
+2026-12-11T21:27:15.4720748Z ✔ explicit commonjs native command module executes a real CLI and retains complete binary streams (504.239934ms)
+2026-12-11T21:27:15.4721991Z ✔ an unattached context never fabricates an execution, PID or successful empty output (1.253371ms)
+2026-12-11T21:27:15.4723083Z ✔ actual persistent MCP Worker can inspect the module but cannot inherit a chat command owner (64.188865ms)
+2026-12-11T21:27:15.4724194Z ✔ Apple API esm transport keeps simultaneous owners and native error receipts distinct (199.951231ms)
+2026-12-11T21:27:15.4725284Z ✔ Apple API commonjs transport keeps simultaneous owners and native error receipts distinct (230.833723ms)
+2026-12-11T21:27:15.4726294Z ✔ Apple transport validates payloads and never invents an unattached native result (1.044154ms)
+2026-12-11T21:27:15.4727339Z ✔ Apple wire rejects nonfinite values before enqueue so invalid schedules cannot become immediate (0.468268ms)
+2026-12-11T21:27:15.4728550Z ✔ workspace esm uses owned command ports and preserves an acknowledged result after receipt failure (119.766876ms)
+2026-12-11T21:27:15.4730526Z ✔ workspace commonjs uses owned command ports and preserves an acknowledged result after receipt failure (124.375997ms)
+2026-12-11T21:27:15.4731667Z ✔ workspace rejects lossy JSON and has no ambient owner outside an original execution (0.406868ms)
+2026-12-11T21:27:15.4734218Z ✔ network diagnostics preserve bounded cyclic AggregateError cause codes (0.924047ms)
+2026-12-11T21:27:15.4735341Z ✔ the HTTPS diagnostic never disables TLS or accepts credential-bearing echo URLs (0.588545ms)
+2026-12-11T21:27:15.4736340Z ✔ real TLS handshake failures remain failures for both fetch and node:https GET/POST (51.619231ms)
+2026-12-11T21:27:15.4737657Z ✔ actual optional failure prunes its required ancestor and cyclic private deps, preserving required/shared builds and journals (1350.767791ms)
+2026-12-11T21:27:15.4738850Z ✔ required failures and forged optional flags cannot erase required packages (939.128067ms)
+2026-12-11T21:27:15.4740363Z ✔ aborted optional work never becomes an optional success or omission (35.578695ms)
+2026-12-11T21:27:15.4741479Z ✔ malformed optional shell syntax is a real journaled build failure, while required syntax remains rejected (1211.158123ms)
+2026-12-11T21:27:15.4744030Z ✔ actual registry reify retries previously omitted hooks after an unrelated root version update (834.700862ms)
+2026-12-11T21:27:15.4745209Z ✔ actual Arborist tree plans dependency phases, root project phases and skips unchanged build products (63.085074ms)
+2026-12-11T21:27:15.4746499Z ✔ immutable package generations preserve old files, reject conflicting commits and retain published generations (19.849677ms)
+2026-12-11T21:27:15.4747706Z ✔ root aliases expose the same physical legacy and published generation without mutating reads (12.299286ms)
+2026-12-11T21:27:15.4748686Z ✔ competing commits through host root aliases preserve conflict rejection (5.538846ms)
+2026-12-11T21:27:15.4750321Z ✔ reading a missing legacy host does not create directories or introduce a missing-path error (1.160555ms)
+2026-12-11T21:27:15.4751371Z ✔ npm lifecycle environment retains user values and flattens RFC183 package metadata (2.156438ms)
+2026-12-11T21:27:15.4752167Z ✔ actual registry extraction and Arborist dependency hooks publish atomically and preserve unchanged builds (1155.849381ms)
+2026-12-11T21:27:15.4753464Z ✔ command-only package validation hashes actual entries without executing invented CLI arguments (121.613053ms)
+2026-12-11T21:27:15.4754592Z ✔ actual Worker loads import and require-only public roots from the staged package generation (103.842736ms)
+2026-12-11T21:27:15.4755621Z ✔ an actual root dependency failure is not hidden by CLI or require fallback (68.357613ms)
+2026-12-11T21:27:15.4756689Z ✔ subpath metadata does not pretend a nonexistent root was imported; invalid bin targets still fail (67.771097ms)
+2026-12-11T21:27:15.4757790Z ✔ source execution preserves explicit positional arguments through the original parser (12.347316ms)
+2026-12-11T21:27:15.4758893Z ✔ actual Yarn language preserves quoting, Unicode argv, environment and cwd across command adapters (4.081305ms)
+2026-12-11T21:27:15.4762512Z ✔ original multiline shell source retains file redirection and stdout-to-stderr duplication (9.126586ms)
+2026-12-11T21:27:15.4763640Z ✔ grammar newline boundaries preserve quoted text, comments, CRLF and continued commands (4.882962ms)
+2026-12-11T21:27:15.4764732Z ✔ real interpreter pipes stdin and redirects output while retaining exact failing exit status (3.448996ms)
+2026-12-11T21:27:15.4765810Z ✔ dynamic command names and command substitutions always reach adapters, never OS spawn (2.093124ms)
+2026-12-11T21:27:15.4766821Z ✔ globs, groups and logical short-circuiting use the actual parser/interpreter (13.318492ms)
+2026-12-11T21:27:15.4767800Z ✔ missing adapters fail truthfully and can be handled with shell control flow (3.082869ms)
+2026-12-11T21:27:15.4768814Z ✔ capability facts identify the actual Node process and its actual built-in namespace (1.247072ms)
+2026-12-11T21:27:15.4770424Z ✔ real parent Worker spools a >10MiB Unicode pipeline through actual CLI jobs without output loss (1172.584637ms)
+2026-12-11T21:27:15.4771608Z ✔ npm run uses actual pre/main/post CLI jobs, lifecycle environment and stops at real exit23 (1062.556305ms)
+2026-12-11T21:27:15.4772845Z ✔ durable completion receipt is idempotent across lost/reordered acknowledgements and rejects conflicts (10.529527ms)
+2026-12-11T21:27:15.4774452Z ✔ parent cancellation remains pending until the actual linked-command receipt arrives (316.326017ms)
+2026-12-11T21:27:15.4775577Z ✔ actual journal write failure returns a failed in-memory status and retains partial output (59.045917ms)
+2026-12-11T21:27:17.4767734Z ✔ manifest compatibility uses the actual Node version, OS and architecture (2.526161ms)
+2026-12-11T21:27:17.4768440Z ✔ an iOS target is not substituted with Darwin and CPU constraints remain effective (0.323876ms)
+2026-12-11T21:27:17.4769225Z ✔ actual registry preview and global install use the running interpreter target (156.155137ms)
+2026-12-11T21:27:17.4769866Z ✔ MCP candidate selection uses the actual interpreter against supplied registry metadata (3.999285ms)
+2026-12-11T21:27:17.4770820Z ✔ actual global installation retains and executes a package beyond fifty thousand files (20218.1526ms)
+2026-12-11T21:27:17.4809560Z ✔ npm requirement observations preserve absent and unpublished paths without installing (4.910933ms)
+2026-12-11T21:27:17.4903531Z NPM_OBSERVATION fixture_ready
+2026-12-11T21:27:17.4908281Z NPM_OBSERVATION absent_observed
+2026-12-11T21:27:17.5240749Z NPM_OBSERVATION installation_staged
+2026-12-11T21:27:17.5310010Z NPM_OBSERVATION installation_published
+2026-12-11T21:27:17.5452318Z NPM_OBSERVATION metadata_cases_completed
+2026-12-11T21:27:17.5529883Z NPM_OBSERVATION failed_installation_rejected
+2026-12-11T21:27:17.5691409Z NPM_OBSERVATION removal_staged
+2026-12-11T21:27:17.5780436Z ✔ npm requirement observations follow the original isolated lifecycle without executing package code (97.324964ms)
+2026-12-11T21:27:17.6766749Z ✔ commonjs waits for an exported asynchronous network operation before worker teardown (183.236885ms)
+2026-12-11T21:27:17.6767450Z ✔ esm waits for an exported asynchronous network operation before worker teardown (92.607506ms)
+2026-12-11T21:27:17.6768098Z ✔ generic ESM execution captures Hebrew output and a structured value (49.771747ms)
+2026-12-11T21:27:17.6768604Z ✔ generic CommonJS execution returns module.exports (33.653081ms)
+2026-12-11T21:27:17.6769348Z ✔ TypeScript 6 compiler emits JavaScript and source maps (28.613619ms)
+2026-12-11T21:27:17.6769865Z ✔ execution output is capped without splitting the worker protocol (40.121002ms)
+2026-12-11T21:27:17.6770330Z ✔ UTF-8 output budgets never split Hebrew or emoji (634.361089ms)
+2026-12-11T21:27:17.6770897Z ✔ lifecycle planner preserves original portable shell source and rejects malformed syntax (6.434201ms)
+2026-12-11T21:27:17.6771436Z ✔ failed executions preserve aggregate HTTPS cause codes (49.608042ms)
+2026-12-11T21:27:17.6771909Z ✔ console errors preserve cyclic causes within the output budget (47.325584ms)
+2026-12-11T21:27:18.0194367Z ✔ actual compiler Worker accepts >10MiB durable source and retains full typed output/hash/reopen (3556.853907ms)
+2026-12-11T21:27:18.0195710Z ✔ actual project compiler preserves >128 argv values, emits files and reports locked compiler identity (778.6178ms)
+2026-12-11T21:27:18.0196944Z ✔ compiler diagnostics are preserved with actual failing exit and no emitted JavaScript (1103.74901ms)
+2026-12-11T21:27:18.0198140Z ✔ virtual source does not replace an installed dependency with the same basename (786.185435ms)
+2026-12-11T21:27:18.3480387Z ✔ actual compiler job cancellation retains entered Worker output and does not block another job (328.743215ms)
+2026-12-11T21:27:18.4042436Z ✔ warning tracing is scoped, reference counted and idempotent (0.737133ms)
+2026-12-11T21:27:18.4043497Z ✔ diagnostic execution retains the actual warning stack and worker identity (45.970714ms)
+2026-12-11T21:27:18.4044419Z ✔ named fs and fs/promises imports use the execution workspace (52.516799ms)
+2026-12-11T21:27:18.4045478Z ✔ relative copy and rename destinations plus native realpath stay in the execution workspace (69.811622ms)
+2026-12-11T21:27:18.4046216Z ℹ tests 357
+2026-12-11T21:27:18.4046493Z ℹ suites 0
+2026-12-11T21:27:18.4046760Z ℹ pass 356
+2026-12-11T21:27:18.4047033Z ℹ fail 0
+2026-12-11T21:27:18.4047297Z ℹ cancelled 0
+2026-12-11T21:27:18.4048003Z ℹ skipped 1
+2026-12-11T21:27:18.4048323Z ℹ todo 0
+2026-12-11T21:27:18.4048608Z ℹ duration_ms 190160.569968
+2026-12-11T21:27:35.8149959Z {"passed":true,"fetchImplementation":"node-fetch@3.3.2+native-web-api","webAssemblyAvailable":false,"nonce":"d5330d1f-2d18-4d59-9aa8-b0396e0fd4e5","contracts":["GET","Request POST Unicode","redirect","HTTP error","ReadableStream","clone","gzip","multipart File","abort","HEAD","204"]}
+2026-12-11T21:27:36.1128171Z Prepared RuntimeHostResources.zip (4a37b248e5af31b1399025e1edf8308c4ac8bdad8b4cb8dbbbd1cfbf5fba1ec8).
+2026-12-11T21:27:36.5917153Z ##[group]Run set -euo pipefail
+2026-12-11T21:27:36.5917446Z [36;1mset -euo pipefail[0m
+2026-12-11T21:27:36.5917708Z [36;1mnode Scripts/MiniApps/check-authoring-examples.mjs \[0m
+2026-12-11T21:27:36.5918246Z [36;1m  --sdk-archive build/runtime-host/RuntimeHostResources.zip \[0m
+2026-12-11T21:27:36.5918542Z [36;1m  --require-sdk-docs \[0m
+2026-12-11T21:27:36.5918883Z [36;1m  --report build/runtime-host-validation/miniapp-documentation-snippets.json \[0m
+2026-12-11T21:27:36.5919551Z [36;1m  2>&1 | tee build/runtime-host-validation/documentation-check.log[0m
+2026-12-11T21:27:36.5949837Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:27:36.5950124Z ##[endgroup]
+2026-12-11T21:27:45.5561741Z {
+2026-12-11T21:27:45.5562061Z   "status": "EXECUTED_PASS",
+2026-12-11T21:27:45.5562313Z   "sourceBlocks": 14,
+2026-12-11T21:27:45.5562512Z   "jsonBlocks": 7,
+2026-12-11T21:27:45.5562690Z   "sdk": {
+2026-12-11T21:27:45.5563120Z     "manifestSHA256": "908d6180528aa3fe0b598f87ba37e68dd9949eb783b06b14610b10469b41d4d6",
+2026-12-11T21:27:45.5563629Z     "inputSHA256": "afdc6ab8fa6eaecf3838c2c792d16d5094b20149f50080b06d7f556ca6d7b1d0"
+2026-12-11T21:27:45.5563971Z   },
+2026-12-11T21:27:45.5564127Z   "projects": [
+2026-12-11T21:27:45.5564297Z     {
+2026-12-11T21:27:45.5564460Z       "name": "expo-guide",
+2026-12-11T21:27:45.5564659Z       "succeeded": true,
+2026-12-11T21:27:45.5564849Z       "diagnostics": []
+2026-12-11T21:27:45.5565024Z     },
+2026-12-11T21:27:45.5565172Z     {
+2026-12-11T21:27:45.5565371Z       "name": "nativescript-guide",
+2026-12-11T21:27:45.5565592Z       "succeeded": true,
+2026-12-11T21:27:45.5565778Z       "diagnostics": []
+2026-12-11T21:27:45.5565951Z     },
+2026-12-11T21:27:45.5566100Z     {
+2026-12-11T21:27:45.5566278Z       "name": "scriptwidget-guide",
+2026-12-11T21:27:45.5566480Z       "succeeded": true,
+2026-12-11T21:27:45.5566673Z       "diagnostics": []
+2026-12-11T21:27:45.5566836Z     },
+2026-12-11T21:27:45.5566980Z     {
+2026-12-11T21:27:45.5567162Z       "name": "scriptwidget-controls",
+2026-12-11T21:27:45.5567376Z       "succeeded": true,
+2026-12-11T21:27:45.5567555Z       "diagnostics": []
+2026-12-11T21:27:45.5567720Z     }
+2026-12-11T21:27:45.5567889Z   ],
+2026-12-11T21:27:45.5568051Z   "nativeLaunch": "NOT_RUN"
+2026-12-11T21:27:45.5568229Z }
+2026-12-11T21:27:45.6605505Z ##[group]Run set -euo pipefail
+2026-12-11T21:27:45.6605801Z [36;1mset -euo pipefail[0m
+2026-12-11T21:27:45.6606032Z [36;1mmkdir -p build/runtime-host-validation[0m
+2026-12-11T21:27:45.6606280Z [36;1mprintf '%s\n' \[0m
+2026-12-11T21:27:45.6606479Z [36;1m  "run_id=$GITHUB_RUN_ID" \[0m
+2026-12-11T21:27:45.6606708Z [36;1m  "run_attempt=$GITHUB_RUN_ATTEMPT" \[0m
+2026-12-11T21:27:45.6606944Z [36;1m  "source_sha=$GITHUB_SHA" \[0m
+2026-12-11T21:27:45.6607163Z [36;1m  "prepare=success" \[0m
+2026-12-11T21:27:45.6607380Z [36;1m  "documentation=success" \[0m
+2026-12-11T21:27:45.6607640Z [36;1m  > build/runtime-host-validation/run-identity.txt[0m
+2026-12-11T21:27:45.6607985Z [36;1mnode --version > build/runtime-host-validation/node-version.txt[0m
+2026-12-11T21:27:45.6608343Z [36;1mnpm --version > build/runtime-host-validation/npm-version.txt[0m
+2026-12-11T21:27:45.6608702Z [36;1mdf -h > build/runtime-host-validation/disk-usage.txt[0m
+2026-12-11T21:27:45.6609411Z [36;1mgit rev-parse HEAD > build/runtime-host-validation/actual-source-commit.txt[0m
+2026-12-11T21:27:45.6609952Z [36;1mgit status --porcelain=v1 > build/runtime-host-validation/source-status.txt[0m
+2026-12-11T21:27:45.6610365Z [36;1mgit diff --binary HEAD > build/runtime-host-validation/source-changes.patch[0m
+2026-12-11T21:27:45.6610681Z [36;1mshasum -a 256 \[0m
+2026-12-11T21:27:45.6610897Z [36;1m  RuntimeDependencies.lock.json \[0m
+2026-12-11T21:27:45.6611178Z [36;1m  .github/workflows/build-runtime-bundle.yml \[0m
+2026-12-11T21:27:45.6611468Z [36;1m  Scripts/Runtime/prepare-runtime-host.sh \[0m
+2026-12-11T21:27:45.6611729Z [36;1m  Scripts/Runtime/runtime_host_archive.py \[0m
+2026-12-11T21:27:45.6611985Z [36;1m  Scripts/MiniApps/install-tooling.mjs \[0m
+2026-12-11T21:27:45.6612238Z [36;1m  Scripts/MiniApps/stage-sdk.mjs \[0m
+2026-12-11T21:27:45.6612510Z [36;1m  Scripts/MiniApps/check-authoring-examples.mjs \[0m
+2026-12-11T21:27:45.6613014Z [36;1m  Scripts/MiniApps/authoring-examples.json \[0m
+2026-12-11T21:27:45.6613291Z [36;1m  docs/miniapp-sdk/SCRIPTWIDGET_AUTHORING.md \[0m
+2026-12-11T21:27:45.6613579Z [36;1m  > build/runtime-host-validation/input-hashes.txt[0m
+2026-12-11T21:27:45.6643064Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T21:27:45.6643353Z ##[endgroup]
+2026-12-11T21:27:45.9556088Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-11T21:27:45.9556359Z with:
+2026-12-11T21:27:45.9556563Z   name: runtime-host-validation-48878622324-1
+2026-12-11T21:27:45.9557343Z   path: build/runtime-host/
+build/runtime-host-validation/
+Scripts/Expo/node_modules/.hanlin-miniapp-install.json
+build/acceptance/expo-type-declarations/corrections.json
+Scripts/NativeScript/node_modules/.hanlin-miniapp-install.json
+
+2026-12-11T21:27:45.9558081Z   include-hidden-files: true
+2026-12-11T21:27:45.9558285Z   if-no-files-found: error
+2026-12-11T21:27:45.9558471Z   retention-days: 14
+2026-12-11T21:27:45.9558668Z   compression-level: 0
+2026-12-11T21:27:45.9558848Z   overwrite: false
+2026-12-11T21:27:45.9559195Z   archive: true
+2026-12-11T21:27:45.9559370Z ##[endgroup]
+2026-12-11T21:27:46.0924128Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T21:27:46.0927043Z The least common ancestor is /home/runner/work/hanlin-ai/hanlin-ai. This will be the root directory of the artifact
+2026-12-11T21:27:46.0928048Z With the provided path, there will be 17 files uploaded
+2026-12-11T21:27:46.0932183Z Artifact name is valid!
+2026-12-11T21:27:46.0932701Z Root directory input is valid!
+2026-12-11T21:27:46.3425283Z Uploading artifact: runtime-host-validation-48878622324-1.zip
+2026-12-11T21:27:46.3455824Z Beginning upload of artifact content to blob storage
+2026-12-11T21:27:46.8878207Z Uploaded bytes 8388608
+2026-12-11T21:27:46.9453330Z Uploaded bytes 16777216
+2026-12-11T21:27:46.9992309Z Uploaded bytes 25165824
+2026-12-11T21:27:47.0186348Z Uploaded bytes 33554432
+2026-12-11T21:27:47.0544763Z Uploaded bytes 41943040
+2026-12-11T21:27:47.1591306Z Uploaded bytes 50331648
+2026-12-11T21:27:47.2148397Z Uploaded bytes 58720256
+2026-12-11T21:27:47.2616227Z Uploaded bytes 67108864
+2026-12-11T21:27:47.2948869Z Uploaded bytes 75497472
+2026-12-11T21:27:47.3329938Z Uploaded bytes 83886080
+2026-12-11T21:27:47.4250790Z Uploaded bytes 86463616
+2026-12-11T21:27:47.4621567Z Finished uploading artifact content to blob storage!
+2026-12-11T21:27:47.4622595Z SHA256 digest of uploaded artifact is 0d2bbe7b8175e5cbc9f59e90ef0530bd0be1686375868b5dc9a01c9f92dc91a0
+2026-12-11T21:27:47.4623395Z Finalizing artifact upload
+2026-12-11T21:27:47.8577582Z Artifact runtime-host-validation-48878622324-1 successfully finalized. Artifact ID 16571680888
+2026-12-11T21:27:47.8578815Z Artifact runtime-host-validation-48878622324-1 has been successfully uploaded! Final size is 86463616 bytes. Artifact ID is 16571680888
+2026-12-11T21:27:47.8581794Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48878622324/artifacts/16571680888
+2026-12-11T21:27:47.8830889Z Post job cleanup.
+2026-12-11T21:27:47.9885387Z Post job cleanup.
+2026-12-11T21:27:48.0677086Z [command]/usr/bin/git version
+2026-12-11T21:27:48.0716906Z git version 2.56.1
+2026-12-11T21:27:48.0748264Z Temporarily overriding HOME='/home/runner/work/_temp/626e2bc8-2c6e-45da-b846-9903e1e671b2' before making global git config changes
+2026-12-11T21:27:48.0749722Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T21:27:48.0754848Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T21:27:48.0800949Z Removing SSH command configuration
+2026-12-11T21:27:48.0809683Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T21:27:48.0849524Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T21:27:48.1228524Z Removing HTTP extra header
+2026-12-11T21:27:48.1234975Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T21:27:48.1306012Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T21:27:48.1672455Z Removing includeIf entries pointing to credentials config files
+2026-12-11T21:27:48.1678354Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T21:27:48.1709838Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T21:27:48.2140122Z Cleaning up orphan processes

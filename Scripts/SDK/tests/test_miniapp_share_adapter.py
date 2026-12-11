@@ -1193,6 +1193,159 @@ class OptionalSystemSharePreparationTests(unittest.TestCase):
                 self.assertFalse(arguments["output"].exists())
                 self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
 
+    def test_optional_preparation_binds_sdk16_product_and_rejects_qa_projects(self):
+        # Exact product18980 app; the other six inputs are unchanged SDK12 bytes.
+        app_path = "Examples/ActionsLab/Sources/ActionsLabApp.swift"
+        project_path = "Examples/ActionsLab/project.yml"
+        profile = {
+            **SDK12_PREPARATION_FIXTURE,
+            app_path: r'''import SwiftUI
+import iTorahShortcutsActions
+
+@main struct ActionsLabApp:App {
+    @State private var status="Ready"
+    @State private var started=false
+    var body:some Scene {
+        WindowGroup {
+            NavigationStack {
+                List {
+                    Section("Shared native actions"){
+                        ForEach(["Mixed Menu","Unified native items","Searchable catalog","Native data and rich links","Interactive snippets","Share / Compose","Spotlight / Quick Look","Device snapshots","Diagnostics"],id:\.self){Text($0)}
+                    }
+                    Section("Verification"){
+                        Text(status)
+                        Button("Seed sample searchable catalog"){
+                            do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status="Catalog ready"}
+                            catch{status=error.localizedDescription}
+                        }
+                        Button("Run SDK checks"){
+                            Task{@MainActor in status="Running";await ActionsChecks.run();status="Report saved"}
+                        }
+                    }
+                }.navigationTitle("iTorah Actions Lab")
+                .task {
+                    guard !started else{return}
+                    started=true
+                    let args=ProcessInfo.processInfo.arguments
+                    if args.contains("--actions-spotlight-pre-cancel"){
+                        await ActionsChecks.run(includeSpotlightPreCancellation:true);status="Report saved"
+                    }else if let i=args.firstIndex(of:"--actions-isolation"),args.indices.contains(i+1){
+                        await ActionsChecks.isolation(foreign:args[i+1]);status="Isolation report saved"
+                    }else if args.contains("--actions-checks"){
+                        await ActionsChecks.run();status="Report saved"
+                    }else if ProcessInfo.processInfo.arguments.contains("--seed-catalog"){
+                        do{try NativePickerCatalog.replace(json:ActionsChecks.catalogJSON);status="Catalog ready"}
+                        catch{status=error.localizedDescription}
+                    }
+                }
+            }
+        }
+    }
+}
+''',
+        }
+        original_app = profile[app_path].encode()
+        self.assertEqual(hashlib.sha256(original_app).hexdigest(),
+                         "2a28c5bfb1014d90992b4cad67e9c5c313c340b7bd7ce39cef33cbe61dafe4f8")
+        self.assertEqual(original_app[158:178], b"var body:some Scene ")
+        self.assertEqual(original_app[199:202], b" {\n")
+        self.assertEqual(original_app[2227:], b"}\n    }\n}\n")
+        arguments = self.make_fixture()
+        self.commit_sdk_inputs(arguments, profile)
+        sdk, hanlin, output = (arguments[name] for name in ("sdk_root", "hanlin_root", "output"))
+        before = (self.tracked_bytes(sdk), self.tracked_bytes(hanlin))
+        receipt = self.adapter.prepare_actions_lab(**arguments)
+        self.assertEqual(
+            {name: row["sha256"] for name, row in receipt["sdkInputs"].items()},
+            {name: hashlib.sha256(text.encode()).hexdigest() for name, text in profile.items()},
+        )
+        app = (output / "ActionsLabApp.swift").read_bytes()
+        self.assertEqual(hashlib.sha256(app).hexdigest(),
+                         "8d9f79f083f6c6cb1242e2b15221cd7564ef2addd746575274c01d1cec5db011")
+        # Independently pinned augmented ranges restore every original app byte,
+        # including the Spotlight flag, isolation, normal checks and catalog path.
+        restored = app
+        for start, end in ((2546, 2560), (376, 518), (158, 335)):
+            restored = restored[:start] + restored[end:]
+        self.assertEqual(restored, original_app)
+        configuration = {
+            "AppGroupIdentifier": "group.il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+            "StorageNamespace": "SystemShareQA/3be487f3",
+        }
+        for name in ("Info.plist", "HanlinMiniAppsQA-Info.plist"):
+            self.assertEqual(plistlib.loads((output / name).read_bytes())["HanlinExtensionHost"],
+                             configuration)
+        bundle = "il.itorah.shortcuts.qa.sdkpr5.s3be487f3"
+        overlay = json.loads((output / "project.json").read_text())
+        qa = overlay["targets"]["HanlinMiniAppsQA"]["settings"]["base"]
+        ui = overlay["targets"]["HanlinShareSystemTests"]
+        self.assertEqual(qa["PRODUCT_BUNDLE_IDENTIFIER"], bundle + ".hanlinshare")
+        self.assertEqual(qa["ITORAH_APP_GROUP"], configuration["AppGroupIdentifier"])
+        self.assertEqual(qa["INFOPLIST_FILE"], str(output / "HanlinMiniAppsQA-Info.plist"))
+        self.assertEqual(ui["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"], bundle + ".shareuitests")
+        self.assertEqual(ui["sources"], [str(output / "HanlinShareSystemTests.swift")])
+        original_ui = (hanlin / self.adapter.FIXTURE
+                       / "HanlinShareSystemTests/HanlinShareSystemTests.swift").read_bytes()
+        bound_ui = (output / "HanlinShareSystemTests.swift").read_bytes()
+        old_literal, new_literal = b'"com.itorah.shortcuts.kit.actionslab"', ('"' + bundle + '"').encode()
+        self.assertEqual(bound_ui.count(new_literal), 3)
+        self.assertEqual(bound_ui.replace(new_literal, old_literal), original_ui)
+        lab = sdk / "Examples/ActionsLab"
+        installer = str(hanlin / "Scripts/SDK/install.py")
+        common = [sys.executable, installer, "--host-root", str(output),
+                  "--lock", str(output / "HanlinSDK.lock.json"), "--destination", "Vendor/HanlinSDK"]
+        self.assertEqual(receipt["commands"], [
+            {"argv": [*common, "--cache", str(arguments["native_cache"]),
+                      "--source-cache", str(hanlin)], "cwd": str(hanlin)},
+            {"argv": [*common, "--check"], "cwd": str(hanlin)},
+            {"argv": [sys.executable, str(lab / "generate.py")], "cwd": str(lab)},
+            {"argv": ["xcodegen", "generate", "--spec", str(output / "project.json"),
+                      "--project", str(lab)], "cwd": str(lab)},
+        ])
+        self.assertEqual((self.tracked_bytes(sdk), self.tracked_bytes(hanlin)), before)
+        self.assertEqual(receipt, json.loads((output / "PREPARATION.json").read_text()))
+        for name in ("producerExecuted", "buildExecuted", "systemTestsExecuted"):
+            self.assertFalse(receipt[name])
+        self.assertEqual({path.name for path in output.iterdir()}, {
+            "ActionsLabApp.swift", "Info.plist", "project.json", "HanlinSDK.lock.json",
+            "HanlinMiniAppsQA-Info.plist", "HanlinShareSystemTests.swift", "PREPARATION.json",
+        })
+        self.assertFalse((output / "Vendor").exists())
+        self.assertFalse(arguments["native_cache"].exists())
+        self.assertFalse((lab / "Generated/Host").exists())
+
+        # Reconstruct both authentic QA project bodies, then bind their full hashes.
+        # Neither the 9f7e candidate nor e37d baseline is the product18980 profile.
+        variants = [("mixed-SDK580-generator", {
+            **profile, "Examples/ActionsLab/generate.py":
+                SDK580_PREPARATION_FIXTURE["Examples/ActionsLab/generate.py"],
+        })]
+        for variant, expected_sha in (
+            ("candidate", "797081e74e234cd8f4e350ac094c21eddf61024905f6c6a27ddfb2ca36acf499"),
+            ("baseline", "9373ed8cab54cd4938fd4473b01ef2c70e17d32af35f8a43d9f18927cb4c1d4f"),
+        ):
+            project = profile[project_path].replace(
+                "ITORAH_HOST_NAMESPACE: sdkpr5-s3be487f3-",
+                "ITORAH_HOST_NAMESPACE: spotlightcancel-s3be487f3-" + variant + "-",
+            ).replace(
+                "PRODUCT_BUNDLE_IDENTIFIER: il.itorah.shortcuts.qa.sdkpr5.s3be487f3",
+                "PRODUCT_BUNDLE_IDENTIFIER: il.itorah.shortcuts.qa.spotlightcancel.s3be487f3." + variant,
+            )
+            self.assertEqual(hashlib.sha256(project.encode()).hexdigest(), expected_sha)
+            variants.append(("QA-" + variant, {**profile, project_path: project}))
+        for name, rejected in variants:
+            with self.subTest(profile=name):
+                arguments = self.make_fixture()
+                self.commit_sdk_inputs(arguments, rejected)
+                before = (self.tracked_bytes(arguments["sdk_root"]),
+                          self.tracked_bytes(arguments["hanlin_root"]))
+                with self.assertRaisesRegex(ValueError, "Unsupported or incomplete original SDK input profile"):
+                    self.adapter.prepare_actions_lab(**arguments)
+                self.assertEqual((self.tracked_bytes(arguments["sdk_root"]),
+                                  self.tracked_bytes(arguments["hanlin_root"])), before)
+                self.assertFalse(arguments["output"].exists())
+                self.assertFalse((arguments["sdk_root"] / "Examples/ActionsLab/Generated").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
