@@ -14,6 +14,21 @@ from unittest.mock import patch
 import owned_rss_observer as observer
 
 
+@contextlib.contextmanager
+def captured_api_stderr():
+    # The production transport intentionally accepts OS pipes only.
+    reader, writer = os.pipe()
+    capture = io.StringIO()
+    try:
+        with os.fdopen(writer, "w") as pipe:
+            observer.reset_api_trace()
+            with contextlib.redirect_stderr(pipe):
+                yield capture
+    finally:
+        with os.fdopen(reader, "r") as pipe:
+            capture.write(pipe.read())
+
+
 class RealSnapshotDiagnosticTest(unittest.TestCase):
     def test_original_three_second_timeout_retains_only_bounded_api_trace_after_budget_error(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -81,7 +96,7 @@ time.sleep(30)
             # Tracing forwards the original return value/exception unchanged.
             adapter = object.__new__(observer.TracedPublicLibproc)
             sentinel = object()
-            with contextlib.redirect_stderr(io.StringIO()) as capture:
+            with captured_api_stderr() as capture:
                 self.assertIs(adapter.call("sysctl_procargs2", lambda value: value,
                                            sentinel, pid=pid), sentinel)
             self.assertEqual([r["stage"] for r in observer.api_trace_from_stderr(capture.getvalue())],
@@ -89,7 +104,7 @@ time.sleep(30)
             original_error = RuntimeError("original callback failure")
             def failing():
                 raise original_error
-            with contextlib.redirect_stderr(io.StringIO()) as capture:
+            with captured_api_stderr() as capture:
                 with self.assertRaises(RuntimeError) as forwarded:
                     adapter.call("sysctl_procargs2", failing, pid=pid)
             self.assertIs(forwarded.exception, original_error)

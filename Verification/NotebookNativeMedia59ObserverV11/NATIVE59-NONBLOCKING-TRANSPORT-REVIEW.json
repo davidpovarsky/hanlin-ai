@@ -1,0 +1,33 @@
+{
+  "allOtherDefinitionsIndependentlyByteCompared": true,
+  "at": "2026-12-11T05:33:52.522879+00:00",
+  "baselineSHA256": "73eaebb3d42ea006f8f7ca9274602d790e406add8d5fd5506a77b518af726df9",
+  "candidateSHA256": "a913c8916332296c7eaa26e10c0c21fb2085c3936523574107ff88e95518d491",
+  "changedExistingDefinitions": [
+    "emit_api_trace",
+    "public_snapshot_request",
+    "public_snapshot_child",
+    "main"
+  ],
+  "decision": "ACCEPT_SOURCE_CONDITIONAL_ON_RECORDED_FOCUSED_GUARD_AND_ORIGINAL_NATIVE_EXECUTION",
+  "diffSHA256": "c0aded1a8d24057f64cb6ea55845178a8891ea946d4c2c259d104c15c183b89f",
+  "findings": [
+    "FIFO-only descriptor is changed to nonblocking once per child; one <=512-byte os.write per sanitized record cannot wait for pipe capacity and has no retry or blocking fallback.",
+    "Transport exceptions are contained without replacing the original API return identity or original raised exception. Interruptions are not caught as diagnostic success.",
+    "The32-entry in-memory tail remains independent of stderr delivery. Normal error JSON carries attempted/dropped counters; timeout counters remain unknown, with explicit possible gaps and no claim that last record proves the last API.",
+    "Complete snapshot stdout is unchanged; public census/adapters/checked birth and metric coverage, command3s, snapshot_for_tick original4 attempts/one typed retry and8s deadline are independently byte-identical.",
+    "Only the legacy StringIO diagnostic fixture now uses a real OS pipe; API result/exception assertions remain. The new saturated-pipe test exercises real inherited blocking pipe conversion, no active reader, unchanged OK/RETRY/ABORT serialization, original identity forwarding, actual child deadline/reap and exact diagnostic drops. It is explicitly not Darwin/native qualification."
+  ],
+  "macActionsByReviewer": 0,
+  "newDefinitions": [
+    "reset_api_trace",
+    "api_trace_transport_status",
+    "api_trace_transport_from_error"
+  ],
+  "qualification": "This removes a concrete possible blocking diagnostic path. Successful native59 or resolution of all collector timeouts is not inferred; no unchanged gates are weakened.",
+  "reviewedFocusedTest": "Verification/NotebookNativeMedia59ObserverV11/test_nonblocking_trace.py",
+  "reviewerAgentID": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "rootCauseProven": false,
+  "sourceEditsByReviewer": 0,
+  "testsExecutedByReviewer": 0
+}

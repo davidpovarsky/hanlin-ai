@@ -18,6 +18,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import stat
 import subprocess
 import sys
 import tempfile
@@ -72,6 +73,7 @@ API_TRACE_IDENTITIES = {
     "sysctl_procargs2": ("pid",), "terminal_ps": ("pid",),
 }
 _API_TRACE_TAIL = deque(maxlen=API_TRACE_LIMIT)
+_API_TRACE_TRANSPORT = dict(initialized=False, fd=None, attempted=0, dropped=0)
 
 
 def sanitized_api_trace(records):
@@ -103,14 +105,51 @@ def sanitized_api_trace(records):
     return list(tail)
 
 
+def reset_api_trace():
+    _API_TRACE_TAIL.clear()
+    _API_TRACE_TRANSPORT.update(initialized=False, fd=None, attempted=0, dropped=0)
+
+
+def api_trace_transport_status(counts=None):
+    # A timeout can interrupt the child before counters reach stdout. Stderr is
+    # always best effort: its last captured record cannot identify the last API.
+    result = dict(mode="best-effort-nonblocking-pipe", maximumRecordBytes=512,
+                  stderrMayHaveGaps=True, lastCapturedRecordProvesLastAPICall=False,
+                  attempted=None, dropped=None)
+    if isinstance(counts, dict):
+        attempted, dropped = counts.get("attempted"), counts.get("dropped")
+        if (type(attempted) is int and type(dropped) is int
+                and 0 <= dropped <= attempted):
+            result.update(attempted=attempted, dropped=dropped)
+    return result
+
+
 def emit_api_trace(api, stage, **identity):
     item = dict(api=api, stage=stage, monotonic=time.monotonic(), **identity)
     checked = sanitized_api_trace([item])
     if not checked:
         raise ObservationError("invalid public API diagnostic record")
     _API_TRACE_TAIL.append(checked[0])
-    print(API_TRACE_PREFIX + json.dumps(checked[0], sort_keys=True),
-          file=sys.stderr, flush=True)
+    transport = _API_TRACE_TRANSPORT
+    transport["attempted"] += 1
+    try:
+        if not transport["initialized"]:
+            transport["initialized"] = True
+            fd = sys.stderr.fileno()
+            # Native command(capture_output=True) supplies a pipe. A regular
+            # file/unsupported stream is not a nonblocking diagnostic fallback.
+            if stat.S_ISFIFO(os.fstat(fd).st_mode):
+                os.set_blocking(fd, False)
+                transport["fd"] = fd
+        wire = (API_TRACE_PREFIX + json.dumps(checked[0], sort_keys=True) + "\n").encode("utf-8")
+        # POSIX PIPE_BUF is at least 512. One nonblocking write is atomic or
+        # refused; never retry, flush, wait, or let transport mask an API error.
+        if transport["fd"] is None or len(wire) > 512:
+            transport["dropped"] += 1
+        elif os.write(transport["fd"], wire) != len(wire):
+            transport["dropped"] += 1
+    except (OSError, ValueError, TypeError, OverflowError, AttributeError):
+        transport["dropped"] += 1
 
 
 def api_trace_from_stderr(raw):
@@ -146,6 +185,20 @@ def api_trace_from_error(error, *, first_snapshot_timeout=False):
         # The unchanged insufficient-retry-budget raise retains __context__.
         error = error.__cause__ or error.__context__
     return []
+
+
+
+def api_trace_transport_from_error(error):
+    seen = set()
+    for _ in range(8):
+        if error is None or id(error) in seen:
+            break
+        seen.add(id(error))
+        counts = getattr(error, "public_api_trace_transport", None)
+        if counts is not None:
+            return api_trace_transport_status(counts)
+        error = error.__cause__ or error.__context__
+    return api_trace_transport_status()
 
 
 def command(argv, allow_empty_ps=False, full_snapshot=False):
@@ -530,10 +583,12 @@ def public_snapshot_request(request):
     if result.get("state") == "RETRY":
         failure = MetadataTransition(result["error"])
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
+        failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
         raise failure
     if result.get("state") != "OK":
         failure = ObservationError(result.get("error", "public snapshot has no complete result"))
         failure.public_api_trace_tail = sanitized_api_trace(result.get("apiTraceTail", []))
+        failure.public_api_trace_transport = api_trace_transport_status(result.get("apiTraceTransport"))
         raise failure
     value = result["value"]
     for key in ("rows", "births", "arguments"):
@@ -549,16 +604,18 @@ def births_for(pids):
 
 
 def public_snapshot_child():
-    _API_TRACE_TAIL.clear()
+    reset_api_trace()
     try:
         value = collect_public_snapshot(json.loads(sys.argv[2]), api=TracedPublicLibproc())
         result = dict(state="OK", value=value)
     except MetadataTransition as error:
         result = dict(state="RETRY", error=str(error),
-                      apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL))
+                      apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL),
+                      apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT))
     except BaseException as error:
         result = dict(state="ABORT", error=repr(error),
-                      apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL))
+                      apiTraceTail=sanitized_api_trace(_API_TRACE_TAIL),
+                      apiTraceTransport=api_trace_transport_status(_API_TRACE_TRANSPORT))
     print(json.dumps(result, sort_keys=True))
     return 0
 
@@ -993,6 +1050,8 @@ def main():
     except BaseException as error:
         failure = dict(state="ABORT_REQUIRED", at=utc(), error=repr(error),
                        publicAPITraceTail=api_trace_from_error(error),
+                       publicAPITraceTransport=api_trace_transport_from_error(error),
+                       firstSnapshotTimeoutAPITraceTransport=api_trace_transport_status(),
                        firstSnapshotTimeoutAPITraceTail=api_trace_from_error(
                            error, first_snapshot_timeout=True),
                        samples=number, observedPeakRSSBytes=scope.peak if scope else None,
