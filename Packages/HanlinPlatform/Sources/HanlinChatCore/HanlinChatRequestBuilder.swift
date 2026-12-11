@@ -393,11 +393,16 @@ public struct HanlinChatRequestBuilder: Sendable {
             components?.queryItems = items
             if let u = components?.url { endpointURL = u }
         } else {
-            let scheme = endpointURL.scheme ?? "https"
-            let host = endpointURL.host ?? "generativelanguage.googleapis.com"
-            let portSuffix = endpointURL.port.map { ":\($0)" } ?? ""
-            let urlString = "\(scheme)://\(host)\(portSuffix)/v1beta/models/\(baseName):streamGenerateContent?alt=sse&key=\(configuration.apiKey)"
-            if let u = URL(string: urlString) { endpointURL = u }
+            var components = URLComponents()
+            components.scheme = endpointURL.scheme ?? "https"
+            components.host = endpointURL.host ?? "generativelanguage.googleapis.com"
+            components.port = endpointURL.port
+            components.path = "/v1beta/models/\(baseName):streamGenerateContent"
+            components.queryItems = [
+                URLQueryItem(name: "alt", value: "sse"),
+                URLQueryItem(name: "key", value: configuration.apiKey)
+            ]
+            if let u = components.url { endpointURL = u }
         }
 
         var systemParts: [String] = []
