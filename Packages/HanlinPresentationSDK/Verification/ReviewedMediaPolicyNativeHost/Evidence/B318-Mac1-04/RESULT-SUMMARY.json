@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T14:58:40.508849+00:00",
+  "status": "FAILED_RESOURCE_OBSERVER_BEFORE_NATIVE",
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "actualRunnerSHA256": "9eaebb5b882f5ebe0fac6605907e9482c69f0e6c81d8e3b2398fc4aa36ba31dd",
+  "actualHelperSourceCommit": "2f092a2a0a0e6732fbae07dd3665204e92f2e5c4",
+  "actualHelperEvidenceCommit": "10b10e32d952b935ed3ab45e616c8d4ff55ca433",
+  "actualHelperSHA256": "c88eb2b8bb92074a894b20d3a64361f21f2ba74d8c3bf8f941fee0b214226eef",
+  "actualWarmSHA256": "b361454904717c771f95c80feb405b230e8cb062cd4436f6b84cabb3cf47c8a4",
+  "startedAt": "2026-12-11T14:49:18.008895+00:00",
+  "finishedAt": "2026-12-11T14:49:35.775742+00:00",
+  "nativeCasesExecuted": 0,
+  "nativeStatus": "NOT_RUN",
+  "resultSHA256": "3ab26399c98665e365ae1ae85c204d74baeda8d0f6b5e93625e824a0b9108cbd",
+  "observerResultSHA256": "954c5a5a4e3670534e6f5a6c187303ffad3174803000a31a499a7a59c057641a",
+  "originalSelfClosureSHA256": "30b09f244010669ea679b689d5388e5268ce9c09a0fcc32bff1894793f10ec1a",
+  "independentPhysicalSHA256": "66ca5793cdb347f1f542d65bd72b74a60b1a32d69d6af132b8a84e9832cbc62e",
+  "rawPacketSHA256": "bf6f9def43365972db503537aed4750af31da1411103a017f982e3215e1b3d56",
+  "rawBytes": 74093,
+  "rawFiles": 64,
+  "rawRestoredAndComparedByteForByte": true,
+  "sourceFilesUnchanged": 761,
+  "signedAppMembersUnchanged": 267,
+  "pinsUnchanged": 20,
+  "ownedPIDsClosed": 10,
+  "recordedPrivatePGsClosed": 9,
+  "normalLocksFree": 5,
+  "ownedDeviceShutdown": {
+    "uuid": "BBEC5BED-DADD-4E24-9737-B8B0FBCEE9CF",
+    "state": "Shutdown",
+    "name": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac1-04"
+  },
+  "initialDispatchSharedPG1NotClaimed": [
+    {
+      "pid": 3049,
+      "reportedPGID": 1,
+      "origin": "initial GUI dispatch",
+      "claimedOwnedGroup": false
+    }
+  ],
+  "resourcesReturned": {
+    "physical": 3.5,
+    "NEW": 3
+  },
+  "actualResourceSamples": 1,
+  "actualMetadataTransitions": [
+    {
+      "at": "2026-12-11T14:49:20.851394+00:00",
+      "attempt": 1,
+      "error": "process disappeared during public metadata sample: 3142 flavor=13",
+      "remainingOriginalMetadataSeconds": 6.86999625
+    },
+    {
+      "at": "2026-12-11T14:49:23.288001+00:00",
+      "attempt": 2,
+      "error": "process identity changed across public snapshots: 3164",
+      "remainingOriginalMetadataSeconds": 4.433383167000001
+    },
+    {
+      "at": "2026-12-11T14:49:25.997424+00:00",
+      "attempt": 3,
+      "error": "process identity changed across public snapshots: 3173",
+      "remainingOriginalMetadataSeconds": 1.7239561669999999
+    }
+  ],
+  "peakPhysicalFootprintBytes": 136742040,
+  "diagnosis": "The final trace reaches owned detail and then SHORTBSDINFO for PID3173; the first checked_public_detail guard refused before its final precise birth reread. That guard conflates PID/parent/group/comm mismatch and birth after the snapshot-start anchor. Neither first/detail/second identities nor exact failing condition was recorded. Prospective-owned candidacy is established by this source path; actual precise ancestry, exec/reparent behavior and condition are not established. No foreign/benign classification or automatic retry.",
+  "failurePIDsNotSignalledOrReclassified": [
+    3142,
+    3164,
+    3173
+  ],
+  "noRequestTimeoutEstablished": true,
+  "unchangedRAMGiB": {
+    "ownPhysical": 3.5,
+    "ordinaryPeer": 0.5,
+    "OSMargin": 2.5,
+    "entryTotal": 6.5
+  },
+  "unchangedDiskGiB": {
+    "ownNEW": 3,
+    "peerNEW": 0.875,
+    "OSMargin": 2,
+    "outerPrebootFloor": 8,
+    "postbootFloor": 6
+  },
+  "preservedBFT": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+  "preservedDescriptor": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "rootSourceApproval": "Parent root independently read complete72ef constants-only diff and2659 binding and authorized one original04 before dispatch. No separate formal04 review file is claimed.",
+  "priorEvidence": "All03/02/Mac2 evidence preserved unchanged",
+  "encryptedRemoteArchiveRestore": "NOT_CLAIMED; exact packet retained in GCP and Git"
+}

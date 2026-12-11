@@ -161,3 +161,26 @@ its failure is retained. The same authorized SSH read then copied the already
 sealed packet and fresh hash-verified every file. No ACL, archive contents,
 native result or historical attempt02 evidence was changed. No encrypted
 remote-archive restore is claimed.
+
+## Actual Mac1 attempt04: metadata coherence refusal before native cases
+
+The reviewed retained-terminal graph source2f092/evidence10b10 was bound by the
+constants-only9eaebb runner; original59 bodies, BFT65728, unrelocated294e,
+source761/app267, resource caps and all deadlines remained unchanged.
+Actual Aqua execution14:49:18–14:49:35UTC on11December2026 produced one complete
+sample, then three metadata transitions during owned simulator boot.
+RESULT3ab263/observer954c retain disappearance3142 and identity-change3164/3173.
+
+The final3173 trace is the prospective-owned detail path, but the original
+generic guard combines PID/parent/group/comm disagreement and birth after its
+snapshot anchor. No before/after identity values were recorded; the cause
+cannot be narrowed to exec, reparenting, reuse or any particular field from
+this raw evidence. No product test started. Native59 remains NOT_RUN.
+
+Independent physical66ca5793 at14:53:32 proves10 recorded PIDs and9 proven private
+groups absent twice, all five normal locks free, exact source/product/lock/
+descriptor inputs and ownedBBEC5BED simulator Shutdown. Initial launchctl PG1
+was explicitly unowned; the later real sampled private3049 group was checked.
+All3.5GiB RAM/3GiB NEW were returned. No retry or standing native reservation.
+The64-file raw packetbf6f9def and initial post-dispatch PID-absence read are
+preserved in Evidence/B318-Mac1-04. No encrypted archive restore is claimed.

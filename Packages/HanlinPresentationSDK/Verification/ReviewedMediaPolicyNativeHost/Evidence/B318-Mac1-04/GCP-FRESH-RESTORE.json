@@ -1,0 +1,329 @@
+{
+  "archive": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-mac1-04-actual/RAW.tar.gz",
+  "archiveSHA256": "bf6f9def43365972db503537aed4750af31da1411103a017f982e3215e1b3d56",
+  "archiveBytes": 74093,
+  "restoredFiles": 64,
+  "files": [
+    {
+      "path": "original59-native-mac1-04/DISPATCH.json",
+      "bytes": 1100,
+      "sha256": "69b3f7805988de20468e63f4b27ca0612b9ef1d0d4f78b784e95d4cd23828af4"
+    },
+    {
+      "path": "original59-native-mac1-04/ENTRY-CONTROLLER.py",
+      "bytes": 8698,
+      "sha256": "84c02dae40d4cbf06071f07f5c144622aef5b3ff2ccf038e1dedd9e5ccb3b8a1"
+    },
+    {
+      "path": "original59-native-mac1-04/MAC1-CURRENT-INPUTS.json",
+      "bytes": 550,
+      "sha256": "37a5603680787f22a11ed48ac64a16fb0b414397cd0a3aa23d0556848c547981"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-boot-simulator.json",
+      "bytes": 142,
+      "sha256": "cf10372a65b17a23f5bd1fb80c11aee1a896a49b224aa2a79b633f7eca81c064"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-bootstatus.json",
+      "bytes": 609,
+      "sha256": "09be6fe61d95dad970b548cd3d6cca03a7daaa7fd30fe34d1a4bc8db8c68341a"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-create-simulator.json",
+      "bytes": 142,
+      "sha256": "2e0986555672b09b26fb630e405300526d0d923c44eed1747060d36ea977a35c"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-shutdown-owned-simulator.json",
+      "bytes": 688,
+      "sha256": "00bbad965a688c591a5283fb712bb4fc896782388b3a6770aed1e4332e491803"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-signature-host.json",
+      "bytes": 142,
+      "sha256": "984f92fc5163b6b635b2f7a153f60399439bae48e2fc7a2a6bffe7d97a772359"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-signature-tests.json",
+      "bytes": 142,
+      "sha256": "a7ce979692dd230a716a32925a82e23bfa049e8973c728c542395fed75cf32f2"
+    },
+    {
+      "path": "original59-native-mac1-04/MONITOR-verify-owned-simulator-closed.json",
+      "bytes": 142,
+      "sha256": "552e330d49b245ed602b7773f4d34d04b4426134577402591141b1c1e251ccb4"
+    },
+    {
+      "path": "original59-native-mac1-04/NATIVE-ADMISSION-01.json",
+      "bytes": 2527,
+      "sha256": "622277a2760e58b20b6dd82b7cbaa576f81f8f4b785cf9887a464b741e94ac8f"
+    },
+    {
+      "path": "original59-native-mac1-04/OWNED-SIMULATOR.json",
+      "bytes": 570,
+      "sha256": "e4bd91e58207aaa1ca4cd133f42730136ff671aa610785af6f827000aad4445b"
+    },
+    {
+      "path": "original59-native-mac1-04/PHYSICAL-CLOSURE.json",
+      "bytes": 1802,
+      "sha256": "30b09f244010669ea679b689d5388e5268ce9c09a0fcc32bff1894793f10ec1a"
+    },
+    {
+      "path": "original59-native-mac1-04/PHYSICAL-INDEPENDENT-01-CONTROL.py",
+      "bytes": 6833,
+      "sha256": "df06ad78525858d9c2e09787c7bffb2bf60b9b1b7ffaded017a1d619c5a5f330"
+    },
+    {
+      "path": "original59-native-mac1-04/PHYSICAL-INDEPENDENT-01.json",
+      "bytes": 4129,
+      "sha256": "66ca5793cdb347f1f542d65bd72b74a60b1a32d69d6af132b8a84e9832cbc62e"
+    },
+    {
+      "path": "original59-native-mac1-04/PREFLIGHT.json",
+      "bytes": 20906,
+      "sha256": "80e89c13e8492c55467a9b64440aa09f5340f5e8c788ae2f4188bb1ab4f37a6e"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-boot-simulator.json",
+      "bytes": 114,
+      "sha256": "238a54f05d30da385de348b0a0114606eb017e777f7475427c89ced53339f4d3"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-bootstatus.json",
+      "bytes": 114,
+      "sha256": "22b67f8ef7ab334413bd02f4aee83d4eace1416fdac532fa73c879b126805fed"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-create-simulator.json",
+      "bytes": 114,
+      "sha256": "4058e93599f1f062a70bd8024e8725cc2aab40879e0728d5cc593c793c0c1d99"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-shutdown-owned-simulator.json",
+      "bytes": 114,
+      "sha256": "08938ed3fa35b5eaf9339b96dff9bdc00f3be26c510ff5fc55e3c6d9fdb07798"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-signature-host.json",
+      "bytes": 114,
+      "sha256": "5207e2225cf610cfcaa437decf49fc1865580ce2bf0d872452fb60c1c936d273"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-signature-tests.json",
+      "bytes": 114,
+      "sha256": "65457c2839c9fb7942c6b4821dc8393de40dd36ff3e2c22a0d7b3a7d5fad0007"
+    },
+    {
+      "path": "original59-native-mac1-04/PROCESS-verify-owned-simulator-closed.json",
+      "bytes": 114,
+      "sha256": "517bc919100db636c1a6ec7ea7d3c92aa99996dc8bb5a5db8f56e3519495648d"
+    },
+    {
+      "path": "original59-native-mac1-04/PRODUCTS-FULL-BEFORE.json",
+      "bytes": 114893,
+      "sha256": "e4e353674224574b40c3474e0e808c5c00fc73f3aee0e7153d06cef3cb832a97"
+    },
+    {
+      "path": "original59-native-mac1-04/RESOURCE-ABORT-RECEIPT.json",
+      "bytes": 7542,
+      "sha256": "6825fa34945d94eaa336b149474db9f87ff474065ddc6d6235d05c56e10a308a"
+    },
+    {
+      "path": "original59-native-mac1-04/RESOURCE-FIRST-LIVE.json",
+      "bytes": 2540,
+      "sha256": "091a6a1a8853f6e84010a7e694499cdf2e8fc40e24e6aab3841d7c99cf3a1d4a"
+    },
+    {
+      "path": "original59-native-mac1-04/RESOURCE-OBSERVER-CLOSURE.json",
+      "bytes": 15604,
+      "sha256": "fc541d44b7d9d14ebe88d4b3b8f579646ace9e8628669334e951bce36022d813"
+    },
+    {
+      "path": "original59-native-mac1-04/RESOURCE-OBSERVER-DISPATCH.json",
+      "bytes": 2049,
+      "sha256": "e0bb1609e905ff6dab22a0ee98707b09902a2c7c5a159f9905ccf6aa1c6fbb3b"
+    },
+    {
+      "path": "original59-native-mac1-04/RESOURCE-STOP.json",
+      "bytes": 61,
+      "sha256": "8fdf23b8bb0a8e253f1e57a731baf62e7975ad41e9ca114252669fd4944a26ed"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-boot-simulator.json",
+      "bytes": 463,
+      "sha256": "9cf93a3a31a0f2518f5ca609c8ff7d4428a0a5313ee895199fe3280221b6957f"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-bootstatus.json",
+      "bytes": 490,
+      "sha256": "0e579e7c087886eddc6e467e19515d51c949f846cbf976aba1f2262e096f11d1"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-create-simulator.json",
+      "bytes": 587,
+      "sha256": "b01dbe284cb0bd368d7eaac691457474dda0748e8ca57615512a918300f00c65"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-shutdown-owned-simulator.json",
+      "bytes": 477,
+      "sha256": "fc13b0e74cf0acd99b054a2325225b643f3000d790243527c98561a1df00b19c"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-signature-host.json",
+      "bytes": 605,
+      "sha256": "a8f0c42665f327d8e8c567f6452d85ec1b110c0fc4137f72497c8cfa0315db1b"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-signature-tests.json",
+      "bytes": 658,
+      "sha256": "226e7f52d2a6b62e58eecee14afee3e08e1f4299d409cd8a4c89711d0cbb1652"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT-verify-owned-simulator-closed.json",
+      "bytes": 463,
+      "sha256": "81a0f6b4be26c71696d6d85e3e470cc05bc38c3848c25732ba8e7aff830df679"
+    },
+    {
+      "path": "original59-native-mac1-04/RESULT.json",
+      "bytes": 15213,
+      "sha256": "3ab26399c98665e365ae1ae85c204d74baeda8d0f6b5e93625e824a0b9108cbd"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-boot-simulator.json",
+      "bytes": 217,
+      "sha256": "6de3e6a3b22d4af603f575c6960437717312eb0dd464c1181da689377bfc7d4b"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-bootstatus.json",
+      "bytes": 230,
+      "sha256": "6d5cd0bf2755ffac92faa0f3cd5e284b3df29472a080775954aa2568a7802314"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-create-simulator.json",
+      "bytes": 340,
+      "sha256": "91d74665ddbe621c62b9ecf57963f8c382223d99874dcd6850271c5126225bf2"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-shutdown-owned-simulator.json",
+      "bytes": 231,
+      "sha256": "494b6fa0fc0c3938595b5b4a4249ad7cef7abb40b5060fe8b826828e57584e0a"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-signature-host.json",
+      "bytes": 357,
+      "sha256": "4e34b1ad0f9586dff90f28cbe1a4e42cea21939563ed3b8ed079dacff8fda91f"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-signature-tests.json",
+      "bytes": 410,
+      "sha256": "f2c8143e9a94dd614e40dd504deafff7a5e7523c1bea870a1ef614567dcc7c85"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN-verify-owned-simulator-closed.json",
+      "bytes": 213,
+      "sha256": "eca6a3a092e7dec035f5e40fdc87b55afca6a95709ae2f9c806b42cf09a76714"
+    },
+    {
+      "path": "original59-native-mac1-04/RUN.json",
+      "bytes": 1215,
+      "sha256": "13331b7bb56d7878ae785dcc3c7d9d46210621fd93b5ff73f202b52fe8bb0343"
+    },
+    {
+      "path": "original59-native-mac1-04/SOURCE-BINDING.json",
+      "bytes": 1156,
+      "sha256": "2659f30512c4b619e68faea0d5b93293be7afd0ab7b8bca0b1954273f12bc80f"
+    },
+    {
+      "path": "original59-native-mac1-04/STAGING.json",
+      "bytes": 1233,
+      "sha256": "62bfc475e850befd06304e2f58d4290ede37f9173d5828f1babd7895d1e4cb89"
+    },
+    {
+      "path": "original59-native-mac1-04/boot-simulator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original59-native-mac1-04/bootstatus.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original59-native-mac1-04/create-simulator.log",
+      "bytes": 37,
+      "sha256": "59a086249ba723c99fb7f8d7ccb12b4ebb3db57448be6bfdc94cfefc9f0eeb16"
+    },
+    {
+      "path": "original59-native-mac1-04/owned_rss_observer.py",
+      "bytes": 74789,
+      "sha256": "c88eb2b8bb92074a894b20d3a64361f21f2ba74d8c3bf8f941fee0b214226eef"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer/BIRTH-FILTER.json",
+      "bytes": 313,
+      "sha256": "6cccf57c65ff22404f53f14cf6244b0d1e3498fa94ddf1c2709e5cf7c1fb6236"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer/CONFIG.json",
+      "bytes": 723,
+      "sha256": "034c231ac49957886f8130dc02f1d110dc77dca5170856aa2adebf3ce125d91c"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer/LIVE.json",
+      "bytes": 2062,
+      "sha256": "80193da8995d43b80407f661006d8b826307fab22e367f4131de9dc080a66ce7"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer/RESOURCE-ABORT.json",
+      "bytes": 5190,
+      "sha256": "954c5a5a4e3670534e6f5a6c187303ffad3174803000a31a499a7a59c057641a"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer/RESULT.json",
+      "bytes": 5190,
+      "sha256": "954c5a5a4e3670534e6f5a6c187303ffad3174803000a31a499a7a59c057641a"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer/SAMPLES.jsonl",
+      "bytes": 2062,
+      "sha256": "80193da8995d43b80407f661006d8b826307fab22e367f4131de9dc080a66ce7"
+    },
+    {
+      "path": "original59-native-mac1-04/resource-observer.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original59-native-mac1-04/runner.py",
+      "bytes": 31737,
+      "sha256": "9eaebb5b882f5ebe0fac6605907e9482c69f0e6c81d8e3b2398fc4aa36ba31dd"
+    },
+    {
+      "path": "original59-native-mac1-04/shutdown-owned-simulator.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "original59-native-mac1-04/signature-host.log",
+      "bytes": 323,
+      "sha256": "1aa68c8fe5f93d790fbe1ad55bb216c3dad6ab95fca0ff3e5025a67697034b81"
+    },
+    {
+      "path": "original59-native-mac1-04/signature-tests.log",
+      "bytes": 427,
+      "sha256": "1b3fb989c6cf7e0933ea80e70f5168de4e9744ac4d7d3873b51ccffdb724002e"
+    },
+    {
+      "path": "original59-native-mac1-04/verify-owned-simulator-closed.log",
+      "bytes": 18813,
+      "sha256": "ef94574133cd017a2ffedecb05557f5ea9037ba1078dd5517d37180758af423e"
+    },
+    {
+      "path": "original59-native-mac1-04/warm_snapshot_worker.py",
+      "bytes": 14677,
+      "sha256": "b361454904717c771f95c80feb405b230e8cb062cd4436f6b84cabb3cf47c8a4"
+    }
+  ],
+  "closureSHA256": "66ca5793cdb347f1f542d65bd72b74a60b1a32d69d6af132b8a84e9832cbc62e"
+}
