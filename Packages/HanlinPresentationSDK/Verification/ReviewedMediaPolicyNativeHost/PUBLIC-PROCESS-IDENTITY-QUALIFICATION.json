@@ -1,0 +1,46 @@
+{
+  "status": "ACTUAL_METADATA_PASS_NATIVE_NOT_RUN",
+  "sourceSHA256": "f8714617ac9e4a61a58756ec0be7191b254c72afbe2f6f1cac3a7ccce793eb68",
+  "reviewSHA256": "6e07bf41668f0ab200caea664606314fefe57f0d4606833ed0806546acefecc5",
+  "sourceChange": {
+    "function": "process_identity",
+    "functionsTotal": 21,
+    "otherFunctionASTsUnchanged": 20,
+    "ProcBSDInfoClassUnchanged": true,
+    "primary": "Public sysctl(KERN_PROC_PID), exact accepted arm64 kinfo_proc648 ABI; no permission fallback"
+  },
+  "actual": {
+    "at": "2026-12-11T09:21:11.951415Z",
+    "elapsedSeconds": 0.1243049999975483,
+    "command": [
+      "/bin/ps",
+      "-axo",
+      "pid=,ppid=,pgid=,comm="
+    ],
+    "gui": "Aqua/501",
+    "childPID": 54638,
+    "controllerPID": 54633,
+    "childExit": 0,
+    "childReaped": true,
+    "ownedGroupClosed": true,
+    "signals": [],
+    "resultSHA256": "407d60d80d3cb73d93c6849f6d74cadc71aa30bb3714d07daedcc1a1f5aa250c",
+    "physicalSHA256": "8c4b279754f83f13c657c5087ad4b88095cbd10b6f3fb20087bf9e16e380edf6"
+  },
+  "raw": {
+    "gcp": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/public-process-identity-01/actual-mac2",
+    "archiveSHA256": "cb0f20014a1601e27238040b9fcf9f7fa32df67a1aa30bbb80e51ee7791867d2",
+    "bytes": 42232,
+    "files": 11
+  },
+  "originalFailure": {
+    "result": "0083052ccdb56753771f7f69b74fe9e24b000e35fac887d5bf9ba7d87f7e0575",
+    "physical": "32529f3a5c183acec534b63468e9bc3722413955b207fff6ebbd49b22c2d3832",
+    "scope": "Original58a resolver01 refused before source/cache/Swift/Xcode admission; preserved unchanged."
+  },
+  "limits": [
+    "This qualifies the exact process identity/custody seam, not resolution, BFT or59 native cases.",
+    "Original run_owned deadlines, identity/PPID/PG checks, cleanup and all20 other functions remain unchanged.",
+    "Next original59 input will be a separately generated original b318 union10 installation and fresh INPUTS after --check; no frozen58a or6b result is relabelled."
+  ]
+}

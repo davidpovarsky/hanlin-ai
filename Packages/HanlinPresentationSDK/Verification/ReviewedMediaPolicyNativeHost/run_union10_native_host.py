@@ -70,19 +70,43 @@ class ProcBSDInfo(ctypes.Structure):
     _fields_ += [('nice', ctypes.c_int32), ('start_sec', ctypes.c_uint64), ('start_usec', ctypes.c_uint64)]
 
 def process_identity(pid):
-    # Same public PROC_PIDTBSDINFO layout already checked against the installed Apple SDK.
-    assert sys.platform == 'darwin' and ctypes.sizeof(ProcBSDInfo) == 136
-    lib = ctypes.CDLL('/usr/lib/libproc.dylib', use_errno=True)
-    lib.proc_pidinfo.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_uint64, ctypes.c_void_p, ctypes.c_int]
-    lib.proc_pidinfo.restype = ctypes.c_int
-    value = ProcBSDInfo()
-    count = lib.proc_pidinfo(pid, 3, 0, ctypes.byref(value), ctypes.sizeof(value))
-    if count == 0 and ctypes.get_errno() == errno.ESRCH:
+    # Primary public KERN_PROC_PID metadata, also for a setuid own /bin/ps child.
+    # Same installed arm64 kinfo_proc648 ABI qualified in public-kinfo-abi-01:
+    # pid40, ppid560, pgid564, status36, timeval seconds0/microseconds8.
+    # This is not a proc_pidinfo permission fallback or a task-memory read.
+    if (sys.platform != 'darwin' or os.uname().machine != 'arm64'
+            or sys.byteorder != 'little' or ctypes.sizeof(ctypes.c_void_p) != 8):
+        raise RuntimeError('Public process identity ABI requires arm64 macOS')
+    if not isinstance(pid, int) or isinstance(pid, bool) or pid <= 0:
+        raise RuntimeError('Public process identity requires a positive PID')
+    libc = ctypes.CDLL('/usr/lib/libSystem.B.dylib', use_errno=True)
+    libc.sysctl.argtypes = [ctypes.POINTER(ctypes.c_int), ctypes.c_uint,
+                           ctypes.c_void_p, ctypes.POINTER(ctypes.c_size_t),
+                           ctypes.c_void_p, ctypes.c_size_t]
+    libc.sysctl.restype = ctypes.c_int
+    mib = (ctypes.c_int * 4)(1, 14, 1, pid)
+    value = ctypes.create_string_buffer(648)
+    length = ctypes.c_size_t(ctypes.sizeof(value))
+    ctypes.set_errno(0)
+    result = libc.sysctl(mib, 4, value, ctypes.byref(length), None, 0)
+    error = ctypes.get_errno()
+    if result != 0:
+        if error == errno.ESRCH:
+            return None
+        raise RuntimeError('Public process identity unavailable: pid=%s errno=%s' % (pid, error))
+    if length.value == 0:
         return None
-    if count != ctypes.sizeof(value) or value.pid != pid:
-        raise RuntimeError('Unable to identify owned process: pid=%s bytes=%s errno=%s' % (pid, count, ctypes.get_errno()))
-    return {'pid': int(value.pid), 'ppid': int(value.ppid), 'pgid': int(value.pgid),
-            'birth': [int(value.start_sec), int(value.start_usec)]}
+    if length.value != ctypes.sizeof(value):
+        raise RuntimeError('Incomplete public process identity: pid=%s bytes=%s' % (pid, length.value))
+    raw = value.raw
+    scalar = lambda offset, size: int.from_bytes(raw[offset:offset+size], 'little', signed=True)
+    actual_pid, ppid, pgid = scalar(40, 4), scalar(560, 4), scalar(564, 4)
+    status, seconds, microseconds = scalar(36, 1), scalar(0, 8), scalar(8, 4)
+    if (actual_pid != pid or ppid < 0 or pgid <= 0 or status not in {1, 2, 3, 4, 5}
+            or seconds <= 0 or not 0 <= microseconds < 1000000):
+        raise RuntimeError('Invalid public process identity: pid=%s' % pid)
+    return {'pid': actual_pid, 'ppid': ppid, 'pgid': pgid,
+            'birth': [seconds, microseconds]}
 
 def own_unreaped_terminal_identity(child):
     """Public BSD arg1 only for this exact still-unreaped Popen child.
