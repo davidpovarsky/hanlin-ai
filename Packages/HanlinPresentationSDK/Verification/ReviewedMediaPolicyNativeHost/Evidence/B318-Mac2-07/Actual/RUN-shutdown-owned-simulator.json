@@ -1,0 +1,11 @@
+{
+  "name": "shutdown-owned-simulator",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "shutdown",
+    "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4"
+  ],
+  "startedAt": "2026-12-11T17:45:35.906906+00:00",
+  "timeoutSeconds": 60
+}

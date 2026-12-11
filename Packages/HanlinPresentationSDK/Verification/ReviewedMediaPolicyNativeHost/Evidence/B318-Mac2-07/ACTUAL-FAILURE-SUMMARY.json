@@ -1,0 +1,18 @@
+{
+  "createdUTC": "2026-12-11T18:15:11.808030+00:00",
+  "attempt": "Mac2-07",
+  "state": "RESOURCE_ABORT_NATIVE_NOT_RUN",
+  "actualNativeCases": 0,
+  "resultSHA256": "7c07122db3735e026e61ef4dffd25c01c693280123beb64965bef91ea9526d96",
+  "fullPhysicalSHA256": "46d9ae861ac1ac54b73ff2f884be2cb07ae679f109ff78790331d66f70da8f0d",
+  "rawSHA256": "544b3ca39f1e7a83010fa5b169f6c56e8d1c4664e65f0e6bf67680964c14be3c",
+  "freshRestoreSHA256": "d0a4ee64007b2b034034180b13d3ba19b1bb2824a3d0155967e65efe6f9d3ca0",
+  "changedScalarEvidence": [
+    "PID3515 census PG3500 to current PG3515; detail and second agree.",
+    "PID3509 census xpcproxy_sim to accountsd; detail and second agree.",
+    "PID3510 census xpcproxy_sim to mediaremoted; detail and second agree."
+  ],
+  "qualification": "Initial census SHORT has no precise birth; those captured rows alone are not proof of unchanged lifetime. New published389717 performs a fresh precise bounded read and complete ownership-closure check.",
+  "proposedSuccessor": "Mac2-08 only; Mac1 alternative remains unentered",
+  "automaticRetry": false
+}

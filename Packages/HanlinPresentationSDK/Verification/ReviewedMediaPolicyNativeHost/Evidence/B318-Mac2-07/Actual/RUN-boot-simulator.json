@@ -1,0 +1,11 @@
+{
+  "name": "boot-simulator",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "boot",
+    "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4"
+  ],
+  "startedAt": "2026-12-11T17:45:31.739872+00:00",
+  "timeoutSeconds": 60
+}

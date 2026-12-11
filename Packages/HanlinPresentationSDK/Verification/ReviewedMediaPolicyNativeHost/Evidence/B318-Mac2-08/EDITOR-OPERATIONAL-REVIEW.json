@@ -1,0 +1,51 @@
+{
+  "schema": "notebook-native59-coherent-rows-independent-review-v1",
+  "createdUTC": "2026-12-11T18:10:23.246410+00:00",
+  "reviewer": "/root/editor_ud_recovery",
+  "state": "SOURCE_CLEAR_RECORDED_FOCUSED_CONTROLS_ACCEPTED_NATIVE_PENDING",
+  "base": "267d4964f09ff34b075f9fe1cff831485924845e",
+  "candidate": "3897177283217a1e986a1a983cce415d2e57d5cd",
+  "helperSHA256": "f90c8f95e2ab912688a1d2d8558b5e2e382b6bdad86a2e167f0d1f0980e2f3ad",
+  "testSHA256": "ca771f4120903e7d175e7c8cfa9721b2c31c3de423f17c345ce7746dc63d6235",
+  "warmSHA256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+  "recordedLogSHA256": "91f06790e94d8f2191cd2e3ad3e0514178d2a24e76c658d9a27fdb14534da4df",
+  "qualificationSHA256": "3ddf44e78fd008d8b330d97050719a0915cb6c31ac3ff9720ecadeceddeab24d",
+  "changedExistingDefinitions": [
+    "checked_public_detail",
+    "collect_public_snapshot"
+  ],
+  "addedDefinitions": [
+    "public_snapshot_candidates",
+    "refresh_coherent_public_detail",
+    "require_public_terminal_edges"
+  ],
+  "unchangedExistingDefinitions": 51,
+  "originalDefinitionCount": 53,
+  "originalTestFilesByteIdentical": 16,
+  "reviewed": [
+    "Complete production diff; normal fast path and unchanged original collector context.",
+    "Exact stale-comm/PGID trigger with PID/PPID equality, current short agreement, original census-completion birth ceiling and explicit launcher refusal.",
+    "Fresh BSD/detail/short/BSD interval requires identical metadata, identical precise births and the original positive rusage start identity; current metrics replace provisional values.",
+    "Full prospective ownership closure is recomputed; any required-set change refuses. Every retained current row remains, including foreign graph nodes.",
+    "Original omitted-parent/group and retained-terminal checks rerun with current owned groups. OwnedScope, precise remembered lifetime, request3s/freshness8s/four attempts and resource caps remain byte-identical.",
+    "Recorded new test source plus complete raw8-method log; three exact captured baseline refusals reproduced within the one focused control. No exclusive Apple-cause or native acceptance assertion."
+  ],
+  "qualification": {
+    "distinctMethods": 8,
+    "newMethods": 4,
+    "affectedOriginalMethods": 4,
+    "invocations": 1,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 0,
+    "reviewerReran": false,
+    "actualThreeBaselineRefusalsAreSubcases": true
+  },
+  "limitations": [
+    "No reviewer Mac activity, execution or edits to candidate.",
+    "No native08 dispatch or product acceptance from source/seam controls.",
+    "This conservative route may still refuse genuine graph-membership changes; no stale ownership or missing metrics are accepted to avoid a refusal."
+  ],
+  "macAllocation": 0,
+  "sourceModifiedByReviewer": false
+}

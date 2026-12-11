@@ -1,0 +1,428 @@
+{
+  "schema": 1,
+  "actualSource": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-07",
+  "resultSHA256": "7c07122db3735e026e61ef4dffd25c01c693280123beb64965bef91ea9526d96",
+  "physicalSHA256": "46d9ae861ac1ac54b73ff2f884be2cb07ae679f109ff78790331d66f70da8f0d",
+  "files": [
+    {
+      "path": "DISPATCH.json",
+      "sha256": "3fcdf7ee31c7acd2763a6c2718d446850f1ba0c55a70cf213e3246a88e1bd34a",
+      "bytes": 1105,
+      "mode": 420
+    },
+    {
+      "path": "ENTRY-CONTROLLER.py",
+      "sha256": "bbe15f6edb0643f216ec7b75f73fcc1ea94527af6cc920d8d23b9e3f77a80b84",
+      "bytes": 11137,
+      "mode": 420
+    },
+    {
+      "path": "MAC2-CURRENT-INPUTS.json",
+      "sha256": "842dc238bf138521e908a6be8057eb9ac40125e4043223a0bc8c97fcb3ec7f77",
+      "bytes": 885,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-boot-simulator.json",
+      "sha256": "5bd0a2f48786a839a0825fb4a1c0b37599dbb39f0384d283ee75adc68cbda9dc",
+      "bytes": 143,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-bootstatus.json",
+      "sha256": "44492afcfb6a67aaa8678502cfc50de97427abc7112609fa51ab5ad6913c66b5",
+      "bytes": 431,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-create-simulator.json",
+      "sha256": "0b5f89b9f9d2d3dc819924e31960e6757d3bd4c6b04df487b20ceecf6a2fe1d9",
+      "bytes": 143,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-shutdown-owned-simulator.json",
+      "sha256": "81b9338d5530b57642e5ee9cb40f2a6dad757984f60ad28ada0c75d5e40aacb0",
+      "bytes": 695,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-signature-apple-checker.json",
+      "sha256": "68f88e20542315f227e8961057d7f54248b6f11b055478c4dabaa39d90504749",
+      "bytes": 143,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-signature-host.json",
+      "sha256": "372c9d89f5292596537547ffaa5f738a0b32dc258cd976289e79cbb5afd30bb4",
+      "bytes": 143,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-signature-tests.json",
+      "sha256": "38a5cd2ab29409a1dac29f5ac5e42a85e366d289f0d21fb9f03e8ad095d5364c",
+      "bytes": 143,
+      "mode": 420
+    },
+    {
+      "path": "MONITOR-verify-owned-simulator-closed.json",
+      "sha256": "6c83924ec27011d52b59bb5ac191b9c8666ea7593f1d2746a7fede73ff0e6032",
+      "bytes": 143,
+      "mode": 420
+    },
+    {
+      "path": "NATIVE-ADMISSION-01.json",
+      "sha256": "966ead152f8e82098b181c4a01b17b3cac62ecd38c5b270958a7b8be50e3ccfe",
+      "bytes": 3991,
+      "mode": 420
+    },
+    {
+      "path": "OWNED-SIMULATOR.json",
+      "sha256": "f27c90265732f3296c226f65200f483149f4cffe3673f79dd5761898b86a7bda",
+      "bytes": 570,
+      "mode": 420
+    },
+    {
+      "path": "PHYSICAL-CLOSURE.json",
+      "sha256": "e9e873d4a5447b4302f24774d350bf522e062d1721a8d9e54b60454c6e831e50",
+      "bytes": 1812,
+      "mode": 420
+    },
+    {
+      "path": "PHYSICAL-INDEPENDENT-01-CONTROL.py",
+      "sha256": "712c00e0bc5e00ec0adbed9893b12f4f0b6db21c06daae3ef0679daef6763fdd",
+      "bytes": 8328,
+      "mode": 420
+    },
+    {
+      "path": "PHYSICAL-INDEPENDENT-01.json",
+      "sha256": "46d9ae861ac1ac54b73ff2f884be2cb07ae679f109ff78790331d66f70da8f0d",
+      "bytes": 4689,
+      "mode": 420
+    },
+    {
+      "path": "PREFLIGHT.json",
+      "sha256": "824a611b47ba66bdda9e77552b0fd29dd29f7458e61566b9135532fb12b61c50",
+      "bytes": 21632,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-boot-simulator.json",
+      "sha256": "e0621328f80c378c615220fc079e3c93bc1effd32589413ea8af26f8266ff285",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-bootstatus.json",
+      "sha256": "7b1af253a45cfd2656d4563808979728620c0cf4bbcf763617cab00004b005af",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-create-simulator.json",
+      "sha256": "5c4898f9539b8317e1074cc83f46b08a1c77ec582ac718040a389b5103420b83",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-shutdown-owned-simulator.json",
+      "sha256": "c9b6f658f714a7295cb75507b59ca1a951e259bb48fed5e0eedeab5ae1119859",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-signature-apple-checker.json",
+      "sha256": "b8e2041cd6e087f37ff1fec14ad29370d3a1438c95c3a3bdc35dac20050816a5",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-signature-host.json",
+      "sha256": "f0d5ba79fe120f0cab22991beea624df4d0f0570add3e052e1125729727df231",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-signature-tests.json",
+      "sha256": "bde7b0c2fbfb52fd2d949c60442a86b44e532c21879f15991a841a721501f864",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PROCESS-verify-owned-simulator-closed.json",
+      "sha256": "65bdb1227278488f948ed60cb9ac380bdc9759ee3a386a5cf7d2dd35ddbf476b",
+      "bytes": 114,
+      "mode": 420
+    },
+    {
+      "path": "PRODUCTS-FULL-BEFORE.json",
+      "sha256": "e4e353674224574b40c3474e0e808c5c00fc73f3aee0e7153d06cef3cb832a97",
+      "bytes": 114893,
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE-ABORT-RECEIPT.json",
+      "sha256": "5b512217f89000aa40cbb08c6f790555487fd4723d28e175eb25a594658f0a0d",
+      "bytes": 11193,
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE-FIRST-LIVE.json",
+      "sha256": "aa4616ff71c3e4af2b0e16d29e0638e0fd7adce9f49a35639b9729a8a1c90bd0",
+      "bytes": 3450,
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE-OBSERVER-CLOSURE.json",
+      "sha256": "7aac77d3b2e5fdc337e8a5ec9e1cad7b6d98fa0282d5991c6f06d3cc1df4fd2f",
+      "bytes": 23154,
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE-OBSERVER-DISPATCH.json",
+      "sha256": "2243a040bdfc08d87d3f2c38f9aa2edb0d456dd79027fae95238c286a4a45679",
+      "bytes": 2773,
+      "mode": 420
+    },
+    {
+      "path": "RESOURCE-STOP.json",
+      "sha256": "d7e8d9937034ab0ae2d867988cd09492349f2268950dadf2dcfe7279e2440ecc",
+      "bytes": 61,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-boot-simulator.json",
+      "sha256": "fd5754d2f9bbe68e46735257ec2145415d26a576268925d46102c47d7bde4137",
+      "bytes": 463,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-bootstatus.json",
+      "sha256": "210ec26e838c8a5415be5e1f3efd5f985a41f301eafe25117351e3b3d92bdfae",
+      "bytes": 492,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-create-simulator.json",
+      "sha256": "e4aaf08d2692d54efcd2f79d14991ab2567ff9d15ec548acab6a2299a91a7198",
+      "bytes": 587,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-shutdown-owned-simulator.json",
+      "sha256": "d4ab629553ab49a8d68df87303d9b8ce687d1c4e0d14f3e02a186f3047a6dada",
+      "bytes": 477,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-signature-apple-checker.json",
+      "sha256": "12c1efc48366b6b33dcb1bf8cebf4320c31655b7daf027227c33e9b6692aca56",
+      "bytes": 705,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-signature-host.json",
+      "sha256": "27de594f173f9a18d81770593fea71e779c2c3bbfe29bad430f7a4b8e1b31bd1",
+      "bytes": 605,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-signature-tests.json",
+      "sha256": "504bb8f8e4a63a8d49cb74df7fba545aa9bb692c192ac922a8ba126bc4077651",
+      "bytes": 658,
+      "mode": 420
+    },
+    {
+      "path": "RESULT-verify-owned-simulator-closed.json",
+      "sha256": "af945803744d9ddc319f236b0218a3244bdd81ab245e09f8a1a62f6cf907f075",
+      "bytes": 463,
+      "mode": 420
+    },
+    {
+      "path": "RESULT.json",
+      "sha256": "7c07122db3735e026e61ef4dffd25c01c693280123beb64965bef91ea9526d96",
+      "bytes": 20076,
+      "mode": 420
+    },
+    {
+      "path": "ROOT-REVIEW.json",
+      "sha256": "ab814995418c96d43d825475e6400028f918101e830f97178072e3cb3466499e",
+      "bytes": 4740,
+      "mode": 420
+    },
+    {
+      "path": "RUN-boot-simulator.json",
+      "sha256": "1ec2fe4436838123c4331112768e2ad857158bc8b29142df0fd792c4497ac86b",
+      "bytes": 217,
+      "mode": 420
+    },
+    {
+      "path": "RUN-bootstatus.json",
+      "sha256": "78eb1870eead44e7bef2e6ccae34ee9d16123be6eac5c7fcaa473f4ce138993e",
+      "bytes": 230,
+      "mode": 420
+    },
+    {
+      "path": "RUN-create-simulator.json",
+      "sha256": "db9baf7273b0977dff7f717a4e7ba0c41d2d3ffd231de6d5efd17cdce739882d",
+      "bytes": 340,
+      "mode": 420
+    },
+    {
+      "path": "RUN-shutdown-owned-simulator.json",
+      "sha256": "a65215274970e4fdffaea6cd0ba40c1e1c3b913d27b7ea26663aacbe498a1758",
+      "bytes": 231,
+      "mode": 420
+    },
+    {
+      "path": "RUN-signature-apple-checker.json",
+      "sha256": "87f917b9243a9ac2cbf50075c42254655adf5a4b75fd8c7101f4bf3c0c4f7382",
+      "bytes": 457,
+      "mode": 420
+    },
+    {
+      "path": "RUN-signature-host.json",
+      "sha256": "3a75711b22749b0a83d4a94e9fb6a7b09dc954f8ffa5b9217c0abb92d2d9e5b9",
+      "bytes": 357,
+      "mode": 420
+    },
+    {
+      "path": "RUN-signature-tests.json",
+      "sha256": "00f23c9931a25cefacb9d89bec71a5fc4dd49e9fc0696bed4ed17df88f835b41",
+      "bytes": 410,
+      "mode": 420
+    },
+    {
+      "path": "RUN-verify-owned-simulator-closed.json",
+      "sha256": "5d0fe52456adf786b1bdf15e60ffe6df13654a94f4cf542b20413abccae6c7f9",
+      "bytes": 213,
+      "mode": 420
+    },
+    {
+      "path": "RUN.json",
+      "sha256": "1d4971096314e4f5c0ec7b386b734b7cdf66f7afbb9e4d3ec2eefdc629ae4256",
+      "bytes": 1384,
+      "mode": 420
+    },
+    {
+      "path": "SOURCE-BINDING.json",
+      "sha256": "3625fbd72aedb6e141a57b9ab377ac519c5a7753ef73a61e584969a081636364",
+      "bytes": 1904,
+      "mode": 420
+    },
+    {
+      "path": "STAGING.json",
+      "sha256": "e052bddcee0d6fa040bd763f02cfa4bd379150750c3ee34447696e11654359a1",
+      "bytes": 1328,
+      "mode": 420
+    },
+    {
+      "path": "boot-simulator.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "bootstatus.log",
+      "sha256": "5fad5af6b0be236ce03db77d3ccce1bf5c478a0d1445ac28df7ef2e40aefb473",
+      "bytes": 350,
+      "mode": 420
+    },
+    {
+      "path": "create-simulator.log",
+      "sha256": "136c16aa7335d8d5414a00cc5afc5e1ba56d866b599645fd97c1bbf99fdca4d6",
+      "bytes": 37,
+      "mode": 420
+    },
+    {
+      "path": "owned_rss_observer.py",
+      "sha256": "51d12782a6f59b235b29a3cd3038f61afd3f7d37ec0661d8f45d7ee20386beb7",
+      "bytes": 85315,
+      "mode": 420
+    },
+    {
+      "path": "resource-observer/BIRTH-FILTER.json",
+      "sha256": "91c4040938dbf29e7d8633fba910043113f8d51761b47269923c145adf930597",
+      "bytes": 313,
+      "mode": 384
+    },
+    {
+      "path": "resource-observer/CONFIG.json",
+      "sha256": "85c91ac1e3258d013291807ff9b75730a0737633d9622fa161fac5f37295905d",
+      "bytes": 723,
+      "mode": 384
+    },
+    {
+      "path": "resource-observer/LIVE.json",
+      "sha256": "8072b34a0f4d609568f568f18e058cbce6457df652d82c547b2a3ef19968488c",
+      "bytes": 2830,
+      "mode": 384
+    },
+    {
+      "path": "resource-observer/RESOURCE-ABORT.json",
+      "sha256": "b9e042d20da614a0afd3805de3aadb95ad7783792b6e86b12475749ebd2abcc4",
+      "bytes": 7601,
+      "mode": 384
+    },
+    {
+      "path": "resource-observer/RESULT.json",
+      "sha256": "b9e042d20da614a0afd3805de3aadb95ad7783792b6e86b12475749ebd2abcc4",
+      "bytes": 7601,
+      "mode": 384
+    },
+    {
+      "path": "resource-observer/SAMPLES.jsonl",
+      "sha256": "8072b34a0f4d609568f568f18e058cbce6457df652d82c547b2a3ef19968488c",
+      "bytes": 2830,
+      "mode": 420
+    },
+    {
+      "path": "resource-observer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "runner.py",
+      "sha256": "e6b5aec18b4ffeef59eec9dde5517f7256149fe8f2bb3a414f8046cb1a0a9235",
+      "bytes": 34793,
+      "mode": 420
+    },
+    {
+      "path": "shutdown-owned-simulator.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "mode": 420
+    },
+    {
+      "path": "signature-apple-checker.log",
+      "sha256": "4fc90a6b0805adaac69c03048be05dace0df1fcc6361a4faf766ffad3d8a702c",
+      "bytes": 533,
+      "mode": 420
+    },
+    {
+      "path": "signature-host.log",
+      "sha256": "1aa68c8fe5f93d790fbe1ad55bb216c3dad6ab95fca0ff3e5025a67697034b81",
+      "bytes": 323,
+      "mode": 420
+    },
+    {
+      "path": "signature-tests.log",
+      "sha256": "1b3fb989c6cf7e0933ea80e70f5168de4e9744ac4d7d3873b51ccffdb724002e",
+      "bytes": 427,
+      "mode": 420
+    },
+    {
+      "path": "verify-owned-simulator-closed.log",
+      "sha256": "dddcefa73cc30cfc4cbec1d88e6151f67c9e5db79fea1653a5df054ff91065ff",
+      "bytes": 19966,
+      "mode": 420
+    },
+    {
+      "path": "warm_snapshot_worker.py",
+      "sha256": "09ef9608be3bac6a4be731896d089d424d6d6eee2802a6fd7c5d6a43edb3c475",
+      "bytes": 16954,
+      "mode": 420
+    }
+  ]
+}

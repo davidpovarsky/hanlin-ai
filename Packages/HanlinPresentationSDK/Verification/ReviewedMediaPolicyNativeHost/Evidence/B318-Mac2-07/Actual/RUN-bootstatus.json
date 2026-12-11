@@ -1,0 +1,12 @@
+{
+  "name": "bootstatus",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "bootstatus",
+    "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4",
+    "-b"
+  ],
+  "startedAt": "2026-12-11T17:45:32.479920+00:00",
+  "timeoutSeconds": 180
+}

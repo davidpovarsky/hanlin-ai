@@ -1,0 +1,13 @@
+{
+  "name": "create-simulator",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "create",
+    "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac2-07",
+    "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+    "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+  ],
+  "startedAt": "2026-12-11T17:45:31.076349+00:00",
+  "timeoutSeconds": 60
+}

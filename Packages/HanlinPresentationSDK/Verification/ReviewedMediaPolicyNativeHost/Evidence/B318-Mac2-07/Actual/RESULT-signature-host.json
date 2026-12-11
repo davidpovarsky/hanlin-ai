@@ -1,0 +1,20 @@
+{
+  "name": "signature-host",
+  "command": [
+    "/usr/bin/codesign",
+    "--verify",
+    "--deep",
+    "--strict",
+    "--verbose=3",
+    "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app"
+  ],
+  "startedAt": "2026-12-11T17:45:30.728506+00:00",
+  "timeoutSeconds": 30,
+  "terminationReason": null,
+  "exitCode": 0,
+  "timedOut": false,
+  "finishedAt": "2026-12-11T17:45:30.794167+00:00",
+  "elapsedSeconds": 0.066,
+  "logBytes": 323,
+  "logSHA256": "1aa68c8fe5f93d790fbe1ad55bb216c3dad6ab95fca0ff3e5025a67697034b81"
+}

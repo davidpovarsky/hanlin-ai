@@ -1,0 +1,18 @@
+{
+  "name": "boot-simulator",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "boot",
+    "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4"
+  ],
+  "startedAt": "2026-12-11T17:45:31.739872+00:00",
+  "timeoutSeconds": 60,
+  "terminationReason": null,
+  "exitCode": 0,
+  "timedOut": false,
+  "finishedAt": "2026-12-11T17:45:32.477802+00:00",
+  "elapsedSeconds": 0.738,
+  "logBytes": 0,
+  "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

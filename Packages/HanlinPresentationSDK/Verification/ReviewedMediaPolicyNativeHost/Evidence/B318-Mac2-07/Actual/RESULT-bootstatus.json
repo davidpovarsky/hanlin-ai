@@ -1,0 +1,19 @@
+{
+  "name": "bootstatus",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "bootstatus",
+    "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4",
+    "-b"
+  ],
+  "startedAt": "2026-12-11T17:45:32.479920+00:00",
+  "timeoutSeconds": 180,
+  "terminationReason": "RESOURCE_ABORT",
+  "exitCode": -15,
+  "timedOut": false,
+  "finishedAt": "2026-12-11T17:45:35.905090+00:00",
+  "elapsedSeconds": 3.425,
+  "logBytes": 350,
+  "logSHA256": "5fad5af6b0be236ce03db77d3ccce1bf5c478a0d1445ac28df7ef2e40aefb473"
+}

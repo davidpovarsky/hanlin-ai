@@ -1,0 +1,19 @@
+{
+  "name": "signature-apple-checker",
+  "command": [
+    "/usr/bin/codesign",
+    "--verify",
+    "--strict",
+    "--verbose=3",
+    "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib"
+  ],
+  "startedAt": "2026-12-11T17:45:30.372242+00:00",
+  "timeoutSeconds": 30,
+  "terminationReason": null,
+  "exitCode": 0,
+  "timedOut": false,
+  "finishedAt": "2026-12-11T17:45:30.429645+00:00",
+  "elapsedSeconds": 0.057,
+  "logBytes": 533,
+  "logSHA256": "4fc90a6b0805adaac69c03048be05dace0df1fcc6361a4faf766ffad3d8a702c"
+}

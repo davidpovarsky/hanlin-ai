@@ -1,0 +1,645 @@
+{
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "state": "RESOURCE_ABORT",
+  "nativeStatus": "NOT_RUN",
+  "startedAt": "2026-12-11T17:45:30.080051+00:00",
+  "expectedMethodCount": 36,
+  "expectedInvocationCount": 59,
+  "buildOriginHost": "Mac1",
+  "executionHost": "Mac2",
+  "originalBuildDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "executionDescriptorSHA256": "a0f10bcae1bc02c0c30f54b0401bfac339be5d840b281e04acebf0e03260554a",
+  "descriptorRelocation": "Exactly one Apple MainThreadChecker mount path, original retained and reverse-byte/parsed equality proven; identical Apple dylib SHA/signature",
+  "artifactIntakeSHA256": "b687316f63e9904b52a04b9b730709ccaa0ed0f1f2cfcd8bf977a0053bde8b91",
+  "nativeExecutionStateBeforeResourceAbort": "PREPARING",
+  "error": "RuntimeError('RESOURCE_ABORT: observer requested abort')",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-07/runner.py\", line 272, in <module>\n    phase('bootstatus',['/usr/bin/xcrun','simctl','bootstatus',device,'-b'],180)\n  File \"/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-07/runner.py\", line 155, in phase\n    require_resource()\n  File \"/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-07/runner.py\", line 68, in require_resource\n    if resource_abort is not None:raise RuntimeError('RESOURCE_ABORT: '+resource_abort['reason'])\nRuntimeError: RESOURCE_ABORT: observer requested abort\n",
+  "ownedSimulatorFinalState": [
+    {
+      "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4/data",
+      "dataPathSize": 129470464,
+      "logPath": "/Users/m1/Library/Logs/CoreSimulator/47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4",
+      "udid": "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4",
+      "lastUsedAt": "2026-12-11T17:45:32Z",
+      "isAvailable": true,
+      "logPathSize": 20480,
+      "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+      "state": "Shutdown",
+      "name": "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac2-07"
+    }
+  ],
+  "finishedAt": "2026-12-11T17:45:44.057017+00:00",
+  "phases": [
+    {
+      "name": "signature-apple-checker",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--strict",
+        "--verbose=3",
+        "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib"
+      ],
+      "startedAt": "2026-12-11T17:45:30.372242+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:30.429645+00:00",
+      "elapsedSeconds": 0.057,
+      "logBytes": 533,
+      "logSHA256": "4fc90a6b0805adaac69c03048be05dace0df1fcc6361a4faf766ffad3d8a702c"
+    },
+    {
+      "name": "signature-host",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app"
+      ],
+      "startedAt": "2026-12-11T17:45:30.728506+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:30.794167+00:00",
+      "elapsedSeconds": 0.066,
+      "logBytes": 323,
+      "logSHA256": "1aa68c8fe5f93d790fbe1ad55bb216c3dad6ab95fca0ff3e5025a67697034b81"
+    },
+    {
+      "name": "signature-tests",
+      "command": [
+        "/usr/bin/codesign",
+        "--verify",
+        "--deep",
+        "--strict",
+        "--verbose=3",
+        "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest"
+      ],
+      "startedAt": "2026-12-11T17:45:30.794424+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:30.859911+00:00",
+      "elapsedSeconds": 0.065,
+      "logBytes": 427,
+      "logSHA256": "1b3fb989c6cf7e0933ea80e70f5168de4e9744ac4d7d3873b51ccffdb724002e"
+    },
+    {
+      "name": "create-simulator",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "create",
+        "Notebook-Hanlin-Media59-b318-5d1c1ec6-Mac2-07",
+        "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+        "com.apple.CoreSimulator.SimRuntime.iOS-27-0"
+      ],
+      "startedAt": "2026-12-11T17:45:31.076349+00:00",
+      "timeoutSeconds": 60,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:31.389391+00:00",
+      "elapsedSeconds": 0.313,
+      "logBytes": 37,
+      "logSHA256": "136c16aa7335d8d5414a00cc5afc5e1ba56d866b599645fd97c1bbf99fdca4d6"
+    },
+    {
+      "name": "boot-simulator",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "boot",
+        "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4"
+      ],
+      "startedAt": "2026-12-11T17:45:31.739872+00:00",
+      "timeoutSeconds": 60,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:32.477802+00:00",
+      "elapsedSeconds": 0.738,
+      "logBytes": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "bootstatus",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "bootstatus",
+        "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4",
+        "-b"
+      ],
+      "startedAt": "2026-12-11T17:45:32.479920+00:00",
+      "timeoutSeconds": 180,
+      "terminationReason": "RESOURCE_ABORT",
+      "exitCode": -15,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:35.905090+00:00",
+      "elapsedSeconds": 3.425,
+      "logBytes": 350,
+      "logSHA256": "5fad5af6b0be236ce03db77d3ccce1bf5c478a0d1445ac28df7ef2e40aefb473"
+    },
+    {
+      "name": "shutdown-owned-simulator",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "shutdown",
+        "47C926E6-EFD0-4C73-89B8-8D3B8DFDF4B4"
+      ],
+      "startedAt": "2026-12-11T17:45:35.906906+00:00",
+      "timeoutSeconds": 60,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:42.477441+00:00",
+      "elapsedSeconds": 6.571,
+      "logBytes": 0,
+      "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "verify-owned-simulator-closed",
+      "command": [
+        "/usr/bin/xcrun",
+        "simctl",
+        "list",
+        "devices",
+        "-j"
+      ],
+      "startedAt": "2026-12-11T17:45:42.478282+00:00",
+      "timeoutSeconds": 30,
+      "terminationReason": null,
+      "exitCode": 0,
+      "timedOut": false,
+      "finishedAt": "2026-12-11T17:45:42.693533+00:00",
+      "elapsedSeconds": 0.215,
+      "logBytes": 19966,
+      "logSHA256": "dddcefa73cc30cfc4cbec1d88e6151f67c9e5db79fea1653a5df054ff91065ff"
+    }
+  ],
+  "changedInputs": [],
+  "inputFiles": 761,
+  "lockAfterSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+  "freeAfterBytes": 12526862336,
+  "executionStateBeforePostflight": "RESOURCE_ABORT",
+  "postflightIntegrityAndClosure": true,
+  "postflightErrors": [],
+  "ownedProcessGroups": [
+    3482,
+    3487,
+    3544,
+    3473,
+    3586,
+    3451,
+    3460,
+    3461,
+    3635
+  ],
+  "physicalClosureSamples": [
+    {
+      "at": "2026-12-11T17:45:42.757566+00:00",
+      "matchingOwnedProcesses": []
+    },
+    {
+      "at": "2026-12-11T17:45:43.993603+00:00",
+      "matchingOwnedProcesses": []
+    }
+  ],
+  "resourceAbort": {
+    "state": "RESOURCE_ABORT",
+    "at": "2026-12-11T17:45:35.836070+00:00",
+    "reason": "observer requested abort",
+    "detail": {
+      "at": "2026-12-11T17:45:35.676887+00:00",
+      "cleanupPerformedByObserver": false,
+      "error": "MetadataTransition('process identity changed across public snapshots: 3510')",
+      "firstSnapshotTimeoutAPITraceTail": [],
+      "firstSnapshotTimeoutAPITraceTransport": {
+        "attempted": null,
+        "dropped": null,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "stderrMayHaveGaps": true
+      },
+      "firstSnapshotTimeoutChildStageTransport": {
+        "attempted": null,
+        "dropped": null,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "stderrMayHaveGaps": true
+      },
+      "firstSnapshotTimeoutChildStages": [],
+      "memoryMetric": "physical-footprint",
+      "nativeAcceptanceClaim": false,
+      "observedPeakPhysicalFootprintBytes": 136987824,
+      "observedPeakRSSBytes": 150028288,
+      "originalRunnerOwnsStopAndShutdown": true,
+      "publicAPITraceTail": [
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.100289625,
+          "pid": 3506,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.100306625,
+          "pid": 3506,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.100335208,
+          "pid": 3507,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.1003445,
+          "pid": 3507,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.100362458,
+          "pid": 3507,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.100387625,
+          "pid": 3507,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.1003965,
+          "pid": 3507,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.100407916,
+          "pid": 3507,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.100421208,
+          "pid": 3507,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.100432041,
+          "pid": 3507,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.100447708,
+          "pid": 3508,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.1004555,
+          "pid": 3508,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.10046875,
+          "pid": 3508,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.100486375,
+          "pid": 3508,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.1004945,
+          "pid": 3508,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.100505291,
+          "pid": 3508,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.100518416,
+          "pid": 3508,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.1005295,
+          "pid": 3508,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.100547083,
+          "pid": 3509,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.100554625,
+          "pid": 3509,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.100567791,
+          "pid": 3509,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.102048041,
+          "pid": 3509,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.102074541,
+          "pid": 3509,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.102205083,
+          "pid": 3509,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.102240208,
+          "pid": 3509,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 3,
+          "monotonic": 4.102354291,
+          "pid": 3509,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.102387458,
+          "pid": 3510,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.102398541,
+          "pid": 3510,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 2,
+          "monotonic": 4.102420083,
+          "pid": 3510,
+          "stage": "end"
+        },
+        {
+          "api": "owned_detail_pidinfo_rusage",
+          "monotonic": 4.10244425,
+          "pid": 3510,
+          "stage": "end"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.102453541,
+          "pid": 3510,
+          "stage": "begin"
+        },
+        {
+          "api": "proc_pidinfo",
+          "flavor": 13,
+          "monotonic": 4.102476583,
+          "pid": 3510,
+          "stage": "end"
+        }
+      ],
+      "publicAPITraceTransport": {
+        "attempted": 3146,
+        "dropped": 3142,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "originalErrorRecordsForced": true,
+        "rateLimited": 3142,
+        "samplingAppliesOnlyToWire": true,
+        "stderrMayHaveGaps": true,
+        "wireMinimumIntervalSeconds": 0.05
+      },
+      "publicMetadataFailure": {
+        "census": {
+          "comm": "xpcproxy_sim",
+          "pgid": 3510,
+          "pid": 3510,
+          "ppid": 3500
+        },
+        "censusCompletedEpoch": 1797011135.310192,
+        "detail": {
+          "birthEpoch": 1797011132.322295,
+          "birthIdentity": "1797011132:322295",
+          "comm": "mediaremoted",
+          "pgid": 3510,
+          "pid": 3510,
+          "ppid": 3500,
+          "resourceStartAbsoluteTime": 2200638345715
+        },
+        "fullDetail": true,
+        "latest": null,
+        "observedEpoch": 1797011135.666063,
+        "pid": 3510,
+        "second": {
+          "comm": "mediaremoted",
+          "pgid": 3510,
+          "pid": 3510,
+          "ppid": 3500
+        },
+        "snapshotStartedEpoch": 1797011135.3089778,
+        "stage": "census-to-detail"
+      },
+      "publicSnapshotChildStageTransport": {
+        "attempted": 2,
+        "dropped": 0,
+        "lastCapturedRecordProvesLastAPICall": false,
+        "maximumRecordBytes": 512,
+        "mode": "best-effort-nonblocking-pipe",
+        "stderrMayHaveGaps": true
+      },
+      "publicSnapshotChildStages": [
+        {
+          "monotonic": 3.744596166,
+          "pid": 3483,
+          "stage": "imports-ready"
+        },
+        {
+          "monotonic": 3.745378458,
+          "pid": 3483,
+          "stage": "collector-entry"
+        }
+      ],
+      "samples": 1,
+      "snapshotMetadataTransitions": [
+        {
+          "at": "2026-12-11T17:45:32.896845+00:00",
+          "attempt": 1,
+          "error": "process identity changed across public snapshots: 3515",
+          "publicMetadataFailure": {
+            "census": {
+              "comm": "xpcproxy_sim",
+              "pgid": 3500,
+              "pid": 3515,
+              "ppid": 3500
+            },
+            "censusCompletedEpoch": 1797011132.770592,
+            "detail": {
+              "birthEpoch": 1797011132.32363,
+              "birthIdentity": "1797011132:323630",
+              "comm": "xpcproxy_sim",
+              "pgid": 3515,
+              "pid": 3515,
+              "ppid": 3500,
+              "resourceStartAbsoluteTime": 2200638377760
+            },
+            "fullDetail": true,
+            "latest": null,
+            "observedEpoch": 1797011132.894038,
+            "pid": 3515,
+            "second": {
+              "comm": "xpcproxy_sim",
+              "pgid": 3515,
+              "pid": 3515,
+              "ppid": 3500
+            },
+            "snapshotStartedEpoch": 1797011132.770135,
+            "stage": "census-to-detail"
+          },
+          "remainingOriginalMetadataSeconds": 6.737140875000001
+        },
+        {
+          "at": "2026-12-11T17:45:34.194464+00:00",
+          "attempt": 2,
+          "error": "process identity changed across public snapshots: 3509",
+          "publicMetadataFailure": {
+            "census": {
+              "comm": "xpcproxy_sim",
+              "pgid": 3509,
+              "pid": 3509,
+              "ppid": 3500
+            },
+            "censusCompletedEpoch": 1797011133.9242811,
+            "detail": {
+              "birthEpoch": 1797011132.322055,
+              "birthIdentity": "1797011132:322055",
+              "comm": "accountsd",
+              "pgid": 3509,
+              "pid": 3509,
+              "ppid": 3500,
+              "resourceStartAbsoluteTime": 2200638339947
+            },
+            "fullDetail": true,
+            "latest": null,
+            "observedEpoch": 1797011134.138772,
+            "pid": 3509,
+            "second": {
+              "comm": "accountsd",
+              "pgid": 3509,
+              "pid": 3509,
+              "ppid": 3500
+            },
+            "snapshotStartedEpoch": 1797011133.923532,
+            "stage": "census-to-detail"
+          },
+          "remainingOriginalMetadataSeconds": 5.439517042
+        },
+        {
+          "at": "2026-12-11T17:45:35.667572+00:00",
+          "attempt": 3,
+          "error": "process identity changed across public snapshots: 3510",
+          "publicMetadataFailure": {
+            "census": {
+              "comm": "xpcproxy_sim",
+              "pgid": 3510,
+              "pid": 3510,
+              "ppid": 3500
+            },
+            "censusCompletedEpoch": 1797011135.310192,
+            "detail": {
+              "birthEpoch": 1797011132.322295,
+              "birthIdentity": "1797011132:322295",
+              "comm": "mediaremoted",
+              "pgid": 3510,
+              "pid": 3510,
+              "ppid": 3500,
+              "resourceStartAbsoluteTime": 2200638345715
+            },
+            "fullDetail": true,
+            "latest": null,
+            "observedEpoch": 1797011135.666063,
+            "pid": 3510,
+            "second": {
+              "comm": "mediaremoted",
+              "pgid": 3510,
+              "pid": 3510,
+              "ppid": 3500
+            },
+            "snapshotStartedEpoch": 1797011135.3089778,
+            "stage": "census-to-detail"
+          },
+          "remainingOriginalMetadataSeconds": 3.9664041670000003
+        }
+      ],
+      "state": "ABORT_REQUIRED",
+      "warmSnapshotRequestFailure": {},
+      "warmWorkerClosureError": null
+    },
+    "originalRunnerOwnsCleanup": true,
+    "nativeAcceptanceClaim": false
+  },
+  "resourceObservation": "RESOURCE_ABORT"
+}

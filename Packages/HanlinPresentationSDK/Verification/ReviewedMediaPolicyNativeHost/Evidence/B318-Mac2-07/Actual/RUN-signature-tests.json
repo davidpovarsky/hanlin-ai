@@ -1,0 +1,13 @@
+{
+  "name": "signature-tests",
+  "command": [
+    "/usr/bin/codesign",
+    "--verify",
+    "--deep",
+    "--strict",
+    "--verbose=3",
+    "/Users/m1/caches/managed/derived/35bc46f414164281a2585ee3/Build/Products/Debug-iphonesimulator/HanlinReviewedMediaPolicyNativeHost.app/PlugIns/HanlinReviewedMediaPolicyNativeTests.xctest"
+  ],
+  "startedAt": "2026-12-11T17:45:30.794424+00:00",
+  "timeoutSeconds": 30
+}

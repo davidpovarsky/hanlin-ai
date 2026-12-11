@@ -1,0 +1,28 @@
+{
+  "state": "DISPATCHED_ORIGINAL59",
+  "at": "2026-12-11T17:45:30.010642+00:00",
+  "label": "com.notebook.qa.1e6.notebook-b318-original59-mac2-07",
+  "runnerPID": 3449,
+  "actualProcessGroup": 3449,
+  "originalCommand": [
+    "/usr/bin/python3",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/control/submit_gui_job.py",
+    "notebook-b318-original59-mac2-07",
+    "/usr/bin/python3",
+    "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-native-mac2-07/runner.py",
+    "original59-build-01"
+  ],
+  "admissionSHA256": "966ead152f8e82098b181c4a01b17b3cac62ecd38c5b270958a7b8be50e3ccfe",
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "originalRunnerSHA256": "e6b5aec18b4ffeef59eec9dde5517f7256149fe8f2bb3a414f8046cb1a0a9235",
+  "originalDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "observerMaxSeconds": 1800,
+  "testSeconds": 900,
+  "caseSeconds": 300,
+  "freeBytesAtEntry": 12672159744,
+  "availableRAMAtEntry": 10307921510.4,
+  "pressure": 1,
+  "physicalCeilingGiB": 3.5,
+  "currentPeerRAMGiB": 0.5,
+  "OSRAMGiB": 2.5
+}

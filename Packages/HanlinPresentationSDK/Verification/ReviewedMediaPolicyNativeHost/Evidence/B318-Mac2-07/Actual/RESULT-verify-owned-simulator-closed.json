@@ -1,0 +1,19 @@
+{
+  "name": "verify-owned-simulator-closed",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "list",
+    "devices",
+    "-j"
+  ],
+  "startedAt": "2026-12-11T17:45:42.478282+00:00",
+  "timeoutSeconds": 30,
+  "terminationReason": null,
+  "exitCode": 0,
+  "timedOut": false,
+  "finishedAt": "2026-12-11T17:45:42.693533+00:00",
+  "elapsedSeconds": 0.215,
+  "logBytes": 19966,
+  "logSHA256": "dddcefa73cc30cfc4cbec1d88e6151f67c9e5db79fea1653a5df054ff91065ff"
+}

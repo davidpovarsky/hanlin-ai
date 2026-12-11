@@ -1,0 +1,12 @@
+{
+  "name": "verify-owned-simulator-closed",
+  "command": [
+    "/usr/bin/xcrun",
+    "simctl",
+    "list",
+    "devices",
+    "-j"
+  ],
+  "startedAt": "2026-12-11T17:45:42.478282+00:00",
+  "timeoutSeconds": 30
+}
