@@ -199,9 +199,12 @@ struct ChatMarkdownViewLifetimeTests {
             .environment(\.chatExcerptSource, source)
             .environment(\.locale, Locale(identifier: language))
             .environment(\.layoutDirection, language == "he" ? .rightToLeft : .leftToRight)
-            .environment(\.accessibilityReduceMotion, control.reduceMotion)
             .hanlinResponseMotion(.init(streaming: .wordReveal))
             .chatMotionPreferences()
+            // Test only: override the effective SwiftUI accessibility value.
+            // The original preference mapping and renderer read this same value;
+            // this does not change the device-wide UIAccessibility setting.
+            .environment(\._accessibilityReduceMotion, control.reduceMotion)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         }
     }
