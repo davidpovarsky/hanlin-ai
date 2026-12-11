@@ -1,0 +1,45 @@
+{
+  "status": "AUTHOR_FULL_READBACK_SOURCE_ONLY",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedBaseCommit": "7c651ecbd9ca36e6d26b61a607185322d712dc3a",
+  "soleChangedPath": "Docs/SDK/TaskWorkspaceA2UIAdapter.md",
+  "originalBlob": "d2d68430e107b30aaf5f2a0e637ec41b587a6310",
+  "artifacts": [
+    {
+      "role": "guideCandidate",
+      "gitBlob": "adc38c946005bced6fd84d3b195eeff6f9b7d53f",
+      "bytes": 16981,
+      "sha256": "789026ea9b0ddfc1d81c0cee248c78285603cec95cef6655a153987f15a43ad1",
+      "fullReadback": true
+    },
+    {
+      "role": "guidePatch",
+      "gitBlob": "23773986bc7f0dec8bc9b5ef5ea90744de33f378",
+      "bytes": 6172,
+      "sha256": "55ce657e65c43da2e6e79fcc7da78604e2b2577428f22a976e7ea5f488bf4dea",
+      "fullReadback": true
+    },
+    {
+      "role": "guideReceipt",
+      "gitBlob": "d8cf73c682dfe70429fbe5d1adbf85620494fc63",
+      "bytes": 23932,
+      "sha256": "d7ef95a47099b374d2e49b96b6b4d26ea8fd8800dc49f0afbfc8a782604134d1",
+      "fullReadback": true
+    }
+  ],
+  "payloadCount": 3,
+  "payloadBytes": 47085,
+  "completeOriginalBytesRetained": 12260,
+  "insertedBytes": 4721,
+  "completeSequentialInverseGroups": 3,
+  "strictPatchHunks": 3,
+  "sourceEvidence": "17 complete current readset bodies, the original guide, three historical acceptance records and the actual base tree row joined.",
+  "currentSourceMethods": 15,
+  "existingMountedMethods": 6,
+  "historicalNativeResults": "Original macOS27 14 methods/27 cases and later d32/c26 15 methods/28 invocations remain separate accepted historical results.",
+  "currentMountedOrRealHostPersistenceAcceptance": false,
+  "newNativeTestsOrHostExecution": false,
+  "refsBranchesCommitsOrWorkflowDispatch": false,
+  "independentPeer": "Not claimed by the author; Root may sequence source review.",
+  "remainingSeam": "The existing optional adapter and mounted fixture are already authored. A production MiniApps host must opt in using the original generator/installer and bind its authorized typed workspace source and real durable async commit acknowledgment; fixture ACK alone is insufficient."
+}
