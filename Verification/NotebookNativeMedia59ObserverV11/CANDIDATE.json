@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T03:25:16.126036+00:00",
+  "status": "SOURCE_AND_GCP_UNIT_QUALIFIED_AWAITING_ROOT_REVIEW",
+  "nativeAcceptanceClaim": false,
+  "baseHelperSHA256": "cb3876e8b2ff5be6f47c6d8060357057c5f6f45f1903c40e7327838484d2c10d",
+  "helperSHA256": "f7b7673d427ad6e4f5e303c71a17bed51c47ade33eb5dd1ec7a115aa131d7be4",
+  "testFileSHA256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+  "diffSHA256": "ce1cce578180a89749a8092601246d59467f3c912c225e183c0198c057a1143e",
+  "qualification": {
+    "exitCode": 0,
+    "elapsedSeconds": 3.438,
+    "logSHA256": "f4c63a518f2843ad8f6cb6b311568c26480bf56bc4a1f383af94694acd7b6159",
+    "helperSHA256": "f7b7673d427ad6e4f5e303c71a17bed51c47ade33eb5dd1ec7a115aa131d7be4",
+    "newTestsSHA256": "1d4681d8b203b4341766a21d5639998644d4e64e664deedcdac3bd9ead56294b",
+    "nativeAcceptanceClaim": false
+  },
+  "originalTests": 44,
+  "newFocusedTests": 21,
+  "totalPassed": 65,
+  "failed": 0,
+  "skipped": 0,
+  "originalSourceAndTestsUnchanged": true,
+  "changedOriginalDefinitions": [
+    "command",
+    "main",
+    "public_snapshot_request"
+  ],
+  "allOtherOriginalDefinitionsASTIdentical": true,
+  "originalCopiedTestsByteIdentical": true,
+  "maximumOriginalSnapshotAttempts": 4,
+  "maximumFullSnapshotTimeoutRetriesPerTick": 1,
+  "childTimeoutSeconds": 3,
+  "maximumSuccessfulSampleFreshnessSeconds": 8,
+  "observerCustody": "Existing original runner RESOURCE-OBSERVER-DISPATCH.json: exact current PID/group/owner, aware positive at, raw SHA256 immutable, original full graph and group/birth selection. No new group or signals. Direct-child timeout reaping only; reparented group descendants remain accounted.",
+  "integration": "Root must review and integrate this helper+test file into an isolated versioned verification directory, updating only the helper hash for a future separately coordinated native59 attempt. Original V10, native59 product/source/tests and frozen Products untouched.",
+  "limitations": [
+    "No Apple adapter or native59 test body executed by this qualification.",
+    "One timeout may use a remaining original attempt; a fourth-attempt timeout stays fatal.",
+    "Missing/incomplete original dispatch receipt uses only the existing bounded metadata retries, then aborts.",
+    "OSError, helper ABORT/protocol/ownership faults, birth and machine/scalar timeouts are not retryable."
+  ]
+}

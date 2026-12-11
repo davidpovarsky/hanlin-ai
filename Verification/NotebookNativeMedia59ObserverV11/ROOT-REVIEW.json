@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "at": "2026-12-11T03:27:46.379618+00:00",
+  "reviewer": "agent-0e80c0871bea4a80bdf397acc3a9c03c",
+  "status": "SOURCE_AND_GCP_OBSERVER_QUALIFIED",
+  "native59Acceptance": "NOT_RUN",
+  "base": "07d916b81226a0d102ddaf840d8485167d3a4535",
+  "helperSHA256": "f7b7673d427ad6e4f5e303c71a17bed51c47ade33eb5dd1ec7a115aa131d7be4",
+  "reviewed": [
+    "All changed code and21 behavioral cases read independently.",
+    "All44 original test sources independently hash-identical to V10.",
+    "Actual prior original dispatch39006/PG39006/owner38970 receipt schema matches new binding.",
+    "One real full-snapshot TimeoutExpired retry uses one of the original4 attempts, preserving3s child cap.",
+    "Deadline min(tick+8,last_good+8) enforced before scope selection and again before LIVE publication.",
+    "Non-snapshot timeout, OSError, invalid JSON, ABORT, ownership and changed dispatch remain fatal.",
+    "Existing observer group is bound through unchanged full-census/group/birth guards; only direct-child reaping is claimed.",
+    "No native source, signed Products, original59 assertions, test bounds, resource cap or foreign process changes."
+  ],
+  "actualQualification": {
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "original": 44,
+    "new": 21,
+    "reportedWallSeconds": 3.438,
+    "rawLogSHA256": "f4c63a518f2843ad8f6cb6b311568c26480bf56bc4a1f383af94694acd7b6159"
+  },
+  "actualPriorBootFailure": {
+    "resultSHA256": "e454cd417b29265bd6b4a472f459e950d99b83ac805b58bc29dc00cc74e90bce",
+    "physicalClosureSHA256": "a5da28d249e00ad03b12891d8396b640e6e1431112cd101d68a81dd9d398cb67",
+    "cases": 0
+  },
+  "requiredNext": "Fresh coordinated actual native59 entry with unchanged signed6b32 Products and original59 commands; helper qualification is not native acceptance."
+}

@@ -1,0 +1,201 @@
+--- original-V10/owned_rss_observer.py
++++ candidate/owned_rss_observer.py
+@@ -29,6 +29,10 @@
+     pass
+ 
+ 
++class SnapshotChildTimeout(ObservationError):
++    """Only the parent full-snapshot child's actual 3s TimeoutExpired is retryable."""
++
++
+ class MetadataTransition(ObservationError):
+     """A bounded retry covers the original runner's non-atomic metadata write."""
+ 
+@@ -57,13 +61,16 @@
+     os.replace(temporary, path)
+ 
+ 
+-def command(argv, allow_empty_ps=False):
++def command(argv, allow_empty_ps=False, full_snapshot=False):
+     env = dict(os.environ, LC_ALL="C", LANG="C", TZ="UTC")
+     try:
+         result = subprocess.run(argv, capture_output=True, text=True,
+                                 timeout=3, env=env)
+-    except (OSError, subprocess.TimeoutExpired) as error:
+-        raise ObservationError("sampler command failed: %s: %s" % (argv[0], error))
++    except subprocess.TimeoutExpired as error:
++        kind = SnapshotChildTimeout if full_snapshot else ObservationError
++        raise kind("sampler command failed: %s: %s" % (argv[0], error)) from error
++    except OSError as error:
++        raise ObservationError("sampler command failed: %s: %s" % (argv[0], error)) from error
+     if result.returncode != 0:
+         if allow_empty_ps and result.returncode == 1 and not result.stdout.strip():
+             return ""  # All explicitly queried processes exited naturally.
+@@ -393,7 +400,8 @@
+ 
+ def public_snapshot_request(request):
+     text = command([sys.executable, str(Path(__file__).resolve()),
+-                    "--public-libproc-snapshot", json.dumps(request, separators=(",", ":"))])
++                    "--public-libproc-snapshot", json.dumps(request, separators=(",", ":"))],
++                   full_snapshot=request.get("mode") == "snapshot")
+     result = json.loads(text)
+     if result.get("state") == "RETRY":
+         raise MetadataTransition(result["error"])
+@@ -625,6 +633,93 @@
+                                for pid in sorted(selected)])
+ 
+ 
++class ObserverDispatch:
++    """Bind the existing original-runner observer group; never create or signal one."""
++
++    def __init__(self, owner_pid, observer_pid, process_group):
++        if (type(owner_pid) is not int or type(observer_pid) is not int
++                or type(process_group) is not int or owner_pid <= 1
++                or observer_pid <= 1 or observer_pid == owner_pid
++                or process_group != observer_pid):
++            raise ObservationError("observer is not in its original dedicated process group")
++        self.owner_pid = owner_pid
++        self.observer_pid = observer_pid
++        self.digest = None
++
++    def read(self, directory):
++        path = Path(directory) / "RESOURCE-OBSERVER-DISPATCH.json"
++        try:
++            raw = path.read_bytes()
++            record = json.loads(raw)
++        except (FileNotFoundError, UnicodeDecodeError, json.JSONDecodeError):
++            raise MetadataTransition("original observer dispatch metadata is not complete")
++        if (type(record.get("runnerPID")) is not int or record["runnerPID"] != self.owner_pid
++                or type(record.get("pid")) is not int or record["pid"] != self.observer_pid
++                or type(record.get("processGroup")) is not int
++                or record["processGroup"] != self.observer_pid):
++            raise ObservationError("observer dispatch does not bind this original runner/PID/group")
++        try:
++            started = dt.datetime.fromisoformat(record["at"].replace("Z", "+00:00"))
++        except (KeyError, ValueError, TypeError, AttributeError):
++            raise ObservationError("original observer dispatch has no valid timestamp")
++        if started.tzinfo is None or started.timestamp() <= 0:
++            raise ObservationError("original observer dispatch timestamp must be aware and positive")
++        digest = hashlib.sha256(raw).hexdigest()
++        if self.digest is not None and digest != self.digest:
++            raise ObservationError("original observer dispatch identity changed")
++        self.digest = digest
++        return dict(name="resource-observer", pid=self.observer_pid, pgid=self.observer_pid,
++                    startedEpoch=started.timestamp(), digest=digest, terminal=False)
++
++
++def require_sample_deadline(deadline):
++    current = time.monotonic()
++    if current > deadline:
++        raise ObservationError("successful sample freshness exceeded original 8s deadline")
++    return current
++
++
++def snapshot_for_tick(phase_dir, scope, minimum_birth, deadline, dispatch):
++    """One timeout retry may use a remaining original metadata attempt, never a new budget."""
++    timeout_retries = 0
++    for metadata_attempt in range(4):
++        require_sample_deadline(deadline)
++        try:
++            phases = read_phases(phase_dir, scope.owner_pid)
++            observer_phase = dispatch.read(phase_dir)
++            if any(phase["name"] == observer_phase["name"] for phase in phases):
++                raise ObservationError("original observer phase name is ambiguous")
++            phases.append(observer_phase)
++            snapshot = public_snapshot_request(dict(
++                mode="snapshot", ownerPID=scope.owner_pid,
++                deviceUUID=scope.device_uuid, deviceRoot=scope.device_root,
++                minimumBirth=minimum_birth, phases=phases,
++                rememberedPIDs=sorted(scope.previous)))
++            require_sample_deadline(deadline)
++            rows, births, arguments = snapshot["rows"], snapshot["births"], snapshot["arguments"]
++            boot_complete = phase_dir / "RESULT-bootstatus.json"
++            shutdown_started = (phase_dir / "RUN-shutdown-owned-simulator.json").is_file()
++            test_started = any(phase["name"] == "test-without-building" for phase in phases)
++            required = (boot_complete.is_file() or test_started or scope.device_seen) and not shutdown_started
++            owned = scope.select(rows, births, arguments, phases, required)
++            return snapshot, owned, timeout_retries
++        except SnapshotChildTimeout:
++            if timeout_retries or metadata_attempt == 3:
++                raise
++            if time.monotonic() + 3 > deadline:
++                raise ObservationError("no complete original 3s child budget remains for snapshot retry")
++            timeout_retries = 1
++            # subprocess.run reaped only its direct child. The existing observer
++            # group above accounts any reparented scalar-ps descendants. No signal,
++            # new process group, scope update, cached sample, or LIVE publication.
++        except MetadataTransition:
++            if metadata_attempt == 3:
++                raise
++            require_sample_deadline(deadline)
++            time.sleep(0.05)
++    raise ObservationError("original bounded snapshot attempts exhausted")
++
++
+ def machine_sample():
+     physical = int(command(["/usr/sbin/sysctl", "-n", "hw.memsize"]).strip())
+     memory = command(["/usr/bin/memory_pressure", "-Q"])
+@@ -700,6 +795,7 @@
+     started = time.monotonic()
+     last_started = started
+     number = 0
++    last_good = None
+     scope = None
+     try:
+         owner_birth = births_for({args.owner_pid}).get(args.owner_pid)
+@@ -712,6 +808,7 @@
+             createdByThisRun=True,
+             creationReceiptSHA256=hashlib.sha256((phase_dir / "RESULT-create-simulator.json").read_bytes()).hexdigest()))
+         scope = OwnedScope(args.owner_pid, owner_birth, args.device_uuid, args.device_root)
++        dispatch = ObserverDispatch(args.owner_pid, os.getpid(), os.getpgrp())
+         while True:
+             tick = time.monotonic()
+             if tick - started > args.max_seconds:
+@@ -719,33 +816,17 @@
+             if number and tick - last_started > max(8, args.interval * 4):
+                 raise ObservationError("sampling coverage gap exceeded")
+             last_started = tick
+-            for metadata_attempt in range(4):
+-                try:
+-                    phases = read_phases(phase_dir, args.owner_pid)
+-                    snapshot = public_snapshot_request(dict(
+-                        mode="snapshot", ownerPID=args.owner_pid,
+-                        deviceUUID=args.device_uuid, deviceRoot=args.device_root,
+-                        minimumBirth=minimum_birth, phases=phases,
+-                        rememberedPIDs=sorted(scope.previous)))
+-                    rows, births, arguments = (snapshot["rows"], snapshot["births"], snapshot["arguments"])
+-                    boot_complete = phase_dir / "RESULT-bootstatus.json"
+-                    shutdown_started = (phase_dir / "RUN-shutdown-owned-simulator.json").is_file()
+-                    test_started = any(p["name"] == "test-without-building" for p in phases)
+-                    required = (boot_complete.is_file() or test_started or scope.device_seen) and not shutdown_started
+-                    owned = scope.select(rows, births, arguments, phases, required)
+-                    break
+-                except MetadataTransition:
+-                    if metadata_attempt == 3:
+-                        raise
+-                    time.sleep(0.05)
++            deadline = min(tick + 8, last_good + 8) if last_good is not None else tick + 8
++            snapshot, owned, timeout_retries = snapshot_for_tick(
++                phase_dir, scope, minimum_birth, deadline, dispatch)
+             machine = machine_sample()
+             policy = evaluate(owned, machine, int(cap_gib * GIB),
+                               int(args.peer_remaining_gib * GIB),
+                               int(args.os_margin_gib * GIB), args.max_pressure, metric)
+-            latency = time.monotonic() - tick
+-            if latency > 8:
+-                policy["violations"].append("sampler_latency_exceeded")
++            completed = require_sample_deadline(deadline)
++            latency = completed - tick
+             record = dict(schema=1, sequence=number, at=utc(), samplerSeconds=latency,
++                          fullSnapshotTimeoutRetries=timeout_retries,
+                           owned=owned, machine=machine, policy=policy,
+                           verifiedAbsentCensusPIDs=snapshot.get("verifiedAbsentCensusPIDs", []),
+                           verifiedOldZombieCensusPIDs=snapshot.get("verifiedOldZombieCensusPIDs", []),
+@@ -756,6 +837,7 @@
+             number += 1
+             if policy["violations"]:
+                 raise ObservationError(",".join(policy["violations"]))
++            last_good = completed
+             stop = phase_dir / "RESOURCE-STOP.json"
+             if stop.is_file():
+                 request = json.loads(stop.read_text())
