@@ -121,3 +121,10 @@ run_b318_native59_mac2.py now binds a fresh attempt02 directory and simulator na
 The Mac2 original59 attempt01 started zero native cases and is physically closed by 102463a51b3e0f3fc7b7378d6232f832cb321aab32f6c7ccfb116d3d9eb0dc05. The reviewed terminal-reap cadence is published in 4db83a8facbd95342f8f026e1ddf914d306fc042; its focused seven Linux controls are not native product acceptance. Mac2 attempt02 remains staged and NOT_DISPATCHED.
 
 The next selected route reuses the original Mac1 BFT65728, all761 source inputs and267 signed app records, and original294e descriptor without relocation. They were actually reverified under the five normal own locks at12:45:42UTC. The original Mac1 controller changes only its fresh evidence/simulator identity, accepted helper pin and truthful coordination text. Actual root-owned capacity retirement, PRO02 foreground return and a fresh complete resource/source/lock admission remain required. Original59 is still NOT_RUN. There is no new BFT, test change, resource-threshold change, or automatic retry.
+
+
+## Original Mac1 attempt03
+
+The actual Mac1 attempt02 stopped before any native case (RESULT0834628; full physical825d). Its source, raw logs and original294e descriptor remain unchanged. Published operational helperc547f7a fixes the demonstrated optional diagnostic-drain deadline gap and adds bounded parent timing. One real GCP baseline regression failed at8.452s; the candidate and four affected original warm controls passed (new regression3.0067s). This does not prove a unique actual Mac cause or native acceptance.
+
+`run_b318_native59_mac1.py` now binds only fresh attempt03 identities and helper1e659/warmb361. All142 numeric constants, original59 assertions, accepted BFT65728, original source761/app267 and unrelocated descriptor294e are retained. Independent binding review3a0bbc5d. The successor is NOT_RUN and requires one genuine current GUI/resource handoff; no BFT or resolver repeat is required.
