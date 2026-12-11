@@ -1,5 +1,13 @@
 # Reviewed original Main media-policy UIKit gate
 
+## Current b318 execution status — 2026-12-11
+
+The actual original strict resolver completed on Mac1, retaining all20 exact original app pins without manual changes. The original build-for-testing then passed with automatic simulator signatures and the complete original host/resources. Build command time was152.467 seconds; the independent physical closure returned all98 recorded PIDs/groups and five normal locks. `B318-RESOLVE-BUILD-RESULTS.json` binds the immutable raw results, source and20-pin closure. Historical source/status sections below retain their original qualification boundaries.
+
+The signed original products were transferred through the existing pinned SSH route and independently verified on Mac2. `run_b318_native59_mac2.py` is the already reviewed original runtime runner binding; `MAC2-DESCRIPTOR-RELOCATION.json` records the sole identical signed Apple MainThreadChecker mount-path substitution while preserving the original descriptor. It requires the exact published original observer095047/warm moduleb8f43, normal owned locks and fresh joined resource admission. It does not resolve or build.
+
+**Native59 remains NOT_RUN:** the actual11:25 entry check refused a foreign archive before any test process or simulator was created. A later real Hanlin T1 allocation is also preserved. Runtime acceptance still requires all59 original invocations and complete physical closure; source review and BFT do not establish it. No old6b/58a pass is reused for this b318 source.
+
 This additional isolated fixture uses the exact original native app-host recipe
 from4c82825 and references the reviewed Main contribution51e2b2a, based ona1fd228f.
 It does not consume UI-lab production sources or change Notebook's current pin.

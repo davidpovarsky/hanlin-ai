@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Original selected58a union10 resolver/BFT; phases are separately admitted.
+"""Original selectedb318 union10 resolver/BFT; phases are separately admitted.
 No native test execution, SDK generation, source copying or automatic phase chain.
 BFT commands/settings/signatures derive from actual original BFT04/evidence03.
 Process custody derives from accepted original Notebook UIKit2 run_owned.
@@ -8,17 +8,17 @@ from pathlib import Path
 import argparse, ctypes, datetime, errno, fcntl, hashlib, json, os, plistlib
 import re, shutil, signal, stat, subprocess, sys, time, traceback
 
-ROOT = Path('/Users/m1/builds/hanlin-reviewed-media58a-5d1c1ec6')
+ROOT = Path('/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6')
 SRC = ROOT / 'source'
-SDK = Path('/Users/m1/builds/notebook-hanlin-app58a-5d1c1ec6/Vendor/HanlinSDK')
+SDK = Path('/Users/m1/builds/notebook-hanlin-appb318-5d1c1ec6/Vendor/HanlinSDK')
 SDK_OWNER = SDK.parent.parent
 PROJECT = ROOT / 'native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj'
 LOCK = PROJECT / 'project.xcworkspace/xcshareddata/swiftpm/Package.resolved'
 INPUT = ROOT / 'inputs'
 SCHEME = 'HanlinReviewedMediaPolicyNativeHost'
 TARGET = 'HanlinReviewedMediaPolicyNativeTests'
-SOURCE_SHA = '58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa'
-PROFILE = 'notebook-reviewed58a-union10-27.0-5d1c1ec6'
+SOURCE_SHA = 'b3184a0beeb9af105ab4f574cb175165d9bf9e92'
+PROFILE = 'notebook-reviewedb318-union10-27.0-5d1c1ec6'
 ENV = dict(os.environ, DEVELOPER_DIR='/Applications/Xcode.app/Contents/Developer',
            GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1')
 ENV.pop('SWIFTPM_MIRROR_CONFIG', None)
@@ -283,24 +283,24 @@ def exact_tree(root, manifest):
         assert hashlib.sha256(raw).hexdigest() == item['sha256'], str(path)
 
 def verify_source(label):
-    host_manifest = ROOT / 'SOURCE-COMPLETE.json'
+    host_manifest = ROOT / 'SOURCE-SNAPSHOT.json'
     sdk_manifest = INPUT / 'EXPECTED-SDK-SOURCE.json'
-    assert sha(host_manifest) == '3846e840a76b256837535d1781a65abc3d476beb9b208ff7627053a77e1ecdd4'
-    assert sha(sdk_manifest) == 'b8e8c202dcfd449513a3e1fa5c82f704e4ea20123a1e1e19fb535f4acf00495a'
+    assert sha(host_manifest) == '04d2579c23ffdf778ec6fee58cdc9aaff6f3deb0e99c2b30d257a8539ef423ef'
+    assert sha(sdk_manifest) == 'e2c3fce2bb8a66abe7b496ff1074c2f3e7cb3172ea76eaba94a90fa6e44f3c5a'
     h = json.loads(host_manifest.read_text())
     s = json.loads(sdk_manifest.read_text())
-    assert h['sourceCommit'] == '617b949e19f29ef3e33946ee3ddb412983a5d74b'
+    assert h['sourceCommit'] == '921dac6edadd26913cb4118e255c68b7b6ef007a'
     assert s['sourceRevision'] == SOURCE_SHA and len(s['files']) == 736
     exact_tree(SRC, h)
     exact_tree(SDK, s)
     fixed = {
-        ROOT/'native-original59/INPUTS.json': '077ca5ba887dfeaeb060f60a4c0169c5b248a941835046636a8d41f14a468894',
-        PROJECT/'project.pbxproj': '615f7f0ddbae1bdc78bd0199950d3a253c06e360297a2a5e4c4dc9f573a26f30',
+        ROOT/'native-original59/INPUTS.json': '828fe44d9f8b3099586eb37a8b33ddd29ca7c1bf8fde06ab18d50d8fd7cdc579',
+        PROJECT/'project.pbxproj': '9a0c2d676fe3b683505158fcab95cd5a774f19fc750f7b560302e1d665d45e3c',
         PROJECT/'xcshareddata/xcschemes'/ (SCHEME+'.xcscheme'): '8f4d413fe96f176d6f6ba6f320a4e2d246fff2cebcfe43948ca3bfd85a76ddcc',
         SDK/'Package.swift': '8e7b2c94dd8d4a32baaba1148bc570f028fffe23a2c866d6eba7fa97b3d6bc52',
         SDK/'docs/agent-sdk/unified-package-manifest.json': '927bedfe188e7b74e41c5ac348dbde584f477c77b58f103d32fc7d33bf7bc64f',
-        SDK/'.hanlin-sdk/installation.json': '13dd6a331985c9645e9cb1e066632a0fc20235fd68275959ac76704339056880',
-        SDK_OWNER/'HanlinSDK.lock.json': '6da8674aabb86f2720489bd1b6c9db31320644e0d9ab59342e2adbadd469028f',
+        SDK/'.hanlin-sdk/installation.json': 'bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99',
+        SDK_OWNER/'HanlinSDK.lock.json': '407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725',
         INPUT/'APP20-Package.resolved': '1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108',
     }
     if ADMISSION['swiftpmMirrorConfig'] is not None:
@@ -349,7 +349,7 @@ def checkout_records(label):
     return records
 
 def managed_args(mode):
-    return ['/Users/m1/.local/bin/mac-storage',mode,'--workspace',str(SRC),
+    return ['/Users/m1/.local/bin/mac-storage',mode,'--workspace',str(ROOT),
             '--project','HanlinPresentationSDK','--profile',PROFILE,'--dependency-file',str(LOCK)]
 
 def wrapper():
@@ -431,7 +431,7 @@ def build_original():
     runtime = [r for r in current['runtimes'] if r['identifier']=='com.apple.CoreSimulator.SimRuntime.iOS-27-0' and r['isAvailable']]
     device = [r for r in current['devicetypes'] if r['name']=='iPhone 18 Pro']
     assert len(runtime) == len(device) == 1
-    name = 'Notebook-Hanlin-Reviewed58a-5d1c1ec6-'+EV.name
+    name = 'Notebook-Hanlin-Reviewedb318-5d1c1ec6-'+EV.name
     assert not any(r['name']==name for group in current['devices'].values() for r in group)
     identifier = phase('create-simulator',['/usr/bin/xcrun','simctl','create',name,device[0]['identifier'],runtime[0]['identifier']],60).strip()
     assert re.fullmatch(r'[A-F0-9-]{36}',identifier), identifier
@@ -517,7 +517,7 @@ def main():
         before=sha(LOCK)
         assert pin_map(LOCK)==pin_map(INPUT/'APP20-Package.resolved') if PHASE=='resolve' else True
         PLAN=json.loads(phase('managed-plan',managed_args('plan')))
-        assert PLAN['workspace']==str(SRC) and PLAN['profile']==PROFILE
+        assert PLAN['workspace']==str(ROOT) and PLAN['profile']==PROFILE
         save('MANAGED-PLAN.json',PLAN)
         if PHASE=='resolve':
             phase('resolve',wrapper()+['-resolvePackageDependencies','-project',PROJECT,'-scheme',SCHEME,

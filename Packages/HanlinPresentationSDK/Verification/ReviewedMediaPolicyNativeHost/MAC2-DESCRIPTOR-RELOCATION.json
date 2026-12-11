@@ -1,0 +1,19 @@
+{
+  "at": "2026-12-11T11:18:37.508478+00:00",
+  "scope": "Exactly one Apple runtime checker path string; original descriptor retained unchanged",
+  "buildOrigin": "Mac1",
+  "executionHost": "Mac2",
+  "originalSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+  "executionSHA256": "a0f10bcae1bc02c0c30f54b0401bfac339be5d840b281e04acebf0e03260554a",
+  "originalChecker": "/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.dmYYVr/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib",
+  "executionChecker": "/private/var/run/com.apple.security.cryptexd/mnt/com.apple.iPhoneOS.SimulatorRuntime-v24.1.434.0.2aItPV/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 27.0.simruntime/Contents/Resources/RuntimeRoot/usr/lib/libMainThreadChecker.dylib",
+  "identicalOriginalAndExecutionAppleDylibSHA256": "1ab99e516a208f4ce91fcde55af17ee83a4aedfc9687ec1eeade456943ea32e8",
+  "Mac2StrictSignatureExit": 0,
+  "sameXcode": "27.0 27A266a",
+  "sameRuntime": "iOS27.0 24A434 arm64",
+  "rawReverseByteIdentical": true,
+  "parsedSingleValueEquality": true,
+  "originalCaseBodiesAndCounts": "36 methods /59 arguments unchanged",
+  "native": "NOT_RUN",
+  "sourceAndSignedProductsModified": false
+}

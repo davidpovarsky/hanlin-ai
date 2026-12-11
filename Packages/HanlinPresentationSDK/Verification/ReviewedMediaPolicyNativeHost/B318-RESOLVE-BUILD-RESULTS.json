@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "ownerAgent": "agent-be124d18093f4c47ba0bcb1781de807a",
+  "conversation": "conv-5d1c1ec613fe40c59493eafc1452cfdb",
+  "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+  "parentProductionSHA": "58a1999f3ab44b7d6f5ec99dd0afa0d02dd8c5fa",
+  "fixtureCommit": "921dac6edadd26913cb4118e255c68b7b6ef007a",
+  "originalSuites": 5,
+  "originalDeclarations": 36,
+  "originalArgumentInvocations": 59,
+  "sourceInventory": {
+    "hostFiles": 17,
+    "sdkFiles": 736,
+    "nativeFrozenFiles": 761,
+    "nativeSnapshotSHA256": "8ef220bc4ce8d0659a8eb2f3c44f44fb95728175b4a5df3e4ff42c096ab94865",
+    "generatedInputsSHA256": "828fe44d9f8b3099586eb37a8b33ddd29ca7c1bf8fde06ab18d50d8fd7cdc579",
+    "selectedSDKLockSHA256": "407178ca68c7afaec62d505ce52cdcc0ccad8264ddf3be9fd041f99654d40725",
+    "installationReceiptSHA256": "bcbcd0a26a7acf2a65e1c9df90a853ae3f18b05b3ead7ace5e23b5e60d2fcd99"
+  },
+  "resolver": {
+    "startedAt": "2026-12-11T10:27:41.530952+00:00",
+    "phase": "resolve",
+    "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+    "state": "RESOLVED",
+    "nativeTests": "NOT_RUN",
+    "expectedNativeInvocations": 59,
+    "declaredMethods": 36,
+    "finishedAt": "2026-12-11T10:30:11.889189+00:00",
+    "elapsedSeconds": 150.35863791708834,
+    "commands": [
+      {
+        "name": "resolve",
+        "command": [
+          "/Users/m1/.local/bin/mac-storage",
+          "build",
+          "--workspace",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+          "--project",
+          "HanlinPresentationSDK",
+          "--profile",
+          "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+          "--dependency-file",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+          "--need-gib",
+          "2",
+          "--margin-gib",
+          "4.75",
+          "--",
+          "-resolvePackageDependencies",
+          "-project",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj",
+          "-scheme",
+          "HanlinReviewedMediaPolicyNativeHost",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-skipPackageUpdates",
+          "-jobs",
+          "2"
+        ],
+        "startedAt": "2026-12-11T10:27:42.705423+00:00",
+        "finishedAt": "2026-12-11T10:29:49.545351+00:00",
+        "exitCode": 0,
+        "timeoutSeconds": 240,
+        "elapsedSeconds": 126.8402834169101,
+        "logSHA256": "21d13056cf89642407eeb8a74fde3644a6a86f129095a351d544df3146adbcde"
+      }
+    ]
+  },
+  "buildForTesting": {
+    "startedAt": "2026-12-11T10:41:07.454296+00:00",
+    "phase": "build",
+    "sourceSHA": "b3184a0beeb9af105ab4f574cb175165d9bf9e92",
+    "state": "BUILT_FOR_TESTING",
+    "nativeTests": "NOT_RUN",
+    "expectedNativeInvocations": 59,
+    "declaredMethods": 36,
+    "finishedAt": "2026-12-11T10:44:46.580431+00:00",
+    "elapsedSeconds": 219.12671550014056,
+    "commands": [
+      {
+        "name": "build-settings",
+        "command": [
+          "/Users/m1/.local/bin/mac-storage",
+          "build",
+          "--workspace",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+          "--project",
+          "HanlinPresentationSDK",
+          "--profile",
+          "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+          "--dependency-file",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+          "--need-gib",
+          "2.5",
+          "--margin-gib",
+          "2.40625",
+          "--",
+          "-project",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj",
+          "-scheme",
+          "HanlinReviewedMediaPolicyNativeHost",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "platform=iOS Simulator,id=4D78DE62-3155-45A7-9486-3D5DF8E47D3F",
+          "-skipPackageUpdates",
+          "-disableAutomaticPackageResolution",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-jobs",
+          "2",
+          "ARCHS=arm64",
+          "ONLY_ACTIVE_ARCH=YES",
+          "-showBuildSettings",
+          "-json",
+          "test"
+        ],
+        "startedAt": "2026-12-11T10:41:33.623546+00:00",
+        "finishedAt": "2026-12-11T10:41:50.820999+00:00",
+        "exitCode": 0,
+        "timeoutSeconds": 240,
+        "elapsedSeconds": 17.197571374941617,
+        "logSHA256": "04115d4241f9800ce37e137f63ef63c4928d9f07f5899a0d75d6ab6f691ce553"
+      },
+      {
+        "name": "build-for-testing",
+        "command": [
+          "/Users/m1/.local/bin/mac-storage",
+          "build",
+          "--workspace",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6",
+          "--project",
+          "HanlinPresentationSDK",
+          "--profile",
+          "notebook-reviewedb318-union10-27.0-5d1c1ec6",
+          "--dependency-file",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+          "--need-gib",
+          "2.5",
+          "--margin-gib",
+          "2.40625",
+          "--",
+          "-project",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/native-original59/HanlinReviewedMediaPolicyNativeHost.xcodeproj",
+          "-scheme",
+          "HanlinReviewedMediaPolicyNativeHost",
+          "-configuration",
+          "Debug",
+          "-destination",
+          "platform=iOS Simulator,id=4D78DE62-3155-45A7-9486-3D5DF8E47D3F",
+          "-skipPackageUpdates",
+          "-disableAutomaticPackageResolution",
+          "-onlyUsePackageVersionsFromResolvedFile",
+          "-jobs",
+          "2",
+          "ARCHS=arm64",
+          "ONLY_ACTIVE_ARCH=YES",
+          "-resultBundlePath",
+          "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/Build.xcresult",
+          "-showBuildTimingSummary",
+          "-only-testing:HanlinReviewedMediaPolicyNativeTests",
+          "build-for-testing"
+        ],
+        "startedAt": "2026-12-11T10:41:50.826343+00:00",
+        "finishedAt": "2026-12-11T10:44:23.292773+00:00",
+        "exitCode": 0,
+        "timeoutSeconds": 900,
+        "elapsedSeconds": 152.46684754197486,
+        "logSHA256": "f3a8a7d4711883b5a87e8458ce027175b5561870bd3f3a04b49f4d5107b63167"
+      }
+    ]
+  },
+  "rawEvidence": {
+    "original59-resolve-02/RESULT.json": {
+      "sha256": "785db8026b1946b342963c7b5c4c3f666802783c66c868ecbaef4bc356631427",
+      "bytes": 67097,
+      "originalMac1Path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-resolve-02/RESULT.json"
+    },
+    "original59-resolve-02/PHYSICAL-CLOSURE.json": {
+      "sha256": "baa35eccdf062bc110b80d6d23b0c0ad94a47f03b2a2a2d252fb08f49e38febe",
+      "bytes": 7191,
+      "originalMac1Path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-resolve-02/PHYSICAL-CLOSURE.json"
+    },
+    "original59-build-01/RESULT.json": {
+      "sha256": "65728d77057e25a401727ad93ab38cbce40cd5b720a68abdd892178e2db454d6",
+      "bytes": 131680,
+      "originalMac1Path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/RESULT.json"
+    },
+    "original59-build-01/PHYSICAL-CLOSURE.json": {
+      "sha256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+      "bytes": 12906,
+      "originalMac1Path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/PHYSICAL-CLOSURE.json"
+    },
+    "original59-build-01/CHECKOUTS-before.json": {
+      "sha256": "cab93a115d72a0b3cdad4cd0af0bfb948bf830e971fd8992732bdb36dbb7d5b0",
+      "bytes": 10369,
+      "originalMac1Path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/CHECKOUTS-before.json"
+    },
+    "original59-build-01/CHECKOUTS-after.json": {
+      "sha256": "cab93a115d72a0b3cdad4cd0af0bfb948bf830e971fd8992732bdb36dbb7d5b0",
+      "bytes": 10369,
+      "originalMac1Path": "/Users/m1/builds/hanlin-reviewed-mediab318-5d1c1ec6/original59-build-01/CHECKOUTS-after.json"
+    }
+  },
+  "dependencyClosure": {
+    "pins": 20,
+    "beforeAndAfterLockSHA256": "1aa0548b051f41eb79b1b3bb5892c98f30b99fef176756fd695de21dd8eb4108",
+    "beforeAndAfterCheckoutsSHA256": "cab93a115d72a0b3cdad4cd0af0bfb948bf830e971fd8992732bdb36dbb7d5b0",
+    "manualPinChanges": false,
+    "checkoutCleanAtBFT": true,
+    "currentCheckoutCleanAfterBFTNotInferred": true
+  },
+  "bftPhysicalClosure": {
+    "sha256": "91368bebd071548b9378e1d41d09f9e8222146b9af79e42c51005da37f33c8b8",
+    "at": "2026-12-11T10:49:55.754726+00:00",
+    "recordedPIDs": 98,
+    "recordedGroups": 98,
+    "independentAbsenceSamples": 2,
+    "normalLocksFree": 5,
+    "returnedResources": {
+      "RAMGiB": 4,
+      "newDiskForecastGiB": 2.5
+    },
+    "sourceAndSignaturesPreserved": true
+  },
+  "signedBuildProducts": {
+    "buildHost": "Mac1",
+    "appMemberCount": 267,
+    "allProductMemberCount": 591,
+    "originalDescriptorSHA256": "294eec253be1b2b15d1e1e03067a88b94e024f2e25e4300821e7361d51d162fb",
+    "signatures": "PASS"
+  },
+  "crossHostCustody": {
+    "packetSHA256": "cd0f3a71de8936d8336548617cc1be46ce81449e5cc5922681697587426776db",
+    "packetBytes": 54243952,
+    "gcpPacketPath": "/mnt/development/projects/evidence/notebook-hanlin58a-union10-host-5d1c1ec6/b318-native59-transfer-01/ORIGINAL-B318-NATIVE59-MAC1-PRODUCTS.tar.gz",
+    "encryptedArchiveRestoreStatus": "NOT_CLAIMED",
+    "mac2IntakeSHA256": "b687316f63e9904b52a04b9b730709ccaa0ed0f1f2cfcd8bf977a0053bde8b91",
+    "executionDescriptorSHA256": "a0f10bcae1bc02c0c30f54b0401bfac339be5d840b281e04acebf0e03260554a",
+    "onlyDescriptorChange": "Identical signed Apple MainThreadChecker dylib mounted path; original294e retained; see MAC2-DESCRIPTOR-RELOCATION.json"
+  },
+  "native": {
+    "state": "NOT_RUN",
+    "dispatched": false,
+    "testCasesStarted": 0,
+    "reason": "Fresh admission11:25 refused actual unrelated Otz archive before GUI bootstrap; native run directory contains no RUN or DISPATCH. Later Hanlin T1 actually entered11:34; wait genuine physical handback and fresh capacity.",
+    "entryRefusalSHA256": "f6e256c3ab2e56d5a6780ab505f48e73324f4769792ba3c14493ea41c71dfbcf",
+    "runnerSHA256": "85a2bd9729f0e37728b802ae7472a15013ec297ca99750472f3463634270504e",
+    "helperSHA256": "095047f5cd93ff9f289c292c1fdd9f72a9d77f9afef5fd91b617bcc96f02f4a6",
+    "warmModuleSHA256": "b8f43cc05a83c8e3d5a91025bbbf625e774c4baac5f039ae71754c09d1251833",
+    "sourceReviewRootSHA256": "b2da9abd7036bd9a16c9afc03ab9f36c715b9ce0e5c5460ea369ee9d4b8adc2e",
+    "sourceReviewPeerSHA256": "20d7476f311122d78975db96923320ab54919e14c09053aa91629ade3f2dae4e",
+    "expectedRuntimeAcceptance": "All59 original invocations reconciled from real result; no compile-only or predecessor runtime pass carry"
+  },
+  "limitations": [
+    "Resolver02 actual cold checkout storage exceeded the original2GiB forecast; no concurrent host free-space delta is attributed exclusively to it.",
+    "Mac1 compiler scratch alone was retired after signed Products/source preservation; no fresh compiler reuse is implied.",
+    "No native runtime, mounted14, Notebook full app, physical device, TestFlight or final product merge acceptance is claimed."
+  ]
+}
