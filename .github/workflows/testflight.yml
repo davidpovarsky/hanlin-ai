@@ -386,16 +386,67 @@ jobs:
         run: |
           set -euo pipefail
           profile_name=$(/usr/libexec/PlistBuddy -c 'Print :Name' "$BUILD_DIR/logs/main-profile.plist")
-          python3 - "$PROJECT_PATH/project.pbxproj" "$profile_name" <<'PY'
+          python3 - "$PROJECT_PATH/project.pbxproj" "$profile_name" "$APP_BUNDLE_ID" <<'PY'
+          from copy import deepcopy
           from pathlib import Path
+          import json
+          import re
+          import subprocess
           import sys
+          import tempfile
+          
           source = Path(sys.argv[1])
           name = sys.argv[2]
-          old = 'PROVISIONING_PROFILE_SPECIFIER = "ChavrusaChat App Store";'
-          body = source.read_text()
-          if body.count(old) != 1 or '"' in name or '\\' in name:
+          bundle_id = sys.argv[3]
+          if not name or any(character in name for character in ('"', '\\', '\n', '\r', '\0')):
               raise SystemExit("Cannot safely bind generated main profile in Xcode project")
-          updated = body.replace(old, 'PROVISIONING_PROFILE_SPECIFIER = "' + name + '";')
+          
+          def read_project(path):
+              return json.loads(subprocess.check_output(
+                  ["/usr/bin/plutil", "-convert", "json", "-o", "-", str(path)],
+                  text=True, timeout=5,
+              ))
+          
+          project = read_project(source)
+          configurations = [
+              (identifier, configuration)
+              for identifier, configuration in project["objects"].items()
+              if configuration.get("isa") == "XCBuildConfiguration"
+              and configuration.get("name") == "Release"
+              and configuration.get("buildSettings", {}).get("PRODUCT_BUNDLE_IDENTIFIER") == bundle_id
+          ]
+          if len(configurations) != 1:
+              raise SystemExit("Expected one main-app Release configuration")
+          identifier, configuration = configurations[0]
+          if not isinstance(configuration["buildSettings"].get("PROVISIONING_PROFILE_SPECIFIER"), str):
+              raise SystemExit("Main-app Release profile specifier is missing")
+          body = source.read_text()
+          block_pattern = re.compile(
+              r"(?ms)^([ \t]*)" + re.escape(identifier)
+              + r"(?: /\*[^\n]*\*/)? = \{\n.*?^\1\};"
+          )
+          blocks = list(block_pattern.finditer(body))
+          if len(blocks) != 1:
+              raise SystemExit("Cannot uniquely locate the main-app Release configuration")
+          block = blocks[0]
+          field_pattern = re.compile(
+              r'(?m)^([ \t]*)(?:"PROVISIONING_PROFILE_SPECIFIER"|PROVISIONING_PROFILE_SPECIFIER)'
+              r' = (?:"(?:[^"\\]|\\.)*"|[^;\n]+);$'
+          )
+          replacement, count = field_pattern.subn(
+              lambda match: match[1] + 'PROVISIONING_PROFILE_SPECIFIER = "' + name + '";',
+              block.group(0),
+          )
+          if count != 1:
+              raise SystemExit("Cannot uniquely locate the main-app Release profile specifier")
+          updated = body[:block.start()] + replacement + body[block.end():]
+          expected = deepcopy(project)
+          expected["objects"][identifier]["buildSettings"]["PROVISIONING_PROFILE_SPECIFIER"] = name
+          with tempfile.TemporaryDirectory(prefix="hanlin-profile-binding-") as directory:
+              candidate = Path(directory) / "project.pbxproj"
+              candidate.write_text(updated)
+              if read_project(candidate) != expected:
+                  raise SystemExit("Profile binding changed unrelated Xcode project settings")
           source.write_text(updated)
           print("Mapped original main Release target to fresh Apple profile")
           PY
