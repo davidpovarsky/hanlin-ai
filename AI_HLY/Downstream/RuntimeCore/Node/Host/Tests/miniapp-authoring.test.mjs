@@ -938,3 +938,51 @@ test('NativeScript retains packages loaded through a renamed createRequire bindi
   assert.equal(loaded.localValue, 'ordinary-local-data');
   assert.equal(loaded.globalValue, 'ordinary-global-data');
 });
+
+test('NativeScript preserves URL-sensitive authored filenames in emitted module imports', async t => {
+  const f = await fixture(t);
+  const sources = new Map([
+    ['entry#main.ts', 'import {answer} from "./helper#part";\n'
+      + 'export {answer} from "./helper#part";\n'
+      + 'export const doubled = answer * 2;\n'
+      + 'export const later = () => import("./helper%23part");\n'],
+    ['helper#part.ts', 'export const answer: number = 21;\n'],
+    ['helper%23part.ts', 'export const answer: number = 22;\nexport function echo() { return answer; }\n']
+  ]);
+  await fs.rm(f.entry);
+  for (const [name, source] of sources) await fs.writeFile(path.join(f.project, name), source);
+  const authorPath = path.join(f.project, 'hanlin.authoring.json');
+  const author = JSON.parse(await fs.readFile(authorPath, 'utf8'));
+  author.entry = 'entry#main.ts';
+  author.assistantTools = {'url-tool': 'helper%23part.ts'};
+  await fs.writeFile(authorPath, JSON.stringify(author));
+  const scriptPath = path.join(f.project, 'script.json');
+  const script = JSON.parse(await fs.readFile(scriptPath, 'utf8'));
+  script.entrypoints.push({id: 'url-tool', kind: 'assistantTool', sourcePath: 'assistant/url/bundle.mjs',
+    assistantTool: {title: 'URL tool', summary: 'Preserve the dedicated source filename', actions: [
+      {id: 'echo', title: 'Echo', summary: 'Return the authored value', inputSchema: {type: 'object'}}
+    ]}});
+  await fs.writeFile(scriptPath, JSON.stringify(script));
+  const report = await f.run('build');
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  const stage = report.preparedPackagePath;
+  for (const [name, source] of sources)
+    assert.equal(await fs.readFile(path.join(stage, 'source', name), 'utf8'), source);
+  const app = path.join(stage, 'nativescript/app');
+
+  // Load the actual generated entry first, so raw "#" fails as a module URL.
+  await import(pathToFileURL(path.join(app, 'bundle.mjs')).href);
+  const module = await import(pathToFileURL(path.join(app, 'modules/entry#main.mjs')).href);
+  assert.equal(module.answer, 21);
+  assert.equal(module.doubled, 42);
+  assert.equal((await module.later()).answer, 22);
+  assert.equal(await fs.readFile(path.join(app, 'bundle.mjs'), 'utf8'),
+    'import "./modules/entry%23main.mjs";\n');
+  const emitted = await fs.readFile(path.join(app, 'modules/entry#main.mjs'), 'utf8');
+  assert.match(emitted, /import \{ answer \} from "\.\/helper%23part\.mjs"/);
+  assert.match(emitted, /export \{ answer \} from "\.\/helper%23part\.mjs"/);
+  assert.match(emitted, /import\("\.\/helper%2523part\.mjs"\)/);
+  const toolBundle = await fs.readFile(path.join(stage, 'assistant/url/bundle.mjs'), 'utf8');
+  assert.ok(toolBundle.startsWith('import * as tool from "./modules/helper%2523part.mjs";\n'));
+  assert.ok((await fs.stat(path.join(stage, 'assistant/url/modules/helper%23part.mjs'))).isFile());
+});

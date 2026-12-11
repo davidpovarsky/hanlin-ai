@@ -584,9 +584,11 @@ async function copyResources(input, root, didCopy, excludedRoot = root) {
   for (const resource of input.author.resources ?? []) await copy(resource);
 }
 
+const emittedModuleSpecifier = value => value.split('/').map(encodeURIComponent).join('/');
+
 function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
   return context => {
-    const rewrite = (specifier, sourceFile) => {
+    const rewrite = (specifier, sourceFile, dynamic = false) => {
       if (!ts.isStringLiteralLike(specifier)) return specifier;
       const resolved = parsed.compilerHost.resolveModuleNames([specifier.text], sourceFile.fileName)[0];
       if (!resolved || !inside(input.sourceRoot, resolved.resolvedFileName) || resolved.resolvedFileName.endsWith('.d.ts')) return specifier;
@@ -595,7 +597,10 @@ function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
       const relative = targetOutput && importerOutput
         ? slash(path.relative(path.dirname(importerOutput), targetOutput))
         : slash(path.relative(path.dirname(sourceFile.fileName), resolved.resolvedFileName));
-      return ts.factory.createStringLiteral(relative.startsWith('./') || relative.startsWith('../') ? relative : './' + relative);
+      const specifierPath = relative.startsWith('./') || relative.startsWith('../') ? relative : './' + relative;
+      // Static CommonJS imports keep filesystem paths; dynamic import always uses a URL.
+      return ts.factory.createStringLiteral(dynamic || importerOutput?.endsWith('.mjs')
+        ? emittedModuleSpecifier(specifierPath) : specifierPath);
     };
     return sourceFile => {
       const visit = node => {
@@ -604,7 +609,7 @@ function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
         if (ts.isExportDeclaration(node) && node.moduleSpecifier)
           return ts.factory.updateExportDeclaration(node, node.modifiers, node.isTypeOnly, node.exportClause, rewrite(node.moduleSpecifier, sourceFile), node.attributes);
         if (ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword && node.arguments.length)
-          return ts.factory.updateCallExpression(node, node.expression, node.typeArguments, [rewrite(node.arguments[0], sourceFile), ...node.arguments.slice(1)]);
+          return ts.factory.updateCallExpression(node, node.expression, node.typeArguments, [rewrite(node.arguments[0], sourceFile, true), ...node.arguments.slice(1)]);
         return ts.visitEachChild(node, visit, context);
       };
       return ts.visitNode(sourceFile, visit);
@@ -852,7 +857,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
   if (!entryOutput) throw new Error('The compiler did not emit the NativeScript entry module.');
   const entry = slash(path.relative(modules, entryOutput));
   await fs.mkdir(app, {recursive: true});
-  await fs.writeFile(path.join(app, 'bundle.mjs'), 'import ' + JSON.stringify('./modules/' + entry) + ';\n');
+  await fs.writeFile(path.join(app, 'bundle.mjs'), 'import ' + JSON.stringify(emittedModuleSpecifier('./modules/' + entry)) + ';\n');
   const dependencies = await copyNativeScriptDependencies(ts, input, parsed, app, emittedSources);
   await writeJSON(path.join(app, 'package.json'), {
     ...input.pkg, dependencies: {...input.pkg.dependencies, ...dependencies.directVersions,
@@ -869,7 +874,7 @@ async function buildNativeScript(ts, input, parsed, stage, sdkEngine) {
     const toolOutput = sourceOutputs.get(path.resolve(tool.sourceFile));
     if (!toolOutput) throw new Error('The compiler did not emit the dedicated NativeScript assistant module: ' + tool.id);
     const toolEntry = slash(path.relative(modules, toolOutput));
-    await fs.writeFile(path.join(toolRoot, 'bundle.mjs'), assistantToolWrapper(tool, './modules/' + toolEntry, 'nativescript'));
+    await fs.writeFile(path.join(toolRoot, 'bundle.mjs'), assistantToolWrapper(tool, emittedModuleSpecifier('./modules/' + toolEntry), 'nativescript'));
   }
   // The native importer discovers widget sources at the package root. Keep
   // the original module resources as well for the foreground NativeScript app.
