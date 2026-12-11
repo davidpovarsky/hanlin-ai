@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "title": "Independent review of original native Expo reload button adapter",
+  "reviewer": "/root/miniapps_share",
+  "repository": "davidpovarsky/hanlin-ai",
+  "verdict": "CLEAR_SOURCE_ONLY",
+  "blockingFindings": [],
+  "authorCorrectionRequired": false,
+  "fixedBaseCommit": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "authorPacket": {
+    "objects": [
+      {
+        "path": "SOURCE-RECEIPT.json",
+        "gitBlob": "e5625714f7760d7e55663b1cc7e7dba50ad613aa",
+        "bytes": 19792,
+        "sha256": "fd299e89e8670de3a335330a529a9f25627457fefe3293215265c02d0afc6b27",
+        "fullReadbackExact": true
+      },
+      {
+        "path": "SOURCE.patch",
+        "gitBlob": "ef1eb2f5dae5bf81f80da4ade030e57fe9d2d4d1",
+        "bytes": 8337,
+        "sha256": "854e846fd729d3da33b953321c1f4dc7bfa787765010e72cc9b98bfeb74c86e1",
+        "fullReadbackExact": true
+      },
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "gitBlob": "3406983a80355d60211b79cf6085ef3449e9e333",
+        "bytes": 21806,
+        "sha256": "946681bb9c8c7a1e9eea3949310a0b874bd17804185464488b8247647d7917c5",
+        "fullReadbackExact": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+        "bytes": 21606,
+        "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+        "fullReadbackExact": true
+      }
+    ],
+    "count": 4,
+    "totalBytes": 71541,
+    "allWholeBodyGitAndSHA256Verified": true
+  },
+  "productPreimages": [
+    {
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "gitBlob": "8ec59ba8adddb408840f11011771ab63aaea5ce5",
+      "bytes": 21782,
+      "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40",
+      "exactBasePathJoined": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "4e353a9b24fb442795aa8848b72b45cc8de45e76",
+      "bytes": 15032,
+      "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436",
+      "exactBasePathJoined": true
+    }
+  ],
+  "inversesAndStrictPatch": {
+    "inverse": [
+      {
+        "key": "product",
+        "offsetUTF8": 1640,
+        "oldBytes": 157,
+        "newBytes": 181,
+        "wholeReverseExact": true,
+        "wholeForwardExact": true
+      },
+      {
+        "key": "test",
+        "offsetUTF8": 13021,
+        "oldBytes": 0,
+        "newBytes": 6574,
+        "wholeReverseExact": true,
+        "wholeForwardExact": true
+      }
+    ],
+    "patch": [
+      {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "hunks": 1,
+        "strictForwardExact": true,
+        "strictReverseExact": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "hunks": 1,
+        "strictForwardExact": true,
+        "strictReverseExact": true
+      }
+    ]
+  },
+  "preservation": {
+    "soleProductionChange": {
+      "removed": "$0.kind == .expoCallback",
+      "added": "($0.kind == .expoCallback || $0.kind == .reload)",
+      "netBytes": 24
+    },
+    "allOtherViewBytesExact": true,
+    "ordinaryButtonAcceptedKinds": [
+      "expoCallback",
+      "reload"
+    ],
+    "toggleAcceptedKinds": [
+      "expoCallback"
+    ],
+    "sameActionIDStillRequired": true,
+    "undeclaredButtonStillDisabled": true,
+    "originalCommandRoleNonceLabelAndNilDesiredValueExact": true,
+    "originalActionIntentAndToggleIntentBytesExact": true,
+    "compilerRuntimeExecutorAndRichProjectionUnchanged": true,
+    "richOpenUIShareOnlyGuardUnchanged": true,
+    "newTestBytes": 6574,
+    "allOriginalTestBytes": 15032,
+    "allOriginalTestBytesPreserved": true,
+    "oldMethodNames": [
+      "testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+      "testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+      "testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+      "testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+      "testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension"
+    ],
+    "candidateMethodCount": 6,
+    "newMethod": "testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+    "originalHelperTail": {
+      "bytes": 2011,
+      "sha256": "3b5bc092046e7440a4337b44152ff5c4a81e28d6dae33ff2ca87bc6168bb5c9f",
+      "exact": true
+    }
+  },
+  "supportingOriginals": {
+    "count": 15,
+    "totalBytes": 624937,
+    "rows": [
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+        "gitBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+        "bytes": 5834,
+        "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+        "gitBlob": "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+        "bytes": 33123,
+        "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+        "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+        "bytes": 40848,
+        "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+        "gitBlob": "1f425879b377f498d87b0a003beb76a20df2176c",
+        "bytes": 22385,
+        "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+        "gitBlob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d",
+        "bytes": 11028,
+        "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/ViewRenderer.swift",
+        "gitBlob": "9bd82688d8d7e9ee34359e26f6c4f8102553e72f",
+        "bytes": 6749,
+        "sha256": "3060507b885276d669029357bedbbc58595e3892d7b5d9192329ad051b19d543",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift",
+        "gitBlob": "072345a6bb057b6b4f143cb5e29af65156f25d6b",
+        "bytes": 1898,
+        "sha256": "c1d9a7d74560b4cd5d598541142f8b43acf62b594b72946f9ad9b3f076c68fe0",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "AI_HLYTests/HanlinNativeWidgetRendererTests.swift",
+        "gitBlob": "a31d74347f7b30bae32708022ba463eaa9bfa797",
+        "bytes": 31681,
+        "sha256": "10459d521834d0070dc827246fb694fcdcc6bb0cff3af67df46be7c42a322251",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+        "gitBlob": "75d2d98dc381d07a37a6a83e13c3214b64813c9e",
+        "bytes": 11782,
+        "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/project.pbxproj",
+        "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+        "bytes": 341932,
+        "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+        "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+        "bytes": 5513,
+        "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift",
+        "gitBlob": "cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc",
+        "bytes": 5638,
+        "sha256": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle",
+        "gitBlob": "c6348eea875de9c0a1eff71f79de2ae4d54c7378",
+        "bytes": 102063,
+        "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift",
+        "gitBlob": "7e44a2dcc67ef13c1888d508efaed18cca3fa921",
+        "bytes": 527,
+        "sha256": "b021f04ed6dfff4b8191d14c9d2749fc9169033f9d6b3255bc23dd9aa9ad3604",
+        "exactCommitPathAndWholeBodyVerified": true
+      },
+      {
+        "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js",
+        "gitBlob": "92605f4f9f041bad3cd22ba5682c7123fd7322b6",
+        "bytes": 3936,
+        "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+        "exactCommitPathAndWholeBodyVerified": true
+      }
+    ],
+    "readScope": "Complete immutable bodies were fetched/hash verified at the exact base. Relevant compiler, renderer, action, executor, resource and project/scheme sections were inspected; no product code was evaluated."
+  },
+  "sourceChain": [
+    {
+      "step": "Compiler and validation",
+      "evidence": [
+        "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+        "75d2d98dc381d07a37a6a83e13c3214b64813c9e",
+        "2ab1d53c777cb238d419106db46dabcf29b83c25"
+      ],
+      "finding": "preparePresentation retains declaration actions and the declared expo-layout format. The original Babel adapter transforms the expression; HanlinWidgetProgram validates unique action IDs, allows reload, and binds expoCallback to Expo. No compiler or validator change is needed."
+    },
+    {
+      "step": "Original Expo runtime and public native view",
+      "evidence": [
+        "cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc",
+        "c6348eea875de9c0a1eff71f79de2ae4d54c7378",
+        "7e44a2dcc67ef13c1888d508efaed18cca3fa921",
+        "92605f4f9f041bad3cd22ba5682c7123fd7322b6",
+        "072345a6bb057b6b4f143cb5e29af65156f25d6b",
+        "9bd82688d8d7e9ee34359e26f6c4f8102553e72f"
+      ],
+      "finding": "The existing runtime loads the immutable original bundle and Toggle adapter, evaluates the supplied layout and serializes its result before native transfer. The bundle supplies React.createElement, Button/onButtonPress, Toggle/ToggleView, Text and VStack. The target decorator only fills missing targets; Toggle uniqueness is checked among Toggles. One refresh Button and one refresh Toggle therefore do not conflict in this fixture. Native updateChildren maps children eagerly and render invokes updateProps before constructing a child, so evaluating the public view.body reaches the injected builders without mounting a system UI."
+    },
+    {
+      "step": "Action command and original AppIntent",
+      "evidence": [
+        "1f425879b377f498d87b0a003beb76a20df2176c",
+        "2f989f292b90affeb6b84462e6ef53bcc13afb6d",
+        "3406983a80355d60211b79cf6085ef3449e9e333"
+      ],
+      "finding": "The existing command preserves the supplied context, defaults target to actionID and leaves desiredValue/parameters nil. The view supplies its original UUID nonce. ActionIntent initialization JSON-encodes that command unchanged; the unmodified perform implementation decodes it, requires a snippet request and calls the original native executor. Its foreground-opening behavior is unchanged."
+    },
+    {
+      "step": "Existing executor, replay and revision",
+      "evidence": [
+        "2698b167b6b404ca8042baed66dbac782274c1e7"
+      ],
+      "finding": "prepare validates the request and uses the original store lock. execute joins identity, presentation request, engine and artifact, finds the declared action, checks committed nonce before the confirmed-session revision fence, and invokes handlePress only for a non-replayed non-reload Expo callback. Reload instead re-renders the existing values. A fresh action increments revision once and records its nonce; a replay suppresses effects and preserves the confirmed revision."
+    },
+    {
+      "step": "Output, confirmation and cancellation",
+      "evidence": [
+        "2698b167b6b404ca8042baed66dbac782274c1e7"
+      ],
+      "finding": "Only an explicit effect output replaces stored output, so a reload preserves the selected count. Confirm checks the exact session/artifact/content/revision, performs any original output validation, checks cancellation and durably marks completion before returning. Cancel writes the original terminal state/tombstone under the same lock. Later prepare rejects either terminal before action execution. No queue, completion, cancellation or persistence rule changes."
+    }
+  ],
+  "regression": {
+    "method": "testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+    "sourceCases": [
+      "Original compiler/published program retains the two declared action IDs and kinds.",
+      "Public native view produces refresh and choose commands in original child order; it produces no command for the reload Toggle or undeclared Button.",
+      "Reload command context, target, nonempty nonce, nil desired value and nil parameters survive ActionIntent JSON roundtrip.",
+      "Reload skips its deliberately throwing onPress callback, advances the revision and leaves output absent initially.",
+      "Reusing the same nonce leaves the acknowledged revision unchanged; the old choose command is rejected as staleAction.",
+      "A newly rendered choose callback supplies count 1. A later reload preserves it through confirmation.",
+      "Completed and separately cancelled sessions reject subsequent reload with the existing sessionEnded error."
+    ],
+    "isolation": "Uses the unchanged UUID temporary store helper and original publish/identity helpers. No global App Group store configuration, mock executor, sleeps or replacement renderer is introduced.",
+    "executionBoundary": "The authored method evaluates view.body, constructs and serializes ActionIntent, then invokes the actual executor with the isolated original store. It does not call ActionIntent.perform against the default shared store, mount a system Snippet, perform a user tap or prove following-Shortcut delivery.",
+    "baseline": {
+      "product": "8ec59ba8adddb408840f11011771ab63aaea5ce5",
+      "test": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "expectedSourceDistinction": "After successful original setup, the old view captures choose without refresh. The new equality and refresh unwrap discriminate the omitted reload action.",
+      "actual": "NOT_RUN",
+      "setupFailureIsNotProductRed": true
+    },
+    "candidate": {
+      "product": "3406983a80355d60211b79cf6085ef3449e9e333",
+      "test": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "expected": "The new method and all five original methods remain required.",
+      "actual": "NOT_RUN"
+    }
+  },
+  "existingRoute": {
+    "project": "AI_HLY.xcodeproj",
+    "scheme": "AI_HLY",
+    "target": "AI_HLYTests",
+    "fileMembership": "The original target references synchronized AI_HLYTests group without file exceptions. The existing AI_HLY scheme registers that unit-test target and uses its original Debug test action.",
+    "testHost": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin",
+    "testEnvironment": {
+      "HANLIN_UNIT_TEST_HOST": "1"
+    },
+    "focusedSelector": "-only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+    "suiteSelector": "-only-testing:AI_HLYTests/HanlinNativePresentationTests",
+    "actualDestination": null,
+    "compiledDiscovery": null,
+    "nativeAdmission": null,
+    "limits": "A real current app-hosted build/test and source/resource custody remain Root prerequisites; no historical package or unrelated native result is reassigned."
+  },
+  "diagnostics": {
+    "authorMetadataOnlyAborts": {
+      "metadataOnlyCallsAbortedBeforeDispatch": 4,
+      "consequence": "No host/source mutation; both operative products unchanged."
+    },
+    "reviewerTextLocator": "One initial PBX target search assumed a comment suffix. The actual target uses quoted fields; reading the exact existing target ID verified the same scheme/group/host joins. No source correction or runtime action followed.",
+    "partialDisplay": "A combined source display was truncated; the omitted compiler section was then read directly from the already fetched exact body. Full-byte identity checks were never based on truncated display text."
+  },
+  "status": {
+    "sourceReview": "CLEAR",
+    "compiler": "NOT_RUN",
+    "baseline": "NOT_RUN",
+    "candidate": "NOT_RUN",
+    "sixMethodNativeSuite": "NOT_RUN",
+    "appHostedAcceptance": "NOT_RUN",
+    "systemSnippetTap": "NOT_RUN",
+    "nextShortcutAction": "NOT_RUN",
+    "hostCalls": 0,
+    "testsRun": 0,
+    "sourceImports": 0,
+    "ASTParses": 0,
+    "refTreeOrCommitChanges": 0,
+    "sourceChangesByReviewer": 0,
+    "publicationAndNativeOwner": "/root"
+  }
+}

@@ -1,0 +1,1082 @@
+﻿2026-12-11T04:18:58.7152150Z Current runner version: '2.338.2'
+2026-12-11T04:18:58.7182900Z ##[group]Runner Image Provisioner
+2026-12-11T04:18:58.7183780Z Hosted Compute Agent
+2026-12-11T04:18:58.7184220Z Version: 20261111.635
+2026-12-11T04:18:58.7185160Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-11T04:18:58.7185750Z Build Date: 2026-11-11T01:49:01Z
+2026-12-11T04:18:58.7186240Z Worker ID: {286e0759-8010-47d2-a4e8-f8ec2dd04daa}
+2026-12-11T04:18:58.7186810Z Region: westus
+2026-12-11T04:18:58.7187280Z Cloud: MacCloud
+2026-12-11T04:18:58.7187810Z ##[endgroup]
+2026-12-11T04:18:58.7189200Z ##[group]Operating System
+2026-12-11T04:18:58.7189640Z macOS
+2026-12-11T04:18:58.7190060Z 27.0.1
+2026-12-11T04:18:58.7190490Z 26A434
+2026-12-11T04:18:58.7190930Z ##[endgroup]
+2026-12-11T04:18:58.7191400Z ##[group]Runner Image
+2026-12-11T04:18:58.7191850Z Image: xcode-27-arm64
+2026-12-11T04:18:58.7192260Z Version: 20261123.0387.2
+2026-12-11T04:18:58.7193220Z Included Software: https://github.com/actions/runner-images/blob/xcode-27-arm64/20261123.0387/images/macos/xcode-27-arm64-Readme.md
+2026-12-11T04:18:58.7194550Z Image Release: https://github.com/actions/runner-images/releases/tag/xcode-27-arm64%2F20261123.0387
+2026-12-11T04:18:58.7195280Z ##[endgroup]
+2026-12-11T04:18:58.7196290Z ##[group]GITHUB_TOKEN Permissions
+2026-12-11T04:18:58.7198680Z Actions: read
+2026-12-11T04:18:58.7199120Z Contents: read
+2026-12-11T04:18:58.7199960Z Metadata: read
+2026-12-11T04:18:58.7200620Z ##[endgroup]
+2026-12-11T04:18:58.7202940Z Secret source: Actions
+2026-12-11T04:18:58.7203740Z Cache mode: write
+2026-12-11T04:18:58.7204270Z Prepare workflow directory
+2026-12-11T04:18:58.7913330Z Prepare all required actions
+2026-12-11T04:18:58.8010270Z Getting action download info
+2026-12-11T04:18:59.3742660Z Download action repository 'davidpovarsky/github-automation@main' (SHA:61b34ae6d31e94afb6ceb8a836742275c495b0e2)
+2026-12-11T04:18:59.8942290Z Download action repository 'actions/checkout@v7.0.1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-11T04:19:00.0098980Z Download action repository 'actions/setup-node@v7.1.0' (SHA:949feb2413d6458794dcd2491c4babbbce0c15c1)
+2026-12-11T04:19:00.2201910Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-11T04:19:00.3977790Z Download action repository 'actions/upload-artifact@v7.0.2' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-11T04:19:00.4813690Z Download action repository 'actions/cache@v6.1.0' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+2026-12-11T04:19:00.8136560Z Complete job name: Launch full app on iPad Simulator
+2026-12-11T04:19:00.9123380Z ##[group]Run actions/checkout@v7.0.1
+2026-12-11T04:19:00.9124460Z with:
+2026-12-11T04:19:00.9124880Z   repository: davidpovarsky/hanlin-ai
+2026-12-11T04:19:00.9129910Z   token: ***
+2026-12-11T04:19:00.9130260Z   ssh-strict: true
+2026-12-11T04:19:00.9130610Z   ssh-user: git
+2026-12-11T04:19:00.9131060Z   persist-credentials: true
+2026-12-11T04:19:00.9131500Z   clean: true
+2026-12-11T04:19:00.9131880Z   sparse-checkout-cone-mode: true
+2026-12-11T04:19:00.9132370Z   fetch-depth: 1
+2026-12-11T04:19:00.9132720Z   fetch-tags: false
+2026-12-11T04:19:00.9133180Z   show-progress: true
+2026-12-11T04:19:00.9133640Z   lfs: false
+2026-12-11T04:19:00.9134010Z   submodules: false
+2026-12-11T04:19:00.9134490Z   set-safe-directory: true
+2026-12-11T04:19:00.9134950Z   allow-unsafe-pr-checkout: false
+2026-12-11T04:19:00.9135920Z env:
+2026-12-11T04:19:00.9136380Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:19:00.9136830Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:19:00.9137210Z   CONFIGURATION: Debug
+2026-12-11T04:19:00.9137720Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:19:00.9138300Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:19:00.9138810Z   LOG_DIR: simulator-logs
+2026-12-11T04:19:00.9139220Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:19:00.9139680Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:19:00.9140200Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:19:00.9140650Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:19:00.9142550Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:19:00.9143050Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:19:00.9143640Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:19:00.9144290Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:19:00.9150980Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:00.9170360Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:19:00.9172220Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:19:00.9173830Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:19:00.9174500Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:19:00.9181420Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:00.9188370Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:19:00.9188910Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:19:00.9189460Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:19:00.9190040Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:19:00.9190660Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:19:00.9191250Z ##[endgroup]
+2026-12-11T04:19:01.5723150Z Syncing repository: davidpovarsky/hanlin-ai
+2026-12-11T04:19:01.5725930Z ##[group]Getting Git version info
+2026-12-11T04:19:01.5728060Z Working directory is '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-11T04:19:01.5729330Z [command]/opt/homebrew/bin/git version
+2026-12-11T04:19:01.6112880Z git version 2.56.1
+2026-12-11T04:19:01.6128050Z ##[endgroup]
+2026-12-11T04:19:01.6137750Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/e355e1e3-dbe4-4dd4-8321-59d6716c0040/.gitconfig'
+2026-12-11T04:19:01.6140110Z Temporarily overriding HOME='/Users/runner/work/_temp/e355e1e3-dbe4-4dd4-8321-59d6716c0040' before making global git config changes
+2026-12-11T04:19:01.6142460Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T04:19:01.6148180Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T04:19:01.6293420Z Deleting the contents of '/Users/runner/work/hanlin-ai/hanlin-ai'
+2026-12-11T04:19:01.6304430Z ##[group]Determining repository object format
+2026-12-11T04:19:01.6306730Z ##[endgroup]
+2026-12-11T04:19:01.6308550Z ##[group]Initializing the repository
+2026-12-11T04:19:01.6320170Z [command]/opt/homebrew/bin/git init /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T04:19:01.6645840Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-11T04:19:01.6649680Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-11T04:19:01.6651640Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-11T04:19:01.6652960Z hint: call:
+2026-12-11T04:19:01.6654390Z hint:
+2026-12-11T04:19:01.6655510Z hint: 	git config --global init.defaultBranch <name>
+2026-12-11T04:19:01.6656680Z hint:
+2026-12-11T04:19:01.6657910Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-11T04:19:01.6659540Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-11T04:19:01.6660880Z hint:
+2026-12-11T04:19:01.6661800Z hint: 	git branch -m <name>
+2026-12-11T04:19:01.6662760Z hint:
+2026-12-11T04:19:01.6664120Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-11T04:19:01.6684400Z Initialized empty Git repository in /Users/runner/work/hanlin-ai/hanlin-ai/.git/
+2026-12-11T04:19:01.6697380Z [command]/opt/homebrew/bin/git remote add origin https://github.com/davidpovarsky/hanlin-ai
+2026-12-11T04:19:01.6804890Z ##[endgroup]
+2026-12-11T04:19:01.6806400Z ##[group]Disabling automatic garbage collection
+2026-12-11T04:19:01.6809140Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-11T04:19:01.6913470Z ##[endgroup]
+2026-12-11T04:19:01.6916610Z ##[group]Setting up auth
+2026-12-11T04:19:01.6918640Z Removing SSH command configuration
+2026-12-11T04:19:01.6922160Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T04:19:01.7040890Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T04:19:01.8449840Z Removing HTTP extra header
+2026-12-11T04:19:01.8453350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T04:19:01.8539500Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T04:19:01.9865940Z Removing includeIf entries pointing to credentials config files
+2026-12-11T04:19:01.9867950Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T04:19:01.9961150Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T04:19:02.1148820Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-11T04:19:02.1252110Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path /Users/runner/work/_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:19:02.1363560Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:19:02.1461130Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:19:02.1553060Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:19:02.1666990Z ##[endgroup]
+2026-12-11T04:19:02.1669030Z ##[group]Fetching the repository
+2026-12-11T04:19:02.1690550Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6e31273e35a139acedb69edefcee00bbfe16c9f:refs/remotes/origin/fix/native-reload-button-20261211-3be487f3
+2026-12-11T04:19:16.1098570Z From https://github.com/davidpovarsky/hanlin-ai
+2026-12-11T04:19:16.1101660Z  * [new ref]           c6e31273e35a139acedb69edefcee00bbfe16c9f -> origin/fix/native-reload-button-20261211-3be487f3
+2026-12-11T04:19:16.1114290Z [command]/opt/homebrew/bin/git branch --list --remote origin/fix/native-reload-button-20261211-3be487f3
+2026-12-11T04:19:16.1201110Z   origin/fix/native-reload-button-20261211-3be487f3
+2026-12-11T04:19:16.1208910Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/fix/native-reload-button-20261211-3be487f3
+2026-12-11T04:19:16.1281100Z c6e31273e35a139acedb69edefcee00bbfe16c9f
+2026-12-11T04:19:16.1282780Z ##[endgroup]
+2026-12-11T04:19:16.1283220Z ##[group]Determining the checkout info
+2026-12-11T04:19:16.1283780Z ##[endgroup]
+2026-12-11T04:19:16.1290230Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-11T04:19:16.1395500Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-11T04:19:16.1479470Z ##[group]Checking out the ref
+2026-12-11T04:19:16.1483600Z [command]/opt/homebrew/bin/git checkout --progress --force -B fix/native-reload-button-20261211-3be487f3 refs/remotes/origin/fix/native-reload-button-20261211-3be487f3
+2026-12-11T04:19:17.3153170Z Updating files:  16% (4508/27751)
+2026-12-11T04:19:17.3603410Z Updating files:  17% (4718/27751)
+2026-12-11T04:19:17.4076520Z Updating files:  18% (4996/27751)
+2026-12-11T04:19:17.4495640Z Updating files:  19% (5273/27751)
+2026-12-11T04:19:17.4940600Z Updating files:  20% (5551/27751)
+2026-12-11T04:19:17.5438440Z Updating files:  21% (5828/27751)
+2026-12-11T04:19:17.5953670Z Updating files:  22% (6106/27751)
+2026-12-11T04:19:17.6994870Z Updating files:  23% (6383/27751)
+2026-12-11T04:19:17.8539790Z Updating files:  24% (6661/27751)
+2026-12-11T04:19:18.2054490Z Updating files:  25% (6938/27751)
+2026-12-11T04:19:18.2815280Z Updating files:  25% (7106/27751)
+2026-12-11T04:19:18.5272340Z Updating files:  26% (7216/27751)
+2026-12-11T04:19:18.6995120Z Updating files:  27% (7493/27751)
+2026-12-11T04:19:19.1997000Z Updating files:  28% (7771/27751)
+2026-12-11T04:19:19.2695370Z Updating files:  28% (7965/27751)
+2026-12-11T04:19:19.3089510Z Updating files:  29% (8048/27751)
+2026-12-11T04:19:19.3477180Z Updating files:  30% (8326/27751)
+2026-12-11T04:19:19.3921890Z Updating files:  31% (8603/27751)
+2026-12-11T04:19:19.4787080Z Updating files:  32% (8881/27751)
+2026-12-11T04:19:19.5264100Z Updating files:  33% (9158/27751)
+2026-12-11T04:19:19.5775500Z Updating files:  34% (9436/27751)
+2026-12-11T04:19:19.6504560Z Updating files:  35% (9713/27751)
+2026-12-11T04:19:19.7398880Z Updating files:  36% (9991/27751)
+2026-12-11T04:19:19.8502320Z Updating files:  37% (10268/27751)
+2026-12-11T04:19:20.0461190Z Updating files:  38% (10546/27751)
+2026-12-11T04:19:20.2057380Z Updating files:  39% (10823/27751)
+2026-12-11T04:19:20.2924880Z Updating files:  39% (11059/27751)
+2026-12-11T04:19:20.4044560Z Updating files:  40% (11101/27751)
+2026-12-11T04:19:20.4600600Z Updating files:  41% (11378/27751)
+2026-12-11T04:19:20.5059720Z Updating files:  42% (11656/27751)
+2026-12-11T04:19:20.5845690Z Updating files:  43% (11933/27751)
+2026-12-11T04:19:20.6591820Z Updating files:  44% (12211/27751)
+2026-12-11T04:19:20.7528910Z Updating files:  45% (12488/27751)
+2026-12-11T04:19:20.8414370Z Updating files:  46% (12766/27751)
+2026-12-11T04:19:20.9295690Z Updating files:  47% (13043/27751)
+2026-12-11T04:19:21.0031010Z Updating files:  48% (13321/27751)
+2026-12-11T04:19:21.0995150Z Updating files:  49% (13598/27751)
+2026-12-11T04:19:21.2285460Z Updating files:  50% (13876/27751)
+2026-12-11T04:19:21.2817010Z Updating files:  50% (14017/27751)
+2026-12-11T04:19:21.3700490Z Updating files:  51% (14154/27751)
+2026-12-11T04:19:21.4322230Z Updating files:  52% (14431/27751)
+2026-12-11T04:19:21.5755070Z Updating files:  53% (14709/27751)
+2026-12-11T04:19:21.6408330Z Updating files:  54% (14986/27751)
+2026-12-11T04:19:21.7174110Z Updating files:  55% (15264/27751)
+2026-12-11T04:19:21.7710580Z Updating files:  56% (15541/27751)
+2026-12-11T04:19:21.8428560Z Updating files:  57% (15819/27751)
+2026-12-11T04:19:22.0919130Z Updating files:  58% (16096/27751)
+2026-12-11T04:19:22.2006360Z Updating files:  59% (16374/27751)
+2026-12-11T04:19:22.3771000Z Updating files:  59% (16471/27751)
+2026-12-11T04:19:22.4500500Z Updating files:  60% (16651/27751)
+2026-12-11T04:19:22.5136050Z Updating files:  61% (16929/27751)
+2026-12-11T04:19:22.5606040Z Updating files:  62% (17206/27751)
+2026-12-11T04:19:22.6556240Z Updating files:  63% (17484/27751)
+2026-12-11T04:19:22.7553660Z Updating files:  64% (17761/27751)
+2026-12-11T04:19:23.2549960Z Updating files:  65% (18039/27751)
+2026-12-11T04:19:23.2991950Z Updating files:  65% (18257/27751)
+2026-12-11T04:19:23.4874220Z Updating files:  66% (18316/27751)
+2026-12-11T04:19:23.6465010Z Updating files:  67% (18594/27751)
+2026-12-11T04:19:23.6879670Z Updating files:  68% (18871/27751)
+2026-12-11T04:19:23.7567070Z Updating files:  69% (19149/27751)
+2026-12-11T04:19:23.8701340Z Updating files:  70% (19426/27751)
+2026-12-11T04:19:23.9814580Z Updating files:  71% (19704/27751)
+2026-12-11T04:19:24.1122000Z Updating files:  72% (19981/27751)
+2026-12-11T04:19:24.2006550Z Updating files:  73% (20259/27751)
+2026-12-11T04:19:24.2428190Z Updating files:  73% (20424/27751)
+2026-12-11T04:19:24.4137860Z Updating files:  74% (20536/27751)
+2026-12-11T04:19:24.5318440Z Updating files:  75% (20814/27751)
+2026-12-11T04:19:24.6757590Z Updating files:  76% (21091/27751)
+2026-12-11T04:19:24.8039340Z Updating files:  77% (21369/27751)
+2026-12-11T04:19:24.9304360Z Updating files:  78% (21646/27751)
+2026-12-11T04:19:25.0288370Z Updating files:  79% (21924/27751)
+2026-12-11T04:19:25.1047620Z Updating files:  80% (22201/27751)
+2026-12-11T04:19:25.1719110Z Updating files:  81% (22479/27751)
+2026-12-11T04:19:25.2106400Z Updating files:  82% (22756/27751)
+2026-12-11T04:19:25.2932330Z Updating files:  82% (22807/27751)
+2026-12-11T04:19:25.3858190Z Updating files:  83% (23034/27751)
+2026-12-11T04:19:25.4684090Z Updating files:  84% (23311/27751)
+2026-12-11T04:19:25.6221550Z Updating files:  85% (23589/27751)
+2026-12-11T04:19:25.6860090Z Updating files:  86% (23866/27751)
+2026-12-11T04:19:25.8830320Z Updating files:  87% (24144/27751)
+2026-12-11T04:19:26.1196630Z Updating files:  88% (24421/27751)
+2026-12-11T04:19:26.2022750Z Updating files:  89% (24699/27751)
+2026-12-11T04:19:26.5032580Z Updating files:  89% (24850/27751)
+2026-12-11T04:19:26.6399560Z Updating files:  90% (24976/27751)
+2026-12-11T04:19:26.7584810Z Updating files:  91% (25254/27751)
+2026-12-11T04:19:26.9141970Z Updating files:  92% (25531/27751)
+2026-12-11T04:19:26.9898120Z Updating files:  93% (25809/27751)
+2026-12-11T04:19:27.1098570Z Updating files:  94% (26086/27751)
+2026-12-11T04:19:27.1611580Z Updating files:  95% (26364/27751)
+2026-12-11T04:19:27.2019680Z Updating files:  96% (26641/27751)
+2026-12-11T04:19:27.2116440Z Updating files:  96% (26844/27751)
+2026-12-11T04:19:27.2663050Z Updating files:  97% (26919/27751)
+2026-12-11T04:19:27.3352790Z Updating files:  98% (27196/27751)
+2026-12-11T04:19:27.4023480Z Updating files:  99% (27474/27751)
+2026-12-11T04:19:27.4024250Z Updating files: 100% (27751/27751)
+2026-12-11T04:19:27.4024940Z Updating files: 100% (27751/27751), done.
+2026-12-11T04:19:27.4638710Z Switched to a new branch 'fix/native-reload-button-20261211-3be487f3'
+2026-12-11T04:19:27.4655580Z branch 'fix/native-reload-button-20261211-3be487f3' set up to track 'origin/fix/native-reload-button-20261211-3be487f3'.
+2026-12-11T04:19:27.4751170Z ##[endgroup]
+2026-12-11T04:19:27.5032900Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-11T04:19:27.5260070Z c6e31273e35a139acedb69edefcee00bbfe16c9f
+2026-12-11T04:19:27.5785050Z ##[group]Run actions/setup-node@v7.1.0
+2026-12-11T04:19:27.5785420Z with:
+2026-12-11T04:19:27.5785630Z   node-version: 24.5.0
+2026-12-11T04:19:27.5785930Z   cache: npm
+2026-12-11T04:19:27.5786360Z   cache-dependency-path: AI_HLY/Downstream/RuntimeCore/Node/Host/package-lock.json
+2026-12-11T04:19:27.5786780Z   check-latest: false
+2026-12-11T04:19:27.5789270Z   token: ***
+2026-12-11T04:19:27.5790300Z   package-manager-cache: true
+2026-12-11T04:19:27.5790610Z env:
+2026-12-11T04:19:27.5790880Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:19:27.5791090Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:19:27.5791250Z   CONFIGURATION: Debug
+2026-12-11T04:19:27.5792190Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:19:27.5792530Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:19:27.5793020Z   LOG_DIR: simulator-logs
+2026-12-11T04:19:27.5793300Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:19:27.5793590Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:19:27.5793980Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:19:27.5794230Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:19:27.5794510Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:19:27.5794720Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:19:27.5794970Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:19:27.5795210Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:19:27.5797940Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:27.5800510Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:19:27.5800910Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:19:27.5801150Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:19:27.5801400Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:19:27.5804150Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:27.5806860Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:19:27.5807160Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:19:27.5807430Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:19:27.5807690Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:19:27.5808040Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:19:27.5808250Z ##[endgroup]
+2026-12-11T04:19:27.8037580Z Attempting to download 24.5.0...
+2026-12-11T04:19:28.4568750Z Acquiring 24.5.0 - arm64 from https://github.com/actions/node-versions/releases/download/24.5.0-16666195981/node-24.5.0-darwin-arm64.tar.gz
+2026-12-11T04:19:29.1639590Z Extracting ...
+2026-12-11T04:19:29.1811970Z [command]/usr/bin/tar xz --strip 1 -C /Users/runner/work/_temp/675ec7e6-8ade-44f3-9593-c29585848d72 -f /Users/runner/work/_temp/420ad054-eaeb-46e1-a7a1-a6d875093f52
+2026-12-11T04:19:30.6670250Z Adding to the cache ...
+2026-12-11T04:19:33.5751420Z ##[group]Environment details
+2026-12-11T04:19:33.9110740Z node: v24.5.0
+2026-12-11T04:19:33.9111290Z npm: 11.5.1
+2026-12-11T04:19:33.9111780Z yarn: 1.22.22
+2026-12-11T04:19:33.9112930Z ##[endgroup]
+2026-12-11T04:19:33.9134500Z [command]/Users/runner/hostedtoolcache/node/24.5.0/arm64/bin/npm config get cache
+2026-12-11T04:19:34.0430950Z /Users/runner/.npm
+2026-12-11T04:19:34.3288640Z npm cache is not found
+2026-12-11T04:19:34.3505230Z ##[group]Run set -euxo pipefail
+2026-12-11T04:19:34.3505590Z [36;1mset -euxo pipefail[0m
+2026-12-11T04:19:34.3505780Z [36;1mmkdir -p "$LOG_DIR" build[0m
+2026-12-11T04:19:34.3506200Z [36;1mselected_xcode="$(python3 Scripts/CI/select_stable_xcode.py)"[0m
+2026-12-11T04:19:34.3507340Z [36;1msudo xcode-select -s "$selected_xcode/Contents/Developer"[0m
+2026-12-11T04:19:34.3507880Z [36;1m{[0m
+2026-12-11T04:19:34.3508080Z [36;1m  sw_vers[0m
+2026-12-11T04:19:34.3508270Z [36;1m  xcode-select -p[0m
+2026-12-11T04:19:34.3508450Z [36;1m  xcodebuild -version[0m
+2026-12-11T04:19:34.3508660Z [36;1m  xcodebuild -showsdks[0m
+2026-12-11T04:19:34.3508890Z [36;1m} 2>&1 | tee "$LOG_DIR/01-environment.log"[0m
+2026-12-11T04:19:34.3509260Z [36;1mxcodebuild -showsdks | grep -E 'iphonesimulator|iOS Simulator' || true[0m
+2026-12-11T04:19:34.3509730Z [36;1mecho "xcode-version=$(xcodebuild -version | sed -n '1s/^Xcode //p')" >> "$GITHUB_OUTPUT"[0m
+2026-12-11T04:19:34.3510370Z [36;1mecho "xcode-build=$(xcodebuild -version | sed -n '2s/^Build version //p')" >> "$GITHUB_OUTPUT"[0m
+2026-12-11T04:19:34.3510820Z [36;1mecho "runner-arch=$(uname -m)" >> "$GITHUB_OUTPUT"[0m
+2026-12-11T04:19:34.3511250Z [36;1mecho "simulator-sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)" >> "$GITHUB_OUTPUT"[0m
+2026-12-11T04:19:34.3511670Z [36;1mecho "RUNNER_NAME=${RUNNER_NAME:-unknown}"[0m
+2026-12-11T04:19:34.3511950Z [36;1mecho "RUNNER_OS=${RUNNER_OS:-unknown}"[0m
+2026-12-11T04:19:34.3512230Z [36;1mecho "DEVELOPER_DIR=$(xcode-select -p)"[0m
+2026-12-11T04:19:34.3512490Z [36;1mxcrun simctl list devices available || true[0m
+2026-12-11T04:19:34.3512880Z [36;1mxcode_major="$(echo "$(xcodebuild -version | sed -n '1s/^Xcode //p')" | cut -d. -f1)"[0m
+2026-12-11T04:19:34.3513400Z [36;1msim_major="$(echo "$(xcrun --sdk iphonesimulator --show-sdk-version)" | cut -d. -f1)"[0m
+2026-12-11T04:19:34.3513820Z [36;1mif [ -n "$xcode_major" ] && [ "$xcode_major" -lt 27 ]; then[0m
+2026-12-11T04:19:34.3514280Z [36;1m  echo "ERROR: Xcode major version ($xcode_major) is less than 27. iOS 27 builds require Xcode 27+." >&2[0m
+2026-12-11T04:19:34.3514660Z [36;1m  exit 1[0m
+2026-12-11T04:19:34.3514830Z [36;1mfi[0m
+2026-12-11T04:19:34.3515060Z [36;1mif [ -n "$sim_major" ] && [ "$sim_major" -lt 27 ]; then[0m
+2026-12-11T04:19:34.3515540Z [36;1m  echo "ERROR: Simulator SDK major version ($sim_major) is less than 27. iOS 27 builds require iOS SDK 27+." >&2[0m
+2026-12-11T04:19:34.3515950Z [36;1m  exit 1[0m
+2026-12-11T04:19:34.3516170Z [36;1mfi[0m
+2026-12-11T04:19:34.3576020Z shell: /bin/bash -e {0}
+2026-12-11T04:19:34.3576240Z env:
+2026-12-11T04:19:34.3576430Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:19:34.3576720Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:19:34.3576890Z   CONFIGURATION: Debug
+2026-12-11T04:19:34.3577090Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:19:34.3577360Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:19:34.3577600Z   LOG_DIR: simulator-logs
+2026-12-11T04:19:34.3577850Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:19:34.3578080Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:19:34.3578410Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:19:34.3578610Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:19:34.3578840Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:19:34.3579120Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:19:34.3579390Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:19:34.3579620Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:19:34.3582640Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:34.3585140Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:19:34.3585400Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:19:34.3585950Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:19:34.3586200Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:19:34.3588780Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:34.3591770Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:19:34.3592080Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:19:34.3592300Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:19:34.3592510Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:19:34.3592730Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:19:34.3592940Z ##[endgroup]
+2026-12-11T04:19:34.3990290Z + mkdir -p simulator-logs build
+2026-12-11T04:19:34.4022130Z ++ python3 Scripts/CI/select_stable_xcode.py
+2026-12-11T04:19:34.9750910Z /Applications/Xcode_27.0.0.app: Xcode 27.0
+2026-12-11T04:19:34.9751390Z Build version 27A266a
+2026-12-11T04:19:35.4367100Z /Applications/Xcode_27.2.0.app: Xcode 27.2
+2026-12-11T04:19:35.4368130Z Build version 27B52
+2026-12-11T04:19:35.5972910Z /Applications/Xcode.app: Xcode 27.1
+2026-12-11T04:19:35.5973550Z Build version 27A9275
+2026-12-11T04:19:35.6034470Z + selected_xcode=/Applications/Xcode_27.2.app
+2026-12-11T04:19:35.6035920Z + sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T04:19:35.6506400Z + tee simulator-logs/01-environment.log
+2026-12-11T04:19:35.6546460Z + sw_vers
+2026-12-11T04:19:35.6661460Z ProductName:		macOS
+2026-12-11T04:19:35.6665760Z ProductVersion:		27.0.1
+2026-12-11T04:19:35.6675800Z BuildVersion:		26A434
+2026-12-11T04:19:35.6699620Z + xcode-select -p
+2026-12-11T04:19:35.6736300Z /Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T04:19:35.6737410Z + xcodebuild -version
+2026-12-11T04:19:39.8120190Z Xcode 27.2
+2026-12-11T04:19:39.8121870Z Build version 27B52
+2026-12-11T04:19:39.8124410Z + xcodebuild -showsdks
+2026-12-11T04:19:40.6886640Z DriverKit SDKs:
+2026-12-11T04:19:40.6908890Z 	DriverKit 27.2                	-sdk driverkit27.2
+2026-12-11T04:19:40.6910920Z 
+2026-12-11T04:19:40.6914660Z + xcodebuild -showsdks
+2026-12-11T04:19:40.6915020Z iOS SDKs:
+2026-12-11T04:19:40.6916760Z + grep -E 'iphonesimulator|iOS Simulator'
+2026-12-11T04:19:40.6917410Z 	iOS 27.2                      	-sdk iphoneos27.2
+2026-12-11T04:19:40.6941920Z 
+2026-12-11T04:19:40.6962620Z iOS Simulator SDKs:
+2026-12-11T04:19:40.6964640Z 	Simulator - iOS 27.2          	-sdk iphonesimulator27.2
+2026-12-11T04:19:40.6965130Z 
+2026-12-11T04:19:40.6965460Z macOS SDKs:
+2026-12-11T04:19:40.6966060Z 	macOS 27.2                    	-sdk macosx27.2
+2026-12-11T04:19:40.6970220Z 	macOS 27.2                    	-sdk macosx27.2
+2026-12-11T04:19:40.6970630Z 
+2026-12-11T04:19:40.6972240Z tvOS SDKs:
+2026-12-11T04:19:40.6975040Z 	tvOS 27.2                     	-sdk appletvos27.2
+2026-12-11T04:19:40.6975420Z 
+2026-12-11T04:19:40.6975670Z tvOS Simulator SDKs:
+2026-12-11T04:19:40.6976200Z 	Simulator - tvOS 27.2         	-sdk appletvsimulator27.2
+2026-12-11T04:19:40.6976640Z 
+2026-12-11T04:19:40.6976820Z visionOS SDKs:
+2026-12-11T04:19:40.6978560Z 	visionOS 27.2                 	-sdk xros27.2
+2026-12-11T04:19:40.6978890Z 
+2026-12-11T04:19:40.6979120Z visionOS Simulator SDKs:
+2026-12-11T04:19:40.6979520Z 	Simulator - visionOS 27.2     	-sdk xrsimulator27.2
+2026-12-11T04:19:40.6979880Z 
+2026-12-11T04:19:40.6980080Z watchOS SDKs:
+2026-12-11T04:19:40.6980730Z 	watchOS 27.2                  	-sdk watchos27.2
+2026-12-11T04:19:40.6981070Z 
+2026-12-11T04:19:40.6981490Z watchOS Simulator SDKs:
+2026-12-11T04:19:40.6982050Z 	Simulator - watchOS 27.2      	-sdk watchsimulator27.2
+2026-12-11T04:19:40.6983710Z 
+2026-12-11T04:19:41.7210390Z iOS Simulator SDKs:
+2026-12-11T04:19:41.7210960Z 	Simulator - iOS 27.2          	-sdk iphonesimulator27.2
+2026-12-11T04:19:41.7236720Z ++ sed -n '1s/^Xcode //p'
+2026-12-11T04:19:41.7237630Z ++ xcodebuild -version
+2026-12-11T04:19:41.8584180Z + echo xcode-version=27.2
+2026-12-11T04:19:41.8600970Z ++ sed -n '2s/^Build version //p'
+2026-12-11T04:19:41.8601840Z ++ xcodebuild -version
+2026-12-11T04:19:41.9795080Z + echo xcode-build=27B52
+2026-12-11T04:19:41.9802090Z ++ uname -m
+2026-12-11T04:19:41.9828920Z + echo runner-arch=arm64
+2026-12-11T04:19:41.9837480Z ++ xcrun --sdk iphonesimulator --show-sdk-version
+2026-12-11T04:19:45.1804970Z + echo simulator-sdk=27.2
+2026-12-11T04:19:45.1918840Z + echo 'RUNNER_NAME=GitHub Actions 1000031423'
+2026-12-11T04:19:45.1919310Z RUNNER_NAME=GitHub Actions 1000031423
+2026-12-11T04:19:45.1922780Z + echo RUNNER_OS=macOS
+2026-12-11T04:19:45.1923380Z RUNNER_OS=macOS
+2026-12-11T04:19:45.1939240Z ++ xcode-select -p
+2026-12-11T04:19:45.2035820Z + echo DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T04:19:45.2036680Z DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer
+2026-12-11T04:19:45.2040550Z + xcrun simctl list devices available
+2026-12-11T04:19:50.4080130Z == Devices ==
+2026-12-11T04:19:50.4096400Z -- iOS 27.0 --
+2026-12-11T04:19:50.4099150Z     iPhone 18 Pro (D8FA6D74-9CA6-4DC3-AB5E-2B26F8815A34) (Shutdown) 
+2026-12-11T04:19:50.4103880Z     iPhone 18 Pro Max (F15936EC-B17F-458F-A12E-785620DBE181) (Shutdown) 
+2026-12-11T04:19:50.4116860Z     iPhone 17e (370DF349-2292-450B-93AC-79676A221191) (Shutdown) 
+2026-12-11T04:19:50.4121460Z     iPhone Air (B5538E2F-8C33-4461-A6C8-C36DF10DAE4C) (Shutdown) 
+2026-12-11T04:19:50.4122050Z     iPhone 17 (DCDCF35C-0201-463A-89F5-A1BD72100DF3) (Shutdown) 
+2026-12-11T04:19:50.4126770Z ++ cut -d. -f1
+2026-12-11T04:19:50.4128500Z     iPad Pro 13-inch (M5) (760CA44B-81E9-469B-A521-59C04A04030A) (Shutdown) 
+2026-12-11T04:19:50.4130580Z +++ xcodebuild -version
+2026-12-11T04:19:50.4152850Z +++ sed -n '1s/^Xcode //p'
+2026-12-11T04:19:50.4153240Z     iPad Pro 11-inch (M5) (9C15D494-EEEF-49AA-A53C-E22558D29F63) (Shutdown) 
+2026-12-11T04:19:50.4177160Z     iPad mini (A17 Pro) (B438ED93-B4E7-46C9-9F88-6162B884E22E) (Shutdown) 
+2026-12-11T04:19:50.4177670Z     iPad Air 13-inch (M4) (AC70710F-F7F0-42C2-9A8E-79DB25E01895) (Shutdown) 
+2026-12-11T04:19:50.4178120Z     iPad Air 11-inch (M4) (F97EC0C3-1AD2-4DA2-97D1-A816EE290C65) (Shutdown) 
+2026-12-11T04:19:50.4178770Z     iPad (A16) (DDCC9A4E-C26A-4F2A-8A0C-407FA9498F84) (Shutdown) 
+2026-12-11T04:19:50.4179060Z -- iOS 27.1 --
+2026-12-11T04:19:50.4179350Z     iPhone Duo (0D5C9B06-7721-4C15-BCC5-1D98B26761ED) (Shutdown) 
+2026-12-11T04:19:50.4179630Z -- iOS 27.2 --
+2026-12-11T04:19:50.4179880Z     iPhone Duo (6258D2C3-165A-44AB-BB24-00C7C434F5C8) (Shutdown) 
+2026-12-11T04:19:50.4180180Z -- iOS 27.2 --
+2026-12-11T04:19:50.4180520Z     iPhone 18 Pro Max (2E87A852-7C24-466D-96AE-9F1A90009DE4) (Shutdown) 
+2026-12-11T04:19:50.4180920Z     iPhone 17e (38B91F46-B751-4D70-8B12-32DA0FEC6415) (Shutdown) 
+2026-12-11T04:19:50.4181300Z     iPhone Air (5AF70929-B6B8-4C7C-89DA-899AED48A833) (Shutdown) 
+2026-12-11T04:19:50.4183470Z     iPhone 17 (79C39062-C95E-4A7E-AACE-1D4AE134039F) (Shutdown) 
+2026-12-11T04:19:50.4183910Z     iPad Pro 13-inch (M5) (263B2025-F5CD-4CF6-9497-A790ABB4F5A3) (Shutdown) 
+2026-12-11T04:19:50.4184400Z     iPad Pro 11-inch (M5) (FBED9EA4-E86A-4F68-B15D-66F26DA9C9CF) (Shutdown) 
+2026-12-11T04:19:50.4186830Z     iPad Air 13-inch (M4) (F5E4CF39-8DA2-435B-A1D5-B7B79B1E9B69) (Shutdown) 
+2026-12-11T04:19:50.4187570Z     iPhone 18 Pro (E9A4AE21-D50D-471B-A586-FA9961A8E36C) (Shutdown) 
+2026-12-11T04:19:50.4188030Z     iPad mini (A20 Pro) (18E9A8EC-F30C-44F1-B882-EB7BEE46F2F5) (Shutdown) 
+2026-12-11T04:19:50.4188980Z     iPad Air 11-inch (M4) (253084E9-6334-4ECA-8129-F6A48DC64902) (Shutdown) 
+2026-12-11T04:19:50.4189400Z     iPad (A16) (D4194A6A-73CD-43EF-A4C4-4B4CC9DD4213) (Shutdown) 
+2026-12-11T04:19:50.4192000Z -- tvOS 27.0 --
+2026-12-11T04:19:50.4192430Z     Apple TV 4K (3rd generation) (3E0EB87A-738B-4E40-95F0-910D629CAC8D) (Shutdown) 
+2026-12-11T04:19:50.4193000Z     Apple TV 4K (3rd generation) (at 1080p) (01E8CDC5-5D5B-4877-AC03-8F3E70B51FA2) (Shutdown) 
+2026-12-11T04:19:50.4193350Z -- tvOS 27.2 --
+2026-12-11T04:19:50.4193760Z     Apple TV 4K (4th generation) (E51B09B3-67CE-4E69-B0C1-6080634F27F2) (Shutdown) 
+2026-12-11T04:19:50.4194400Z     Apple TV 4K (4th generation) (at 1080p) (451CC3DC-07B7-40E3-A8AF-23B9DAEFCCDE) (Shutdown) 
+2026-12-11T04:19:50.4194870Z -- watchOS 27.0 --
+2026-12-11T04:19:50.4195240Z     Apple Watch Series 12 (46mm) (EC430E7F-98D4-4E9E-83E9-967EBD463A35) (Shutdown) 
+2026-12-11T04:19:50.4195810Z     Apple Watch Series 12 (42mm) (9D4D8D16-33D1-45E3-865D-C38C4FA63B8D) (Shutdown) 
+2026-12-11T04:19:50.4196370Z     Apple Watch Ultra 4 (49mm) (E67E53BC-9A06-4643-BD70-6A1ECAE16789) (Shutdown) 
+2026-12-11T04:19:50.4196900Z     Apple Watch SE 3 (44mm) (A0B9FB34-5993-450B-B226-8AD37DD5D584) (Shutdown) 
+2026-12-11T04:19:50.4197450Z     Apple Watch SE 3 (40mm) (29AF471F-64DF-4513-81E4-00ACC8570EF2) (Shutdown) 
+2026-12-11T04:19:50.4197820Z -- watchOS 27.2 --
+2026-12-11T04:19:50.4198250Z     Apple Watch Series 12 (46mm) (5C18F044-56EF-4B57-8276-049F420E7D9D) (Shutdown) 
+2026-12-11T04:19:50.4198790Z     Apple Watch Series 12 (42mm) (DEF93F4F-1A2F-4B49-8285-169086A203BE) (Shutdown) 
+2026-12-11T04:19:50.4199420Z     Apple Watch Ultra 4 (49mm) (2A09F8DF-ADB0-45DD-B07B-6BE3CB55DE6E) (Shutdown) 
+2026-12-11T04:19:50.4199980Z     Apple Watch SE 3 (44mm) (D2BADDB3-AEA2-409E-B693-7D6F3F818021) (Shutdown) 
+2026-12-11T04:19:50.4200520Z     Apple Watch SE 3 (40mm) (D84EEFA2-8DE0-4FA3-95DF-D00333A96DB8) (Shutdown) 
+2026-12-11T04:19:50.4200920Z -- visionOS 27.0 --
+2026-12-11T04:19:50.4201300Z     Apple Vision Pro (7E38977B-5756-4E09-BADF-53B5769160E2) (Shutdown) 
+2026-12-11T04:19:50.4201610Z -- visionOS 27.2 --
+2026-12-11T04:19:50.4201910Z     Apple Vision Pro (2CF88E1B-648D-4B78-A46A-2B6779FCA02A) (Shutdown) 
+2026-12-11T04:19:50.5542910Z ++ echo 27.2
+2026-12-11T04:19:50.5550640Z + xcode_major=27
+2026-12-11T04:19:50.5568440Z +++ xcrun --sdk iphonesimulator --show-sdk-version
+2026-12-11T04:19:50.5569390Z ++ cut -d. -f1
+2026-12-11T04:19:50.5662570Z ++ echo 27.2
+2026-12-11T04:19:50.5670200Z + sim_major=27
+2026-12-11T04:19:50.5671030Z + '[' -n 27 ']'
+2026-12-11T04:19:50.5671670Z + '[' 27 -lt 27 ']'
+2026-12-11T04:19:50.5672170Z + '[' -n 27 ']'
+2026-12-11T04:19:50.5673380Z + '[' 27 -lt 27 ']'
+2026-12-11T04:19:50.5769740Z ##[group]Run python3 Scripts/CI/inspect_foundation_models_interface.py --output "$LOG_DIR/foundation-models-interface" --query-availability
+2026-12-11T04:19:50.5770790Z [36;1mpython3 Scripts/CI/inspect_foundation_models_interface.py --output "$LOG_DIR/foundation-models-interface" --query-availability[0m
+2026-12-11T04:19:50.5829580Z shell: /bin/bash -e {0}
+2026-12-11T04:19:50.5830240Z env:
+2026-12-11T04:19:50.5830690Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:19:50.5831270Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:19:50.5831730Z   CONFIGURATION: Debug
+2026-12-11T04:19:50.5832280Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:19:50.5832960Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:19:50.5833610Z   LOG_DIR: simulator-logs
+2026-12-11T04:19:50.5834290Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:19:50.5835010Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:19:50.5835720Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:19:50.5836510Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:19:50.5837020Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:19:50.5837580Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:19:50.5838220Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:19:50.5838730Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:19:50.5845290Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:50.5851520Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:19:50.5851780Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:19:50.5852050Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:19:50.5852330Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:19:50.5856130Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:19:50.5859550Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:19:50.5861190Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:19:50.5861470Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:19:50.5861690Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:19:50.5862000Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:19:50.5862320Z ##[endgroup]
+2026-12-11T04:20:03.7398440Z {"schemaVersion": 1, "xcode": "Xcode 27.2\nBuild version 27B52", "sdkVersion": "27.2", "modelExecution": "NOT_RUN", "availability": "deviceNotEligible", "status": "DECLARATIONS_READ", "interface": "System/Library/Frameworks/FoundationModels.framework/Modules/FoundationModels.swiftmodule/arm64-apple-ios-simulator.swiftinterface", "interfaceSHA256": "7d29c5b8e1aa76f8b362f2b17f3b29e87418ff4f730822c3f725aa41989bed14", "interfaceBytes": 217372, "excerptSHA256": "d1d50574ae65c19a319d7f8427944cc36a0373affcd8db3fba3fd6a3d531e2e0", "excerptRanges": [{"startLine": 16, "endLine": 56}, {"startLine": 97, "endLine": 129}, {"startLine": 258, "endLine": 518}, {"startLine": 522, "endLine": 529}, {"startLine": 533, "endLine": 586}, {"startLine": 590, "endLine": 595}, {"startLine": 599, "endLine": 640}, {"startLine": 799, "endLine": 1087}, {"startLine": 1123, "endLine": 1183}, {"startLine": 1200, "endLine": 1417}, {"startLine": 1482, "endLine": 1507}, {"startLine": 1514, "endLine": 1589}, {"startLine": 1637, "endLine": 1676}, {"startLine": 1720, "endLine": 1751}, {"startLine": 1754, "endLine": 3009}, {"startLine": 3196, "endLine": 3246}, {"startLine": 3248, "endLine": 3591}, {"startLine": 3653, "endLine": 3803}, {"startLine": 3807, "endLine": 3831}], "availabilityQuery": {"status": "PASS", "receipt": "availability-query/receipt.json", "executionTarget": "macOS runner host; not iOS Simulator"}}
+2026-12-11T04:20:03.7713950Z ##[group]Run actions/upload-artifact@v4
+2026-12-11T04:20:03.7714460Z with:
+2026-12-11T04:20:03.7714770Z   name: hanlin-foundation-models-interface
+2026-12-11T04:20:03.7715310Z   path: simulator-logs/foundation-models-interface
+2026-12-11T04:20:03.7715880Z   if-no-files-found: error
+2026-12-11T04:20:03.7716100Z   retention-days: 14
+2026-12-11T04:20:03.7716570Z   compression-level: 6
+2026-12-11T04:20:03.7716860Z   overwrite: false
+2026-12-11T04:20:03.7717210Z   include-hidden-files: false
+2026-12-11T04:20:03.7717580Z env:
+2026-12-11T04:20:03.7718780Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:03.7719170Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:03.7719420Z   CONFIGURATION: Debug
+2026-12-11T04:20:03.7719790Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:03.7720230Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:03.7720640Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:03.7721220Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:03.7721950Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:03.7722300Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:03.7722790Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:03.7723080Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:03.7723550Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:03.7723890Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:03.7724090Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:03.7726860Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:03.7729670Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:03.7730010Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:03.7730400Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:03.7730720Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:03.7733580Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:03.7736480Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:03.7736790Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:03.7737090Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:03.7737390Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:03.7739320Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:03.7740110Z ##[endgroup]
+2026-12-11T04:20:04.1421000Z (node:2155) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-11T04:20:04.1423350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-11T04:20:04.1505690Z With the provided path, there will be 16 files uploaded
+2026-12-11T04:20:04.1509110Z Artifact name is valid!
+2026-12-11T04:20:04.1509560Z Root directory input is valid!
+2026-12-11T04:20:04.5435510Z Beginning upload of artifact content to blob storage
+2026-12-11T04:20:04.5998100Z (node:2155) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-11T04:20:04.9724270Z Uploaded bytes 29947
+2026-12-11T04:20:05.0523290Z Finished uploading artifact content to blob storage!
+2026-12-11T04:20:05.0531530Z SHA256 digest of uploaded artifact zip is 8238bac5d68e71def16df6b7f0553777b28fb2ee3d77d3dfb8425520acf01669
+2026-12-11T04:20:05.0534340Z Finalizing artifact upload
+2026-12-11T04:20:05.4170920Z Artifact hanlin-foundation-models-interface.zip successfully finalized. Artifact ID 16485702913
+2026-12-11T04:20:05.4172000Z Artifact hanlin-foundation-models-interface has been successfully uploaded! Final size is 29947 bytes. Artifact ID is 16485702913
+2026-12-11T04:20:05.4375700Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48712239622/artifacts/16485702913
+2026-12-11T04:20:05.4502350Z ##[group]Run set -euo pipefail
+2026-12-11T04:20:05.4502740Z [36;1mset -euo pipefail[0m
+2026-12-11T04:20:05.4503040Z [36;1mmkdir -p "$LOG_DIR" build/acceptance/miniapp-upstreams[0m
+2026-12-11T04:20:05.4503800Z [36;1mtrap 'cp build/acceptance/miniapp-upstreams/resolution.json "$LOG_DIR/miniapp-upstream-resolution.json" 2>/dev/null || true; git diff --binary > "$LOG_DIR/miniapp-upstream-inputs.patch"' EXIT[0m
+2026-12-11T04:20:05.4504840Z [36;1mnode Scripts/MiniApps/resolve-upstreams.mjs --apply --cache="$RUNNER_TEMP/hanlin-miniapp-upstreams" 2>&1 | tee "$LOG_DIR/miniapp-upstream-resolution.log"[0m
+2026-12-11T04:20:05.4505480Z [36;1mnode Scripts/Widgets/build-sample-packages.mjs[0m
+2026-12-11T04:20:05.4506110Z [36;1mtar -czf build/acceptance/miniapp-upstreams/adapted-native-source-inputs.tar.gz -C "$RUNNER_TEMP/hanlin-miniapp-upstreams/candidate-inputs" Packages[0m
+2026-12-11T04:20:05.4563140Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-11T04:20:05.4563740Z env:
+2026-12-11T04:20:05.4563980Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:05.4564200Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:05.4564420Z   CONFIGURATION: Debug
+2026-12-11T04:20:05.4564660Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:05.4564930Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:05.4565250Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:05.4565520Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:05.4565770Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:05.4565990Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:05.4566230Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:05.4566470Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:05.4566690Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:05.4567940Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:05.4568520Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:05.4571940Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:05.4574690Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:05.4574960Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:05.4575190Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:05.4575400Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:05.4578810Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:05.4583290Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:05.4583670Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:05.4583940Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:05.4584220Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:05.4584620Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:05.4588260Z   GH_TOKEN: ***
+2026-12-11T04:20:05.4589780Z ##[endgroup]
+2026-12-11T04:20:28.4542040Z Error: Original source merge needs repair: Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ScriptWidget/Original/Component/Elements/ScriptWidgetElementTagGauge.swift <- Shared/ScriptWidgetRuntime/Widget/Component/Elements/ScriptWidgetElementTagGauge.swift; three-way conflict: /Users/runner/work/_temp/hanlin-miniapp-upstreams/merge-faf39b868293791681208cb17dfab74cedf93479c971f82df2303b6180488333/conflict.diff. Current host inputs were not changed.
+2026-12-11T04:20:28.4544440Z     at mergeOriginal (file:///Users/runner/work/hanlin-ai/hanlin-ai/Scripts/MiniApps/refresh-original-sources.mjs:41:11)
+2026-12-11T04:20:28.4545630Z     at async refreshOriginalSources (file:///Users/runner/work/hanlin-ai/hanlin-ai/Scripts/MiniApps/refresh-original-sources.mjs:277:18)
+2026-12-11T04:20:28.4546790Z     at async resolveUpstreams (file:///Users/runner/work/hanlin-ai/hanlin-ai/Scripts/MiniApps/resolve-upstreams.mjs:300:22)
+2026-12-11T04:20:29.4578390Z ##[error]Process completed with exit code 1.
+2026-12-11T04:20:29.4782640Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-11T04:20:29.4783020Z with:
+2026-12-11T04:20:29.4783290Z   name: miniapp-upstream-inputs-full-app-simulator-smoke-48712239622
+2026-12-11T04:20:29.4784010Z   path: simulator-logs/miniapp-upstream-*
+build/acceptance/miniapp-upstreams
+
+2026-12-11T04:20:29.4784450Z   if-no-files-found: error
+2026-12-11T04:20:29.4784740Z   retention-days: 30
+2026-12-11T04:20:29.4785070Z   compression-level: 6
+2026-12-11T04:20:29.4785370Z   overwrite: false
+2026-12-11T04:20:29.4785660Z   include-hidden-files: false
+2026-12-11T04:20:29.4786060Z   archive: true
+2026-12-11T04:20:29.4786450Z env:
+2026-12-11T04:20:29.4786670Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:29.4787100Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:29.4787470Z   CONFIGURATION: Debug
+2026-12-11T04:20:29.4787870Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:29.4788360Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:29.4788920Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:29.4789350Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:29.4789660Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:29.4790050Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:29.4790620Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:29.4790980Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:29.4791360Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:29.4791750Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:29.4792090Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:29.4794880Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:29.4797640Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:29.4798380Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:29.4798710Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:29.4799040Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:29.4801890Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:29.4805500Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:29.4805810Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:29.4806100Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:29.4806470Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:29.4807380Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:29.4807720Z ##[endgroup]
+2026-12-11T04:20:30.3651190Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T04:20:30.3652970Z The least common ancestor is /Users/runner/work/hanlin-ai/hanlin-ai. This will be the root directory of the artifact
+2026-12-11T04:20:30.3654390Z With the provided path, there will be 4 files uploaded
+2026-12-11T04:20:30.3655110Z Artifact name is valid!
+2026-12-11T04:20:30.3656460Z Root directory input is valid!
+2026-12-11T04:20:30.8310700Z Uploading artifact: miniapp-upstream-inputs-full-app-simulator-smoke-48712239622.zip
+2026-12-11T04:20:30.8512110Z Beginning upload of artifact content to blob storage
+2026-12-11T04:20:31.1945790Z Uploaded bytes 1896
+2026-12-11T04:20:31.2968710Z Finished uploading artifact content to blob storage!
+2026-12-11T04:20:31.2969630Z SHA256 digest of uploaded artifact is 1ae295e66d3e45b863faebf504c73526d7e8eac64193350d50f8b4d9daa3b963
+2026-12-11T04:20:31.2970410Z Finalizing artifact upload
+2026-12-11T04:20:31.8228850Z Artifact miniapp-upstream-inputs-full-app-simulator-smoke-48712239622 successfully finalized. Artifact ID 16486157341
+2026-12-11T04:20:31.8233200Z Artifact miniapp-upstream-inputs-full-app-simulator-smoke-48712239622 has been successfully uploaded! Final size is 1896 bytes. Artifact ID is 16486157341
+2026-12-11T04:20:31.8237780Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48712239622/artifacts/16486157341
+2026-12-11T04:20:31.8467840Z ##[group]Run set -euo pipefail
+2026-12-11T04:20:31.8468590Z [36;1mset -euo pipefail[0m
+2026-12-11T04:20:31.8468810Z [36;1mif [ "" = "true" ]; then[0m
+2026-12-11T04:20:31.8469150Z [36;1m  echo "SourcePackages_save=skip_exact_hit" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.8469510Z [36;1melif [ "failure" = "success" ]; then[0m
+2026-12-11T04:20:31.8469870Z [36;1m  echo "SourcePackages_save=saved" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.8470250Z [36;1melse[0m
+2026-12-11T04:20:31.8471190Z [36;1m  echo "SourcePackages_save=skip_failed_job" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.8471600Z [36;1mfi[0m
+2026-12-11T04:20:31.8523780Z shell: /bin/bash -e {0}
+2026-12-11T04:20:31.8523980Z env:
+2026-12-11T04:20:31.8524170Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:31.8524370Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:31.8524540Z   CONFIGURATION: Debug
+2026-12-11T04:20:31.8524750Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:31.8525160Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:31.8525420Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:31.8525620Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:31.8525820Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:31.8526140Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:31.8526400Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:31.8526640Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:31.8526900Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:31.8527140Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:31.8527870Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:31.8530590Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:31.8533360Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:31.8533660Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:31.8533920Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:31.8534140Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:31.8537350Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:31.8541280Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:31.8542430Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:31.8543130Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:31.8543940Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:31.8544820Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:31.8545560Z ##[endgroup]
+2026-12-11T04:20:31.9119360Z ##[group]Run set -euo pipefail
+2026-12-11T04:20:31.9119780Z [36;1mset -euo pipefail[0m
+2026-12-11T04:20:31.9120010Z [36;1mif [ "false" = "true" ]; then[0m
+2026-12-11T04:20:31.9120550Z [36;1m  echo "DerivedData_save=skip_forced_clean" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.9120930Z [36;1melif [ "" = "true" ]; then[0m
+2026-12-11T04:20:31.9121350Z [36;1m  echo "DerivedData_save=skip_exact_hit" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.9121750Z [36;1melif [ "failure" = "success" ]; then[0m
+2026-12-11T04:20:31.9122090Z [36;1m  echo "DerivedData_save=saved" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.9122480Z [36;1melse[0m
+2026-12-11T04:20:31.9122770Z [36;1m  echo "DerivedData_save=skip_failed_job" >> "$LOG_DIR/01-cache-mode.log"[0m
+2026-12-11T04:20:31.9123420Z [36;1mfi[0m
+2026-12-11T04:20:31.9168130Z shell: /bin/bash -e {0}
+2026-12-11T04:20:31.9168360Z env:
+2026-12-11T04:20:31.9168570Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:31.9168880Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:31.9169100Z   CONFIGURATION: Debug
+2026-12-11T04:20:31.9169390Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:31.9169720Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:31.9170040Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:31.9170240Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:31.9170470Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:31.9170700Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:31.9170920Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:31.9171130Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:31.9171440Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:31.9171690Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:31.9171900Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:31.9174930Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:31.9177950Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:31.9178280Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:31.9178510Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:31.9178770Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:31.9182400Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:31.9185380Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:31.9185650Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:31.9187160Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:31.9187860Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:31.9188570Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:31.9189330Z ##[endgroup]
+2026-12-11T04:20:31.9801270Z ##[group]Run set -euxo pipefail
+2026-12-11T04:20:31.9801590Z [36;1mset -euxo pipefail[0m
+2026-12-11T04:20:31.9801830Z [36;1mperf_flags=()[0m
+2026-12-11T04:20:31.9802320Z [36;1mif [ "$RUN_FULL_VALIDATION" != "true" ] && [[ "${SIMULATOR_UI_FILTER:-}" != *"HanlinUIPerformanceUITests"* ]]; then[0m
+2026-12-11T04:20:31.9802820Z [36;1m  perf_flags+=("--no-require-canonical-flows")[0m
+2026-12-11T04:20:31.9803070Z [36;1mfi[0m
+2026-12-11T04:20:31.9803320Z [36;1mpython3 Scripts/CI/analyze_performance_results.py \[0m
+2026-12-11T04:20:31.9803690Z [36;1m  --log-dir "$LOG_DIR" \[0m
+2026-12-11T04:20:31.9803990Z [36;1m  --output-json "$LOG_DIR/performance-summary.json" \[0m
+2026-12-11T04:20:31.9804330Z [36;1m  --output-markdown "$LOG_DIR/performance-summary.md" \[0m
+2026-12-11T04:20:31.9804900Z [36;1m  --github-step-summary "$GITHUB_STEP_SUMMARY" \[0m
+2026-12-11T04:20:31.9805260Z [36;1m  --xcode-version "27.2" \[0m
+2026-12-11T04:20:31.9805630Z [36;1m  --runner-arch "arm64" \[0m
+2026-12-11T04:20:31.9805900Z [36;1m  "${perf_flags[@]+"${perf_flags[@]}"}"[0m
+2026-12-11T04:20:31.9845270Z shell: /bin/bash -e {0}
+2026-12-11T04:20:31.9845480Z env:
+2026-12-11T04:20:31.9845690Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:31.9845960Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:31.9846180Z   CONFIGURATION: Debug
+2026-12-11T04:20:31.9846450Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:31.9846800Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:31.9847050Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:31.9847270Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:31.9847530Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:31.9847790Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:31.9848070Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:31.9848290Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:31.9848520Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:31.9848740Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:31.9849290Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:31.9852060Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:31.9855080Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:31.9855390Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:31.9855650Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:31.9855880Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:31.9858710Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:31.9861560Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:31.9861850Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:31.9862110Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:31.9862820Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:31.9863140Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:31.9863450Z ##[endgroup]
+2026-12-11T04:20:32.0237280Z + perf_flags=()
+2026-12-11T04:20:32.0239120Z + '[' false '!=' true ']'
+2026-12-11T04:20:32.0247100Z + [[ '' != *\H\a\n\l\i\n\U\I\P\e\r\f\o\r\m\a\n\c\e\U\I\T\e\s\t\s* ]]
+2026-12-11T04:20:32.0251360Z + perf_flags+=("--no-require-canonical-flows")
+2026-12-11T04:20:32.0253290Z + python3 Scripts/CI/analyze_performance_results.py --log-dir simulator-logs --output-json simulator-logs/performance-summary.json --output-markdown simulator-logs/performance-summary.md --github-step-summary /Users/runner/work/_temp/_runner_file_commands/step_summary_f8611270-c43a-417e-8326-bec6ad305ae6 --xcode-version 27.2 --runner-arch arm64 --no-require-canonical-flows
+2026-12-11T04:20:32.5167110Z # 📊 iPad Performance & Regression Baseline Report
+2026-12-11T04:20:32.5395150Z 
+2026-12-11T04:20:32.5492480Z ### Test Execution Environment
+2026-12-11T04:20:32.5494800Z | Property | Value |
+2026-12-11T04:20:32.5495770Z | --- | --- |
+2026-12-11T04:20:32.5497700Z | **Simulator Platform** | iOS 26 Simulator (iPad, arm64) |
+2026-12-11T04:20:32.5501810Z | **Build Configuration** | `Release` (with `ENABLE_TESTABILITY=YES`) |
+2026-12-11T04:20:32.5503070Z | **Toolchain** | 27.2 |
+2026-12-11T04:20:32.5504340Z | **Architecture** | arm64 |
+2026-12-11T04:20:32.5505760Z | **Sampling Strategy** | Multi-sample repeated measurement (N=5) |
+2026-12-11T04:20:32.5507050Z 
+2026-12-11T04:20:32.5507470Z > [!NOTE]
+2026-12-11T04:20:32.5509210Z > **All hard regression invariants passed.** Informational timings establish the multi-sample current baseline.
+2026-12-11T04:20:32.5510170Z 
+2026-12-11T04:20:32.5519850Z *No performance benchmark samples recorded in this validation run.*
+2026-12-11T04:20:32.5520170Z 
+2026-12-11T04:20:32.5520180Z 
+2026-12-11T04:20:32.5520430Z ### XCTest Instrumentation & Metrics Governance
+2026-12-11T04:20:32.5520680Z 
+2026-12-11T04:20:32.5521200Z | Metric | Utilized in Suite? | Operational Role & Rationale |
+2026-12-11T04:20:32.5521620Z | --- | :---: | --- |
+2026-12-11T04:20:32.5522260Z | **`XCTApplicationLaunchMetric`** | **Yes** | Measures process cold startup duration until the initial scene is responsive (Flow 1). |
+2026-12-11T04:20:32.5523450Z | **`XCTClockMetric`** | **Yes** | Measures monotonic elapsed wall-clock latency across repeated sample iterations for navigation, compilation, runtime switching, and UI interaction. |
+2026-12-11T04:20:32.5524620Z | **`XCTCPUMetric`** | **Yes** | Measures multi-threaded CPU execution time. CPU results are XCTest metrics tracked as informational baselines under virtualized runner load. |
+2026-12-11T04:20:32.5526060Z | **`XCTMemoryMetric`** | **Yes** | Tracks memory footprint delta during XCTest measurement blocks. Memory results are XCTest metrics kept informational alongside the dedicated 50-cycle physical footprint hard gate. |
+2026-12-11T04:20:32.5528680Z | **`os.OSSignposter`** | **Yes** | High-precision signpost intervals emitted by `HanlinScriptingPerformanceSignposts` around package loading, compilation, and scripting provider invocation. |
+2026-12-11T04:20:32.5532340Z | **`XCTHitchMetric`** | **No** | **Reason not used:** Designed for scroll hitches and display frame presentation glitches on physical displays. On headless virtualized macOS CI runners, display refresh cycles are virtualized without a real hardware v-sync rasterizer or display engine, making frame hitch metrics non-authoritative, highly noisy, and dominated by host runner virtualization jitter rather than app rendering performance. |
+2026-12-11T04:20:32.5537540Z | **`XCTStorageMetric`** | **No** | **Reason not used:** Measures raw on-disk volume byte delta during test execution. In this suite, storage import and persistence are measured with exact deterministic verification (`HanlinScriptPackageLoader`) and timing, while memory stability is tracked via Mach physical footprint (`TASK_VM_INFO.phys_footprint`). `XCTStorageMetric` on simulator writes across the shared host container and APFS temp volumes fluctuates due to Xcode derived data and simulator diagnostic logging, making it unstable as an isolated regression gate. |
+2026-12-11T04:20:32.5539690Z 
+2026-12-11T04:20:32.5539840Z **Performance Artifacts**:
+2026-12-11T04:20:32.5540220Z - Structured JSON Summary: `performance-summary.json`
+2026-12-11T04:20:32.5540650Z - Markdown Step Summary: `performance-summary.md`
+2026-12-11T04:20:32.5540860Z 
+2026-12-11T04:20:32.5541050Z ### Simulator vs. Physical iPad Limitation Notice
+2026-12-11T04:20:32.5541240Z 
+2026-12-11T04:20:32.5541390Z **What this suite can prove well:**
+2026-12-11T04:20:32.5542480Z - Relative performance regressions under comparable CI conditions;
+2026-12-11T04:20:32.5542920Z - Launch/runtime/render timing trends across commits;
+2026-12-11T04:20:32.5543480Z - CPU/memory/hitch trends large enough to exceed hosted-runner noise;
+2026-12-11T04:20:32.5544070Z - Correctness under repeated lifecycle operations.
+2026-12-11T04:20:32.5544280Z 
+2026-12-11T04:20:32.5544430Z **What it cannot prove exactly:**
+2026-12-11T04:20:32.5547170Z - Physical iPad A/M-series absolute CPU/GPU speed;
+2026-12-11T04:20:32.5549070Z - Device thermals/throttling behavior under continuous sustained load;
+2026-12-11T04:20:32.5549770Z - Battery/energy impact with real hardware accuracy;
+2026-12-11T04:20:32.5551080Z - Exact real-device memory pressure under low-memory jetsam conditions;
+2026-12-11T04:20:32.5551620Z - Hardware/sensor/camera-specific latency and throughput;
+2026-12-11T04:20:32.5552050Z - Real physical cellular/Wi-Fi radio conditions.
+2026-12-11T04:20:32.5552250Z 
+2026-12-11T04:20:32.5645440Z ##[group]Run set +e
+2026-12-11T04:20:32.5645750Z [36;1mset +e[0m
+2026-12-11T04:20:32.5645910Z [36;1m{[0m
+2026-12-11T04:20:32.5646070Z [36;1m  df -h .[0m
+2026-12-11T04:20:32.5646280Z [36;1m  vm_stat[0m
+2026-12-11T04:20:32.5646540Z [36;1m  ps -axo pid,ppid,%cpu,%mem,etime,comm[0m
+2026-12-11T04:20:32.5646850Z [36;1m} > "$LOG_DIR/09-host-resources.log" 2>&1[0m
+2026-12-11T04:20:32.5647590Z [36;1mpython3 Scripts/CI/retain_app_intents_metadata.py --derived-data build/SimulatorDerivedData --output "$LOG_DIR/app-intents-metadata"[0m
+2026-12-11T04:20:32.5648140Z [36;1mif [ -f "$LOG_DIR/simulator-udid.txt" ]; then[0m
+2026-12-11T04:20:32.5648490Z [36;1m  SIMULATOR_UDID="$(cat "$LOG_DIR/simulator-udid.txt")"[0m
+2026-12-11T04:20:32.5648890Z [36;1m  python3 - "$SIMULATOR_UDID" <<'PY'[0m
+2026-12-11T04:20:32.5649160Z [36;1mimport os[0m
+2026-12-11T04:20:32.5649350Z [36;1mfrom pathlib import Path[0m
+2026-12-11T04:20:32.5649570Z [36;1mimport sys[0m
+2026-12-11T04:20:32.5649910Z [36;1mfrom Scripts.CI.stage_simulator_fixtures import run_bounded[0m
+2026-12-11T04:20:32.5650560Z [36;1mpredicate = 'process == "installd" OR process == "installcoordinationd" OR subsystem CONTAINS[c] "install" OR eventMessage CONTAINS[c] "com.itorah.chavrusachat"'[0m
+2026-12-11T04:20:32.5651410Z [36;1mresult = run_bounded(["xcrun", "simctl", "spawn", sys.argv[1], "log", "show", "--style", "compact", "--last", "5m", "--predicate", predicate], timeout_seconds=20.0)[0m
+2026-12-11T04:20:32.5651990Z [36;1moutput = result.stdout + result.stderr[0m
+2026-12-11T04:20:32.5652490Z [36;1mPath(os.environ["LOG_DIR"], "09-simulator-system.log").write_text("\n".join(output.splitlines()[-5000:]) + "\n", encoding="utf-8")[0m
+2026-12-11T04:20:32.5652940Z [36;1mPY[0m
+2026-12-11T04:20:32.5653150Z [36;1m  if [ -f "$LOG_DIR/bundle-id.txt" ]; then[0m
+2026-12-11T04:20:32.5653510Z [36;1m    BUNDLE_ID="$(cat "$LOG_DIR/bundle-id.txt")"[0m
+2026-12-11T04:20:32.5653870Z [36;1m    DATA_CONTAINER="$(python3 - "$SIMULATOR_UDID" "$BUNDLE_ID" <<'PY'[0m
+2026-12-11T04:20:32.5654210Z [36;1mimport sys[0m
+2026-12-11T04:20:32.5654560Z [36;1mfrom Scripts.CI.stage_simulator_fixtures import run_bounded[0m
+2026-12-11T04:20:32.5655230Z [36;1mresult = run_bounded(["xcrun", "simctl", "get_app_container", sys.argv[1], sys.argv[2], "data"], timeout_seconds=20.0)[0m
+2026-12-11T04:20:32.5655730Z [36;1mif result.returncode == 0:[0m
+2026-12-11T04:20:32.5656020Z [36;1m    print(result.stdout.strip())[0m
+2026-12-11T04:20:32.5656280Z [36;1mPY[0m
+2026-12-11T04:20:32.5656460Z [36;1m    )"[0m
+2026-12-11T04:20:32.5656700Z [36;1m    if [ -n "$DATA_CONTAINER" ]; then[0m
+2026-12-11T04:20:32.5657150Z [36;1m      cp "$DATA_CONTAINER/Library/Application Support/HanlinRuntime/v1/logs/shell-acceptance.json" \[0m
+2026-12-11T04:20:32.5657630Z [36;1m        "$LOG_DIR/shell-acceptance.json" 2>/dev/null || true[0m
+2026-12-11T04:20:32.5658080Z [36;1m      cp "$DATA_CONTAINER/Library/Application Support/HanlinRuntime/v1/logs/shell-runtime.log" \[0m
+2026-12-11T04:20:32.5658550Z [36;1m        "$LOG_DIR/shell-runtime.log" 2>/dev/null || true[0m
+2026-12-11T04:20:32.5659110Z [36;1m      cp "$DATA_CONTAINER/Library/Application Support/HanlinRuntime/v1/logs/mcp-acceptance.json" \[0m
+2026-12-11T04:20:32.5659630Z [36;1m        "$LOG_DIR/mcp-acceptance.json" 2>/dev/null || true[0m
+2026-12-11T04:20:32.5660090Z [36;1m      cp "$DATA_CONTAINER/Library/Application Support/HanlinRuntime/v1/logs/node-runtime.log" \[0m
+2026-12-11T04:20:32.5660600Z [36;1m        "$LOG_DIR/node-runtime.log" 2>/dev/null || true[0m
+2026-12-11T04:20:32.5661060Z [36;1m      find "$DATA_CONTAINER/Library/Application Support/HanlinRuntime/v1/packages/mcp" \[0m
+2026-12-11T04:20:32.5661660Z [36;1m        -name compatibility-report.json -type f -exec cp {} "$LOG_DIR/server-everything-compatibility-report.json" \; \[0m
+2026-12-11T04:20:32.5662160Z [36;1m        2>/dev/null || true[0m
+2026-12-11T04:20:32.5662410Z [36;1m    fi[0m
+2026-12-11T04:20:32.5662560Z [36;1m  fi[0m
+2026-12-11T04:20:32.5663260Z [36;1m  mkdir -p "$LOG_DIR/DiagnosticReports"[0m
+2026-12-11T04:20:32.5663560Z [36;1m  for diagnostic_root in \[0m
+2026-12-11T04:20:32.5663810Z [36;1m    "$HOME/Library/Logs/DiagnosticReports" \[0m
+2026-12-11T04:20:32.5664250Z [36;1m    "$HOME/Library/Developer/CoreSimulator/Devices/$SIMULATOR_UDID/data/Library/Logs/CrashReporter" \[0m
+2026-12-11T04:20:32.5665080Z [36;1m    "$HOME/Library/Developer/CoreSimulator/Devices/$SIMULATOR_UDID/data/Library/Logs/DiagnosticReports"; do[0m
+2026-12-11T04:20:32.5665530Z [36;1m    if [ -d "$diagnostic_root" ]; then[0m
+2026-12-11T04:20:32.5666030Z [36;1m      find "$diagnostic_root" -type f -newer "$LOG_DIR/launch-marker" -exec cp -p {} "$LOG_DIR/DiagnosticReports/" \; 2>/dev/null || true[0m
+2026-12-11T04:20:32.5666510Z [36;1m    fi[0m
+2026-12-11T04:20:32.5666720Z [36;1m  done[0m
+2026-12-11T04:20:32.5666920Z [36;1mfi[0m
+2026-12-11T04:20:32.5710260Z shell: /bin/bash -e {0}
+2026-12-11T04:20:32.5710480Z env:
+2026-12-11T04:20:32.5710960Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:32.5711340Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:32.5711570Z   CONFIGURATION: Debug
+2026-12-11T04:20:32.5723380Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:32.5723840Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:32.5724140Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:32.5724380Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:32.5724580Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:32.5724780Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:32.5724980Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:32.5725180Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:32.5725390Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:32.5725620Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:32.5725850Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:32.5728540Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:32.5731200Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:32.5731440Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:32.5731670Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:32.5731900Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:32.5734700Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:32.5737570Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:32.5737800Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:32.5738030Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:32.5738250Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:32.5738490Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:32.5738740Z ##[endgroup]
+2026-12-11T04:20:32.7911600Z {"schemaVersion": 1, "status": "NOT_FOUND", "scope": "Original compiler metadata only; no extraction or build pass inferred", "derivedData": "/Users/runner/work/hanlin-ai/hanlin-ai/build/SimulatorDerivedData", "files": []}
+2026-12-11T04:20:32.8038060Z ##[group]Run if [ ! -d "$LOG_DIR/ui-compact" ]; then
+2026-12-11T04:20:32.8038510Z [36;1mif [ ! -d "$LOG_DIR/ui-compact" ]; then[0m
+2026-12-11T04:20:32.8038790Z [36;1m  exit 0[0m
+2026-12-11T04:20:32.8039210Z [36;1mfi[0m
+2026-12-11T04:20:32.8039430Z [36;1mpython3 - <<'PY'[0m
+2026-12-11T04:20:32.8039650Z [36;1mimport json[0m
+2026-12-11T04:20:32.8039840Z [36;1mimport os[0m
+2026-12-11T04:20:32.8040050Z [36;1mfrom pathlib import Path[0m
+2026-12-11T04:20:32.8040430Z [36;1mfrom Scripts.CI.owned_simulator_receipts import verify_owned_simulator_creation[0m
+2026-12-11T04:20:32.8040900Z [36;1mfrom Scripts.CI.stage_simulator_fixtures import run_bounded[0m
+2026-12-11T04:20:32.8041210Z [36;1m[0m
+2026-12-11T04:20:32.8041430Z [36;1mlog = Path(os.environ["LOG_DIR"]) / "ui-compact"[0m
+2026-12-11T04:20:32.8041770Z [36;1mpath = log / "09-owned-simulator-cleanup.json"[0m
+2026-12-11T04:20:32.8042110Z [36;1mreceipt = {"schema_version": 1, "scope": "ui-compact",[0m
+2026-12-11T04:20:32.8042500Z [36;1m           "status": "REFUSED_UNVERIFIED", "commands": []}[0m
+2026-12-11T04:20:32.8042780Z [36;1mtry:[0m
+2026-12-11T04:20:32.8043000Z [36;1m    owner = verify_owned_simulator_creation([0m
+2026-12-11T04:20:32.8043380Z [36;1m        log, os.environ.get("GITHUB_RUN_ID"), os.environ.get("GITHUB_RUN_ATTEMPT"))[0m
+2026-12-11T04:20:32.8043960Z [36;1mexcept (OSError, ValueError, RuntimeError, KeyError, TypeError) as error:[0m
+2026-12-11T04:20:32.8044400Z [36;1m    receipt["error"] = str(error)[0m
+2026-12-11T04:20:32.8044810Z [36;1m    path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")[0m
+2026-12-11T04:20:32.8045310Z [36;1m    raise SystemExit("Compact simulator cleanup refused: creation ownership is not verified")[0m
+2026-12-11T04:20:32.8045800Z [36;1mreceipt.update({"ownership": owner, "status": "CLEANING"})[0m
+2026-12-11T04:20:32.8046230Z [36;1mpath.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")[0m
+2026-12-11T04:20:32.8046620Z [36;1mfor operation in ("shutdown", "delete"):[0m
+2026-12-11T04:20:32.8046960Z [36;1m    command = ["xcrun", "simctl", operation, owner["simulator"]][0m
+2026-12-11T04:20:32.8047390Z [36;1m    output = log / ("09-cleanup-" + operation + ".log")[0m
+2026-12-11T04:20:32.8047750Z [36;1m    try:[0m
+2026-12-11T04:20:32.8048060Z [36;1m        result = run_bounded(command, timeout_seconds=30.0)[0m
+2026-12-11T04:20:32.8048560Z [36;1m        output.write_text(result.stdout + result.stderr, encoding="utf-8")[0m
+2026-12-11T04:20:32.8048920Z [36;1m        exit_code = result.returncode[0m
+2026-12-11T04:20:32.8049200Z [36;1m    except OSError as error:[0m
+2026-12-11T04:20:32.8049540Z [36;1m        output.write_text(str(error) + "\n", encoding="utf-8")[0m
+2026-12-11T04:20:32.8049910Z [36;1m        exit_code = 127[0m
+2026-12-11T04:20:32.8050240Z [36;1m    receipt["commands"].append({"command": command, "exit_code": exit_code,[0m
+2026-12-11T04:20:32.8050700Z [36;1m                                "timeout_seconds": 30.0, "output": output.name})[0m
+2026-12-11T04:20:32.8051140Z [36;1m    path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")[0m
+2026-12-11T04:20:32.8051580Z [36;1m# An already-shutdown device may reject shutdown; retain that raw[0m
+2026-12-11T04:20:32.8052090Z [36;1m# status while independently checking the exact owned UUID's delete.[0m
+2026-12-11T04:20:32.8052570Z [36;1mdeleted = receipt["commands"][-1]["exit_code"] == 0[0m
+2026-12-11T04:20:32.8053010Z [36;1mreceipt["status"] = "DELETED" if deleted else "DELETE_FAILED"[0m
+2026-12-11T04:20:32.8053490Z [36;1mpath.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")[0m
+2026-12-11T04:20:32.8053860Z [36;1mraise SystemExit(0 if deleted else 1)[0m
+2026-12-11T04:20:32.8054100Z [36;1mPY[0m
+2026-12-11T04:20:32.8096290Z shell: /bin/bash -e {0}
+2026-12-11T04:20:32.8096550Z env:
+2026-12-11T04:20:32.8096810Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:32.8097050Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:32.8097730Z   CONFIGURATION: Debug
+2026-12-11T04:20:32.8097980Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:32.8098280Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:32.8098700Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:32.8099010Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:32.8099260Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:32.8099480Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:32.8099700Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:32.8099930Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:32.8100210Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:32.8100500Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:32.8100700Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:32.8103130Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:32.8105860Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:32.8106150Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:32.8106430Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:32.8106640Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:32.8109540Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:32.8112280Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:32.8112550Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:32.8112790Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:32.8113040Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:32.8113310Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:32.8113570Z ##[endgroup]
+2026-12-11T04:20:32.8922830Z ##[group]Run actions/upload-artifact@v7.0.2
+2026-12-11T04:20:32.8923150Z with:
+2026-12-11T04:20:32.8923360Z   name: AI_Hanlin-iOS26-simulator-smoke-logs
+2026-12-11T04:20:32.8923790Z   path: simulator-logs
+build/acceptance
+build/chat-motion-ui-evidence
+
+2026-12-11T04:20:32.8924200Z   if-no-files-found: error
+2026-12-11T04:20:32.8924440Z   retention-days: 14
+2026-12-11T04:20:32.8924700Z   compression-level: 6
+2026-12-11T04:20:32.8924930Z   overwrite: false
+2026-12-11T04:20:32.8925140Z   include-hidden-files: false
+2026-12-11T04:20:32.8925340Z   archive: true
+2026-12-11T04:20:32.8925510Z env:
+2026-12-11T04:20:32.8925710Z   PROJECT_PATH: AI_HLY.xcodeproj
+2026-12-11T04:20:32.8925980Z   SCHEME_NAME: AI_HLY
+2026-12-11T04:20:32.8926220Z   CONFIGURATION: Debug
+2026-12-11T04:20:32.8926490Z   DERIVED_DATA_PATH: build/SimulatorDerivedData
+2026-12-11T04:20:32.8926780Z   CLONED_PACKAGES_PATH: build/SourcePackages
+2026-12-11T04:20:32.8927120Z   LOG_DIR: simulator-logs
+2026-12-11T04:20:32.8927390Z   IOS_DEPLOYMENT_TARGET: 27.0
+2026-12-11T04:20:32.8927630Z   FAST_VALIDATION_ONLY: false
+2026-12-11T04:20:32.8927880Z   NATIVESCRIPT_POC_ONLY: false
+2026-12-11T04:20:32.8928130Z   SIMULATOR_E2E_ONLY: false
+2026-12-11T04:20:32.8928340Z   RUN_FULL_VALIDATION: false
+2026-12-11T04:20:32.8928590Z   RUN_NATIVESCRIPT_DEPENDENCIES: false
+2026-12-11T04:20:32.8928880Z   RUN_RUNTIME_HOST: false
+2026-12-11T04:20:32.8929320Z   RUN_SIMULATOR_UNIT: true
+2026-12-11T04:20:32.8931960Z   SIMULATOR_UNIT_FILTER: AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances,AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect,AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents,AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore,AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension,AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:32.8934640Z   RUN_SIMULATOR_SCRIPTING_ACCEPTANCE: false
+2026-12-11T04:20:32.8934900Z   RUN_SIMULATOR_TARGETED_UI: false
+2026-12-11T04:20:32.8935180Z   SIMULATOR_UI_FILTER: 
+2026-12-11T04:20:32.8935410Z   STAGE_SCRIPTUI_FIXTURES: false
+2026-12-11T04:20:32.8938210Z   SIMULATOR_BUILD_FOR_TESTING_ARGS: -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances -only-testing:AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect -only-testing:AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents -only-testing:AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension -only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence
+2026-12-11T04:20:32.8941190Z   RUN_SIMULATOR_SHELL_ACCEPTANCE: false
+2026-12-11T04:20:32.8941470Z   RUN_SIMULATOR_MCP_ACCEPTANCE: false
+2026-12-11T04:20:32.8941710Z   RUN_SIMULATOR_SMOKE_LAUNCH: false
+2026-12-11T04:20:32.8941980Z   RUN_SIMULATOR_NATIVESCRIPT_POC: false
+2026-12-11T04:20:32.8942270Z   RUN_RUNTIME_TOOLING_FULL_ACCEPTANCE: false
+2026-12-11T04:20:32.8942510Z ##[endgroup]
+2026-12-11T04:20:33.0816940Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-11T04:20:33.0820140Z The least common ancestor is /Users/runner/work/hanlin-ai/hanlin-ai. This will be the root directory of the artifact
+2026-12-11T04:20:33.0821020Z With the provided path, there will be 26 files uploaded
+2026-12-11T04:20:33.0827230Z Artifact name is valid!
+2026-12-11T04:20:33.0829850Z Root directory input is valid!
+2026-12-11T04:20:33.4603520Z Uploading artifact: AI_Hanlin-iOS26-simulator-smoke-logs.zip
+2026-12-11T04:20:33.4630140Z Beginning upload of artifact content to blob storage
+2026-12-11T04:20:33.9589290Z Uploaded bytes 47047
+2026-12-11T04:20:34.0383960Z Finished uploading artifact content to blob storage!
+2026-12-11T04:20:34.0390880Z SHA256 digest of uploaded artifact is 4af6dfdc93bdb00bd94c57df7acb5204e56a47764a1739149d496d685ae570dd
+2026-12-11T04:20:34.0392730Z Finalizing artifact upload
+2026-12-11T04:20:34.5974490Z Artifact AI_Hanlin-iOS26-simulator-smoke-logs successfully finalized. Artifact ID 16486825428
+2026-12-11T04:20:34.5976890Z Artifact AI_Hanlin-iOS26-simulator-smoke-logs has been successfully uploaded! Final size is 47047 bytes. Artifact ID is 16486825428
+2026-12-11T04:20:34.5984390Z Artifact download URL: https://github.com/davidpovarsky/hanlin-ai/actions/runs/48712239622/artifacts/16486825428
+2026-12-11T04:20:34.6151030Z Post job cleanup.
+2026-12-11T04:20:34.7356860Z [command]/opt/homebrew/bin/git version
+2026-12-11T04:20:34.7488830Z git version 2.56.1
+2026-12-11T04:20:34.7515730Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5790e4f4-4a32-4417-a122-933243d9381c/.gitconfig'
+2026-12-11T04:20:34.7523830Z Temporarily overriding HOME='/Users/runner/work/_temp/5790e4f4-4a32-4417-a122-933243d9381c' before making global git config changes
+2026-12-11T04:20:34.7525330Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-11T04:20:34.7528640Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/hanlin-ai/hanlin-ai
+2026-12-11T04:20:34.7635690Z Removing SSH command configuration
+2026-12-11T04:20:34.7642680Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-11T04:20:34.7761040Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-11T04:20:34.9349770Z Removing HTTP extra header
+2026-12-11T04:20:34.9355350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-11T04:20:34.9453460Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-11T04:20:35.0937930Z Removing includeIf entries pointing to credentials config files
+2026-12-11T04:20:35.0943510Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-11T04:20:35.1028600Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-11T04:20:35.1030270Z includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-11T04:20:35.1033510Z includeif.gitdir:/github/workspace/.git.path
+2026-12-11T04:20:35.1034700Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T04:20:35.1044820Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path
+2026-12-11T04:20:35.1180400Z /Users/runner/work/_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:20:35.1197010Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-bf096a05\-9656\-453e\-909d\-7cebcae36070\.config
+2026-12-11T04:20:35.1341490Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path
+2026-12-11T04:20:35.1464460Z /Users/runner/work/_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:20:35.1491500Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/hanlin-ai/hanlin-ai/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-bf096a05\-9656\-453e\-909d\-7cebcae36070\.config
+2026-12-11T04:20:35.1588530Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-11T04:20:35.1664520Z /github/runner_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:20:35.1670520Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-bf096a05\-9656\-453e\-909d\-7cebcae36070\.config
+2026-12-11T04:20:35.1768140Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-11T04:20:35.1883720Z /github/runner_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config
+2026-12-11T04:20:35.1895900Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-bf096a05\-9656\-453e\-909d\-7cebcae36070\.config
+2026-12-11T04:20:35.2260650Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-11T04:20:35.3724920Z Removing credentials config '/Users/runner/work/_temp/git-credentials-bf096a05-9656-453e-909d-7cebcae36070.config'
+2026-12-11T04:20:35.3854230Z Cleaning up orphan processes
+2026-12-11T04:20:37.1789410Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -33,7 +33,7 @@ public struct HanlinNativePresentationView: View {
                     return actionBuilder(.init(context: context, actionID: target,
                         nonce: UUID().uuidString, desiredValue: !isOn), nil, label)
                 }) { target, role, label in
-                    guard context.actions.contains(where: { $0.id == target && $0.kind == .expoCallback }) else {
+                    guard context.actions.contains(where: { $0.id == target && ($0.kind == .expoCallback || $0.kind == .reload) }) else {
                         return AnyView(label.disabled(true))
                     }
                     return actionBuilder(.init(context: context, actionID: target, nonce: UUID().uuidString), role, label)

@@ -1,0 +1,263 @@
+{
+  "title": "Existing native Expo reload button source correction",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "repository": "davidpovarsky/hanlin-ai",
+  "baseCommit": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+  "scope": "Two existing files, isolated unreferenced source for Root integration.",
+  "taskBasis": [
+    "1221079871767235 W2 native interactive MiniApp Snippets",
+    "1221233946586333 A16 existing native Presentation executor/view reuse",
+    "1220636669052920 Presentation SDK original rendering/state/result ownership"
+  ],
+  "authorization": "Root explicitly authorized isolated PR53 source-only correction and coordinates canonical a029/2ce owners. Source and Share confirmed no overlapping writer. No canonical branch application claimed.",
+  "finding": "The program validator and native executor support declared Expo reload; the original ordinary Button builder disabled it by admitting only expoCallback.",
+  "change": "Only the ordinary Button predicate now accepts matching expoCallback or reload; original command/role/nonce/label retained.",
+  "preserved": [
+    "Toggle remains callback-only; undeclared and other action kinds remain disabled.",
+    "All other view bytes, original compiler/executor/state/revision/nonce/confirmation/cancellation and AppIntent implementations remain exact.",
+    "All five old test methods/imports/private helpers remain byte-exact. One method is inserted before the old helpers; suite now six methods, all NOT_RUN.",
+    "Rich OpenUI share-only guard and unavailable public prepared-tree API remain unchanged. No general rich-Snippet capability, new renderer, catalog or JS engine claim.",
+    "PR50 and standalone SDK source remain unchanged."
+  ],
+  "products": [
+    {
+      "key": "product",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "gitBlob": "3406983a80355d60211b79cf6085ef3449e9e333",
+      "bytes": 21806,
+      "sha256": "946681bb9c8c7a1e9eea3949310a0b874bd17804185464488b8247647d7917c5",
+      "actual": true,
+      "fullReadbackExact": true
+    },
+    {
+      "key": "test",
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+      "actual": true,
+      "fullReadbackExact": true
+    }
+  ],
+  "patch": {
+    "gitBlob": "ef1eb2f5dae5bf81f80da4ade030e57fe9d2d4d1",
+    "bytes": 8337,
+    "sha256": "854e846fd729d3da33b953321c1f4dc7bfa787765010e72cc9b98bfeb74c86e1"
+  },
+  "wholeInverses": [
+    {
+      "key": "product",
+      "offsetUTF8": 1640,
+      "old": "                }) { target, role, label in\n                    guard context.actions.contains(where: { $0.id == target && $0.kind == .expoCallback }) else {",
+      "new": "                }) { target, role, label in\n                    guard context.actions.contains(where: { $0.id == target && ($0.kind == .expoCallback || $0.kind == .reload) }) else {",
+      "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "original": {
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "base": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+        "sha": "8ec59ba8adddb408840f11011771ab63aaea5ce5",
+        "bytes": 21782,
+        "sha256": "1882e9fdb6f3caca20b5e79c82d0056d38902bb7f42fcc77bc00d3ebe8eaef40"
+      },
+      "candidate": {
+        "key": "product",
+        "path": "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+        "gitBlob": "3406983a80355d60211b79cf6085ef3449e9e333",
+        "bytes": 21806,
+        "sha256": "946681bb9c8c7a1e9eea3949310a0b874bd17804185464488b8247647d7917c5",
+        "actual": true,
+        "fullReadbackExact": true
+      },
+      "oldBytes": 157,
+      "newBytes": 181,
+      "wholeReverseExact": true
+    },
+    {
+      "key": "test",
+      "offsetUTF8": 13021,
+      "old": "",
+      "new": "    func testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence() throws {\n        try withStore { store in\n            let identity = try makeIdentity()\n            let declaration = HanlinNativePresentationMetadata(engine: .expo,\n                sourcePath: \"native/reload.json\", sourceFormat: \"expo-layout\",\n                actions: [.init(id: \"refresh\", kind: .reload), .init(id: \"choose\", kind: .expoCallback)])\n            let source = \"\"\"\n                (props, environment) => React.createElement(VStack, {},\n                  React.createElement(Button, {\n                    target: \"refresh\",\n                    onPress: () => { throw new Error(\"Reload must not call onPress\"); }\n                  }, React.createElement(Text, {}, \"Refresh\")),\n                  React.createElement(Button, {\n                    target: \"choose\",\n                    onPress: () => {\n                      const count = (props.count || 0) + 1;\n                      return { ...props, count, __hanlinPresentationEffect: { output: { count } } };\n                    }\n                  }, React.createElement(Text, {}, \"Choose\")),\n                  React.createElement(Toggle, {\n                    target: \"refresh\", isOn: false,\n                    onIsOnChange: () => { throw new Error(\"Reload is not a Boolean action\"); }\n                  }, React.createElement(Text, {}, \"Unsupported reload toggle\")),\n                  React.createElement(Button, { target: \"undeclared\" },\n                    React.createElement(Text, {}, \"Undeclared\"))\n                )\n                \"\"\"\n            let program = try HanlinWidgetCompiler.preparePresentation(declaration,\n                files: [\"native/reload.json\": Data(source.utf8)])\n            XCTAssertEqual(program.actions, declaration.actions)\n            _ = try publish(program, identity: identity, store: store)\n            let request = HanlinNativePresentationRequest(identity: identity, kind: .snippet,\n                actionName: \"search\", requiresConfirmation: true)\n\n            func commands(_ execution: HanlinNativePresentationExecution) -> [HanlinWidgetActionCommand] {\n                var captured: [HanlinWidgetActionCommand] = []\n                let view = HanlinNativePresentationView(prepared: execution.prepared) { command, role, label in\n                    XCTAssertNil(role)\n                    captured.append(command)\n                    return label\n                }\n                // The original Expo renderer calls its builders while preparing\n                // the tree. This exercises the presentation adapter, not a system tap.\n                _ = view.body\n                XCTAssertEqual(captured.map(\\.actionID), [\"refresh\", \"choose\"])\n                return captured\n            }\n\n            let initial = try HanlinNativePresentationExecutor.prepare(request, store: store)\n            guard case let .expo(_, context) = initial.prepared else {\n                return XCTFail(\"Expected the original Expo native presentation\")\n            }\n            let initialCommands = commands(initial)\n            let reload = try XCTUnwrap(initialCommands.first { $0.actionID == \"refresh\" })\n            XCTAssertEqual(reload.context, context)\n            XCTAssertEqual(reload.target, \"refresh\")\n            XCTAssertFalse(reload.nonce.isEmpty)\n            XCTAssertNil(reload.desiredValue)\n            XCTAssertNil(reload.parameters)\n            let intent = try HanlinNativePresentationActionIntent(command: reload)\n            let transported = try JSONDecoder().decode(HanlinWidgetActionCommand.self,\n                from: Data(intent.commandJSON.utf8))\n            XCTAssertEqual(transported, reload)\n\n            let refreshed = try HanlinNativePresentationExecutor.prepare(request, store: store, action: transported)\n            XCTAssertEqual(refreshed.revision, initial.revision + 1)\n            XCTAssertFalse(refreshed.hasOutput)\n            XCTAssertEqual(try HanlinNativePresentationExecutor.prepare(request, store: store,\n                action: transported).revision, refreshed.revision)\n            let staleChoice = try XCTUnwrap(initialCommands.first { $0.actionID == \"choose\" })\n            XCTAssertThrowsError(try HanlinNativePresentationExecutor.prepare(request, store: store,\n                action: staleChoice)) { error in\n                guard case HanlinNativePresentationError.staleAction = error else {\n                    return XCTFail(\"Expected the original stale-revision fence, got \\(error)\")\n                }\n            }\n\n            let choice = try XCTUnwrap(commands(refreshed).first { $0.actionID == \"choose\" })\n            let chosen = try HanlinNativePresentationExecutor.prepare(request, store: store, action: choice)\n            XCTAssertEqual(chosen.revision, refreshed.revision + 1)\n            XCTAssertTrue(chosen.hasOutput)\n            let currentReload = try XCTUnwrap(commands(chosen).first { $0.actionID == \"refresh\" })\n            let current = try HanlinNativePresentationExecutor.prepare(request, store: store, action: currentReload)\n            XCTAssertEqual(current.revision, chosen.revision + 1)\n            XCTAssertTrue(current.hasOutput)\n            XCTAssertEqual(try HanlinNativePresentationExecutor.confirm(request, revision: current.revision,\n                store: store), .object([\"count\": .integer(1)]))\n            XCTAssertThrowsError(try HanlinNativePresentationExecutor.prepare(request, store: store,\n                action: currentReload)) { error in\n                guard case HanlinNativePresentationError.sessionEnded = error else {\n                    return XCTFail(\"Expected the original completed-session fence, got \\(error)\")\n                }\n            }\n\n            let cancelled = HanlinNativePresentationRequest(identity: identity, kind: .snippet,\n                actionName: \"search\", requiresConfirmation: true)\n            let cancellable = try HanlinNativePresentationExecutor.prepare(cancelled, store: store)\n            let cancelledReload = try XCTUnwrap(commands(cancellable).first { $0.actionID == \"refresh\" })\n            try HanlinNativePresentationExecutor.cancel(cancelled, store: store)\n            XCTAssertThrowsError(try HanlinNativePresentationExecutor.prepare(cancelled, store: store,\n                action: cancelledReload)) { error in\n                guard case HanlinNativePresentationError.sessionEnded = error else {\n                    return XCTFail(\"Expected the original cancellation fence, got \\(error)\")\n                }\n            }\n        }\n    }\n\n",
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "original": {
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "base": "87a53f1d74dc774ef6893898abfa64e360f235c8",
+        "sha": "4e353a9b24fb442795aa8848b72b45cc8de45e76",
+        "bytes": 15032,
+        "sha256": "9f6ed98b57d2f7a5f213354ac82f45301e22e7304bedbb206ad4325c1ebd7436"
+      },
+      "candidate": {
+        "key": "test",
+        "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+        "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+        "bytes": 21606,
+        "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+        "actual": true,
+        "fullReadbackExact": true
+      },
+      "oldBytes": 0,
+      "newBytes": 6574,
+      "wholeReverseExact": true
+    }
+  ],
+  "checks": {
+    "productDeltaBytes": 24,
+    "testInsertionBytes": 6574,
+    "oldMethodCount": 5,
+    "newMethodCount": 6,
+    "wholeForwardAndReverseExact": true,
+    "strictTwoHunkPatchExact": true,
+    "methodsImportsHelpersExact": true,
+    "metadataMethod": "Pure in-memory byte/hash comparisons; no source import, AST, compiler or runtime execution."
+  },
+  "readset": [
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinWidgetProgram.swift",
+      "gitBlob": "2ab1d53c777cb238d419106db46dabcf29b83c25",
+      "bytes": 5834,
+      "sha256": "1553704463c32e72e07fc6b6c1464df286e01d65c003fd6cb9bdb5e6170cb77a",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/HanlinWidgetCompiler.swift",
+      "gitBlob": "f5e4a69fdf3f870010ce2d8b4524ee426f5aba30",
+      "bytes": 33123,
+      "sha256": "d0bfc83db099556185b8ce8eade9c78d881e97c489658c6dee7371f37aa7fe84",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinNativePresentation.swift",
+      "gitBlob": "2698b167b6b404ca8042baed66dbac782274c1e7",
+      "bytes": 40848,
+      "sha256": "928a300287c511cb836bd265938e15ed3e51a146ee62fd93b9fd8ddc3f424272",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinPreparedWidget.swift",
+      "gitBlob": "1f425879b377f498d87b0a003beb76a20df2176c",
+      "bytes": 22385,
+      "sha256": "2f5d6bb254f929c68f762120332ac8b6980b62192b21a16b438ba3f13586a777",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/HanlinWidgetActionExecutor.swift",
+      "gitBlob": "2f989f292b90affeb6b84462e6ef53bcc13afb6d",
+      "bytes": 11028,
+      "sha256": "0750b1198da00f65e00543d4372bbd1dfc3516c0282de05579c6be3e6489f200",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/ViewRenderer.swift",
+      "gitBlob": "9bd82688d8d7e9ee34359e26f6c4f8102553e72f",
+      "bytes": 6749,
+      "sha256": "3060507b885276d669029357bedbbc58595e3892d7b5d9192329ad051b19d543",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinExpoRuntime/Sources/HanlinExpoWidgetNative/HanlinExpoWidgetNative.swift",
+      "gitBlob": "072345a6bb057b6b4f143cb5e29af65156f25d6b",
+      "bytes": 1898,
+      "sha256": "c1d9a7d74560b4cd5d598541142f8b43acf62b594b72946f9ad9b3f076c68fe0",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativeWidgetRendererTests.swift",
+      "gitBlob": "a31d74347f7b30bae32708022ba463eaa9bfa797",
+      "bytes": 31681,
+      "sha256": "10459d521834d0070dc827246fb694fcdcc6bb0cff3af67df46be7c42a322251",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinWidgetCompiler/Resources/prepare-widget.js",
+      "gitBlob": "75d2d98dc381d07a37a6a83e13c3214b64813c9e",
+      "bytes": 11782,
+      "sha256": "5053e0587036008a1ae85d24b4d469271d5f6c880e1a1244e752ec436b32813c",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2",
+      "fullBodyRead": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/ExpoWidgets/HanlinExpoWidgetsRuntime.swift",
+      "gitBlob": "cb3be1bec3e7e3d9e0288ce58b15a85d54333ebc",
+      "bytes": 5638,
+      "sha256": "cf2b278230ac56365825094e6c6360a386a7ff7c507a6684196ab8c5726038c0",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptExtensions/Resources/ExpoWidgets.bundle",
+      "gitBlob": "c6348eea875de9c0a1eff71f79de2ae4d54c7378",
+      "bytes": 102063,
+      "sha256": "cad96de7b40d7ae2a5234af49fecdb06e30eb44da062e5ae32dc68bd751e7a00",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/HanlinExpoWidgetInteractions.swift",
+      "gitBlob": "7e44a2dcc67ef13c1888d508efaed18cca3fa921",
+      "bytes": 527,
+      "sha256": "b021f04ed6dfff4b8191d14c9d2749fc9169033f9d6b3255bc23dd9aa9ad3604",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Packages/HanlinPlatform/Sources/HanlinScriptContracts/Resources/HanlinExpoWidgetInteractions.js",
+      "gitBlob": "92605f4f9f041bad3cd22ba5682c7123fd7322b6",
+      "bytes": 3936,
+      "sha256": "b61f368b89370868cd75562fce1c0ae693797687193559311d286900a9408f00",
+      "fullBodyRead": true
+    }
+  ],
+  "hostActions": 0,
+  "refChanges": 0,
+  "test": {
+    "method": "testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+    "behavior": "Original compiler + published artifact + native presentation view body + ActionIntent encoding + executor. Exact refresh/choose commands; no reload Toggle/undeclared Button command. Reload skips a throwing callback, advances the acknowledged revision once, preserves nonce replay and rejects an old callback. Fresh callback output remains count 1 through reload/confirmation; completed and independently cancelled sessions reject further reload.",
+    "baseline": {
+      "product": "8ec59ba8adddb408840f11011771ab63aaea5ce5",
+      "test": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "expected": "Fails captured command equality and XCTUnwrap(refresh), because original view disables reload.",
+      "actual": "NOT_RUN",
+      "excluded": "Missing input, compiler error, runtime setup failure or unrelated exception is not the intended red distinction."
+    },
+    "candidate": {
+      "product": "3406983a80355d60211b79cf6085ef3449e9e333",
+      "test": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "expected": "New method passes and original five methods remain required.",
+      "actual": "NOT_RUN"
+    },
+    "route": {
+      "project": "AI_HLY.xcodeproj",
+      "scheme": "AI_HLY",
+      "target": "AI_HLYTests",
+      "testHost": "$(BUILT_PRODUCTS_DIR)/AI_Hanlin.app/AI_Hanlin",
+      "environment": {
+        "HANLIN_UNIT_TEST_HOST": "1"
+      },
+      "focusedSelector": "-only-testing:AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence",
+      "suiteSelector": "-only-testing:AI_HLYTests/HanlinNativePresentationTests",
+      "membership": "Original project uses AI_HLYTests synchronized source group without exceptions and original shared AI_HLY scheme registers this unit-test target.",
+      "actualDestination": null,
+      "compiledDiscovery": null,
+      "executionAuthority": null,
+      "note": "Root must bind exact source pair and existing app-hosted Apple build/test route. No runner is created or invoked."
+    },
+    "directViewBoundary": "Original Expo renderer invokes child builders synchronously while preparing the tree. Evaluating view.body is an adapter command test, not a mounted system Snippet, UI tap, actual AppIntent.perform against the default shared store, or next-Shortcut delivery.",
+    "swiftCompile": "NOT_RUN",
+    "nativeSuite": "NOT_RUN",
+    "appleSnippetUI": "NOT_RUN",
+    "nextShortcutAction": "NOT_RUN",
+    "originalResourceJoin": "Original ExpoWidgets.bundle supplies React.createElement, Button/onButtonPress, Toggle/ToggleView, Text and VStack; native runtime loads that resource plus original Toggle interactions. Both JS sources were inspected only. The existing Toggle adapter requires unique Toggle targets and Boolean isOn; the fixture has one such Toggle. The same declared refresh target on an ordinary Button exercises each adapter independently."
+  },
+  "diagnostic": {
+    "metadataOnlyCallsAbortedBeforeDispatch": 4,
+    "consequence": "No host/source mutation; both operative products unchanged."
+  }
+}

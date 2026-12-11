@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "status": "CLEAR_SOURCE_ONLY",
+  "reviewer": "/root/shortcuts_source",
+  "baseCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+  "repository": "davidpovarsky/hanlin-ai",
+  "original": {
+    "path": "Scripts/CI/affected-validation-map.json",
+    "gitBlob": "8d58d482d5d3763724dbd73a4580513c80d67980",
+    "bytes": 192084,
+    "sha256": "541b146d27c9969492bbf3ac3b7953bc911850fbe6649859b142fa2c075f90ba"
+  },
+  "candidate": {
+    "path": "Scripts/CI/affected-validation-map.json",
+    "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+    "bytes": 192196,
+    "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65"
+  },
+  "delta": {
+    "insertions": [
+      {
+        "needle": "        \"AI_HLYTests/HanlinNativePresentationTests.swift\",\n",
+        "count": 1,
+        "bytes": 59,
+        "offset": 180966
+      },
+      {
+        "needle": "        \"AI_HLYTests/HanlinNativePresentationTests\",\n",
+        "count": 1,
+        "bytes": 53,
+        "offset": 181516
+      }
+    ],
+    "counts": {
+      "beforePatterns": 6,
+      "afterPatterns": 7,
+      "beforeSuites": 3,
+      "afterSuites": 4,
+      "beforeComponentCount": 118,
+      "afterComponentCount": 118
+    },
+    "wholeReverseExact": true,
+    "onlyParsedChanges": [
+      "components.original_widget_contracts.patterns[1]",
+      "components.original_widget_contracts.unit_suites[1]"
+    ],
+    "positionalIntermediateHashesExact": true,
+    "strictPatch": {
+      "hunks": 2,
+      "added": 2,
+      "removed": 0,
+      "wholeCandidateExact": true
+    }
+  },
+  "selectors": [
+    "AI_HLYTests/HanlinNativePresentationTests/testNativeSnippetHasIndependentDurableSessionsWithoutWidgetInstances",
+    "AI_HLYTests/HanlinNativePresentationTests/testTranslationUsesOriginalAsyncAPIAndReturnsNativeFinishEffect",
+    "AI_HLYTests/HanlinNativePresentationTests/testOriginalDynamicIslandCapturesAllSevenNativeRegionsAndFunctionComponents",
+    "AI_HLYTests/HanlinNativePresentationTests/testNativePresentationRejectsRemovedGenerationAndDifferentProductStore",
+    "AI_HLYTests/HanlinNativePresentationTests/testExpoLayoutEntryUsesItsDeclaredFormatRegardlessOfFileExtension",
+    "AI_HLYTests/HanlinNativePresentationTests/testExpoReloadButtonUsesOriginalConfirmedSnippetActionAndKeepsToggleFence"
+  ],
+  "boundaries": {
+    "sourceReviewOnly": true,
+    "plannerExecuted": false,
+    "compilerExecuted": false,
+    "testsExecuted": false,
+    "hostAccess": false,
+    "refMutation": false,
+    "workflowDispatched": false
+  },
+  "readset": [
+    {
+      "path": ".github/workflows/build-ios26-unsigned-ipa.yml",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "0db884a7fcf4e5da8687bc52e48947276dc30b8d",
+      "bytes": 229248,
+      "sha256": "1fb88fd746b34e708a21aa22728c3799cbd55c9f76d0c548c9218d432914df1a",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "Scripts/CI/plan_affected_validation.py",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "785f552ff69a9c6a30f8a6df68416310a7534d86",
+      "bytes": 87769,
+      "sha256": "7976ee307321bd353c0266f761303dc9df835a4599588cac36f8c3c71db04e48",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "Scripts/CI/verify_selected_tests.py",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "b19ac545b8ef1310456318c3b47076e01fa01779",
+      "bytes": 2000,
+      "sha256": "4ae4a28934341461b364a9b83fb891ca214da64cf3046635278fb4e6837caad5",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "Scripts/CI/current_unit_xctestrun.py",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "21af208a965ea8081019289a640eff488ec104c0",
+      "bytes": 21135,
+      "sha256": "271a7dedf2a7026f49efdbf7d5e7f0492d88d6ee90aee36d859a33f2221147a6",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "Scripts/CI/simulator_test_allowance.py",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "44f2b71c0befe0e954af6461a1c7ad1a647cebc3",
+      "bytes": 670,
+      "sha256": "f2ce6df6635099b9b71f64ded12617a67b62f267f1e5502eecd0de8d49afc857",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "5381bfbe3d5cb328c523b813b5f6da582b497c6c",
+      "bytes": 21606,
+      "sha256": "352b107e46843f5aac4411633f802475f082bfe7f86886839a19175e7a8fadd6",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/project.pbxproj",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "5c8241616dc2e74f223537818196c88b46fc508c",
+      "bytes": 341932,
+      "sha256": "0cdfeb87faa4fd33f6fb8a4787d70c0c34939cbfefb1f099e0f66547ab0f98c2",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "AI_HLY.xcodeproj/xcshareddata/xcschemes/AI_HLY.xcscheme",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "955191a3ac9879d198999af6cd4810518a10ec89",
+      "bytes": 5513,
+      "sha256": "1a37dc5e015ee2e29e873f3e6d6035d6e933ec4eb27848c1263e51c9958af480",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "Scripts/CI/Tests/test_affected_validation.py",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "d41a465759da26b7b07c0fd4da12caadc43d21d7",
+      "bytes": 113337,
+      "sha256": "a5669b47f70ef56075ab9ca27f48a1495709303704440eb69f872f89709c37d9",
+      "fullFetchHashVerified": true
+    },
+    {
+      "path": "Scripts/CI/Tests/test_verify_selected_tests.py",
+      "ref": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+      "gitBlob": "778f608900f07de2266e779c0f567d30c4f95c1a",
+      "bytes": 2463,
+      "sha256": "3ac4fd4d4ac7179d06d6c8b493250828361f71811ddb031d6f69343fb5b7df8b",
+      "fullFetchHashVerified": true
+    }
+  ],
+  "findings": [
+    "NO_BLOCKING_SCOPED_SOURCE_FINDING",
+    "The whole prior 192084-byte map is recovered by removing the two unique inserted lines; both arrays preserve all prior values and order.",
+    "The unmapped-path guard precedes exact-selector routing, so the path registration repairs coverage while preserving the guard.",
+    "The suite registration also makes ordinary affected-validation selection aware of the existing app-hosted suite; direct_validation_groups and all118 components remain otherwise exact.",
+    "All6 requested selectors identify distinct existing XCTest methods in current test5381; there are no XCTSkip or XCTExpectFailure declarations in that source.",
+    "Existing planner emits6 original build-for-testing selector arguments and a comma-separated6-method unit filter; workflow splits it back to6 test-without-building arguments.",
+    "Existing current-unit admission requires exact source/run/selector/toolchain context and rechecks the generated descriptor, original app/test products and owned simulator before execution.",
+    "Existing b19 result verifier requires presence of each requested method in actual Test Case nodes; skipped or absent nodes do not count. Failed nodes count as execution, with the original xcodebuild status retained by the workflow and causing failure.",
+    "Original project5c824 uses the AI_HLYTests synchronized group without a test-file exception; scheme95519 registers AI_HLYTests and original unit-host mode. This is source membership, not compiled discovery.",
+    "All25 declared workflow inputs and29 original job-condition/limit literals in the author receipt match workflow0db. The6 exact method arguments are nonempty/distinct and match the current original test definitions."
+  ],
+  "qualifications": [
+    "This does not prove current compilation, test discovery, selector acceptance or6 passing native cases; all execution remains NOT_RUN.",
+    "The unchanged b19 verifier is an execution-presence gate, not an exact-total, uniqueness or expected-failure policy. It allows Passed,Failed,Expected Failure nodes and supports older result identifiers without a bundle prefix.",
+    "Current6 methods declare no expected-failure or skip API; no result schema or acceptance rule is changed by this map-only patch.",
+    "The current-unit allowance remains300seconds for these selectors; the unrelated long-job660second exception is not selected.",
+    "No compare-base shortcut, no-impact exemption, planner alteration, workflow change, control change or product/test-source mutation is included.",
+    "Author source-write-boundary58ae is preserved with its actual dependency mutation/custody caveats. This bounded map/selection review does not independently requalify every upstream/producer source in its extended readset or turn transformed dependencies into static Git source equivalence. Actual resolution, source diff and built-product receipts remain required."
+  ],
+  "authorArtifactMembership": {
+    "payloads": [
+      {
+        "path": "Scripts/CI/affected-validation-map.json",
+        "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+        "bytes": 192196,
+        "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65",
+        "actualCreatedAndFullReadback": true,
+        "independentFullFetchExact": true
+      },
+      {
+        "path": "SOURCE.patch",
+        "gitBlob": "078f309fbc68b542b3e82520ef21000441190bfb",
+        "bytes": 1007,
+        "sha256": "15bc3df1fd7a8ac576bc219fc18e9c31926402a858212b7ac0483cf2f2849852",
+        "actualCreatedAndFullReadback": true,
+        "independentFullFetchExact": true
+      },
+      {
+        "path": "SOURCE-ROUTE-RECEIPT.json",
+        "gitBlob": "d18e60e934364ddddf63323deb7cfb195dcbf896",
+        "bytes": 59070,
+        "sha256": "11a5716713b271ced0fe9399f9d511602dbc897c83ba9aa713d726fc210edb6a",
+        "actualCreatedAndFullReadback": true,
+        "independentFullFetchExact": true
+      },
+      {
+        "path": "SOURCE-WRITE-BOUNDARY.json",
+        "gitBlob": "58ae3c8315f2cfc20b535eb0725d8fa1ab075cb8",
+        "bytes": 5800,
+        "sha256": "a10d3b7e3a106914f6a5cd899efdff9739a389a78e381412ee8431a47b6f122e",
+        "actualCreatedAndFullReadback": true,
+        "independentFullFetchExact": true
+      }
+    ],
+    "payloadCount": 4,
+    "payloadBytes": 258073,
+    "readback": {
+      "gitBlob": "491883c4af0b15fbc28907251d0c318f5fa7aa61",
+      "bytes": 1706,
+      "sha256": "0f2acab202d3e886d6d0d9f51081ff5ee1fdac918465b11f18435d0f42b6048b",
+      "independentFullFetchExact": true
+    },
+    "allObjects": 5,
+    "allBytes": 259779
+  },
+  "sourceComparison": {
+    "commit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+    "tree": "ea0267b24343a60fc62d53d54cde4f24a15931f8",
+    "soleParent": "9360325d31e9c815359d8adc097538835acc4246",
+    "gitCommitRecordRead": true,
+    "actualCommitChangedPaths": [
+      "AI_HLYTests/HanlinNativePresentationTests.swift",
+      "Packages/HanlinAppExtensionsSDK/Sources/HanlinTranslationUI/HanlinNativePresentationView.swift",
+      "docs/miniapp-sdk/evidence/native-reload-button-source01/CHANGE.patch",
+      "docs/miniapp-sdk/evidence/native-reload-button-source01/INDEPENDENT-REVIEW.json",
+      "docs/miniapp-sdk/evidence/native-reload-button-source01/README.md",
+      "docs/miniapp-sdk/evidence/native-reload-button-source01/SOURCE-RECEIPT.json"
+    ]
+  },
+  "portableRegressionPlan": {
+    "status": "NOT_RUN",
+    "existingPlannerMethods": [
+      "test_exact_test_selector_routes_only_selected_unit_method",
+      "test_exact_selectors_deduplicate_and_keep_method_boundaries",
+      "test_exact_selectors_reject_invalid_members",
+      "test_exact_selectors_reject_modes_that_skip_requested_cases",
+      "test_exact_test_selector_rejects_contradictory_full_validation",
+      "test_routing_preserves_ordered_duplicate_unmapped_failure_before_overrides"
+    ],
+    "existingResultGateMethods": 6,
+    "totalExistingMethods": 12,
+    "newTestMethodsAuthored": 0,
+    "originalCLISupportsDeclaredArguments": true,
+    "realComparisonParentVerified": true
+  },
+  "reviewDiagnostics": [
+    "One metadata display accidentally included the complete commit diff and exceeded the tool output budget. The parsed response was stored in full before display; subsequent compact reads joined the six paths and exact sole-parent Git commit record. No source, test, ref or host action resulted."
+  ],
+  "reviewScope": "Independent bounded source review of exact two-entry routing-map correction, declared artifact membership, original source membership and unchanged six-selector build/admission/result chain."
+}

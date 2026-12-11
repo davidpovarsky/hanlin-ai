@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "author_whole_byte_readback",
+  "repository": "davidpovarsky/hanlin-ai",
+  "fixedCommit": "5d1d7cbe97c674152f6317a2fc40761306b4470f",
+  "payloads": [
+    {
+      "path": "Scripts/CI/affected-validation-map.json",
+      "gitBlob": "7e9a6105864369ab411ca0ed7a5b23a5bb61cd59",
+      "bytes": 192196,
+      "sha256": "4aa37c99d9cb7d98f3534c45701b54a158265f9d57d3d3493252ad1c9f80da65",
+      "actualCreatedAndFullReadback": true
+    },
+    {
+      "path": "SOURCE.patch",
+      "gitBlob": "078f309fbc68b542b3e82520ef21000441190bfb",
+      "bytes": 1007,
+      "sha256": "15bc3df1fd7a8ac576bc219fc18e9c31926402a858212b7ac0483cf2f2849852",
+      "actualCreatedAndFullReadback": true
+    },
+    {
+      "path": "SOURCE-ROUTE-RECEIPT.json",
+      "gitBlob": "d18e60e934364ddddf63323deb7cfb195dcbf896",
+      "bytes": 59070,
+      "sha256": "11a5716713b271ced0fe9399f9d511602dbc897c83ba9aa713d726fc210edb6a",
+      "actualCreatedAndFullReadback": true
+    },
+    {
+      "path": "SOURCE-WRITE-BOUNDARY.json",
+      "gitBlob": "58ae3c8315f2cfc20b535eb0725d8fa1ab075cb8",
+      "bytes": 5800,
+      "sha256": "a10d3b7e3a106914f6a5cd899efdff9739a389a78e381412ee8431a47b6f122e",
+      "actualCreatedAndFullReadback": true
+    }
+  ],
+  "payloadCount": 4,
+  "totalPayloadBytes": 258073,
+  "candidateProof": {
+    "wholeInverseTo": "8d58d482d5d3763724dbd73a4580513c80d67980",
+    "exactAdditiveBytes": 112,
+    "oldRulesAndOrderUnchanged": true,
+    "methods": 6,
+    "native": "NOT_RUN",
+    "planner": "NOT_RUN",
+    "existingRegressionMethods": 12,
+    "regressions": "NOT_RUN"
+  },
+  "publication": "Unreferenced immutable Git blobs only; no source ref/tree/commit/workflow change."
+}
