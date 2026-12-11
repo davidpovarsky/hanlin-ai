@@ -290,7 +290,7 @@ struct HanlinThinkingLevelPicker: View {
     }
 
     private func localized(_ key: String.LocalizationValue) -> String {
-        String(localized: key, bundle: HanlinLocalization.bundle, locale: locale)
+        String(localized: HanlinLocalization.resource(key, locale: locale))
     }
 }
 
@@ -422,7 +422,7 @@ struct HanlinOriginalThinkingOverlayHost: ViewModifier {
     private var options: [Int] { HanlinQuickThinkingSelection.options(canDisable: capability.supportReasoningChange) }
 
     private func localized(_ key: String.LocalizationValue) -> String {
-        String(localized: key, bundle: HanlinLocalization.bundle, locale: locale)
+        String(localized: HanlinLocalization.resource(key, locale: locale))
     }
 
     private var labels: [Int: String] {

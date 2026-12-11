@@ -214,8 +214,21 @@ struct HanlinThinkingLevelPickerTests {
         #expect(actualUnavailable.isRemovable && actualUnavailable.kind == .thinking)
     }
 
-    private func label(_ key: String.LocalizationValue, language: Language) -> String {
-        String(localized: key, bundle: HanlinLocalization.bundle, locale: Locale(identifier: language.rawValue))
+    private func label(_ key: String, language: Language) -> String {
+        // Fixed expectations do not repeat the production localization lookup.
+        switch (key, language) {
+        case ("Thinking Depth", .english): return "Thinking Depth"
+        case ("Thinking Depth", .hebrew): return "עומק חשיבה"
+        case ("Default", .english): return "Default"
+        case ("Default", .hebrew): return "ברירת מחדל"
+        case ("Brief", .english): return "Brief"
+        case ("Brief", .hebrew): return "קצר"
+        case ("Medium", .english): return "Medium"
+        case ("Medium", .hebrew): return "בינוני"
+        case ("Deep", .english): return "Deep"
+        case ("Deep", .hebrew): return "עמוק"
+        default: preconditionFailure("Unexpected Thinking label fixture: \(key)")
+        }
     }
 
     private func element(in view: UIView) -> NSObject? {
