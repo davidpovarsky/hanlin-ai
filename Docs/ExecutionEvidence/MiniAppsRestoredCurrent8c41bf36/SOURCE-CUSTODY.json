@@ -1,0 +1,83 @@
+{
+  "status": "UNREVIEWED_SOURCE_DRAFT_CHECKPOINT",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c",
+  "fixedProductsManifest": "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450",
+  "originalBuildReceipt": "d785f7ca85759335da08f81dd3031cd9f53031f4b4ee6c167499c432dab5ff92",
+  "originalCustody": "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a",
+  "exactWorkspaceLock": "/Users/m1/.local/state/mac-storage/locks/4ea2051dd05c608a53531aca.workspace.lock",
+  "recovery": {
+    "originalCompletedReadsPreserved": true,
+    "lostFunctionBodies": true,
+    "distinctAuthorizedLostBodyReads": 5,
+    "genuinelyFirstReads": 3,
+    "retries": 0,
+    "payloadReads": 0,
+    "hostProcesses": 0,
+    "nativeActions": 0
+  },
+  "inputs": [
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/verify-products-fresh-custody.py",
+      "bytes": 37983,
+      "sha256": "29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86",
+      "gitBlob": "05d1cd536ae7d4cc9a5379228957c91bf8f2a667"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/fresh_custody_contract.py",
+      "bytes": 11458,
+      "sha256": "fce99a84ea7ffb596148a78f7133fb417af60564db6ef5588766e81c118870eb",
+      "gitBlob": "5e404e884cdd4b557e89467f94ca5af450bd856e"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/fresh_custody_authority.py",
+      "bytes": 14467,
+      "sha256": "bae75d0ccafd4c4828cea575e76fec24e8384c7aa913ff06a587911b75229b85",
+      "gitBlob": "34c7f8ccea903bd4beb131d5a9aab3df638f9295"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/products_gate_receipts.py",
+      "bytes": 22408,
+      "sha256": "45f86c0a4e6f4925836dd8dc84177e858c8b1af233ab82860b97ef6206c6826c",
+      "gitBlob": "aa15305ff380318bd6f9399b8859e4ec77fe8593"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/run-original-mini8403-ui17.template.py",
+      "bytes": 25815,
+      "sha256": "92dfb1dba0fa6ec7b179dcaf7673e1ac4ebcce9ba3aaa3047cfdfe5cbccbbd04",
+      "gitBlob": "0ef3e9c4587a96bb0afd33314bc273b0691c7452"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/admit-original-mini8403-ui17-current-phase.py",
+      "bytes": 28856,
+      "sha256": "cf79a3b0baf642185dace538a42ba696d22613a7d3b5b027e65ebf2d5f1d1ec1",
+      "gitBlob": "2b50e28ce2b2fcfad3eb345d09704862be16d821"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/ui17-plan.json",
+      "bytes": 7081,
+      "sha256": "3569ae8d687c398dbc4671f93600481eca00fcf8da01e7d5758f9d16f28ecd7f",
+      "gitBlob": "020fafe7da785648d3d86cb7b4e0c0597a662c1a"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/inputs/ui17-source07-MANIFEST.json",
+      "bytes": 50307,
+      "sha256": "b5b99ee5beef9712d0054372fd0aab488e7c8c6f282103178aed7084f869e1af",
+      "gitBlob": "3fd8a95260a554772a1fcf4ce2e890369b150b6b"
+    },
+    {
+      "path": "Docs/ExecutionEvidence/MiniAppsRestoredCurrent8c41bf36/draft/restored_current_products_boundary.py",
+      "bytes": 13390,
+      "sha256": "c42166ff62258293facf0a3d1e84cef1f94f3c7b742c2cd66ce152bd8c5fb7ca",
+      "gitBlob": "bf23ad08d9bbb5d4387a789f1d5ed715cbba012f"
+    }
+  ],
+  "limitations": [
+    "No source compiler or runtime execution.",
+    "No restoration receipt, active lease, resource admission or review has been produced.",
+    "Current and preserved Products content integrity has not been requalified.",
+    "Prior failed UI17 and original physical boundary remain historical.",
+    "The new validator requires a separately reviewed grant and actual closed restoration records.",
+    "Verifier, gate, restoration producer and UI integration are pending later source-only changes."
+  ]
+}

@@ -1,0 +1,1221 @@
+{
+  "actualCoordination": null,
+  "actualFailedUI15Closure": {
+    "bytes": 17799,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-ui15-actual-closure01/CLOSURE.json",
+    "sha256": "adfac7ecec29d8fa6ed6052d9f1827ed4460fa33eecdfb5bf143b05cee82a39b"
+  },
+  "actualFailedUI16Closure": {
+    "bytes": 22731,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-ui16-actual-closure02/CLOSURE.json",
+    "sha256": "e061eb455ac05de2ed00a1c8abd2a68efc8bef522c716b8864ddf33b8db0a696"
+  },
+  "actualFreshProductsClosure": {
+    "bytes": 101549,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody01-actual-closure01/CLOSURE.json",
+    "sha256": "3a787b32b50210c912ec1bcc2feec05fe5a2dc58d6f08d22b0632958e63d5c57"
+  },
+  "actualPrepareRefusalClosure": {
+    "bytes": 5766,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/root-ui02-prepare-refusal-closure01/CLOSURE.json",
+    "sha256": "94e1865a10fe0fa4229dd63f71baab44b9f1d1ac91837061967753803e97244c"
+  },
+  "actualProductsVerification": null,
+  "actualRuntime": null,
+  "actualRuntimeOrProductsBinding": null,
+  "author": "/root/miniapps_release",
+  "closedBuildAuthority": {
+    "bytes": 4765,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-bft13-closed-build-authority01/CLOSED-BUILD-AUTHORITY.json",
+    "sha256": "7a5afff59824a60273520ef58ec3607df394f04b473330f89372a7cfa426381a"
+  },
+  "closedBuildClosure": {
+    "bytes": 496383,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-bft13-actual-closure01/CLOSURE.json",
+    "sha256": "d97ce5c02158c1193f652dddfbc9ac16b929cbe9453e9beca13307a4a8eacb97"
+  },
+  "closedBuildGuardSHA256": "c937912eac71fdb5a9f4903fb354a167c59b95a01709dc88ebabdd9f761e3277",
+  "currentCacheAuthoritySHA256": "a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913",
+  "currentPackageCacheAuthority": {
+    "bytes": 3865,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-package-cache-reconstruction01-actual-closure01/CURRENT-PACKAGE-CACHE-AUTHORITY.json",
+    "sha256": "b2a9ba896f999dabd6cc7e091e3856227f12f930c44aa60d1c41b1ae0d6d052d"
+  },
+  "fileBytes": 4695307,
+  "fileCount": 205,
+  "files": [
+    {
+      "bytes": 54486,
+      "file": "PLAN.json",
+      "sha256": "e99b5ff9b9049c0f30e0777aa33f38c2da97e85795af90d49e9865a261370cf1"
+    },
+    {
+      "bytes": 6517,
+      "file": "PRODUCTS-GATE-CONTRACT.json",
+      "sha256": "d7ac717f50b9a4ed5cbc1200dbbe793a0a9d08434d54ba69830ee6ce0065c5c4"
+    },
+    {
+      "bytes": 11380,
+      "file": "PROOF-BINDINGS.json",
+      "sha256": "f5fe001bf203eb45f31e260b2cc1e59d384aaf42a57332fe01cd387453fb60dc"
+    },
+    {
+      "bytes": 1103,
+      "file": "REVIEW-INDEX.json",
+      "sha256": "e6df491370bfaa4814998c9fc211ed4c95180b2d7189142826f42c54f6bc19df"
+    },
+    {
+      "bytes": 102745,
+      "file": "SOURCE17-COMPLETE-FILE-CORRESPONDENCE.json",
+      "sha256": "a7744e31a2fd0652c5f071a9a4feda8e7d0ca228a029e6e30825614bd92cf78f"
+    },
+    {
+      "bytes": 64161,
+      "file": "SOURCE17-METADATA-DELTA.json",
+      "sha256": "58389f83ba9cdccdec46bb796b8fc30c14f9c0ddedca3dcb2e46a72b7bc7e96d"
+    },
+    {
+      "bytes": 37331,
+      "file": "SOURCE17-WHOLE-RECONSTRUCTION.json",
+      "sha256": "f184701f544a520dc6937443d618075bc662a66367bed1b558b85343760ff023"
+    },
+    {
+      "bytes": 28856,
+      "file": "admit-original-mini8403-ui17-current-phase.py",
+      "sha256": "cf79a3b0baf642185dace538a42ba696d22613a7d3b5b027e65ebf2d5f1d1ec1"
+    },
+    {
+      "bytes": 867,
+      "file": "before16/AUTHOR-METADATA-PRECURSOR.json",
+      "sha256": "f332d88d2f9161f9509052c5ab2ffb2524ffc8311730bc13c6cb4d2e11da4ed0"
+    },
+    {
+      "bytes": 499,
+      "file": "before16/AUTHORING-REFUSAL.json",
+      "sha256": "edf1a19ad8d6548651310cab4f1fd28e205f09ee760a681e2c5ab83066d4b169"
+    },
+    {
+      "bytes": 41194,
+      "file": "before16/MANIFEST.json",
+      "sha256": "5e612bdd3c12a9c4a952765dd2760a731ecff70ab8e76e3179fdf3781acb6669"
+    },
+    {
+      "bytes": 16737,
+      "file": "before16/PLAN-METADATA-RECONSTRUCTION.json",
+      "sha256": "259f89de34169e905b46529d745305ee5a020c361d8a247dab340b7e4da61f8a"
+    },
+    {
+      "bytes": 44996,
+      "file": "before16/PLAN.json",
+      "sha256": "44d45cf63b58306d71eec3b761061c399243aad2a3681cdd5aa40daa818b2f7f"
+    },
+    {
+      "bytes": 7015,
+      "file": "before16/PRODUCTS-GATE-CONTRACT.json",
+      "sha256": "04a9a78dc7fccc03b6c3d96e931843396cb3be8565f727708cd855bc69d342eb"
+    },
+    {
+      "bytes": 1228,
+      "file": "before16/REMOTE-METADATA-COPY-CONTRACT.json",
+      "sha256": "cd9115af73eaa88ca2bdd3b95a9f0ebfeeaef2a8407fc5ee17f67724c170e0f4"
+    },
+    {
+      "bytes": 1222,
+      "file": "before16/REVIEW-INDEX.json",
+      "sha256": "0956967640308871b39e9da340738044ece6eeed8648bce1511395916b85f8d2"
+    },
+    {
+      "bytes": 5678,
+      "file": "before16/REVIEW.json",
+      "sha256": "2f413a48e044050fc9e18e9d6bb3fbef5f164fa049af84a0ee3bfeefe6f18733"
+    },
+    {
+      "bytes": 29878,
+      "file": "before16/SOURCE04-COMPLETE-FILE-CORRESPONDENCE.json",
+      "sha256": "aa0500bd7cddf8c8fa40d1c14d1c09a6bdfa338c252c1616a9e1f17627eb5e60"
+    },
+    {
+      "bytes": 34775,
+      "file": "before16/SOURCE05-METADATA-DELTAS.json",
+      "sha256": "8b7590b539f1f96c09345bbc5efdd0d369444f8ad78eab09a8e6d69ab093401a"
+    },
+    {
+      "bytes": 24827,
+      "file": "before16/SOURCE05-WHOLE-RECONSTRUCTION.json",
+      "sha256": "89433f842ced2fd462604b0ab2dca0067694e4a71c38908f3fcef0ccd43976c1"
+    },
+    {
+      "bytes": 57394,
+      "file": "before16/SOURCE06-COMPLETE-FILE-CORRESPONDENCE.json",
+      "sha256": "c1db10730ae511c3061abd85145df183bab26726409b95166a180574fe8bad45"
+    },
+    {
+      "bytes": 48513,
+      "file": "before16/SOURCE06-METADATA-DELTAS.json",
+      "sha256": "830a60cb9b40792a1933afaadceb47440d5e3482c7585003ee254229ef67c0c8"
+    },
+    {
+      "bytes": 15618,
+      "file": "before16/WHOLE-RECONSTRUCTION.json",
+      "sha256": "8a683277af9b8db544937e262affcf55981f842a0a7c9b9a8cb41ea482b08c3d"
+    },
+    {
+      "bytes": 14815,
+      "file": "before16/actual-ui04/CLOSURE.json",
+      "sha256": "3855da835b293cf58801693975eb1f042a166e93ff7c3ad6aa63bae4b7d6104e"
+    },
+    {
+      "bytes": 7869,
+      "file": "before16/actual-ui04/DIAGNOSIS.json",
+      "sha256": "4345c7461d0a50d2682c492b6edf836b4ed471381fc3b4510ed4bbbd7a4ceca6"
+    },
+    {
+      "bytes": 39468,
+      "file": "before16/actual-ui04/READBACK.json",
+      "sha256": "27ab122eab3fb144466125de4dad9370fde096e4e1fb89ce8c6a13bf62378d1f"
+    },
+    {
+      "bytes": 27390,
+      "file": "before16/admit-original-mini8403-ui-phase14-exact-products.py",
+      "sha256": "eb836fe1f3968feacb4a6de4caedc83253ca75eda528aaa55804b42cdec25c61"
+    },
+    {
+      "bytes": 28517,
+      "file": "before16/admit-original-mini8403-ui-phase15-current-cache.py",
+      "sha256": "09329add56f63bc2a85aa236d739bce93c67b461ed3e8cca07ac1d610d9c9268"
+    },
+    {
+      "bytes": 28529,
+      "file": "before16/admit-original-mini8403-ui-phase16-recorded-timestamps.py",
+      "sha256": "7a0bfe85bd9d8a2e10e9d46662e40e7b3a2ed26b867deec4731113f8663c7d38"
+    },
+    {
+      "bytes": 26822,
+      "file": "before16/before03/admit-original-mini8403-ui-phase13-products02.py",
+      "sha256": "8a3f3fd6c01d8ea43c7d2c45ebb0b0e790656be990a6e451f9297a7d49c98c3b"
+    },
+    {
+      "bytes": 22836,
+      "file": "before16/before03/run-original-mini8403-ui1213-products02.template.py",
+      "sha256": "d7cb44a82a5c51bc5a9d862e77f7f0d006235f927d97a17274d16a973aa87acf"
+    },
+    {
+      "bytes": 11803,
+      "file": "before16/before03/runtime_expansion_recipe.py",
+      "sha256": "7b33154538b6fa632dcc5b2d7a467cff5d7463dc971ac3e3cfc03d71704b9cb0"
+    },
+    {
+      "bytes": 18999,
+      "file": "before16/before03/stage-original-mini8403-fresh-fixtures.py",
+      "sha256": "6e56f4cdb90e0230b66ffe4bbc96e0b8542cc879a4a969078add6cf88fdcf1bf"
+    },
+    {
+      "bytes": 23927,
+      "file": "before16/before04/MANIFEST.json",
+      "sha256": "bdc687a800653b4149399fafbe03b1fe890a8a5adcc0f3471547b8b37cea66ba"
+    },
+    {
+      "bytes": 31521,
+      "file": "before16/before04/PLAN.json",
+      "sha256": "2d93f22b8f5375f0b4f552ad2519100d5293635b116bbe0b6340b70ba99e1eb9"
+    },
+    {
+      "bytes": 3907,
+      "file": "before16/before04/PRODUCTS-GATE-CONTRACT.json",
+      "sha256": "418a3ae25805705b2fe406a223b9ecaa3c87e4752c61d054cdb1529a9767db56"
+    },
+    {
+      "bytes": 682,
+      "file": "before16/before04/REVIEW-INDEX.json",
+      "sha256": "0bde3d90729cd517908c699fac83a51a66984cca3ad88b1b68d55127bae600b2"
+    },
+    {
+      "bytes": 14973,
+      "file": "before16/before04/products_gate_receipts.py",
+      "sha256": "6138a18de66dfd3d1a696726ddc68170d2f142afe8c77e933fccc8013a22a9a2"
+    },
+    {
+      "bytes": 12563,
+      "file": "before16/before04/runtime_expansion_recipe.py",
+      "sha256": "f53b68f9c09b40e195f2a360690263b40ed5d2f997f7044ec38ba621ddba4e7c"
+    },
+    {
+      "bytes": 31359,
+      "file": "before16/before05/MANIFEST.json",
+      "sha256": "da9c5f9c74c9f2495418909b12695185aa3069f1251df7c15374fcd029e9c30e"
+    },
+    {
+      "bytes": 35228,
+      "file": "before16/before05/PLAN.json",
+      "sha256": "3d4ab2f935d690642b8639c1249d2448c860b3b3dd094900a21aca1b4de24eb5"
+    },
+    {
+      "bytes": 5478,
+      "file": "before16/before05/PRODUCTS-GATE-CONTRACT.json",
+      "sha256": "c64daeffe6781ad9f28f924312095e1deab5af58b1948d9ea539f189d3a8d79b"
+    },
+    {
+      "bytes": 1321,
+      "file": "before16/before05/REVIEW-INDEX.json",
+      "sha256": "e546478ba44230f1481ed6a4ba556ef6de5e93a9969aaed48141207c417c616e"
+    },
+    {
+      "bytes": 5536,
+      "file": "before16/before05/REVIEW.json",
+      "sha256": "fb4df5981d030f9131375f781b32d9392713cd457fb4ad63847c73599f39717c"
+    },
+    {
+      "bytes": 17664,
+      "file": "before16/before05/products_gate_receipts.py",
+      "sha256": "5bbfe85dc44aada7f297f18da26d9529a6dfe11a731076b549dd2955e4371ece"
+    },
+    {
+      "bytes": 13169,
+      "file": "before16/before05/runtime_expansion_recipe.py",
+      "sha256": "f8f0104bba4621a56969bbf515576afb3df5da1ae2989053ffc4c0bed5805525"
+    },
+    {
+      "bytes": 8096,
+      "file": "before16/closed_build_receipts.py",
+      "sha256": "c937912eac71fdb5a9f4903fb354a167c59b95a01709dc88ebabdd9f761e3277"
+    },
+    {
+      "bytes": 4154,
+      "file": "before16/current-cache/CLOSURE.json",
+      "sha256": "03453410754bebb9d19b1ba3c69aad9aa1f43aa232dc9cbe431ba4b3ef21784f"
+    },
+    {
+      "bytes": 3865,
+      "file": "before16/current-cache/CURRENT-PACKAGE-CACHE-AUTHORITY.json",
+      "sha256": "b2a9ba896f999dabd6cc7e091e3856227f12f930c44aa60d1c41b1ae0d6d052d"
+    },
+    {
+      "bytes": 125446,
+      "file": "before16/current-cache/READBACK.json",
+      "sha256": "c2186b2e4b395b6b3eb25e11bec24d10cf0fc9814b69d5d5ad170e986952674d"
+    },
+    {
+      "bytes": 12718,
+      "file": "before16/current_cache_authority.py",
+      "sha256": "a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913"
+    },
+    {
+      "bytes": 6499,
+      "file": "before16/diffs/admit-original-mini8403-ui-phase14-exact-products.py.diff",
+      "sha256": "13347804a11ce3701a6dcf0d58b43e1d4a3622d464ba10071f6180f371b75037"
+    },
+    {
+      "bytes": 8908,
+      "file": "before16/diffs/run-original-mini8403-ui1214-exact-products.template.py.diff",
+      "sha256": "6fcc3a3fa8e2006dbff7d45e40bd61e108617f5b572509278699c8e128e447d0"
+    },
+    {
+      "bytes": 3157,
+      "file": "before16/diffs/runtime_expansion_recipe.py.diff",
+      "sha256": "fff5ab5e77e10355d5fec9fd0f37affc26900fd5414e3255a37e2206a6ed12e8"
+    },
+    {
+      "bytes": 2925,
+      "file": "before16/diffs/stage-original-mini8403-fresh-fixtures14.py.diff",
+      "sha256": "1c917fa0929e247340527cac8b34aacac6bbfdddde08e29ed815147f27e542b2"
+    },
+    {
+      "bytes": 10728,
+      "file": "before16/diffs05/admit-original-mini8403-ui-phase15-current-cache.py.diff",
+      "sha256": "f63c811261765e18f619ea11a1c7fc4ae34c7494c3487247d5de70301158f388"
+    },
+    {
+      "bytes": 11649,
+      "file": "before16/diffs05/products_gate_receipts.py.diff",
+      "sha256": "91b3a3846cb399f22718ae71d4f274c9b5d6216a4027b783b56b11cc9f5bddba"
+    },
+    {
+      "bytes": 8424,
+      "file": "before16/diffs05/run-original-mini8403-ui1215-current-cache.template.py.diff",
+      "sha256": "ef354a50aa88a200aa7ed5bcf41f1457d89ec1ff0a14935c719fb661c63c50d4"
+    },
+    {
+      "bytes": 3879,
+      "file": "before16/diffs05/runtime_expansion_recipe.py.diff",
+      "sha256": "f6216e25432e415caef34a4867d55a2573010d1f4d4ebe8e5444944313a3795d"
+    },
+    {
+      "bytes": 5588,
+      "file": "before16/diffs05/stage-original-mini8403-fresh-fixtures15.py.diff",
+      "sha256": "15d80165c9ee5d14e0a6e00fb918422ced946efd013e8195c0037fbcd757f4c8"
+    },
+    {
+      "bytes": 1692,
+      "file": "before16/predecessor/ACTUAL-PREPARE-REFUSAL-AUTHORITY.json",
+      "sha256": "cf0604bec2c75820eb960fc3312d217232292388f97d2b8f0c4c06011812bfe2"
+    },
+    {
+      "bytes": 13485,
+      "file": "before16/predecessor/MANIFEST.json",
+      "sha256": "b92560233d72841282c908c22dcfced46df475a3a0f79d014a6acdb29752cc8d"
+    },
+    {
+      "bytes": 26256,
+      "file": "before16/predecessor/PLAN.json",
+      "sha256": "a1dfe68a7fefb0a85f2929557d22c44eec422e67c15c9b952143f35c6385857a"
+    },
+    {
+      "bytes": 856,
+      "file": "before16/predecessor/REMOTE-METADATA-COPY-CONTRACT.json",
+      "sha256": "9215726ff0fdae1d5f3f509822227a3ad97c758855a1e7e455bd7206c04d01a4"
+    },
+    {
+      "bytes": 4771,
+      "file": "before16/predecessor/WHOLE-RECONSTRUCTION.json",
+      "sha256": "3bd4c7af5a0898c9020397784df4e096257fd2b2f68e8d0d3a9de98a51306a7b"
+    },
+    {
+      "bytes": 26822,
+      "file": "before16/predecessor/admit-original-mini8403-ui-phase13-products02.py",
+      "sha256": "8a3f3fd6c01d8ea43c7d2c45ebb0b0e790656be990a6e451f9297a7d49c98c3b"
+    },
+    {
+      "bytes": 5078,
+      "file": "before16/predecessor/before02/EXTERNAL-AUTHORITIES.json",
+      "sha256": "741e68ef467f88e1f32798aaa24ed4a1e0772fc1d50f82a686c614f44d2d21cd"
+    },
+    {
+      "bytes": 10438,
+      "file": "before16/predecessor/before02/MANIFEST.json",
+      "sha256": "50e50c997ed9a16e5930ca9652cca80162f113a1e6d975c897d79e1691e0ea6f"
+    },
+    {
+      "bytes": 24328,
+      "file": "before16/predecessor/before02/PLAN.json",
+      "sha256": "6f82759779beff61d4f8e26ef80136c8de4f86f13f8c5d597be48893329586f9"
+    },
+    {
+      "bytes": 1142,
+      "file": "before16/predecessor/before02/REVIEW-INDEX.json",
+      "sha256": "5b514bd8837e8c3a1421dd953dbafb80100ee65b8f81606796807fb7e323ba38"
+    },
+    {
+      "bytes": 2923,
+      "file": "before16/predecessor/before02/REVIEW.json",
+      "sha256": "0bf2f438867b5155d01a9a1c58dcc5a4b0c61d4916dc2beabfb5dde8b00bafba"
+    },
+    {
+      "bytes": 861,
+      "file": "before16/predecessor/before02/SAVED-METADATA-COPY-CONTRACT.json",
+      "sha256": "21c7769666a4aa9fa256ab9363187b5e32f6949516d71c3d270da602bafe2616"
+    },
+    {
+      "bytes": 9906,
+      "file": "before16/predecessor/before02/WHOLE-RECONSTRUCTION.json",
+      "sha256": "746ff9951609ca083e7d7f0f8d5baa3d232581d607e3732acd8a9b23c846a412"
+    },
+    {
+      "bytes": 26789,
+      "file": "before16/predecessor/before02/admit-original-mini8403-ui-phase13-products02.py",
+      "sha256": "f6ef7b8d3b5fd339ad84e009dbe58c654fe9c09388f4ddc92840c7c81d7ebbf3"
+    },
+    {
+      "bytes": 11030,
+      "file": "before16/predecessor/before02/before01-LOCAL-READBACK.json",
+      "sha256": "721bbaa943a5da23734f2b2ce5e3bc209f73682497e0d7a8a54925e713d78e19"
+    },
+    {
+      "bytes": 5016,
+      "file": "before16/predecessor/before02/before01/EXTERNAL-AUTHORITIES.json",
+      "sha256": "81905810498dcc249aa730b560a2a5cdf60de3643fa24ef47874b3cd3acb126a"
+    },
+    {
+      "bytes": 7244,
+      "file": "before16/predecessor/before02/before01/MANIFEST.json",
+      "sha256": "ae688d4fb48ebcca51e33ac88b84036e06e63acc8a4aae26ebd5d6c8498a261e"
+    },
+    {
+      "bytes": 23564,
+      "file": "before16/predecessor/before02/before01/PLAN.json",
+      "sha256": "aa29a5c6354ab49adec75a7251efba4af41e94c4c616a2e7152c7a33154009a8"
+    },
+    {
+      "bytes": 799,
+      "file": "before16/predecessor/before02/before01/SAVED-METADATA-COPY-CONTRACT.json",
+      "sha256": "d4b929aba004058caef0d316bc1186727589aded92b7a42a28503de5e99a474a"
+    },
+    {
+      "bytes": 33598,
+      "file": "before16/predecessor/before02/before01/WHOLE-RECONSTRUCTION.json",
+      "sha256": "3ff0df2df10eb8cb866effe5a5a99227a1d9b00ff339bcdf5661c20bfca2df2b"
+    },
+    {
+      "bytes": 4765,
+      "file": "before16/predecessor/before02/before01/actual/CLOSED-BUILD-AUTHORITY.json",
+      "sha256": "7a5afff59824a60273520ef58ec3607df394f04b473330f89372a7cfa426381a"
+    },
+    {
+      "bytes": 26793,
+      "file": "before16/predecessor/before02/before01/admit-original-mini8403-ui-phase13-closed.py",
+      "sha256": "56a16cca2fd276b930477e5ead1d7e8336ce32a37c538a92f75968ad94270593"
+    },
+    {
+      "bytes": 24169,
+      "file": "before16/predecessor/before02/before01/before/admit-original-mini8403-ui-phase13-closed.py",
+      "sha256": "3f564d5059498bbbd3191994f6ec50434b0f8782639795b5a3954a70ed86fa43"
+    },
+    {
+      "bytes": 18052,
+      "file": "before16/predecessor/before02/before01/before/run-original-mini8403-ui1213-closed.template.py",
+      "sha256": "5535dff925cef7a937e5fac0d972c1a06ba7ccec0a167afe70ec5273da9d5108"
+    },
+    {
+      "bytes": 6072,
+      "file": "before16/predecessor/before02/before01/before/runtime_expansion_recipe.py",
+      "sha256": "066b2b03d0db7c6bb34ff6563f5c97c729d9061f8c1dbce24f334f663f8c0a73"
+    },
+    {
+      "bytes": 8096,
+      "file": "before16/predecessor/before02/before01/closed_build_receipts.py",
+      "sha256": "c937912eac71fdb5a9f4903fb354a167c59b95a01709dc88ebabdd9f761e3277"
+    },
+    {
+      "bytes": 5649,
+      "file": "before16/predecessor/before02/before01/diffs/admit-original-mini8403-ui-phase13-closed.py.diff",
+      "sha256": "f4029f6d8b4be22311efdbe69926510c2fff614d6468c4a015923b09a62e331d"
+    },
+    {
+      "bytes": 9764,
+      "file": "before16/predecessor/before02/before01/diffs/run-original-mini8403-ui1213-closed.template.py.diff",
+      "sha256": "e2919510a6e105fbcff990d88799527f2d9353c411f10aad8ee4f8c8defcf62b"
+    },
+    {
+      "bytes": 13344,
+      "file": "before16/predecessor/before02/before01/diffs/runtime_expansion_recipe.py.diff",
+      "sha256": "eb8ad49393ca28606b28874260b4d5d0efd9830f2dd2e979136ba40d7ccaf5e5"
+    },
+    {
+      "bytes": 1826,
+      "file": "before16/predecessor/before02/before01/original-bft13/ACTUAL-CATALOG-SOURCE.json",
+      "sha256": "8827decfbe01c844b460a95d4a2f2066b0a0431d2bdf2b4cd57830e90cf9d9a9"
+    },
+    {
+      "bytes": 7075,
+      "file": "before16/predecessor/before02/before01/original-bft13/ACTUAL-DEPENDENCY-AUTHORITY.json",
+      "sha256": "3ccedd4353591fd51b59a5c63946d58c78a9570e0f528ae9720af63bd5172358"
+    },
+    {
+      "bytes": 14651,
+      "file": "before16/predecessor/before02/before01/original-bft13/CURRENT-RESOURCES-BINDING.json",
+      "sha256": "8c0635d7d0016635b4c21ec05dd763e0da74bfb71263047a76dfe6b4dbe1c5cb"
+    },
+    {
+      "bytes": 84784,
+      "file": "before16/predecessor/before02/before01/original-bft13/MANIFEST.json",
+      "sha256": "5e9404c26f968cdb956adeb439a8d58dbd3029e26abe47ab5326476af91a4450"
+    },
+    {
+      "bytes": 30393,
+      "file": "before16/predecessor/before02/before01/original-bft13/PLAN.json",
+      "sha256": "cb342e2aed78d2c7272f8e8e9268e544cb23d52ea2b05782ad62ecd76f4fada6"
+    },
+    {
+      "bytes": 10216,
+      "file": "before16/predecessor/before02/before01/original-bft13/REVIEW.json",
+      "sha256": "5f62a6d503d60455bce8f1d11ad580f1ef76a3cf4859f7f44249341494ca61c2"
+    },
+    {
+      "bytes": 30604,
+      "file": "before16/predecessor/before02/before01/original-bft13/SOURCE-PLAN.json",
+      "sha256": "798a5020203346d90f3bba88b66d49f2b45338d5a08af54674fb4ab2567e77fc"
+    },
+    {
+      "bytes": 18999,
+      "file": "before16/predecessor/before02/before01/original-bft13/stage-original-mini8403-fresh-fixtures.py",
+      "sha256": "6e56f4cdb90e0230b66ffe4bbc96e0b8542cc879a4a969078add6cf88fdcf1bf"
+    },
+    {
+      "bytes": 26191,
+      "file": "before16/predecessor/before02/before01/original-consumer/UI12-EXPANSION-CONTRACT.json",
+      "sha256": "57d8a0a4f5d335b696b86954602f7216e243c1ba65919faeb5609dba9a0f9550"
+    },
+    {
+      "bytes": 1139,
+      "file": "before16/predecessor/before02/before01/original-consumer/original-runtime.process.json",
+      "sha256": "32dca1f4db49c1a669ecb1a5056854867ca04a6fb85b390184fd0f9e138c13ea"
+    },
+    {
+      "bytes": 6566,
+      "file": "before16/predecessor/before02/before01/products/MANIFEST.json",
+      "sha256": "1dc3ac08bcd178417c1f3cc0bc69db3273695ef1967a0317e67a2b0546c3711d"
+    },
+    {
+      "bytes": 26859,
+      "file": "before16/predecessor/before02/before01/products/PLAN.json",
+      "sha256": "57338525bc9666fbc5164dc66b630fdaa018c9b8fbae38b5a1880dfcce1a43a1"
+    },
+    {
+      "bytes": 9201,
+      "file": "before16/predecessor/before02/before01/products/REVIEW.json",
+      "sha256": "06356fce1847aef36dab57bdcae0634fd5b84398e9a2c37dcdf8551d55b3b36f"
+    },
+    {
+      "bytes": 22663,
+      "file": "before16/predecessor/before02/before01/run-original-mini8403-ui1213-closed.template.py",
+      "sha256": "8d890591c6b3977bc8dd056e322628327d4a235ef0ec55e9e0d9e7710a470d0d"
+    },
+    {
+      "bytes": 11632,
+      "file": "before16/predecessor/before02/before01/runtime_expansion_recipe.py",
+      "sha256": "8c00dc2034ad3423efe962037ed1632144902e617a5809bcde821a6f358ac2c1"
+    },
+    {
+      "bytes": 8096,
+      "file": "before16/predecessor/before02/closed_build_receipts.py",
+      "sha256": "c937912eac71fdb5a9f4903fb354a167c59b95a01709dc88ebabdd9f761e3277"
+    },
+    {
+      "bytes": 2164,
+      "file": "before16/predecessor/before02/diffs/admit-original-mini8403-ui-phase13-products02.py.diff",
+      "sha256": "f0c04b3f7139dabeb1c8c79045e28df3c8e873b8202ba1bd03e7020fd62bbca3"
+    },
+    {
+      "bytes": 5974,
+      "file": "before16/predecessor/before02/diffs/run-original-mini8403-ui1213-products02.template.py.diff",
+      "sha256": "af1b2a33ef72ae3b47899d84bc4e5ee16990febc683bf71cc3d6d2a8fddd8fa4"
+    },
+    {
+      "bytes": 7367,
+      "file": "before16/predecessor/before02/diffs/runtime_expansion_recipe.py.diff",
+      "sha256": "f2ed46eac64b937a91b59fd915d8d2b0012625988066815b60f3b7fa195efd2f"
+    },
+    {
+      "bytes": 13144,
+      "file": "before16/predecessor/before02/products02/MANIFEST.json",
+      "sha256": "cc1c1489e4b388e7c6a2cc2c20890fdc6fc0e3f5f4f055b98f04e1cca1886d96"
+    },
+    {
+      "bytes": 30518,
+      "file": "before16/predecessor/before02/products02/PLAN.json",
+      "sha256": "3565acc6c76bd82c82c221a5f0ed758fdf50cc8bc3cdd6ea6add331ab9bd3143"
+    },
+    {
+      "bytes": 7893,
+      "file": "before16/predecessor/before02/products02/REVIEW.json",
+      "sha256": "d4dbba32ddf13f9cf4e7454f19c29cf2040c2179cd11e8e59b567d97701a165b"
+    },
+    {
+      "bytes": 22836,
+      "file": "before16/predecessor/before02/run-original-mini8403-ui1213-products02.template.py",
+      "sha256": "649a5834d0f372f2acb34d154e0a865957f2cdb7c41aca0fb8e00d8cb45255ce"
+    },
+    {
+      "bytes": 11795,
+      "file": "before16/predecessor/before02/runtime_expansion_recipe.py",
+      "sha256": "46844e0bfbd02e98c24ce5cc227890f37b84cb7658c9d082a3ba0a2b9dba8193"
+    },
+    {
+      "bytes": 8096,
+      "file": "before16/predecessor/closed_build_receipts.py",
+      "sha256": "c937912eac71fdb5a9f4903fb354a167c59b95a01709dc88ebabdd9f761e3277"
+    },
+    {
+      "bytes": 1317,
+      "file": "before16/predecessor/diffs/admit-original-mini8403-ui-phase13-products02.py.diff",
+      "sha256": "4fdc506879430ce7926aff95d233483983e65a4f9267ad8af6c0dcc5a865e43d"
+    },
+    {
+      "bytes": 792,
+      "file": "before16/predecessor/diffs/run-original-mini8403-ui1213-products02.template.py.diff",
+      "sha256": "df6831f5ea1907eeecbdb4e571e8d330d1da6c09744c8b066d7eefee11158712"
+    },
+    {
+      "bytes": 1017,
+      "file": "before16/predecessor/diffs/runtime_expansion_recipe.py.diff",
+      "sha256": "75fce70520d980310ea1266107727b7a85598807451f9d19fd3b0bb6ec7ed038"
+    },
+    {
+      "bytes": 22836,
+      "file": "before16/predecessor/run-original-mini8403-ui1213-products02.template.py",
+      "sha256": "d7cb44a82a5c51bc5a9d862e77f7f0d006235f927d97a17274d16a973aa87acf"
+    },
+    {
+      "bytes": 11803,
+      "file": "before16/predecessor/runtime_expansion_recipe.py",
+      "sha256": "7b33154538b6fa632dcc5b2d7a467cff5d7463dc971ac3e3cfc03d71704b9cb0"
+    },
+    {
+      "bytes": 20913,
+      "file": "before16/products_gate_receipts.py",
+      "sha256": "4a8cca1b617e0340775d9f24f7843986d1aed497aa20f9d00578bf9ed26aaf7a"
+    },
+    {
+      "bytes": 23670,
+      "file": "before16/run-original-mini8403-ui1214-exact-products.template.py",
+      "sha256": "19e07f2f14c32372e3932ec5345054f4f2f06ffbf07b3d4aace413ded1fb3323"
+    },
+    {
+      "bytes": 25035,
+      "file": "before16/run-original-mini8403-ui1215-current-cache.template.py",
+      "sha256": "5feb0a81ca90bb4a8ef0293ce638079924c32b051cb60f3a673900540306aa48"
+    },
+    {
+      "bytes": 25047,
+      "file": "before16/run-original-mini8403-ui1216-recorded-timestamps.template.py",
+      "sha256": "09efdcc5e7b96e3f4a44a1408e5ea63b5cf82d79a88a341736cd0ca9652de4d2"
+    },
+    {
+      "bytes": 13181,
+      "file": "before16/runtime_expansion_recipe.py",
+      "sha256": "9ad966547454b90022eac6b13dc127c2256f0d47f95d8f6b780f76291c2f1f9c"
+    },
+    {
+      "bytes": 6947,
+      "file": "before16/source06-proof/CAPTURE-FINALIZATION-REFUSAL.json",
+      "sha256": "669696998030033e1de042cb55e44d217fcb7864ad7277b2f0c2dfca3cb86b51"
+    },
+    {
+      "bytes": 2911,
+      "file": "before16/source06-proof/CORE-CLOSURE.json",
+      "sha256": "1f9e50eea319aef1e303fc3b1fb14f7f2ca35591a1d2d159e28b73bb7733ab60"
+    },
+    {
+      "bytes": 5100,
+      "file": "before16/source06-proof/CORE-READBACK.json",
+      "sha256": "c27b178a4b0dcb060635e72f2d77ab2ed662280a00befbfa322b35b9c0e3b403"
+    },
+    {
+      "bytes": 3976,
+      "file": "before16/source06-proof/FINAL-AUTHOR01-REFUSAL-CLOSURE.json",
+      "sha256": "9898e61a611189b2dcaf0ab8d548fd8262c072756e8737368626ed0807c01bcd"
+    },
+    {
+      "bytes": 1301,
+      "file": "before16/source06-proof/FINAL-AUTHOR01-REFUSAL-READBACK.json",
+      "sha256": "b4e33d2de91664a42bb296c7a9b1b9d150ff88ff9ae714f8c2d92f2bf7b8b2c7"
+    },
+    {
+      "bytes": 141956,
+      "file": "before16/source06-proof/INPUT-SNAPSHOT-READBACK.json",
+      "sha256": "a585d78ee8747846ca65d39fcf136208716e68b9d153a2e4012a3fb1fbae2e34"
+    },
+    {
+      "bytes": 4510,
+      "file": "before16/source06-proof/admit-original-mini8403-ui-phase16-recorded-timestamps.py.diff",
+      "sha256": "6efdc8dba8e5bc94c8464f8727285730567c3d227b0beaea5a22f029abc33b25"
+    },
+    {
+      "bytes": 654,
+      "file": "before16/source06-proof/admit-original-mini8403-ui-phase16-recorded-timestamps.py.edits.json",
+      "sha256": "b64c3f08dceb4cb49b12c49129043abdc1d5e37a6cb303181723a755ece25b17"
+    },
+    {
+      "bytes": 14487,
+      "file": "before16/source06-proof/products_gate_receipts.py.diff",
+      "sha256": "d0f6fcfb3b4a5a15706600dce158b51bf8c9ec5eca9d6e15881c9dd43037af39"
+    },
+    {
+      "bytes": 8850,
+      "file": "before16/source06-proof/products_gate_receipts.py.edits.json",
+      "sha256": "96d467dbd2cb75fd25ec5c54a9dcfcbaa7b8609789940782697450f5929a6ff4"
+    },
+    {
+      "bytes": 2775,
+      "file": "before16/source06-proof/run-original-mini8403-ui1216-recorded-timestamps.template.py.diff",
+      "sha256": "9d061b2808e33c51e64ef7506167a4c4bd59fdda093854e71bdaa98c97a6bf98"
+    },
+    {
+      "bytes": 531,
+      "file": "before16/source06-proof/run-original-mini8403-ui1216-recorded-timestamps.template.py.edits.json",
+      "sha256": "8a895ca7ea0a9f1ca29c7a856d080042ec164d75614f391ed761728ba1283dac"
+    },
+    {
+      "bytes": 2339,
+      "file": "before16/source06-proof/runtime_expansion_recipe.py.diff",
+      "sha256": "f60449ab56cddc791c61b526d4762d20b2d56e31a952cb72ca70d13213882739"
+    },
+    {
+      "bytes": 502,
+      "file": "before16/source06-proof/runtime_expansion_recipe.py.edits.json",
+      "sha256": "b37f1cf0dfef1806c98468e19b96bc6070ce4140029eb476cbfb514043459214"
+    },
+    {
+      "bytes": 2964,
+      "file": "before16/source06-proof/stage-original-mini8403-fresh-fixtures16.py.diff",
+      "sha256": "c89ba89496a8e6a5dbb03c1c37b368f72ff4d1753d2667e37bd280b140afb598"
+    },
+    {
+      "bytes": 553,
+      "file": "before16/source06-proof/stage-original-mini8403-fresh-fixtures16.py.edits.json",
+      "sha256": "d53668d372274a546f86d709706f8f82be18147cae2a837b6b3a41c8670ae8a2"
+    },
+    {
+      "bytes": 20269,
+      "file": "before16/stage-original-mini8403-fresh-fixtures14.py",
+      "sha256": "ee0114719fbebe5e35983b3324831c67b456a83f3d6760b252638dd829b325ab"
+    },
+    {
+      "bytes": 21133,
+      "file": "before16/stage-original-mini8403-fresh-fixtures15.py",
+      "sha256": "7358fb5295c40e5dbd3247979f35b8043d150a658d2c0d10ccd8b80c08b542ee"
+    },
+    {
+      "bytes": 21145,
+      "file": "before16/stage-original-mini8403-fresh-fixtures16.py",
+      "sha256": "9f91dae277e62cfe0abc951b367e244034f53f8fcdbbd3cea50e9abc017bf38d"
+    },
+    {
+      "bytes": 8675,
+      "file": "before16/verifier04/COORDINATION-CONTRACT.json",
+      "sha256": "950f06ae2fbefc20553b4c9808e59678f7182d3a2b1e9f9338d72df3e33d5476"
+    },
+    {
+      "bytes": 414074,
+      "file": "before16/verifier04/CURRENT-DIRECTORY-MTIME-AUTHORITY.json",
+      "sha256": "7e3640b0c893b0708ba89ffb832d6ee602af04f7e974f66527d5e6e077dd9f22"
+    },
+    {
+      "bytes": 19037,
+      "file": "before16/verifier04/MANIFEST.json",
+      "sha256": "4bc1cf242e01a854c547634f96e839d8dd5aef1e56c68cce327d455544701c95"
+    },
+    {
+      "bytes": 13407,
+      "file": "before16/verifier04/OPERATOR-CONTRACT.json",
+      "sha256": "4b43c5f93db41e4d8ca9d07d2d97cfb948ccd966bfe2cb89f0227294b6a3409f"
+    },
+    {
+      "bytes": 28516,
+      "file": "before16/verifier04/PLAN.json",
+      "sha256": "b36202d54c9552a00e9b9cf061bfb5f3f951ee57089caf74155f6995e6c81df2"
+    },
+    {
+      "bytes": 3712,
+      "file": "before16/verifier04/REVIEW.json",
+      "sha256": "6482dae5be7b8b6522a58cf49266fdb53032cb656847271f96689fb8c90c50e0"
+    },
+    {
+      "bytes": 7532,
+      "file": "before16/verifier04/SOURCE04-RECONSTRUCTION.json",
+      "sha256": "2d8cbeef5b2326d7e0ddce181575a7976900ab055113e0858a7057e5788e3fc7"
+    },
+    {
+      "bytes": 2480,
+      "file": "before16/verifier04/exact_directory_mtimes.py",
+      "sha256": "dd20a5b3d976159cad05ae091cc2a6e4b165e526d3cc9acff0e6b7e2f47aff02"
+    },
+    {
+      "bytes": 35142,
+      "file": "before16/verifier04/verify-products-diagnostic.py",
+      "sha256": "72930f566ff58afbce4338c7267fb1721580fe2b87a5c979a82045da96fbed11"
+    },
+    {
+      "bytes": 9263,
+      "file": "before16/verifier05/COORDINATION-CONTRACT.json",
+      "sha256": "669e430307203f1a27f00277048ca083758e5826b33c269c46bcec2f71a2148f"
+    },
+    {
+      "bytes": 414074,
+      "file": "before16/verifier05/CURRENT-DIRECTORY-MTIME-AUTHORITY.json",
+      "sha256": "7e3640b0c893b0708ba89ffb832d6ee602af04f7e974f66527d5e6e077dd9f22"
+    },
+    {
+      "bytes": 24055,
+      "file": "before16/verifier05/MANIFEST.json",
+      "sha256": "70c7458faa2c8030f8f30b2372f7f5ec925209a9848c16cef3aef9c1b6b25f34"
+    },
+    {
+      "bytes": 16001,
+      "file": "before16/verifier05/OPERATOR-CONTRACT.json",
+      "sha256": "c2faa3dc4cb56acb7ad39c594639646941d3c0aefd06e10599e4d77ab790dc8a"
+    },
+    {
+      "bytes": 386,
+      "file": "before16/verifier05/PEER-REFERENCE.json",
+      "sha256": "edb1eb65724de4105e2355e91d3b5dab778b60a1c31b913710ca2f321b28aa5b"
+    },
+    {
+      "bytes": 34796,
+      "file": "before16/verifier05/PLAN.json",
+      "sha256": "9aebc3492ca765752f2bb5cd83703f0b785a75208756875e5dd32a8f5132098a"
+    },
+    {
+      "bytes": 2781,
+      "file": "before16/verifier05/REVIEW.json",
+      "sha256": "8cf0bb1c0fdccbd0d5fbd3ccd903833a21878954b1b83c6ddadca352f3416baf"
+    },
+    {
+      "bytes": 5009,
+      "file": "before16/verifier05/SOURCE05-RECONSTRUCTION.json",
+      "sha256": "5cfc8b63d7869aa4399011c97456a12000f9e5bc157273e6b44af6d8ecea9b04"
+    },
+    {
+      "bytes": 12718,
+      "file": "before16/verifier05/current_cache_authority.py",
+      "sha256": "a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913"
+    },
+    {
+      "bytes": 2480,
+      "file": "before16/verifier05/exact_directory_mtimes.py",
+      "sha256": "dd20a5b3d976159cad05ae091cc2a6e4b165e526d3cc9acff0e6b7e2f47aff02"
+    },
+    {
+      "bytes": 36245,
+      "file": "before16/verifier05/verify-products-diagnostic.py",
+      "sha256": "c03eb93d22ea3208debb4ce35f933d3973f0f8a97a5771599e62401e8b83899b"
+    },
+    {
+      "bytes": 140492,
+      "file": "before16/verifier06/CURRENT-PRODUCT-TIMESTAMP-AUTHORITY.json",
+      "sha256": "c0090a1ee4acd72f40b8328ff3041a2a09d94ff6c0ffda6fa8dcc4baddb7c9aa"
+    },
+    {
+      "bytes": 31002,
+      "file": "before16/verifier06/MANIFEST.json",
+      "sha256": "9b24d0de7eb1fe8528ca3dfd6a1861637ba0afb8f4e9d7e89f9d2f682550e17b"
+    },
+    {
+      "bytes": 43302,
+      "file": "before16/verifier06/PLAN.json",
+      "sha256": "86885f3a064ca7625c5bd6acfd64ac4748b1c62cc9dc5a2227043bfa12724184"
+    },
+    {
+      "bytes": 3595,
+      "file": "before16/verifier06/REVIEW.json",
+      "sha256": "88484473a326e8d411a6b4ce034b0a1aaed0f603b54e1fd4a3faa01da7e08f96"
+    },
+    {
+      "bytes": 4884,
+      "file": "before16/verifier06/exact_recorded_product_timestamps.py",
+      "sha256": "e24370ae12d993d952224fe3317e4e30ebac7bfa9e05f7c10e0e0a1352d08983"
+    },
+    {
+      "bytes": 37470,
+      "file": "before16/verifier06/verify-products-diagnostic.py",
+      "sha256": "6dad88c70c600a6d3c9087f0eabe30b082eaf9b10e6b752ea9a0f0ddde9d85b4"
+    },
+    {
+      "bytes": 8096,
+      "file": "closed_build_receipts.py",
+      "sha256": "c937912eac71fdb5a9f4903fb354a167c59b95a01709dc88ebabdd9f761e3277"
+    },
+    {
+      "bytes": 12718,
+      "file": "current_cache_authority.py",
+      "sha256": "a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913"
+    },
+    {
+      "bytes": 8724,
+      "file": "diffs17/admit-original-mini8403-ui17-current-phase.py.diff",
+      "sha256": "999233c0badac930651d33ecb87496062600c12e5693fcd89c91f3731549472c"
+    },
+    {
+      "bytes": 2599,
+      "file": "diffs17/admit-original-mini8403-ui17-current-phase.py.edits.json",
+      "sha256": "18d084233a704f878d84f361a51407014d16d136b05c39fce41b4c952adfb303"
+    },
+    {
+      "bytes": 4318,
+      "file": "diffs17/manage-original-mini8403-fixtures17.py.diff",
+      "sha256": "2c9e8768d7116bec1e5c60c4571cb449d6a7b2614ef603df315816b7a412e819"
+    },
+    {
+      "bytes": 1413,
+      "file": "diffs17/manage-original-mini8403-fixtures17.py.edits.json",
+      "sha256": "463cd2bd14bd1ea844a4a44b27c34f361a79cb5f23765410629e7018d2466896"
+    },
+    {
+      "bytes": 23105,
+      "file": "diffs17/products_gate_receipts.py.diff",
+      "sha256": "cac02d2c73cf4fbbb7521880db18bea6091d289971165523e35355112f6245c1"
+    },
+    {
+      "bytes": 20026,
+      "file": "diffs17/products_gate_receipts.py.edits.json",
+      "sha256": "f05175452ad80c8746051cdc0c4bf9ade3d2e90ed2892203516352e4ccae9b53"
+    },
+    {
+      "bytes": 10774,
+      "file": "diffs17/run-original-mini8403-ui17.template.py.diff",
+      "sha256": "b24c2ca0cc67b305221524e54d0f3057ca120409e5c4e943a03ecb622dbc69b2"
+    },
+    {
+      "bytes": 4026,
+      "file": "diffs17/run-original-mini8403-ui17.template.py.edits.json",
+      "sha256": "d106f698969899edc8b970ad1dd49a82085d3a877d13f4906245d658f219e4da"
+    },
+    {
+      "bytes": 6999,
+      "file": "diffs17/runtime_expansion_recipe.py.diff",
+      "sha256": "2c1114de98c6c368a8ee12c4fae675b7a2817292b1839654c1c82ed5a37fd322"
+    },
+    {
+      "bytes": 3571,
+      "file": "diffs17/runtime_expansion_recipe.py.edits.json",
+      "sha256": "e00ef1f4c8c3e9c4c7ba6c2dec7ff79482ee66e85980f10b44b116faeb802d35"
+    },
+    {
+      "bytes": 21387,
+      "file": "manage-original-mini8403-fixtures17.py",
+      "sha256": "959e1b4e7d9d658a220436eced5cf9fb2538cdfdbbedb82f3d4e16224bc4a218"
+    },
+    {
+      "bytes": 22408,
+      "file": "products_gate_receipts.py",
+      "sha256": "45f86c0a4e6f4925836dd8dc84177e858c8b1af233ab82860b97ef6206c6826c"
+    },
+    {
+      "bytes": 22731,
+      "file": "proofs/failedUI16.json",
+      "sha256": "e061eb455ac05de2ed00a1c8abd2a68efc8bef522c716b8864ddf33b8db0a696"
+    },
+    {
+      "bytes": 20964,
+      "file": "proofs/failedUI16Diagnosis.json",
+      "sha256": "2db5ed003b00a3563c8b383d2e20093eb36c0173d16845bcbc2f966f53494647"
+    },
+    {
+      "bytes": 54098,
+      "file": "proofs/failedUI16Readback.json",
+      "sha256": "3ca2f32073c596202ce7c66876e166c32a68ababcf66d6c71235f5218ba73f63"
+    },
+    {
+      "bytes": 8853,
+      "file": "proofs/freshAuthority.json",
+      "sha256": "852eb174595594735ed6a6718d8e3dd8a38c4dcac0b110f79879e7cd2ae76863"
+    },
+    {
+      "bytes": 101549,
+      "file": "proofs/freshClosure.json",
+      "sha256": "3a787b32b50210c912ec1bcc2feec05fe5a2dc58d6f08d22b0632958e63d5c57"
+    },
+    {
+      "bytes": 32629,
+      "file": "proofs/freshCustody.json",
+      "sha256": "6f3efb68c4a9354676c5fc0804e6f260d1778130abbadc534494078c3aa8e73a"
+    },
+    {
+      "bytes": 98380,
+      "file": "proofs/freshReadback.json",
+      "sha256": "ca08d744023e2b1ad49d509208bd691250c7f1e0d92c5d02ce87aa5f3a85d022"
+    },
+    {
+      "bytes": 19778,
+      "file": "proofs/freshSourceManifest.json",
+      "sha256": "0e27650764724d4affa425e0b48c1b1b5e692086c99117e1cf1c7d5ae612f231"
+    },
+    {
+      "bytes": 3222,
+      "file": "proofs/freshSourcePeer.json",
+      "sha256": "22be3fd3fe1e012dd9d327a908773b188d1504a81a58328b711754b8a09d86dc"
+    },
+    {
+      "bytes": 70303,
+      "file": "proofs/freshSourcePlan.json",
+      "sha256": "4dbc21df156cea3139e4e4930bc9994fd7ab56f8c872e39ad8c7eb2a9d286b43"
+    },
+    {
+      "bytes": 29974,
+      "file": "proofs/freshState.json",
+      "sha256": "56df096974e8b60ccb9485922c4733dcbd4779e75ecf913201f5a14e18452590"
+    },
+    {
+      "bytes": 4464,
+      "file": "proofs/priorPeerClosure.json",
+      "sha256": "bdb141983ff13fab620af1ee94b637c00cdd9ec2703a6b2ee1526b40dd21324e"
+    },
+    {
+      "bytes": 11886,
+      "file": "proofs/priorPeerReadback.json",
+      "sha256": "6d9ad11ed3f8d8c63af7c3f4da7bbe34e9733b39e137120b610b99386e229877"
+    },
+    {
+      "bytes": 3277,
+      "file": "proofs/vAuthorClosure.json",
+      "sha256": "d3d47aae7ce213ef4645ed699b1bb4de807eea81e0718bbfeb12137f9e6edee6"
+    },
+    {
+      "bytes": 57911,
+      "file": "proofs/vAuthorReadback.json",
+      "sha256": "0613c84d26446465c41c4b2762e6c1c5b2bf95b63fb7b6ab8f3451e71194e7a2"
+    },
+    {
+      "bytes": 14467,
+      "file": "proofs/vHelper.py",
+      "sha256": "bae75d0ccafd4c4828cea575e76fec24e8384c7aa913ff06a587911b75229b85"
+    },
+    {
+      "bytes": 39716,
+      "file": "proofs/vManifest.json",
+      "sha256": "b1f8a8c4d697defbbff04134d437ca0938f7b62a74f02bf1be50cac7a651944f"
+    },
+    {
+      "bytes": 2828,
+      "file": "proofs/vPeer.json",
+      "sha256": "45d0b46d75c92a527a526c8f42050e3940b80d4a06a4fdfa8fc3ba2c0e918c98"
+    },
+    {
+      "bytes": 59548,
+      "file": "proofs/vPlan.json",
+      "sha256": "1ef85436d22019e33c72dd4328e1fbbac1089138ec9b5eea13f485d2ac654539"
+    },
+    {
+      "bytes": 37983,
+      "file": "proofs/vProducer.py",
+      "sha256": "29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86"
+    },
+    {
+      "bytes": 25815,
+      "file": "run-original-mini8403-ui17.template.py",
+      "sha256": "92dfb1dba0fa6ec7b179dcaf7673e1ac4ebcce9ba3aaa3047cfdfe5cbccbbd04"
+    },
+    {
+      "bytes": 13709,
+      "file": "runtime_expansion_recipe.py",
+      "sha256": "fb7aee2dff6f241a5ec6ed998a4cebe8dc319157f145cba58e25c8fc1c6f91a2"
+    }
+  ],
+  "freshCustodyAuthority": {
+    "bytes": 8853,
+    "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody01-actual-closure01/FRESH-PRODUCTS-CUSTODY-AUTHORITY.json",
+    "sha256": "852eb174595594735ed6a6718d8e3dd8a38c4dcac0b110f79879e7cd2ae76863"
+  },
+  "freshCustodyAuthoritySHA256": "852eb174595594735ed6a6718d8e3dd8a38c4dcac0b110f79879e7cd2ae76863",
+  "newCodeBoundaries": [
+    "Fresh UI17/source07/operator06/phase07/UIC06 binds verifier08 and its exact separate F/Products guard. Source07 verifier remains BLOCKED and immutable.",
+    "The original180-second mandatory initial Products child invokes verifier08 once with its original170-second inner bound. No standalone verifier or preceding payload traversal is added.",
+    "Both current Products and the accepted fresh preserved clone must equal the fixed complete ad0f manifest. All content/path/xattr/mode/uid/gid/flags/timestamp and summary predicates remain exact.",
+    "The historical damaged preserved namespace, missing324 paths and462 timestamp differences remain unchanged and are never adopted as a new baseline.",
+    "Current-cache b2a9/a514 remains independently bound at every original execution boundary. Creator06/BFT13/source/device/dependency authorities stay historical and unchanged.",
+    "Original12 selectors,23 fixtures,165/170/180/1800/3300 bounds and explicit Sentinel3600 remain. Original source/writer/resource/signature/shutdown/cleanup guards remain.",
+    "Saved540296 is derived by exactly6 receipt/consumer replacements plus2 explicit authorities, with whole canonical reversal. No make_plan, build, resolve or accepted control replay.",
+    "The complete prior UI16 source, its original continuity missing-receipt limitation and all prior refusals remain preserved as historical evidence."
+  ],
+  "originalBFTManifestSHA256": "5e9404c26f968cdb956adeb439a8d58dbd3029e26abe47ab5326476af91a4450",
+  "originalControlsReplayed": 0,
+  "originalRuntimeFixtureSHA256": "6e56f4cdb90e0230b66ffe4bbc96e0b8542cc879a4a969078add6cf88fdcf1bf",
+  "originalRuntimeTemplateSHA256": "5535dff925cef7a937e5fac0d972c1a06ba7ccec0a167afe70ec5273da9d5108",
+  "planSHA256": "e99b5ff9b9049c0f30e0777aa33f38c2da97e85795af90d49e9865a261370cf1",
+  "predecessorManifestSHA256": "5e612bdd3c12a9c4a952765dd2760a731ecff70ab8e76e3179fdf3781acb6669",
+  "predecessorUIManifestSHA256": "5e612bdd3c12a9c4a952765dd2760a731ecff70ab8e76e3179fdf3781acb6669",
+  "productsGateGuardSHA256": "45f86c0a4e6f4925836dd8dc84177e858c8b1af233ab82860b97ef6206c6826c",
+  "productsManifestSHA256": "0e27650764724d4affa425e0b48c1b1b5e692086c99117e1cf1c7d5ae612f231",
+  "productsPeerSHA256": "22be3fd3fe1e012dd9d327a908773b188d1504a81a58328b711754b8a09d86dc",
+  "productsVerification": {
+    "authority": {
+      "bytes": 8853,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody01-actual-closure01/FRESH-PRODUCTS-CUSTODY-AUTHORITY.json",
+      "sha256": "852eb174595594735ed6a6718d8e3dd8a38c4dcac0b110f79879e7cd2ae76863"
+    },
+    "bothSidesUseOneFixedCompleteManifest": true,
+    "currentCacheAuthorityHelper": {
+      "bytes": 12718,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-source08/current_cache_authority.py",
+      "sha256": "a514986ebe6196bc9ee1fd7ad3e5490cfc5ec0c88e5c9b04ec6f7a20c7073913"
+    },
+    "currentExpectedSHA256": "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450",
+    "currentPackageCacheAuthority": {
+      "bytes": 3865,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-package-cache-reconstruction01-actual-closure01/CURRENT-PACKAGE-CACHE-AUTHORITY.json",
+      "sha256": "b2a9ba896f999dabd6cc7e091e3856227f12f930c44aa60d1c41b1ae0d6d052d"
+    },
+    "dynamicBaselineAdoptionAllowed": false,
+    "filesystemTimestampWritesAllowed": false,
+    "freshCustodyAuthorityHelper": {
+      "bytes": 14467,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-source08/fresh_custody_authority.py",
+      "sha256": "bae75d0ccafd4c4828cea575e76fec24e8384c7aa913ff06a587911b75229b85"
+    },
+    "historicalDamagedCopyMutated": false,
+    "historicalDamagedRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-original-bft-runtime13/Products",
+    "historicalStrictPreservedEqualityRestored": false,
+    "innerSeconds": 170,
+    "invocationMode": "ONCE_AS_UI17_MANDATORY_INITIAL_PRODUCTS_GATE",
+    "newPreservedRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-runtime01/Products",
+    "preservedExpectedSHA256": "ad0f88452bef01bd61374943237f457b0a39d17093f8456582f748b406856450",
+    "producer": {
+      "bytes": 37983,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-source08/verify-products-fresh-custody.py",
+      "sha256": "29f1493d9eb4e432628ca6acd95513d8c91f509f9cb0d17c85aa59b176844a86"
+    },
+    "runtimeRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-runtime06",
+    "sourceManifest": {
+      "bytes": 39716,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-source08/MANIFEST.json",
+      "sha256": "b1f8a8c4d697defbbff04134d437ca0938f7b62a74f02bf1be50cac7a651944f"
+    },
+    "sourcePeer": {
+      "bytes": 2828,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-source08/REVIEW.json",
+      "sha256": "45d0b46d75c92a527a526c8f42050e3940b80d4a06a4fdfa8fc3ba2c0e918c98"
+    },
+    "sourcePlan": {
+      "bytes": 59548,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-products13-fresh-custody-verifier-source08/PLAN.json",
+      "sha256": "1ef85436d22019e33c72dd4328e1fbbac1089138ec9b5eea13f485d2ac654539"
+    },
+    "standaloneDispatchAllowed": false,
+    "successStatus": "FIXED_AD0F_CURRENT_AND_FRESH_PRESERVED_PRODUCTS_VERIFIED",
+    "uiChildSeconds": 180
+  },
+  "productsVerificationManifestSHA256": "b1f8a8c4d697defbbff04134d437ca0938f7b62a74f02bf1be50cac7a651944f",
+  "productsVerificationPeerSHA256": "45d0b46d75c92a527a526c8f42050e3940b80d4a06a4fdfa8fc3ba2c0e918c98",
+  "reviewPath": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-ui17-fresh-custody-source07/REVIEW.json",
+  "runtimeAdmissionInstallName": "admit-original-mini8403-ui17-current-phase.py",
+  "runtimeAdmissionSHA256": "cf79a3b0baf642185dace538a42ba696d22613a7d3b5b027e65ebf2d5f1d1ec1",
+  "runtimeBindingFields": {
+    "__BUILD_RECEIPT_SHA256__": "buildReceiptSHA256",
+    "__PRODUCTS_CUSTODY_SHA256__": "productsCustodySHA256",
+    "__RUNTIME_PHASE_BINDING_SHA256__": "selfSHA256",
+    "__RUNTIME_PLAN_SHA256__": "runtimePlanSHA256"
+  },
+  "runtimeCoordinationPath": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-original-bft-ui12-procedure-source13/COORDINATION-RUNTIME06.json",
+  "runtimeFixtureInstallName": "manage-original-mini8403-fixtures17.py",
+  "runtimeFixtureSHA256": "959e1b4e7d9d658a220436eced5cf9fb2538cdfdbbedb82f3d4e16224bc4a218",
+  "runtimeInstallName": "run-original-mini8403-ui17.py",
+  "runtimeRecipeSHA256": "fb7aee2dff6f241a5ec6ed998a4cebe8dc319157f145cba58e25c8fc1c6f91a2",
+  "runtimeRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-original-ui12-runtime17",
+  "runtimeTemplate": {
+    "bytes": 25815,
+    "file": "run-original-mini8403-ui17.template.py",
+    "sha256": "92dfb1dba0fa6ec7b179dcaf7673e1ac4ebcce9ba3aaa3047cfdfe5cbccbbd04"
+  },
+  "runtimeTemplateSHA256": "92dfb1dba0fa6ec7b179dcaf7673e1ac4ebcce9ba3aaa3047cfdfe5cbccbbd04",
+  "schema": "HANLIN_MINI_UI17_FRESH_CUSTODY_SOURCE_V1",
+  "source": "22e44627f0cd6b8ea0bd72e5c59f3daf0bfed3e3",
+  "source04InvocationsDuringAuthoring": 0,
+  "source08InvocationsDuringAuthoring": 0,
+  "sourceDirectory": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-ui17-fresh-custody-source07",
+  "sourceRoot": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/mini8403-ui17-fresh-custody-source07",
+  "sourceSnapshotContinuity": {
+    "authoringRefusal01": {
+      "candidateInvocations": 0,
+      "candidateWrites": 0,
+      "closure": {
+        "bytes": 3976,
+        "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/ui16-source-final-author01/CLOSURE.json",
+        "sha256": "9898e61a611189b2dcaf0ab8d548fd8262c072756e8737368626ed0807c01bcd"
+      },
+      "readback": {
+        "bytes": 1301,
+        "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/ui16-source-final-author01/READBACK.json",
+        "sha256": "b4e33d2de91664a42bb296c7a9b1b9d150ff88ff9ae714f8c2d92f2bf7b8b2c7"
+      },
+      "reason": "Author metadata digest validator misclassified the exact original four token mapping; only this validation is corrected."
+    },
+    "newCoreSourceCapture": {
+      "bytes": 2911,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/ui16-source-core-author01/CLOSURE.json",
+      "sha256": "1f9e50eea319aef1e303fc3b1fb14f7f2ca35591a1d2d159e28b73bb7733ab60"
+    },
+    "originalCaptureClosedClaimed": false,
+    "originalCaptureProcessReceiptAvailable": false,
+    "readback": {
+      "bytes": 141956,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/ui16-source-continuity-read01/READBACK.json",
+      "sha256": "a585d78ee8747846ca65d39fcf136208716e68b9d153a2e4012a3fb1fbae2e34"
+    },
+    "refusal": {
+      "bytes": 6947,
+      "path": "/Users/m1/builds/hanlin-miniapps-release-8c41bf36/evidence/ui16-source-continuity-read01/CAPTURE-FINALIZATION-REFUSAL.json",
+      "sha256": "669696998030033e1de042cb55e44d217fcb7864ad7277b2f0c2dfca3cb86b51"
+    },
+    "sourceInputsReplayed": false
+  },
+  "tree": "b9f96d9a621b12306c191abe453993d93960984c"
+}
