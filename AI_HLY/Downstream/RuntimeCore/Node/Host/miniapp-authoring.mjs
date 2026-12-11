@@ -690,7 +690,9 @@ function runtimeImports(ts, emittedSources) {
       if (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) add(node.moduleSpecifier);
       if (ts.isCallExpression(node) &&
           (node.expression.kind === ts.SyntaxKind.ImportKeyword || ts.isIdentifier(node.expression)
-            && isRuntimeRequire(node.expression))) add(node.arguments[0]);
+            && isRuntimeRequire(node.expression)
+            || ts.isPropertyAccessExpression(node.expression) && node.expression.name.text === 'resolve'
+              && ts.isIdentifier(node.expression.expression) && isRuntimeRequire(node.expression.expression))) add(node.arguments[0]);
       ts.forEachChild(node, visit);
     };
     visit(ast);
