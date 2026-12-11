@@ -1,0 +1,9 @@
+REAL_RETAINED_WARM_PROBE {"workerPID": 1298294, "processCount": 1, "requestSequences": [1, 2], "requestSeconds": [0.1874303959775716, 0.0017005429835990071], "exactOwnedChildReaped": true, "foreignGraphFixture": true, "retainedNullMetrics": true, "nativeAcceptance": false}
+test_pre_run_foreign_terminal_launcher_is_retained_without_device_authority (test_retained_terminal_graph.RetainedTerminalTests.test_pre_run_foreign_terminal_launcher_is_retained_without_device_authority) ... ok
+test_real_original_warm_protocol_preserves_null_metrics_and_complete_fresh_edges (test_retained_terminal_graph.RetainedTerminalTests.test_real_original_warm_protocol_preserves_null_metrics_and_complete_fresh_edges) ... ok
+test_terminal_launcher_never_supplies_device_authority_or_argv (test_retained_terminal_graph.RetainedTerminalTests.test_terminal_launcher_never_supplies_device_authority_or_argv) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.205s
+
+OK
