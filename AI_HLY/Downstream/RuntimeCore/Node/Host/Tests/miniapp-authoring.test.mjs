@@ -1165,3 +1165,55 @@ test('NativeScript retains packages loaded through an alias of a genuine loader'
   assert.equal(loaded.answer, 42);
   assert.equal(loaded.localValue, 'ordinary-alias-data');
 });
+
+test('NativeScript builds bare Node built-ins without copying them as npm packages', async t => {
+  const {root, project, entry, run} = await fixture(t);
+  const packageName = 'fixture-bare-node-loader';
+  const installed = path.join(project, 'node_modules', packageName);
+  const packageJSON = JSON.stringify({name: packageName, version: '1.0.0', main: 'index.cjs'});
+  const runtimeSource = 'module.exports = {answer: 42};\n';
+  await fs.mkdir(installed, {recursive: true});
+  await fs.writeFile(path.join(installed, 'package.json'), packageJSON);
+  await fs.writeFile(path.join(installed, 'index.cjs'), runtimeSource);
+  const originalPackage = JSON.parse(await fs.readFile(path.join(project, 'package.json'), 'utf8'));
+  assert.equal(Object.hasOwn(originalPackage.dependencies ?? {}, packageName), false);
+  assert.equal(Object.hasOwn(originalPackage.hanlinNativeScript?.plugins ?? {}, packageName), false);
+  const authorPath = path.join(project, 'hanlin.authoring.json');
+  const author = JSON.parse(await fs.readFile(authorPath, 'utf8'));
+  await fs.writeFile(authorPath, JSON.stringify({...author, entry: 'index.js'}));
+  const configPath = path.join(project, 'tsconfig.json');
+  const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
+  await fs.writeFile(configPath, JSON.stringify({
+    ...config, compilerOptions: {...config.compilerOptions, allowJs: true, checkJs: false}, include: ['*.js']
+  }));
+  await fs.rm(entry);
+  const source = [
+    "import {createRequire as makeLoader} from 'module';",
+    'const loadPackage = makeLoader(import.meta.url);',
+    "export const answer = loadPackage('fixture-bare-node-loader').answer;",
+    "export const builtIn = loadPackage('module').isBuiltin('module');",
+    "export const readFileKind = typeof loadPackage('fs/promises').readFile;"
+  ].join('\n') + '\n';
+  await fs.writeFile(path.join(project, 'index.js'), source);
+  const inputs = new Map(await Promise.all(['index.js', 'tsconfig.json', 'hanlin.authoring.json', 'package.json'].map(async name =>
+    [name, await fs.readFile(path.join(project, name), 'utf8')])));
+
+  // A sibling output cannot resolve the original project's node_modules by ancestry.
+  const output = path.join(root, 'prepared-bare-node-loader');
+  const report = await run('build', {outputDirectory: output});
+  for (const [name, bytes] of inputs)
+    assert.equal(await fs.readFile(path.join(project, name), 'utf8'), bytes);
+  assert.equal(report.succeeded, true, JSON.stringify(report));
+  assert.equal(report.preparedPackagePath, output);
+  const app = path.join(output, 'nativescript', 'app');
+  const copied = path.join(app, 'node_modules', packageName);
+  assert.equal(await fs.readFile(path.join(copied, 'package.json'), 'utf8'), packageJSON);
+  assert.equal(await fs.readFile(path.join(copied, 'index.cjs'), 'utf8'), runtimeSource);
+  assert.equal(await fs.readFile(path.join(output, 'source', 'index.js'), 'utf8'), source);
+  for (const builtin of ['module', 'fs'])
+    await assert.rejects(fs.stat(path.join(app, 'node_modules', builtin)), {code: 'ENOENT'});
+  const loaded = await import(pathToFileURL(path.join(app, 'modules', 'index.mjs')).href);
+  assert.equal(loaded.answer, 42);
+  assert.equal(loaded.builtIn, true);
+  assert.equal(loaded.readFileKind, 'function');
+});

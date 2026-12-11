@@ -2,7 +2,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
-import { createRequire } from 'node:module';
+import { createRequire, isBuiltin } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import {assistantToolSourceEntries, assistantToolWrapper} from './miniapp-assistant-tools.mjs';
 import {appleTypeOverlays} from './apple-type-overlays.mjs';
@@ -625,7 +625,7 @@ function relativeImportTransformer(ts, parsed, input, sourceOutputs) {
 
 
 function runtimePackageName(specifier) {
-  if (specifier.startsWith('.') || path.isAbsolute(specifier) || specifier.includes(':') || specifier.startsWith('#')) return null;
+  if (specifier.startsWith('.') || path.isAbsolute(specifier) || specifier.includes(':') || specifier.startsWith('#') || isBuiltin(specifier)) return null;
   return specifier.startsWith('@') ? specifier.split('/').slice(0, 2).join('/') : specifier.split('/')[0];
 }
 function runtimeImports(ts, emittedSources) {
